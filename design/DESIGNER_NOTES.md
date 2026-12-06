@@ -45,6 +45,13 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   classes. (2026-12-06)
 - **The second dungeon is a classic forest:** wolves, bandits and the
   like. It's the first "proper" dungeon, after the tutorial. (2026-12-06)
+  - **New threats: wolf packs and bandit archers.** Packs wake together
+    and try to surround you (makes War Cry and area hits pay); archers
+    keep their distance and shoot, so corridor fighting stops working.
+    Bandit thugs fill out the floors. (2026-12-06)
+  - **Map: open ground with clumps of trees as cover** that block sight
+    and shots, inside an outer wall (a cliff or thick wood). Not rooms
+    and corridors. (2026-12-06)
 - **Floors are generated fresh every run.** Hand-made set pieces
   (shrines, quest rooms, vaults) get dropped into generated floors.
   (2026-12-06)
