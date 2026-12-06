@@ -11,6 +11,9 @@ declined" with a line on why.
 - Rogue passive or talent that improves dual wielding (a bigger offhand
   share, or offhand crits).
 - Two-handed weapons: big damage, no offhand item.
+- Themed bonus bundles on gear, for flavor without attributes: "of the
+  Bear" (Health + armor), "of the Sage" (mana + spell damage). The item
+  still lists each stat.
 - Inactive or new classes earn bonus XP until they reach your average.
 
 ## Reviewed and declined

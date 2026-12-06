@@ -366,6 +366,13 @@ Trying this to start and seeing where it ends up (2026-12-06):
   ring, amulet. (2026-12-06; gloves added the same day as a home for
   attack stats like crit and weapon damage, so offense builds have more
   than the weapon and jewelry to chase.)
+- **Stats are spelled out; no attributes.** (2026-12-06) Gear, levels
+  and talents give the stat directly ("+5 Health", "+2 spell damage",
+  "+4% crit"), with no Strength/Intellect layer that converts into them.
+  The numbers are small, so a conversion layer would mean fractions and
+  mental math; dedicated stats keep loot pointing at specific class
+  combos; and with up to three classes there'd be awkward rules for what
+  an attribute powers. Build choices come from talents and gear instead.
 - **Dual wielding: anyone can put a one-handed weapon in the offhand
   slot.** (2026-12-06) Your weapon hits (basic attacks and weapon
   abilities like Power Strike) add 40% of the offhand weapon's rolled
