@@ -171,6 +171,9 @@ Trying this to start and seeing where it ends up (2026-12-06):
 - **One shared mana pool, plus cooldowns on the big abilities.**
   Potions top it up. As a run goes on you're struggling not to run dry;
   that's the point. (2026-12-06)
+- **Nothing that restores a resource for free can recharge on turns
+  alone,** or you'd pace back and forth and spam it. Cooldowns are fine
+  on everything else. (2026-12-06)
 - **Mana comes back from doing things, not from waiting.** Exploring new
   tiles, killing monsters and taking the stairs restore mana; standing
   still gives nothing. Mana is a reward for pushing forward, and "how do I
