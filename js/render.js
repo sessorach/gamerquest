@@ -1,6 +1,6 @@
 // Placeholder art: coloured tiles, and creatures as lettered discs.
 import { D } from './data.js';
-import { G, DIRS, abilityPath } from './game.js';
+import { G, DIRS, abilityPath, blast } from './game.js';
 import { WALL } from './map.js';
 
 export const view = { ts: 32, ox: 0, oy: 0 };
@@ -69,6 +69,7 @@ export function render(cv, aim, now = performance.now()) {
       ctx.fillStyle = '#300'; ctx.fillRect(px, py, ts * 0.7, 4);
       ctx.fillStyle = '#e04848'; ctx.fillRect(px, py, ts * 0.7 * mo.hp / mo.def.hp, 4);
     }
+    if (mo.burn) { ctx.fillStyle = '#ff7a2a'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('*', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.25); }
     if (mo.stun > 0) { ctx.fillStyle = '#ffe680'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('z', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.2); }
   }
   glyph(r.p.x, r.p.y, '@', '#4aa3ff', '#04121f', 0.4);
@@ -87,6 +88,15 @@ function drawAim(ctx, { a, hover }, ts, ox, oy) {
       ctx.fillStyle = hit ? (on ? 'rgba(255,80,60,.55)' : 'rgba(255,80,60,.25)') : (on ? 'rgba(255,210,90,.45)' : 'rgba(255,210,90,.13)');
       ctx.fillRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4);
       if (on) { ctx.strokeStyle = hit ? '#ff6a50' : '#ffd25a'; ctx.lineWidth = 2; ctx.strokeRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4); ctx.lineWidth = 1; }
+    }
+    // A ball shows its blast area on the hovered direction.
+    if (on && a.shape === 'ball') {
+      const { center } = blast(a, d);
+      if (center) {
+        const k = a.radius;
+        ctx.fillStyle = 'rgba(255,110,40,.3)';
+        ctx.fillRect((center.x - k) * ts - ox, (center.y - k) * ts - oy, (2 * k + 1) * ts, (2 * k + 1) * ts);
+      }
     }
   }
 }

@@ -208,6 +208,34 @@ Trying this to start and seeing where it ends up (2026-12-06):
   time and dies mostly to the Chief; by the second run it clears about
   80%. A human should do better. Numbers in `data/`; `tools/bot.mjs`
   re-measures.
+- **Pyromancer and Priest drafted (2026-12-06, for review).** Pyromancer:
+  Firebolt, Fire Nova, Fireball, and Burning (damage over a few turns).
+  Priest: Smite (double on undead; Skeletons are undead), Mend, Holy
+  Shield (soaks damage), Renew (heal over time). Numbers in
+  `data/classes.json`, marked `"draft": true`. All three classes are
+  unlocked from the start for testing; class slots open with clears (2nd
+  after the first Warren clear, 3rd after the second), swapped in town.
+  The ability bar can be reordered in town.
+- **Bot findings, second pass (2026-12-06).** Runs to first clear of the
+  Warren from a fresh save, after the changes below:
+  Fighter 2.2, Priest 3.1, Pyromancer 5.2, Pyromancer+Priest 5.3,
+  Fighter+Pyromancer 1.4, Fighter+Priest 1.5, all three 1.9.
+  - **The engine idea works.** Pyromancer alone is short of mana on ~10%
+    of turns; with Fighter alongside, ~3%. Fighter + Pyromancer is the
+    strongest pair, ahead of Fighter + Priest.
+  - **Builds with no engine struggle.** Pyromancer alone and Pyromancer +
+    Priest take 5+ runs. That may be right (they need an engine), or
+    casters may need some self-sufficiency, probably through talents.
+    Designer's call.
+  - **Mana made leaner** so spenders feel it: 1 mana a kill (was 2), 15%
+    on the stairs (was 25%), 0.08 a new tile (was 0.15).
+- **Proposal, on in the data for now: class Health and mana growth is
+  shared between active classes** (`tuning.splitClassStats`). Before
+  this, each class added its full Health and mana per level, so two
+  classes were simply bulkier than one and Fighter + Priest won its first
+  run 99% of the time, the tank + healer answer we wanted to avoid. Now a
+  second class adds abilities, not bulk. Adventurer's growth stays its
+  own. Needs the designer's OK; set it to false to compare.
 - **Finding: with only Fighter, mana is never short.** The bot arrives on
   each floor at 90-100% mana. Fighter is an engine with nothing to spend
   on; the mana squeeze should show up once Pyromancer (a spender) is in.

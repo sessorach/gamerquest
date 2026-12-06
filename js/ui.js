@@ -1,7 +1,7 @@
 // Screens, HUD, ability bar and input.
 import { D, loadData } from './data.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, needsDir, walkable, monAt, log } from './game.js';
+  interact, needsDir, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
 import { render, view } from './render.js';
 
@@ -52,8 +52,13 @@ function showTown(note = '') {
       </section>
       <section class="panel wide">
         <h2>Character <span class="muted">· level ${charLvl}</span></h2>
+        ${slotsHtml()}
         ${classList(s).map(id => classCard(id)).join('')}
-        <p class="muted small">More classes, a second slot and talent trees come in the next rounds.</p>
+        <p class="muted small">Talent trees come in a later round.</p>
+      </section>
+      <section class="panel">
+        <h2>Ability bar <span class="muted">· ${abilities().length} / ${BAR_SIZE}</span></h2>
+        ${barHtml()}
       </section>
       <section class="panel">
         <h2>How to play</h2>
@@ -69,11 +74,29 @@ function showTown(note = '') {
     </div>`;
 }
 
+function slotsHtml() {
+  const s = G.save, open = slotCount(s);
+  const rows = [0, 1, 2].map(i => i >= open
+    ? `<div class="row muted">Slot ${i + 1}: opens after ${i === 1 ? 'your first' : 'your second'} dungeon clear</div>`
+    : `<label class="row">Slot ${i + 1} <select data-slot="${i}"><option value="">Empty</option>${s.unlocked.map(id =>
+        `<option value="${esc(id)}" ${s.active[i] === id ? 'selected' : ''} ${s.active.includes(id) && s.active[i] !== id ? 'disabled' : ''}>${esc(D.classes[id].name)} ${levelFor(s.xp[id] || 0)}${D.classes[id].draft ? ' (draft)' : ''}</option>`).join('')}</select></label>`);
+  return `<div class="slots">${rows.join('')}<p class="muted small">Swap classes here in town. A benched class keeps its level.</p></div>`;
+}
+
+function barHtml() {
+  const on = abilities(), all = G.stats.abilities, off = all.filter(a => !on.includes(a));
+  const chip = (a, act) => `<button class="chip ${a.locked ? 'locked' : ''}" data-bar-${act}="${esc(a.id)}" title="${esc(a.desc)}">
+    ${act === 'remove' ? '✕' : '+'} ${esc(a.name)} <span class="muted">${a.locked ? `Lv ${a.level}` : `${a.mana} mp`}</span></button>`;
+  return `<div class="chips">${on.map((a, i) => chip(a, 'remove')).join('') || '<span class="muted">Empty</span>'}</div>
+    ${off.length ? `<p class="muted small">Not on the bar:</p><div class="chips">${off.map(a => chip(a, 'add')).join('')}</div>` : ''}
+    <p class="muted small">Keys 1–8 follow this order.</p>`;
+}
+
 function classCard(id) {
   const c = D.classes[id], xp = G.save.xp[id] || 0, L = levelFor(xp);
   const lo = xpFor(L), hi = xpFor(L + 1), pct = Math.round(100 * (xp - lo) / (hi - lo));
   return `<div class="cls">
-    <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}</b>
+    <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}${c.draft ? ' <span class="muted small">draft</span>' : ''}</b>
       <span class="muted small">${Math.floor(xp)} / ${hi} XP</span></div>
     <div class="xpbar"><i style="width:${pct}%"></i></div>
     <p class="muted small">${esc(c.passiveDesc || '')}</p>
@@ -93,11 +116,29 @@ $('town').addEventListener('click', e => {
     showTown();
     return;
   }
+  const s = G.save;
+  if (b.dataset.barAdd || b.dataset.barRemove) {
+    s.bar = abilities().map(a => a.id);
+    if (b.dataset.barRemove) s.bar = s.bar.filter(id => id !== b.dataset.barRemove);
+    else if (s.bar.length < BAR_SIZE) s.bar.push(b.dataset.barAdd);
+    writeSave(s); showTown(); return;
+  }
   if (b.id === 'reset') {
     if (!resetArmed) { resetArmed = true; b.textContent = 'Click again to wipe everything'; return; }
     resetArmed = false;
     G.save = newSave(); writeSave(G.save); showTown('Fresh start.');
   }
+});
+
+$('town').addEventListener('change', e => {
+  const i = e.target.dataset.slot;
+  if (i === undefined) return;
+  const s = G.save, a = [...s.active], id = e.target.value;
+  a[+i] = id;
+  s.active = [...new Set(a.filter(Boolean))];
+  // A class put in a slot brings its abilities onto a hand-made bar while there's room.
+  if (s.bar && id) for (const ab of D.classes[id].abilities) if (s.bar.length < BAR_SIZE && !s.bar.includes(ab.id)) s.bar.push(ab.id);
+  writeSave(s); showTown();
 });
 
 // ---- dungeon ----
@@ -112,7 +153,7 @@ function enterDungeon(id) {
   $('cv').focus();
 }
 
-function abilities() { return G.stats.abilities.slice(0, 8); }
+function abilities() { return barAbilities(G.save, G.stats); }
 
 function draw() {
   const r = G.run;
@@ -121,6 +162,7 @@ function draw() {
   $('hud').innerHTML = `
     <div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
+    ${r.ward ? `<span class="status ward">Shield ${r.ward}</span>` : ''}${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <span>${r.gold} gold found</span>
       <span>${classList(G.save).map(id => `${esc(D.classes[id].name)} ${levelFor(G.save.xp[id] || 0)}`).join(' · ')}</span></div>`;
@@ -156,7 +198,8 @@ function reach(a) {
   return { self: 'On yourself', around: 'Hits every enemy next to you',
     melee: 'An enemy next to you, in the direction you pick',
     line: `The first enemy in a straight line, up to ${a.range} tiles`,
-    charge: `Rush along a straight line, up to ${a.range} tiles, to the first enemy` }[a.shape];
+    charge: `Rush along a straight line, up to ${a.range} tiles, to the first enemy`,
+    ball: `Explodes on the first enemy in a line, up to ${a.range} tiles, hitting a ${a.radius * 2 + 1}x${a.radius * 2 + 1} area` }[a.shape];
 }
 
 function act(fn) {

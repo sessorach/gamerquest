@@ -14,20 +14,36 @@ export const xpFor = L => { const n = L - 1, [a, b] = D.tuning.xpCurve; return a
 export function levelFor(xp) { let L = 1; while (xp >= xpFor(L + 1)) L++; return L; }
 export const classList = s => ['adventurer', ...s.active];
 
+// Class slots open as you clear dungeons. Temporary rule while there's only one
+// dungeon: the second slot after the first clear, the third after the second.
+export const slotCount = s => 1 + Math.min(2, Object.values(s.clears).reduce((a, b) => a + b, 0));
+export const BAR_SIZE = 8;
+
+// The ability bar: the player's chosen order, or the first eight (unlocked
+// first) until they choose.
+export function barAbilities(s, st) {
+  if (s.bar) return s.bar.map(id => st.abilities.find(a => a.id === id)).filter(Boolean).slice(0, BAR_SIZE);
+  return [...st.abilities.filter(a => !a.locked), ...st.abilities.filter(a => a.locked)].slice(0, BAR_SIZE);
+}
+
 export function computeStats(s) {
   const t = D.tuning;
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...D.items.startWeapon.damage], armor: 0,
-    crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, abilities: [] };
+    crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spell: {}, abilities: [] };
   let armor = 0;
+  // With splitClassStats, the active classes share out their Health and mana
+  // growth (Adventurer's is its own), so a second class adds abilities, not bulk.
+  const share = t.splitClassStats ? 1 / Math.max(1, s.active.length) : 1;
   for (const id of classList(s)) {
-    const c = D.classes[id], L = levelFor(s.xp[id] || 0), p = c.perLevel;
-    st.maxHp += (p.hp || 0) * L;
-    st.maxMana += (p.mana || 0) * L;
+    const c = D.classes[id], L = levelFor(s.xp[id] || 0), p = c.perLevel, k = id === 'adventurer' ? 1 : share;
+    st.maxHp += Math.round((p.hp || 0) * L * k);
+    st.maxMana += Math.round((p.mana || 0) * L * k);
     const bonus = Math.floor((p.damage || 0) * L);
     st.dmg = [st.dmg[0] + bonus, st.dmg[1] + bonus];
     st.crit += (p.crit || 0) * L;
     st.dodge += (p.dodge || 0) * L;
     armor += (p.armor || 0) * L;
+    st.spell[id] = Math.floor((p.spell || 0) * L);
     st.manaOnHit += c.passive?.manaOnHit || 0;
     st.manaOnHurt += c.passive?.manaOnHurt || 0;
     for (const a of c.abilities) st.abilities.push({ ...a, cls: id, locked: L < a.level });
@@ -45,7 +61,7 @@ export const walkable = (x, y) => { const m = R().map; return x >= 0 && y >= 0 &
 export const monAt = (x, y) => R().monsters.find(m => m.x === x && m.y === y);
 const itemAt = (x, y) => R().items.find(i => i.x === x && i.y === y);
 const name = m => m.def.name;
-export const needsDir = a => ['melee', 'line', 'charge'].includes(a.shape);
+export const needsDir = a => ['melee', 'line', 'charge', 'ball'].includes(a.shape);
 
 // Visual feedback for the UI to animate: floating text and hit flashes on a
 // tile. Rules never read these.
@@ -67,7 +83,7 @@ export function startRun(dungeonId) {
   const s = G.save;
   G.stats = computeStats(s);
   G.run = { dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, pack: { ...s.potions }, found: {}, gold: 0,
-    xp: 0, kills: 0, log: [], fx: [], manaThisTurn: 0, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
+    xp: 0, kills: 0, log: [], fx: [], manaThisTurn: 0, ward: 0, regen: null, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
   log(`You enter ${G.run.dungeon.name}.`, 'big');
   newFloor();
 }
@@ -143,10 +159,13 @@ export function wait() { return endTurn(); }
 function basicAttack(m) { if (strike(m, 1)) gainMana(G.stats.manaOnHit); }
 
 // Every hit on a monster goes through here. Attacks always hit unless the
-// monster has dodge.
+// monster has dodge. Weapon attacks scale by power; spells have a fixed range
+// plus their class's spell bonus (fx.bonus). fx.vs doubles (or so) damage
+// against monsters with a tag, like Smite on undead.
 function strike(m, power, fixed, fx = {}) {
   if (m.def.dodge && chance(m.def.dodge)) { log(`The ${name(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
-  let d = fixed ? rint(fixed[0], fixed[1]) : Math.round(rint(G.stats.dmg[0], G.stats.dmg[1]) * power);
+  let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rint(G.stats.dmg[0], G.stats.dmg[1]) * power);
+  for (const tag of m.def.tags || []) if (fx.vs?.[tag]) d = Math.round(d * fx.vs[tag]);
   const crit = chance(G.stats.crit);
   if (crit) d = Math.round(d * D.tuning.critMult);
   d = Math.max(1, d - (m.def.armor || 0));
@@ -156,6 +175,7 @@ function strike(m, power, fixed, fx = {}) {
   log(`${crit ? 'Critical! ' : ''}You hit the ${name(m)} for ${d}.`, crit ? 'crit' : '');
   if (m.hp <= 0) { kill(m); return true; }
   if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); emit(m, 'stunned', '#ffe680'); }
+  if (fx.burn) m.burn = { dmg: fx.burn.dmg, turns: Math.max(m.burn?.turns || 0, fx.burn.turns) };
   if (fx.push) push(m, fx.push);
   const s = m.def.summon;
   if (s && !m.summoned && m.hp <= m.def.hp * s.at) {
@@ -219,6 +239,15 @@ function gainXp(xp) {
 
 // The tiles an aimed ability passes over in one direction, stopping at a wall
 // or at the first enemy (the target). Shared by the rules and the aiming preview.
+// A ball explodes on the target, or at the end of its path, hitting everything
+// within its radius.
+export function blast(a, dir) {
+  const { tiles, target } = abilityPath(a, dir);
+  if (!tiles.length) return { center: null, hits: [] };
+  const c = target ? { x: target.x, y: target.y } : { x: tiles.at(-1)[0], y: tiles.at(-1)[1] };
+  return { center: c, hits: R().monsters.filter(m => Math.abs(m.x - c.x) <= a.radius && Math.abs(m.y - c.y) <= a.radius) };
+}
+
 export function abilityPath(a, [dx, dy]) {
   const r = R(), range = a.shape === 'melee' ? 1 : a.range, tiles = [];
   let x = r.p.x, y = r.p.y, target = null;
@@ -237,12 +266,20 @@ export function useAbility(a, dir) {
   if (a.locked) { log(`${a.name} unlocks at ${D.classes[a.cls].name} level ${a.level}.`); return false; }
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
-  const fx = { stun: a.stun, push: a.push };
+  const fx = { stun: a.stun, push: a.push, burn: a.burn, vs: a.vs, bonus: G.stats.spell[a.cls] || 0 };
   const [dx, dy] = dir || [0, 0];
   let done = false;
   if (a.shape === 'self') {
-    heal(Math.round(G.stats.maxHp * a.heal));
-    log(`${a.name}: you feel better.`, 'good');
+    if (a.heal) heal(Math.round(G.stats.maxHp * a.heal));
+    if (a.ward) { r.ward = Math.max(r.ward, Math.round(G.stats.maxHp * a.ward)); emit(null, `shield ${r.ward}`, '#bfe0ff'); }
+    if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + (G.stats.spell[a.cls] || 0) }; emit(null, 'renew', '#7ee07a'); }
+    log(`${a.name}.`, 'good');
+    done = true;
+  } else if (a.shape === 'ball') {
+    const { center, hits } = blast(a, dir);
+    if (!hits.length) { log('Nothing in the blast.'); return false; }
+    log(`${a.name} explodes!`);
+    for (const m of hits) strike(m, a.power, a.damage, fx);
     done = true;
   } else if (a.shape === 'around') {
     const hits = r.monsters.filter(m => Math.abs(m.x - r.p.x) <= 1 && Math.abs(m.y - r.p.y) <= 1);
@@ -304,6 +341,7 @@ export function interact() {
 function endTurn() {
   const r = R();
   for (const k in r.cds) if (r.cds[k] > 0) r.cds[k]--;
+  if (r.regen) { heal(r.regen.amount); if (--r.regen.turns <= 0) r.regen = null; }
   monstersAct();
   if (r.manaThisTurn >= 1) emit(null, `+${Math.floor(r.manaThisTurn)} mana`, '#7fa8ff');
   r.manaThisTurn = 0;
@@ -330,7 +368,14 @@ function monstersAct() {
   const r = R(), d = distMap();
   for (const m of [...r.monsters]) {
     if (r.over) return;
-    if (!r.monsters.includes(m) || !m.awake) continue;
+    if (!r.monsters.includes(m)) continue;
+    if (m.burn) {
+      m.hp -= m.burn.dmg;
+      emit(m, `${m.burn.dmg}`, '#ff8a3a');
+      if (--m.burn.turns <= 0) m.burn = null;
+      if (m.hp <= 0) { log(`The ${name(m)} burns up.`); kill(m); continue; }
+    }
+    if (!m.awake) continue;
     if (m.stun > 0) { m.stun--; continue; }
     const free = (x, y) => walkable(x, y) && !monAt(x, y) && !(x === r.p.x && y === r.p.y);
     if (m.def.erratic && chance(m.def.erratic)) {
@@ -351,7 +396,13 @@ function monstersAct() {
 function monsterAttack(m) {
   const r = R();
   if (chance(G.stats.dodge)) { log(`You dodge the ${name(m)}.`, 'good'); emit(null, 'dodge', '#c8c0b0'); return; }
-  const dmg = Math.max(1, rint(m.def.damage[0], m.def.damage[1]) - G.stats.armor);
+  let dmg = Math.max(1, rint(m.def.damage[0], m.def.damage[1]) - G.stats.armor);
+  if (r.ward) {
+    const soak = Math.min(r.ward, dmg);
+    r.ward -= soak; dmg -= soak;
+    emit(null, `blocked ${soak}`, '#bfe0ff');
+    if (!dmg) { log(`Your shield absorbs the ${name(m)}'s hit.`, 'good'); return; }
+  }
   r.hp -= dmg;
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
   gainMana(G.stats.manaOnHurt);

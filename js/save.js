@@ -6,10 +6,11 @@ export function newSave() {
     potions: { health: 2, mana: 1, escape: 0 },
     xp: { adventurer: 0, fighter: 0 },
     totalXp: 0,
-    // Temporary for the first playable: Fighter is unlocked from the start
-    // instead of after the first dungeon.
-    unlocked: ['fighter'],
+    // Temporary for testing: every class is unlocked from the start, instead
+    // of through quests and shrines.
+    unlocked: ['fighter', 'pyromancer', 'priest'],
     active: ['fighter'],
+    bar: null, // ability ids in bar order; null means "first eight"
     clears: {},
   };
 }
@@ -18,7 +19,10 @@ export function newSave() {
 export function loadSave() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s) return { ...newSave(), ...s };
+    if (s) {
+      const n = newSave();
+      return { ...n, ...s, unlocked: [...new Set([...n.unlocked, ...(s.unlocked || [])])] };
+    }
   } catch (e) { /* no storage */ }
   return newSave();
 }

@@ -1,5 +1,6 @@
 // Plays the Goblin Warren with a simple bot to check difficulty, from a fresh
 // save until the first clear. Usage: node tools/bot.mjs [campaigns]
+// BUILD=fighter,pyromancer sets the active classes (ignoring slot rules).
 // SET="monsters.goblin.hp=12;tuning.manaPerKill=1" tries numbers without editing data.
 import fs from 'fs';
 const ROOT = new URL('../', import.meta.url).pathname;
@@ -23,26 +24,54 @@ function bfs(r, from, goal) { // first step toward nearest tile satisfying goal,
   }
   return null;
 }
+// One turn of a simple, greedy player: heal when low, use the best ability
+// that has a target, otherwise walk to the nearest enemy, then loot, then
+// explore, then the stairs. It spends mana whenever it can, so a build that
+// runs dry shows up as "starved" turns.
 function turn() {
-  const r = G.run, st = G.stats, p = r.p, ab = id => st.abilities.find(a => a.id === id);
-  const ready = a => a && !a.locked && !(r.cds[a.id] > 0) && r.mana >= a.mana;
-  if (r.hp < st.maxHp * 0.35 && r.pack.health > 0) return g.usePotion('health');
-  if (r.hp < st.maxHp * 0.45 && ready(ab('secondwind'))) return g.useAbility(ab('secondwind'));
+  const r = G.run, st = G.stats, p = r.p, abs = st.abilities.filter(a => !a.locked);
+  const ready = a => !(r.cds[a.id] > 0) && r.mana >= a.mana;
+  const want = a => { if (!ready(a)) { if (!(r.cds[a.id] > 0)) STARVED++; return false; } return true; };
+  const self = (pred) => abs.find(a => a.shape === 'self' && pred(a) && ready(a));
+  const low = r.hp < st.maxHp * 0.4;
   const vis = r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]);
   const adj = vis.filter(m => Math.abs(m.x - p.x) <= 1 && Math.abs(m.y - p.y) <= 1);
-  if (adj.length >= 2 && ready(ab('cleave'))) return g.useAbility(ab('cleave'));
-  if (adj.length) {
-    const t = adj.sort((a, b) => b.def.hp - a.def.hp)[0];
-    if (ready(ab('bash')) && t.hp > 5) return g.useAbility(ab('bash'), [t.x - p.x, t.y - p.y]);
-    return g.move(t.x - p.x, t.y - p.y);
+  TURNS++;
+  if (low) { const h = abs.find(a => a.heal && a.shape === 'self'); if (h && want(h)) return g.useAbility(h); if (r.pack.health > 0) return g.usePotion('health'); }
+  if (adj.length && !r.ward) { const w = self(a => a.ward); if (w) return g.useAbility(w); }
+  if (r.hp < st.maxHp * 0.7 && !r.regen) { const rg = self(a => a.regen); if (rg) return g.useAbility(rg); }
+  if (r.mana < 3 && r.pack.mana > 0 && vis.length && abs.some(a => a.mana > 0 && a.shape !== 'self')) return g.usePotion('mana');
+  // Score each attack ability by expected damage over enemies it would hit.
+  let best = null, bestScore = 0;
+  const avgDmg = a => a.damage ? (a.damage[0] + a.damage[1]) / 2 + (st.spell[a.cls] || 0) + (a.burn ? a.burn.dmg * a.burn.turns : 0) : (st.dmg[0] + st.dmg[1]) / 2 * (a.power || 1);
+  for (const a of abs) {
+    if (a.shape === 'self') continue;
+    if (a.shape === 'around') { const n = adj.length; if (n && (n >= 2 || a.burn) && avgDmg(a) * n > bestScore) { best = [a]; bestScore = avgDmg(a) * n; } continue; }
+    for (const d of DIRS) {
+      let n = 0;
+      if (a.shape === 'ball') n = g.blast(a, d).hits.length;
+      else { const t = g.abilityPath(a, d).target; n = t ? 1 : 0; if (t && a.vs && (t.def.tags || []).some(x => a.vs[x])) n *= 2; if (t && a.burn && t.burn) n *= 0.5; }
+      if (a.shape === 'charge' && adj.length) n = 0;
+      if (n && avgDmg(a) * n > bestScore) { best = [a, d]; bestScore = avgDmg(a) * n; }
+    }
+  }
+  const basic = (st.dmg[0] + st.dmg[1]) / 2;
+  if (best && (bestScore > basic * 1.1 || !adj.length)) { if (want(best[0])) return g.useAbility(best[0], best[1]); }
+  if (adj.length) { const t = adj.sort((a, b) => a.hp - b.hp)[0]; return g.move(t.x - p.x, t.y - p.y); }
+  // A caster steps to a tile that lines up a shot rather than walking into melee.
+  const ranged = abs.filter(a => ['line', 'ball'].includes(a.shape) && ready(a) && a.mana > 0);
+  if (vis.length && ranged.length) {
+    const home = r.p;
+    for (const [dx, dy] of DIRS) {
+      const x = home.x + dx, y = home.y + dy;
+      if (!g.walkable(x, y) || g.monAt(x, y)) continue;
+      r.p = { x, y };
+      const lined = ranged.some(a => DIRS.some(d => g.abilityPath(a, d).target));
+      r.p = home;
+      if (lined) return g.move(dx, dy);
+    }
   }
   if (vis.length) {
-    for (const t of vis) { const dx = t.x - p.x, dy = t.y - p.y;
-      if ((dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy))) {
-        const d = [Math.sign(dx), Math.sign(dy)], dist = Math.max(Math.abs(dx), Math.abs(dy));
-        if (dist <= 5 && ready(ab('charge'))) { const before = r.p; if (g.useAbility(ab('charge'), d)) return true; }
-        if (dist <= 5 && ready(ab('throw'))) { if (g.useAbility(ab('throw'), d)) return true; }
-      } }
     const s = bfs(r, p, (x, y) => vis.some(m => Math.abs(m.x - x) <= 1 && Math.abs(m.y - y) <= 1));
     if (s) return g.move(...s);
     return g.wait();
@@ -51,13 +80,12 @@ function turn() {
   const item = r.items.find(i => r.seen[i.y * r.map.w + i.x]);
   if (item) { const s = bfs(r, p, (x, y) => r.items.some(i => i.x === x && i.y === y)); if (s) return g.move(...s); }
   const m = r.map, frontier = (x, y) => DIRS.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < m.w && ny < m.h && !r.seen[ny * m.w + nx]; });
-  // explore unseen first (find more loot/xp), then stairs
   const s = bfs(r, p, frontier);
   if (s) return g.move(...s);
   if (r.stairs) { if (p.x === r.stairs.x && p.y === r.stairs.y) return g.interact(); const s2 = bfs(r, p, (x, y) => x === r.stairs.x && y === r.stairs.y); if (s2) return g.move(...s2); }
-  // monsters asleep out of sight somewhere: hunt
   return g.wait();
 }
+let STARVED = 0, TURNS = 0;
 function run() {
   let ended = null; G.onEnd = k => ended = k;
   g.startRun('warren');
@@ -76,6 +104,7 @@ const CAMPAIGNS = +process.argv[2] || 200;
 const firstRun = { death: 0, victory: 0, timeout: 0 }, deathFloor = {}, runsToWin = [], lvls = [];
 for (let c = 0; c < CAMPAIGNS; c++) {
   G.save = newSave();
+  if (process.env.BUILD) G.save.active = process.env.BUILD.split(',');
   for (let k = 1; k <= 30; k++) {
     // between runs: buy health potions with gold, keep at least 3
     while (G.save.gold >= 15 && G.save.potions.health < 4) { G.save.gold -= 15; G.save.potions.health++; }
@@ -91,3 +120,4 @@ console.log('levels (adv/fighter) at first clear, sample:', lvls.slice(0, 12).jo
 
 for (const f in FL) console.log('floor', +f+1, 'arrive hp%', avg(FL[f].map(x=>x[0]*100)), 'mana%', avg(FL[f].map(x=>x[1]*100)));
 console.log('health potions used per run', avg(POT));
+console.log('turns an ability was wanted but mana was short:', (100 * STARVED / TURNS).toFixed(1) + '%');

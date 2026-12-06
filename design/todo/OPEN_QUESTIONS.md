@@ -21,3 +21,9 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   mouse/touch support, phone play.
 - Saving: localStorage per browser, export/import?
 - Tech: plain canvas, single HTML file plus data files, no build step?
+- Keep `splitClassStats` (classes share their Health and mana growth)?
+  It stops extra classes being pure bulk. See DESIGNER_NOTES, bot findings.
+- Are builds with no engine (Pyromancer alone, Pyromancer + Priest)
+  meant to be this much harder, or should casters get some way to make
+  their own mana?
+- Review the drafted Pyromancer and Priest abilities and numbers.

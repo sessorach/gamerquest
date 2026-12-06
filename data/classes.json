@@ -25,5 +25,37 @@
       { "id": "charge", "name": "Charge", "level": 4, "mana": 5, "cooldown": 5, "shape": "charge", "range": 5, "power": 1.5, "stun": 1,
         "desc": "Rush up to 5 tiles to the first enemy in a line, hit it hard and stun it for a turn." }
     ]
+  },
+  "pyromancer": {
+    "name": "Pyromancer",
+    "color": "#e8642c",
+    "draft": true,
+    "perLevel": { "hp": 3, "mana": 3, "spell": 0.75 },
+    "passiveDesc": "Spender: the biggest damage for the most mana. Spells get stronger with Pyromancer level, and fire sets enemies Burning.",
+    "abilities": [
+      { "id": "firebolt", "name": "Firebolt", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 6, "damage": [3, 5], "burn": { "dmg": 2, "turns": 3 },
+        "desc": "Hit the first enemy in a line, up to 6 tiles away, and set it Burning (2 damage a turn for 3 turns)." },
+      { "id": "nova", "name": "Fire Nova", "level": 2, "mana": 6, "cooldown": 2, "shape": "around", "damage": [3, 5], "burn": { "dmg": 2, "turns": 3 },
+        "desc": "Burst of flame that hits every enemy next to you and sets them Burning." },
+      { "id": "fireball", "name": "Fireball", "level": 4, "mana": 9, "cooldown": 3, "shape": "ball", "range": 6, "radius": 1, "damage": [5, 8], "burn": { "dmg": 3, "turns": 3 },
+        "desc": "Explodes on the first enemy in a line (or at the end of its range), hitting everything in a 3x3 area and setting it Burning." }
+    ]
+  },
+  "priest": {
+    "name": "Priest",
+    "color": "#f0e6a0",
+    "draft": true,
+    "perLevel": { "hp": 4, "mana": 2, "spell": 0.75 },
+    "passiveDesc": "Heals and shields that cost the mana you'd otherwise spend killing things. Smite hits undead twice as hard.",
+    "abilities": [
+      { "id": "smite", "name": "Smite", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 4, "damage": [3, 5], "vs": { "undead": 2 },
+        "desc": "Holy damage to the first enemy in a line, up to 4 tiles away. Double damage to undead." },
+      { "id": "mend", "name": "Mend", "level": 1, "mana": 6, "cooldown": 0, "shape": "self", "heal": 0.25,
+        "desc": "Heal 25% of your max Health." },
+      { "id": "ward", "name": "Holy Shield", "level": 2, "mana": 5, "cooldown": 8, "shape": "self", "ward": 0.3,
+        "desc": "A shield that soaks up damage equal to 30% of your max Health before it reaches you." },
+      { "id": "renew", "name": "Renew", "level": 4, "mana": 7, "cooldown": 6, "shape": "self", "regen": { "amount": 2, "turns": 6 },
+        "desc": "Heal 2 Health a turn for 6 turns (more with Priest level)." }
+    ]
   }
 }
