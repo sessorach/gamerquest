@@ -166,6 +166,17 @@ Trying this to start and seeing where it ends up (2026-12-06):
   regenerate mana than the casters, and that's part of their appeal. A
   Fighter/Pyromancer build is a Fighter feeding the Pyromancer's mana, not
   just a tank next to a damage dealer. (2026-12-06)
+- **Every class has some way to recover mana; some are extra good at it.**
+  Engines (Fighter, Rogue) are the best at it, but a caster isn't helpless
+  on its own. (2026-12-06, answering "are builds with no engine meant to be
+  this hard?": no, not that hard.)
+- **Each class has at most 5 abilities,** one of them possibly gated
+  behind a quest. (2026-12-06)
+- **Your loadout is a mix of talents and the abilities you choose to
+  bring.** The ability bar is that choice. (2026-12-06)
+- **Each class has a couple of mechanics, and you choose what to flex
+  into.** Pyromancer, for example, is a mix of area damage and damage over
+  time; your talents and picks lean one way or the other. (2026-12-06)
 - **A short ability bar,** about 6-8 slots on number keys, filled from all
   your active classes. With three classes you'll have more abilities than
   slots, so choosing the bar is part of the build. (2026-12-06)

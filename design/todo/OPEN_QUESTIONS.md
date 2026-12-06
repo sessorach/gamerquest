@@ -22,9 +22,8 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - Tech: plain canvas, single HTML file plus data files, no build step?
 - Keep `splitClassStats` (classes share their Health and mana growth)?
   It stops extra classes being pure bulk. See DESIGNER_NOTES, bot findings.
-- Are builds with no engine (Pyromancer alone, Pyromancer + Priest)
-  meant to be this much harder, or should casters get some way to make
-  their own mana?
+- What each class's own mana recovery is (decided: every class has one,
+  engines have the best).
 - Review the drafted Pyromancer and Priest abilities and numbers.
 - Equip gear mid-run, or only in town? Town-only for now (simpler, and
   makes getting home matter), but finding a better sword on floor 2 and
