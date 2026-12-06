@@ -23,7 +23,7 @@ decision record; my habits go here.
 - `tools/bot.mjs`: plays the dungeon with a simple bot from a fresh save
   until the first clear, and reports deaths by floor, runs to clear, HP and
   mana on arrival at each floor, and how often an ability was wanted but
-  mana was short. `BUILD=warrior,pyromancer` picks classes, `NOGEAR=1`
+  mana was short. With no `BUILD` it plays Adventurer only (the tutorial). `BUILD=warrior,pyromancer` picks classes, `NOGEAR=1`
   skips wearing found gear. `SET="monsters.goblin.hp=12"` tries
   numbers without editing data. Re-run it after changing any numbers and
   say what moved.

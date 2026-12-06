@@ -4,7 +4,7 @@ A turn-based, pixel-art dungeon crawler for the browser. Mix up to three
 classes on top of a base Adventurer, find synergies, and take on
 Mystery Dungeon-style runs from town.
 
-First playable: one dungeon, Adventurer + Warrior. Serve the folder
+First playable: a tutorial dungeon as an Adventurer, then the Warrior. Serve the folder
 (`python3 -m http.server`) and open `index.html`. Design notes are in
 `design/DESIGNER_NOTES.md`.
 
@@ -20,4 +20,7 @@ Settled the core design, then built a first playable dungeon run.
 - Mana made leaner, and classes now share their Health and mana growth, so a Warrior feeding a Pyromancer is the strong pairing rather than tank plus healer.
 - Fighter renamed Warrior, with a new set: Heavy Strike, War Cry, Brace, Charge and Bloodlust (a quest reward, open for now).
 - Adventurer's five abilities, weak versions of other classes' tricks, come at character levels 1-5. Catch Breath recharges on kills, not over time.
+- The first run is now a tutorial: you start as only an Adventurer, the Goblin Warren is 3 floors, and clearing it unlocks the Warrior.
+- No more mana from exploring: mana comes from kills, the stairs and abilities. The Warrior gets mana when it's hit, not when it hits.
+- Adventurer's Kick became Power Strike. No more blue flash when you tap on a phone.
 - Floating damage and heal numbers, a red flash when you're hit, ability tooltips, and an aiming preview that shows where each ability will go.

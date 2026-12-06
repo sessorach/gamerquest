@@ -4,12 +4,11 @@ export function newSave() {
   return {
     gold: 30,
     potions: { health: 2, mana: 1, escape: 0 },
-    xp: { adventurer: 0, warrior: 0 },
+    xp: { adventurer: 0 },
     totalXp: 0,
-    // Temporary for testing: every class is unlocked from the start, instead
-    // of through quests and shrines.
-    unlocked: ['warrior', 'pyromancer', 'priest'],
-    active: ['warrior'],
+    // You start as only an Adventurer; dungeon clears unlock classes.
+    unlocked: [],
+    active: [],
     bar: null, // ability ids in bar order; null means "first eight"
     equip: {}, // slot -> item; no weapon means the starting Rusty Sword
     stash: [], // gear brought home, not equipped

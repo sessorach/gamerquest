@@ -11,6 +11,11 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - Talent numbers: class-level gates per tier. Layout, budget and
   levels are decided.
 - Each class's abilities and talent tree (Warrior, Pyromancer, Priest first).
+- The "proper" second dungeon after the tutorial, and the main quest
+  line and side quests that unlock classes. For now a second Warren clear
+  unlocks Pyromancer and Priest as a stand-in.
+- Heavy Strike (Warrior) overlaps the Adventurer's Power Strike. Workshop
+  it, maybe toward durability or control.
 - Combat basics still open: the stat list, damage formula, armor.
 - Town: what's in it (bank, shops, quest board, trainer...).
 - A floor timer as a backstop against stalling: probably not needed now

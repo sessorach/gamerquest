@@ -37,6 +37,12 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   Pyromancer shrine). Chosen over one deep Diablo-style dungeon because
   runs get a clear length and goal, and content can be added one dungeon
   at a time. (2026-12-06)
+- **The first run is a tutorial: Adventurer only.** A short 3-floor
+  dungeon (the Goblin Warren, cut from 5) ending with the Goblin Chief.
+  Clearing it unlocks the Warrior and your first class slot. Then a
+  proper dungeon, which opens a couple of quests, and from there it's
+  more open-ended: **a main quest line plus side quests** unlock the other
+  classes. (2026-12-06)
 - **Floors are generated fresh every run.** Hand-made set pieces
   (shrines, quest rooms, vaults) get dropped into generated floors.
   (2026-12-06)
@@ -75,8 +81,9 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
     hit, a weak heal, a weak stun and so on. You'd rather have a class
     that specializes in it, but it beats having nothing. (2026-12-06)
   - **Its five abilities, one per level 1-5** (numbers to tune):
-    Throw Rock (1-3 ranged, free, cooldown), Bandage (heals 10% for 3
-    mana), Kick (push 1, small hit, no stun), Wild Swing (all adjacent at
+    Throw Rock (1-3 ranged, free, cooldown), Bandage (L2, heals 10% for 3
+    mana), Power Strike (L3, 3 mana for a harder weapon attack; replaced
+    Kick, since a pushed enemy just walks back), Wild Swing (all adjacent at
     half weapon damage), Catch Breath (+3 mana, **recharges after 3
     kills**, not on turns). (2026-12-06)
   - **Its talents are about run rewards:** more gold, better magic
@@ -102,13 +109,19 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
 - **Starting roster of 9, open to more later.** Simple concepts, WoW
   talent-tree scope. The model should take lots of other ideas over time.
   Each has a role in the mana economy (2026-12-06):
-  - **Warrior** (was Fighter, renamed 2026-12-06): heavy melee. Engine:
-    mana from hitting and being hit. **Its two mechanics are momentum
-    (the mana engine: hits, crits and kills feeding mana) and defense
-    (armor, blocking, mana from being hit).** (2026-12-06)
-    - **Five abilities, dedicated offense, defense and regen** (Cleave
-      dropped: enemies rarely crowd you). Numbers to tune:
-      Heavy Strike (L1, ~1.6x weapon, a crit gives +2 mana), War Cry
+  - **Warrior** (was Fighter, renamed 2026-12-06): **the defensive engine.**
+    Durability and controlling enemies more than damage. **The first class
+    you unlock**, and it pairs naturally with fuelling your Adventurer
+    abilities. **Passive: gain 1 mana each time an attack hits you.** No
+    mana for hitting or killing: it's about enduring a fight. (2026-12-06,
+    after playtest; replaces "momentum + defense".)
+    - **Mana-back-on-crit belongs to the Rogue,** not the Warrior: there's
+      no reliable way to get crits early, so it's an optional bonus at
+      best. (2026-12-06)
+    - **Five abilities.** Numbers to tune. Heavy Strike stays a plain
+      bread-and-butter big hit for now (to workshop; it overlaps the
+      Adventurer's Power Strike). (Cleave dropped: enemies rarely crowd
+      you.) Heavy Strike (L1, ~1.6x weapon), War Cry
       (L2, enemies within 3 tiles deal ~30% less damage for 5 turns),
       Brace (L4, half damage for 3 turns, +1 mana per hit taken),
       Charge (L6, rush up to 5 tiles, stun), Bloodlust (quest, 6 turns:
@@ -208,9 +221,11 @@ Trying this to start and seeing where it ends up (2026-12-06):
 - **Nothing that restores a resource for free can recharge on turns
   alone,** or you'd pace back and forth and spam it. Cooldowns are fine
   on everything else. (2026-12-06)
-- **Mana comes back from doing things, not from waiting.** Exploring new
-  tiles, killing monsters and taking the stairs restore mana; standing
-  still gives nothing. Mana is a reward for pushing forward, and "how do I
+- **Mana comes back from doing things, not from waiting or walking.**
+  Kills, the stairs and class abilities and passives restore mana.
+  Walking around gives nothing: **exploring new tiles no longer gives
+  mana** (changed 2026-12-06 after playtest; it read as passive regen and
+  invites running in circles). Mana is a reward for pushing forward, and "how do I
   make mana" is a build question from the start. Picked over hunger
   (a second resource competing with mana) and a pure floor timer.
   (2026-12-06)
@@ -227,6 +242,8 @@ Trying this to start and seeing where it ends up (2026-12-06):
   regenerate mana than the casters, and that's part of their appeal. A
   Warrior/Pyromancer build is a Warrior feeding the Pyromancer's mana, not
   just a tank next to a damage dealer. (2026-12-06)
+- **Every class has a small passive** of its own, like the Warrior's
+  mana when hit. (2026-12-06)
 - **Every class has some way to recover mana; some are extra good at it.**
   Engines (Warrior, Rogue) are the best at it, but a caster isn't helpless
   on its own. (2026-12-06, answering "are builds with no engine meant to be
@@ -322,6 +339,13 @@ Trying this to start and seeing where it ends up (2026-12-06):
   Warrior+Pyromancer 1.4 to 1.3), since a death loses the run's finds and
   the first clear comes within a couple of runs. It should matter more
   over a longer game with more dungeons.
+- **Bot, tutorial Warren (2026-12-06, 150 campaigns, Adventurer only).**
+  Cut to 3 floors with a softer Chief (30 Health, hits 2-4, no armor,
+  calls 2 rats): about 43% of first runs clear it, 2.2 runs on average,
+  and nearly every death is at the Chief. The bot is greedy, so a person
+  should do better: "you might fall to the Chief once". At the old
+  numbers (75 Health Chief on floor 3) an Adventurer almost never won.
+  A Warrior now clears it in about 1.1 runs.
 - **Bot, after building the new Adventurer and Warrior sets (2026-12-06,
   60 campaigns each).** Runs to first clear, before → after: Warrior
   2.2 → 2.4, Warrior+Pyromancer 1.4 → 2.2, Warrior+Priest 1.5 → 2.0,

@@ -4,7 +4,6 @@
   "baseCrit": 0.05,
   "baseDodge": 0.03,
   "critMult": 2,
-  "manaPerNewTile": 0.08,
   "manaPerKill": 1,
   "stairsHeal": 0.25,
   "stairsMana": 0.15,

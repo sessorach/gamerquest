@@ -1,15 +1,15 @@
 {
   "warren": {
     "name": "The Goblin Warren",
-    "blurb": "Five floors of tunnels under the old mill. The Goblin Chief waits at the bottom.",
+    "blurb": "Three floors of tunnels under the old mill, with the Goblin Chief at the bottom. Your first run.",
     "size": [48, 34],
     "rooms": 9,
     "floors": [
-      { "monsters": 6, "spawn": { "rat": 3, "bat": 2, "goblin": 1 }, "gold": 3, "items": 1 },
-      { "monsters": 7, "spawn": { "rat": 2, "bat": 2, "goblin": 3 }, "gold": 3, "items": 2 },
-      { "monsters": 8, "spawn": { "bat": 1, "goblin": 4, "skeleton": 1 }, "gold": 4, "items": 2 },
-      { "monsters": 9, "spawn": { "bat": 1, "goblin": 4, "skeleton": 2 }, "gold": 4, "items": 2 },
-      { "monsters": 6, "spawn": { "goblin": 3, "skeleton": 2 }, "gold": 4, "items": 2, "boss": "chief" }
-    ]
+      { "monsters": 5, "spawn": { "rat": 3, "bat": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 6, "spawn": { "rat": 3, "bat": 1, "goblin": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 4, "spawn": { "goblin": 1, "rat": 2 }, "gold": 4, "items": 2, "boss": "chief" }
+    ],
+    "_unlocks": "Classes unlocked by the 1st, 2nd... clear. Pyromancer and Priest stand in here until quests exist.",
+    "unlocks": [["warrior"], ["pyromancer", "priest"]]
   }
 }

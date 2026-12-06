@@ -16,8 +16,8 @@ export function levelFor(xp) { let L = 1; while (xp >= xpFor(L + 1)) L++; return
 export const classList = s => ['adventurer', ...s.active];
 
 // Class slots open as you clear dungeons. Temporary rule while there's only one
-// dungeon: the second slot after the first clear, the third after the second.
-export const slotCount = s => 1 + Math.min(2, Object.values(s.clears).reduce((a, b) => a + b, 0));
+// dungeon: one slot per clear, up to three. The first run is Adventurer only.
+export const slotCount = s => Math.min(3, Object.values(s.clears).reduce((a, b) => a + b, 0));
 export const BAR_SIZE = 8;
 
 // The ability bar: the player's chosen order, or the first eight (unlocked
@@ -155,7 +155,7 @@ export function move(dx, dy) {
 function stepTo(x, y) {
   const r = R();
   r.p = { x, y };
-  if (!r.visited[at(x, y)]) { r.visited[at(x, y)] = 1; gainMana(D.tuning.manaPerNewTile); }
+  r.visited[at(x, y)] = 1;
   const it = itemAt(x, y);
   if (it) {
     r.items.splice(r.items.indexOf(it), 1);
@@ -190,7 +190,6 @@ function strike(m, power, fixed, fx = {}) {
   if (crit) d = Math.round(d * D.tuning.critMult);
   d = Math.max(1, d - (m.def.armor || 0));
   m.hp -= d;
-  if (crit && fx.critMana) gainMana(fx.critMana);
   const bl = R().blood;
   if (bl) { heal(bl.heal); gainMana(bl.mana); }
   m.awake = true;
@@ -300,7 +299,7 @@ export function useAbility(a, dir) {
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
-  const fx = { stun: a.stun, push: a.push, burn: a.burn, vs: a.vs, critMana: a.critMana, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
+  const fx = { stun: a.stun, push: a.push, burn: a.burn, vs: a.vs, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
   const [dx, dy] = dir || [0, 0];
   let done = false;
   if (a.shape === 'self') {
@@ -473,7 +472,13 @@ function endRun(kind) {
     s.potions = { ...r.pack };
     s.gold += r.gold;
     s.stash.push(...r.bag);
-    if (kind === 'victory') s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
+    if (kind === 'victory') {
+      const n = s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
+      // A clear can unlock classes; each new one drops into an empty open slot.
+      r.unlocked = (r.dungeon.unlocks?.[n - 1] || []).filter(id => !s.unlocked.includes(id));
+      s.unlocked.push(...r.unlocked);
+      for (const id of r.unlocked) if (s.active.length < slotCount(s)) s.active.push(id);
+    }
   }
   writeSave(s);
   G.onEnd(kind);

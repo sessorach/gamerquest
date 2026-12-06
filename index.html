@@ -12,13 +12,14 @@
    LAYOUT: HUD strip on top, map in the middle, ability bar at the bottom. */
 :root { color-scheme: dark; --bg: #0b0908; --panel: #17130f; --line: #3a3026; --ink: #eadfcc; --muted: #9c8e78;
   --amber: #e0a83a; --hp: #d44848; --mp: #3f7ae0; }
-* { box-sizing: border-box; min-width: 0; }
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
 button { font: inherit; color: var(--ink); background: #2a2219; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
 button:hover:not(:disabled) { border-color: var(--amber); }
 button:disabled { opacity: .45; cursor: default; }
-button:focus-visible, canvas:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+#cv:focus { outline: none; }
 button.big { background: var(--amber); color: #1b1206; font-weight: 700; padding: 10px 20px; border: 0; }
 button.link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 4px 0; }
 kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid var(--line); border-radius: 4px; padding: 2px 4px; }

@@ -79,7 +79,7 @@ function showTown(note = '') {
           <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
           <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll.</li>
           <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs.</li>
-          <li>Mana comes back from exploring new ground, kills and the stairs, never from waiting. Health doesn't come back on its own.</li>
+          <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
         </ul>
         <button class="link" id="reset">Start over (wipe save)</button>
       </section>
@@ -106,10 +106,11 @@ function compare(it) {
 function slotsHtml() {
   const s = G.save, open = slotCount(s);
   const rows = [0, 1, 2].map(i => i >= open
-    ? `<div class="row muted">Slot ${i + 1}: opens after ${i === 1 ? 'your first' : 'your second'} dungeon clear</div>`
+    ? `<div class="row muted">Slot ${i + 1}: opens after your ${['first', 'second', 'third'][i]} dungeon clear</div>`
     : `<label class="row">Slot ${i + 1} <select data-slot="${i}"><option value="">Empty</option>${s.unlocked.map(id =>
         `<option value="${esc(id)}" ${s.active[i] === id ? 'selected' : ''} ${s.active.includes(id) && s.active[i] !== id ? 'disabled' : ''}>${esc(D.classes[id].name)} ${levelFor(s.xp[id] || 0)}${D.classes[id].draft ? ' (draft)' : ''}</option>`).join('')}</select></label>`);
-  return `<div class="slots">${rows.join('')}<p class="muted small">Swap classes here in town. A benched class keeps its level.</p></div>`;
+  const hint = s.unlocked.length ? 'Swap classes here in town. A benched class keeps its level.' : 'You start as just an Adventurer. Clear the Goblin Warren to unlock your first class.';
+  return `<div class="slots">${rows.join('')}<p class="muted small">${hint}</p></div>`;
 }
 
 function barHtml() {
@@ -385,6 +386,7 @@ G.onEnd = kind => {
     <p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
     <p>${lost ? `Lost ${r.gold} gold${r.bag.length ? ` and ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found on this run.`
       : `Banked ${r.gold} gold${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your Stash)` : ''}.`}</p>
+    ${r.unlocked?.length ? `<p class="note">New class: <b>${r.unlocked.map(id => esc(D.classes[id].name)).join(' and ')}</b>. Find it under Character in town.</p>` : ''}
     ${r.bag.length ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     <button class="big" id="home">Back to town</button></div>`;
   $('modal').hidden = false;
