@@ -247,6 +247,7 @@ function paint() {
 function reach(a) {
   return { self: 'On yourself', around: 'Hits every enemy next to you',
     shout: `Every enemy you can see within ${a.radius} tiles`,
+    wildfire: 'Every Burning enemy you can see',
     melee: 'An enemy next to you, in the direction you pick',
     line: `The first enemy in a straight line, up to ${a.range} tiles`,
     charge: `Rush along a straight line, up to ${a.range} tiles, to the first enemy`,

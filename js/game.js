@@ -22,12 +22,13 @@ export const slotCount = s => Math.min(3, Object.values(s.clears).filter(n => n 
 export const dungeonOpen = (s, id) => !D.dungeons[id].requires || s.clears[D.dungeons[id].requires] > 0;
 export const BAR_SIZE = 8;
 
-// The ability bar: the player's chosen order, or the first eight (unlocked
-// first) until they choose.
+// The ability bar: the player's chosen order, or a default eight until they choose.
 export function barAbilities(s, st) {
   // A saved order naming an ability that no longer exists is from an older version: start fresh.
   if (s.bar && s.bar.every(id => st.abilities.some(a => a.id === id))) return s.bar.map(id => st.abilities.find(a => a.id === id)).slice(0, BAR_SIZE);
-  return [...st.abilities.filter(a => !a.locked), ...st.abilities.filter(a => a.locked)].slice(0, BAR_SIZE);
+  // Class abilities before Adventurer's weaker ones, so a second class's kit makes the bar.
+  const rank = a => (a.locked ? 2 : 0) + (a.cls === 'adventurer' ? 1 : 0);
+  return [...st.abilities].sort((a, b) => rank(a) - rank(b)).slice(0, BAR_SIZE);
 }
 
 export function computeStats(s) {
@@ -35,7 +36,7 @@ export function computeStats(s) {
   const weapon = s.equip?.weapon || startingWeapon();
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spell: {}, spellAll: 0,
-    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, abilities: [] };
+    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningBonus: 0, abilities: [] };
   let armor = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   for (const item of Object.values(s.equip || {})) for (const [k, v] of Object.entries(item.stats || {})) {
@@ -59,6 +60,7 @@ export function computeStats(s) {
     st.spell[id] = Math.floor((p.spell || 0) * L);
     st.manaOnHit += c.passive?.manaOnHit || 0;
     st.manaOnHurt += c.passive?.manaOnHurt || 0;
+    st.burningBonus += c.passive?.burningBonus || 0;
     // Adventurer's abilities come with character level, the rest with class level.
     // Quest abilities are open for now, until quests exist.
     const gateL = id === 'adventurer' ? levelFor(s.totalXp) : L;
@@ -216,6 +218,7 @@ function strike(m, power, fixed, fx = {}) {
   for (const tag of m.def.tags || []) if (fx.vs?.[tag]) d = Math.round(d * fx.vs[tag]);
   const crit = chance(G.stats.crit);
   if (crit) d = Math.round(d * D.tuning.critMult);
+  if (m.burn) d += G.stats.burningBonus;
   d = Math.max(1, d - (m.def.armor || 0));
   m.hp -= d;
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, Math.round(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
@@ -226,7 +229,7 @@ function strike(m, power, fixed, fx = {}) {
   log(`${crit ? 'Critical! ' : ''}You hit the ${name(m)} for ${d}.`, crit ? 'crit' : '');
   if (m.hp <= 0) { kill(m); return true; }
   if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); emit(m, 'stunned', '#ffe680'); }
-  if (fx.burn) m.burn = { dmg: fx.burn.dmg, turns: Math.max(m.burn?.turns || 0, fx.burn.turns) };
+  if (fx.burn) ignite(m, fx.burn);
   if (fx.push) push(m, fx.push);
   const s = m.def.summon;
   if (s && !m.summoned && m.hp <= m.def.hp * s.at) {
@@ -235,6 +238,18 @@ function strike(m, power, fixed, fx = {}) {
     for (const o of placeAround(m, s.id, s.count, m.pack)) o.awake = true;
   }
   return true;
+}
+
+function ignite(m, burn) {
+  m.burn = { dmg: Math.max(m.burn?.dmg || 0, burn.dmg), turns: Math.max(m.burn?.turns || 0, burn.turns) };
+}
+
+// Damage that skips crits and bonuses (Wildfire's burst, for example).
+function hurt(m, d, color) {
+  m.hp -= d;
+  wake(m);
+  emit(m, `${d}`, color, 'hit');
+  if (m.hp <= 0) { log(`The ${name(m)} burns up.`); kill(m); }
 }
 
 function push(m, n) {
@@ -342,6 +357,14 @@ export function useAbility(a, dir) {
     log(`${a.name}!`, 'good');
     for (const m of hits) { m.weak = { ...a.weaken }; wake(m); emit(m, 'weakened', '#c8a0ff'); }
     done = true;
+  } else if (a.shape === 'wildfire') {
+    const lit = r.monsters.filter(m => m.burn && r.vis[at(m.x, m.y)]);
+    if (!lit.length) { log('Nothing you can see is Burning.'); return false; }
+    log(`${a.name}!`, 'good');
+    // Spread first, from where the fires are now, then burst them.
+    for (const m of lit) for (const o of r.monsters) if (!o.burn && Math.max(Math.abs(o.x - m.x), Math.abs(o.y - m.y)) <= 1) { ignite(o, a.spread); wake(o); }
+    for (const m of lit) { const d = m.burn.dmg * m.burn.turns; m.burn = null; hurt(m, d, '#ff8a3a'); }
+    done = true;
   } else if (a.shape === 'ball') {
     const { center, hits } = blast(a, dir);
     if (!hits.length) { log('Nothing in the blast.'); return false; }
@@ -362,7 +385,9 @@ export function useAbility(a, dir) {
     const { tiles, target } = abilityPath(a, dir);
     if (!target) { log('No target that way.'); return false; }
     if (a.shape === 'charge') for (let i = 0; i < tiles.length - 1; i++) stepTo(r.p.x + dx, r.p.y + dy);
-    strike(target, a.power, a.damage, fx);
+    // An ability with no hit (Immolate) only sets its target alight.
+    if (!a.damage && !a.power) { ignite(target, a.burn); wake(target); emit(target, 'burning', '#ff8a3a'); log(`The ${name(target)} catches fire.`); }
+    else strike(target, a.power, a.damage, fx);
     done = true;
   }
   if (!done) return false;

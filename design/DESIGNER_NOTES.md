@@ -158,6 +158,14 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   - **Ranger:** bows, traps, a pet. Thrifty: cheap abilities, some free on
     cooldowns.
   - **Pyromancer:** fire, burning ground, explosions. The big spender.
+    **Settled (2026-12-06):** mechanics are area damage and Burning.
+    Passive: your hits do +2 flat damage to Burning enemies (no mana
+    recovery; that's for talents). Firebolt 1 (ranged hit + short Burn),
+    Fireball 3 (3x3 blast + Burn), Immolate 6 (no hit, long heavy Burn),
+    Wildfire 10 (every Burning enemy in sight takes its remaining Burn at
+    once, and the fire spreads to its neighbours), Firestorm (quest, 5x5
+    blast, long cooldown). Fire Nova dropped: area hits only next to you
+    rarely pay.
   - **Stormcaller:** chain lightning, slows, knockback. Spender that gets
     more efficient against crowds.
   - **Priest:** heals, shields, holy damage to undead. Spender; healing is
@@ -341,9 +349,8 @@ Trying this to start and seeing where it ends up (2026-12-06):
   time and dies mostly to the Chief; by the second run it clears about
   80%. A human should do better. Numbers in `data/`; `tools/bot.mjs`
   re-measures.
-- **Pyromancer and Priest drafted (2026-12-06, for review).** Pyromancer:
-  Firebolt, Fire Nova, Fireball, and Burning (damage over a few turns).
-  Priest: Smite (double on undead; Skeletons are undead), Mend, Holy
+- **Pyromancer and Priest drafted (2026-12-06, for review; Pyromancer
+  since settled, see Classes).** Priest: Smite (double on undead; Skeletons are undead), Mend, Holy
   Shield (soaks damage), Renew (heal over time). Numbers in
   `data/classes.json`, marked `"draft": true`. All three classes are
   unlocked from the start for testing; class slots open with clears (2nd

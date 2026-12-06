@@ -47,9 +47,11 @@ function turn() {
   if (near.length && !near.some(m => m.weak)) { const c = abs.find(a => a.shape === 'shout' && ready(a)); if (c) return g.useAbility(c); }
   if (r.hp < st.maxHp * 0.7 && !r.regen) { const rg = self(a => a.regen); if (rg) return g.useAbility(rg); }
   if (r.mana < 3 && r.pack.mana > 0 && vis.length && abs.some(a => a.mana > 0 && a.shape !== 'self')) return g.usePotion('mana');
+  const fire = vis.filter(m => m.burn).reduce((t, m) => t + m.burn.dmg * m.burn.turns, 0);
+  if (fire >= 10) { const w = abs.find(a => a.shape === 'wildfire' && ready(a)); if (w) return g.useAbility(w); }
   // Score each attack ability by expected damage over enemies it would hit.
   let best = null, bestScore = 0;
-  const avgDmg = a => a.damage ? (a.damage[0] + a.damage[1]) / 2 + (st.spell[a.cls] || 0) + (a.burn ? a.burn.dmg * a.burn.turns : 0) : (st.dmg[0] + st.dmg[1]) / 2 * (a.power || 1);
+  const avgDmg = a => !a.damage && !a.power ? a.burn.dmg * a.burn.turns : a.damage ? (a.damage[0] + a.damage[1]) / 2 + (st.spell[a.cls] || 0) + (a.burn ? a.burn.dmg * a.burn.turns : 0) : (st.dmg[0] + st.dmg[1]) / 2 * (a.power || 1);
   for (const a of abs) {
     if (a.shape === 'self') continue;
     if (a.shape === 'around') { const n = adj.length; if (n && (n >= 2 || a.burn) && avgDmg(a) * n > bestScore) { best = [a]; bestScore = avgDmg(a) * n; } continue; }
