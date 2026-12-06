@@ -88,10 +88,34 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   Every class has at least one reliable route (a quest from town, say) as
   well as any random ones, so nobody misses a class to bad luck.
   (2026-12-06)
-- **About 9 classes total, WoW-talent-tree scope.** Simple concepts:
-  Fighter, Pyromancer, a healer Priest, a hybrid Druid. Draft list, not
-  settled: Fighter, Rogue, Ranger, Pyromancer, Stormcaller, Priest, Druid,
-  Necromancer, Paladin. (2026-12-06)
+- **Starting roster of 9, open to more later.** Simple concepts, WoW
+  talent-tree scope. The model should take lots of other ideas over time.
+  Each has a role in the mana economy (2026-12-06):
+  - **Fighter:** heavy melee, armor, shoves, knockdowns. Engine: mana from
+    hitting and being hit.
+  - **Rogue:** crits, poison, stealth, backstabs. Engine: mana from crits
+    and kills.
+  - **Ranger:** bows, traps, a pet. Thrifty: cheap abilities, some free on
+    cooldowns.
+  - **Pyromancer:** fire, burning ground, explosions. The big spender.
+  - **Stormcaller:** chain lightning, slows, knockback. Spender that gets
+    more efficient against crowds.
+  - **Priest:** heals, shields, holy damage to undead. Spender; healing is
+    pricey on purpose.
+  - **Druid:** hybrid. Bear form melee, roots, heals over time. Engine in
+    bear form, spender out of it.
+  - **Necromancer:** summons from corpses, life drain, curses. Corpses are
+    its resource, a second kind of engine.
+  - **Paladin:** hybrid. Melee plus holy, auras, smites that heal. Half
+    engine, half spender.
+- **Example synergies the roster should allow:** Fighter + Pyromancer
+  (build mana trading blows, spend it on fire at melee range); Rogue +
+  Necromancer (crit kills leave corpses and refund mana); Stormcaller +
+  Ranger (traps bunch enemies, chain lightning hits the pack).
+  (2026-12-06)
+- **First playable version: Fighter, Pyromancer, Priest** (one engine, one
+  spender, a healer), enough to test the mana loop and whether healing
+  costs enough. Rogue is the first one added after. (2026-12-06)
 - **Each class has basic abilities that unlock with its level, plus a
   talent tree.** (2026-12-06)
 - **Talent trees are classic WoW style:** talents with ranks, deeper rows

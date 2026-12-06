@@ -10,7 +10,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - When each class slot opens (which dungeon clears).
 - Talent numbers: points per character level, row size, row level gates,
   max level. Sim them once classes have a draft.
-- The final class list and each class's identity and engine/payoff role.
+- Each class's abilities and talent tree (Fighter, Pyromancer, Priest first).
 - Combat basics still open: the stat list, damage formula, armor.
 - Gear: slots, rarity, random affixes or fixed items.
 - Town: what's in it (bank, shops, quest board, trainer...).
