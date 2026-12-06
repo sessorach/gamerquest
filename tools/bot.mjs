@@ -30,15 +30,20 @@ function bfs(r, from, goal) { // first step toward nearest tile satisfying goal,
 // runs dry shows up as "starved" turns.
 function turn() {
   const r = G.run, st = G.stats, p = r.p, abs = st.abilities.filter(a => !a.locked);
-  const ready = a => !(r.cds[a.id] > 0) && r.mana >= a.mana;
+  const ready = a => !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && r.mana >= a.mana;
   const want = a => { if (!ready(a)) { if (!(r.cds[a.id] > 0)) STARVED++; return false; } return true; };
   const self = (pred) => abs.find(a => a.shape === 'self' && pred(a) && ready(a));
   const low = r.hp < st.maxHp * 0.4;
   const vis = r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]);
   const adj = vis.filter(m => Math.abs(m.x - p.x) <= 1 && Math.abs(m.y - p.y) <= 1);
   TURNS++; if (adj.length) ADJ[Math.min(adj.length, 4)]++;
-  if (low) { const h = abs.find(a => a.heal && a.shape === 'self'); if (h && want(h)) return g.useAbility(h); if (r.pack.health > 0) return g.usePotion('health'); }
+  if (low) { const h = abs.filter(a => a.heal && a.shape === 'self' && ready(a)).sort((a, b) => b.heal - a.heal)[0] || abs.find(a => a.heal && a.shape === 'self'); if (h && want(h)) return g.useAbility(h); if (r.pack.health > 0) return g.usePotion('health'); }
   if (adj.length && !r.ward) { const w = self(a => a.ward); if (w) return g.useAbility(w); }
+  if (r.mana < st.maxMana * 0.4) { const b = self(a => a.manaGain); if (b) return g.useAbility(b); }
+  if (adj.length && !r.brace) { const b = self(a => a.brace); if (b) return g.useAbility(b); }
+  if (adj.length && !r.blood) { const b = self(a => a.bloodlust); if (b) return g.useAbility(b); }
+  const near = vis.filter(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) <= 3);
+  if (near.length && !near.some(m => m.weak)) { const c = abs.find(a => a.shape === 'shout' && ready(a)); if (c) return g.useAbility(c); }
   if (r.hp < st.maxHp * 0.7 && !r.regen) { const rg = self(a => a.regen); if (rg) return g.useAbility(rg); }
   if (r.mana < 3 && r.pack.mana > 0 && vis.length && abs.some(a => a.mana > 0 && a.shape !== 'self')) return g.usePotion('mana');
   // Score each attack ability by expected damage over enemies it would hit.

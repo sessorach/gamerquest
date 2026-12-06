@@ -23,7 +23,8 @@ export const BAR_SIZE = 8;
 // The ability bar: the player's chosen order, or the first eight (unlocked
 // first) until they choose.
 export function barAbilities(s, st) {
-  if (s.bar) return s.bar.map(id => st.abilities.find(a => a.id === id)).filter(Boolean).slice(0, BAR_SIZE);
+  // A saved order naming an ability that no longer exists is from an older version: start fresh.
+  if (s.bar && s.bar.every(id => st.abilities.some(a => a.id === id))) return s.bar.map(id => st.abilities.find(a => a.id === id)).slice(0, BAR_SIZE);
   return [...st.abilities.filter(a => !a.locked), ...st.abilities.filter(a => a.locked)].slice(0, BAR_SIZE);
 }
 
@@ -56,7 +57,11 @@ export function computeStats(s) {
     st.spell[id] = Math.floor((p.spell || 0) * L);
     st.manaOnHit += c.passive?.manaOnHit || 0;
     st.manaOnHurt += c.passive?.manaOnHurt || 0;
-    for (const a of c.abilities) st.abilities.push({ ...a, cls: id, locked: L < a.level });
+    // Adventurer's abilities come with character level, the rest with class level.
+    // Quest abilities are open for now, until quests exist.
+    const gateL = id === 'adventurer' ? levelFor(s.totalXp) : L;
+    for (const a of c.abilities) st.abilities.push({ ...a, cls: id, locked: !a.quest && gateL < a.level,
+      gate: `${id === 'adventurer' ? 'character' : c.name} level ${a.level}` });
   }
   st.armor = Math.floor(armor);
   return st;
@@ -93,7 +98,7 @@ export function startRun(dungeonId) {
   const s = G.save;
   G.stats = computeStats(s);
   G.run = { dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, pack: { ...s.potions }, found: {}, gold: 0,
-    xp: 0, kills: 0, log: [], fx: [], bag: [], manaThisTurn: 0, ward: 0, regen: null, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
+    xp: 0, kills: 0, log: [], fx: [], bag: [], manaThisTurn: 0, ward: 0, regen: null, brace: null, blood: null, kcds: {}, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
   log(`You enter ${G.run.dungeon.name}.`, 'big');
   newFloor();
 }
@@ -185,6 +190,9 @@ function strike(m, power, fixed, fx = {}) {
   if (crit) d = Math.round(d * D.tuning.critMult);
   d = Math.max(1, d - (m.def.armor || 0));
   m.hp -= d;
+  if (crit && fx.critMana) gainMana(fx.critMana);
+  const bl = R().blood;
+  if (bl) { heal(bl.heal); gainMana(bl.mana); }
   m.awake = true;
   emit(m, crit ? `${d}!` : `${d}`, crit ? '#ffb347' : '#ffffff', 'hit');
   log(`${crit ? 'Critical! ' : ''}You hit the ${name(m)} for ${d}.`, crit ? 'crit' : '');
@@ -219,6 +227,7 @@ function kill(m) {
   const r = R();
   r.monsters.splice(r.monsters.indexOf(m), 1);
   r.kills++;
+  for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
   log(`The ${name(m)} dies. (+${m.def.xp} XP)`, 'good');
   gainMana(D.tuning.manaPerKill + G.stats.manaOnKill);
   gainXp(m.def.xp);
@@ -248,10 +257,13 @@ function gainXp(xp) {
     if (now > old) {
       log(`${D.classes[id].name} reaches level ${now}!`, 'big');
       emit(null, `${D.classes[id].name} ${now}!`, '#e0a83a');
-      for (const a of D.classes[id].abilities) if (a.level > old && a.level <= now) log(`New ability: ${a.name}.`, 'big');
+      if (id !== 'adventurer') for (const a of D.classes[id].abilities) if (!a.quest && a.level > old && a.level <= now) log(`New ability: ${a.name}.`, 'big');
     }
   }
+  const oldChar = levelFor(s.totalXp);
   s.totalXp += xp;
+  const nowChar = levelFor(s.totalXp);
+  for (const a of D.classes.adventurer.abilities) if (a.level > oldChar && a.level <= nowChar) log(`New ability: ${a.name}.`, 'big');
   r.xp += xp;
   G.stats = computeStats(s);
   r.hp += G.stats.maxHp - before.maxHp;
@@ -284,17 +296,27 @@ export function abilityPath(a, [dx, dy]) {
 
 export function useAbility(a, dir) {
   const r = R();
-  if (a.locked) { log(`${a.name} unlocks at ${D.classes[a.cls].name} level ${a.level}.`); return false; }
+  if (a.locked) { log(`${a.name} unlocks at ${a.gate}.`); return false; }
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
+  if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
-  const fx = { stun: a.stun, push: a.push, burn: a.burn, vs: a.vs, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
+  const fx = { stun: a.stun, push: a.push, burn: a.burn, vs: a.vs, critMana: a.critMana, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
   const [dx, dy] = dir || [0, 0];
   let done = false;
   if (a.shape === 'self') {
     if (a.heal) heal(Math.round(G.stats.maxHp * a.heal));
     if (a.ward) { r.ward = Math.max(r.ward, Math.round(G.stats.maxHp * a.ward)); emit(null, `shield ${r.ward}`, '#bfe0ff'); }
     if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + (G.stats.spell[a.cls] || 0) }; emit(null, 'renew', '#7ee07a'); }
+    if (a.manaGain) gainMana(a.manaGain);
+    if (a.brace) { r.brace = { ...a.brace }; emit(null, 'brace', '#d8c8a8'); }
+    if (a.bloodlust) { r.blood = { ...a.bloodlust, turns: a.bloodlust.turns + 1 }; emit(null, 'bloodlust', '#ff6a5a'); }
     log(`${a.name}.`, 'good');
+    done = true;
+  } else if (a.shape === 'shout') {
+    const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)] && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= a.radius);
+    if (!hits.length) { log('No enemies in earshot.'); return false; }
+    log(`${a.name}!`, 'good');
+    for (const m of hits) { m.weak = { ...a.weaken }; m.awake = true; emit(m, 'weakened', '#c8a0ff'); }
     done = true;
   } else if (a.shape === 'ball') {
     const { center, hits } = blast(a, dir);
@@ -322,6 +344,7 @@ export function useAbility(a, dir) {
   if (!done) return false;
   r.mana -= a.mana;
   if (a.cooldown) r.cds[a.id] = a.cooldown + 1;
+  if (a.killRecharge) r.kcds[a.id] = a.killRecharge;
   return endTurn();
 }
 
@@ -364,6 +387,9 @@ function endTurn() {
   for (const k in r.cds) if (r.cds[k] > 0) r.cds[k]--;
   if (r.regen) { heal(r.regen.amount); if (--r.regen.turns <= 0) r.regen = null; }
   monstersAct();
+  // After the monsters, so Brace covers 3 of their turns and Bloodlust 6 of yours.
+  if (r.brace && --r.brace.turns <= 0) r.brace = null;
+  if (r.blood && --r.blood.turns <= 0) r.blood = null;
   if (r.manaThisTurn >= 1) emit(null, `+${Math.floor(r.manaThisTurn)} mana`, '#7fa8ff');
   r.manaThisTurn = 0;
   if (!r.over) updateFov();
@@ -396,6 +422,7 @@ function monstersAct() {
       if (--m.burn.turns <= 0) m.burn = null;
       if (m.hp <= 0) { log(`The ${name(m)} burns up.`); kill(m); continue; }
     }
+    if (m.weak && --m.weak.turns < 0) m.weak = null;
     if (!m.awake) continue;
     if (m.stun > 0) { m.stun--; continue; }
     const free = (x, y) => walkable(x, y) && !monAt(x, y) && !(x === r.p.x && y === r.p.y);
@@ -417,7 +444,10 @@ function monstersAct() {
 function monsterAttack(m) {
   const r = R();
   if (chance(G.stats.dodge)) { log(`You dodge the ${name(m)}.`, 'good'); emit(null, 'dodge', '#c8c0b0'); return; }
-  let dmg = Math.max(1, rint(m.def.damage[0], m.def.damage[1]) - G.stats.armor);
+  let dmg = rint(m.def.damage[0], m.def.damage[1]);
+  if (m.weak) dmg = Math.round(dmg * m.weak.mult);
+  dmg = Math.max(1, dmg - G.stats.armor);
+  if (r.brace) { dmg = Math.max(1, Math.round(dmg * r.brace.mult)); gainMana(r.brace.mana); }
   if (r.ward) {
     const soak = Math.min(r.ward, dmg);
     r.ward -= soak; dmg -= soak;

@@ -121,16 +121,19 @@ function barHtml() {
     <p class="muted small">Keys 1–8 follow this order.</p>`;
 }
 
+const recharge = a => a.killRecharge ? `recharges after ${a.killRecharge} kills` : a.cooldown ? `${a.cooldown} turn cooldown` : 'no cooldown';
+
 function classCard(id) {
   const c = D.classes[id], xp = G.save.xp[id] || 0, L = levelFor(xp);
+  const gateL = id === 'adventurer' ? levelFor(G.save.totalXp) : L, locked = a => !a.quest && gateL < a.level;
   const lo = xpFor(L), hi = xpFor(L + 1), pct = Math.round(100 * (xp - lo) / (hi - lo));
   return `<div class="cls">
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}${c.draft ? ' <span class="muted small">draft</span>' : ''}</b>
       <span class="muted small">${Math.floor(xp)} / ${hi} XP</span></div>
     <div class="xpbar"><i style="width:${pct}%"></i></div>
     <p class="muted small">${esc(c.passiveDesc || '')}</p>
-    <ul class="abil">${c.abilities.map(a => `<li class="${L < a.level ? 'locked' : ''}"><b>${esc(a.name)}</b>
-      <span class="muted">${L < a.level ? `level ${a.level}` : `${a.mana} mana${a.cooldown ? ` · ${a.cooldown} turn cooldown` : ''}`}</span>
+    <ul class="abil">${c.abilities.map(a => `<li class="${locked(a) ? 'locked' : ''}"><b>${esc(a.name)}</b>
+      <span class="muted">${locked(a) ? `${id === 'adventurer' ? 'character ' : ''}level ${a.level}` : `${a.mana} mana · ${recharge(a)}`}${a.quest ? ' · quest' : ''}</span>
       <br>${esc(a.desc)}</li>`).join('')}</ul></div>`;
 }
 
@@ -205,16 +208,16 @@ function draw() {
   $('hud').innerHTML = `
     <div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
-    ${r.ward ? `<span class="status ward">Shield ${r.ward}</span>` : ''}${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}
+    ${r.ward ? `<span class="status ward">Shield ${r.ward}</span>` : ''}${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <span>${r.gold} gold${r.bag.length ? `, ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found</span>
       <span>${classList(G.save).map(id => `${esc(D.classes[id].name)} ${levelFor(G.save.xp[id] || 0)}`).join(' · ')}</span></div>`;
   const onStairs = (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) || (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y);
   $('bar').innerHTML = abilities().map((a, i) => {
-    const cd = r.cds[a.id] || 0, short = r.mana < a.mana;
+    const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = r.mana < a.mana;
     return `<button class="ab ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a ? 'on' : ''}" data-ab="${i}"
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
-      <small>${a.locked ? `Lv ${a.level}` : `${a.mana} mp`}</small>${cd > 0 ? `<em>${cd}</em>` : ''}</button>`;
+      <small>${a.locked ? `Lv ${a.level}` : `${a.mana} mp`}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item" data-item="${esc(id)}"><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
@@ -239,6 +242,7 @@ function paint() {
 // What an ability's shape means, in words, for the tooltip and the aiming prompt.
 function reach(a) {
   return { self: 'On yourself', around: 'Hits every enemy next to you',
+    shout: `Every enemy you can see within ${a.radius} tiles`,
     melee: 'An enemy next to you, in the direction you pick',
     line: `The first enemy in a straight line, up to ${a.range} tiles`,
     charge: `Rush along a straight line, up to ${a.range} tiles, to the first enemy`,
@@ -255,7 +259,7 @@ function pickAbility(i) {
   const a = abilities()[i];
   if (!a) return;
   if (targeting === a) { targeting = null; draw(); return; }
-  if (needsDir(a) && !a.locked && !(G.run.cds[a.id] > 0) && G.run.mana >= a.mana) { targeting = a; hoverDir = null; draw(); return; }
+  if (needsDir(a) && !a.locked && !(G.run.cds[a.id] > 0) && !(G.run.kcds[a.id] > 0) && G.run.mana >= a.mana) { targeting = a; hoverDir = null; draw(); return; }
   act(() => useAbility(a));
 }
 
@@ -317,7 +321,7 @@ $('cv').addEventListener('mousemove', e => {
 function tipFor(b) {
   if (b.dataset.ab) {
     const a = abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
-    const cost = a.locked ? `Unlocks at ${cls} level ${a.level}` : [`${a.mana} mana`, a.cooldown ? `${a.cooldown} turn cooldown` : 'no cooldown'].join(' · ');
+    const cost = a.locked ? `Unlocks at ${a.gate}` : [`${a.mana} mana`, recharge(a)].join(' · ');
     return `<b>${esc(a.name)}</b> <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>`;
   }
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];

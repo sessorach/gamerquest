@@ -18,4 +18,6 @@ Settled the core design, then built a first playable dungeon run.
 - Gear: random drops with rarities and bonuses, a few uniques, and equipment and stash screens in town.
 - Draft Pyromancer and Priest, class slots you swap in town, and an ability bar you can arrange.
 - Mana made leaner, and classes now share their Health and mana growth, so a Warrior feeding a Pyromancer is the strong pairing rather than tank plus healer.
+- Fighter renamed Warrior, with a new set: Heavy Strike, War Cry, Brace, Charge and Bloodlust (a quest reward, open for now).
+- Adventurer's five abilities, weak versions of other classes' tricks, come at character levels 1-5. Catch Breath recharges on kills, not over time.
 - Floating damage and heal numbers, a red flash when you're hit, ability tooltips, and an aiming preview that shows where each ability will go.

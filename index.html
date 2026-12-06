@@ -60,6 +60,7 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
 .ab.item small { color: var(--ink); } .ab.item { min-width: 54px; }
 .ab.locked { opacity: .4; } .ab.short b { color: #c98; } .ab.on { border-color: var(--amber); background: #3a2c16; }
 .ab em { position: absolute; inset: 0; display: grid; place-items: center; background: #000a; border-radius: 6px; font-style: normal; font-weight: 700; font-size: 20px; }
+.ab em.kills { font-size: 15px; }
 .ab.go { background: var(--amber); color: #1b1206; } .ab.go kbd { color: #1b1206; }
 #modal { position: fixed; inset: 0; background: #000a; display: grid; place-items: center; padding: 16px; }
 #modal[hidden] { display: none; }
@@ -68,7 +69,7 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
 select { font: inherit; color: var(--ink); background: #2a2219; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 36px; }
 .slots .row { gap: 12px; } .slots select { flex: 1; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chip { padding: 6px 10px; font-size: 14px; } .chip.locked { opacity: .55; }
-.status { font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 10px; } .status.ward { background: #23384f; color: #bfe0ff; } .status.regen { background: #1f3a22; color: #9fdc8a; }
+.status { font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 10px; } .status.ward { background: #23384f; color: #bfe0ff; } .status.regen { background: #1f3a22; color: #9fdc8a; } .status.blood { background: #4a1c1c; color: #ffb0a0; }
 .gear { display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid var(--line); padding: 8px 0; }
 .gear:first-of-type { border-top: 0; } .gear .slot { width: 64px; flex: none; color: var(--muted); font-size: 13px; text-transform: capitalize; padding-top: 2px; }
 .it { flex: 1; } .it ul { margin: 2px 0 4px; padding-left: 18px; font-size: 14px; } .it .btns { display: flex; gap: 6px; flex-wrap: wrap; }

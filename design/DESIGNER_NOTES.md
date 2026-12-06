@@ -322,6 +322,17 @@ Trying this to start and seeing where it ends up (2026-12-06):
   Warrior+Pyromancer 1.4 to 1.3), since a death loses the run's finds and
   the first clear comes within a couple of runs. It should matter more
   over a longer game with more dungeons.
+- **Bot, after building the new Adventurer and Warrior sets (2026-12-06,
+  60 campaigns each).** Runs to first clear, before → after: Warrior
+  2.2 → 2.4, Warrior+Pyromancer 1.4 → 2.2, Warrior+Priest 1.5 → 2.0,
+  Pyromancer 5.2 → 4.6.
+  - The Warrior now spends its own mana: it reaches each floor at about
+    60% mana instead of 90-100%. That fixes "an engine with nothing to
+    spend on".
+  - But Warrior+Pyromancer lost its lead: the bot's Warrior spends what
+    it used to hand to the Pyromancer. A player can choose to feed the
+    caster; the bot spends greedily. Worth watching when talents land
+    (momentum talents should make feeding pay).
 - **Finding: enemies rarely crowd you (2026-12-06).** Bot, 60 campaigns:
   you're in melee about 6-9% of turns, and in ~90% of those only one
   enemy is adjacent (2 adjacent ~10%, 3+ about 1%). Monsters trickle in
