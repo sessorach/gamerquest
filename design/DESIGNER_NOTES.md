@@ -74,6 +74,11 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   - **Its abilities are bad versions of many mechanics:** a weak ranged
     hit, a weak heal, a weak stun and so on. You'd rather have a class
     that specializes in it, but it beats having nothing. (2026-12-06)
+  - **Its five abilities, one per level 1-5** (numbers to tune):
+    Throw Rock (1-3 ranged, free, cooldown), Bandage (heals 10% for 3
+    mana), Kick (push 1, small hit, no stun), Wild Swing (all adjacent at
+    half weapon damage), Catch Breath (+3 mana, **recharges after 3
+    kills**, not on turns). (2026-12-06)
   - **Its talents are about run rewards:** more gold, better magic
     items, more XP and the like, plus some very generic utility.
     (2026-12-06)
