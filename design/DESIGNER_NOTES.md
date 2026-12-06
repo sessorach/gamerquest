@@ -128,11 +128,19 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
 
 Trying this to start and seeing where it ends up (2026-12-06):
 
-- **One tree per class, with talents that appeal to the class at large**
-  (not split into strict branches), and enough options that reaching the
-  capstone takes only about half the tree. **The big ability-changing
-  talents are one-point picks on every other tier;** the tiers between
-  hold ranked talents. (2026-12-06)
+- **One tree per class, classic WoW style.** Talents appeal to the class
+  at large (no strict branches). **Each even tier holds exactly one
+  one-point talent that changes an ability,** so the build question is
+  how deep you go in each class to reach the ones you want. Reaching the
+  capstone takes about half the tree. (2026-12-06)
+- **Layout (checked):** 7 tiers, a new one every 3 points spent in that
+  tree. Odd tiers (1, 3, 5): 3 ranked talents, 3 ranks each. Even tiers
+  (2, 4, 6): the one big one-point talent plus one ranked talent (3
+  ranks). Tier 7: the capstone, 1 point. The tree holds 40 points.
+  - The big talents are your **4th, 10th and 16th point** in a tree at
+    the earliest, and the capstone your **19th** (47% of the tree).
+  - Those are the breakpoints a build plans around: dip 4 for the first
+    big change, 10 for two, 16 for three, 19 for everything.
 
 - **One pool of talent points from character level,** spent across your
   active classes' trees and Adventurer's as you like, the way classic WoW
@@ -143,10 +151,8 @@ Trying this to start and seeing where it ends up (2026-12-06):
   catch-up worry for newly unlocked classes.
 - **Points refund when a class is swapped out in town, and respec in town
   is free.** Points never get stranded in a benched tree.
-- **Rough sizes, to check with a sim before committing:** a new row every
-  3 points spent, about 7 rows, a capstone around 19-21 points, about 40
-  points total at max level. That's one finished tree plus some spread,
-  or two trees to the middle.
+- **Total budget at max level: still open** (about 35 recommended: a
+  capstone plus a second class's third big change, 19 + 16).
 
 ## Abilities and mana
 
