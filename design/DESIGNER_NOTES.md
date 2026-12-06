@@ -152,8 +152,9 @@ Trying this to start and seeing where it ends up (2026-12-06):
   catch-up worry for newly unlocked classes.
 - **Points refund when a class is swapped out in town, and respec in town
   is free.** Points never get stranded in a benched tree.
-- **Total budget at max level: still open** (about 35 recommended: a
-  capstone plus a second class's third big change, 19 + 16).
+- **35 talent points at max level,** for now. That's a capstone plus a
+  second class's third highlight (19 + 16), and never two capstones.
+  Going deep means giving something up. (2026-12-06)
 
 ## Abilities and mana
 
