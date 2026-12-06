@@ -84,8 +84,17 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
 ## Abilities and mana
 
 - **One shared mana pool, plus cooldowns on the big abilities.**
-  Mana comes back slowly; potions top it up. As a run goes on you're
-  struggling not to run dry; that's the point. (2026-12-06)
+  Potions top it up. As a run goes on you're struggling not to run dry;
+  that's the point. (2026-12-06)
+- **Mana comes back from doing things, not from waiting.** Exploring new
+  tiles, killing monsters and taking the stairs restore mana; standing
+  still gives nothing. Mana is a reward for pushing forward, and "how do I
+  make mana" is a build question from the start. Picked over hunger
+  (a second resource competing with mana) and a pure floor timer.
+  (2026-12-06)
+- **Healing is a trade of resources, not the obvious best pick.** Every
+  heal costs mana that could have gone to killing things, so a healer
+  class isn't automatically worth a slot. (2026-12-06)
 - **Fighter and Rogue are "engine" classes:** they get more ways to
   regenerate mana than the casters, and that's part of their appeal. A
   Fighter/Pyromancer build is a Fighter feeding the Pyromancer's mana, not

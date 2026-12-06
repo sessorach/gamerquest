@@ -13,8 +13,10 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - Combat basics: stats, to-hit (always hits or rolls?), damage, armor.
 - Gear: slots, rarity, random affixes or fixed items.
 - Town: what's in it (bank, shops, quest board, trainer...).
-- Hunger or a turn limit per floor (Mystery Dungeon's belly) to stop
-  waiting around for mana? Ties straight into the mana tension.
+- Does a light floor timer (something nasty shows up if you linger) still
+  belong as a backstop? Mana-from-action removes the reason to wait for
+  mana, but maybe not for Health or cooldowns.
+- How Health comes back (see the current question in chat).
 - Controls beyond the ability bar: diagonal moves, waiting a turn,
   mouse/touch support, phone play.
 - Saving: localStorage per browser, export/import?
