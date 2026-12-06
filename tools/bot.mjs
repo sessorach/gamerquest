@@ -1,6 +1,6 @@
 // Plays the Goblin Warren with a simple bot to check difficulty, from a fresh
 // save until the first clear. Usage: node tools/bot.mjs [campaigns]
-// BUILD=fighter,pyromancer sets the active classes (ignoring slot rules). NOGEAR=1 skips wearing found gear.
+// BUILD=warrior,pyromancer sets the active classes (ignoring slot rules). NOGEAR=1 skips wearing found gear.
 // SET="monsters.goblin.hp=12;tuning.manaPerKill=1" tries numbers without editing data.
 import fs from 'fs';
 const ROOT = new URL('../', import.meta.url).pathname;
@@ -126,7 +126,7 @@ for (let c = 0; c < CAMPAIGNS; c++) {
 const avg = a => (a.reduce((s, x) => s + x, 0) / a.length).toFixed(2);
 console.log('first run:', firstRun, 'death floor on first run:', deathFloor);
 console.log('runs to first clear: avg', avg(runsToWin), 'dist', runsToWin.reduce((o, k) => (o[k] = (o[k] || 0) + 1, o), {}), 'never in 30:', CAMPAIGNS - runsToWin.length);
-console.log('levels (adv/fighter) at first clear, sample:', lvls.slice(0, 12).join(' '));
+console.log('levels (adv/warrior) at first clear, sample:', lvls.slice(0, 12).join(' '));
 
 for (const f in FL) console.log('floor', +f+1, 'arrive hp%', avg(FL[f].map(x=>x[0]*100)), 'mana%', avg(FL[f].map(x=>x[1]*100)));
 console.log('health potions used per run', avg(POT));

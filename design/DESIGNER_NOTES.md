@@ -102,8 +102,10 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
 - **Starting roster of 9, open to more later.** Simple concepts, WoW
   talent-tree scope. The model should take lots of other ideas over time.
   Each has a role in the mana economy (2026-12-06):
-  - **Fighter:** heavy melee, armor, shoves, knockdowns. Engine: mana from
-    hitting and being hit.
+  - **Warrior** (was Fighter, renamed 2026-12-06): heavy melee. Engine:
+    mana from hitting and being hit. **Its two mechanics are momentum
+    (the mana engine: hits, crits and kills feeding mana) and defense
+    (armor, blocking, mana from being hit).** (2026-12-06)
   - **Rogue:** crits, poison, stealth, backstabs. Engine: mana from crits
     and kills.
   - **Ranger:** bows, traps, a pet. Thrifty: cheap abilities, some free on
@@ -119,12 +121,12 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
     its resource, a second kind of engine.
   - **Paladin:** hybrid. Melee plus holy, auras, smites that heal. Half
     engine, half spender.
-- **Example synergies the roster should allow:** Fighter + Pyromancer
+- **Example synergies the roster should allow:** Warrior + Pyromancer
   (build mana trading blows, spend it on fire at melee range); Rogue +
   Necromancer (crit kills leave corpses and refund mana); Stormcaller +
   Ranger (traps bunch enemies, chain lightning hits the pack).
   (2026-12-06)
-- **First playable version: Fighter, Pyromancer, Priest** (one engine, one
+- **First playable version: Warrior, Pyromancer, Priest** (one engine, one
   spender, a healer), enough to test the mana loop and whether healing
   costs enough. Rogue is the first one added after. (2026-12-06)
 - **Each class has basic abilities that unlock with its level, plus a
@@ -214,12 +216,12 @@ Trying this to start and seeing where it ends up (2026-12-06):
 - **Healing is a trade of resources, not the obvious best pick.** Every
   heal costs mana that could have gone to killing things, so a healer
   class isn't automatically worth a slot. (2026-12-06)
-- **Fighter and Rogue are "engine" classes:** they get more ways to
+- **Warrior and Rogue are "engine" classes:** they get more ways to
   regenerate mana than the casters, and that's part of their appeal. A
-  Fighter/Pyromancer build is a Fighter feeding the Pyromancer's mana, not
+  Warrior/Pyromancer build is a Warrior feeding the Pyromancer's mana, not
   just a tank next to a damage dealer. (2026-12-06)
 - **Every class has some way to recover mana; some are extra good at it.**
-  Engines (Fighter, Rogue) are the best at it, but a caster isn't helpless
+  Engines (Warrior, Rogue) are the best at it, but a caster isn't helpless
   on its own. (2026-12-06, answering "are builds with no engine meant to be
   this hard?": no, not that hard.)
 - **Each class has at most 5 abilities,** one of them possibly gated
@@ -262,8 +264,8 @@ Trying this to start and seeing where it ends up (2026-12-06):
 
 - **First playable (2026-12-06):** town with a shop and character screen,
   The Goblin Warren (5 floors, Goblin Chief at the bottom), Adventurer +
-  Fighter, mana from action, no Health regen, potions and escape scrolls,
-  death loses the run's finds. Fighter is unlocked from the start for now,
+  Warrior, mana from action, no Health regen, potions and escape scrolls,
+  death loses the run's finds. Warrior is unlocked from the start for now,
   rather than after the first dungeon, so there's something to test.
   Placeholder art: coloured tiles and lettered discs.
 - **First difficulty pass, by bot (2026-12-06):** a simple bot with a
@@ -281,11 +283,11 @@ Trying this to start and seeing where it ends up (2026-12-06):
   The ability bar can be reordered in town.
 - **Bot findings, second pass (2026-12-06).** Runs to first clear of the
   Warren from a fresh save, after the changes below:
-  Fighter 2.2, Priest 3.1, Pyromancer 5.2, Pyromancer+Priest 5.3,
-  Fighter+Pyromancer 1.4, Fighter+Priest 1.5, all three 1.9.
+  Warrior 2.2, Priest 3.1, Pyromancer 5.2, Pyromancer+Priest 5.3,
+  Warrior+Pyromancer 1.4, Warrior+Priest 1.5, all three 1.9.
   - **The engine idea works.** Pyromancer alone is short of mana on ~10%
-    of turns; with Fighter alongside, ~3%. Fighter + Pyromancer is the
-    strongest pair, ahead of Fighter + Priest.
+    of turns; with Warrior alongside, ~3%. Warrior + Pyromancer is the
+    strongest pair, ahead of Warrior + Priest.
   - **Builds with no engine struggle.** Pyromancer alone and Pyromancer +
     Priest take 5+ runs. That may be right (they need an engine), or
     casters may need some self-sufficiency, probably through talents.
@@ -295,7 +297,7 @@ Trying this to start and seeing where it ends up (2026-12-06):
 - **Proposal, on in the data for now: class Health and mana growth is
   shared between active classes** (`tuning.splitClassStats`). Before
   this, each class added its full Health and mana per level, so two
-  classes were simply bulkier than one and Fighter + Priest won its first
+  classes were simply bulkier than one and Warrior + Priest won its first
   run 99% of the time, the tank + healer answer we wanted to avoid. Now a
   second class adds abilities, not bulk. Adventurer's growth stays its
   own. Needs the designer's OK; set it to false to compare.
@@ -304,17 +306,17 @@ Trying this to start and seeing where it ends up (2026-12-06):
   rare 11% (2-3 bonuses) / unique 1%; 9 bonuses ("of Vigor", "of the
   Mind", "of Precision", "of the Fox", "Sturdy", "Sharp", "of Embers",
   "of Hunger", "of Fury") that scale with item level (= floor). Three
-  uniques: Kindling Band (Fighter hits on Burning enemies give mana, the
-  Fighter-feeds-Pyromancer piece), Chief's Cleaver (sometimes from the
+  uniques: Kindling Band (Warrior hits on Burning enemies give mana, the
+  Warrior-feeds-Pyromancer piece), Chief's Cleaver (sometimes from the
   boss), Martyr's Shroud (shield when hit). One gear item per floor, 12%
   from a monster, two magic-or-better from the boss. Found gear is lost on
   death like other run loot. Equip, compare and sell in town only for now.
-- **Bot: gear barely moves runs-to-first-clear** (Fighter 2.3 to 2.3,
-  Fighter+Pyromancer 1.4 to 1.3), since a death loses the run's finds and
+- **Bot: gear barely moves runs-to-first-clear** (Warrior 2.3 to 2.3,
+  Warrior+Pyromancer 1.4 to 1.3), since a death loses the run's finds and
   the first clear comes within a couple of runs. It should matter more
   over a longer game with more dungeons.
-- **Finding: with only Fighter, mana is never short.** The bot arrives on
-  each floor at 90-100% mana. Fighter is an engine with nothing to spend
+- **Finding: with only Warrior, mana is never short.** The bot arrives on
+  each floor at 90-100% mana. Warrior is an engine with nothing to spend
   on; the mana squeeze should show up once Pyromancer (a spender) is in.
   Check this again then.
 

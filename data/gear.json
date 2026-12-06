@@ -33,7 +33,7 @@
   },
   "uniques": {
     "kindling": { "name": "Kindling Band", "base": "ring", "stats": { "manaOnHitBurning": 2, "crit": 0.03 },
-      "desc": "Your basic attacks on a Burning enemy give 2 extra mana. Built for a Fighter feeding a Pyromancer." },
+      "desc": "Your basic attacks on a Burning enemy give 2 extra mana. Built for a Warrior feeding a Pyromancer." },
     "cleaver":  { "name": "Chief's Cleaver", "base": "axe", "damage": [4, 9], "stats": { "manaOnKill": 2, "maxHp": 4 },
       "desc": "The Goblin Chief's own axe. Kills give 2 extra mana." },
     "martyr":   { "name": "Martyr's Shroud", "base": "jerkin", "stats": { "maxHp": 6, "wardOnHurt": 4 },

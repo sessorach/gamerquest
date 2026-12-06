@@ -10,7 +10,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - When each class slot opens (which dungeon clears).
 - Talent numbers: class-level gates per tier. Layout, budget and
   levels are decided.
-- Each class's abilities and talent tree (Fighter, Pyromancer, Priest first).
+- Each class's abilities and talent tree (Warrior, Pyromancer, Priest first).
 - Combat basics still open: the stat list, damage formula, armor.
 - Town: what's in it (bank, shops, quest board, trainer...).
 - A floor timer as a backstop against stalling: probably not needed now

@@ -11,8 +11,8 @@
         "desc": "Heal 30% of your max Health." }
     ]
   },
-  "fighter": {
-    "name": "Fighter",
+  "warrior": {
+    "name": "Warrior",
     "color": "#d0704a",
     "perLevel": { "hp": 5, "mana": 1, "damage": 0.5, "armor": 0.2 },
     "passive": { "manaOnHit": 1, "manaOnHurt": 1 },
