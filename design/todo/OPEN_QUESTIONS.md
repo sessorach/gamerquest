@@ -13,10 +13,9 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - Combat basics: stats, to-hit (always hits or rolls?), damage, armor.
 - Gear: slots, rarity, random affixes or fixed items.
 - Town: what's in it (bank, shops, quest board, trainer...).
-- Does a light floor timer (something nasty shows up if you linger) still
-  belong as a backstop? Mana-from-action removes the reason to wait for
-  mana, but maybe not for Health or cooldowns.
-- How Health comes back (see the current question in chat).
+- A floor timer as a backstop against stalling: probably not needed now
+  that neither Health nor mana regenerates by waiting. Only cooldowns
+  still tick while you wait; revisit if that gets abused in play.
 - Controls beyond the ability bar: diagonal moves, waiting a turn,
   mouse/touch support, phone play.
 - Saving: localStorage per browser, export/import?

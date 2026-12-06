@@ -92,6 +92,12 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   make mana" is a build question from the start. Picked over hunger
   (a second resource competing with mana) and a pure floor timer.
   (2026-12-06)
+- **No passive Health regen.** Health comes back from heals (mana),
+  potions and food (loot), and a partial refill when you take the stairs.
+  Every point of Health is a resource decision, which gives Priest and
+  Druid a clear job that still costs something. (2026-12-06)
+- **Passive regen of Health or mana is the exception,** found on items,
+  talents or other effects, never the baseline. (2026-12-06)
 - **Healing is a trade of resources, not the obvious best pick.** Every
   heal costs mana that could have gone to killing things, so a healer
   class isn't automatically worth a slot. (2026-12-06)
