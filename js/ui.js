@@ -1,0 +1,267 @@
+// Screens, HUD, ability bar and input.
+import { D, loadData } from './data.js';
+import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
+  interact, needsDir, walkable, monAt, log } from './game.js';
+import { loadSave, writeSave, newSave } from './save.js';
+import { render, view } from './render.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+let targeting = null, walking = null;
+
+const KEYS = {
+  ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+  KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0],
+  KeyQ: [-1, -1], KeyE: [1, -1], KeyZ: [-1, 1], KeyC: [1, 1],
+  Numpad8: [0, -1], Numpad2: [0, 1], Numpad4: [-1, 0], Numpad6: [1, 0],
+  Numpad7: [-1, -1], Numpad9: [1, -1], Numpad1: [-1, 1], Numpad3: [1, 1],
+};
+
+// ---- town ----
+
+function showTown(note = '') {
+  G.run = null;
+  G.stats = computeStats(G.save);
+  $('game').hidden = true;
+  $('town').hidden = false;
+  const s = G.save, cons = D.items.consumables;
+  const charLvl = levelFor(s.totalXp);
+  $('town').innerHTML = `
+    <div class="town-head">
+      <h1>GamerQuest</h1>
+      <div class="purse"><b>${s.gold}</b> gold in the bank</div>
+    </div>
+    ${note ? `<p class="note">${note}</p>` : ''}
+    <div class="town-grid">
+      <section class="panel">
+        <h2>Dungeons</h2>
+        ${Object.entries(D.dungeons).map(([id, d]) => `
+          <div class="dungeon">
+            <div><b>${esc(d.name)}</b> <span class="muted">${d.floors.length} floors${s.clears[id] ? ` · cleared ${s.clears[id]}×` : ''}</span>
+            <p>${esc(d.blurb)}</p></div>
+            <button class="big" data-enter="${esc(id)}">Enter</button>
+          </div>`).join('')}
+      </section>
+      <section class="panel">
+        <h2>Shop</h2>
+        ${Object.entries(cons).map(([id, c]) => `
+          <div class="row"><span class="dot" style="background:${esc(c.color)}"></span>
+            <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}</span></span>
+            <button data-buy="${esc(id)}" ${s.gold < c.price ? 'disabled' : ''}>Buy · ${c.price}g</button></div>`).join('')}
+        <p class="muted small">Potions you bring are safe if you fall. Anything you find on a run is lost if you die before getting home.</p>
+      </section>
+      <section class="panel wide">
+        <h2>Character <span class="muted">· level ${charLvl}</span></h2>
+        ${classList(s).map(id => classCard(id)).join('')}
+        <p class="muted small">More classes, a second slot and talent trees come in the next rounds.</p>
+      </section>
+      <section class="panel">
+        <h2>How to play</h2>
+        <ul class="help">
+          <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile.</li>
+          <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
+          <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll.</li>
+          <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs.</li>
+          <li>Mana comes back from exploring new ground, kills and the stairs, never from waiting. Health doesn't come back on its own.</li>
+        </ul>
+        <button class="link" id="reset">Start over (wipe save)</button>
+      </section>
+    </div>`;
+}
+
+function classCard(id) {
+  const c = D.classes[id], xp = G.save.xp[id] || 0, L = levelFor(xp);
+  const lo = xpFor(L), hi = xpFor(L + 1), pct = Math.round(100 * (xp - lo) / (hi - lo));
+  return `<div class="cls">
+    <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}</b>
+      <span class="muted small">${Math.floor(xp)} / ${hi} XP</span></div>
+    <div class="xpbar"><i style="width:${pct}%"></i></div>
+    <p class="muted small">${esc(c.passiveDesc || '')}</p>
+    <ul class="abil">${c.abilities.map(a => `<li class="${L < a.level ? 'locked' : ''}"><b>${esc(a.name)}</b>
+      <span class="muted">${L < a.level ? `level ${a.level}` : `${a.mana} mana${a.cooldown ? ` · ${a.cooldown} turn cooldown` : ''}`}</span>
+      <br>${esc(a.desc)}</li>`).join('')}</ul></div>`;
+}
+
+let resetArmed = false;
+$('town').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.enter) { enterDungeon(b.dataset.enter); return; }
+  if (b.dataset.buy) {
+    const c = D.items.consumables[b.dataset.buy];
+    if (G.save.gold >= c.price) { G.save.gold -= c.price; G.save.potions[b.dataset.buy] = (G.save.potions[b.dataset.buy] || 0) + 1; writeSave(G.save); }
+    showTown();
+    return;
+  }
+  if (b.id === 'reset') {
+    if (!resetArmed) { resetArmed = true; b.textContent = 'Click again to wipe everything'; return; }
+    resetArmed = false;
+    G.save = newSave(); writeSave(G.save); showTown('Fresh start.');
+  }
+});
+
+// ---- dungeon ----
+
+function enterDungeon(id) {
+  startRun(id);
+  $('town').hidden = true;
+  $('game').hidden = false;
+  $('modal').hidden = true;
+  draw();
+  $('cv').focus();
+}
+
+function abilities() { return G.stats.abilities.slice(0, 8); }
+
+function draw() {
+  const r = G.run;
+  if (!r) return;
+  const st = G.stats;
+  $('hud').innerHTML = `
+    <div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
+    <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
+    <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
+      <span>${r.gold} gold found</span>
+      <span>${classList(G.save).map(id => `${esc(D.classes[id].name)} ${levelFor(G.save.xp[id] || 0)}`).join(' · ')}</span></div>`;
+  const onStairs = (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) || (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y);
+  $('bar').innerHTML = abilities().map((a, i) => {
+    const cd = r.cds[a.id] || 0, short = r.mana < a.mana;
+    return `<button class="ab ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a ? 'on' : ''}" data-ab="${i}"
+      title="${esc(a.name)}: ${esc(a.desc)}"><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
+      <small>${a.locked ? `Lv ${a.level}` : `${a.mana} mp`}</small>${cd > 0 ? `<em>${cd}</em>` : ''}</button>`;
+  }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
+    <button class="ab item" data-item="${esc(id)}" title="${esc(c.name)}"><kbd>${esc(c.key)}</kbd>
+      <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
+    `<button class="ab item" data-wait="1" title="Wait a turn"><kbd>Spc</kbd><b>Wait</b></button>` +
+    (onStairs ? `<button class="ab go" data-go="1"><kbd>Enter</kbd><b>${r.portal ? 'Go home' : 'Descend'}</b></button>` : '');
+  $('prompt').textContent = targeting ? `${targeting.name}: pick a direction (Esc to cancel)` : '';
+  $('prompt').hidden = !targeting;
+  $('log').innerHTML = r.log.slice(-6).map(l => `<div class="${l.cls}">${esc(l.msg)}</div>`).join('');
+  // Last, so the map is measured after the HUD and bar have settled their height.
+  render($('cv'), !!targeting);
+}
+
+function act(fn) {
+  if (!G.run || G.run.over) return;
+  fn();
+  if (G.run && !G.run.over) draw();
+}
+
+function pickAbility(i) {
+  const a = abilities()[i];
+  if (!a) return;
+  if (needsDir(a) && !a.locked && !(G.run.cds[a.id] > 0) && G.run.mana >= a.mana) { targeting = a; draw(); return; }
+  act(() => useAbility(a));
+}
+
+function direction(d) {
+  if (targeting) { const a = targeting; targeting = null; act(() => useAbility(a, d)); return; }
+  act(() => move(d[0], d[1]));
+}
+
+document.addEventListener('keydown', e => {
+  if (!G.run || G.run.over || e.metaKey || e.ctrlKey || e.altKey) return;
+  walking = null;
+  const d = KEYS[e.code];
+  if (d) { e.preventDefault(); direction(d); return; }
+  if (/^Digit[1-8]$/.test(e.code)) { e.preventDefault(); pickAbility(+e.code.slice(5) - 1); return; }
+  if (e.code === 'Escape') { targeting = null; draw(); return; }
+  if (targeting) return;
+  if (e.code === 'Space' || e.code === 'Period' || e.code === 'Numpad5') { e.preventDefault(); act(wait); return; }
+  if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); act(interact); return; }
+  for (const [id, c] of Object.entries(D.items.consumables)) if (e.code === `Key${c.key}`) { e.preventDefault(); act(() => usePotion(id)); return; }
+});
+
+$('bar').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  walking = null;
+  if (b.dataset.ab) pickAbility(+b.dataset.ab);
+  else if (b.dataset.item) act(() => usePotion(b.dataset.item));
+  else if (b.dataset.wait) act(wait);
+  else if (b.dataset.go) act(interact);
+  $('cv').focus();
+});
+
+// Click a tile: with an ability picked, aim it that way; next to you, step or
+// attack; further away, walk there until something comes into view.
+$('cv').addEventListener('click', e => {
+  const r = G.run;
+  if (!r || r.over) return;
+  const rect = $('cv').getBoundingClientRect();
+  const tx = Math.floor((e.clientX - rect.left + view.ox) / view.ts), ty = Math.floor((e.clientY - rect.top + view.oy) / view.ts);
+  const dx = Math.sign(tx - r.p.x), dy = Math.sign(ty - r.p.y);
+  if (targeting) { if (dx || dy) direction([dx, dy]); return; }
+  if (!dx && !dy) { act(interact); return; }
+  if (Math.abs(tx - r.p.x) <= 1 && Math.abs(ty - r.p.y) <= 1) { direction([dx, dy]); return; }
+  const path = findPath(tx, ty);
+  if (path) { walking = path; walkStep(); }
+});
+
+const anyAwake = () => G.run.monsters.some(m => G.run.vis[m.y * G.run.map.w + m.x]);
+
+function walkStep() {
+  if (!walking || !G.run || G.run.over) { walking = null; return; }
+  const next = walking.shift();
+  if (!next || monAt(next[0], next[1])) { walking = null; return; }
+  act(() => move(next[0] - G.run.p.x, next[1] - G.run.p.y));
+  // Stop as soon as an enemy is in sight, so auto-walk never walks you into a fight.
+  if (!walking.length || anyAwake()) { walking = null; return; }
+  setTimeout(walkStep, 70);
+}
+
+// Shortest path over tiles you've seen.
+function findPath(tx, ty) {
+  const r = G.run, m = r.map, idx = (x, y) => y * m.w + x;
+  if (!walkable(tx, ty) || !r.seen[idx(tx, ty)]) return null;
+  const prev = new Int32Array(m.w * m.h).fill(-1), q = [idx(r.p.x, r.p.y)];
+  prev[q[0]] = q[0];
+  for (let h = 0; h < q.length; h++) {
+    const i = q[h], x = i % m.w, y = (i / m.w) | 0;
+    if (x === tx && y === ty) break;
+    for (const [dx, dy] of DIRS) {
+      const nx = x + dx, ny = y + dy, j = idx(nx, ny);
+      if (walkable(nx, ny) && r.seen[j] && prev[j] < 0) { prev[j] = i; q.push(j); }
+    }
+  }
+  if (prev[idx(tx, ty)] < 0) return null;
+  const path = [];
+  for (let i = idx(tx, ty); i !== prev[i]; i = prev[i]) path.unshift([i % m.w, (i / m.w) | 0]);
+  return path;
+}
+
+// ---- end of a run ----
+
+G.onEnd = kind => {
+  const r = G.run;
+  draw();
+  const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared!' }[kind];
+  const lost = kind === 'death';
+  $('modal').innerHTML = `<div class="card">
+    <h2>${title}</h2>
+    <p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
+    <p>${lost ? `Lost ${r.gold} gold and anything you found on this run.` : `Banked ${r.gold} gold.`}</p>
+    <button class="big" id="home">Back to town</button></div>`;
+  $('modal').hidden = false;
+  $('home').focus();
+};
+$('modal').addEventListener('click', e => { if (e.target.id === 'home') { $('modal').hidden = true; showTown(); } });
+
+window.addEventListener('resize', () => G.run && draw());
+
+// ---- boot ----
+
+(async () => {
+  try {
+    await loadData();
+  } catch (err) {
+    $('town').hidden = false;
+    $('town').textContent = `Couldn't load the game data: ${err.message}`;
+    return;
+  }
+  G.save = loadSave();
+  showTown();
+})();
+
+// For the test bot and debugging in the console.
+window.GQ = { G, log };

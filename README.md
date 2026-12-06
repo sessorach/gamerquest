@@ -4,4 +4,14 @@ A turn-based, pixel-art dungeon crawler for the browser. Mix up to three
 classes on top of a base Adventurer, find synergies, and take on
 Mystery Dungeon-style runs from town.
 
-Still in design: see `design/DESIGNER_NOTES.md`.
+First playable: one dungeon, Adventurer + Fighter. Serve the folder
+(`python3 -m http.server`) and open `index.html`. Design notes are in
+`design/DESIGNER_NOTES.md`.
+
+## Changelog
+
+### 2026-12-06: First playable
+Settled the core design, then built a first playable dungeon run.
+- Town, the five-floor Goblin Warren, and the Fighter.
+- Mana comes from exploring and fighting, not waiting; Health doesn't come back on its own.
+- Difficulty checked with a bot: you'll probably fall to the Goblin Chief once.

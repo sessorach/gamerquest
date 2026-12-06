@@ -197,6 +197,22 @@ Trying this to start and seeing where it ends up (2026-12-06):
 
 ## How we're building it
 
+- **First playable (2026-12-06):** town with a shop and character screen,
+  The Goblin Warren (5 floors, Goblin Chief at the bottom), Adventurer +
+  Fighter, mana from action, no Health regen, potions and escape scrolls,
+  death loses the run's finds. Fighter is unlocked from the start for now,
+  rather than after the first dungeon, so there's something to test.
+  Placeholder art: coloured tiles and lettered discs.
+- **First difficulty pass, by bot (2026-12-06):** a simple bot with a
+  fresh character clears the Warren on its first run about 11% of the
+  time and dies mostly to the Chief; by the second run it clears about
+  80%. A human should do better. Numbers in `data/`; `tools/bot.mjs`
+  re-measures.
+- **Finding: with only Fighter, mana is never short.** The bot arrives on
+  each floor at 90-100% mana. Fighter is an engine with nothing to spend
+  on; the mana squeeze should show up once Pyromancer (a spender) is in.
+  Check this again then.
+
 - **Settle the design before building.** (2026-12-06)
 - **Build the whole loop small first:** Adventurer plus 3 classes (one
   melee, one caster, one healer-ish), one or two dungeons, then play it

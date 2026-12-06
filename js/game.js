@@ -1,0 +1,347 @@
+// Game rules: a run through a dungeon, turn by turn. No DOM here, so the same
+// code can be driven by a test bot.
+import { D } from './data.js';
+import { rint, pick, chance, weighted } from './rng.js';
+import { makeFloor, fov, center, FLOOR } from './map.js';
+import { writeSave } from './save.js';
+
+export const G = { save: null, run: null, stats: null, onEnd: () => {} };
+export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+
+// ---- levels and stats ----
+
+export const xpFor = L => { const n = L - 1, [a, b] = D.tuning.xpCurve; return a * n * n + b * n; };
+export function levelFor(xp) { let L = 1; while (xp >= xpFor(L + 1)) L++; return L; }
+export const classList = s => ['adventurer', ...s.active];
+
+export function computeStats(s) {
+  const t = D.tuning;
+  const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...D.items.startWeapon.damage], armor: 0,
+    crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, abilities: [] };
+  let armor = 0;
+  for (const id of classList(s)) {
+    const c = D.classes[id], L = levelFor(s.xp[id] || 0), p = c.perLevel;
+    st.maxHp += (p.hp || 0) * L;
+    st.maxMana += (p.mana || 0) * L;
+    const bonus = Math.floor((p.damage || 0) * L);
+    st.dmg = [st.dmg[0] + bonus, st.dmg[1] + bonus];
+    st.crit += (p.crit || 0) * L;
+    st.dodge += (p.dodge || 0) * L;
+    armor += (p.armor || 0) * L;
+    st.manaOnHit += c.passive?.manaOnHit || 0;
+    st.manaOnHurt += c.passive?.manaOnHurt || 0;
+    for (const a of c.abilities) st.abilities.push({ ...a, cls: id, locked: L < a.level });
+  }
+  st.armor = Math.floor(armor);
+  return st;
+}
+
+// ---- helpers ----
+
+const R = () => G.run;
+export const log = (msg, cls = '') => { const l = R().log; l.push({ msg, cls }); if (l.length > 80) l.shift(); };
+const at = (x, y) => y * R().map.w + x;
+export const walkable = (x, y) => { const m = R().map; return x >= 0 && y >= 0 && x < m.w && y < m.h && m.t[y * m.w + x] === FLOOR; };
+export const monAt = (x, y) => R().monsters.find(m => m.x === x && m.y === y);
+const itemAt = (x, y) => R().items.find(i => i.x === x && i.y === y);
+const name = m => m.def.name;
+export const needsDir = a => ['melee', 'line', 'charge'].includes(a.shape);
+
+function gainMana(n) { const r = R(); r.mana = Math.min(G.stats.maxMana, r.mana + n); }
+function heal(n) { const r = R(); r.hp = Math.min(G.stats.maxHp, r.hp + n); }
+
+// ---- starting a run and building floors ----
+
+export function startRun(dungeonId) {
+  const s = G.save;
+  G.stats = computeStats(s);
+  G.run = { dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, pack: { ...s.potions }, found: {}, gold: 0,
+    xp: 0, kills: 0, log: [], hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
+  log(`You enter ${G.run.dungeon.name}.`, 'big');
+  newFloor();
+}
+
+function newFloor() {
+  const r = R(), dn = r.dungeon, f = dn.floors[r.floor], [w, h] = dn.size;
+  const m = makeFloor(w, h, dn.rooms);
+  Object.assign(r, { map: m, seen: new Uint8Array(w * h), visited: new Uint8Array(w * h), vis: new Uint8Array(w * h),
+    monsters: [], items: [], stairs: null, portal: null });
+  const first = m.rooms[0], last = m.rooms[m.rooms.length - 1];
+  r.p = center(first);
+  r.visited[at(r.p.x, r.p.y)] = 1;
+  if (f.boss) spawnMonster(f.boss, center(last).x, center(last).y);
+  else r.stairs = center(last);
+
+  const free = () => {
+    for (let i = 0; i < 200; i++) {
+      const room = pick(m.rooms.slice(1));
+      const x = rint(room.x, room.x + room.w - 1), y = rint(room.y, room.y + room.h - 1);
+      if (!monAt(x, y) && !itemAt(x, y) && !(r.stairs && r.stairs.x === x && r.stairs.y === y)) return { x, y };
+    }
+  };
+  for (let i = 0; i < f.monsters; i++) { const p = free(); if (p) spawnMonster(weighted(f.spawn), p.x, p.y); }
+  const gp = D.items.goldPile;
+  for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor }); }
+  for (let i = 0; i < f.items; i++) { const p = free(); if (p) r.items.push({ ...p, id: weighted(D.items.drops) }); }
+  updateFov();
+}
+
+function spawnMonster(id, x, y) {
+  const def = D.monsters[id];
+  R().monsters.push({ id, def, x, y, hp: def.hp, awake: false, stun: 0, summoned: false });
+}
+
+function updateFov() {
+  const r = R();
+  r.vis = fov(r.map, r.p.x, r.p.y, D.tuning.viewRadius);
+  for (let i = 0; i < r.vis.length; i++) if (r.vis[i]) r.seen[i] = 1;
+  for (const m of r.monsters) if (r.vis[at(m.x, m.y)]) m.awake = true;
+}
+
+// ---- player actions; each returns true if it took a turn ----
+
+export function move(dx, dy) {
+  const r = R(), nx = r.p.x + dx, ny = r.p.y + dy;
+  const m = monAt(nx, ny);
+  if (m) { basicAttack(m); return endTurn(); }
+  if (!walkable(nx, ny)) return false;
+  stepTo(nx, ny);
+  return endTurn();
+}
+
+function stepTo(x, y) {
+  const r = R();
+  r.p = { x, y };
+  if (!r.visited[at(x, y)]) { r.visited[at(x, y)] = 1; gainMana(D.tuning.manaPerNewTile); }
+  const it = itemAt(x, y);
+  if (it) {
+    r.items.splice(r.items.indexOf(it), 1);
+    if (it.gold) { r.gold += it.gold; log(`You pick up ${it.gold} gold.`, 'loot'); }
+    else {
+      r.pack[it.id] = (r.pack[it.id] || 0) + 1;
+      r.found[it.id] = (r.found[it.id] || 0) + 1;
+      log(`You pick up a ${D.items.consumables[it.id].name}.`, 'loot');
+    }
+  }
+  if (r.stairs && r.stairs.x === x && r.stairs.y === y) log('Stairs down. Press Enter to descend.', 'big');
+  if (r.portal && r.portal.x === x && r.portal.y === y) log('The way home. Press Enter to leave with your loot.', 'big');
+}
+
+export function wait() { return endTurn(); }
+
+function basicAttack(m) { if (strike(m, 1)) gainMana(G.stats.manaOnHit); }
+
+// Every hit on a monster goes through here. Attacks always hit unless the
+// monster has dodge.
+function strike(m, power, fixed, fx = {}) {
+  if (m.def.dodge && chance(m.def.dodge)) { log(`The ${name(m)} dodges.`); return false; }
+  let d = fixed ? rint(fixed[0], fixed[1]) : Math.round(rint(G.stats.dmg[0], G.stats.dmg[1]) * power);
+  const crit = chance(G.stats.crit);
+  if (crit) d = Math.round(d * D.tuning.critMult);
+  d = Math.max(1, d - (m.def.armor || 0));
+  m.hp -= d;
+  m.awake = true;
+  log(`${crit ? 'Critical! ' : ''}You hit the ${name(m)} for ${d}.`, crit ? 'crit' : '');
+  if (m.hp <= 0) { kill(m); return true; }
+  if (fx.stun) m.stun = Math.max(m.stun, fx.stun);
+  if (fx.push) push(m, fx.push);
+  const s = m.def.summon;
+  if (s && !m.summoned && m.hp <= m.def.hp * s.at) {
+    m.summoned = true;
+    log(`The ${name(m)} calls for help!`, 'bad');
+    let n = 0;
+    for (const [dx, dy] of DIRS) {
+      if (n >= s.count) break;
+      const x = m.x + dx, y = m.y + dy;
+      if (walkable(x, y) && !monAt(x, y) && !(x === R().p.x && y === R().p.y)) { spawnMonster(s.id, x, y); R().monsters.at(-1).awake = true; n++; }
+    }
+  }
+  return true;
+}
+
+function push(m, n) {
+  const r = R(), dx = Math.sign(m.x - r.p.x), dy = Math.sign(m.y - r.p.y);
+  for (let i = 0; i < n; i++) {
+    const x = m.x + dx, y = m.y + dy;
+    if (!walkable(x, y) || monAt(x, y)) break;
+    m.x = x; m.y = y;
+  }
+}
+
+function kill(m) {
+  const r = R();
+  r.monsters.splice(r.monsters.indexOf(m), 1);
+  r.kills++;
+  log(`The ${name(m)} dies. (+${m.def.xp} XP)`, 'good');
+  gainMana(D.tuning.manaPerKill);
+  gainXp(m.def.xp);
+  if (m.def.boss) {
+    r.portal = { x: m.x, y: m.y };
+    log('A way home opens where the Chief fell.', 'big');
+  } else if (chance(D.tuning.dropChance) && !itemAt(m.x, m.y)) {
+    r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
+  }
+}
+
+// XP is split evenly between Adventurer and the active classes; the
+// character's total (for talent points later) gets the whole amount.
+function gainXp(xp) {
+  const s = G.save, r = R(), ids = classList(s), share = xp / ids.length;
+  const before = G.stats;
+  for (const id of ids) {
+    const old = levelFor(s.xp[id] || 0);
+    s.xp[id] = (s.xp[id] || 0) + share;
+    const now = levelFor(s.xp[id]);
+    if (now > old) {
+      log(`${D.classes[id].name} reaches level ${now}!`, 'big');
+      for (const a of D.classes[id].abilities) if (a.level > old && a.level <= now) log(`New ability: ${a.name}.`, 'big');
+    }
+  }
+  s.totalXp += xp;
+  r.xp += xp;
+  G.stats = computeStats(s);
+  r.hp += G.stats.maxHp - before.maxHp;
+  r.mana += G.stats.maxMana - before.maxMana;
+}
+
+export function useAbility(a, dir) {
+  const r = R();
+  if (a.locked) { log(`${a.name} unlocks at ${D.classes[a.cls].name} level ${a.level}.`); return false; }
+  if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
+  if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
+  const fx = { stun: a.stun, push: a.push };
+  const [dx, dy] = dir || [0, 0];
+  let done = false;
+  if (a.shape === 'self') {
+    heal(Math.round(G.stats.maxHp * a.heal));
+    log(`${a.name}: you feel better.`, 'good');
+    done = true;
+  } else if (a.shape === 'around') {
+    const hits = r.monsters.filter(m => Math.abs(m.x - r.p.x) <= 1 && Math.abs(m.y - r.p.y) <= 1);
+    if (!hits.length) { log('No enemies next to you.'); return false; }
+    for (const m of hits) strike(m, a.power, a.damage, fx);
+    done = true;
+  } else if (a.shape === 'melee') {
+    const m = monAt(r.p.x + dx, r.p.y + dy);
+    if (!m) { log('Nothing there.'); return false; }
+    strike(m, a.power, a.damage, fx);
+    done = true;
+  } else if (a.shape === 'line' || a.shape === 'charge') {
+    let x = r.p.x, y = r.p.y, target = null, steps = 0;
+    for (let i = 1; i <= a.range; i++) {
+      const nx = x + dx, ny = y + dy;
+      if (!walkable(nx, ny)) break;
+      const m = monAt(nx, ny);
+      if (m) { target = m; break; }
+      x = nx; y = ny; steps++;
+    }
+    if (!target) { log('No target that way.'); return false; }
+    if (a.shape === 'charge') for (let i = 0; i < steps; i++) stepTo(r.p.x + dx, r.p.y + dy);
+    strike(target, a.power, a.damage, fx);
+    done = true;
+  }
+  if (!done) return false;
+  r.mana -= a.mana;
+  if (a.cooldown) r.cds[a.id] = a.cooldown + 1;
+  return endTurn();
+}
+
+export function usePotion(id) {
+  const r = R(), c = D.items.consumables[id];
+  if (!(r.pack[id] > 0)) { log(`No ${c.name}s left.`); return false; }
+  r.pack[id]--;
+  if (c.escape) { log('You read the scroll and fade back to town.', 'big'); endRun('escape'); return true; }
+  if (c.heal) heal(Math.round(G.stats.maxHp * c.heal));
+  if (c.mana) gainMana(Math.round(G.stats.maxMana * c.mana));
+  log(`You drink a ${c.name}.`, 'good');
+  return endTurn();
+}
+
+// Enter on the stairs or the portal.
+export function interact() {
+  const r = R();
+  if (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) {
+    r.floor++;
+    heal(Math.round(G.stats.maxHp * D.tuning.stairsHeal));
+    gainMana(Math.round(G.stats.maxMana * D.tuning.stairsMana));
+    newFloor();
+    log(`Floor ${r.floor + 1}. You catch your breath.`, 'big');
+    writeSave(G.save);
+    return true;
+  }
+  if (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y) { endRun('victory'); return true; }
+  return false;
+}
+
+// ---- the world's turn ----
+
+function endTurn() {
+  const r = R();
+  for (const k in r.cds) if (r.cds[k] > 0) r.cds[k]--;
+  monstersAct();
+  if (!r.over) updateFov();
+  return true;
+}
+
+// Distance from the player to every reachable tile, for monsters to path by.
+function distMap() {
+  const r = R(), m = r.map, d = new Int16Array(m.w * m.h).fill(-1), q = [[r.p.x, r.p.y]];
+  d[at(r.p.x, r.p.y)] = 0;
+  for (let h = 0; h < q.length; h++) {
+    const [x, y] = q[h], v = d[at(x, y)];
+    if (v > 30) continue;
+    for (const [dx, dy] of DIRS) {
+      const nx = x + dx, ny = y + dy;
+      if (walkable(nx, ny) && d[at(nx, ny)] < 0) { d[at(nx, ny)] = v + 1; q.push([nx, ny]); }
+    }
+  }
+  return d;
+}
+
+function monstersAct() {
+  const r = R(), d = distMap();
+  for (const m of [...r.monsters]) {
+    if (r.over) return;
+    if (!r.monsters.includes(m) || !m.awake) continue;
+    if (m.stun > 0) { m.stun--; continue; }
+    const free = (x, y) => walkable(x, y) && !monAt(x, y) && !(x === r.p.x && y === r.p.y);
+    if (m.def.erratic && chance(m.def.erratic)) {
+      const opts = DIRS.map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => free(x, y));
+      if (opts.length) [m.x, m.y] = pick(opts);
+      continue;
+    }
+    if (Math.abs(m.x - r.p.x) <= 1 && Math.abs(m.y - r.p.y) <= 1) { monsterAttack(m); continue; }
+    let best = null, bestD = d[at(m.x, m.y)];
+    for (const [dx, dy] of DIRS) {
+      const x = m.x + dx, y = m.y + dy, v = d[at(x, y)];
+      if (free(x, y) && v >= 0 && (bestD < 0 || v < bestD)) { best = [x, y]; bestD = v; }
+    }
+    if (best) [m.x, m.y] = best;
+  }
+}
+
+function monsterAttack(m) {
+  const r = R();
+  if (chance(G.stats.dodge)) { log(`You dodge the ${name(m)}.`, 'good'); return; }
+  const dmg = Math.max(1, rint(m.def.damage[0], m.def.damage[1]) - G.stats.armor);
+  r.hp -= dmg;
+  gainMana(G.stats.manaOnHurt);
+  log(`The ${name(m)} hits you for ${dmg}.`, 'bad');
+  if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
+}
+
+// Death loses the gold and items found this run; XP is already banked.
+function endRun(kind) {
+  const r = R(), s = G.save;
+  r.over = true;
+  r.result = kind;
+  if (kind === 'death') {
+    for (const k in r.pack) s.potions[k] = Math.max(0, r.pack[k] - (r.found[k] || 0));
+  } else {
+    s.potions = { ...r.pack };
+    s.gold += r.gold;
+    if (kind === 'victory') s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
+  }
+  writeSave(s);
+  G.onEnd(kind);
+}

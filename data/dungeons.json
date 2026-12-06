@@ -1,0 +1,15 @@
+{
+  "warren": {
+    "name": "The Goblin Warren",
+    "blurb": "Five floors of tunnels under the old mill. The Goblin Chief waits at the bottom.",
+    "size": [48, 34],
+    "rooms": 9,
+    "floors": [
+      { "monsters": 6, "spawn": { "rat": 3, "bat": 2, "goblin": 1 }, "gold": 3, "items": 1 },
+      { "monsters": 7, "spawn": { "rat": 2, "bat": 2, "goblin": 3 }, "gold": 3, "items": 2 },
+      { "monsters": 8, "spawn": { "bat": 1, "goblin": 4, "skeleton": 1 }, "gold": 4, "items": 2 },
+      { "monsters": 9, "spawn": { "bat": 1, "goblin": 4, "skeleton": 2 }, "gold": 4, "items": 2 },
+      { "monsters": 6, "spawn": { "goblin": 3, "skeleton": 2 }, "gold": 4, "items": 2, "boss": "chief" }
+    ]
+  }
+}

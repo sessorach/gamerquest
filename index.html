@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GamerQuest</title>
+<style>
+/* VOICE: a torchlit crawl; plain and readable, game first.
+   IDEA: an old dungeon map on a dark table, the HUD a brass-trimmed tray.
+   PICTURE: the dungeon canvas itself, filling the screen.
+   COLOUR and TYPE: near-black stone, warm torch amber accent, red Health, blue mana; system UI type.
+   LAYOUT: HUD strip on top, map in the middle, ability bar at the bottom. */
+:root { color-scheme: dark; --bg: #0b0908; --panel: #17130f; --line: #3a3026; --ink: #eadfcc; --muted: #9c8e78;
+  --amber: #e0a83a; --hp: #d44848; --mp: #3f7ae0; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button { font: inherit; color: var(--ink); background: #2a2219; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--amber); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, canvas:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+button.big { background: var(--amber); color: #1b1206; font-weight: 700; padding: 10px 20px; border: 0; }
+button.link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 4px 0; }
+kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid var(--line); border-radius: 4px; padding: 2px 4px; }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.row { display: flex; align-items: center; gap: 10px; padding: 4px 0; } .grow { flex: 1; }
+
+#town { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
+.town-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.town-head h1 { margin: 0; font-size: 34px; letter-spacing: .5px; color: var(--amber); }
+.purse b { color: var(--amber); font-size: 20px; }
+.note { background: #2a2219; border-left: 3px solid var(--amber); padding: 8px 12px; }
+.town-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; margin-top: 16px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.panel h2 { margin: 0 0 10px; font-size: 17px; }
+.dungeon { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.dungeon button { flex: none; }
+.dungeon p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.cls { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+.xpbar { height: 6px; background: #000; border-radius: 3px; overflow: hidden; } .xpbar i { display: block; height: 100%; background: var(--amber); }
+.abil { list-style: none; padding: 0; margin: 6px 0 0; font-size: 14px; } .abil li { padding: 4px 0; } .abil li.locked { opacity: .5; }
+.help { padding-left: 18px; margin: 0 0 10px; } .help li { margin: 4px 0; }
+
+#game { display: grid; grid-template-rows: auto 1fr auto; height: 100vh; height: 100dvh; }
+#hud { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.meter { position: relative; width: 190px; height: 22px; background: #000; border-radius: 4px; overflow: hidden; }
+.meter i { position: absolute; inset: 0 auto 0 0; } .meter.hp i { background: var(--hp); } .meter.mp i { background: var(--mp); }
+.meter span { position: relative; display: block; text-align: center; font-size: 13px; font-weight: 600; line-height: 22px; text-shadow: 0 1px 2px #000; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 14px; }
+#stage { position: relative; overflow: hidden; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+#log { position: absolute; left: 10px; bottom: 8px; max-width: min(520px, 90%); font-size: 14px; pointer-events: none; text-shadow: 0 1px 2px #000, 0 0 6px #000; }
+#log div { opacity: .75; } #log div:last-child { opacity: 1; }
+#log .bad { color: #ff8a7a; } #log .good { color: #9fdc8a; } #log .loot { color: #f0d070; } #log .crit { color: #ffb347; font-weight: 700; } #log .big { color: #fff; font-weight: 600; }
+#prompt { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #000c; border: 1px solid var(--amber); padding: 6px 14px; border-radius: 6px; }
+#bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: var(--panel); border-top: 1px solid var(--line); justify-content: center; }
+.ab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 74px; min-height: 58px; padding: 6px 8px; }
+.ab b { font-size: 12px; line-height: 1.1; } .ab small { font-size: 11px; color: #8fb3ff; }
+.ab.item small { color: var(--ink); } .ab.item { min-width: 54px; }
+.ab.locked { opacity: .4; } .ab.short b { color: #c98; } .ab.on { border-color: var(--amber); background: #3a2c16; }
+.ab em { position: absolute; inset: 0; display: grid; place-items: center; background: #000a; border-radius: 6px; font-style: normal; font-weight: 700; font-size: 20px; }
+.ab.go { background: var(--amber); color: #1b1206; } .ab.go kbd { color: #1b1206; }
+#modal { position: fixed; inset: 0; background: #000a; display: grid; place-items: center; padding: 16px; }
+#modal[hidden] { display: none; }
+#modal .card { background: var(--panel); border: 1px solid var(--amber); border-radius: 12px; padding: 22px 26px; max-width: 420px; text-align: center; }
+#modal h2 { margin: 0 0 8px; color: var(--amber); }
+@media (max-width: 600px) { .meter { width: 140px; } .ab { min-width: 60px; } }
+</style>
+</head>
+<body>
+<section id="town" hidden></section>
+<section id="game" hidden>
+  <header id="hud"></header>
+  <main id="stage"><canvas id="cv" tabindex="0" aria-label="Dungeon map"></canvas><div id="log"></div><div id="prompt" hidden></div></main>
+  <footer id="bar"></footer>
+</section>
+<div id="modal" hidden></div>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>

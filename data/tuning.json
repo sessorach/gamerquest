@@ -1,0 +1,14 @@
+{
+  "baseHp": 20,
+  "baseMana": 10,
+  "baseCrit": 0.05,
+  "baseDodge": 0.03,
+  "critMult": 2,
+  "manaPerNewTile": 0.15,
+  "manaPerKill": 2,
+  "stairsHeal": 0.25,
+  "stairsMana": 0.25,
+  "xpCurve": [8, 12],
+  "viewRadius": 8,
+  "dropChance": 0.08
+}

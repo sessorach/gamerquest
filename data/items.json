@@ -1,0 +1,11 @@
+{
+  "startWeapon": { "name": "Rusty Sword", "damage": [3, 5] },
+  "consumables": {
+    "health": { "name": "Health Potion", "glyph": "!", "color": "#e05050", "heal": 0.4, "price": 15, "key": "H" },
+    "mana":   { "name": "Mana Potion",   "glyph": "!", "color": "#5a8cf0", "mana": 0.5, "price": 15, "key": "M" },
+    "escape": { "name": "Escape Scroll", "glyph": "?", "color": "#e0d070", "escape": true, "price": 40, "key": "T" }
+  },
+  "drops": { "health": 5, "mana": 4, "escape": 1 },
+  "goldPile": [4, 9],
+  "goldPerFloor": 2
+}

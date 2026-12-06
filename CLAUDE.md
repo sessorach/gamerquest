@@ -11,7 +11,21 @@ decision record; my habits go here.
 - `design/todo/OPEN_QUESTIONS.md`: what's still undecided.
 - `design/todo/IDEAS_BACKLOG.md`: loose ideas, plus "Reviewed and
   declined" for things we turned down.
-- No code yet (2026-12-06): we're settling the design first.
+- `index.html` + `js/*.js` (ES modules, no build step) + `data/*.json`.
+  Serve it (`python3 -m http.server`) to play; `fetch` won't work from
+  `file://`.
+  - `js/game.js`: all the rules, no DOM, so a bot can drive it.
+  - `js/ui.js`: town, HUD, ability bar, input. `js/render.js`: canvas.
+  - `js/map.js`: floor generation and field of view.
+- All content and numbers live in `data/*.json`: classes, monsters,
+  dungeons, items, and `tuning.json` for game-wide numbers.
+- `tools/bot.mjs`: plays the dungeon with a simple bot from a fresh save
+  until the first clear, and reports deaths by floor, runs to clear, HP and
+  mana on arrival at each floor. `SET="monsters.goblin.hp=12"` tries
+  numbers without editing data. Re-run it after changing any numbers and
+  say what moved.
+- Playable copy: a claude.ai artifact (link in the chat history; republish
+  with publish_files from the repo files after each round).
 
 ## Standing habits
 
@@ -30,6 +44,8 @@ decision record; my habits go here.
   in data files the code reads. Never derive a game fact by scraping text.
 - **Keep code as simple as it can be.** Shortest clear version. Comments
   explain why, not what.
+- **Draw the map after the HUD in `draw()`.** The HUD wraps on narrow
+  screens; measuring the canvas before that squashed the tiles on phones.
 - **Look before committing UI.** Serve it locally, drive it with
   Playwright, screenshot desktop and phone sizes, and look at the
   screenshots.
