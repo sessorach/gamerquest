@@ -1,6 +1,7 @@
 {
   "note": "Draft numbers for review. Item level = the floor it dropped on (1-5). Stat values are [at item level 1, extra per item level].",
-  "slots": ["weapon", "offhand", "helmet", "chest", "boots", "ring", "amulet"],
+  "slots": ["weapon", "offhand", "helmet", "chest", "gloves", "boots", "ring", "amulet"],
+  "offhandWeaponShare": 0.4,
   "bases": {
     "shortsword": { "name": "Short Sword", "slot": "weapon", "damage": [3, 5], "glyph": "/" },
     "axe":        { "name": "Hand Axe",    "slot": "weapon", "damage": [2, 7], "glyph": "/" },
@@ -10,6 +11,7 @@
     "cap":        { "name": "Leather Cap", "slot": "helmet", "stats": { "maxHp": 2 }, "glyph": "^" },
     "jerkin":     { "name": "Jerkin",      "slot": "chest", "stats": { "maxHp": 4 }, "glyph": "[" },
     "mail":       { "name": "Chain Shirt", "slot": "chest", "stats": { "armor": 1 }, "glyph": "[" },
+    "gloves":     { "name": "Gloves",      "slot": "gloves", "stats": { "crit": 0.02 }, "glyph": "%" },
     "boots":      { "name": "Boots",       "slot": "boots", "stats": { "dodge": 0.02 }, "glyph": "_" },
     "ring":       { "name": "Ring",        "slot": "ring", "glyph": "o" },
     "amulet":     { "name": "Amulet",      "slot": "amulet", "glyph": "\"" }
@@ -26,10 +28,10 @@
     "precision": { "name": "of Precision",  "stat": "crit",      "value": [0.03, 0.005] },
     "fox":       { "name": "of the Fox",    "stat": "dodge",     "value": [0.03, 0.005] },
     "sturdy":    { "name": "Sturdy",        "prefix": true, "stat": "armor", "value": [1, 0.25], "slots": ["offhand", "helmet", "chest", "boots"] },
-    "sharp":     { "name": "Sharp",         "prefix": true, "stat": "damage", "value": [1, 0.5], "slots": ["weapon"] },
+    "sharp":     { "name": "Sharp",         "prefix": true, "stat": "damage", "value": [1, 0.5], "slots": ["weapon", "gloves"] },
     "embers":    { "name": "of Embers",     "stat": "spell",     "value": [1, 0.25] },
     "hunger":    { "name": "of Hunger",     "stat": "manaOnKill", "value": [1, 0.2] },
-    "fury":      { "name": "of Fury",       "stat": "manaOnHit", "value": [0.5, 0.1], "slots": ["weapon", "ring", "amulet"] }
+    "fury":      { "name": "of Fury",       "stat": "manaOnHit", "value": [0.5, 0.1], "slots": ["weapon", "gloves", "ring", "amulet"] }
   },
   "uniques": {
     "kindling": { "name": "Kindling Band", "base": "ring", "stats": { "manaOnHitBurning": 2, "crit": 0.03 },

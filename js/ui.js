@@ -2,10 +2,10 @@
 import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText } from './quests.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE } from './game.js';
+  interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
 import { render, view } from './render.js';
-import { itemLines, rarityColor, sellPrice, startingWeapon } from './gear.js';
+import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor } from './gear.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -71,7 +71,7 @@ function showTown(note = '') {
       </section>
       <section class="panel">
         <h2>Stash <span class="muted">· ${s.stash.length} items</span></h2>
-        ${s.stash.length ? s.stash.map(it => `<div class="gear">${itemHtml(it, `<button data-equip="${esc(it.uid)}">Equip</button><button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compare(it))}</div>`).join('')
+        ${s.stash.length ? s.stash.map(it => `<div class="gear">${itemHtml(it, `${equipButtons(it, 'equip')}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it))}</div>`).join('')
           : '<p class="muted small">Gear you bring home lands here. Anything found on a run is lost if you fall.</p>'}
         ${s.stash.length > 1 ? '<button class="link" id="sellnormal">Sell all plain (white) items</button>' : ''}
       </section>
@@ -85,6 +85,7 @@ function showTown(note = '') {
           <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile.</li>
           <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
           <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll, <kbd>B</kbd> your bag (wear what you find).</li>
+          <li>A spare weapon can go in your off hand: your weapon hits add 40% of its damage, but you give up a shield or tome.</li>
           <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
           <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
         </ul>
@@ -99,15 +100,23 @@ function itemHtml(it, buttons = '', note = '') {
     <ul>${itemLines(it).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${note}<div class="btns">${buttons}</div></div>`;
 }
 
+// Equip buttons: a one-handed weapon can go in either hand.
+const HAND = { weapon: 'Main hand', offhand: 'Off hand' };
+function equipButtons(it, attr, label = 'Equip') {
+  const slots = slotsFor(it);
+  return slots.map(sl => `<button data-${attr}="${esc(it.uid)}" data-hand="${esc(sl)}">${slots.length > 1 ? HAND[sl] : label}</button>`).join('');
+}
+const compares = it => slotsFor(it).map(sl => compare(it, sl, slotsFor(it).length > 1 ? HAND[sl].toLowerCase() : '')).join('');
+
 // What equipping this item would change, using the real stat math.
-function compare(it) {
-  const s = G.save, before = computeStats(s), after = computeStats({ ...s, equip: { ...s.equip, [it.slot]: it } });
+function compare(it, slot = it.slot, where = '') {
+  const s = G.save, before = computeStats(s), after = computeStats({ ...s, equip: { ...s.equip, [slot]: it } });
   const diffs = [['maxHp', 'Health'], ['maxMana', 'mana'], ['armor', 'armor']].map(([k, l]) => [after[k] - before[k], l])
     .concat([[Math.round(100 * (after.crit - before.crit)), '% crit'], [Math.round(100 * (after.dodge - before.dodge)), '% dodge'],
-      [(after.dmg[0] + after.dmg[1] - before.dmg[0] - before.dmg[1]) / 2, ' avg damage'], [after.spellAll - before.spellAll, ' spell damage'],
+      [avgWeapon(after) - avgWeapon(before), ' avg damage'], [after.spellAll - before.spellAll, ' spell damage'],
       [after.manaOnKill - before.manaOnKill, ' mana per kill']])
     .filter(([d]) => d).map(([d, l]) => `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${Math.round(d * 10) / 10}${l.startsWith(' ') || l.startsWith('%') ? l : ' ' + l}</span>`);
-  return diffs.length ? `<div class="cmp">vs. worn: ${diffs.join(' ')}</div>` : '';
+  return diffs.length ? `<div class="cmp">${where ? `In ${esc(where)}: ` : 'vs. worn: '}${diffs.join(' ')}</div>` : '';
 }
 
 function questsHtml() {
@@ -174,10 +183,9 @@ $('town').addEventListener('click', e => {
   const s = G.save;
   const take = uid => s.stash.splice(s.stash.findIndex(i => i.uid === uid), 1)[0];
   if (b.dataset.equip) {
-    const it = take(b.dataset.equip), old = s.equip[it.slot];
-    if (old) s.stash.push(old);
-    else if (it.slot === 'weapon') s.stash.push(startingWeapon());
-    s.equip[it.slot] = it;
+    const it = take(b.dataset.equip), slot = b.dataset.hand || it.slot;
+    if (s.equip[slot]) s.stash.push(s.equip[slot]);
+    s.equip[slot] = it;
     writeSave(s); showTown(); return;
   }
   if (b.dataset.unequip) { s.stash.push(s.equip[b.dataset.unequip]); delete s.equip[b.dataset.unequip]; writeSave(s); showTown(); return; }
@@ -424,7 +432,7 @@ G.onEnd = kind => {
 $('modal').addEventListener('click', e => {
   if (e.target.id === 'home') { $('modal').hidden = true; showTown(); }
   if (e.target.id === 'closebag') closeBag();
-  if (e.target.dataset.wear) { closeBag(); act(() => equipFromBag(e.target.dataset.wear)); }
+  if (e.target.dataset.wear) { closeBag(); act(() => equipFromBag(e.target.dataset.wear, e.target.dataset.hand)); }
 });
 
 // ---- the bag: gear found on this run, which you can put on mid-run ----
@@ -434,9 +442,9 @@ function openBag() {
   if (!r || r.over) return;
   targeting = null;
   $('modal').innerHTML = `<div class="card bag"><h2>Bag</h2>
-    ${r.bag.length ? r.bag.map(it => `<div class="gear">${itemHtml(it, `<button data-wear="${esc(it.uid)}">Equip (takes a turn)</button>`, compare(it))}</div>`).join('')
+    ${r.bag.length ? r.bag.map(it => `<div class="gear">${itemHtml(it, equipButtons(it, 'wear'), compares(it))}</div>`).join('')
       : '<p class="muted">Nothing found yet. Gear you pick up goes here.</p>'}
-    <p class="muted small">Found items are lost if you die, and for now any swaps are undone too.</p>
+    <p class="muted small">Equipping takes a turn. Found items are lost if you die, and for now any swaps are undone too.</p>
     <button class="big" id="closebag">Close</button></div>`;
   $('modal').hidden = false;
   $('closebag').focus();

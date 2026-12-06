@@ -16,6 +16,10 @@ const scaled = (stat, [base, per], ilvl) => {
 export const startingWeapon = () => ({ uid: 'start', base: 'shortsword', slot: 'weapon', rarity: 'normal', ilvl: 0,
   name: D.items.startWeapon.name, damage: [...D.items.startWeapon.damage], stats: {}, affixes: [] });
 
+// Where an item can be worn. A one-handed weapon also fits the offhand slot
+// (dual wielding); the starting sword is the default main hand, so it stays there.
+export const slotsFor = it => it.slot === 'weapon' && it.uid !== 'start' ? ['weapon', 'offhand'] : [it.slot];
+
 export function makeItem(ilvl, minRarity = 'normal') {
   const g = D.gear, order = Object.keys(g.rarity);
   const weights = Object.fromEntries(order.filter(k => order.indexOf(k) >= order.indexOf(minRarity)).map(k => [k, g.rarity[k].weight]));

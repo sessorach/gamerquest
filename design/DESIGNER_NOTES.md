@@ -362,8 +362,19 @@ Trying this to start and seeing where it ends up (2026-12-06):
   ("Boots of the Fox"), so loot can nudge you toward a class combo. A few
   specific uniques with build-defining effects get thrown in for fun, as
   rare drops and boss rewards. (2026-12-06)
-- **A short slot list:** weapon, offhand, helmet, chest, boots, ring,
-  amulet. (2026-12-06, my suggestion)
+- **A short slot list:** weapon, offhand, helmet, chest, gloves, boots,
+  ring, amulet. (2026-12-06; gloves added the same day as a home for
+  attack stats like crit and weapon damage, so offense builds have more
+  than the weapon and jewelry to chase.)
+- **Dual wielding: anyone can put a one-handed weapon in the offhand
+  slot.** (2026-12-06) Your weapon hits (basic attacks and weapon
+  abilities like Power Strike) add 40% of the offhand weapon's rolled
+  damage, in the same hit: no second attack, no extra turn. It does
+  nothing for spells. The offhand weapon's own bonuses count as normal.
+  The trade is giving up the buckler (armor) or tome (mana). Later, a
+  Rogue passive or talent can make it better (a bigger share, offhand
+  crits), so it becomes the Rogue's thing without locking anyone else out.
+  Two-handed weapons are the natural counterpart, left for later.
 
 ## Art and presentation
 

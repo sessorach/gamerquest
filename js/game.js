@@ -4,7 +4,7 @@ import { D } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, fov, FLOOR } from './map.js';
 import { writeSave } from './save.js';
-import { makeItem, makeUnique, startingWeapon } from './gear.js';
+import { makeItem, makeUnique, startingWeapon, slotsFor } from './gear.js';
 import { complete } from './quests.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
@@ -34,13 +34,16 @@ export function barAbilities(s, st) {
 export function computeStats(s) {
   const t = D.tuning;
   const weapon = s.equip?.weapon || startingWeapon();
-  const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], armor: 0,
+  const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
+  const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spell: {}, spellAll: 0,
     manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningBonus: 0, overflow: false, abilities: [] };
   let armor = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
+  // Weapon damage bonuses stay with their own weapon.
   for (const item of Object.values(s.equip || {})) for (const [k, v] of Object.entries(item.stats || {})) {
     if (k === 'armor') armor += v;
+    else if (k === 'damage' && item === off) st.offDmg = [st.offDmg[0] + v, st.offDmg[1] + v];
     else if (k === 'damage') st.dmg = [st.dmg[0] + v, st.dmg[1] + v];
     else if (k === 'spell') st.spellAll += v;
     else st[k] = (st[k] || 0) + v;
@@ -266,12 +269,21 @@ function basicAttack(m) {
   if (strike(m, 1)) gainMana(G.stats.manaOnHit + (burning ? G.stats.manaOnHitBurning : 0));
 }
 
+// One roll of your weapon damage: the main hand, plus a share of the offhand
+// weapon's damage if you're dual wielding.
+export function rollWeapon(st) {
+  let d = rint(st.dmg[0], st.dmg[1]);
+  if (st.offDmg) d += D.gear.offhandWeaponShare * rint(st.offDmg[0], st.offDmg[1]);
+  return d;
+}
+export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear.offhandWeaponShare * (st.offDmg[0] + st.offDmg[1]) / 2 : 0);
+
 // Every hit on a monster goes through here. Attacks always hit unless the
 // monster has dodge. Weapon attacks scale by power; spells have a fixed range
 // plus their class's spell bonus (fx.bonus). No bonuses by monster type, by design.
 function strike(m, power, fixed, fx = {}) {
   if (m.def.dodge && chance(m.def.dodge)) { log(`The ${name(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
-  let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rint(G.stats.dmg[0], G.stats.dmg[1]) * power);
+  let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats) * power);
   const crit = chance(G.stats.crit);
   if (crit) d = Math.round(d * D.tuning.critMult);
   if (m.burn) d += G.stats.burningBonus;
@@ -458,12 +470,14 @@ export function useAbility(a, dir) {
 }
 
 // Wear something found on this run. Takes a turn; what you take off goes in the bag.
-export function equipFromBag(uid) {
+// The starting sword is just what you hold with no other weapon, so it never goes in the bag.
+export function equipFromBag(uid, slot) {
   const r = R(), s = G.save, i = r.bag.findIndex(it => it.uid === uid);
   if (i < 0) return false;
-  const it = r.bag.splice(i, 1)[0], old = s.equip[it.slot] || (it.slot === 'weapon' ? startingWeapon() : null);
-  if (old) r.bag.push(old);
-  s.equip[it.slot] = it;
+  const it = r.bag.splice(i, 1)[0];
+  slot = slotsFor(it).includes(slot) ? slot : it.slot;
+  if (s.equip[slot]) r.bag.push(s.equip[slot]);
+  s.equip[slot] = it;
   G.stats = computeStats(s);
   r.hp = Math.min(r.hp, G.stats.maxHp);
   r.mana = Math.min(r.mana, G.stats.maxMana);

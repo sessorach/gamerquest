@@ -8,6 +8,9 @@ declined" with a line on why.
 - Pyromancer talent "Kindling": a Burning enemy that dies gives 2 mana.
 - Dungeons themed around a class unlock (druid grove, burning mine with a
   Pyromancer shrine).
+- Rogue passive or talent that improves dual wielding (a bigger offhand
+  share, or offhand crits).
+- Two-handed weapons: big damage, no offhand item.
 - Inactive or new classes earn bonus XP until they reach your average.
 
 ## Reviewed and declined

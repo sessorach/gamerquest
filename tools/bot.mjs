@@ -12,6 +12,7 @@ for (const n of ['tuning','classes','monsters','dungeons','items','gear','quests
 for (const kv of (process.env.SET||'').split(';').filter(Boolean)) { const [path, v] = kv.split('='); const ks = path.split('.'); let o = D; for (const k of ks.slice(0,-1)) o = o[k]; o[ks.at(-1)] = JSON.parse(v); }
 const g = await import(ROOT + 'js/game.js');
 const { newSave } = await import(ROOT + 'js/save.js');
+const { slotsFor } = await import(ROOT + 'js/gear.js');
 const { G, DIRS } = g;
 
 function bfs(r, from, goal) { // first step toward nearest tile satisfying goal, over seen walkable tiles
@@ -52,7 +53,7 @@ function turn() {
   if (fire >= 10) { const w = abs.find(a => a.shape === 'wildfire' && ready(a)); if (w) return g.useAbility(w); }
   // Score each attack ability by expected damage over enemies it would hit.
   let best = null, bestScore = 0;
-  const avgDmg = a => !a.damage && !a.power ? a.burn.dmg * a.burn.turns : a.damage ? (a.damage[0] + a.damage[1]) / 2 + (st.spell[a.cls] || 0) + (a.burn ? a.burn.dmg * a.burn.turns : 0) : (st.dmg[0] + st.dmg[1]) / 2 * (a.power || 1);
+  const avgDmg = a => !a.damage && !a.power ? a.burn.dmg * a.burn.turns : a.damage ? (a.damage[0] + a.damage[1]) / 2 + (st.spell[a.cls] || 0) + (a.burn ? a.burn.dmg * a.burn.turns : 0) : g.avgWeapon(st) * (a.power || 1);
   for (const a of abs) {
     if (a.shape === 'self') continue;
     if (a.shape === 'around') { const n = adj.length; if (n && (n >= 2 || a.burn) && avgDmg(a) * n > bestScore) { best = [a]; bestScore = avgDmg(a) * n; } continue; }
@@ -64,7 +65,7 @@ function turn() {
       if (n && avgDmg(a) * n > bestScore) { best = [a, d]; bestScore = avgDmg(a) * n; }
     }
   }
-  const basic = (st.dmg[0] + st.dmg[1]) / 2;
+  const basic = g.avgWeapon(st);
   if (best && (bestScore > basic * 1.1 || !adj.length)) { if (want(best[0])) return g.useAbility(best[0], best[1]); }
   if (adj.length) { const t = adj.sort((a, b) => a.hp - b.hp)[0]; return g.move(t.x - p.x, t.y - p.y); }
   // A caster steps to a tile that lines up a shot rather than walking into melee.
@@ -96,6 +97,7 @@ function turn() {
 }
 let STARVED = 0, TURNS = 0;
 const ADJ = [0, 0, 0, 0, 0]; // turns in melee, by enemies adjacent (4 = 4+)
+const GEAR = { dual: 0, gloves: 0 }; // what the bot wears at its first clear
 const FL = {}, POT = []; // Health and mana on arriving at each floor; health potions used per run
 function run(dungeon) {
   let ended = null; G.onEnd = k => ended = k;
@@ -114,11 +116,13 @@ const firstRun = { death: 0, victory: 0, timeout: 0 }, deathFloor = {}, runsToWi
 // Between runs: wear any upgrades, sell the rest, then buy health potions.
 function prep() {
   if (!process.env.NOGEAR) {
-    const score = st => st.maxHp + 0.6 * st.maxMana + 5 * st.armor + 80 * (st.crit + st.dodge) + 1.5 * (st.dmg[0] + st.dmg[1]) + 3 * st.spellAll + 4 * st.manaOnKill + 6 * st.manaOnHit;
+    const score = st => st.maxHp + 0.6 * st.maxMana + 5 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll + 4 * st.manaOnKill + 6 * st.manaOnHit;
     for (const it of [...G.save.stash]) {
-      const now = score(g.computeStats(G.save)), next = { ...G.save, equip: { ...G.save.equip, [it.slot]: it } };
       G.save.stash.splice(G.save.stash.indexOf(it), 1);
-      if (score(g.computeStats(next)) > now) { if (G.save.equip[it.slot]) G.save.gold += 5; G.save.equip = next.equip; }
+      // Try each place the item can go (a weapon fits either hand); keep the best if it beats what's worn.
+      const best = slotsFor(it).map(slot => ({ slot, sc: score(g.computeStats({ ...G.save, equip: { ...G.save.equip, [slot]: it } })) }))
+        .sort((a, b) => b.sc - a.sc)[0];
+      if (best.sc > score(g.computeStats(G.save))) { if (G.save.equip[best.slot]) G.save.gold += 5; G.save.equip = { ...G.save.equip, [best.slot]: it }; }
       else G.save.gold += D.gear.rarity[it.rarity].price + 2 * it.ilvl;
     }
   }
@@ -135,12 +139,13 @@ for (let c = 0; c < CAMPAIGNS; c++) {
     prep();
     const res = run(DUNGEON);
     if (k === 1) { firstRun[res.ended]++; if (res.ended === 'death') deathFloor[res.floor] = (deathFloor[res.floor] || 0) + 1; }
-    if (res.ended === 'victory') { runsToWin.push(k); lvls.push(Object.entries(G.save.xp).map(([id, x]) => g.levelFor(x)).join('/')); break; }
+    if (res.ended === 'victory') { const e = G.save.equip; if (e.offhand?.damage) GEAR.dual++; if (e.gloves) GEAR.gloves++; runsToWin.push(k); lvls.push(Object.entries(G.save.xp).map(([id, x]) => g.levelFor(x)).join('/')); break; }
   }
 }
 const avg = a => (a.reduce((s, x) => s + x, 0) / a.length).toFixed(2);
 console.log('first run:', firstRun, 'death floor on first run:', deathFloor);
 console.log('runs to first clear: avg', avg(runsToWin), 'dist', runsToWin.reduce((o, k) => (o[k] = (o[k] || 0) + 1, o), {}), 'never in 30:', CAMPAIGNS - runsToWin.length);
+console.log('at first clear: dual wielding', GEAR.dual, '· wearing gloves', GEAR.gloves);
 console.log('class levels (Adventurer first) at first clear, sample:', lvls.slice(0, 12).join(' '));
 for (const f in FL) console.log('floor', +f + 1, 'arrive hp%', avg(FL[f].map(x => x[0] * 100)), 'mana%', avg(FL[f].map(x => x[1] * 100)));
 console.log('health potions used per run', avg(POT));
