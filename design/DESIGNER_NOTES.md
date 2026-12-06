@@ -43,6 +43,8 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   proper dungeon, which opens a couple of quests, and from there it's
   more open-ended: **a main quest line plus side quests** unlock the other
   classes. (2026-12-06)
+- **The second dungeon is a classic forest:** wolves, bandits and the
+  like. It's the first "proper" dungeon, after the tutorial. (2026-12-06)
 - **Floors are generated fresh every run.** Hand-made set pieces
   (shrines, quest rooms, vaults) get dropped into generated floors.
   (2026-12-06)
