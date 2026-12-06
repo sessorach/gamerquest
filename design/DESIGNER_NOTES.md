@@ -142,7 +142,8 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
       best. (2026-12-06)
     - **Settled (2026-12-06): passive = +1 mana each time an attack hits
       you; abilities = Iron Strike, War Cry, Brace, Charge, and Bloodlust
-      (quest).** Unlock levels still to set.
+      (quest).** Iron Strike 1, War Cry 3, Brace 6, Charge 10; Bloodlust's
+      quest needs Warrior 8.
     - **Five abilities.** Numbers to tune. (Cleave dropped: enemies rarely
       crowd you.) **Iron Strike** (L1, ~1.3x weapon, and you gain Guard
       equal to the damage dealt; replaced Heavy Strike, which was the
@@ -271,6 +272,12 @@ Trying this to start and seeing where it ends up (2026-12-06):
 - **Talents are parked for now** (2026-12-06). First settle each class's
   five abilities and its passive, and the class-level schedule for
   unlocking them.
+- **Every class unlocks abilities on one schedule: class levels 1, 3, 6
+  and 10, and a fifth from a quest** that needs about class level 8 to
+  take. Front-loaded so a late class is useful within a few runs; every
+  build has its full kit by about character level 15-20, and the levels
+  after that are for talents. (Adventurer is the exception: character
+  levels 1-5.) (2026-12-06)
 - **Every class has a small passive** of its own, like the Warrior's
   mana when hit. (2026-12-06)
 - **Every class has some way to recover mana; some are extra good at it.**

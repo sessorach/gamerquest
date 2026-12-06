@@ -26,14 +26,14 @@
     "abilities": [
       {"id": "iron", "name": "Iron Strike", "level": 1, "mana": 4, "cooldown": 2, "shape": "melee", "power": 1.3, "guard": 1,
         "desc": "Hit an adjacent enemy and gain Guard equal to the damage dealt. Guard soaks up damage before your Health." },
-      {"id": "warcry", "name": "War Cry", "level": 2, "mana": 4, "cooldown": 10, "shape": "shout", "radius": 3, "weaken": {"mult": 0.7, "turns": 5},
+      {"id": "warcry", "name": "War Cry", "level": 3, "mana": 4, "cooldown": 10, "shape": "shout", "radius": 3, "weaken": {"mult": 0.7, "turns": 5},
         "desc": "Every enemy you can see within 3 tiles deals 30% less damage for 5 turns." },
-      {"id": "brace", "name": "Brace", "level": 4, "mana": 4, "cooldown": 10, "shape": "self", "brace": {"mult": 0.5, "turns": 3, "mana": 1},
+      {"id": "brace", "name": "Brace", "level": 6, "mana": 4, "cooldown": 10, "shape": "self", "brace": {"mult": 0.5, "turns": 3, "mana": 1},
         "desc": "Take half damage for 3 turns, and gain 1 mana each time you're hit." },
-      {"id": "charge", "name": "Charge", "level": 6, "mana": 5, "cooldown": 5, "shape": "charge", "range": 5, "power": 1.5, "stun": 1,
+      {"id": "charge", "name": "Charge", "level": 10, "mana": 5, "cooldown": 5, "shape": "charge", "range": 5, "power": 1.5, "stun": 1,
         "desc": "Rush up to 5 tiles to the first enemy in a line, hit it hard and stun it for a turn." },
-      {"id": "bloodlust", "name": "Bloodlust", "level": 1, "quest": true, "mana": 6, "cooldown": 12, "shape": "self", "bloodlust": {"turns": 6, "heal": 2, "mana": 1},
-        "desc": "For 6 turns, every hit you land heals 2 and gives 1 mana. A quest reward; unlocked for now to try it." }
+      {"id": "bloodlust", "name": "Bloodlust", "level": 8, "quest": true, "mana": 6, "cooldown": 12, "shape": "self", "bloodlust": {"turns": 6, "heal": 2, "mana": 1},
+        "desc": "For 6 turns, every hit you land heals 2 and gives 1 mana. A quest reward (the quest needs Warrior level 8); open for now so you can try it." }
     ]
   },
   "pyromancer": {
@@ -45,9 +45,9 @@
     "abilities": [
       {"id": "firebolt", "name": "Firebolt", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 6, "damage": [3, 5], "burn": {"dmg": 2, "turns": 3},
         "desc": "Hit the first enemy in a line, up to 6 tiles away, and set it Burning (2 damage a turn for 3 turns)." },
-      {"id": "nova", "name": "Fire Nova", "level": 2, "mana": 6, "cooldown": 2, "shape": "around", "damage": [3, 5], "burn": {"dmg": 2, "turns": 3},
+      {"id": "nova", "name": "Fire Nova", "level": 3, "mana": 6, "cooldown": 2, "shape": "around", "damage": [3, 5], "burn": {"dmg": 2, "turns": 3},
         "desc": "Burst of flame that hits every enemy next to you and sets them Burning." },
-      {"id": "fireball", "name": "Fireball", "level": 4, "mana": 9, "cooldown": 3, "shape": "ball", "range": 6, "radius": 1, "damage": [5, 8], "burn": {"dmg": 3, "turns": 3},
+      {"id": "fireball", "name": "Fireball", "level": 6, "mana": 9, "cooldown": 3, "shape": "ball", "range": 6, "radius": 1, "damage": [5, 8], "burn": {"dmg": 3, "turns": 3},
         "desc": "Explodes on the first enemy in a line (or at the end of its range), hitting everything in a 3x3 area and setting it Burning." }
     ]
   },
@@ -60,11 +60,11 @@
     "abilities": [
       {"id": "smite", "name": "Smite", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 4, "damage": [3, 5], "vs": {"undead": 2},
         "desc": "Holy damage to the first enemy in a line, up to 4 tiles away. Double damage to undead." },
-      {"id": "mend", "name": "Mend", "level": 1, "mana": 6, "cooldown": 0, "shape": "self", "heal": 0.25,
+      {"id": "mend", "name": "Mend", "level": 3, "mana": 6, "cooldown": 0, "shape": "self", "heal": 0.25,
         "desc": "Heal 25% of your max Health." },
-      {"id": "ward", "name": "Holy Shield", "level": 2, "mana": 5, "cooldown": 8, "shape": "self", "ward": 0.3,
+      {"id": "ward", "name": "Holy Shield", "level": 6, "mana": 5, "cooldown": 8, "shape": "self", "ward": 0.3,
         "desc": "Gain Guard equal to 30% of your max Health. Guard soaks up damage before your Health." },
-      {"id": "renew", "name": "Renew", "level": 4, "mana": 7, "cooldown": 6, "shape": "self", "regen": {"amount": 2, "turns": 6},
+      {"id": "renew", "name": "Renew", "level": 10, "mana": 7, "cooldown": 6, "shape": "self", "regen": {"amount": 2, "turns": 6},
         "desc": "Heal 2 Health a turn for 6 turns (more with Priest level)." }
     ]
   }
