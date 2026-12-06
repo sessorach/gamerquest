@@ -23,4 +23,6 @@ Settled the core design, then built a first playable dungeon run.
 - The first run is now a tutorial: you start as only an Adventurer, the Goblin Warren is 3 floors, and clearing it unlocks the Warrior.
 - No more mana from exploring: mana comes from kills, the stairs and abilities. The Warrior gets mana when it's hit, not when it hits.
 - Adventurer's Kick became Power Strike. No more blue flash when you tap on a phone.
+- Gear can be swapped mid-run from the Bag (B). Dying undoes the swaps for now.
+- Warrior's Heavy Strike became Iron Strike: a hit that gives Guard equal to the damage. Absorbed damage is now called Guard everywhere.
 - Floating damage and heal numbers, a red flash when you're hit, ability tooltips, and an aiming preview that shows where each ability will go.

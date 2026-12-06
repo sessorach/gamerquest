@@ -98,7 +98,7 @@ export function startRun(dungeonId) {
   const s = G.save;
   G.stats = computeStats(s);
   G.run = { dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, pack: { ...s.potions }, found: {}, gold: 0,
-    xp: 0, kills: 0, log: [], fx: [], bag: [], manaThisTurn: 0, ward: 0, regen: null, brace: null, blood: null, kcds: {}, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
+    startEquip: { ...s.equip }, xp: 0, kills: 0, log: [], fx: [], bag: [], manaThisTurn: 0, ward: 0, regen: null, brace: null, blood: null, kcds: {}, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
   log(`You enter ${G.run.dungeon.name}.`, 'big');
   newFloor();
 }
@@ -190,6 +190,7 @@ function strike(m, power, fixed, fx = {}) {
   if (crit) d = Math.round(d * D.tuning.critMult);
   d = Math.max(1, d - (m.def.armor || 0));
   m.hp -= d;
+  if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, Math.round(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   const bl = R().blood;
   if (bl) { heal(bl.heal); gainMana(bl.mana); }
   m.awake = true;
@@ -299,12 +300,12 @@ export function useAbility(a, dir) {
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
-  const fx = { stun: a.stun, push: a.push, burn: a.burn, vs: a.vs, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
+  const fx = { stun: a.stun, push: a.push, burn: a.burn, vs: a.vs, guard: a.guard, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
   const [dx, dy] = dir || [0, 0];
   let done = false;
   if (a.shape === 'self') {
     if (a.heal) heal(Math.round(G.stats.maxHp * a.heal));
-    if (a.ward) { r.ward = Math.max(r.ward, Math.round(G.stats.maxHp * a.ward)); emit(null, `shield ${r.ward}`, '#bfe0ff'); }
+    if (a.ward) { r.ward = Math.max(r.ward, Math.round(G.stats.maxHp * a.ward)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
     if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + (G.stats.spell[a.cls] || 0) }; emit(null, 'renew', '#7ee07a'); }
     if (a.manaGain) gainMana(a.manaGain);
     if (a.brace) { r.brace = { ...a.brace }; emit(null, 'brace', '#d8c8a8'); }
@@ -347,6 +348,20 @@ export function useAbility(a, dir) {
   return endTurn();
 }
 
+// Wear something found on this run. Takes a turn; what you take off goes in the bag.
+export function equipFromBag(uid) {
+  const r = R(), s = G.save, i = r.bag.findIndex(it => it.uid === uid);
+  if (i < 0) return false;
+  const it = r.bag.splice(i, 1)[0], old = s.equip[it.slot] || (it.slot === 'weapon' ? startingWeapon() : null);
+  if (old) r.bag.push(old);
+  s.equip[it.slot] = it;
+  G.stats = computeStats(s);
+  r.hp = Math.min(r.hp, G.stats.maxHp);
+  r.mana = Math.min(r.mana, G.stats.maxMana);
+  log(`You put on ${it.name}.`, 'loot');
+  return endTurn();
+}
+
 export function usePotion(id) {
   const r = R(), c = D.items.consumables[id];
   if (!(r.pack[id] > 0)) { log(`No ${c.name}s left.`); return false; }
@@ -372,7 +387,8 @@ export function interact() {
     if (r.hp > hp) emit(null, `+${r.hp - hp}`, '#7ee07a');
     if (r.mana - mana >= 1) emit(null, `+${Math.floor(r.mana - mana)} mana`, '#7fa8ff');
     log(`Floor ${r.floor + 1}. You catch your breath.`, 'big');
-    writeSave(G.save);
+    // Saved with the gear you came in with: quitting mid-run shouldn't lose what's in the bag.
+    writeSave({ ...G.save, equip: r.startEquip });
     return true;
   }
   if (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y) { endRun('victory'); return true; }
@@ -450,12 +466,12 @@ function monsterAttack(m) {
   if (r.ward) {
     const soak = Math.min(r.ward, dmg);
     r.ward -= soak; dmg -= soak;
-    emit(null, `blocked ${soak}`, '#bfe0ff');
-    if (!dmg) { log(`Your shield absorbs the ${name(m)}'s hit.`, 'good'); return; }
+    emit(null, `guarded ${soak}`, '#bfe0ff');
+    if (!dmg) { log(`Your Guard soaks up the ${name(m)}'s hit.`, 'good'); return; }
   }
   r.hp -= dmg;
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
-  if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = G.stats.wardOnHurt; emit(null, `shield ${r.ward}`, '#bfe0ff'); }
+  if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = G.stats.wardOnHurt; emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   gainMana(G.stats.manaOnHurt);
   log(`The ${name(m)} hits you for ${dmg}.`, 'bad');
   if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
@@ -467,6 +483,8 @@ function endRun(kind) {
   r.over = true;
   r.result = kind;
   if (kind === 'death') {
+    // For now a death also undoes gear swaps made on the run (the real penalty is still open).
+    s.equip = r.startEquip;
     for (const k in r.pack) s.potions[k] = Math.max(0, r.pack[k] - (r.found[k] || 0));
   } else {
     s.potions = { ...r.pack };

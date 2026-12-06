@@ -14,8 +14,6 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - The "proper" second dungeon after the tutorial, and the main quest
   line and side quests that unlock classes. For now a second Warren clear
   unlocks Pyromancer and Priest as a stand-in.
-- Heavy Strike (Warrior) overlaps the Adventurer's Power Strike. Workshop
-  it, maybe toward durability or control.
 - Combat basics still open: the stat list, damage formula, armor.
 - Town: what's in it (bank, shops, quest board, trainer...).
 - A floor timer as a backstop against stalling: probably not needed now
@@ -30,7 +28,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - What each class's own mana recovery is (decided: every class has one,
   engines have the best).
 - Review the drafted Pyromancer and Priest abilities and numbers.
-- Equip gear mid-run, or only in town? Town-only for now (simpler, and
-  makes getting home matter), but finding a better sword on floor 2 and
-  not using it may feel bad.
+- What dying costs for gear you swapped mid-run (decided: swapping
+  mid-run is allowed). Placeholder: a death undoes every swap and loses
+  the bag.
 - Review the gear draft: bases, bonus pool, rarity odds, uniques.

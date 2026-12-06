@@ -55,7 +55,7 @@ const LINES = {
   maxHp: v => `+${v} Health`, maxMana: v => `+${v} mana`, armor: v => `+${v} armor`,
   crit: v => `+${pct(v)} crit chance`, dodge: v => `+${pct(v)} dodge`, damage: v => `+${v} weapon damage`,
   spell: v => `+${v} spell damage`, manaOnKill: v => `+${v} mana per kill`, manaOnHit: v => `+${v} mana per basic hit`,
-  manaOnHitBurning: v => `+${v} mana per basic hit on a Burning enemy`, wardOnHurt: v => `When hit without a shield, gain a ${v}-point shield`,
+  manaOnHitBurning: v => `+${v} mana per basic hit on a Burning enemy`, wardOnHurt: v => `When hit without Guard, gain ${v} Guard`,
 };
 
 export function itemLines(item) {

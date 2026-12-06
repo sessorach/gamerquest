@@ -118,10 +118,11 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
     - **Mana-back-on-crit belongs to the Rogue,** not the Warrior: there's
       no reliable way to get crits early, so it's an optional bonus at
       best. (2026-12-06)
-    - **Five abilities.** Numbers to tune. Heavy Strike stays a plain
-      bread-and-butter big hit for now (to workshop; it overlaps the
-      Adventurer's Power Strike). (Cleave dropped: enemies rarely crowd
-      you.) Heavy Strike (L1, ~1.6x weapon), War Cry
+    - **Five abilities.** Numbers to tune. (Cleave dropped: enemies rarely
+      crowd you.) **Iron Strike** (L1, ~1.3x weapon, and you gain Guard
+      equal to the damage dealt; replaced Heavy Strike, which was the
+      same move as the Adventurer's Power Strike, and feeds durability
+      instead. Not shield-themed, by request), War Cry
       (L2, enemies within 3 tiles deal ~30% less damage for 5 turns),
       Brace (L4, half damage for 3 turns, +1 mana per hit taken),
       Charge (L6, rush up to 5 tiles, stun), Bloodlust (quest, 6 turns:
@@ -269,6 +270,11 @@ Trying this to start and seeing where it ends up (2026-12-06):
 
 ## Gear
 
+- **You can swap gear mid-run** from the bag (takes a turn).
+  (2026-12-06) What a death costs you for gear worn mid-run is still
+  open; for now a death undoes every swap and loses the bag.
+- **Absorb-damage effects are called Guard** (not "shield"), whatever
+  grants them. (2026-12-06)
 - **Mostly random loot, with some hand-made uniques** (Diablo 2 style).
   Everyday drops roll a rarity and bonuses from a small pool of dedicated
   stats (crit, dodge, mana from kills, fire damage...), named simply

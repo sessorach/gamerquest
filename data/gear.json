@@ -37,7 +37,7 @@
     "cleaver":  { "name": "Chief's Cleaver", "base": "axe", "damage": [4, 9], "stats": { "manaOnKill": 2, "maxHp": 4 },
       "desc": "The Goblin Chief's own axe. Kills give 2 extra mana." },
     "martyr":   { "name": "Martyr's Shroud", "base": "jerkin", "stats": { "maxHp": 6, "wardOnHurt": 4 },
-      "desc": "When you're hit and have no shield, gain a 4-point shield." }
+      "desc": "When you're hit and have no Guard, gain 4 Guard." }
   },
   "dropChance": 0.12,
   "floorItems": 1,

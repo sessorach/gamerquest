@@ -1,7 +1,7 @@
 // Screens, HUD, ability bar and input.
 import { D, loadData } from './data.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, needsDir, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE } from './game.js';
+  interact, equipFromBag, needsDir, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
 import { render, view } from './render.js';
 import { itemLines, rarityColor, sellPrice, startingWeapon } from './gear.js';
@@ -77,7 +77,7 @@ function showTown(note = '') {
         <ul class="help">
           <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile.</li>
           <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
-          <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll.</li>
+          <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll, <kbd>B</kbd> your bag (wear what you find).</li>
           <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs.</li>
           <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
         </ul>
@@ -209,7 +209,7 @@ function draw() {
   $('hud').innerHTML = `
     <div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
-    ${r.ward ? `<span class="status ward">Shield ${r.ward}</span>` : ''}${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}
+    ${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <span>${r.gold} gold${r.bag.length ? `, ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found</span>
       <span>${classList(G.save).map(id => `${esc(D.classes[id].name)} ${levelFor(G.save.xp[id] || 0)}`).join(' · ')}</span></div>`;
@@ -222,6 +222,7 @@ function draw() {
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item" data-item="${esc(id)}"><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
+    `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
     (onStairs ? `<button class="ab go" data-go="1"><kbd>Enter</kbd><b>${r.portal ? 'Go home' : 'Descend'}</b></button>` : '');
   $('prompt').textContent = targeting ? `${targeting.name}: ${reach(targeting).toLowerCase()}. Pick a direction (keys or click), Esc to cancel.` : '';
@@ -271,12 +272,14 @@ function direction(d) {
 
 document.addEventListener('keydown', e => {
   if (!G.run || G.run.over || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!$('modal').hidden) { if (e.code === 'Escape' || e.code === 'KeyB') { e.preventDefault(); closeBag(); } return; }
   walking = null;
   const d = KEYS[e.code];
   if (d) { e.preventDefault(); direction(d); return; }
   if (/^Digit[1-8]$/.test(e.code)) { e.preventDefault(); pickAbility(+e.code.slice(5) - 1); return; }
   if (e.code === 'Escape') { targeting = null; draw(); return; }
   if (targeting) return;
+  if (e.code === 'KeyB') { e.preventDefault(); openBag(); return; }
   if (e.code === 'Space' || e.code === 'Period' || e.code === 'Numpad5') { e.preventDefault(); act(wait); return; }
   if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); act(interact); return; }
   for (const [id, c] of Object.entries(D.items.consumables)) if (e.code === `Key${c.key}`) { e.preventDefault(); act(() => usePotion(id)); return; }
@@ -289,6 +292,7 @@ $('bar').addEventListener('click', e => {
   if (b.dataset.ab) pickAbility(+b.dataset.ab);
   else if (b.dataset.item) act(() => usePotion(b.dataset.item));
   else if (b.dataset.wait) act(wait);
+  else if (b.dataset.bag) { openBag(); return; }
   else if (b.dataset.go) act(interact);
   $('cv').focus();
 });
@@ -328,6 +332,7 @@ function tipFor(b) {
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Leave the dungeon now and keep everything you found.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
+  if (b.dataset.bag) return '<b>Bag</b><div>Gear found on this run. You can put it on now; it takes a turn.</div>';
   if (b.dataset.wait) return '<b>Wait</b><div>Skip a turn. Nothing comes back while you wait.</div>';
   return '';
 }
@@ -392,7 +397,27 @@ G.onEnd = kind => {
   $('modal').hidden = false;
   $('home').focus();
 };
-$('modal').addEventListener('click', e => { if (e.target.id === 'home') { $('modal').hidden = true; showTown(); } });
+$('modal').addEventListener('click', e => {
+  if (e.target.id === 'home') { $('modal').hidden = true; showTown(); }
+  if (e.target.id === 'closebag') closeBag();
+  if (e.target.dataset.wear) { closeBag(); act(() => equipFromBag(e.target.dataset.wear)); }
+});
+
+// ---- the bag: gear found on this run, which you can put on mid-run ----
+
+function openBag() {
+  const r = G.run;
+  if (!r || r.over) return;
+  targeting = null;
+  $('modal').innerHTML = `<div class="card bag"><h2>Bag</h2>
+    ${r.bag.length ? r.bag.map(it => `<div class="gear">${itemHtml(it, `<button data-wear="${esc(it.uid)}">Equip (takes a turn)</button>`, compare(it))}</div>`).join('')
+      : '<p class="muted">Nothing found yet. Gear you pick up goes here.</p>'}
+    <p class="muted small">Found items are lost if you die, and for now any swaps are undone too.</p>
+    <button class="big" id="closebag">Close</button></div>`;
+  $('modal').hidden = false;
+  $('closebag').focus();
+}
+function closeBag() { $('modal').hidden = true; $('cv').focus(); }
 
 window.addEventListener('resize', () => G.run && draw());
 
