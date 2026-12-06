@@ -92,6 +92,11 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   Necromancer, Paladin. (2026-12-06)
 - **Each class has basic abilities that unlock with its level, plus a
   talent tree.** (2026-12-06)
+- **Talent trees are classic WoW style:** talents with ranks, deeper rows
+  unlocking as you spend points in the tree, a signature talent at the
+  bottom. Smaller than WoW's: a capstone around 31 points at most,
+  probably lower, since there are so many class combinations to design
+  for. Where the points come from is still open. (2026-12-06)
 
 ## Abilities and mana
 
