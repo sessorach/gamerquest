@@ -16,7 +16,8 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   line and side quests that unlock classes. For now a Briarwood clear
   unlocks Pyromancer and Priest as a stand-in.
 - Combat basics still open: the stat list, damage formula, armor.
-- Town: what's in it (bank, shops, quest board, trainer...).
+- Town: an actual map with a bank, store, quest board and so on, and
+  what the economy looks like (later).
 - A floor timer as a backstop against stalling: probably not needed now
   that neither Health nor mana regenerates by waiting. Only cooldowns
   still tick while you wait; revisit if that gets abused in play.

@@ -65,6 +65,15 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
     doesn't open more. Clearing the Briarwood opens slot 2 and, as a
     stand-in until quests exist, unlocks Pyromancer and Priest.
     (2026-12-06)
+- **Quests come from both a board in town and finds in the dungeon.**
+  The board lists short goals tied to a dungeon (kill a boss, bring
+  something back from a floor, find a shrine), what they need (e.g.
+  Warrior level 8) and their reward (a class, a quest ability, gold or
+  an item); main-line quests are marked apart from side quests and open
+  new dungeons. In dungeons, Mystery Dungeon style, you can also stumble
+  on quests: a hurt traveller, a shrine offering a trial. (2026-12-06)
+- **Town gets a real map later** (bank, store and so on), along with the
+  economy. Not now. (2026-12-06)
 - **Floors are generated fresh every run.** Hand-made set pieces
   (shrines, quest rooms, vaults) get dropped into generated floors.
   (2026-12-06)
