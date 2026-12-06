@@ -163,9 +163,29 @@ Trying this to start and seeing where it ends up (2026-12-06):
   catch-up worry for newly unlocked classes.
 - **Points refund when a class is swapped out in town, and respec in town
   is free.** Points never get stranded in a benched tree.
+- **No talents that only matter in town** (sell prices, shop discounts).
+  Respec is free in town, so you'd swap them in to shop and back out.
+  Talents act during runs. (2026-12-06)
 - **35 talent points at max level,** for now. That's a capstone plus a
   second class's third highlight (19 + 16), and never two capstones.
   Going deep means giving something up. (2026-12-06)
+- **Adventurer tree, first draft** (numbers are placeholders; the
+  designer had no objection beyond dropping a sell-price talent):
+  - T1: Prospector (+10% gold/rank), Quick Study (+4% XP/rank).
+  - T2: Keen Eye (better magic+ odds), Deep Pockets (+1 potion of each
+    kind carried/rank). Highlight **Scout**: stairs shown on arrival.
+  - T3: Hardy (+3% max Health/rank), Lucky (+1% crit and dodge/rank).
+  - T4: Forager (+10%/rank chance of an extra potion each floor), Field
+    Medic (potions heal +10%/rank). Highlight **Tumble**: Kick also hops
+    you 1 tile back.
+  - T5: Treasure Hunter (+1 item level/rank), Second Breath (Catch
+    Breath +1 mana/rank).
+  - T6: Scavenger (bigger gold piles), Old Hand (Adventurer cooldowns -1
+    turn/rank). Highlight **Magpie**: gold and potions in sight come to
+    you when a floor is cleared.
+  - Capstone **Fortune's Favor**: one rare-or-better item guaranteed per
+    run.
+  - Adventurer highlights can be utility rather than ability changes.
 - **Max character level 40.** Levels 1-5 each give a basic Adventurer
   ability (5 in all, the class maximum). From level 6 on, every level
   gives one talent point: levels 6-40 are exactly the 35 points.
