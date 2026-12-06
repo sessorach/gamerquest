@@ -106,6 +106,13 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
     mana from hitting and being hit. **Its two mechanics are momentum
     (the mana engine: hits, crits and kills feeding mana) and defense
     (armor, blocking, mana from being hit).** (2026-12-06)
+    - **Five abilities, dedicated offense, defense and regen** (Cleave
+      dropped: enemies rarely crowd you). Numbers to tune:
+      Heavy Strike (L1, ~1.6x weapon, a crit gives +2 mana), War Cry
+      (L2, enemies within 3 tiles deal ~30% less damage for 5 turns),
+      Brace (L4, half damage for 3 turns, +1 mana per hit taken),
+      Charge (L6, rush up to 5 tiles, stun), Bloodlust (quest, 6 turns:
+      each hit lands heals 2 and gives +1 mana). (2026-12-06)
   - **Rogue:** crits, poison, stealth, backstabs. Engine: mana from crits
     and kills.
   - **Ranger:** bows, traps, a pet. Thrifty: cheap abilities, some free on
