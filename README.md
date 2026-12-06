@@ -15,3 +15,4 @@ Settled the core design, then built a first playable dungeon run.
 - Town, the five-floor Goblin Warren, and the Fighter.
 - Mana comes from exploring and fighting, not waiting; Health doesn't come back on its own.
 - Difficulty checked with a bot: you'll probably fall to the Goblin Chief once.
+- Floating damage and heal numbers, a red flash when you're hit, ability tooltips, and an aiming preview that shows where each ability will go.

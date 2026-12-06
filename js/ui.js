@@ -7,7 +7,7 @@ import { render, view } from './render.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-let targeting = null, walking = null;
+let targeting = null, hoverDir = null, walking = null, raf = 0, lastHp = null;
 
 const KEYS = {
   ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0],
@@ -104,6 +104,7 @@ $('town').addEventListener('click', e => {
 
 function enterDungeon(id) {
   startRun(id);
+  lastHp = null; targeting = null;
   $('town').hidden = true;
   $('game').hidden = false;
   $('modal').hidden = true;
@@ -127,18 +128,35 @@ function draw() {
   $('bar').innerHTML = abilities().map((a, i) => {
     const cd = r.cds[a.id] || 0, short = r.mana < a.mana;
     return `<button class="ab ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a ? 'on' : ''}" data-ab="${i}"
-      title="${esc(a.name)}: ${esc(a.desc)}"><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
+><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
       <small>${a.locked ? `Lv ${a.level}` : `${a.mana} mp`}</small>${cd > 0 ? `<em>${cd}</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
-    <button class="ab item" data-item="${esc(id)}" title="${esc(c.name)}"><kbd>${esc(c.key)}</kbd>
+    <button class="ab item" data-item="${esc(id)}"><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
-    `<button class="ab item" data-wait="1" title="Wait a turn"><kbd>Spc</kbd><b>Wait</b></button>` +
+    `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
     (onStairs ? `<button class="ab go" data-go="1"><kbd>Enter</kbd><b>${r.portal ? 'Go home' : 'Descend'}</b></button>` : '');
-  $('prompt').textContent = targeting ? `${targeting.name}: pick a direction (Esc to cancel)` : '';
+  $('prompt').textContent = targeting ? `${targeting.name}: ${reach(targeting).toLowerCase()}. Pick a direction (keys or click), Esc to cancel.` : '';
   $('prompt').hidden = !targeting;
   $('log').innerHTML = r.log.slice(-6).map(l => `<div class="${l.cls}">${esc(l.msg)}</div>`).join('');
+  if (lastHp !== null && r.hp < lastHp) { const m = $('hud').querySelector('.hp'); m.classList.add('hurt'); }
+  lastHp = r.hp;
   // Last, so the map is measured after the HUD and bar have settled their height.
-  render($('cv'), !!targeting);
+  paint();
+}
+
+// Redraw the map, and keep redrawing while floating text is still moving.
+function paint() {
+  if (!G.run) return;
+  const busy = render($('cv'), targeting && { a: targeting, hover: hoverDir });
+  if (busy && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); });
+}
+
+// What an ability's shape means, in words, for the tooltip and the aiming prompt.
+function reach(a) {
+  return { self: 'On yourself', around: 'Hits every enemy next to you',
+    melee: 'An enemy next to you, in the direction you pick',
+    line: `The first enemy in a straight line, up to ${a.range} tiles`,
+    charge: `Rush along a straight line, up to ${a.range} tiles, to the first enemy` }[a.shape];
 }
 
 function act(fn) {
@@ -150,7 +168,8 @@ function act(fn) {
 function pickAbility(i) {
   const a = abilities()[i];
   if (!a) return;
-  if (needsDir(a) && !a.locked && !(G.run.cds[a.id] > 0) && G.run.mana >= a.mana) { targeting = a; draw(); return; }
+  if (targeting === a) { targeting = null; draw(); return; }
+  if (needsDir(a) && !a.locked && !(G.run.cds[a.id] > 0) && G.run.mana >= a.mana) { targeting = a; hoverDir = null; draw(); return; }
   act(() => useAbility(a));
 }
 
@@ -197,6 +216,40 @@ $('cv').addEventListener('click', e => {
   const path = findPath(tx, ty);
   if (path) { walking = path; walkStep(); }
 });
+
+// While aiming, the direction under the mouse lights up its path.
+$('cv').addEventListener('mousemove', e => {
+  if (!targeting || !G.run) return;
+  const rect = $('cv').getBoundingClientRect();
+  const tx = Math.floor((e.clientX - rect.left + view.ox) / view.ts), ty = Math.floor((e.clientY - rect.top + view.oy) / view.ts);
+  const d = [Math.sign(tx - G.run.p.x), Math.sign(ty - G.run.p.y)];
+  const next = d[0] || d[1] ? d : null;
+  if (String(next) !== String(hoverDir)) { hoverDir = next; paint(); }
+});
+
+// Tooltips on the bar: what a button does, before you press it.
+function tipFor(b) {
+  if (b.dataset.ab) {
+    const a = abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
+    const cost = a.locked ? `Unlocks at ${cls} level ${a.level}` : [`${a.mana} mana`, a.cooldown ? `${a.cooldown} turn cooldown` : 'no cooldown'].join(' · ');
+    return `<b>${esc(a.name)}</b> <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>`;
+  }
+  if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
+    const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Leave the dungeon now and keep everything you found.';
+    return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
+  if (b.dataset.wait) return '<b>Wait</b><div>Skip a turn. Nothing comes back while you wait.</div>';
+  return '';
+}
+$('bar').addEventListener('mouseover', e => {
+  const b = e.target.closest('button'), tip = $('tip');
+  if (!b) { tip.hidden = true; return; }
+  tip.innerHTML = tipFor(b);
+  tip.hidden = !tip.innerHTML;
+  const br = b.getBoundingClientRect();
+  tip.style.left = `${Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, br.left + br.width / 2 - tip.offsetWidth / 2))}px`;
+  tip.style.top = `${br.top - tip.offsetHeight - 8}px`;
+});
+$('bar').addEventListener('mouseleave', () => { $('tip').hidden = true; });
 
 const anyAwake = () => G.run.monsters.some(m => G.run.vis[m.y * G.run.map.w + m.x]);
 

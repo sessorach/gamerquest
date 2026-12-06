@@ -1,11 +1,15 @@
 // Placeholder art: coloured tiles, and creatures as lettered discs.
 import { D } from './data.js';
-import { G, DIRS } from './game.js';
+import { G, DIRS, abilityPath } from './game.js';
 import { WALL } from './map.js';
 
 export const view = { ts: 32, ox: 0, oy: 0 };
 
-export function render(cv, targeting) {
+const FX_MS = 900, FLASH_MS = 320;
+
+// aim: { a: the ability being aimed, hover: [dx, dy] or null }.
+// Returns true while feedback is still animating, so the caller keeps drawing.
+export function render(cv, aim, now = performance.now()) {
   const ctx = cv.getContext('2d'), r = G.run, m = r.map;
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
@@ -69,12 +73,61 @@ export function render(cv, targeting) {
   }
   glyph(r.p.x, r.p.y, '@', '#4aa3ff', '#04121f', 0.4);
 
-  if (targeting) {
-    ctx.strokeStyle = '#ffd25a'; ctx.lineWidth = 2;
-    for (const [dx, dy] of DIRS) {
-      const x = r.p.x + dx, y = r.p.y + dy;
-      ctx.strokeRect(x * ts - ox + 3, y * ts - oy + 3, ts - 6, ts - 6);
+  if (aim) drawAim(ctx, aim, ts, ox, oy);
+  return drawFx(ctx, r, ts, ox, oy, W, H, now);
+}
+
+// Every direction the ability could go, like a sea mine's spikes, with the
+// hovered one bright and its target marked.
+function drawAim(ctx, { a, hover }, ts, ox, oy) {
+  for (const d of DIRS) {
+    const { tiles, target } = abilityPath(a, d), on = hover && hover[0] === d[0] && hover[1] === d[1];
+    for (const [x, y] of tiles) {
+      const hit = target && target.x === x && target.y === y;
+      ctx.fillStyle = hit ? (on ? 'rgba(255,80,60,.55)' : 'rgba(255,80,60,.25)') : (on ? 'rgba(255,210,90,.45)' : 'rgba(255,210,90,.13)');
+      ctx.fillRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4);
+      if (on) { ctx.strokeStyle = hit ? '#ff6a50' : '#ffd25a'; ctx.lineWidth = 2; ctx.strokeRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4); ctx.lineWidth = 1; }
     }
-    ctx.lineWidth = 1;
   }
+}
+
+function drawFx(ctx, r, ts, ox, oy, W, H, now) {
+  // Texts landing on the same tile in one turn start a little apart, so they stack instead of overlapping.
+  const queued = new Map();
+  for (const f of r.fx) if (!f.t0) { const n = (queued.get(f.who) ?? -1) + 1; queued.set(f.who, n); f.t0 = now + 140 * n; }
+  r.fx = r.fx.filter(f => now - f.t0 < FX_MS);
+  let hurt = 0;
+  for (const f of r.fx) {
+    const age = now - f.t0;
+    if (age < 0) continue;
+    const at = f.who || r.p, cx = at.x * ts - ox + ts / 2, cy = at.y * ts - oy + ts / 2;
+    if (f.flash && age < FLASH_MS) {
+      const k = 1 - age / FLASH_MS;
+      if (f.flash === 'hurt') {
+        hurt = Math.max(hurt, k);
+        ctx.strokeStyle = `rgba(255,50,40,${k})`; ctx.lineWidth = Math.max(3, ts * 0.12);
+        const s = ts * 0.32;
+        ctx.beginPath(); ctx.moveTo(cx - s, cy - s); ctx.lineTo(cx + s, cy + s); ctx.moveTo(cx + s, cy - s); ctx.lineTo(cx - s, cy + s); ctx.stroke();
+        ctx.lineWidth = 1;
+      } else {
+        ctx.strokeStyle = `rgba(255,255,255,${k})`; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy, ts * (0.4 + 0.2 * (1 - k)), 0, 7); ctx.stroke();
+        ctx.lineWidth = 1;
+      }
+    }
+    const p = age / FX_MS;
+    ctx.globalAlpha = p < 0.7 ? 1 : 1 - (p - 0.7) / 0.3;
+    ctx.font = `bold ${Math.round(Math.max(14, ts * 0.42))}px system-ui, sans-serif`;
+    ctx.lineWidth = 4; ctx.strokeStyle = '#000';
+    const ty = cy - ts * 0.45 - p * ts * 0.9;
+    ctx.strokeText(f.text, cx, ty); ctx.fillStyle = f.color; ctx.fillText(f.text, cx, ty);
+    ctx.globalAlpha = 1; ctx.lineWidth = 1;
+  }
+  // A red edge around the screen when you take a hit.
+  if (hurt) {
+    const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.7);
+    g.addColorStop(0, 'rgba(200,0,0,0)'); g.addColorStop(1, `rgba(200,0,0,${0.45 * hurt})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  return r.fx.length > 0;
 }

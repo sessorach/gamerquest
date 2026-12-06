@@ -47,8 +47,19 @@ const itemAt = (x, y) => R().items.find(i => i.x === x && i.y === y);
 const name = m => m.def.name;
 export const needsDir = a => ['melee', 'line', 'charge'].includes(a.shape);
 
-function gainMana(n) { const r = R(); r.mana = Math.min(G.stats.maxMana, r.mana + n); }
-function heal(n) { const r = R(); r.hp = Math.min(G.stats.maxHp, r.hp + n); }
+// Visual feedback for the UI to animate: floating text and hit flashes on a
+// tile. Rules never read these.
+// who: the monster it happened to, or null for the player; the text follows them as they move.
+export function emit(who, text, color, flash = '') { R().fx.push({ who, text, color, flash, t0: 0 }); }
+
+// Mana gained during one turn is shown once, at the end of the turn, so walking
+// over new tiles doesn't spam "+0.15".
+function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + n); r.manaThisTurn += r.mana - before; }
+function heal(n) {
+  const r = R(), before = r.hp;
+  r.hp = Math.min(G.stats.maxHp, r.hp + n);
+  if (r.hp > before) emit(null, `+${r.hp - before}`, '#7ee07a');
+}
 
 // ---- starting a run and building floors ----
 
@@ -56,7 +67,7 @@ export function startRun(dungeonId) {
   const s = G.save;
   G.stats = computeStats(s);
   G.run = { dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, pack: { ...s.potions }, found: {}, gold: 0,
-    xp: 0, kills: 0, log: [], hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
+    xp: 0, kills: 0, log: [], fx: [], manaThisTurn: 0, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
   log(`You enter ${G.run.dungeon.name}.`, 'big');
   newFloor();
 }
@@ -134,16 +145,17 @@ function basicAttack(m) { if (strike(m, 1)) gainMana(G.stats.manaOnHit); }
 // Every hit on a monster goes through here. Attacks always hit unless the
 // monster has dodge.
 function strike(m, power, fixed, fx = {}) {
-  if (m.def.dodge && chance(m.def.dodge)) { log(`The ${name(m)} dodges.`); return false; }
+  if (m.def.dodge && chance(m.def.dodge)) { log(`The ${name(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
   let d = fixed ? rint(fixed[0], fixed[1]) : Math.round(rint(G.stats.dmg[0], G.stats.dmg[1]) * power);
   const crit = chance(G.stats.crit);
   if (crit) d = Math.round(d * D.tuning.critMult);
   d = Math.max(1, d - (m.def.armor || 0));
   m.hp -= d;
   m.awake = true;
+  emit(m, crit ? `${d}!` : `${d}`, crit ? '#ffb347' : '#ffffff', 'hit');
   log(`${crit ? 'Critical! ' : ''}You hit the ${name(m)} for ${d}.`, crit ? 'crit' : '');
   if (m.hp <= 0) { kill(m); return true; }
-  if (fx.stun) m.stun = Math.max(m.stun, fx.stun);
+  if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); emit(m, 'stunned', '#ffe680'); }
   if (fx.push) push(m, fx.push);
   const s = m.def.summon;
   if (s && !m.summoned && m.hp <= m.def.hp * s.at) {
@@ -194,6 +206,7 @@ function gainXp(xp) {
     const now = levelFor(s.xp[id]);
     if (now > old) {
       log(`${D.classes[id].name} reaches level ${now}!`, 'big');
+      emit(null, `${D.classes[id].name} ${now}!`, '#e0a83a');
       for (const a of D.classes[id].abilities) if (a.level > old && a.level <= now) log(`New ability: ${a.name}.`, 'big');
     }
   }
@@ -202,6 +215,21 @@ function gainXp(xp) {
   G.stats = computeStats(s);
   r.hp += G.stats.maxHp - before.maxHp;
   r.mana += G.stats.maxMana - before.maxMana;
+}
+
+// The tiles an aimed ability passes over in one direction, stopping at a wall
+// or at the first enemy (the target). Shared by the rules and the aiming preview.
+export function abilityPath(a, [dx, dy]) {
+  const r = R(), range = a.shape === 'melee' ? 1 : a.range, tiles = [];
+  let x = r.p.x, y = r.p.y, target = null;
+  for (let i = 1; i <= range; i++) {
+    x += dx; y += dy;
+    if (!walkable(x, y)) break;
+    tiles.push([x, y]);
+    target = monAt(x, y) || null;
+    if (target) break;
+  }
+  return { tiles, target };
 }
 
 export function useAbility(a, dir) {
@@ -227,16 +255,9 @@ export function useAbility(a, dir) {
     strike(m, a.power, a.damage, fx);
     done = true;
   } else if (a.shape === 'line' || a.shape === 'charge') {
-    let x = r.p.x, y = r.p.y, target = null, steps = 0;
-    for (let i = 1; i <= a.range; i++) {
-      const nx = x + dx, ny = y + dy;
-      if (!walkable(nx, ny)) break;
-      const m = monAt(nx, ny);
-      if (m) { target = m; break; }
-      x = nx; y = ny; steps++;
-    }
+    const { tiles, target } = abilityPath(a, dir);
     if (!target) { log('No target that way.'); return false; }
-    if (a.shape === 'charge') for (let i = 0; i < steps; i++) stepTo(r.p.x + dx, r.p.y + dy);
+    if (a.shape === 'charge') for (let i = 0; i < tiles.length - 1; i++) stepTo(r.p.x + dx, r.p.y + dy);
     strike(target, a.power, a.damage, fx);
     done = true;
   }
@@ -262,9 +283,14 @@ export function interact() {
   const r = R();
   if (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) {
     r.floor++;
+    const hp = r.hp, mana = r.mana;
     heal(Math.round(G.stats.maxHp * D.tuning.stairsHeal));
     gainMana(Math.round(G.stats.maxMana * D.tuning.stairsMana));
     newFloor();
+    // Feedback belongs on the new floor, at the new spot.
+    r.fx = []; r.manaThisTurn = 0;
+    if (r.hp > hp) emit(null, `+${r.hp - hp}`, '#7ee07a');
+    if (r.mana - mana >= 1) emit(null, `+${Math.floor(r.mana - mana)} mana`, '#7fa8ff');
     log(`Floor ${r.floor + 1}. You catch your breath.`, 'big');
     writeSave(G.save);
     return true;
@@ -279,6 +305,8 @@ function endTurn() {
   const r = R();
   for (const k in r.cds) if (r.cds[k] > 0) r.cds[k]--;
   monstersAct();
+  if (r.manaThisTurn >= 1) emit(null, `+${Math.floor(r.manaThisTurn)} mana`, '#7fa8ff');
+  r.manaThisTurn = 0;
   if (!r.over) updateFov();
   return true;
 }
@@ -322,9 +350,10 @@ function monstersAct() {
 
 function monsterAttack(m) {
   const r = R();
-  if (chance(G.stats.dodge)) { log(`You dodge the ${name(m)}.`, 'good'); return; }
+  if (chance(G.stats.dodge)) { log(`You dodge the ${name(m)}.`, 'good'); emit(null, 'dodge', '#c8c0b0'); return; }
   const dmg = Math.max(1, rint(m.def.damage[0], m.def.damage[1]) - G.stats.armor);
   r.hp -= dmg;
+  emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
   gainMana(G.stats.manaOnHurt);
   log(`The ${name(m)} hits you for ${dmg}.`, 'bad');
   if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
