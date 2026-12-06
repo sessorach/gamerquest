@@ -140,6 +140,9 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
     - **Mana-back-on-crit belongs to the Rogue,** not the Warrior: there's
       no reliable way to get crits early, so it's an optional bonus at
       best. (2026-12-06)
+    - **Settled (2026-12-06): passive = +1 mana each time an attack hits
+      you; abilities = Iron Strike, War Cry, Brace, Charge, and Bloodlust
+      (quest).** Unlock levels still to set.
     - **Five abilities.** Numbers to tune. (Cleave dropped: enemies rarely
       crowd you.) **Iron Strike** (L1, ~1.3x weapon, and you gain Guard
       equal to the damage dealt; replaced Heavy Strike, which was the
@@ -265,6 +268,9 @@ Trying this to start and seeing where it ends up (2026-12-06):
   regenerate mana than the casters, and that's part of their appeal. A
   Warrior/Pyromancer build is a Warrior feeding the Pyromancer's mana, not
   just a tank next to a damage dealer. (2026-12-06)
+- **Talents are parked for now** (2026-12-06). First settle each class's
+  five abilities and its passive, and the class-level schedule for
+  unlocking them.
 - **Every class has a small passive** of its own, like the Warrior's
   mana when hit. (2026-12-06)
 - **Every class has some way to recover mana; some are extra good at it.**
