@@ -36,7 +36,7 @@ function turn() {
   const low = r.hp < st.maxHp * 0.4;
   const vis = r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]);
   const adj = vis.filter(m => Math.abs(m.x - p.x) <= 1 && Math.abs(m.y - p.y) <= 1);
-  TURNS++;
+  TURNS++; if (adj.length) ADJ[Math.min(adj.length, 4)]++;
   if (low) { const h = abs.find(a => a.heal && a.shape === 'self'); if (h && want(h)) return g.useAbility(h); if (r.pack.health > 0) return g.usePotion('health'); }
   if (adj.length && !r.ward) { const w = self(a => a.ward); if (w) return g.useAbility(w); }
   if (r.hp < st.maxHp * 0.7 && !r.regen) { const rg = self(a => a.regen); if (rg) return g.useAbility(rg); }
@@ -85,7 +85,7 @@ function turn() {
   if (r.stairs) { if (p.x === r.stairs.x && p.y === r.stairs.y) return g.interact(); const s2 = bfs(r, p, (x, y) => x === r.stairs.x && y === r.stairs.y); if (s2) return g.move(...s2); }
   return g.wait();
 }
-let STARVED = 0, TURNS = 0;
+let STARVED = 0, TURNS = 0; const ADJ = [0, 0, 0, 0, 0]; // turns in melee, by enemies adjacent (4 = 4+)
 function run() {
   let ended = null; G.onEnd = k => ended = k;
   g.startRun('warren');
@@ -130,4 +130,6 @@ console.log('levels (adv/warrior) at first clear, sample:', lvls.slice(0, 12).jo
 
 for (const f in FL) console.log('floor', +f+1, 'arrive hp%', avg(FL[f].map(x=>x[0]*100)), 'mana%', avg(FL[f].map(x=>x[1]*100)));
 console.log('health potions used per run', avg(POT));
+const melee = ADJ.reduce((a, b) => a + b);
+console.log('turns in melee:', (100 * melee / TURNS).toFixed(0) + '%; of those, enemies adjacent 1/2/3/4+:', ADJ.slice(1).map(n => (100 * n / melee).toFixed(0) + '%').join(' / '));
 console.log('turns an ability was wanted but mana was short:', (100 * STARVED / TURNS).toFixed(1) + '%');

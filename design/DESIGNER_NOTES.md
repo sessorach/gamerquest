@@ -315,6 +315,12 @@ Trying this to start and seeing where it ends up (2026-12-06):
   Warrior+Pyromancer 1.4 to 1.3), since a death loses the run's finds and
   the first clear comes within a couple of runs. It should matter more
   over a longer game with more dungeons.
+- **Finding: enemies rarely crowd you (2026-12-06).** Bot, 60 campaigns:
+  you're in melee about 6-9% of turns, and in ~90% of those only one
+  enemy is adjacent (2 adjacent ~10%, 3+ about 1%). Monsters trickle in
+  through corridors. Adjacent AoE like Cleave is rarely worth a slot at
+  this density; ranged blasts (Fireball) catch more. Packs or rooms that
+  wake all at once would change this.
 - **Finding: with only Warrior, mana is never short.** The bot arrives on
   each floor at 90-100% mana. Warrior is an engine with nothing to spend
   on; the mana squeeze should show up once Pyromancer (a spender) is in.
