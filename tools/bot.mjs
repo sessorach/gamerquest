@@ -7,7 +7,7 @@ import fs from 'fs';
 const ROOT = new URL('../', import.meta.url).pathname;
 globalThis.localStorage = { getItem: () => null, setItem: () => {} };
 const { D } = await import(ROOT + 'js/data.js');
-for (const n of ['tuning','classes','monsters','dungeons','items','gear']) D[n] = JSON.parse(fs.readFileSync(`${ROOT}data/${n}.json`));
+for (const n of ['tuning','classes','monsters','dungeons','items','gear','quests']) D[n] = JSON.parse(fs.readFileSync(`${ROOT}data/${n}.json`));
 // SET='monsters.goblin.hp=12;tuning.manaPerKill=1' overrides data for one run
 for (const kv of (process.env.SET||'').split(';').filter(Boolean)) { const [path, v] = kv.split('='); const ks = path.split('.'); let o = D; for (const k of ks.slice(0,-1)) o = o[k]; o[ks.at(-1)] = JSON.parse(v); }
 const g = await import(ROOT + 'js/game.js');

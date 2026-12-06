@@ -62,9 +62,8 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
     range 6, starts with 3 wolves, howls for 3 more at half Health).
     Stats and item scaling to be worked out later.
   - **Slots count different dungeons cleared,** so replaying the Warren
-    doesn't open more. Clearing the Briarwood opens slot 2 and, as a
-    stand-in until quests exist, unlocks Pyromancer and Priest.
-    (2026-12-06)
+    doesn't open more. Clearing the Briarwood opens slot 2. Classes now
+    come from quests, not from clears. (2026-12-06)
 - **Quests come from both a board in town and finds in the dungeon.**
   The board lists short goals tied to a dungeon (kill a boss, bring
   something back from a floor, find a shrine), what they need (e.g.
@@ -72,6 +71,21 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   an item); main-line quests are marked apart from side quests and open
   new dungeons. In dungeons, Mystery Dungeon style, you can also stumble
   on quests: a hurt traveller, a shrine offering a trial. (2026-12-06)
+- **First quest set, built (2026-12-06):** The Warren (main: clear it,
+  get the Warrior); The Bandit Captain (main, board: kill her, 100 gold,
+  will open the next dungeon); The Lost Pilgrim (board: pray at her
+  shrine on Briarwood floors 1-4, get the Priest); The Scorched Hermit
+  (met in the Briarwood on floors 2-4: bring back the Fire Opal a Bandit
+  Archer drops, get the Pyromancer); and one trial per class at class
+  level 8 for its quest ability: Iron Will (clear the Briarwood with no
+  potions: Bloodlust), Trial by Fire (the Captain dies Burning:
+  Firestorm), The Vigil (never below half Health: Consecrate).
+  - Quest abilities are now locked until earned (no longer open for
+    testing).
+  - Quest characters block a tile; meeting them is free, and bumping into
+    them again swaps places so they can't seal off a gap.
+  - Quest items are lost if you die, like other finds; quests completed
+    mid-run (shrine, hermit) stay done.
 - **Town gets a real map later** (bank, store and so on), along with the
   economy. Not now. (2026-12-06)
 - **Floors are generated fresh every run.** Hand-made set pieces

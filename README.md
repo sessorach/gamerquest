@@ -23,6 +23,7 @@ Settled the core design, then built a first playable dungeon run.
 - The first run is now a tutorial: you start as only an Adventurer, the Goblin Warren is 3 floors, and clearing it unlocks the Warrior.
 - No more mana from exploring: mana comes from kills, the stairs and abilities. The Warrior gets mana when it's hit, not when it hits.
 - Adventurer's Kick became Power Strike. No more blue flash when you tap on a phone.
+- Quests: a board in town plus a hermit you can meet in the Briarwood. They unlock the Priest and Pyromancer and the three quest abilities, and send you after the Bandit Captain.
 - Every class learns abilities at class levels 1, 3, 6 and 10, plus one from a quest.
 - Pyromancer settled: Firebolt, Fireball, Immolate, Wildfire and Firestorm (quest), and its hits do extra damage to Burning enemies.
 - Priest settled: Smite, Mend, Blessing, Renew and Consecrate (quest). Healing past full becomes Guard if you have none.

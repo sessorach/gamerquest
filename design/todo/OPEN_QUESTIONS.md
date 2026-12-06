@@ -12,9 +12,8 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   then a third). Confirm once there are more dungeons.
 - Talent trees (parked): class-level gates per tier, then each class's
   tree. Layout, budget and levels are decided; all four kits are settled.
-- The forest's quest (the Bandit Captain is its target), and the main quest
-  line and side quests that unlock classes. For now a Briarwood clear
-  unlocks Pyromancer and Priest as a stand-in.
+- What the Bandit Captain quest opens (the third dungeon), and the main
+  quest line beyond it.
 - Combat basics still open: the stat list, damage formula, armor.
 - Town: an actual map with a bank, store, quest board and so on, and
   what the economy looks like (later).

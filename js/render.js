@@ -70,10 +70,13 @@ export function render(cv, aim, now = performance.now()) {
   }
   if (r.ground) { const g = r.ground; ctx.fillStyle = 'rgba(255,230,120,.16)';
     ctx.fillRect((g.x - g.radius) * ts - ox, (g.y - g.radius) * ts - oy, (2 * g.radius + 1) * ts, (2 * g.radius + 1) * ts); }
+  if (r.shrine && seenAt(r.shrine.x, r.shrine.y)) glyph(r.shrine.x, r.shrine.y, '+', '#f0e6a0', '#3a3010', 0.4);
+  if (r.npc && seenAt(r.npc.x, r.npc.y)) glyph(r.npc.x, r.npc.y, r.npc.glyph, r.npc.color, '#111', 0.38);
   if (r.portal) glyph(r.portal.x, r.portal.y, 'O', '#8a5cf0', '#fff', 0.46);
   for (const it of r.items) {
     if (!visAt(it.x, it.y)) continue;
-    if (it.gold) glyph(it.x, it.y, '$', '#e8c440', '#3a2a00', 0.28);
+    if (it.quest) glyph(it.x, it.y, '*', '#ff7a3a', '#fff', 0.3);
+    else if (it.gold) glyph(it.x, it.y, '$', '#e8c440', '#3a2a00', 0.28);
     else if (it.gear) glyph(it.x, it.y, D.gear.bases[it.gear.base].glyph, D.gear.rarity[it.gear.rarity].color, '#111', 0.3);
     else { const c = D.items.consumables[it.id]; glyph(it.x, it.y, c.glyph, c.color, '#fff', 0.28); }
   }

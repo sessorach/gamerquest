@@ -1,5 +1,6 @@
 // Screens, HUD, ability bar and input.
 import { D, loadData } from './data.js';
+import { boardQuests, accept, rewardText } from './quests.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
@@ -44,6 +45,10 @@ function showTown(note = '') {
             ${dungeonOpen(s, id) ? `<button class="big" data-enter="${esc(id)}">Enter</button>`
               : `<span class="muted small">Clear ${esc(D.dungeons[d.requires].name)} first</span>`}
           </div>`).join('')}
+      </section>
+      <section class="panel">
+        <h2>Quests</h2>
+        ${questsHtml()}
       </section>
       <section class="panel">
         <h2>Shop</h2>
@@ -105,6 +110,20 @@ function compare(it) {
   return diffs.length ? `<div class="cmp">vs. worn: ${diffs.join(' ')}</div>` : '';
 }
 
+function questsHtml() {
+  const s = G.save, Q = D.quests;
+  const active = Object.keys(s.quests).filter(id => s.quests[id] === 'active');
+  const done = Object.keys(s.quests).filter(id => s.quests[id] === 'done');
+  const board = boardQuests(s, levelFor);
+  const tag = q => q.main ? '<span class="tag main">main</span>' : '';
+  return `${active.length ? active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
+      <p>${esc(Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('') : '<p class="muted">No quests underway.</p>'}
+    ${board.length ? `<h3>On the board</h3>${board.map(({ id, q, ready }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
+      <p>${esc(q.text)}</p><p class="muted small">Reward: ${esc(rewardText(q))}</p>
+      ${ready ? `<button data-accept="${esc(id)}">Take it</button>` : `<span class="muted small">Needs ${esc(D.classes[q.needs.class].name)} level ${q.needs.level}</span>`}</div>`).join('')}` : ''}
+    ${done.length ? `<p class="muted small">Done: ${done.map(id => esc(Q[id].name)).join(', ')}</p>` : ''}`;
+}
+
 function slotsHtml() {
   const s = G.save, open = slotCount(s);
   const rows = [0, 1, 2].map(i => i >= open
@@ -118,7 +137,7 @@ function slotsHtml() {
 function barHtml() {
   const on = abilities(), all = G.stats.abilities, off = all.filter(a => !on.includes(a));
   const chip = (a, act) => `<button class="chip ${a.locked ? 'locked' : ''}" data-bar-${act}="${esc(a.id)}" title="${esc(a.desc)}">
-    ${act === 'remove' ? '✕' : '+'} ${esc(a.name)} <span class="muted">${a.locked ? `Lv ${a.level}` : `${a.mana} mp`}</span></button>`;
+    ${act === 'remove' ? '✕' : '+'} ${esc(a.name)} <span class="muted">${a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`}</span></button>`;
   return `<div class="chips">${on.map((a, i) => chip(a, 'remove')).join('') || '<span class="muted">Empty</span>'}</div>
     ${off.length ? `<p class="muted small">Not on the bar:</p><div class="chips">${off.map(a => chip(a, 'add')).join('')}</div>` : ''}
     <p class="muted small">Keys 1–8 follow this order.</p>`;
@@ -128,7 +147,7 @@ const recharge = a => a.killRecharge ? `recharges after ${a.killRecharge} kills`
 
 function classCard(id) {
   const c = D.classes[id], xp = G.save.xp[id] || 0, L = levelFor(xp);
-  const gateL = id === 'adventurer' ? levelFor(G.save.totalXp) : L, locked = a => !a.quest && gateL < a.level;
+  const gateL = id === 'adventurer' ? levelFor(G.save.totalXp) : L, locked = a => a.quest ? !G.save.qabilities.includes(a.id) : gateL < a.level;
   const lo = xpFor(L), hi = xpFor(L + 1), pct = Math.round(100 * (xp - lo) / (hi - lo));
   return `<div class="cls">
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}${c.draft ? ' <span class="muted small">draft</span>' : ''}</b>
@@ -136,7 +155,7 @@ function classCard(id) {
     <div class="xpbar"><i style="width:${pct}%"></i></div>
     <p class="muted small">${esc(c.passiveDesc || '')}</p>
     <ul class="abil">${c.abilities.map(a => `<li class="${locked(a) ? 'locked' : ''}"><b>${esc(a.name)}</b>
-      <span class="muted">${locked(a) ? `${id === 'adventurer' ? 'character ' : ''}level ${a.level}` : `${a.mana} mana · ${recharge(a)}`}${a.quest ? ' · quest' : ''}</span>
+      <span class="muted">${locked(a) ? (a.quest ? 'from a quest' : `${id === 'adventurer' ? 'character ' : ''}level ${a.level}`) : `${a.mana} mana · ${recharge(a)}`}</span>
       <br>${esc(a.desc)}</li>`).join('')}</ul></div>`;
 }
 
@@ -145,6 +164,7 @@ $('town').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.enter) { enterDungeon(b.dataset.enter); return; }
+  if (b.dataset.accept) { accept(G.save, b.dataset.accept); writeSave(G.save); showTown(); return; }
   if (b.dataset.buy) {
     const c = D.items.consumables[b.dataset.buy];
     if (G.save.gold >= c.price) { G.save.gold -= c.price; G.save.potions[b.dataset.buy] = (G.save.potions[b.dataset.buy] || 0) + 1; writeSave(G.save); }
@@ -220,7 +240,7 @@ function draw() {
     const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = r.mana < a.mana;
     return `<button class="ab ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a ? 'on' : ''}" data-ab="${i}"
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
-      <small>${a.locked ? `Lv ${a.level}` : `${a.mana} mp`}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
+      <small>${a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item" data-item="${esc(id)}"><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
@@ -330,7 +350,7 @@ $('cv').addEventListener('mousemove', e => {
 function tipFor(b) {
   if (b.dataset.ab) {
     const a = abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
-    const cost = a.locked ? `Unlocks at ${a.gate}` : [`${a.mana} mana`, recharge(a)].join(' · ');
+    const cost = a.locked ? a.gate : [`${a.mana} mana`, recharge(a)].join(' · ');
     return `<b>${esc(a.name)}</b> <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>`;
   }
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
@@ -395,7 +415,7 @@ G.onEnd = kind => {
     <p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
     <p>${lost ? `Lost ${r.gold} gold${r.bag.length ? ` and ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found on this run.`
       : `Banked ${r.gold} gold${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your Stash)` : ''}.`}</p>
-    ${r.unlocked?.length ? `<p class="note">New class: <b>${r.unlocked.map(id => esc(D.classes[id].name)).join(' and ')}</b>. Find it under Character in town.</p>` : ''}
+    ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.bag.length ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     <button class="big" id="home">Back to town</button></div>`;
   $('modal').hidden = false;

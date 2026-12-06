@@ -5,6 +5,7 @@ import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, fov, FLOOR } from './map.js';
 import { writeSave } from './save.js';
 import { makeItem, makeUnique, startingWeapon } from './gear.js';
+import { complete } from './quests.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
 export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
@@ -63,10 +64,10 @@ export function computeStats(s) {
     st.burningBonus += c.passive?.burningBonus || 0;
     st.overflow ||= !!c.passive?.overflow;
     // Adventurer's abilities come with character level, the rest with class level.
-    // Quest abilities are open for now, until quests exist.
     const gateL = id === 'adventurer' ? levelFor(s.totalXp) : L;
-    for (const a of c.abilities) st.abilities.push({ ...a, cls: id, locked: !a.quest && gateL < a.level,
-      gate: `${id === 'adventurer' ? 'character' : c.name} level ${a.level}` });
+    for (const a of c.abilities) st.abilities.push({ ...a, cls: id,
+      locked: a.quest ? !s.qabilities.includes(a.id) : gateL < a.level,
+      gate: a.quest ? 'Earned from a quest on the town board' : `Unlocks at ${id === 'adventurer' ? 'character' : c.name} level ${a.level}` });
   }
   st.armor = Math.floor(armor);
   return st;
@@ -77,7 +78,8 @@ export function computeStats(s) {
 const R = () => G.run;
 export const log = (msg, cls = '') => { const l = R().log; l.push({ msg, cls }); if (l.length > 80) l.shift(); };
 const at = (x, y) => y * R().map.w + x;
-export const walkable = (x, y) => { const m = R().map; return x >= 0 && y >= 0 && x < m.w && y < m.h && m.t[y * m.w + x] === FLOOR; };
+// A quest character stands on a tile like a wall: you bump into it to talk.
+export const walkable = (x, y) => { const r = R(), m = r.map; return x >= 0 && y >= 0 && x < m.w && y < m.h && m.t[y * m.w + x] === FLOOR && !(r.npc && r.npc.x === x && r.npc.y === y); };
 export const monAt = (x, y) => R().monsters.find(m => m.x === x && m.y === y);
 const itemAt = (x, y) => R().items.find(i => i.x === x && i.y === y);
 const name = m => m.def.name;
@@ -106,16 +108,36 @@ export function startRun(dungeonId) {
   const s = G.save;
   G.stats = computeStats(s);
   G.run = { dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, pack: { ...s.potions }, found: {}, gold: 0,
-    startEquip: { ...s.equip }, xp: 0, kills: 0, log: [], fx: [], bag: [], manaThisTurn: 0, ward: 0, regen: null, ground: null, brace: null, blood: null, kcds: {}, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
+    startEquip: { ...s.equip }, qitems: {}, potionsUsed: 0, lowHp: false, questLog: [],
+    questFloor: questFloors(dungeonId), xp: 0, kills: 0, log: [], fx: [], bag: [], manaThisTurn: 0, ward: 0, regen: null, ground: null, brace: null, blood: null, kcds: {}, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
   log(`You enter ${G.run.dungeon.name}.`, 'big');
   newFloor();
+}
+
+// Which floor each dungeon-placed quest thing (a character, a shrine) shows up on this run.
+function questFloors(dungeonId) {
+  const out = {};
+  for (const [id, q] of Object.entries(D.quests)) {
+    const f = (q.dungeon || q.goal.dungeon) === dungeonId && (q.goal.floors || q.floors);
+    if (f) out[id] = rint(f[0], f[1]);
+  }
+  return out;
+}
+
+function questDone(id) {
+  const msg = complete(G.save, id, slotCount);
+  R().questLog.push(msg);
+  log(msg, 'big');
+  emit(null, `${D.quests[id].name} done!`, '#e0a83a');
+  G.stats = computeStats(G.save);
+  writeSave({ ...G.save, equip: R().startEquip });
 }
 
 function newFloor() {
   const r = R(), dn = r.dungeon, f = dn.floors[r.floor], [w, h] = dn.size;
   const m = dn.map === 'forest' ? makeForest(w, h, dn.clumps) : makeFloor(w, h, dn.rooms);
   Object.assign(r, { map: m, seen: new Uint8Array(w * h), visited: new Uint8Array(w * h), vis: new Uint8Array(w * h),
-    monsters: [], items: [], stairs: null, portal: null });
+    monsters: [], items: [], stairs: null, portal: null, npc: null, shrine: null });
   r.p = { ...m.start };
   r.visited[at(r.p.x, r.p.y)] = 1;
   if (f.boss) spawnGroup(f.boss, m.end.x, m.end.y);
@@ -133,6 +155,15 @@ function newFloor() {
   for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor }); }
   for (let i = 0; i < f.items; i++) { const p = free(); if (p) r.items.push({ ...p, id: weighted(D.items.drops) }); }
   for (let i = 0; i < D.gear.floorItems; i++) { const p = free(); if (p) r.items.push({ ...p, gear: makeItem(r.floor + 1) }); }
+  // Quest things: a character to meet (until their quest is done), or a shrine for an accepted quest.
+  const qs = G.save.quests;
+  for (const [id, fl] of Object.entries(r.questFloor)) {
+    if (fl !== r.floor) continue;
+    const q = D.quests[id], p = free();
+    if (!p) continue;
+    if (q.npc && qs[id] !== 'done') r.npc = { ...p, id, ...q.npc };
+    if (q.goal.type === 'shrine' && qs[id] === 'active') r.shrine = { ...p, id };
+  }
   updateFov();
 }
 
@@ -181,6 +212,7 @@ export function move(dx, dy) {
   const r = R(), nx = r.p.x + dx, ny = r.p.y + dy;
   const m = monAt(nx, ny);
   if (m) { basicAttack(m); return endTurn(); }
+  if (r.npc && r.npc.x === nx && r.npc.y === ny) return talk(r.npc);
   if (!walkable(nx, ny)) return false;
   stepTo(nx, ny);
   return endTurn();
@@ -193,7 +225,8 @@ function stepTo(x, y) {
   const it = itemAt(x, y);
   if (it) {
     r.items.splice(r.items.indexOf(it), 1);
-    if (it.gold) { r.gold += it.gold; log(`You pick up ${it.gold} gold.`, 'loot'); }
+    if (it.quest) { r.qitems[it.quest] = 1; log(`You pick up the ${it.name}.`, 'loot'); emit(null, it.name, '#ff9a4a'); }
+    else if (it.gold) { r.gold += it.gold; log(`You pick up ${it.gold} gold.`, 'loot'); }
     else if (it.gear) { r.bag.push(it.gear); log(`You find ${it.gear.name} (${it.gear.rarity}).`, 'loot'); emit(null, it.gear.name, D.gear.rarity[it.gear.rarity].color); }
     else {
       r.pack[it.id] = (r.pack[it.id] || 0) + 1;
@@ -202,10 +235,30 @@ function stepTo(x, y) {
     }
   }
   if (r.stairs && r.stairs.x === x && r.stairs.y === y) log('Stairs down. Press Enter to descend.', 'big');
+  if (r.shrine && r.shrine.x === x && r.shrine.y === y) log('A pilgrim\'s shrine. Press Enter to pray.', 'big');
   if (r.portal && r.portal.x === x && r.portal.y === y) log('The way home. Press Enter to leave with your loot.', 'big');
 }
 
 export function wait() { return endTurn(); }
+
+// Meeting someone takes no turn. Bumping into them again after that swaps
+// places (a turn), so they can never block a narrow gap.
+function talk(npc) {
+  const s = G.save, r = R(), q = D.quests[npc.id], g = q.goal;
+  if (!s.quests[npc.id]) { s.quests[npc.id] = 'active'; log(`${npc.name}: ${q.offer}`, 'big'); log(`New quest: ${q.name}.`, 'loot'); writeSave({ ...s, equip: r.startEquip }); return true; }
+  if (g.type === 'bring' && (r.qitems[g.item] || s.qitems[g.item])) {
+    delete r.qitems[g.item]; delete s.qitems[g.item];
+    log(`You hand over the ${g.itemName}.`, 'good');
+    questDone(npc.id);
+    r.npc = null;
+    return true;
+  }
+  log(`${npc.name}: "Still waiting on that ${g.itemName}."`);
+  const { x, y } = npc;
+  [npc.x, npc.y] = [r.p.x, r.p.y];
+  stepTo(x, y);
+  return endTurn();
+}
 
 function basicAttack(m) {
   const burning = !!m.burn;
@@ -271,6 +324,16 @@ function kill(m) {
   log(`The ${name(m)} dies. (+${m.def.xp} XP)`, 'good');
   gainMana(D.tuning.manaPerKill + G.stats.manaOnKill);
   gainXp(m.def.xp);
+  const qs = G.save.quests;
+  for (const [id, q] of Object.entries(D.quests)) {
+    const g = q.goal;
+    if (qs[id] !== 'active') continue;
+    if (g.type === 'kill' && g.monster === m.id) questDone(id);
+    // A quest item drops from its carrier, once, while you don't have it.
+    if (g.type === 'bring' && g.from === m.id && !r.qitems[g.item] && !G.save.qitems[g.item] && !r.items.some(i => i.quest === g.item) && chance(g.chance))
+      r.items.push({ x: m.x, y: m.y, quest: g.item, name: g.itemName });
+  }
+  if (m.def.boss) r.bossBurning = !!m.burn;
   if (m.def.boss) {
     r.portal = { x: m.x, y: m.y };
     // The boss drops its share of loot around where it fell: better than usual, sometimes its own unique.
@@ -337,7 +400,7 @@ export function abilityPath(a, [dx, dy]) {
 
 export function useAbility(a, dir) {
   const r = R();
-  if (a.locked) { log(`${a.name} unlocks at ${a.gate}.`); return false; }
+  if (a.locked) { log(`${a.name}: ${a.gate.toLowerCase()}.`); return false; }
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
@@ -421,6 +484,7 @@ export function usePotion(id) {
   const r = R(), c = D.items.consumables[id];
   if (!(r.pack[id] > 0)) { log(`No ${c.name}s left.`); return false; }
   r.pack[id]--;
+  r.potionsUsed++;
   if (c.escape) { log('You read the scroll and fade back to town.', 'big'); endRun('escape'); return true; }
   if (c.heal) heal(Math.round(G.stats.maxHp * c.heal));
   if (c.mana) gainMana(Math.round(G.stats.maxMana * c.mana));
@@ -445,6 +509,12 @@ export function interact() {
     // Saved with the gear you came in with: quitting mid-run shouldn't lose what's in the bag.
     writeSave({ ...G.save, equip: r.startEquip });
     return true;
+  }
+  if (r.shrine && r.p.x === r.shrine.x && r.p.y === r.shrine.y) {
+    log('You pray at the shrine. Something answers.', 'good');
+    questDone(r.shrine.id);
+    r.shrine = null;
+    return endTurn();
   }
   if (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y) { endRun('victory'); return true; }
   return false;
@@ -533,6 +603,7 @@ function monsterAttack(m, shot = false) {
     if (!dmg) { log(`Your Guard soaks up the ${name(m)}'s hit.`, 'good'); return; }
   }
   r.hp -= dmg;
+  if (r.hp < G.stats.maxHp / 2) r.lowHp = true;
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
   if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = G.stats.wardOnHurt; emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   gainMana(G.stats.manaOnHurt);
@@ -553,12 +624,17 @@ function endRun(kind) {
     s.potions = { ...r.pack };
     s.gold += r.gold;
     s.stash.push(...r.bag);
+    for (const k in r.qitems) s.qitems[k] = 1;
     if (kind === 'victory') {
-      const n = s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
-      // A clear can unlock classes; each new one drops into an empty open slot.
-      r.unlocked = (r.dungeon.unlocks?.[n - 1] || []).filter(id => !s.unlocked.includes(id));
-      s.unlocked.push(...r.unlocked);
-      for (const id of r.unlocked) if (s.active.length < slotCount(s)) s.active.push(id);
+      s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
+      // Clear quests, with a trial's conditions checked against how the run went.
+      for (const [id, q] of Object.entries(D.quests)) {
+        const g = q.goal;
+        if (s.quests[id] !== 'active' || g.type !== 'clear' || g.dungeon !== r.dungeonId) continue;
+        if (q.needs && !s.active.includes(q.needs.class)) continue;
+        if ((g.noPotions && r.potionsUsed) || (g.bossBurning && !r.bossBurning) || (g.aboveHalf && r.lowHp)) continue;
+        r.questLog.push(complete(s, id, slotCount));
+      }
     }
   }
   writeSave(s);

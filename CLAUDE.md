@@ -18,8 +18,10 @@ decision record; my habits go here.
   - `js/ui.js`: town, HUD, ability bar, input. `js/render.js`: canvas.
   - `js/map.js`: floor generation (rooms and corridors, or open forest) and field of view.
   - `js/gear.js`: random item rolls, names and stat lines.
+  - `js/quests.js`: the quest board, accepting and rewards. The dungeon
+    hooks (shrines, characters, quest drops, trials) are in `game.js`.
 - All content and numbers live in `data/*.json`: classes, monsters,
-  dungeons, items, and `tuning.json` for game-wide numbers.
+  dungeons, quests, items, and `tuning.json` for game-wide numbers.
 - `tools/bot.mjs`: plays the dungeon with a simple bot from a fresh save
   until the first clear, and reports deaths by floor, runs to clear, HP and
   mana on arrival at each floor, and how often an ability was wanted but

@@ -13,6 +13,9 @@ export function newSave() {
     equip: {}, // slot -> item; no weapon means the starting Rusty Sword
     stash: [], // gear brought home, not equipped
     clears: {},
+    quests: { warren: 'active' }, // id -> 'active' | 'done'
+    qitems: {}, // quest items brought home, like the Fire Opal
+    qabilities: [], // quest abilities earned
   };
 }
 
@@ -23,7 +26,10 @@ export function loadSave() {
     const s = JSON.parse((localStorage.getItem(KEY) || 'null').replaceAll('"fighter"', '"warrior"'));
     if (s) {
       const n = newSave();
-      return { ...n, ...s, unlocked: [...new Set([...n.unlocked, ...(s.unlocked || [])])] };
+      const m = { ...n, ...s, unlocked: [...new Set([...n.unlocked, ...(s.unlocked || [])])] };
+      // Saves from before quests: a Warren clear means its quest is done.
+      if (m.clears.warren) m.quests = { ...m.quests, warren: 'done' };
+      return m;
     }
   } catch (e) { /* no storage */ }
   return newSave();

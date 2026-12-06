@@ -8,9 +8,7 @@
       { "monsters": 5, "spawn": { "rat": 3, "bat": 2 }, "gold": 3, "items": 2 },
       { "monsters": 6, "spawn": { "rat": 3, "bat": 1, "goblin": 2 }, "gold": 3, "items": 2 },
       { "monsters": 4, "spawn": { "goblin": 1, "rat": 2 }, "gold": 4, "items": 2, "boss": "chief" }
-    ],
-    "_unlocks": "Classes unlocked by the 1st, 2nd... clear of this dungeon.",
-    "unlocks": [["warrior"]]
+    ]
   },
   "briarwood": {
     "name": "The Briarwood",
@@ -25,8 +23,6 @@
       { "monsters": 7, "spawn": { "wolf": 2, "thug": 2, "archer": 2 }, "gold": 4, "items": 2 },
       { "monsters": 8, "spawn": { "wolf": 2, "thug": 2, "archer": 3 }, "gold": 4, "items": 2 },
       { "monsters": 4, "spawn": { "thug": 2, "archer": 2 }, "gold": 5, "items": 2, "boss": "captain" }
-    ],
-    "_unlocks": "Pyromancer and Priest stand in here until quests exist.",
-    "unlocks": [["pyromancer", "priest"]]
+    ]
   }
 }
