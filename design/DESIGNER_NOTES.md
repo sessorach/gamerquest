@@ -1,0 +1,118 @@
+# GamerQuest: Designer Notes
+
+Every design decision, and everything the designer has said matters, in
+one place, most important first. New decisions go in their section with
+the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
+`todo/IDEAS_BACKLOG.md`.
+
+---
+
+## The front page: what matters most
+
+- **A turn-based dungeon crawler in the browser, built around mixing
+  classes.** You start as an Adventurer, unlock classes by playing, and
+  run up to three at once on top of Adventurer. The fun is finding
+  synergies between them (inspired by ArcheAge's three-class builds).
+- **Runs, but with real character building.** Dungeons are generated
+  fresh each run (Pokémon Mystery Dungeon). Dying loses the run's loot,
+  not your levels. Not a roguelike: the character carries on.
+- **Synergies are interactions, not role coverage.** Tank + healer +
+  damage shouldn't be the obviously best build. The interesting combos
+  come from how mechanics feed each other.
+- **Mana is the tension.** You're always fighting to not spend all your
+  mana as a run goes on.
+- **Keep it simple.** Pixel art, a short ability bar on number keys,
+  rules a new player can pick up in a floor or two.
+
+---
+
+## Structure
+
+- **Town plus several dungeons.** Town has the bank, shops, quest givers,
+  and is the only place you swap classes. (2026-12-06)
+- **Several fixed-length dungeons, Mystery Dungeon style,** each 5-10
+  floors with its own theme, monsters and a boss at the bottom. Clearing
+  one unlocks the next; quests and progress open more. Dungeons can
+  favour certain class unlocks (a druid grove, a burning mine with the
+  Pyromancer shrine). Chosen over one deep Diablo-style dungeon because
+  runs get a clear length and goal, and content can be added one dungeon
+  at a time. (2026-12-06)
+- **Floors are generated fresh every run.** Hand-made set pieces
+  (shrines, quest rooms, vaults) get dropped into generated floors.
+  (2026-12-06)
+- **Losing a run:** you lose the loot found on that run, maybe some gold.
+  Making it back to town puts everything in your bank. Exact penalty still
+  open. (2026-12-06)
+- **You keep XP and levels when a run fails** (my assumption, not
+  objected to). A bad run still moves the character forward; this is the
+  main line between this and a roguelike. (2026-12-06)
+
+## Time and turns
+
+- **Turn-based on a grid.** Nothing moves until you do; each step or
+  ability use is one turn (Dungeons of Dredmor, Mystery Dungeon).
+  (2026-12-06)
+
+## Classes
+
+- **Adventurer is an always-on base layer.** Much simpler than the other
+  classes, and it holds the most generic talents (Health, bag space, crit,
+  gold find, that sort of thing). Takes a share of XP like any active
+  class, so it ends up your highest level. (2026-12-06)
+- **Up to 3 class slots on top of Adventurer, opened by progress.** You
+  start as only an Adventurer; the first slot opens early (after the first
+  dungeon), the next two later, so a full build lands mid-game. Exact
+  triggers still open. (2026-12-06)
+- **Each class levels separately.** A kill's XP is split between your
+  active classes (Adventurer included). Talent points come from each
+  class's own level. A class swapped out keeps its level. Needs a
+  catch-up rule so a freshly unlocked class isn't stuck far behind (idea:
+  bonus XP until it reaches your average). (2026-12-06)
+- **Classes are swapped only in town,** so a build is a commitment for a
+  run. (2026-12-06)
+- **Classes unlock through play:** quests, random shrines, dungeon finds.
+  Every class has at least one reliable route (a quest from town, say) as
+  well as any random ones, so nobody misses a class to bad luck.
+  (2026-12-06)
+- **About 9 classes total, WoW-talent-tree scope.** Simple concepts:
+  Fighter, Pyromancer, a healer Priest, a hybrid Druid. Draft list, not
+  settled: Fighter, Rogue, Ranger, Pyromancer, Stormcaller, Priest, Druid,
+  Necromancer, Paladin. (2026-12-06)
+- **Each class has basic abilities that unlock with its level, plus a
+  talent tree.** (2026-12-06)
+
+## Abilities and mana
+
+- **One shared mana pool, plus cooldowns on the big abilities.**
+  Mana comes back slowly; potions top it up. As a run goes on you're
+  struggling not to run dry; that's the point. (2026-12-06)
+- **Fighter and Rogue are "engine" classes:** they get more ways to
+  regenerate mana than the casters, and that's part of their appeal. A
+  Fighter/Pyromancer build is a Fighter feeding the Pyromancer's mana, not
+  just a tank next to a damage dealer. (2026-12-06)
+- **A short ability bar,** about 6-8 slots on number keys, filled from all
+  your active classes. With three classes you'll have more abilities than
+  slots, so choosing the bar is part of the build. (2026-12-06)
+
+## Synergy
+
+- **Don't make the trinity the answer.** Tank + healer + damage shouldn't
+  be the obviously good combination. Synergies come from mechanics that
+  feed each other: one class makes a resource or a status another cashes
+  in, one sets up positions another exploits. The engine classes feeding
+  mana is the first example. (2026-12-06)
+
+## Art and presentation
+
+- **Pixel art / sprites, kept simple.** Plan: small pixel grids drawn in
+  code and kept as data, so the art is ours. A free CC0 tileset is an
+  option if the designer wants it; record the source if so. (2026-12-06)
+
+## How we're building it
+
+- **Settle the design before building.** (2026-12-06)
+- **Build the whole loop small first:** Adventurer plus 3 classes (one
+  melee, one caster, one healer-ish), one or two dungeons, then play it
+  and grow. Classes, abilities, talents, monsters and items live in data
+  files from day one, so adding content is mostly a design job.
+  (2026-12-06, my recommendation)
