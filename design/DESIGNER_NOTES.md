@@ -133,10 +133,11 @@ Trying this to start and seeing where it ends up (2026-12-06):
   one-point talent that changes an ability,** so the build question is
   how deep you go in each class to reach the ones you want. Reaching the
   capstone takes about half the tree. (2026-12-06)
-- **Layout (checked):** 7 tiers, a new one every 3 points spent in that
-  tree. Odd tiers (1, 3, 5): 3 ranked talents, 3 ranks each. Even tiers
-  (2, 4, 6): the one big one-point talent plus one ranked talent (3
-  ranks). Tier 7: the capstone, 1 point. The tree holds 40 points.
+- **Layout (checked):** 7 tiers. Tiers 1-6 each hold **two ranked
+  talents of 3 ranks.** Tiers 2, 4 and 6 also hold the **one-point
+  highlight.** Tier 7 is the capstone alone. A tier opens once you've
+  spent enough in that tree overall: **every 3 points** (0/3/6/.../18).
+  The tree holds 40 points (6+7+6+7+6+7+1).
   - The big talents are your **4th, 10th and 16th point** in a tree at
     the earliest, and the capstone your **19th** (47% of the tree).
   - Those are the breakpoints a build plans around: dip 4 for the first
