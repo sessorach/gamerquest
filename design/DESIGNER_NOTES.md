@@ -294,8 +294,10 @@ Trying this to start and seeing where it ends up (2026-12-06):
 - **No damage bonuses by monster type** (no "double vs undead").
   (2026-12-06) Tags like undead can stay on monsters for other uses.
 - **Healing is mostly flat, not a % of max Health.** Ability heals and
-  Guard are fixed numbers that grow with class level. Potions and the
-  stairs' refill are still % for now. (2026-12-06)
+  Guard are fixed numbers that grow with class level. **Potions and the
+  stairs' refill stay %** (they don't grow with any level, and the stairs
+  are a pacing tool). Some effects make sense as %, but most should be
+  flat. (2026-12-06)
 - **Every class has a small passive** of its own, like the Warrior's
   mana when hit. (2026-12-06)
 - **Good mana recovery belongs to the engine classes, not every class.**
