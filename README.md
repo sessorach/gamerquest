@@ -4,8 +4,10 @@ A turn-based, pixel-art dungeon crawler for the browser. Mix up to three
 classes on top of a base Adventurer, find synergies, and take on
 Mystery Dungeon-style runs from town.
 
-First playable: a tutorial dungeon as an Adventurer, then the Warrior. Serve the folder
-(`python3 -m http.server`) and open `index.html`. Design notes are in
+**Play it:** https://sessorach.github.io/gamerquest/ (GitHub Pages, built from the
+`claude/first-playable` branch).
+
+To run it locally, serve the folder (`python3 -m http.server`) and open `index.html`. Design notes are in
 `design/DESIGNER_NOTES.md`.
 
 ## Changelog
