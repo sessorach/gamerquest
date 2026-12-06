@@ -52,6 +52,9 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   - **Map: open ground with clumps of trees as cover** that block sight
     and shots, inside an outer wall (a cliff or thick wood). Not rooms
     and corridors. (2026-12-06)
+  - **Boss: the Bandit Captain,** an archer who fights with a wolf pack
+    and howls for more wolves when hurt. She's the obvious target of the
+    zone's quest, to flesh out later. (2026-12-06)
 - **Floors are generated fresh every run.** Hand-made set pieces
   (shrines, quest rooms, vaults) get dropped into generated floors.
   (2026-12-06)

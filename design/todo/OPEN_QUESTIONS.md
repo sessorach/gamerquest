@@ -11,7 +11,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - Talent numbers: class-level gates per tier. Layout, budget and
   levels are decided.
 - Each class's abilities and talent tree (Warrior, Pyromancer, Priest first).
-- The "proper" second dungeon after the tutorial, and the main quest
+- The forest's quest (the Bandit Captain is its target), and the main quest
   line and side quests that unlock classes. For now a second Warren clear
   unlocks Pyromancer and Priest as a stand-in.
 - Combat basics still open: the stat list, damage formula, armor.
