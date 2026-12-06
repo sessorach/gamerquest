@@ -10,7 +10,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - Talent tree shape: size, tiers, how many points per level, respec in
   town or not.
 - The final class list and each class's identity and engine/payoff role.
-- Combat basics: stats, to-hit (always hits or rolls?), damage, armor.
+- Combat basics still open: the stat list, damage formula, armor.
 - Gear: slots, rarity, random affixes or fixed items.
 - Town: what's in it (bank, shops, quest board, trainer...).
 - A floor timer as a backstop against stalling: probably not needed now

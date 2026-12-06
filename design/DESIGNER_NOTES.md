@@ -53,6 +53,18 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   ability use is one turn (Dungeons of Dredmor, Mystery Dungeon).
   (2026-12-06)
 
+## Combat
+
+- **Attacks always hit, with a little damage variation.** No miss rolls.
+  Crits are the main source of luck, so crit chance is a build stat,
+  along with other random-chance effects ("20% chance to...").
+  Deterministic play rewards planning; misses feel bad when every action
+  costs a turn and mana. (2026-12-06)
+- **Dodge is the exception:** a player stat, and occasionally an enemy's
+  thing (a slippery or ghostly monster). Otherwise, avoiding hits comes
+  from specific abilities and statuses (block, blind), not a roll on every
+  swing. (2026-12-06)
+
 ## Classes
 
 - **Adventurer is an always-on base layer.** Much simpler than the other
