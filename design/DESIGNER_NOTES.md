@@ -178,6 +178,17 @@ Trying this to start and seeing where it ends up (2026-12-06):
   in, one sets up positions another exploits. The engine classes feeding
   mana is the first example. (2026-12-06)
 
+## Gear
+
+- **Mostly random loot, with some hand-made uniques** (Diablo 2 style).
+  Everyday drops roll a rarity and bonuses from a small pool of dedicated
+  stats (crit, dodge, mana from kills, fire damage...), named simply
+  ("Boots of the Fox"), so loot can nudge you toward a class combo. A few
+  specific uniques with build-defining effects get thrown in for fun, as
+  rare drops and boss rewards. (2026-12-06)
+- **A short slot list:** weapon, offhand, helmet, chest, boots, ring,
+  amulet. (2026-12-06, my suggestion)
+
 ## Art and presentation
 
 - **Pixel art / sprites, kept simple.** Plan: small pixel grids drawn in

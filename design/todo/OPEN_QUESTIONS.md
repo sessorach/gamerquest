@@ -12,7 +12,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   max level. Sim them once classes have a draft.
 - Each class's abilities and talent tree (Fighter, Pyromancer, Priest first).
 - Combat basics still open: the stat list, damage formula, armor.
-- Gear: slots, rarity, random affixes or fixed items.
+- Gear numbers: rarity tiers, how many bonuses per rarity, the bonus pool.
 - Town: what's in it (bank, shops, quest board, trainer...).
 - A floor timer as a backstop against stalling: probably not needed now
   that neither Health nor mana regenerates by waiting. Only cooldowns
