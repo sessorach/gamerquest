@@ -8,8 +8,9 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - XP catch-up for a newly unlocked or long-benched class: is the tree-depth
   gate enough, or does it also need bonus XP until it reaches your average?
 - When each class slot opens (which dungeon clears).
-- Talent numbers: max level,
-  points per level, class-level gates per tier. Tree layout is decided.
+- Talent numbers: class-level gates per tier. Layout, budget and
+  levels are decided.
+- The Adventurer's five basic abilities (one per level, 1-5).
 - Each class's abilities and talent tree (Fighter, Pyromancer, Priest first).
 - Combat basics still open: the stat list, damage formula, armor.
 - Town: what's in it (bank, shops, quest board, trainer...).

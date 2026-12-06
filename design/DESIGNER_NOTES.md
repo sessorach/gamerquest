@@ -155,6 +155,10 @@ Trying this to start and seeing where it ends up (2026-12-06):
 - **35 talent points at max level,** for now. That's a capstone plus a
   second class's third highlight (19 + 16), and never two capstones.
   Going deep means giving something up. (2026-12-06)
+- **Max character level 40.** Levels 1-5 each give a basic Adventurer
+  ability (5 in all, the class maximum). From level 6 on, every level
+  gives one talent point: levels 6-40 are exactly the 35 points.
+  (2026-12-06)
 
 ## Abilities and mana
 
