@@ -7,8 +7,8 @@
     "abilities": [
       {"id": "throw", "name": "Throw Rock", "level": 1, "mana": 0, "cooldown": 4, "shape": "line", "range": 5, "damage": [1, 3],
         "desc": "Hit the first enemy in a line, up to 5 tiles away. Free, but slow to recharge." },
-      {"id": "bandage", "name": "Bandage", "level": 2, "mana": 3, "cooldown": 2, "shape": "self", "heal": 0.1,
-        "desc": "Heal 10% of your max Health. Cheap, but small." },
+      {"id": "bandage", "name": "Bandage", "level": 2, "mana": 3, "cooldown": 2, "shape": "self", "heal": 4,
+        "desc": "Heal 4 Health. Cheap, but small." },
       {"id": "power", "name": "Power Strike", "level": 3, "mana": 3, "cooldown": 0, "shape": "melee", "power": 1.3,
         "desc": "Spend 3 mana to hit an adjacent enemy harder than a normal attack." },
       {"id": "swing", "name": "Wild Swing", "level": 4, "mana": 3, "cooldown": 2, "shape": "around", "power": 0.5,
@@ -58,18 +58,20 @@
   "priest": {
     "name": "Priest",
     "color": "#f0e6a0",
-    "draft": true,
     "perLevel": {"hp": 4, "mana": 2, "spell": 0.75},
-    "passiveDesc": "Heals and Guard that cost the mana you'd otherwise spend killing things. Smite hits undead twice as hard.",
+    "passive": {"overflow": true},
+    "passiveDesc": "Healing and holy damage, both pricey in mana. Passive: healing past full Health becomes Guard, if you have no Guard already. Heals grow with Priest level.",
     "abilities": [
-      {"id": "smite", "name": "Smite", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 4, "damage": [3, 5], "vs": {"undead": 2},
-        "desc": "Holy damage to the first enemy in a line, up to 4 tiles away. Double damage to undead." },
-      {"id": "mend", "name": "Mend", "level": 3, "mana": 6, "cooldown": 0, "shape": "self", "heal": 0.25,
-        "desc": "Heal 25% of your max Health." },
-      {"id": "ward", "name": "Holy Shield", "level": 6, "mana": 5, "cooldown": 8, "shape": "self", "ward": 0.3,
-        "desc": "Gain Guard equal to 30% of your max Health. Guard soaks up damage before your Health." },
+      {"id": "smite", "name": "Smite", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 4, "damage": [3, 5],
+        "desc": "Holy damage to the first enemy in a line, up to 4 tiles away." },
+      {"id": "mend", "name": "Mend", "level": 3, "mana": 6, "cooldown": 0, "shape": "self", "heal": 8,
+        "desc": "Heal 8 Health, plus more with Priest level." },
+      {"id": "blessing", "name": "Blessing", "level": 6, "mana": 5, "cooldown": 8, "shape": "self", "ward": 8,
+        "desc": "Gain 8 Guard, plus more with Priest level. Guard soaks up damage before your Health." },
       {"id": "renew", "name": "Renew", "level": 10, "mana": 7, "cooldown": 6, "shape": "self", "regen": {"amount": 2, "turns": 6},
-        "desc": "Heal 2 Health a turn for 6 turns (more with Priest level)." }
+        "desc": "Heal 2 Health a turn for 6 turns, plus more with Priest level." },
+      {"id": "consecrate", "name": "Consecrate", "level": 8, "quest": true, "mana": 8, "cooldown": 10, "shape": "ground", "radius": 1, "ground": {"dmg": 3, "turns": 5},
+        "desc": "Bless the ground around you (3x3) for 5 turns: enemies standing on it take 3 holy damage a turn, plus more with Priest level. A quest reward (the quest needs Priest level 8); open for now so you can try it." }
     ]
   }
 }

@@ -68,6 +68,8 @@ export function render(cv, aim, now = performance.now()) {
     ctx.fillStyle = '#d9b44a'; ctx.fillRect(px + 3, py + 3, ts - 6, ts - 6);
     ctx.fillStyle = '#1a1408'; ctx.font = `bold ${Math.round(ts * 0.6)}px system-ui`; ctx.fillText('>', px + ts / 2, py + ts / 2 + 1);
   }
+  if (r.ground) { const g = r.ground; ctx.fillStyle = 'rgba(255,230,120,.16)';
+    ctx.fillRect((g.x - g.radius) * ts - ox, (g.y - g.radius) * ts - oy, (2 * g.radius + 1) * ts, (2 * g.radius + 1) * ts); }
   if (r.portal) glyph(r.portal.x, r.portal.y, 'O', '#8a5cf0', '#fff', 0.46);
   for (const it of r.items) {
     if (!visAt(it.x, it.y)) continue;

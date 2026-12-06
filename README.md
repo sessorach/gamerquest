@@ -25,6 +25,8 @@ Settled the core design, then built a first playable dungeon run.
 - Adventurer's Kick became Power Strike. No more blue flash when you tap on a phone.
 - Every class learns abilities at class levels 1, 3, 6 and 10, plus one from a quest.
 - Pyromancer settled: Firebolt, Fireball, Immolate, Wildfire and Firestorm (quest), and its hits do extra damage to Burning enemies.
+- Priest settled: Smite, Mend, Blessing, Renew and Consecrate (quest). Healing past full becomes Guard if you have none.
+- Ability heals are flat numbers now, and no damage depends on monster type.
 - Class abilities now come before Adventurer's on the default ability bar.
 - A second dungeon, the Briarwood: a 5-floor forest with wolf packs, bandit archers who shoot from range, and the Bandit Captain. Clearing the Warren opens it.
 - Gear can be swapped mid-run from the Bag (B). Dying undoes the swaps for now.

@@ -47,6 +47,7 @@ function turn() {
   if (near.length && !near.some(m => m.weak)) { const c = abs.find(a => a.shape === 'shout' && ready(a)); if (c) return g.useAbility(c); }
   if (r.hp < st.maxHp * 0.7 && !r.regen) { const rg = self(a => a.regen); if (rg) return g.useAbility(rg); }
   if (r.mana < 3 && r.pack.mana > 0 && vis.length && abs.some(a => a.mana > 0 && a.shape !== 'self')) return g.usePotion('mana');
+  if (adj.length >= 2 && !r.ground) { const c = abs.find(a => a.shape === 'ground' && ready(a)); if (c) return g.useAbility(c); }
   const fire = vis.filter(m => m.burn).reduce((t, m) => t + m.burn.dmg * m.burn.turns, 0);
   if (fire >= 10) { const w = abs.find(a => a.shape === 'wildfire' && ready(a)); if (w) return g.useAbility(w); }
   // Score each attack ability by expected damage over enemies it would hit.
@@ -58,7 +59,7 @@ function turn() {
     for (const d of DIRS) {
       let n = 0;
       if (a.shape === 'ball') n = g.blast(a, d).hits.length;
-      else { const t = g.abilityPath(a, d).target; n = t ? 1 : 0; if (t && a.vs && (t.def.tags || []).some(x => a.vs[x])) n *= 2; if (t && a.burn && t.burn) n *= 0.5; }
+      else { const t = g.abilityPath(a, d).target; n = t ? 1 : 0; if (t && a.burn && t.burn) n *= 0.5; }
       if (a.shape === 'charge' && adj.length) n = 0;
       if (n && avgDmg(a) * n > bestScore) { best = [a, d]; bestScore = avgDmg(a) * n; }
     }

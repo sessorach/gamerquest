@@ -36,7 +36,7 @@ export function computeStats(s) {
   const weapon = s.equip?.weapon || startingWeapon();
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spell: {}, spellAll: 0,
-    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningBonus: 0, abilities: [] };
+    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningBonus: 0, overflow: false, abilities: [] };
   let armor = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   for (const item of Object.values(s.equip || {})) for (const [k, v] of Object.entries(item.stats || {})) {
@@ -61,6 +61,7 @@ export function computeStats(s) {
     st.manaOnHit += c.passive?.manaOnHit || 0;
     st.manaOnHurt += c.passive?.manaOnHurt || 0;
     st.burningBonus += c.passive?.burningBonus || 0;
+    st.overflow ||= !!c.passive?.overflow;
     // Adventurer's abilities come with character level, the rest with class level.
     // Quest abilities are open for now, until quests exist.
     const gateL = id === 'adventurer' ? levelFor(s.totalXp) : L;
@@ -90,10 +91,13 @@ export function emit(who, text, color, flash = '') { R().fx.push({ who, text, co
 // Mana gained during one turn is shown once, at the end of the turn, so walking
 // over new tiles doesn't spam "+0.15".
 function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + n); r.manaThisTurn += r.mana - before; }
-function heal(n) {
-  const r = R(), before = r.hp;
+// Heals are flat numbers. With the Priest's Overflow, healing past full becomes
+// Guard, but only when you have none. The stairs' refill doesn't overflow.
+function heal(n, overflow = true) {
+  const r = R(), before = r.hp, extra = before + n - G.stats.maxHp;
   r.hp = Math.min(G.stats.maxHp, r.hp + n);
   if (r.hp > before) emit(null, `+${r.hp - before}`, '#7ee07a');
+  if (overflow && G.stats.overflow && extra > 0 && !r.ward) { r.ward = extra; emit(null, `guard ${extra}`, '#bfe0ff'); }
 }
 
 // ---- starting a run and building floors ----
@@ -102,7 +106,7 @@ export function startRun(dungeonId) {
   const s = G.save;
   G.stats = computeStats(s);
   G.run = { dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, pack: { ...s.potions }, found: {}, gold: 0,
-    startEquip: { ...s.equip }, xp: 0, kills: 0, log: [], fx: [], bag: [], manaThisTurn: 0, ward: 0, regen: null, brace: null, blood: null, kcds: {}, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
+    startEquip: { ...s.equip }, xp: 0, kills: 0, log: [], fx: [], bag: [], manaThisTurn: 0, ward: 0, regen: null, ground: null, brace: null, blood: null, kcds: {}, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
   log(`You enter ${G.run.dungeon.name}.`, 'big');
   newFloor();
 }
@@ -210,12 +214,10 @@ function basicAttack(m) {
 
 // Every hit on a monster goes through here. Attacks always hit unless the
 // monster has dodge. Weapon attacks scale by power; spells have a fixed range
-// plus their class's spell bonus (fx.bonus). fx.vs doubles (or so) damage
-// against monsters with a tag, like Smite on undead.
+// plus their class's spell bonus (fx.bonus). No bonuses by monster type, by design.
 function strike(m, power, fixed, fx = {}) {
   if (m.def.dodge && chance(m.def.dodge)) { log(`The ${name(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
   let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rint(G.stats.dmg[0], G.stats.dmg[1]) * power);
-  for (const tag of m.def.tags || []) if (fx.vs?.[tag]) d = Math.round(d * fx.vs[tag]);
   const crit = chance(G.stats.crit);
   if (crit) d = Math.round(d * D.tuning.critMult);
   if (m.burn) d += G.stats.burningBonus;
@@ -249,7 +251,7 @@ function hurt(m, d, color) {
   m.hp -= d;
   wake(m);
   emit(m, `${d}`, color, 'hit');
-  if (m.hp <= 0) { log(`The ${name(m)} burns up.`); kill(m); }
+  if (m.hp <= 0) kill(m);
 }
 
 function push(m, n) {
@@ -339,12 +341,12 @@ export function useAbility(a, dir) {
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
-  const fx = { stun: a.stun, push: a.push, burn: a.burn, vs: a.vs, guard: a.guard, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
+  const fx = { stun: a.stun, push: a.push, burn: a.burn, guard: a.guard, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
   const [dx, dy] = dir || [0, 0];
   let done = false;
   if (a.shape === 'self') {
-    if (a.heal) heal(Math.round(G.stats.maxHp * a.heal));
-    if (a.ward) { r.ward = Math.max(r.ward, Math.round(G.stats.maxHp * a.ward)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
+    if (a.heal) heal(a.heal + fx.bonus);
+    if (a.ward) { r.ward = Math.max(r.ward, a.ward + fx.bonus); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
     if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + (G.stats.spell[a.cls] || 0) }; emit(null, 'renew', '#7ee07a'); }
     if (a.manaGain) gainMana(a.manaGain);
     if (a.brace) { r.brace = { ...a.brace }; emit(null, 'brace', '#d8c8a8'); }
@@ -356,6 +358,10 @@ export function useAbility(a, dir) {
     if (!hits.length) { log('No enemies in earshot.'); return false; }
     log(`${a.name}!`, 'good');
     for (const m of hits) { m.weak = { ...a.weaken }; wake(m); emit(m, 'weakened', '#c8a0ff'); }
+    done = true;
+  } else if (a.shape === 'ground') {
+    r.ground = { x: r.p.x, y: r.p.y, radius: a.radius, dmg: a.ground.dmg + fx.bonus, turns: a.ground.turns };
+    log(`${a.name}.`, 'good');
     done = true;
   } else if (a.shape === 'wildfire') {
     const lit = r.monsters.filter(m => m.burn && r.vis[at(m.x, m.y)]);
@@ -428,7 +434,7 @@ export function interact() {
   if (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) {
     r.floor++;
     const hp = r.hp, mana = r.mana;
-    heal(Math.round(G.stats.maxHp * D.tuning.stairsHeal));
+    heal(Math.round(G.stats.maxHp * D.tuning.stairsHeal), false);
     gainMana(Math.round(G.stats.maxMana * D.tuning.stairsMana));
     newFloor();
     // Feedback belongs on the new floor, at the new spot.
@@ -450,6 +456,11 @@ function endTurn() {
   const r = R();
   for (const k in r.cds) if (r.cds[k] > 0) r.cds[k]--;
   if (r.regen) { heal(r.regen.amount); if (--r.regen.turns <= 0) r.regen = null; }
+  const gr = r.ground;
+  if (gr) {
+    for (const m of [...r.monsters]) if (Math.max(Math.abs(m.x - gr.x), Math.abs(m.y - gr.y)) <= gr.radius) hurt(m, gr.dmg, '#ffe680');
+    if (--gr.turns <= 0) r.ground = null;
+  }
   monstersAct();
   // After the monsters, so Brace covers 3 of their turns and Bloodlust 6 of yours.
   if (r.brace && --r.brace.turns <= 0) r.brace = null;

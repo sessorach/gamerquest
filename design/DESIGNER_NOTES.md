@@ -168,8 +168,13 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
     rarely pay.
   - **Stormcaller:** chain lightning, slows, knockback. Spender that gets
     more efficient against crowds.
-  - **Priest:** heals, shields, holy damage to undead. Spender; healing is
-    pricey on purpose.
+  - **Priest:** heals, Guard and holy damage. Spender; healing is pricey
+    on purpose. **Settled (2026-12-06):** mechanics are healing and holy
+    damage. Passive, Overflow: healing past full Health becomes Guard,
+    only when you have no Guard. Smite 1 (ranged holy hit), Mend 3 (flat
+    heal), Blessing 6 (flat Guard; was Holy Shield), Renew 10 (heal over
+    time), Consecrate (quest: the 3x3 ground around you hurts enemies on
+    it for 5 turns). Heals and Guard grow with Priest level.
   - **Druid:** hybrid. Bear form melee, roots, heals over time. Engine in
     bear form, spender out of it.
   - **Necromancer:** summons from corpses, life drain, curses. Corpses are
@@ -286,6 +291,11 @@ Trying this to start and seeing where it ends up (2026-12-06):
   build has its full kit by about character level 15-20, and the levels
   after that are for talents. (Adventurer is the exception: character
   levels 1-5.) (2026-12-06)
+- **No damage bonuses by monster type** (no "double vs undead").
+  (2026-12-06) Tags like undead can stay on monsters for other uses.
+- **Healing is mostly flat, not a % of max Health.** Ability heals and
+  Guard are fixed numbers that grow with class level. Potions and the
+  stairs' refill are still % for now. (2026-12-06)
 - **Every class has a small passive** of its own, like the Warrior's
   mana when hit. (2026-12-06)
 - **Good mana recovery belongs to the engine classes, not every class.**

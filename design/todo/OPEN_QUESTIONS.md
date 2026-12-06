@@ -25,7 +25,8 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - Tech: plain canvas, single HTML file plus data files, no build step?
 - Keep `splitClassStats` (classes share their Health and mana growth)?
   It stops extra classes being pure bulk. See DESIGNER_NOTES, bot findings.
-- Settle the Priest's five abilities and passive (draft in data).
+- Potions and the stairs' refill still heal a % of max Health; make them
+  flat too?
 - What dying costs for gear you swapped mid-run (decided: swapping
   mid-run is allowed). Placeholder: a death undoes every swap and loses
   the bag.
