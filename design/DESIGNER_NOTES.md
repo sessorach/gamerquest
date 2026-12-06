@@ -71,6 +71,12 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   classes, and it holds the most generic talents (Health, bag space, crit,
   gold find, that sort of thing). Takes a share of XP like any active
   class, so it ends up your highest level. (2026-12-06)
+  - **Its abilities are bad versions of many mechanics:** a weak ranged
+    hit, a weak heal, a weak stun and so on. You'd rather have a class
+    that specializes in it, but it beats having nothing. (2026-12-06)
+  - **Its talents are about run rewards:** more gold, better magic
+    items, more XP and the like, plus some very generic utility.
+    (2026-12-06)
 - **Up to 3 class slots on top of Adventurer, opened by progress.** You
   start as only an Adventurer; the first slot opens early (after the first
   dungeon), the next two later, so a full build lands mid-game. Exact
