@@ -5,14 +5,15 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 
 - What exactly you lose on a failed run (all run loot? some gold too?
   can you escape mid-run with an item, Mystery Dungeon style?).
-- XP catch-up for a newly unlocked or long-benched class: is the tree-depth
-  gate enough, or does it also need bonus XP until it reaches your average?
-- When each class slot opens (which dungeon clears).
-- Talent numbers: class-level gates per tier. Layout, budget and
-  levels are decided.
-- Each class's abilities and talent tree (Warrior, Pyromancer, Priest first).
+- XP catch-up for a newly unlocked or long-benched class: are the
+  front-loaded unlocks (1/3/6/10) and the tree-depth gate enough, or does
+  it also need bonus XP until it reaches your average?
+- Class slots open one per different dungeon cleared (Warren, Briarwood,
+  then a third). Confirm once there are more dungeons.
+- Talent trees (parked): class-level gates per tier, then each class's
+  tree. Layout, budget and levels are decided; all four kits are settled.
 - The forest's quest (the Bandit Captain is its target), and the main quest
-  line and side quests that unlock classes. For now a second Warren clear
+  line and side quests that unlock classes. For now a Briarwood clear
   unlocks Pyromancer and Priest as a stand-in.
 - Combat basics still open: the stat list, damage formula, armor.
 - Town: what's in it (bank, shops, quest board, trainer...).
