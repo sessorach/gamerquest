@@ -1,6 +1,7 @@
 // Plays the Goblin Warren with a simple bot to check difficulty, from a fresh
 // save until the first clear. Usage: node tools/bot.mjs [campaigns]
 // BUILD=warrior,pyromancer sets the active classes (ignoring slot rules). NOGEAR=1 skips wearing found gear.
+// DUNGEON=briarwood plays a later dungeon, after first clearing the Warren as an Adventurer.
 // SET="monsters.goblin.hp=12;tuning.manaPerKill=1" tries numbers without editing data.
 import fs from 'fs';
 const ROOT = new URL('../', import.meta.url).pathname;
@@ -91,9 +92,9 @@ function turn() {
   return g.wait();
 }
 let STARVED = 0, TURNS = 0; const ADJ = [0, 0, 0, 0, 0]; // turns in melee, by enemies adjacent (4 = 4+)
-function run() {
+function run(dungeon) {
   let ended = null; G.onEnd = k => ended = k;
-  g.startRun('warren');
+  g.startRun(dungeon);
   let n = 0, stuck = 0;
   let lastFloor=-1;
   const startPots = G.run.pack.health;
@@ -107,11 +108,8 @@ function run() {
 globalThis.FL={}; globalThis.POT=[];
 const CAMPAIGNS = +process.argv[2] || 200;
 const firstRun = { death: 0, victory: 0, timeout: 0 }, deathFloor = {}, runsToWin = [], lvls = [];
-for (let c = 0; c < CAMPAIGNS; c++) {
-  G.save = newSave();
-  if (process.env.BUILD) G.save.active = process.env.BUILD.split(',');
-  for (let k = 1; k <= 30; k++) {
-    // between runs: wear any upgrades, sell the rest, then buy health potions
+// Between runs: wear any upgrades, sell the rest, then buy health potions.
+function prep() {
     if (!process.env.NOGEAR) {
       const score = st => st.maxHp + 0.6 * st.maxMana + 5 * st.armor + 80 * (st.crit + st.dodge) + 1.5 * (st.dmg[0] + st.dmg[1]) + 3 * st.spellAll + 4 * st.manaOnKill + 6 * st.manaOnHit;
       for (const it of [...G.save.stash]) {
@@ -123,7 +121,16 @@ for (let c = 0; c < CAMPAIGNS; c++) {
     }
     // keep at least 3
     while (G.save.gold >= 15 && G.save.potions.health < 4) { G.save.gold -= 15; G.save.potions.health++; }
-    const res = run();
+}
+const DUNGEON = process.env.DUNGEON || 'warren';
+for (let c = 0; c < CAMPAIGNS; c++) {
+  G.save = newSave();
+  // A later dungeon is played the way a player gets there: clear the Warren as an Adventurer first.
+  if (DUNGEON !== 'warren') for (let k = 0; k < 30 && !G.save.clears.warren; k++) { prep(); run('warren'); }
+  if (process.env.BUILD) G.save.active = process.env.BUILD.split(',');
+  for (let k = 1; k <= 30; k++) {
+    prep();
+    const res = run(DUNGEON);
     if (k === 1) { firstRun[res.ended]++; if (res.ended === 'death') deathFloor[res.floor] = (deathFloor[res.floor] || 0) + 1; }
     if (res.ended === 'victory') { runsToWin.push(k); lvls.push(Object.entries(G.save.xp).map(([id, x]) => g.levelFor(x)).join('/')); break; }
   }

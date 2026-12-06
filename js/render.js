@@ -5,6 +5,19 @@ import { WALL } from './map.js';
 
 export const view = { ts: 32, ox: 0, oy: 0 };
 
+// Forest: grass, tree clumps as round canopies, and a dense dark edge as the outer wall.
+function forestTile(ctx, m, x, y, px, py, ts, lit, wall) {
+  ctx.fillStyle = lit ? '#2c3a22' : '#141b10';
+  ctx.fillRect(px, py, ts, ts);
+  if (!wall) { ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.strokeRect(px + 0.5, py + 0.5, ts - 1, ts - 1); return; }
+  const edge = x < 2 || y < 2 || x >= m.w - 2 || y >= m.h - 2;
+  if (edge) { ctx.fillStyle = lit ? '#15240f' : '#0b1208'; ctx.fillRect(px, py, ts, ts); return; }
+  ctx.fillStyle = lit ? '#3f6e32' : '#1c2e17';
+  ctx.beginPath(); ctx.arc(px + ts / 2, py + ts / 2, ts * 0.52, 0, 7); ctx.fill();
+  ctx.fillStyle = lit ? '#558a43' : '#24391d';
+  ctx.beginPath(); ctx.arc(px + ts * 0.42, py + ts * 0.4, ts * 0.25, 0, 7); ctx.fill();
+}
+
 const FX_MS = 900, FLASH_MS = 320;
 
 // aim: { a: the ability being aimed, hover: [dx, dy] or null }.
@@ -31,6 +44,7 @@ export function render(cv, aim, now = performance.now()) {
     const i = y * m.w + x;
     if (!r.seen[i]) continue;
     const lit = r.vis[i], wall = m.t[i] === WALL, px = x * ts - ox, py = y * ts - oy;
+    if (m.forest) { forestTile(ctx, m, x, y, px, py, ts, lit, wall); continue; }
     ctx.fillStyle = wall ? (lit ? '#6e5f4b' : '#2f2921') : (lit ? '#3b3227' : '#1c1814');
     ctx.fillRect(px, py, ts, ts);
     if (wall) { ctx.fillStyle = lit ? '#857360' : '#383128'; ctx.fillRect(px, py, ts, ts * 0.18); }

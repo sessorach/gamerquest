@@ -55,6 +55,16 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   - **Boss: the Bandit Captain,** an archer who fights with a wolf pack
     and howls for more wolves when hurt. She's the obvious target of the
     zone's quest, to flesh out later. (2026-12-06)
+  - **Built as "The Briarwood"** (first draft, 2026-12-06): 5 floors, opened
+    by clearing the Warren. Wolf (10 Health, packs of 3 that wake
+    together), Bandit Thug (16, armor 1), Bandit Archer (10, shoots up to
+    5 tiles when it can see you; trees block it), Bandit Captain (70,
+    range 6, starts with 3 wolves, howls for 3 more at half Health).
+    Stats and item scaling to be worked out later.
+  - **Slots count different dungeons cleared,** so replaying the Warren
+    doesn't open more. Clearing the Briarwood opens slot 2 and, as a
+    stand-in until quests exist, unlocks Pyromancer and Priest.
+    (2026-12-06)
 - **Floors are generated fresh every run.** Hand-made set pieces
   (shrines, quest rooms, vaults) get dropped into generated floors.
   (2026-12-06)
@@ -357,6 +367,12 @@ Trying this to start and seeing where it ends up (2026-12-06):
   Warrior+Pyromancer 1.4 to 1.3), since a death loses the run's finds and
   the first clear comes within a couple of runs. It should matter more
   over a longer game with more dungeons.
+- **Bot, Briarwood (2026-12-06, 40 campaigns, Adventurer + Warrior fresh
+  from the tutorial).** About 35-40% of first tries clear it, 2.1 runs on
+  average; deaths are spread over the floors, with the Captain the
+  biggest share. Crowding rose: 2+ enemies adjacent on ~22% of melee
+  turns, up from ~8% (that figure includes the tutorial runs, so the
+  forest alone is higher).
 - **Bot, tutorial Warren (2026-12-06, 150 campaigns, Adventurer only).**
   Cut to 3 floors with a softer Chief (30 Health, hits 2-4, no armor,
   calls 2 rats): about 43% of first runs clear it, 2.2 runs on average,

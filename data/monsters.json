@@ -4,5 +4,10 @@
   "goblin":   { "name": "Goblin",   "glyph": "g", "color": "#6aa050", "hp": 12, "damage": [2, 5], "xp": 6 },
   "skeleton": { "name": "Skeleton", "glyph": "s", "color": "#d8d4c0", "hp": 16, "damage": [3, 6], "armor": 1, "xp": 9, "tags": ["undead"] },
   "chief":    { "name": "Goblin Chief", "glyph": "G", "color": "#4f9a30", "hp": 30, "damage": [2, 4], "armor": 0, "xp": 50,
-                "boss": true, "summon": { "at": 0.5, "id": "rat", "count": 2 } }
+                "boss": true, "summon": { "at": 0.5, "id": "rat", "count": 2 }, "unique": { "id": "cleaver", "chance": 0.3 } },
+  "wolf":     { "name": "Wolf",     "glyph": "w", "color": "#9a9a9a", "hp": 10, "damage": [2, 4], "xp": 5, "pack": 3 },
+  "thug":     { "name": "Bandit Thug",   "glyph": "t", "color": "#b07848", "hp": 16, "damage": [3, 5], "armor": 1, "xp": 8 },
+  "archer":   { "name": "Bandit Archer", "glyph": "a", "color": "#c8a060", "hp": 10, "damage": [2, 4], "xp": 8, "range": 5 },
+  "captain":  { "name": "Bandit Captain", "glyph": "C", "color": "#c04848", "hp": 70, "damage": [3, 6], "armor": 1, "xp": 120, "range": 6,
+                "boss": true, "escort": { "id": "wolf", "count": 3 }, "summon": { "at": 0.5, "id": "wolf", "count": 3 } }
 }

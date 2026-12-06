@@ -16,14 +16,14 @@ decision record; my habits go here.
   `file://`.
   - `js/game.js`: all the rules, no DOM, so a bot can drive it.
   - `js/ui.js`: town, HUD, ability bar, input. `js/render.js`: canvas.
-  - `js/map.js`: floor generation and field of view.
+  - `js/map.js`: floor generation (rooms and corridors, or open forest) and field of view.
   - `js/gear.js`: random item rolls, names and stat lines.
 - All content and numbers live in `data/*.json`: classes, monsters,
   dungeons, items, and `tuning.json` for game-wide numbers.
 - `tools/bot.mjs`: plays the dungeon with a simple bot from a fresh save
   until the first clear, and reports deaths by floor, runs to clear, HP and
   mana on arrival at each floor, and how often an ability was wanted but
-  mana was short. With no `BUILD` it plays Adventurer only (the tutorial). `BUILD=warrior,pyromancer` picks classes, `NOGEAR=1`
+  mana was short. With no `BUILD` it plays Adventurer only (the tutorial). `BUILD=warrior,pyromancer` picks classes, `DUNGEON=briarwood` plays a later dungeon (after clearing the Warren as an Adventurer first), `NOGEAR=1`
   skips wearing found gear. `SET="monsters.goblin.hp=12"` tries
   numbers without editing data. Re-run it after changing any numbers and
   say what moved.

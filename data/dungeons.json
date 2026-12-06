@@ -9,7 +9,24 @@
       { "monsters": 6, "spawn": { "rat": 3, "bat": 1, "goblin": 2 }, "gold": 3, "items": 2 },
       { "monsters": 4, "spawn": { "goblin": 1, "rat": 2 }, "gold": 4, "items": 2, "boss": "chief" }
     ],
-    "_unlocks": "Classes unlocked by the 1st, 2nd... clear. Pyromancer and Priest stand in here until quests exist.",
-    "unlocks": [["warrior"], ["pyromancer", "priest"]]
+    "_unlocks": "Classes unlocked by the 1st, 2nd... clear of this dungeon.",
+    "unlocks": [["warrior"]]
+  },
+  "briarwood": {
+    "name": "The Briarwood",
+    "blurb": "Five floors of forest held by bandits and their wolves. The Bandit Captain waits at the far end.",
+    "requires": "warren",
+    "map": "forest",
+    "size": [44, 30],
+    "clumps": 40,
+    "floors": [
+      { "monsters": 6, "spawn": { "wolf": 2, "thug": 3 }, "gold": 3, "items": 2 },
+      { "monsters": 7, "spawn": { "wolf": 2, "thug": 3, "archer": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 7, "spawn": { "wolf": 2, "thug": 2, "archer": 2 }, "gold": 4, "items": 2 },
+      { "monsters": 8, "spawn": { "wolf": 2, "thug": 2, "archer": 3 }, "gold": 4, "items": 2 },
+      { "monsters": 4, "spawn": { "thug": 2, "archer": 2 }, "gold": 5, "items": 2, "boss": "captain" }
+    ],
+    "_unlocks": "Pyromancer and Priest stand in here until quests exist.",
+    "unlocks": [["pyromancer", "priest"]]
   }
 }

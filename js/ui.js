@@ -1,7 +1,7 @@
 // Screens, HUD, ability bar and input.
 import { D, loadData } from './data.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, equipFromBag, needsDir, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE } from './game.js';
+  interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
 import { render, view } from './render.js';
 import { itemLines, rarityColor, sellPrice, startingWeapon } from './gear.js';
@@ -22,6 +22,7 @@ const KEYS = {
 
 function showTown(note = '') {
   G.run = null;
+  G.save.active = G.save.active.slice(0, slotCount(G.save)); // older saves may have more classes out than slots
   G.stats = computeStats(G.save);
   $('game').hidden = true;
   $('town').hidden = false;
@@ -40,7 +41,8 @@ function showTown(note = '') {
           <div class="dungeon">
             <div><b>${esc(d.name)}</b> <span class="muted">${d.floors.length} floors${s.clears[id] ? ` · cleared ${s.clears[id]}×` : ''}</span>
             <p>${esc(d.blurb)}</p></div>
-            <button class="big" data-enter="${esc(id)}">Enter</button>
+            ${dungeonOpen(s, id) ? `<button class="big" data-enter="${esc(id)}">Enter</button>`
+              : `<span class="muted small">Clear ${esc(D.dungeons[d.requires].name)} first</span>`}
           </div>`).join('')}
       </section>
       <section class="panel">

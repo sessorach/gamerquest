@@ -2,7 +2,7 @@
 // code can be driven by a test bot.
 import { D } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
-import { makeFloor, fov, center, FLOOR } from './map.js';
+import { makeFloor, makeForest, fov, FLOOR } from './map.js';
 import { writeSave } from './save.js';
 import { makeItem, makeUnique, startingWeapon } from './gear.js';
 
@@ -16,8 +16,10 @@ export function levelFor(xp) { let L = 1; while (xp >= xpFor(L + 1)) L++; return
 export const classList = s => ['adventurer', ...s.active];
 
 // Class slots open as you clear dungeons. Temporary rule while there's only one
-// dungeon: one slot per clear, up to three. The first run is Adventurer only.
-export const slotCount = s => Math.min(3, Object.values(s.clears).reduce((a, b) => a + b, 0));
+// dungeons: one slot per different dungeon cleared, up to three. The first run is Adventurer only.
+export const slotCount = s => Math.min(3, Object.values(s.clears).filter(n => n > 0).length);
+// A dungeon opens once the one it requires has been cleared.
+export const dungeonOpen = (s, id) => !D.dungeons[id].requires || s.clears[D.dungeons[id].requires] > 0;
 export const BAR_SIZE = 8;
 
 // The ability bar: the player's chosen order, or the first eight (unlocked
@@ -105,23 +107,22 @@ export function startRun(dungeonId) {
 
 function newFloor() {
   const r = R(), dn = r.dungeon, f = dn.floors[r.floor], [w, h] = dn.size;
-  const m = makeFloor(w, h, dn.rooms);
+  const m = dn.map === 'forest' ? makeForest(w, h, dn.clumps) : makeFloor(w, h, dn.rooms);
   Object.assign(r, { map: m, seen: new Uint8Array(w * h), visited: new Uint8Array(w * h), vis: new Uint8Array(w * h),
     monsters: [], items: [], stairs: null, portal: null });
-  const first = m.rooms[0], last = m.rooms[m.rooms.length - 1];
-  r.p = center(first);
+  r.p = { ...m.start };
   r.visited[at(r.p.x, r.p.y)] = 1;
-  if (f.boss) spawnMonster(f.boss, center(last).x, center(last).y);
-  else r.stairs = center(last);
+  if (f.boss) spawnGroup(f.boss, m.end.x, m.end.y);
+  else r.stairs = { ...m.end };
 
   const free = () => {
     for (let i = 0; i < 200; i++) {
       const room = pick(m.rooms.slice(1));
       const x = rint(room.x, room.x + room.w - 1), y = rint(room.y, room.y + room.h - 1);
-      if (!monAt(x, y) && !itemAt(x, y) && !(r.stairs && r.stairs.x === x && r.stairs.y === y)) return { x, y };
+      if (walkable(x, y) && !monAt(x, y) && !itemAt(x, y) && !(r.stairs && r.stairs.x === x && r.stairs.y === y)) return { x, y };
     }
   };
-  for (let i = 0; i < f.monsters; i++) { const p = free(); if (p) spawnMonster(weighted(f.spawn), p.x, p.y); }
+  for (let i = 0; i < f.monsters; i++) { const p = free(); if (p) spawnGroup(weighted(f.spawn), p.x, p.y); }
   const gp = D.items.goldPile;
   for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor }); }
   for (let i = 0; i < f.items; i++) { const p = free(); if (p) r.items.push({ ...p, id: weighted(D.items.drops) }); }
@@ -129,16 +130,43 @@ function newFloor() {
   updateFov();
 }
 
-function spawnMonster(id, x, y) {
-  const def = D.monsters[id];
-  R().monsters.push({ id, def, x, y, hp: def.hp, awake: false, stun: 0, summoned: false });
+function spawnMonster(id, x, y, pack = 0) {
+  const def = D.monsters[id], m = { id, def, x, y, hp: def.hp, awake: false, stun: 0, summoned: false, pack };
+  R().monsters.push(m);
+  return m;
+}
+
+// A monster plus whatever comes with it: a pack (several of the same kind) or
+// a boss's escort. A group shares a pack id, so they all wake together.
+let packIds = 0;
+function spawnGroup(id, x, y) {
+  const def = D.monsters[id], pack = def.pack || def.escort ? ++packIds : 0;
+  const lead = spawnMonster(id, x, y, pack);
+  const extra = def.escort || (def.pack ? { id, count: def.pack - 1 } : null);
+  if (extra) placeAround(lead, extra.id, extra.count, pack);
+}
+
+// Put up to n monsters on free tiles near m, spreading outward.
+function placeAround(m, id, n, pack = 0) {
+  const r = R(), out = [];
+  for (let rad = 1; rad <= 3 && out.length < n; rad++)
+    for (let dy = -rad; dy <= rad && out.length < n; dy++) for (let dx = -rad; dx <= rad && out.length < n; dx++) {
+      const x = m.x + dx, y = m.y + dy;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) === rad && walkable(x, y) && !monAt(x, y) && !(x === r.p.x && y === r.p.y)) out.push(spawnMonster(id, x, y, pack));
+    }
+  return out;
+}
+
+function wake(m) {
+  if (m.awake) return;
+  for (const o of R().monsters) if (o === m || (m.pack && o.pack === m.pack)) o.awake = true;
 }
 
 function updateFov() {
   const r = R();
   r.vis = fov(r.map, r.p.x, r.p.y, D.tuning.viewRadius);
   for (let i = 0; i < r.vis.length; i++) if (r.vis[i]) r.seen[i] = 1;
-  for (const m of r.monsters) if (r.vis[at(m.x, m.y)]) m.awake = true;
+  for (const m of r.monsters) if (r.vis[at(m.x, m.y)]) wake(m);
 }
 
 // ---- player actions; each returns true if it took a turn ----
@@ -193,7 +221,7 @@ function strike(m, power, fixed, fx = {}) {
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, Math.round(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   const bl = R().blood;
   if (bl) { heal(bl.heal); gainMana(bl.mana); }
-  m.awake = true;
+  wake(m);
   emit(m, crit ? `${d}!` : `${d}`, crit ? '#ffb347' : '#ffffff', 'hit');
   log(`${crit ? 'Critical! ' : ''}You hit the ${name(m)} for ${d}.`, crit ? 'crit' : '');
   if (m.hp <= 0) { kill(m); return true; }
@@ -204,12 +232,7 @@ function strike(m, power, fixed, fx = {}) {
   if (s && !m.summoned && m.hp <= m.def.hp * s.at) {
     m.summoned = true;
     log(`The ${name(m)} calls for help!`, 'bad');
-    let n = 0;
-    for (const [dx, dy] of DIRS) {
-      if (n >= s.count) break;
-      const x = m.x + dx, y = m.y + dy;
-      if (walkable(x, y) && !monAt(x, y) && !(x === R().p.x && y === R().p.y)) { spawnMonster(s.id, x, y); R().monsters.at(-1).awake = true; n++; }
-    }
+    for (const o of placeAround(m, s.id, s.count, m.pack)) o.awake = true;
   }
   return true;
 }
@@ -233,12 +256,13 @@ function kill(m) {
   gainXp(m.def.xp);
   if (m.def.boss) {
     r.portal = { x: m.x, y: m.y };
-    // The boss drops its share of loot around where it fell: better than usual, sometimes its own axe.
+    // The boss drops its share of loot around where it fell: better than usual, sometimes its own unique.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y));
     const loot = Array.from({ length: D.gear.bossDrops }, () => makeItem(r.floor + 2, 'magic'));
-    if (chance(0.3)) loot.push(makeUnique('cleaver', r.floor + 2));
+    const u = m.def.unique;
+    if (u && chance(u.chance)) loot.push(makeUnique(u.id, r.floor + 2));
     loot.forEach((g, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], gear: g }));
-    log('A way home opens where the Chief fell.', 'big');
+    log(`A way home opens where the ${name(m)} fell.`, 'big');
   } else if (!itemAt(m.x, m.y)) {
     if (chance(D.gear.dropChance)) r.items.push({ x: m.x, y: m.y, gear: makeItem(r.floor + 1) });
     else if (chance(D.tuning.dropChance)) r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
@@ -316,7 +340,7 @@ export function useAbility(a, dir) {
     const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)] && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= a.radius);
     if (!hits.length) { log('No enemies in earshot.'); return false; }
     log(`${a.name}!`, 'good');
-    for (const m of hits) { m.weak = { ...a.weaken }; m.awake = true; emit(m, 'weakened', '#c8a0ff'); }
+    for (const m of hits) { m.weak = { ...a.weaken }; wake(m); emit(m, 'weakened', '#c8a0ff'); }
     done = true;
   } else if (a.shape === 'ball') {
     const { center, hits } = blast(a, dir);
@@ -446,7 +470,10 @@ function monstersAct() {
       if (opts.length) [m.x, m.y] = pick(opts);
       continue;
     }
-    if (Math.abs(m.x - r.p.x) <= 1 && Math.abs(m.y - r.p.y) <= 1) { monsterAttack(m); continue; }
+    const dist = Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y));
+    if (dist <= 1) { monsterAttack(m); continue; }
+    // Archers shoot whenever they can see you (sight is symmetric here) and you're in range.
+    if (m.def.range && dist <= m.def.range && r.vis[at(m.x, m.y)]) { monsterAttack(m, true); continue; }
     let best = null, bestD = d[at(m.x, m.y)];
     for (const [dx, dy] of DIRS) {
       const x = m.x + dx, y = m.y + dy, v = d[at(x, y)];
@@ -456,9 +483,9 @@ function monstersAct() {
   }
 }
 
-function monsterAttack(m) {
+function monsterAttack(m, shot = false) {
   const r = R();
-  if (chance(G.stats.dodge)) { log(`You dodge the ${name(m)}.`, 'good'); emit(null, 'dodge', '#c8c0b0'); return; }
+  if (chance(G.stats.dodge)) { log(`You dodge the ${name(m)}'s ${shot ? 'arrow' : 'attack'}.`, 'good'); emit(null, 'dodge', '#c8c0b0'); return; }
   let dmg = rint(m.def.damage[0], m.def.damage[1]);
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
   dmg = Math.max(1, dmg - G.stats.armor);
@@ -473,7 +500,7 @@ function monsterAttack(m) {
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
   if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = G.stats.wardOnHurt; emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   gainMana(G.stats.manaOnHurt);
-  log(`The ${name(m)} hits you for ${dmg}.`, 'bad');
+  log(`The ${name(m)} ${shot ? 'shoots' : 'hits'} you for ${dmg}.`, 'bad');
   if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
 }
 
