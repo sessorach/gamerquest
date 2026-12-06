@@ -128,6 +128,12 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
 
 Trying this to start and seeing where it ends up (2026-12-06):
 
+- **One tree per class, with talents that appeal to the class at large**
+  (not split into strict branches), and enough options that reaching the
+  capstone takes only about half the tree. **The big ability-changing
+  talents are one-point picks on every other tier;** the tiers between
+  hold ranked talents. (2026-12-06)
+
 - **One pool of talent points from character level,** spent across your
   active classes' trees and Adventurer's as you like, the way classic WoW
   split points across three trees. Go deep in one class or spread out.
