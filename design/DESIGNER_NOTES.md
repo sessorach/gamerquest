@@ -76,10 +76,12 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   dungeon), the next two later, so a full build lands mid-game. Exact
   triggers still open. (2026-12-06)
 - **Each class levels separately.** A kill's XP is split between your
-  active classes (Adventurer included). Talent points come from each
-  class's own level. A class swapped out keeps its level. Needs a
-  catch-up rule so a freshly unlocked class isn't stuck far behind (idea:
-  bonus XP until it reaches your average). (2026-12-06)
+  active classes (Adventurer included). A class swapped out keeps its
+  level. Class level unlocks that class's abilities and gates how deep you
+  can go in its tree (see Talents). (2026-12-06)
+- **Character level comes from all XP earned** and is where talent points
+  come from. (2026-12-06, revised the same day from "talent points per
+  class level")
 - **Classes are swapped only in town,** so a build is a commitment for a
   run. (2026-12-06)
 - **Classes unlock through play:** quests, random shrines, dungeon finds.
@@ -96,7 +98,25 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   unlocking as you spend points in the tree, a signature talent at the
   bottom. Smaller than WoW's: a capstone around 31 points at most,
   probably lower, since there are so many class combinations to design
-  for. Where the points come from is still open. (2026-12-06)
+  for. (2026-12-06)
+
+## Talents
+
+Trying this to start and seeing where it ends up (2026-12-06):
+
+- **One pool of talent points from character level,** spent across your
+  active classes' trees and Adventurer's as you like, the way classic WoW
+  split points across three trees. Go deep in one class or spread out.
+- **Class level gates tree depth.** A row needs a minimum level in that
+  class (say row 4 of Pyromancer needs Pyromancer 12), so a new class
+  can't jump to its capstone on spare points. This also covers most of the
+  catch-up worry for newly unlocked classes.
+- **Points refund when a class is swapped out in town, and respec in town
+  is free.** Points never get stranded in a benched tree.
+- **Rough sizes, to check with a sim before committing:** a new row every
+  3 points spent, about 7 rows, a capstone around 19-21 points, about 40
+  points total at max level. That's one finished tree plus some spread,
+  or two trees to the middle.
 
 ## Abilities and mana
 

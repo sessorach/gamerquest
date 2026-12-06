@@ -5,10 +5,11 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 
 - What exactly you lose on a failed run (all run loot? some gold too?
   can you escape mid-run with an item, Mystery Dungeon style?).
-- XP catch-up rule for a newly unlocked or long-benched class.
+- XP catch-up for a newly unlocked or long-benched class: is the tree-depth
+  gate enough, or does it also need bonus XP until it reaches your average?
 - When each class slot opens (which dungeon clears).
-- Talent points: per class level, or one pool from character level spread
-  across trees? Tree size and points per row. Respec in town, free?
+- Talent numbers: points per character level, row size, row level gates,
+  max level. Sim them once classes have a draft.
 - The final class list and each class's identity and engine/payoff role.
 - Combat basics still open: the stat list, damage formula, armor.
 - Gear: slots, rarity, random affixes or fixed items.
