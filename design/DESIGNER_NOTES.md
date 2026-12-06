@@ -280,10 +280,13 @@ Trying this to start and seeing where it ends up (2026-12-06):
   levels 1-5.) (2026-12-06)
 - **Every class has a small passive** of its own, like the Warrior's
   mana when hit. (2026-12-06)
-- **Every class has some way to recover mana; some are extra good at it.**
-  Engines (Warrior, Rogue) are the best at it, but a caster isn't helpless
-  on its own. (2026-12-06, answering "are builds with no engine meant to be
-  this hard?": no, not that hard.)
+- **Good mana recovery belongs to the engine classes, not every class.**
+  Finding mana is part of the tension of your build. A caster gets by on
+  the basics everyone has (kills, the stairs, potions, Adventurer's Catch
+  Breath) and leans on an engine class or talents for more. Mana-back
+  effects for other classes go in talents (e.g. a Pyromancer talent:
+  Burning enemies that die give mana). (2026-12-06, revises the earlier
+  "every class has some way to recover mana".)
 - **Each class has at most 5 abilities,** one of them possibly gated
   behind a quest. (2026-12-06)
 - **Your loadout is a mix of talents and the abilities you choose to

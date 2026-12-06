@@ -5,6 +5,7 @@ data or DESIGNER_NOTES; log ones we turn down under "Reviewed and
 declined" with a line on why.
 
 - A Warrior talent that gives back mana when you take damage.
+- Pyromancer talent "Kindling": a Burning enemy that dies gives 2 mana.
 - Dungeons themed around a class unlock (druid grove, burning mine with a
   Pyromancer shrine).
 - Inactive or new classes earn bonus XP until they reach your average.
