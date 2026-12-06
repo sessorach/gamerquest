@@ -4,6 +4,7 @@ import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait
   interact, needsDir, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
 import { render, view } from './render.js';
+import { itemLines, rarityColor, sellPrice, startingWeapon } from './gear.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -57,6 +58,17 @@ function showTown(note = '') {
         <p class="muted small">Talent trees come in a later round.</p>
       </section>
       <section class="panel">
+        <h2>Equipment</h2>
+        ${D.gear.slots.map(slot => { const it = slot === 'weapon' ? (s.equip.weapon || startingWeapon()) : s.equip[slot];
+          return `<div class="gear"><span class="slot">${esc(slot)}</span>${it ? itemHtml(it, `<button data-unequip="${esc(slot)}" ${slot === 'weapon' && !s.equip.weapon ? 'hidden' : ''}>Take off</button>`) : '<span class="muted">Empty</span>'}</div>`; }).join('')}
+      </section>
+      <section class="panel">
+        <h2>Stash <span class="muted">· ${s.stash.length} items</span></h2>
+        ${s.stash.length ? s.stash.map(it => `<div class="gear">${itemHtml(it, `<button data-equip="${esc(it.uid)}">Equip</button><button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compare(it))}</div>`).join('')
+          : '<p class="muted small">Gear you bring home lands here. Anything found on a run is lost if you fall.</p>'}
+        ${s.stash.length > 1 ? '<button class="link" id="sellnormal">Sell all plain (white) items</button>' : ''}
+      </section>
+      <section class="panel">
         <h2>Ability bar <span class="muted">· ${abilities().length} / ${BAR_SIZE}</span></h2>
         ${barHtml()}
       </section>
@@ -72,6 +84,23 @@ function showTown(note = '') {
         <button class="link" id="reset">Start over (wipe save)</button>
       </section>
     </div>`;
+}
+
+function itemHtml(it, buttons = '', note = '') {
+  return `<div class="it"><b style="color:${esc(rarityColor(it))}">${esc(it.name)}</b>
+    <span class="muted small">${esc(it.rarity)}${it.ilvl ? ` · item level ${it.ilvl}` : ''}</span>
+    <ul>${itemLines(it).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${note}<div class="btns">${buttons}</div></div>`;
+}
+
+// What equipping this item would change, using the real stat math.
+function compare(it) {
+  const s = G.save, before = computeStats(s), after = computeStats({ ...s, equip: { ...s.equip, [it.slot]: it } });
+  const diffs = [['maxHp', 'Health'], ['maxMana', 'mana'], ['armor', 'armor']].map(([k, l]) => [after[k] - before[k], l])
+    .concat([[Math.round(100 * (after.crit - before.crit)), '% crit'], [Math.round(100 * (after.dodge - before.dodge)), '% dodge'],
+      [(after.dmg[0] + after.dmg[1] - before.dmg[0] - before.dmg[1]) / 2, ' avg damage'], [after.spellAll - before.spellAll, ' spell damage'],
+      [after.manaOnKill - before.manaOnKill, ' mana per kill']])
+    .filter(([d]) => d).map(([d, l]) => `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${Math.round(d * 10) / 10}${l.startsWith(' ') || l.startsWith('%') ? l : ' ' + l}</span>`);
+  return diffs.length ? `<div class="cmp">vs. worn: ${diffs.join(' ')}</div>` : '';
 }
 
 function slotsHtml() {
@@ -117,6 +146,20 @@ $('town').addEventListener('click', e => {
     return;
   }
   const s = G.save;
+  const take = uid => s.stash.splice(s.stash.findIndex(i => i.uid === uid), 1)[0];
+  if (b.dataset.equip) {
+    const it = take(b.dataset.equip), old = s.equip[it.slot];
+    if (old) s.stash.push(old);
+    else if (it.slot === 'weapon') s.stash.push(startingWeapon());
+    s.equip[it.slot] = it;
+    writeSave(s); showTown(); return;
+  }
+  if (b.dataset.unequip) { s.stash.push(s.equip[b.dataset.unequip]); delete s.equip[b.dataset.unequip]; writeSave(s); showTown(); return; }
+  if (b.dataset.sell) { s.gold += sellPrice(take(b.dataset.sell)); writeSave(s); showTown(); return; }
+  if (b.id === 'sellnormal') {
+    for (const it of s.stash.filter(i => i.rarity === 'normal')) s.gold += sellPrice(take(it.uid));
+    writeSave(s); showTown(); return;
+  }
   if (b.dataset.barAdd || b.dataset.barRemove) {
     s.bar = abilities().map(a => a.id);
     if (b.dataset.barRemove) s.bar = s.bar.filter(id => id !== b.dataset.barRemove);
@@ -164,7 +207,7 @@ function draw() {
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
     ${r.ward ? `<span class="status ward">Shield ${r.ward}</span>` : ''}${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
-      <span>${r.gold} gold found</span>
+      <span>${r.gold} gold${r.bag.length ? `, ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found</span>
       <span>${classList(G.save).map(id => `${esc(D.classes[id].name)} ${levelFor(G.save.xp[id] || 0)}`).join(' · ')}</span></div>`;
   const onStairs = (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) || (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y);
   $('bar').innerHTML = abilities().map((a, i) => {
@@ -336,7 +379,9 @@ G.onEnd = kind => {
   $('modal').innerHTML = `<div class="card">
     <h2>${title}</h2>
     <p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
-    <p>${lost ? `Lost ${r.gold} gold and anything you found on this run.` : `Banked ${r.gold} gold.`}</p>
+    <p>${lost ? `Lost ${r.gold} gold${r.bag.length ? ` and ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found on this run.`
+      : `Banked ${r.gold} gold${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your Stash)` : ''}.`}</p>
+    ${r.bag.length ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     <button class="big" id="home">Back to town</button></div>`;
   $('modal').hidden = false;
   $('home').focus();

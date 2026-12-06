@@ -12,7 +12,6 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   max level. Sim them once classes have a draft.
 - Each class's abilities and talent tree (Fighter, Pyromancer, Priest first).
 - Combat basics still open: the stat list, damage formula, armor.
-- Gear numbers: rarity tiers, how many bonuses per rarity, the bonus pool.
 - Town: what's in it (bank, shops, quest board, trainer...).
 - A floor timer as a backstop against stalling: probably not needed now
   that neither Health nor mana regenerates by waiting. Only cooldowns
@@ -27,3 +26,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   meant to be this much harder, or should casters get some way to make
   their own mana?
 - Review the drafted Pyromancer and Priest abilities and numbers.
+- Equip gear mid-run, or only in town? Town-only for now (simpler, and
+  makes getting home matter), but finding a better sword on floor 2 and
+  not using it may feel bad.
+- Review the gear draft: bases, bonus pool, rarity odds, uniques.

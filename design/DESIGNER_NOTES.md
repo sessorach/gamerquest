@@ -236,6 +236,20 @@ Trying this to start and seeing where it ends up (2026-12-06):
   run 99% of the time, the tank + healer answer we wanted to avoid. Now a
   second class adds abilities, not bulk. Adventurer's growth stays its
   own. Needs the designer's OK; set it to false to compare.
+- **Gear drafted (2026-12-06, for review).** `data/gear.json`: 11 base
+  items over the 7 slots; rarities normal 55% / magic 33% (1 bonus) /
+  rare 11% (2-3 bonuses) / unique 1%; 9 bonuses ("of Vigor", "of the
+  Mind", "of Precision", "of the Fox", "Sturdy", "Sharp", "of Embers",
+  "of Hunger", "of Fury") that scale with item level (= floor). Three
+  uniques: Kindling Band (Fighter hits on Burning enemies give mana, the
+  Fighter-feeds-Pyromancer piece), Chief's Cleaver (sometimes from the
+  boss), Martyr's Shroud (shield when hit). One gear item per floor, 12%
+  from a monster, two magic-or-better from the boss. Found gear is lost on
+  death like other run loot. Equip, compare and sell in town only for now.
+- **Bot: gear barely moves runs-to-first-clear** (Fighter 2.3 to 2.3,
+  Fighter+Pyromancer 1.4 to 1.3), since a death loses the run's finds and
+  the first clear comes within a couple of runs. It should matter more
+  over a longer game with more dungeons.
 - **Finding: with only Fighter, mana is never short.** The bot arrives on
   each floor at 90-100% mana. Fighter is an engine with nothing to spend
   on; the mana squeeze should show up once Pyromancer (a spender) is in.

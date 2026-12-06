@@ -69,6 +69,11 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .slots .row { gap: 12px; } .slots select { flex: 1; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chip { padding: 6px 10px; font-size: 14px; } .chip.locked { opacity: .55; }
 .status { font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 10px; } .status.ward { background: #23384f; color: #bfe0ff; } .status.regen { background: #1f3a22; color: #9fdc8a; }
+.gear { display: flex; gap: 10px; align-items: flex-start; border-top: 1px solid var(--line); padding: 8px 0; }
+.gear:first-of-type { border-top: 0; } .gear .slot { width: 64px; flex: none; color: var(--muted); font-size: 13px; text-transform: capitalize; padding-top: 2px; }
+.it { flex: 1; } .it ul { margin: 2px 0 4px; padding-left: 18px; font-size: 14px; } .it .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.cmp { font-size: 13px; margin-bottom: 4px; } .cmp .up { color: #8fdc7a; margin-right: 8px; } .cmp .down { color: #ff8a7a; margin-right: 8px; }
+.found { text-align: left; margin: 0 auto 14px; width: fit-content; padding-left: 20px; }
 #tip { position: fixed; z-index: 5; max-width: 300px; background: #0e0b08f2; border: 1px solid var(--amber); border-radius: 8px; padding: 8px 12px; font-size: 14px; pointer-events: none; }
 #tip[hidden] { display: none; } #tip .reach { color: #ffd25a; margin: 2px 0; }
 .meter.hurt { animation: hurt .4s; }

@@ -1,12 +1,12 @@
 // Plays the Goblin Warren with a simple bot to check difficulty, from a fresh
 // save until the first clear. Usage: node tools/bot.mjs [campaigns]
-// BUILD=fighter,pyromancer sets the active classes (ignoring slot rules).
+// BUILD=fighter,pyromancer sets the active classes (ignoring slot rules). NOGEAR=1 skips wearing found gear.
 // SET="monsters.goblin.hp=12;tuning.manaPerKill=1" tries numbers without editing data.
 import fs from 'fs';
 const ROOT = new URL('../', import.meta.url).pathname;
 globalThis.localStorage = { getItem: () => null, setItem: () => {} };
 const { D } = await import(ROOT + 'js/data.js');
-for (const n of ['tuning','classes','monsters','dungeons','items']) D[n] = JSON.parse(fs.readFileSync(`${ROOT}data/${n}.json`));
+for (const n of ['tuning','classes','monsters','dungeons','items','gear']) D[n] = JSON.parse(fs.readFileSync(`${ROOT}data/${n}.json`));
 // SET='monsters.goblin.hp=12;tuning.manaPerKill=1' overrides data for one run
 for (const kv of (process.env.SET||'').split(';').filter(Boolean)) { const [path, v] = kv.split('='); const ks = path.split('.'); let o = D; for (const k of ks.slice(0,-1)) o = o[k]; o[ks.at(-1)] = JSON.parse(v); }
 const g = await import(ROOT + 'js/game.js');
@@ -106,7 +106,17 @@ for (let c = 0; c < CAMPAIGNS; c++) {
   G.save = newSave();
   if (process.env.BUILD) G.save.active = process.env.BUILD.split(',');
   for (let k = 1; k <= 30; k++) {
-    // between runs: buy health potions with gold, keep at least 3
+    // between runs: wear any upgrades, sell the rest, then buy health potions
+    if (!process.env.NOGEAR) {
+      const score = st => st.maxHp + 0.6 * st.maxMana + 5 * st.armor + 80 * (st.crit + st.dodge) + 1.5 * (st.dmg[0] + st.dmg[1]) + 3 * st.spellAll + 4 * st.manaOnKill + 6 * st.manaOnHit;
+      for (const it of [...G.save.stash]) {
+        const now = score(g.computeStats(G.save)), next = { ...G.save, equip: { ...G.save.equip, [it.slot]: it } };
+        G.save.stash.splice(G.save.stash.indexOf(it), 1);
+        if (score(g.computeStats(next)) > now) { if (G.save.equip[it.slot]) G.save.gold += 5; G.save.equip = next.equip; }
+        else G.save.gold += D.gear.rarity[it.rarity].price + 2 * it.ilvl;
+      }
+    }
+    // keep at least 3
     while (G.save.gold >= 15 && G.save.potions.health < 4) { G.save.gold -= 15; G.save.potions.health++; }
     const res = run();
     if (k === 1) { firstRun[res.ended]++; if (res.ended === 'death') deathFloor[res.floor] = (deathFloor[res.floor] || 0) + 1; }

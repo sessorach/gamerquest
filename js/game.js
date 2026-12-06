@@ -4,6 +4,7 @@ import { D } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, fov, center, FLOOR } from './map.js';
 import { writeSave } from './save.js';
+import { makeItem, makeUnique, startingWeapon } from './gear.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
 export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
@@ -28,9 +29,18 @@ export function barAbilities(s, st) {
 
 export function computeStats(s) {
   const t = D.tuning;
-  const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...D.items.startWeapon.damage], armor: 0,
-    crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spell: {}, abilities: [] };
+  const weapon = s.equip?.weapon || startingWeapon();
+  const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], armor: 0,
+    crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spell: {}, spellAll: 0,
+    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, abilities: [] };
   let armor = 0;
+  // Gear: every bonus on every equipped item adds straight onto the matching stat.
+  for (const item of Object.values(s.equip || {})) for (const [k, v] of Object.entries(item.stats || {})) {
+    if (k === 'armor') armor += v;
+    else if (k === 'damage') st.dmg = [st.dmg[0] + v, st.dmg[1] + v];
+    else if (k === 'spell') st.spellAll += v;
+    else st[k] = (st[k] || 0) + v;
+  }
   // With splitClassStats, the active classes share out their Health and mana
   // growth (Adventurer's is its own), so a second class adds abilities, not bulk.
   const share = t.splitClassStats ? 1 / Math.max(1, s.active.length) : 1;
@@ -83,7 +93,7 @@ export function startRun(dungeonId) {
   const s = G.save;
   G.stats = computeStats(s);
   G.run = { dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, pack: { ...s.potions }, found: {}, gold: 0,
-    xp: 0, kills: 0, log: [], fx: [], manaThisTurn: 0, ward: 0, regen: null, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
+    xp: 0, kills: 0, log: [], fx: [], bag: [], manaThisTurn: 0, ward: 0, regen: null, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
   log(`You enter ${G.run.dungeon.name}.`, 'big');
   newFloor();
 }
@@ -110,6 +120,7 @@ function newFloor() {
   const gp = D.items.goldPile;
   for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor }); }
   for (let i = 0; i < f.items; i++) { const p = free(); if (p) r.items.push({ ...p, id: weighted(D.items.drops) }); }
+  for (let i = 0; i < D.gear.floorItems; i++) { const p = free(); if (p) r.items.push({ ...p, gear: makeItem(r.floor + 1) }); }
   updateFov();
 }
 
@@ -144,6 +155,7 @@ function stepTo(x, y) {
   if (it) {
     r.items.splice(r.items.indexOf(it), 1);
     if (it.gold) { r.gold += it.gold; log(`You pick up ${it.gold} gold.`, 'loot'); }
+    else if (it.gear) { r.bag.push(it.gear); log(`You find ${it.gear.name} (${it.gear.rarity}).`, 'loot'); emit(null, it.gear.name, D.gear.rarity[it.gear.rarity].color); }
     else {
       r.pack[it.id] = (r.pack[it.id] || 0) + 1;
       r.found[it.id] = (r.found[it.id] || 0) + 1;
@@ -156,7 +168,10 @@ function stepTo(x, y) {
 
 export function wait() { return endTurn(); }
 
-function basicAttack(m) { if (strike(m, 1)) gainMana(G.stats.manaOnHit); }
+function basicAttack(m) {
+  const burning = !!m.burn;
+  if (strike(m, 1)) gainMana(G.stats.manaOnHit + (burning ? G.stats.manaOnHitBurning : 0));
+}
 
 // Every hit on a monster goes through here. Attacks always hit unless the
 // monster has dodge. Weapon attacks scale by power; spells have a fixed range
@@ -205,13 +220,19 @@ function kill(m) {
   r.monsters.splice(r.monsters.indexOf(m), 1);
   r.kills++;
   log(`The ${name(m)} dies. (+${m.def.xp} XP)`, 'good');
-  gainMana(D.tuning.manaPerKill);
+  gainMana(D.tuning.manaPerKill + G.stats.manaOnKill);
   gainXp(m.def.xp);
   if (m.def.boss) {
     r.portal = { x: m.x, y: m.y };
+    // The boss drops its share of loot around where it fell: better than usual, sometimes its own axe.
+    const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y));
+    const loot = Array.from({ length: D.gear.bossDrops }, () => makeItem(r.floor + 2, 'magic'));
+    if (chance(0.3)) loot.push(makeUnique('cleaver', r.floor + 2));
+    loot.forEach((g, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], gear: g }));
     log('A way home opens where the Chief fell.', 'big');
-  } else if (chance(D.tuning.dropChance) && !itemAt(m.x, m.y)) {
-    r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
+  } else if (!itemAt(m.x, m.y)) {
+    if (chance(D.gear.dropChance)) r.items.push({ x: m.x, y: m.y, gear: makeItem(r.floor + 1) });
+    else if (chance(D.tuning.dropChance)) r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
   }
 }
 
@@ -266,7 +287,7 @@ export function useAbility(a, dir) {
   if (a.locked) { log(`${a.name} unlocks at ${D.classes[a.cls].name} level ${a.level}.`); return false; }
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
-  const fx = { stun: a.stun, push: a.push, burn: a.burn, vs: a.vs, bonus: G.stats.spell[a.cls] || 0 };
+  const fx = { stun: a.stun, push: a.push, burn: a.burn, vs: a.vs, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
   const [dx, dy] = dir || [0, 0];
   let done = false;
   if (a.shape === 'self') {
@@ -405,6 +426,7 @@ function monsterAttack(m) {
   }
   r.hp -= dmg;
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
+  if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = G.stats.wardOnHurt; emit(null, `shield ${r.ward}`, '#bfe0ff'); }
   gainMana(G.stats.manaOnHurt);
   log(`The ${name(m)} hits you for ${dmg}.`, 'bad');
   if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
@@ -420,6 +442,7 @@ function endRun(kind) {
   } else {
     s.potions = { ...r.pack };
     s.gold += r.gold;
+    s.stash.push(...r.bag);
     if (kind === 'victory') s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
   }
   writeSave(s);

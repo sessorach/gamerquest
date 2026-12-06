@@ -11,6 +11,8 @@ export function newSave() {
     unlocked: ['fighter', 'pyromancer', 'priest'],
     active: ['fighter'],
     bar: null, // ability ids in bar order; null means "first eight"
+    equip: {}, // slot -> item; no weapon means the starting Rusty Sword
+    stash: [], // gear brought home, not equipped
     clears: {},
   };
 }

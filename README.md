@@ -15,6 +15,7 @@ Settled the core design, then built a first playable dungeon run.
 - Town, the five-floor Goblin Warren, and the Fighter.
 - Mana comes from exploring and fighting, not waiting; Health doesn't come back on its own.
 - Difficulty checked with a bot: you'll probably fall to the Goblin Chief once.
+- Gear: random drops with rarities and bonuses, a few uniques, and equipment and stash screens in town.
 - Draft Pyromancer and Priest, class slots you swap in town, and an ability bar you can arrange.
 - Mana made leaner, and classes now share their Health and mana growth, so a Fighter feeding a Pyromancer is the strong pairing rather than tank plus healer.
 - Floating damage and heal numbers, a red flash when you're hit, ability tooltips, and an aiming preview that shows where each ability will go.

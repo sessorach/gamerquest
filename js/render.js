@@ -58,6 +58,7 @@ export function render(cv, aim, now = performance.now()) {
   for (const it of r.items) {
     if (!visAt(it.x, it.y)) continue;
     if (it.gold) glyph(it.x, it.y, '$', '#e8c440', '#3a2a00', 0.28);
+    else if (it.gear) glyph(it.x, it.y, D.gear.bases[it.gear.base].glyph, D.gear.rarity[it.gear.rarity].color, '#111', 0.3);
     else { const c = D.items.consumables[it.id]; glyph(it.x, it.y, c.glyph, c.color, '#fff', 0.28); }
   }
   for (const mo of r.monsters) {

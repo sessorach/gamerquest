@@ -17,11 +17,14 @@ decision record; my habits go here.
   - `js/game.js`: all the rules, no DOM, so a bot can drive it.
   - `js/ui.js`: town, HUD, ability bar, input. `js/render.js`: canvas.
   - `js/map.js`: floor generation and field of view.
+  - `js/gear.js`: random item rolls, names and stat lines.
 - All content and numbers live in `data/*.json`: classes, monsters,
   dungeons, items, and `tuning.json` for game-wide numbers.
 - `tools/bot.mjs`: plays the dungeon with a simple bot from a fresh save
   until the first clear, and reports deaths by floor, runs to clear, HP and
-  mana on arrival at each floor. `SET="monsters.goblin.hp=12"` tries
+  mana on arrival at each floor, and how often an ability was wanted but
+  mana was short. `BUILD=fighter,pyromancer` picks classes, `NOGEAR=1`
+  skips wearing found gear. `SET="monsters.goblin.hp=12"` tries
   numbers without editing data. Re-run it after changing any numbers and
   say what moved.
 - Playable copy: a claude.ai artifact (link in the chat history; republish
@@ -44,6 +47,8 @@ decision record; my habits go here.
   in data files the code reads. Never derive a game fact by scraping text.
 - **Keep code as simple as it can be.** Shortest clear version. Comments
   explain why, not what.
+- **No class named `item`:** `.ab.item` is the potion buttons on the bar.
+  Gear cards use `.it`. A clash stretched the bar once.
 - **Draw the map after the HUD in `draw()`.** The HUD wraps on narrow
   screens; measuring the canvas before that squashed the tiles on phones.
 - **Look before committing UI.** Serve it locally, drive it with
