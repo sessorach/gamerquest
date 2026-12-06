@@ -85,7 +85,7 @@ function showTown(note = '') {
           <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile.</li>
           <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
           <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll, <kbd>B</kbd> your bag (wear what you find).</li>
-          <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs.</li>
+          <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
           <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
         </ul>
         <button class="link" id="reset">Start over (wipe save)</button>
@@ -129,7 +129,7 @@ function slotsHtml() {
   const rows = [0, 1, 2].map(i => i >= open
     ? `<div class="row muted">Slot ${i + 1}: opens after your ${['first', 'second', 'third'][i]} dungeon clear</div>`
     : `<label class="row">Slot ${i + 1} <select data-slot="${i}"><option value="">Empty</option>${s.unlocked.map(id =>
-        `<option value="${esc(id)}" ${s.active[i] === id ? 'selected' : ''} ${s.active.includes(id) && s.active[i] !== id ? 'disabled' : ''}>${esc(D.classes[id].name)} ${levelFor(s.xp[id] || 0)}${D.classes[id].draft ? ' (draft)' : ''}</option>`).join('')}</select></label>`);
+        `<option value="${esc(id)}" ${s.active[i] === id ? 'selected' : ''} ${s.active.includes(id) && s.active[i] !== id ? 'disabled' : ''}>${esc(D.classes[id].name)} ${levelFor(s.xp[id] || 0)}</option>`).join('')}</select></label>`);
   const hint = s.unlocked.length ? 'Swap classes here in town. A benched class keeps its level.' : 'You start as just an Adventurer. Clear the Goblin Warren to unlock your first class.';
   return `<div class="slots">${rows.join('')}<p class="muted small">${hint}</p></div>`;
 }
@@ -138,7 +138,7 @@ function barHtml() {
   const on = abilities(), all = G.stats.abilities, off = all.filter(a => !on.includes(a));
   const chip = (a, act) => `<button class="chip ${a.locked ? 'locked' : ''}" data-bar-${act}="${esc(a.id)}" title="${esc(a.desc)}">
     ${act === 'remove' ? '✕' : '+'} ${esc(a.name)} <span class="muted">${a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`}</span></button>`;
-  return `<div class="chips">${on.map((a, i) => chip(a, 'remove')).join('') || '<span class="muted">Empty</span>'}</div>
+  return `<div class="chips">${on.map(a => chip(a, 'remove')).join('') || '<span class="muted">Empty</span>'}</div>
     ${off.length ? `<p class="muted small">Not on the bar:</p><div class="chips">${off.map(a => chip(a, 'add')).join('')}</div>` : ''}
     <p class="muted small">Keys 1–8 follow this order.</p>`;
 }
@@ -150,7 +150,7 @@ function classCard(id) {
   const gateL = id === 'adventurer' ? levelFor(G.save.totalXp) : L, locked = a => a.quest ? !G.save.qabilities.includes(a.id) : gateL < a.level;
   const lo = xpFor(L), hi = xpFor(L + 1), pct = Math.round(100 * (xp - lo) / (hi - lo));
   return `<div class="cls">
-    <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}${c.draft ? ' <span class="muted small">draft</span>' : ''}</b>
+    <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}</b>
       <span class="muted small">${Math.floor(xp)} / ${hi} XP</span></div>
     <div class="xpbar"><i style="width:${pct}%"></i></div>
     <p class="muted small">${esc(c.passiveDesc || '')}</p>
@@ -371,7 +371,7 @@ $('bar').addEventListener('mouseover', e => {
 });
 $('bar').addEventListener('mouseleave', () => { $('tip').hidden = true; });
 
-const anyAwake = () => G.run.monsters.some(m => G.run.vis[m.y * G.run.map.w + m.x]);
+const enemyInSight = () => G.run.monsters.some(m => G.run.vis[m.y * G.run.map.w + m.x]);
 
 function walkStep() {
   if (!walking || !G.run || G.run.over) { walking = null; return; }
@@ -379,7 +379,7 @@ function walkStep() {
   if (!next || monAt(next[0], next[1])) { walking = null; return; }
   act(() => move(next[0] - G.run.p.x, next[1] - G.run.p.y));
   // Stop as soon as an enemy is in sight, so auto-walk never walks you into a fight.
-  if (!walking.length || anyAwake()) { walking = null; return; }
+  if (!walking.length || enemyInSight()) { walking = null; return; }
   setTimeout(walkStep, 70);
 }
 

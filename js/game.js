@@ -16,8 +16,7 @@ export const xpFor = L => { const n = L - 1, [a, b] = D.tuning.xpCurve; return a
 export function levelFor(xp) { let L = 1; while (xp >= xpFor(L + 1)) L++; return L; }
 export const classList = s => ['adventurer', ...s.active];
 
-// Class slots open as you clear dungeons. Temporary rule while there's only one
-// dungeons: one slot per different dungeon cleared, up to three. The first run is Adventurer only.
+// Class slots: one per different dungeon cleared, up to three. The first run is Adventurer only.
 export const slotCount = s => Math.min(3, Object.values(s.clears).filter(n => n > 0).length);
 // A dungeon opens once the one it requires has been cleared.
 export const dungeonOpen = (s, id) => !D.dungeons[id].requires || s.clears[D.dungeons[id].requires] > 0;
@@ -90,8 +89,7 @@ export const needsDir = a => ['melee', 'line', 'charge', 'ball'].includes(a.shap
 // who: the monster it happened to, or null for the player; the text follows them as they move.
 export function emit(who, text, color, flash = '') { R().fx.push({ who, text, color, flash, t0: 0 }); }
 
-// Mana gained during one turn is shown once, at the end of the turn, so walking
-// over new tiles doesn't spam "+0.15".
+// Mana gained during one turn is shown once, at the end of the turn, as one number.
 function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + n); r.manaThisTurn += r.mana - before; }
 // Heals are flat numbers. With the Priest's Overflow, healing past full becomes
 // Guard, but only when you have none. The stairs' refill doesn't overflow.
@@ -107,9 +105,14 @@ function heal(n, overflow = true) {
 export function startRun(dungeonId) {
   const s = G.save;
   G.stats = computeStats(s);
-  G.run = { dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, pack: { ...s.potions }, found: {}, gold: 0,
-    startEquip: { ...s.equip }, qitems: {}, potionsUsed: 0, lowHp: false, questLog: [],
-    questFloor: questFloors(dungeonId), xp: 0, kills: 0, log: [], fx: [], bag: [], manaThisTurn: 0, ward: 0, regen: null, ground: null, brace: null, blood: null, kcds: {}, hp: G.stats.maxHp, mana: G.stats.maxMana, cds: {}, over: false };
+  G.run = {
+    dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, over: false, log: [], fx: [],
+    hp: G.stats.maxHp, mana: G.stats.maxMana, manaThisTurn: 0, cds: {}, kcds: {},
+    ward: 0, regen: null, ground: null, brace: null, blood: null, // your active effects
+    pack: { ...s.potions }, found: {}, gold: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
+    // Quest bookkeeping: items carried, where quest things appear, and how the run went (for trials).
+    qitems: {}, questFloor: questFloors(dungeonId), questLog: [], potionsUsed: 0, lowHp: false, bossBurning: false,
+  };
   log(`You enter ${G.run.dungeon.name}.`, 'big');
   newFloor();
 }
@@ -136,10 +139,9 @@ function questDone(id) {
 function newFloor() {
   const r = R(), dn = r.dungeon, f = dn.floors[r.floor], [w, h] = dn.size;
   const m = dn.map === 'forest' ? makeForest(w, h, dn.clumps) : makeFloor(w, h, dn.rooms);
-  Object.assign(r, { map: m, seen: new Uint8Array(w * h), visited: new Uint8Array(w * h), vis: new Uint8Array(w * h),
+  Object.assign(r, { map: m, seen: new Uint8Array(w * h), vis: new Uint8Array(w * h),
     monsters: [], items: [], stairs: null, portal: null, npc: null, shrine: null });
   r.p = { ...m.start };
-  r.visited[at(r.p.x, r.p.y)] = 1;
   if (f.boss) spawnGroup(f.boss, m.end.x, m.end.y);
   else r.stairs = { ...m.end };
 
@@ -221,7 +223,6 @@ export function move(dx, dy) {
 function stepTo(x, y) {
   const r = R();
   r.p = { x, y };
-  r.visited[at(x, y)] = 1;
   const it = itemAt(x, y);
   if (it) {
     r.items.splice(r.items.indexOf(it), 1);
@@ -285,7 +286,6 @@ function strike(m, power, fixed, fx = {}) {
   if (m.hp <= 0) { kill(m); return true; }
   if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); emit(m, 'stunned', '#ffe680'); }
   if (fx.burn) ignite(m, fx.burn);
-  if (fx.push) push(m, fx.push);
   const s = m.def.summon;
   if (s && !m.summoned && m.hp <= m.def.hp * s.at) {
     m.summoned = true;
@@ -307,15 +307,6 @@ function hurt(m, d, color) {
   if (m.hp <= 0) kill(m);
 }
 
-function push(m, n) {
-  const r = R(), dx = Math.sign(m.x - r.p.x), dy = Math.sign(m.y - r.p.y);
-  for (let i = 0; i < n; i++) {
-    const x = m.x + dx, y = m.y + dy;
-    if (!walkable(x, y) || monAt(x, y)) break;
-    m.x = x; m.y = y;
-  }
-}
-
 function kill(m) {
   const r = R();
   r.monsters.splice(r.monsters.indexOf(m), 1);
@@ -333,8 +324,8 @@ function kill(m) {
     if (g.type === 'bring' && g.from === m.id && !r.qitems[g.item] && !G.save.qitems[g.item] && !r.items.some(i => i.quest === g.item) && chance(g.chance))
       r.items.push({ x: m.x, y: m.y, quest: g.item, name: g.itemName });
   }
-  if (m.def.boss) r.bossBurning = !!m.burn;
   if (m.def.boss) {
+    r.bossBurning = !!m.burn;
     r.portal = { x: m.x, y: m.y };
     // The boss drops its share of loot around where it fell: better than usual, sometimes its own unique.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y));
@@ -404,7 +395,7 @@ export function useAbility(a, dir) {
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
-  const fx = { stun: a.stun, push: a.push, burn: a.burn, guard: a.guard, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
+  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
   const [dx, dy] = dir || [0, 0];
   let done = false;
   if (a.shape === 'self') {
@@ -435,7 +426,7 @@ export function useAbility(a, dir) {
     for (const m of lit) { const d = m.burn.dmg * m.burn.turns; m.burn = null; hurt(m, d, '#ff8a3a'); }
     done = true;
   } else if (a.shape === 'ball') {
-    const { center, hits } = blast(a, dir);
+    const { hits } = blast(a, dir);
     if (!hits.length) { log('Nothing in the blast.'); return false; }
     log(`${a.name} explodes!`);
     for (const m of hits) strike(m, a.power, a.damage, fx);
@@ -615,7 +606,6 @@ function monsterAttack(m, shot = false) {
 function endRun(kind) {
   const r = R(), s = G.save;
   r.over = true;
-  r.result = kind;
   if (kind === 'death') {
     // For now a death also undoes gear swaps made on the run (the real penalty is still open).
     s.equip = r.startEquip;

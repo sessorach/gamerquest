@@ -1,5 +1,5 @@
-// Plays the Goblin Warren with a simple bot to check difficulty, from a fresh
-// save until the first clear. Usage: node tools/bot.mjs [campaigns]
+// Plays a dungeon with a simple bot to check difficulty, from a fresh save
+// until the first clear. Usage: node tools/bot.mjs [campaigns]
 // BUILD=warrior,pyromancer sets the active classes (ignoring slot rules). NOGEAR=1 skips wearing found gear.
 // DUNGEON=briarwood plays a later dungeon, after first clearing the Warren as an Adventurer.
 // SET="monsters.goblin.hp=12;tuning.manaPerKill=1" tries numbers without editing data.
@@ -94,36 +94,36 @@ function turn() {
   if (r.stairs) { if (p.x === r.stairs.x && p.y === r.stairs.y) return g.interact(); const s2 = bfs(r, p, (x, y) => x === r.stairs.x && y === r.stairs.y); if (s2) return g.move(...s2); }
   return g.wait();
 }
-let STARVED = 0, TURNS = 0; const ADJ = [0, 0, 0, 0, 0]; // turns in melee, by enemies adjacent (4 = 4+)
+let STARVED = 0, TURNS = 0;
+const ADJ = [0, 0, 0, 0, 0]; // turns in melee, by enemies adjacent (4 = 4+)
+const FL = {}, POT = []; // Health and mana on arriving at each floor; health potions used per run
 function run(dungeon) {
   let ended = null; G.onEnd = k => ended = k;
   g.startRun(dungeon);
-  let n = 0, stuck = 0;
-  let lastFloor=-1;
+  let n = 0, lastFloor = -1;
   const startPots = G.run.pack.health;
   while (!ended && n++ < 4000) {
-    if (G.run.floor!==lastFloor){ lastFloor=G.run.floor; (globalThis.FL[lastFloor] ||= []).push([G.run.hp/G.stats.maxHp, G.run.mana/G.stats.maxMana]); }
+    if (G.run.floor !== lastFloor) { lastFloor = G.run.floor; (FL[lastFloor] ||= []).push([G.run.hp / G.stats.maxHp, G.run.mana / G.stats.maxMana]); }
     turn();
   }
-  globalThis.POT.push(startPots + (G.run.found.health||0) - G.run.pack.health);
+  POT.push(startPots + (G.run.found.health || 0) - G.run.pack.health);
   return { ended: ended || 'timeout', floor: G.run.floor + 1, turns: n, kills: G.run.kills, potionsLeft: G.run.pack.health };
 }
-globalThis.FL={}; globalThis.POT=[];
 const CAMPAIGNS = +process.argv[2] || 200;
 const firstRun = { death: 0, victory: 0, timeout: 0 }, deathFloor = {}, runsToWin = [], lvls = [];
 // Between runs: wear any upgrades, sell the rest, then buy health potions.
 function prep() {
-    if (!process.env.NOGEAR) {
-      const score = st => st.maxHp + 0.6 * st.maxMana + 5 * st.armor + 80 * (st.crit + st.dodge) + 1.5 * (st.dmg[0] + st.dmg[1]) + 3 * st.spellAll + 4 * st.manaOnKill + 6 * st.manaOnHit;
-      for (const it of [...G.save.stash]) {
-        const now = score(g.computeStats(G.save)), next = { ...G.save, equip: { ...G.save.equip, [it.slot]: it } };
-        G.save.stash.splice(G.save.stash.indexOf(it), 1);
-        if (score(g.computeStats(next)) > now) { if (G.save.equip[it.slot]) G.save.gold += 5; G.save.equip = next.equip; }
-        else G.save.gold += D.gear.rarity[it.rarity].price + 2 * it.ilvl;
-      }
+  if (!process.env.NOGEAR) {
+    const score = st => st.maxHp + 0.6 * st.maxMana + 5 * st.armor + 80 * (st.crit + st.dodge) + 1.5 * (st.dmg[0] + st.dmg[1]) + 3 * st.spellAll + 4 * st.manaOnKill + 6 * st.manaOnHit;
+    for (const it of [...G.save.stash]) {
+      const now = score(g.computeStats(G.save)), next = { ...G.save, equip: { ...G.save.equip, [it.slot]: it } };
+      G.save.stash.splice(G.save.stash.indexOf(it), 1);
+      if (score(g.computeStats(next)) > now) { if (G.save.equip[it.slot]) G.save.gold += 5; G.save.equip = next.equip; }
+      else G.save.gold += D.gear.rarity[it.rarity].price + 2 * it.ilvl;
     }
-    // keep at least 3
-    while (G.save.gold >= 15 && G.save.potions.health < 4) { G.save.gold -= 15; G.save.potions.health++; }
+  }
+  // Top health potions up to 4.
+  while (G.save.gold >= 15 && G.save.potions.health < 4) { G.save.gold -= 15; G.save.potions.health++; }
 }
 const DUNGEON = process.env.DUNGEON || 'warren';
 for (let c = 0; c < CAMPAIGNS; c++) {
@@ -141,9 +141,8 @@ for (let c = 0; c < CAMPAIGNS; c++) {
 const avg = a => (a.reduce((s, x) => s + x, 0) / a.length).toFixed(2);
 console.log('first run:', firstRun, 'death floor on first run:', deathFloor);
 console.log('runs to first clear: avg', avg(runsToWin), 'dist', runsToWin.reduce((o, k) => (o[k] = (o[k] || 0) + 1, o), {}), 'never in 30:', CAMPAIGNS - runsToWin.length);
-console.log('levels (adv/warrior) at first clear, sample:', lvls.slice(0, 12).join(' '));
-
-for (const f in FL) console.log('floor', +f+1, 'arrive hp%', avg(FL[f].map(x=>x[0]*100)), 'mana%', avg(FL[f].map(x=>x[1]*100)));
+console.log('class levels (Adventurer first) at first clear, sample:', lvls.slice(0, 12).join(' '));
+for (const f in FL) console.log('floor', +f + 1, 'arrive hp%', avg(FL[f].map(x => x[0] * 100)), 'mana%', avg(FL[f].map(x => x[1] * 100)));
 console.log('health potions used per run', avg(POT));
 const melee = ADJ.reduce((a, b) => a + b);
 console.log('turns in melee:', (100 * melee / TURNS).toFixed(0) + '%; of those, enemies adjacent 1/2/3/4+:', ADJ.slice(1).map(n => (100 * n / melee).toFixed(0) + '%').join(' / '));
