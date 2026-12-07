@@ -100,7 +100,7 @@ function closePlace() { place = null; $('modal').hidden = true; $('modal').class
 function renderPlace() {
   const p = place, body = {
     home: homeHtml,
-    market: () => `<h3>Potions and scrolls</h3>${shopHtml()}${smithHtml()}`, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
+    market: () => { const m = smithHtml(); return `<div class="hcols market"><div><h3>Potions and scrolls</h3>${shopHtml()}${m.gamble}</div><div>${m.sale}</div><div>${m.reforge}</div></div>`; }, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
     hall: hallHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
@@ -139,7 +139,7 @@ function shopHtml() {
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span>
       <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}</span></span>
       <button data-buy="${esc(id)}" ${s.gold < c.price ? 'disabled' : ''}>Buy · ${c.price}g</button></div>`).join('')}
-    <p class="muted small">Potions you bring are safe if you fall. Anything you find or finish on a run is lost if you die before getting home. An Escape Scroll takes you home, but only with no enemies in sight. Sell gear from the stash in your cottage.</p>`;
+    <p class="muted small">Potions you bring are safe if you fall. Gold, gear and quest items you find on a run are lost if you die before getting home. An Escape Scroll takes you home, but only with no enemies in sight. Sell gear from the stash in your cottage.</p>`;
 }
 
 // ---- your cottage: a full-screen page ----
@@ -214,16 +214,18 @@ function smithHtml() {
   const s = G.save, stock = s.smith.stock, gp = gamblePrice(s);
   const worn = Object.entries(s.equip).map(([slot, it]) => ({ it, where: `worn · ${slot}` }));
   const mine = [...worn, ...s.stash.map(it => ({ it, where: 'stash' }))].filter(({ it }) => canReforge(it));
-  return `<h3>For sale <span class="muted">· new stock after every run · item level ${smithIlvl(s)}</span></h3>
-    ${stock.length ? stock.map(it => `<div class="gear">${itemHtml(it, `<button data-smbuy="${esc(it.uid)}" ${s.gold < buyPrice(it) ? 'disabled' : ''}>Buy · ${buyPrice(it)}g</button>`, compares(it))}</div>`).join('')
-      : '<p class="muted small">Sold out. New stock comes in after your next run.</p>'}
-    <h3>Gamble <span class="muted">· ${gp}g a try</span></h3>
+  const sale = `<h3>For sale <span class="muted">· new stock after every run · item level ${smithIlvl(s)}</span></h3>
+    ${stock.length ? '<div class="stock">' + stock.map(it => `<div class="gear">${itemHtml(it, `<button data-smbuy="${esc(it.uid)}" ${s.gold < buyPrice(it) ? 'disabled' : ''}>Buy · ${buyPrice(it)}g</button>`, compares(it))}</div>`).join('') + '</div>'
+      : '<p class="muted small">Sold out. New stock comes in after your next run.</p>'}`;
+  const gamble = `<h3>Gamble <span class="muted">· ${gp}g a try</span></h3>
     <p class="muted small">Pick a slot and pay for a wrapped item. It's always magic or better and sometimes rare or unique. No refunds.</p>
-    <div class="chips">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${esc(sl)}" ${s.gold < gp ? 'disabled' : ''}>${esc(SLOT_NAMES[sl] || sl)}</button>`).join('')}</div>
-    <h3>Reforge</h3>
+    <div class="chips">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${esc(sl)}" ${s.gold < gp ? 'disabled' : ''}>${esc(SLOT_NAMES[sl] || sl)}</button>`).join('')}</div>`;
+  const reforge = `<h3>Reforge</h3>
     <p class="muted small">Reroll an item's bonuses and keep its base and item level. Magic and rare items only. The new roll replaces the old one, even if it's worse.</p>
-    ${mine.length ? mine.map(({ it, where }) => `<div class="gear"><span class="slot">${esc(where)}</span>${itemHtml(it, `<button data-reforge="${esc(it.uid)}" ${s.gold < reforgePrice(it) ? 'disabled' : ''}>Reforge · ${reforgePrice(it)}g</button>`)}</div>`).join('')
+    ${mine.length ? mine.map(({ it, where }) => `<div class="row"><span class="grow"><b style="color:${esc(rarityColor(it))}">${esc(it.name)}</b><br><span class="muted small">${esc(where)} · item level ${it.ilvl || 1}</span></span>
+      <button data-reforge="${esc(it.uid)}" ${s.gold < reforgePrice(it) ? 'disabled' : ''}>Reforge · ${reforgePrice(it)}g</button></div>`).join('')
       : '<p class="muted small">Nothing to reforge yet. Bring home a magic or rare item first.</p>'}`;
+  return { sale, gamble, reforge };
 }
 
 function helpHtml() {
@@ -290,20 +292,22 @@ function handInHtml() {
     ${cs.map((c, i) => row(c.name, rw(c.reward), `c:${i}`)).join('')}`;
 }
 
-// The board: what's ready to hand in on top, then a tab for story and unlock
-// quests ('Special') and one for each open dungeon's jobs.
-let boardTab = 'special';
+// The board, a full-screen page in three columns: what's ready to hand in,
+// story and unlock quests ('Special'), and each open dungeon's jobs in tabs.
+let boardTab = null;
 function questsHtml() {
   const s = G.save;
   if (gateShut(s)) return '<p class="muted">Nothing posted yet. The Guard Captain is standing right there, though, and looks like he wants a word.</p>';
   const open = Object.keys(D.dungeons).filter(id => dungeonOpen(s, id) && B_JOBS(id));
-  if (boardTab !== 'special' && !open.includes(boardTab)) boardTab = 'special';
+  if (!open.includes(boardTab)) boardTab = open[0];
   // A tab with a job you can take gets a !.
-  const takeable = id => id === 'special' ? boardQuests(s, levelFor).some(q => q.ready) : (s.bounties || []).some(b => b.dungeon === id && !b.taken);
-  const tabs = [['special', 'Special'], ...open.map(id => [id, D.dungeons[id].name.replace(/^The /, '')])].map(([id, n]) => [id, takeable(id) ? `${n} !` : n]);
-  return `${handInHtml()}
-    <div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${boardTab === id ? 'on' : ''}" data-btab="${esc(id)}">${esc(name)}</button>`).join('')}</div>
-    ${boardTab === 'special' ? specialHtml() : jobsHtml(boardTab)}`;
+  const takeable = id => (s.bounties || []).some(b => b.dungeon === id && !b.taken);
+  const tabs = open.map(id => [id, `${D.dungeons[id].name.replace(/^The /, '')}${takeable(id) ? ' !' : ''}`]);
+  return `<div class="hcols board">
+    <div>${handInHtml() || '<h3>Ready to hand in</h3><p class="muted small">Nothing yet. Finished jobs wait here for you to hand them in.</p>'}</div>
+    <div><h3>Special</h3>${specialHtml()}</div>
+    <div><h3>Dungeon jobs</h3>${tabs.length ? `<div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${boardTab === id ? 'on' : ''}" data-btab="${esc(id)}">${esc(name)}</button>`).join('')}</div>
+      ${jobsHtml(boardTab)}` : '<p class="muted small">Nothing posted yet.</p>'}</div></div>`;
 }
 const B_JOBS = id => (G.save.bounties || []).some(b => b.dungeon === id) || G.save.found?.[id];
 
@@ -315,9 +319,9 @@ function specialHtml() {
   const done = Object.keys(s.quests).filter(id => s.quests[id] === 'done' && Q[id]);
   const board = boardQuests(s, levelFor);
   const tag = q => q.main ? '<span class="tag main">main</span>' : '';
-  return `${active.length ? `<h3>Underway</h3>${active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
+  return `${active.length ? `<h4>Underway</h4>${active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
       <p>${esc(s.quests[id] === 'ready' ? `Done. Report back to the ${handInTo(id).name} for your reward.` : Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('')}` : ''}
-    ${board.length ? `<h3>On offer</h3>${board.map(({ id, q, ready }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
+    ${board.length ? `<h4>On offer</h4>${board.map(({ id, q, ready }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
       <p>${esc(q.text)}</p><p class="muted small">Reward: ${esc(rewardText(q))}</p>
       ${ready ? `<button data-accept="${esc(id)}">Take it</button>` : `<span class="muted small">Needs ${esc(D.classes[q.needs.class].name)} level ${q.needs.level}</span>`}</div>`).join('')}` : ''}
     ${!active.length && !board.length ? '<p class="muted">Nothing special on the board right now.</p>' : ''}
@@ -328,14 +332,14 @@ function specialHtml() {
 function jobsHtml(d) {
   const s = G.save, bs = (s.bounties || []).filter(b => b.dungeon === d), f = s.found?.[d];
   const rw = r => `${r.xp} XP, ${r.gold} gold`;
-  const card = (title, b, empty) => `<h3>${title}</h3>${b ? `<div class="quest"><b>${esc(b.name)}</b>
+  const card = (title, b, empty) => `<h4>${title}</h4>${b ? `<div class="quest"><b>${esc(b.name)}</b>
       <p>${esc(bountyText(b))}${b.taken && b.kind === 'hunt' ? ` <span class="muted">${b.progress} / ${b.count}</span>` : ''}</p>
       <p class="muted small">Reward: ${esc(rw(bountyReward(b)))}</p>
       ${b.taken ? '<span class="muted small">Taken</span>' : `<button data-take="${esc(b.uid)}">Take it</button>`}</div>` : `<p class="muted small">${empty}</p>`}`;
   return `<p class="muted small">Take a job and it shows up in your objectives. Progress counts even on a run you don't survive.</p>
     ${card('Quick job', bs.find(b => b.kind === 'hunt'), "A new one goes up next time you're in town.")}
     ${card('Big job', bs.find(b => b.kind === 'clear'), s.clears?.[d] ? "A new one goes up next time you're in town." : `Clear ${D.dungeons[d].name.replace(/^The /, 'the ')} once and there'll be work clearing it again.`)}
-    <h3>Found inside</h3>${f ? `<div class="quest"><b>${esc(f.kind === 'return' ? `The ${f.npc.name}` : `The ${f.item}`)}</b>
+    <h4>Found inside</h4>${f ? `<div class="quest"><b>${esc(f.kind === 'return' ? `The ${f.npc.name}` : `The ${f.item}`)}</b>
       <p>${esc(foundText(f))} It pays once you're out of the dungeon alive.</p>
       <p class="muted small">Reward: ${esc(rw(bountyReward({ dungeon: d, kind: 'objective' })))}</p></div>`
       : '<p class="muted small">Nothing yet. Somebody down there usually needs a hand.</p>'}`;
@@ -345,7 +349,7 @@ function jobsHtml(d) {
 // Your build along the top (Adventurer plus three slots), every class down the
 // left to flip through, the picked class in the middle, its talent tree on the
 // right, and the ability bar and saved builds underneath.
-const PAGES = new Set(['hall', 'home']);
+const PAGES = new Set(['hall', 'home', 'board', 'market']);
 let hallSel = null;
 
 // The quest that gives a class, if any: how a locked class says where it comes from.

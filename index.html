@@ -128,6 +128,12 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 #bsave input { flex: 1 1 120px; font: inherit; color: var(--ink); background: #120f0c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 36px; }
 #modal .card.place.home .place-head { gap: 8px 16px; }
 .hcols.home { grid-template-columns: minmax(240px, 300px) minmax(260px, 1fr) minmax(300px, 1fr); }
+.hcols.board, .hcols.market { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.hcols.market { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
+.hcols.market .stock { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .hcols.market .stock .gear:nth-child(2) { border-top: 0; }
+.hcols.board > div > h3:first-child, .hcols.market > div > h3:first-child { margin-top: 4px; } .hcols .chips.tabs { margin: 4px 0 8px; } .hcols h4 { margin: 14px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #a99a84); }
+@media (max-width: 1000px) { .hcols.board, .hcols.market { grid-template-columns: 1fr 1fr; } .hcols.board > :first-child, .hcols.market > :first-child { grid-column: auto; } }
+@media (max-width: 700px) { .hcols.board, .hcols.market, .hcols.market .stock { grid-template-columns: 1fr; } }
 .wslots { display: grid; grid-template-columns: 1fr; gap: 6px; }
 .wslot { display: flex; align-items: center; gap: 10px; text-align: left; padding: 6px 10px; min-height: 52px; } .wslot.sel, .sitem.sel { outline: 2px solid var(--amber); outline-offset: 1px; }
 .icon { width: 32px; height: 32px; flex: none; image-rendering: pixelated; display: inline-grid; place-items: center; } .icon.glyph { font-weight: 700; font-size: 20px; }
