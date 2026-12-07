@@ -171,6 +171,20 @@ function questFloors(dungeonId) {
   return out;
 }
 
+// Handing a finished quest in, in town: its reward, XP included, without a run.
+export function handIn(id) {
+  const s = G.save, rw = D.quests[id].reward;
+  const msg = complete(s, id, slotCount);
+  if (rw.xp) {
+    const xp = rw.xp * (1 + (G.stats?.tal?.xp || 0)), share = xp / Math.max(1, s.active.length);
+    for (const c of s.active) s.xp[c] = (s.xp[c] || 0) + share;
+    s.totalXp += xp;
+  }
+  G.stats = computeStats(s);
+  writeSave(s);
+  return msg;
+}
+
 function questDone(id) {
   const msg = complete(G.save, id, slotCount);
   if (D.quests[id].reward.xp) gainXp(D.quests[id].reward.xp);
@@ -797,6 +811,13 @@ function endRun(kind) {
         if (s.quests[id] !== 'active' || g.type !== 'clear' || g.dungeon !== r.dungeonId) continue;
         if (q.needs && !s.active.includes(q.needs.class)) continue;
         if ((g.noPotions && r.potionsUsed) || (g.bossBurning && !r.bossBurning) || (g.bossSpell && !r.bossSpell) || (g.aboveHalf && r.lowHp)) continue;
+        if (q.handIn) { // the reward waits for whoever gave you the job
+          s.quests[id] = 'ready';
+          const who = D.town.folk.find(f => f.gives === id)?.name || 'whoever gave you the job';
+          const msg = `${q.name} done. Report back to the ${who} in town for your reward.`;
+          r.questLog.push(msg); log(msg, 'big');
+          continue;
+        }
         questDone(id);
       }
       for (const b of [...(s.bounties || [])]) if (b.kind === 'clear' && b.dungeon === r.dungeonId) { s.bounties.splice(s.bounties.indexOf(b), 1); pay(bountyReward(b), b.name); }

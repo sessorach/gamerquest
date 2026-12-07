@@ -36,7 +36,7 @@ export function loadSave() {
       const n = newSave();
       const m = { ...n, ...s, unlocked: [...new Set([...n.unlocked, ...(s.unlocked || [])])] };
       // Saves from before quests: a Warren clear means its quest is done.
-      if (m.clears.warren) m.quests = { ...m.quests, warren: 'done' };
+      if (m.clears.warren && !s.quests) m.quests = { ...m.quests, warren: 'done' };
       return m;
     }
   } catch (e) { /* no storage */ }

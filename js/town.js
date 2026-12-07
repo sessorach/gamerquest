@@ -20,7 +20,7 @@ export function nextLine(t, f, s) {
 export const gateShut = s => !!D.town.gate && !s?.quests?.[D.town.gate.opens];
 
 // Who has something for you: '!' for a quest to pick up, nothing otherwise.
-export function folkMark(f, s) { return f.gives && !s?.quests?.[f.gives] ? '!' : ''; }
+export function folkMark(f, s) { const q = f.gives && s?.quests?.[f.gives]; return !f.gives ? '' : !q ? '!' : q === 'ready' ? '?' : ''; }
 export function placeMark(p, s) {
   if (p.id === 'help' && !s?.readHelp) return '!';
   return '';

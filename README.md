@@ -57,3 +57,4 @@ Settled the core design, then built a first playable dungeon run.
 - Your cottage is a full-screen page too: what you're wearing and your stats, the stash as a grid of icons you can filter by slot, and the item you pick shown next to the one it would replace.
 - A proper start: you begin outside your cottage with no gold and a few potions, and the road out is gated until you talk to the new Guard Captain by the job board. He sends you after the goblins under the mill, and the gate opens.
 - Quest markers: a yellow ! over anyone with something for you, and a ? when they're waiting on what you've found. In dungeons, an objectives list in the top left shows your quests, bounties and the run's objective (J hides it).
+- Clearing the Warren now means reporting back to the Guard Captain, who hands over the Warrior class himself. He's gruff until you've proved yourself and friendlier after.

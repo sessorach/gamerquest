@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
+  interact, equipFromBag, needsDir, handIn, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
 import { render, renderTown, view, loadSprites, anim, iconURL } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark } from './town.js';
@@ -78,6 +78,10 @@ function townMove(dx, dy) {
     t.msg = `New quest: ${D.quests[f.gives].name}.${t.gate && !gateShut(s) ? ' The gate on the north road is open.' : ''}`;
     if (t.gate && !gateShut(s)) { t.block[t.gate.y * t.w + t.gate.x] = 0; t.gate = null; }
     refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
+  }
+  else if (f && f.gives && G.save.quests[f.gives] === 'ready') {
+    t.say = { x: f.x, y: f.y, name: f.name, text: f.handIn || 'Good work.' };
+    t.msg = handIn(f.gives);
   }
   else if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
   else if (townWalkable(t, x, y)) t.p = { x, y };
@@ -267,12 +271,13 @@ function questsHtml() {
   const s = G.save, Q = D.quests;
   if (gateShut(s)) return '<p class="muted">Nothing posted yet. The Guard Captain is standing right there, though, and looks like he wants a word.</p>';
   // A quest an older save has that no longer exists (the Scorched Hermit) is skipped.
-  const active = Object.keys(s.quests).filter(id => s.quests[id] === 'active' && Q[id]);
+  const active = Object.keys(s.quests).filter(id => ['active', 'ready'].includes(s.quests[id]) && Q[id]);
+  const giver = id => D.town.folk.find(f => f.gives === id)?.name;
   const done = Object.keys(s.quests).filter(id => s.quests[id] === 'done' && Q[id]);
   const board = boardQuests(s, levelFor);
   const tag = q => q.main ? '<span class="tag main">main</span>' : '';
   return `${active.length ? active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
-      <p>${esc(Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('') : '<p class="muted">No quests underway.</p>'}
+      <p>${esc(s.quests[id] === 'ready' ? `Done. Report back to the ${giver(id) || 'quest giver'} for your reward.` : Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('') : '<p class="muted">No quests underway.</p>'}
     ${board.length ? `<h3>On the board</h3>${board.map(({ id, q, ready }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
       <p>${esc(q.text)}</p><p class="muted small">Reward: ${esc(rewardText(q))}</p>
       ${ready ? `<button data-accept="${esc(id)}">Take it</button>` : `<span class="muted small">Needs ${esc(D.classes[q.needs.class].name)} level ${q.needs.level}</span>`}</div>`).join('')}` : ''}
@@ -607,6 +612,7 @@ function trackHtml() {
   for (const [id, st] of Object.entries(s.quests)) {
     const q = D.quests[id];
     if (st === 'active' && q && questDungeon(q) === here) rows.push(`<li><b>${esc(q.name)}</b> ${esc(q.text)}</li>`);
+    if (st === 'ready' && q && questDungeon(q) === here) rows.push(`<li><b>${esc(q.name)}</b> Done. Report back in town.</li>`);
   }
   for (const b of s.bounties || []) if (b.dungeon === here)
     rows.push(`<li>${esc(bountyTask(b))}${b.kind === 'hunt' ? ` <span class="n">${b.progress} / ${b.count}</span>` : ''}</li>`);

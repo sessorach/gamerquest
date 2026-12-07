@@ -131,6 +131,7 @@ const CAMPAIGNS = +process.argv[2] || 200;
 const firstRun = { death: 0, victory: 0, timeout: 0 }, deathFloor = {}, runsToWin = [], lvls = [];
 // Between runs: wear any upgrades, sell the rest, then buy health potions.
 function prep() {
+  for (const [id, st] of Object.entries(G.save.quests)) if (st === 'ready') g.handIn(id); // back in town: hand in finished jobs
   if (!process.env.NOGEAR) {
     const score = st => st.maxHp + 0.6 * st.maxMana + 4 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll + 4 * st.manaOnKill + 6 * st.manaOnHit;
     for (const it of [...G.save.stash]) {

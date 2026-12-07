@@ -810,6 +810,14 @@ has a ! until you've read it (controls and how things work).
   sends you to clear the goblins under the mill; deal with their Chief and
   he'll teach you to fight (the Warrior class). Talking to him gives the
   Warren quest and the gate is gone for good.
+- **Handing in:** clearing the Warren doesn't pay out on the spot. The
+  quest waits as "report back" and the Captain gets a ? until you talk to
+  him; then you get the Warrior class and the XP. Any quest marked
+  `handIn` works the same way with whoever gave it.
+- **The Captain warms up.** Before you've proved yourself he's gruff
+  ("Mill's up the north road. Goblins are the short ones. Off you go."),
+  and after the Warren he's friendlier. A little arc like that is fun now
+  and then, not for everyone.
 - **The job board** (was the quest board) is empty until then, bounties
   included.
 - **Quest markers:** a yellow ! over anyone or anything with something for

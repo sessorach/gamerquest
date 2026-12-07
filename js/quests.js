@@ -23,16 +23,16 @@ export function complete(s, id, slotCount) {
   for (const c of rw.classes || []) if (!s.unlocked.includes(c)) {
     s.unlocked.push(c);
     if (s.active.length < slotCount(s)) s.active.push(c);
-    got.push(`new class: ${D.classes[c].name}`);
+    got.push(`the ${D.classes[c].name} class`);
   }
   if (rw.gold) { s.gold += rw.gold; got.push(`${rw.gold} gold`); }
   if (rw.xp) got.push(`${rw.xp} XP`); // granted by the caller, which knows about levels
   if (rw.ability && !s.qabilities.includes(rw.ability)) {
     s.qabilities.push(rw.ability);
     const a = Object.values(D.classes).flatMap(c => c.abilities).find(a => a.id === rw.ability);
-    got.push(`new ability: ${a.name}`);
+    got.push(`the ${a.name} ability`);
   }
-  return got.length ? `${q.name} done: ${got.join(', ')}.` : `${q.name} done.`;
+  return got.length ? `${q.name} done. Reward: ${got.join(', ')}.` : `${q.name} done.`;
 }
 
 export function rewardText(q) {
