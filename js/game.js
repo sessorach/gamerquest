@@ -122,7 +122,17 @@ export const needsDir = a => ['melee', 'line', 'charge', 'ball', 'blink', 'pierc
 // Visual feedback for the UI to animate: floating text and hit flashes on a
 // tile. Rules never read these.
 // who: the monster it happened to, or null for the player; the text follows them as they move.
-export function emit(who, text, color, flash = '') { R().fx.push({ who, text, color, flash, t0: 0 }); }
+// Each turn is played back in beats: your action, then each enemy that attacks,
+// one after another. Everything emitted in the same beat plays together, with
+// hits landing when a projectile arrives or a lunge connects.
+export function emit(who, text, color, flash = '') { R().fx.push({ who, text, color, flash, t0: 0, beat: R().beat }); }
+// A projectile (arrow, rock, fire, magic, holy) flying from one tile to another.
+const shot = (kind, from, to) => R().fx.push({ shot: kind, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t0: 0, beat: R().beat });
+// A melee attacker leaning into its target.
+const lunge = (who, to) => R().fx.push({ lunge: [Math.sign(to.x - who.x), Math.sign(to.y - who.y)], who: who === R().p ? null : who, t0: 0, beat: R().beat });
+// A ring spreading out from a tile (explosions, shouts), or a beam along a line.
+const ring = (at, radius, color) => R().fx.push({ ring: radius, at: { x: at.x, y: at.y }, color, t0: 0, beat: R().beat });
+const beam = (from, to, color) => R().fx.push({ beam: color, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t0: 0, beat: R().beat });
 
 // Mana gained during one turn is shown once, at the end of the turn, as one number.
 function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + n); r.manaThisTurn += r.mana - before; }
@@ -145,7 +155,7 @@ export function startRun(dungeonId) {
     ward: 0, regen: null, ground: null, brace: null, blood: null, // your active effects
     pack: { ...s.potions, health: (s.potions.health || 0) + (G.stats.tal.freePotions || 0) }, freePots: G.stats.tal.freePotions || 0, found: {}, gold: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
     // Quest bookkeeping: items carried, where quest things appear, and how the run went (for trials).
-    qitems: {}, questFloor: questFloors(dungeonId), questLog: [], potionsUsed: 0, lowHp: false, bossBurning: false,
+    beat: 0, qitems: {}, questFloor: questFloors(dungeonId), questLog: [], potionsUsed: 0, lowHp: false, bossBurning: false,
   };
   log(`You enter ${G.run.dungeon.name}.`, 'big');
   newFloor();
@@ -316,6 +326,7 @@ function talk(npc) {
 
 function basicAttack(m) {
   const burning = !!m.burn;
+  lunge(R().p, m);
   if (strike(m, 1)) gainMana(G.stats.manaOnHit + (burning ? G.stats.manaOnHitBurning : 0));
 }
 
@@ -377,6 +388,8 @@ function hurt(m, d, color) {
 function kill(m) {
   const r = R();
   r.monsters.splice(r.monsters.indexOf(m), 1);
+  // It stays on screen until the hit that killed it lands.
+  r.fx.push({ dying: true, who: m, t0: 0, beat: r.beat });
   r.kills++;
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
   log(`The ${name(m)} dies. (+${m.def.xp} XP)`, 'good');
@@ -484,10 +497,12 @@ export function useAbility(a, dir) {
     const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)] && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= a.radius);
     if (!hits.length) { log('No enemies in earshot.'); return false; }
     log(`${a.name}!`, 'good');
+    ring(r.p, a.radius, '#c8a0ff');
     for (const m of hits) { m.weak = { ...a.weaken }; wake(m); emit(m, 'weakened', '#c8a0ff'); }
     done = true;
   } else if (a.shape === 'ground') {
     r.ground = { x: r.p.x, y: r.p.y, radius: a.radius, dmg: a.ground.dmg + fx.bonus, turns: a.ground.turns };
+    ring(r.p, a.radius, '#ffe680');
     log(`${a.name}.`, 'good');
     done = true;
   } else if (a.shape === 'wildfire') {
@@ -499,31 +514,37 @@ export function useAbility(a, dir) {
     for (const m of lit) { const d = m.burn.dmg * m.burn.turns; m.burn = null; hurt(m, d, '#ff8a3a'); }
     done = true;
   } else if (a.shape === 'ball') {
-    const { hits } = blast(a, dir);
+    const { hits, center } = blast(a, dir);
     if (!hits.length) { log('Nothing in the blast.'); return false; }
     log(`${a.name} explodes!`);
+    shot(a.anim || 'magic', r.p, center);
+    ring(center, a.radius, a.anim === 'fire' ? '#ff8a3a' : '#a8c0ff');
     for (const m of hits) strike(m, a.power, a.damage, fx);
     done = true;
   } else if (a.shape === 'around') {
     const hits = r.monsters.filter(m => Math.abs(m.x - r.p.x) <= 1 && Math.abs(m.y - r.p.y) <= 1);
     if (!hits.length) { log('No enemies next to you.'); return false; }
+    ring(r.p, 1, '#e8e0d0');
     for (const m of hits) strike(m, a.power, a.damage, fx);
     done = true;
   } else if (a.shape === 'sight') {
     const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)]);
     if (!hits.length) { log('No enemies in sight.'); return false; }
     log(`${a.name}!`, 'good');
+    for (const m of hits) shot(a.anim || 'magic', r.p, m);
     for (const m of [...hits]) strike(m, a.power, a.damage, fx);
     done = true;
   } else if (a.shape === 'pierce') {
-    const hits = abilityPath(a, dir).tiles.map(([x, y]) => monAt(x, y)).filter(Boolean);
+    const { tiles } = abilityPath(a, dir), hits = tiles.map(([x, y]) => monAt(x, y)).filter(Boolean);
     if (!hits.length) { log('No target that way.'); return false; }
+    beam(r.p, { x: tiles.at(-1)[0], y: tiles.at(-1)[1] }, '#a8c0ff');
     log(`${a.name}!`, 'good');
     for (const m of hits) strike(m, a.power, a.damage, fx);
     done = true;
   } else if (a.shape === 'blink') {
     const land = abilityPath(a, dir).tiles.filter(([x, y]) => !monAt(x, y)).at(-1);
     if (!land) { log('No room to blink that way.'); return false; }
+    ring(r.p, 0, '#a8c0ff');
     stepTo(land[0], land[1]);
     updateFov();
     emit(null, 'blink', '#a8c0ff');
@@ -532,12 +553,14 @@ export function useAbility(a, dir) {
   } else if (a.shape === 'melee') {
     const m = monAt(r.p.x + dx, r.p.y + dy);
     if (!m) { log('Nothing there.'); return false; }
+    lunge(r.p, m);
     strike(m, a.power, a.damage, fx);
     done = true;
   } else if (a.shape === 'line' || a.shape === 'charge') {
     const { tiles, target } = abilityPath(a, dir);
     if (!target) { log('No target that way.'); return false; }
-    if (a.shape === 'charge') for (let i = 0; i < tiles.length - 1; i++) stepTo(r.p.x + dx, r.p.y + dy);
+    if (a.shape === 'charge') { for (let i = 0; i < tiles.length - 1; i++) stepTo(r.p.x + dx, r.p.y + dy); lunge(r.p, target); }
+    else shot(a.anim || 'magic', r.p, target);
     // An ability with no hit (Immolate) only sets its target alight.
     if (!a.damage && !a.power) { ignite(target, burnWith(fx)); wake(target); emit(target, 'burning', '#ff8a3a'); log(`The ${name(target)} catches fire.`); }
     else strike(target, a.power, a.damage, fx);
@@ -613,6 +636,7 @@ export function interact() {
 
 function endTurn() {
   const r = R();
+  r.beat++; // what happens from here on (ground, regen, monsters) plays after your action
   for (const k in r.cds) if (r.cds[k] > 0) r.cds[k]--;
   if (r.regen) { healAbility(r.regen.amount); if (--r.regen.turns <= 0) r.regen = null; }
   const gr = r.ground;
@@ -666,9 +690,9 @@ function monstersAct() {
       continue;
     }
     const dist = Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y));
-    if (dist <= 1) { monsterAttack(m); continue; }
+    if (dist <= 1) { r.beat++; lunge(m, r.p); monsterAttack(m); continue; }
     // Archers shoot whenever they can see you (sight is symmetric here) and you're in range.
-    if (m.def.range && dist <= m.def.range && r.vis[at(m.x, m.y)]) { monsterAttack(m, true); continue; }
+    if (m.def.range && dist <= m.def.range && r.vis[at(m.x, m.y)]) { r.beat++; shot('arrow', m, r.p); monsterAttack(m, true); continue; }
     let best = null, bestD = d[at(m.x, m.y)];
     for (const [dx, dy] of DIRS) {
       const x = m.x + dx, y = m.y + dy, v = d[at(x, y)];

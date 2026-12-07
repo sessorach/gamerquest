@@ -628,6 +628,17 @@ and levels alone already grow Health about 5.5x. The target instead:
   anything without one falls back to the old lettered disc. Credit to
   Kenney isn't required, but we give it in the README.
 
+- **Turns play back in order** (built 2026-12-07). Your action plays
+  first, then each enemy that attacks, one after another. Ranged attacks
+  and abilities fire a small projectile from the attacker to the target
+  (arrows turn to face where they fly; rocks, fire, magic and holy light
+  for abilities), and the damage number and flash land when it arrives.
+  Melee attacks lean into the target. Explosions and shouts spread a
+  ring; Arcane Lance draws a beam. Enemies killed this turn stay on
+  screen until the hit lands. While a turn plays back, your next command
+  waits and runs as soon as it's done. No sprite frames: the Kenney sheet
+  has none, and sliding and flashing suit the 1-bit look.
+
 ## How we're building it
 
 - **First playable (2026-12-06):** town with a shop and character screen,

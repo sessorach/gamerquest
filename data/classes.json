@@ -5,7 +5,7 @@
     "perLevel": {"hp": 0.6, "mana": 0.1, "crit": 0.001},
     "role": "Always with you, and levels with your character. Most of your Health growth comes from here. Its abilities are weak versions of what other classes do well.",
     "abilities": [
-      {"id": "throw", "name": "Throw Rock", "level": 1, "mana": 0, "cooldown": 4, "shape": "line", "range": 5, "power": 0.5,
+      {"id": "throw", "anim": "rock", "name": "Throw Rock", "level": 1, "mana": 0, "cooldown": 4, "shape": "line", "range": 5, "power": 0.5,
         "desc": "Hit the first enemy in a line, up to 5 tiles away, for half your weapon damage. Free, but slow to recharge." },
       {"id": "bandage", "name": "Bandage", "level": 2, "mana": 3, "cooldown": 2, "shape": "self", "heal": 4,
         "desc": "Heal 4 Health. Cheap, but small." },
@@ -45,15 +45,15 @@
     "passiveText": "Your hits do 10% more damage to Burning enemies.",
     "role": "Spender: area damage and Burning, for the most mana.",
     "abilities": [
-      {"id": "firebolt", "name": "Firebolt", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 6, "damage": [3, 5], "burn": {"dmg": 2, "turns": 3},
+      {"id": "firebolt", "anim": "fire", "name": "Firebolt", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 6, "damage": [3, 5], "burn": {"dmg": 2, "turns": 3},
         "desc": "Hit the first enemy in a line, up to 6 tiles away, and set it Burning (2 damage a turn for 3 turns)." },
-      {"id": "fireball", "name": "Fireball", "level": 3, "mana": 8, "cooldown": 3, "shape": "ball", "range": 6, "radius": 1, "damage": [4, 7], "burn": {"dmg": 2, "turns": 3},
+      {"id": "fireball", "anim": "fire", "name": "Fireball", "level": 3, "mana": 8, "cooldown": 3, "shape": "ball", "range": 6, "radius": 1, "damage": [4, 7], "burn": {"dmg": 2, "turns": 3},
         "desc": "Explodes on the first enemy in a line (or at the end of its range), hitting everything in a 3x3 area and setting it Burning." },
-      {"id": "immolate", "name": "Immolate", "level": 6, "mana": 4, "cooldown": 0, "shape": "line", "range": 6, "burn": {"dmg": 3, "turns": 6},
+      {"id": "immolate", "anim": "fire", "name": "Immolate", "level": 6, "mana": 4, "cooldown": 0, "shape": "line", "range": 6, "burn": {"dmg": 3, "turns": 6},
         "desc": "No hit, just fire: the first enemy in a line, up to 6 tiles away, Burns for 3 damage a turn for 6 turns." },
       {"id": "wildfire", "name": "Wildfire", "level": 10, "mana": 6, "cooldown": 6, "shape": "wildfire", "spread": {"dmg": 2, "turns": 3},
         "desc": "Every Burning enemy you can see takes all its remaining Burn damage at once, and the fire spreads to enemies next to it." },
-      {"id": "firestorm", "name": "Firestorm", "level": 8, "quest": true, "mana": 14, "cooldown": 12, "shape": "ball", "range": 6, "radius": 2, "damage": [6, 10], "burn": {"dmg": 3, "turns": 3},
+      {"id": "firestorm", "anim": "fire", "name": "Firestorm", "level": 8, "quest": true, "mana": 14, "cooldown": 12, "shape": "ball", "range": 6, "radius": 2, "damage": [6, 10], "burn": {"dmg": 3, "turns": 3},
         "desc": "A huge blast: everything in a 5x5 area takes heavy damage and Burns. A quest reward (the quest needs Pyromancer level 8); open for now so you can try it." }
     ]
   },
@@ -65,15 +65,15 @@
     "passiveText": "Your spells (abilities with their own damage, not weapon hits) do 15% more damage.",
     "role": "The glass cannon: big damage at range and some area damage, but fragile and very hungry for mana. Pair it with a class that makes mana.",
     "abilities": [
-      {"id": "missile", "name": "Magic Missile", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 7, "damage": [4, 6],
+      {"id": "missile", "anim": "magic", "name": "Magic Missile", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 7, "damage": [4, 6],
         "desc": "Hit the first enemy in a line, up to 7 tiles away." },
-      {"id": "arcaneblast", "name": "Arcane Blast", "level": 3, "mana": 7, "cooldown": 2, "shape": "ball", "range": 6, "radius": 1, "damage": [5, 8],
+      {"id": "arcaneblast", "anim": "magic", "name": "Arcane Blast", "level": 3, "mana": 7, "cooldown": 2, "shape": "ball", "range": 6, "radius": 1, "damage": [5, 8],
         "desc": "Explodes on the first enemy in a line (or at the end of its range), hitting everything in a 3x3 area." },
       {"id": "blink", "name": "Blink", "level": 6, "mana": 4, "cooldown": 8, "shape": "blink", "range": 4,
         "desc": "Teleport up to 4 tiles in a straight line, over enemies, to the farthest open tile. Your way out of melee." },
       {"id": "lance", "name": "Arcane Lance", "level": 10, "mana": 10, "cooldown": 3, "shape": "pierce", "range": 6, "damage": [6, 9],
         "desc": "A beam that hits every enemy in a line, up to 6 tiles, passing through them." },
-      {"id": "starfall", "name": "Starfall", "level": 8, "quest": true, "mana": 14, "cooldown": 12, "shape": "sight", "damage": [4, 6],
+      {"id": "starfall", "anim": "magic", "name": "Starfall", "level": 8, "quest": true, "mana": 14, "cooldown": 12, "shape": "sight", "damage": [4, 6],
         "desc": "Hit every enemy you can see. A quest reward (the quest needs Mage level 8)." }
     ]
   },
@@ -85,7 +85,7 @@
     "passiveText": "Your abilities heal 20% more.",
     "role": "Healing and holy damage, both pricey in mana. Heals grow with your spell damage.",
     "abilities": [
-      {"id": "smite", "name": "Smite", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 4, "damage": [3, 5],
+      {"id": "smite", "anim": "holy", "name": "Smite", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 4, "damage": [3, 5],
         "desc": "Holy damage to the first enemy in a line, up to 4 tiles away." },
       {"id": "mend", "name": "Mend", "level": 3, "mana": 6, "cooldown": 0, "shape": "self", "heal": 8,
         "desc": "Heal 8 Health, plus your spell damage." },

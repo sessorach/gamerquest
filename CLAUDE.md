@@ -26,6 +26,9 @@ decision record; my habits go here.
     level), dungeon floor levels, gear stat specs and the armor share.
   - `js/talents.js`: talent points, tier rules and adding up effects. Where
     each effect acts is in `game.js` (`G.stats.tal`).
+- Effects (`emit`, and projectiles, lunges, rings and beams in `game.js`)
+  carry a beat number; `render.js` plays beats in order and sets
+  `anim.until`, and `ui.js` holds the next command until then.
 - `js/render.js` draws with sprites from `assets/kenney-1bit/` (CC0), tinted
   per thing; `data/sprites.json` picks the sprite cell for each thing.
 - All content and numbers live in `data/*.json`: classes, monsters,
@@ -45,10 +48,10 @@ decision record; my habits go here.
 
 - **Writing voice repo:** `sessorach/spark-of-divinity` (private). As we
   work, add what's learned about how the user writes, following its
-  CLAUDE.md: their messages as samples in `samples/chat/`, structure notes
-  from dictation in `observations.md`, and every "don't write it like
-  that" in `corrections/log.md`, quoted with the reason. Commit there with
-  the project named. Don't copy anything from it into this public repo.
+  CLAUDE.md. This session is a contributor: write only in
+  `contrib/gamerquest/` (corrections, observations, conventions,
+  proposals) and `samples/`, pull before committing, commit as
+  `gamerquest: what was added`. Don't copy anything from it into this public repo.
 
 - **Save decisions as they're made.** The container is temporary and my
   context gets compacted. After each decision, update DESIGNER_NOTES and

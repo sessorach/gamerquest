@@ -82,6 +82,45 @@ function stoneTile(ctx, x, y, px, py, ts, lit, wall) {
 }
 
 const FX_MS = 900, FLASH_MS = 320;
+// Playback of a turn: projectiles fly at TILE_MS a tile (FLY_MIN..FLY_MAX), a lunge
+// connects at LUNGE_HIT, and each beat leaves BEAT_GAP before the next starts.
+const TILE_MS = 45, FLY_MIN = 120, FLY_MAX = 300, LUNGE_MS = 180, LUNGE_HIT = 90, BEAT_GAP = 110, RING_MS = 320, BEAM_MS = 260;
+// anim.until: when the current turn's playback is done; input waits until then.
+export const anim = { until: 0 };
+const flyMs = f => Math.min(FLY_MAX, Math.max(FLY_MIN, TILE_MS * Math.hypot(f.to.x - f.from.x, f.to.y - f.from.y)));
+
+// Give each new effect its start time. Beats play in order; inside one, hits wait
+// for that beat's projectiles to land (or its lunges to connect).
+function schedule(fx, now) {
+  const fresh = fx.filter(f => !f.t0);
+  if (!fresh.length) return;
+  const beats = [...new Set(fresh.map(f => f.beat || 0))].sort((a, b) => a - b);
+  let t = Math.max(now, anim.until);
+  for (const b of beats) {
+    const inBeat = fresh.filter(f => (f.beat || 0) === b);
+    const fly = Math.max(0, ...inBeat.filter(f => f.shot).map(flyMs), ...inBeat.filter(f => f.lunge).map(() => LUNGE_HIT));
+    const queued = new Map();
+    for (const f of inBeat) {
+      if (f.shot || f.lunge || f.beam) { f.t0 = t; continue; }
+      // Texts on the same tile start a little apart, so they stack instead of overlapping.
+      const n = (queued.get(f.who) ?? -1) + 1; queued.set(f.who, n);
+      f.t0 = t + fly + (f.text ? 140 * n : 0);
+    }
+    const busy = inBeat.some(f => f.shot || f.lunge || f.beam || f.ring != null || f.flash);
+    if (busy) t += fly + BEAT_GAP;
+  }
+  anim.until = t;
+}
+const lifeOf = f => f.dying ? 160 : f.shot ? flyMs(f) : f.lunge ? LUNGE_MS : f.ring != null ? RING_MS : f.beam ? BEAM_MS : FX_MS;
+
+// How far a lunging attacker is leaning right now, in tiles.
+export function lungeOffset(r, who, now) {
+  for (const f of r.fx) if (f.lunge && f.who === who && f.t0 && now >= f.t0 && now - f.t0 < LUNGE_MS) {
+    const k = 0.3 * Math.sin(Math.PI * (now - f.t0) / LUNGE_MS);
+    return [f.lunge[0] * k, f.lunge[1] * k];
+  }
+  return [0, 0];
+}
 
 // aim: { a: the ability being aimed, hover: [dx, dy] or null }.
 // Returns true while feedback is still animating, so the caller keeps drawing.
@@ -156,9 +195,16 @@ export function render(cv, aim, now = performance.now()) {
     else if (it.gear) thing(it.x, it.y, S.gear[it.gear.base], D.gear.rarity[it.gear.rarity].color, D.gear.bases[it.gear.base].glyph, 0.62);
     else { const c = D.items.consumables[it.id]; thing(it.x, it.y, S.consumables[it.id], c.color, c.glyph, 0.6, '#fff'); }
   }
+  // Monsters killed this turn stay until the hit lands, then fade.
+  for (const f of r.fx) if (f.dying && visAt(f.who.x, f.who.y) && (!f.t0 || now < f.t0 + 160)) {
+    ctx.globalAlpha = f.t0 && now > f.t0 ? 1 - (now - f.t0) / 160 : 1;
+    thing(f.who.x, f.who.y, S.monsters[f.who.id], f.who.def.color, f.who.def.glyph, f.who.def.boss ? 1 : 0.8);
+    ctx.globalAlpha = 1;
+  }
   for (const mo of r.monsters) {
     if (!visAt(mo.x, mo.y)) continue;
-    thing(mo.x, mo.y, S.monsters[mo.id], mo.def.color, mo.def.glyph, mo.def.boss ? 1 : 0.8);
+    const [lx, ly] = lungeOffset(r, mo, now);
+    thing(mo.x + lx, mo.y + ly, S.monsters[mo.id], mo.def.color, mo.def.glyph, mo.def.boss ? 1 : 0.8);
     if (mo.hp < mo.def.hp) {
       const px = mo.x * ts - ox + ts * 0.15, py = mo.y * ts - oy + 2;
       ctx.fillStyle = '#300'; ctx.fillRect(px, py, ts * 0.7, 4);
@@ -168,7 +214,8 @@ export function render(cv, aim, now = performance.now()) {
     if (mo.weak) { ctx.fillStyle = '#c8a0ff'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('v', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.95); }
     if (mo.stun > 0) { ctx.fillStyle = '#ffe680'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('z', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.2); }
   }
-  thing(r.p.x, r.p.y, S.player, '#4fe3c1', '@', 0.84, '#04121f'); // teal: no item or monster uses it
+  const [plx, ply] = lungeOffset(r, null, now);
+  thing(r.p.x + plx, r.p.y + ply, S.player, '#4fe3c1', '@', 0.84, '#04121f'); // teal: no item or monster uses it
 
   if (aim) drawAim(ctx, aim, ts, ox, oy);
   const busy = drawFx(ctx, r, ts, ox, oy, W, H, now);
@@ -286,14 +333,38 @@ function drawAim(ctx, { a, hover }, ts, ox, oy) {
 }
 
 function drawFx(ctx, r, ts, ox, oy, W, H, now) {
-  // Texts landing on the same tile in one turn start a little apart, so they stack instead of overlapping.
-  const queued = new Map();
-  for (const f of r.fx) if (!f.t0) { const n = (queued.get(f.who) ?? -1) + 1; queued.set(f.who, n); f.t0 = now + 140 * n; }
-  r.fx = r.fx.filter(f => now - f.t0 < FX_MS);
+  schedule(r.fx, now);
+  r.fx = r.fx.filter(f => now - f.t0 < lifeOf(f));
   let hurt = 0;
+  const tile = p => [p.x * ts - ox + ts / 2, p.y * ts - oy + ts / 2];
   for (const f of r.fx) {
     const age = now - f.t0;
     if (age < 0) continue;
+    if (f.shot) { // a small sprite flying from attacker to target; arrows turn to face where they're going
+      const k = age / flyMs(f), [x0, y0] = tile(f.from), [x1, y1] = tile(f.to), n = ts * (D.sprites.shotSizes?.[f.shot] || 0.45);
+      const cell = D.sprites.shots[f.shot], color = D.sprites.shotColors[f.shot];
+      ctx.save(); ctx.translate(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k);
+      if (f.shot === 'arrow') ctx.rotate(Math.atan2(y1 - y0, x1 - x0) + Math.PI / 4);
+      if (sheet.img) ctx.drawImage(tinted(cell, color), -n / 2, -n / 2, n, n);
+      else { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(0, 0, n / 4, 0, 7); ctx.fill(); }
+      ctx.restore();
+      continue;
+    }
+    if (f.lunge || f.dying) continue; // drawn with the attacker / the monsters
+    if (f.ring != null) { // a ring spreading out to cover the area
+      const k = age / RING_MS, [cx, cy] = tile(f.at);
+      ctx.globalAlpha = 1 - k; ctx.strokeStyle = f.color; ctx.lineWidth = Math.max(2, ts * 0.08);
+      ctx.beginPath(); ctx.arc(cx, cy, ts * (0.3 + (f.ring + 0.5) * k), 0, 7); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.lineWidth = 1;
+      continue;
+    }
+    if (f.beam) {
+      const k = age / BEAM_MS, [x0, y0] = tile(f.from), [x1, y1] = tile(f.to);
+      ctx.globalAlpha = 1 - k; ctx.strokeStyle = f.beam; ctx.lineWidth = Math.max(3, ts * 0.18 * (1 - k));
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.lineWidth = 1;
+      continue;
+    }
     const at = f.who || r.p, cx = at.x * ts - ox + ts / 2, cy = at.y * ts - oy + ts / 2;
     if (f.flash && age < FLASH_MS) {
       const k = 1 - age / FLASH_MS;

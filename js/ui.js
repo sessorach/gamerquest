@@ -5,7 +5,7 @@ import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, 
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
-import { render, renderTown, view, loadSprites } from './render.js';
+import { render, renderTown, view, loadSprites, anim } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
 import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor, canReforge } from './gear.js';
@@ -400,7 +400,8 @@ function draw() {
 function paint() {
   if (!G.run) { if (G.town) renderTown($('cv'), G.town); return; }
   const busy = render($('cv'), targeting && { a: targeting, hover: hoverDir });
-  if (busy && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); });
+  if (pending && !playing()) { const fn = pending; pending = null; act(fn); return; }
+  if ((busy || pending) && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); });
 }
 
 // What an ability's shape means, in words, for the tooltip and the aiming prompt.
@@ -418,8 +419,13 @@ function reach(a) {
     sight: 'Every enemy you can see' }[a.shape];
 }
 
+// While a turn is playing back (arrows flying, enemies attacking one by one), the
+// next command waits and runs as soon as it's done. Only the latest one is kept.
+let pending = null;
+const playing = () => performance.now() < anim.until;
 function act(fn) {
   if (!G.run || G.run.over) return;
+  if (playing()) { pending = fn; if (!raf) paint(); return; }
   fn();
   if (G.run && !G.run.over) draw();
 }
@@ -610,9 +616,12 @@ function townPath(t, tx, ty) {
 
 let homeSpawn = null;
 G.onEnd = kind => {
+  draw(); // plays the last turn back before the summary shows
+  setTimeout(() => showEnd(kind), Math.max(0, anim.until - performance.now()) + 250);
+};
+function showEnd(kind) {
   const r = G.run;
   homeSpawn = spawnFor();
-  draw();
   const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared!' }[kind];
   const lost = kind === 'death';
   $('modal').innerHTML = `<div class="card">
