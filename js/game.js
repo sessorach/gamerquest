@@ -42,7 +42,7 @@ export function computeStats(s) {
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spellAll: 0,
-    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningPct: 0, healing: 0, overflow: false, abilities: [] };
+    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningPct: 0, healing: 0, abilities: [] };
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   // Weapon damage bonuses stay with their own weapon.
@@ -71,7 +71,6 @@ export function computeStats(s) {
     st.manaOnHurt += c.passive?.manaOnHurt || 0;
     st.burningPct += c.passive?.burningPct || 0;
     st.healing += c.passive?.healing || 0;
-    st.overflow ||= !!c.passive?.overflow;
     // Adventurer's abilities come with character level, the rest with class level.
     const gateL = L;
     for (const a of c.abilities) st.abilities.push({ ...a, cls: id,
@@ -126,15 +125,12 @@ export function emit(who, text, color, flash = '') { R().fx.push({ who, text, co
 
 // Mana gained during one turn is shown once, at the end of the turn, as one number.
 function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + n); r.manaThisTurn += r.mana - before; }
-// Heals are flat numbers. With the Priest's Overflow, healing past full becomes
-// Guard, but only when you have none. The stairs' refill doesn't overflow.
-// Heals from abilities (not potions or the stairs) grow with the Priest's passive.
+// Heals are flat numbers, capped at full Health. Heals from abilities (not potions or the stairs) grow with the Priest's passive.
 const healAbility = n => heal(Math.round(n * (1 + G.stats.healing)));
-function heal(n, overflow = true) {
-  const r = R(), before = r.hp, extra = before + n - G.stats.maxHp;
+function heal(n) {
+  const r = R(), before = r.hp;
   r.hp = Math.min(G.stats.maxHp, r.hp + n);
   if (r.hp > before) emit(null, `+${r.hp - before}`, '#7ee07a');
-  if (overflow && G.stats.overflow && extra > 0 && !r.ward) { r.ward = extra; emit(null, `guard ${extra}`, '#bfe0ff'); }
 }
 
 // ---- starting a run and building floors ----
@@ -564,7 +560,7 @@ export function interact() {
     r.floor++;
     const hp = r.hp, mana = r.mana;
     const extra = tal().stairs || 0;
-    heal(Math.round(G.stats.maxHp * (D.tuning.stairsHeal + extra)), false);
+    heal(Math.round(G.stats.maxHp * (D.tuning.stairsHeal + extra)));
     gainMana(Math.round(G.stats.maxMana * (D.tuning.stairsMana + extra)));
     newFloor();
     // Feedback belongs on the new floor, at the new spot.

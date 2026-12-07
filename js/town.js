@@ -21,9 +21,9 @@ export const townWalkable = (t, x, y) => inside(t, x, y) && !t.block[y * t.w + x
 export const placeAt = (t, x, y) => inside(t, x, y) ? t.place[y * t.w + x] : null;
 export const folkAt = (t, x, y) => t.folk.find(f => f.x === x && f.y === y);
 
-// Coming home from a dungeon, you arrive just inside its gate.
-export function spawnFor(dungeonId) {
-  const g = D.town.places.find(p => p.id === 'gate' && p.dungeon === dungeonId);
+// Coming home from a dungeon, you arrive just inside the road out of town.
+export function spawnFor() {
+  const g = D.town.places.find(p => p.id === 'dungeons');
   if (!g) return null;
   return { x: g.x, y: g.y === 0 ? 1 : g.y - 1 };
 }

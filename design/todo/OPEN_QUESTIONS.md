@@ -37,3 +37,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - The run objective: which middle floor, what the two kinds look like,
   and what happens to it if you die.
 - What the gold-sink abilities and per-class purchases are.
+- The Mage's kit (passive, stats, abilities at 1/3/6/10 and a quest one).
+- With one class per dungeon: where the Priest unlocks (today the
+  Pilgrim shrine in the Briarwood) and where the Pyromancer goes.
+- The arena (south edge of town): what it is, and which classes it unlocks.

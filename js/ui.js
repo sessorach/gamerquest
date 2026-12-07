@@ -26,7 +26,7 @@ const KEYS = {
 // ---- town ----
 
 // The town is a little map you walk around; each building, sign, person and
-// gate opens what it offers in a pop-up (a "place").
+// the road out opens what it offers in a pop-up (a "place").
 let place = null, placeNote = '', resetArmed = false;
 
 function showTown(note = '', spawn = null) {
@@ -49,7 +49,7 @@ function drawTown() {
   $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}</div>`;
-  $('bar').innerHTML = '<p class="hint">Walk into a building, sign or person to go in or talk. The gates at the top and bottom lead to the dungeons.</p>';
+  $('bar').innerHTML = '<p class="hint">Walk into a building, sign or person to go in or talk. The road at the top leads to the dungeons.</p>';
   $('prompt').hidden = true;
   $('log').innerHTML = t.msg ? `<div class="big">${esc(t.msg)}</div>` : '';
   paint();
@@ -66,16 +66,9 @@ function townMove(dx, dy) {
   drawTown();
 }
 
-function placeTitle(p) { return p.id === 'gate' ? D.dungeons[p.dungeon].name : p.name; }
 
 function openPlace(p) {
   place = p; placeNote = '';
-  if (p.id === 'gate' && !dungeonOpen(G.save, p.dungeon)) {
-    place = null;
-    G.town.msg = `The way to ${D.dungeons[p.dungeon].name} is barred. Clear ${D.dungeons[D.dungeons[p.dungeon].requires].name} first.`;
-    drawTown();
-    return;
-  }
   renderPlace();
 }
 
@@ -84,13 +77,13 @@ function closePlace() { place = null; $('modal').hidden = true; drawTown(); $('c
 function renderPlace() {
   const p = place, body = {
     home: () => `<h3>Equipment</h3>${equipmentHtml()}<h3>Stash <span class="muted">· ${G.save.stash.length} items</span></h3>${stashHtml()}`,
-    store: shopHtml, smith: smithHtml, board: questsHtml, help: helpHtml, gate: () => gateHtml(p),
+    store: shopHtml, smith: smithHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
     hall: () => `<h3>Classes <span class="muted">· character level ${levelFor(G.save.totalXp)}</span></h3>${slotsHtml()}${classList(G.save).map(id => classCard(id)).join('')}
       <div class="talents">${talentsHtml(levelFor(G.save.totalXp))}</div>
       <h3>Ability bar <span class="muted">· ${abilities().length} / ${BAR_SIZE}</span></h3>${barHtml()}`,
   }[p.id];
   $('modal').innerHTML = `<div class="card place ${p.id}">
-    <div class="place-head"><h2>${esc(placeTitle(p))}</h2><span class="purse"><b>${G.save.gold}</b> gold</span><button id="closeplace">Leave <kbd>Esc</kbd></button></div>
+    <div class="place-head"><h2>${esc(p.name)}</h2><span class="purse"><b>${G.save.gold}</b> gold</span><button id="closeplace">Leave <kbd>Esc</kbd></button></div>
     ${p.blurb ? `<p class="muted">${esc(p.blurb)}</p>` : ''}
     ${placeNote ? `<div class="note">${placeNote}</div>` : ''}
     ${body()}</div>`;
@@ -105,10 +98,15 @@ function refresh(note) {
   drawTown();
 }
 
-function gateHtml(p) {
-  const d = D.dungeons[p.dungeon], n = G.save.clears[p.dungeon];
-  return `<p>${esc(d.blurb)}</p><p class="muted">${d.floors.length} floors${n ? ` · cleared ${n}×` : ' · not cleared yet'}</p>
-    <button class="big" data-enter="${esc(p.dungeon)}">Set out</button>`;
+// The road out: every dungeon, in order. Ones you haven't opened yet say what opens them.
+function dungeonsHtml() {
+  return Object.entries(D.dungeons).map(([id, d]) => {
+    const open = dungeonOpen(G.save, id), n = G.save.clears[id];
+    const facts = `Levels ${d.levels[0]}-${d.levels[1]} · ${d.floors.length} floors${n ? ` · cleared ${n}×` : open ? ' · not cleared yet' : ''}`;
+    return `<div class="dungeon ${open ? '' : 'locked'}"><div class="row"><b class="grow">${esc(d.name)}</b>
+        ${open ? `<button data-enter="${esc(id)}">Set out</button>` : `<span class="muted small">Clear ${esc(D.dungeons[d.requires].name)} first</span>`}</div>
+      <p class="muted small">${facts}</p>${open ? `<p class="small">${esc(d.blurb)}</p>` : ''}</div>`;
+  }).join('');
 }
 
 function shopHtml() {
@@ -399,7 +397,7 @@ function draw() {
 
 // Redraw the map, and keep redrawing while floating text is still moving.
 function paint() {
-  if (!G.run) { if (G.town) renderTown($('cv'), G.town, id => dungeonOpen(G.save, id)); return; }
+  if (!G.run) { if (G.town) renderTown($('cv'), G.town); return; }
   const busy = render($('cv'), targeting && { a: targeting, hover: hoverDir });
   if (busy && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); });
 }
@@ -609,7 +607,7 @@ function townPath(t, tx, ty) {
 let homeSpawn = null;
 G.onEnd = kind => {
   const r = G.run;
-  homeSpawn = spawnFor(r.dungeonId);
+  homeSpawn = spawnFor();
   draw();
   const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared!' }[kind];
   const lost = kind === 'death';

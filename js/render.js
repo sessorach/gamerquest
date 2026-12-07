@@ -180,8 +180,7 @@ export function render(cv, aim, now = performance.now()) {
 
 // The town: grass, dirt paths, trees, fences and a pond, then the places
 // (drawn across all their tiles, with a name under them), townsfolk and you.
-// open(dungeonId) says whether a gate's dungeon is open yet.
-export function renderTown(cv, t, open) {
+export function renderTown(cv, t) {
   const ctx = cv.getContext('2d'), S = D.sprites;
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
@@ -226,13 +225,10 @@ export function renderTown(cv, t, open) {
     ctx.fillStyle = dim ? '#9c8e78' : '#eadfcc'; ctx.fillText(text, cx, y + 1);
   };
   for (const p of D.town.places) {
-    const locked = p.id === 'gate' && !open(p.dungeon);
-    if (p.id === 'gate') { const [px, py] = at(p.x, p.y); ctx.fillStyle = '#5a4a36'; ctx.fillRect(px, py, ts, ts); }
-    sprite(p.sprite, locked ? '#6a6050' : p.color, p.x, p.y, ts * p.w, p.name[0]);
-    if (locked) tileSprite(ctx, S.fence, '#a07850', ...at(p.x, p.y), ts);
-    const name = p.id === 'gate' ? D.dungeons[p.dungeon].name.replace(/^The /, '') : p.name;
+    if (p.id === 'dungeons') { const [px, py] = at(p.x, p.y); ctx.fillStyle = '#5a4a36'; ctx.fillRect(px, py, ts, ts); }
+    sprite(p.sprite, p.color, p.x, p.y, ts * p.w, p.name[0]);
     const below = p.y + p.h >= t.h;
-    label(locked ? `${name} (locked)` : name, (p.x + p.w / 2) * ts - ox, below ? (p.y - 0.42) * ts - oy : (p.y + p.h) * ts - oy + 2, locked);
+    label(p.name, (p.x + p.w / 2) * ts - ox, below ? (p.y - 0.42) * ts - oy : (p.y + p.h) * ts - oy + 2, false);
   }
   for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
   sprite(S.player, '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');

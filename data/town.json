@@ -1,5 +1,5 @@
 {
-  "note": "The town you walk around between runs. Map legend: T tree, # fence, . grass, , path, ~ water. Places sit on top of the map; their tiles block movement and walking into one opens it. Sprite cells are on the Kenney 1-Bit sheet.",
+  "note": "The town you walk around between runs. Map legend: T tree, # fence, . grass, , path, ~ water. Places sit on top of the map (the one road out, 'dungeons', leads to every dungeon; the south edge is kept for a later arena); their tiles block movement and walking into one opens it. Sprite cells are on the Kenney 1-Bit sheet.",
   "name": "Millbrook",
   "start": [12, 6],
   "map": [
@@ -17,7 +17,7 @@
     "T.~~........,.......#.#.T",
     "T.~~........,...........T",
     "T...........,.......#.#.T",
-    "TTTTTTTTTTTT,TTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "places": [
     { "id": "home", "name": "Your cottage", "x": 3, "y": 2, "w": 2, "h": 2, "sprite": [2, 21], "color": "#d8c8a8",
@@ -32,8 +32,8 @@
       "blurb": "Work for adventurers." },
     { "id": "help", "name": "Signpost", "x": 10, "y": 7, "w": 1, "h": 1, "sprite": [1, 7], "color": "#c8a070",
       "blurb": "How to play." },
-    { "id": "gate", "dungeon": "warren", "name": "Mill tunnels", "x": 12, "y": 14, "w": 1, "h": 1, "sprite": [12, 0], "color": "#b07a5a" },
-    { "id": "gate", "dungeon": "briarwood", "name": "Forest road", "x": 12, "y": 0, "w": 1, "h": 1, "sprite": [0, 7], "color": "#9ac070" }
+    { "id": "dungeons", "name": "Dungeons", "x": 12, "y": 0, "w": 1, "h": 1, "sprite": [0, 7], "color": "#9ac070",
+      "blurb": "The road out of Millbrook. Pick where you're headed." }
   ],
   "folk": [
     { "x": 8, "y": 4, "sprite": [25, 1], "color": "#c8b898", "says": "The Chief's goblins have been raiding the old mill again." },

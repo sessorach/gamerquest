@@ -61,8 +61,8 @@
     "name": "Priest",
     "color": "#f0e6a0",
     "perLevel": {"mana": 0.12, "spell": 0.06},
-    "passive": {"overflow": true, "healing": 0.2},
-    "passiveText": "Your abilities heal 20% more, and healing past full Health becomes Guard if you have none.",
+    "passive": {"healing": 0.2},
+    "passiveText": "Your abilities heal 20% more.",
     "role": "Healing and holy damage, both pricey in mana. Heals grow with your spell damage.",
     "abilities": [
       {"id": "smite", "name": "Smite", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 4, "damage": [3, 5],

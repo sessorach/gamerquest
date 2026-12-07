@@ -164,8 +164,22 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   - Warrior: 1 mana each time an attack hits you.
   - Pyromancer: your hits do 10% more damage to Burning enemies (was a
     flat +2).
-  - Priest: abilities heal 20% more (not potions or the stairs), and
-    healing past full becomes Guard if you have none.
+  - Priest: abilities heal 20% more (not potions or the stairs). The
+    old overheal-to-Guard is gone (2026-12-07).
+- **The first three classes are the simplest versions of their
+  archetypes: Warrior, Mage, Priest** (2026-12-07). Warrior is the first
+  and most useful to a new character: durability and mana to use the
+  Adventurer's tricks. Priest is straightforward healing support.
+  - **Mage (new): the glass cannon.** Big upfront damage at range, some
+    area damage, fragile and very mana hungry. Unlocked in the Briarwood
+    the way the Hermit works now: a wandering scholar ("the bandits stole
+    my book"), a bandit somewhere on the level drops the book, bring it
+    back and he teaches you magic. Learning to pair it with a mana
+    engine like the Warrior is the lesson.
+  - **Pyromancer moves to a later unlock,** kit as drafted. It's AoE and
+    damage over time, less simple than a pure blaster.
+  - **Roughly one class per dungeon,** plus odd side quests later that
+    unlock others over time.
 - **Class cards in the training hall** show: level and XP, a line on the
   class's role, its passive, its stat growth with your total ("+0.25
   Health per level (+2 for you)"), and its abilities, with ones still to
@@ -193,8 +207,12 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
 - **Rewards lean towards completion.** Quests are where the big chunks of
   XP and gold come from; kills and gold piles give less, so finishing
   things is what pays.
-- **Town gets one exit to "Dungeons"** instead of a gate per dungeon,
-  since more are coming; it opens a list of the dungeons you've unlocked.
+- **Town has one road out, "Dungeons",** at the top of the map instead
+  of a gate per dungeon (built 2026-12-07). It lists every dungeon with
+  its level range, floors and clears; ones not open yet say what opens
+  them. You come home at the road. **The south edge is kept for an
+  arena** or some other mode later: a different way to grind and to test
+  builds, which some classes might unlock.
 - **The quest board has two kinds of quest:** main and unlock quests (the
   story, new classes, new dungeons), and random ones for each unlocked
   dungeon, refreshed so there's always a reason to re-run it.
