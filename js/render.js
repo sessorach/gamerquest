@@ -250,9 +250,10 @@ export function render(cv, aim, now = performance.now()) {
 export function marker(ctx, m, cx, top, ts) {
   const fs = Math.max(14, Math.round(ts * 0.55));
   ctx.font = `900 ${fs}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-  ctx.lineWidth = Math.max(3, fs / 5); ctx.strokeStyle = '#1a1206'; ctx.strokeText(m, cx, top + 2);
   // 'waiting' is a grey ?: a quest underway that this person will take back.
-  ctx.fillStyle = m === 'waiting' ? '#9a9a9a' : m === '?' ? '#ffe680' : '#ffd23a'; ctx.fillText(m === 'waiting' ? '?' : m, cx, top + 2);
+  const ch = m === 'waiting' ? '?' : m;
+  ctx.lineWidth = Math.max(3, fs / 5); ctx.strokeStyle = '#1a1206'; ctx.strokeText(ch, cx, top + 2);
+  ctx.fillStyle = m === 'waiting' ? '#9a9a9a' : m === '?' ? '#ffe680' : '#ffd23a'; ctx.fillText(ch, cx, top + 2);
 }
 
 // A speech bubble over someone's head: their name, then what they said,
