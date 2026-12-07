@@ -18,7 +18,7 @@
     "requires": "warren",
     "map": "forest",
     "size": [44, 30],
-    "clumps": 40,
+    "forest": { "clusters": 28, "lone": 16, "bushes": 14, "lines": [1, 2] },
     "floors": [
       { "monsters": 6, "spawn": { "wolf": 2, "thug": 3 }, "gold": 3, "items": 2 },
       { "monsters": 7, "spawn": { "wolf": 2, "thug": 3, "archer": 2 }, "gold": 3, "items": 2 },

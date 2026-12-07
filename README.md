@@ -62,3 +62,4 @@ Settled the core design, then built a first playable dungeon run.
 - Story characters move to Millbrook as soon as you take their quest, and wait there with a grey ? until you bring them what they asked for. The Wandering Scholar's notebook now has to get home with you.
 - Dying keeps your XP and quest progress, but loses what you were carrying (gold, gear, quest items) and the run's objective. Escape Scrolls only work with no enemies in sight.
 - The job board has tabs: Special for story and unlock quests, and one per dungeon. Each dungeon has a quick job, a big job, and a job you find inside, which stays yours until it's done and pays once you get out alive.
+- The Briarwood is more open: small clusters of trees, lines of trees with gaps, and bushes you can walk through but can't see or shoot past.

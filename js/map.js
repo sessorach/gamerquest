@@ -1,6 +1,6 @@
 import { rint } from './rng.js';
 
-export const WALL = 0, FLOOR = 1;
+export const WALL = 0, FLOOR = 1, BUSH = 2; // a bush: you can walk into it but not see past it
 export const center = r => ({ x: r.x + (r.w >> 1), y: r.y + (r.h >> 1) });
 
 // Rooms joined by L-shaped corridors. Rooms are sorted left to right so the
@@ -30,17 +30,40 @@ export function makeFloor(w, h, want) {
   return { w, h, t, rooms, start: center(rooms[0]), end: center(rooms[rooms.length - 1]) };
 }
 
-// Open ground with clumps of trees, inside a thick wall of forest. Start on
-// the left, the end (stairs or boss) on the right. "rooms" here are vertical
-// bands, so monsters spawn away from the start like they do underground.
-export function makeForest(w, h, clumps) {
+// The forest: mostly open ground, broken up so you can't see far. Small
+// clusters of trees and lone trees, patches of bushes (walk through them,
+// but you can't see past them), and one or two lines of trees across the
+// map with gaps to get through. o: { clusters, lone, bushes, lines: [min, max] }.
+// Start on the left, the end (stairs or boss) on the right. "rooms" here are
+// vertical bands, so monsters spawn away from the start like they do underground.
+export function makeForest(w, h, o = {}) {
+  const { clusters = 28, lone = 16, bushes = 14, lines = [1, 2] } = o, B = 2;
+  const inside = (x, y) => x >= B && y >= B && x < w - B && y < h - B;
   for (;;) {
-    const t = new Uint8Array(w * h).fill(FLOOR), B = 2;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (x < B || y < B || x >= w - B || y >= h - B) t[y * w + x] = WALL;
-    for (let n = 0; n < clumps; n++) {
-      const cx = rint(B, w - B - 1), cy = rint(B, h - B - 1), rad = rint(1, 3);
-      for (let y = cy - rad; y <= cy + rad; y++) for (let x = cx - rad; x <= cx + rad; x++)
-        if (x >= 0 && y >= 0 && x < w && y < h && (x - cx) ** 2 + (y - cy) ** 2 <= rad * rad + Math.random() * 2) t[y * w + x] = WALL;
+    const t = new Uint8Array(w * h).fill(FLOOR);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!inside(x, y)) t[y * w + x] = WALL;
+    const set = (x, y, v) => { if (inside(x, y)) t[y * w + x] = v; };
+    // A wandering blob: a few steps of a random walk from (x, y).
+    const blob = (x, y, steps, v) => { for (let i = 0; i < steps; i++) { set(x, y, v); if (Math.random() < 0.5) x += rint(-1, 1); else y += rint(-1, 1); } };
+    // Tree lines run top to bottom (across your way from start to end), wobbling,
+    // with two gaps. Spaced out so they split the map into stretches.
+    const nl = rint(lines[0], lines[1]);
+    for (let l = 0; l < nl; l++) {
+      let x = Math.round(B + 8 + (w - 2 * B - 16) * (l + 0.5 + (Math.random() - 0.5) * 0.4) / nl);
+      const gaps = Array.from({ length: 2 }, () => [rint(B, h - B - 4), rint(2, 3)]);
+      for (let y = B; y < h - B; y++) {
+        const was = x;
+        if (Math.random() < 0.3) x += rint(-1, 1);
+        if (gaps.some(([g, n]) => y >= g && y < g + n)) continue;
+        set(x, y, WALL); set(was, y, WALL); // no diagonal slip-through where it shifts
+        if (Math.random() < 0.4) set(x + 1, y, WALL);
+      }
+    }
+    for (let n = 0; n < clusters; n++) blob(rint(B, w - B - 1), rint(B, h - B - 1), rint(4, 11), WALL);
+    for (let n = 0; n < lone; n++) set(rint(B, w - B - 1), rint(B, h - B - 1), WALL);
+    for (let n = 0; n < bushes; n++) {
+      let x = rint(B, w - B - 1), y = rint(B, h - B - 1);
+      for (let i = 0, k = rint(4, 10); i < k; i++) { if (t[y * w + x] === FLOOR) set(x, y, BUSH); if (Math.random() < 0.5) x += rint(-1, 1); else y += rint(-1, 1); }
     }
     const start = { x: B + 2, y: rint(B + 2, h - B - 3) }, end = { x: w - B - 3, y: rint(B + 2, h - B - 3) };
     for (const p of [start, end]) for (let y = p.y - 2; y <= p.y + 2; y++) for (let x = p.x - 2; x <= p.x + 2; x++) t[y * w + x] = FLOOR;
@@ -51,7 +74,7 @@ export function makeForest(w, h, clumps) {
       const x = q[i] % w, y = (q[i] / w) | 0;
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const j = (y + dy) * w + x + dx;
-        if (t[j] === FLOOR && !seen[j]) { seen[j] = 1; q.push(j); }
+        if (t[j] !== WALL && !seen[j]) { seen[j] = 1; q.push(j); }
       }
     }
     if (!seen[end.y * w + end.x]) continue;
@@ -74,7 +97,7 @@ export function fov(m, px, py, R) {
       if (x < 0 || y < 0 || x >= m.w || y >= m.h) return;
       if ((x - px) ** 2 + (y - py) ** 2 > R * R + R) return;
       vis[y * m.w + x] = 1;
-      if (m.t[y * m.w + x] === WALL) return;
+      if (m.t[y * m.w + x] !== FLOOR && (x !== px || y !== py)) return; // trees and bushes block sight (not the one you're in)
       if (x === tx && y === ty) return;
       const e2 = 2 * e;
       if (e2 >= dy) { e += dy; x += sx; }

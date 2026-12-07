@@ -52,6 +52,16 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   - **Map: open ground with clumps of trees as cover** that block sight
     and shots, inside an outer wall (a cliff or thick wood). Not rooms
     and corridors. (2026-12-06)
+  - **Wider open, broken up** (2026-12-07): the first version's big
+    clumps merged into walls and read as rooms joined up. Now it's mostly
+    open ground with small tree clusters and lone trees, patches of
+    **bushes** (walk through them, but you can't see or shoot past them;
+    whoever's in one is still visible), and one or two **lines of trees**
+    running top to bottom with two gaps each, splitting the way to the
+    end into stretches. Tuning in data/dungeons.json (forest: clusters,
+    lone, bushes, lines). Bot (Warrior): first-run deaths 74% to 69%,
+    runs to clear 2.74 to 2.41, so a little easier; still about one fall
+    before the first clear.
   - **Boss: the Bandit Captain,** an archer who fights with a wolf pack
     and howls for more wolves when hurt. She's the obvious target of the
     zone's quest, to flesh out later. (2026-12-06)

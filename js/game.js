@@ -2,7 +2,7 @@
 // code can be driven by a test bot.
 import { D } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
-import { makeFloor, makeForest, fov, FLOOR } from './map.js';
+import { makeFloor, makeForest, fov, WALL, BUSH } from './map.js';
 import { writeSave } from './save.js';
 import { makeItem, makeUnique, startingWeapon, slotsFor } from './gear.js';
 import { complete, bountyReward, pickObjective } from './quests.js';
@@ -109,7 +109,7 @@ const R = () => G.run;
 export const log = (msg, cls = '') => { const l = R().log; l.push({ msg, cls }); if (l.length > 80) l.shift(); };
 const at = (x, y) => y * R().map.w + x;
 // A quest character stands on a tile like a wall: you bump into it to talk.
-export const walkable = (x, y) => { const r = R(), m = r.map; return x >= 0 && y >= 0 && x < m.w && y < m.h && m.t[y * m.w + x] === FLOOR && !(r.npc && r.npc.x === x && r.npc.y === y) && !(r.onpc && r.onpc.x === x && r.onpc.y === y); };
+export const walkable = (x, y) => { const r = R(), m = r.map; return x >= 0 && y >= 0 && x < m.w && y < m.h && m.t[y * m.w + x] !== WALL && !(r.npc && r.npc.x === x && r.npc.y === y) && !(r.onpc && r.onpc.x === x && r.onpc.y === y); };
 export const monAt = (x, y) => R().monsters.find(m => m.x === x && m.y === y);
 const itemAt = (x, y) => R().items.find(i => i.x === x && i.y === y);
 const name = m => m.def.name;
@@ -215,7 +215,7 @@ function questDone(id) {
 
 function newFloor() {
   const r = R(), dn = r.dungeon, f = dn.floors[r.floor], [w, h] = dn.size;
-  const m = dn.map === 'forest' ? makeForest(w, h, dn.clumps) : makeFloor(w, h, dn.rooms);
+  const m = dn.map === 'forest' ? makeForest(w, h, dn.forest) : makeFloor(w, h, dn.rooms);
   Object.assign(r, { map: m, seen: new Uint8Array(w * h), vis: new Uint8Array(w * h),
     monsters: [], items: [], stairs: null, portal: null, npc: null, shrine: null });
   r.p = { ...m.start };
@@ -563,10 +563,11 @@ export function abilityPath(a, [dx, dy]) {
     x += dx; y += dy;
     if (!walkable(x, y)) break;
     tiles.push([x, y]);
+    const cover = r.map.t[y * r.map.w + x] === BUSH; // a shot goes into a bush, not through it
     // Blink and piercing beams carry on past enemies; the rest stop at the first one.
-    if (a.shape === 'blink' || a.shape === 'pierce') { if (!target) target = monAt(x, y) || null; continue; }
+    if (a.shape === 'blink' || a.shape === 'pierce') { if (!target) target = monAt(x, y) || null; if (cover) break; continue; }
     target = monAt(x, y) || null;
-    if (target) break;
+    if (target || cover) break;
   }
   return { tiles, target };
 }

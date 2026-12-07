@@ -4,7 +4,7 @@
 // lettered discs and plain coloured tiles.
 import { D } from './data.js';
 import { G, DIRS, abilityPath, blast, monAt } from './game.js';
-import { WALL } from './map.js';
+import { WALL, BUSH } from './map.js';
 
 // mini: where the minimap was drawn ({x, y, w, h} in CSS pixels), or null; clicks there don't move you.
 export const view = { ts: 32, ox: 0, oy: 0, mini: null };
@@ -63,7 +63,8 @@ function forestTile(ctx, m, x, y, px, py, ts, lit, wall) {
   ctx.fillStyle = lit ? '#2c3a22' : '#141b10';
   ctx.fillRect(px, py, ts, ts);
   if (!wall) {
-    if (hash(x, y) % 4 === 0) tileSprite(ctx, S.grass, lit ? '#3e5530' : '#1c2616', px, py, ts);
+    if (m.t[y * m.w + x] === BUSH) tileSprite(ctx, S.bush, lit ? '#4f8a3a' : '#22381a', px, py, ts);
+    else if (hash(x, y) % 4 === 0) tileSprite(ctx, S.grass, lit ? '#3e5530' : '#1c2616', px, py, ts);
     return;
   }
   const edge = x < 2 || y < 2 || x >= m.w - 2 || y >= m.h - 2;
@@ -73,7 +74,7 @@ function forestTile(ctx, m, x, y, px, py, ts, lit, wall) {
     return;
   }
   if (edge) { ctx.fillStyle = lit ? '#15240f' : '#0b1208'; ctx.fillRect(px, py, ts, ts); }
-  tileSprite(ctx, edge ? S.thicket : S.tree, edge ? (lit ? '#2b4a22' : '#16240f') : (lit ? '#5a9a44' : '#26401d'), px, py, ts);
+  tileSprite(ctx, edge ? S.thicket : S.trees ? S.trees[hash(x, y) % S.trees.length] : S.tree, edge ? (lit ? '#2b4a22' : '#16240f') : (lit ? '#5a9a44' : '#26401d'), px, py, ts);
 }
 
 // Rooms and corridors: brick walls, stone floor with the odd bit of rubble.
@@ -359,7 +360,7 @@ function drawMinimap(ctx, r, W) {
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
     const i = y * m.w + x;
     if (!r.seen[i]) continue;
-    ctx.fillStyle = m.t[i] === WALL ? wall : floor;
+    ctx.fillStyle = m.t[i] === WALL ? wall : m.t[i] === BUSH ? '#2f4a26' : floor;
     ctx.fillRect(x0 + x * c, y0 + y * c, c, c);
   }
   // Landmarks get a slightly bigger dot than one tile so they stand out.
