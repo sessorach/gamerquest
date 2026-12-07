@@ -5,7 +5,7 @@
     "warren": {
       "hunts": [
         { "monster": "rat", "count": [8, 12], "name": "Rat Problem", "why": "According to the miller the rats are worse than the goblins, and he's paying like he means it." },
-        { "monster": "bat", "count": [5, 8], "name": "Bats in the Belfry", "why": "Bats are nesting in the tunnels and getting into the flour, which nobody is happy about." },
+        { "monster": "bat", "count": [5, 8], "name": "Bats in the Belfry", "why": "Bats are nesting in the tunnels and getting into the flour. Nobody's happy about it." },
         { "monster": "goblin", "count": [4, 7], "name": "Goblin Bounty", "why": "The mill pays per goblin. Don't ask how they count." }
       ],
       "clear": { "name": "Back to the Warren", "why": "Somehow the goblins are back under the mill. They're always back." },
