@@ -2,7 +2,7 @@
   "warren": {
     "name": "The Goblin Warren",
     "levels": [1, 4],
-    "blurb": "Three floors of tunnels under the old mill, with the Goblin Chief at the bottom. Your first run.",
+    "blurb": "Three floors of tunnels under the old mill. The Goblin Chief lives at the bottom and keeps sending goblins up for the flour. Start here.",
     "size": [48, 34],
     "rooms": 9,
     "floors": [
@@ -14,7 +14,7 @@
   "briarwood": {
     "name": "The Briarwood",
     "levels": [4, 9],
-    "blurb": "Five floors of forest held by bandits and their wolves. The Bandit Captain waits at the far end.",
+    "blurb": "Five floors of forest road that the bandits have decided is theirs now, wolves included. The Bandit Captain is at the far end, collecting tolls.",
     "requires": "warren",
     "map": "forest",
     "size": [44, 30],

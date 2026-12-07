@@ -66,8 +66,10 @@ export function refreshBounties(s, isOpen) {
 
 export const bountyReward = b => B().dungeons[b.dungeon].rewards[b.kind];
 export function bountyText(b) {
-  const d = D.dungeons[b.dungeon].name;
-  return b.kind === 'hunt' ? `Kill ${b.count} ${D.monsters[b.monster].name}${b.count > 1 ? 's' : ''} in ${d}.` : `Clear ${d}.`;
+  const d = D.dungeons[b.dungeon].name, src = B().dungeons[b.dungeon] || {};
+  const def = b.kind === 'hunt' ? (src.hunts || []).find(h => h.monster === b.monster) : src.clear;
+  const task = b.kind === 'hunt' ? `Kill ${b.count} ${D.monsters[b.monster].name}${b.count > 1 ? 's' : ''} in ${d}.` : `Clear ${d}.`;
+  return def && def.why ? `${def.why} ${task}` : task;
 }
 
 // One objective per run, on the middle floor.

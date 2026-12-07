@@ -78,5 +78,11 @@ decision record; my habits go here.
 - **Draft in chat, then commit.** Commit messages say why.
 - **Voice:** plain, short, a little dry. Skip "genuinely", "real" as an
   intensifier, "notably", and stacked "X, not Y" clauses.
+- **In-game text** (asked for 2026-12-07): less stilted, a little fun
+  and casual. Class roles, place and dungeon blurbs, folk and quest
+  lines get a dry turn from a specific detail (goblins after the
+  flour, bandits collecting tolls). No puns, no exclamation points.
+  Ability and help text stays plain instructions, with a wink once in
+  a while ("It's a rock."). Draft from the voice repo's process.md.
 - **Time estimates are guesses;** give rough scope, not a confident
   number.

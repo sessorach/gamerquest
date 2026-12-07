@@ -50,7 +50,7 @@ function drawTown() {
   $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}</div>`;
-  $('bar').innerHTML = '<p class="hint">Walk into a building, sign or person to go in or talk. The road at the top leads to the dungeons.</p>';
+  $('bar').innerHTML = '<p class="hint">Walk into a building or a person to go in or say hi. The road at the top goes to the dungeons.</p>';
   $('prompt').hidden = true;
   $('log').innerHTML = t.msg ? `<div class="big">${esc(t.msg)}</div>` : '';
   paint();
@@ -139,14 +139,14 @@ function smithHtml() {
   const mine = [...worn, ...s.stash.map(it => ({ it, where: 'stash' }))].filter(({ it }) => canReforge(it));
   return `<h3>For sale <span class="muted">· new stock after every run · item level ${smithIlvl(s)}</span></h3>
     ${stock.length ? stock.map(it => `<div class="gear">${itemHtml(it, `<button data-smbuy="${esc(it.uid)}" ${s.gold < buyPrice(it) ? 'disabled' : ''}>Buy · ${buyPrice(it)}g</button>`, compares(it))}</div>`).join('')
-      : '<p class="muted small">Sold out. Come back after your next run.</p>'}
+      : '<p class="muted small">Sold out. New stock comes in after your next run.</p>'}
     <h3>Gamble <span class="muted">· ${gp}g a try</span></h3>
-    <p class="muted small">Pick a slot and pay for a wrapped item: always magic or better, sometimes rare or unique. You only see it once it's yours.</p>
+    <p class="muted small">Pick a slot and pay for a wrapped item. It's always magic or better and sometimes rare or unique. No refunds.</p>
     <div class="chips">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${esc(sl)}" ${s.gold < gp ? 'disabled' : ''}>${esc(SLOT_NAMES[sl] || sl)}</button>`).join('')}</div>
     <h3>Reforge</h3>
-    <p class="muted small">Keep an item's base and item level, and reroll its bonuses. Magic and rare items only; the new roll replaces the old one.</p>
+    <p class="muted small">Reroll an item's bonuses and keep its base and item level. Magic and rare items only. The new roll replaces the old one, even if it's worse.</p>
     ${mine.length ? mine.map(({ it, where }) => `<div class="gear"><span class="slot">${esc(where)}</span>${itemHtml(it, `<button data-reforge="${esc(it.uid)}" ${s.gold < reforgePrice(it) ? 'disabled' : ''}>Reforge · ${reforgePrice(it)}g</button>`)}</div>`).join('')
-      : '<p class="muted small">Nothing to reforge yet: bring home a magic or rare item.</p>'}`;
+      : '<p class="muted small">Nothing to reforge yet. Bring home a magic or rare item first.</p>'}`;
 }
 
 function helpHtml() {
@@ -154,7 +154,7 @@ function helpHtml() {
       <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile.</li>
       <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
       <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll, <kbd>B</kbd> your bag (wear what you find), <kbd>N</kbd> the minimap.</li>
-      <li>A spare weapon can go in your off hand: your weapon hits add 40% of its damage, but you give up a shield or tome.</li>
+      <li>A spare weapon can go in your off hand. Your weapon hits add 40% of its damage, but you give up a shield or tome to do it.</li>
       <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
       <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
       <li>Armor takes a share off every hit, less against tougher monsters, and never more than 60%. Every hit still does at least 1.</li>
@@ -223,7 +223,7 @@ function slotsHtml() {
     ? `<div class="row muted">Slot ${i + 1}: opens after your ${['first', 'second', 'third'][i]} dungeon clear</div>`
     : `<label class="row">Slot ${i + 1} <select data-slot="${i}"><option value="">Empty</option>${s.unlocked.map(id =>
         `<option value="${esc(id)}" ${s.active[i] === id ? 'selected' : ''} ${s.active.includes(id) && s.active[i] !== id ? 'disabled' : ''}>${esc(D.classes[id].name)} ${levelFor(s.xp[id] || 0)}</option>`).join('')}</select></label>`);
-  const hint = s.unlocked.length ? 'Swap classes here in town. A benched class keeps its level.' : 'You start as just an Adventurer. Clear the Goblin Warren to unlock your first class.';
+  const hint = s.unlocked.length ? "Swap classes whenever you're in town. A benched class keeps its level." : "For now you're just an Adventurer. Clear the Goblin Warren to unlock your first class.";
   return `<div class="slots">${rows.join('')}<p class="muted small">${hint}</p></div>`;
 }
 
@@ -635,7 +635,7 @@ G.onEnd = kind => {
 function showEnd(kind) {
   const r = G.run;
   homeSpawn = spawnFor();
-  const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared!' }[kind];
+  const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared' }[kind];
   const lost = kind === 'death';
   $('modal').innerHTML = `<div class="card">
     <h2>${title}</h2>
@@ -662,7 +662,7 @@ function openBag() {
   targeting = null;
   $('modal').innerHTML = `<div class="card bag"><h2>Bag</h2>
     ${r.bag.length ? r.bag.map(it => `<div class="gear">${itemHtml(it, equipButtons(it, 'wear'), compares(it))}</div>`).join('')
-      : '<p class="muted">Nothing found yet. Gear you pick up goes here.</p>'}
+      : '<p class="muted">Nothing yet. Gear you pick up goes here.</p>'}
     <p class="muted small">Equipping takes a turn. Found items are lost if you die, and for now any swaps are undone too.</p>
     <button class="big" id="closebag">Close</button></div>`;
   $('modal').hidden = false;
@@ -688,4 +688,4 @@ window.addEventListener('resize', () => G.run && draw());
 })();
 
 // For the test bot and debugging in the console.
-window.GQ = { G, log };
+window.GQ = { G, log, openPlace };

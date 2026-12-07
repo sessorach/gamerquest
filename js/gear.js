@@ -71,7 +71,7 @@ const pct = v => `${Math.round(v * 100)}%`;
 const LINES = {
   maxHp: v => `+${v} Health`, maxMana: v => `+${v} mana`, armor: v => `+${v} armor`,
   crit: v => `+${pct(v)} crit chance`, dodge: v => `+${pct(v)} dodge`, damage: v => `+${v} weapon damage`,
-  spell: v => `+${v} spell damage`, manaOnKill: v => `+${v} mana per kill`, manaOnHit: v => `+${v} mana per basic hit`,
+  spell: v => `+${v} spell damage`, manaOnKill: v => `+${v} mana per kill`, manaOnHit: v => `+${+v.toFixed(1)} mana per basic hit`,
   manaOnHitBurning: v => `+${v} mana per basic hit on a Burning enemy`, wardOnHurt: v => `When hit without Guard, gain ${v} Guard`,
 };
 

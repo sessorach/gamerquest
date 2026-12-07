@@ -291,7 +291,7 @@ function stepTo(x, y) {
   // Magpie: gold and potions you can see nearby come to you.
   const reach = tal().magpie;
   if (reach) for (const o of r.items.filter(o => (o.gold || o.id) && r.vis[at(o.x, o.y)] && Math.max(Math.abs(o.x - x), Math.abs(o.y - y)) <= reach)) pickUp(o);
-  if (r.stairs && r.stairs.x === x && r.stairs.y === y) log('Stairs down. Press Enter to descend.', 'big');
+  if (r.stairs && r.stairs.x === x && r.stairs.y === y) log('Stairs down. Press Enter to take them.', 'big');
   if (r.shrine && r.shrine.x === x && r.shrine.y === y) log('A pilgrim\'s shrine. Press Enter to pray.', 'big');
   if (r.portal && r.portal.x === x && r.portal.y === y) log('The way home. Press Enter to leave with your loot.', 'big');
 }
@@ -575,7 +575,7 @@ export function useAbility(a, dir) {
     done = true;
   } else if (a.shape === 'sight') {
     const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)]);
-    if (!hits.length) { log('No enemies in sight.'); return false; }
+    if (!hits.length) { log('Nobody in sight to hit.'); return false; }
     log(`${a.name}!`, 'good');
     for (const m of hits) shot(a.anim || 'magic', r.p, m);
     for (const m of [...hits]) strike(m, a.power, a.damage, fx);

@@ -21,24 +21,24 @@
   ],
   "places": [
     { "id": "home", "name": "Your cottage", "x": 3, "y": 2, "w": 2, "h": 2, "sprite": [2, 21], "color": "#d8c8a8",
-      "blurb": "Your gear: what you wear, and everything you've brought home." },
+      "blurb": "Home. What you're wearing, and everything you've dragged back from the dungeons." },
     { "id": "store", "name": "General store", "x": 19, "y": 2, "w": 2, "h": 2, "sprite": [5, 20], "color": "#e0b060",
-      "blurb": "Potions and scrolls for the road." },
+      "blurb": "Potions and scrolls. Buy one more than you think you'll need." },
     { "id": "hall", "name": "Training hall", "x": 3, "y": 7, "w": 2, "h": 2, "sprite": [2, 19], "color": "#c0c8d8",
-      "blurb": "Choose your classes, spend talent points and arrange your abilities." },
+      "blurb": "Pick your classes, spend talent points and set up your ability bar." },
     { "id": "smith", "name": "Smithy", "x": 19, "y": 7, "w": 2, "h": 2, "sprite": [8, 20], "color": "#d87a4a",
-      "blurb": "Gear for sale, a gamble on unknown gear, and reforging." },
+      "blurb": "Gear for sale, wrapped gear if you're feeling lucky, and reforging for when a roll comes out wrong." },
     { "id": "board", "name": "Quest board", "x": 14, "y": 7, "w": 1, "h": 1, "sprite": [16, 7], "color": "#d8a060",
-      "blurb": "Work for adventurers." },
+      "blurb": "Work for adventurers. Most of it pays." },
     { "id": "help", "name": "Signpost", "x": 10, "y": 7, "w": 1, "h": 1, "sprite": [1, 7], "color": "#c8a070",
       "blurb": "How to play." },
     { "id": "dungeons", "name": "Dungeons", "x": 12, "y": 0, "w": 1, "h": 1, "sprite": [0, 7], "color": "#9ac070",
       "blurb": "The road out of Millbrook. Pick where you're headed." }
   ],
   "folk": [
-    { "x": 8, "y": 4, "sprite": [25, 1], "color": "#c8b898", "says": "The Chief's goblins have been raiding the old mill again." },
-    { "x": 16, "y": 12, "sprite": [30, 3], "color": "#d0a0b0", "says": "Wolves on the forest road, they say. Nobody walks it alone." },
-    { "x": 6, "y": 12, "sprite": [26, 1], "color": "#a8c0d0", "says": "Lovely day for fishing. Terrible day for goblins." }
+    { "x": 8, "y": 4, "sprite": [25, 1], "color": "#c8b898", "says": "Goblins got into the mill again. Third time this month." },
+    { "x": 16, "y": 12, "sprite": [30, 3], "color": "#d0a0b0", "says": "Nobody takes the forest road alone anymore. Between the wolves and the bandits, I'd take the wolves." },
+    { "x": 6, "y": 12, "sprite": [26, 1], "color": "#a8c0d0", "says": "Fish haven't been biting since the goblins moved in under the mill." }
   ],
   "smith": {
     "stock": 5,
