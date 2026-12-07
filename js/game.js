@@ -481,7 +481,7 @@ function kill(m) {
   gainMana(D.tuning.manaPerKill + G.stats.manaOnKill);
   gainXp(m.def.xp * D.tuning.killXp);
   for (const b of [...(G.save.bounties || [])]) {
-    if (b.kind !== 'hunt' || b.dungeon !== r.dungeonId || b.monster !== m.id) continue;
+    if (!b.taken || b.kind !== 'hunt' || b.dungeon !== r.dungeonId || b.monster !== m.id) continue;
     const n = r.hunt[b.uid] = (r.hunt[b.uid] || 0) + 1; // counted for good once you're home
     if (b.progress + n === b.count) claim(bountyReward(b), b.name);
   }
@@ -860,14 +860,14 @@ export function endRun(kind) {
         if ((g.noPotions && r.potionsUsed) || (g.bossBurning && !r.bossBurning) || (g.bossSpell && !r.bossSpell) || (g.aboveHalf && r.lowHp)) continue;
         questDone(id);
       }
-      for (const b of s.bounties || []) if (b.kind === 'clear' && b.dungeon === r.dungeonId) claim(bountyReward(b), b.name);
+      for (const b of s.bounties || []) if (b.taken && b.kind === 'clear' && b.dungeon === r.dungeonId) claim(bountyReward(b), b.name);
     }
   }
   // This run's work is saved; finished bounties come off the board.
   for (const id of r.readied) s.quests[id] = 'ready';
   (s.claims ||= []).push(...r.claims);
   for (const b of s.bounties || []) b.progress += r.hunt[b.uid] || 0;
-  s.bounties = (s.bounties || []).filter(b => !(b.progress >= b.count || (b.kind === 'clear' && kind === 'victory' && b.dungeon === r.dungeonId)));
+  s.bounties = (s.bounties || []).filter(b => !(b.progress >= b.count || (b.taken && b.kind === 'clear' && kind === 'victory' && b.dungeon === r.dungeonId)));
   restock(s); // the smith has new wares every time you come back
   writeSave(s);
   G.onEnd(kind);

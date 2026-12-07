@@ -155,6 +155,7 @@ function prep() {
       if (!more && T.canAdd(G.save, tree, t.id, total)) { T.addPoint(G.save, tree, t.id); more = true; }
   }
   Q.refreshBounties(G.save, g.dungeonOpen);
+  for (const b of G.save.bounties) b.taken = true; // the bot takes every job going
   // Top health potions up to 4.
   while (G.save.gold >= 15 && G.save.potions.health < 4) { G.save.gold -= 15; G.save.potions.health++; }
 }

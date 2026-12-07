@@ -877,6 +877,11 @@ has a ! until you've read it (controls and how things work).
     trials) are separate, under "Special".
   - **The job board** has a tab for Special and one per open dungeon, so
     it can grow as dungeons open. "Ready to hand in" stays on top.
+  - **You take every job yourself** (2026-12-07). Jobs go up untaken
+    with a Take it button, like the special quests; only taken ones count
+    kills and clears and show in your objectives. The board, and the tab,
+    gets a ! when there's one to take. A dungeon's big job ("clear it
+    again") only goes up once you've cleared it.
   - Bot check: Warren 61% first-run deaths, 2.73 runs to clear, 73 XP and
     31 gold banked per run; Briarwood Warrior 74%, 2.74 runs, 208 XP and
     64 gold. A touch slower than with two random bounties (sometimes two

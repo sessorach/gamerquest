@@ -50,19 +50,21 @@ let bcount = 0;
 // Top the board up to its quota for every dungeon you can go to. Finished ones
 // were already taken off; hunts already posted aren't posted twice.
 // Each open dungeon keeps two jobs on the board: a quick one (a hunt, likely
-// done even on a run you lose) and a big one (clear the whole dungeon).
+// done even on a run you lose) and a big one (clear the whole dungeon again,
+// so only once you've cleared it). They go up untaken: you take them at the board.
 export const JOB_KINDS = ['hunt', 'clear'];
 export function refreshBounties(s, isOpen) {
   // Older saves could have two hunts for one dungeon: keep the first of each kind.
   s.bounties = (s.bounties || []).filter((b, i, all) => all.findIndex(x => x.dungeon === b.dungeon && x.kind === b.kind) === i);
+  for (const b of s.bounties) b.taken ??= b.progress > 0; // from before jobs had to be taken
   for (const [id, b] of Object.entries(B().dungeons)) {
     if (!D.dungeons[id] || !isOpen(s, id)) continue;
     for (const kind of JOB_KINDS) {
-      if (s.bounties.some(x => x.dungeon === id && x.kind === kind)) continue;
+      if (s.bounties.some(x => x.dungeon === id && x.kind === kind) || (kind === 'clear' && !s.clears?.[id])) continue;
       const o = kind === 'hunt' ? b.hunts[Math.floor(Math.random() * b.hunts.length)] : b.clear;
       if (!o) continue;
       s.bounties.push({ uid: `${Date.now().toString(36)}-${bcount++}`, dungeon: id, kind, name: o.name, monster: o.monster,
-        count: o.count ? o.count[0] + Math.floor(Math.random() * (o.count[1] - o.count[0] + 1)) : 1, progress: 0 });
+        count: o.count ? o.count[0] + Math.floor(Math.random() * (o.count[1] - o.count[0] + 1)) : 1, progress: 0, taken: false });
     }
   }
 }
