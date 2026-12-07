@@ -43,6 +43,13 @@ decision record; my habits go here.
 
 ## Standing habits
 
+- **Writing voice repo:** `sessorach/spark-of-divinity` (private). As we
+  work, add what's learned about how the user writes, following its
+  CLAUDE.md: their messages as samples in `samples/chat/`, structure notes
+  from dictation in `observations.md`, and every "don't write it like
+  that" in `corrections/log.md`, quoted with the reason. Commit there with
+  the project named. Don't copy anything from it into this public repo.
+
 - **Save decisions as they're made.** The container is temporary and my
   context gets compacted. After each decision, update DESIGNER_NOTES and
   OPEN_QUESTIONS and commit. Before a long stretch of work or whenever
