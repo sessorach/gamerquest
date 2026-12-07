@@ -157,6 +157,7 @@ function prep() {
 const DUNGEON = process.env.DUNGEON || 'warren';
 for (let c = 0; c < CAMPAIGNS; c++) {
   G.save = newSave();
+  G.save.quests.warren = 'active'; // the Guard Captain's job, which opens the gate
   G.save.testTalents = !!process.env.TESTTALENTS;
   // A later dungeon is played the way a player gets there: clear the Warren as an Adventurer first.
   if (DUNGEON !== 'warren') for (let k = 0; k < 30 && !G.save.clears.warren; k++) { prep(); run('warren'); }

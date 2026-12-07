@@ -2,8 +2,8 @@ const KEY = 'gamerquest-save-v1';
 
 export function newSave() {
   return {
-    gold: 30,
-    potions: { health: 2, mana: 1, escape: 0 },
+    gold: 0,
+    potions: { health: 4, mana: 1, escape: 0 }, // no gold to start, so the potions the old 30 gold bought come with you
     xp: { adventurer: 0 },
     totalXp: 0,
     // You start as only an Adventurer; dungeon clears unlock classes.
@@ -13,7 +13,7 @@ export function newSave() {
     equip: {}, // slot -> item; no weapon means the starting Rusty Sword
     stash: [], // gear brought home, not equipped
     clears: {},
-    quests: { warren: 'active' }, // id -> 'active' | 'done'
+    quests: {}, // id -> 'active' | 'done'; the Guard Captain gives the first one
     bounties: [], // repeatable work on the board: { uid, dungeon, kind, monster, count, progress }
     qitems: {}, // quest items brought home, like the Scholar's Notebook
     qabilities: [], // quest abilities earned
@@ -22,6 +22,8 @@ export function newSave() {
     minimap: true, // shown in dungeons; N toggles it
     testTalents: false, // testing switch: the full pool of talent points
     builds: [], // saved builds: { name, active, talents, bar }
+    readHelp: false, // the signpost keeps its ! until you've read it
+    tracker: true, // the objectives list in dungeons; J toggles it
   };
 }
 

@@ -1,5 +1,5 @@
 {
-  "warren": { "name": "The Warren", "main": true, "source": "start",
+  "warren": { "name": "The Warren", "main": true, "source": "captain",
     "text": "Clear the Goblin Warren.",
     "goal": { "type": "clear", "dungeon": "warren" }, "reward": { "classes": ["warrior"], "xp": 40 } },
   "captain": { "name": "The Bandit Captain", "main": true, "source": "board", "after": "warren",

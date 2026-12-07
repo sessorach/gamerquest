@@ -16,6 +16,16 @@ export function nextLine(t, f, s) {
   return lines[i % lines.length];
 }
 
+// The gate on the road out stays shut until the Guard Captain gives you your first job.
+export const gateShut = s => !!D.town.gate && !s?.quests?.[D.town.gate.opens];
+
+// Who has something for you: '!' for a quest to pick up, nothing otherwise.
+export function folkMark(f, s) { return f.gives && !s?.quests?.[f.gives] ? '!' : ''; }
+export function placeMark(p, s) {
+  if (p.id === 'help' && !s?.readHelp) return '!';
+  return '';
+}
+
 export function makeTown(spawn, s) {
   const T = D.town, rows = T.map, h = rows.length, w = rows[0].length, folk = present(s);
   const block = new Uint8Array(w * h), place = new Array(w * h).fill(null);
@@ -25,8 +35,10 @@ export function makeTown(spawn, s) {
     place[i] = p; block[i] = 1;
   }
   for (const f of folk) block[f.y * w + f.x] = 1;
+  const g = T.gate, gate = g && gateShut(s) ? g : null;
+  if (gate) block[g.y * w + g.x] = 1;
   const [sx, sy] = T.start;
-  return { w, h, rows, block, place, folk, p: spawn || { x: sx, y: sy }, msg: '', say: null, said: {} };
+  return { w, h, rows, block, place, folk, gate, p: spawn || { x: sx, y: sy }, msg: '', say: null, said: {} };
 }
 
 const inside = (t, x, y) => x >= 0 && y >= 0 && x < t.w && y < t.h;

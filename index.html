@@ -54,6 +54,10 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
 #log { position: absolute; left: 10px; bottom: 8px; max-width: min(520px, 90%); font-size: 14px; pointer-events: none; text-shadow: 0 1px 2px #000, 0 0 6px #000; }
 #log div { opacity: .75; } #log div:last-child { opacity: 1; }
 #log .bad { color: #ff8a7a; } #log .good { color: #9fdc8a; } #log .loot { color: #f0d070; } #log .crit { color: #ffb347; font-weight: 700; } #log .big { color: #fff; font-weight: 600; }
+#track { position: absolute; left: 10px; top: 10px; max-width: min(300px, 44%); background: rgba(11,9,8,.78); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+#track h4 { margin: 0 0 2px; font-size: 12px; color: var(--amber); } #track h4 kbd, #track p kbd { font-size: 10px; } #track p { margin: 0; }
+#track ul { margin: 0; padding-left: 16px; } #track li { margin: 2px 0; } #track .n { color: var(--amber); font-weight: 600; } #track .obj { color: #f0d070; }
+@media (max-width: 600px) { #track { font-size: 12px; max-width: 58%; } }
 #prompt { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #000c; border: 1px solid var(--amber); padding: 6px 14px; border-radius: 6px; }
 #bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: var(--panel); border-top: 1px solid var(--line); justify-content: center; }
 .ab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 74px; min-height: 58px; padding: 6px 8px; }
@@ -141,7 +145,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 <section id="town" hidden></section>
 <section id="game" hidden>
   <header id="hud"></header>
-  <main id="stage"><canvas id="cv" tabindex="0" aria-label="Dungeon map"></canvas><div id="log"></div><div id="prompt" hidden></div></main>
+  <main id="stage"><canvas id="cv" tabindex="0" aria-label="Dungeon map"></canvas><div id="log"></div><div id="track" hidden></div><div id="prompt" hidden></div></main>
   <footer id="bar"></footer>
 </section>
 <div id="modal" hidden></div>

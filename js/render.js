@@ -230,12 +230,27 @@ export function render(cv, aim, now = performance.now()) {
   if (aim) drawAim(ctx, aim, ts, ox, oy);
   const busy = drawFx(ctx, r, ts, ox, oy, W, H, now);
   view.mini = G.save.minimap ? drawMinimap(ctx, r, W) : null;
+  // Quest markers: someone with a job for you, or waiting on what you've found.
+  const s = G.save, qn = r.npc && D.quests[r.npc.id], o = r.objective;
+  const nm = qn && (!s.quests[r.npc.id] ? '!' : (r.qitems[qn.goal.item] || s.qitems[qn.goal.item]) ? '?' : '');
+  if (nm && seenAt(r.npc.x, r.npc.y)) marker(ctx, nm, r.npc.x * ts - ox + ts / 2, r.npc.y * ts - oy, ts);
+  const om = r.onpc && o && (!o.met ? '!' : o.got ? '?' : '');
+  if (om && seenAt(r.onpc.x, r.onpc.y)) marker(ctx, om, r.onpc.x * ts - ox + ts / 2, r.onpc.y * ts - oy, ts);
   if (r.say) {
     const w = r.say.who; // someone who just left (a finished quest) stays put while they're talking
     if (w !== r.npc && w !== r.onpc && w.glyph) thing(w.x, w.y, S.npcs[w.id] || S.npcs.traveller, w.color, w.glyph, 0.85);
     bubble(ctx, r.say, w.x * ts - ox + ts / 2, w.y * ts - oy, W);
   }
   return busy;
+}
+
+// The classic quest marker over someone's head: ! has something for you,
+// ? is waiting for what you're carrying.
+export function marker(ctx, m, cx, top, ts) {
+  const fs = Math.max(14, Math.round(ts * 0.55));
+  ctx.font = `900 ${fs}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  ctx.lineWidth = Math.max(3, fs / 5); ctx.strokeStyle = '#1a1206'; ctx.strokeText(m, cx, top + 2);
+  ctx.fillStyle = m === '?' ? '#ffe680' : '#ffd23a'; ctx.fillText(m, cx, top + 2);
 }
 
 // A speech bubble over someone's head: their name, then what they said,
@@ -323,7 +338,9 @@ export function renderTown(cv, t) {
     const below = p.y + p.h >= t.h;
     label(p.name, (p.x + p.w / 2) * ts - ox, below ? (p.y - 0.42) * ts - oy : (p.y + p.h) * ts - oy + 2, false);
   }
+  if (t.gate) sprite(S.fence, t.gate.color, t.gate.x, t.gate.y, ts, '=');
   for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
+  for (const k of t.marks || []) marker(ctx, k.m, k.x * ts - ox, k.y * ts - oy, ts);
   sprite(S.player, '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');
   if (t.say) bubble(ctx, t.say, (t.say.x + 0.5) * ts - ox, t.say.y * ts - oy, W);
 }

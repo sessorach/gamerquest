@@ -1,10 +1,10 @@
 {
-  "note": "The town you walk around between runs. Map legend: T tree, # fence, . grass, , path, ~ water. You arrive at 'start', in front of your cottage, and the path winds past the signpost and the training hall up to the market and the road out ('dungeons', which leads to every dungeon). The path south from the market is kept for a later arena. Places sit on top of the map; their tiles block movement and walking into one opens it. Folk say their 'lines' in turn; 'after' swaps in other lines once that quest is done, and 'only' keeps someone away until their quest is done. Sprite cells are on the Kenney 1-Bit sheet.",
+  "note": "The town you walk around between runs. Map legend: T tree, # fence, . grass, , path, ~ water. You arrive at 'start', in front of your cottage, and the path winds past the signpost and the training hall up to the market and the road out ('dungeons', which leads to every dungeon). The path south from the market is kept for a later arena. Places sit on top of the map; their tiles block movement and walking into one opens it. Folk say their 'lines' in turn; 'after' swaps in other lines once that quest is done, and 'only' keeps someone away until their quest is done. The 'gate' on the road out stays shut until its quest is given; a folk entry with 'gives' hands out that quest ('offer' is what they say), and anyone with something for you gets a ! over their head. Sprite cells are on the Kenney 1-Bit sheet.",
   "name": "Millbrook",
   "start": [5, 13],
   "map": [
     "TTTTTTTTTTTTTTTTTTTTTTTTT,TTTT",
-    "TTT.....TT......T........,.TTT",
+    "TTT.....TT......T.......#,#TTT",
     "TT.........TT............,..TT",
     "T......T...T............,,...T",
     "T.......................,....T",
@@ -25,11 +25,13 @@
     {"id": "home", "name": "Your cottage", "x": 3, "y": 11, "w": 2, "h": 2, "sprite": [2, 21], "color": "#d8c8a8", "blurb": "Home. What you're wearing, and everything you've dragged back from the dungeons."},
     {"id": "hall", "name": "Training hall", "x": 11, "y": 8, "w": 2, "h": 2, "sprite": [2, 19], "color": "#c0c8d8", "blurb": "Pick your classes, spend talent points and set up your ability bar."},
     {"id": "market", "name": "Market", "x": 20, "y": 5, "w": 2, "h": 2, "sprite": [5, 20], "color": "#e0b060", "blurb": "Where your gold goes. Potions and scrolls up front, the smith's gear out back, and a box of wrapped gear for anyone feeling lucky."},
-    {"id": "board", "name": "Quest board", "x": 18, "y": 6, "w": 1, "h": 1, "sprite": [16, 7], "color": "#d8a060", "blurb": "Work for adventurers. Most of it pays."},
+    {"id": "board", "name": "Job board", "x": 18, "y": 6, "w": 1, "h": 1, "sprite": [16, 7], "color": "#d8a060", "blurb": "Work for adventurers. Most of it pays."},
     {"id": "help", "name": "Signpost", "x": 8, "y": 12, "w": 1, "h": 1, "sprite": [1, 7], "color": "#c8a070", "blurb": "How to play."},
     {"id": "dungeons", "name": "Dungeons", "x": 25, "y": 0, "w": 1, "h": 1, "sprite": [0, 7], "color": "#9ac070", "blurb": "The road out of Millbrook. Pick where you're headed."}
   ],
+  "gate": {"x": 25, "y": 1, "opens": "warren", "color": "#e0b060"},
   "folk": [
+    {"x": 17, "y": 6, "sprite": [29, 0], "color": "#c8d4e8", "name": "Guard Captain", "gives": "warren", "offer": "So you want to take jobs off the board. First I need to know you can handle yourself out there. Goblins have dug tunnels under the old mill. Clear them out, and if you can deal with their Chief, I'll teach you how to fight properly.", "lines": ["The mill's up the north road. The goblins are the short ones.", "Their Chief is at the very bottom. Bring a potion or two."], "after": {"quest": "warren", "lines": ["Not bad. The board's yours now. Try not to make me regret it.", "Keep your guard up. Honestly, that's most of what I taught you."]}},
     {"x": 13, "y": 11, "sprite": [25, 1], "color": "#c8b898", "name": "Miller", "lines": ["Goblins got into the mill again. Third time this month.", "They don't even want the grain. They want the flour. Goblins bake, apparently."], "after": {"quest": "warren", "lines": ["Quiet down there since you went in. Well, quieter.", "Found a tiny goblin apron in the flour bin. I'm choosing not to think about it."]}},
     {"x": 24, "y": 8, "sprite": [30, 3], "color": "#d0a0b0", "name": "Trader", "lines": ["Nobody takes the forest road alone anymore. Between the wolves and the bandits, I'd take the wolves.", "The bandits charge a toll now. They even give you a receipt."], "after": {"quest": "captain", "lines": ["Carts are back on the forest road. Prices went right back up, of course.", "Kept one of the bandits' receipts. Framed it."]}},
     {"x": 16, "y": 13, "sprite": [26, 1], "color": "#a8c0d0", "name": "Fisher", "lines": ["Fish haven't been biting since the goblins moved in under the mill.", "Caught a boot yesterday. Good boot, too. Not my size."]},

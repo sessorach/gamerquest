@@ -796,3 +796,27 @@ on purpose: tree clumps, a fenced garden, a pond.
 - **Speech bubbles:** whatever a person says shows in a box over their
   head until you move. In dungeons it also goes in the log; things that
   just happen (loot, damage) stay in the log only.
+
+## The first few minutes (2026-12-07)
+
+A new game starts in front of your cottage with no gold, four Health
+Potions and a Mana Potion. You can walk around and look in the buildings,
+but there's not much to do in them yet. The signpost next to the cottage
+has a ! until you've read it (controls and how things work).
+
+- **The gate:** the road out is shut by a gate with fences either side
+  until you talk to the **Guard Captain**, who stands by the job board
+  with a ! over his head. He wants to know you can handle yourself and
+  sends you to clear the goblins under the mill; deal with their Chief and
+  he'll teach you to fight (the Warrior class). Talking to him gives the
+  Warren quest and the gate is gone for good.
+- **The job board** (was the quest board) is empty until then, bounties
+  included.
+- **Quest markers:** a yellow ! over anyone or anything with something for
+  you (the Captain, the unread signpost, the board when there's a quest you
+  can take, the Wandering Scholar and lost travellers in dungeons before
+  you've talked to them). A ? when they're waiting on something you've
+  found.
+- **Objectives** in dungeons, top left: active story quests for that
+  dungeon, its bounties with progress, and the run's objective (vague until
+  you meet whoever needs help). J or a tap hides it.

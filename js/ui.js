@@ -1,12 +1,12 @@
 // Screens, HUD, ability bar and input.
 import { D, loadData } from './data.js';
-import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText } from './quests.js';
+import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
 import { render, renderTown, view, loadSprites, anim, iconURL } from './render.js';
-import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine } from './town.js';
+import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
 import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor, canReforge } from './gear.js';
 import { armorCut } from './scale.js';
@@ -35,7 +35,7 @@ function showTown(note = '', spawn = null) {
   s.active = s.active.slice(0, slotCount(s)); // older saves may have more classes out than slots
   tidyTalents(s, pointsTotal(s, levelFor(s.totalXp)));
   if (!s.smith) { restock(s); writeSave(s); }
-  refreshBounties(s, dungeonOpen); writeSave(s);
+  refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
   G.stats = computeStats(s);
   G.town = makeTown(spawn || G.town?.p, s);
   G.town.msg = note;
@@ -51,8 +51,15 @@ function drawTown() {
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}</div>`;
   $('bar').innerHTML = '<p class="hint">Walk into a building or a person to go in or say hi. The road at the top goes to the dungeons.</p>';
-  $('prompt').hidden = true;
+  $('prompt').hidden = true; $('track').hidden = true;
   $('log').innerHTML = t.msg ? `<div class="big">${esc(t.msg)}</div>` : '';
+  // Quest markers: a ! over whoever or whatever has something for you.
+  t.marks = [];
+  for (const f of t.folk) { const m = folkMark(f, s); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
+  for (const p of D.town.places) {
+    const m = placeMark(p, s) || (p.id === 'board' && boardQuests(s, levelFor).some(q => q.ready) ? '!' : '');
+    if (m) t.marks.push({ x: p.x + p.w / 2, y: p.y, m });
+  }
   paint();
 }
 
@@ -62,8 +69,17 @@ function townMove(dx, dy) {
   const p = placeAt(t, x, y), f = folkAt(t, x, y);
   t.msg = ''; t.say = null;
   if (p) { openPlace(p); return; }
-  // What townsfolk say goes over their heads until you move on.
-  if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
+  if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: 'Shut tight. The Guard Captain by the job board has the key.' }; drawTown(); return; }
+  // What townsfolk say goes over their heads until you move on. Someone with
+  // a job for you gives it the first time you talk to them.
+  if (f && f.gives && !G.save.quests[f.gives]) {
+    const s = G.save; accept(s, f.gives); writeSave(s);
+    t.say = { x: f.x, y: f.y, name: f.name, text: f.offer };
+    t.msg = `New quest: ${D.quests[f.gives].name}.${t.gate && !gateShut(s) ? ' The gate on the north road is open.' : ''}`;
+    if (t.gate && !gateShut(s)) { t.block[t.gate.y * t.w + t.gate.x] = 0; t.gate = null; }
+    refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
+  }
+  else if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
   else if (townWalkable(t, x, y)) t.p = { x, y };
   drawTown();
 }
@@ -71,6 +87,7 @@ function townMove(dx, dy) {
 
 function openPlace(p) {
   place = p; placeNote = '';
+  if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
 }
 
@@ -209,7 +226,7 @@ function helpHtml() {
   return `<ul class="help">
       <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile.</li>
       <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
-      <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll, <kbd>B</kbd> your bag (wear what you find), <kbd>N</kbd> the minimap.</li>
+      <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll, <kbd>B</kbd> your bag (wear what you find), <kbd>N</kbd> the minimap, <kbd>J</kbd> your objectives.</li>
       <li>A spare weapon can go in your off hand. Your weapon hits add 40% of its damage, but you give up a shield or tome to do it.</li>
       <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
       <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
@@ -248,6 +265,7 @@ function compare(it, slot = it.slot, where = '') {
 
 function questsHtml() {
   const s = G.save, Q = D.quests;
+  if (gateShut(s)) return '<p class="muted">Nothing posted yet. The Guard Captain is standing right there, though, and looks like he wants a word.</p>';
   // A quest an older save has that no longer exists (the Scorched Hermit) is skipped.
   const active = Object.keys(s.quests).filter(id => s.quests[id] === 'active' && Q[id]);
   const done = Object.keys(s.quests).filter(id => s.quests[id] === 'done' && Q[id]);
@@ -329,7 +347,7 @@ function hallActions(id) {
   const s = G.save, open = slotCount(s), c = D.classes[id];
   if (id === 'adventurer') return '';
   if (!s.unlocked.includes(id)) { const q = unlockQuest(id);
-    return `<div class="note small">Not yours yet. ${q ? `It comes from "${esc(q.name)}" on the quest board.` : ''}</div>`; }
+    return `<div class="note small">Not yours yet. ${q ? `It comes from the quest "${esc(q.name)}".` : ''}</div>`; }
   if (s.active.includes(id)) return `<div class="row"><button data-unslot="${esc(id)}">Take ${esc(c.name)} out</button></div>`;
   if (!open) return `<div class="note small">Your first slot opens after your first dungeon clear.</div>`;
   if (s.active.length < open) return `<div class="row"><button class="big" data-slotin="${esc(id)}">Put ${esc(c.name)} in slot ${s.active.length + 1}</button></div>`;
@@ -571,6 +589,8 @@ function draw() {
   $('prompt').textContent = targeting ? `${targeting.name}: ${reach(targeting).toLowerCase()}. Pick a direction (keys or click), Esc to cancel.` : '';
   $('prompt').hidden = !targeting;
   $('log').innerHTML = r.log.slice(-6).map(l => `<div class="${l.cls}">${esc(l.msg)}</div>`).join('');
+  const tr = trackHtml();
+  $('track').innerHTML = tr; $('track').hidden = !tr;
   if (lastHp !== null && r.hp < lastHp) { const m = $('hud').querySelector('.hp'); m.classList.add('hurt'); }
   lastHp = r.hp;
   // Last, so the map is measured after the HUD and bar have settled their height.
@@ -578,6 +598,29 @@ function draw() {
 }
 
 // Redraw the map, and keep redrawing while floating text is still moving.
+// What you're working on in this dungeon, top left: story quests, bounties
+// and the run's objective. J hides it.
+function trackHtml() {
+  const s = G.save, r = G.run, here = r.dungeonId;
+  if (!s.tracker) return `<p class="muted small">Objectives hidden <kbd>J</kbd></p>`;
+  const rows = [];
+  for (const [id, st] of Object.entries(s.quests)) {
+    const q = D.quests[id];
+    if (st === 'active' && q && questDungeon(q) === here) rows.push(`<li><b>${esc(q.name)}</b> ${esc(q.text)}</li>`);
+  }
+  for (const b of s.bounties || []) if (b.dungeon === here)
+    rows.push(`<li>${esc(bountyTask(b))}${b.kind === 'hunt' ? ` <span class="n">${b.progress} / ${b.count}</span>` : ''}</li>`);
+  const o = r.objective;
+  if (o) {
+    const fl = `Floor ${o.floor + 1}`;
+    const line = o.kind === 'return'
+      ? o.done ? `✓ The ${o.npc.name} is sorted out.` : o.got ? `Take the ${o.item} back to the ${o.npc.name}.` : o.met ? `Find the ${o.item} for the ${o.npc.name} (${fl.toLowerCase()}).` : `${fl}: somebody might need a hand.`
+      : o.done ? `✓ ${o.item} brought home.` : o.got ? `Get the ${o.item} home alive.` : `${fl}: something worth bringing home.`;
+    rows.push(`<li class="obj">${esc(line)}</li>`);
+  }
+  return rows.length ? `<h4>Objectives <kbd>J</kbd></h4><ul>${rows.join('')}</ul>` : '';
+}
+
 function paint() {
   if (!G.run) { if (G.town) renderTown($('cv'), G.town); return; }
   const busy = render($('cv'), targeting && { a: targeting, hover: hoverDir });
@@ -648,10 +691,13 @@ document.addEventListener('keydown', e => {
   if (targeting) return;
   if (e.code === 'KeyB') { e.preventDefault(); openBag(); return; }
   if (e.code === 'KeyN') { e.preventDefault(); toggleMap(); return; }
+  if (e.code === 'KeyJ') { e.preventDefault(); G.save.tracker = !G.save.tracker; writeSave(G.save); draw(); return; }
   if (e.code === 'Space' || e.code === 'Period' || e.code === 'Numpad5') { e.preventDefault(); act(wait); return; }
   if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); act(interact); return; }
   for (const [id, c] of Object.entries(D.items.consumables)) if (e.code === `Key${c.key}`) { e.preventDefault(); act(() => usePotion(id)); return; }
 });
+
+$('track').addEventListener('click', () => { if (!G.run) return; G.save.tracker = !G.save.tracker; writeSave(G.save); draw(); });
 
 $('bar').addEventListener('click', e => {
   const b = e.target.closest('button');

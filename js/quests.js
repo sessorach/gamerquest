@@ -65,6 +65,17 @@ export function refreshBounties(s, isOpen) {
 }
 
 export const bountyReward = b => B().dungeons[b.dungeon].rewards[b.kind];
+// Where a quest is done: its goal's dungeon, its own, or wherever its target is the boss.
+export function questDungeon(q) {
+  const g = q.goal || {};
+  return g.dungeon || q.dungeon || Object.keys(D.dungeons).find(id => D.dungeons[id].floors.some(f => f.boss === g.monster)) || null;
+}
+
+// The task alone, without the board's reason line: for the tracker in dungeons.
+export function bountyTask(b) {
+  return `Bounty: ${b.kind === 'hunt' ? `kill ${b.count} ${D.monsters[b.monster].name}${b.count > 1 ? 's' : ''}` : `clear ${D.dungeons[b.dungeon].name.replace(/^The /, 'the ')} again`}`;
+}
+
 export function bountyText(b) {
   const d = D.dungeons[b.dungeon].name, src = B().dungeons[b.dungeon] || {};
   const def = b.kind === 'hunt' ? (src.hunts || []).find(h => h.monster === b.monster) : src.clear;
