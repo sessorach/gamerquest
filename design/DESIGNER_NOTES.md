@@ -765,6 +765,13 @@ popups. Training hall first, the cottage next.
   a slot, swap it for one that's in, or take it out, and the ability bar
   under it. The right shows the picked class's talent tree, or the
   Adventurer's while that class has none.
+- **Cottage:** what you're wearing, one tile per slot, and your stats at
+  your character level on the left. The stash is a grid of item icons in
+  the middle, bordered in their rarity colour with the item level in the
+  corner, and filters by slot. Pick anything and it shows on the right
+  with Equip, Sell or Take off, what wearing it would change, and the
+  item it would replace. On a phone: stash, then the picked item, then
+  what you're wearing.
 - **Builds:** save the current classes, talent points and ability bar
   under a name; load or delete from the left column. Gear isn't part of a
   build. Loading skips classes you no longer have, and refunds talents if

@@ -5,7 +5,7 @@ import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, 
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
-import { render, renderTown, view, loadSprites, anim } from './render.js';
+import { render, renderTown, view, loadSprites, anim, iconURL } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
 import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor, canReforge } from './gear.js';
@@ -78,7 +78,7 @@ function closePlace() { place = null; $('modal').hidden = true; $('modal').class
 
 function renderPlace() {
   const p = place, body = {
-    home: () => `<h3>Equipment</h3>${equipmentHtml()}<h3>Stash <span class="muted">· ${G.save.stash.length} items</span></h3>${stashHtml()}`,
+    home: homeHtml,
     market: () => `<h3>Potions and scrolls</h3>${shopHtml()}${smithHtml()}`, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
     hall: hallHtml,
   }[p.id];
@@ -119,6 +119,60 @@ function shopHtml() {
       <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}</span></span>
       <button data-buy="${esc(id)}" ${s.gold < c.price ? 'disabled' : ''}>Buy · ${c.price}g</button></div>`).join('')}
     <p class="muted small">Potions you bring are safe if you fall. Anything you find on a run is lost if you die before getting home. Sell gear from the stash in your cottage.</p>`;
+}
+
+// ---- your cottage: a full-screen page ----
+// What you're wearing and your stats on the left, the stash as a grid in the
+// middle, and the item you picked on the right, next to what it would replace.
+let homeSel = null, homeFilter = 'all';
+
+const icon = (it, cls = 'icon') => { const u = iconURL(D.sprites.gear[it.base], rarityColor(it));
+  return u ? `<img class="${cls}" src="${u}" alt="">` : `<span class="${cls} glyph" style="color:${esc(rarityColor(it))}">${esc(D.gear.bases[it.base]?.glyph || '?')}</span>`; };
+const worn = slot => slot === 'weapon' ? (G.save.equip.weapon || startingWeapon()) : G.save.equip[slot];
+function findItem(key) {
+  const s = G.save;
+  if (key?.startsWith('slot:')) return { it: worn(key.slice(5)), slot: key.slice(5) };
+  const slot = Object.keys(s.equip).find(k => s.equip[k]?.uid === key);
+  if (slot) return { it: s.equip[slot], slot };
+  const it = s.stash.find(i => i.uid === key);
+  return it ? { it, slot: null } : null;
+}
+
+function homeHtml() {
+  const s = G.save, st = computeStats(s), L = levelFor(s.totalXp);
+  if (homeSel && !findItem(homeSel)?.it && !homeSel.startsWith('slot:')) homeSel = null;
+  const slotTile = slot => { const it = worn(slot), key = it ? (s.equip[slot] ? it.uid : `slot:${slot}`) : `slot:${slot}`;
+    return `<button class="wslot ${homeSel === key ? 'sel' : ''}" data-hsel="${esc(key)}">${it ? icon(it) : '<span class="icon"></span>'}
+      <span class="grow"><span class="muted small">${esc(SLOT_NAMES[slot])}</span><br>${it ? `<span style="color:${esc(rarityColor(it))}">${esc(it.name)}</span>` : '<span class="muted">Empty</span>'}</span></button>`; };
+  const pct = v => `${Math.round(v * 1000) / 10}%`;
+  const facts = [['Health', st.maxHp], ['Mana', st.maxMana], ['Weapon damage', `${st.dmg[0]}–${st.dmg[1]}${st.offDmg ? ` + off hand` : ''} (avg ${Math.round(avgWeapon(st) * 10) / 10})`],
+    ['Armor', `${st.armor} (${Math.round(100 * armorCut(st.armor, L))}% off hits from level ${L} foes)`], ['Crit', pct(st.crit)], ['Dodge', pct(st.dodge)],
+    st.spellAll && ['Spell damage', `+${st.spellAll}`], st.manaOnKill && ['Mana per kill', `+${st.manaOnKill}`], st.manaOnHit && ['Mana per basic hit', `+${Math.round(st.manaOnHit * 10) / 10}`]].filter(Boolean);
+  const slots = D.gear.slots.filter(sl => s.stash.some(i => i.slot === sl));
+  if (homeFilter !== 'all' && !slots.includes(homeFilter)) homeFilter = 'all';
+  const shown = s.stash.filter(i => homeFilter === 'all' || i.slot === homeFilter);
+  const grid = shown.map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
+      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span></button>`).join('');
+  return `<div class="hcols home">
+    <div class="hworn"><h3>Wearing</h3><div class="wslots">${D.gear.slots.map(slotTile).join('')}</div>
+      <h3>You, at character level ${L}</h3><dl class="facts2">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+    <div class="hstash"><h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
+      ${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
+      ${s.stash.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Gear you bring home lands here. Anything found on a run is lost if you fall.</p>'}
+      ${s.stash.some(i => i.rarity === 'normal') ? `<button class="link" id="sellnormal">Sell all plain (white) items · ${s.stash.filter(i => i.rarity === 'normal').reduce((n, i) => n + sellPrice(i), 0)}g</button>` : ''}</div>
+    <div class="hdetail">${homeDetail()}</div>
+  </div>`;
+}
+
+// The picked item: its lines, what wearing it would change, and what it would replace.
+function homeDetail() {
+  const f = homeSel && findItem(homeSel);
+  if (!f?.it) return `<h3>Item</h3><p class="muted small">Pick something you're wearing or something in the stash to look at it here, next to what it would replace.</p>`;
+  const { it, slot } = f;
+  if (slot) return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, it.uid !== 'start' ? `<button data-unequip="${esc(slot)}">Take off</button>` : '')}
+    ${it.uid === 'start' ? '<p class="muted small">Your first sword. It stays with you, and comes back whenever your weapon slot is empty.</p>' : ''}`;
+  const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">Now in your ${esc(HAND[sl]?.toLowerCase() || SLOT_NAMES[sl].toLowerCase())}</p>${itemHtml(worn(sl))}</div>` : '').join('');
+  return `<h3>From your stash</h3>${itemHtml(it, `${equipButtons(it, 'equip')}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it))}${now}`;
 }
 
 function equipmentHtml() {
@@ -223,7 +277,7 @@ function bountiesHtml() {
 // Your build along the top (Adventurer plus three slots), every class down the
 // left to flip through, the picked class in the middle, its talent tree on the
 // right, and the ability bar and saved builds underneath.
-const PAGES = new Set(['hall']);
+const PAGES = new Set(['hall', 'home']);
 let hallSel = null;
 
 // The quest that gives a class, if any: how a locked class says where it comes from.
@@ -435,6 +489,12 @@ $('modal').addEventListener('click', e => {
   }
   if (b.dataset.treset) { resetTree(s, b.dataset.treset); writeSave(s); refresh(); return; }
   if (b.dataset.pick) { hallSel = b.dataset.pick; renderPlace(); return; }
+  if (b.dataset.hsel) {
+    homeSel = homeSel === b.dataset.hsel ? null : b.dataset.hsel; renderPlace();
+    if (homeSel && innerWidth <= 700) document.querySelector('.hdetail')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    return;
+  }
+  if (b.dataset.hfilter) { homeFilter = b.dataset.hfilter; renderPlace(); return; }
   if (b.dataset.slotin) { setSlots([...s.active, b.dataset.slotin], b.dataset.slotin); writeSave(s); refresh(''); return; }
   if (b.dataset.swap) { const [id, i] = b.dataset.swap.split(':'), a = [...s.active]; a[+i] = id; setSlots(a, id); writeSave(s); refresh(''); return; }
   if (b.dataset.unslot) { setSlots(s.active.filter(id => id !== b.dataset.unslot)); writeSave(s); refresh(''); return; }

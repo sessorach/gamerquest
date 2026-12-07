@@ -22,6 +22,15 @@ export function loadSprites() {
   });
 }
 
+// A sprite as an image URL, for the HTML pages in town (the stash grid).
+const urls = new Map();
+export function iconURL(cell, color) {
+  if (!sheet.img || !cell) return '';
+  const key = `${cell}|${color}`;
+  if (!urls.has(key)) urls.set(key, tinted(cell, color).toDataURL());
+  return urls.get(key);
+}
+
 // One sprite in one colour, cut from the sheet the first time it's needed.
 function tinted(cell, color) {
   const key = `${cell}|${color}`;

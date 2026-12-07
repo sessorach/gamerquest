@@ -54,3 +54,4 @@ Settled the core design, then built a first playable dungeon run.
 - The training hall is a full-screen page: your build across the top, every class down the left to flip through (arrow keys work), the class you picked in the middle with a button to slot it in or swap it, its talent tree on the right, and saved builds you can load by name.
 - Millbrook is rearranged along a winding path: you come home to your cottage, then pass the training hall on the way up to the market (the general store and smithy in one) and the road out. Townsfolk have a few things to say, and some change their tune after a quest. The Wandering Scholar moves to town once he has his notebook back.
 - What people say shows in a bubble over their head until you move, in town and in dungeons.
+- Your cottage is a full-screen page too: what you're wearing and your stats, the stash as a grid of icons you can filter by slot, and the item you pick shown next to the one it would replace.
