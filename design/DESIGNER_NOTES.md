@@ -176,7 +176,21 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
     my book"), a bandit somewhere on the level drops the book, bring it
     back and he teaches you magic. Learning to pair it with a mana
     engine like the Warrior is the lesson.
-  - **Pyromancer moves to a later unlock,** kit as drafted. It's AoE and
+  - **Mage built (first draft, 2026-12-07).** Passive: spells (abilities
+    with their own damage) do 15% more. Stat growth: 0.12 spell damage and
+    0.08 mana a level, no Health. Magic Missile (1: 3 mana, first enemy in
+    a line up to 7), Arcane Blast (3: 7 mana, 3x3 explosion at range),
+    Blink (6: 4 mana, teleport up to 4 tiles over enemies), Arcane Lance
+    (10: 10 mana, hits every enemy in a line), Starfall (quest, Mage 8:
+    14 mana, every enemy in sight). Unlock: "The Stolen Notebook", a
+    Wandering Scholar on Briarwood floors 2-4; a Bandit Thug drops the
+    notebook. Its quest ability comes from "The Scholar's Test" (clear
+    the Briarwood with the Mage out and finish the Captain with a
+    spell). Bot: Mage alone is hard (80% first-run deaths, 4.5 runs to
+    clear the Briarwood), Warrior + Mage is strong (1.35 runs).
+  - **Pyromancer moves to a later unlock,** kit as drafted. For now it
+    has no way to unlock (the Scorched Hermit quest became the scholar);
+    saves that already have it keep it. It's AoE and
     damage over time, less simple than a pure blaster.
   - **Roughly one class per dungeon,** plus odd side quests later that
     unlock others over time.

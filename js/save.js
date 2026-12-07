@@ -14,7 +14,7 @@ export function newSave() {
     stash: [], // gear brought home, not equipped
     clears: {},
     quests: { warren: 'active' }, // id -> 'active' | 'done'
-    qitems: {}, // quest items brought home, like the Fire Opal
+    qitems: {}, // quest items brought home, like the Scholar's Notebook
     qabilities: [], // quest abilities earned
     talents: {}, // tree id -> { talent id: rank }
     smith: null, // { stock: [items] }, restocked after every run

@@ -57,6 +57,26 @@
         "desc": "A huge blast: everything in a 5x5 area takes heavy damage and Burns. A quest reward (the quest needs Pyromancer level 8); open for now so you can try it." }
     ]
   },
+  "mage": {
+    "name": "Mage",
+    "color": "#7a9cff",
+    "perLevel": {"spell": 0.12, "mana": 0.08},
+    "passive": {"spellPct": 0.15},
+    "passiveText": "Your spells (abilities with their own damage, not weapon hits) do 15% more damage.",
+    "role": "The glass cannon: big damage at range and some area damage, but fragile and very hungry for mana. Pair it with a class that makes mana.",
+    "abilities": [
+      {"id": "missile", "name": "Magic Missile", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 7, "damage": [4, 6],
+        "desc": "Hit the first enemy in a line, up to 7 tiles away." },
+      {"id": "arcaneblast", "name": "Arcane Blast", "level": 3, "mana": 7, "cooldown": 2, "shape": "ball", "range": 6, "radius": 1, "damage": [5, 8],
+        "desc": "Explodes on the first enemy in a line (or at the end of its range), hitting everything in a 3x3 area." },
+      {"id": "blink", "name": "Blink", "level": 6, "mana": 4, "cooldown": 8, "shape": "blink", "range": 4,
+        "desc": "Teleport up to 4 tiles in a straight line, over enemies, to the farthest open tile. Your way out of melee." },
+      {"id": "lance", "name": "Arcane Lance", "level": 10, "mana": 10, "cooldown": 3, "shape": "pierce", "range": 6, "damage": [6, 9],
+        "desc": "A beam that hits every enemy in a line, up to 6 tiles, passing through them." },
+      {"id": "starfall", "name": "Starfall", "level": 8, "quest": true, "mana": 14, "cooldown": 12, "shape": "sight", "damage": [4, 6],
+        "desc": "Hit every enemy you can see. A quest reward (the quest needs Mage level 8)." }
+    ]
+  },
   "priest": {
     "name": "Priest",
     "color": "#f0e6a0",

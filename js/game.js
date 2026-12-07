@@ -42,7 +42,7 @@ export function computeStats(s) {
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spellAll: 0,
-    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningPct: 0, healing: 0, abilities: [] };
+    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, abilities: [] };
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   // Weapon damage bonuses stay with their own weapon.
@@ -71,6 +71,7 @@ export function computeStats(s) {
     st.manaOnHurt += c.passive?.manaOnHurt || 0;
     st.burningPct += c.passive?.burningPct || 0;
     st.healing += c.passive?.healing || 0;
+    st.spellPct += c.passive?.spellPct || 0;
     // Adventurer's abilities come with character level, the rest with class level.
     const gateL = L;
     for (const a of c.abilities) st.abilities.push({ ...a, cls: id,
@@ -116,7 +117,7 @@ const tal = () => G.stats.tal;
 // Gear found on a run, with the Treasure Hunter and Keen Eye talents applied.
 export const floorLvl = () => floorLevel(R().dungeon, R().floor);
 const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, tal().luck || 0);
-export const needsDir = a => ['melee', 'line', 'charge', 'ball'].includes(a.shape);
+export const needsDir = a => ['melee', 'line', 'charge', 'ball', 'blink', 'pierce'].includes(a.shape);
 
 // Visual feedback for the UI to animate: floating text and hit flashes on a
 // tile. Rules never read these.
@@ -301,6 +302,7 @@ function talk(npc) {
   if (g.type === 'bring' && (r.qitems[g.item] || s.qitems[g.item])) {
     delete r.qitems[g.item]; delete s.qitems[g.item];
     log(`You hand over the ${g.itemName}.`, 'good');
+    if (q.thanks) log(`${npc.name}: ${q.thanks}`, 'big');
     questDone(npc.id);
     r.npc = null;
     return true;
@@ -332,6 +334,8 @@ export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear
 function strike(m, power, fixed, fx = {}) {
   if (m.def.dodge && chance(m.def.dodge)) { log(`The ${name(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
   let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats) * power);
+  if (fixed && G.stats.spellPct) d = Math.round(d * (1 + G.stats.spellPct));
+  m.lastSpell = !!fixed;
   const crit = chance(G.stats.crit);
   if (crit) d = Math.round(d * D.tuning.critMult);
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
@@ -389,6 +393,7 @@ function kill(m) {
   }
   if (m.def.boss) {
     r.bossBurning = !!m.burn;
+    r.bossSpell = !!m.lastSpell;
     r.portal = { x: m.x, y: m.y };
     // The boss drops its share of loot around where it fell: better than usual, sometimes its own unique.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y));
@@ -449,6 +454,8 @@ export function abilityPath(a, [dx, dy]) {
     x += dx; y += dy;
     if (!walkable(x, y)) break;
     tiles.push([x, y]);
+    // Blink and piercing beams carry on past enemies; the rest stop at the first one.
+    if (a.shape === 'blink' || a.shape === 'pierce') { if (!target) target = monAt(x, y) || null; continue; }
     target = monAt(x, y) || null;
     if (target) break;
   }
@@ -501,6 +508,26 @@ export function useAbility(a, dir) {
     const hits = r.monsters.filter(m => Math.abs(m.x - r.p.x) <= 1 && Math.abs(m.y - r.p.y) <= 1);
     if (!hits.length) { log('No enemies next to you.'); return false; }
     for (const m of hits) strike(m, a.power, a.damage, fx);
+    done = true;
+  } else if (a.shape === 'sight') {
+    const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)]);
+    if (!hits.length) { log('No enemies in sight.'); return false; }
+    log(`${a.name}!`, 'good');
+    for (const m of [...hits]) strike(m, a.power, a.damage, fx);
+    done = true;
+  } else if (a.shape === 'pierce') {
+    const hits = abilityPath(a, dir).tiles.map(([x, y]) => monAt(x, y)).filter(Boolean);
+    if (!hits.length) { log('No target that way.'); return false; }
+    log(`${a.name}!`, 'good');
+    for (const m of hits) strike(m, a.power, a.damage, fx);
+    done = true;
+  } else if (a.shape === 'blink') {
+    const land = abilityPath(a, dir).tiles.filter(([x, y]) => !monAt(x, y)).at(-1);
+    if (!land) { log('No room to blink that way.'); return false; }
+    stepTo(land[0], land[1]);
+    updateFov();
+    emit(null, 'blink', '#a8c0ff');
+    log(`${a.name}.`, 'good');
     done = true;
   } else if (a.shape === 'melee') {
     const m = monAt(r.p.x + dx, r.p.y + dy);
@@ -694,7 +721,7 @@ function endRun(kind) {
         const g = q.goal;
         if (s.quests[id] !== 'active' || g.type !== 'clear' || g.dungeon !== r.dungeonId) continue;
         if (q.needs && !s.active.includes(q.needs.class)) continue;
-        if ((g.noPotions && r.potionsUsed) || (g.bossBurning && !r.bossBurning) || (g.aboveHalf && r.lowHp)) continue;
+        if ((g.noPotions && r.potionsUsed) || (g.bossBurning && !r.bossBurning) || (g.bossSpell && !r.bossSpell) || (g.aboveHalf && r.lowHp)) continue;
         r.questLog.push(complete(s, id, slotCount));
       }
     }

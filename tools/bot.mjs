@@ -59,10 +59,13 @@ function turn() {
   const avgDmg = a => !a.damage && !a.power ? a.burn.dmg * a.burn.turns : a.damage ? (a.damage[0] + a.damage[1]) / 2 + st.spellAll + (a.burn ? a.burn.dmg * a.burn.turns : 0) : g.avgWeapon(st) * (a.power || 1);
   for (const a of abs) {
     if (a.shape === 'self') continue;
+    if (a.shape === 'sight') { const n = vis.length; if (n && avgDmg(a) * n > bestScore) { best = [a]; bestScore = avgDmg(a) * n; } continue; }
     if (a.shape === 'around') { const n = adj.length; if (n && (n >= 2 || a.burn) && avgDmg(a) * n > bestScore) { best = [a]; bestScore = avgDmg(a) * n; } continue; }
     for (const d of DIRS) {
       let n = 0;
+      if (a.shape === 'blink') continue;
       if (a.shape === 'ball') n = g.blast(a, d).hits.length;
+      else if (a.shape === 'pierce') n = g.abilityPath(a, d).tiles.filter(([x, y]) => g.monAt(x, y)).length;
       else { const t = g.abilityPath(a, d).target; n = t ? 1 : 0; if (t && a.burn && t.burn) n *= 0.5; }
       if (a.shape === 'charge' && adj.length) n = 0;
       if (n && avgDmg(a) * n > bestScore) { best = [a, d]; bestScore = avgDmg(a) * n; }
@@ -72,7 +75,7 @@ function turn() {
   if (best && (bestScore > basic * 1.1 || !adj.length)) { if (want(best[0])) return g.useAbility(best[0], best[1]); }
   if (adj.length) { const t = adj.sort((a, b) => a.hp - b.hp)[0]; return g.move(t.x - p.x, t.y - p.y); }
   // A caster steps to a tile that lines up a shot rather than walking into melee.
-  const ranged = abs.filter(a => ['line', 'ball'].includes(a.shape) && ready(a) && a.mana > 0);
+  const ranged = abs.filter(a => ['line', 'ball', 'pierce'].includes(a.shape) && ready(a) && a.mana > 0);
   if (vis.length && ranged.length) {
     const home = r.p;
     for (const [dx, dy] of DIRS) {

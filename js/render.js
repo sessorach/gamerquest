@@ -3,7 +3,7 @@
 // colour from the data. If the sheet hasn't loaded, things fall back to
 // lettered discs and plain coloured tiles.
 import { D } from './data.js';
-import { G, DIRS, abilityPath, blast } from './game.js';
+import { G, DIRS, abilityPath, blast, monAt } from './game.js';
 import { WALL } from './map.js';
 
 // mini: where the minimap was drawn ({x, y, w, h} in CSS pixels), or null; clicks there don't move you.
@@ -268,7 +268,7 @@ function drawAim(ctx, { a, hover }, ts, ox, oy) {
   for (const d of DIRS) {
     const { tiles, target } = abilityPath(a, d), on = hover && hover[0] === d[0] && hover[1] === d[1];
     for (const [x, y] of tiles) {
-      const hit = target && target.x === x && target.y === y;
+      const hit = a.shape === 'pierce' ? !!monAt(x, y) : a.shape !== 'blink' && target && target.x === x && target.y === y;
       ctx.fillStyle = hit ? (on ? 'rgba(255,80,60,.55)' : 'rgba(255,80,60,.25)') : (on ? 'rgba(255,210,90,.45)' : 'rgba(255,210,90,.13)');
       ctx.fillRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4);
       if (on) { ctx.strokeStyle = hit ? '#ff6a50' : '#ffd25a'; ctx.lineWidth = 2; ctx.strokeRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4); ctx.lineWidth = 1; }

@@ -191,8 +191,9 @@ function compare(it, slot = it.slot, where = '') {
 
 function questsHtml() {
   const s = G.save, Q = D.quests;
-  const active = Object.keys(s.quests).filter(id => s.quests[id] === 'active');
-  const done = Object.keys(s.quests).filter(id => s.quests[id] === 'done');
+  // A quest an older save has that no longer exists (the Scorched Hermit) is skipped.
+  const active = Object.keys(s.quests).filter(id => s.quests[id] === 'active' && Q[id]);
+  const done = Object.keys(s.quests).filter(id => s.quests[id] === 'done' && Q[id]);
   const board = boardQuests(s, levelFor);
   const tag = q => q.main ? '<span class="tag main">main</span>' : '';
   return `${active.length ? active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
@@ -411,7 +412,10 @@ function reach(a) {
     melee: 'An enemy next to you, in the direction you pick',
     line: `The first enemy in a straight line, up to ${a.range} tiles`,
     charge: `Rush along a straight line, up to ${a.range} tiles, to the first enemy`,
-    ball: `Explodes on the first enemy in a line, up to ${a.range} tiles, hitting a ${a.radius * 2 + 1}x${a.radius * 2 + 1} area` }[a.shape];
+    ball: `Explodes on the first enemy in a line, up to ${a.range} tiles, hitting a ${a.radius * 2 + 1}x${a.radius * 2 + 1} area`,
+    pierce: `Every enemy in a straight line, up to ${a.range} tiles`,
+    blink: `Teleport along a straight line, up to ${a.range} tiles`,
+    sight: 'Every enemy you can see' }[a.shape];
 }
 
 function act(fn) {
