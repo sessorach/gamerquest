@@ -3,7 +3,7 @@
     "name": "Adventurer",
     "color": "#c9b48a",
     "perLevel": {"hp": 0.6, "mana": 0.1, "crit": 0.001},
-    "passiveDesc": "Always active. A little Health, mana and crit per level. Its abilities are weak versions of what other classes do well, and come at character levels 1-5.",
+    "passiveDesc": "Always active. Most of your Health growth, plus a little mana and crit, by character level. Its abilities are weak versions of what other classes do well, and come at character levels 1-5.",
     "abilities": [
       {"id": "throw", "name": "Throw Rock", "level": 1, "mana": 0, "cooldown": 4, "shape": "line", "range": 5, "power": 0.5,
         "desc": "Hit the first enemy in a line, up to 5 tiles away, for half your weapon damage. Free, but slow to recharge." },
@@ -20,7 +20,7 @@
   "warrior": {
     "name": "Warrior",
     "color": "#d0704a",
-    "perLevel": {"hp": 0.3, "armor": 0.1, "damage": 0.15},
+    "perLevel": {"hp": 0.25, "armor": 0.1, "damage": 0.15},
     "passive": {"manaOnHurt": 1},
     "passiveDesc": "The defensive engine. Passive: gain 1 mana each time an attack hits you. Built to endure a fight and control enemies.",
     "abilities": [
@@ -39,7 +39,7 @@
   "pyromancer": {
     "name": "Pyromancer",
     "color": "#e8642c",
-    "perLevel": {"mana": 0.15, "spell": 0.1},
+    "perLevel": {"spell": 0.1, "crit": 0.001},
     "passive": {"burningBonus": 2},
     "passiveDesc": "Spender: area damage and Burning, for the most mana. Passive: your hits do 2 extra damage to Burning enemies.",
     "abilities": [
@@ -58,20 +58,20 @@
   "priest": {
     "name": "Priest",
     "color": "#f0e6a0",
-    "perLevel": {"hp": 0.2, "mana": 0.1, "spell": 0.1},
+    "perLevel": {"mana": 0.12, "spell": 0.06},
     "passive": {"overflow": true},
-    "passiveDesc": "Healing and holy damage, both pricey in mana. Passive: healing past full Health becomes Guard, if you have no Guard already. Heals grow with Priest level.",
+    "passiveDesc": "Healing and holy damage, both pricey in mana. Passive: healing past full Health becomes Guard, if you have no Guard already. Heals grow with your spell damage.",
     "abilities": [
       {"id": "smite", "name": "Smite", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 4, "damage": [3, 5],
         "desc": "Holy damage to the first enemy in a line, up to 4 tiles away." },
       {"id": "mend", "name": "Mend", "level": 3, "mana": 6, "cooldown": 0, "shape": "self", "heal": 8,
-        "desc": "Heal 8 Health, plus more with Priest level." },
+        "desc": "Heal 8 Health, plus your spell damage." },
       {"id": "blessing", "name": "Blessing", "level": 6, "mana": 5, "cooldown": 8, "shape": "self", "ward": 8,
-        "desc": "Gain 8 Guard, plus more with Priest level. Guard soaks up damage before your Health." },
+        "desc": "Gain 8 Guard, plus your spell damage. Guard soaks up damage before your Health." },
       {"id": "renew", "name": "Renew", "level": 10, "mana": 7, "cooldown": 6, "shape": "self", "regen": {"amount": 2, "turns": 6},
-        "desc": "Heal 2 Health a turn for 6 turns, plus more with Priest level." },
+        "desc": "Heal 2 Health a turn for 6 turns, plus a third of your spell damage." },
       {"id": "consecrate", "name": "Consecrate", "level": 8, "quest": true, "mana": 8, "cooldown": 10, "shape": "ground", "radius": 1, "ground": {"dmg": 3, "turns": 5},
-        "desc": "Bless the ground around you (3x3) for 5 turns: enemies standing on it take 3 holy damage a turn, plus more with Priest level. A quest reward (the quest needs Priest level 8); open for now so you can try it." }
+        "desc": "Bless the ground around you (3x3) for 5 turns: enemies standing on it take 3 holy damage a turn, plus your spell damage. A quest reward (the quest needs Priest level 8); open for now so you can try it." }
     ]
   }
 }

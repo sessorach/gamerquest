@@ -136,10 +136,27 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   its ability unlocks and, once built, how deep into its talent tree you
   can go. So a new class has to be levelled even when your character is
   high, which is part of what re-runs are for.
-- **What each class gives:** Adventurer always counts in full, by
-  character level. Every active class adds its per-level stats too; with
-  `splitClassStats` on, two classes split their Health and mana growth,
-  while their damage, armor and spell bonuses add in full.
+- **Every class adds its full stats; adding a class never lowers them**
+  (decided 2026-12-07, replacing `splitClassStats`). Adventurer gives
+  most of the Health growth; the Warrior adds some of its own so it's a
+  bit bulkier. Each class has its own mix of stats, which can get wacky,
+  so you can stack classes for what you want (a blaster picks every
+  class that gives spell damage). Spell damage from any class powers
+  every spell and heal. Each class card in the training hall shows what
+  it gives now and per level.
+  - Adventurer (by character level): 0.6 Health, 0.1 mana, 0.1% crit.
+  - Warrior: 0.25 Health, 0.1 armor, 0.15 weapon damage.
+  - Pyromancer: 0.1 spell damage, 0.1% crit.
+  - Priest: 0.12 mana, 0.06 spell damage.
+- **XP is split across the active classes only.** Adventurer (your
+  character level) gets the whole amount on top, so the fastest way to
+  level a class is to bring it along. (2026-12-07)
+- **Briarwood is now a step up from the Warren** (bot, 60 campaigns as a
+  Warrior: 67% first-run deaths, 2.6 runs to clear; Pyromancer about 74%
+  and 4.7). Two-class builds are much stronger now that stats stack
+  (Warrior + Pyromancer clears it first time 90% of the time), but the
+  second slot only opens after the Briarwood, so later dungeons should be
+  tuned against two classes.
 - **Rewards lean towards completion.** Quests are where the big chunks of
   XP and gold come from; kills and gold piles give less, so finishing
   things is what pays.
@@ -501,11 +518,8 @@ and levels alone already grow Health about 5.5x. The target instead:
 - **Loot:** an item's level is the level of the monster or floor it came
   from; bosses drop one level higher. The smithy sells at the top of the
   furthest cleared dungeon's range (level 2 before any clear).
-- **Player levels:** base 30 Health, 12 mana, 5% crit, 3% dodge.
-  Adventurer per character level: 0.6 Health, 0.1 mana, 0.1% crit.
-  Warrior per class level: 0.3 Health, 0.1 armor, 0.15 weapon damage.
-  Pyromancer: 0.15 mana, 0.1 spell damage. Priest: 0.2 Health, 0.1
-  mana, 0.1 spell damage. Two classes still share their Health and mana.
+- **Player levels:** base 30 Health, 12 mana, 5% crit, 3% dodge, plus
+  each class's per-level stats in full (see "The loop and progression").
 - **Gear:** weapon damage is its level-5 range times P (Short Sword 4-6,
   Hand Axe 3-8, Mace 5-6 at level 5). Bonuses: Health 6P, mana 3H, armor
   1.5P, weapon damage 0.8P, spell damage 1.25P, crit and dodge 2.5% +
@@ -582,7 +596,8 @@ and levels alone already grow Health about 5.5x. The target instead:
     Designer's call.
   - **Mana made leaner** so spenders feel it: 1 mana a kill (was 2), 15%
     on the stairs (was 25%), 0.08 a new tile (was 0.15).
-- **Proposal, on in the data for now: class Health and mana growth is
+- **Superseded 2026-12-07 (every class now adds its full stats; see
+  "The loop and progression"). Was: class Health and mana growth is
   shared between active classes** (`tuning.splitClassStats`). Before
   this, each class added its full Health and mana per level, so two
   classes were simply bulkier than one and Warrior + Priest won its first

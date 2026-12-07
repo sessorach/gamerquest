@@ -13,7 +13,6 @@
   ],
   "viewRadius": 8,
   "dropChance": 0.08,
-  "splitClassStats": true,
   "power": [
     7,
     12

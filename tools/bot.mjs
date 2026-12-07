@@ -56,7 +56,7 @@ function turn() {
   if (fire >= 10) { const w = abs.find(a => a.shape === 'wildfire' && ready(a)); if (w) return g.useAbility(w); }
   // Score each attack ability by expected damage over enemies it would hit.
   let best = null, bestScore = 0;
-  const avgDmg = a => !a.damage && !a.power ? a.burn.dmg * a.burn.turns : a.damage ? (a.damage[0] + a.damage[1]) / 2 + (st.spell[a.cls] || 0) + (a.burn ? a.burn.dmg * a.burn.turns : 0) : g.avgWeapon(st) * (a.power || 1);
+  const avgDmg = a => !a.damage && !a.power ? a.burn.dmg * a.burn.turns : a.damage ? (a.damage[0] + a.damage[1]) / 2 + st.spellAll + (a.burn ? a.burn.dmg * a.burn.turns : 0) : g.avgWeapon(st) * (a.power || 1);
   for (const a of abs) {
     if (a.shape === 'self') continue;
     if (a.shape === 'around') { const n = adj.length; if (n && (n >= 2 || a.burn) && avgDmg(a) * n > bestScore) { best = [a]; bestScore = avgDmg(a) * n; } continue; }
@@ -151,7 +151,7 @@ for (let c = 0; c < CAMPAIGNS; c++) {
     prep();
     const res = run(DUNGEON);
     if (k === 1) { firstRun[res.ended]++; if (res.ended === 'death') deathFloor[res.floor] = (deathFloor[res.floor] || 0) + 1; }
-    if (res.ended === 'victory') { const e = G.save.equip; if (e.offhand?.damage) GEAR.dual++; if (e.gloves) GEAR.gloves++; runsToWin.push(k); TP.push(T.spentAll(G.save)); lvls.push(Object.entries(G.save.xp).map(([id, x]) => g.levelFor(x)).join('/')); break; }
+    if (res.ended === 'victory') { const e = G.save.equip; if (e.offhand?.damage) GEAR.dual++; if (e.gloves) GEAR.gloves++; runsToWin.push(k); TP.push(T.spentAll(G.save)); lvls.push(g.classList(G.save).map(id => g.levelFor(g.classXp(G.save, id))).join('/')); break; }
   }
 }
 const avg = a => (a.reduce((s, x) => s + x, 0) / a.length).toFixed(2);

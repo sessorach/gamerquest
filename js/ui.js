@@ -250,6 +250,17 @@ function talentsHtml(charLvl) {
     ${trees}`;
 }
 
+// What a class adds at level L, from its per-level stats: "+3 Health, +1.5% crit".
+const STAT_WORDS = { hp: 'Health', mana: 'mana', armor: 'armor', damage: 'weapon damage', spell: 'spell damage', crit: 'crit', dodge: 'dodge' };
+function classGives(c, L) {
+  const out = Object.entries(c.perLevel || {}).map(([k, per]) => {
+    const v = per * L, pct = k === 'crit' || k === 'dodge';
+    return pct ? `+${Math.round(v * 1000) / 10}% ${STAT_WORDS[k]}` : `+${['hp', 'mana'].includes(k) ? Math.round(v) : Math.floor(v)} ${STAT_WORDS[k]}`;
+  });
+  const per = Object.entries(c.perLevel || {}).map(([k, v]) => k === 'crit' || k === 'dodge' ? `${Math.round(v * 1000) / 10}% ${STAT_WORDS[k]}` : `${v} ${STAT_WORDS[k]}`);
+  return `Gives now: ${out.join(', ')} <span class="muted">(per level: ${per.join(', ')})</span>`;
+}
+
 const recharge = a => a.killRecharge ? `recharges after ${a.killRecharge} kills` : a.cooldown ? `${a.cooldown} turn cooldown` : 'no cooldown';
 
 function classCard(id) {
@@ -261,6 +272,7 @@ function classCard(id) {
       <span class="muted small">${Math.floor(xp)} / ${hi} XP</span></div>
     <div class="xpbar"><i style="width:${pct}%"></i></div>
     <p class="muted small">${esc(c.passiveDesc || '')}</p>
+    <p class="small">${classGives(c, L)}</p>
     <ul class="abil">${c.abilities.map(a => `<li class="${locked(a) ? 'locked' : ''}"><b>${esc(a.name)}</b>
       <span class="muted">${locked(a) ? (a.quest ? 'from a quest' : `${id === 'adventurer' ? 'character ' : ''}level ${a.level}`) : `${a.mana} mana · ${recharge(a)}`}</span>
       <br>${esc(a.desc)}</li>`).join('')}</ul></div>`;

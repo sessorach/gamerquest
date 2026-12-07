@@ -41,9 +41,9 @@ export function computeStats(s) {
   const weapon = s.equip?.weapon || startingWeapon();
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
-    crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spell: {}, spellAll: 0,
+    crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spellAll: 0,
     manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningBonus: 0, overflow: false, abilities: [] };
-  let armor = 0;
+  let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   // Weapon damage bonuses stay with their own weapon.
   for (const item of Object.values(s.equip || {})) for (const [k, v] of Object.entries(item.stats || {})) {
@@ -53,20 +53,20 @@ export function computeStats(s) {
     else if (k === 'spell') st.spellAll += v;
     else st[k] = (st[k] || 0) + v;
   }
-  // With splitClassStats, the active classes share out their Health and mana
-  // growth (Adventurer's is its own), so a second class adds abilities, not bulk.
-  // Adventurer grows with character level, the other classes with their own.
-  const share = t.splitClassStats ? 1 / Math.max(1, s.active.length) : 1, charL = levelFor(s.totalXp || 0);
+  // Every class adds its full per-level stats, so adding a class never costs
+  // you anything. Adventurer grows with character level, the others with their own.
+  const charL = levelFor(s.totalXp || 0);
   for (const id of classList(s)) {
-    const c = D.classes[id], L = id === 'adventurer' ? charL : levelFor(s.xp[id] || 0), p = c.perLevel, k = id === 'adventurer' ? 1 : share;
-    st.maxHp += Math.round((p.hp || 0) * L * k);
-    st.maxMana += Math.round((p.mana || 0) * L * k);
+    const c = D.classes[id], L = id === 'adventurer' ? charL : levelFor(s.xp[id] || 0), p = c.perLevel;
+    st.maxHp += Math.round((p.hp || 0) * L);
+    st.maxMana += Math.round((p.mana || 0) * L);
     const bonus = Math.floor((p.damage || 0) * L);
     st.dmg = [st.dmg[0] + bonus, st.dmg[1] + bonus];
     st.crit += (p.crit || 0) * L;
     st.dodge += (p.dodge || 0) * L;
     armor += (p.armor || 0) * L;
-    st.spell[id] = Math.floor((p.spell || 0) * L);
+    // Spell damage from any class powers every spell, so casters can stack classes.
+    spell += (p.spell || 0) * L;
     st.manaOnHit += c.passive?.manaOnHit || 0;
     st.manaOnHurt += c.passive?.manaOnHurt || 0;
     st.burningBonus += c.passive?.burningBonus || 0;
@@ -88,6 +88,7 @@ export function computeStats(s) {
     talentAbility(a, tal);
   }
   st.armor = Math.floor(armor);
+  st.spellAll += Math.floor(spell);
   st.crit = Math.min(t.critCap, st.crit);
   st.dodge = Math.min(t.dodgeCap, st.dodge);
   return st;
@@ -404,15 +405,16 @@ function kill(m) {
   }
 }
 
-// XP is split evenly between Adventurer and the active classes; the
-// character's total (for talent points later) gets the whole amount.
+// XP is split evenly between the active classes. Adventurer's level is your
+// character level, which gets the whole amount, so bringing a class along
+// is the fastest way to level it.
 function gainXp(xp) {
   xp *= 1 + (tal().xp || 0);
-  const s = G.save, r = R(), ids = classList(s), share = xp / ids.length;
+  const s = G.save, r = R(), ids = classList(s), share = xp / Math.max(1, s.active.length);
   const before = G.stats;
   for (const id of ids) {
     const old = levelFor(classXp(s, id));
-    s.xp[id] = (s.xp[id] || 0) + share;
+    if (id !== 'adventurer') s.xp[id] = (s.xp[id] || 0) + share;
     const now = id === 'adventurer' ? levelFor((s.totalXp || 0) + xp) : levelFor(s.xp[id]);
     if (now > old) {
       log(`${D.classes[id].name} reaches level ${now}!`, 'big');
@@ -460,13 +462,13 @@ export function useAbility(a, dir) {
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
-  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, bonus: (G.stats.spell[a.cls] || 0) + G.stats.spellAll };
+  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, bonus: G.stats.spellAll };
   const [dx, dy] = dir || [0, 0];
   let done = false;
   if (a.shape === 'self') {
     if (a.heal) heal(a.heal + fx.bonus);
     if (a.ward) { r.ward = Math.max(r.ward, a.ward + fx.bonus); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
-    if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + (G.stats.spell[a.cls] || 0) }; emit(null, 'renew', '#7ee07a'); }
+    if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + Math.round(fx.bonus / 3) }; emit(null, 'renew', '#7ee07a'); }
     if (a.manaGain) gainMana(a.manaGain);
     if (a.brace) { r.brace = { ...a.brace }; emit(null, 'brace', '#d8c8a8'); }
     if (a.bloodlust) { r.blood = { ...a.bloodlust, turns: a.bloodlust.turns + 1 }; emit(null, 'bloodlust', '#ff6a5a'); }

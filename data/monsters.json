@@ -6,9 +6,9 @@
   "skeleton": { "name": "Skeleton", "glyph": "s", "color": "#d8d4c0", "hp": 17, "damage": [3.5, 7], "armor": 1, "xp": 10, "tags": ["undead"] },
   "chief":    { "name": "Goblin Chief", "glyph": "G", "color": "#4f9a30", "hp": 28, "damage": [2.2, 4.4], "armor": 0, "xp": 55,
                 "boss": true, "summon": { "at": 0.5, "id": "rat", "count": 2 }, "unique": { "id": "cleaver", "chance": 0.3 } },
-  "wolf":     { "name": "Wolf",     "glyph": "w", "color": "#9a9a9a", "hp": 5.5, "damage": [1.1, 2.2], "xp": 4.5, "pack": 3 },
-  "thug":     { "name": "Bandit Thug",   "glyph": "t", "color": "#b07848", "hp": 9, "damage": [1.7, 2.8], "armor": 1, "xp": 7.5 },
-  "archer":   { "name": "Bandit Archer", "glyph": "a", "color": "#c8a060", "hp": 5.5, "damage": [1.1, 2.2], "xp": 7.5, "range": 5 },
+  "wolf":     { "name": "Wolf",     "glyph": "w", "color": "#9a9a9a", "hp": 5.5, "damage": [1.2, 2.4], "xp": 4.5, "pack": 3 },
+  "thug":     { "name": "Bandit Thug",   "glyph": "t", "color": "#b07848", "hp": 9, "damage": [1.9, 3.1], "armor": 1, "xp": 7.5 },
+  "archer":   { "name": "Bandit Archer", "glyph": "a", "color": "#c8a060", "hp": 5.5, "damage": [1.2, 2.4], "xp": 7.5, "range": 5 },
   "captain":  { "name": "Bandit Captain", "glyph": "C", "color": "#c04848", "hp": 24, "damage": [1.2, 2.5], "armor": 1, "xp": 90, "range": 6,
                 "boss": true, "escort": { "id": "wolf", "count": 3 }, "summon": { "at": 0.5, "id": "wolf", "count": 3 } }
 }
