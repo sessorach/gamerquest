@@ -867,6 +867,10 @@ has a ! until you've read it (controls and how things work).
     trials) are separate, under "Special".
   - **The job board** has a tab for Special and one per open dungeon, so
     it can grow as dungeons open. "Ready to hand in" stays on top.
+  - Bot check: Warren 61% first-run deaths, 2.73 runs to clear, 73 XP and
+    31 gold banked per run; Briarwood Warrior 74%, 2.74 runs, 208 XP and
+    64 gold. A touch slower than with two random bounties (sometimes two
+    hunts), since a lost run now has only one hunt to pay out.
 - **Escape Scrolls only work with no enemies in sight** (2026-12-07). A
   way to leave while you're ahead, not a panic button mid-fight; you have
   to break line of sight first. The button greys out while enemies are
