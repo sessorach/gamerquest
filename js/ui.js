@@ -1,6 +1,6 @@
 // Screens, HUD, ability bar and input.
 import { D, loadData } from './data.js';
-import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon } from './quests.js';
+import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, equipFromBag, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
@@ -290,33 +290,52 @@ function handInHtml() {
     ${cs.map((c, i) => row(c.name, rw(c.reward), `c:${i}`)).join('')}`;
 }
 
+// The board: what's ready to hand in on top, then a tab for story and unlock
+// quests ('Special') and one for each open dungeon's jobs.
+let boardTab = 'special';
 function questsHtml() {
-  const s = G.save, Q = D.quests;
+  const s = G.save;
   if (gateShut(s)) return '<p class="muted">Nothing posted yet. The Guard Captain is standing right there, though, and looks like he wants a word.</p>';
+  const open = Object.keys(D.dungeons).filter(id => dungeonOpen(s, id) && B_JOBS(id));
+  if (boardTab !== 'special' && !open.includes(boardTab)) boardTab = 'special';
+  const tabs = [['special', 'Special'], ...open.map(id => [id, D.dungeons[id].name.replace(/^The /, '')])];
+  return `${handInHtml()}
+    <div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${boardTab === id ? 'on' : ''}" data-btab="${esc(id)}">${esc(name)}</button>`).join('')}</div>
+    ${boardTab === 'special' ? specialHtml() : jobsHtml(boardTab)}`;
+}
+const B_JOBS = id => (G.save.bounties || []).some(b => b.dungeon === id) || G.save.found?.[id];
+
+// Story quests and unlocks: what you've taken, what's on offer, what's done.
+function specialHtml() {
+  const s = G.save, Q = D.quests;
   // A quest an older save has that no longer exists (the Scorched Hermit) is skipped.
   const active = Object.keys(s.quests).filter(id => (s.quests[id] === 'active' || (s.quests[id] === 'ready' && handInTo(id))) && Q[id]);
   const done = Object.keys(s.quests).filter(id => s.quests[id] === 'done' && Q[id]);
   const board = boardQuests(s, levelFor);
   const tag = q => q.main ? '<span class="tag main">main</span>' : '';
-  return `${handInHtml()}
-    ${active.length ? `<h3>Underway</h3>${active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
+  return `${active.length ? `<h3>Underway</h3>${active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
       <p>${esc(s.quests[id] === 'ready' ? `Done. Report back to the ${handInTo(id).name} for your reward.` : Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('')}` : ''}
-    ${board.length ? `<h3>On the board</h3>${board.map(({ id, q, ready }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
+    ${board.length ? `<h3>On offer</h3>${board.map(({ id, q, ready }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
       <p>${esc(q.text)}</p><p class="muted small">Reward: ${esc(rewardText(q))}</p>
       ${ready ? `<button data-accept="${esc(id)}">Take it</button>` : `<span class="muted small">Needs ${esc(D.classes[q.needs.class].name)} level ${q.needs.level}</span>`}</div>`).join('')}` : ''}
-    ${bountiesHtml()}
+    ${!active.length && !board.length ? '<p class="muted">Nothing special on the board right now.</p>' : ''}
     ${done.length ? `<p class="muted small">Done: ${done.map(id => esc(Q[id].name)).join(', ')}</p>` : ''}`;
 }
 
-// Bounties: always on, no need to take them. Hunts keep their count between runs.
-function bountiesHtml() {
-  const bs = G.save.bounties || [];
-  if (!bs.length) return '';
-  const rw = b => { const r = bountyReward(b); return `${r.xp} XP, ${r.gold} gold`; };
-  return `<h3>Bounties</h3><p class="muted small">Always on. Finish one and a new one goes up next time you're in town.</p>
-    ${bs.map(b => `<div class="quest"><b>${esc(b.name)}</b> <span class="tag">${esc(D.dungeons[b.dungeon].name.replace(/^The /, ''))}</span>
+// One dungeon's jobs: the quick one, the big one, and the one you found inside.
+function jobsHtml(d) {
+  const s = G.save, bs = (s.bounties || []).filter(b => b.dungeon === d), f = s.found?.[d];
+  const rw = r => `${r.xp} XP, ${r.gold} gold`;
+  const card = (title, b) => `<h3>${title}</h3>${b ? `<div class="quest"><b>${esc(b.name)}</b>
       <p>${esc(bountyText(b))}${b.kind === 'hunt' ? ` <span class="muted">${b.progress} / ${b.count}</span>` : ''}</p>
-      <p class="muted small">Reward: ${esc(rw(b))}</p></div>`).join('')}`;
+      <p class="muted small">Reward: ${esc(rw(bountyReward(b)))}</p></div>` : '<p class="muted small">A new one goes up next time you\'re in town.</p>'}`;
+  return `<p class="muted small">Always on, no need to take them. Progress counts even on a run you don't survive.</p>
+    ${card('Quick job', bs.find(b => b.kind === 'hunt'))}
+    ${card('Big job', bs.find(b => b.kind === 'clear'))}
+    <h3>Found inside</h3>${f ? `<div class="quest"><b>${esc(f.kind === 'return' ? `The ${f.npc.name}` : `The ${f.item}`)}</b>
+      <p>${esc(foundText(f))} It pays once you're out of the dungeon alive.</p>
+      <p class="muted small">Reward: ${esc(rw(bountyReward({ dungeon: d, kind: 'objective' })))}</p></div>`
+      : '<p class="muted small">Nothing yet. Somebody down there usually needs a hand.</p>'}`;
 }
 
 // ---- training hall: a full-screen page ----
@@ -505,6 +524,7 @@ $('modal').addEventListener('click', e => {
     for (const el of $('modal').querySelectorAll('.note, .purse')) el.classList.add('pop'); // a little flourish per job
     return;
   }
+  if (b.dataset.btab) { boardTab = b.dataset.btab; renderPlace(); return; }
   if (b.dataset.accept) { accept(G.save, b.dataset.accept); writeSave(G.save); refresh(); return; }
   if (b.dataset.buy) {
     const c = D.items.consumables[b.dataset.buy];
@@ -656,7 +676,7 @@ function trackHtml() {
     const fl = `Floor ${o.floor + 1}`;
     const line = o.kind === 'return'
       ? o.got ? `Take the ${o.item} back to the ${o.npc.name}.` : o.met ? `Find the ${o.item} for the ${o.npc.name} (${fl.toLowerCase()}).` : `${fl}: somebody might need a hand.`
-      : o.got ? `Get the ${o.item} home alive.` : `${fl}: something worth bringing home.`;
+      : o.got ? `Get the ${o.item} home alive.` : G.save.found?.[here] ? `Find the ${o.item} again (${fl.toLowerCase()}) and get it home.` : `${fl}: something worth bringing home.`;
     rows.push(`<li class="obj">${esc(line)}</li>`);
   }
   return rows.length ? `<h4>Objectives <kbd>J</kbd></h4><ul>${rows.join('')}</ul>` : '';

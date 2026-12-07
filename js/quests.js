@@ -49,17 +49,19 @@ let bcount = 0;
 
 // Top the board up to its quota for every dungeon you can go to. Finished ones
 // were already taken off; hunts already posted aren't posted twice.
+// Each open dungeon keeps two jobs on the board: a quick one (a hunt, likely
+// done even on a run you lose) and a big one (clear the whole dungeon).
+export const JOB_KINDS = ['hunt', 'clear'];
 export function refreshBounties(s, isOpen) {
-  s.bounties ||= [];
+  // Older saves could have two hunts for one dungeon: keep the first of each kind.
+  s.bounties = (s.bounties || []).filter((b, i, all) => all.findIndex(x => x.dungeon === b.dungeon && x.kind === b.kind) === i);
   for (const [id, b] of Object.entries(B().dungeons)) {
     if (!D.dungeons[id] || !isOpen(s, id)) continue;
-    for (let tries = 0; s.bounties.filter(x => x.dungeon === id).length < B().perDungeon && tries < 20; tries++) {
-      const have = s.bounties.filter(x => x.dungeon === id);
-      const options = [...b.hunts.filter(h => !have.some(x => x.monster === h.monster)).map(h => ({ kind: 'hunt', ...h })),
-        ...(b.clear && !have.some(x => x.kind === 'clear') ? [{ kind: 'clear', ...b.clear }] : [])];
-      if (!options.length) break;
-      const o = options[Math.floor(Math.random() * options.length)];
-      s.bounties.push({ uid: `${Date.now().toString(36)}-${bcount++}`, dungeon: id, kind: o.kind, name: o.name, monster: o.monster,
+    for (const kind of JOB_KINDS) {
+      if (s.bounties.some(x => x.dungeon === id && x.kind === kind)) continue;
+      const o = kind === 'hunt' ? b.hunts[Math.floor(Math.random() * b.hunts.length)] : b.clear;
+      if (!o) continue;
+      s.bounties.push({ uid: `${Date.now().toString(36)}-${bcount++}`, dungeon: id, kind, name: o.name, monster: o.monster,
         count: o.count ? o.count[0] + Math.floor(Math.random() * (o.count[1] - o.count[0] + 1)) : 1, progress: 0 });
     }
   }
@@ -81,16 +83,26 @@ export function bountyTask(b) {
 }
 
 export function bountyText(b) {
-  const d = D.dungeons[b.dungeon].name, src = B().dungeons[b.dungeon] || {};
+  const d = D.dungeons[b.dungeon].name.replace(/^The /, 'the '), src = B().dungeons[b.dungeon] || {};
   const def = b.kind === 'hunt' ? (src.hunts || []).find(h => h.monster === b.monster) : src.clear;
   const task = b.kind === 'hunt' ? `Kill ${b.count} ${many(b.monster, b.count)} in ${d}.` : `Clear ${d}.`;
   return def && def.why ? `${def.why} ${task}` : task;
 }
 
 // One objective per run, on the middle floor.
-export function pickObjective(dungeonId) {
+// The job found inside a dungeon. One you've already picked up there (met the
+// traveller, or found the thing to bring home) comes back until it's done;
+// otherwise a new one is rolled, and it's yours once you pick it up.
+export function pickObjective(dungeonId, s) {
   const d = D.dungeons[dungeonId], all = B().objectives;
   if (!B().dungeons[dungeonId] || d.floors.length < 2) return null;
-  const o = all[Math.floor(Math.random() * all.length)];
-  return { ...o, floor: Math.floor((d.floors.length - 1) / 2), got: false, done: false, reward: B().dungeons[dungeonId].rewards.objective };
+  const kept = s?.found?.[dungeonId];
+  const o = kept || { ...all[Math.floor(Math.random() * all.length)], floor: Math.floor((d.floors.length - 1) / 2) };
+  return { ...o, got: false, done: false, reward: B().dungeons[dungeonId].rewards.objective };
+}
+
+// A found job in words, for the board and the objectives list.
+export function foundText(o) {
+  return o.kind === 'return' ? `Find the ${o.npc.name}'s ${o.item} on floor ${o.floor + 1} and give it back.`
+    : `Find the ${o.item} on floor ${o.floor + 1} again and get it home.`;
 }

@@ -155,7 +155,7 @@ export function startRun(dungeonId) {
     ward: 0, regen: null, ground: null, brace: null, blood: null, // your active effects
     pack: { ...s.potions, health: (s.potions.health || 0) + (G.stats.tal.freePotions || 0) }, freePots: G.stats.tal.freePotions || 0, found: {}, gold: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
     // Quest bookkeeping: items carried, where quest things appear, and how the run went (for trials).
-    beat: 0, objective: pickObjective(dungeonId), onpc: null, qitems: {},
+    beat: 0, objective: pickObjective(dungeonId, s), onpc: null, qitems: {},
     // Work finished on this run, saved when it ends. A death keeps it, except
     // the run's objective (that one needs you to get home).
     claims: [], readied: [], hunt: {}, questFloor: questFloors(dungeonId), questLog: [], potionsUsed: 0, lowHp: false, bossBurning: false,
@@ -337,8 +337,10 @@ function pickUp(it) {
     log(`You pick up the ${it.name}. Get it home to the ${handInTo(id)?.name || 'job board'}.`, 'loot');
   }
   else if (it.objective) {
-    r.objective.got = true; emit(null, it.name, '#ff9a4a');
-    log(r.objective.kind === 'home' ? `You pick up the ${it.name}. ${r.objective.text}` : `You pick up the ${it.name}.`, 'loot');
+    const o = r.objective, first = !G.save.found?.[r.dungeonId];
+    o.got = true; emit(null, it.name, '#ff9a4a');
+    log(o.kind === 'home' ? `You pick up the ${it.name}. ${first ? o.text : 'Get it home this time.'}` : `You pick up the ${it.name}.`, 'loot');
+    if (o.kind === 'home' && first) takeJob(o);
   }
   else if (it.gold) {
     const g = Math.round(it.gold * (1 + (tal().gold || 0)));
@@ -367,6 +369,15 @@ function claim(rw, label, objective = false) {
   emit(null, `${label}!`, '#e0a83a');
 }
 
+// Picking up the job found in this dungeon: it's yours until it's done, even
+// if you fall (only what you were carrying for it is lost).
+function takeJob(o) {
+  const r = R(), s = G.save, { got, done, reward, ...job } = o;
+  (s.found ||= {})[r.dungeonId] = { ...job, met: true };
+  log(`New job: ${o.kind === 'return' ? `the ${o.npc.name}'s ${o.item}` : `get the ${o.item} home`}. It pays once you're out of the dungeon.`, 'loot');
+  writeSave({ ...s, equip: r.startEquip });
+}
+
 // Someone talking: it goes in the log, and over their head until your next move.
 function say(npc, text) { R().say = { who: npc, name: npc.name, text: text.replace(/^"|"$/g, '') }; }
 
@@ -378,7 +389,7 @@ function talkObjective() {
     claim(o.reward, `Helped the ${npc.name}`, true);
     return endTurn();
   }
-  if (!o.met) { o.met = true; log(`${npc.name}: ${o.offer}`, 'big'); say(npc, o.offer); return true; }
+  if (!o.met) { o.met = true; log(`${npc.name}: ${o.offer}`, 'big'); say(npc, o.offer); takeJob(o); return true; }
   log(`${npc.name}: "Any luck with my ${o.item}?"`); say(npc, `Any luck with my ${o.item}?`);
   const { x, y } = npc;
   [npc.x, npc.y] = [r.p.x, r.p.y];
@@ -830,12 +841,14 @@ export function endRun(kind) {
     if (lost.length) r.questLog.push(`Lost with you: ${lost.join(', ')}. That'll need doing again.`);
   } else {
     s.potions = { ...r.pack };
+    r.questLog = r.questLog.map(m => m.replace('Get home, then hand', 'Hand')); // you're home now
     s.gold += r.gold;
     s.stash.push(...r.bag);
     // Quest items brought home finish their quest.
     for (const [id, q] of Object.entries(D.quests)) if (q.goal.type === 'bring' && r.qitems[q.goal.item] && s.quests[id] === 'active') questDone(id);
     const o = r.objective;
     if (o && o.kind === 'home' && o.got) claim(o.reward, `Brought home the ${o.item}`, true);
+    if (o && (o.done || (o.kind === 'home' && o.got))) delete s.found?.[r.dungeonId]; // the job's finished
     if (kind === 'victory') {
       s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
       // Clear quests, with a trial's conditions checked against how the run went.

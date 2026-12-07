@@ -14,6 +14,7 @@ export function newSave() {
     stash: [], // gear brought home, not equipped
     clears: {},
     quests: {}, // id -> 'active' | 'ready' (finished, not handed in) | 'done'; the Guard Captain gives the first one
+    found: {}, // dungeon id -> the job you picked up inside it, until it's done
     claims: [], // finished bounties and run objectives waiting at the job board: { name, reward, dungeon }
     bounties: [], // repeatable work on the board: { uid, dungeon, kind, monster, count, progress }
     qabilities: [], // quest abilities earned

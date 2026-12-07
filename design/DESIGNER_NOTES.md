@@ -849,7 +849,24 @@ has a ! until you've read it (controls and how things work).
   consolation prize.
   - Briefly before this, a death lost everything finished on the run.
     Bot: that took runs to clear from 2.56 to 3.15 (Warren) and 2.52 to
-    3.56 (Briarwood).
+    3.56 (Briarwood). Keeping quest progress brought it back to 2.75 and
+    2.60.
+- **Jobs come in kinds, one of each per dungeon** (2026-12-07). Pushing
+  into a new dungeon shouldn't wash you out if a run goes wrong, so every
+  dungeon offers a mix:
+  - **Quick job:** a hunt ("kill 11 Rats"), smaller reward. Kills count
+    across runs and survive a death, so it's the consolation prize.
+  - **Big job:** clear the whole dungeon, bigger reward.
+  - **Found inside:** the lost traveller or the thing to bring home, on
+    the middle floor. Once you've met them or picked it up it's yours
+    until it's done; you won't find another in that dungeon. It pays only
+    if you get out alive. Die and you lose what you were carrying for it,
+    not the job: the traveller is still waiting next run and the item is
+    somewhere new on that floor.
+  - Story and unlock quests (the Bandit Captain, the pilgrim, the class
+    trials) are separate, under "Special".
+  - **The job board** has a tab for Special and one per open dungeon, so
+    it can grow as dungeons open. "Ready to hand in" stays on top.
 - **Escape Scrolls only work with no enemies in sight** (2026-12-07). A
   way to leave while you're ahead, not a panic button mid-fight; you have
   to break line of sight first. The button greys out while enemies are
