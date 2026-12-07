@@ -114,7 +114,7 @@ const GEAR = { dual: 0, gloves: 0 }, TP = []; // what the bot wears at its first
 const FL = {}, POT = []; // Health and mana on arriving at each floor; health potions used per run
 const XPR = [], GOLDR = []; // XP earned and gold gained per run (kills, quests, bounties)
 function run(dungeon) {
-  const gold0 = G.save.gold;
+  const gold0 = G.save.gold, claims0 = G.save.claims?.length || 0;
   let ended = null; G.onEnd = k => ended = k;
   g.startRun(dungeon);
   let n = 0, lastFloor = -1;
@@ -124,7 +124,9 @@ function run(dungeon) {
     turn();
   }
   POT.push(startPots + (G.run.found.health || 0) - G.run.pack.health);
-  XPR.push(G.run.xp); GOLDR.push(G.save.gold - gold0);
+  // Claims are paid at the board later; count this run's here, at their face value.
+  const got = (G.save.claims || []).slice(claims0).reduce((t, c) => [t[0] + (c.reward.xp || 0), t[1] + (c.reward.gold || 0)], [0, 0]);
+  XPR.push(G.run.xp + got[0]); GOLDR.push(G.save.gold - gold0 + got[1]);
   return { ended: ended || 'timeout', floor: G.run.floor + 1, turns: n, kills: G.run.kills, potionsLeft: G.run.pack.health };
 }
 const CAMPAIGNS = +process.argv[2] || 200;
@@ -132,6 +134,7 @@ const firstRun = { death: 0, victory: 0, timeout: 0 }, deathFloor = {}, runsToWi
 // Between runs: wear any upgrades, sell the rest, then buy health potions.
 function prep() {
   for (const [id, st] of Object.entries(G.save.quests)) if (st === 'ready') g.handIn(id); // back in town: hand in finished jobs
+  while (G.save.claims?.length) g.cashIn(0); // and the finished bounties and objectives at the board
   if (!process.env.NOGEAR) {
     const score = st => st.maxHp + 0.6 * st.maxMana + 4 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll + 4 * st.manaOnKill + 6 * st.manaOnHit;
     for (const it of [...G.save.stash]) {

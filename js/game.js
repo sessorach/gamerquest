@@ -171,28 +171,39 @@ function questFloors(dungeonId) {
   return out;
 }
 
-// Handing a finished quest in, in town: its reward, XP included, without a run.
+// Who takes a finished quest back: the person who gave it, or the one who's
+// waiting for it (the Scholar). Nobody means the job board.
+export const handInTo = id => D.town.folk.find(f => f.gives === id || f.takes === id) || null;
+
+// Handing a finished quest in, in town: its reward, XP included. Returns what you got.
 export function handIn(id) {
   const s = G.save, rw = D.quests[id].reward;
   const msg = complete(s, id, slotCount);
-  if (rw.xp) {
-    const xp = rw.xp * (1 + (G.stats?.tal?.xp || 0)), share = xp / Math.max(1, s.active.length);
-    for (const c of s.active) s.xp[c] = (s.xp[c] || 0) + share;
-    s.totalXp += xp;
-  }
-  G.stats = computeStats(s);
-  writeSave(s);
-  return msg;
+  const ups = rw.xp ? addXp(s, rw.xp) : [];
+  G.stats = computeStats(s); writeSave(s);
+  return [msg, ...ups.map(u => u[0])].join(' ');
 }
 
+// Cashing in a finished bounty or run objective at the job board.
+export function cashIn(i) {
+  const s = G.save, c = s.claims[i], bits = [];
+  s.claims.splice(i, 1);
+  if (c.reward.gold) { s.gold += c.reward.gold; bits.push(`${c.reward.gold} gold`); }
+  const ups = c.reward.xp ? addXp(s, c.reward.xp) : [];
+  if (c.reward.xp) bits.push(`${c.reward.xp} XP`);
+  G.stats = computeStats(s); writeSave(s);
+  return [`${c.name}: ${bits.join(', ')}.`, ...ups.map(u => u[0])].join(' ');
+}
+
+// A quest finished on a run: it waits as 'ready' until you hand it in.
 function questDone(id) {
-  const msg = complete(G.save, id, slotCount);
-  if (D.quests[id].reward.xp) gainXp(D.quests[id].reward.xp);
+  const s = G.save, q = D.quests[id], who = handInTo(id);
+  s.quests[id] = 'ready';
+  const msg = `${q.name} done. ${who ? `Report back to the ${who.name} in Millbrook` : 'Hand it in at the job board'} for your reward.`;
   R().questLog.push(msg);
   log(msg, 'big');
-  emit(null, `${D.quests[id].name} done!`, '#e0a83a');
-  G.stats = computeStats(G.save);
-  writeSave({ ...G.save, equip: R().startEquip });
+  emit(null, `${q.name} done!`, '#e0a83a');
+  writeSave({ ...s, equip: R().startEquip });
 }
 
 function newFloor() {
@@ -334,16 +345,16 @@ export function wait() { return endTurn(); }
 
 // Meeting someone takes no turn. Bumping into them again after that swaps
 // places (a turn), so they can never block a narrow gap.
-// XP and gold from finished work: quests, bounties, the run's objective.
-// Gold goes straight to your purse, so it's kept even if you fall later.
-function pay(rw, label) {
-  const s = G.save, bits = [];
-  if (rw.gold) { s.gold += rw.gold; bits.push(`${rw.gold} gold`); }
-  if (rw.xp) { gainXp(rw.xp); bits.push(`${rw.xp} XP`); }
-  const msg = `${label}: ${bits.join(', ')}.`;
+// A finished bounty or run objective. Its XP and gold wait at the job board;
+// a claim is kept even if you fall later in the run.
+function claim(rw, label) {
+  const s = G.save;
+  (s.claims ||= []).push({ name: label, reward: { ...rw }, dungeon: R().dungeonId });
+  const msg = `${label} done. Hand it in at the job board.`;
   R().questLog.push(msg);
   log(msg, 'big');
   emit(null, `${label}!`, '#e0a83a');
+  writeSave({ ...s, equip: R().startEquip });
 }
 
 // Someone talking: it goes in the log, and over their head until your next move.
@@ -354,7 +365,7 @@ function talkObjective() {
   if (o.got) {
     log(`You hand over the ${o.item}. ${npc.name}: ${o.thanks}`, 'good'); say(npc, o.thanks);
     o.done = true; r.onpc = null;
-    pay(o.reward, npc.name);
+    claim(o.reward, `Helped the ${npc.name}`);
     return endTurn();
   }
   if (!o.met) { o.met = true; log(`${npc.name}: ${o.offer}`, 'big'); say(npc, o.offer); return true; }
@@ -456,7 +467,7 @@ function kill(m) {
   gainXp(m.def.xp * D.tuning.killXp);
   for (const b of [...(G.save.bounties || [])]) {
     if (b.kind !== 'hunt' || b.dungeon !== r.dungeonId || b.monster !== m.id) continue;
-    if (++b.progress >= b.count) { G.save.bounties.splice(G.save.bounties.indexOf(b), 1); pay(bountyReward(b), b.name); }
+    if (++b.progress >= b.count) { G.save.bounties.splice(G.save.bounties.indexOf(b), 1); claim(bountyReward(b), b.name); }
   }
   const qs = G.save.quests;
   for (const [id, q] of Object.entries(D.quests)) {
@@ -488,25 +499,31 @@ function kill(m) {
 // XP is split evenly between the active classes. Adventurer's level is your
 // character level, which gets the whole amount, so bringing a class along
 // is the fastest way to level it.
-function gainXp(xp) {
-  xp *= 1 + (tal().xp || 0);
-  const s = G.save, r = R(), ids = classList(s), share = xp / Math.max(1, s.active.length);
-  const before = G.stats;
-  for (const id of ids) {
+// XP into your character and each active class, split between the classes.
+// Returns what went up, as [line, floating text or null].
+function addXp(s, xp) {
+  xp *= 1 + (G.stats?.tal?.xp || 0);
+  const ups = [], share = xp / Math.max(1, s.active.length);
+  for (const id of classList(s)) {
     const old = levelFor(classXp(s, id));
     if (id !== 'adventurer') s.xp[id] = (s.xp[id] || 0) + share;
     const now = id === 'adventurer' ? levelFor((s.totalXp || 0) + xp) : levelFor(s.xp[id]);
     if (now > old) {
-      log(`${D.classes[id].name} reaches level ${now}!`, 'big');
-      emit(null, `${D.classes[id].name} ${now}!`, '#e0a83a');
-      if (id !== 'adventurer') for (const a of D.classes[id].abilities) if (!a.quest && a.level > old && a.level <= now) log(`New ability: ${a.name}.`, 'big');
+      ups.push([`${D.classes[id].name} reaches level ${now}!`, `${D.classes[id].name} ${now}!`]);
+      if (id !== 'adventurer') for (const a of D.classes[id].abilities) if (!a.quest && a.level > old && a.level <= now) ups.push([`New ability: ${a.name}.`, null]);
     }
   }
-  const oldChar = levelFor(s.totalXp);
-  s.totalXp += xp;
+  const oldChar = levelFor(s.totalXp || 0);
+  s.totalXp = (s.totalXp || 0) + xp;
   const nowChar = levelFor(s.totalXp);
-  for (const a of D.classes.adventurer.abilities) if (a.level > oldChar && a.level <= nowChar) log(`New ability: ${a.name}.`, 'big');
-  r.xp += xp;
+  for (const a of D.classes.adventurer.abilities) if (a.level > oldChar && a.level <= nowChar) ups.push([`New ability: ${a.name}.`, null]);
+  return ups;
+}
+
+function gainXp(xp) {
+  const s = G.save, r = R(), before = G.stats;
+  for (const [line, float] of addXp(s, xp)) { log(line, 'big'); if (float) emit(null, float, '#e0a83a'); }
+  r.xp += xp * (1 + (before.tal.xp || 0));
   G.stats = computeStats(s);
   r.hp += G.stats.maxHp - before.maxHp;
   r.mana += G.stats.maxMana - before.maxMana;
@@ -802,7 +819,7 @@ function endRun(kind) {
     s.stash.push(...r.bag);
     for (const k in r.qitems) s.qitems[k] = 1;
     const o = r.objective;
-    if (o && o.kind === 'home' && o.got) pay(o.reward, `Brought home the ${o.item}`);
+    if (o && o.kind === 'home' && o.got) claim(o.reward, `Brought home the ${o.item}`);
     if (kind === 'victory') {
       s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
       // Clear quests, with a trial's conditions checked against how the run went.
@@ -811,16 +828,9 @@ function endRun(kind) {
         if (s.quests[id] !== 'active' || g.type !== 'clear' || g.dungeon !== r.dungeonId) continue;
         if (q.needs && !s.active.includes(q.needs.class)) continue;
         if ((g.noPotions && r.potionsUsed) || (g.bossBurning && !r.bossBurning) || (g.bossSpell && !r.bossSpell) || (g.aboveHalf && r.lowHp)) continue;
-        if (q.handIn) { // the reward waits for whoever gave you the job
-          s.quests[id] = 'ready';
-          const who = D.town.folk.find(f => f.gives === id)?.name || 'whoever gave you the job';
-          const msg = `${q.name} done. Report back to the ${who} in town for your reward.`;
-          r.questLog.push(msg); log(msg, 'big');
-          continue;
-        }
         questDone(id);
       }
-      for (const b of [...(s.bounties || [])]) if (b.kind === 'clear' && b.dungeon === r.dungeonId) { s.bounties.splice(s.bounties.indexOf(b), 1); pay(bountyReward(b), b.name); }
+      for (const b of [...(s.bounties || [])]) if (b.kind === 'clear' && b.dungeon === r.dungeonId) { s.bounties.splice(s.bounties.indexOf(b), 1); claim(bountyReward(b), b.name); }
     }
   }
   restock(s); // the smith has new wares every time you come back

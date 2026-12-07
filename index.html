@@ -56,7 +56,7 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
 #log .bad { color: #ff8a7a; } #log .good { color: #9fdc8a; } #log .loot { color: #f0d070; } #log .crit { color: #ffb347; font-weight: 700; } #log .big { color: #fff; font-weight: 600; }
 #track { position: absolute; left: 10px; top: 10px; max-width: min(300px, 44%); background: rgba(11,9,8,.78); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
 #track h4 { margin: 0 0 2px; font-size: 12px; color: var(--amber); } #track h4 kbd, #track p kbd { font-size: 10px; } #track p { margin: 0; }
-#track ul { margin: 0; padding-left: 16px; } #track li { margin: 2px 0; } #track .n { color: var(--amber); font-weight: 600; } #track .obj { color: #f0d070; }
+#track ul { margin: 0; padding-left: 16px; } #track li { margin: 2px 0; } #track .n { color: var(--amber); font-weight: 600; } #track .obj { color: #f0d070; } #track .done { color: #9fd89a; }
 @media (max-width: 600px) { #track { font-size: 12px; max-width: 58%; } }
 #prompt { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #000c; border: 1px solid var(--amber); padding: 6px 14px; border-radius: 6px; }
 #bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: var(--panel); border-top: 1px solid var(--line); justify-content: center; }
@@ -81,6 +81,9 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .it { flex: 1; } .it ul { margin: 2px 0 4px; padding-left: 18px; font-size: 14px; } .it .btns { display: flex; gap: 6px; flex-wrap: wrap; }
 .cmp { font-size: 13px; margin-bottom: 4px; } .cmp .up { color: #8fdc7a; margin-right: 8px; } .cmp .down { color: #ff8a7a; margin-right: 8px; }
 .quest { border-top: 1px solid var(--line); padding: 8px 0; } .quest:first-of-type { border-top: 0; } .quest p { margin: 4px 0; }
+.quest.done b { color: #9fd89a; } .quest.done button { margin-top: 2px; }
+.pop { animation: pop .45s ease-out; } @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(1.08); filter: brightness(1.6); } 100% { transform: scale(1); } }
+.note.pop { transform-origin: left center; } .purse.pop { display: inline-block; }
 .panel h3 { font-size: 14px; color: var(--amber); margin: 12px 0 4px; }
 .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: 8px; } .tag.main { background: #3a2c16; color: var(--amber); }
 .panel.full { grid-column: 1 / -1; }

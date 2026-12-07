@@ -89,5 +89,8 @@ decision record; my habits go here.
   style everywhere. Offer new dialogue ideas freely. Quest offers run
   longer; townsfolk lines are a setup and a short punchline; repeated
   barks stay one short line. Name what a joke refers to.
+- **Let rewards land.** The user wants payoffs to feel earned: rewards
+  are handed in, one click each. Don't add shortcuts that batch them up
+  or skip the moment (no "hand in everything", no auto-complete).
 - **Time estimates are guesses;** give rough scope, not a confident
   number.

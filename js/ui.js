@@ -3,10 +3,10 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, equipFromBag, needsDir, handIn, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
+  interact, equipFromBag, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
 import { render, renderTown, view, loadSprites, anim, iconURL } from './render.js';
-import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark } from './town.js';
+import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
 import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor, canReforge } from './gear.js';
 import { armorCut } from './scale.js';
@@ -57,7 +57,7 @@ function drawTown() {
   t.marks = [];
   for (const f of t.folk) { const m = folkMark(f, s); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
   for (const p of D.town.places) {
-    const m = placeMark(p, s) || (p.id === 'board' && boardQuests(s, levelFor).some(q => q.ready) ? '!' : '');
+    const m = placeMark(p, s) || (p.id === 'board' ? boardMark(s) : '');
     if (m) t.marks.push({ x: p.x + p.w / 2, y: p.y, m });
   }
   paint();
@@ -79,9 +79,9 @@ function townMove(dx, dy) {
     if (t.gate && !gateShut(s)) { t.block[t.gate.y * t.w + t.gate.x] = 0; t.gate = null; }
     refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
   }
-  else if (f && f.gives && G.save.quests[f.gives] === 'ready') {
+  else if (f && takesNow(f, G.save)) {
     t.say = { x: f.x, y: f.y, name: f.name, text: f.handIn || 'Good work.' };
-    t.msg = handIn(f.gives);
+    t.msg = handIn(takesNow(f, G.save));
   }
   else if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
   else if (townWalkable(t, x, y)) t.p = { x, y };
@@ -267,17 +267,40 @@ function compare(it, slot = it.slot, where = '') {
   return diffs.length ? `<div class="cmp">${where ? `In ${esc(where)}: ` : 'vs. worn: '}${diffs.join(' ')}</div>` : '';
 }
 
+// Finished work that's handed in here: board quests nobody else takes back, and claims.
+const boardReady = s => Object.keys(s.quests).filter(id => s.quests[id] === 'ready' && D.quests[id] && !handInTo(id));
+// The board's marker: '?' while something's waiting to be handed in, '!' for a quest you can take.
+function boardMark(s) {
+  if (gateShut(s)) return '';
+  if (boardReady(s).length || s.claims?.length) return '?';
+  return boardQuests(s, levelFor).some(q => q.ready) ? '!' : '';
+}
+
+// Handing in at the board: 'q:id' for a quest, 'c:i' for a claim. One click
+// each, on purpose: every finished job gets its own moment (no hand-in-all).
+const boardHandIn = what => what.startsWith('q:') ? handIn(what.slice(2)) : cashIn(+what.slice(2));
+
+function handInHtml() {
+  const s = G.save, qs = boardReady(s), cs = s.claims || [];
+  if (!qs.length && !cs.length) return '';
+  const rw = r => [r.xp ? `${r.xp} XP` : '', r.gold ? `${r.gold} gold` : ''].filter(Boolean).join(', ');
+  const row = (name, reward, key) => `<div class="quest done"><b>✓ ${esc(name)}</b><p class="muted small">Reward: ${esc(reward)}</p><button data-handin="${esc(key)}">Hand in</button></div>`;
+  return `<h3>Ready to hand in</h3>
+    ${qs.map(id => row(D.quests[id].name, rewardText(D.quests[id]), `q:${id}`)).join('')}
+    ${cs.map((c, i) => row(c.name, rw(c.reward), `c:${i}`)).join('')}`;
+}
+
 function questsHtml() {
   const s = G.save, Q = D.quests;
   if (gateShut(s)) return '<p class="muted">Nothing posted yet. The Guard Captain is standing right there, though, and looks like he wants a word.</p>';
   // A quest an older save has that no longer exists (the Scorched Hermit) is skipped.
-  const active = Object.keys(s.quests).filter(id => ['active', 'ready'].includes(s.quests[id]) && Q[id]);
-  const giver = id => D.town.folk.find(f => f.gives === id)?.name;
+  const active = Object.keys(s.quests).filter(id => (s.quests[id] === 'active' || (s.quests[id] === 'ready' && handInTo(id))) && Q[id]);
   const done = Object.keys(s.quests).filter(id => s.quests[id] === 'done' && Q[id]);
   const board = boardQuests(s, levelFor);
   const tag = q => q.main ? '<span class="tag main">main</span>' : '';
-  return `${active.length ? active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
-      <p>${esc(s.quests[id] === 'ready' ? `Done. Report back to the ${giver(id) || 'quest giver'} for your reward.` : Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('') : '<p class="muted">No quests underway.</p>'}
+  return `${handInHtml()}
+    ${active.length ? `<h3>Underway</h3>${active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
+      <p>${esc(s.quests[id] === 'ready' ? `Done. Report back to the ${handInTo(id).name} for your reward.` : Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('')}` : ''}
     ${board.length ? `<h3>On the board</h3>${board.map(({ id, q, ready }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
       <p>${esc(q.text)}</p><p class="muted small">Reward: ${esc(rewardText(q))}</p>
       ${ready ? `<button data-accept="${esc(id)}">Take it</button>` : `<span class="muted small">Needs ${esc(D.classes[q.needs.class].name)} level ${q.needs.level}</span>`}</div>`).join('')}` : ''}
@@ -477,6 +500,11 @@ $('modal').addEventListener('click', e => {
   if (!b) return;
   if (b.id === 'closeplace') { closePlace(); return; }
   if (b.dataset.enter) { place = null; $('modal').hidden = true; enterDungeon(b.dataset.enter); return; }
+  if (b.dataset.handin) {
+    refresh(esc(boardHandIn(b.dataset.handin)));
+    for (const el of $('modal').querySelectorAll('.note, .purse')) el.classList.add('pop'); // a little flourish per job
+    return;
+  }
   if (b.dataset.accept) { accept(G.save, b.dataset.accept); writeSave(G.save); refresh(); return; }
   if (b.dataset.buy) {
     const c = D.items.consumables[b.dataset.buy];
@@ -612,16 +640,17 @@ function trackHtml() {
   for (const [id, st] of Object.entries(s.quests)) {
     const q = D.quests[id];
     if (st === 'active' && q && questDungeon(q) === here) rows.push(`<li><b>${esc(q.name)}</b> ${esc(q.text)}</li>`);
-    if (st === 'ready' && q && questDungeon(q) === here) rows.push(`<li><b>${esc(q.name)}</b> Done. Report back in town.</li>`);
+    if (st === 'ready' && q && questDungeon(q) === here) rows.push(`<li class="done">✓ <b>${esc(q.name)}</b> ${handInTo(id) ? `Report back to the ${esc(handInTo(id).name)}.` : 'Hand it in at the job board.'}</li>`);
   }
+  for (const c of s.claims || []) if (c.dungeon === here) rows.push(`<li class="done">✓ ${esc(c.name)}. Hand it in at the job board.</li>`);
   for (const b of s.bounties || []) if (b.dungeon === here)
     rows.push(`<li>${esc(bountyTask(b))}${b.kind === 'hunt' ? ` <span class="n">${b.progress} / ${b.count}</span>` : ''}</li>`);
   const o = r.objective;
-  if (o) {
+  if (o && !o.done) { // once done it's a claim, listed above
     const fl = `Floor ${o.floor + 1}`;
     const line = o.kind === 'return'
-      ? o.done ? `✓ The ${o.npc.name} is sorted out.` : o.got ? `Take the ${o.item} back to the ${o.npc.name}.` : o.met ? `Find the ${o.item} for the ${o.npc.name} (${fl.toLowerCase()}).` : `${fl}: somebody might need a hand.`
-      : o.done ? `✓ ${o.item} brought home.` : o.got ? `Get the ${o.item} home alive.` : `${fl}: something worth bringing home.`;
+      ? o.got ? `Take the ${o.item} back to the ${o.npc.name}.` : o.met ? `Find the ${o.item} for the ${o.npc.name} (${fl.toLowerCase()}).` : `${fl}: somebody might need a hand.`
+      : o.got ? `Get the ${o.item} home alive.` : `${fl}: something worth bringing home.`;
     rows.push(`<li class="obj">${esc(line)}</li>`);
   }
   return rows.length ? `<h4>Objectives <kbd>J</kbd></h4><ul>${rows.join('')}</ul>` : '';

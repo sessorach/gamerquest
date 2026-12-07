@@ -810,10 +810,25 @@ has a ! until you've read it (controls and how things work).
   sends you to clear the goblins under the mill; deal with their Chief and
   he'll teach you to fight (the Warrior class). Talking to him gives the
   Warren quest and the gate is gone for good.
-- **Handing in:** clearing the Warren doesn't pay out on the spot. The
-  quest waits as "report back" and the Captain gets a ? until you talk to
-  him; then you get the Warrior class and the XP. Any quest marked
-  `handIn` works the same way with whoever gave it.
+- **Handing in:** nothing pays out on the spot. Handing finished work in
+  is its own little moment of achievement, so every reward waits until
+  you're back in town:
+  - **To whoever gave it:** the Warren goes back to the Guard Captain. The
+    Wandering Scholar takes his notebook in the Briarwood but says to find
+    him in Millbrook, and teaches you the Mage there. They get a ? until
+    you talk to them. In data, a folk entry with `gives` or `takes`.
+  - **At the job board:** board quests (the Bandit Captain, the pilgrim's
+    shrine, the class trials), finished bounties, and the run's objective
+    (helping a traveller, bringing something home). They sit under "Ready
+    to hand in", each with its own Hand in button, and the board has a ?
+    while anything's waiting.
+  - **One click each, on purpose.** There's no "hand in everything": each
+    job is a separate reward, with a little pop on the note and your gold.
+  - A finished bounty or objective is kept even if you fall later in the
+    run (stored as a claim in the save). The amounts haven't changed, only
+    when you get them.
+  - In the dungeon, the objectives list ticks off what you've finished
+    ("✓ The Lost Pilgrim. Hand it in at the job board.").
 - **The Captain warms up.** Before you've proved yourself he's gruff
   ("Mill's up the north road. Goblins are the short ones. Off you go."),
   and after the Warren he's friendlier. A little arc like that is fun now

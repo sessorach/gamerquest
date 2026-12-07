@@ -2,7 +2,8 @@
 // out rewards. The dungeon hooks that complete quests live in game.js.
 import { D } from './data.js';
 
-// s.quests: id -> 'active' | 'done'.
+// s.quests: id -> 'active' | 'ready' | 'done'. A finished quest waits as 'ready'
+// until you hand it in, to whoever gave it or at the job board.
 export const questState = (s, id) => s.quests[id] || null;
 const lvl = (s, id, levelFor) => levelFor(id === 'adventurer' ? s.totalXp || 0 : s.xp[id] || 0);
 

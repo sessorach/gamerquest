@@ -13,7 +13,8 @@ export function newSave() {
     equip: {}, // slot -> item; no weapon means the starting Rusty Sword
     stash: [], // gear brought home, not equipped
     clears: {},
-    quests: {}, // id -> 'active' | 'done'; the Guard Captain gives the first one
+    quests: {}, // id -> 'active' | 'ready' (finished, not handed in) | 'done'; the Guard Captain gives the first one
+    claims: [], // finished bounties and run objectives waiting at the job board: { name, reward, dungeon }
     bounties: [], // repeatable work on the board: { uid, dungeon, kind, monster, count, progress }
     qitems: {}, // quest items brought home, like the Scholar's Notebook
     qabilities: [], // quest abilities earned
