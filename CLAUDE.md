@@ -42,7 +42,10 @@ decision record; my habits go here.
   numbers without editing data. Re-run it after changing any numbers and
   say what moved.
 - Playable copy: a claude.ai artifact (link in the chat history; republish
-  with publish_files from the repo files after each round).
+  with publish_files from the repo files after each round). Publish a copy
+  stamped with `node tools/stamp.mjs <copy> <commit>`, never the bare files:
+  the stamp puts ?v= on every import and fetch, so a browser can't mix a
+  cached old module with new ones (one missing export left a black screen).
 
 ## Standing habits
 

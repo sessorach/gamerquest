@@ -65,3 +65,4 @@ Settled the core design, then built a first playable dungeon run.
 - The job board and the market are full-screen pages in three columns, so there's no scrolling through them.
 - A title screen with three save slots. Name your character and pick their look at your cottage.
 - The Briarwood is more open: small clusters of trees, lines of trees with gaps, and bushes you can walk through but can't see or shoot past.
+- Fixed a black screen on loading after an update: a browser could keep an old cached file next to the new ones. Every file now loads with the version stamped on it, and if the game ever can't start it says so instead of showing a blank page.

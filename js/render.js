@@ -2,7 +2,7 @@
 // Art is Kenney's 1-Bit Pack (CC0): white sprites tinted with each thing's
 // colour from the data. If the sheet hasn't loaded, things fall back to
 // lettered discs and plain coloured tiles.
-import { D } from './data.js';
+import { D, STAMP } from './data.js';
 import { G, DIRS, abilityPath, blast, monAt } from './game.js';
 import { WALL, BUSH } from './map.js';
 
@@ -18,7 +18,7 @@ export function loadSprites() {
     const img = new Image();
     img.onload = () => { sheet.img = img; done(true); };
     img.onerror = () => done(false);
-    img.src = D.sprites.sheet;
+    img.src = D.sprites.sheet + STAMP;
   });
 }
 

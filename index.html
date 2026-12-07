@@ -168,6 +168,17 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 </section>
 <div id="modal" hidden></div>
 <div id="tip" hidden></div>
-<script type="module" src="js/ui.js"></script>
+<script>
+  // If the game can't start (a file failed to load), say so instead of leaving a blank page.
+  function gqFailed(msg) {
+    if (window.GQ) return;
+    var t = document.getElementById('title');
+    t.hidden = false;
+    t.innerHTML = '<div class="titlecard"><h1>GamerQuest</h1><p>The game couldn\'t start. Reloading the page usually fixes it.</p><p class="muted small"></p></div>';
+    t.querySelector('.small').textContent = msg;
+  }
+  window.addEventListener('error', function (e) { gqFailed(e.message || 'A file failed to load.'); });
+</script>
+<script type="module" src="js/ui.js" onerror="gqFailed('js/ui.js failed to load.')"></script>
 </body>
 </html>
