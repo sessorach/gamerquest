@@ -1,0 +1,27 @@
+{
+  "note": "Sprites from Kenney's 1-Bit Pack (CC0, kenney.nl; licence in assets/kenney-1bit). The sheet is white-on-transparent; each sprite is tinted with the colour the game already gives that thing. Cells are [column, row] on the 16px sheet. Anything without a sprite falls back to the drawn letter.",
+  "sheet": "assets/kenney-1bit/monochrome.png",
+  "size": 16,
+  "player": [27, 0],
+  "monsters": {
+    "rat": [31, 8], "bat": [26, 8], "goblin": [29, 2], "skeleton": [29, 6], "chief": [27, 2],
+    "wolf": [31, 7], "thug": [28, 1], "archer": [31, 2], "captain": [28, 4]
+  },
+  "npcs": { "hermit": [24, 1] },
+  "consumables": { "health": [33, 13], "mana": [33, 13], "escape": [33, 15] },
+  "gear": {
+    "shortsword": [32, 7], "axe": [42, 7], "mace": [37, 7], "buckler": [37, 4], "tome": [45, 5],
+    "cap": [35, 0], "jerkin": [37, 1], "mail": [38, 1], "gloves": [41, 1], "boots": [40, 1],
+    "ring": [44, 6], "amulet": [44, 7]
+  },
+  "gold": [41, 4],
+  "questItem": [34, 10],
+  "stairs": [2, 6],
+  "portal": [37, 11],
+  "shrine": [2, 14],
+  "wall": [10, 17],
+  "rubble": [1, 0],
+  "grass": [5, 0],
+  "tree": [4, 1],
+  "thicket": [3, 1]
+}

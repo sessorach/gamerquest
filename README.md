@@ -7,6 +7,8 @@ Mystery Dungeon-style runs from town.
 **Play it:** https://sessorach.github.io/gamerquest/ (GitHub Pages, built from the
 `claude/first-playable` branch).
 
+Art: [1-Bit Pack](https://kenney.nl/assets/1-bit-pack) by Kenney (CC0).
+
 To run it locally, serve the folder (`python3 -m http.server`) and open `index.html`. Design notes are in
 `design/DESIGNER_NOTES.md`.
 
@@ -37,3 +39,4 @@ Settled the core design, then built a first playable dungeon run.
 - Floating damage and heal numbers, a red flash when you're hit, ability tooltips, and an aiming preview that shows where each ability will go.
 - Gloves, a new gear slot for attack stats. Any one-handed weapon can go in your off hand: your weapon hits add 40% of its damage, at the cost of a shield or tome.
 - Talents: a Talents panel in town with the Adventurer's tree (16 talents in 7 tiers, run rewards and utility), free respec, and a testing switch that gives all 35 points.
+- Sprites: Kenney's 1-Bit Pack, tinted per monster, item rarity and potion. Brick walls, forest trees, and a teal hero.

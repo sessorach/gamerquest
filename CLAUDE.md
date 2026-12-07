@@ -22,8 +22,10 @@ decision record; my habits go here.
     hooks (shrines, characters, quest drops, trials) are in `game.js`.
   - `js/talents.js`: talent points, tier rules and adding up effects. Where
     each effect acts is in `game.js` (`G.stats.tal`).
+- `js/render.js` draws with sprites from `assets/kenney-1bit/` (CC0), tinted
+  per thing; `data/sprites.json` picks the sprite cell for each thing.
 - All content and numbers live in `data/*.json`: classes, monsters,
-  dungeons, quests, items, talents, and `tuning.json` for game-wide numbers.
+  dungeons, quests, items, talents, sprites, and `tuning.json` for game-wide numbers.
 - `tools/bot.mjs`: plays the dungeon with a simple bot from a fresh save
   until the first clear, and reports deaths by floor, runs to clear, HP and
   mana on arrival at each floor, and how often an ability was wanted but

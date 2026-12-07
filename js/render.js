@@ -1,21 +1,83 @@
-// Placeholder art: coloured tiles, and creatures as lettered discs.
+// Draws a floor: tiles, then things on them, then aiming and feedback.
+// Art is Kenney's 1-Bit Pack (CC0): white sprites tinted with each thing's
+// colour from the data. If the sheet hasn't loaded, things fall back to
+// lettered discs and plain coloured tiles.
 import { D } from './data.js';
 import { G, DIRS, abilityPath, blast } from './game.js';
 import { WALL } from './map.js';
 
 export const view = { ts: 32, ox: 0, oy: 0 };
 
-// Forest: grass, tree clumps as round canopies, and a dense dark edge as the outer wall.
+// ---- sprites ----
+
+const sheet = { img: null, cache: new Map() };
+
+export function loadSprites() {
+  return new Promise(done => {
+    const img = new Image();
+    img.onload = () => { sheet.img = img; done(true); };
+    img.onerror = () => done(false);
+    img.src = D.sprites.sheet;
+  });
+}
+
+// One sprite in one colour, cut from the sheet the first time it's needed.
+function tinted(cell, color) {
+  const key = `${cell}|${color}`;
+  let c = sheet.cache.get(key);
+  if (!c) {
+    const n = D.sprites.size;
+    c = document.createElement('canvas');
+    c.width = c.height = n;
+    const g = c.getContext('2d');
+    g.drawImage(sheet.img, cell[0] * n, cell[1] * n, n, n, 0, 0, n, n);
+    g.globalCompositeOperation = 'source-in';
+    g.fillStyle = color;
+    g.fillRect(0, 0, n, n);
+    sheet.cache.set(key, c);
+  }
+  return c;
+}
+
+// A whole tile's worth of sprite, for terrain.
+function tileSprite(ctx, cell, color, px, py, ts) {
+  if (sheet.img && cell) ctx.drawImage(tinted(cell, color), px, py, ts, ts);
+}
+
+// A stable pseudo-random pick per tile, so scattered details don't flicker.
+const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 97;
+
+// Forest: grass, tree clumps, and a dense dark thicket as the outer wall.
 function forestTile(ctx, m, x, y, px, py, ts, lit, wall) {
+  const S = D.sprites;
   ctx.fillStyle = lit ? '#2c3a22' : '#141b10';
   ctx.fillRect(px, py, ts, ts);
-  if (!wall) { ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.strokeRect(px + 0.5, py + 0.5, ts - 1, ts - 1); return; }
+  if (!wall) {
+    if (hash(x, y) % 4 === 0) tileSprite(ctx, S.grass, lit ? '#3e5530' : '#1c2616', px, py, ts);
+    return;
+  }
   const edge = x < 2 || y < 2 || x >= m.w - 2 || y >= m.h - 2;
-  if (edge) { ctx.fillStyle = lit ? '#15240f' : '#0b1208'; ctx.fillRect(px, py, ts, ts); return; }
-  ctx.fillStyle = lit ? '#3f6e32' : '#1c2e17';
-  ctx.beginPath(); ctx.arc(px + ts / 2, py + ts / 2, ts * 0.52, 0, 7); ctx.fill();
-  ctx.fillStyle = lit ? '#558a43' : '#24391d';
-  ctx.beginPath(); ctx.arc(px + ts * 0.42, py + ts * 0.4, ts * 0.25, 0, 7); ctx.fill();
+  if (!sheet.img) { // plain fallback: round canopies
+    ctx.fillStyle = edge ? (lit ? '#15240f' : '#0b1208') : (lit ? '#3f6e32' : '#1c2e17');
+    if (edge) ctx.fillRect(px, py, ts, ts); else { ctx.beginPath(); ctx.arc(px + ts / 2, py + ts / 2, ts * 0.52, 0, 7); ctx.fill(); }
+    return;
+  }
+  if (edge) { ctx.fillStyle = lit ? '#15240f' : '#0b1208'; ctx.fillRect(px, py, ts, ts); }
+  tileSprite(ctx, edge ? S.thicket : S.tree, edge ? (lit ? '#2b4a22' : '#16240f') : (lit ? '#5a9a44' : '#26401d'), px, py, ts);
+}
+
+// Rooms and corridors: brick walls, stone floor with the odd bit of rubble.
+function stoneTile(ctx, x, y, px, py, ts, lit, wall) {
+  const S = D.sprites;
+  ctx.fillStyle = wall ? (lit ? '#544837' : '#26211b') : (lit ? '#3b3227' : '#1c1814');
+  ctx.fillRect(px, py, ts, ts);
+  if (wall) {
+    if (sheet.img) tileSprite(ctx, S.wall, lit ? '#73634f' : '#332c23', px, py, ts);
+    else { ctx.fillStyle = lit ? '#857360' : '#383128'; ctx.fillRect(px, py, ts, ts * 0.18); }
+    return;
+  }
+  ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.strokeRect(px + 0.5, py + 0.5, ts - 1, ts - 1);
+  if (hash(x, y) % 7 === 0) tileSprite(ctx, S.rubble, lit ? '#4d4233' : '#241f19', px, py, ts);
 }
 
 const FX_MS = 900, FLASH_MS = 320;
@@ -27,6 +89,7 @@ export function render(cv, aim, now = performance.now()) {
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = false; // keep pixel art crisp
   // Show about 23x15 tiles on a wide screen, fewer on a narrow one so tiles stay tappable.
   const cols = W < 700 ? 11 : 23, rows = 15;
   const ts = Math.max(16, Math.floor(Math.min(W / cols, H / rows)));
@@ -44,11 +107,8 @@ export function render(cv, aim, now = performance.now()) {
     const i = y * m.w + x;
     if (!r.seen[i]) continue;
     const lit = r.vis[i], wall = m.t[i] === WALL, px = x * ts - ox, py = y * ts - oy;
-    if (m.forest) { forestTile(ctx, m, x, y, px, py, ts, lit, wall); continue; }
-    ctx.fillStyle = wall ? (lit ? '#6e5f4b' : '#2f2921') : (lit ? '#3b3227' : '#1c1814');
-    ctx.fillRect(px, py, ts, ts);
-    if (wall) { ctx.fillStyle = lit ? '#857360' : '#383128'; ctx.fillRect(px, py, ts, ts * 0.18); }
-    else { ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.strokeRect(px + 0.5, py + 0.5, ts - 1, ts - 1); }
+    if (m.forest) forestTile(ctx, m, x, y, px, py, ts, lit, wall);
+    else stoneTile(ctx, x, y, px, py, ts, lit, wall);
   }
 
   const glyph = (x, y, ch, fill, ink, scale = 0.42) => {
@@ -61,29 +121,43 @@ export function render(cv, aim, now = performance.now()) {
     ctx.font = `bold ${Math.round(ts * scale * 1.2)}px system-ui, sans-serif`;
     ctx.fillText(ch, px, py + 1);
   };
+  // A sprite standing on a tile: a shadow, a dark outline so it reads on any
+  // ground, then the sprite in its colour. Falls back to a lettered disc.
+  const thing = (x, y, cell, color, ch, scale, ink = '#111') => {
+    if (!sheet.img || !cell) return glyph(x, y, ch, color, ink, scale * 0.48);
+    const n = Math.round(ts * scale), px = Math.round(x * ts - ox + (ts - n) / 2), py = Math.round(y * ts - oy + (ts - n) / 2);
+    ctx.fillStyle = 'rgba(0,0,0,.35)';
+    ctx.beginPath(); ctx.ellipse(px + n / 2, py + n * 0.92, n * 0.36, n * 0.1, 0, 0, 7); ctx.fill();
+    const dark = tinted(cell, '#0b0908'), o = Math.max(1, Math.round(n / 24));
+    for (const [dx, dy] of [[-o, 0], [o, 0], [0, -o], [0, o]]) ctx.drawImage(dark, px + dx, py + dy, n, n);
+    ctx.drawImage(tinted(cell, color), px, py, n, n);
+  };
+  const S = D.sprites;
   const seenAt = (x, y) => r.seen[y * m.w + x], visAt = (x, y) => r.vis[y * m.w + x];
 
   if (r.stairs && seenAt(r.stairs.x, r.stairs.y)) {
     const px = r.stairs.x * ts - ox, py = r.stairs.y * ts - oy;
-    ctx.fillStyle = '#d9b44a'; ctx.fillRect(px + 3, py + 3, ts - 6, ts - 6);
-    ctx.fillStyle = '#1a1408'; ctx.font = `bold ${Math.round(ts * 0.6)}px system-ui`; ctx.fillText('>', px + ts / 2, py + ts / 2 + 1);
+    if (sheet.img) { ctx.fillStyle = '#1a1408'; ctx.fillRect(px + 2, py + 2, ts - 4, ts - 4); thing(r.stairs.x, r.stairs.y, S.stairs, '#e8c050', '>', 0.8); }
+    else {
+      ctx.fillStyle = '#d9b44a'; ctx.fillRect(px + 3, py + 3, ts - 6, ts - 6);
+      ctx.fillStyle = '#1a1408'; ctx.font = `bold ${Math.round(ts * 0.6)}px system-ui`; ctx.fillText('>', px + ts / 2, py + ts / 2 + 1);
+    }
   }
   if (r.ground) { const g = r.ground; ctx.fillStyle = 'rgba(255,230,120,.16)';
     ctx.fillRect((g.x - g.radius) * ts - ox, (g.y - g.radius) * ts - oy, (2 * g.radius + 1) * ts, (2 * g.radius + 1) * ts); }
-  if (r.shrine && seenAt(r.shrine.x, r.shrine.y)) glyph(r.shrine.x, r.shrine.y, '+', '#f0e6a0', '#3a3010', 0.4);
-  if (r.npc && seenAt(r.npc.x, r.npc.y)) glyph(r.npc.x, r.npc.y, r.npc.glyph, r.npc.color, '#111', 0.38);
-  if (r.portal) glyph(r.portal.x, r.portal.y, 'O', '#8a5cf0', '#fff', 0.46);
+  if (r.shrine && seenAt(r.shrine.x, r.shrine.y)) thing(r.shrine.x, r.shrine.y, S.shrine, '#f0e6a0', '+', 0.8, '#3a3010');
+  if (r.npc && seenAt(r.npc.x, r.npc.y)) thing(r.npc.x, r.npc.y, S.npcs[r.npc.id], r.npc.color, r.npc.glyph, 0.85);
+  if (r.portal) thing(r.portal.x, r.portal.y, S.portal, '#b48cff', 'O', 0.95, '#fff');
   for (const it of r.items) {
     if (!visAt(it.x, it.y)) continue;
-    if (it.quest) glyph(it.x, it.y, '*', '#ff7a3a', '#fff', 0.3);
-    else if (it.gold) glyph(it.x, it.y, '$', '#e8c440', '#3a2a00', 0.28);
-    else if (it.gear) glyph(it.x, it.y, D.gear.bases[it.gear.base].glyph, D.gear.rarity[it.gear.rarity].color, '#111', 0.3);
-    else { const c = D.items.consumables[it.id]; glyph(it.x, it.y, c.glyph, c.color, '#fff', 0.28); }
+    if (it.quest) thing(it.x, it.y, S.questItem, '#ff7a3a', '*', 0.6, '#fff');
+    else if (it.gold) thing(it.x, it.y, S.gold, '#e8c440', '$', 0.6, '#3a2a00');
+    else if (it.gear) thing(it.x, it.y, S.gear[it.gear.base], D.gear.rarity[it.gear.rarity].color, D.gear.bases[it.gear.base].glyph, 0.62);
+    else { const c = D.items.consumables[it.id]; thing(it.x, it.y, S.consumables[it.id], c.color, c.glyph, 0.6, '#fff'); }
   }
   for (const mo of r.monsters) {
     if (!visAt(mo.x, mo.y)) continue;
-    const big = mo.def.boss ? 0.48 : 0.38;
-    glyph(mo.x, mo.y, mo.def.glyph, mo.def.color, '#111', big);
+    thing(mo.x, mo.y, S.monsters[mo.id], mo.def.color, mo.def.glyph, mo.def.boss ? 1 : 0.8);
     if (mo.hp < mo.def.hp) {
       const px = mo.x * ts - ox + ts * 0.15, py = mo.y * ts - oy + 2;
       ctx.fillStyle = '#300'; ctx.fillRect(px, py, ts * 0.7, 4);
@@ -93,7 +167,7 @@ export function render(cv, aim, now = performance.now()) {
     if (mo.weak) { ctx.fillStyle = '#c8a0ff'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('v', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.95); }
     if (mo.stun > 0) { ctx.fillStyle = '#ffe680'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('z', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.2); }
   }
-  glyph(r.p.x, r.p.y, '@', '#4aa3ff', '#04121f', 0.4);
+  thing(r.p.x, r.p.y, S.player, '#4fe3c1', '@', 0.84, '#04121f'); // teal: no item or monster uses it
 
   if (aim) drawAim(ctx, aim, ts, ox, oy);
   return drawFx(ctx, r, ts, ox, oy, W, H, now);

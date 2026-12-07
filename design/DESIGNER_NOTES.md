@@ -405,6 +405,13 @@ Trying this to start and seeing where it ends up (2026-12-06):
 - **Pixel art / sprites, kept simple.** Plan: small pixel grids drawn in
   code and kept as data, so the art is ours. A free CC0 tileset is an
   option if the designer wants it; record the source if so. (2026-12-06)
+- **Sprites: Kenney's 1-Bit Pack** (CC0, kenney.nl; licence kept in
+  `assets/kenney-1bit/License.txt`). (2026-12-07) The sheet is one colour,
+  so each sprite is tinted in code with the colour the data already gives
+  that monster, item rarity or potion. The hero is teal, a colour nothing
+  else uses. The sprite for each thing is picked in `data/sprites.json`;
+  anything without one falls back to the old lettered disc. Credit to
+  Kenney isn't required, but we give it in the README.
 
 ## How we're building it
 

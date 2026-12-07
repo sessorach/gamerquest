@@ -5,7 +5,7 @@ import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, 
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
-import { render, view } from './render.js';
+import { render, view, loadSprites } from './render.js';
 import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor } from './gear.js';
 
 const $ = id => document.getElementById(id);
@@ -496,6 +496,7 @@ window.addEventListener('resize', () => G.run && draw());
 (async () => {
   try {
     await loadData();
+    await loadSprites(); // if the sheet fails, the game falls back to drawn shapes
   } catch (err) {
     $('town').hidden = false;
     $('town').textContent = `Couldn't load the game data: ${err.message}`;
