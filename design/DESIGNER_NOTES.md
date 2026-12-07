@@ -829,6 +829,12 @@ has a ! until you've read it (controls and how things work).
     when you get them.
   - In the dungeon, the objectives list ticks off what you've finished
     ("✓ The Lost Pilgrim. Hand it in at the job board.").
+  - Bot check: XP and gold per run are unchanged (Warren 77 XP, 35 gold
+    without the Warren quest's 40 XP, now paid by the Captain; Briarwood
+    Warrior about 230 XP, 75 gold). The Briarwood got a bit harder,
+    first-run deaths 67% to 72% and runs to clear 2.23 to 2.52, because
+    hunt-bounty and objective XP no longer levels you up mid-run. Left as
+    is for now.
 - **The Captain warms up.** Before you've proved yourself he's gruff
   ("Mill's up the north road. Goblins are the short ones. Off you go."),
   and after the Warren he's friendlier. A little arc like that is fun now
