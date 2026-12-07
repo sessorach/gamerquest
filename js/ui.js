@@ -88,7 +88,7 @@ function showTown(note = '') {
         <ul class="help">
           <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile.</li>
           <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
-          <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll, <kbd>B</kbd> your bag (wear what you find).</li>
+          <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll, <kbd>B</kbd> your bag (wear what you find), <kbd>N</kbd> the minimap.</li>
           <li>A spare weapon can go in your off hand: your weapon hits add 40% of its damage, but you give up a shield or tome.</li>
           <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
           <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
@@ -292,6 +292,7 @@ function draw() {
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
+    `<button class="ab item ${G.save.minimap ? 'on' : ''}" data-map="1"><kbd>N</kbd><b>Map</b></button>` +
     (onStairs ? `<button class="ab go" data-go="1"><kbd>Enter</kbd><b>${r.portal ? 'Go home' : 'Descend'}</b></button>` : '');
   $('prompt').textContent = targeting ? `${targeting.name}: ${reach(targeting).toLowerCase()}. Pick a direction (keys or click), Esc to cancel.` : '';
   $('prompt').hidden = !targeting;
@@ -350,6 +351,7 @@ document.addEventListener('keydown', e => {
   if (e.code === 'Escape') { targeting = null; draw(); return; }
   if (targeting) return;
   if (e.code === 'KeyB') { e.preventDefault(); openBag(); return; }
+  if (e.code === 'KeyN') { e.preventDefault(); toggleMap(); return; }
   if (e.code === 'Space' || e.code === 'Period' || e.code === 'Numpad5') { e.preventDefault(); act(wait); return; }
   if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); act(interact); return; }
   for (const [id, c] of Object.entries(D.items.consumables)) if (e.code === `Key${c.key}`) { e.preventDefault(); act(() => usePotion(id)); return; }
@@ -363,9 +365,12 @@ $('bar').addEventListener('click', e => {
   else if (b.dataset.item) act(() => usePotion(b.dataset.item));
   else if (b.dataset.wait) act(wait);
   else if (b.dataset.bag) { openBag(); return; }
+  else if (b.dataset.map) toggleMap();
   else if (b.dataset.go) act(interact);
   $('cv').focus();
 });
+
+function toggleMap() { G.save.minimap = !G.save.minimap; writeSave({ ...G.save, equip: G.run.startEquip }); draw(); }
 
 // Click a tile: with an ability picked, aim it that way; next to you, step or
 // attack; further away, walk there until something comes into view.
@@ -373,6 +378,8 @@ $('cv').addEventListener('click', e => {
   const r = G.run;
   if (!r || r.over) return;
   const rect = $('cv').getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top, mm = view.mini;
+  if (mm && mx >= mm.x && mx <= mm.x + mm.w && my >= mm.y && my <= mm.y + mm.h) return; // a tap on the minimap isn't a move
   const tx = Math.floor((e.clientX - rect.left + view.ox) / view.ts), ty = Math.floor((e.clientY - rect.top + view.oy) / view.ts);
   const dx = Math.sign(tx - r.p.x), dy = Math.sign(ty - r.p.y);
   if (targeting) { if (dx || dy) direction([dx, dy]); return; }
@@ -402,6 +409,7 @@ function tipFor(b) {
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Leave the dungeon now and keep everything you found.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
+  if (b.dataset.map) return '<b>Map</b><div>Show or hide the minimap: where you\'ve been, what you\'ve spotted, and enemies in sight.</div>';
   if (b.dataset.bag) return '<b>Bag</b><div>Gear found on this run. You can put it on now; it takes a turn.</div>';
   if (b.dataset.wait) return '<b>Wait</b><div>Skip a turn. Nothing comes back while you wait.</div>';
   return '';

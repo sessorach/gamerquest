@@ -40,3 +40,4 @@ Settled the core design, then built a first playable dungeon run.
 - Gloves, a new gear slot for attack stats. Any one-handed weapon can go in your off hand: your weapon hits add 40% of its damage, at the cost of a shield or tome.
 - Talents: a Talents panel in town with the Adventurer's tree (16 talents in 7 tiers, run rewards and utility), free respec, and a testing switch that gives all 35 points.
 - Sprites: Kenney's 1-Bit Pack, tinted per monster, item rarity and potion. Brick walls, forest trees, and a teal hero.
+- Minimap in the top-right corner of dungeons: explored ground, stairs, portal, shrine and quest characters once seen, enemies in sight, and you. N or the Map button shows or hides it.

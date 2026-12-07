@@ -17,6 +17,7 @@ export function newSave() {
     qitems: {}, // quest items brought home, like the Fire Opal
     qabilities: [], // quest abilities earned
     talents: {}, // tree id -> { talent id: rank }
+    minimap: true, // shown in dungeons; N toggles it
     testTalents: false, // testing switch: the full pool of talent points
   };
 }

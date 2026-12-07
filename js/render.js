@@ -6,7 +6,8 @@ import { D } from './data.js';
 import { G, DIRS, abilityPath, blast } from './game.js';
 import { WALL } from './map.js';
 
-export const view = { ts: 32, ox: 0, oy: 0 };
+// mini: where the minimap was drawn ({x, y, w, h} in CSS pixels), or null; clicks there don't move you.
+export const view = { ts: 32, ox: 0, oy: 0, mini: null };
 
 // ---- sprites ----
 
@@ -170,7 +171,37 @@ export function render(cv, aim, now = performance.now()) {
   thing(r.p.x, r.p.y, S.player, '#4fe3c1', '@', 0.84, '#04121f'); // teal: no item or monster uses it
 
   if (aim) drawAim(ctx, aim, ts, ox, oy);
-  return drawFx(ctx, r, ts, ox, oy, W, H, now);
+  const busy = drawFx(ctx, r, ts, ox, oy, W, H, now);
+  view.mini = G.save.minimap ? drawMinimap(ctx, r, W) : null;
+  return busy;
+}
+
+// The minimap, top right: what you've explored, landmarks you've seen,
+// enemies in sight right now, and you.
+function drawMinimap(ctx, r, W) {
+  const m = r.map, c = W < 700 ? 3 : 4, pad = 6, w = m.w * c, h = m.h * c;
+  const x0 = W - w - pad - 10, y0 = 10;
+  ctx.fillStyle = 'rgba(11,9,8,.82)';
+  ctx.fillRect(x0 - pad, y0 - pad, w + 2 * pad, h + 2 * pad);
+  ctx.strokeStyle = '#3a3026';
+  ctx.strokeRect(x0 - pad + 0.5, y0 - pad + 0.5, w + 2 * pad - 1, h + 2 * pad - 1);
+  const [floor, wall] = m.forest ? ['#3d5532', '#1c2a16'] : ['#6a5a46', '#2c251d'];
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+    const i = y * m.w + x;
+    if (!r.seen[i]) continue;
+    ctx.fillStyle = m.t[i] === WALL ? wall : floor;
+    ctx.fillRect(x0 + x * c, y0 + y * c, c, c);
+  }
+  // Landmarks get a slightly bigger dot than one tile so they stand out.
+  const dot = (x, y, color, k = 1.6) => { ctx.fillStyle = color; const s = c * k; ctx.fillRect(x0 + x * c + c / 2 - s / 2, y0 + y * c + c / 2 - s / 2, s, s); };
+  const seen = p => p && r.seen[p.y * m.w + p.x];
+  if (seen(r.stairs)) dot(r.stairs.x, r.stairs.y, '#e8c050', 2);
+  if (r.portal) dot(r.portal.x, r.portal.y, '#b48cff', 2);
+  if (seen(r.shrine)) dot(r.shrine.x, r.shrine.y, '#f0e6a0');
+  if (seen(r.npc)) dot(r.npc.x, r.npc.y, r.npc.color);
+  for (const mo of r.monsters) if (r.vis[mo.y * m.w + mo.x]) dot(mo.x, mo.y, '#ff5a4a', mo.def.boss ? 2.2 : 1.4);
+  dot(r.p.x, r.p.y, '#4fe3c1', 2);
+  return { x: x0 - pad, y: y0 - pad, w: w + 2 * pad, h: h + 2 * pad };
 }
 
 // Every direction the ability could go, like a sea mine's spikes, with the
