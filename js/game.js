@@ -8,6 +8,7 @@ import { makeItem, makeUnique, startingWeapon, slotsFor } from './gear.js';
 import { complete } from './quests.js';
 import { talentEffects } from './talents.js';
 import { restock } from './smith.js';
+import { P, floorLevel, damageAt, armorCut } from './scale.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
 export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
@@ -52,9 +53,10 @@ export function computeStats(s) {
   }
   // With splitClassStats, the active classes share out their Health and mana
   // growth (Adventurer's is its own), so a second class adds abilities, not bulk.
-  const share = t.splitClassStats ? 1 / Math.max(1, s.active.length) : 1;
+  // Adventurer grows with character level, the other classes with their own.
+  const share = t.splitClassStats ? 1 / Math.max(1, s.active.length) : 1, charL = levelFor(s.totalXp || 0);
   for (const id of classList(s)) {
-    const c = D.classes[id], L = levelFor(s.xp[id] || 0), p = c.perLevel, k = id === 'adventurer' ? 1 : share;
+    const c = D.classes[id], L = id === 'adventurer' ? charL : levelFor(s.xp[id] || 0), p = c.perLevel, k = id === 'adventurer' ? 1 : share;
     st.maxHp += Math.round((p.hp || 0) * L * k);
     st.maxMana += Math.round((p.mana || 0) * L * k);
     const bonus = Math.floor((p.damage || 0) * L);
@@ -68,7 +70,7 @@ export function computeStats(s) {
     st.burningBonus += c.passive?.burningBonus || 0;
     st.overflow ||= !!c.passive?.overflow;
     // Adventurer's abilities come with character level, the rest with class level.
-    const gateL = id === 'adventurer' ? levelFor(s.totalXp) : L;
+    const gateL = L;
     for (const a of c.abilities) st.abilities.push({ ...a, cls: id,
       locked: a.quest ? !s.qabilities.includes(a.id) : gateL < a.level,
       gate: a.quest ? 'Earned from a quest on the town board' : `Unlocks at ${id === 'adventurer' ? 'character' : c.name} level ${a.level}` });
@@ -78,14 +80,20 @@ export function computeStats(s) {
   st.maxHp += tal.maxHp || 0;
   st.crit += tal.crit || 0;
   st.dodge += tal.dodge || 0;
-  for (const a of st.abilities) talentAbility(a, tal);
+  for (const a of st.abilities) {
+    // Bandage grows with character level, like the monsters it's patching you up after.
+    if (a.id === 'bandage') { a.heal = Math.round(a.heal * P(charL)); a.desc = `Heal ${a.heal} Health. Cheap, but small.`; }
+    talentAbility(a, tal);
+  }
   st.armor = Math.floor(armor);
+  st.crit = Math.min(t.critCap, st.crit);
+  st.dodge = Math.min(t.dodgeCap, st.dodge);
   return st;
 }
 
 // Talents that change an ability (only Adventurer's so far). Abilities here are copies, so editing is safe.
 function talentAbility(a, tal) {
-  if (a.id === 'throw' && tal.sling) { a.range += 2; a.stun = 1; a.desc = `Hit the first enemy in a line, up to ${a.range} tiles away, and daze it for 1 turn. Free, but slow to recharge.`; }
+  if (a.id === 'throw' && tal.sling) { a.range += 2; a.stun = 1; a.desc = `Hit the first enemy in a line, up to ${a.range} tiles away, for half your weapon damage, and daze it for 1 turn. Free, but slow to recharge.`; }
   if (a.id === 'bandage' && tal.bandageHeal) { a.heal += tal.bandageHeal; a.desc = `Heal ${a.heal} Health. Cheap, but small.`; }
   if (a.id === 'power' && tal.powerStrike) { a.power = Math.round(a.power * (1 + tal.powerStrike) * 100) / 100; a.desc += ` (Old Hand: ${Math.round(tal.powerStrike * 100)}% harder.)`; }
   if (a.id === 'breath' && tal.breath) { a.manaGain += tal.breath; a.desc = `Gain ${a.manaGain} mana. Recharges after 3 kills, not over time.`; }
@@ -103,6 +111,7 @@ const itemAt = (x, y) => R().items.find(i => i.x === x && i.y === y);
 const name = m => m.def.name;
 const tal = () => G.stats.tal;
 // Gear found on a run, with the Treasure Hunter and Keen Eye talents applied.
+export const floorLvl = () => floorLevel(R().dungeon, R().floor);
 const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, tal().luck || 0);
 export const needsDir = a => ['melee', 'line', 'charge', 'ball'].includes(a.shape);
 
@@ -179,7 +188,7 @@ function newFloor() {
   for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor }); }
   for (let i = 0; i < f.items; i++) { const p = free(); if (p) r.items.push({ ...p, id: weighted(D.items.drops) }); }
   if (chance(tal().forager || 0)) { const p = free(); if (p) r.items.push({ ...p, id: weighted({ health: 1, mana: 1 }) }); }
-  for (let i = 0; i < D.gear.floorItems; i++) { const p = free(); if (p) r.items.push({ ...p, gear: findGear(r.floor + 1) }); }
+  for (let i = 0; i < D.gear.floorItems; i++) { const p = free(); if (p) r.items.push({ ...p, gear: findGear(floorLvl()) }); }
   // Quest things: a character to meet (until their quest is done), or a shrine for an accepted quest.
   const qs = G.save.quests;
   for (const [id, fl] of Object.entries(r.questFloor)) {
@@ -193,8 +202,15 @@ function newFloor() {
   if (tal().scout && r.stairs) { r.seen[at(r.stairs.x, r.stairs.y)] = 1; log('You know where the stairs are.'); }
 }
 
+// A monster's stats are written at level 5 and grow with the floor's level.
+export function monsterAt(id, lvl) {
+  const b = D.monsters[id], k = P(lvl);
+  return { ...b, lvl, hp: Math.max(1, Math.round(b.hp * k)), damage: damageAt(b.damage, lvl),
+    armor: Math.round((b.armor || 0) * k), xp: Math.max(1, Math.round(b.xp * k)) };
+}
+
 function spawnMonster(id, x, y, pack = 0) {
-  const def = D.monsters[id], m = { id, def, x, y, hp: def.hp, awake: false, stun: 0, summoned: false, pack };
+  const def = monsterAt(id, floorLvl()), m = { id, def, x, y, hp: def.hp, awake: false, stun: 0, summoned: false, pack };
   R().monsters.push(m);
   return m;
 }
@@ -327,7 +343,7 @@ function strike(m, power, fixed, fx = {}) {
   log(`${crit ? 'Critical! ' : ''}You hit the ${name(m)} for ${d}.`, crit ? 'crit' : '');
   if (m.hp <= 0) { kill(m); return true; }
   if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); emit(m, 'stunned', '#ffe680'); }
-  if (fx.burn) ignite(m, fx.burn);
+  if (fx.burn) ignite(m, burnWith(fx));
   const s = m.def.summon;
   if (s && !m.summoned && m.hp <= m.def.hp * s.at) {
     m.summoned = true;
@@ -336,6 +352,9 @@ function strike(m, power, fixed, fx = {}) {
   }
   return true;
 }
+
+// Burn ticks carry a third of the caster's spell bonus.
+const burnWith = fx => ({ ...fx.burn, dmg: fx.burn.dmg + Math.round((fx.bonus || 0) / 3) });
 
 function ignite(m, burn) {
   m.burn = { dmg: Math.max(m.burn?.dmg || 0, burn.dmg), turns: Math.max(m.burn?.turns || 0, burn.turns) };
@@ -371,14 +390,14 @@ function kill(m) {
     r.portal = { x: m.x, y: m.y };
     // The boss drops its share of loot around where it fell: better than usual, sometimes its own unique.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y));
-    const loot = Array.from({ length: D.gear.bossDrops }, () => findGear(r.floor + 2, 'magic'));
-    if (tal().fortune) loot.push(findGear(r.floor + 2, 'rare'));
+    const loot = Array.from({ length: D.gear.bossDrops }, () => findGear(m.def.lvl + 1, 'magic'));
+    if (tal().fortune) loot.push(findGear(m.def.lvl + 1, 'rare'));
     const u = m.def.unique;
-    if (u && chance(u.chance)) loot.push(makeUnique(u.id, r.floor + 2 + (tal().ilvl || 0)));
+    if (u && chance(u.chance)) loot.push(makeUnique(u.id, m.def.lvl + 1 + (tal().ilvl || 0)));
     loot.forEach((g, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], gear: g }));
     log(`A way home opens where the ${name(m)} fell.`, 'big');
   } else if (!itemAt(m.x, m.y)) {
-    if (chance(D.gear.dropChance)) r.items.push({ x: m.x, y: m.y, gear: findGear(r.floor + 1) });
+    if (chance(D.gear.dropChance)) r.items.push({ x: m.x, y: m.y, gear: findGear(m.def.lvl) });
     else if (chance(D.tuning.dropChance)) r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
   }
 }
@@ -490,7 +509,7 @@ export function useAbility(a, dir) {
     if (!target) { log('No target that way.'); return false; }
     if (a.shape === 'charge') for (let i = 0; i < tiles.length - 1; i++) stepTo(r.p.x + dx, r.p.y + dy);
     // An ability with no hit (Immolate) only sets its target alight.
-    if (!a.damage && !a.power) { ignite(target, a.burn); wake(target); emit(target, 'burning', '#ff8a3a'); log(`The ${name(target)} catches fire.`); }
+    if (!a.damage && !a.power) { ignite(target, burnWith(fx)); wake(target); emit(target, 'burning', '#ff8a3a'); log(`The ${name(target)} catches fire.`); }
     else strike(target, a.power, a.damage, fx);
     done = true;
   }
@@ -634,7 +653,7 @@ function monsterAttack(m, shot = false) {
   if (chance(G.stats.dodge)) { log(`You dodge the ${name(m)}'s ${shot ? 'arrow' : 'attack'}.`, 'good'); emit(null, 'dodge', '#c8c0b0'); return; }
   let dmg = rint(m.def.damage[0], m.def.damage[1]);
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
-  dmg = Math.max(1, dmg - G.stats.armor);
+  dmg = Math.max(1, Math.round(dmg * (1 - armorCut(G.stats.armor, m.def.lvl))));
   if (r.brace) { dmg = Math.max(1, Math.round(dmg * r.brace.mult)); gainMana(r.brace.mana); }
   if (r.ward) {
     const soak = Math.min(r.ward, dmg);

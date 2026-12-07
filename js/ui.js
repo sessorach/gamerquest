@@ -9,6 +9,7 @@ import { render, renderTown, view, loadSprites } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
 import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor, canReforge } from './gear.js';
+import { armorCut } from './scale.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -157,6 +158,7 @@ function helpHtml() {
       <li>A spare weapon can go in your off hand: your weapon hits add 40% of its damage, but you give up a shield or tome.</li>
       <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
       <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
+      <li>Armor takes a share off every hit, less against tougher monsters, and never more than 60%. Every hit still does at least 1.</li>
       <li>In town: your cottage holds your gear, the training hall your classes and talents, the smithy sells and reforges gear, and the board has quests.</li>
     </ul>
     <button class="link" id="reset">Start over (wipe save)</button>`;
@@ -182,7 +184,9 @@ function compare(it, slot = it.slot, where = '') {
   const diffs = [['maxHp', 'Health'], ['maxMana', 'mana'], ['armor', 'armor']].map(([k, l]) => [after[k] - before[k], l])
     .concat([[Math.round(100 * (after.crit - before.crit)), '% crit'], [Math.round(100 * (after.dodge - before.dodge)), '% dodge'],
       [avgWeapon(after) - avgWeapon(before), ' avg damage'], [after.spellAll - before.spellAll, ' spell damage'],
-      [after.manaOnKill - before.manaOnKill, ' mana per kill']])
+      [after.manaOnKill - before.manaOnKill, ' mana per kill'],
+      // Armor turns away a share of each hit; shown against monsters of the item's own level.
+      [Math.round(100 * (armorCut(after.armor, it.ilvl || 1) - armorCut(before.armor, it.ilvl || 1))), `% less damage from level ${it.ilvl || 1} foes`]])
     .filter(([d]) => d).map(([d, l]) => `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${Math.round(d * 10) / 10}${l.startsWith(' ') || l.startsWith('%') ? l : ' ' + l}</span>`);
   return diffs.length ? `<div class="cmp">${where ? `In ${esc(where)}: ` : 'vs. worn: '}${diffs.join(' ')}</div>` : '';
 }

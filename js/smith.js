@@ -7,11 +7,12 @@ import { makeItem, reforge, canReforge, sellPrice } from './gear.js';
 
 const S = () => D.town.smith;
 
-// How good the smith's wares are: a dungeon's deepest drops, for the
-// furthest dungeon you've cleared (or the first one, before any clear).
+// How good the smith's wares are: the top of the furthest cleared dungeon's
+// level range, or the middle of the first dungeon's before any clear.
 export function smithIlvl(s) {
-  let best = 2;
-  for (const [id, d] of Object.entries(D.dungeons)) if (s.clears[id]) best = Math.max(best, d.floors.length + 1);
+  const [lo, hi] = Object.values(D.dungeons)[0].levels;
+  let best = Math.floor((lo + hi) / 2);
+  for (const [id, d] of Object.entries(D.dungeons)) if (s.clears[id]) best = Math.max(best, d.levels[1]);
   return best;
 }
 

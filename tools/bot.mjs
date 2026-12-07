@@ -119,7 +119,7 @@ const firstRun = { death: 0, victory: 0, timeout: 0 }, deathFloor = {}, runsToWi
 // Between runs: wear any upgrades, sell the rest, then buy health potions.
 function prep() {
   if (!process.env.NOGEAR) {
-    const score = st => st.maxHp + 0.6 * st.maxMana + 5 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll + 4 * st.manaOnKill + 6 * st.manaOnHit;
+    const score = st => st.maxHp + 0.6 * st.maxMana + 4 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll + 4 * st.manaOnKill + 6 * st.manaOnHit;
     for (const it of [...G.save.stash]) {
       G.save.stash.splice(G.save.stash.indexOf(it), 1);
       // Try each place the item can go (a weapon fits either hand); keep the best if it beats what's worn.

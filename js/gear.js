@@ -2,16 +2,11 @@
 // pool of stats. All numbers live in data/gear.json.
 import { D } from './data.js';
 import { rint, pick, weighted } from './rng.js';
+import { statAt, statsAt, damageAt } from './scale.js';
 
-const WHOLE = new Set(['maxHp', 'maxMana', 'armor', 'damage', 'spell', 'manaOnKill']);
 const RARE_WORDS = ['Grim', 'Bright', 'Old', 'Hollow', 'Bitter', 'Iron', 'Ashen', 'Lucky', 'Storm', 'Quiet'];
 let counter = 0;
 const uid = () => `${Date.now().toString(36)}-${(counter++).toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-
-const scaled = (stat, [base, per], ilvl) => {
-  const v = base + per * (ilvl - 1);
-  return WHOLE.has(stat) ? Math.round(v) : Math.round(v * 1000) / 1000;
-};
 
 export const startingWeapon = () => ({ uid: 'start', base: 'shortsword', slot: 'weapon', rarity: 'normal', ilvl: 0,
   name: D.items.startWeapon.name, damage: [...D.items.startWeapon.damage], stats: {}, affixes: [] });
@@ -34,7 +29,7 @@ export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null) {
   // A plain ring or amulet would do nothing at all, so those always roll at least one bonus.
   if (rarity === 'normal' && !b.stats) rarity = 'magic';
   const item = { uid: uid(), base: baseId, slot: b.slot, rarity, ilvl, stats: {}, affixes: [] };
-  if (b.damage) { const k = Math.floor((ilvl - 1) / 2); item.damage = [b.damage[0] + k, b.damage[1] + k]; }
+  if (b.damage) item.damage = damageAt(b.damage, ilvl);
   rollAffixes(item);
   return item;
 }
@@ -42,14 +37,14 @@ export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null) {
 // The base's own stats plus a fresh set of bonuses for the item's rarity.
 function rollAffixes(item) {
   const g = D.gear, b = g.bases[item.base];
-  item.stats = { ...(b.stats || {}) };
+  item.stats = statsAt(b.stats, item.ilvl);
   item.affixes = [];
   const pool = Object.entries(g.affixes).filter(([, a]) => !a.slots || a.slots.includes(b.slot));
   const [lo, hi] = g.rarity[item.rarity].affixes;
   for (let n = rint(lo, hi); n > 0 && pool.length; n--) {
     const [id, a] = pool.splice(rint(0, pool.length - 1), 1)[0];
     item.affixes.push(id);
-    item.stats[a.stat] = (item.stats[a.stat] || 0) + scaled(a.stat, a.value, item.ilvl);
+    item.stats[a.stat] = (item.stats[a.stat] || 0) + statAt(a.stat, a.value, item.ilvl);
   }
   item.name = nameFor(item);
 }
@@ -62,7 +57,7 @@ export function reforge(it) { if (canReforge(it)) rollAffixes(it); return it; }
 export function makeUnique(id, ilvl) {
   const u = D.gear.uniques[id], b = D.gear.bases[u.base];
   return { uid: uid(), base: u.base, slot: b.slot, rarity: 'unique', unique: id, ilvl, name: u.name,
-    stats: { ...(b.stats || {}), ...u.stats }, damage: u.damage || b.damage, affixes: [] };
+    stats: statsAt({ ...(b.stats || {}), ...u.stats }, ilvl), damage: (u.damage || b.damage) && damageAt(u.damage || b.damage, ilvl), affixes: [] };
 }
 
 function nameFor(item) {

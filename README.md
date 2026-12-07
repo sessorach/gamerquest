@@ -43,3 +43,4 @@ Settled the core design, then built a first playable dungeon run.
 - Minimap in the top-right corner of dungeons: explored ground, stairs, portal, shrine and quest characters once seen, enemies in sight, and you. N or the Map button shows or hides it.
 - Town: Millbrook, a small village you walk around. Buildings replace the old town page: your cottage (gear), the general store, the training hall (classes and talents), the quest board, and gates to each dungeon.
 - The smithy: gear for sale that changes after every run, gambling on an unknown item for a slot, and reforging an item's bonuses.
+- Scaling up to level 40: each dungeon has a level range, monsters and loot grow on one power curve, levels give much less and gear much more, armor takes a share off each hit, and crit and dodge are capped. Throw Rock now hits for half your weapon damage, and Bandage grows with your level.

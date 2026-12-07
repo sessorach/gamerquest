@@ -22,6 +22,8 @@ decision record; my habits go here.
     hooks (shrines, characters, quest drops, trials) are in `game.js`.
   - `js/town.js`: the walkable town map (layout and places in `data/town.json`).
     `js/smith.js`: the smithy's stock, gambling and reforging.
+  - `js/scale.js`: the power curve (monster, weapon and gear growth by
+    level), dungeon floor levels, gear stat specs and the armor share.
   - `js/talents.js`: talent points, tier rules and adding up effects. Where
     each effect acts is in `game.js` (`G.stats.tal`).
 - `js/render.js` draws with sprites from `assets/kenney-1bit/` (CC0), tinted

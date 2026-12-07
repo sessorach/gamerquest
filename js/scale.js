@@ -1,0 +1,45 @@
+// How the game grows from level 1 to 40. One power curve scales monster
+// Health and damage, weapon damage and most gear bonuses; mana grows on a
+// gentler half curve. Both are 1.0 at level 5, where base numbers in the data
+// files are written. Numbers live in data/tuning.json under "power".
+import { D } from './data.js';
+
+// P(5) = 1, P(40) ≈ 3.9 with the defaults [7, 12].
+export const P = L => { const [a, b] = D.tuning.power; return (L + a) / b; };
+export const H = L => (1 + P(L)) / 2;
+
+// Round halves down, so 2.5 → 2 and 7.75 → 8.
+const roundDown = x => Math.ceil(x - 0.5);
+
+// A dungeon's floors spread evenly across its level range: [1, 4] over three floors is 1, 2, 4.
+export function floorLevel(dungeon, f) {
+  const [lo, hi] = dungeon.levels, n = dungeon.floors.length;
+  return n < 2 ? hi : roundDown(lo + (hi - lo) * f / (n - 1));
+}
+
+// A stat value at an item level, from its spec in data/gear.json:
+//   a number       stays the same at every level
+//   { p: 6 }       6 × P(ilvl)
+//   { h: 3 }       3 × H(ilvl)
+//   { base, per }  base + per × ilvl
+//   { base, every } base + 1 for every `every` item levels
+const WHOLE = new Set(['maxHp', 'maxMana', 'armor', 'damage', 'spell', 'manaOnKill', 'wardOnHurt', 'manaOnHitBurning']);
+export function statAt(stat, spec, ilvl) {
+  let v;
+  if (typeof spec === 'number') v = spec;
+  else if (spec.p != null) v = spec.p * P(ilvl);
+  else if (spec.h != null) v = spec.h * H(ilvl);
+  else if (spec.every != null) v = spec.base + Math.floor(ilvl / spec.every);
+  else v = spec.base + spec.per * ilvl;
+  return WHOLE.has(stat) ? Math.max(1, Math.round(v)) : Math.round(v * 1000) / 1000;
+}
+export const statsAt = (specs, ilvl) => Object.fromEntries(Object.entries(specs || {}).map(([k, s]) => [k, statAt(k, s, ilvl)]));
+
+// Weapon damage: the base range (written at level 5) times P, at least 1.
+export const damageAt = (d, L) => [Math.max(1, Math.round(d[0] * P(L))), Math.max(1, Math.round(d[1] * P(L)))];
+
+// Armor turns away a share of each hit, smaller against higher-level monsters.
+export function armorCut(armor, mlvl) {
+  const t = D.tuning;
+  return Math.min(t.armorCap, armor / (armor + t.armorK * P(mlvl)));
+}

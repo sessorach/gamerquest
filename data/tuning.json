@@ -1,6 +1,6 @@
 {
-  "baseHp": 20,
-  "baseMana": 10,
+  "baseHp": 30,
+  "baseMana": 12,
   "baseCrit": 0.05,
   "baseDodge": 0.03,
   "critMult": 2,
@@ -13,5 +13,14 @@
   ],
   "viewRadius": 8,
   "dropChance": 0.08,
-  "splitClassStats": true
+  "splitClassStats": true,
+  "power": [
+    7,
+    12
+  ],
+  "armorK": 10,
+  "armorCap": 0.6,
+  "critCap": 0.35,
+  "dodgeCap": 0.3,
+  "maxLevel": 40
 }

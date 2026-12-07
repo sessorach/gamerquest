@@ -422,7 +422,7 @@ Trying this to start and seeing where it ends up (2026-12-06):
 
 ## Scaling
 
-**Target scale (2026-12-07; formulas still to work out).** Measured first:
+**Target scale (2026-12-07).** Measured first:
 with today's straight-line formulas, gear at item level 40 would give
 60%+ crit and dodge, +24 mana per kill, and armor that zeroes most hits,
 and levels alone already grow Health about 5.5x. The target instead:
@@ -446,6 +446,58 @@ and levels alone already grow Health about 5.5x. The target instead:
   stats and item level; armor becomes a percentage reduction weighed
   against the monster's level, not flat subtraction; flat heals grow
   about 4x to keep pace with Health.
+
+**The formulas (built 2026-12-07; code in `js/scale.js`).**
+
+- **One power curve, P(L) = (L + 7) / 12:** 0.67 at level 1, 1.0 at 5,
+  2.25 at 20, 3.9 at 40 (the two numbers are `power` in `tuning.json`).
+  A gentler curve for mana, H = (1 + P) / 2, about 2.5x by level 40.
+  Data files write monster stats and weapon damage **as at level 5**; the
+  curve does the rest.
+- **Max level 40.** Each dungeon has a level range that overlaps the
+  next one slightly: Warren 1-4, Briarwood 4-9, then planned 8-13,
+  12-17, 16-21, 20-25, 24-29, 28-33, 32-37, 36-40. Floors spread evenly
+  across the range (Warren floors are 1, 2, 4; Briarwood 4, 5, 6, 8, 9).
+- **Monsters:** Health, damage, armor and XP are their level-5 numbers
+  times P of the floor's level. XP grows with it, so levelling keeps
+  pace with the steeper XP curve.
+- **Loot:** an item's level is the level of the monster or floor it came
+  from; bosses drop one level higher. The smithy sells at the top of the
+  furthest cleared dungeon's range (level 2 before any clear).
+- **Player levels:** base 30 Health, 12 mana, 5% crit, 3% dodge.
+  Adventurer per character level: 0.6 Health, 0.1 mana, 0.1% crit.
+  Warrior per class level: 0.3 Health, 0.1 armor, 0.15 weapon damage.
+  Pyromancer: 0.15 mana, 0.1 spell damage. Priest: 0.2 Health, 0.1
+  mana, 0.1 spell damage. Two classes still share their Health and mana.
+- **Gear:** weapon damage is its level-5 range times P (Short Sword 4-6,
+  Hand Axe 3-8, Mace 5-6 at level 5). Bonuses: Health 6P, mana 3H, armor
+  1.5P, weapon damage 0.8P, spell damage 1.25P, crit and dodge 2.5% +
+  0.05% per item level, mana per kill 1 (2 from item level 30, weapon,
+  ring and amulet only), mana per hit 0.5 + 0.0125 per item level. Bases:
+  Buckler 1.5P armor, Tome 3H mana, Cap 3P Health, Jerkin 5P Health,
+  Chain Shirt 2P armor; Gloves and Boots a fixed 2% crit or dodge.
+  Uniques' Health and Guard grow with P; their percentages stay fixed.
+- **Caps:** crit 35%, dodge 30%.
+- **Armor is a share now:** a hit loses armor / (armor + 10 x P(monster
+  level)) of its damage, at most 60%, and always does at least 1. 5 armor
+  turns away 33% from a level-5 monster but only 11% from a level-40 one,
+  so armor has to keep up with the dungeon.
+- **Abilities:** Throw Rock hits for half your weapon damage instead of a
+  fixed 1-3. Bandage heals 4 x P(character level). Burn ticks add a third
+  of your spell bonus. Other spells, heals and Guard stay base + spell
+  bonus.
+- **Tuning against the bot (2026-12-07).** Same sample sizes, old vs new:
+  Warren first-run deaths 59% vs 57%, runs to clear 2.5 vs 2.8;
+  Briarwood as a Warrior 70% vs 55%, 2.6 vs 2.3; as a Pyromancer about
+  the same (70%, ~3.5). To get there the Briarwood monsters' level-5
+  numbers ended up about 40% below a straight conversion (a wolf is 5.5
+  Health, 1-2 damage at level 5), because at those levels a player
+  grows much less than P: most Health is still the flat base, and the
+  Warrior no longer gains +0.5 damage and +5 Health a level. Expect each
+  new dungeon's monsters to be set against what a player actually has
+  there, checked with the bot, rather than trusting the raw curve.
+- **Old saves** keep the stats their items rolled with; new drops use
+  the new curves.
 
 ## Art and presentation
 

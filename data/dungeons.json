@@ -1,6 +1,7 @@
 {
   "warren": {
     "name": "The Goblin Warren",
+    "levels": [1, 4],
     "blurb": "Three floors of tunnels under the old mill, with the Goblin Chief at the bottom. Your first run.",
     "size": [48, 34],
     "rooms": 9,
@@ -12,6 +13,7 @@
   },
   "briarwood": {
     "name": "The Briarwood",
+    "levels": [4, 9],
     "blurb": "Five floors of forest held by bandits and their wolves. The Bandit Captain waits at the far end.",
     "requires": "warren",
     "map": "forest",

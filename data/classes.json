@@ -2,11 +2,11 @@
   "adventurer": {
     "name": "Adventurer",
     "color": "#c9b48a",
-    "perLevel": {"hp": 3, "mana": 1, "crit": 0.005},
+    "perLevel": {"hp": 0.6, "mana": 0.1, "crit": 0.001},
     "passiveDesc": "Always active. A little Health, mana and crit per level. Its abilities are weak versions of what other classes do well, and come at character levels 1-5.",
     "abilities": [
-      {"id": "throw", "name": "Throw Rock", "level": 1, "mana": 0, "cooldown": 4, "shape": "line", "range": 5, "damage": [1, 3],
-        "desc": "Hit the first enemy in a line, up to 5 tiles away. Free, but slow to recharge." },
+      {"id": "throw", "name": "Throw Rock", "level": 1, "mana": 0, "cooldown": 4, "shape": "line", "range": 5, "power": 0.5,
+        "desc": "Hit the first enemy in a line, up to 5 tiles away, for half your weapon damage. Free, but slow to recharge." },
       {"id": "bandage", "name": "Bandage", "level": 2, "mana": 3, "cooldown": 2, "shape": "self", "heal": 4,
         "desc": "Heal 4 Health. Cheap, but small." },
       {"id": "power", "name": "Power Strike", "level": 3, "mana": 3, "cooldown": 0, "shape": "melee", "power": 1.3,
@@ -20,7 +20,7 @@
   "warrior": {
     "name": "Warrior",
     "color": "#d0704a",
-    "perLevel": {"hp": 5, "mana": 1, "damage": 0.5, "armor": 0.2},
+    "perLevel": {"hp": 0.3, "armor": 0.1, "damage": 0.15},
     "passive": {"manaOnHurt": 1},
     "passiveDesc": "The defensive engine. Passive: gain 1 mana each time an attack hits you. Built to endure a fight and control enemies.",
     "abilities": [
@@ -39,7 +39,7 @@
   "pyromancer": {
     "name": "Pyromancer",
     "color": "#e8642c",
-    "perLevel": {"hp": 3, "mana": 3, "spell": 0.75},
+    "perLevel": {"mana": 0.15, "spell": 0.1},
     "passive": {"burningBonus": 2},
     "passiveDesc": "Spender: area damage and Burning, for the most mana. Passive: your hits do 2 extra damage to Burning enemies.",
     "abilities": [
@@ -58,7 +58,7 @@
   "priest": {
     "name": "Priest",
     "color": "#f0e6a0",
-    "perLevel": {"hp": 4, "mana": 2, "spell": 0.75},
+    "perLevel": {"hp": 0.2, "mana": 0.1, "spell": 0.1},
     "passive": {"overflow": true},
     "passiveDesc": "Healing and holy damage, both pricey in mana. Passive: healing past full Health becomes Guard, if you have no Guard already. Heals grow with Priest level.",
     "abilities": [
