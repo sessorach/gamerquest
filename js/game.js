@@ -164,6 +164,32 @@ export function startRun(dungeonId) {
   newFloor();
 }
 
+// A run in progress, as plain data for the save, so a reload or a crash picks
+// up on the same turn. It's written after every action, and a death is
+// written the moment it happens, so reloading can't undo one.
+const packStr = a => Array.from(a).join(''), unpack = str => Uint8Array.from(str, Number);
+export function runSnapshot() {
+  const r = R(), { dungeon, fx, say, vis, map, seen, monsters, ...rest } = r;
+  return { ...rest, log: r.log.slice(-30), equip: { ...G.save.equip },
+    map: { ...map, t: packStr(map.t) }, seen: packStr(seen),
+    monsters: monsters.map(({ def, ...m }) => ({ ...m, lvl: def.lvl })) };
+}
+
+// The save keeps the gear you came in with (a death puts it back); the run carries what you wear now.
+export function saveRun() { if (G.run && !G.run.over) writeSave({ ...G.save, equip: G.run.startEquip, run: runSnapshot() }); }
+
+export function resumeRun(snap) {
+  const { equip, map, seen, monsters, ...rest } = snap;
+  G.save.equip = equip;
+  G.stats = computeStats(G.save);
+  G.run = { ...rest, dungeon: D.dungeons[snap.dungeonId], fx: [], say: null,
+    map: { ...map, t: unpack(map.t) }, seen: unpack(seen), vis: new Uint8Array(map.w * map.h),
+    monsters: monsters.map(({ lvl, ...m }) => ({ ...m, def: monsterAt(m.id, lvl) })) };
+  packIds = Math.max(packIds, ...G.run.monsters.map(m => m.pack || 0));
+  updateFov();
+  log('You pick up where you left off.', 'big');
+}
+
 // Which floor each dungeon-placed quest thing (a character, a shrine) shows up on this run.
 function questFloors(dungeonId) {
   const out = {};
@@ -375,7 +401,7 @@ function takeJob(o) {
   const r = R(), s = G.save, { got, done, reward, ...job } = o;
   (s.found ||= {})[r.dungeonId] = { ...job, met: true };
   log(`New job: ${o.kind === 'return' ? `the ${o.npc.name}'s ${o.item}` : `get the ${o.item} home`}. It pays once you're out of the dungeon.`, 'loot');
-  writeSave({ ...s, equip: r.startEquip });
+  saveRun();
 }
 
 // Someone talking: it goes in the log, and over their head until your next move.
@@ -405,7 +431,7 @@ function talk(npc) {
   log(`${npc.name}: ${q.offer}`, 'big'); say(npc, q.offer);
   log(`New quest: ${q.name}. The ${npc.name} heads back to Millbrook.`, 'loot');
   r.npc = null; // drawn where they stood while their bubble's up
-  writeSave({ ...s, equip: r.startEquip });
+  saveRun();
   return true;
 }
 
@@ -739,8 +765,7 @@ export function interact() {
     if (r.hp > hp) emit(null, `+${r.hp - hp}`, '#7ee07a');
     if (r.mana - mana >= 1) emit(null, `+${Math.floor(r.mana - mana)} mana`, '#7fa8ff');
     log(`Floor ${r.floor + 1}. You catch your breath.`, 'big');
-    // Saved with the gear you came in with: quitting mid-run shouldn't lose what's in the bag.
-    writeSave({ ...G.save, equip: r.startEquip });
+    saveRun();
     return true;
   }
   if (r.shrine && r.p.x === r.shrine.x && r.p.y === r.shrine.y) {

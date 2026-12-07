@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, equipFromBag, unequipToBag, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
+  interact, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves } from './save.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
@@ -258,7 +258,7 @@ function helpHtml() {
       <li>Armor takes a share off every hit, less against tougher monsters, and never more than 60%. Every hit still does at least 1.</li>
       <li>In town: your cottage holds your gear, the training hall your classes and talents, the market sells potions and gear and reforges it, and the board by the market has quests.</li>
     </ul>
-    <p class="muted small">Your game saves as you go. The Save slots button in town goes back to the title screen, where you can switch slots or delete one.</p>`;
+    <p class="muted small">Your game saves as you go, every turn in a dungeon too: close the page mid-run and you'll pick up on the same turn. A fall is saved the moment it happens, so reloading won't undo it. The Save slots button in town goes back to the title screen, where you can switch slots or delete one.</p>`;
 }
 
 function itemHtml(it, buttons = '', note = '') {
@@ -634,10 +634,15 @@ $('modal').addEventListener('submit', e => {
 
 function enterDungeon(id) {
   startRun(id);
-  lastHp = null; targeting = null;
+  saveRun();
+  showRun();
+}
+
+function showRun() {
+  lastHp = null; targeting = null; walking = null; place = null;
   $('title').hidden = true;
   $('game').hidden = false;
-  $('modal').hidden = true;
+  $('modal').hidden = true; $('modal').className = '';
   draw();
   $('cv').focus();
 }
@@ -742,7 +747,7 @@ function act(fn) {
   if (playing()) { pending = fn; if (!raf) paint(); return; }
   G.run.say = null; // a speech bubble lasts until your next move
   fn();
-  if (G.run && !G.run.over) draw();
+  if (G.run && !G.run.over) { saveRun(); draw(); }
 }
 
 function pickAbility(i) {
@@ -791,7 +796,7 @@ $('track').addEventListener('click', () => { if (G.run) toggleTracker(); });
 // The objectives list starts hidden on narrow screens, where it covers the map, until you choose.
 const touchy = matchMedia('(pointer: coarse)').matches;
 function trackerOn() { return G.save.showTracker ?? innerWidth >= 700; }
-function toggleTracker() { G.save.showTracker = !trackerOn(); writeSave({ ...G.save, equip: G.run.startEquip }); draw(); }
+function toggleTracker() { G.save.showTracker = !trackerOn(); saveRun(); draw(); }
 
 $('bar').addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -806,7 +811,7 @@ $('bar').addEventListener('click', e => {
   $('cv').focus();
 });
 
-function toggleMap() { G.save.minimap = !G.save.minimap; writeSave({ ...G.save, equip: G.run.startEquip }); draw(); }
+function toggleMap() { G.save.minimap = !G.save.minimap; saveRun(); draw(); }
 
 // Click a tile: with an ability picked, aim it that way; next to you, step or
 // attack; further away, walk there until something comes into view.
@@ -957,8 +962,8 @@ $('modal').addEventListener('click', e => {
   if (!b || !G.run) return;
   if (b.id === 'closebag') closeBag();
   else if (b.dataset.bsel) { bagSel = bagSel === b.dataset.bsel ? null : b.dataset.bsel; renderBag(); if (bagSel) showBagDetail(); }
-  else if (b.dataset.wear) { equipFromBag(b.dataset.wear, b.dataset.hand); bagSel = `slot:${b.dataset.hand}`; renderBag(); }
-  else if (b.dataset.boff) { const it = G.save.equip[b.dataset.boff]; unequipToBag(b.dataset.boff); bagSel = it?.uid || null; renderBag(); }
+  else if (b.dataset.wear) { equipFromBag(b.dataset.wear, b.dataset.hand); saveRun(); bagSel = `slot:${b.dataset.hand}`; renderBag(); }
+  else if (b.dataset.boff) { const it = G.save.equip[b.dataset.boff]; unequipToBag(b.dataset.boff); saveRun(); bagSel = it?.uid || null; renderBag(); }
 });
 
 // ---- the bag: what you're wearing and what you've found, mid-run ----
@@ -1027,9 +1032,10 @@ function showTitle() {
     if (!s) return `<div class="slot empty"><span class="who muted">Empty slot</span><button data-new="${n}">New game</button></div>`;
     const img = iconURL(playerCell(s.look), '#4fe3c1'), L = levelFor(s.totalXp || 0);
     const classes = s.active.map(c => D.classes[c]?.name).filter(Boolean).join(', ') || 'Adventurer';
+    const where = s.run && D.dungeons[s.run.dungeonId] ? ` · in ${D.dungeons[s.run.dungeonId].name}, floor ${s.run.floor + 1}` : '';
     const when = s.savedAt ? new Date(s.savedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
     return `<div class="slot">${img ? `<img src="${img}" alt="">` : ''}
-      <span class="who"><b>${esc(s.name || 'Unnamed adventurer')}</b><br><span class="muted small">Character level ${L} · ${esc(classes)}${when ? ` · played ${esc(when)}` : ''}</span></span>
+      <span class="who"><b>${esc(s.name || 'Unnamed adventurer')}</b><br><span class="muted small">Character level ${L} · ${esc(classes)}${esc(where)}${when ? ` · played ${esc(when)}` : ''}</span></span>
       <button data-play="${n}">Play</button><button class="link" data-del="${n}">${delArmed === n ? 'Click again to delete' : 'Delete'}</button></div>`;
   };
   $('title').innerHTML = `<div class="titlecard"><h1>GamerQuest</h1><p class="muted">A turn-based dungeon crawl out of Millbrook.</p>
@@ -1042,6 +1048,14 @@ function startSlot(n, fresh) {
   G.save = fresh ? newSave() : loadSave(n);
   if (fresh) writeSave(G.save);
   homeSpawn = null;
+  // Left in the middle of a dungeon (a reload, a crash, closing the tab): carry on from the same turn.
+  const snap = G.save.run;
+  delete G.save.run;
+  if (snap) {
+    try { resumeRun(snap); showRun(); return; }
+    catch (err) { console.error(err); G.run = null; G.save.equip = snap.startEquip || G.save.equip; writeSave(G.save);
+      showTown("Your last run couldn't be picked back up after an update, so you're back in town. Sorry about that."); return; }
+  }
   showTown(fresh ? 'Welcome to Millbrook. Your cottage is right here: pop in and tell us who you are.' : '');
 }
 

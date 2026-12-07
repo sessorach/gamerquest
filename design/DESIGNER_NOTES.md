@@ -951,3 +951,21 @@ From the designer playing on a phone:
   move the balance in any meaningful way. Health and mana keep the same
   share of the new maximum (rounded down), so swapping back and forth can
   never refill either.
+
+## Picking a run back up (2026-12-07)
+
+The designer: if the game crashes, or you have to leave mid-dungeon, you
+shouldn't lose the whole run. Not a way to reload after a death.
+- **A run in progress is saved after every action** (moves, attacks,
+  abilities, potions, gear swaps, the stairs): the whole run as it
+  stands, not a seed. The map, what you've explored, every monster with
+  its health, items on the floor, your bag, Health, mana, cooldowns and
+  effects, and the last 30 log lines. About 5 KB.
+- **Loading the slot puts you back on that turn,** in the dungeon. The
+  title screen says where you are ("in The Goblin Warren, floor 2").
+- **No save-scumming:** there's only ever the latest turn, and a death is
+  written the moment it happens, so a reload after dying loads into town
+  with the death's losses applied.
+- If an update ever changes the game so an old run can't be read, the
+  slot loads into town with an apology and your gear as you wore it in;
+  that run's finds are lost.

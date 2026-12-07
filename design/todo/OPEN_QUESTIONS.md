@@ -26,7 +26,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   still tick while you wait; revisit if that gets abused in play.
 - Controls beyond the ability bar: diagonal moves, waiting a turn,
   mouse/touch support, phone play.
-- Saving: three slots in localStorage per browser (decided). Export/import still open.
+- Saving: three slots in localStorage per browser (decided), and a run in progress is saved every turn (decided). Export/import still open.
 - Tech: plain canvas, single HTML file plus data files, no build step?
 - What dying costs for gear you swapped mid-run (decided: swapping
   mid-run is allowed). Placeholder: a death undoes every swap and loses
