@@ -672,18 +672,38 @@ export function useAbility(a, dir) {
 
 // Wear something found on this run. Takes a turn; what you take off goes in the bag.
 // The starting sword is just what you hold with no other weapon, so it never goes in the bag.
+// Swapping gear in the bag is free: the dungeon waits while the bag is open.
+// Health and mana keep the same share of the new maximum, rounded down, so
+// swapping back and forth can never refill either.
+function restat(change) {
+  const r = R(), before = G.stats;
+  change();
+  G.stats = computeStats(G.save);
+  r.hp = Math.max(1, Math.floor(G.stats.maxHp * r.hp / before.maxHp));
+  r.mana = before.maxMana ? Math.floor(G.stats.maxMana * r.mana / before.maxMana) : Math.min(r.mana, G.stats.maxMana);
+}
+
 export function equipFromBag(uid, slot) {
   const r = R(), s = G.save, i = r.bag.findIndex(it => it.uid === uid);
   if (i < 0) return false;
-  const it = r.bag.splice(i, 1)[0];
+  const it = r.bag[i];
   slot = slotsFor(it).includes(slot) ? slot : it.slot;
-  if (s.equip[slot]) r.bag.push(s.equip[slot]);
-  s.equip[slot] = it;
-  G.stats = computeStats(s);
-  r.hp = Math.min(r.hp, G.stats.maxHp);
-  r.mana = Math.min(r.mana, G.stats.maxMana);
+  restat(() => {
+    r.bag.splice(i, 1);
+    if (s.equip[slot]) r.bag.push(s.equip[slot]);
+    s.equip[slot] = it;
+  });
   log(`You put on ${it.name}.`, 'loot');
-  return endTurn();
+  return true;
+}
+
+// Into the bag. The starting sword comes back on its own when the weapon slot is empty.
+export function unequipToBag(slot) {
+  const r = R(), s = G.save, it = s.equip[slot];
+  if (!it) return false;
+  restat(() => { delete s.equip[slot]; r.bag.push(it); });
+  log(`You take off ${it.name}.`);
+  return true;
 }
 
 // Any enemy you can see. An escape scroll needs a quiet moment to read.

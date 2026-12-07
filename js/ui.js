@@ -3,13 +3,14 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, equipFromBag, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
+  interact, equipFromBag, unequipToBag, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves } from './save.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
 import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor, canReforge } from './gear.js';
 import { armorCut } from './scale.js';
+import { straightPath } from './path.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -160,16 +161,29 @@ function findItem(key) {
   return it ? { it, slot: null } : null;
 }
 
-function homeHtml() {
-  const s = G.save, st = computeStats(s), L = levelFor(s.totalXp);
-  if (homeSel && !findItem(homeSel)?.it && !homeSel.startsWith('slot:')) homeSel = null;
-  const slotTile = slot => { const it = worn(slot), key = it ? (s.equip[slot] ? it.uid : `slot:${slot}`) : `slot:${slot}`;
-    return `<button class="wslot ${homeSel === key ? 'sel' : ''}" data-hsel="${esc(key)}">${it ? icon(it) : '<span class="icon"></span>'}
-      <span class="grow"><span class="muted small">${esc(SLOT_NAMES[slot])}</span><br>${it ? `<span style="color:${esc(rarityColor(it))}">${esc(it.name)}</span>` : '<span class="muted">Empty</span>'}</span></button>`; };
+// Your gear laid out around you: head at the top, hands at the sides.
+// sel: the picked key; attr: the data attribute a tile sets when clicked.
+function dollHtml(sel, attr) {
+  const s = G.save, look = iconURL(playerCell(), '#4fe3c1');
+  return `<div class="doll">${D.gear.slots.map(slot => { const it = worn(slot), on = sel === `slot:${slot}` || (it && sel === it.uid);
+    return `<button class="dslot ${on ? 'sel' : ''} ${it ? '' : 'empty'}" style="grid-area:${esc(slot)}${it ? `;border-color:${esc(rarityColor(it))}` : ''}" data-${attr}="slot:${esc(slot)}" title="${esc(it ? it.name : SLOT_NAMES[slot])}">
+      ${it ? icon(it) : '<span class="icon"></span>'}<span class="dname" ${it ? `style="color:${esc(rarityColor(it))}"` : ''}>${esc(it ? it.name : 'Empty')}</span><span class="dlabel">${esc(SLOT_NAMES[slot])}</span></button>`; }).join('')}
+    <div class="dyou">${look ? `<img src="${look}" alt="">` : ''}<b>${esc(s.name || 'You')}</b></div></div>`;
+}
+
+// Your numbers with what you're wearing. In a run, Health and mana show what's left.
+function statFacts() {
+  const s = G.save, st = computeStats(s), L = levelFor(s.totalXp), r = G.run;
   const pct = v => `${Math.round(v * 1000) / 10}%`;
-  const facts = [['Health', st.maxHp], ['Mana', st.maxMana], ['Weapon damage', `${st.dmg[0]}–${st.dmg[1]}${st.offDmg ? ` + off hand` : ''} (avg ${Math.round(avgWeapon(st) * 10) / 10})`],
+  const facts = [['Health', r ? `${r.hp} / ${st.maxHp}` : st.maxHp], ['Mana', r ? `${r.mana} / ${st.maxMana}` : st.maxMana], ['Weapon damage', `${st.dmg[0]}–${st.dmg[1]}${st.offDmg ? ` + off hand` : ''} (avg ${Math.round(avgWeapon(st) * 10) / 10})`],
     ['Armor', `${st.armor} (${Math.round(100 * armorCut(st.armor, L))}% off hits from level ${L} foes)`], ['Crit', pct(st.crit)], ['Dodge', pct(st.dodge)],
     st.spellAll && ['Spell damage', `+${st.spellAll}`], st.manaOnKill && ['Mana per kill', `+${st.manaOnKill}`], st.manaOnHit && ['Mana per basic hit', `+${Math.round(st.manaOnHit * 10) / 10}`]].filter(Boolean);
+  return `<dl class="facts2">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+}
+
+function homeHtml() {
+  const s = G.save, L = levelFor(s.totalXp);
+  if (homeSel && !findItem(homeSel)?.it && !homeSel.startsWith('slot:')) homeSel = null;
   const slots = D.gear.slots.filter(sl => s.stash.some(i => i.slot === sl));
   if (homeFilter !== 'all' && !slots.includes(homeFilter)) homeFilter = 'all';
   const shown = s.stash.filter(i => homeFilter === 'all' || i.slot === homeFilter);
@@ -180,8 +194,8 @@ function homeHtml() {
     <div class="hworn"><h3>Name and look</h3>
       <form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
       <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>
-      <h3>Wearing</h3><div class="wslots">${D.gear.slots.map(slotTile).join('')}</div>
-      <h3>${esc(s.name || 'You')}, at character level ${L}</h3><dl class="facts2">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+      <h3>Wearing</h3>${dollHtml(homeSel, 'hsel')}
+      <h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}</div>
     <div class="hstash"><h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
       ${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
       ${s.stash.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Gear you bring home lands here. Anything found on a run is lost if you fall.</p>'}
@@ -235,9 +249,9 @@ function smithHtml() {
 
 function helpHtml() {
   return `<ul class="help">
-      <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile.</li>
+      <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile. On a phone, press and hold a button to see what it does.</li>
       <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
-      <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll (back to town with what you've found, only with no enemies in sight), <kbd>B</kbd> your bag (wear what you find), <kbd>N</kbd> the minimap, <kbd>J</kbd> your objectives.</li>
+      <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll (back to town with what you've found, only with no enemies in sight), <kbd>B</kbd> your bag (swap gear for free; the dungeon waits while it's open), <kbd>N</kbd> the minimap, <kbd>J</kbd> your objectives.</li>
       <li>A spare weapon can go in your off hand. Your weapon hits add 40% of its damage, but you give up a shield or tome to do it.</li>
       <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
       <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
@@ -670,7 +684,7 @@ function draw() {
 // and the run's objective. J hides it.
 function trackHtml() {
   const s = G.save, r = G.run, here = r.dungeonId;
-  if (!s.tracker) return `<p class="muted small">Objectives hidden <kbd>J</kbd></p>`;
+  if (!trackerOn()) return `<p class="muted small">Objectives ▸${touchy ? '' : ' <kbd>J</kbd>'}</p>`;
   const rows = [];
   for (const [id, st] of Object.entries(s.quests)) {
     const q = D.quests[id];
@@ -694,7 +708,7 @@ function trackHtml() {
       : o.got ? `Get the ${o.item} home alive.` : G.save.found?.[here] ? `Find the ${o.item} again (${fl.toLowerCase()}) and get it home.` : `${fl}: something worth bringing home.`;
     rows.push(`<li class="obj">${esc(line)}</li>`);
   }
-  return rows.length ? `<h4>Objectives <kbd>J</kbd></h4><ul>${rows.join('')}</ul>` : '';
+  return rows.length ? `<h4>Objectives ▾${touchy ? '' : ' <kbd>J</kbd>'}</h4><ul>${rows.join('')}</ul>` : '';
 }
 
 function paint() {
@@ -767,13 +781,17 @@ document.addEventListener('keydown', e => {
   if (targeting) return;
   if (e.code === 'KeyB') { e.preventDefault(); openBag(); return; }
   if (e.code === 'KeyN') { e.preventDefault(); toggleMap(); return; }
-  if (e.code === 'KeyJ') { e.preventDefault(); G.save.tracker = !G.save.tracker; writeSave(G.save); draw(); return; }
+  if (e.code === 'KeyJ') { e.preventDefault(); toggleTracker(); return; }
   if (e.code === 'Space' || e.code === 'Period' || e.code === 'Numpad5') { e.preventDefault(); act(wait); return; }
   if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); act(interact); return; }
   for (const [id, c] of Object.entries(D.items.consumables)) if (e.code === `Key${c.key}`) { e.preventDefault(); act(() => usePotion(id)); return; }
 });
 
-$('track').addEventListener('click', () => { if (!G.run) return; G.save.tracker = !G.save.tracker; writeSave(G.save); draw(); });
+$('track').addEventListener('click', () => { if (G.run) toggleTracker(); });
+// The objectives list starts hidden on narrow screens, where it covers the map, until you choose.
+const touchy = matchMedia('(pointer: coarse)').matches;
+function trackerOn() { return G.save.showTracker ?? innerWidth >= 700; }
+function toggleTracker() { G.save.showTracker = !trackerOn(); writeSave({ ...G.save, equip: G.run.startEquip }); draw(); }
 
 $('bar').addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -829,20 +847,35 @@ function tipFor(b) {
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Leave the dungeon now and keep everything you found.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
   if (b.dataset.map) return '<b>Map</b><div>Show or hide the minimap: where you\'ve been, what you\'ve spotted, and enemies in sight.</div>';
-  if (b.dataset.bag) return '<b>Bag</b><div>Gear found on this run. You can put it on now; it takes a turn.</div>';
+  if (b.dataset.bag) return '<b>Bag</b><div>What you\'re wearing and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
   if (b.dataset.wait) return '<b>Wait</b><div>Skip a turn. Nothing comes back while you wait.</div>';
   return '';
 }
-$('bar').addEventListener('mouseover', e => {
-  const b = e.target.closest('button'), tip = $('tip');
-  if (!b) { tip.hidden = true; return; }
-  tip.innerHTML = tipFor(b);
+function showTip(b) {
+  const tip = $('tip');
+  tip.innerHTML = b ? tipFor(b) : '';
   tip.hidden = !tip.innerHTML;
+  if (tip.hidden) return;
   const br = b.getBoundingClientRect();
   tip.style.left = `${Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, br.left + br.width / 2 - tip.offsetWidth / 2))}px`;
   tip.style.top = `${br.top - tip.offsetHeight - 8}px`;
+}
+// A mouse shows the tooltip on hover. A finger has to press and hold, so a
+// quick tap just uses the button and nothing covers the map while you aim.
+let holdTimer = null, held = false;
+$('bar').addEventListener('pointerover', e => { if (e.pointerType === 'mouse') showTip(e.target.closest('button')); });
+$('bar').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') showTip(null); });
+$('bar').addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse') return;
+  const b = e.target.closest('button');
+  held = false; clearTimeout(holdTimer);
+  if (b) holdTimer = setTimeout(() => { held = true; showTip(b); }, 400);
 });
-$('bar').addEventListener('mouseleave', () => { $('tip').hidden = true; });
+const letGo = () => { clearTimeout(holdTimer); if (held) showTip(null); };
+for (const ev of ['pointerup', 'pointercancel']) $('bar').addEventListener(ev, e => { if (e.pointerType !== 'mouse') letGo(); });
+// After a hold, the click that follows only closes the tooltip.
+$('bar').addEventListener('click', e => { if (held) { held = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+$('bar').addEventListener('contextmenu', e => e.preventDefault());
 
 const enemyInSight = () => G.run.monsters.some(m => G.run.vis[m.y * G.run.map.w + m.x]);
 
@@ -856,24 +889,11 @@ function walkStep() {
   setTimeout(walkStep, 70);
 }
 
-// Shortest path over tiles you've seen.
+// Shortest path over tiles you've seen, as straight as the walls allow.
 function findPath(tx, ty) {
-  const r = G.run, m = r.map, idx = (x, y) => y * m.w + x;
-  if (!walkable(tx, ty) || !r.seen[idx(tx, ty)]) return null;
-  const prev = new Int32Array(m.w * m.h).fill(-1), q = [idx(r.p.x, r.p.y)];
-  prev[q[0]] = q[0];
-  for (let h = 0; h < q.length; h++) {
-    const i = q[h], x = i % m.w, y = (i / m.w) | 0;
-    if (x === tx && y === ty) break;
-    for (const [dx, dy] of DIRS) {
-      const nx = x + dx, ny = y + dy, j = idx(nx, ny);
-      if (walkable(nx, ny) && r.seen[j] && prev[j] < 0) { prev[j] = i; q.push(j); }
-    }
-  }
-  if (prev[idx(tx, ty)] < 0) return null;
-  const path = [];
-  for (let i = idx(tx, ty); i !== prev[i]; i = prev[i]) path.unshift([i % m.w, (i / m.w) | 0]);
-  return path;
+  const r = G.run, m = r.map, seen = (x, y) => r.seen[y * m.w + x];
+  if (!walkable(tx, ty) || !seen(tx, ty)) return null;
+  return straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y), [r.p.x, r.p.y], [[tx, ty]]);
 }
 
 // ---- walking in town by tapping ----
@@ -904,21 +924,8 @@ function townStep() {
 
 // Shortest path to (tx, ty), or to a tile next to it when it can't be stood on.
 function townPath(t, tx, ty) {
-  const goal = (x, y) => (x === tx && y === ty) || (!townWalkable(t, tx, ty) && Math.max(Math.abs(x - tx), Math.abs(y - ty)) === 1);
-  const key = (x, y) => y * t.w + x, prev = new Map([[key(t.p.x, t.p.y), null]]), q = [[t.p.x, t.p.y]];
-  for (let h = 0; h < q.length; h++) {
-    const [x, y] = q[h];
-    if (goal(x, y)) {
-      const path = [];
-      for (let k = key(x, y); prev.get(k) !== null; k = prev.get(k)) path.unshift([k % t.w, (k / t.w) | 0]);
-      return path;
-    }
-    for (const [dx, dy] of DIRS) {
-      const nx = x + dx, ny = y + dy;
-      if (townWalkable(t, nx, ny) && !prev.has(key(nx, ny))) { prev.set(key(nx, ny), key(x, y)); q.push([nx, ny]); }
-    }
-  }
-  return null;
+  const goals = townWalkable(t, tx, ty) ? [[tx, ty]] : DIRS.map(([dx, dy]) => [tx + dx, ty + dy]);
+  return straightPath(t.w, t.h, (x, y) => townWalkable(t, x, y), [t.p.x, t.p.y], goals, [tx, ty]);
 }
 
 // ---- end of a run ----
@@ -946,25 +953,66 @@ function showEnd(kind) {
 };
 $('modal').addEventListener('click', e => {
   if (e.target.id === 'home') { $('modal').hidden = true; showTown('', homeSpawn); }
-  if (e.target.id === 'closebag') closeBag();
-  if (e.target.dataset.wear) { closeBag(); act(() => equipFromBag(e.target.dataset.wear, e.target.dataset.hand)); }
+  const b = e.target.closest('button');
+  if (!b || !G.run) return;
+  if (b.id === 'closebag') closeBag();
+  else if (b.dataset.bsel) { bagSel = bagSel === b.dataset.bsel ? null : b.dataset.bsel; renderBag(); if (bagSel) showBagDetail(); }
+  else if (b.dataset.wear) { equipFromBag(b.dataset.wear, b.dataset.hand); bagSel = `slot:${b.dataset.hand}`; renderBag(); }
+  else if (b.dataset.boff) { const it = G.save.equip[b.dataset.boff]; unequipToBag(b.dataset.boff); bagSel = it?.uid || null; renderBag(); }
 });
 
-// ---- the bag: gear found on this run, which you can put on mid-run ----
+// ---- the bag: what you're wearing and what you've found, mid-run ----
+// A full page. The dungeon waits while it's open, and swapping gear is free.
 
+let bagSel = null;
 function openBag() {
   const r = G.run;
   if (!r || r.over) return;
-  targeting = null;
-  $('modal').innerHTML = `<div class="card bag"><h2>Bag</h2>
-    ${r.bag.length ? r.bag.map(it => `<div class="gear">${itemHtml(it, equipButtons(it, 'wear'), compares(it))}</div>`).join('')
-      : '<p class="muted">Nothing yet. Gear you pick up goes here.</p>'}
-    <p class="muted small">Equipping takes a turn. Found items are lost if you die, and for now any swaps are undone too.</p>
-    <button class="big" id="closebag">Close</button></div>`;
-  $('modal').hidden = false;
+  targeting = null; walking = null; $('tip').hidden = true;
+  renderBag();
   $('closebag').focus();
 }
-function closeBag() { $('modal').hidden = true; $('cv').focus(); }
+
+function renderBag() {
+  const r = G.run, scroll = $('modal').firstElementChild?.scrollTop || 0;
+  if (bagSel && !bagSel.startsWith('slot:') && !r.bag.some(it => it.uid === bagSel)) bagSel = null;
+  const pots = Object.entries(D.items.consumables).map(([id, c]) => `<span class="pot"><span class="dot" style="background:${esc(c.color)}"></span>${r.pack[id] || 0} ${esc(c.name)}${(r.pack[id] || 0) === 1 ? '' : 's'}</span>`).join('');
+  const grid = r.bag.map(it => `<button class="sitem ${bagSel === it.uid ? 'sel' : ''}" data-bsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
+      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span></button>`).join('');
+  $('modal').className = 'page';
+  $('modal').innerHTML = `<div class="card place bag">
+    <div class="place-head"><h2>Bag</h2><span class="muted">${esc(r.dungeon.name)} · floor ${r.floor + 1}</span><span class="purse"><b>${r.gold}</b> gold found</span><button id="closebag">Back to the dungeon${touchy ? '' : ' <kbd>B</kbd>'}</button></div>
+    <p class="muted small">The dungeon waits while your bag is open, and changing gear is free. If you fall, what you found is lost and your gear goes back to what you wore in.</p>
+    <div class="hcols home">
+      <div class="hworn"><h3>Wearing</h3>${dollHtml(bagSel, 'bsel')}</div>
+      <div class="hstash"><h3>Found this run <span class="muted">· ${r.bag.length} item${r.bag.length === 1 ? '' : 's'}</span></h3>
+        ${r.bag.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing yet. Gear you pick up goes here.</p>'}
+        <h3>Potions and scrolls</h3><div class="pots">${pots}</div>
+        <h3>${esc(G.save.name || 'You')}</h3>${statFacts()}</div>
+      <div class="hdetail">${bagDetail()}</div>
+    </div></div>`;
+  $('modal').hidden = false;
+  if (scroll) $('modal').firstElementChild.scrollTop = scroll;
+}
+
+function bagDetail() {
+  const r = G.run;
+  if (bagSel?.startsWith('slot:')) {
+    const slot = bagSel.slice(5), it = worn(slot);
+    if (!it) return `<h3>${esc(SLOT_NAMES[slot])}</h3><p class="muted small">Nothing here. Pick something you found that fits this slot.</p>`;
+    return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, G.save.equip[slot] ? `<button data-boff="${esc(slot)}">Take off</button>` : '')}
+      ${G.save.equip[slot] ? '' : '<p class="muted small">Your first sword. It comes back whenever your weapon slot is empty.</p>'}`;
+  }
+  const it = r.bag.find(i => i.uid === bagSel);
+  if (!it) return `<h3>Item</h3><p class="muted small">Pick something you're wearing or something you found to look at it here, next to what it would replace.</p>`;
+  const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">Now in your ${esc(HAND[sl]?.toLowerCase() || SLOT_NAMES[sl].toLowerCase())}</p>${itemHtml(worn(sl))}</div>` : '').join('');
+  return `<h3>Found this run</h3>${itemHtml(it, equipButtons(it, 'wear', 'Put on'), compares(it))}${now}`;
+}
+
+function closeBag() { $('modal').hidden = true; $('modal').className = ''; bagSel = null; draw(); $('cv').focus(); }
+
+// Picking an item on a phone: the details are further down the page, so bring them into view.
+function showBagDetail() { if (innerWidth < 700) $('modal').querySelector('.hdetail')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
 
 window.addEventListener('resize', () => G.run && draw());
 
@@ -1027,4 +1075,4 @@ $('hud').addEventListener('click', e => { if (e.target.id === 'toslots' && !G.ru
 })();
 
 // For the test bot and debugging in the console.
-window.GQ = { G, log, openPlace };
+window.GQ = { G, log, openPlace, enterDungeon };

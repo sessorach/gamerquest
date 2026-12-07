@@ -354,7 +354,7 @@ export function renderTown(cv, t) {
 // The minimap, top right: what you've explored, landmarks you've seen,
 // enemies in sight right now, and you.
 function drawMinimap(ctx, r, W) {
-  const m = r.map, c = W < 700 ? 3 : 4, pad = 6, w = m.w * c, h = m.h * c;
+  const m = r.map, c = W < 700 ? 2 : 3, pad = 5, w = m.w * c, h = m.h * c;
   const x0 = W - w - pad - 10, y0 = 10;
   ctx.fillStyle = 'rgba(11,9,8,.82)';
   ctx.fillRect(x0 - pad, y0 - pad, w + 2 * pad, h + 2 * pad);

@@ -532,7 +532,7 @@ Trying this to start and seeing where it ends up (2026-12-06):
 
 ## Gear
 
-- **You can swap gear mid-run** from the bag (takes a turn).
+- **You can swap gear mid-run** from the bag. It's free (2026-12-07; it used to take a turn), and the dungeon waits while the bag is open.
   (2026-12-06) What a death costs you for gear worn mid-run is still
   open; for now a death undoes every swap and loses the bag.
 - **Absorb-damage effects are called Guard** (not "shield"), whatever
@@ -925,3 +925,29 @@ has a ! until you've read it (controls and how things work).
 - **Objectives** in dungeons, top left: active story quests for that
   dungeon, its bounties with progress, and the run's objective (vague until
   you meet whoever needs help). J or a tap hides it.
+
+## Playing on a phone, and the bag (2026-12-07)
+
+From the designer playing on a phone:
+- **Tap-to-walk takes the straightest route.** On a grid with diagonals
+  there are many equally short routes, and the search used to take
+  whichever it found first, so long walks wandered diagonally. Now, of
+  the shortest routes, it takes the one nearest the straight line to where
+  you tapped. Same in town.
+- **Tooltips on the ability bar: hover with a mouse, press and hold on a
+  phone.** A tap used to pop the tooltip too, which covered the map just
+  as you were aiming (Throw Rock was the example). Now a tap only uses the
+  button.
+- **Less clutter on small screens.** The objectives list starts folded on
+  narrow screens (a tap or J opens it; your choice is remembered), and the
+  minimap is smaller everywhere.
+- **The bag is a full page,** like the cottage: a paper doll of what
+  you're wearing (head at the top, hands at the sides, you in the middle),
+  what you've found this run, your potions, your numbers, and the picked
+  item next to what it would replace. You can also take things off into
+  the bag. The cottage uses the same paper doll.
+- **Changing gear in the dungeon is free** and the dungeon waits while the
+  bag is open. The designer: the turn cost rarely mattered, and it won't
+  move the balance in any meaningful way. Health and mana keep the same
+  share of the new maximum (rounded down), so swapping back and forth can
+  never refill either.

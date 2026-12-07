@@ -31,7 +31,7 @@ export function newSave() {
     testTalents: false, // testing switch: the full pool of talent points
     builds: [], // saved builds: { name, active, talents, bar }
     readHelp: false, // the signpost keeps its ! until you've read it
-    tracker: true, // the objectives list in dungeons; J toggles it
+    showTracker: null, // the objectives list in dungeons; J toggles it. null: shown on wide screens, hidden on phones
   };
 }
 
@@ -64,6 +64,7 @@ export function loadSave(n = slot) {
       // Quest items used to be kept in the save; one brought home means its quest is finished.
       if (s.qitems?.notebook && m.quests.scholar === 'active') m.quests = { ...m.quests, scholar: 'ready' };
       delete m.qitems;
+      delete m.tracker; // was always on; now it starts hidden on phones
       return m;
     }
   } catch (e) { /* no storage */ }

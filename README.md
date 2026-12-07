@@ -66,3 +66,7 @@ Settled the core design, then built a first playable dungeon run.
 - A title screen with three save slots. Name your character and pick their look at your cottage.
 - The Briarwood is more open: small clusters of trees, lines of trees with gaps, and bushes you can walk through but can't see or shoot past.
 - Fixed a black screen on loading after an update: a browser could keep an old cached file next to the new ones. Every file now loads with the version stamped on it, and if the game ever can't start it says so instead of showing a blank page.
+- Tapping somewhere to walk now takes the straightest route there, in dungeons and in town.
+- On a phone, ability tooltips show when you press and hold a button, so a quick tap no longer covers the map while you aim. With a mouse they still show on hover.
+- Less clutter on small screens: the objectives list starts folded (tap it to open), and the minimap is smaller.
+- The bag is now a full inventory page with a paper doll of your gear, everything you've found, your potions and your numbers. Changing gear in a dungeon is free, and the dungeon waits while the bag is open. The cottage uses the same paper doll.

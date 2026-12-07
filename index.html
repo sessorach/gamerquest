@@ -147,6 +147,16 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .wslot { display: flex; align-items: center; gap: 10px; text-align: left; padding: 6px 10px; min-height: 52px; } .wslot.sel, .sitem.sel { outline: 2px solid var(--amber); outline-offset: 1px; }
 .icon { width: 32px; height: 32px; flex: none; image-rendering: pixelated; display: inline-grid; place-items: center; } .icon.glyph { font-weight: 700; font-size: 20px; }
 .facts2 { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 14px; } .facts2 dt { color: var(--muted); } .facts2 dd { margin: 0; }
+.doll { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "amulet helmet ring" "weapon you offhand" "gloves chest boots"; gap: 6px; max-width: 360px; }
+.dslot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; min-height: 84px; border-width: 2px; background: #120f0c; min-width: 0; }
+.dslot .icon { width: 36px; height: 36px; } .dslot.empty .icon { border: 1px dashed var(--line); border-radius: 6px; } .dslot.empty { opacity: .7; }
+.dslot .dname { font-size: 12px; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dslot .dlabel { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.dslot.sel { outline: 2px solid var(--amber); outline-offset: 1px; }
+.dyou { grid-area: you; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13px; color: var(--amber); }
+.dyou img { width: 56px; height: 56px; image-rendering: pixelated; }
+.pots { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; } .pots .pot { display: inline-flex; align-items: center; gap: 6px; } .pots .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+#bar button { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
 .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px; margin: 8px 0; }
 .sitem { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 0; border-width: 2px; background: #120f0c; }
 .sitem .icon { width: 40px; height: 40px; } .sitem .ilvl { position: absolute; right: 4px; bottom: 2px; font-size: 11px; color: var(--muted); }
@@ -154,6 +164,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .hdetail .vs { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 4px; opacity: .85; }
 @media (max-width: 1000px) { .hcols.home { grid-template-columns: 1fr 1fr; } .hcols.home > :first-child { grid-column: auto; } }
 @media (max-width: 700px) { .hcols.home { grid-template-columns: 1fr; } .hstash { order: 1; } .hdetail { order: 2; } .hworn { order: 3; } }
+@media (max-width: 700px) { .bag .hworn { order: 0; } .bag .hstash { order: 1; } .bag .hdetail { order: 2; } .doll { max-width: none; } }
 @media (max-width: 1000px) { .hcols { grid-template-columns: 1fr 1fr; } .hcols > :first-child { grid-column: 1 / -1; } .hlist { flex-direction: row; overflow-x: auto; } .hcls { flex: none; } }
 @media (max-width: 700px) { .hfacts { order: 9; flex-basis: 100%; } .hcols { grid-template-columns: 1fr; } .hslots { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .meter { width: 140px; } .ab { min-width: 60px; } .tier { grid-template-columns: 1fr; gap: 4px; } .tier .need { padding-top: 4px; } }
