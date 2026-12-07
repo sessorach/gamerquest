@@ -139,7 +139,7 @@ function shopHtml() {
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span>
       <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}</span></span>
       <button data-buy="${esc(id)}" ${s.gold < c.price ? 'disabled' : ''}>Buy · ${c.price}g</button></div>`).join('')}
-    <p class="muted small">Potions you bring are safe if you fall. Anything you find on a run is lost if you die before getting home. Sell gear from the stash in your cottage.</p>`;
+    <p class="muted small">Potions you bring are safe if you fall. Anything you find or finish on a run is lost if you die before getting home. An Escape Scroll takes you home, but only with no enemies in sight. Sell gear from the stash in your cottage.</p>`;
 }
 
 // ---- your cottage: a full-screen page ----
@@ -230,7 +230,7 @@ function helpHtml() {
   return `<ul class="help">
       <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile.</li>
       <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
-      <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll, <kbd>B</kbd> your bag (wear what you find), <kbd>N</kbd> the minimap, <kbd>J</kbd> your objectives.</li>
+      <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll (back to town with what you've found, only with no enemies in sight), <kbd>B</kbd> your bag (wear what you find), <kbd>N</kbd> the minimap, <kbd>J</kbd> your objectives.</li>
       <li>A spare weapon can go in your off hand. Your weapon hits add 40% of its damage, but you give up a shield or tome to do it.</li>
       <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
       <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
@@ -613,7 +613,7 @@ function draw() {
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
       <small>${a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
-    <button class="ab item" data-item="${esc(id)}"><kbd>${esc(c.key)}</kbd>
+    <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with what you\'ve found. Only with no enemies in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
@@ -639,14 +639,21 @@ function trackHtml() {
   const rows = [];
   for (const [id, st] of Object.entries(s.quests)) {
     const q = D.quests[id];
-    if (st === 'active' && q && questDungeon(q) === here) rows.push(`<li><b>${esc(q.name)}</b> ${esc(q.text)}</li>`);
-    if (st === 'ready' && q && questDungeon(q) === here) rows.push(`<li class="done">✓ <b>${esc(q.name)}</b> ${handInTo(id) ? `Report back to the ${esc(handInTo(id).name)}.` : 'Hand it in at the job board.'}</li>`);
+    if (st !== 'active' || !q || questDungeon(q) !== here) continue;
+    // Finished this run (or carrying the item): it still has to get home.
+    const home = `Get it home to ${handInTo(id) ? `the ${esc(handInTo(id).name)}` : 'the job board'}.`;
+    if (r.readied.includes(id)) rows.push(`<li class="done">✓ <b>${esc(q.name)}</b> ${home}</li>`);
+    else if (q.goal.type === 'bring' && r.qitems[q.goal.item]) rows.push(`<li class="done">✓ <b>${esc(q.name)}</b> Got the ${esc(q.goal.itemName)}. ${home}</li>`);
+    else rows.push(`<li><b>${esc(q.name)}</b> ${esc(q.text)}</li>`);
   }
-  for (const c of s.claims || []) if (c.dungeon === here) rows.push(`<li class="done">✓ ${esc(c.name)}. Hand it in at the job board.</li>`);
-  for (const b of s.bounties || []) if (b.dungeon === here)
-    rows.push(`<li>${esc(bountyTask(b))}${b.kind === 'hunt' ? ` <span class="n">${b.progress} / ${b.count}</span>` : ''}</li>`);
+  for (const b of s.bounties || []) if (b.dungeon === here) {
+    const n = Math.min(b.count, b.progress + (r.hunt[b.uid] || 0));
+    rows.push(r.claims.some(c => c.name === b.name) ? `<li class="done">✓ ${esc(b.name)}. Get it home to the job board.</li>`
+      : `<li>${esc(bountyTask(b))}${b.kind === 'hunt' ? ` <span class="n">${n} / ${b.count}</span>` : ''}</li>`);
+  }
   const o = r.objective;
-  if (o && !o.done) { // once done it's a claim, listed above
+  if (o && o.done) rows.push(`<li class="done">✓ Helped the ${esc(o.npc.name)}. Get it home to the job board.</li>`);
+  else if (o) {
     const fl = `Floor ${o.floor + 1}`;
     const line = o.kind === 'return'
       ? o.got ? `Take the ${o.item} back to the ${o.npc.name}.` : o.met ? `Find the ${o.item} for the ${o.npc.name} (${fl.toLowerCase()}).` : `${fl}: somebody might need a hand.`

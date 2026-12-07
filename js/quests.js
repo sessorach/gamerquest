@@ -73,14 +73,17 @@ export function questDungeon(q) {
 }
 
 // The task alone, without the board's reason line: for the tracker in dungeons.
+// A monster's name for a count of them: 'Goblins', or its own 'plural' (Wolves).
+const many = (id, n) => { const m = D.monsters[id]; return n === 1 ? m.name : m.plural || `${m.name}s`; };
+
 export function bountyTask(b) {
-  return `Bounty: ${b.kind === 'hunt' ? `kill ${b.count} ${D.monsters[b.monster].name}${b.count > 1 ? 's' : ''}` : `clear ${D.dungeons[b.dungeon].name.replace(/^The /, 'the ')} again`}`;
+  return `Bounty: ${b.kind === 'hunt' ? `kill ${b.count} ${many(b.monster, b.count)}` : `clear ${D.dungeons[b.dungeon].name.replace(/^The /, 'the ')} again`}`;
 }
 
 export function bountyText(b) {
   const d = D.dungeons[b.dungeon].name, src = B().dungeons[b.dungeon] || {};
   const def = b.kind === 'hunt' ? (src.hunts || []).find(h => h.monster === b.monster) : src.clear;
-  const task = b.kind === 'hunt' ? `Kill ${b.count} ${D.monsters[b.monster].name}${b.count > 1 ? 's' : ''} in ${d}.` : `Clear ${d}.`;
+  const task = b.kind === 'hunt' ? `Kill ${b.count} ${many(b.monster, b.count)} in ${d}.` : `Clear ${d}.`;
   return def && def.why ? `${def.why} ${task}` : task;
 }
 

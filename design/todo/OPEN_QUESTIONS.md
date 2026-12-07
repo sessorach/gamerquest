@@ -3,8 +3,11 @@
 Still to settle, roughly in the order they'll come up. Move each into
 DESIGNER_NOTES.md once it's decided and delete it here.
 
-- What exactly you lose on a failed run (all run loot? some gold too?
-  can you escape mid-run with an item, Mystery Dungeon style?).
+- What else a failed run should cost. Decided so far: you keep XP and
+  lose everything found or finished on the run, and an Escape Scroll gets
+  you home with it all, but only with no enemies in sight. Still open:
+  gear swaps (below), and whether escaping should cost more than the
+  scroll.
 - XP catch-up for a newly unlocked or long-benched class: are the
   front-loaded unlocks (1/3/6/10) and the tree-depth gate enough, or does
   it also need bonus XP until it reaches your average?

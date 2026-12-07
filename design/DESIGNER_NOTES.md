@@ -824,11 +824,30 @@ has a ! until you've read it (controls and how things work).
     while anything's waiting.
   - **One click each, on purpose.** There's no "hand in everything": each
     job is a separate reward, with a little pop on the note and your gold.
-  - A finished bounty or objective is kept even if you fall later in the
-    run (stored as a claim in the save). The amounts haven't changed, only
-    when you get them.
+  - The amounts haven't changed, only when you get them.
   - In the dungeon, the objectives list ticks off what you've finished
-    ("✓ The Lost Pilgrim. Hand it in at the job board.").
+    ("✓ The Lost Pilgrim. Get it home to the job board.").
+- **Story characters move to town when you take their quest** (2026-12-07).
+  Meet the Wandering Scholar in the Briarwood, take his job, and he heads
+  back to Millbrook to wait for you. There's no dropping a story quest, so
+  he's there whatever happens on the run. Town fills up with people as
+  the story moves, which is a visible sense of progress.
+  - Markers: a grey ? over him while the quest is underway, a yellow ? once
+    you've got what he wanted, nothing once it's done.
+  - He has 'waiting' lines while it's underway ("No notebook yet? One of
+    the thugs has it. The big one. They're all big.").
+  - The notebook has to get home. Bring it back alive (clear the forest or
+    read an Escape Scroll) and the quest is finished; hand it to him in
+    town for the Mage. Die with it and it's gone; a thug drops another.
+- **Nothing counts until you're home** (2026-12-07). A death keeps your
+  XP and loses everything else from the run: gold and gear found, quest
+  items, quests and bounties finished, hunt kills counted, the objective.
+  The end screen lists what was lost. Getting home (a clear or an escape)
+  keeps all of it, and it then waits to be handed in.
+- **Escape Scrolls only work with no enemies in sight** (2026-12-07). A
+  way to leave while you're ahead, not a panic button mid-fight; you have
+  to break line of sight first. The button greys out while enemies are
+  in view.
   - Bot check: XP and gold per run are unchanged (Warren 77 XP, 35 gold
     without the Warren quest's 40 XP, now paid by the Captain; Briarwood
     Warrior about 230 XP, 75 gold). The Briarwood got a bit harder,

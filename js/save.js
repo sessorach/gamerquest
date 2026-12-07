@@ -16,7 +16,6 @@ export function newSave() {
     quests: {}, // id -> 'active' | 'ready' (finished, not handed in) | 'done'; the Guard Captain gives the first one
     claims: [], // finished bounties and run objectives waiting at the job board: { name, reward, dungeon }
     bounties: [], // repeatable work on the board: { uid, dungeon, kind, monster, count, progress }
-    qitems: {}, // quest items brought home, like the Scholar's Notebook
     qabilities: [], // quest abilities earned
     talents: {}, // tree id -> { talent id: rank }
     smith: null, // { stock: [items] }, restocked after every run
@@ -38,6 +37,9 @@ export function loadSave() {
       const m = { ...n, ...s, unlocked: [...new Set([...n.unlocked, ...(s.unlocked || [])])] };
       // Saves from before quests: a Warren clear means its quest is done.
       if (m.clears.warren && !s.quests) m.quests = { ...m.quests, warren: 'done' };
+      // Quest items used to be kept in the save; one brought home means its quest is finished.
+      if (s.qitems?.notebook && m.quests.scholar === 'active') m.quests = { ...m.quests, scholar: 'ready' };
+      delete m.qitems;
       return m;
     }
   } catch (e) { /* no storage */ }

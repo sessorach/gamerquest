@@ -232,7 +232,7 @@ export function render(cv, aim, now = performance.now()) {
   view.mini = G.save.minimap ? drawMinimap(ctx, r, W) : null;
   // Quest markers: someone with a job for you, or waiting on what you've found.
   const s = G.save, qn = r.npc && D.quests[r.npc.id], o = r.objective;
-  const nm = qn && (!s.quests[r.npc.id] ? '!' : (r.qitems[qn.goal.item] || s.qitems[qn.goal.item]) ? '?' : '');
+  const nm = qn && !s.quests[r.npc.id] ? '!' : '';
   if (nm && seenAt(r.npc.x, r.npc.y)) marker(ctx, nm, r.npc.x * ts - ox + ts / 2, r.npc.y * ts - oy, ts);
   const om = r.onpc && o && (!o.met ? '!' : o.got ? '?' : '');
   if (om && seenAt(r.onpc.x, r.onpc.y)) marker(ctx, om, r.onpc.x * ts - ox + ts / 2, r.onpc.y * ts - oy, ts);
@@ -250,7 +250,8 @@ export function marker(ctx, m, cx, top, ts) {
   const fs = Math.max(14, Math.round(ts * 0.55));
   ctx.font = `900 ${fs}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
   ctx.lineWidth = Math.max(3, fs / 5); ctx.strokeStyle = '#1a1206'; ctx.strokeText(m, cx, top + 2);
-  ctx.fillStyle = m === '?' ? '#ffe680' : '#ffd23a'; ctx.fillText(m, cx, top + 2);
+  // 'waiting' is a grey ?: a quest underway that this person will take back.
+  ctx.fillStyle = m === 'waiting' ? '#9a9a9a' : m === '?' ? '#ffe680' : '#ffd23a'; ctx.fillText(m === 'waiting' ? '?' : m, cx, top + 2);
 }
 
 // A speech bubble over someone's head: their name, then what they said,

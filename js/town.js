@@ -3,15 +3,17 @@
 // one is how you use it. No DOM here; ui.js opens what a place offers.
 import { D } from './data.js';
 
-// Who's in town: story characters turn up once their quest is finished (they
-// wait for you to hand it in).
+// Who's in town: story characters turn up as soon as you take their quest,
+// and wait there for you.
 const done = (s, q) => s?.quests?.[q] === 'done';
-const present = s => D.town.folk.filter(f => !f.only || ['ready', 'done'].includes(s?.quests?.[f.only]));
+const present = s => D.town.folk.filter(f => !f.only || s?.quests?.[f.only]);
 
-// What someone says next. They take turns through their lines, and swap to
-// their 'after' lines once that quest is done.
+// What someone says next. They take turns through their lines, use their
+// 'waiting' lines while their quest is underway, and swap to their 'after'
+// lines once that quest is done.
 export function nextLine(t, f, s) {
-  const lines = f.after && done(s, f.after.quest) ? f.after.lines : f.lines || [f.says];
+  const lines = f.after && done(s, f.after.quest) ? f.after.lines
+    : f.waiting && s?.quests?.[f.gives || f.takes] === 'active' ? f.waiting : f.lines || [f.says];
   const k = `${f.x},${f.y}`, i = t.said[k] || 0;
   t.said[k] = i + 1;
   return lines[i % lines.length];
@@ -20,11 +22,12 @@ export function nextLine(t, f, s) {
 // The gate on the road out stays shut until the Guard Captain gives you your first job.
 export const gateShut = s => !!D.town.gate && !s?.quests?.[D.town.gate.opens];
 
-// Who has something for you: '!' for a quest to pick up, '?' for one to hand in.
+// Who has something for you: '!' for a quest to pick up, '?' for one to hand
+// in, and a grey ? ('waiting') while their quest is still underway.
 export function folkMark(f, s) {
   const q = s?.quests || {};
   if (f.gives && !q[f.gives]) return '!';
-  return q[f.gives || f.takes] === 'ready' ? '?' : '';
+  return { ready: '?', active: 'waiting' }[q[f.gives || f.takes]] || '';
 }
 // Whose quest is waiting on them: the giver's, or the one they're waiting for.
 export const takesNow = (f, s) => { const id = f.gives || f.takes; return id && s?.quests?.[id] === 'ready' ? id : null; };
