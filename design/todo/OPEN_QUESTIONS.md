@@ -32,3 +32,4 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - Review the gear draft: bases, bonus pool, rarity odds, uniques.
 - Saved builds: should a build also remember (and re-equip) gear, or just
   classes, talents and the ability bar?
+- Scaling formulas for the 4x target: per-level stats, item-level curves per stat, monster level curves, the armor formula, and dungeon level ranges.

@@ -420,6 +420,33 @@ Trying this to start and seeing where it ends up (2026-12-06):
   crits), so it becomes the Rogue's thing without locking anyone else out.
   Two-handed weapons are the natural counterpart, left for later.
 
+## Scaling
+
+**Target scale (2026-12-07; formulas still to work out).** Measured first:
+with today's straight-line formulas, gear at item level 40 would give
+60%+ crit and dodge, +24 mana per kill, and armor that zeroes most hits,
+and levels alone already grow Health about 5.5x. The target instead:
+
+- **About 4x growth in power from level 5 to level 40** (halved from a
+  first proposal of 8x), with monsters growing to match, so fights take
+  about as many hits at 40 as at 5. Rough figures: Health ~40 to ~160,
+  weapon and spell hits ~5 to ~20.
+- **Levels give a quarter of the growth at most; gear gives the rest.**
+  Levelling is about what you can do (abilities, talent points, class
+  unlocks), not raw numbers: under 1 Health per level across all
+  classes, tiny damage gains. A level-40 item is about 4x a level-5 one,
+  so loot, the smithy and the death penalty matter most. Talents stay
+  mostly effects and utility, not stat piles.
+- **Mana grows only about 2x** (16 to ~32), with ability costs mostly
+  flat, so the mana tension holds at every level.
+- **Percentages and mana trickles don't grow with item level:** crit and
+  dodge keep fixed small ranges (20-30% totals at most, capped); mana per
+  kill or hit tops out around +2-3.
+- **To get there:** each dungeon gets a level range that sets monster
+  stats and item level; armor becomes a percentage reduction weighed
+  against the monster's level, not flat subtraction; flat heals grow
+  about 4x to keep pace with Health.
+
 ## Art and presentation
 
 - **Pixel art / sprites, kept simple.** Plan: small pixel grids drawn in
