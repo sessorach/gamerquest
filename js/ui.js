@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon } from './game.js';
+  interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
 import { render, renderTown, view, loadSprites } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor } from './town.js';
@@ -253,7 +253,7 @@ function talentsHtml(charLvl) {
 const recharge = a => a.killRecharge ? `recharges after ${a.killRecharge} kills` : a.cooldown ? `${a.cooldown} turn cooldown` : 'no cooldown';
 
 function classCard(id) {
-  const c = D.classes[id], xp = G.save.xp[id] || 0, L = levelFor(xp);
+  const c = D.classes[id], xp = classXp(G.save, id), L = levelFor(xp);
   const gateL = id === 'adventurer' ? levelFor(G.save.totalXp) : L, locked = a => a.quest ? !G.save.qabilities.includes(a.id) : gateL < a.level;
   const lo = xpFor(L), hi = xpFor(L + 1), pct = Math.round(100 * (xp - lo) / (hi - lo));
   return `<div class="cls">
@@ -356,7 +356,7 @@ function draw() {
     ${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <span>${r.gold} gold${r.bag.length ? `, ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found</span>
-      <span>${classList(G.save).map(id => `${esc(D.classes[id].name)} ${levelFor(G.save.xp[id] || 0)}`).join(' · ')}</span></div>`;
+      <span>${classList(G.save).map(id => `${esc(D.classes[id].name)} ${levelFor(classXp(G.save, id))}`).join(' · ')}</span></div>`;
   const onStairs = (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) || (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y);
   $('bar').innerHTML = abilities().map((a, i) => {
     const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = r.mana < a.mana;

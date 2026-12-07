@@ -32,4 +32,13 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - Review the gear draft: bases, bonus pool, rarity odds, uniques.
 - Saved builds: should a build also remember (and re-equip) gear, or just
   classes, talents and the ability bar?
-- Monster growth vs player growth at low levels: P outpaces a player whose Health is mostly the flat base, so Briarwood monsters were set ~40% under the curve. Fine to tune per dungeon, or should monsters follow a gentler curve early on?
+- How much XP and gold come from kills and floors vs. quests and the
+  run objective (rewards lean towards completion; the split is open).
+- XP split: Adventurer level is now character level (all XP), but each
+  kill still sets aside a share for Adventurer, so active classes get
+  1/2 or 1/3. Give the active classes the whole amount instead?
+- Random board quests per dungeon: what kinds (kill X, clear by floor N,
+  bring back Y), how many at once, when they refresh.
+- The run objective: which middle floor, what the two kinds look like,
+  and what happens to it if you die.
+- What the gold-sink abilities and per-class purchases are.

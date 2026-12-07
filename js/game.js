@@ -18,6 +18,8 @@ export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0],
 export const xpFor = L => { const n = L - 1, [a, b] = D.tuning.xpCurve; return a * n * n + b * n; };
 export function levelFor(xp) { let L = 1; while (xp >= xpFor(L + 1)) L++; return L; }
 export const classList = s => ['adventurer', ...s.active];
+// Adventurer's level is your character level: all the XP you've earned.
+export const classXp = (s, id) => id === 'adventurer' ? s.totalXp || 0 : s.xp[id] || 0;
 
 // Class slots: one per different dungeon cleared, up to three. The first run is Adventurer only.
 export const slotCount = s => Math.min(3, Object.values(s.clears).filter(n => n > 0).length);
@@ -409,9 +411,9 @@ function gainXp(xp) {
   const s = G.save, r = R(), ids = classList(s), share = xp / ids.length;
   const before = G.stats;
   for (const id of ids) {
-    const old = levelFor(s.xp[id] || 0);
+    const old = levelFor(classXp(s, id));
     s.xp[id] = (s.xp[id] || 0) + share;
-    const now = levelFor(s.xp[id]);
+    const now = id === 'adventurer' ? levelFor((s.totalXp || 0) + xp) : levelFor(s.xp[id]);
     if (now > old) {
       log(`${D.classes[id].name} reaches level ${now}!`, 'big');
       emit(null, `${D.classes[id].name} ${now}!`, '#e0a83a');

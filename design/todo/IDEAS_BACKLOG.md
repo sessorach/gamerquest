@@ -15,6 +15,7 @@ declined" with a line on why.
   Bear" (Health + armor), "of the Sage" (mana + spell damage). The item
   still lists each stat.
 - Inactive or new classes earn bonus XP until they reach your average.
+- Generic Adventurer abilities bought with gold; per-class purchases as gold sinks.
 
 ## Reviewed and declined
 

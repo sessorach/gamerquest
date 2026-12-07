@@ -118,6 +118,43 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   objected to). A bad run still moves the character forward; this is the
   main line between this and a roguelike. (2026-12-06)
 
+## The loop and progression (2026-12-07)
+
+- **The intended loop:** as you unlock things, or get stuck, you re-run
+  an earlier dungeon once or twice to level up, try new builds and earn
+  gold for gear, then take on the next dungeon. Re-running is meant to
+  be worthwhile, not a chore.
+- **Difficulty steps up at each new dungeon,** not along a smooth curve.
+  The power curve sets the baseline; each dungeon's monsters are set on
+  top of it, so a new dungeon is a wall you prepare for. The slight
+  overlap in level ranges helps: the top of one dungeon gets you ready
+  for the bottom of the next. This also answers the low-level question
+  from Scaling: tune each dungeon against the bot rather than trusting
+  the raw curve.
+- **Levels are double-edged.** Character level (the same thing as
+  Adventurer level) gives talent points. Each class's own level gives
+  its ability unlocks and, once built, how deep into its talent tree you
+  can go. So a new class has to be levelled even when your character is
+  high, which is part of what re-runs are for.
+- **What each class gives:** Adventurer always counts in full, by
+  character level. Every active class adds its per-level stats too; with
+  `splitClassStats` on, two classes split their Health and mana growth,
+  while their damage, armor and spell bonuses add in full.
+- **Rewards lean towards completion.** Quests are where the big chunks of
+  XP and gold come from; kills and gold piles give less, so finishing
+  things is what pays.
+- **Town gets one exit to "Dungeons"** instead of a gate per dungeon,
+  since more are coming; it opens a list of the dungeons you've unlocked.
+- **The quest board has two kinds of quest:** main and unlock quests (the
+  story, new classes, new dungeons), and random ones for each unlocked
+  dungeon, refreshed so there's always a reason to re-run it.
+- **Once per run, a random objective on a middle floor:** either someone
+  in the dungeon wants a thing found and brought back to them, or you find
+  something there and bring it home to town. Completing it pays out like
+  a small quest.
+- **Gold sinks to come:** a few generic Adventurer abilities bought with
+  gold, and per-class things that are mainly gold sinks.
+
 ## Time and turns
 
 - **Turn-based on a grid.** Nothing moves until you do; each step or

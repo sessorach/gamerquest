@@ -4,7 +4,7 @@ import { D } from './data.js';
 
 // s.quests: id -> 'active' | 'done'.
 export const questState = (s, id) => s.quests[id] || null;
-const lvl = (s, id, levelFor) => levelFor(s.xp[id] || 0);
+const lvl = (s, id, levelFor) => levelFor(id === 'adventurer' ? s.totalXp || 0 : s.xp[id] || 0);
 
 // Board quests you can see: their prerequisite is done and, for class trials,
 // you have the class. `ready` says whether you meet the level to take it.
