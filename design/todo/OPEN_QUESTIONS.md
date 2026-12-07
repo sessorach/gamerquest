@@ -30,3 +30,5 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   mid-run is allowed). Placeholder: a death undoes every swap and loses
   the bag.
 - Review the gear draft: bases, bonus pool, rarity odds, uniques.
+- Saved builds: should a build also remember (and re-equip) gear, or just
+  classes, talents and the ability bar?

@@ -271,6 +271,13 @@ Trying this to start and seeing where it ends up (2026-12-06):
   - Capstone **Fortune's Favor**: one rare-or-better item guaranteed per
     run.
   - Adventurer highlights can be utility rather than ability changes.
+- **Saved builds (design goal, build later).** (2026-12-07) Part of
+  the replay value is coming up with builds and switching between them.
+  In town, wherever you swap classes and spend talents, you can save the
+  current build under a name and load it later. Loading shows a preview
+  first: the classes (and their levels), how the talent points are spread
+  across the trees, and the abilities on the bar. Still open: whether a
+  build also remembers gear.
 - **Max character level 40.** Levels 1-5 each give a basic Adventurer
   ability (5 in all, the class maximum). From level 6 on, every level
   gives one talent point: levels 6-40 are exactly the 35 points.
