@@ -84,5 +84,10 @@ decision record; my habits go here.
   flour, bandits collecting tolls). No puns, no exclamation points.
   Ability and help text stays plain instructions, with a wink once in
   a while ("It's a rock."). Draft from the voice repo's process.md.
+- **Dialogue: pitch drafts.** The user likes reviewing a few very
+  different drafts of lines to find where to settle, rather than one
+  style everywhere. Offer new dialogue ideas freely. Quest offers run
+  longer; townsfolk lines are a setup and a short punchline; repeated
+  barks stay one short line. Name what a joke refers to.
 - **Time estimates are guesses;** give rough scope, not a confident
   number.
