@@ -21,6 +21,7 @@ export function newSave() {
     smith: null, // { stock: [items] }, restocked after every run
     minimap: true, // shown in dungeons; N toggles it
     testTalents: false, // testing switch: the full pool of talent points
+    builds: [], // saved builds: { name, active, talents, bar }
   };
 }
 

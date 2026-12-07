@@ -73,22 +73,23 @@ function openPlace(p) {
   renderPlace();
 }
 
-function closePlace() { place = null; $('modal').hidden = true; drawTown(); $('cv').focus(); }
+function closePlace() { place = null; $('modal').hidden = true; $('modal').className = ''; drawTown(); $('cv').focus(); }
 
 function renderPlace() {
   const p = place, body = {
     home: () => `<h3>Equipment</h3>${equipmentHtml()}<h3>Stash <span class="muted">· ${G.save.stash.length} items</span></h3>${stashHtml()}`,
     store: shopHtml, smith: smithHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: () => `<h3>Classes <span class="muted">· character level ${levelFor(G.save.totalXp)}</span></h3>${slotsHtml()}${classList(G.save).map(id => classCard(id)).join('')}
-      <div class="talents">${talentsHtml(levelFor(G.save.totalXp))}</div>
-      <h3>Ability bar <span class="muted">· ${abilities().length} / ${BAR_SIZE}</span></h3>${barHtml()}`,
+    hall: hallHtml,
   }[p.id];
+  const scroll = $('modal').firstElementChild?.scrollTop || 0;
+  $('modal').className = PAGES.has(p.id) ? 'page' : '';
   $('modal').innerHTML = `<div class="card place ${p.id}">
-    <div class="place-head"><h2>${esc(p.name)}</h2><span class="purse"><b>${G.save.gold}</b> gold</span><button id="closeplace">Leave <kbd>Esc</kbd></button></div>
+    <div class="place-head"><h2>${esc(p.name)}</h2>${p.id === 'hall' ? hallFacts() : ''}<span class="purse"><b>${G.save.gold}</b> gold</span><button id="closeplace">Leave <kbd>Esc</kbd></button></div>
     ${p.blurb ? `<p class="muted">${esc(p.blurb)}</p>` : ''}
     ${placeNote ? `<div class="note">${placeNote}</div>` : ''}
     ${body()}</div>`;
   $('modal').hidden = false;
+  if (scroll) $('modal').firstElementChild.scrollTop = scroll; // a click inside the page doesn't jump it back to the top
 }
 
 // After something changes in a place: redraw it, and the town's gold behind it.
@@ -217,14 +218,99 @@ function bountiesHtml() {
       <p class="muted small">Reward: ${esc(rw(b))}</p></div>`).join('')}`;
 }
 
-function slotsHtml() {
-  const s = G.save, open = slotCount(s);
-  const rows = [0, 1, 2].map(i => i >= open
-    ? `<div class="row muted">Slot ${i + 1}: opens after your ${['first', 'second', 'third'][i]} dungeon clear</div>`
-    : `<label class="row">Slot ${i + 1} <select data-slot="${i}"><option value="">Empty</option>${s.unlocked.map(id =>
-        `<option value="${esc(id)}" ${s.active[i] === id ? 'selected' : ''} ${s.active.includes(id) && s.active[i] !== id ? 'disabled' : ''}>${esc(D.classes[id].name)} ${levelFor(s.xp[id] || 0)}</option>`).join('')}</select></label>`);
-  const hint = s.unlocked.length ? "Swap classes whenever you're in town. A benched class keeps its level." : "For now you're just an Adventurer. Clear the Goblin Warren to unlock your first class.";
-  return `<div class="slots">${rows.join('')}<p class="muted small">${hint}</p></div>`;
+// ---- training hall: a full-screen page ----
+// Your build along the top (Adventurer plus three slots), every class down the
+// left to flip through, the picked class in the middle, its talent tree on the
+// right, and the ability bar and saved builds underneath.
+const PAGES = new Set(['hall']);
+let hallSel = null;
+
+// The quest that gives a class, if any: how a locked class says where it comes from.
+const unlockQuest = id => Object.values(D.quests).find(q => q && q.reward?.classes?.includes(id));
+function hallClasses() {
+  const s = G.save;
+  return Object.keys(D.classes).filter(id => id === 'adventurer' || s.unlocked.includes(id) || unlockQuest(id));
+}
+function hallPick(step) {
+  const ids = hallClasses(), i = ids.indexOf(hallSel);
+  hallSel = ids[(i + step + ids.length) % ids.length];
+  renderPlace();
+}
+
+function hallFacts() {
+  const s = G.save, L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
+  return `<span class="hfacts"><span class="muted">Character level ${L}</span>${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend</span>` : ''}</span>`;
+}
+
+function hallHtml() {
+  const s = G.save, ids = hallClasses(), open = slotCount(s);
+  if (!ids.includes(hallSel)) hallSel = s.active[0] || 'adventurer';
+  const lvl = id => levelFor(classXp(s, id));
+  const tile = (id, label, x = '') => { const c = D.classes[id], xp = classXp(s, id), L = levelFor(xp), lo = xpFor(L), hi = xpFor(L + 1);
+    return `<div class="hslot ${hallSel === id ? 'sel' : ''}"><button class="hpick" data-pick="${esc(id)}">
+      <span class="muted small">${label}</span><span><span class="dot" style="background:${esc(c.color)}"></span> <b>${esc(c.name)} ${L}</b></span>
+      <span class="xpbar"><i style="width:${Math.round(100 * (xp - lo) / (hi - lo))}%"></i></span></button>${x}</div>`; };
+  const slots = [tile('adventurer', 'Always with you'), ...[0, 1, 2].map(i => i >= open
+    ? `<div class="hslot shut"><span class="muted small">Slot ${i + 1}</span><span class="muted small">Opens after your ${['first', 'second', 'third'][i]} dungeon clear</span></div>`
+    : s.active[i] ? tile(s.active[i], `Slot ${i + 1}`, `<button class="x" data-unslot="${esc(s.active[i])}" title="Take out of the slot" aria-label="Take ${esc(D.classes[s.active[i]].name)} out">✕</button>`)
+    : `<div class="hslot empty"><span class="muted small">Slot ${i + 1}</span><span class="muted">Empty. Pick a class and put it here.</span></div>`)];
+  const list = ids.map(id => { const c = D.classes[id], have = id === 'adventurer' || s.unlocked.includes(id), i = s.active.indexOf(id);
+    const tag = id === 'adventurer' ? 'always' : i >= 0 ? `slot ${i + 1}` : have ? '' : 'locked';
+    return `<button class="hcls ${hallSel === id ? 'sel' : ''} ${have ? '' : 'locked'}" data-pick="${esc(id)}"><span class="dot" style="background:${esc(c.color)}"></span>
+      <span class="grow">${esc(c.name)}${have ? ` ${lvl(id)}` : ''}</span>${tag ? `<span class="muted small">${tag}</span>` : ''}</button>`; }).join('');
+  const hint = s.unlocked.length ? "Flip through with the arrow keys. A benched class keeps its level, and you can swap whenever you're in town."
+    : "For now you're just an Adventurer. Clear the Goblin Warren to unlock your first class.";
+  return `<div class="hslots">${slots.join('')}</div>
+    <div class="hcols">
+      <div><h3>Classes</h3><div class="hlist">${list}</div><p class="muted small">${hint}</p><div class="hbuilds">${buildsHtml()}</div></div>
+      <div>${hallActions(hallSel)}${classCard(hallSel)}
+        <div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().length} / ${BAR_SIZE}</span></h3>${barHtml()}</div></div>
+      <div class="talents">${talentsHtml(levelFor(s.totalXp), hallSel)}</div>
+    </div>`;
+}
+
+// What you can do with the class you're looking at: put it in, swap it for one that's in, or take it out.
+function hallActions(id) {
+  const s = G.save, open = slotCount(s), c = D.classes[id];
+  if (id === 'adventurer') return '';
+  if (!s.unlocked.includes(id)) { const q = unlockQuest(id);
+    return `<div class="note small">Not yours yet. ${q ? `It comes from "${esc(q.name)}" on the quest board.` : ''}</div>`; }
+  if (s.active.includes(id)) return `<div class="row"><button data-unslot="${esc(id)}">Take ${esc(c.name)} out</button></div>`;
+  if (!open) return `<div class="note small">Your first slot opens after your first dungeon clear.</div>`;
+  if (s.active.length < open) return `<div class="row"><button class="big" data-slotin="${esc(id)}">Put ${esc(c.name)} in slot ${s.active.length + 1}</button></div>`;
+  return `<div class="row wrap"><span class="muted small">Slots are full. Swap for</span>${s.active.map((a, i) =>
+    `<button data-swap="${esc(id)}:${i}">${esc(D.classes[a].name)}</button>`).join('')}</div>`;
+}
+
+function setSlots(active, added) {
+  const s = G.save;
+  s.active = [...new Set(active.filter(Boolean))].slice(0, slotCount(s));
+  // A class put in a slot brings its abilities onto a hand-made bar while there's room.
+  if (s.bar && added) for (const ab of D.classes[added].abilities) if (s.bar.length < BAR_SIZE && !s.bar.includes(ab.id)) s.bar.push(ab.id);
+  tidyTalents(s, pointsTotal(s, levelFor(s.totalXp)));
+}
+
+// Saved builds: which classes are out, talent points and the ability bar. Gear stays as it is.
+const canon = v => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object'
+  ? Object.fromEntries(Object.keys(v).sort().filter(k => v[k]).map(k => [k, canon(v[k])])) : v;
+const buildOf = s => JSON.stringify(canon({ active: s.active, talents: s.talents || {}, bar: s.bar || null }));
+function buildsHtml() {
+  const s = G.save, list = s.builds || [], now = buildOf(s);
+  return `<h3>Builds</h3>
+    ${list.length ? list.map((b, i) => `<div class="build row ${buildOf(b) === now ? 'on' : ''}">
+      <button class="grow" data-bload="${i}" title="Load this build">${esc(b.name)}<br><span class="muted small">${esc(b.active.map(id => D.classes[id].name).join(' + ') || 'Adventurer only')}</span></button>
+      <button class="link" data-bdel="${i}">Delete</button></div>`).join('') : '<p class="muted small">Nothing saved yet. Saving keeps your classes, talent points and ability bar under a name so you can come back to them.</p>'}
+    <form class="row wrap" id="bsave"><input id="bname" maxlength="24" placeholder="Name this build" aria-label="Build name"><button>Save</button></form>`;
+}
+function loadBuild(b) {
+  const s = G.save, missing = b.active.filter(id => !s.unlocked.includes(id));
+  s.active = b.active.filter(id => s.unlocked.includes(id)).slice(0, slotCount(s));
+  s.talents = JSON.parse(JSON.stringify(b.talents || {}));
+  const total = pointsTotal(s, levelFor(s.totalXp)), had = spentAll(s);
+  tidyTalents(s, total);
+  const st = computeStats(s);
+  s.bar = b.bar ? b.bar.filter(id => st.abilities.some(a => a.id === id)) : null;
+  return `Loaded ${b.name}.${missing.length ? ` ${missing.map(id => D.classes[id].name).join(' and ')} isn't yours, so that slot is empty.` : ''}${had > total ? " It spends more talent points than you have, so they're all back in the pool." : ''}`;
 }
 
 function barHtml() {
@@ -236,9 +322,12 @@ function barHtml() {
     <p class="muted small">Keys 1–8 follow this order.</p>`;
 }
 
-function talentsHtml(charLvl) {
+function talentsHtml(charLvl, pick) {
   const s = G.save, total = pointsTotal(s, charLvl), left = total - spentAll(s);
-  const trees = treeIds(s).map(tree => {
+  const has = D.talents.trees[pick], live = treeIds(s);
+  const later = has ? '' : `<p class="note small">The ${esc(D.classes[pick].name)} tree comes later. Here's the Adventurer's.</p>`;
+  const shown = has ? pick : 'adventurer', idle = !live.includes(shown);
+  const trees = [shown].map(tree => {
     const n = spentIn(s, tree), rk = s.talents[tree] || {};
     const rows = D.talents.trees[tree].map((tier, i) => {
       const open = n >= tierNeeds(i);
@@ -247,19 +336,19 @@ function talentsHtml(charLvl) {
           return `<div class="tal ${r ? 'on' : ''} ${t.highlight ? 'hl' : ''}">
             <div class="row"><b class="grow">${esc(t.name)}</b><span class="rank">${r} / ${t.ranks}</span></div>
             <p>${esc(t.desc)}</p>
-            <div class="btns"><button data-tadd="${esc(key)}" ${canAdd(s, tree, t.id, total) ? '' : 'disabled'} aria-label="Add a point to ${esc(t.name)}">+</button>
+            <div class="btns"><button data-tadd="${esc(key)}" ${!idle && canAdd(s, tree, t.id, total) ? '' : 'disabled'} aria-label="Add a point to ${esc(t.name)}">+</button>
               <button data-tsub="${esc(key)}" ${canRemove(s, tree, t.id) ? '' : 'disabled'} aria-label="Take a point from ${esc(t.name)}">−</button></div></div>`; }).join('')}
       </div></div>`;
     }).join('');
-    return `<h3>${esc(D.classes[tree].name)} <span class="muted">· ${n} points</span>
+    return `<h3>${esc(D.classes[tree].name)} tree <span class="muted">· ${n} points</span>
       ${n ? `<button class="link" data-treset="${esc(tree)}">Reset</button>` : ''}</h3><div class="tree">${rows}</div>`;
   }).join('');
   const why = s.testTalents ? 'Testing: the full pool is on.'
     : charLvl < D.talents.firstLevel ? `Your first point comes at character level ${D.talents.firstLevel}.` : `One point per character level from level ${D.talents.firstLevel}.`;
-  return `<h2>Talents <span class="muted">· ${left} of ${total} points left</span></h2>
-    <p class="muted small">${why} A tier opens once you've spent enough points in that tree. Change them freely here in town. Other classes' trees come later.</p>
+  return `<h3>Talents <span class="muted">· ${left} of ${total} points left</span></h3>
+    <p class="muted small">${why} A tier opens once you've spent enough points in that tree. Respec is free here in town.</p>
     <label class="row small"><input type="checkbox" id="testtalents" ${s.testTalents ? 'checked' : ''}> Testing: give me all ${D.talents.maxPoints} points</label>
-    ${trees}`;
+    ${later}${idle ? `<p class="note small">Put ${esc(D.classes[shown].name)} in a slot to spend points here.</p>` : ''}${trees}`;
 }
 
 // A class's stat growth, each line with the total it gives you at your level:
@@ -336,6 +425,12 @@ $('modal').addEventListener('click', e => {
     writeSave(s); refresh(); return;
   }
   if (b.dataset.treset) { resetTree(s, b.dataset.treset); writeSave(s); refresh(); return; }
+  if (b.dataset.pick) { hallSel = b.dataset.pick; renderPlace(); return; }
+  if (b.dataset.slotin) { setSlots([...s.active, b.dataset.slotin], b.dataset.slotin); writeSave(s); refresh(''); return; }
+  if (b.dataset.swap) { const [id, i] = b.dataset.swap.split(':'), a = [...s.active]; a[+i] = id; setSlots(a, id); writeSave(s); refresh(''); return; }
+  if (b.dataset.unslot) { setSlots(s.active.filter(id => id !== b.dataset.unslot)); writeSave(s); refresh(''); return; }
+  if (b.dataset.bload) { const m = loadBuild(s.builds[+b.dataset.bload]); writeSave(s); refresh(esc(m)); return; }
+  if (b.dataset.bdel) { const [gone] = s.builds.splice(+b.dataset.bdel, 1); writeSave(s); refresh(`Deleted ${esc(gone.name)}.`); return; }
   if (b.dataset.barAdd || b.dataset.barRemove) {
     s.bar = abilities().map(a => a.id);
     if (b.dataset.barRemove) s.bar = s.bar.filter(id => id !== b.dataset.barRemove);
@@ -352,14 +447,18 @@ $('modal').addEventListener('click', e => {
 $('modal').addEventListener('change', e => {
   if (!place) return;
   if (e.target.id === 'testtalents') { G.save.testTalents = e.target.checked; writeSave(G.save); refresh(); return; }
-  const i = e.target.dataset.slot;
-  if (i === undefined) return;
-  const s = G.save, a = [...s.active], id = e.target.value;
-  a[+i] = id;
-  s.active = [...new Set(a.filter(Boolean))];
-  // A class put in a slot brings its abilities onto a hand-made bar while there's room.
-  if (s.bar && id) for (const ab of D.classes[id].abilities) if (s.bar.length < BAR_SIZE && !s.bar.includes(ab.id)) s.bar.push(ab.id);
-  writeSave(s); refresh();
+});
+
+$('modal').addEventListener('submit', e => {
+  if (e.target.id !== 'bsave') return;
+  e.preventDefault();
+  const s = G.save, name = $('bname').value.trim();
+  if (!name) { $('bname').focus(); return; }
+  const b = { name, active: [...s.active], talents: JSON.parse(JSON.stringify(s.talents || {})), bar: s.bar ? [...s.bar] : null };
+  s.builds ||= [];
+  const i = s.builds.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
+  if (i >= 0) s.builds[i] = b; else s.builds.push(b);
+  writeSave(s); refresh(`Saved ${esc(name)}.`);
 });
 
 // ---- dungeon ----
@@ -459,7 +558,12 @@ function direction(d) {
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (!G.run && G.town && !$('game').hidden) {
-    if (!$('modal').hidden) { if (e.code === 'Escape' && place) { e.preventDefault(); closePlace(); } return; }
+    if (!$('modal').hidden) {
+      if (e.code === 'Escape' && place) { e.preventDefault(); closePlace(); }
+      const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName);
+      if (place?.id === 'hall' && !typing && /^Arrow(Up|Down|Left|Right)$/.test(e.code)) { e.preventDefault(); hallPick(/Up|Left/.test(e.code) ? -1 : 1); }
+      return;
+    }
     const d = KEYS[e.code];
     if (d) { e.preventDefault(); townWalking = null; townMove(d[0], d[1]); }
     return;

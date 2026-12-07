@@ -750,3 +750,22 @@ and levels alone already grow Health about 5.5x. The target instead:
   and grow. Classes, abilities, talents, monsters and items live in data
   files from day one, so adding content is mostly a design job.
   (2026-12-06, my recommendation)
+
+## Town UI: full-screen pages (decided 2026-12-07)
+
+The big town places get a full-screen page instead of a scrolling popup;
+small ones (general store, quest board, signpost, the road out) stay as
+popups. Training hall first, the cottage next.
+
+- **Training hall:** your build across the top (Adventurer, always there,
+  plus the three slots with level and XP). Down the left, every class you
+  have or can get from a quest; arrow keys flip through them. A class that
+  isn't yours yet says which quest gives it. The middle shows the picked
+  class (role, passive, stat growth, abilities) with a button to put it in
+  a slot, swap it for one that's in, or take it out, and the ability bar
+  under it. The right shows the picked class's talent tree, or the
+  Adventurer's while that class has none.
+- **Builds:** save the current classes, talent points and ability bar
+  under a name; load or delete from the left column. Gear isn't part of a
+  build. Loading skips classes you no longer have, and refunds talents if
+  it spends more points than you have.

@@ -38,8 +38,3 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - With one class per dungeon: where the Priest unlocks (today the
   Pilgrim shrine in the Briarwood) and where the Pyromancer goes.
 - The arena (south edge of town): what it is, and which classes it unlocks.
-- **Town UI layout** (asked 2026-12-07): the cottage and training hall
-  are scrolling popups. Options on the table: full-screen pages per
-  building, tabs inside the popup, or a side drawer over the town. Jobs
-  the hall has to do: flip through classes, assign classes and talent
-  points on one screen, save and load builds. Town rearrange comes after.
