@@ -4,18 +4,18 @@
   "dungeons": {
     "warren": {
       "hunts": [
-        { "monster": "rat", "count": [8, 12], "name": "Rat Problem", "why": "The miller says the rats are worse than the goblins." },
-        { "monster": "bat", "count": [5, 8], "name": "Bats in the Belfry", "why": "Bats are nesting in the tunnels and getting into the flour." },
+        { "monster": "rat", "count": [8, 12], "name": "Rat Problem", "why": "According to the miller the rats are worse than the goblins, and he's paying like he means it." },
+        { "monster": "bat", "count": [5, 8], "name": "Bats in the Belfry", "why": "Bats are nesting in the tunnels and getting into the flour, which nobody is happy about." },
         { "monster": "goblin", "count": [4, 7], "name": "Goblin Bounty", "why": "The mill pays per goblin. Don't ask how they count." }
       ],
-      "clear": { "name": "Back to the Warren", "why": "The goblins are back. They're always back." },
+      "clear": { "name": "Back to the Warren", "why": "Somehow the goblins are back under the mill. They're always back." },
       "rewards": { "hunt": { "xp": 18, "gold": 12 }, "clear": { "xp": 35, "gold": 20 }, "objective": { "xp": 15, "gold": 10 } }
     },
     "briarwood": {
       "hunts": [
-        { "monster": "wolf", "count": [9, 15], "name": "Wolf Cull", "why": "The wolves have gotten bold enough to come up to the fences." },
+        { "monster": "wolf", "count": [9, 15], "name": "Wolf Cull", "why": "Lately the wolves have gotten bold enough to come right up to the fences at night." },
         { "monster": "thug", "count": [6, 10], "name": "Wanted: Thugs", "why": "The posters are a bit smudged, but the reward's still good." },
-        { "monster": "archer", "count": [5, 8], "name": "Wanted: Archers", "why": "Somebody has to stop them shooting at the mail cart." }
+        { "monster": "archer", "count": [5, 8], "name": "Wanted: Archers", "why": "Somebody has to stop them shooting at the mail cart, and the postmaster has decided it's you." }
       ],
       "clear": { "name": "Clear the Road", "why": "The merchants want the road open by market day." },
       "rewards": { "hunt": { "xp": 70, "gold": 30 }, "clear": { "xp": 130, "gold": 50 }, "objective": { "xp": 55, "gold": 20 } }
@@ -23,12 +23,12 @@
   },
   "objectives": [
     { "kind": "return", "npc": { "name": "Lost Trapper", "glyph": "t", "color": "#c8a878" }, "item": "Trap Kit",
-      "offer": "\"Dropped my kit running from something. It's on this floor somewhere. Find it and I'll make it worth your while.\"",
-      "thanks": "\"That's the one. Here, for your trouble.\"" },
+      "offer": "\"Something came at me out of the dark and I dropped my kit running from it. It's on this floor somewhere, so if you find it, bring it back and I'll make it worth your while.\"",
+      "thanks": "\"That's the one, and nothing's even broken. Here, for your trouble.\"" },
     { "kind": "return", "npc": { "name": "Nervous Cartographer", "glyph": "c", "color": "#a8c8e0" }, "item": "Half-Finished Map",
-      "offer": "\"I dropped my map when I ran. Three weeks of work, and it's on this floor somewhere. Please?\"",
-      "thanks": "\"Oh, thank goodness. Most of it's even still readable. Take this.\"" },
-    { "kind": "home", "item": "Old Locket", "text": "An old locket with the Millbrook crest. Somebody in town is going to want this back." },
-    { "kind": "home", "item": "Sealed Letter", "text": "A letter addressed to the mill, still sealed. Better get it home." }
+      "offer": "\"When those things came at me I dropped my map and ran. That's three weeks of work lying somewhere on this floor, so please, if you see it, bring it back.\"",
+      "thanks": "\"Oh, thank goodness. Most of it's even still readable. Take this, you've earned it.\"" },
+    { "kind": "home", "item": "Old Locket", "text": "An old locket stamped with the Millbrook crest. However it ended up down here, somebody in town is going to want it back." },
+    { "kind": "home", "item": "Sealed Letter", "text": "A sealed letter addressed to the mill. It's made it this far, so you might as well get it home." }
   ]
 }

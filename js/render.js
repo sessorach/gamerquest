@@ -332,13 +332,13 @@ export function renderTown(cv, t) {
     ctx.fillStyle = 'rgba(11,9,8,.75)'; ctx.fillRect(cx - w / 2, y, w, Math.max(14, ts * 0.38));
     ctx.fillStyle = dim ? '#9c8e78' : '#eadfcc'; ctx.fillText(text, cx, y + 1);
   };
+  if (t.gate) sprite(S.fence, t.gate.color, t.gate.x, t.gate.y, ts, '='); // under the Dungeons label
   for (const p of D.town.places) {
     if (p.id === 'dungeons') { const [px, py] = at(p.x, p.y); ctx.fillStyle = '#5a4a36'; ctx.fillRect(px, py, ts, ts); }
     sprite(p.sprite, p.color, p.x, p.y, ts * p.w, p.name[0]);
     const below = p.y + p.h >= t.h;
     label(p.name, (p.x + p.w / 2) * ts - ox, below ? (p.y - 0.42) * ts - oy : (p.y + p.h) * ts - oy + 2, false);
   }
-  if (t.gate) sprite(S.fence, t.gate.color, t.gate.x, t.gate.y, ts, '=');
   for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
   for (const k of t.marks || []) marker(ctx, k.m, k.x * ts - ox, k.y * ts - oy, ts);
   sprite(S.player, '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');

@@ -69,7 +69,7 @@ function townMove(dx, dy) {
   const p = placeAt(t, x, y), f = folkAt(t, x, y);
   t.msg = ''; t.say = null;
   if (p) { openPlace(p); return; }
-  if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: 'Shut tight. The Guard Captain by the job board has the key.' }; drawTown(); return; }
+  if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the job board has the key." }; drawTown(); return; }
   // What townsfolk say goes over their heads until you move on. Someone with
   // a job for you gives it the first time you talk to them.
   if (f && f.gives && !G.save.quests[f.gives]) {
