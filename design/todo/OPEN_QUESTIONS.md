@@ -30,12 +30,10 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - Review the gear draft: bases, bonus pool, rarity odds, uniques.
 - Saved builds: should a build also remember (and re-equip) gear, or just
   classes, talents and the ability bar?
-- How much XP and gold come from kills and floors vs. quests and the
-  run objective (rewards lean towards completion; the split is open).
-- Random board quests per dungeon: what kinds (kill X, clear by floor N,
-  bring back Y), how many at once, when they refresh.
-- The run objective: which middle floor, what the two kinds look like,
-  and what happens to it if you die.
+- Bounties and the run objective are built with defaults (see
+  DESIGNER_NOTES): check the reward split (now ~40% of XP, ~60% of gold
+  from finishing things), the bounty kinds, and whether death should
+  void anything.
 - What the gold-sink abilities and per-class purchases are.
 - With one class per dungeon: where the Priest unlocks (today the
   Pilgrim shrine in the Briarwood) and where the Pyromancer goes.

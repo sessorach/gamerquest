@@ -49,3 +49,4 @@ Settled the core design, then built a first playable dungeon run.
 - One road out of town, "Dungeons", lists every dungeon with its level range. The Priest's overheal-to-Guard is gone; it's just +20% healing.
 - The Mage: a fragile glass cannon (Magic Missile, Arcane Blast, Blink, Arcane Lance, Starfall from a quest). A Wandering Scholar in the Briarwood teaches it if you get his notebook back from the bandits. The Pyromancer moves to a later unlock.
 - Animation: each turn plays back in order, you first, then each enemy. Arrows, rocks, fire and magic fly from attacker to target and hit when they land; melee attacks lunge; blasts and shouts ripple out. Your next move waits until the turn has played.
+- Bounties on the quest board for every open dungeon (hunt some monsters, or clear it), and one objective per run on the middle floor: help a lost traveller or bring something home. Finishing things now pays most of your XP and gold; kills give less.

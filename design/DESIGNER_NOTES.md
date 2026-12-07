@@ -234,6 +234,21 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   in the dungeon wants a thing found and brought back to them, or you find
   something there and bring it home to town. Completing it pays out like
   a small quest.
+- **Built 2026-12-07 (defaults, open to change):**
+  - **Bounties** (`data/bounties.json`): two at a time for each open
+    dungeon, always on with nothing to accept. Hunts ("kill 7 Goblins in
+    the Warren") keep their count between runs; or clear the dungeon. A
+    finished one is replaced next time you're in town.
+  - **Run objective:** one per run on the middle floor. Either a lost
+    character (trapper, cartographer) wants something found on that
+    floor, or something (a locket, a letter) is to be carried home and
+    is lost if you die.
+  - **Rewards:** kills give 60% of their XP (`tuning.killXp`), gold
+    piles are smaller, story quests give XP too (Warren 40, Captain 150).
+    Quest and bounty gold goes straight to your purse. Bot, per run:
+    Warren 94 XP and 36 gold (was 85 and 20), Briarwood 237 XP and 75
+    gold (was 241 and 59). About 40% of XP and 60% of gold now comes from
+    finishing things. Difficulty about the same.
 - **Gold sinks to come:** a few generic Adventurer abilities bought with
   gold, and per-class things that are mainly gold sinks.
 

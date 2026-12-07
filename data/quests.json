@@ -1,10 +1,10 @@
 {
   "warren": { "name": "The Warren", "main": true, "source": "start",
     "text": "Clear the Goblin Warren.",
-    "goal": { "type": "clear", "dungeon": "warren" }, "reward": { "classes": ["warrior"] } },
+    "goal": { "type": "clear", "dungeon": "warren" }, "reward": { "classes": ["warrior"], "xp": 40 } },
   "captain": { "name": "The Bandit Captain", "main": true, "source": "board", "after": "warren",
     "text": "Kill the Bandit Captain at the far end of the Briarwood.",
-    "goal": { "type": "kill", "monster": "captain" }, "reward": { "gold": 100 } },
+    "goal": { "type": "kill", "monster": "captain" }, "reward": { "gold": 100, "xp": 150 } },
   "pilgrim": { "name": "The Lost Pilgrim", "source": "board", "after": "warren",
     "text": "A pilgrim never came back from the Briarwood. Find her shrine (floors 1-4) and pray at it.",
     "goal": { "type": "shrine", "dungeon": "briarwood", "floors": [0, 3] }, "reward": { "classes": ["priest"] } },

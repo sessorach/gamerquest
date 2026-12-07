@@ -6,6 +6,6 @@
     "escape": { "name": "Escape Scroll", "glyph": "?", "color": "#e0d070", "escape": true, "price": 40, "key": "T" }
   },
   "drops": { "health": 5, "mana": 4, "escape": 1 },
-  "goldPile": [4, 9],
-  "goldPerFloor": 2
+  "goldPile": [2, 6],
+  "goldPerFloor": 1
 }

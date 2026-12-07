@@ -16,6 +16,7 @@ const g = await import(ROOT + 'js/game.js');
 const { newSave } = await import(ROOT + 'js/save.js');
 const { slotsFor } = await import(ROOT + 'js/gear.js');
 const T = await import(ROOT + 'js/talents.js');
+const Q = await import(ROOT + 'js/quests.js');
 const { G, DIRS } = g;
 
 function bfs(r, from, goal) { // first step toward nearest tile satisfying goal, over seen walkable tiles
@@ -93,6 +94,12 @@ function turn() {
     return g.wait();
   }
   if (r.portal) { if (p.x === r.portal.x && p.y === r.portal.y) return g.interact(); const s = bfs(r, p, (x, y) => x === r.portal.x && y === r.portal.y); if (s) return g.move(...s); }
+  // Hand a found objective item back to whoever wanted it.
+  const on = r.onpc;
+  if (on && r.objective?.got && r.seen[on.y * r.map.w + on.x]) {
+    if (Math.max(Math.abs(on.x - p.x), Math.abs(on.y - p.y)) <= 1) return g.move(on.x - p.x, on.y - p.y);
+    const s = bfs(r, p, (x, y) => Math.max(Math.abs(on.x - x), Math.abs(on.y - y)) <= 1); if (s) return g.move(...s);
+  }
   const item = r.items.find(i => r.seen[i.y * r.map.w + i.x]);
   if (item) { const s = bfs(r, p, (x, y) => r.items.some(i => i.x === x && i.y === y)); if (s) return g.move(...s); }
   const m = r.map, frontier = (x, y) => DIRS.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < m.w && ny < m.h && !r.seen[ny * m.w + nx]; });
@@ -105,7 +112,9 @@ let STARVED = 0, TURNS = 0;
 const ADJ = [0, 0, 0, 0, 0]; // turns in melee, by enemies adjacent (4 = 4+)
 const GEAR = { dual: 0, gloves: 0 }, TP = []; // what the bot wears at its first clear
 const FL = {}, POT = []; // Health and mana on arriving at each floor; health potions used per run
+const XPR = [], GOLDR = []; // XP earned and gold gained per run (kills, quests, bounties)
 function run(dungeon) {
+  const gold0 = G.save.gold;
   let ended = null; G.onEnd = k => ended = k;
   g.startRun(dungeon);
   let n = 0, lastFloor = -1;
@@ -115,6 +124,7 @@ function run(dungeon) {
     turn();
   }
   POT.push(startPots + (G.run.found.health || 0) - G.run.pack.health);
+  XPR.push(G.run.xp); GOLDR.push(G.save.gold - gold0);
   return { ended: ended || 'timeout', floor: G.run.floor + 1, turns: n, kills: G.run.kills, potionsLeft: G.run.pack.health };
 }
 const CAMPAIGNS = +process.argv[2] || 200;
@@ -140,6 +150,7 @@ function prep() {
     for (const tree of T.treeIds(G.save)) for (const tier of D.talents.trees[tree]) for (const t of tier)
       if (!more && T.canAdd(G.save, tree, t.id, total)) { T.addPoint(G.save, tree, t.id); more = true; }
   }
+  Q.refreshBounties(G.save, g.dungeonOpen);
   // Top health potions up to 4.
   while (G.save.gold >= 15 && G.save.potions.health < 4) { G.save.gold -= 15; G.save.potions.health++; }
 }
@@ -165,6 +176,7 @@ console.log('at first clear: dual wielding', GEAR.dual, '· wearing gloves', GEA
 console.log('class levels (Adventurer first) at first clear, sample:', lvls.slice(0, 12).join(' '));
 for (const f in FL) console.log('floor', +f + 1, 'arrive hp%', avg(FL[f].map(x => x[0] * 100)), 'mana%', avg(FL[f].map(x => x[1] * 100)));
 console.log('health potions used per run', avg(POT));
+console.log('per run: XP', Math.round(avg(XPR)), '· gold', Math.round(avg(GOLDR)));
 const melee = ADJ.reduce((a, b) => a + b);
 console.log('turns in melee:', (100 * melee / TURNS).toFixed(0) + '%; of those, enemies adjacent 1/2/3/4+:', ADJ.slice(1).map(n => (100 * n / melee).toFixed(0) + '%').join(' / '));
 console.log('turns an ability was wanted but mana was short:', (100 * STARVED / TURNS).toFixed(1) + '%');

@@ -7,7 +7,7 @@
     "rat": [31, 8], "bat": [26, 8], "goblin": [29, 2], "skeleton": [29, 6], "chief": [27, 2],
     "wolf": [31, 7], "thug": [28, 1], "archer": [31, 2], "captain": [28, 4]
   },
-  "npcs": { "hermit": [24, 1], "scholar": [24, 1] },
+  "npcs": { "hermit": [24, 1], "scholar": [24, 1], "traveller": [25, 0] },
   "consumables": { "health": [33, 13], "mana": [33, 13], "escape": [33, 15] },
   "gear": {
     "shortsword": [32, 7], "axe": [42, 7], "mace": [37, 7], "buckler": [37, 4], "tome": [45, 5],

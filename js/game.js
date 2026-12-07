@@ -5,7 +5,7 @@ import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, fov, FLOOR } from './map.js';
 import { writeSave } from './save.js';
 import { makeItem, makeUnique, startingWeapon, slotsFor } from './gear.js';
-import { complete } from './quests.js';
+import { complete, bountyReward, pickObjective } from './quests.js';
 import { talentEffects } from './talents.js';
 import { restock } from './smith.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
@@ -109,7 +109,7 @@ const R = () => G.run;
 export const log = (msg, cls = '') => { const l = R().log; l.push({ msg, cls }); if (l.length > 80) l.shift(); };
 const at = (x, y) => y * R().map.w + x;
 // A quest character stands on a tile like a wall: you bump into it to talk.
-export const walkable = (x, y) => { const r = R(), m = r.map; return x >= 0 && y >= 0 && x < m.w && y < m.h && m.t[y * m.w + x] === FLOOR && !(r.npc && r.npc.x === x && r.npc.y === y); };
+export const walkable = (x, y) => { const r = R(), m = r.map; return x >= 0 && y >= 0 && x < m.w && y < m.h && m.t[y * m.w + x] === FLOOR && !(r.npc && r.npc.x === x && r.npc.y === y) && !(r.onpc && r.onpc.x === x && r.onpc.y === y); };
 export const monAt = (x, y) => R().monsters.find(m => m.x === x && m.y === y);
 const itemAt = (x, y) => R().items.find(i => i.x === x && i.y === y);
 const name = m => m.def.name;
@@ -155,7 +155,7 @@ export function startRun(dungeonId) {
     ward: 0, regen: null, ground: null, brace: null, blood: null, // your active effects
     pack: { ...s.potions, health: (s.potions.health || 0) + (G.stats.tal.freePotions || 0) }, freePots: G.stats.tal.freePotions || 0, found: {}, gold: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
     // Quest bookkeeping: items carried, where quest things appear, and how the run went (for trials).
-    beat: 0, qitems: {}, questFloor: questFloors(dungeonId), questLog: [], potionsUsed: 0, lowHp: false, bossBurning: false,
+    beat: 0, objective: pickObjective(dungeonId), onpc: null, qitems: {}, questFloor: questFloors(dungeonId), questLog: [], potionsUsed: 0, lowHp: false, bossBurning: false,
   };
   log(`You enter ${G.run.dungeon.name}.`, 'big');
   newFloor();
@@ -173,6 +173,7 @@ function questFloors(dungeonId) {
 
 function questDone(id) {
   const msg = complete(G.save, id, slotCount);
+  if (D.quests[id].reward.xp) gainXp(D.quests[id].reward.xp);
   R().questLog.push(msg);
   log(msg, 'big');
   emit(null, `${D.quests[id].name} done!`, '#e0a83a');
@@ -202,6 +203,14 @@ function newFloor() {
   for (let i = 0; i < f.items; i++) { const p = free(); if (p) r.items.push({ ...p, id: weighted(D.items.drops) }); }
   if (chance(tal().forager || 0)) { const p = free(); if (p) r.items.push({ ...p, id: weighted({ health: 1, mana: 1 }) }); }
   for (let i = 0; i < D.gear.floorItems; i++) { const p = free(); if (p) r.items.push({ ...p, gear: findGear(floorLvl()) }); }
+  // This run's objective: its item somewhere on the middle floor, and for a
+  // 'return' one, the character who wants it back.
+  const o = r.objective;
+  if (o && o.floor === r.floor && !o.done) {
+    const pi = free(), pn = o.kind === 'return' && free();
+    if (pi) r.items.push({ ...pi, objective: true, name: o.item });
+    if (pn) r.onpc = { ...pn, ...o.npc };
+  }
   // Quest things: a character to meet (until their quest is done), or a shrine for an accepted quest.
   const qs = G.save.quests;
   for (const [id, fl] of Object.entries(r.questFloor)) {
@@ -268,6 +277,7 @@ export function move(dx, dy) {
   const m = monAt(nx, ny);
   if (m) { basicAttack(m); return endTurn(); }
   if (r.npc && r.npc.x === nx && r.npc.y === ny) return talk(r.npc);
+  if (r.onpc && r.onpc.x === nx && r.onpc.y === ny) return talkObjective();
   if (!walkable(nx, ny)) return false;
   stepTo(nx, ny);
   return endTurn();
@@ -290,6 +300,10 @@ function pickUp(it) {
   const r = R();
   r.items.splice(r.items.indexOf(it), 1);
   if (it.quest) { r.qitems[it.quest] = 1; log(`You pick up the ${it.name}.`, 'loot'); emit(null, it.name, '#ff9a4a'); }
+  else if (it.objective) {
+    r.objective.got = true; emit(null, it.name, '#ff9a4a');
+    log(r.objective.kind === 'home' ? `You pick up the ${it.name}. ${r.objective.text}` : `You pick up the ${it.name}.`, 'loot');
+  }
   else if (it.gold) {
     const g = Math.round(it.gold * (1 + (tal().gold || 0)));
     r.gold += g; log(`You pick up ${g} gold.`, 'loot');
@@ -306,6 +320,34 @@ export function wait() { return endTurn(); }
 
 // Meeting someone takes no turn. Bumping into them again after that swaps
 // places (a turn), so they can never block a narrow gap.
+// XP and gold from finished work: quests, bounties, the run's objective.
+// Gold goes straight to your purse, so it's kept even if you fall later.
+function pay(rw, label) {
+  const s = G.save, bits = [];
+  if (rw.gold) { s.gold += rw.gold; bits.push(`${rw.gold} gold`); }
+  if (rw.xp) { gainXp(rw.xp); bits.push(`${rw.xp} XP`); }
+  const msg = `${label}: ${bits.join(', ')}.`;
+  R().questLog.push(msg);
+  log(msg, 'big');
+  emit(null, `${label}!`, '#e0a83a');
+}
+
+function talkObjective() {
+  const r = R(), o = r.objective, npc = r.onpc;
+  if (o.got) {
+    log(`You hand over the ${o.item}. ${npc.name}: ${o.thanks}`, 'good');
+    o.done = true; r.onpc = null;
+    pay(o.reward, npc.name);
+    return endTurn();
+  }
+  if (!o.met) { o.met = true; log(`${npc.name}: ${o.offer}`, 'big'); return true; }
+  log(`${npc.name}: "Any luck with my ${o.item}?"`);
+  const { x, y } = npc;
+  [npc.x, npc.y] = [r.p.x, r.p.y];
+  stepTo(x, y);
+  return endTurn();
+}
+
 function talk(npc) {
   const s = G.save, r = R(), q = D.quests[npc.id], g = q.goal;
   if (!s.quests[npc.id]) { s.quests[npc.id] = 'active'; log(`${npc.name}: ${q.offer}`, 'big'); log(`New quest: ${q.name}.`, 'loot'); writeSave({ ...s, equip: r.startEquip }); return true; }
@@ -392,9 +434,13 @@ function kill(m) {
   r.fx.push({ dying: true, who: m, t0: 0, beat: r.beat });
   r.kills++;
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
-  log(`The ${name(m)} dies. (+${m.def.xp} XP)`, 'good');
+  log(`The ${name(m)} dies. (+${Math.round(m.def.xp * D.tuning.killXp)} XP)`, 'good');
   gainMana(D.tuning.manaPerKill + G.stats.manaOnKill);
-  gainXp(m.def.xp);
+  gainXp(m.def.xp * D.tuning.killXp);
+  for (const b of [...(G.save.bounties || [])]) {
+    if (b.kind !== 'hunt' || b.dungeon !== r.dungeonId || b.monster !== m.id) continue;
+    if (++b.progress >= b.count) { G.save.bounties.splice(G.save.bounties.indexOf(b), 1); pay(bountyReward(b), b.name); }
+  }
   const qs = G.save.quests;
   for (const [id, q] of Object.entries(D.quests)) {
     const g = q.goal;
@@ -738,6 +784,8 @@ function endRun(kind) {
     s.gold += r.gold;
     s.stash.push(...r.bag);
     for (const k in r.qitems) s.qitems[k] = 1;
+    const o = r.objective;
+    if (o && o.kind === 'home' && o.got) pay(o.reward, `Brought home the ${o.item}`);
     if (kind === 'victory') {
       s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
       // Clear quests, with a trial's conditions checked against how the run went.
@@ -746,8 +794,9 @@ function endRun(kind) {
         if (s.quests[id] !== 'active' || g.type !== 'clear' || g.dungeon !== r.dungeonId) continue;
         if (q.needs && !s.active.includes(q.needs.class)) continue;
         if ((g.noPotions && r.potionsUsed) || (g.bossBurning && !r.bossBurning) || (g.bossSpell && !r.bossSpell) || (g.aboveHalf && r.lowHp)) continue;
-        r.questLog.push(complete(s, id, slotCount));
+        questDone(id);
       }
+      for (const b of [...(s.bounties || [])]) if (b.kind === 'clear' && b.dungeon === r.dungeonId) { s.bounties.splice(s.bounties.indexOf(b), 1); pay(bountyReward(b), b.name); }
     }
   }
   restock(s); // the smith has new wares every time you come back

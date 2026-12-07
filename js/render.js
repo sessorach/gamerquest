@@ -187,10 +187,11 @@ export function render(cv, aim, now = performance.now()) {
     ctx.fillRect((g.x - g.radius) * ts - ox, (g.y - g.radius) * ts - oy, (2 * g.radius + 1) * ts, (2 * g.radius + 1) * ts); }
   if (r.shrine && seenAt(r.shrine.x, r.shrine.y)) thing(r.shrine.x, r.shrine.y, S.shrine, '#f0e6a0', '+', 0.8, '#3a3010');
   if (r.npc && seenAt(r.npc.x, r.npc.y)) thing(r.npc.x, r.npc.y, S.npcs[r.npc.id], r.npc.color, r.npc.glyph, 0.85);
+  if (r.onpc && seenAt(r.onpc.x, r.onpc.y)) thing(r.onpc.x, r.onpc.y, S.npcs.traveller, r.onpc.color, r.onpc.glyph, 0.85);
   if (r.portal) thing(r.portal.x, r.portal.y, S.portal, '#b48cff', 'O', 0.95, '#fff');
   for (const it of r.items) {
     if (!visAt(it.x, it.y)) continue;
-    if (it.quest) thing(it.x, it.y, S.questItem, '#ff7a3a', '*', 0.6, '#fff');
+    if (it.quest || it.objective) thing(it.x, it.y, S.questItem, '#ff7a3a', '*', 0.6, '#fff');
     else if (it.gold) thing(it.x, it.y, S.gold, '#e8c440', '$', 0.6, '#3a2a00');
     else if (it.gear) thing(it.x, it.y, S.gear[it.gear.base], D.gear.rarity[it.gear.rarity].color, D.gear.bases[it.gear.base].glyph, 0.62);
     else { const c = D.items.consumables[it.id]; thing(it.x, it.y, S.consumables[it.id], c.color, c.glyph, 0.6, '#fff'); }
@@ -304,6 +305,7 @@ function drawMinimap(ctx, r, W) {
   if (r.portal) dot(r.portal.x, r.portal.y, '#b48cff', 2);
   if (seen(r.shrine)) dot(r.shrine.x, r.shrine.y, '#f0e6a0');
   if (seen(r.npc)) dot(r.npc.x, r.npc.y, r.npc.color);
+  if (seen(r.onpc)) dot(r.onpc.x, r.onpc.y, r.onpc.color);
   for (const mo of r.monsters) if (r.vis[mo.y * m.w + mo.x]) dot(mo.x, mo.y, '#ff5a4a', mo.def.boss ? 2.2 : 1.4);
   dot(r.p.x, r.p.y, '#4fe3c1', 2);
   return { x: x0 - pad, y: y0 - pad, w: w + 2 * pad, h: h + 2 * pad };

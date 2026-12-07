@@ -14,6 +14,7 @@ export function newSave() {
     stash: [], // gear brought home, not equipped
     clears: {},
     quests: { warren: 'active' }, // id -> 'active' | 'done'
+    bounties: [], // repeatable work on the board: { uid, dungeon, kind, monster, count, progress }
     qitems: {}, // quest items brought home, like the Scholar's Notebook
     qabilities: [], // quest abilities earned
     talents: {}, // tree id -> { talent id: rank }

@@ -26,6 +26,7 @@ export function complete(s, id, slotCount) {
     got.push(`new class: ${D.classes[c].name}`);
   }
   if (rw.gold) { s.gold += rw.gold; got.push(`${rw.gold} gold`); }
+  if (rw.xp) got.push(`${rw.xp} XP`); // granted by the caller, which knows about levels
   if (rw.ability && !s.qabilities.includes(rw.ability)) {
     s.qabilities.push(rw.ability);
     const a = Object.values(D.classes).flatMap(c => c.abilities).find(a => a.id === rw.ability);
@@ -36,6 +37,43 @@ export function complete(s, id, slotCount) {
 
 export function rewardText(q) {
   const rw = q.reward;
-  return [...(rw.classes || []).map(c => `the ${D.classes[c].name} class`), rw.gold ? `${rw.gold} gold` : '',
+  return [...(rw.classes || []).map(c => `the ${D.classes[c].name} class`), rw.gold ? `${rw.gold} gold` : '', rw.xp ? `${rw.xp} XP` : '',
     rw.ability ? Object.values(D.classes).flatMap(c => c.abilities).find(a => a.id === rw.ability).name : ''].filter(Boolean).join(', ');
+}
+
+// ---- bounties: repeatable work for each open dungeon ----
+
+const B = () => D.bounties;
+let bcount = 0;
+
+// Top the board up to its quota for every dungeon you can go to. Finished ones
+// were already taken off; hunts already posted aren't posted twice.
+export function refreshBounties(s, isOpen) {
+  s.bounties ||= [];
+  for (const [id, b] of Object.entries(B().dungeons)) {
+    if (!D.dungeons[id] || !isOpen(s, id)) continue;
+    for (let tries = 0; s.bounties.filter(x => x.dungeon === id).length < B().perDungeon && tries < 20; tries++) {
+      const have = s.bounties.filter(x => x.dungeon === id);
+      const options = [...b.hunts.filter(h => !have.some(x => x.monster === h.monster)).map(h => ({ kind: 'hunt', ...h })),
+        ...(b.clear && !have.some(x => x.kind === 'clear') ? [{ kind: 'clear', ...b.clear }] : [])];
+      if (!options.length) break;
+      const o = options[Math.floor(Math.random() * options.length)];
+      s.bounties.push({ uid: `${Date.now().toString(36)}-${bcount++}`, dungeon: id, kind: o.kind, name: o.name, monster: o.monster,
+        count: o.count ? o.count[0] + Math.floor(Math.random() * (o.count[1] - o.count[0] + 1)) : 1, progress: 0 });
+    }
+  }
+}
+
+export const bountyReward = b => B().dungeons[b.dungeon].rewards[b.kind];
+export function bountyText(b) {
+  const d = D.dungeons[b.dungeon].name;
+  return b.kind === 'hunt' ? `Kill ${b.count} ${D.monsters[b.monster].name}${b.count > 1 ? 's' : ''} in ${d}.` : `Clear ${d}.`;
+}
+
+// One objective per run, on the middle floor.
+export function pickObjective(dungeonId) {
+  const d = D.dungeons[dungeonId], all = B().objectives;
+  if (!B().dungeons[dungeonId] || d.floors.length < 2) return null;
+  const o = all[Math.floor(Math.random() * all.length)];
+  return { ...o, floor: Math.floor((d.floors.length - 1) / 2), got: false, done: false, reward: B().dungeons[dungeonId].rewards.objective };
 }

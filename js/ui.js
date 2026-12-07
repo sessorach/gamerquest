@@ -1,6 +1,6 @@
 // Screens, HUD, ability bar and input.
 import { D, loadData } from './data.js';
-import { boardQuests, accept, rewardText } from './quests.js';
+import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
@@ -35,6 +35,7 @@ function showTown(note = '', spawn = null) {
   s.active = s.active.slice(0, slotCount(s)); // older saves may have more classes out than slots
   tidyTalents(s, pointsTotal(s, levelFor(s.totalXp)));
   if (!s.smith) { restock(s); writeSave(s); }
+  refreshBounties(s, dungeonOpen); writeSave(s);
   G.stats = computeStats(s);
   G.town = makeTown(spawn || G.town?.p);
   G.town.msg = note;
@@ -201,7 +202,19 @@ function questsHtml() {
     ${board.length ? `<h3>On the board</h3>${board.map(({ id, q, ready }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
       <p>${esc(q.text)}</p><p class="muted small">Reward: ${esc(rewardText(q))}</p>
       ${ready ? `<button data-accept="${esc(id)}">Take it</button>` : `<span class="muted small">Needs ${esc(D.classes[q.needs.class].name)} level ${q.needs.level}</span>`}</div>`).join('')}` : ''}
+    ${bountiesHtml()}
     ${done.length ? `<p class="muted small">Done: ${done.map(id => esc(Q[id].name)).join(', ')}</p>` : ''}`;
+}
+
+// Bounties: always on, no need to take them. Hunts keep their count between runs.
+function bountiesHtml() {
+  const bs = G.save.bounties || [];
+  if (!bs.length) return '';
+  const rw = b => { const r = bountyReward(b); return `${r.xp} XP, ${r.gold} gold`; };
+  return `<h3>Bounties</h3><p class="muted small">Always on. Finish one and a new one goes up next time you're in town.</p>
+    ${bs.map(b => `<div class="quest"><b>${esc(b.name)}</b> <span class="tag">${esc(D.dungeons[b.dungeon].name.replace(/^The /, ''))}</span>
+      <p>${esc(bountyText(b))}${b.kind === 'hunt' ? ` <span class="muted">${b.progress} / ${b.count}</span>` : ''}</p>
+      <p class="muted small">Reward: ${esc(rw(b))}</p></div>`).join('')}`;
 }
 
 function slotsHtml() {

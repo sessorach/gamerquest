@@ -1,0 +1,34 @@
+{
+  "note": "Repeatable work. Each open dungeon keeps 'perDungeon' bounties on the board: hunts (kill some of a monster there, progress carries over between runs) or a clear. A finished one is replaced next time you're in town. Every run also gets one objective on its middle floor: a lost character who wants something found on that floor ('return'), or something to carry home ('home', lost if you die). Rewards are the main source of XP and gold; kills give tuning.killXp of their XP.",
+  "perDungeon": 2,
+  "dungeons": {
+    "warren": {
+      "hunts": [
+        { "monster": "rat", "count": [8, 12], "name": "Rat Problem" },
+        { "monster": "bat", "count": [5, 8], "name": "Bats in the Belfry" },
+        { "monster": "goblin", "count": [4, 7], "name": "Goblin Bounty" }
+      ],
+      "clear": { "name": "Back to the Warren" },
+      "rewards": { "hunt": { "xp": 18, "gold": 12 }, "clear": { "xp": 35, "gold": 20 }, "objective": { "xp": 15, "gold": 10 } }
+    },
+    "briarwood": {
+      "hunts": [
+        { "monster": "wolf", "count": [9, 15], "name": "Wolf Cull" },
+        { "monster": "thug", "count": [6, 10], "name": "Wanted: Thugs" },
+        { "monster": "archer", "count": [5, 8], "name": "Wanted: Archers" }
+      ],
+      "clear": { "name": "Clear the Road" },
+      "rewards": { "hunt": { "xp": 70, "gold": 30 }, "clear": { "xp": 130, "gold": 50 }, "objective": { "xp": 55, "gold": 20 } }
+    }
+  },
+  "objectives": [
+    { "kind": "return", "npc": { "name": "Lost Trapper", "glyph": "t", "color": "#c8a878" }, "item": "Trap Kit",
+      "offer": "\"Dropped my kit somewhere on this floor. Find it and I'll make it worth your while.\"",
+      "thanks": "\"That's the one! Here, for your trouble.\"" },
+    { "kind": "return", "npc": { "name": "Nervous Cartographer", "glyph": "c", "color": "#a8c8e0" }, "item": "Half-Finished Map",
+      "offer": "\"My map! I ran and left it behind. It's on this floor somewhere. Please?\"",
+      "thanks": "\"Oh, thank goodness. Take this.\"" },
+    { "kind": "home", "item": "Old Locket", "text": "An old locket with a Millbrook crest. Someone in town will want this back." },
+    { "kind": "home", "item": "Sealed Letter", "text": "A letter addressed to the mill. Bring it home." }
+  ]
+}
