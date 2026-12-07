@@ -299,9 +299,17 @@ function buildsHtml() {
   const s = G.save, list = s.builds || [], now = buildOf(s);
   return `<h3>Builds</h3>
     ${list.length ? list.map((b, i) => `<div class="build row ${buildOf(b) === now ? 'on' : ''}">
-      <button class="grow" data-bload="${i}" title="Load this build">${esc(b.name)}<br><span class="muted small">${esc(b.active.map(id => D.classes[id].name).join(' + ') || 'Adventurer only')}</span></button>
+      <button class="grow" data-bload="${i}" title="${esc(buildPreview(b).bar)}">${esc(b.name)}<br><span class="muted small">${esc(buildPreview(b).line)}</span></button>
       <button class="link" data-bdel="${i}">Delete</button></div>`).join('') : '<p class="muted small">Nothing saved yet. Saving keeps your classes, talent points and ability bar under a name so you can come back to them.</p>'}
     <form class="row wrap" id="bsave"><input id="bname" maxlength="24" placeholder="Name this build" aria-label="Build name"><button>Save</button></form>`;
+}
+// What a saved build is, at a glance: its classes and where its talent points
+// went; hovering shows its ability bar.
+function buildPreview(b) {
+  const pts = Object.entries(b.talents || {}).map(([t, rk]) => [t, Object.values(rk).reduce((x, y) => x + y, 0)]).filter(([, n]) => n);
+  const all = Object.values(D.classes).flatMap(c => c.abilities), name = id => all.find(a => a.id === id)?.name || id;
+  return { line: [b.active.map(id => D.classes[id].name).join(' + ') || 'Adventurer only', ...pts.map(([t, n]) => `${D.classes[t].name} ${n} pts`)].join(' · '),
+    bar: b.bar ? `Bar: ${b.bar.map(name).join(', ')}` : 'Bar: picked for you' };
 }
 function loadBuild(b) {
   const s = G.save, missing = b.active.filter(id => !s.unlocked.includes(id));
