@@ -148,6 +148,39 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
   - Warrior: 0.25 Health, 0.1 armor, 0.15 weapon damage.
   - Pyromancer: 0.1 spell damage, 0.1% crit.
   - Priest: 0.12 mana, 0.06 spell damage.
+- **Power share (2026-12-07):** gear is half to two-thirds of your
+  stats; levels are kept restrained. A class's stat growth is a small
+  ribbon on top. The real reasons to add a class are its **passive**
+  (right away), its abilities, and new ways to spend talent points
+  (points come from character level, so a class adds options, not
+  points). Because gear carries so much, going back to level a new class
+  still leaves you with a decent chunk of stats, and the smithy's stock at
+  your highest cleared dungeon's level is the way to bootstrap back if
+  your gear is poor or sold.
+- **Class passives are the signature, and they're flat:** they don't
+  grow with level, which keeps them easy to balance and lets them be
+  varied. A big part of a build is which three passives you bring
+  (Warrior + Priest + something feels very durable).
+  - Warrior: 1 mana each time an attack hits you.
+  - Pyromancer: your hits do 10% more damage to Burning enemies (was a
+    flat +2).
+  - Priest: abilities heal 20% more (not potions or the stairs), and
+    healing past full becomes Guard if you have none.
+- **Class cards in the training hall** show: level and XP, a line on the
+  class's role, its passive, its stat growth with your total ("+0.25
+  Health per level (+2 for you)"), and its abilities, with ones still to
+  come greyed out (hover or tap for details).
+- **Mana grows the least of anything.** If Health roughly quadruples
+  from level 5 to 40, max mana should only double or triple, and mana
+  regained even less. Higher-level characters use more abilities more
+  often and get some pricier ones, but keeping mana topped up should
+  take a deliberate choice: gear built for mana return, or an engine
+  class. Today's numbers fit this (max mana about 18 at level 5 to about
+  35-40 at 40; mana per kill and per hit on gear only go from 1 to 2 and
+  0.5 to 1).
+- **Iron Strike gives Guard equal to half the damage (was all of it).**
+  In play, chaining it made you nearly unkillable. Exact ability numbers
+  can be tuned later; the direction matters more now. (2026-12-07)
 - **XP is split across the active classes only.** Adventurer (your
   character level) gets the whole amount on top, so the fastest way to
   level a class is to bring it along. (2026-12-07)

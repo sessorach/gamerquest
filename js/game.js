@@ -42,7 +42,7 @@ export function computeStats(s) {
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spellAll: 0,
-    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningBonus: 0, overflow: false, abilities: [] };
+    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningPct: 0, healing: 0, overflow: false, abilities: [] };
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   // Weapon damage bonuses stay with their own weapon.
@@ -69,7 +69,8 @@ export function computeStats(s) {
     spell += (p.spell || 0) * L;
     st.manaOnHit += c.passive?.manaOnHit || 0;
     st.manaOnHurt += c.passive?.manaOnHurt || 0;
-    st.burningBonus += c.passive?.burningBonus || 0;
+    st.burningPct += c.passive?.burningPct || 0;
+    st.healing += c.passive?.healing || 0;
     st.overflow ||= !!c.passive?.overflow;
     // Adventurer's abilities come with character level, the rest with class level.
     const gateL = L;
@@ -127,6 +128,8 @@ export function emit(who, text, color, flash = '') { R().fx.push({ who, text, co
 function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + n); r.manaThisTurn += r.mana - before; }
 // Heals are flat numbers. With the Priest's Overflow, healing past full becomes
 // Guard, but only when you have none. The stairs' refill doesn't overflow.
+// Heals from abilities (not potions or the stairs) grow with the Priest's passive.
+const healAbility = n => heal(Math.round(n * (1 + G.stats.healing)));
 function heal(n, overflow = true) {
   const r = R(), before = r.hp, extra = before + n - G.stats.maxHp;
   r.hp = Math.min(G.stats.maxHp, r.hp + n);
@@ -335,12 +338,12 @@ function strike(m, power, fixed, fx = {}) {
   let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats) * power);
   const crit = chance(G.stats.crit);
   if (crit) d = Math.round(d * D.tuning.critMult);
-  if (m.burn) d += G.stats.burningBonus;
+  if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
   d = Math.max(1, d - (m.def.armor || 0));
   m.hp -= d;
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, Math.round(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   const bl = R().blood;
-  if (bl) { heal(bl.heal); gainMana(bl.mana); }
+  if (bl) { healAbility(bl.heal); gainMana(bl.mana); }
   wake(m);
   emit(m, crit ? `${d}!` : `${d}`, crit ? '#ffb347' : '#ffffff', 'hit');
   log(`${crit ? 'Critical! ' : ''}You hit the ${name(m)} for ${d}.`, crit ? 'crit' : '');
@@ -466,7 +469,7 @@ export function useAbility(a, dir) {
   const [dx, dy] = dir || [0, 0];
   let done = false;
   if (a.shape === 'self') {
-    if (a.heal) heal(a.heal + fx.bonus);
+    if (a.heal) healAbility(a.heal + fx.bonus);
     if (a.ward) { r.ward = Math.max(r.ward, a.ward + fx.bonus); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
     if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + Math.round(fx.bonus / 3) }; emit(null, 'renew', '#7ee07a'); }
     if (a.manaGain) gainMana(a.manaGain);
@@ -588,7 +591,7 @@ export function interact() {
 function endTurn() {
   const r = R();
   for (const k in r.cds) if (r.cds[k] > 0) r.cds[k]--;
-  if (r.regen) { heal(r.regen.amount); if (--r.regen.turns <= 0) r.regen = null; }
+  if (r.regen) { healAbility(r.regen.amount); if (--r.regen.turns <= 0) r.regen = null; }
   const gr = r.ground;
   if (gr) {
     for (const m of [...r.monsters]) if (Math.max(Math.abs(m.x - gr.x), Math.abs(m.y - gr.y)) <= gr.radius) hurt(m, gr.dmg, '#ffe680');

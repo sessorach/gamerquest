@@ -250,15 +250,16 @@ function talentsHtml(charLvl) {
     ${trees}`;
 }
 
-// What a class adds at level L, from its per-level stats: "+3 Health, +1.5% crit".
+// A class's stat growth, each line with the total it gives you at your level:
+// "+0.25 Health per level (+2 for you)".
 const STAT_WORDS = { hp: 'Health', mana: 'mana', armor: 'armor', damage: 'weapon damage', spell: 'spell damage', crit: 'crit', dodge: 'dodge' };
-function classGives(c, L) {
-  const out = Object.entries(c.perLevel || {}).map(([k, per]) => {
-    const v = per * L, pct = k === 'crit' || k === 'dodge';
-    return pct ? `+${Math.round(v * 1000) / 10}% ${STAT_WORDS[k]}` : `+${['hp', 'mana'].includes(k) ? Math.round(v) : Math.floor(v)} ${STAT_WORDS[k]}`;
-  });
-  const per = Object.entries(c.perLevel || {}).map(([k, v]) => k === 'crit' || k === 'dodge' ? `${Math.round(v * 1000) / 10}% ${STAT_WORDS[k]}` : `${v} ${STAT_WORDS[k]}`);
-  return `Gives now: ${out.join(', ')} <span class="muted">(per level: ${per.join(', ')})</span>`;
+function statGrowth(c, L) {
+  return Object.entries(c.perLevel || {}).map(([k, per]) => {
+    const pct = k === 'crit' || k === 'dodge', v = per * L;
+    const each = pct ? `${Math.round(per * 1000) / 10}%` : per;
+    const total = pct ? `${Math.round(v * 1000) / 10}%` : ['hp', 'mana'].includes(k) ? Math.round(v) : Math.floor(v);
+    return `<li>+${each} ${STAT_WORDS[k]} per level <span class="muted">(+${total} for you)</span></li>`;
+  }).join('');
 }
 
 const recharge = a => a.killRecharge ? `recharges after ${a.killRecharge} kills` : a.cooldown ? `${a.cooldown} turn cooldown` : 'no cooldown';
@@ -267,15 +268,20 @@ function classCard(id) {
   const c = D.classes[id], xp = classXp(G.save, id), L = levelFor(xp);
   const gateL = id === 'adventurer' ? levelFor(G.save.totalXp) : L, locked = a => a.quest ? !G.save.qabilities.includes(a.id) : gateL < a.level;
   const lo = xpFor(L), hi = xpFor(L + 1), pct = Math.round(100 * (xp - lo) / (hi - lo));
+  // Ability text with your numbers (Bandage's heal, talents), where the class is active.
+  const live = computeStats(G.save).abilities, desc = a => (live.find(x => x.id === a.id) || a).desc;
   return `<div class="cls">
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}</b>
       <span class="muted small">${Math.floor(xp)} / ${hi} XP</span></div>
     <div class="xpbar"><i style="width:${pct}%"></i></div>
-    <p class="muted small">${esc(c.passiveDesc || '')}</p>
-    <p class="small">${classGives(c, L)}</p>
-    <ul class="abil">${c.abilities.map(a => `<li class="${locked(a) ? 'locked' : ''}"><b>${esc(a.name)}</b>
-      <span class="muted">${locked(a) ? (a.quest ? 'from a quest' : `${id === 'adventurer' ? 'character ' : ''}level ${a.level}`) : `${a.mana} mana · ${recharge(a)}`}</span>
-      <br>${esc(a.desc)}</li>`).join('')}</ul></div>`;
+    <p class="muted small">${esc(c.role || '')}</p>
+    ${c.passiveText ? `<p class="small"><b>Passive:</b> ${esc(c.passiveText)}</p>` : ''}
+    <p class="small"><b>Stat growth</b></p><ul class="growth small">${statGrowth(c, L)}</ul>
+    <ul class="abil">${c.abilities.map(a => locked(a)
+      // Abilities still to come: greyed out, details on hover or tap.
+      ? `<li class="locked" title="${esc(desc(a))}"><details><summary><b>${esc(a.name)}</b>
+          <span class="muted">${a.quest ? 'from a quest' : `at ${id === 'adventurer' ? 'character ' : ''}level ${a.level}`}</span></summary>${esc(desc(a))}</details></li>`
+      : `<li><b>${esc(a.name)}</b> <span class="muted">${a.mana} mana · ${recharge(a)}</span><br>${esc(desc(a))}</li>`).join('')}</ul></div>`;
 }
 
 $('modal').addEventListener('click', e => {
