@@ -23,5 +23,6 @@
   "rubble": [1, 0],
   "grass": [5, 0],
   "tree": [4, 1],
-  "thicket": [3, 1]
+  "thicket": [3, 1],
+  "fence": [1, 3]
 }

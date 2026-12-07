@@ -41,3 +41,5 @@ Settled the core design, then built a first playable dungeon run.
 - Talents: a Talents panel in town with the Adventurer's tree (16 talents in 7 tiers, run rewards and utility), free respec, and a testing switch that gives all 35 points.
 - Sprites: Kenney's 1-Bit Pack, tinted per monster, item rarity and potion. Brick walls, forest trees, and a teal hero.
 - Minimap in the top-right corner of dungeons: explored ground, stairs, portal, shrine and quest characters once seen, enemies in sight, and you. N or the Map button shows or hides it.
+- Town: Millbrook, a small village you walk around. Buildings replace the old town page: your cottage (gear), the general store, the training hall (classes and talents), the quest board, and gates to each dungeon.
+- The smithy: gear for sale that changes after every run, gambling on an unknown item for a slot, and reforging an item's bonuses.

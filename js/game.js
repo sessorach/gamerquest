@@ -7,6 +7,7 @@ import { writeSave } from './save.js';
 import { makeItem, makeUnique, startingWeapon, slotsFor } from './gear.js';
 import { complete } from './quests.js';
 import { talentEffects } from './talents.js';
+import { restock } from './smith.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
 export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
@@ -676,6 +677,7 @@ function endRun(kind) {
       }
     }
   }
+  restock(s); // the smith has new wares every time you come back
   writeSave(s);
   G.onEnd(kind);
 }

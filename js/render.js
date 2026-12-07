@@ -176,6 +176,68 @@ export function render(cv, aim, now = performance.now()) {
   return busy;
 }
 
+// ---- town ----
+
+// The town: grass, dirt paths, trees, fences and a pond, then the places
+// (drawn across all their tiles, with a name under them), townsfolk and you.
+// open(dungeonId) says whether a gate's dungeon is open yet.
+export function renderTown(cv, t, open) {
+  const ctx = cv.getContext('2d'), S = D.sprites;
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  const cols = W < 700 ? 15 : 25, rows = 15;
+  const ts = Math.max(16, Math.floor(Math.min(W / cols, H / rows)));
+  // Centre on you, but don't scroll past the town's edges when it fits.
+  const fitX = t.w * ts <= W, fitY = t.h * ts <= H;
+  const ox = fitX ? (t.w * ts - W) / 2 : Math.max(0, Math.min(t.w * ts - W, t.p.x * ts + ts / 2 - W / 2));
+  const oy = fitY ? (t.h * ts - H) / 2 : Math.max(0, Math.min(t.h * ts - H, t.p.y * ts + ts / 2 - H / 2));
+  Object.assign(view, { ts, ox, oy, mini: null });
+  ctx.fillStyle = '#0b0908';
+  ctx.fillRect(0, 0, W, H);
+  const at = (x, y) => [x * ts - ox, y * ts - oy];
+
+  for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) {
+    const ch = t.rows[y][x], [px, py] = at(x, y);
+    ctx.fillStyle = ch === ',' ? '#5a4a36' : ch === '~' ? '#24465e' : '#33452a';
+    ctx.fillRect(px, py, ts, ts);
+    if (ch === '.' && hash(x, y) % 5 === 0) tileSprite(ctx, S.grass, '#466238', px, py, ts);
+    if (ch === 'T') tileSprite(ctx, y === 0 || y === t.h - 1 || x === 0 || x === t.w - 1 ? S.thicket : S.tree, '#5a9a44', px, py, ts);
+    if (ch === '#') tileSprite(ctx, S.fence, '#a07850', px, py, ts);
+  }
+  const sprite = (cell, color, x, y, n, ch) => {
+    const [px, py] = at(x, y);
+    if (!sheet.img) {
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(px + n / 2, py + n / 2, n * 0.4, 0, 7); ctx.fill();
+      ctx.fillStyle = '#111'; ctx.font = `bold ${Math.round(n * 0.45)}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(ch, px + n / 2, py + n / 2 + 1);
+      return;
+    }
+    const dark = tinted(cell, '#0b0908'), o = Math.max(1, Math.round(n / 24));
+    for (const [dx, dy] of [[-o, 0], [o, 0], [0, -o], [0, o]]) ctx.drawImage(dark, px + dx, py + dy, n, n);
+    ctx.drawImage(tinted(cell, color), px, py, n, n);
+  };
+  const label = (text, cx, y, dim) => {
+    ctx.font = `600 ${Math.max(11, Math.round(ts * 0.3))}px system-ui, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    const w = ctx.measureText(text).width + 8;
+    ctx.fillStyle = 'rgba(11,9,8,.75)'; ctx.fillRect(cx - w / 2, y, w, Math.max(14, ts * 0.38));
+    ctx.fillStyle = dim ? '#9c8e78' : '#eadfcc'; ctx.fillText(text, cx, y + 1);
+  };
+  for (const p of D.town.places) {
+    const locked = p.id === 'gate' && !open(p.dungeon);
+    if (p.id === 'gate') { const [px, py] = at(p.x, p.y); ctx.fillStyle = '#5a4a36'; ctx.fillRect(px, py, ts, ts); }
+    sprite(p.sprite, locked ? '#6a6050' : p.color, p.x, p.y, ts * p.w, p.name[0]);
+    if (locked) tileSprite(ctx, S.fence, '#a07850', ...at(p.x, p.y), ts);
+    const name = p.id === 'gate' ? D.dungeons[p.dungeon].name.replace(/^The /, '') : p.name;
+    const below = p.y + p.h >= t.h;
+    label(locked ? `${name} (locked)` : name, (p.x + p.w / 2) * ts - ox, below ? (p.y - 0.42) * ts - oy : (p.y + p.h) * ts - oy + 2, locked);
+  }
+  for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
+  sprite(S.player, '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');
+}
+
 // The minimap, top right: what you've explored, landmarks you've seen,
 // enemies in sight right now, and you.
 function drawMinimap(ctx, r, W) {

@@ -91,6 +91,13 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .tal.on { border-color: #7a5a24; } .tal.on .rank { color: var(--amber); font-weight: 700; }
 .tal.hl { border-style: dashed; } .tal.hl b::after { content: ' ★'; color: var(--amber); }
 .tal .btns { display: flex; gap: 6px; } .tal .btns button { min-width: 40px; min-height: 32px; padding: 2px 10px; }
+#modal .card.place { max-width: 820px; width: 100%; text-align: left; max-height: 90vh; overflow: auto; padding: 18px 20px; }
+#modal .card.place h3 { color: var(--amber); font-size: 15px; margin: 16px 0 6px; }
+#modal .card.place .talents h2 { font-size: 15px; margin: 16px 0 6px; }
+.place-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .place-head h2 { flex: 1; margin: 0 !important; }
+.place-head .purse b { font-size: 17px; }
+.town-name { color: var(--amber); font-weight: 700; } .facts b.gold { color: var(--amber); } .facts .good { color: #9fdc8a; }
+.hint { margin: 6px 8px; color: var(--muted); font-size: 14px; text-align: center; }
 .found { text-align: left; margin: 0 auto 14px; width: fit-content; padding-left: 20px; }
 #tip { position: fixed; z-index: 5; max-width: 300px; background: #0e0b08f2; border: 1px solid var(--amber); border-radius: 8px; padding: 8px 12px; font-size: 14px; pointer-events: none; }
 #tip[hidden] { display: none; } #tip .reach { color: #ffd25a; margin: 2px 0; }

@@ -21,27 +21,43 @@ export const startingWeapon = () => ({ uid: 'start', base: 'shortsword', slot: '
 export const slotsFor = it => it.slot === 'weapon' && it.uid !== 'start' ? ['weapon', 'offhand'] : [it.slot];
 
 // luck (from talents) makes every rarity above normal that much more likely: 0.2 = 20%.
-export function makeItem(ilvl, minRarity = 'normal', luck = 0) {
+// slot, if given, limits the roll to bases for that slot (the smith's gambling).
+export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null) {
   const g = D.gear, order = Object.keys(g.rarity);
   const weights = Object.fromEntries(order.filter(k => order.indexOf(k) >= order.indexOf(minRarity))
     .map(k => [k, g.rarity[k].weight * (k === 'normal' ? 1 : 1 + luck)]));
   let rarity = weighted(weights);
-  if (rarity === 'unique') return makeUnique(pick(Object.keys(g.uniques)), ilvl);
-  const baseId = pick(Object.keys(g.bases)), b = g.bases[baseId];
+  const uniques = Object.keys(g.uniques).filter(id => !slot || g.bases[g.uniques[id].base].slot === slot);
+  if (rarity === 'unique' && uniques.length) return makeUnique(pick(uniques), ilvl);
+  if (rarity === 'unique') rarity = 'rare'; // no unique for that slot yet
+  const baseId = pick(Object.keys(g.bases).filter(id => !slot || g.bases[id].slot === slot)), b = g.bases[baseId];
   // A plain ring or amulet would do nothing at all, so those always roll at least one bonus.
   if (rarity === 'normal' && !b.stats) rarity = 'magic';
-  const item = { uid: uid(), base: baseId, slot: b.slot, rarity, ilvl, stats: { ...(b.stats || {}) }, affixes: [] };
+  const item = { uid: uid(), base: baseId, slot: b.slot, rarity, ilvl, stats: {}, affixes: [] };
   if (b.damage) { const k = Math.floor((ilvl - 1) / 2); item.damage = [b.damage[0] + k, b.damage[1] + k]; }
+  rollAffixes(item);
+  return item;
+}
+
+// The base's own stats plus a fresh set of bonuses for the item's rarity.
+function rollAffixes(item) {
+  const g = D.gear, b = g.bases[item.base];
+  item.stats = { ...(b.stats || {}) };
+  item.affixes = [];
   const pool = Object.entries(g.affixes).filter(([, a]) => !a.slots || a.slots.includes(b.slot));
-  const [lo, hi] = g.rarity[rarity].affixes;
+  const [lo, hi] = g.rarity[item.rarity].affixes;
   for (let n = rint(lo, hi); n > 0 && pool.length; n--) {
     const [id, a] = pool.splice(rint(0, pool.length - 1), 1)[0];
     item.affixes.push(id);
-    item.stats[a.stat] = (item.stats[a.stat] || 0) + scaled(a.stat, a.value, ilvl);
+    item.stats[a.stat] = (item.stats[a.stat] || 0) + scaled(a.stat, a.value, item.ilvl);
   }
   item.name = nameFor(item);
-  return item;
 }
+
+// Reforging: same base, rarity and item level, new bonuses. Uniques and plain
+// items have nothing to reroll.
+export const canReforge = it => it.uid !== 'start' && (it.rarity === 'magic' || it.rarity === 'rare');
+export function reforge(it) { if (canReforge(it)) rollAffixes(it); return it; }
 
 export function makeUnique(id, ilvl) {
   const u = D.gear.uniques[id], b = D.gear.bases[u.base];

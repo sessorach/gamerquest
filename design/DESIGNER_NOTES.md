@@ -86,8 +86,28 @@ the date. Open questions live in `todo/OPEN_QUESTIONS.md`; loose ideas in
     them again swaps places so they can't seal off a gap.
   - Quest items are lost if you die, like other finds; quests completed
     mid-run (shrine, hermit) stay done.
-- **Town gets a real map later** (bank, store and so on), along with the
-  economy. Not now. (2026-12-06)
+- **The town is a small walkable map, Millbrook** (2026-12-07), on the
+  same grid and sprites as the dungeons, hand-laid in `data/town.json`.
+  Walking into a place opens it: your cottage (equipment and stash,
+  selling), the general store (potions and scrolls), the training hall
+  (classes, talents, ability bar), the smithy, the quest board, a signpost
+  (how to play), and a gate per dungeon (locked ones say what opens
+  them). Townsfolk say a line. **No quick menu:** everything is reached by
+  walking there. Coming home, you arrive just inside the gate you left by.
+  A bank and more buildings can come later.
+- **Gold sinks (2026-12-07), all at the smithy** (numbers in
+  `data/town.json`, placeholders):
+  - **Rotating stock:** 5 items, magic or better (30% rare), **new stock
+    after every run.** Item level is the deepest drop of the furthest
+    dungeon you've cleared (2 before any clear). Price is 4.5x the sell
+    price (a rare is about 100-130 gold, against 20-40 gold per run now).
+  - **Gambling:** pick a slot, pay a flat price (25 + 6 per item level)
+    for an unknown item for it: always magic or better, with the usual odds
+    of rare and unique.
+  - **Reforging:** pay to reroll a magic or rare item's bonuses, keeping
+    its base, rarity and item level (15 + 4 per item level, double for
+    rares). The new roll replaces the old one. Uniques and plain items
+    can't be reforged.
 - **Floors are generated fresh every run.** Hand-made set pieces
   (shrines, quest rooms, vaults) get dropped into generated floors.
   (2026-12-06)

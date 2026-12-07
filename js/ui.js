@@ -5,8 +5,10 @@ import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, 
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
-import { render, view, loadSprites } from './render.js';
-import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor } from './gear.js';
+import { render, renderTown, view, loadSprites } from './render.js';
+import { makeTown, townWalkable, placeAt, folkAt, spawnFor } from './town.js';
+import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
+import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor, canReforge } from './gear.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -22,80 +24,142 @@ const KEYS = {
 
 // ---- town ----
 
-function showTown(note = '') {
+// The town is a little map you walk around; each building, sign, person and
+// gate opens what it offers in a pop-up (a "place").
+let place = null, placeNote = '', resetArmed = false;
+
+function showTown(note = '', spawn = null) {
   G.run = null;
-  G.save.active = G.save.active.slice(0, slotCount(G.save)); // older saves may have more classes out than slots
-  tidyTalents(G.save, pointsTotal(G.save, levelFor(G.save.totalXp)));
+  const s = G.save;
+  s.active = s.active.slice(0, slotCount(s)); // older saves may have more classes out than slots
+  tidyTalents(s, pointsTotal(s, levelFor(s.totalXp)));
+  if (!s.smith) { restock(s); writeSave(s); }
+  G.stats = computeStats(s);
+  G.town = makeTown(spawn || G.town?.p);
+  G.town.msg = note;
+  $('town').hidden = true;
+  $('game').hidden = false;
+  $('cv').focus();
+  drawTown();
+}
+
+function drawTown() {
+  const s = G.save, t = G.town, L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
+  $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>
+    <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
+    ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}</div>`;
+  $('bar').innerHTML = '<p class="hint">Walk into a building, sign or person to go in or talk. The gates at the top and bottom lead to the dungeons.</p>';
+  $('prompt').hidden = true;
+  $('log').innerHTML = t.msg ? `<div class="big">${esc(t.msg)}</div>` : '';
+  paint();
+}
+
+// Walking around town. Bumping a place opens it; bumping a person, they talk.
+function townMove(dx, dy) {
+  const t = G.town, x = t.p.x + dx, y = t.p.y + dy;
+  const p = placeAt(t, x, y), f = folkAt(t, x, y);
+  t.msg = '';
+  if (p) { openPlace(p); return; }
+  if (f) t.msg = `"${f.says}"`;
+  else if (townWalkable(t, x, y)) t.p = { x, y };
+  drawTown();
+}
+
+function placeTitle(p) { return p.id === 'gate' ? D.dungeons[p.dungeon].name : p.name; }
+
+function openPlace(p) {
+  place = p; placeNote = '';
+  if (p.id === 'gate' && !dungeonOpen(G.save, p.dungeon)) {
+    place = null;
+    G.town.msg = `The way to ${D.dungeons[p.dungeon].name} is barred. Clear ${D.dungeons[D.dungeons[p.dungeon].requires].name} first.`;
+    drawTown();
+    return;
+  }
+  renderPlace();
+}
+
+function closePlace() { place = null; $('modal').hidden = true; drawTown(); $('cv').focus(); }
+
+function renderPlace() {
+  const p = place, body = {
+    home: () => `<h3>Equipment</h3>${equipmentHtml()}<h3>Stash <span class="muted">· ${G.save.stash.length} items</span></h3>${stashHtml()}`,
+    store: shopHtml, smith: smithHtml, board: questsHtml, help: helpHtml, gate: () => gateHtml(p),
+    hall: () => `<h3>Classes <span class="muted">· character level ${levelFor(G.save.totalXp)}</span></h3>${slotsHtml()}${classList(G.save).map(id => classCard(id)).join('')}
+      <div class="talents">${talentsHtml(levelFor(G.save.totalXp))}</div>
+      <h3>Ability bar <span class="muted">· ${abilities().length} / ${BAR_SIZE}</span></h3>${barHtml()}`,
+  }[p.id];
+  $('modal').innerHTML = `<div class="card place ${p.id}">
+    <div class="place-head"><h2>${esc(placeTitle(p))}</h2><span class="purse"><b>${G.save.gold}</b> gold</span><button id="closeplace">Leave <kbd>Esc</kbd></button></div>
+    ${p.blurb ? `<p class="muted">${esc(p.blurb)}</p>` : ''}
+    ${placeNote ? `<div class="note">${placeNote}</div>` : ''}
+    ${body()}</div>`;
+  $('modal').hidden = false;
+}
+
+// After something changes in a place: redraw it, and the town's gold behind it.
+function refresh(note) {
+  if (note !== undefined) placeNote = note;
   G.stats = computeStats(G.save);
-  $('game').hidden = true;
-  $('town').hidden = false;
+  if (place) renderPlace();
+  drawTown();
+}
+
+function gateHtml(p) {
+  const d = D.dungeons[p.dungeon], n = G.save.clears[p.dungeon];
+  return `<p>${esc(d.blurb)}</p><p class="muted">${d.floors.length} floors${n ? ` · cleared ${n}×` : ' · not cleared yet'}</p>
+    <button class="big" data-enter="${esc(p.dungeon)}">Set out</button>`;
+}
+
+function shopHtml() {
   const s = G.save, cons = D.items.consumables;
-  const charLvl = levelFor(s.totalXp);
-  $('town').innerHTML = `
-    <div class="town-head">
-      <h1>GamerQuest</h1>
-      <div class="purse"><b>${s.gold}</b> gold in the bank</div>
-    </div>
-    ${note ? `<p class="note">${note}</p>` : ''}
-    <div class="town-grid">
-      <section class="panel">
-        <h2>Dungeons</h2>
-        ${Object.entries(D.dungeons).map(([id, d]) => `
-          <div class="dungeon">
-            <div><b>${esc(d.name)}</b> <span class="muted">${d.floors.length} floors${s.clears[id] ? ` · cleared ${s.clears[id]}×` : ''}</span>
-            <p>${esc(d.blurb)}</p></div>
-            ${dungeonOpen(s, id) ? `<button class="big" data-enter="${esc(id)}">Enter</button>`
-              : `<span class="muted small">Clear ${esc(D.dungeons[d.requires].name)} first</span>`}
-          </div>`).join('')}
-      </section>
-      <section class="panel">
-        <h2>Quests</h2>
-        ${questsHtml()}
-      </section>
-      <section class="panel">
-        <h2>Shop</h2>
-        ${Object.entries(cons).map(([id, c]) => `
-          <div class="row"><span class="dot" style="background:${esc(c.color)}"></span>
-            <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}</span></span>
-            <button data-buy="${esc(id)}" ${s.gold < c.price ? 'disabled' : ''}>Buy · ${c.price}g</button></div>`).join('')}
-        <p class="muted small">Potions you bring are safe if you fall. Anything you find on a run is lost if you die before getting home.</p>
-      </section>
-      <section class="panel wide">
-        <h2>Character <span class="muted">· level ${charLvl}</span></h2>
-        ${slotsHtml()}
-        ${classList(s).map(id => classCard(id)).join('')}
-      </section>
-      <section class="panel full">
-        ${talentsHtml(charLvl)}
-      </section>
-      <section class="panel">
-        <h2>Equipment</h2>
-        ${D.gear.slots.map(slot => { const it = slot === 'weapon' ? (s.equip.weapon || startingWeapon()) : s.equip[slot];
-          return `<div class="gear"><span class="slot">${esc(slot)}</span>${it ? itemHtml(it, `<button data-unequip="${esc(slot)}" ${slot === 'weapon' && !s.equip.weapon ? 'hidden' : ''}>Take off</button>`) : '<span class="muted">Empty</span>'}</div>`; }).join('')}
-      </section>
-      <section class="panel">
-        <h2>Stash <span class="muted">· ${s.stash.length} items</span></h2>
-        ${s.stash.length ? s.stash.map(it => `<div class="gear">${itemHtml(it, `${equipButtons(it, 'equip')}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it))}</div>`).join('')
-          : '<p class="muted small">Gear you bring home lands here. Anything found on a run is lost if you fall.</p>'}
-        ${s.stash.length > 1 ? '<button class="link" id="sellnormal">Sell all plain (white) items</button>' : ''}
-      </section>
-      <section class="panel">
-        <h2>Ability bar <span class="muted">· ${abilities().length} / ${BAR_SIZE}</span></h2>
-        ${barHtml()}
-      </section>
-      <section class="panel">
-        <h2>How to play</h2>
-        <ul class="help">
-          <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile.</li>
-          <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
-          <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll, <kbd>B</kbd> your bag (wear what you find), <kbd>N</kbd> the minimap.</li>
-          <li>A spare weapon can go in your off hand: your weapon hits add 40% of its damage, but you give up a shield or tome.</li>
-          <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
-          <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
-        </ul>
-        <button class="link" id="reset">Start over (wipe save)</button>
-      </section>
-    </div>`;
+  return `${Object.entries(cons).map(([id, c]) => `
+    <div class="row"><span class="dot" style="background:${esc(c.color)}"></span>
+      <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}</span></span>
+      <button data-buy="${esc(id)}" ${s.gold < c.price ? 'disabled' : ''}>Buy · ${c.price}g</button></div>`).join('')}
+    <p class="muted small">Potions you bring are safe if you fall. Anything you find on a run is lost if you die before getting home. Sell gear from the stash in your cottage.</p>`;
+}
+
+function equipmentHtml() {
+  const s = G.save;
+  return D.gear.slots.map(slot => { const it = slot === 'weapon' ? (s.equip.weapon || startingWeapon()) : s.equip[slot];
+    return `<div class="gear"><span class="slot">${esc(slot)}</span>${it ? itemHtml(it, `<button data-unequip="${esc(slot)}" ${slot === 'weapon' && !s.equip.weapon ? 'hidden' : ''}>Take off</button>`) : '<span class="muted">Empty</span>'}</div>`; }).join('');
+}
+
+function stashHtml() {
+  const s = G.save;
+  return `${s.stash.length ? s.stash.map(it => `<div class="gear">${itemHtml(it, `${equipButtons(it, 'equip')}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it))}</div>`).join('')
+      : '<p class="muted small">Gear you bring home lands here. Anything found on a run is lost if you fall.</p>'}
+    ${s.stash.length > 1 ? '<button class="link" id="sellnormal">Sell all plain (white) items</button>' : ''}`;
+}
+
+const SLOT_NAMES = { weapon: 'Weapon', offhand: 'Offhand', helmet: 'Helmet', chest: 'Chest', gloves: 'Gloves', boots: 'Boots', ring: 'Ring', amulet: 'Amulet' };
+function smithHtml() {
+  const s = G.save, stock = s.smith.stock, gp = gamblePrice(s);
+  const worn = Object.entries(s.equip).map(([slot, it]) => ({ it, where: `worn · ${slot}` }));
+  const mine = [...worn, ...s.stash.map(it => ({ it, where: 'stash' }))].filter(({ it }) => canReforge(it));
+  return `<h3>For sale <span class="muted">· new stock after every run · item level ${smithIlvl(s)}</span></h3>
+    ${stock.length ? stock.map(it => `<div class="gear">${itemHtml(it, `<button data-smbuy="${esc(it.uid)}" ${s.gold < buyPrice(it) ? 'disabled' : ''}>Buy · ${buyPrice(it)}g</button>`, compares(it))}</div>`).join('')
+      : '<p class="muted small">Sold out. Come back after your next run.</p>'}
+    <h3>Gamble <span class="muted">· ${gp}g a try</span></h3>
+    <p class="muted small">Pick a slot and pay for a wrapped item: always magic or better, sometimes rare or unique. You only see it once it's yours.</p>
+    <div class="chips">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${esc(sl)}" ${s.gold < gp ? 'disabled' : ''}>${esc(SLOT_NAMES[sl] || sl)}</button>`).join('')}</div>
+    <h3>Reforge</h3>
+    <p class="muted small">Keep an item's base and item level, and reroll its bonuses. Magic and rare items only; the new roll replaces the old one.</p>
+    ${mine.length ? mine.map(({ it, where }) => `<div class="gear"><span class="slot">${esc(where)}</span>${itemHtml(it, `<button data-reforge="${esc(it.uid)}" ${s.gold < reforgePrice(it) ? 'disabled' : ''}>Reforge · ${reforgePrice(it)}g</button>`)}</div>`).join('')
+      : '<p class="muted small">Nothing to reforge yet: bring home a magic or rare item.</p>'}`;
+}
+
+function helpHtml() {
+  return `<ul class="help">
+      <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile.</li>
+      <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
+      <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll, <kbd>B</kbd> your bag (wear what you find), <kbd>N</kbd> the minimap.</li>
+      <li>A spare weapon can go in your off hand: your weapon hits add 40% of its damage, but you give up a shield or tome.</li>
+      <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
+      <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
+      <li>In town: your cottage holds your gear, the training hall your classes and talents, the smithy sells and reforges gear, and the board has quests.</li>
+    </ul>
+    <button class="link" id="reset">Start over (wipe save)</button>`;
 }
 
 function itemHtml(it, buttons = '', note = '') {
@@ -198,16 +262,17 @@ function classCard(id) {
       <br>${esc(a.desc)}</li>`).join('')}</ul></div>`;
 }
 
-let resetArmed = false;
-$('town').addEventListener('click', e => {
+$('modal').addEventListener('click', e => {
+  if (!place) return;
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.enter) { enterDungeon(b.dataset.enter); return; }
-  if (b.dataset.accept) { accept(G.save, b.dataset.accept); writeSave(G.save); showTown(); return; }
+  if (b.id === 'closeplace') { closePlace(); return; }
+  if (b.dataset.enter) { place = null; $('modal').hidden = true; enterDungeon(b.dataset.enter); return; }
+  if (b.dataset.accept) { accept(G.save, b.dataset.accept); writeSave(G.save); refresh(); return; }
   if (b.dataset.buy) {
     const c = D.items.consumables[b.dataset.buy];
     if (G.save.gold >= c.price) { G.save.gold -= c.price; G.save.potions[b.dataset.buy] = (G.save.potions[b.dataset.buy] || 0) + 1; writeSave(G.save); }
-    showTown();
+    refresh();
     return;
   }
   const s = G.save;
@@ -216,36 +281,43 @@ $('town').addEventListener('click', e => {
     const it = take(b.dataset.equip), slot = b.dataset.hand || it.slot;
     if (s.equip[slot]) s.stash.push(s.equip[slot]);
     s.equip[slot] = it;
-    writeSave(s); showTown(); return;
+    writeSave(s); refresh(); return;
   }
-  if (b.dataset.unequip) { s.stash.push(s.equip[b.dataset.unequip]); delete s.equip[b.dataset.unequip]; writeSave(s); showTown(); return; }
-  if (b.dataset.sell) { s.gold += sellPrice(take(b.dataset.sell)); writeSave(s); showTown(); return; }
+  if (b.dataset.unequip) { s.stash.push(s.equip[b.dataset.unequip]); delete s.equip[b.dataset.unequip]; writeSave(s); refresh(); return; }
+  if (b.dataset.sell) { s.gold += sellPrice(take(b.dataset.sell)); writeSave(s); refresh(); return; }
   if (b.id === 'sellnormal') {
     for (const it of s.stash.filter(i => i.rarity === 'normal')) s.gold += sellPrice(take(it.uid));
-    writeSave(s); showTown(); return;
+    writeSave(s); refresh(); return;
+  }
+  if (b.dataset.smbuy) { const m = buy(s, b.dataset.smbuy); writeSave(s); refresh(m ? esc(m) : ''); return; }
+  if (b.dataset.gamble) { const g = gamble(s, b.dataset.gamble); writeSave(s); refresh(g ? `${esc(g.msg)}${itemHtml(g.it)}` : ''); return; }
+  if (b.dataset.reforge) {
+    const it = [...Object.values(s.equip), ...s.stash].find(i => i.uid === b.dataset.reforge), m = it && reforgeItem(s, it);
+    writeSave(s); refresh(m ? `${esc(m)}${itemHtml(it)}` : ''); return;
   }
   if (b.dataset.tadd || b.dataset.tsub) {
     const [tree, id] = (b.dataset.tadd || b.dataset.tsub).split(':');
     if (b.dataset.tadd && canAdd(s, tree, id, pointsTotal(s, levelFor(s.totalXp)))) addPoint(s, tree, id);
     if (b.dataset.tsub && canRemove(s, tree, id)) removePoint(s, tree, id);
-    writeSave(s); showTown(); return;
+    writeSave(s); refresh(); return;
   }
-  if (b.dataset.treset) { resetTree(s, b.dataset.treset); writeSave(s); showTown(); return; }
+  if (b.dataset.treset) { resetTree(s, b.dataset.treset); writeSave(s); refresh(); return; }
   if (b.dataset.barAdd || b.dataset.barRemove) {
     s.bar = abilities().map(a => a.id);
     if (b.dataset.barRemove) s.bar = s.bar.filter(id => id !== b.dataset.barRemove);
     else if (s.bar.length < BAR_SIZE) s.bar.push(b.dataset.barAdd);
-    writeSave(s); showTown(); return;
+    writeSave(s); refresh(); return;
   }
   if (b.id === 'reset') {
     if (!resetArmed) { resetArmed = true; b.textContent = 'Click again to wipe everything'; return; }
     resetArmed = false;
-    G.save = newSave(); writeSave(G.save); showTown('Fresh start.');
+    G.save = newSave(); writeSave(G.save); G.town = null; place = null; $('modal').hidden = true; showTown('Fresh start.');
   }
 });
 
-$('town').addEventListener('change', e => {
-  if (e.target.id === 'testtalents') { G.save.testTalents = e.target.checked; writeSave(G.save); showTown(); return; }
+$('modal').addEventListener('change', e => {
+  if (!place) return;
+  if (e.target.id === 'testtalents') { G.save.testTalents = e.target.checked; writeSave(G.save); refresh(); return; }
   const i = e.target.dataset.slot;
   if (i === undefined) return;
   const s = G.save, a = [...s.active], id = e.target.value;
@@ -253,7 +325,7 @@ $('town').addEventListener('change', e => {
   s.active = [...new Set(a.filter(Boolean))];
   // A class put in a slot brings its abilities onto a hand-made bar while there's room.
   if (s.bar && id) for (const ab of D.classes[id].abilities) if (s.bar.length < BAR_SIZE && !s.bar.includes(ab.id)) s.bar.push(ab.id);
-  writeSave(s); showTown();
+  writeSave(s); refresh();
 });
 
 // ---- dungeon ----
@@ -272,7 +344,7 @@ function abilities() { return barAbilities(G.save, G.stats); }
 
 function draw() {
   const r = G.run;
-  if (!r) return;
+  if (!r) { if (G.town) drawTown(); return; }
   const st = G.stats;
   $('hud').innerHTML = `
     <div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
@@ -305,7 +377,7 @@ function draw() {
 
 // Redraw the map, and keep redrawing while floating text is still moving.
 function paint() {
-  if (!G.run) return;
+  if (!G.run) { if (G.town) renderTown($('cv'), G.town, id => dungeonOpen(G.save, id)); return; }
   const busy = render($('cv'), targeting && { a: targeting, hover: hoverDir });
   if (busy && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); });
 }
@@ -342,7 +414,14 @@ function direction(d) {
 }
 
 document.addEventListener('keydown', e => {
-  if (!G.run || G.run.over || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!G.run && G.town && !$('game').hidden) {
+    if (!$('modal').hidden) { if (e.code === 'Escape' && place) { e.preventDefault(); closePlace(); } return; }
+    const d = KEYS[e.code];
+    if (d) { e.preventDefault(); townWalking = null; townMove(d[0], d[1]); }
+    return;
+  }
+  if (!G.run || G.run.over) return;
   if (!$('modal').hidden) { if (e.code === 'Escape' || e.code === 'KeyB') { e.preventDefault(); closeBag(); } return; }
   walking = null;
   const d = KEYS[e.code];
@@ -375,6 +454,7 @@ function toggleMap() { G.save.minimap = !G.save.minimap; writeSave({ ...G.save, 
 // Click a tile: with an ability picked, aim it that way; next to you, step or
 // attack; further away, walk there until something comes into view.
 $('cv').addEventListener('click', e => {
+  if (!G.run && G.town) { townClick(e); return; }
   const r = G.run;
   if (!r || r.over) return;
   const rect = $('cv').getBoundingClientRect();
@@ -457,10 +537,57 @@ function findPath(tx, ty) {
   return path;
 }
 
+// ---- walking in town by tapping ----
+
+let townWalking = null;
+function townClick(e) {
+  const t = G.town, rect = $('cv').getBoundingClientRect();
+  const tx = Math.floor((e.clientX - rect.left + view.ox) / view.ts), ty = Math.floor((e.clientY - rect.top + view.oy) / view.ts);
+  const dx = Math.sign(tx - t.p.x), dy = Math.sign(ty - t.p.y);
+  if (!dx && !dy) return;
+  if (Math.abs(tx - t.p.x) <= 1 && Math.abs(ty - t.p.y) <= 1) { townMove(dx, dy); return; }
+  // Walk to the tile, or next to it if it's a building or person, then walk into it.
+  const target = townWalkable(t, tx, ty) ? null : [tx, ty];
+  const path = townPath(t, tx, ty);
+  if (!path) return;
+  townWalking = { path, target };
+  townStep();
+}
+
+function townStep() {
+  const w = townWalking, t = G.town;
+  if (!w || G.run || !$('modal').hidden) { townWalking = null; return; }
+  const next = w.path.shift();
+  if (next) { townMove(next[0] - t.p.x, next[1] - t.p.y); setTimeout(townStep, 60); return; }
+  townWalking = null;
+  if (w.target) townMove(Math.sign(w.target[0] - t.p.x), Math.sign(w.target[1] - t.p.y));
+}
+
+// Shortest path to (tx, ty), or to a tile next to it when it can't be stood on.
+function townPath(t, tx, ty) {
+  const goal = (x, y) => (x === tx && y === ty) || (!townWalkable(t, tx, ty) && Math.max(Math.abs(x - tx), Math.abs(y - ty)) === 1);
+  const key = (x, y) => y * t.w + x, prev = new Map([[key(t.p.x, t.p.y), null]]), q = [[t.p.x, t.p.y]];
+  for (let h = 0; h < q.length; h++) {
+    const [x, y] = q[h];
+    if (goal(x, y)) {
+      const path = [];
+      for (let k = key(x, y); prev.get(k) !== null; k = prev.get(k)) path.unshift([k % t.w, (k / t.w) | 0]);
+      return path;
+    }
+    for (const [dx, dy] of DIRS) {
+      const nx = x + dx, ny = y + dy;
+      if (townWalkable(t, nx, ny) && !prev.has(key(nx, ny))) { prev.set(key(nx, ny), key(x, y)); q.push([nx, ny]); }
+    }
+  }
+  return null;
+}
+
 // ---- end of a run ----
 
+let homeSpawn = null;
 G.onEnd = kind => {
   const r = G.run;
+  homeSpawn = spawnFor(r.dungeonId);
   draw();
   const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared!' }[kind];
   const lost = kind === 'death';
@@ -468,7 +595,7 @@ G.onEnd = kind => {
     <h2>${title}</h2>
     <p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
     <p>${lost ? `Lost ${r.gold} gold${r.bag.length ? ` and ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found on this run.`
-      : `Banked ${r.gold} gold${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your Stash)` : ''}.`}</p>
+      : `Banked ${r.gold} gold${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.`}</p>
     ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.bag.length ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     <button class="big" id="home">Back to town</button></div>`;
@@ -476,7 +603,7 @@ G.onEnd = kind => {
   $('home').focus();
 };
 $('modal').addEventListener('click', e => {
-  if (e.target.id === 'home') { $('modal').hidden = true; showTown(); }
+  if (e.target.id === 'home') { $('modal').hidden = true; showTown('', homeSpawn); }
   if (e.target.id === 'closebag') closeBag();
   if (e.target.dataset.wear) { closeBag(); act(() => equipFromBag(e.target.dataset.wear, e.target.dataset.hand)); }
 });

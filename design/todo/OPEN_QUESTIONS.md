@@ -15,8 +15,8 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - What the Bandit Captain quest opens (the third dungeon), and the main
   quest line beyond it.
 - Combat basics still open: the stat list, damage formula, armor.
-- Town: an actual map with a bank, store, quest board and so on, and
-  what the economy looks like (later).
+- Town: a bank and other buildings, and the wider economy (the smithy's
+  prices and gold per run are placeholders).
 - A floor timer as a backstop against stalling: probably not needed now
   that neither Health nor mana regenerates by waiting. Only cooldowns
   still tick while you wait; revisit if that gets abused in play.

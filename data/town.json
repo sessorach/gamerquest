@@ -1,0 +1,50 @@
+{
+  "note": "The town you walk around between runs. Map legend: T tree, # fence, . grass, , path, ~ water. Places sit on top of the map; their tiles block movement and walking into one opens it. Sprite cells are on the Kenney 1-Bit sheet.",
+  "name": "Millbrook",
+  "start": [12, 6],
+  "map": [
+    "TTTTTTTTTTTT,TTTTTTTTTTTT",
+    "T...........,...........T",
+    "T..........,,,..........T",
+    "T...........,...........T",
+    "T...,.......,.......,...T",
+    "T...,,,,,,,,,,,,,,,,,...T",
+    "T...........,...........T",
+    "T...........,...........T",
+    "T...........,...........T",
+    "T...,.......,.......,...T",
+    "T...,,,,,,,,,,,,,,,,,...T",
+    "T.~~........,.......#.#.T",
+    "T.~~........,...........T",
+    "T...........,.......#.#.T",
+    "TTTTTTTTTTTT,TTTTTTTTTTTT"
+  ],
+  "places": [
+    { "id": "home", "name": "Your cottage", "x": 3, "y": 2, "w": 2, "h": 2, "sprite": [2, 21], "color": "#d8c8a8",
+      "blurb": "Your gear: what you wear, and everything you've brought home." },
+    { "id": "store", "name": "General store", "x": 19, "y": 2, "w": 2, "h": 2, "sprite": [5, 20], "color": "#e0b060",
+      "blurb": "Potions and scrolls for the road." },
+    { "id": "hall", "name": "Training hall", "x": 3, "y": 7, "w": 2, "h": 2, "sprite": [2, 19], "color": "#c0c8d8",
+      "blurb": "Choose your classes, spend talent points and arrange your abilities." },
+    { "id": "smith", "name": "Smithy", "x": 19, "y": 7, "w": 2, "h": 2, "sprite": [8, 20], "color": "#d87a4a",
+      "blurb": "Gear for sale, a gamble on unknown gear, and reforging." },
+    { "id": "board", "name": "Quest board", "x": 14, "y": 7, "w": 1, "h": 1, "sprite": [16, 7], "color": "#d8a060",
+      "blurb": "Work for adventurers." },
+    { "id": "help", "name": "Signpost", "x": 10, "y": 7, "w": 1, "h": 1, "sprite": [1, 7], "color": "#c8a070",
+      "blurb": "How to play." },
+    { "id": "gate", "dungeon": "warren", "name": "Mill tunnels", "x": 12, "y": 14, "w": 1, "h": 1, "sprite": [12, 0], "color": "#b07a5a" },
+    { "id": "gate", "dungeon": "briarwood", "name": "Forest road", "x": 12, "y": 0, "w": 1, "h": 1, "sprite": [0, 7], "color": "#9ac070" }
+  ],
+  "folk": [
+    { "x": 8, "y": 4, "sprite": [25, 1], "color": "#c8b898", "says": "The Chief's goblins have been raiding the old mill again." },
+    { "x": 16, "y": 12, "sprite": [30, 3], "color": "#d0a0b0", "says": "Wolves on the forest road, they say. Nobody walks it alone." },
+    { "x": 6, "y": 12, "sprite": [26, 1], "color": "#a8c0d0", "says": "Lovely day for fishing. Terrible day for goblins." }
+  ],
+  "smith": {
+    "stock": 5,
+    "priceMult": 4.5,
+    "rareChance": 0.3,
+    "gamble": { "base": 25, "perIlvl": 6 },
+    "reforge": { "base": 15, "perIlvl": 4, "rareMult": 2 }
+  }
+}

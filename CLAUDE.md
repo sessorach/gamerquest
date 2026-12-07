@@ -20,6 +20,8 @@ decision record; my habits go here.
   - `js/gear.js`: random item rolls, names and stat lines.
   - `js/quests.js`: the quest board, accepting and rewards. The dungeon
     hooks (shrines, characters, quest drops, trials) are in `game.js`.
+  - `js/town.js`: the walkable town map (layout and places in `data/town.json`).
+    `js/smith.js`: the smithy's stock, gambling and reforging.
   - `js/talents.js`: talent points, tier rules and adding up effects. Where
     each effect acts is in `game.js` (`G.stats.tal`).
 - `js/render.js` draws with sprites from `assets/kenney-1bit/` (CC0), tinted
