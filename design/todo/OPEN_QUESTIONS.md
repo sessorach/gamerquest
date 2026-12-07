@@ -37,4 +37,4 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - What the gold-sink abilities and per-class purchases are.
 - With one class per dungeon: where the Priest unlocks (today the
   Pilgrim shrine in the Briarwood) and where the Pyromancer goes.
-- The arena (south edge of town): what it is, and which classes it unlocks.
+- The arena (the path south from the market): what it is, and which classes it unlocks.

@@ -3,17 +3,30 @@
 // one is how you use it. No DOM here; ui.js opens what a place offers.
 import { D } from './data.js';
 
-export function makeTown(spawn) {
-  const T = D.town, rows = T.map, h = rows.length, w = rows[0].length;
+// Who's in town: story characters turn up once their quest is done.
+const done = (s, q) => s?.quests?.[q] === 'done';
+const present = s => D.town.folk.filter(f => !f.only || done(s, f.only));
+
+// What someone says next. They take turns through their lines, and swap to
+// their 'after' lines once that quest is done.
+export function nextLine(t, f, s) {
+  const lines = f.after && done(s, f.after.quest) ? f.after.lines : f.lines || [f.says];
+  const k = `${f.x},${f.y}`, i = t.said[k] || 0;
+  t.said[k] = i + 1;
+  return lines[i % lines.length];
+}
+
+export function makeTown(spawn, s) {
+  const T = D.town, rows = T.map, h = rows.length, w = rows[0].length, folk = present(s);
   const block = new Uint8Array(w * h), place = new Array(w * h).fill(null);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ('T#~'.includes(rows[y][x])) block[y * w + x] = 1;
   for (const p of T.places) for (let dy = 0; dy < p.h; dy++) for (let dx = 0; dx < p.w; dx++) {
     const i = (p.y + dy) * w + p.x + dx;
     place[i] = p; block[i] = 1;
   }
-  for (const f of T.folk) block[f.y * w + f.x] = 1;
+  for (const f of folk) block[f.y * w + f.x] = 1;
   const [sx, sy] = T.start;
-  return { w, h, rows, block, place, folk: T.folk, p: spawn || { x: sx, y: sy }, msg: '' };
+  return { w, h, rows, block, place, folk, p: spawn || { x: sx, y: sy }, msg: '', say: null, said: {} };
 }
 
 const inside = (t, x, y) => x >= 0 && y >= 0 && x < t.w && y < t.h;
@@ -21,9 +34,8 @@ export const townWalkable = (t, x, y) => inside(t, x, y) && !t.block[y * t.w + x
 export const placeAt = (t, x, y) => inside(t, x, y) ? t.place[y * t.w + x] : null;
 export const folkAt = (t, x, y) => t.folk.find(f => f.x === x && f.y === y);
 
-// Coming home from a dungeon, you arrive just inside the road out of town.
+// Coming home from a dungeon, you arrive in front of your cottage.
 export function spawnFor() {
-  const g = D.town.places.find(p => p.id === 'dungeons');
-  if (!g) return null;
-  return { x: g.x, y: g.y === 0 ? 1 : g.y - 1 };
+  const [x, y] = D.town.start;
+  return { x, y };
 }

@@ -6,7 +6,7 @@ import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait
   interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
 import { render, renderTown, view, loadSprites, anim } from './render.js';
-import { makeTown, townWalkable, placeAt, folkAt, spawnFor } from './town.js';
+import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
 import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor, canReforge } from './gear.js';
 import { armorCut } from './scale.js';
@@ -37,7 +37,7 @@ function showTown(note = '', spawn = null) {
   if (!s.smith) { restock(s); writeSave(s); }
   refreshBounties(s, dungeonOpen); writeSave(s);
   G.stats = computeStats(s);
-  G.town = makeTown(spawn || G.town?.p);
+  G.town = makeTown(spawn || G.town?.p, s);
   G.town.msg = note;
   $('town').hidden = true;
   $('game').hidden = false;
@@ -60,9 +60,10 @@ function drawTown() {
 function townMove(dx, dy) {
   const t = G.town, x = t.p.x + dx, y = t.p.y + dy;
   const p = placeAt(t, x, y), f = folkAt(t, x, y);
-  t.msg = '';
+  t.msg = ''; t.say = null;
   if (p) { openPlace(p); return; }
-  if (f) t.msg = `"${f.says}"`;
+  // What townsfolk say goes over their heads until you move on.
+  if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
   else if (townWalkable(t, x, y)) t.p = { x, y };
   drawTown();
 }
@@ -78,7 +79,7 @@ function closePlace() { place = null; $('modal').hidden = true; $('modal').class
 function renderPlace() {
   const p = place, body = {
     home: () => `<h3>Equipment</h3>${equipmentHtml()}<h3>Stash <span class="muted">· ${G.save.stash.length} items</span></h3>${stashHtml()}`,
-    store: shopHtml, smith: smithHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
+    market: () => `<h3>Potions and scrolls</h3>${shopHtml()}${smithHtml()}`, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
     hall: hallHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
@@ -159,7 +160,7 @@ function helpHtml() {
       <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
       <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
       <li>Armor takes a share off every hit, less against tougher monsters, and never more than 60%. Every hit still does at least 1.</li>
-      <li>In town: your cottage holds your gear, the training hall your classes and talents, the smithy sells and reforges gear, and the board has quests.</li>
+      <li>In town: your cottage holds your gear, the training hall your classes and talents, the market sells potions and gear and reforges it, and the board by the market has quests.</li>
     </ul>
     <button class="link" id="reset">Start over (wipe save)</button>`;
 }
@@ -538,6 +539,7 @@ const playing = () => performance.now() < anim.until;
 function act(fn) {
   if (!G.run || G.run.over) return;
   if (playing()) { pending = fn; if (!raf) paint(); return; }
+  G.run.say = null; // a speech bubble lasts until your next move
   fn();
   if (G.run && !G.run.over) draw();
 }

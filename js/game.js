@@ -332,16 +332,19 @@ function pay(rw, label) {
   emit(null, `${label}!`, '#e0a83a');
 }
 
+// Someone talking: it goes in the log, and over their head until your next move.
+function say(npc, text) { R().say = { who: npc, name: npc.name, text: text.replace(/^"|"$/g, '') }; }
+
 function talkObjective() {
   const r = R(), o = r.objective, npc = r.onpc;
   if (o.got) {
-    log(`You hand over the ${o.item}. ${npc.name}: ${o.thanks}`, 'good');
+    log(`You hand over the ${o.item}. ${npc.name}: ${o.thanks}`, 'good'); say(npc, o.thanks);
     o.done = true; r.onpc = null;
     pay(o.reward, npc.name);
     return endTurn();
   }
-  if (!o.met) { o.met = true; log(`${npc.name}: ${o.offer}`, 'big'); return true; }
-  log(`${npc.name}: "Any luck with my ${o.item}?"`);
+  if (!o.met) { o.met = true; log(`${npc.name}: ${o.offer}`, 'big'); say(npc, o.offer); return true; }
+  log(`${npc.name}: "Any luck with my ${o.item}?"`); say(npc, `Any luck with my ${o.item}?`);
   const { x, y } = npc;
   [npc.x, npc.y] = [r.p.x, r.p.y];
   stepTo(x, y);
@@ -350,16 +353,16 @@ function talkObjective() {
 
 function talk(npc) {
   const s = G.save, r = R(), q = D.quests[npc.id], g = q.goal;
-  if (!s.quests[npc.id]) { s.quests[npc.id] = 'active'; log(`${npc.name}: ${q.offer}`, 'big'); log(`New quest: ${q.name}.`, 'loot'); writeSave({ ...s, equip: r.startEquip }); return true; }
+  if (!s.quests[npc.id]) { s.quests[npc.id] = 'active'; log(`${npc.name}: ${q.offer}`, 'big'); say(npc, q.offer); log(`New quest: ${q.name}.`, 'loot'); writeSave({ ...s, equip: r.startEquip }); return true; }
   if (g.type === 'bring' && (r.qitems[g.item] || s.qitems[g.item])) {
     delete r.qitems[g.item]; delete s.qitems[g.item];
     log(`You hand over the ${g.itemName}.`, 'good');
-    if (q.thanks) log(`${npc.name}: ${q.thanks}`, 'big');
+    if (q.thanks) { log(`${npc.name}: ${q.thanks}`, 'big'); say(npc, q.thanks); }
     questDone(npc.id);
     r.npc = null;
     return true;
   }
-  log(`${npc.name}: "Still waiting on that ${g.itemName}."`);
+  log(`${npc.name}: "Still waiting on that ${g.itemName}."`); say(npc, `Still waiting on that ${g.itemName}.`);
   const { x, y } = npc;
   [npc.x, npc.y] = [r.p.x, r.p.y];
   stepTo(x, y);

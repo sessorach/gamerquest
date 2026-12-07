@@ -221,7 +221,43 @@ export function render(cv, aim, now = performance.now()) {
   if (aim) drawAim(ctx, aim, ts, ox, oy);
   const busy = drawFx(ctx, r, ts, ox, oy, W, H, now);
   view.mini = G.save.minimap ? drawMinimap(ctx, r, W) : null;
+  if (r.say) {
+    const w = r.say.who; // someone who just left (a finished quest) stays put while they're talking
+    if (w !== r.npc && w !== r.onpc && w.glyph) thing(w.x, w.y, S.npcs[w.id] || S.npcs.traveller, w.color, w.glyph, 0.85);
+    bubble(ctx, r.say, w.x * ts - ox + ts / 2, w.y * ts - oy, W);
+  }
   return busy;
+}
+
+// A speech bubble over someone's head: their name, then what they said,
+// wrapped to fit. It stays until you do something else.
+export function bubble(ctx, say, cx, top, W) {
+  const fs = 14, lh = 18, pad = 8, maxW = Math.min(280, W * 0.7);
+  ctx.font = `${fs}px system-ui, sans-serif`;
+  const lines = [];
+  for (const word of say.text.split(' ')) {
+    const cur = lines[lines.length - 1];
+    if (cur !== undefined && ctx.measureText(`${cur} ${word}`).width <= maxW) lines[lines.length - 1] = `${cur} ${word}`;
+    else lines.push(word);
+  }
+  ctx.font = `600 12px system-ui, sans-serif`;
+  const nameW = say.name ? ctx.measureText(say.name).width : 0;
+  ctx.font = `${fs}px system-ui, sans-serif`;
+  const w = Math.max(nameW, ...lines.map(l => ctx.measureText(l).width)) + pad * 2;
+  const h = lines.length * lh + (say.name ? 16 : 0) + pad * 2 - 4;
+  const x = Math.max(6, Math.min(W - w - 6, cx - w / 2)), y = Math.max(6, top - h - 8);
+  ctx.fillStyle = 'rgba(16,12,9,.95)'; ctx.strokeStyle = '#e0a83a'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, 6); ctx.fill(); ctx.stroke();
+  if (top - h - 8 >= 6) { // the tail, pointing at whoever's talking
+    const tx = Math.max(x + 10, Math.min(x + w - 10, cx));
+    ctx.beginPath(); ctx.moveTo(tx - 6, y + h - 1); ctx.lineTo(tx, y + h + 7); ctx.lineTo(tx + 6, y + h - 1); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(tx - 6, y + h); ctx.lineTo(tx, y + h + 7); ctx.lineTo(tx + 6, y + h); ctx.stroke();
+  }
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  let ty = y + pad - 1;
+  if (say.name) { ctx.font = '600 12px system-ui, sans-serif'; ctx.fillStyle = '#e0a83a'; ctx.fillText(say.name, x + pad, ty); ty += 16; ctx.font = `${fs}px system-ui, sans-serif`; }
+  ctx.fillStyle = '#eadfcc';
+  for (const l of lines) { ctx.fillText(l, x + pad, ty); ty += lh; }
 }
 
 // ---- town ----
@@ -234,7 +270,7 @@ export function renderTown(cv, t) {
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.imageSmoothingEnabled = false;
-  const cols = W < 700 ? 15 : 25, rows = 15;
+  const cols = W < 700 ? 15 : t.w, rows = W < 700 ? 15 : t.h;
   const ts = Math.max(16, Math.floor(Math.min(W / cols, H / rows)));
   // Centre on you, but don't scroll past the town's edges when it fits.
   const fitX = t.w * ts <= W, fitY = t.h * ts <= H;
@@ -280,6 +316,7 @@ export function renderTown(cv, t) {
   }
   for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
   sprite(S.player, '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');
+  if (t.say) bubble(ctx, t.say, (t.say.x + 0.5) * ts - ox, t.say.y * ts - oy, W);
 }
 
 // The minimap, top right: what you've explored, landmarks you've seen,

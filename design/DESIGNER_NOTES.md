@@ -769,3 +769,23 @@ popups. Training hall first, the cottage next.
   under a name; load or delete from the left column. Gear isn't part of a
   build. Loading skips classes you no longer have, and refunds talents if
   it spends more points than you have.
+
+## Millbrook's layout (2026-12-07)
+
+The town is laid out as the errand you run after a dungeon, along one
+winding path. You arrive in front of your cottage (stash, sell), pass the
+signpost, then the training hall, then climb to the market square: the
+Market (the general store and the smithy rolled into one place to spend
+gold) with the quest board beside it. The road out to the dungeons is
+past that, in the north-east corner. A side path runs south from the
+market for the arena later, and another to the pond. The map is lopsided
+on purpose: tree clumps, a fenced garden, a pond.
+
+- **Folk** have a few lines each and say them in turn. Their lines can
+  change once a quest is done (the miller after the Warren, the trader
+  once the Bandit Captain is gone). Story characters move into town when
+  their quest is done: the Wandering Scholar stands by the training hall
+  after you return his notebook.
+- **Speech bubbles:** whatever a person says shows in a box over their
+  head until you move. In dungeons it also goes in the log; things that
+  just happen (loot, damage) stay in the log only.
