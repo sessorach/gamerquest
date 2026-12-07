@@ -75,6 +75,13 @@ decision record; my habits go here.
   Gear cards use `.it`. A clash stretched the bar once.
 - **Draw the map after the HUD in `draw()`.** The HUD wraps on narrow
   screens; measuring the canvas before that squashed the tiles on phones.
+- **Watch the save size.** Every dungeon turn rewrites the whole save slot
+  (measured 2026-12-07: about 13 KB, 0.12 ms, with 40 stash items).
+  When something makes saves grow (stash hoarding, bigger maps, more run
+  state), measure again. If a slot passes about 100 KB, or a save takes
+  more than a couple of milliseconds, tell the user it's time for the
+  split-save tidy-up in the ideas backlog. Browsers allow about 5 MB for
+  all three slots together.
 - **Look before committing UI.** Serve it locally, drive it with
   Playwright, screenshot desktop and phone sizes, and look at the
   screenshots.

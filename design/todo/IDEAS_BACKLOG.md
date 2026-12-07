@@ -16,6 +16,16 @@ declined" with a line on why.
   still lists each stat.
 - Inactive or new classes earn bonus XP until they reach your average.
 - Generic Adventurer abilities bought with gold; per-class purchases as gold sinks.
+- Tech tidy-up, not needed yet: split each save slot in two. One part for
+  what changes in town (character, stash, talents, quests), written when
+  it changes; one for what changes in a run (positions, health, what's
+  seen), written every turn, with the floor's layout written once per
+  floor. Today every turn rewrites the whole save: about 13 KB and 0.12 ms
+  with 40 stash items (measured 2026-12-07), so it's tidiness for now.
+  Worth doing when saves get big, e.g. hundreds of stash items, bigger
+  maps, or slow phones. The thing to get right: both parts must always
+  agree (write the run part last, and treat a run part that doesn't match
+  its slot as unreadable).
 
 ## Reviewed and declined
 
