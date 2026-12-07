@@ -3,9 +3,15 @@
 Still to settle, roughly in the order they'll come up. Move each into
 DESIGNER_NOTES.md once it's decided and delete it here.
 
+- Job buckets (proposed 2026-12-07, in discussion): per dungeon, one
+  simple bounty (likely done even on a lost run), one big bounty (needs
+  the whole dungeon), and one job found inside (paid only if you get
+  out); one at a time from each bucket. The board sorted by dungeon, with
+  a special section for story and unlock quests.
+
 - What else a failed run should cost. Decided so far: you keep XP and
-  lose everything found or finished on the run, and an Escape Scroll gets
-  you home with it all, but only with no enemies in sight. Still open:
+  quest progress, lose what you carry and the run's objective, and an
+  Escape Scroll gets you home, but only with no enemies in sight. Still open:
   gear swaps (below), and whether escaping should cost more than the
   scroll.
 - XP catch-up for a newly unlocked or long-benched class: are the

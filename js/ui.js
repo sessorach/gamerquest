@@ -640,19 +640,18 @@ function trackHtml() {
   for (const [id, st] of Object.entries(s.quests)) {
     const q = D.quests[id];
     if (st !== 'active' || !q || questDungeon(q) !== here) continue;
-    // Finished this run (or carrying the item): it still has to get home.
-    const home = `Get it home to ${handInTo(id) ? `the ${esc(handInTo(id).name)}` : 'the job board'}.`;
-    if (r.readied.includes(id)) rows.push(`<li class="done">✓ <b>${esc(q.name)}</b> ${home}</li>`);
-    else if (q.goal.type === 'bring' && r.qitems[q.goal.item]) rows.push(`<li class="done">✓ <b>${esc(q.name)}</b> Got the ${esc(q.goal.itemName)}. ${home}</li>`);
+    const to = handInTo(id) ? `the ${esc(handInTo(id).name)}` : 'the job board';
+    if (r.readied.includes(id)) rows.push(`<li class="done">✓ <b>${esc(q.name)}</b> Hand it in ${handInTo(id) ? 'to' : 'at'} ${to}.</li>`);
+    else if (q.goal.type === 'bring' && r.qitems[q.goal.item]) rows.push(`<li class="done">✓ <b>${esc(q.name)}</b> Got the ${esc(q.goal.itemName)}. Get it home to ${to}.</li>`);
     else rows.push(`<li><b>${esc(q.name)}</b> ${esc(q.text)}</li>`);
   }
   for (const b of s.bounties || []) if (b.dungeon === here) {
     const n = Math.min(b.count, b.progress + (r.hunt[b.uid] || 0));
-    rows.push(r.claims.some(c => c.name === b.name) ? `<li class="done">✓ ${esc(b.name)}. Get it home to the job board.</li>`
+    rows.push(r.claims.some(c => c.name === b.name) ? `<li class="done">✓ ${esc(b.name)}. Hand it in at the job board.</li>`
       : `<li>${esc(bountyTask(b))}${b.kind === 'hunt' ? ` <span class="n">${n} / ${b.count}</span>` : ''}</li>`);
   }
   const o = r.objective;
-  if (o && o.done) rows.push(`<li class="done">✓ Helped the ${esc(o.npc.name)}. Get it home to the job board.</li>`);
+  if (o && o.done) rows.push(`<li class="done">✓ Helped the ${esc(o.npc.name)}. Get home to hand it in.</li>`);
   else if (o) {
     const fl = `Floor ${o.floor + 1}`;
     const line = o.kind === 'return'

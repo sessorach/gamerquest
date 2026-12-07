@@ -839,19 +839,17 @@ has a ! until you've read it (controls and how things work).
   - The notebook has to get home. Bring it back alive (clear the forest or
     read an Escape Scroll) and the quest is finished; hand it to him in
     town for the Mage. Die with it and it's gone; a thug drops another.
-- **Nothing counts until you're home** (2026-12-07). A death keeps your
-  XP and loses everything else from the run: gold and gear found, quest
-  items, quests and bounties finished, hunt kills counted, the objective.
-  The end screen lists what was lost. Getting home (a clear or an escape)
-  keeps all of it, and it then waits to be handed in.
-  - Bot check: first-run deaths barely move (Warren 61%, Briarwood
-    Warrior 70%), but deaths now cost the run's bounty and objective
-    rewards, so it takes longer to get strong enough. Runs to first
-    clear: Warren 2.56 to 3.15, Briarwood 2.52 to 3.56. Banked per run:
-    Warren 58 XP and 21 gold (was 77 and 35), Briarwood 176 XP and 44
-    gold (was about 230 and 75). The bot never reads an Escape Scroll,
-    so a person who escapes after finishing work will do better than
-    this.
+- **What a death keeps** (2026-12-07, revised the same day). You keep
+  your XP and your quest progress: quests and bounties you finished on the
+  run, and hunt kills counted. You lose what you were carrying (gold and
+  gear found, quest items like the Scholar's Notebook) and the run's
+  objective, which needs you to get home. The end screen lists what was
+  lost. The reason: pushing into new content shouldn't wash you out
+  entirely when a run goes wrong, so the simple jobs act as a
+  consolation prize.
+  - Briefly before this, a death lost everything finished on the run.
+    Bot: that took runs to clear from 2.56 to 3.15 (Warren) and 2.52 to
+    3.56 (Briarwood).
 - **Escape Scrolls only work with no enemies in sight** (2026-12-07). A
   way to leave while you're ahead, not a panic button mid-fight; you have
   to break line of sight first. The button greys out while enemies are

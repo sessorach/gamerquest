@@ -156,7 +156,8 @@ export function startRun(dungeonId) {
     pack: { ...s.potions, health: (s.potions.health || 0) + (G.stats.tal.freePotions || 0) }, freePots: G.stats.tal.freePotions || 0, found: {}, gold: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
     // Quest bookkeeping: items carried, where quest things appear, and how the run went (for trials).
     beat: 0, objective: pickObjective(dungeonId), onpc: null, qitems: {},
-    // Work finished on this run: it only counts once you get home (a death loses it).
+    // Work finished on this run, saved when it ends. A death keeps it, except
+    // the run's objective (that one needs you to get home).
     claims: [], readied: [], hunt: {}, questFloor: questFloors(dungeonId), questLog: [], potionsUsed: 0, lowHp: false, bossBurning: false,
   };
   log(`You enter ${G.run.dungeon.name}.`, 'big');
@@ -197,8 +198,8 @@ export function cashIn(i) {
   return [`${c.name}: ${bits.join(', ')}.`, ...ups.map(u => u[0])].join(' ');
 }
 
-// Where a finished job goes, and what to do about it: on the run, get home first.
-const handInLine = (who, over) => `${over ? '' : 'Get home, then '}${who ? `report back to the ${who.name} in Millbrook` : 'hand it in at the job board'}.`
+// Where a finished job goes, and, for the run's objective, that you have to get home first.
+const handInLine = (who, getHome) => `${getHome ? 'Get home, then ' : ''}${who ? `report back to the ${who.name} in Millbrook` : 'hand it in at the job board'}.`
   .replace(/^./, c => c.toUpperCase());
 
 // A quest finished on a run. It turns 'ready' (to hand in) once you're home.
@@ -206,7 +207,7 @@ function questDone(id) {
   const r = R(), q = D.quests[id];
   if (r.readied.includes(id)) return;
   r.readied.push(id);
-  const msg = `${q.name} done. ${handInLine(handInTo(id), r.over)}`;
+  const msg = `${q.name} done. ${handInLine(handInTo(id))}`;
   r.questLog.push(msg);
   log(msg, 'big');
   emit(null, `${q.name} done!`, '#e0a83a');
@@ -355,12 +356,12 @@ export function wait() { return endTurn(); }
 
 // Meeting someone takes no turn. Bumping into them again after that swaps
 // places (a turn), so they can never block a narrow gap.
-// A finished bounty or run objective. Its XP and gold wait at the job board,
-// once you get home.
-function claim(rw, label) {
+// A finished bounty or run objective. Its XP and gold wait at the job board;
+// the objective's only if you get home.
+function claim(rw, label, objective = false) {
   const r = R();
-  r.claims.push({ name: label, reward: { ...rw }, dungeon: r.dungeonId });
-  const msg = `${label} done. ${handInLine(null, r.over)}`;
+  r.claims.push({ name: label, reward: { ...rw }, dungeon: r.dungeonId, objective });
+  const msg = `${label} done. ${handInLine(null, objective && !r.over)}`;
   r.questLog.push(msg);
   log(msg, 'big');
   emit(null, `${label}!`, '#e0a83a');
@@ -374,7 +375,7 @@ function talkObjective() {
   if (o.got) {
     log(`You hand over the ${o.item}. ${npc.name}: ${o.thanks}`, 'good'); say(npc, o.thanks);
     o.done = true; r.onpc = null;
-    claim(o.reward, `Helped the ${npc.name}`);
+    claim(o.reward, `Helped the ${npc.name}`, true);
     return endTurn();
   }
   if (!o.met) { o.met = true; log(`${npc.name}: ${o.offer}`, 'big'); say(npc, o.offer); return true; }
@@ -812,8 +813,8 @@ function monsterAttack(m, shot = false) {
   if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
 }
 
-// Death loses everything found and finished this run (gold, items, quests,
-// bounties, the objective); XP is already banked. Getting home keeps it all.
+// Death loses what you found this run (gold, gear, quest items) and the run's
+// objective. XP is already banked, and quests and bounties keep their progress.
 export function endRun(kind) {
   const r = R(), s = G.save;
   r.over = true;
@@ -822,9 +823,11 @@ export function endRun(kind) {
     // For now a death also undoes gear swaps made on the run (the real penalty is still open).
     s.equip = r.startEquip;
     for (const k in r.pack) s.potions[k] = Math.max(0, r.pack[k] - (r.found[k] || 0));
-    const lost = [...r.readied.map(id => D.quests[id].name), ...r.claims.map(c => c.name),
+    const lost = [...r.claims.filter(c => c.objective).map(c => c.name),
       ...Object.keys(r.qitems).map(k => `the ${Object.values(D.quests).find(q => q.goal.item === k).goal.itemName}`)];
-    r.questLog = lost.length ? [`Lost with you: ${lost.join(', ')}. That'll need doing again.`] : [];
+    r.claims = r.claims.filter(c => !c.objective);
+    r.questLog = r.questLog.filter(m => !lost.some(l => m.startsWith(l)));
+    if (lost.length) r.questLog.push(`Lost with you: ${lost.join(', ')}. That'll need doing again.`);
   } else {
     s.potions = { ...r.pack };
     s.gold += r.gold;
@@ -832,7 +835,7 @@ export function endRun(kind) {
     // Quest items brought home finish their quest.
     for (const [id, q] of Object.entries(D.quests)) if (q.goal.type === 'bring' && r.qitems[q.goal.item] && s.quests[id] === 'active') questDone(id);
     const o = r.objective;
-    if (o && o.kind === 'home' && o.got) claim(o.reward, `Brought home the ${o.item}`);
+    if (o && o.kind === 'home' && o.got) claim(o.reward, `Brought home the ${o.item}`, true);
     if (kind === 'victory') {
       s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
       // Clear quests, with a trial's conditions checked against how the run went.
@@ -845,12 +848,12 @@ export function endRun(kind) {
       }
       for (const b of s.bounties || []) if (b.kind === 'clear' && b.dungeon === r.dungeonId) claim(bountyReward(b), b.name);
     }
-    // Home safe: this run's work counts. Finished bounties come off the board.
-    for (const id of r.readied) s.quests[id] = 'ready';
-    (s.claims ||= []).push(...r.claims);
-    for (const b of s.bounties || []) b.progress += r.hunt[b.uid] || 0;
-    s.bounties = (s.bounties || []).filter(b => !(b.progress >= b.count || (b.kind === 'clear' && kind === 'victory' && b.dungeon === r.dungeonId)));
   }
+  // This run's work is saved; finished bounties come off the board.
+  for (const id of r.readied) s.quests[id] = 'ready';
+  (s.claims ||= []).push(...r.claims);
+  for (const b of s.bounties || []) b.progress += r.hunt[b.uid] || 0;
+  s.bounties = (s.bounties || []).filter(b => !(b.progress >= b.count || (b.kind === 'clear' && kind === 'victory' && b.dungeon === r.dungeonId)));
   restock(s); // the smith has new wares every time you come back
   writeSave(s);
   G.onEnd(kind);

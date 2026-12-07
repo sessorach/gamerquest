@@ -60,4 +60,4 @@ Settled the core design, then built a first playable dungeon run.
 - Clearing the Warren now means reporting back to the Guard Captain, who hands over the Warrior class himself. He's gruff until you've proved yourself and friendlier after.
 - Every reward now waits to be handed in back in town. Story quests go back to whoever gave them (the Wandering Scholar now teaches the Mage in Millbrook). Everything else waits at the job board, quests, bounties and run objectives, each with its own Hand in button.
 - Story characters move to Millbrook as soon as you take their quest, and wait there with a grey ? until you bring them what they asked for. The Wandering Scholar's notebook now has to get home with you.
-- Dying keeps your XP but loses everything else from the run, quests and bounties you finished included. Escape Scrolls only work with no enemies in sight.
+- Dying keeps your XP and quest progress, but loses what you were carrying (gold, gear, quest items) and the run's objective. Escape Scrolls only work with no enemies in sight.
