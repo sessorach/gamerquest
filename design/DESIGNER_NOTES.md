@@ -807,6 +807,21 @@ on purpose: tree clumps, a fenced garden, a pond.
   head until you move. In dungeons it also goes in the log; things that
   just happen (loot, damage) stay in the log only.
 
+## Who you are, and save slots (2026-12-07)
+
+- **A title screen with three save slots.** Each shows your look, name,
+  character level, classes and when you last played, with Play (or New
+  game) and a Delete that needs a second click. The old single save
+  became slot 1. A Save slots link in the town HUD goes back to it; the
+  signpost's "start over" went, since Delete covers it.
+- **Your name and look are picked at your cottage,** which has a ! until
+  you've named yourself; a new game's welcome line points you there.
+  Sixteen sprites to pick from (sprites.looks), always tinted the
+  player's teal so you stand out from everyone else. The name shows in
+  the town HUD and on your slot.
+- **The job board, market and cottage are full-screen pages** laid out in
+  columns so nothing needs scrolling on a laptop screen.
+
 ## The first few minutes (2026-12-07)
 
 A new game starts in front of your cottage with no gold, four Health

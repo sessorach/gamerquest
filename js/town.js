@@ -33,6 +33,7 @@ export function folkMark(f, s) {
 export const takesNow = (f, s) => { const id = f.gives || f.takes; return id && s?.quests?.[id] === 'ready' ? id : null; };
 export function placeMark(p, s) {
   if (p.id === 'help' && !s?.readHelp) return '!';
+  if (p.id === 'home' && !s?.name) return '!'; // until you've told the town your name
   return '';
 }
 

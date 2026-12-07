@@ -1,7 +1,14 @@
-const KEY = 'gamerquest-save-v1';
+// Three save slots in localStorage. The game reads and writes whichever slot
+// you picked on the title screen.
+const LEGACY = 'gamerquest-save-v1', key = n => `gamerquest-slot-${n}`;
+export const SLOTS = 3;
+let slot = 1;
+export const useSlot = n => { slot = n; };
 
 export function newSave() {
   return {
+    name: '', // picked at your cottage, which has a ! until you have one
+    look: 0, // which of the sprites in sprites.looks is you
     gold: 0,
     potions: { health: 4, mana: 1, escape: 0 }, // no gold to start, so the potions the old 30 gold bought come with you
     xp: { adventurer: 0 },
@@ -28,11 +35,27 @@ export function newSave() {
   };
 }
 
+// Before slots there was one save; it becomes slot 1.
+export function migrateSaves() {
+  try {
+    const old = localStorage.getItem(LEGACY);
+    if (old && !localStorage.getItem(key(1))) localStorage.setItem(key(1), old);
+    localStorage.removeItem(LEGACY);
+  } catch (e) { /* no storage */ }
+}
+
+// What's in a slot, for the title screen: the save, or null if it's empty.
+export function peekSlot(n) {
+  try { return localStorage.getItem(key(n)) ? loadSave(n) : null; } catch (e) { return null; }
+}
+
+export function deleteSlot(n) { try { localStorage.removeItem(key(n)); } catch (e) { /* no storage */ } }
+
 // localStorage can be missing or throw (sandboxed frames), so fall back quietly.
-export function loadSave() {
+export function loadSave(n = slot) {
   try {
     // Fighter was renamed Warrior; old saves still say "fighter".
-    const s = JSON.parse((localStorage.getItem(KEY) || 'null').replaceAll('"fighter"', '"warrior"'));
+    const s = JSON.parse((localStorage.getItem(key(n)) || 'null').replaceAll('"fighter"', '"warrior"'));
     if (s) {
       const n = newSave();
       const m = { ...n, ...s, unlocked: [...new Set([...n.unlocked, ...(s.unlocked || [])])] };
@@ -48,5 +71,5 @@ export function loadSave() {
 }
 
 export function writeSave(s) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* no storage */ }
+  try { localStorage.setItem(key(slot), JSON.stringify({ ...s, savedAt: Date.now() })); } catch (e) { /* no storage */ }
 }

@@ -125,16 +125,25 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .hcols .cls { border-top: 0; margin-top: 4px; } .row.wrap { flex-wrap: wrap; }
 .hbar, .hbuilds { border-top: 1px solid var(--line); margin-top: 14px; }
 .build { padding: 2px 0; } .build button.grow { text-align: left; } .build.on button.grow { border-color: var(--amber); background: #3a2c16; }
-#bsave input { flex: 1 1 120px; font: inherit; color: var(--ink); background: #120f0c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 36px; }
+#bsave input, #youform input { flex: 1 1 120px; font: inherit; color: var(--ink); background: #120f0c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 36px; }
 #modal .card.place.home .place-head { gap: 8px 16px; }
-.hcols.home { grid-template-columns: minmax(240px, 300px) minmax(260px, 1fr) minmax(300px, 1fr); }
+.hcols.home { grid-template-columns: minmax(300px, 360px) minmax(260px, 1fr) minmax(300px, 1fr); }
 .hcols.board, .hcols.market { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+#title { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.titlecard { width: min(560px, 100%); } .titlecard h1 { font-size: 44px; margin: 0; color: var(--amber); letter-spacing: .02em; }
+.slots { display: grid; gap: 10px; margin-top: 22px; }
+.slot { display: flex; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; min-height: 72px; }
+.slot img { width: 48px; height: 48px; image-rendering: pixelated; } .slot .who { flex: 1; } .slot.empty { border-style: dashed; }
+.looks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 8px 0 4px; }
+.look { padding: 4px; aspect-ratio: 1; display: grid; place-items: center; } .look img { width: 100%; max-width: 36px; image-rendering: pixelated; }
+.look.sel { border-color: var(--amber); background: #3a2c16; }
+#youform input { flex: 1; min-width: 0; } .facts:has(.toslots) { flex: 1; } .facts .toslots { margin-left: auto; padding: 0; }
 .hcols.market { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
 .hcols.market .stock { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .hcols.market .stock .gear:nth-child(2) { border-top: 0; }
 .hcols.board > div > h3:first-child, .hcols.market > div > h3:first-child { margin-top: 4px; } .hcols .chips.tabs { margin: 4px 0 8px; } .hcols h4 { margin: 14px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #a99a84); }
 @media (max-width: 1000px) { .hcols.board, .hcols.market { grid-template-columns: 1fr 1fr; } .hcols.board > :first-child, .hcols.market > :first-child { grid-column: auto; } }
 @media (max-width: 700px) { .hcols.board, .hcols.market, .hcols.market .stock { grid-template-columns: 1fr; } }
-.wslots { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.wslots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .wslot .grow { min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
 .wslot { display: flex; align-items: center; gap: 10px; text-align: left; padding: 6px 10px; min-height: 52px; } .wslot.sel, .sitem.sel { outline: 2px solid var(--amber); outline-offset: 1px; }
 .icon { width: 32px; height: 32px; flex: none; image-rendering: pixelated; display: inline-grid; place-items: center; } .icon.glyph { font-weight: 700; font-size: 20px; }
 .facts2 { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 14px; } .facts2 dt { color: var(--muted); } .facts2 dd { margin: 0; }
@@ -151,7 +160,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 </style>
 </head>
 <body>
-<section id="town" hidden></section>
+<section id="title" hidden></section>
 <section id="game" hidden>
   <header id="hud"></header>
   <main id="stage"><canvas id="cv" tabindex="0" aria-label="Dungeon map"></canvas><div id="log"></div><div id="track" hidden></div><div id="prompt" hidden></div></main>

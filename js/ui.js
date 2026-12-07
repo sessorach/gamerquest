@@ -4,8 +4,8 @@ import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyT
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, equipFromBag, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
-import { loadSave, writeSave, newSave } from './save.js';
-import { render, renderTown, view, loadSprites, anim, iconURL } from './render.js';
+import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves } from './save.js';
+import { render, renderTown, view, loadSprites, anim, iconURL, playerCell } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
 import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor, canReforge } from './gear.js';
@@ -27,7 +27,7 @@ const KEYS = {
 
 // The town is a little map you walk around; each building, sign, person and
 // the road out opens what it offers in a pop-up (a "place").
-let place = null, placeNote = '', resetArmed = false;
+let place = null, placeNote = '';
 
 function showTown(note = '', spawn = null) {
   G.run = null;
@@ -39,7 +39,7 @@ function showTown(note = '', spawn = null) {
   G.stats = computeStats(s);
   G.town = makeTown(spawn || G.town?.p, s);
   G.town.msg = note;
-  $('town').hidden = true;
+  $('title').hidden = true;
   $('game').hidden = false;
   $('cv').focus();
   drawTown();
@@ -47,9 +47,10 @@ function showTown(note = '', spawn = null) {
 
 function drawTown() {
   const s = G.save, t = G.town, L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
-  $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>
+  $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>${s.name ? `<span>${esc(s.name)}</span>` : ''}
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
-    ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}</div>`;
+    ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
+    <button class="link toslots" id="toslots">Save slots</button></div>`;
   $('bar').innerHTML = '<p class="hint">Walk into a building or a person to go in or say hi. The road at the top goes to the dungeons.</p>';
   $('prompt').hidden = true; $('track').hidden = true;
   $('log').innerHTML = t.msg ? `<div class="big">${esc(t.msg)}</div>` : '';
@@ -174,9 +175,13 @@ function homeHtml() {
   const shown = s.stash.filter(i => homeFilter === 'all' || i.slot === homeFilter);
   const grid = shown.map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
       ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span></button>`).join('');
+  const looks = D.sprites.looks || [D.sprites.player];
   return `<div class="hcols home">
-    <div class="hworn"><h3>Wearing</h3><div class="wslots">${D.gear.slots.map(slotTile).join('')}</div>
-      <h3>You, at character level ${L}</h3><dl class="facts2">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+    <div class="hworn"><h3>Name and look</h3>
+      <form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
+      <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>
+      <h3>Wearing</h3><div class="wslots">${D.gear.slots.map(slotTile).join('')}</div>
+      <h3>${esc(s.name || 'You')}, at character level ${L}</h3><dl class="facts2">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
     <div class="hstash"><h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
       ${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
       ${s.stash.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Gear you bring home lands here. Anything found on a run is lost if you fall.</p>'}
@@ -239,7 +244,7 @@ function helpHtml() {
       <li>Armor takes a share off every hit, less against tougher monsters, and never more than 60%. Every hit still does at least 1.</li>
       <li>In town: your cottage holds your gear, the training hall your classes and talents, the market sells potions and gear and reforges it, and the board by the market has quests.</li>
     </ul>
-    <button class="link" id="reset">Start over (wipe save)</button>`;
+    <p class="muted small">Your game saves as you go. The Save slots button in town goes back to the title screen, where you can switch slots or delete one.</p>`;
 }
 
 function itemHtml(it, buttons = '', note = '') {
@@ -585,11 +590,7 @@ $('modal').addEventListener('click', e => {
     else if (s.bar.length < BAR_SIZE) s.bar.push(b.dataset.barAdd);
     writeSave(s); refresh(); return;
   }
-  if (b.id === 'reset') {
-    if (!resetArmed) { resetArmed = true; b.textContent = 'Click again to wipe everything'; return; }
-    resetArmed = false;
-    G.save = newSave(); writeSave(G.save); G.town = null; place = null; $('modal').hidden = true; showTown('Fresh start.');
-  }
+  if (b.dataset.look) { G.save.look = +b.dataset.look; writeSave(G.save); refresh(); return; }
 });
 
 $('modal').addEventListener('change', e => {
@@ -598,6 +599,12 @@ $('modal').addEventListener('change', e => {
 });
 
 $('modal').addEventListener('submit', e => {
+  if (e.target.id === 'youform') {
+    e.preventDefault();
+    const name = $('yname').value.trim().slice(0, 20);
+    if (!name) { $('yname').focus(); return; }
+    G.save.name = name; writeSave(G.save); refresh(`Nice to meet you, ${esc(name)}.`); return;
+  }
   if (e.target.id !== 'bsave') return;
   e.preventDefault();
   const s = G.save, name = $('bname').value.trim();
@@ -614,7 +621,7 @@ $('modal').addEventListener('submit', e => {
 function enterDungeon(id) {
   startRun(id);
   lastHp = null; targeting = null;
-  $('town').hidden = true;
+  $('title').hidden = true;
   $('game').hidden = false;
   $('modal').hidden = true;
   draw();
@@ -961,6 +968,49 @@ function closeBag() { $('modal').hidden = true; $('cv').focus(); }
 
 window.addEventListener('resize', () => G.run && draw());
 
+// ---- title screen: three save slots ----
+
+let delArmed = null;
+function showTitle() {
+  G.run = null; G.town = null; place = null;
+  $('game').hidden = true; $('modal').hidden = true; $('title').hidden = false;
+  const card = n => {
+    const s = peekSlot(n);
+    if (!s) return `<div class="slot empty"><span class="who muted">Empty slot</span><button data-new="${n}">New game</button></div>`;
+    const img = iconURL(playerCell(s.look), '#4fe3c1'), L = levelFor(s.totalXp || 0);
+    const classes = s.active.map(c => D.classes[c]?.name).filter(Boolean).join(', ') || 'Adventurer';
+    const when = s.savedAt ? new Date(s.savedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+    return `<div class="slot">${img ? `<img src="${img}" alt="">` : ''}
+      <span class="who"><b>${esc(s.name || 'Unnamed adventurer')}</b><br><span class="muted small">Character level ${L} · ${esc(classes)}${when ? ` · played ${esc(when)}` : ''}</span></span>
+      <button data-play="${n}">Play</button><button class="link" data-del="${n}">${delArmed === n ? 'Click again to delete' : 'Delete'}</button></div>`;
+  };
+  $('title').innerHTML = `<div class="titlecard"><h1>GamerQuest</h1><p class="muted">A turn-based dungeon crawl out of Millbrook.</p>
+    <div class="slots">${Array.from({ length: SLOTS }, (_, i) => card(i + 1)).join('')}</div></div>`;
+  $('title').querySelector('[data-play], [data-new]')?.focus();
+}
+
+function startSlot(n, fresh) {
+  useSlot(n); delArmed = null;
+  G.save = fresh ? newSave() : loadSave(n);
+  if (fresh) writeSave(G.save);
+  homeSpawn = null;
+  showTown(fresh ? 'Welcome to Millbrook. Your cottage is right here: pop in and tell us who you are.' : '');
+}
+
+$('title').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.play) startSlot(+b.dataset.play, false);
+  else if (b.dataset.new) startSlot(+b.dataset.new, true);
+  else if (b.dataset.del) {
+    const n = +b.dataset.del;
+    if (delArmed !== n) { delArmed = n; showTitle(); return; }
+    deleteSlot(n); delArmed = null; showTitle();
+  }
+});
+
+$('hud').addEventListener('click', e => { if (e.target.id === 'toslots' && !G.run) showTitle(); });
+
 // ---- boot ----
 
 (async () => {
@@ -968,12 +1018,12 @@ window.addEventListener('resize', () => G.run && draw());
     await loadData();
     await loadSprites(); // if the sheet fails, the game falls back to drawn shapes
   } catch (err) {
-    $('town').hidden = false;
-    $('town').textContent = `Couldn't load the game data: ${err.message}`;
+    $('title').hidden = false;
+    $('title').textContent = `Couldn't load the game data: ${err.message}`;
     return;
   }
-  G.save = loadSave();
-  showTown();
+  migrateSaves();
+  showTitle();
 })();
 
 // For the test bot and debugging in the console.

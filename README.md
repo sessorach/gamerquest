@@ -63,4 +63,5 @@ Settled the core design, then built a first playable dungeon run.
 - Dying keeps your XP and quest progress, but loses what you were carrying (gold, gear, quest items) and the run's objective. Escape Scrolls only work with no enemies in sight.
 - The job board has tabs: Special for story and unlock quests, and one per dungeon. Each dungeon has a quick job, a big job, and a job you find inside, which stays yours until it's done and pays once you get out alive. You take each job from the board yourself, and a dungeon's big job only goes up once you've cleared it.
 - The job board and the market are full-screen pages in three columns, so there's no scrolling through them.
+- A title screen with three save slots. Name your character and pick their look at your cottage.
 - The Briarwood is more open: small clusters of trees, lines of trees with gaps, and bushes you can walk through but can't see or shoot past.

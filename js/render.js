@@ -24,6 +24,9 @@ export function loadSprites() {
 
 // A sprite as an image URL, for the HTML pages in town (the stash grid).
 const urls = new Map();
+// The sprite you picked at your cottage.
+export const playerCell = (look = G.save?.look) => D.sprites.looks?.[look] || D.sprites.player;
+
 export function iconURL(cell, color) {
   if (!sheet.img || !cell) return '';
   const key = `${cell}|${color}`;
@@ -226,7 +229,7 @@ export function render(cv, aim, now = performance.now()) {
     if (mo.stun > 0) { ctx.fillStyle = '#ffe680'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('z', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.2); }
   }
   const [plx, ply] = lungeOffset(r, null, now);
-  thing(r.p.x + plx, r.p.y + ply, S.player, '#4fe3c1', '@', 0.84, '#04121f'); // teal: no item or monster uses it
+  thing(r.p.x + plx, r.p.y + ply, playerCell(), '#4fe3c1', '@', 0.84, '#04121f'); // teal: no item or monster uses it
 
   if (aim) drawAim(ctx, aim, ts, ox, oy);
   const busy = drawFx(ctx, r, ts, ox, oy, W, H, now);
@@ -344,7 +347,7 @@ export function renderTown(cv, t) {
   }
   for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
   for (const k of t.marks || []) marker(ctx, k.m, k.x * ts - ox, k.y * ts - oy, ts);
-  sprite(S.player, '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');
+  sprite(playerCell(), '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');
   if (t.say) bubble(ctx, t.say, (t.say.x + 0.5) * ts - ox, t.say.y * ts - oy, W);
 }
 
