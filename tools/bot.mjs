@@ -2,17 +2,20 @@
 // until the first clear. Usage: node tools/bot.mjs [campaigns]
 // BUILD=warrior,pyromancer sets the active classes (ignoring slot rules). NOGEAR=1 skips wearing found gear.
 // DUNGEON=briarwood plays a later dungeon, after first clearing the Warren as an Adventurer.
+// Talent points are spent top to bottom down the tree. TESTTALENTS=1 turns on the
+// testing switch (the full pool); NOTALENTS=1 spends none.
 // SET="monsters.goblin.hp=12;tuning.manaPerKill=1" tries numbers without editing data.
 import fs from 'fs';
 const ROOT = new URL('../', import.meta.url).pathname;
 globalThis.localStorage = { getItem: () => null, setItem: () => {} };
-const { D } = await import(ROOT + 'js/data.js');
-for (const n of ['tuning','classes','monsters','dungeons','items','gear','quests']) D[n] = JSON.parse(fs.readFileSync(`${ROOT}data/${n}.json`));
+const { D, FILES } = await import(ROOT + 'js/data.js');
+for (const n of FILES) D[n] = JSON.parse(fs.readFileSync(`${ROOT}data/${n}.json`));
 // SET='monsters.goblin.hp=12;tuning.manaPerKill=1' overrides data for one run
 for (const kv of (process.env.SET||'').split(';').filter(Boolean)) { const [path, v] = kv.split('='); const ks = path.split('.'); let o = D; for (const k of ks.slice(0,-1)) o = o[k]; o[ks.at(-1)] = JSON.parse(v); }
 const g = await import(ROOT + 'js/game.js');
 const { newSave } = await import(ROOT + 'js/save.js');
 const { slotsFor } = await import(ROOT + 'js/gear.js');
+const T = await import(ROOT + 'js/talents.js');
 const { G, DIRS } = g;
 
 function bfs(r, from, goal) { // first step toward nearest tile satisfying goal, over seen walkable tiles
@@ -97,7 +100,7 @@ function turn() {
 }
 let STARVED = 0, TURNS = 0;
 const ADJ = [0, 0, 0, 0, 0]; // turns in melee, by enemies adjacent (4 = 4+)
-const GEAR = { dual: 0, gloves: 0 }; // what the bot wears at its first clear
+const GEAR = { dual: 0, gloves: 0 }, TP = []; // what the bot wears at its first clear
 const FL = {}, POT = []; // Health and mana on arriving at each floor; health potions used per run
 function run(dungeon) {
   let ended = null; G.onEnd = k => ended = k;
@@ -126,12 +129,21 @@ function prep() {
       else G.save.gold += D.gear.rarity[it.rarity].price + 2 * it.ilvl;
     }
   }
+  // Spend talent points: the first talent that can take one, top of the tree down.
+  const total = T.pointsTotal(G.save, g.levelFor(G.save.totalXp));
+  T.tidyTalents(G.save, total);
+  if (!process.env.NOTALENTS) for (let more = true; more;) {
+    more = false;
+    for (const tree of T.treeIds(G.save)) for (const tier of D.talents.trees[tree]) for (const t of tier)
+      if (!more && T.canAdd(G.save, tree, t.id, total)) { T.addPoint(G.save, tree, t.id); more = true; }
+  }
   // Top health potions up to 4.
   while (G.save.gold >= 15 && G.save.potions.health < 4) { G.save.gold -= 15; G.save.potions.health++; }
 }
 const DUNGEON = process.env.DUNGEON || 'warren';
 for (let c = 0; c < CAMPAIGNS; c++) {
   G.save = newSave();
+  G.save.testTalents = !!process.env.TESTTALENTS;
   // A later dungeon is played the way a player gets there: clear the Warren as an Adventurer first.
   if (DUNGEON !== 'warren') for (let k = 0; k < 30 && !G.save.clears.warren; k++) { prep(); run('warren'); }
   if (process.env.BUILD) G.save.active = process.env.BUILD.split(',');
@@ -139,12 +151,13 @@ for (let c = 0; c < CAMPAIGNS; c++) {
     prep();
     const res = run(DUNGEON);
     if (k === 1) { firstRun[res.ended]++; if (res.ended === 'death') deathFloor[res.floor] = (deathFloor[res.floor] || 0) + 1; }
-    if (res.ended === 'victory') { const e = G.save.equip; if (e.offhand?.damage) GEAR.dual++; if (e.gloves) GEAR.gloves++; runsToWin.push(k); lvls.push(Object.entries(G.save.xp).map(([id, x]) => g.levelFor(x)).join('/')); break; }
+    if (res.ended === 'victory') { const e = G.save.equip; if (e.offhand?.damage) GEAR.dual++; if (e.gloves) GEAR.gloves++; runsToWin.push(k); TP.push(T.spentAll(G.save)); lvls.push(Object.entries(G.save.xp).map(([id, x]) => g.levelFor(x)).join('/')); break; }
   }
 }
 const avg = a => (a.reduce((s, x) => s + x, 0) / a.length).toFixed(2);
 console.log('first run:', firstRun, 'death floor on first run:', deathFloor);
 console.log('runs to first clear: avg', avg(runsToWin), 'dist', runsToWin.reduce((o, k) => (o[k] = (o[k] || 0) + 1, o), {}), 'never in 30:', CAMPAIGNS - runsToWin.length);
+TP.length && console.log('talent points spent at first clear: avg', avg(TP));
 console.log('at first clear: dual wielding', GEAR.dual, '· wearing gloves', GEAR.gloves);
 console.log('class levels (Adventurer first) at first clear, sample:', lvls.slice(0, 12).join(' '));
 for (const f in FL) console.log('floor', +f + 1, 'arrive hp%', avg(FL[f].map(x => x[0] * 100)), 'mana%', avg(FL[f].map(x => x[1] * 100)));

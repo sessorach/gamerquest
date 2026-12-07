@@ -20,9 +20,11 @@ export const startingWeapon = () => ({ uid: 'start', base: 'shortsword', slot: '
 // (dual wielding); the starting sword is the default main hand, so it stays there.
 export const slotsFor = it => it.slot === 'weapon' && it.uid !== 'start' ? ['weapon', 'offhand'] : [it.slot];
 
-export function makeItem(ilvl, minRarity = 'normal') {
+// luck (from talents) makes every rarity above normal that much more likely: 0.2 = 20%.
+export function makeItem(ilvl, minRarity = 'normal', luck = 0) {
   const g = D.gear, order = Object.keys(g.rarity);
-  const weights = Object.fromEntries(order.filter(k => order.indexOf(k) >= order.indexOf(minRarity)).map(k => [k, g.rarity[k].weight]));
+  const weights = Object.fromEntries(order.filter(k => order.indexOf(k) >= order.indexOf(minRarity))
+    .map(k => [k, g.rarity[k].weight * (k === 'normal' ? 1 : 1 + luck)]));
   let rarity = weighted(weights);
   if (rarity === 'unique') return makeUnique(pick(Object.keys(g.uniques)), ilvl);
   const baseId = pick(Object.keys(g.bases)), b = g.bases[baseId];

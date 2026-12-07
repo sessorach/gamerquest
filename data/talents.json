@@ -1,0 +1,40 @@
+{
+  "note": "Draft numbers. Each talent's 'per' is what one rank gives; ranks add up. A tier opens once tierStep x its index points are spent in that tree. Highlights are the one-point talents.",
+  "firstLevel": 6,
+  "maxPoints": 35,
+  "tierStep": 3,
+  "trees": {
+    "adventurer": [
+      [
+        { "id": "prospector", "name": "Prospector", "ranks": 3, "per": { "gold": 0.1 }, "desc": "+10% gold picked up per rank." },
+        { "id": "quickstudy", "name": "Quick Study", "ranks": 3, "per": { "xp": 0.04 }, "desc": "+4% XP per rank." }
+      ],
+      [
+        { "id": "keeneye", "name": "Keen Eye", "ranks": 3, "per": { "luck": 0.2 }, "desc": "Magic or better gear is 20% more likely per rank." },
+        { "id": "deeppockets", "name": "Deep Pockets", "ranks": 3, "per": { "freePotions": 1 }, "desc": "Start each run with 1 extra Health Potion per rank. They're used first and don't come home." },
+        { "id": "scout", "name": "Scout", "ranks": 1, "highlight": true, "per": { "scout": 1 }, "desc": "The stairs show on your map as soon as you arrive on a floor." }
+      ],
+      [
+        { "id": "hardy", "name": "Hardy", "ranks": 3, "per": { "maxHp": 3 }, "desc": "+3 max Health per rank." },
+        { "id": "lucky", "name": "Lucky", "ranks": 3, "per": { "crit": 0.01, "dodge": 0.01 }, "desc": "+1% crit and +1% dodge per rank." }
+      ],
+      [
+        { "id": "forager", "name": "Forager", "ranks": 3, "per": { "forager": 0.1 }, "desc": "10% chance per rank of an extra potion on each floor." },
+        { "id": "fieldmedic", "name": "Field Medic", "ranks": 3, "per": { "potion": 0.1 }, "desc": "Health and Mana Potions restore 10% more per rank." },
+        { "id": "sling", "name": "Sling", "ranks": 1, "highlight": true, "per": { "sling": 1 }, "desc": "Throw Rock reaches 2 tiles farther and dazes its target for 1 turn." }
+      ],
+      [
+        { "id": "treasurehunter", "name": "Treasure Hunter", "ranks": 3, "per": { "ilvl": 1 }, "desc": "Gear you find is 1 item level higher per rank." },
+        { "id": "secondbreath", "name": "Second Breath", "ranks": 3, "per": { "breath": 1 }, "desc": "Catch Breath gives 1 more mana per rank." }
+      ],
+      [
+        { "id": "trailwise", "name": "Trailwise", "ranks": 3, "per": { "stairs": 0.05 }, "desc": "The stairs restore 5% more Health and mana per rank." },
+        { "id": "oldhand", "name": "Old Hand", "ranks": 3, "per": { "bandageHeal": 2, "powerStrike": 0.1 }, "desc": "Per rank, Bandage heals 2 more and Power Strike hits 10% harder." },
+        { "id": "magpie", "name": "Magpie", "ranks": 1, "highlight": true, "per": { "magpie": 2 }, "desc": "You pick up gold and potions within 2 tiles of you without walking to them." }
+      ],
+      [
+        { "id": "fortune", "name": "Fortune's Favor", "ranks": 1, "highlight": true, "per": { "fortune": 1 }, "desc": "Capstone. Bosses drop an extra item, always rare or better." }
+      ]
+    ]
+  }
+}

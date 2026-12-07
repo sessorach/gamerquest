@@ -36,3 +36,4 @@ Settled the core design, then built a first playable dungeon run.
 - Warrior's Heavy Strike became Iron Strike: a hit that gives Guard equal to the damage. Absorbed damage is now called Guard everywhere.
 - Floating damage and heal numbers, a red flash when you're hit, ability tooltips, and an aiming preview that shows where each ability will go.
 - Gloves, a new gear slot for attack stats. Any one-handed weapon can go in your off hand: your weapon hits add 40% of its damage, at the cost of a shield or tome.
+- Talents: a Talents panel in town with the Adventurer's tree (16 talents in 7 tiers, run rewards and utility), free respec, and a testing switch that gives all 35 points.

@@ -6,6 +6,7 @@ import { makeFloor, makeForest, fov, FLOOR } from './map.js';
 import { writeSave } from './save.js';
 import { makeItem, makeUnique, startingWeapon, slotsFor } from './gear.js';
 import { complete } from './quests.js';
+import { talentEffects } from './talents.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
 export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
@@ -71,8 +72,22 @@ export function computeStats(s) {
       locked: a.quest ? !s.qabilities.includes(a.id) : gateL < a.level,
       gate: a.quest ? 'Earned from a quest on the town board' : `Unlocks at ${id === 'adventurer' ? 'character' : c.name} level ${a.level}` });
   }
+  // Talents: the plain stat ones add straight on; the rest are read where they act (G.stats.tal).
+  const tal = st.tal = talentEffects(s);
+  st.maxHp += tal.maxHp || 0;
+  st.crit += tal.crit || 0;
+  st.dodge += tal.dodge || 0;
+  for (const a of st.abilities) talentAbility(a, tal);
   st.armor = Math.floor(armor);
   return st;
+}
+
+// Talents that change an ability (only Adventurer's so far). Abilities here are copies, so editing is safe.
+function talentAbility(a, tal) {
+  if (a.id === 'throw' && tal.sling) { a.range += 2; a.stun = 1; a.desc = `Hit the first enemy in a line, up to ${a.range} tiles away, and daze it for 1 turn. Free, but slow to recharge.`; }
+  if (a.id === 'bandage' && tal.bandageHeal) { a.heal += tal.bandageHeal; a.desc = `Heal ${a.heal} Health. Cheap, but small.`; }
+  if (a.id === 'power' && tal.powerStrike) { a.power = Math.round(a.power * (1 + tal.powerStrike) * 100) / 100; a.desc += ` (Old Hand: ${Math.round(tal.powerStrike * 100)}% harder.)`; }
+  if (a.id === 'breath' && tal.breath) { a.manaGain += tal.breath; a.desc = `Gain ${a.manaGain} mana. Recharges after 3 kills, not over time.`; }
 }
 
 // ---- helpers ----
@@ -85,6 +100,9 @@ export const walkable = (x, y) => { const r = R(), m = r.map; return x >= 0 && y
 export const monAt = (x, y) => R().monsters.find(m => m.x === x && m.y === y);
 const itemAt = (x, y) => R().items.find(i => i.x === x && i.y === y);
 const name = m => m.def.name;
+const tal = () => G.stats.tal;
+// Gear found on a run, with the Treasure Hunter and Keen Eye talents applied.
+const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, tal().luck || 0);
 export const needsDir = a => ['melee', 'line', 'charge', 'ball'].includes(a.shape);
 
 // Visual feedback for the UI to animate: floating text and hit flashes on a
@@ -112,7 +130,7 @@ export function startRun(dungeonId) {
     dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, over: false, log: [], fx: [],
     hp: G.stats.maxHp, mana: G.stats.maxMana, manaThisTurn: 0, cds: {}, kcds: {},
     ward: 0, regen: null, ground: null, brace: null, blood: null, // your active effects
-    pack: { ...s.potions }, found: {}, gold: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
+    pack: { ...s.potions, health: (s.potions.health || 0) + (G.stats.tal.freePotions || 0) }, freePots: G.stats.tal.freePotions || 0, found: {}, gold: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
     // Quest bookkeeping: items carried, where quest things appear, and how the run went (for trials).
     qitems: {}, questFloor: questFloors(dungeonId), questLog: [], potionsUsed: 0, lowHp: false, bossBurning: false,
   };
@@ -159,7 +177,8 @@ function newFloor() {
   const gp = D.items.goldPile;
   for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor }); }
   for (let i = 0; i < f.items; i++) { const p = free(); if (p) r.items.push({ ...p, id: weighted(D.items.drops) }); }
-  for (let i = 0; i < D.gear.floorItems; i++) { const p = free(); if (p) r.items.push({ ...p, gear: makeItem(r.floor + 1) }); }
+  if (chance(tal().forager || 0)) { const p = free(); if (p) r.items.push({ ...p, id: weighted({ health: 1, mana: 1 }) }); }
+  for (let i = 0; i < D.gear.floorItems; i++) { const p = free(); if (p) r.items.push({ ...p, gear: findGear(r.floor + 1) }); }
   // Quest things: a character to meet (until their quest is done), or a shrine for an accepted quest.
   const qs = G.save.quests;
   for (const [id, fl] of Object.entries(r.questFloor)) {
@@ -170,6 +189,7 @@ function newFloor() {
     if (q.goal.type === 'shrine' && qs[id] === 'active') r.shrine = { ...p, id };
   }
   updateFov();
+  if (tal().scout && r.stairs) { r.seen[at(r.stairs.x, r.stairs.y)] = 1; log('You know where the stairs are.'); }
 }
 
 function spawnMonster(id, x, y, pack = 0) {
@@ -227,20 +247,29 @@ function stepTo(x, y) {
   const r = R();
   r.p = { x, y };
   const it = itemAt(x, y);
-  if (it) {
-    r.items.splice(r.items.indexOf(it), 1);
-    if (it.quest) { r.qitems[it.quest] = 1; log(`You pick up the ${it.name}.`, 'loot'); emit(null, it.name, '#ff9a4a'); }
-    else if (it.gold) { r.gold += it.gold; log(`You pick up ${it.gold} gold.`, 'loot'); }
-    else if (it.gear) { r.bag.push(it.gear); log(`You find ${it.gear.name} (${it.gear.rarity}).`, 'loot'); emit(null, it.gear.name, D.gear.rarity[it.gear.rarity].color); }
-    else {
-      r.pack[it.id] = (r.pack[it.id] || 0) + 1;
-      r.found[it.id] = (r.found[it.id] || 0) + 1;
-      log(`You pick up a ${D.items.consumables[it.id].name}.`, 'loot');
-    }
-  }
+  if (it) pickUp(it);
+  // Magpie: gold and potions you can see nearby come to you.
+  const reach = tal().magpie;
+  if (reach) for (const o of r.items.filter(o => (o.gold || o.id) && r.vis[at(o.x, o.y)] && Math.max(Math.abs(o.x - x), Math.abs(o.y - y)) <= reach)) pickUp(o);
   if (r.stairs && r.stairs.x === x && r.stairs.y === y) log('Stairs down. Press Enter to descend.', 'big');
   if (r.shrine && r.shrine.x === x && r.shrine.y === y) log('A pilgrim\'s shrine. Press Enter to pray.', 'big');
   if (r.portal && r.portal.x === x && r.portal.y === y) log('The way home. Press Enter to leave with your loot.', 'big');
+}
+
+function pickUp(it) {
+  const r = R();
+  r.items.splice(r.items.indexOf(it), 1);
+  if (it.quest) { r.qitems[it.quest] = 1; log(`You pick up the ${it.name}.`, 'loot'); emit(null, it.name, '#ff9a4a'); }
+  else if (it.gold) {
+    const g = Math.round(it.gold * (1 + (tal().gold || 0)));
+    r.gold += g; log(`You pick up ${g} gold.`, 'loot');
+  }
+  else if (it.gear) { r.bag.push(it.gear); log(`You find ${it.gear.name} (${it.gear.rarity}).`, 'loot'); emit(null, it.gear.name, D.gear.rarity[it.gear.rarity].color); }
+  else {
+    r.pack[it.id] = (r.pack[it.id] || 0) + 1;
+    r.found[it.id] = (r.found[it.id] || 0) + 1;
+    log(`You pick up a ${D.items.consumables[it.id].name}.`, 'loot');
+  }
 }
 
 export function wait() { return endTurn(); }
@@ -341,13 +370,14 @@ function kill(m) {
     r.portal = { x: m.x, y: m.y };
     // The boss drops its share of loot around where it fell: better than usual, sometimes its own unique.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y));
-    const loot = Array.from({ length: D.gear.bossDrops }, () => makeItem(r.floor + 2, 'magic'));
+    const loot = Array.from({ length: D.gear.bossDrops }, () => findGear(r.floor + 2, 'magic'));
+    if (tal().fortune) loot.push(findGear(r.floor + 2, 'rare'));
     const u = m.def.unique;
-    if (u && chance(u.chance)) loot.push(makeUnique(u.id, r.floor + 2));
+    if (u && chance(u.chance)) loot.push(makeUnique(u.id, r.floor + 2 + (tal().ilvl || 0)));
     loot.forEach((g, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], gear: g }));
     log(`A way home opens where the ${name(m)} fell.`, 'big');
   } else if (!itemAt(m.x, m.y)) {
-    if (chance(D.gear.dropChance)) r.items.push({ x: m.x, y: m.y, gear: makeItem(r.floor + 1) });
+    if (chance(D.gear.dropChance)) r.items.push({ x: m.x, y: m.y, gear: findGear(r.floor + 1) });
     else if (chance(D.tuning.dropChance)) r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
   }
 }
@@ -355,6 +385,7 @@ function kill(m) {
 // XP is split evenly between Adventurer and the active classes; the
 // character's total (for talent points later) gets the whole amount.
 function gainXp(xp) {
+  xp *= 1 + (tal().xp || 0);
   const s = G.save, r = R(), ids = classList(s), share = xp / ids.length;
   const before = G.stats;
   for (const id of ids) {
@@ -489,10 +520,12 @@ export function usePotion(id) {
   const r = R(), c = D.items.consumables[id];
   if (!(r.pack[id] > 0)) { log(`No ${c.name}s left.`); return false; }
   r.pack[id]--;
+  if (id === 'health' && r.freePots > 0) r.freePots--; // Deep Pockets' potions go first
   r.potionsUsed++;
   if (c.escape) { log('You read the scroll and fade back to town.', 'big'); endRun('escape'); return true; }
-  if (c.heal) heal(Math.round(G.stats.maxHp * c.heal));
-  if (c.mana) gainMana(Math.round(G.stats.maxMana * c.mana));
+  const boost = 1 + (tal().potion || 0);
+  if (c.heal) heal(Math.round(G.stats.maxHp * c.heal * boost));
+  if (c.mana) gainMana(Math.round(G.stats.maxMana * c.mana * boost));
   log(`You drink a ${c.name}.`, 'good');
   return endTurn();
 }
@@ -503,8 +536,9 @@ export function interact() {
   if (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) {
     r.floor++;
     const hp = r.hp, mana = r.mana;
-    heal(Math.round(G.stats.maxHp * D.tuning.stairsHeal), false);
-    gainMana(Math.round(G.stats.maxMana * D.tuning.stairsMana));
+    const extra = tal().stairs || 0;
+    heal(Math.round(G.stats.maxHp * (D.tuning.stairsHeal + extra)), false);
+    gainMana(Math.round(G.stats.maxMana * (D.tuning.stairsMana + extra)));
     newFloor();
     // Feedback belongs on the new floor, at the new spot.
     r.fx = []; r.manaThisTurn = 0;
@@ -620,6 +654,7 @@ function monsterAttack(m, shot = false) {
 function endRun(kind) {
   const r = R(), s = G.save;
   r.over = true;
+  r.pack.health = Math.max(0, (r.pack.health || 0) - r.freePots); // Deep Pockets' potions stay behind
   if (kind === 'death') {
     // For now a death also undoes gear swaps made on the run (the real penalty is still open).
     s.equip = r.startEquip;

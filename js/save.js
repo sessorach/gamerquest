@@ -16,6 +16,8 @@ export function newSave() {
     quests: { warren: 'active' }, // id -> 'active' | 'done'
     qitems: {}, // quest items brought home, like the Fire Opal
     qabilities: [], // quest abilities earned
+    talents: {}, // tree id -> { talent id: rank }
+    testTalents: false, // testing switch: the full pool of talent points
   };
 }
 

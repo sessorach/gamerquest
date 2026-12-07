@@ -20,13 +20,16 @@ decision record; my habits go here.
   - `js/gear.js`: random item rolls, names and stat lines.
   - `js/quests.js`: the quest board, accepting and rewards. The dungeon
     hooks (shrines, characters, quest drops, trials) are in `game.js`.
+  - `js/talents.js`: talent points, tier rules and adding up effects. Where
+    each effect acts is in `game.js` (`G.stats.tal`).
 - All content and numbers live in `data/*.json`: classes, monsters,
-  dungeons, quests, items, and `tuning.json` for game-wide numbers.
+  dungeons, quests, items, talents, and `tuning.json` for game-wide numbers.
 - `tools/bot.mjs`: plays the dungeon with a simple bot from a fresh save
   until the first clear, and reports deaths by floor, runs to clear, HP and
   mana on arrival at each floor, and how often an ability was wanted but
   mana was short. With no `BUILD` it plays Adventurer only (the tutorial). `BUILD=warrior,pyromancer` picks classes, `DUNGEON=briarwood` plays a later dungeon (after clearing the Warren as an Adventurer first), `NOGEAR=1`
-  skips wearing found gear. `SET="monsters.goblin.hp=12"` tries
+  skips wearing found gear. The bot spends talent points top to bottom;
+  `TESTTALENTS=1` gives it the full pool, `NOTALENTS=1` spends none. `SET="monsters.goblin.hp=12"` tries
   numbers without editing data. Re-run it after changing any numbers and
   say what moved.
 - Playable copy: a claude.ai artifact (link in the chat history; republish

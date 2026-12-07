@@ -1,6 +1,7 @@
 // Screens, HUD, ability bar and input.
 import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText } from './quests.js';
+import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, equipFromBag, needsDir, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon } from './game.js';
 import { loadSave, writeSave, newSave } from './save.js';
@@ -24,6 +25,7 @@ const KEYS = {
 function showTown(note = '') {
   G.run = null;
   G.save.active = G.save.active.slice(0, slotCount(G.save)); // older saves may have more classes out than slots
+  tidyTalents(G.save, pointsTotal(G.save, levelFor(G.save.totalXp)));
   G.stats = computeStats(G.save);
   $('game').hidden = true;
   $('town').hidden = false;
@@ -62,7 +64,9 @@ function showTown(note = '') {
         <h2>Character <span class="muted">· level ${charLvl}</span></h2>
         ${slotsHtml()}
         ${classList(s).map(id => classCard(id)).join('')}
-        <p class="muted small">Talent trees come in a later round.</p>
+      </section>
+      <section class="panel full">
+        ${talentsHtml(charLvl)}
       </section>
       <section class="panel">
         <h2>Equipment</h2>
@@ -152,6 +156,32 @@ function barHtml() {
     <p class="muted small">Keys 1–8 follow this order.</p>`;
 }
 
+function talentsHtml(charLvl) {
+  const s = G.save, total = pointsTotal(s, charLvl), left = total - spentAll(s);
+  const trees = treeIds(s).map(tree => {
+    const n = spentIn(s, tree), rk = s.talents[tree] || {};
+    const rows = D.talents.trees[tree].map((tier, i) => {
+      const open = n >= tierNeeds(i);
+      return `<div class="tier ${open ? '' : 'shut'}"><span class="need">${i ? `${tierNeeds(i)} pts` : 'Tier 1'}</span><div class="tals">
+        ${tier.map(t => { const r = rk[t.id] || 0, key = `${tree}:${t.id}`;
+          return `<div class="tal ${r ? 'on' : ''} ${t.highlight ? 'hl' : ''}">
+            <div class="row"><b class="grow">${esc(t.name)}</b><span class="rank">${r} / ${t.ranks}</span></div>
+            <p>${esc(t.desc)}</p>
+            <div class="btns"><button data-tadd="${esc(key)}" ${canAdd(s, tree, t.id, total) ? '' : 'disabled'} aria-label="Add a point to ${esc(t.name)}">+</button>
+              <button data-tsub="${esc(key)}" ${canRemove(s, tree, t.id) ? '' : 'disabled'} aria-label="Take a point from ${esc(t.name)}">−</button></div></div>`; }).join('')}
+      </div></div>`;
+    }).join('');
+    return `<h3>${esc(D.classes[tree].name)} <span class="muted">· ${n} points</span>
+      ${n ? `<button class="link" data-treset="${esc(tree)}">Reset</button>` : ''}</h3><div class="tree">${rows}</div>`;
+  }).join('');
+  const why = s.testTalents ? 'Testing: the full pool is on.'
+    : charLvl < D.talents.firstLevel ? `Your first point comes at character level ${D.talents.firstLevel}.` : `One point per character level from level ${D.talents.firstLevel}.`;
+  return `<h2>Talents <span class="muted">· ${left} of ${total} points left</span></h2>
+    <p class="muted small">${why} A tier opens once you've spent enough points in that tree. Change them freely here in town. Other classes' trees come later.</p>
+    <label class="row small"><input type="checkbox" id="testtalents" ${s.testTalents ? 'checked' : ''}> Testing: give me all ${D.talents.maxPoints} points</label>
+    ${trees}`;
+}
+
 const recharge = a => a.killRecharge ? `recharges after ${a.killRecharge} kills` : a.cooldown ? `${a.cooldown} turn cooldown` : 'no cooldown';
 
 function classCard(id) {
@@ -194,6 +224,13 @@ $('town').addEventListener('click', e => {
     for (const it of s.stash.filter(i => i.rarity === 'normal')) s.gold += sellPrice(take(it.uid));
     writeSave(s); showTown(); return;
   }
+  if (b.dataset.tadd || b.dataset.tsub) {
+    const [tree, id] = (b.dataset.tadd || b.dataset.tsub).split(':');
+    if (b.dataset.tadd && canAdd(s, tree, id, pointsTotal(s, levelFor(s.totalXp)))) addPoint(s, tree, id);
+    if (b.dataset.tsub && canRemove(s, tree, id)) removePoint(s, tree, id);
+    writeSave(s); showTown(); return;
+  }
+  if (b.dataset.treset) { resetTree(s, b.dataset.treset); writeSave(s); showTown(); return; }
   if (b.dataset.barAdd || b.dataset.barRemove) {
     s.bar = abilities().map(a => a.id);
     if (b.dataset.barRemove) s.bar = s.bar.filter(id => id !== b.dataset.barRemove);
@@ -208,6 +245,7 @@ $('town').addEventListener('click', e => {
 });
 
 $('town').addEventListener('change', e => {
+  if (e.target.id === 'testtalents') { G.save.testTalents = e.target.checked; writeSave(G.save); showTown(); return; }
   const i = e.target.dataset.slot;
   if (i === undefined) return;
   const s = G.save, a = [...s.active], id = e.target.value;

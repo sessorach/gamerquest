@@ -254,23 +254,33 @@ Trying this to start and seeing where it ends up (2026-12-06):
 - **35 talent points at max level,** for now. That's a capstone plus a
   second class's third highlight (19 + 16), and never two capstones.
   Going deep means giving something up. (2026-12-06)
-- **Adventurer tree, first draft** (numbers are placeholders; the
-  designer had no objection beyond dropping a sell-price talent):
+- **Adventurer tree, built (2026-12-07)** for testing the talent system
+  while the other classes' kits settle. Numbers are placeholders, in
+  `data/talents.json`. Theme: run rewards plus generic utility.
   - T1: Prospector (+10% gold/rank), Quick Study (+4% XP/rank).
-  - T2: Keen Eye (better magic+ odds), Deep Pockets (+1 potion of each
-    kind carried/rank). Highlight **Scout**: stairs shown on arrival.
-  - T3: Hardy (+3% max Health/rank), Lucky (+1% crit and dodge/rank).
-  - T4: Forager (+10%/rank chance of an extra potion each floor), Field
-    Medic (potions heal +10%/rank). Highlight **Tumble**: Kick also hops
-    you 1 tile back.
+  - T2: Keen Eye (magic-or-better gear 20% more likely/rank), Deep
+    Pockets (+1 Health Potion per run/rank; used first, don't come home).
+    Highlight **Scout**: stairs shown on arrival.
+  - T3: Hardy (+3 max Health/rank, flat), Lucky (+1% crit and dodge/rank).
+  - T4: Forager (+10%/rank chance of an extra potion per floor), Field
+    Medic (potions restore +10%/rank). Highlight **Sling**: Throw Rock +2
+    range and dazes for 1 turn (a weak stun, per the Adventurer theme).
   - T5: Treasure Hunter (+1 item level/rank), Second Breath (Catch
     Breath +1 mana/rank).
-  - T6: Scavenger (bigger gold piles), Old Hand (Adventurer cooldowns -1
-    turn/rank). Highlight **Magpie**: gold and potions in sight come to
-    you when a floor is cleared.
-  - Capstone **Fortune's Favor**: one rare-or-better item guaranteed per
-    run.
+  - T6: Trailwise (stairs restore +5% Health and mana/rank), Old Hand
+    (Bandage +2 heal and Power Strike +10%/rank). Highlight **Magpie**:
+    pick up gold and potions within 2 tiles.
+  - Capstone **Fortune's Favor**: bosses drop an extra item, rare or
+    better.
+  - Changed from the first draft: Tumble (changed Kick, now gone) became
+    Sling; Hardy is flat Health, not %; a cooldown-cutting Old Hand became
+    a Bandage/Power Strike boost, since a near-free Throw Rock every turn
+    would be too strong; Scavenger became Trailwise (it overlapped
+    Prospector).
   - Adventurer highlights can be utility rather than ability changes.
+- **Testing switch (temporary, 2026-12-07):** a checkbox in town's
+  Talents panel grants the full 35 points, since normal play only reaches
+  a few points so far. Remove it once the other trees exist.
 - **Saved builds (design goal, build later).** (2026-12-07) Part of
   the replay value is coming up with builds and switching between them.
   In town, wherever you swap classes and spend talents, you can save the

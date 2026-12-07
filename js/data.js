@@ -1,6 +1,6 @@
 // All game content lives in data/*.json; code reads it from here.
 export const D = {};
-const FILES = ['tuning', 'classes', 'monsters', 'dungeons', 'items', 'gear', 'quests'];
+export const FILES = ['tuning', 'classes', 'monsters', 'dungeons', 'items', 'gear', 'quests', 'talents'];
 
 export async function loadData() {
   await Promise.all(FILES.map(async n => {
