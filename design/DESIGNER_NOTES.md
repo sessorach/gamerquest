@@ -844,6 +844,14 @@ has a ! until you've read it (controls and how things work).
   items, quests and bounties finished, hunt kills counted, the objective.
   The end screen lists what was lost. Getting home (a clear or an escape)
   keeps all of it, and it then waits to be handed in.
+  - Bot check: first-run deaths barely move (Warren 61%, Briarwood
+    Warrior 70%), but deaths now cost the run's bounty and objective
+    rewards, so it takes longer to get strong enough. Runs to first
+    clear: Warren 2.56 to 3.15, Briarwood 2.52 to 3.56. Banked per run:
+    Warren 58 XP and 21 gold (was 77 and 35), Briarwood 176 XP and 44
+    gold (was about 230 and 75). The bot never reads an Escape Scroll,
+    so a person who escapes after finishing work will do better than
+    this.
 - **Escape Scrolls only work with no enemies in sight** (2026-12-07). A
   way to leave while you're ahead, not a panic button mid-fight; you have
   to break line of sight first. The button greys out while enemies are
