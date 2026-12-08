@@ -803,6 +803,8 @@ function draw() {
 // Redraw the map, and keep redrawing while floating text is still moving.
 // What you're working on in this dungeon, top left: story quests, bounties
 // and the run's objective. J hides it.
+// Anything finished just says so; who to hand it to is on the board and over their head in town.
+const ready = name => `<li class="done"><b>${esc(name)}</b> Ready for turn-in</li>`;
 function trackHtml() {
   const s = G.save, r = G.run, here = r.dungeonId;
   if (!trackerOn()) return `<p class="muted small">Objectives ▸${touchy ? '' : ' <kbd>J</kbd>'}</p>`;
@@ -810,24 +812,24 @@ function trackHtml() {
   for (const [id, st] of Object.entries(s.quests)) {
     const q = D.quests[id];
     if (st !== 'active' || !q || questDungeon(q) !== here) continue;
-    const to = handInTo(id) ? `the ${esc(handInTo(id).name)}` : 'the job board';
-    if (r.readied.includes(id)) rows.push(`<li class="done">✓ <b>${esc(q.name)}</b> Hand it in ${handInTo(id) ? 'to' : 'at'} ${to}.</li>`);
-    else if (q.goal.type === 'bring' && r.qitems[q.goal.item]) rows.push(`<li class="done">✓ <b>${esc(q.name)}</b> Got the ${esc(q.goal.itemName)}. Get it home to ${to}.</li>`);
+    if (r.readied.includes(id)) rows.push(ready(q.name));
+    else if (q.goal.type === 'bring' && r.qitems[q.goal.item]) rows.push(`<li><b>${esc(q.name)}</b> Get the ${esc(q.goal.itemName)} home.</li>`);
     else rows.push(`<li><b>${esc(q.name)}</b> ${esc(q.text)}</li>`);
   }
   for (const b of s.bounties || []) if (b.taken && b.dungeon === here) {
     const n = Math.min(b.count, b.progress + (r.hunt[b.uid] || 0));
-    rows.push(r.claims.some(c => c.name === b.name) ? `<li class="done">✓ ${esc(b.name)}. Hand it in at the job board.</li>`
+    rows.push(r.claims.some(c => c.name === b.name) ? ready(b.name)
       : `<li>${esc(bountyTask(b))}${b.kind === 'hunt' ? ` <span class="n">${n} / ${b.count}</span>` : ''}</li>`);
   }
   const o = r.objective;
-  if (o && o.done) rows.push(`<li class="done">✓ Helped the ${esc(o.npc.name)}. Get home to hand it in.</li>`);
+  if (o && o.done) rows.push(ready(`Helped the ${o.npc.name}`));
   else if (o) {
     const fl = `Floor ${o.floor + 1}`;
     const line = o.kind === 'return'
-      ? o.got ? `Take the ${o.item} back to the ${o.npc.name}.` : o.met ? `Find the ${o.item} for the ${o.npc.name} (${fl.toLowerCase()}).` : `${fl}: somebody might need a hand.`
-      : o.got ? `Get the ${o.item} home alive.` : G.save.found?.[here] ? `Find the ${o.item} again (${fl.toLowerCase()}) and get it home.` : `${fl}: something worth bringing home.`;
-    rows.push(`<li class="obj">${esc(line)}</li>`);
+      ? o.got ? `Take the ${o.item} back to the ${o.npc.name}.` : o.met ? `Find the ${o.item} for the ${o.npc.name} (${fl.toLowerCase()}).` : null
+      : o.got ? `Get the ${o.item} home alive.` : G.save.found?.[here] ? `Find the ${o.item} again (${fl.toLowerCase()}) and get it home.` : null;
+    // Not met or found yet: just a placeholder, so the list stays short.
+    rows.push(line ? `<li class="obj">${esc(line)}</li>` : '<li class="obj"><i>Undiscovered</i></li>');
   }
   return rows.length ? `<h4>Objectives ▾${touchy ? '' : ' <kbd>J</kbd>'}</h4><ul>${rows.join('')}</ul>` : '';
 }

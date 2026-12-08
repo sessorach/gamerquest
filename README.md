@@ -120,3 +120,4 @@ Settled the core design, then built a first playable dungeon run.
 - In the bag and your cottage, the item you pick shows at the top of the item list, with its Equip buttons right above what you clicked. What it would replace sits beside it on a wide screen, and below it on a narrow one.
 - A Settings page (the link in town or on the dungeon's info line, or O). Settings are shared by all your save slots. The first one is Auto: On (as before), Careful (once an enemy is in sight, Auto takes one turn per press instead of carrying on while held), or Off (no Auto button, and F does nothing).
 - Clicking someone in a dungeon who has something to say walks you up next to them and talks to them, in one click. Like any click-to-walk, it stops if an enemy comes into sight.
+- The objectives panel is shorter: a run's objective you haven't found yet just says "Undiscovered", and anything finished shows as a green tick with its name and "Ready for turn-in".

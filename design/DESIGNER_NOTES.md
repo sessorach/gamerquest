@@ -1478,3 +1478,8 @@ The designer's list, all done:
 - Other settings to consider: the minimap and log folding (now per save),
   animation speed, reduced motion on or off regardless of the system
   setting, confirming before taking the stairs.
+- Objectives panel (same day): an objective not yet met or found reads
+  "Undiscovered" in italics. Finished rows (quests, bounties, the run
+  objective) are the name in bold green with a tick as the bullet, then
+  "Ready for turn-in". Who to hand it to is left to the board and the town
+  markers. A bring quest's item in hand reads "Get the X home."
