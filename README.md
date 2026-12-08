@@ -79,3 +79,5 @@ Settled the core design, then built a first playable dungeon run.
 - A third dungeon, Greyvein Mine: five floors (levels 7-11) down an old copper mine where kobolds have dug into a buried abbey's catacombs. Kobold diggers and slingers, tunnel spiders, then skeletons, ghouls and restless spirits on cold grey stone, and the Hollow Abbot at the bottom. It opens after the Briarwood and has its own main quest, bounties and a new unique.
 - The Lost Pilgrim and her shrine move to the mine's catacombs, so the Priest is now the mine's unlock.
 - No more Rusty Sword: with nothing in your weapon slot you fight bare-handed, for the same damage.
+- Auto: hold F (or the Auto button on a phone) to fight the nearest enemy in sight, or explore toward the nearest unseen ground when there's none. Let go to stop.
+- Comparing gear now says "Now in your chest slot" rather than "Now in your chest".

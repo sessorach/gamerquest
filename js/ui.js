@@ -214,7 +214,7 @@ function homeDetail() {
   if (!f?.it) return `<h3>Item</h3><p class="muted small">Click something you're wearing or something in the stash and it shows up here, next to whatever it would replace.</p>`;
   const { it, slot } = f;
   if (slot) return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, `<button data-unequip="${esc(slot)}">Take off</button>`)}`;
-  const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">Now in your ${esc(HAND[sl]?.toLowerCase() || SLOT_NAMES[sl].toLowerCase())}</p>${itemHtml(worn(sl))}</div>` : '').join('');
+  const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">${esc(nowIn(sl))}</p>${itemHtml(worn(sl))}</div>` : '').join('');
   return `<h3>From your stash</h3>${itemHtml(it, `${equipButtons(it, 'equip')}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it))}${now}`;
 }
 
@@ -259,6 +259,8 @@ function itemHtml(it, buttons = '', note = '') {
 
 // Equip buttons: a one-handed weapon can go in either hand.
 const HAND = { weapon: 'Main hand', offhand: 'Off hand' };
+// Over what an item would replace: "Now in your main hand", "Now in your chest slot".
+const nowIn = sl => `Now in your ${HAND[sl] ? HAND[sl].toLowerCase() : `${SLOT_NAMES[sl].toLowerCase()} slot`}`;
 function equipButtons(it, attr, label = 'Equip') {
   const slots = slotsFor(it);
   return slots.map(sl => `<button data-${attr}="${esc(it.uid)}" data-hand="${esc(sl)}">${slots.length > 1 ? HAND[sl] : label}</button>`).join('');
@@ -674,6 +676,7 @@ function draw() {
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found. Only works with no enemies in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
+    `<button class="ab item" data-auto="1"><kbd>F</kbd><b>Auto</b></button>` +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
     `<button class="ab item ${G.save.minimap ? 'on' : ''}" data-map="1"><kbd>N</kbd><b>Map</b></button>` +
     (onStairs ? `<button class="ab go" data-go="1"><kbd>Enter</kbd><b>${r.portal ? 'Go home' : 'Descend'}</b></button>` : '');
@@ -782,6 +785,7 @@ document.addEventListener('keydown', e => {
   }
   if (!G.run || G.run.over) return;
   if (!$('modal').hidden) { if (e.code === 'Escape' || e.code === 'KeyB') { e.preventDefault(); closeBag(); } return; }
+  if (e.code === 'KeyF') { e.preventDefault(); if (!e.repeat && !targeting) autoStart(); return; }
   walking = null;
   const d = KEYS[e.code];
   if (d) { e.preventDefault(); direction(d); return; }
@@ -796,6 +800,9 @@ document.addEventListener('keydown', e => {
   for (const [id, c] of Object.entries(D.items.consumables)) if (e.code === `Key${c.key}`) { e.preventDefault(); act(() => usePotion(id)); return; }
 });
 
+document.addEventListener('keyup', e => { if (e.code === 'KeyF') autoStop(); });
+addEventListener('blur', () => autoStop());
+
 $('track').addEventListener('click', () => { if (G.run) toggleTracker(); });
 // The objectives list starts hidden on narrow screens, where it covers the map, until you choose.
 const touchy = matchMedia('(pointer: coarse)').matches;
@@ -804,7 +811,7 @@ function toggleTracker() { G.save.showTracker = !trackerOn(); saveRun(); draw();
 
 $('bar').addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (!b) return;
+  if (!b || b.dataset.auto) return;
   walking = null;
   if (b.dataset.ab) pickAbility(+b.dataset.ab);
   else if (b.dataset.item) act(() => usePotion(b.dataset.item));
@@ -857,6 +864,7 @@ function tipFor(b) {
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
   if (b.dataset.map) return '<b>Map</b><div>Shows or hides the minimap, which keeps track of where you\'ve been, the stairs and anything else you\'ve spotted, and any enemies in sight right now.</div>';
   if (b.dataset.bag) return '<b>Bag</b><div>What you\'re wearing and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
+  if (b.dataset.auto) return '<b>Auto</b><div>Hold it down to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Let go to stop.</div>';
   if (b.dataset.wait) return '<b>Wait</b><div>Let a turn go by. Waiting doesn\'t bring back Health or mana, so it\'s mostly for letting enemies come to you.</div>';
   return '';
 }
@@ -874,8 +882,15 @@ function showTip(b) {
 let holdTimer = null, held = false;
 $('bar').addEventListener('pointerover', e => { if (e.pointerType === 'mouse') showTip(e.target.closest('button')); });
 $('bar').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') showTip(null); });
+// Auto acts while it's held down, with a finger or a mouse.
 $('bar').addEventListener('pointerdown', e => {
-  if (e.pointerType === 'mouse') return;
+  const a = e.target.closest('button[data-auto]');
+  if (!a) return;
+  e.preventDefault(); showTip(null); a.setPointerCapture?.(e.pointerId); autoStart();
+});
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $('bar').addEventListener(ev, () => autoStop());
+$('bar').addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || e.target.closest('button[data-auto]')) return;
   const b = e.target.closest('button');
   held = false; clearTimeout(holdTimer);
   if (b) holdTimer = setTimeout(() => { held = true; showTip(b); }, 400);
@@ -896,6 +911,48 @@ function walkStep() {
   // Stop as soon as an enemy is in sight, so auto-walk never walks you into a fight.
   if (!walking.length || enemyInSight()) { walking = null; return; }
   setTimeout(walkStep, 70);
+}
+
+// Auto, while F or the Auto button is held: fight the nearest enemy in sight
+// (step toward it, attack once next to it), or with none in sight, walk toward
+// the nearest tile you haven't seen yet. One turn at a time, at the pace the
+// turns play back.
+let autoOn = false, autoTimer = 0;
+function autoStart() { if (autoOn || !G.run || G.run.over) return; autoOn = true; walking = null; autoLoop(); }
+function autoStop() { autoOn = false; clearTimeout(autoTimer); }
+function autoLoop() {
+  if (!autoOn || !G.run || G.run.over || !$('modal').hidden || targeting) { autoStop(); return; }
+  if (!playing()) {
+    const step = autoStep();
+    if (!step) { autoStop(); return; }
+    act(() => move(step[0], step[1]));
+  }
+  autoTimer = setTimeout(autoLoop, 40);
+}
+// The next step for Auto, as [dx, dy], or null when there's nothing to do.
+function autoStep() {
+  const r = G.run, m = r.map, idx = (x, y) => y * m.w + x;
+  const seen = (x, y) => r.seen[idx(x, y)], from = [r.p.x, r.p.y];
+  const foes = r.monsters.filter(o => r.vis[idx(o.x, o.y)]);
+  let path;
+  if (foes.length) {
+    const next = foes.find(o => Math.max(Math.abs(o.x - r.p.x), Math.abs(o.y - r.p.y)) === 1);
+    if (next) return [next.x - r.p.x, next.y - r.p.y];
+    // Monsters block the way, except the ones you're heading for.
+    const at = new Set(foes.map(o => idx(o.x, o.y)));
+    path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y) && (!monAt(x, y) || at.has(idx(x, y))), from, foes.map(o => [o.x, o.y]));
+  } else {
+    // The edge of what you've seen: seen, walkable tiles with an unseen neighbour.
+    const edge = [];
+    for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+      if (!seen(x, y) || !walkable(x, y)) continue;
+      if (DIRS.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < m.w && ny < m.h && !seen(nx, ny); })) edge.push([x, y]);
+    }
+    if (!edge.length) { log('Nothing left to explore on this floor.'); draw(); return null; }
+    path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y) && !monAt(x, y), from, edge);
+  }
+  if (!path?.length) return null;
+  return [path[0][0] - r.p.x, path[0][1] - r.p.y];
 }
 
 // Shortest path over tiles you've seen, as straight as the walls allow.
@@ -1014,7 +1071,7 @@ function bagDetail() {
   }
   const it = r.bag.find(i => i.uid === bagSel);
   if (!it) return `<h3>Item</h3><p class="muted small">Pick something you're wearing or something you found and it shows up here, next to whatever it would replace.</p>`;
-  const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">Now in your ${esc(HAND[sl]?.toLowerCase() || SLOT_NAMES[sl].toLowerCase())}</p>${itemHtml(worn(sl))}</div>` : '').join('');
+  const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">${esc(nowIn(sl))}</p>${itemHtml(worn(sl))}</div>` : '').join('');
   return `<h3>Found this run</h3>${itemHtml(it, equipButtons(it, 'wear', 'Put on'), compares(it))}${now}`;
 }
 

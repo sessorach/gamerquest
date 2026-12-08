@@ -1107,3 +1107,16 @@ The designer: rather than getting your rusty sword back when your weapon
 slot is empty, fight unarmed with the same damage (3-5 at level 5). It
 makes more sense in the story. The weapon slot shows "Bare hands", and
 there's no item to look after.
+
+## Auto (2026-12-08)
+
+The designer asked for a key that plays on its own while held:
+- An enemy in sight: walk toward the nearest one, and attack once next to
+  it (basic attacks only, no abilities or potions).
+- No enemy in sight: walk toward the nearest tile you haven't seen. When
+  the floor's all seen, it says so and stops.
+- F on a keyboard; on a phone, an Auto button you press and hold. One turn
+  at a time, at the pace turns play back; letting go stops it straight away.
+- It only stops when you let go, so it will walk into a fight at low
+  Health, and it doesn't detour for loot it can see (it picks up whatever
+  it steps on). Both are open questions.
