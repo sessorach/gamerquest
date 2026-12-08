@@ -30,6 +30,11 @@ declined" with a line on why.
   longer give everyone 1 mana (tuning.manaPerKill is 0, kept as a knob), so
   mana on kill is free for a class passive or talents. Staves already have
   it, as the one gear source.
+- Passive abilities that take a bar slot and are always on while slotted
+  (designer, 2026-12-08). Catch Breath stays active for now because its
+  spiky, kill-recharged form is more fun and can carry more mechanics.
+- A quest ability for the Adventurer, on top of its six by level 10
+  (designer, 2026-12-08).
 
 ## Reviewed and declined
 
