@@ -10,7 +10,7 @@
     "ring",
     "amulet"
   ],
-  "offhandWeaponShare": 0.5,
+  "offhandWeaponShare": 0.4,
   "bases": {
     "shortsword": {
       "name": "Short Sword",

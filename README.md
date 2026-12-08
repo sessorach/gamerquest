@@ -100,3 +100,4 @@ Settled the core design, then built a first playable dungeon run.
 - Ability buttons are tinted with their class's colour, in the hall and in the dungeon.
 - The ability bar can have gaps: drag an ability to any slot, empty ones included, and the slots in between stay empty. A newly unlocked ability goes in the first empty slot after your last one, so gaps you left on purpose stay empty.
 - The training hall lists your abilities in a row per class you have out, each with its key if it's on the bar. Click one to add it or take it off, or drag it onto a slot.
+- The Briarwood is harder again: bandits and wolves hit harder (the Captain a little less, so the difficulty is spread over the floors), and the off hand's share of a dual-wield hit is 40% instead of 50%. A first clear as a Warrior should take two or three tries.

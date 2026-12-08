@@ -1278,3 +1278,21 @@ drop between slots and a slight tint by class.
   A press that doesn't move is still a click.
 - Tint: the class colour mixed 14% into the button background, a 40% border
   and a thin top line. Same on the dungeon bar.
+
+## Briarwood back to 2-3 runs (2026-12-08)
+
+The designer wants the Briarwood to take the bot 2-3 runs. Dual wielding
+and two-hit abilities had made it 1.12 for the Warrior. The first clear is
+always Adventurer + Warrior (the Mage is earned inside the Briarwood, the
+Pyromancer and Priest in Greyvein), so the Warrior is the build to tune.
+- offhandWeaponShare 0.5 -> 0.4.
+- Damage: Bandit Thug [1.9, 3.1] -> [2.6, 4.2]; Wolf and Bandit Archer
+  [1.2, 2.4] -> [1.7, 3.3]; Bandit Captain [1.2, 2.5] -> [1.4, 2.8].
+  The Captain gets less than the rest because deaths were already piling
+  up on floor 4; this spreads them to floor 3 as well.
+- Health changes barely moved it (thug 11, captain 30: 1.03 runs), so
+  Health is unchanged.
+- Bot (80 campaigns, twice): 2.24 and 2.38 runs to first clear; about 45%
+  win the first try, and deaths are on floor 4 (about 75%) and floor 3.
+  Greyvein (Warrior) 1.55, Warren (Adventurer) 2.52, both about as before.
+  Single 60-campaign runs wander by +/-0.4, so read any one number loosely.
