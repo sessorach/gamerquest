@@ -804,7 +804,7 @@ function reach(a) {
     charge: `Rush along a straight line, up to ${a.range} tiles, to the first enemy`,
     ball: `Explodes on the first enemy in a line, up to ${a.range} tiles, hitting a ${a.radius * 2 + 1}x${a.radius * 2 + 1} area`,
     pierce: `Every enemy in a straight line, up to ${a.range} tiles`,
-    blink: `Teleport along a straight line, up to ${a.range} tiles`,
+    blink: `Up to ${a.range} tiles in a straight line, past enemies`,
     sight: 'Every enemy you can see' }[a.shape];
 }
 

@@ -728,11 +728,12 @@ export function useAbility(a, dir) {
     done = true;
   } else if (a.shape === 'blink') {
     const land = abilityPath(a, dir).tiles.filter(([x, y]) => !monAt(x, y)).at(-1);
-    if (!land) { log('No room to blink that way.'); return false; }
-    ring(r.p, 0, '#a8c0ff');
+    if (!land) { log('No room that way.'); return false; }
+    const tone = a.cls === 'mage' ? '#a8c0ff' : '#e8e0d0';
+    ring(r.p, 0, tone);
     stepTo(land[0], land[1]);
     updateFov();
-    emit(null, 'blink', '#a8c0ff');
+    emit(null, a.name.toLowerCase(), tone);
     log(`${a.name}.`, 'good');
     done = true;
   } else if (a.shape === 'melee') {

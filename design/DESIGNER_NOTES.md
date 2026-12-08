@@ -1333,3 +1333,28 @@ Bot, 60 campaigns each, runs to first clear (and turns short of mana):
   runs. That's the point of the change (pair casters with a class that
   makes mana), but if solo casting feels too starved, the levers are staff
   mana on kill, the stairs share, or the engine class.
+
+## Adventurer: three basics by level 3, six by level 10 (2026-12-08)
+
+The designer's ask: the tutorial class gets Throw Rock, Bandage and Catch
+Breath in its first three levels, so a new character has a ranged hit, a
+heal and a way to make mana from the start; the rest spread out to level 10
+for six Adventurer abilities as the foundation. Catch Breath stays an active
+ability (spikier, and room to hang more on it) rather than an equipped
+passive. Passive abilities that sit in a bar slot are an idea for later.
+- Levels: Throw Rock 1, Bandage 2, Catch Breath 3, Power Strike 5 (was 3),
+  Wild Swing 7 (was 4), Scramble 10 (new). Levels 1-3 take 56 XP, all in
+  the first Warren run.
+- Scramble: blink shape, range 2, 3 mana, 8-turn cooldown. The Adventurer
+  had nothing for getting out of trouble; this is the plain version of the
+  Mage's Blink (4 tiles). Blink's messages now use the ability's name.
+- The designer floated a quest ability for the Adventurer too; not done yet.
+- Bot, 60-80 campaigns: Warren (Adventurer) 2.90 and 2.35 runs, short of
+  mana 1.6% (was 4.9%). Briarwood (Warrior) dropped to 1.8-2.0, so Bandit
+  Thug damage went [2.6, 4.2] -> [2.8, 4.5] and Wolf and Bandit Archer
+  [1.7, 3.3] -> [1.8, 3.5]: 2.24 runs. Greyvein (Warrior) 1.40.
+- A lone Mage in Greyvein barely moved (3.37 -> 3.22, still 14% of turns
+  short of mana): by then it already had Catch Breath, which used to come at
+  level 5. Getting it earlier helps the early game, not the solo caster.
+- The bot never uses blink-shaped abilities, so Scramble isn't in these
+  numbers.

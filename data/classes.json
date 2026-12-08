@@ -9,12 +9,15 @@
         "desc": "Throw a rock at the first enemy in a line, up to {range} tiles away, for your full weapon damage. It's a rock." },
       {"id": "bandage", "name": "Bandage", "level": 2, "mana": 3, "cooldown": 2, "shape": "self", "heal": 4,
         "desc": "Heal {heal} Health. Cheap, and about what you'd expect from a strip of old shirt." },
-      {"id": "power", "name": "Power Strike", "level": 3, "mana": 3, "cooldown": 0, "shape": "melee", "power": 1.3,
+      {"id": "breath", "name": "Catch Breath", "level": 3, "mana": 0, "killRecharge": 3, "shape": "self", "manaGain": 3,
+        "desc": "Gain {manaGain} mana. Instead of recharging over time, it comes back once you've killed 3 more things." },
+      {"id": "power", "name": "Power Strike", "level": 5, "mana": 3, "cooldown": 0, "shape": "melee", "power": 1.3,
         "desc": "Hit an adjacent enemy {more}% harder than a normal attack. Not subtle, but it doesn't need to be." },
-      {"id": "swing", "name": "Wild Swing", "level": 4, "mana": 3, "cooldown": 2, "shape": "around", "power": 0.5,
+      {"id": "swing", "name": "Wild Swing", "level": 7, "mana": 3, "cooldown": 2, "shape": "around", "power": 0.5,
         "desc": "Flail at every enemy next to you for half your weapon damage. Mostly for when you've let yourself get surrounded." },
-      {"id": "breath", "name": "Catch Breath", "level": 5, "mana": 0, "killRecharge": 3, "shape": "self", "manaGain": 3,
-        "desc": "Gain {manaGain} mana. Instead of recharging over time, it comes back once you've killed 3 more things." }
+      {"id": "scramble", "name": "Scramble", "level": 10, "mana": 3, "cooldown": 8, "shape": "blink", "range": 2,
+        "desc": "Scramble up to {range} tiles in a straight line, ducking past anything in the way. Graceless, but it gets you out of reach." }
+
     ]
   },
   "warrior": {
