@@ -1130,3 +1130,17 @@ re-sorted. An ability you gain only goes into an empty slot at the end;
 one you took off the bar yourself doesn't come back (save.barSeen). A
 locked ability already on the bar unlocks in place. Abilities that are
 gone (a class swapped out) just leave the bar.
+
+## Throw Rock costs mana; ability text pass (2026-12-08)
+
+- **Throw Rock** is the Adventurer's introduction to spending mana: 2 mana,
+  full weapon damage (was half), recharges in 2 turns (was 4, when it was
+  free). The bot's Warren numbers didn't move (2.36 runs to first clear).
+- **Ability descriptions** got a pass to read less stiffly, in the rules
+  voice with the odd dry line. The designer called Throw Rock's "It's a
+  rock." the funniest thing in the project, so it stays exactly as it was.
+- Descriptions now fill their numbers from the ability ({range}, {heal},
+  {manaGain}, and {more} for how much harder than a normal hit), so talents
+  and level scaling change the number without rewriting the sentence.
+- The quest abilities' "Until then it's free to try" lines are gone: those
+  quests exist now, and the tooltip already says where the ability comes from.

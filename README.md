@@ -84,3 +84,5 @@ Settled the core design, then built a first playable dungeon run.
 - The ability bar never rearranges itself: abilities you unlock stay where they are, and a new one only goes into an empty slot at the end.
 - Auto now picks up loot: with no enemy in sight it heads for whichever is nearer, an item you've seen or unexplored ground.
 - Class quests now say "Clear the Briarwood as a Warrior" instead of "with the Warrior out".
+- Throw Rock costs 2 mana now, but hits for your full weapon damage and recharges faster: the Adventurer's first taste of spending mana.
+- A pass over the ability descriptions so they read less stiffly. Throw Rock's is unchanged, because it's a rock.

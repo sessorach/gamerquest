@@ -97,8 +97,9 @@ export function computeStats(s) {
   st.dodge += tal.dodge || 0;
   for (const a of st.abilities) {
     // Bandage grows with character level, like the monsters it's patching you up after.
-    if (a.id === 'bandage') { a.heal = Math.round(a.heal * P(charL)); a.desc = `Heal ${a.heal} Health. Cheap, but small.`; }
+    if (a.id === 'bandage') a.heal = Math.round(a.heal * P(charL));
     talentAbility(a, tal);
+    a.desc = abilityDesc(a);
   }
   st.armor = Math.floor(armor);
   st.spellAll += Math.floor(spell);
@@ -109,10 +110,17 @@ export function computeStats(s) {
 
 // Talents that change an ability (only Adventurer's so far). Abilities here are copies, so editing is safe.
 function talentAbility(a, tal) {
-  if (a.id === 'throw' && tal.sling) { a.range += 2; a.stun = 1; a.desc = `Hit the first enemy in a line, up to ${a.range} tiles away, for half your weapon damage, and daze it for 1 turn. Free, but slow to recharge.`; }
-  if (a.id === 'bandage' && tal.bandageHeal) { a.heal += tal.bandageHeal; a.desc = `Heal ${a.heal} Health. Cheap, but small.`; }
-  if (a.id === 'power' && tal.powerStrike) { a.power = Math.round(a.power * (1 + tal.powerStrike) * 100) / 100; a.desc += ` (Old Hand: ${Math.round(tal.powerStrike * 100)}% harder.)`; }
-  if (a.id === 'breath' && tal.breath) { a.manaGain += tal.breath; a.desc = `Gain ${a.manaGain} mana. Recharges after 3 kills, not over time.`; }
+  if (a.id === 'throw' && tal.sling) { a.range += 2; a.stun = 1; a.desc += ' It dazes whatever it hits for 1 turn.'; }
+  if (a.id === 'bandage' && tal.bandageHeal) a.heal += tal.bandageHeal;
+  if (a.id === 'power' && tal.powerStrike) a.power = Math.round(a.power * (1 + tal.powerStrike) * 100) / 100;
+  if (a.id === 'breath' && tal.breath) a.manaGain += tal.breath;
+}
+
+// An ability's description with its numbers filled in: {range}, {heal} and the
+// like are read from the ability, and {more} is how much harder than a normal hit.
+export function abilityDesc(a) {
+  const more = a.power ? Math.round((a.power - 1) * 100) : 0;
+  return a.desc.replace(/\{(\w+)\}/g, (_, k) => k === 'more' ? more : a[k] ?? `{${k}}`);
 }
 
 // ---- helpers ----
