@@ -602,6 +602,13 @@ and levels alone already grow Health about 5.5x. The target instead:
   next one slightly: Warren 1-4, Briarwood 4-9, then planned 8-13,
   12-17, 16-21, 20-25, 24-29, 28-33, 32-37, 36-40. Floors spread evenly
   across the range (Warren floors are 1, 2, 4; Briarwood 4, 5, 6, 8, 9).
+  - **Penciled in (2026-12-08): about 12 dungeons** on that plan, Warren
+    and Briarwood plus ten more. Ten unlockable classes (three out now)
+    leaves seven for ten dungeons, so roughly one class per dungeon still
+    works, with some dungeons giving a quest ability or unique instead
+    and the arena possibly taking a class or two. The designer may want
+    longer dungeons and/or narrower level ranges per dungeon, especially
+    later in the game, so treat the ranges above as a starting point.
 - **Monsters:** Health, damage, armor and XP are their level-5 numbers
   times P of the floor's level. XP grows with it, so levelling keeps
   pace with the steeper XP curve.

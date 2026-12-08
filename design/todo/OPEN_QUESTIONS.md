@@ -17,7 +17,17 @@ DESIGNER_NOTES.md once it's decided and delete it here.
 - Talent trees (parked): class-level gates per tier, then each class's
   tree. Layout, budget and levels are decided; all four kits are settled.
 - What the Bandit Captain quest opens (the third dungeon), and the main
-  quest line beyond it.
+  quest line beyond it. Proposed 2026-12-08, not yet answered: an old
+  copper mine in the hills, levels 8-13, 6 floors. The Captain's papers
+  show her tolls were paying whoever's digging there. It unlocks the
+  Pyromancer (a singed teacher down there, item-fetch quest like the
+  Mage's). New map feature: fire vents that glow a turn, then flare and
+  burn whoever stands on them, monsters included. Kobold miners, fire
+  beetles that burst on death (the only fire-resistant enemy), cultists
+  who throw fire. Boss: whoever the Captain was paying.
+- Dungeon length and level spread later in the game: the 12-dungeon plan
+  is penciled in, but later dungeons may get more floors and/or a
+  narrower level range each (see "Max level 40" in DESIGNER_NOTES).
 - Combat basics still open: the stat list, damage formula, armor.
 - Town: a bank and other buildings, and the wider economy (the smithy's
   prices and gold per run are placeholders).
