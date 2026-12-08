@@ -27,13 +27,26 @@ export const slotCount = s => Math.min(3, Object.values(s.clears).filter(n => n 
 export const dungeonOpen = (s, id) => !D.dungeons[id].requires || s.clears[D.dungeons[id].requires] > 0;
 export const BAR_SIZE = 8;
 
-// The ability bar: the player's chosen order, or a default eight until they choose.
+// The ability bar. Its order is kept in the save and never shuffled: an
+// ability you gain (a level, a quest) only goes into an empty slot at the end.
+// s.barSeen lists every ability the bar has already been offered, so one you
+// took off the bar yourself doesn't come back.
 export function barAbilities(s, st) {
-  // A saved order naming an ability that no longer exists is from an older version: start fresh.
-  if (s.bar && s.bar.every(id => st.abilities.some(a => a.id === id))) return s.bar.map(id => st.abilities.find(a => a.id === id)).slice(0, BAR_SIZE);
-  // Class abilities before Adventurer's weaker ones, so a second class's kit makes the bar.
-  const rank = a => (a.locked ? 2 : 0) + (a.cls === 'adventurer' ? 1 : 0);
-  return [...st.abilities].sort((a, b) => rank(a) - rank(b)).slice(0, BAR_SIZE);
+  const has = id => st.abilities.some(a => a.id === id);
+  if (!s.bar) {
+    // The first bar: class abilities before Adventurer's weaker ones, locked ones last.
+    const rank = a => (a.locked ? 2 : 0) + (a.cls === 'adventurer' ? 1 : 0);
+    s.bar = [...st.abilities].sort((a, b) => rank(a) - rank(b)).slice(0, BAR_SIZE).map(a => a.id);
+    s.barSeen = st.abilities.map(a => a.id);
+  }
+  s.barSeen ??= st.abilities.map(a => a.id); // saves from before barSeen: nothing counts as new
+  // Abilities that are gone (a class swapped out) leave the bar; new ones fill the end.
+  if (!s.bar.every(has)) s.bar = s.bar.filter(has);
+  for (const a of st.abilities) if (!s.barSeen.includes(a.id)) {
+    s.barSeen.push(a.id);
+    if (s.bar.length < BAR_SIZE && !s.bar.includes(a.id)) s.bar.push(a.id);
+  }
+  return s.bar.map(id => st.abilities.find(a => a.id === id)).slice(0, BAR_SIZE);
 }
 
 export function computeStats(s) {

@@ -1117,6 +1117,16 @@ The designer asked for a key that plays on its own while held:
   the floor's all seen, it says so and stops.
 - F on a keyboard; on a phone, an Auto button you press and hold. One turn
   at a time, at the pace turns play back; letting go stops it straight away.
+- With no enemy in sight it heads for whichever is nearer: loot you've
+  seen, or unexplored ground. It stops when there's neither.
 - It only stops when you let go, so it will walk into a fight at low
-  Health, and it doesn't detour for loot it can see (it picks up whatever
-  it steps on). Both are open questions.
+  Health.
+
+## A steady ability bar (2026-12-08)
+
+The designer: unlocking abilities mid-run shuffled the bar. Now the bar's
+order is kept in the save from the first time it's shown, and never
+re-sorted. An ability you gain only goes into an empty slot at the end;
+one you took off the bar yourself doesn't come back (save.barSeen). A
+locked ability already on the bar unlocks in place. Abilities that are
+gone (a class swapped out) just leave the bar.

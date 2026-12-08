@@ -942,8 +942,9 @@ function autoStep() {
     const at = new Set(foes.map(o => idx(o.x, o.y)));
     path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y) && (!monAt(x, y) || at.has(idx(x, y))), from, foes.map(o => [o.x, o.y]));
   } else {
-    // The edge of what you've seen: seen, walkable tiles with an unseen neighbour.
-    const edge = [];
+    // Loot you've seen, and the edge of what you've seen (seen, walkable tiles
+    // with an unseen neighbour): head for whichever is nearest.
+    const edge = r.items.filter(o => seen(o.x, o.y)).map(o => [o.x, o.y]);
     for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
       if (!seen(x, y) || !walkable(x, y)) continue;
       if (DIRS.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < m.w && ny < m.h && !seen(nx, ny); })) edge.push([x, y]);

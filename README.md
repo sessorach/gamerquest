@@ -81,3 +81,5 @@ Settled the core design, then built a first playable dungeon run.
 - No more Rusty Sword: with nothing in your weapon slot you fight bare-handed, for the same damage.
 - Auto: hold F (or the Auto button on a phone) to fight the nearest enemy in sight, or explore toward the nearest unseen ground when there's none. Let go to stop.
 - Comparing gear now says "Now in your chest slot" rather than "Now in your chest".
+- The ability bar never rearranges itself: abilities you unlock stay where they are, and a new one only goes into an empty slot at the end.
+- Auto now picks up loot: with no enemy in sight it heads for whichever is nearer, an item you've seen or unexplored ground.
