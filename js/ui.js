@@ -299,11 +299,12 @@ function compare(it, slot = it.slot, where = '') {
 
 // Finished work that's handed in here: board quests nobody else takes back, and claims.
 const boardReady = s => Object.keys(s.quests).filter(id => s.quests[id] === 'ready' && D.quests[id] && !handInTo(id));
-// The board's marker: '?' while something's waiting to be handed in, '!' for a quest you can take.
+// The board's marker: '?' while something's waiting to be handed in, '!' for a
+// special quest you can take. Bounties are always up, so they don't earn a '!'.
 function boardMark(s) {
   if (gateShut(s)) return '';
   if (boardReady(s).length || s.claims?.length) return '?';
-  return boardQuests(s, levelFor).some(q => q.ready) || (s.bounties || []).some(b => !b.taken) ? '!' : '';
+  return boardQuests(s, levelFor).some(q => q.ready) ? '!' : '';
 }
 
 // Handing in at the board: 'q:id' for a quest, 'c:i' for a claim. One click

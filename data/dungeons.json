@@ -1,7 +1,7 @@
 {
   "warren": {
     "name": "The Goblin Warren",
-    "levels": [1, 4],
+    "levels": [1, 3],
     "blurb": "Three floors of tunnels under the old mill. The Goblin Chief lives at the bottom and keeps sending goblins up for the flour. Start here.",
     "size": [48, 34],
     "rooms": 9,
@@ -13,8 +13,8 @@
   },
   "briarwood": {
     "name": "The Briarwood",
-    "levels": [4, 9],
-    "blurb": "Five floors of forest road that the bandits have decided is theirs now, wolves included. The Bandit Captain is at the far end, collecting tolls.",
+    "levels": [3, 7],
+    "blurb": "Four floors of forest road that the bandits have decided is theirs now, wolves included. The Bandit Captain is at the far end, collecting tolls.",
     "requires": "warren",
     "map": "forest",
     "size": [44, 30],
@@ -22,7 +22,6 @@
     "floors": [
       { "monsters": 6, "spawn": { "wolf": 2, "thug": 3 }, "gold": 3, "items": 2 },
       { "monsters": 7, "spawn": { "wolf": 2, "thug": 3, "archer": 2 }, "gold": 3, "items": 2 },
-      { "monsters": 7, "spawn": { "wolf": 2, "thug": 2, "archer": 2 }, "gold": 4, "items": 2 },
       { "monsters": 8, "spawn": { "wolf": 2, "thug": 2, "archer": 3 }, "gold": 4, "items": 2 },
       { "monsters": 4, "spawn": { "thug": 2, "archer": 2 }, "gold": 5, "items": 2, "boss": "captain" }
     ]

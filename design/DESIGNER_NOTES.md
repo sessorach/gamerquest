@@ -598,7 +598,8 @@ and levels alone already grow Health about 5.5x. The target instead:
   A gentler curve for mana, H = (1 + P) / 2, about 2.5x by level 40.
   Data files write monster stats and weapon damage **as at level 5**; the
   curve does the rest.
-- **Max level 40.** Each dungeon has a level range that overlaps the
+- **Max level 40.** (Early ranges changed 2026-12-08: see "Unlock order and
+  early pacing" at the end.) Each dungeon has a level range that overlaps the
   next one slightly: Warren 1-4, Briarwood 4-9, then planned 8-13,
   12-17, 16-21, 20-25, 24-29, 28-33, 32-37, 36-40. Floors spread evenly
   across the range (Warren floors are 1, 2, 4; Briarwood 4, 5, 6, 8, 9).
@@ -1032,3 +1033,38 @@ The designer's framing for the roster: four kinds of class.
   the first with a summon.** Kit drafted for review in OPEN_QUESTIONS.
   (The roster above had the Druid as a bear-form hybrid; this replaces
   that.)
+
+## Unlock order and early pacing (2026-12-08)
+
+The designer noticed the Briarwood had two unlocks crammed into it: the
+Lost Pilgrim (a town quest that sends you to a Briarwood shrine) gives the
+Priest, and the Wandering Scholar there gives the Mage.
+- **One class per dungeon, in this order:** the Warren unlocks the
+  Warrior, the Briarwood the Mage, the third dungeon the Priest, and the
+  fourth the Druid. The Pyromancer comes later.
+- Until the third dungeon exists, the Lost Pilgrim stays in the Briarwood
+  so the Priest can still be played.
+- **Shorter early dungeons, about a level per floor**, so your builds come
+  online sooner:
+  - Warren: 3 floors, levels 1-3 (was 1-4). A first clear takes you to
+    about level 3.
+  - Briarwood: 4 floors (was 5), levels 3-7 (was 4-9; floors are 3, 4, 6,
+    7). One clear should usually do it and take you to about level 6 or 7.
+    The floor that went was the second-to-last.
+  - Third dungeon: 5 floors, about levels 7-11.
+- **Later dungeons can be long:** something like 10 floors spread over
+  levels 15-18, stepping the enemies up gently, where you're not expected
+  to clear every floor every time. The 12-dungeon pencil-in above needs
+  redoing with this in mind; not urgent.
+- Bot check after the change (150 characters each): Warren 2.37 runs to
+  first clear (was 2.85), most at level 3 when they clear. Briarwood as a
+  Warrior 1.49 runs (was 2.47), 109 of 150 on the first try, level 6-7 at
+  clear; as a Mage 2.46 runs (was 5.11). Mana short 2.4% (Warrior), 8.9%
+  (Mage).
+
+## The job board's ! (2026-12-08)
+
+The board shows a ! only for a special quest (story or unlock) you can
+take, not for bounties, which are always up. Otherwise it would show a !
+all the time unless you took every bounty. A ? still shows when there's
+something to hand in, bounties included.

@@ -74,3 +74,5 @@ Settled the core design, then built a first playable dungeon run.
 - A pass over the explainer text (the signpost, market, cottage, bag, job board, training hall, tooltips and a few class notes) so it reads less stiffly. Dialogue is unchanged.
 - Whole numbers everywhere except crit and dodge: XP is never fractional (an uneven split goes to your first slots), damage shows as a range rather than an average, and class growth shows the next level you gain a point.
 - Gear no longer regenerates mana: "of Hunger" (mana per kill) and "of Fury" (mana per hit) are gone, so gear only raises max mana. Kindling Band now does +10% damage to Burning enemies, and Chief's Cleaver gives max mana. Old items convert on load.
+- The job board only shows a ! for special quests now, not for the bounties that are always up.
+- Shorter early dungeons, about a level per floor: the Warren covers levels 1-3, and the Briarwood is 4 floors over levels 3-7, so one clear should usually do it.

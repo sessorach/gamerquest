@@ -39,8 +39,9 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   draws enemies to it for 8 turns. New tech it needs: allies (a summon's
   own turns, and monsters that attack it), a rooted status, and bushes
   drawn in non-forest dungeons.
-- Where the Druid unlocks, and what that means for the third-dungeon
-  proposal (which unlocked the Pyromancer).
+- Where the Druid unlocks: answered 2026-12-08, the fourth dungeon. The
+  third dungeon unlocks the Priest instead of the Pyromancer, so the mine
+  proposal above needs a rethink (asked 2026-12-08).
 - Which archetype each planned class is (engine, damage, healer,
   utility). A first guess: Rogue engine, Ranger and Necromancer utility,
   Stormcaller damage, Paladin healer.
