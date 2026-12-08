@@ -41,3 +41,4 @@ declined" with a line on why.
 - One deep Diablo-style dungeon with persistent floors and waypoints:
   went with several Mystery Dungeon-style dungeons and fresh floors per
   run instead (2026-12-06).
+- Settings to consider: turn speed / animation speed; reduced motion as a game setting; whether Auto picks up items; confirm before the stairs; move the minimap and log folding from the save into settings.

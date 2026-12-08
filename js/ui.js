@@ -4,7 +4,11 @@ import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyT
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, abilityDesc, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
-import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves } from './save.js';
+import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
+
+// Your settings (save.js), shared by every save slot.
+const settings = loadSettings();
+let settingsOpen = false;
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
@@ -54,7 +58,7 @@ function drawTown() {
   $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>${s.name ? `<span>${esc(s.name)}</span>` : ''}
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
-    <button class="link toslots" id="toslots">Save slots</button></div>`;
+    <span class="hlinks"><button class="link" id="tosettings">Settings</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
   $('bar').innerHTML = '<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road at the top of town.</p>';
   $('prompt').hidden = true; $('track').hidden = true;
   $('log').innerHTML = t.msg ? `<div class="big">${esc(t.msg)}</div>` : '';
@@ -287,6 +291,7 @@ function helpHtml() {
       <li>Walk into an enemy to hit it. <kbd>1</kbd>–<kbd>8</kbd> use your abilities.</li>
       <li><kbd>H</kbd> drinks a Health Potion and <kbd>M</kbd> a Mana Potion. <kbd>T</kbd> reads an Escape Scroll, which takes you home with everything you've found, but only once there are no enemies in sight. <kbd>B</kbd> opens your bag, where changing gear is free and the dungeon waits for you. <kbd>N</kbd> folds up the minimap, <kbd>J</kbd> your objectives and <kbd>L</kbd> the log.</li>
       <li>A spare weapon can go in your off hand instead of a shield or tome. Then every basic attack and weapon ability is two hits, your main hand and then the off hand for 40% of its damage, and each hit can crit or trigger anything that happens on a hit. Armor counts against each hit, though. Two-handed weapons take both hands: a greataxe or maul lands one much bigger hit, and a staff is for casters. A tome in the off hand is a smaller dose of what a staff does.</li>
+      <li>Hold <kbd>F</kbd> or the Auto button to play on autopilot: it fights whatever's in sight, explores, picks things up and walks you to the stairs. Let go to stop. In Settings (<kbd>O</kbd>) you can have it take one turn per press once an enemy is in sight, or turn it off.</li>
       <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. To talk to someone, walk into them; people here are used to it.</li>
       <li>Mana comes back a little on the stairs down and when you level up. The rest comes from your classes (a Warrior makes it by getting hit) and a few abilities and staves, never from wandering around or waiting. Health doesn't come back by itself at all, which is what the potions are for.</li>
       <li>Armor knocks a share off every hit you take, up to 60%. Tougher monsters get more of each hit through, and every hit does at least 1.</li>
@@ -759,7 +764,8 @@ function draw() {
     ${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <span>${r.gold} gold${r.bag.length ? `, ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found</span>
-      <span>${classList(G.save).map(id => `${esc(D.classes[id].name)} ${levelFor(classXp(G.save, id))}`).join(' · ')}</span></div>`;
+      <span>${classList(G.save).map(id => `${esc(D.classes[id].name)} ${levelFor(classXp(G.save, id))}`).join(' · ')}</span>
+      <button class="link" id="tosettings">Settings</button></div>`;
   const onStairs = (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) || (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y);
   const bar = abilities(), last = bar.findLastIndex(Boolean);
   $('bar').innerHTML = bar.slice(0, last + 1).map((a, i) => {
@@ -772,7 +778,7 @@ function draw() {
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found. Only works with no enemies in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
-    `<button class="ab item" data-auto="1"><kbd>F</kbd><b>Auto</b></button>` +
+    (settings.auto === 'off' ? '' : `<button class="ab item" data-auto="1"><kbd>F</kbd><b>Auto</b></button>`) +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
     (onStairs ? `<button class="ab go" data-go="1"><kbd>Enter</kbd><b>${r.portal ? 'Go home' : 'Descend'}</b></button>` : '');
   $('prompt').textContent = targeting ? `${targeting.name}: ${reach(targeting).toLowerCase()}. Pick a direction with the keys or a click, or Esc to cancel.` : '';
@@ -875,6 +881,8 @@ function direction(d) {
 
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (settingsOpen) { if (e.code === 'Escape' || e.code === 'KeyO') { e.preventDefault(); closeSettings(); } return; }
+  if (e.code === 'KeyO' && $('modal').hidden && !$('game').hidden && !targeting && (G.run ? !G.run.over : G.town)) { e.preventDefault(); openSettings(); return; }
   if (!G.run && G.town && !$('game').hidden) {
     if (!$('modal').hidden) {
       if (e.code === 'Escape' && place) { e.preventDefault(); closePlace(); }
@@ -943,6 +951,12 @@ $('cv').addEventListener('click', e => {
   if (targeting) { if (dx || dy) direction([dx, dy]); return; }
   if (!dx && !dy) { act(interact); return; }
   if (Math.abs(tx - r.p.x) <= 1 && Math.abs(ty - r.p.y) <= 1) { direction([dx, dy]); return; }
+  // Someone to talk to: walk up beside them, then talk, in one click.
+  if ([r.npc, r.onpc].some(n => n && n.x === tx && n.y === ty)) {
+    const path = pathBeside(tx, ty);
+    if (path) { walking = path; walking.talkTo = [tx, ty]; walkStep(); }
+    return;
+  }
   const path = findPath(tx, ty);
   if (path) { walking = path; walkStep(); }
 });
@@ -1015,7 +1029,7 @@ function tipFor(b) {
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found. Only works with no enemies in sight.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
   if (b.dataset.bag) return '<b>Bag</b><div>What you have equipped and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
-  if (b.dataset.auto) return '<b>Auto</b><div>Hold it down to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. Let go to stop.</div>';
+  if (b.dataset.auto) return `<b>Auto</b><div>Hold it down to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. Let go to stop.${settings.auto === 'careful' ? ' With an enemy in sight it takes one turn per press (Careful, in Settings).' : ''}</div>`;
   if (b.dataset.wait) return '<b>Wait</b><div>Let a turn go by. Waiting doesn\'t bring back Health or mana, so it\'s mostly for letting enemies come to you.</div>';
   return '';
 }
@@ -1059,9 +1073,11 @@ function walkStep() {
   if (!walking || !G.run || G.run.over) { walking = null; return; }
   const next = walking.shift();
   if (!next || monAt(next[0], next[1])) { walking = null; return; }
+  const talkTo = walking.talkTo;
   act(() => move(next[0] - G.run.p.x, next[1] - G.run.p.y));
   // Stop as soon as an enemy is in sight, so auto-walk never walks you into a fight.
-  if (!walking.length || enemyInSight()) { walking = null; return; }
+  if (enemyInSight()) { walking = null; return; }
+  if (!walking.length) { walking = null; if (talkTo) setTimeout(() => bumpInto(talkTo), 70); return; }
   setTimeout(walkStep, 70);
 }
 
@@ -1070,7 +1086,7 @@ function walkStep() {
 // the nearest tile you haven't seen yet. One turn at a time, at the pace the
 // turns play back.
 let autoOn = false, autoTimer = 0;
-function autoStart() { if (autoOn || !G.run || G.run.over) return; autoOn = true; walking = null; autoLoop(); }
+function autoStart() { if (autoOn || !G.run || G.run.over || settings.auto === 'off') return; autoOn = true; walking = null; autoLoop(); }
 function autoStop() { autoOn = false; clearTimeout(autoTimer); }
 function autoLoop() {
   if (!autoOn || !G.run || G.run.over || !$('modal').hidden || targeting) { autoStop(); return; }
@@ -1078,6 +1094,8 @@ function autoLoop() {
     const step = autoStep();
     if (!step) { autoStop(); return; }
     act(() => move(step[0], step[1]));
+    // Careful: with an enemy in sight, one turn per press, like auto-walk stopping.
+    if (settings.auto === 'careful' && enemyInSight()) { autoStop(); return; }
   }
   autoTimer = setTimeout(autoLoop, 40);
 }
@@ -1123,6 +1141,20 @@ function findPath(tx, ty) {
   const r = G.run, m = r.map, seen = (x, y) => r.seen[y * m.w + x];
   if (!walkable(tx, ty) || !seen(tx, ty)) return null;
   return straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y), [r.p.x, r.p.y], [[tx, ty]]);
+}
+
+// A path to any tile you've seen next to (x, y), for walking up to someone.
+function pathBeside(x, y) {
+  const r = G.run, m = r.map, seen = (a, b) => r.seen[b * m.w + a], ok = (a, b) => walkable(a, b) && seen(a, b);
+  const goals = [];
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && ok(x + dx, y + dy)) goals.push([x + dx, y + dy]);
+  return goals.length ? straightPath(m.w, m.h, ok, [r.p.x, r.p.y], goals) : null;
+}
+// Walk into whoever's at (x, y), if you ended up next to them.
+function bumpInto([x, y]) {
+  const r = G.run;
+  if (!r || r.over || walking || Math.max(Math.abs(x - r.p.x), Math.abs(y - r.p.y)) !== 1) return;
+  act(() => move(x - r.p.x, y - r.p.y));
 }
 
 // ---- walking in town by tapping ----
@@ -1293,7 +1325,41 @@ $('title').addEventListener('click', e => {
   }
 });
 
-$('hud').addEventListener('click', e => { if (e.target.id === 'toslots' && !G.run) showTitle(); });
+$('hud').addEventListener('click', e => { if (e.target.id === 'toslots' && !G.run) showTitle(); if (e.target.id === 'tosettings') openSettings(); });
+
+// ---- settings: a small page, open from town or a run ----
+const SETTINGS = [
+  { key: 'auto', name: 'Auto', options: [
+    ['on', 'On', 'Hold F or the Auto button and it plays until you let go.'],
+    ['careful', 'Careful', 'The same, except that with an enemy in sight it takes one turn per press.'],
+    ['off', 'Off', 'No Auto button, and F does nothing.']] },
+];
+function openSettings() {
+  autoStop(); walking = null; settingsOpen = true; $('tip').hidden = true;
+  renderSettings();
+  $('closesettings').focus();
+}
+function renderSettings() {
+  $('modal').className = '';
+  $('modal').innerHTML = `<div class="card place settings">
+    <div class="place-head"><h2>Settings</h2><button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></div>
+    <p class="muted small">These are saved for every save slot.</p>
+    ${SETTINGS.map(st => { const now = st.options.find(o => o[0] === settings[st.key]) || st.options[0];
+      return `<h3>${esc(st.name)}</h3><div class="chips">${st.options.map(([v, label]) => `<button class="chip ${settings[st.key] === v ? 'on' : ''}" data-setting="${esc(st.key)}" data-value="${esc(v)}">${esc(label)}</button>`).join('')}</div>
+      <p class="muted small">${esc(now[2])}</p>`; }).join('')}</div>`;
+  $('modal').hidden = false;
+}
+function closeSettings() {
+  settingsOpen = false; $('modal').hidden = true; $('modal').className = '';
+  if (G.run) draw(); else drawTown();
+  $('cv').focus();
+}
+$('modal').addEventListener('click', e => {
+  if (!settingsOpen) return;
+  const b = e.target.closest('button');
+  if (b?.id === 'closesettings' || e.target.id === 'modal') { closeSettings(); return; }
+  if (b?.dataset.setting) { settings[b.dataset.setting] = b.dataset.value; writeSettings(settings); renderSettings(); }
+});
 
 // ---- boot ----
 

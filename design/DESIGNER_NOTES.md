@@ -1463,3 +1463,18 @@ The designer's list, all done:
 - Bag and cottage: two columns now. The picked item's box sits at the top
   of the item column, with what it would replace beside it from 1000px up.
   Nothing picked, no box.
+
+## Settings, click-to-talk in dungeons (2026-12-08)
+
+- Settings live in their own localStorage key (gamerquest-settings), not
+  in a save: they're the player's, not the character's. Opened from a link
+  in the town header and the dungeon facts line, or O.
+- Auto: 'on' (hold to play, as before), 'careful' (after any Auto turn
+  that leaves an enemy in sight, Auto stops; another press is one more
+  turn), 'off' (button hidden, F ignored). Default on.
+- Clicking a quest character or objective character in a dungeon paths to
+  any seen, walkable tile beside them and then bumps into them. Same rules
+  as click-to-walk: stops if an enemy comes into sight.
+- Other settings to consider: the minimap and log folding (now per save),
+  animation speed, reduced motion on or off regardless of the system
+  setting, confirming before taking the stairs.

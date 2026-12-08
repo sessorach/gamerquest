@@ -129,6 +129,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 #modal .card.place .talents h2 { font-size: 15px; margin: 16px 0 6px; }
 .place-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .place-head h2 { flex: 1; margin: 0 !important; }
 .place-head .purse b { font-size: 17px; }
+#modal .card.place.settings { max-width: 460px; } .settings .chips { margin: 4px 0; } .hlinks { display: inline-flex; gap: 14px; margin-left: auto; }
 .town-name { color: var(--amber); font-weight: 700; } .facts b.gold { color: var(--amber); } .facts .good { color: #9fdc8a; }
 .hint { margin: 6px 8px; color: var(--muted); font-size: 14px; text-align: center; }
 .found { text-align: left; margin: 0 auto 14px; width: fit-content; padding-left: 20px; }
@@ -172,7 +173,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .looks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 8px 0 4px; }
 .look { padding: 4px; aspect-ratio: 1; display: grid; place-items: center; } .look img { width: 100%; max-width: 36px; image-rendering: pixelated; }
 .look.sel { border-color: var(--amber); background: #3a2c16; }
-#youform input { flex: 1; min-width: 0; } .facts:has(.toslots) { flex: 1; } .facts .toslots { margin-left: auto; padding: 0; }
+#youform input { flex: 1; min-width: 0; } .facts:has(.toslots) { flex: 1; } .facts .toslots, .facts #tosettings { padding: 0; } #game.run .facts #tosettings { margin-left: auto; }
 .hcols.market { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
 .hcols.market .stock { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .hcols.market .stock .gear:nth-child(2) { border-top: 0; }
 .hcols.board > div > h3:first-child, .hcols.market > div > h3:first-child { margin-top: 4px; } .hcols .chips.tabs { margin: 4px 0 8px; } .hcols h4 { margin: 14px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #a99a84); }
