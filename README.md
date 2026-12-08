@@ -105,3 +105,4 @@ Settled the core design, then built a first playable dungeon run.
 - The Adventurer gets its basics sooner: Throw Rock at level 1, Bandage at 2 and Catch Breath at 3, all inside the first Warren run. Power Strike moves to level 5 and Wild Swing to 7, and there's a new one at level 10, Scramble: hop up to 2 tiles in a straight line, past anything in the way. Six Adventurer abilities by level 10.
 - Bandits and wolves in the Briarwood hit a little harder again, to keep it at two or three tries now the Adventurer starts stronger.
 - Difficulty is now tuned assuming you use every class slot you have. Fixed the testing bot, which had been counting the Adventurer twice.
+- Greyvein is harder: everything in the mine and catacombs hits about 60% harder, and the Hollow Abbot about 30% harder. With two classes out, a first clear should take two or three tries.

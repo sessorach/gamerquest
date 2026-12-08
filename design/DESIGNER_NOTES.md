@@ -1379,3 +1379,18 @@ every class slot they have. Leaving one empty is a choice to make it harder.
   - Greyvein (Adventurer + Warrior + Mage): 1.10, 73 of 80 on the first try.
     The earlier one-class Greyvein numbers (1.40-1.55) weren't the real
     case. Greyvein is easy with two classes out.
+
+## Greyvein to 2-3 runs (2026-12-08)
+
+The designer confirmed the same target as the Briarwood. With two classes
+out (bot: Warrior + Mage) it was 1.10 runs.
+- Damage x1.6 for everything that lives only in Greyvein (Kobold Digger,
+  Kobold Slinger, Tunnel Spider, Skeleton, Ghoul, Restless Spirit), x1.3
+  for the Hollow Abbot. Bats also live in the Warren, so they're unchanged.
+- Tried, 60-70 campaigns each: x1.3/1.15 -> 1.50 runs; x1.5/1.25 -> 2.03;
+  x1.6/1.3 -> 2.57 and 2.79; x1.7/1.35 -> 3.22.
+- Deaths on the first try are mostly on floor 5 (the Abbot's), about 85%,
+  with the rest on floor 4.
+- The Emberwood Staff quest (kill the Abbot holding the staff) gets harder
+  with it. Worth a look in play: a staff-wielding character is weaker in
+  melee by design.
