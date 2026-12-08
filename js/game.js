@@ -125,7 +125,7 @@ export function computeStats(s) {
 
 // Talents that change an ability (only Adventurer's so far). Abilities here are copies, so editing is safe.
 function talentAbility(a, tal) {
-  if (a.id === 'throw' && tal.sling) { a.range += 2; a.stun = 1; a.desc = a.desc.replace(" It's a rock.", " It dazes whatever it hits for 1 turn. It's a rock."); }
+  if (a.id === 'throw' && tal.sling) { a.range += 2; a.stun = 1; a.desc = a.desc.replace(" It's a rock.", " It dazes whatever it hits for 1 turn. It's still a rock."); }
   if (a.id === 'bandage' && tal.bandageHeal) a.heal += tal.bandageHeal;
   if (a.id === 'power' && tal.powerStrike) a.power = Math.round(a.power * (1 + tal.powerStrike) * 100) / 100;
   if (a.id === 'breath' && tal.breath) a.manaGain += tal.breath;

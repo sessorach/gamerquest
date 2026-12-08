@@ -459,10 +459,10 @@ function hallHtml() {
     ? `<div class="hslot shut"><span class="muted small">Slot ${i + 1}</span><span class="muted small">Opens after your ${['first', 'second', 'third'][i]} dungeon clear</span></div>`
     : s.active[i] ? tile(s.active[i], `Slot ${i + 1}`, `<button class="x" data-unslot="${esc(s.active[i])}" title="Take out of the slot" aria-label="Take ${esc(D.classes[s.active[i]].name)} out">✕</button>`)
     : `<div class="hslot empty"><span class="muted small">Slot ${i + 1}</span><span class="muted">Empty. Pick a class from the list to fill it.</span></div>`)];
-  const list = ids.map(id => { const c = D.classes[id], have = id === 'adventurer' || s.unlocked.includes(id), i = s.active.indexOf(id);
-    const tag = id === 'adventurer' ? 'always' : i >= 0 ? `slot ${i + 1}` : have ? '' : 'locked';
-    return `<button class="hcls ${hallSel === id ? 'sel' : ''} ${have ? '' : 'locked'}" data-pick="${esc(id)}"><span class="dot" style="background:${esc(c.color)}"></span>
-      <span class="grow">${esc(c.name)}${have ? ` ${lvl(id)}` : ''}</span>${tag ? `<span class="muted small">${tag}</span>` : ''}</button>`; }).join('');
+  const list = ids.map(id => { const c = D.classes[id], i = s.active.indexOf(id);
+    const tag = id === 'adventurer' ? 'always' : i >= 0 ? `slot ${i + 1}` : '';
+    return `<button class="hcls ${hallSel === id ? 'sel' : ''}" data-pick="${esc(id)}"><span class="dot" style="background:${esc(c.color)}"></span>
+      <span class="grow">${esc(c.name)} ${lvl(id)}</span>${tag ? `<span class="muted small">${tag}</span>` : ''}</button>`; }).join('');
   const more = Object.keys(D.classes).some(id => id !== 'adventurer' && !s.unlocked.includes(id));
   const hint = s.unlocked.length ? `The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level.${more ? ' There are more classes to earn out in the dungeons.' : ''}`
     : "For now you're just an Adventurer. Clear the Goblin Warren and you'll get your first proper class.";

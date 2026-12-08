@@ -1501,3 +1501,15 @@ The designer's list, all done:
 - Found while testing: a Briarwood run with only the Mage out (Adventurer
   plus Mage) takes about 12.7 runs to first clear in the bot, before and
   after the aiming change. Raised with the designer.
+
+## Publishing, Sling text (2026-12-08)
+
+- The designer plays from the GitHub repo, so the claude.ai artifact is
+  no longer republished after each change. Pushing to the branch is the
+  release.
+- Sling: Throw Rock's description keeps Sling's sentence and ends "It's
+  still a rock." Range in the text follows the talent (5, or 7 with it).
+- Next up, once bows are settled: talent trees for the Warrior, Mage and
+  Priest. The designer suggested tiers that open by class level, with the
+  locked tier saying which level opens it (now tiers open by points spent
+  in the tree).
