@@ -51,13 +51,26 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
 .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 14px; }
 #stage { position: relative; overflow: hidden; }
 #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
-#log { position: absolute; left: 10px; bottom: 8px; max-width: min(520px, 90%); font-size: 14px; pointer-events: none; text-shadow: 0 1px 2px #000, 0 0 6px #000; }
+#logbox { position: absolute; left: 10px; bottom: 8px; max-width: min(520px, 90%); pointer-events: none; }
+#log { font-size: 14px; text-shadow: 0 1px 2px #000, 0 0 6px #000; }
+#logbtn, #side { display: none; }
+/* In a dungeon: Health and mana sit above the ability bar, the minimap and
+   objectives top left, the log top right; each panel folds up. */
+#game.run { grid-template-rows: 1fr auto auto; } #game.run #stage { order: 1; } #game.run #bar { order: 3; border-top: 0; }
+#game.run #hud { order: 2; border-bottom: 0; border-top: 1px solid var(--line); padding-bottom: 2px; }
+#game.run #side { display: flex; position: absolute; left: 10px; top: 10px; flex-direction: column; align-items: flex-start; gap: 8px; max-width: min(300px, 44%); }
+#game.run #logbox { left: auto; bottom: auto; right: 10px; top: 10px; width: min(400px, 46%); background: rgba(11,9,8,.78); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px 6px; }
+#game.run #logbtn { display: block; pointer-events: auto; }
+#game.run #log { font-size: 13px; } #logbox.shut, #minibox.shut { width: auto; padding-bottom: 4px; }
+#minibox { background: rgba(11,9,8,.82); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px 6px; }
+#mini { display: block; margin-top: 4px; image-rendering: pixelated; }
+.panelbtn { background: none; border: 0; padding: 0 2px; font-size: 12px; font-weight: 600; color: var(--amber); } .panelbtn kbd { font-size: 10px; }
 #log div { opacity: .75; } #log div:last-child { opacity: 1; }
 #log .bad { color: #ff8a7a; } #log .good { color: #9fdc8a; } #log .loot { color: #f0d070; } #log .crit { color: #ffb347; font-weight: 700; } #log .big { color: #fff; font-weight: 600; }
-#track { position: absolute; left: 10px; top: 10px; max-width: min(300px, 44%); background: rgba(11,9,8,.78); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+#track { background: rgba(11,9,8,.78); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
 #track h4 { margin: 0 0 2px; font-size: 12px; color: var(--amber); } #track h4 kbd, #track p kbd { font-size: 10px; } #track p { margin: 0; }
 #track ul { margin: 0; padding-left: 16px; } #track li { margin: 2px 0; } #track .n { color: var(--amber); font-weight: 600; } #track .obj { color: #f0d070; } #track .done { color: #9fd89a; }
-@media (max-width: 600px) { #track { font-size: 12px; max-width: 58%; } }
+@media (max-width: 600px) { #track { font-size: 12px; } #game.run #side { max-width: 48%; } #game.run #logbox { width: 48%; } #game.run #log { font-size: 12px; } }
 #prompt { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #000c; border: 1px solid var(--amber); padding: 6px 14px; border-radius: 6px; }
 #bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: var(--panel); border-top: 1px solid var(--line); justify-content: center; }
 .ab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 74px; min-height: 58px; padding: 6px 8px; }
@@ -133,6 +146,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .hslot.sel { border-color: var(--amber); } .hslot.shut, .hslot.empty { border-style: dashed; } .hslot.shut { opacity: .6; }
 .hslot:has(.hpick) { padding: 0; } .hpick { display: flex; flex-direction: column; gap: 4px; text-align: left; background: none; border: 0; padding: 8px 12px; width: 100%; height: 100%; }
 .hslot .x { position: absolute; top: 6px; right: 6px; padding: 0 8px; min-height: 28px; }
+.hcols.two { grid-template-columns: minmax(200px, 260px) 1fr; } .hcols.two.talentsTab { grid-template-columns: 1fr minmax(220px, 300px); }
 .hcols { display: grid; grid-template-columns: minmax(170px, 210px) minmax(280px, 1fr) minmax(320px, 1.25fr); gap: 20px; align-items: start; }
 .hlist { display: flex; flex-direction: column; gap: 6px; } .hcls { display: flex; align-items: center; gap: 8px; text-align: left; min-height: 40px; }
 .hcls.sel { border-color: var(--amber); background: #3a2c16; } .hcls.locked { opacity: .55; }
@@ -182,6 +196,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 @media (max-width: 700px) { .hcols.home { grid-template-columns: 1fr; } .hstash { order: 1; } .hdetail { order: 2; } .hworn { order: 3; } }
 @media (max-width: 700px) { .bag .hworn { order: 0; } .bag .hstash { order: 1; } .bag .hdetail { order: 2; } .doll { max-width: none; } }
 @media (max-width: 1000px) { .hcols { grid-template-columns: 1fr 1fr; } .hcols > :first-child { grid-column: 1 / -1; } .hlist { flex-direction: row; overflow-x: auto; } .hcls { flex: none; } }
+@media (max-width: 1000px) { .hcols.two, .hcols.two.talentsTab { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .hfacts { order: 9; flex-basis: 100%; } .hcols { grid-template-columns: 1fr; } .hslots { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .meter { width: 140px; } .ab { min-width: 60px; } .tier { grid-template-columns: 1fr; gap: 4px; } .tier .need { padding-top: 4px; } }
 </style>
@@ -190,7 +205,10 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 <section id="title" hidden></section>
 <section id="game" hidden>
   <header id="hud"></header>
-  <main id="stage"><canvas id="cv" tabindex="0" aria-label="Dungeon map"></canvas><div id="log"></div><div id="track" hidden></div><div id="prompt" hidden></div></main>
+  <main id="stage"><canvas id="cv" tabindex="0" aria-label="Dungeon map"></canvas>
+    <div id="side"><div id="minibox"><button class="panelbtn" id="mapbtn" aria-expanded="true">Map</button><canvas id="mini" aria-label="Minimap"></canvas></div><div id="track" hidden></div></div>
+    <div id="logbox"><button class="panelbtn" id="logbtn" aria-expanded="true">Log</button><div id="log"></div></div>
+    <div id="prompt" hidden></div></main>
   <footer id="bar"></footer>
 </section>
 <div id="modal" hidden></div>

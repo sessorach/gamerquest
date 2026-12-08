@@ -121,7 +121,7 @@ export function computeStats(s) {
 
 // Talents that change an ability (only Adventurer's so far). Abilities here are copies, so editing is safe.
 function talentAbility(a, tal) {
-  if (a.id === 'throw' && tal.sling) { a.range += 2; a.stun = 1; a.desc += ' It dazes whatever it hits for 1 turn.'; }
+  if (a.id === 'throw' && tal.sling) { a.range += 2; a.stun = 1; a.desc = a.desc.replace(" It's a rock.", " It dazes whatever it hits for 1 turn. It's a rock."); }
   if (a.id === 'bandage' && tal.bandageHeal) a.heal += tal.bandageHeal;
   if (a.id === 'power' && tal.powerStrike) a.power = Math.round(a.power * (1 + tal.powerStrike) * 100) / 100;
   if (a.id === 'breath' && tal.breath) a.manaGain += tal.breath;
@@ -130,8 +130,9 @@ function talentAbility(a, tal) {
 // An ability's description with its numbers filled in: {range}, {heal} and the
 // like are read from the ability, and {more} is how much harder than a normal hit.
 export function abilityDesc(a) {
-  const more = a.power ? Math.round((a.power - 1) * 100) : 0;
-  return a.desc.replace(/\{(\w+)\}/g, (_, k) => k === 'more' ? more : a[k] ?? `{${k}}`);
+  // {pct}: the hit as a share of weapon damage (130 for power 1.3); {more}: how much over 100.
+  const pct = a.power ? Math.round(a.power * 100) : 0;
+  return a.desc.replace(/\{(\w+)\}/g, (_, k) => k === 'pct' ? pct : k === 'more' ? pct - 100 : a[k] ?? `{${k}}`);
 }
 
 // ---- helpers ----

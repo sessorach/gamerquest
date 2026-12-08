@@ -106,3 +106,6 @@ Settled the core design, then built a first playable dungeon run.
 - Bandits and wolves in the Briarwood hit a little harder again, to keep it at two or three tries now the Adventurer starts stronger.
 - Difficulty is now tuned assuming you use every class slot you have. Fixed the testing bot, which had been counting the Adventurer twice.
 - Greyvein is harder: everything in the mine and catacombs hits about 60% harder, and the Hollow Abbot about 30% harder. With two classes out, a first clear should take two or three tries.
+- Dungeon screen rearranged: Health and mana sit just above the ability bar, the minimap and your objectives are top left, and the log is top right. Each folds up with its own button (or N, J and L). The Map button on the bar is gone, since the minimap has its own now.
+- The training hall has three tabs: Classes, Ability bar, and Talents and builds. It only lists classes you've earned.
+- Ability descriptions are plainer: weapon attacks say how hard they hit as a percentage ("for 130% weapon damage"), and the jokes at the end are gone, except Throw Rock's.

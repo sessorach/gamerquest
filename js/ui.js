@@ -5,7 +5,7 @@ import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, 
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, abilityDesc, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves } from './save.js';
-import { render, renderTown, view, loadSprites, anim, iconURL, playerCell } from './render.js';
+import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
 import { itemLines, rarityColor, sellPrice, slotsFor, canReforge, wear, twoHanded } from './gear.js';
@@ -47,6 +47,7 @@ function showTown(note = '', spawn = null) {
 }
 
 function drawTown() {
+  $('game').classList.remove('run');
   const s = G.save, t = G.town, L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
   $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>${s.name ? `<span>${esc(s.name)}</span>` : ''}
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
@@ -262,7 +263,7 @@ function helpHtml() {
   return `<ul class="help">
       <li><kbd>WASD</kbd> or the arrow keys move you, with <kbd>Q E Z C</kbd> for diagonals, or click (or tap) where you want to go. On a phone, press and hold a button on the bar to see what it does.</li>
       <li>Walk into an enemy to hit it. <kbd>1</kbd>–<kbd>8</kbd> use your abilities.</li>
-      <li><kbd>H</kbd> drinks a Health Potion and <kbd>M</kbd> a Mana Potion. <kbd>T</kbd> reads an Escape Scroll, which takes you home with everything you've found, but only once there are no enemies in sight. <kbd>B</kbd> opens your bag, where changing gear is free and the dungeon waits for you. <kbd>N</kbd> shows or hides the minimap, and <kbd>J</kbd> your objectives.</li>
+      <li><kbd>H</kbd> drinks a Health Potion and <kbd>M</kbd> a Mana Potion. <kbd>T</kbd> reads an Escape Scroll, which takes you home with everything you've found, but only once there are no enemies in sight. <kbd>B</kbd> opens your bag, where changing gear is free and the dungeon waits for you. <kbd>N</kbd> folds up the minimap, <kbd>J</kbd> your objectives and <kbd>L</kbd> the log.</li>
       <li>A spare weapon can go in your off hand instead of a shield or tome. Then every basic attack and weapon ability is two hits, your main hand and then the off hand for 40% of its damage, and each hit can crit or trigger anything that happens on a hit. Armor counts against each hit, though. Two-handed weapons take both hands: a greataxe or maul lands one much bigger hit, and a staff is for casters. A tome in the off hand is a smaller dose of what a staff does.</li>
       <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. To talk to someone, walk into them; people here are used to it.</li>
       <li>Mana comes back a little on the stairs down and when you level up. The rest comes from your classes (a Warrior makes it by getting hit) and a few abilities and staves, never from wandering around or waiting. Health doesn't come back by itself at all, which is what the potions are for.</li>
@@ -394,17 +395,18 @@ function jobsHtml(d) {
 }
 
 // ---- training hall: a full-screen page ----
-// Your build along the top (Adventurer plus three slots), every class down the
-// left to flip through, the picked class in the middle, its talent tree on the
-// right, and the ability bar and saved builds underneath.
+// Your build along the top (Adventurer plus three slots), then three tabs:
+// Classes (the ones you have, and the picked one's card), Ability bar, and
+// Talents and builds (the picked class's tree and your saved builds).
 const PAGES = new Set(['hall', 'home', 'board', 'market']);
-let hallSel = null;
+let hallSel = null, hallTab = 'classes';
 
 // The quest that gives a class, if any: how a locked class says where it comes from.
 const unlockQuest = id => Object.values(D.quests).find(q => q && q.reward?.classes?.includes(id));
 function hallClasses() {
   const s = G.save;
-  return Object.keys(D.classes).filter(id => id === 'adventurer' || s.unlocked.includes(id) || unlockQuest(id));
+  // Only classes you have: the rest stay a surprise until you earn them.
+  return Object.keys(D.classes).filter(id => id === 'adventurer' || s.unlocked.includes(id));
 }
 function hallPick(step) {
   const ids = hallClasses(), i = ids.indexOf(hallSel);
@@ -433,15 +435,20 @@ function hallHtml() {
     const tag = id === 'adventurer' ? 'always' : i >= 0 ? `slot ${i + 1}` : have ? '' : 'locked';
     return `<button class="hcls ${hallSel === id ? 'sel' : ''} ${have ? '' : 'locked'}" data-pick="${esc(id)}"><span class="dot" style="background:${esc(c.color)}"></span>
       <span class="grow">${esc(c.name)}${have ? ` ${lvl(id)}` : ''}</span>${tag ? `<span class="muted small">${tag}</span>` : ''}</button>`; }).join('');
-  const hint = s.unlocked.length ? "The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level."
-    : "For now you're just an Adventurer, which is about as impressive as it sounds. Clear the Goblin Warren and you'll get your first proper class.";
+  const more = Object.keys(D.classes).some(id => id !== 'adventurer' && !s.unlocked.includes(id));
+  const hint = s.unlocked.length ? `The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level.${more ? ' There are more classes to earn out in the dungeons.' : ''}`
+    : "For now you're just an Adventurer. Clear the Goblin Warren and you'll get your first proper class.";
+  const L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
+  const tabs = [['classes', 'Classes'], ['bar', 'Ability bar'], ['talents', `Talents and builds${left > 0 ? ` (${left})` : ''}`]];
+  const body = {
+    classes: `<div class="hcols two"><div><h3>Classes</h3><div class="hlist">${list}</div><p class="muted small">${hint}</p></div>
+      <div>${hallActions(hallSel)}${classCard(hallSel)}</div></div>`,
+    bar: `<div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().filter(Boolean).length} / ${BAR_SIZE}</span></h3>${barHtml()}</div>`,
+    talents: `<div class="hcols two talentsTab"><div class="talents">${talentsHtml(L, hallSel)}</div><div class="hbuilds">${buildsHtml()}</div></div>`,
+  }[hallTab];
   return `<div class="hslots">${slots.join('')}</div>
-    <div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().filter(Boolean).length} / ${BAR_SIZE}</span></h3>${barHtml()}</div>
-    <div class="hcols">
-      <div><h3>Classes</h3><div class="hlist">${list}</div><p class="muted small">${hint}</p><div class="hbuilds">${buildsHtml()}</div></div>
-      <div>${hallActions(hallSel)}${classCard(hallSel)}</div>
-      <div class="talents">${talentsHtml(levelFor(s.totalXp), hallSel)}</div>
-    </div>`;
+    <div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${hallTab === id ? 'on' : ''}" data-htab="${id}">${esc(name)}</button>`).join('')}</div>
+    ${body}`;
 }
 
 // What you can do with the class you're looking at: put it in, swap it for one that's in, or take it out.
@@ -658,6 +665,7 @@ $('modal').addEventListener('click', e => {
   }
   if (b.dataset.treset) { resetTree(s, b.dataset.treset); writeSave(s); refresh(); return; }
   if (b.dataset.pick) { hallSel = b.dataset.pick; renderPlace(); return; }
+  if (b.dataset.htab) { hallTab = b.dataset.htab; renderPlace(); return; }
   if (b.dataset.hsel) {
     homeSel = homeSel === b.dataset.hsel ? null : b.dataset.hsel; renderPlace();
     if (homeSel && innerWidth <= 700) document.querySelector('.hdetail')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -741,11 +749,18 @@ function draw() {
     `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
     `<button class="ab item" data-auto="1"><kbd>F</kbd><b>Auto</b></button>` +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
-    `<button class="ab item ${G.save.minimap ? 'on' : ''}" data-map="1"><kbd>N</kbd><b>Map</b></button>` +
     (onStairs ? `<button class="ab go" data-go="1"><kbd>Enter</kbd><b>${r.portal ? 'Go home' : 'Descend'}</b></button>` : '');
   $('prompt').textContent = targeting ? `${targeting.name}: ${reach(targeting).toLowerCase()}. Pick a direction with the keys or a click, or Esc to cancel.` : '';
   $('prompt').hidden = !targeting;
-  $('log').innerHTML = r.log.slice(-6).map(l => `<div class="${l.cls}">${esc(l.msg)}</div>`).join('');
+  $('game').classList.add('run');
+  // The panels: minimap (N) top left over the objectives (J), the log (L) top right.
+  const k = key => touchy ? '' : ` <kbd>${key}</kbd>`, mapOn = !!G.save.minimap, logOn = G.save.showLog ?? true;
+  $('mapbtn').innerHTML = `Map ${mapOn ? '▾' : '▸'}${k('N')}`; $('mapbtn').setAttribute('aria-expanded', mapOn);
+  $('mini').hidden = !mapOn; $('minibox').classList.toggle('shut', !mapOn);
+  if (mapOn) drawMinimap($('mini'), r);
+  $('logbtn').innerHTML = `Log ${logOn ? '▾' : '▸'}${k('L')}`; $('logbtn').setAttribute('aria-expanded', logOn);
+  $('logbox').classList.toggle('shut', !logOn);
+  $('log').innerHTML = logOn ? r.log.slice(-6).map(l => `<div class="${l.cls}">${esc(l.msg)}</div>`).join('') : '';
   const tr = trackHtml();
   $('track').innerHTML = tr; $('track').hidden = !tr;
   if (lastHp !== null && r.hp < lastHp) { const m = $('hud').querySelector('.hp'); m.classList.add('hurt'); }
@@ -858,6 +873,7 @@ document.addEventListener('keydown', e => {
   if (e.code === 'KeyB') { e.preventDefault(); openBag(); return; }
   if (e.code === 'KeyN') { e.preventDefault(); toggleMap(); return; }
   if (e.code === 'KeyJ') { e.preventDefault(); toggleTracker(); return; }
+  if (e.code === 'KeyL') { e.preventDefault(); toggleLog(); return; }
   if (e.code === 'Space' || e.code === 'Period' || e.code === 'Numpad5') { e.preventDefault(); act(wait); return; }
   if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); act(interact); return; }
   for (const [id, c] of Object.entries(D.items.consumables)) if (e.code === `Key${c.key}`) { e.preventDefault(); act(() => usePotion(id)); return; }
@@ -886,6 +902,9 @@ $('bar').addEventListener('click', e => {
 });
 
 function toggleMap() { G.save.minimap = !G.save.minimap; saveRun(); draw(); }
+function toggleLog() { G.save.showLog = !(G.save.showLog ?? true); saveRun(); draw(); }
+$('mapbtn').addEventListener('click', () => { if (G.run) toggleMap(); });
+$('logbtn').addEventListener('click', () => { if (G.run) toggleLog(); });
 
 // Click a tile: with an ability picked, aim it that way; next to you, step or
 // attack; further away, walk there until something comes into view.
@@ -894,8 +913,6 @@ $('cv').addEventListener('click', e => {
   const r = G.run;
   if (!r || r.over) return;
   const rect = $('cv').getBoundingClientRect();
-  const mx = e.clientX - rect.left, my = e.clientY - rect.top, mm = view.mini;
-  if (mm && mx >= mm.x && mx <= mm.x + mm.w && my >= mm.y && my <= mm.y + mm.h) return; // a tap on the minimap isn't a move
   const tx = Math.floor((e.clientX - rect.left + view.ox) / view.ts), ty = Math.floor((e.clientY - rect.top + view.oy) / view.ts);
   const dx = Math.sign(tx - r.p.x), dy = Math.sign(ty - r.p.y);
   if (targeting) { if (dx || dy) direction([dx, dy]); return; }
@@ -972,7 +989,6 @@ function tipFor(b) {
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found. Only works with no enemies in sight.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
-  if (b.dataset.map) return '<b>Map</b><div>Shows or hides the minimap, which keeps track of where you\'ve been, the stairs and anything else you\'ve spotted, and any enemies in sight right now.</div>';
   if (b.dataset.bag) return '<b>Bag</b><div>What you\'re wearing and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
   if (b.dataset.auto) return '<b>Auto</b><div>Hold it down to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Let go to stop.</div>';
   if (b.dataset.wait) return '<b>Wait</b><div>Let a turn go by. Waiting doesn\'t bring back Health or mana, so it\'s mostly for letting enemies come to you.</div>';

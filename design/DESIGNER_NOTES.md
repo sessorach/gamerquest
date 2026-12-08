@@ -1394,3 +1394,24 @@ out (bot: Warrior + Mage) it was 1.10 runs.
 - The Emberwood Staff quest (kill the Abbot holding the staff) gets harder
   with it. Worth a look in play: a staff-wielding character is weaker in
   melee by design.
+
+## UI pass: dungeon layout, hall tabs, plainer ability text (2026-12-08)
+
+The designer's list, all done:
+- Training hall hides classes you haven't earned (a line says there are more
+  to earn). Three tabs under the slot strip: Classes, Ability bar, Talents
+  and builds (with points to spend in the tab name).
+- Ability descriptions: no flavor line at the end, except Throw Rock's "It's
+  a rock." (Sling's extra line now goes in before it, so the joke stays
+  last). Weapon hits read "for {pct}% weapon damage". Bandage's "about what
+  you'd expect from a strip of old shirt" and the hall's "about as impressive
+  as it sounds" were the repeated pattern; both gone.
+- Dungeon: Health, mana and the run facts moved above the ability bar. The
+  minimap has its own small canvas in a top-left panel with the objectives
+  under it; the log is a panel top right. Map (N), Objectives (J) and Log (L)
+  each fold to a one-line header. Only in dungeons (#game.run); town keeps
+  its header and its message bottom left.
+- Shaded tiles: sight is a circle of about 8.5 tiles, cut off by walls and
+  trees along straight lines from you. Shaded tiles are ones you've seen but
+  can't see now: room corners past the circle, and walls round a doorway
+  edge. Explained to the designer; no change yet.

@@ -6,8 +6,7 @@ import { D, STAMP } from './data.js';
 import { G, DIRS, abilityPath, blast, monAt } from './game.js';
 import { WALL, BUSH } from './map.js';
 
-// mini: where the minimap was drawn ({x, y, w, h} in CSS pixels), or null; clicks there don't move you.
-export const view = { ts: 32, ox: 0, oy: 0, mini: null };
+export const view = { ts: 32, ox: 0, oy: 0 };
 
 // ---- sprites ----
 
@@ -239,7 +238,6 @@ export function render(cv, aim, now = performance.now()) {
 
   if (aim) drawAim(ctx, aim, ts, ox, oy);
   const busy = drawFx(ctx, r, ts, ox, oy, W, H, now);
-  view.mini = G.save.minimap ? drawMinimap(ctx, r, W) : null;
   // Quest markers: someone with a job for you, or waiting on what you've found.
   const s = G.save, qn = r.npc && D.quests[r.npc.id], o = r.objective;
   const nm = qn && !s.quests[r.npc.id] ? '!' : '';
@@ -312,7 +310,7 @@ export function renderTown(cv, t) {
   const fitX = t.w * ts <= W, fitY = t.h * ts <= H;
   const ox = fitX ? (t.w * ts - W) / 2 : Math.max(0, Math.min(t.w * ts - W, t.p.x * ts + ts / 2 - W / 2));
   const oy = fitY ? (t.h * ts - H) / 2 : Math.max(0, Math.min(t.h * ts - H, t.p.y * ts + ts / 2 - H / 2));
-  Object.assign(view, { ts, ox, oy, mini: null });
+  Object.assign(view, { ts, ox, oy });
   ctx.fillStyle = '#0b0908';
   ctx.fillRect(0, 0, W, H);
   const at = (x, y) => [x * ts - ox, y * ts - oy];
@@ -357,24 +355,23 @@ export function renderTown(cv, t) {
   if (t.say) bubble(ctx, t.say, (t.say.x + 0.5) * ts - ox, t.say.y * ts - oy, W);
 }
 
-// The minimap, top right: what you've explored, landmarks you've seen,
-// enemies in sight right now, and you.
-function drawMinimap(ctx, r, W) {
-  const m = r.map, c = W < 700 ? 2 : 3, pad = 5, w = m.w * c, h = m.h * c;
-  const x0 = W - w - pad - 10, y0 = 10;
-  ctx.fillStyle = 'rgba(11,9,8,.82)';
-  ctx.fillRect(x0 - pad, y0 - pad, w + 2 * pad, h + 2 * pad);
-  ctx.strokeStyle = '#3a3026';
-  ctx.strokeRect(x0 - pad + 0.5, y0 - pad + 0.5, w + 2 * pad - 1, h + 2 * pad - 1);
+// The minimap, in its own little canvas in the top-left panel: what you've
+// explored, landmarks you've seen, enemies in sight right now, and you.
+export function drawMinimap(cv, r) {
+  const m = r.map, c = innerWidth < 700 ? 2 : 3, w = m.w * c, h = m.h * c, dpr = window.devicePixelRatio || 1;
+  if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; cv.style.width = `${w}px`; cv.style.height = `${h}px`; }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
   const [floor, wall] = m.forest ? ['#3d5532', '#1c2a16'] : m.style === 'crypt' ? ['#5c5f6c', '#24252c'] : ['#6a5a46', '#2c251d'];
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
     const i = y * m.w + x;
     if (!r.seen[i]) continue;
     ctx.fillStyle = m.t[i] === WALL ? wall : m.t[i] === BUSH ? '#2f4a26' : floor;
-    ctx.fillRect(x0 + x * c, y0 + y * c, c, c);
+    ctx.fillRect(x * c, y * c, c, c);
   }
   // Landmarks get a slightly bigger dot than one tile so they stand out.
-  const dot = (x, y, color, k = 1.6) => { ctx.fillStyle = color; const s = c * k; ctx.fillRect(x0 + x * c + c / 2 - s / 2, y0 + y * c + c / 2 - s / 2, s, s); };
+  const dot = (x, y, color, k = 1.6) => { ctx.fillStyle = color; const s = c * k; ctx.fillRect(x * c + c / 2 - s / 2, y * c + c / 2 - s / 2, s, s); };
   const seen = p => p && r.seen[p.y * m.w + p.x];
   if (seen(r.stairs)) dot(r.stairs.x, r.stairs.y, '#e8c050', 2);
   if (r.portal) dot(r.portal.x, r.portal.y, '#b48cff', 2);
@@ -383,7 +380,6 @@ function drawMinimap(ctx, r, W) {
   if (seen(r.onpc)) dot(r.onpc.x, r.onpc.y, r.onpc.color);
   for (const mo of r.monsters) if (r.vis[mo.y * m.w + mo.x]) dot(mo.x, mo.y, '#ff5a4a', mo.def.boss ? 2.2 : 1.4);
   dot(r.p.x, r.p.y, '#4fe3c1', 2);
-  return { x: x0 - pad, y: y0 - pad, w: w + 2 * pad, h: h + 2 * pad };
 }
 
 // Every direction the ability could go, like a sea mine's spikes, with the
