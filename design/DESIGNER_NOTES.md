@@ -1449,3 +1449,17 @@ The designer's list, all done:
   levels. 64px wide on phones so the row still fits.
 - Bag and cottage: under the stats, a row per class with name and level,
   a bar, and "X of Y XP" counted from the start of the level.
+
+## Two rings, item details above the list (2026-12-08)
+
+- A second ring slot, `ring2`. Items still have slot "ring"; slotsFor gives
+  both ring slots, like a one-hander gets both hands. equipSlots() is the
+  full list (D.gear.slots stays the list of item kinds, for gambling and
+  filters). Labels: Left ring / Right ring; buttons "Equip on left hand".
+- Doll grid, mirrored: amulet helmet gloves / weapon you offhand / ring
+  chest ring2 / . boots .
+- Bot check with two rings: Briarwood 2.23 runs to first clear (Warrior),
+  Greyvein 2.47 (Warrior and Mage). No retune.
+- Bag and cottage: two columns now. The picked item's box sits at the top
+  of the item column, with what it would replace beside it from 1000px up.
+  Nothing picked, no box.

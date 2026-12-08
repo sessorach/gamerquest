@@ -116,3 +116,5 @@ Settled the core design, then built a first playable dungeon run.
 - Gear wording is the same everywhere: you equip and unequip items, and what you're wearing is "equipped".
 - Coming into town, from a run or when the game starts, the town fades in from where you're standing in a widening diamond. It's skipped if your system asks for reduced motion.
 - Small XP bars sit next to Health and mana in the dungeon, one per class you have out, in the class's colour, stacked to the same height. They fill as you earn XP. The bag and your cottage show the numbers for each class ("70 of 100 XP").
+- You can equip two rings, one on each hand. The paper doll is mirrored now: amulet, helmet and gloves along the top, your hands either side of you, a ring on each side of your chest, and boots at the bottom.
+- In the bag and your cottage, the item you pick shows at the top of the item list, with its Equip buttons right above what you clicked. What it would replace sits beside it on a wide screen, and below it on a narrow one.

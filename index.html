@@ -160,7 +160,9 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .build { padding: 2px 0; } .build button.grow { text-align: left; } .build.on button.grow { border-color: var(--amber); background: #3a2c16; }
 #bsave input, #youform input { flex: 1 1 120px; font: inherit; color: var(--ink); background: #120f0c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 36px; }
 #modal .card.place.home .place-head { gap: 8px 16px; }
-.hcols.home { grid-template-columns: minmax(300px, 360px) minmax(260px, 1fr) minmax(300px, 1fr); }
+.hcols.home { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); }
+@media (min-width: 1000px) { .dpair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .dnow > .vs:first-child { border-top: 0; margin-top: 0; } .dnow { border-left: 1px solid var(--line); padding-left: 20px; } }
+.hstash > .hdetail { border: 1px solid var(--line); border-radius: 8px; padding: 2px 14px 12px; margin: 4px 0 10px; background: #15110d; }
 .hcols.board, .hcols.market { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 #title { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
 .titlecard { width: min(560px, 100%); } .titlecard h1 { font-size: 44px; margin: 0; color: var(--amber); letter-spacing: .02em; }
@@ -180,7 +182,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .wslot { display: flex; align-items: center; gap: 10px; text-align: left; padding: 6px 10px; min-height: 52px; } .wslot.sel, .sitem.sel { outline: 2px solid var(--amber); outline-offset: 1px; }
 .icon { width: 32px; height: 32px; flex: none; image-rendering: pixelated; display: inline-grid; place-items: center; } .icon.glyph { font-weight: 700; font-size: 20px; }
 .facts2 { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 14px; } .facts2 dt { color: var(--muted); } .facts2 dd { margin: 0; }
-.doll { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "amulet helmet ring" "weapon you offhand" "gloves chest boots"; gap: 6px; max-width: 360px; }
+.doll { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "amulet helmet gloves" "weapon you offhand" "ring chest ring2" ". boots ."; gap: 6px; max-width: 360px; }
 .dslot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; min-height: 84px; border-width: 2px; background: #120f0c; min-width: 0; }
 .dslot .icon { width: 36px; height: 36px; } .dslot.empty .icon { border: 1px dashed var(--line); border-radius: 6px; } .dslot.empty { opacity: .7; }
 .dslot .dname { font-size: 12px; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

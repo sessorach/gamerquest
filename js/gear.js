@@ -11,8 +11,11 @@ const uid = () => `${Date.now().toString(36)}-${(counter++).toString(36)}-${Math
 // With nothing in your weapon slot you fight bare-handed, for the damage in data/items.json.
 export const unarmedDamage = () => [...D.items.unarmed.damage];
 
-// Where an item can be worn. A one-handed weapon also fits the offhand slot (dual wielding).
-export const slotsFor = it => it.slot === 'weapon' && !twoHanded(it) ? ['weapon', 'offhand'] : [it.slot];
+// Where an item can be equipped. A one-handed weapon also fits the offhand slot
+// (dual wielding), and a ring fits either ring slot.
+export const slotsFor = it => it.slot === 'weapon' && !twoHanded(it) ? ['weapon', 'offhand'] : it.slot === 'ring' ? ['ring', 'ring2'] : [it.slot];
+// Every equipment slot: the item slots, plus a second ring.
+export const equipSlots = () => [...D.gear.slots, 'ring2'];
 // A two-handed weapon (a staff) needs the offhand slot empty.
 export const twoHanded = it => !!(it && D.gear.bases[it.base]?.twoHanded);
 
