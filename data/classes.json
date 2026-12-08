@@ -8,7 +8,7 @@
       {"id": "throw", "anim": "rock", "name": "Throw Rock", "level": 1, "mana": 2, "cooldown": 2, "shape": "line", "range": 5, "power": 1,
         "desc": "Throw a rock at an enemy up to {range} tiles away, for {pct}% weapon damage. It's a rock." },
       {"id": "bandage", "name": "Bandage", "level": 2, "mana": 3, "cooldown": 2, "shape": "self", "heal": 4,
-        "desc": "Heal {heal} Health." },
+        "desc": "Heal {heal} Health. The amount grows with your character level." },
       {"id": "breath", "name": "Catch Breath", "level": 3, "mana": 0, "killRecharge": 3, "shape": "self", "manaGain": 3,
         "desc": "Gain {manaGain} mana. Instead of recharging over time, it comes back once you've killed 3 more things." },
       {"id": "power", "name": "Power Strike", "level": 5, "mana": 3, "cooldown": 0, "shape": "melee", "power": 1.3,
@@ -31,13 +31,13 @@
       {"id": "iron", "name": "Iron Strike", "level": 1, "mana": 4, "cooldown": 2, "shape": "melee", "power": 1.3, "guard": 0.5,
         "desc": "Hit an adjacent enemy for {pct}% weapon damage and keep half the damage as Guard, which takes hits before your Health does." },
       {"id": "warcry", "name": "War Cry", "level": 3, "mana": 4, "cooldown": 10, "shape": "shout", "radius": 3, "weaken": {"mult": 0.7, "turns": 5},
-        "desc": "Every enemy you can see within 3 tiles hits 30% softer for 5 turns." },
+        "desc": "Every enemy you can see within {radius} tiles hits 30% softer for {weaken.turns} turns." },
       {"id": "brace", "name": "Brace", "level": 6, "mana": 4, "cooldown": 10, "shape": "self", "brace": {"mult": 0.5, "turns": 3, "mana": 1},
-        "desc": "For 3 turns, take half damage from every hit, and get 1 mana back each time something lands one." },
+        "desc": "For {brace.turns} turns, take half damage from every hit, and get 1 mana back each time something lands one." },
       {"id": "charge", "name": "Charge", "level": 10, "mana": 5, "cooldown": 5, "shape": "charge", "range": 5, "power": 1.5, "stun": 1,
-        "desc": "Run at the first enemy in a line, up to {range} tiles away, and hit it for {pct}% weapon damage. It's stunned for a turn." },
+        "desc": "Run at the first enemy in a line, up to {range} tiles away, and hit it for {pct}% weapon damage. It's stunned for {stun} {stun:turn}." },
       {"id": "bloodlust", "name": "Bloodlust", "level": 8, "quest": true, "mana": 6, "cooldown": 12, "shape": "self", "bloodlust": {"turns": 6, "heal": 2, "mana": 1},
-        "desc": "For 6 turns, every hit you land heals 2 Health and gives you 1 mana." }
+        "desc": "For 6 turns, every hit you land heals {bloodlust.heal} Health and gives you 1 mana." }
     ]
   },
   "pyromancer": {
@@ -49,15 +49,15 @@
     "role": "Sets things on fire, ideally several at once. Spends more mana doing it than anyone else.",
     "abilities": [
       {"id": "firebolt", "anim": "fire", "name": "Firebolt", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 6, "damage": [3, 5], "burn": {"dmg": 2, "turns": 3},
-        "desc": "Hit an enemy up to 6 tiles away and set it Burning for 2 damage a turn over 3 turns." },
+        "desc": "Hit an enemy up to {range} tiles away and set it Burning for {burn.dmg} damage a turn over {burn.turns} turns." },
       {"id": "fireball", "anim": "fire", "name": "Fireball", "level": 3, "mana": 8, "cooldown": 3, "shape": "ball", "range": 6, "radius": 1, "damage": [4, 7], "burn": {"dmg": 2, "turns": 3},
-        "desc": "Goes off on an enemy up to 6 tiles away. Everything in the 3x3 blast gets hit and starts Burning." },
+        "desc": "Goes off on an enemy up to {range} tiles away. Everything in the {size}x{size} blast gets hit and starts Burning." },
       {"id": "immolate", "anim": "fire", "name": "Immolate", "level": 6, "mana": 4, "cooldown": 0, "shape": "line", "range": 6, "burn": {"dmg": 3, "turns": 6},
-        "desc": "Set an enemy up to 6 tiles away on fire without hitting it. It Burns for 3 a turn for 6 turns." },
+        "desc": "Set an enemy up to {range} tiles away on fire without hitting it. It Burns for {burn.dmg} a turn for {burn.turns} turns." },
       {"id": "wildfire", "name": "Wildfire", "level": 10, "mana": 6, "cooldown": 6, "shape": "wildfire", "spread": {"dmg": 2, "turns": 3},
-        "desc": "Every Burning enemy you can see takes all its remaining Burn damage at once, and then the fire jumps to whatever's standing next to it." },
+        "desc": "Every Burning enemy you can see takes all its remaining Burn damage at once, and then the fire jumps to whatever's standing next to it, Burning for {spread.dmg} a turn." },
       {"id": "firestorm", "anim": "fire", "name": "Firestorm", "level": 8, "quest": true, "mana": 14, "cooldown": 12, "shape": "ball", "range": 6, "radius": 2, "damage": [6, 10], "burn": {"dmg": 3, "turns": 3},
-        "desc": "Set a 5x5 area alight. Everything in it takes heavy damage and starts Burning." }
+        "desc": "Set a {size}x{size} area alight. Everything in it takes heavy damage and starts Burning." }
     ]
   },
   "mage": {
@@ -69,13 +69,13 @@
     "role": "Big damage from far away, and not much else. Fragile, and goes through mana fast, so bring a class that makes some.",
     "abilities": [
       {"id": "missile", "anim": "magic", "name": "Magic Missile", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 7, "damage": [4, 6],
-        "desc": "Hit an enemy up to 7 tiles away." },
+        "desc": "Hit an enemy up to {range} tiles away." },
       {"id": "arcaneblast", "anim": "magic", "name": "Arcane Blast", "level": 3, "mana": 7, "cooldown": 2, "shape": "ball", "range": 6, "radius": 1, "damage": [5, 8],
-        "desc": "Goes off on an enemy up to 6 tiles away and hits everything in a 3x3 area." },
+        "desc": "Goes off on an enemy up to {range} tiles away and hits everything in a {size}x{size} area." },
       {"id": "blink", "name": "Blink", "level": 6, "mana": 4, "cooldown": 8, "shape": "blink", "range": 4,
-        "desc": "Teleport up to 4 tiles in a straight line, past enemies, to the farthest open tile." },
+        "desc": "Teleport up to {range} tiles in a straight line, past enemies, to the farthest open tile." },
       {"id": "lance", "name": "Arcane Lance", "level": 10, "mana": 10, "cooldown": 3, "shape": "pierce", "range": 6, "damage": [6, 9],
-        "desc": "A beam that goes through every enemy in a line, up to 6 tiles." },
+        "desc": "A beam that goes through every enemy in a line, up to {range} tiles." },
       {"id": "starfall", "anim": "magic", "name": "Starfall", "level": 8, "quest": true, "mana": 14, "cooldown": 12, "shape": "sight", "damage": [4, 6],
         "desc": "Hit every enemy you can see, all at once." }
     ]
@@ -89,15 +89,15 @@
     "role": "Heals you and smites things, and charges a lot of mana for both. Spell damage from any class makes the heals bigger.",
     "abilities": [
       {"id": "smite", "anim": "holy", "name": "Smite", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 4, "damage": [3, 5],
-        "desc": "Hit an enemy up to 4 tiles away with holy damage." },
+        "desc": "Hit an enemy up to {range} tiles away with holy damage." },
       {"id": "mend", "name": "Mend", "level": 3, "mana": 6, "cooldown": 0, "shape": "self", "heal": 8,
-        "desc": "Heal 8 Health, plus your spell damage." },
+        "desc": "Heal {heal} Health, plus your spell damage." },
       {"id": "blessing", "name": "Blessing", "level": 6, "mana": 5, "cooldown": 8, "shape": "self", "ward": 8,
-        "desc": "Gain 8 Guard, plus your spell damage. Guard takes hits before your Health does." },
+        "desc": "Gain {ward} Guard, plus your spell damage. Guard takes hits before your Health does." },
       {"id": "renew", "name": "Renew", "level": 10, "mana": 7, "cooldown": 6, "shape": "self", "regen": {"amount": 2, "turns": 6},
-        "desc": "Heal 2 Health a turn for 6 turns, plus a third of your spell damage." },
+        "desc": "Heal {regen.amount} Health a turn for {regen.turns} turns, plus a third of your spell damage." },
       {"id": "consecrate", "name": "Consecrate", "level": 8, "quest": true, "mana": 8, "cooldown": 10, "shape": "ground", "radius": 1, "ground": {"dmg": 3, "turns": 5},
-        "desc": "Bless the 3x3 patch of ground around you for 5 turns. Any enemy standing on it takes 3 holy damage a turn, plus your spell damage." }
+        "desc": "Bless the {size}x{size} patch of ground around you for {ground.turns} turns. Any enemy standing on it takes {ground.dmg} holy damage a turn, plus your spell damage." }
     ]
   }
 }

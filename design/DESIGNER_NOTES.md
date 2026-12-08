@@ -1577,3 +1577,24 @@ The designer's list, all done:
   and Dungeon jobs sit in two columns below, the page capped at 1100px.
   The designer's notes: three columns looked spread out on a wide PC
   screen, and they like jobs to hand in being front and center.
+- Class talent trees (2026-12-08): one shared pool from character level
+  (unchanged), spent in the Adventurer's tree and each active class's
+  tree. The designer, on the shared pool: "that's the main tension I want
+  with character builds - what classes do you pick for certain talents,
+  and what for certain abilities? Some talents should improve abilities
+  for the classes, but some can be more broadly applicable passives."
+  So each tree has five tiers mixing ability talents (Heavy Blows, Wider
+  Blast, Greater Mend) with broad passives that pay off in other builds
+  (Battle Rhythm, Bulwark, Arcane Mind, Arcane Feedback, Devotion, Zeal,
+  Heat Shield). Tiers open at class level 1/4/7/11/15 (Adventurer's at
+  character level 6/8/10/13/16/20/25), not by points spent in the tree,
+  so a build can cherry-pick across trees. Shut tiers show "Opens at
+  <Class> level N" with a tooltip. Data format: a 'per' key like
+  'iron.power' adds to that ability's field; ability descriptions fill
+  their numbers from the ability ({range}, {burn.dmg}, {size}).
+  Bot check with talents on (Warrior+Mage): Briarwood 2.08 runs to first
+  clear, Greyvein 2.42.
+- Bandage (2026-12-08): the designer asked whether it heals 10% of max
+  Health. It doesn't: it's 4 Health scaled by character level, like the
+  monsters. The tooltip now says so; switching it to a share of max
+  Health is open.

@@ -1,40 +1,645 @@
 {
-  "note": "Draft numbers. Each talent's 'per' is what one rank gives; ranks add up. A tier opens once tierStep x its index points are spent in that tree. Highlights are the one-point talents.",
+  "note": "Draft numbers. One shared pool of points from character level, spent in the Adventurer's tree and your active classes' trees. A tier opens at a level: character level for the Adventurer's tree, that class's level for the rest ('levels', one per tier). Each talent's 'per' is what one rank gives. A key like 'iron.power' adds to that ability's field (a dotted path; a number added to a [min, max] adds to both); other keys are stats or effects read in game.js. Highlights are the one-point talents.",
   "firstLevel": 6,
   "maxPoints": 35,
-  "tierStep": 3,
   "trees": {
-    "adventurer": [
-      [
-        { "id": "prospector", "name": "Prospector", "ranks": 3, "per": { "gold": 0.1 }, "desc": "+10% gold picked up per rank." },
-        { "id": "quickstudy", "name": "Quick Study", "ranks": 3, "per": { "xp": 0.04 }, "desc": "+4% XP per rank." }
+    "adventurer": {
+      "levels": [
+        6,
+        8,
+        10,
+        13,
+        16,
+        20,
+        25
       ],
-      [
-        { "id": "keeneye", "name": "Keen Eye", "ranks": 3, "per": { "luck": 0.2 }, "desc": "Magic or better gear is 20% more likely per rank." },
-        { "id": "deeppockets", "name": "Deep Pockets", "ranks": 3, "per": { "freePotions": 1 }, "desc": "Start each run with 1 extra Health Potion per rank. They're used first and don't come home." },
-        { "id": "scout", "name": "Scout", "ranks": 1, "highlight": true, "per": { "scout": 1 }, "desc": "The stairs show on your map as soon as you arrive on a floor." }
-      ],
-      [
-        { "id": "hardy", "name": "Hardy", "ranks": 3, "per": { "maxHp": 3 }, "desc": "+3 max Health per rank." },
-        { "id": "lucky", "name": "Lucky", "ranks": 3, "per": { "crit": 0.01, "dodge": 0.01 }, "desc": "+1% crit and +1% dodge per rank." }
-      ],
-      [
-        { "id": "forager", "name": "Forager", "ranks": 3, "per": { "forager": 0.1 }, "desc": "10% chance per rank of an extra potion on each floor." },
-        { "id": "fieldmedic", "name": "Field Medic", "ranks": 3, "per": { "potion": 0.1 }, "desc": "Health and Mana Potions restore 10% more per rank." },
-        { "id": "sling", "name": "Sling", "ranks": 1, "highlight": true, "per": { "sling": 1 }, "desc": "Throw Rock reaches 2 tiles farther and dazes its target for 1 turn." }
-      ],
-      [
-        { "id": "treasurehunter", "name": "Treasure Hunter", "ranks": 3, "per": { "ilvl": 1 }, "desc": "Gear you find is 1 item level higher per rank." },
-        { "id": "secondbreath", "name": "Second Breath", "ranks": 3, "per": { "breath": 1 }, "desc": "Catch Breath gives 1 more mana per rank." }
-      ],
-      [
-        { "id": "trailwise", "name": "Trailwise", "ranks": 3, "per": { "stairs": 0.05 }, "desc": "The stairs restore 5% more Health and mana per rank." },
-        { "id": "oldhand", "name": "Old Hand", "ranks": 3, "per": { "bandageHeal": 2, "powerStrike": 0.1 }, "desc": "Per rank, Bandage heals 2 more and Power Strike hits 10% harder." },
-        { "id": "magpie", "name": "Magpie", "ranks": 1, "highlight": true, "per": { "magpie": 2 }, "desc": "You pick up gold and potions within 2 tiles of you without walking to them." }
-      ],
-      [
-        { "id": "fortune", "name": "Fortune's Favor", "ranks": 1, "highlight": true, "per": { "fortune": 1 }, "desc": "Capstone. Bosses drop an extra item, always rare or better." }
+      "tiers": [
+        [
+          {
+            "id": "prospector",
+            "name": "Prospector",
+            "ranks": 3,
+            "per": {
+              "gold": 0.1
+            },
+            "desc": "+10% gold picked up per rank."
+          },
+          {
+            "id": "quickstudy",
+            "name": "Quick Study",
+            "ranks": 3,
+            "per": {
+              "xp": 0.04
+            },
+            "desc": "+4% XP per rank."
+          }
+        ],
+        [
+          {
+            "id": "keeneye",
+            "name": "Keen Eye",
+            "ranks": 3,
+            "per": {
+              "luck": 0.2
+            },
+            "desc": "Magic or better gear is 20% more likely per rank."
+          },
+          {
+            "id": "deeppockets",
+            "name": "Deep Pockets",
+            "ranks": 3,
+            "per": {
+              "freePotions": 1
+            },
+            "desc": "Start each run with 1 extra Health Potion per rank. They're used first and don't come home."
+          },
+          {
+            "id": "scout",
+            "name": "Scout",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "scout": 1
+            },
+            "desc": "The stairs show on your map as soon as you arrive on a floor."
+          }
+        ],
+        [
+          {
+            "id": "hardy",
+            "name": "Hardy",
+            "ranks": 3,
+            "per": {
+              "maxHp": 3
+            },
+            "desc": "+3 max Health per rank."
+          },
+          {
+            "id": "lucky",
+            "name": "Lucky",
+            "ranks": 3,
+            "per": {
+              "crit": 0.01,
+              "dodge": 0.01
+            },
+            "desc": "+1% crit and +1% dodge per rank."
+          }
+        ],
+        [
+          {
+            "id": "forager",
+            "name": "Forager",
+            "ranks": 3,
+            "per": {
+              "forager": 0.1
+            },
+            "desc": "10% chance per rank of an extra potion on each floor."
+          },
+          {
+            "id": "fieldmedic",
+            "name": "Field Medic",
+            "ranks": 3,
+            "per": {
+              "potion": 0.1
+            },
+            "desc": "Health and Mana Potions restore 10% more per rank."
+          },
+          {
+            "id": "sling",
+            "name": "Sling",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "sling": 1
+            },
+            "desc": "Throw Rock reaches 2 tiles farther and dazes its target for 1 turn."
+          }
+        ],
+        [
+          {
+            "id": "treasurehunter",
+            "name": "Treasure Hunter",
+            "ranks": 3,
+            "per": {
+              "ilvl": 1
+            },
+            "desc": "Gear you find is 1 item level higher per rank."
+          },
+          {
+            "id": "secondbreath",
+            "name": "Second Breath",
+            "ranks": 3,
+            "per": {
+              "breath": 1
+            },
+            "desc": "Catch Breath gives 1 more mana per rank."
+          }
+        ],
+        [
+          {
+            "id": "trailwise",
+            "name": "Trailwise",
+            "ranks": 3,
+            "per": {
+              "stairs": 0.05
+            },
+            "desc": "The stairs restore 5% more Health and mana per rank."
+          },
+          {
+            "id": "oldhand",
+            "name": "Old Hand",
+            "ranks": 3,
+            "per": {
+              "bandageHeal": 2,
+              "powerStrike": 0.1
+            },
+            "desc": "Per rank, Bandage heals 2 more and Power Strike hits 10% harder."
+          },
+          {
+            "id": "magpie",
+            "name": "Magpie",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "magpie": 2
+            },
+            "desc": "You pick up gold and potions within 2 tiles of you without walking to them."
+          }
+        ],
+        [
+          {
+            "id": "fortune",
+            "name": "Fortune's Favor",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "fortune": 1
+            },
+            "desc": "Capstone. Bosses drop an extra item, always rare or better."
+          }
+        ]
       ]
-    ]
+    },
+    "warrior": {
+      "levels": [
+        1,
+        4,
+        7,
+        11,
+        15
+      ],
+      "tiers": [
+        [
+          {
+            "id": "heavyblows",
+            "name": "Heavy Blows",
+            "ranks": 3,
+            "per": {
+              "iron.power": 0.1
+            },
+            "desc": "Iron Strike hits 10% harder per rank."
+          },
+          {
+            "id": "thickskin",
+            "name": "Thick Skin",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank."
+          }
+        ],
+        [
+          {
+            "id": "rallyingcry",
+            "name": "Rallying Cry",
+            "ranks": 2,
+            "per": {
+              "warcry.radius": 1,
+              "warcry.weaken.turns": 1
+            },
+            "desc": "Per rank, War Cry reaches 1 tile farther and lasts 1 turn longer."
+          },
+          {
+            "id": "battlerhythm",
+            "name": "Battle Rhythm",
+            "ranks": 2,
+            "per": {
+              "manaOnHurt": 1
+            },
+            "desc": "+1 mana each time an attack hits you, per rank. Any class can spend it."
+          }
+        ],
+        [
+          {
+            "id": "holdtheline",
+            "name": "Hold the Line",
+            "ranks": 2,
+            "per": {
+              "brace.brace.turns": 1
+            },
+            "desc": "Brace lasts 1 turn longer per rank."
+          },
+          {
+            "id": "ironskin",
+            "name": "Iron Skin",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank."
+          },
+          {
+            "id": "bulwark",
+            "name": "Bulwark",
+            "ranks": 2,
+            "per": {
+              "guardPct": 0.15
+            },
+            "desc": "All Guard you gain is 15% bigger per rank, from any class."
+          }
+        ],
+        [
+          {
+            "id": "unstoppable",
+            "name": "Unstoppable",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "charge.range": 2,
+              "charge.stun": 1
+            },
+            "desc": "Charge reaches 2 tiles farther and stuns for 2 turns."
+          },
+          {
+            "id": "bloodthirst",
+            "name": "Bloodthirst",
+            "ranks": 2,
+            "per": {
+              "bloodlust.bloodlust.heal": 1
+            },
+            "desc": "Bloodlust heals 1 more per hit, per rank."
+          },
+          {
+            "id": "weaponmaster",
+            "name": "Weapon Master",
+            "ranks": 3,
+            "per": {
+              "damage": 1
+            },
+            "desc": "+1 weapon damage per rank."
+          }
+        ],
+        [
+          {
+            "id": "relentless",
+            "name": "Relentless",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "iron.cooldown": -2
+            },
+            "desc": "Capstone. Iron Strike has no cooldown."
+          }
+        ]
+      ]
+    },
+    "pyromancer": {
+      "levels": [
+        1,
+        4,
+        7,
+        11,
+        15
+      ],
+      "tiers": [
+        [
+          {
+            "id": "kindling",
+            "name": "Kindling",
+            "ranks": 3,
+            "per": {
+              "firebolt.burn.dmg": 1
+            },
+            "desc": "Firebolt's Burn does 1 more damage a turn per rank."
+          },
+          {
+            "id": "hothands",
+            "name": "Hot Hands",
+            "ranks": 2,
+            "per": {
+              "fireHit": 1
+            },
+            "desc": "Your weapon hits set enemies Burning for 1 a turn per rank."
+          }
+        ],
+        [
+          {
+            "id": "biggerboom",
+            "name": "Bigger Boom",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "fireball.radius": 1
+            },
+            "desc": "Fireball's blast grows to 5x5."
+          },
+          {
+            "id": "pyre",
+            "name": "Pyre",
+            "ranks": 3,
+            "per": {
+              "burningPct": 0.05
+            },
+            "desc": "Your hits do 5% more damage to Burning enemies per rank."
+          }
+        ],
+        [
+          {
+            "id": "slowburn",
+            "name": "Slow Burn",
+            "ranks": 2,
+            "per": {
+              "immolate.burn.turns": 2
+            },
+            "desc": "Immolate Burns 2 turns longer per rank."
+          },
+          {
+            "id": "heatshield",
+            "name": "Heat Shield",
+            "ranks": 2,
+            "per": {
+              "burnOnHurt": 1
+            },
+            "desc": "Anything that hits you in melee starts Burning for 1 a turn per rank."
+          }
+        ],
+        [
+          {
+            "id": "spreadingflame",
+            "name": "Spreading Flame",
+            "ranks": 2,
+            "per": {
+              "wildfire.spread.dmg": 1
+            },
+            "desc": "Fire that Wildfire spreads Burns 1 harder per rank."
+          },
+          {
+            "id": "fuel",
+            "name": "Fuel",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "manaOnBurnKill": 2
+            },
+            "desc": "Gain 2 mana whenever a Burning enemy dies."
+          }
+        ],
+        [
+          {
+            "id": "inferno",
+            "name": "Inferno",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "fireball.mana": -2,
+              "fireball.cooldown": -1
+            },
+            "desc": "Capstone. Fireball costs 2 less mana and comes back a turn sooner."
+          }
+        ]
+      ]
+    },
+    "mage": {
+      "levels": [
+        1,
+        4,
+        7,
+        11,
+        15
+      ],
+      "tiers": [
+        [
+          {
+            "id": "focus",
+            "name": "Focus",
+            "ranks": 3,
+            "per": {
+              "missile.damage": 1
+            },
+            "desc": "Magic Missile does 1 more damage per rank."
+          },
+          {
+            "id": "deepreserves",
+            "name": "Deep Reserves",
+            "ranks": 3,
+            "per": {
+              "maxMana": 4
+            },
+            "desc": "+4 max mana per rank."
+          }
+        ],
+        [
+          {
+            "id": "widerblast",
+            "name": "Wider Blast",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "arcaneblast.radius": 1
+            },
+            "desc": "Arcane Blast's area grows to 5x5."
+          },
+          {
+            "id": "arcanemind",
+            "name": "Arcane Mind",
+            "ranks": 3,
+            "per": {
+              "spellPct": 0.05
+            },
+            "desc": "Spells from any class do 5% more damage per rank."
+          },
+          {
+            "id": "siphon",
+            "name": "Siphon",
+            "ranks": 2,
+            "per": {
+              "manaOnKill": 1
+            },
+            "desc": "+1 mana per kill, per rank."
+          }
+        ],
+        [
+          {
+            "id": "longblink",
+            "name": "Long Blink",
+            "ranks": 2,
+            "per": {
+              "blink.range": 1,
+              "blink.cooldown": -2
+            },
+            "desc": "Per rank, Blink goes 1 tile farther and comes back 2 turns sooner."
+          },
+          {
+            "id": "studious",
+            "name": "Studious",
+            "ranks": 3,
+            "per": {
+              "spellAll": 1
+            },
+            "desc": "+1 spell damage per rank. Spell damage powers every class's spells and heals."
+          }
+        ],
+        [
+          {
+            "id": "piercinglance",
+            "name": "Piercing Lance",
+            "ranks": 2,
+            "per": {
+              "lance.range": 2,
+              "lance.damage": 1
+            },
+            "desc": "Per rank, Arcane Lance reaches 2 tiles farther and does 1 more damage."
+          },
+          {
+            "id": "feedback",
+            "name": "Arcane Feedback",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "manaOnSpellHit": 1
+            },
+            "desc": "Each enemy a spell hits gives you 1 more mana back, from any class's spell."
+          }
+        ],
+        [
+          {
+            "id": "effortless",
+            "name": "Effortless",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "missile.mana": -1
+            },
+            "desc": "Capstone. Magic Missile costs 1 less mana."
+          }
+        ]
+      ]
+    },
+    "priest": {
+      "levels": [
+        1,
+        4,
+        7,
+        11,
+        15
+      ],
+      "tiers": [
+        [
+          {
+            "id": "righteous",
+            "name": "Righteous",
+            "ranks": 3,
+            "per": {
+              "smite.range": 1,
+              "smite.damage": 1
+            },
+            "desc": "Per rank, Smite reaches 1 tile farther and does 1 more damage."
+          },
+          {
+            "id": "devotion",
+            "name": "Devotion",
+            "ranks": 3,
+            "per": {
+              "healing": 0.05
+            },
+            "desc": "Healing from any class's abilities is 5% stronger per rank."
+          }
+        ],
+        [
+          {
+            "id": "greatermend",
+            "name": "Greater Mend",
+            "ranks": 3,
+            "per": {
+              "mend.heal": 2
+            },
+            "desc": "Mend heals 2 more per rank."
+          },
+          {
+            "id": "renewal",
+            "name": "Renewal",
+            "ranks": 2,
+            "per": {
+              "healOnKill": 1
+            },
+            "desc": "Heal 1 Health per kill, per rank."
+          }
+        ],
+        [
+          {
+            "id": "shieldoffaith",
+            "name": "Shield of Faith",
+            "ranks": 2,
+            "per": {
+              "blessing.ward": 3
+            },
+            "desc": "Blessing gives 3 more Guard per rank."
+          },
+          {
+            "id": "martyr",
+            "name": "Martyr",
+            "ranks": 2,
+            "per": {
+              "wardOnHurt": 2
+            },
+            "desc": "Each time you're hit with no Guard up, gain 2 Guard per rank."
+          }
+        ],
+        [
+          {
+            "id": "lastingrenew",
+            "name": "Lasting Renew",
+            "ranks": 2,
+            "per": {
+              "renew.regen.turns": 2
+            },
+            "desc": "Renew lasts 2 turns longer per rank."
+          },
+          {
+            "id": "zeal",
+            "name": "Zeal",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "manaOnWeaponHit": 1
+            },
+            "desc": "Each weapon hit you land gives you 1 mana."
+          }
+        ],
+        [
+          {
+            "id": "hallowed",
+            "name": "Hallowed Ground",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "consecrate.radius": 1
+            },
+            "desc": "Consecrate covers a 5x5 area."
+          },
+          {
+            "id": "miracle",
+            "name": "Miracle",
+            "ranks": 1,
+            "highlight": true,
+            "per": {
+              "miracle": 1
+            },
+            "desc": "Capstone. Once a run, a hit that would kill you leaves you at 1 Health instead."
+          }
+        ]
+      ]
+    }
   }
 }

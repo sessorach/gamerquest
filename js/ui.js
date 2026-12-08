@@ -1,7 +1,7 @@
 // Screens, HUD, ability bar and input.
 import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
-import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
+import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
   interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
@@ -582,9 +582,9 @@ function talentsHtml(charLvl, pick) {
   const shown = has ? pick : 'adventurer', idle = !live.includes(shown);
   const trees = [shown].map(tree => {
     const n = spentIn(s, tree), rk = s.talents[tree] || {};
-    const rows = D.talents.trees[tree].map((tier, i) => {
-      const open = n >= tierNeeds(i);
-      return `<div class="tier ${open ? '' : 'shut'}"><span class="need">${i ? `${tierNeeds(i)} pts` : 'Tier 1'}</span><div class="tals">
+    const rows = tiersOf(tree).map((tier, i) => {
+      const open = tierOpen(s, tree, i), gate = tierGate(tree, i);
+      return `<div class="tier ${open ? '' : 'shut'}" ${open ? '' : `title="${esc(`This tier ${gate[0].toLowerCase()}${gate.slice(1)}.`)}"`}><span class="need">${open ? `Tier ${i + 1}` : esc(gate)}</span><div class="tals">
         ${tier.map(t => { const r = rk[t.id] || 0, key = `${tree}:${t.id}`;
           return `<div class="tal ${r ? 'on' : ''} ${t.highlight ? 'hl' : ''}">
             <div class="row"><b class="grow">${esc(t.name)}</b><span class="rank">${r} / ${t.ranks}</span></div>
@@ -599,7 +599,7 @@ function talentsHtml(charLvl, pick) {
   const why = s.testTalents ? 'Testing: the full pool is on.'
     : charLvl < D.talents.firstLevel ? `Your first point comes at character level ${D.talents.firstLevel}.` : `One point per character level from level ${D.talents.firstLevel}.`;
   return `<h3>Talents <span class="muted">· ${left} of ${total} points left</span></h3>
-    <p class="muted small">${why} Each tier opens once you've put enough points into the tree. Changing your mind is free, as long as you're in town.</p>
+    <p class="muted small">${why} Every tree draws on the same points. A class's tiers open as that class levels up, and the Adventurer's as your character does. Changing your mind is free, as long as you're in town.</p>
     <label class="row small"><input type="checkbox" id="testtalents" ${s.testTalents ? 'checked' : ''}> Testing: give me all ${D.talents.maxPoints} points</label>
     ${later}${idle ? `<p class="note small">Put ${esc(D.classes[shown].name)} in a slot to spend points here.</p>` : ''}${trees}`;
 }

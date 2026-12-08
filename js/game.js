@@ -107,11 +107,14 @@ export function computeStats(s) {
       locked: a.quest ? !s.qabilities.includes(a.id) : gateL < a.level,
       gate: a.quest ? 'Earned from a quest on the town board' : `Unlocks at ${id === 'adventurer' ? 'character' : c.name} level ${a.level}` });
   }
-  // Talents: the plain stat ones add straight on; the rest are read where they act (G.stats.tal).
+  // Talents: stat ones add straight on, ability ones ('iron.power') change that
+  // ability, and the rest are read where they act (G.stats.tal).
   const tal = st.tal = talentEffects(s);
-  st.maxHp += tal.maxHp || 0;
-  st.crit += tal.crit || 0;
-  st.dodge += tal.dodge || 0;
+  for (const [k, v] of Object.entries(tal)) {
+    if (k === 'armor') armor += v;
+    else if (k === 'damage') st.dmg = [st.dmg[0] + v, st.dmg[1] + v];
+    else if (typeof st[k] === 'number' && k !== 'range') st[k] += v;
+  }
   for (const a of st.abilities) {
     // Bandage grows with character level, like the monsters it's patching you up after.
     if (a.id === 'bandage') a.heal = Math.round(a.heal * P(charL));
@@ -125,8 +128,17 @@ export function computeStats(s) {
   return st;
 }
 
-// Talents that change an ability (only Adventurer's so far). Abilities here are copies, so editing is safe.
+// Talents that change an ability. Abilities here are copies, so editing is safe
+// (nested parts like burn are copied before they change).
 function talentAbility(a, tal) {
+  for (const [k, v] of Object.entries(tal)) {
+    const path = k.split('.');
+    if (path.length < 2 || path[0] !== a.id) continue;
+    let o = a;
+    for (const p of path.slice(1, -1)) o = o[p] = Array.isArray(o[p]) ? [...o[p]] : { ...o[p] };
+    const f = path.at(-1);
+    o[f] = Array.isArray(o[f]) ? o[f].map(x => x + v) : Math.max(0, Math.round(((o[f] || 0) + v) * 100) / 100);
+  }
   if (a.id === 'throw' && tal.sling) { a.range += 2; a.stun = 1; a.desc = a.desc.replace(" It's a rock.", " It dazes whatever it hits for 1 turn. It's still a rock."); }
   if (a.id === 'bandage' && tal.bandageHeal) a.heal += tal.bandageHeal;
   if (a.id === 'power' && tal.powerStrike) a.power = Math.round(a.power * (1 + tal.powerStrike) * 100) / 100;
@@ -138,7 +150,13 @@ function talentAbility(a, tal) {
 export function abilityDesc(a) {
   // {pct}: the hit as a share of weapon damage (130 for power 1.3); {more}: how much over 100.
   const pct = a.power ? Math.round(a.power * 100) : 0;
-  return a.desc.replace(/\{(\w+)\}/g, (_, k) => k === 'pct' ? pct : k === 'more' ? pct - 100 : a[k] ?? `{${k}}`);
+  // {burn.dmg} reads a nested number; {size} is an area's width (3 for radius 1);
+  // {stun:turn} is the word for {stun}'s number ("turn" or "turns").
+  const get = k => k.split('.').reduce((o, p) => o?.[p], a);
+  return a.desc.replace(/\{([\w.]+)(?::(\w+))?\}/g, (_, k, word) => {
+    if (word) return get(k) === 1 ? word : `${word}s`;
+    return k === 'pct' ? pct : k === 'more' ? pct - 100 : k === 'size' ? 2 * a.radius + 1 : get(k) ?? `{${k}}`;
+  });
 }
 
 // ---- helpers ----
@@ -175,6 +193,8 @@ const beam = (from, to, color) => R().fx.push({ beam: color, from: { x: from.x, 
 // Mana gained during one turn is shown once, at the end of the turn, as one number.
 function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + Math.round(n)); r.manaThisTurn += r.mana - before; }
 // Heals are flat numbers, capped at full Health. Heals from abilities (not potions or the stairs) grow with the Priest's passive.
+// Guard gained, with the Bulwark talent.
+const guardOf = n => Math.round(n * (1 + (tal().guardPct || 0)));
 const healAbility = n => heal(Math.round(n * (1 + G.stats.healing)));
 function heal(n) {
   const r = R(), before = r.hp;
@@ -535,7 +555,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
   d = Math.max(1, d - (m.def.armor || 0));
   m.hp -= d;
-  if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, Math.round(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
+  if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, guardOf(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   const bl = R().blood;
   if (bl) { healAbility(bl.heal); gainMana(bl.mana); }
   wake(m);
@@ -543,6 +563,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   log(`${crit ? 'Critical! ' : ''}You hit the ${name(m)} for ${d}.`, crit ? 'crit' : '');
   // The Mage's passive: mana back from every spell hit, paid once the spell's cost is.
   if (fixed) R().refund = (R().refund || 0) + G.stats.manaOnSpellHit;
+  else if (tal().manaOnWeaponHit) gainMana(tal().manaOnWeaponHit); // the Priest's Zeal
   if (m.hp <= 0) { kill(m); return true; }
   if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); emit(m, 'stunned', '#ffe680'); }
   if (fx.burn) ignite(m, burnWith(fx));
@@ -583,7 +604,8 @@ function kill(m) {
   log(`The ${name(m)} dies. (+${xp} XP)`, 'good');
   // Kills give no mana by themselves (tuning.manaPerKill is 0): that's for
   // classes and staves to add.
-  gainMana(D.tuning.manaPerKill + (G.stats.manaOnKill || 0));
+  gainMana(D.tuning.manaPerKill + (G.stats.manaOnKill || 0) + (m.burn ? tal().manaOnBurnKill || 0 : 0));
+  if (tal().healOnKill) heal(tal().healOnKill);
   gainXp(xp);
   for (const b of [...(G.save.bounties || [])]) {
     if (!b.taken || b.kind !== 'hunt' || b.dungeon !== r.dungeonId || b.monster !== m.id) continue;
@@ -722,7 +744,7 @@ export function useAbility(a, dir) {
   let done = false;
   if (a.shape === 'self') {
     if (a.heal) healAbility(a.heal + fx.bonus);
-    if (a.ward) { r.ward = Math.max(r.ward, a.ward + fx.bonus); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
+    if (a.ward) { r.ward = Math.max(r.ward, guardOf(a.ward + fx.bonus)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
     if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + Math.round(fx.bonus / 3) }; emit(null, 'renew', '#7ee07a'); }
     if (a.manaGain) gainMana(a.manaGain);
     if (a.brace) { r.brace = { ...a.brace }; emit(null, 'brace', '#d8c8a8'); }
@@ -980,9 +1002,11 @@ function monsterAttack(m, shot = false) {
   r.hp -= dmg;
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true;
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
-  if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = G.stats.wardOnHurt; emit(null, `guard ${r.ward}`, '#bfe0ff'); }
+  if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = guardOf(G.stats.wardOnHurt); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   gainMana(G.stats.manaOnHurt);
+  if (!shot && tal().burnOnHurt) ignite(m, { dmg: tal().burnOnHurt, turns: 3 }); // Heat Shield
   log(`The ${name(m)} ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][1] : 'hits'} you for ${dmg}.`, 'bad');
+  if (r.hp <= 0 && tal().miracle && !r.miracle) { r.miracle = true; r.hp = 1; log('A miracle! You hang on at 1 Health.', 'good'); emit(null, 'miracle', '#ffe680'); }
   if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
 }
 

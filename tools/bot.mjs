@@ -174,7 +174,7 @@ function prep() {
   T.tidyTalents(G.save, total);
   if (!process.env.NOTALENTS) for (let more = true; more;) {
     more = false;
-    for (const tree of T.treeIds(G.save)) for (const tier of D.talents.trees[tree]) for (const t of tier)
+    for (const tree of T.treeIds(G.save)) for (const tier of T.tiersOf(tree)) for (const t of tier)
       if (!more && T.canAdd(G.save, tree, t.id, total)) { T.addPoint(G.save, tree, t.id); more = true; }
   }
   Q.refreshBounties(G.save, g.dungeonOpen);
