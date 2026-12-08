@@ -1648,3 +1648,8 @@ The designer's list, all done:
 - Bandage tooltip (same day): the designer's wording, "Heal X Health.
   (Scales with Adventurer level)". Pyromancer hand-in line is the
   designer's own.
+- Title screen (2026-12-08), from the designer: change the description to
+  "Real quests for real gamers" and "add a little portrait underneath -
+  just have it toggle between the available character portraits, maybe a
+  new one every second. Just to give it some visual splash." It cycles
+  sprites.looks at 96px; the heading and tagline are centered to match.

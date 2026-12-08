@@ -1392,9 +1392,19 @@ function showTitle() {
       <span class="who"><b>${esc(s.name || 'Unnamed adventurer')}</b><br><span class="muted small">Character level ${L} · ${esc(classes)}${esc(where)}${when ? ` · played ${esc(when)}` : ''}</span></span>
       <button data-play="${n}">Play</button><button class="link" data-del="${n}">${delArmed === n ? 'Click again to delete' : 'Delete'}</button></div>`;
   };
-  $('title').innerHTML = `<div class="titlecard"><h1>GamerQuest</h1><p class="muted">A turn-based dungeon crawl out of Millbrook.</p>
+  // A portrait under the tagline that cycles through the character looks, one a second.
+  const looks = (D.sprites.looks || [D.sprites.player]).map(c => iconURL(c, '#4fe3c1')).filter(Boolean);
+  $('title').innerHTML = `<div class="titlecard"><h1>GamerQuest</h1><p class="muted">Real quests for real gamers</p>
+    ${looks.length ? `<img class="portrait" id="portrait" src="${looks[0]}" alt="">` : ''}
     <div class="slots">${Array.from({ length: SLOTS }, (_, i) => card(i + 1)).join('')}</div></div>`;
   $('title').querySelector('[data-play], [data-new]')?.focus();
+  clearInterval(showTitle.spin);
+  let i = 0;
+  if (looks.length > 1) showTitle.spin = setInterval(() => {
+    const img = $('portrait');
+    if (!img || $('title').hidden) { clearInterval(showTitle.spin); return; }
+    img.src = looks[i = (i + 1) % looks.length];
+  }, 1000);
 }
 
 function startSlot(n, fresh) {

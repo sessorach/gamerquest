@@ -148,3 +148,4 @@ Settled the core design, then built a first playable dungeon run.
 - Ranked talents show their full effect, e.g. "+4% XP per rank. (+12% XP total)".
 - Bandage's tooltip: "Heal X Health. (Scales with Adventurer level)".
 - The Hooded Pyromancer has a new hand-in line.
+- Title screen: the tagline is now "Real quests for real gamers", with a large portrait underneath that switches to the next character look every second. The heading and tagline are centered over it.
