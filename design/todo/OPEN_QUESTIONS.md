@@ -63,6 +63,6 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   from finishing things), the bounty kinds, and whether death should
   void anything.
 - What the gold-sink abilities and per-class purchases are.
-- With one class per dungeon: where the Priest unlocks (today the
-  Pilgrim shrine in the Briarwood) and where the Pyromancer goes.
+- With one class per dungeon: which dungeon the Pyromancer goes in (the
+  Priest went to Greyvein Mine on 2026-12-08). Today nothing unlocks it.
 - The arena (the path south from the market): what it is, and which classes it unlocks.
