@@ -271,21 +271,26 @@ export function marker(ctx, m, cx, top, ts) {
 }
 
 // A speech bubble over someone's head: their name, then what they said,
-// wrapped to fit. It stays until you do something else.
+// wrapped to fit. A line break in the text starts a new paragraph, with a
+// small gap (a null line) before it. It stays until you do something else.
 export function bubble(ctx, say, cx, top, W) {
-  const fs = 14, lh = 18, pad = 8, maxW = Math.min(280, W * 0.7);
+  const fs = 14, lh = 18, gap = 8, pad = 8, maxW = Math.min(280, W * 0.7);
   ctx.font = `${fs}px system-ui, sans-serif`;
   const lines = [];
-  for (const word of say.text.split(' ')) {
-    const cur = lines[lines.length - 1];
-    if (cur !== undefined && ctx.measureText(`${cur} ${word}`).width <= maxW) lines[lines.length - 1] = `${cur} ${word}`;
-    else lines.push(word);
+  for (const [i, para] of say.text.split(/\n+/).entries()) {
+    if (i) lines.push(null);
+    let cur;
+    for (const word of para.trim().split(' ')) {
+      if (cur !== undefined && ctx.measureText(`${cur} ${word}`).width <= maxW) cur = `${cur} ${word}`;
+      else { if (cur !== undefined) lines.push(cur); cur = word; }
+    }
+    if (cur !== undefined) lines.push(cur);
   }
   ctx.font = `600 12px system-ui, sans-serif`;
   const nameW = say.name ? ctx.measureText(say.name).width : 0;
   ctx.font = `${fs}px system-ui, sans-serif`;
-  const w = Math.max(nameW, ...lines.map(l => ctx.measureText(l).width)) + pad * 2;
-  const h = lines.length * lh + (say.name ? 16 : 0) + pad * 2 - 4;
+  const w = Math.max(nameW, ...lines.map(l => l ? ctx.measureText(l).width : 0)) + pad * 2;
+  const h = lines.reduce((n, l) => n + (l === null ? gap : lh), 0) + (say.name ? 16 : 0) + pad * 2 - 4;
   const x = Math.max(6, Math.min(W - w - 6, cx - w / 2)), y = Math.max(6, top - h - 8);
   ctx.fillStyle = 'rgba(16,12,9,.95)'; ctx.strokeStyle = '#e0a83a'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.roundRect(x, y, w, h, 6); ctx.fill(); ctx.stroke();
@@ -298,7 +303,7 @@ export function bubble(ctx, say, cx, top, W) {
   let ty = y + pad - 1;
   if (say.name) { ctx.font = '600 12px system-ui, sans-serif'; ctx.fillStyle = '#e0a83a'; ctx.fillText(say.name, x + pad, ty); ty += 16; ctx.font = `${fs}px system-ui, sans-serif`; }
   ctx.fillStyle = '#eadfcc';
-  for (const l of lines) { ctx.fillText(l, x + pad, ty); ty += lh; }
+  for (const l of lines) { if (l === null) { ty += gap; continue; } ctx.fillText(l, x + pad, ty); ty += lh; }
 }
 
 // ---- town ----

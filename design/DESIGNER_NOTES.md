@@ -1568,3 +1568,7 @@ The designer's list, all done:
   stay after the XP bars. Removed gold, items found and class levels from
   the info line; the XP bars carry a tooltip (hover, or tap on touch
   screens) with "Warrior 6 · 40 of 100 XP to level 7" per class.
+- Speech bubbles (same day): a "\n" in a line starts a new paragraph with
+  a small gap. The Scholar's hand-in line is the designer's own: "My book!
+  Stupendous, ..." The designer's note: a scholar reaches for bigger, less
+  common words; silly but grounded; a line break for readability.
