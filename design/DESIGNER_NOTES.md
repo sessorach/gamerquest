@@ -1144,3 +1144,16 @@ gone (a class swapped out) just leave the bar.
   and level scaling change the number without rewriting the sentence.
 - The quest abilities' "Until then it's free to try" lines are gone: those
   quests exist now, and the tooltip already says where the ability comes from.
+
+## Locking stash items, and selling the rest (2026-12-08)
+
+Asked by the designer: lock what you want to keep, then sell everything
+else at once.
+- Lock or Unlock is a button on the picked stash item; a locked item shows
+  a small padlock in the grid and can't be sold until it's unlocked. Saved
+  on the item (item.locked), so it survives equipping and taking off.
+- "Sell all unlocked" names the count and the gold, then asks once. The
+  confirmation says if magic, rare or unique items are in the pile.
+- "Sell unlocked plain (white) items" is still there, without a
+  confirmation since it's only plain items.
+- Locking only exists in the cottage for now, not in the bag mid-run.

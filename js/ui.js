@@ -92,7 +92,7 @@ function townMove(dx, dy) {
 
 
 function openPlace(p) {
-  place = p; placeNote = '';
+  place = p; placeNote = ''; sellArmed = false;
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
 }
@@ -191,7 +191,7 @@ function homeHtml() {
   if (homeFilter !== 'all' && !slots.includes(homeFilter)) homeFilter = 'all';
   const shown = s.stash.filter(i => homeFilter === 'all' || i.slot === homeFilter);
   const grid = shown.map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
-      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span></button>`).join('');
+      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${it.locked ? '<span class="lock" title="Locked">🔒</span>' : ''}</button>`).join('');
   const looks = D.sprites.looks || [D.sprites.player];
   return `<div class="hcols home">
     <div class="hworn"><h3>Name and look</h3>
@@ -202,7 +202,7 @@ function homeHtml() {
     <div class="hstash"><h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
       ${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
       ${s.stash.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
-      ${s.stash.some(i => i.rarity === 'normal') ? `<button class="link" id="sellnormal">Sell all plain (white) items · ${s.stash.filter(i => i.rarity === 'normal').reduce((n, i) => n + sellPrice(i), 0)}g</button>` : ''}</div>
+      ${sellAllHtml()}</div>
     <div class="hdetail">${homeDetail()}</div>
   </div>`;
 }
@@ -215,7 +215,27 @@ function homeDetail() {
   const { it, slot } = f;
   if (slot) return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, `<button data-unequip="${esc(slot)}">Take off</button>`)}`;
   const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">${esc(nowIn(sl))}</p>${itemHtml(worn(sl))}</div>` : '').join('');
-  return `<h3>From your stash</h3>${itemHtml(it, `${equipButtons(it, 'equip')}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it))}${now}`;
+  const sell = it.locked ? '<button disabled title="Unlock it first">Sell · locked</button>' : `<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`;
+  const lock = `<button data-lock="${esc(it.uid)}">${it.locked ? 'Unlock' : 'Lock'}</button>`;
+  return `<h3>From your stash${it.locked ? ' · locked' : ''}</h3>${itemHtml(it, `${equipButtons(it, 'equip')}${lock}${sell}`, compares(it))}${now}`;
+}
+
+// Selling in bulk skips anything locked. "Sell all" asks once before it goes.
+let sellArmed = false;
+function sellAllHtml() {
+  const s = G.save, open = s.stash.filter(i => !i.locked), plain = open.filter(i => i.rarity === 'normal');
+  const gold = list => list.reduce((n, i) => n + sellPrice(i), 0);
+  if (!open.length) { sellArmed = false; return s.stash.length ? '<p class="muted small">Everything here is locked, so nothing gets sold by accident.</p>' : ''; }
+  const good = open.filter(i => i.rarity !== 'normal');
+  const kinds = Object.keys(D.gear.rarity).filter(r => r !== 'normal').map(r => [r, good.filter(i => i.rarity === r).length]).filter(([, n]) => n);
+  const warn = kinds.length ? ` That includes ${kinds.map(([r, n]) => `${n} ${r}`).join(', ')}.` : '';
+  const n = open.length, what = `${n} unlocked item${n === 1 ? '' : 's'}`;
+  return `<div class="sellrow">
+    ${plain.length && plain.length < n ? `<button class="link" id="sellnormal">Sell unlocked plain (white) items · ${gold(plain)}g</button>` : ''}
+    ${sellArmed ? `<p class="small warn">Sell ${what} for ${gold(open)}g?${esc(warn)} Locked items stay.</p>
+      <button id="sellall" class="danger">Yes, sell them</button> <button id="sellcancel">Cancel</button>`
+      : `<button id="sellarm">Sell all unlocked · ${n} item${n === 1 ? '' : 's'} · ${gold(open)}g</button>`}
+    <p class="muted small">Lock anything you want to keep, then sell the rest in one go.</p></div>`;
 }
 
 const SLOT_NAMES = { weapon: 'Weapon', offhand: 'Offhand', helmet: 'Helmet', chest: 'Chest', gloves: 'Gloves', boots: 'Boots', ring: 'Ring', amulet: 'Amulet' };
@@ -575,9 +595,14 @@ $('modal').addEventListener('click', e => {
   }
   if (b.dataset.unequip) { s.stash.push(s.equip[b.dataset.unequip]); delete s.equip[b.dataset.unequip]; writeSave(s); refresh(); return; }
   if (b.dataset.sell) { s.gold += sellPrice(take(b.dataset.sell)); writeSave(s); refresh(); return; }
-  if (b.id === 'sellnormal') {
-    for (const it of s.stash.filter(i => i.rarity === 'normal')) s.gold += sellPrice(take(it.uid));
-    writeSave(s); refresh(); return;
+  if (b.dataset.lock) { const it = s.stash.find(i => i.uid === b.dataset.lock); if (it) it.locked = !it.locked || undefined; sellArmed = false; writeSave(s); refresh(); return; }
+  if (b.id === 'sellarm') { sellArmed = true; refresh(); return; }
+  if (b.id === 'sellcancel') { sellArmed = false; refresh(); return; }
+  if (b.id === 'sellnormal' || b.id === 'sellall') {
+    let n = 0, g = 0;
+    for (const it of s.stash.filter(i => !i.locked && (b.id === 'sellall' || i.rarity === 'normal'))) { g += sellPrice(take(it.uid)); n++; }
+    s.gold += g; sellArmed = false;
+    writeSave(s); refresh(`Sold ${n} item${n === 1 ? '' : 's'} for ${g}g.`); return;
   }
   if (b.dataset.smbuy) { const m = buy(s, b.dataset.smbuy); writeSave(s); refresh(m ? esc(m) : ''); return; }
   if (b.dataset.gamble) { const g = gamble(s, b.dataset.gamble); writeSave(s); refresh(g ? `${esc(g.msg)}${itemHtml(g.it)}` : ''); return; }

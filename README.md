@@ -86,3 +86,4 @@ Settled the core design, then built a first playable dungeon run.
 - Class quests now say "Clear the Briarwood as a Warrior" instead of "with the Warrior out".
 - Throw Rock costs 2 mana now, but hits for your full weapon damage and recharges faster: the Adventurer's first taste of spending mana.
 - A pass over the ability descriptions so they read less stiffly. Throw Rock's is unchanged, because it's a rock.
+- Cottage stash: lock items you want to keep (a padlock shows on the icon, and a locked item can't be sold), then "Sell all unlocked" sells the rest after one confirmation that says how many, for how much, and whether any magic or better items are in there.
