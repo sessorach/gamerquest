@@ -1358,3 +1358,24 @@ passive. Passive abilities that sit in a bar slot are an idea for later.
   level 5. Getting it earlier helps the early game, not the solo caster.
 - The bot never uses blink-shaped abilities, so Scramble isn't in these
   numbers.
+
+## Difficulty assumes every class slot is filled (2026-12-08)
+
+The designer's rule: the difficulty curve always assumes the player uses
+every class slot they have. Leaving one empty is a choice to make it harder.
+- The bot now fills its slots itself, in BUILD's order (default warrior,
+  mage, priest, the order they're earned), so every dungeon is played with
+  as many classes as a player would have there: Adventurer alone in the
+  Warren, one class in the Briarwood, two in Greyvein.
+- Found while doing this: runs given BUILD=adventurer,<class> had the
+  Adventurer counted twice (about 14% more Health and its abilities twice),
+  since the Adventurer is always added on top of s.active. Every BUILD bot
+  number earlier today was too kind. classList now never counts the
+  Adventurer twice, and the bot drops it from BUILD.
+- Rechecked, 80 campaigns each, runs to first clear:
+  - Warren (Adventurer): 3.19; 43% win the first try; deaths all at the Chief.
+  - Briarwood (Adventurer + Warrior): 1.99 and 2.26. Still in the 2-3
+    target, so no change to the bandits.
+  - Greyvein (Adventurer + Warrior + Mage): 1.10, 73 of 80 on the first try.
+    The earlier one-class Greyvein numbers (1.40-1.55) weren't the real
+    case. Greyvein is easy with two classes out.

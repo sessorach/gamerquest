@@ -1,6 +1,10 @@
 // Plays a dungeon with a simple bot to check difficulty, from a fresh save
 // until the first clear. Usage: node tools/bot.mjs [campaigns]
-// BUILD=warrior,pyromancer sets the active classes (ignoring slot rules). NOGEAR=1 skips wearing found gear.
+// The bot always fills every class slot it has (the difficulty curve assumes a player
+// does), taking classes in BUILD's order: BUILD=warrior,pyromancer, default
+// warrior,mage,priest (the order they're earned). The Adventurer is always there,
+// so it's ignored if listed. Slot rules apply: none for the Warren, one more per
+// different dungeon cleared. NOGEAR=1 skips wearing found gear.
 // DUNGEON=briarwood plays a later dungeon, after first clearing the Warren as an Adventurer.
 // Talent points are spent top to bottom down the tree. TESTTALENTS=1 turns on the
 // testing switch (the full pool); NOTALENTS=1 spends none.
@@ -165,20 +169,18 @@ function prep() {
   while (G.save.gold >= 15 && G.save.potions.health < 4) { G.save.gold -= 15; G.save.potions.health++; }
 }
 const DUNGEON = process.env.DUNGEON || 'warren';
+const BUILD = [...new Set((process.env.BUILD || 'warrior,mage,priest').split(',').map(c => c.trim()).filter(c => c && c !== 'adventurer'))];
+const fillSlots = () => { G.save.active = BUILD.slice(0, g.slotCount(G.save)); };
 for (let c = 0; c < CAMPAIGNS; c++) {
   G.save = newSave();
   G.save.quests.warren = 'active'; // the Guard Captain's job, which opens the gate
   G.save.testTalents = !!process.env.TESTTALENTS;
   // A later dungeon is played the way a player gets there: clear each one before it first
-  // (the Warren as an Adventurer, the rest with BUILD if given).
+  // (the Warren as an Adventurer, the rest with every slot filled).
   const chain = []; for (let d = D.dungeons[DUNGEON].requires; d; d = D.dungeons[d].requires) chain.unshift(d);
-  for (const d of chain) {
-    if (d !== 'warren' && process.env.BUILD) G.save.active = process.env.BUILD.split(',');
-    for (let k = 0; k < 30 && !G.save.clears[d]; k++) { prep(); run(d); }
-  }
-  if (process.env.BUILD) G.save.active = process.env.BUILD.split(',');
+  for (const d of chain) for (let k = 0; k < 30 && !G.save.clears[d]; k++) { fillSlots(); prep(); run(d); }
   for (let k = 1; k <= 30; k++) {
-    prep();
+    fillSlots(); prep();
     const res = run(DUNGEON);
     if (k === 1) { firstRun[res.ended]++; if (res.ended === 'death') deathFloor[res.floor] = (deathFloor[res.floor] || 0) + 1; }
     if (res.ended === 'victory') { const e = G.save.equip; if (e.offhand?.damage) GEAR.dual++; if (e.gloves) GEAR.gloves++; runsToWin.push(k); TP.push(T.spentAll(G.save)); lvls.push(g.classList(G.save).map(id => g.levelFor(g.classXp(G.save, id))).join('/')); break; }

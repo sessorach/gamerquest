@@ -104,3 +104,4 @@ Settled the core design, then built a first playable dungeon run.
 - Kills no longer give mana. The baseline is now just the stairs down and levelling up; everything else comes from your classes, a few abilities and staves. To make up for it, the Warrior's passive gives 2 mana when you're hit instead of 1.
 - The Adventurer gets its basics sooner: Throw Rock at level 1, Bandage at 2 and Catch Breath at 3, all inside the first Warren run. Power Strike moves to level 5 and Wild Swing to 7, and there's a new one at level 10, Scramble: hop up to 2 tiles in a straight line, past anything in the way. Six Adventurer abilities by level 10.
 - Bandits and wolves in the Briarwood hit a little harder again, to keep it at two or three tries now the Adventurer starts stronger.
+- Difficulty is now tuned assuming you use every class slot you have. Fixed the testing bot, which had been counting the Adventurer twice.

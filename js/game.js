@@ -17,7 +17,8 @@ export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0],
 
 export const xpFor = L => { const n = L - 1, [a, b] = D.tuning.xpCurve; return a * n * n + b * n; };
 export function levelFor(xp) { let L = 1; while (xp >= xpFor(L + 1)) L++; return L; }
-export const classList = s => ['adventurer', ...s.active];
+// The Adventurer is always first and never counted twice.
+export const classList = s => ['adventurer', ...s.active.filter(id => id !== 'adventurer')];
 // Adventurer's level is your character level: all the XP you've earned.
 export const classXp = (s, id) => id === 'adventurer' ? s.totalXp || 0 : s.xp[id] || 0;
 
