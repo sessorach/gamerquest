@@ -1,5 +1,5 @@
 {
-  "note": "Item level = the level of the monster or floor it came from (bosses +1). Weapon damage is written at item level 5 and grows with the power curve P (see js/scale.js). A stat value is a number (always the same), {p: n} = n x P, {h: n} = n x the gentler mana curve, {base, per} = base + per x item level, or {base, every} = base + 1 every n item levels.",
+  "note": "Item level = the level of the monster or floor it came from (bosses +1). Weapon damage is written at item level 5 and grows with the power curve P (see js/scale.js). A stat value is a number (always the same), {p: n} = n x P, {h: n} = n x the gentler mana curve, {base, per} = base + per x item level, or {base, every} = base + 1 every n item levels. A staff is two-handed and hits no harder than your bare hands (data/items.json, never scaled), but every staff adds spell damage that grows with item level (spell) and makes your spells hit harder (spellPct); it never rolls weapon-damage bonuses.",
   "slots": [
     "weapon",
     "offhand",
@@ -118,12 +118,14 @@
     "staff": {
       "name": "Staff",
       "slot": "weapon",
-      "damage": [
-        6,
-        9
-      ],
       "twoHanded": true,
-      "noDrop": true,
+      "unarmedDamage": true,
+      "stats": {
+        "spellPct": 0.2,
+        "spell": {
+          "p": 2
+        }
+      },
       "glyph": "|"
     }
   },
@@ -287,16 +289,9 @@
       "name": "Emberwood Staff",
       "base": "staff",
       "noDrop": true,
-      "damage": [
-        6,
-        9
-      ],
       "stats": {
         "fireHit": {
           "p": 2
-        },
-        "spell": {
-          "p": 1
         }
       },
       "desc": "Charred black and still warm all the way through. Whoever carried it last didn't make it out of the catacombs."

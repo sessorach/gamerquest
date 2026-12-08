@@ -43,6 +43,7 @@ export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null) {
   if (rarity === 'normal' && !b.stats) rarity = 'magic';
   const item = { uid: uid(), base: baseId, slot: b.slot, rarity, ilvl, stats: {}, affixes: [] };
   if (b.damage) item.damage = damageAt(b.damage, ilvl);
+  if (b.unarmedDamage) item.damage = unarmedDamage(); // a staff: no better than your fists
   rollAffixes(item);
   return item;
 }
@@ -52,7 +53,7 @@ function rollAffixes(item) {
   const g = D.gear, b = g.bases[item.base];
   item.stats = statsAt(b.stats, item.ilvl);
   item.affixes = [];
-  const pool = Object.entries(g.affixes).filter(([, a]) => !a.slots || a.slots.includes(b.slot));
+  const pool = Object.entries(g.affixes).filter(([, a]) => (!a.slots || a.slots.includes(b.slot)) && !(b.unarmedDamage && a.stat === 'damage'));
   const [lo, hi] = g.rarity[item.rarity].affixes;
   for (let n = rint(lo, hi); n > 0 && pool.length; n--) {
     const [id, a] = pool.splice(rint(0, pool.length - 1), 1)[0];
@@ -70,7 +71,8 @@ export function reforge(it) { if (canReforge(it)) rollAffixes(it); return it; }
 export function makeUnique(id, ilvl) {
   const u = D.gear.uniques[id], b = D.gear.bases[u.base];
   return { uid: uid(), base: u.base, slot: b.slot, rarity: 'unique', unique: id, ilvl, name: u.name,
-    stats: statsAt({ ...(b.stats || {}), ...u.stats }, ilvl), damage: (u.damage || b.damage) && damageAt(u.damage || b.damage, ilvl), affixes: [] };
+    stats: statsAt({ ...(b.stats || {}), ...u.stats }, ilvl), affixes: [],
+    damage: b.unarmedDamage ? unarmedDamage() : (u.damage || b.damage) && damageAt(u.damage || b.damage, ilvl) };
 }
 
 function nameFor(item) {
@@ -87,6 +89,7 @@ const LINES = {
   spell: v => `+${v} spell damage`, burningPct: v => `Your hits do ${pct(v)} more damage to Burning enemies`,
   wardOnHurt: v => `When hit without Guard, gain ${v} Guard`,
   fireHit: v => `Your weapon hits set enemies Burning for ${v} damage a turn`,
+  spellPct: v => `Your spells hit ${pct(v)} harder`,
 };
 
 export function itemLines(item) {

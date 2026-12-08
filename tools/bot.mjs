@@ -14,7 +14,7 @@ for (const n of FILES) D[n] = JSON.parse(fs.readFileSync(`${ROOT}data/${n}.json`
 for (const kv of (process.env.SET||'').split(';').filter(Boolean)) { const [path, v] = kv.split('='); const ks = path.split('.'); let o = D; for (const k of ks.slice(0,-1)) o = o[k]; o[ks.at(-1)] = JSON.parse(v); }
 const g = await import(ROOT + 'js/game.js');
 const { newSave } = await import(ROOT + 'js/save.js');
-const { slotsFor } = await import(ROOT + 'js/gear.js');
+const { slotsFor, wear } = await import(ROOT + 'js/gear.js');
 const T = await import(ROOT + 'js/talents.js');
 const Q = await import(ROOT + 'js/quests.js');
 const { G, DIRS } = g;
@@ -136,13 +136,18 @@ function prep() {
   for (const [id, st] of Object.entries(G.save.quests)) if (st === 'ready') g.handIn(id); // back in town: hand in finished jobs
   while (G.save.claims?.length) g.cashIn(0); // and the finished bounties and objectives at the board
   if (!process.env.NOGEAR) {
-    const score = st => st.maxHp + 0.6 * st.maxMana + 4 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll;
+    // A caster (Mage, Pyromancer or Priest out) values harder spells: about one average spell's worth per 100%.
+    // STAFF=1 makes the bot always take a staff, to compare.
+    const caster = G.save.active.some(id => ['mage', 'pyromancer', 'priest'].includes(id));
+    const score = st => st.maxHp + 0.6 * st.maxMana + 4 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll
+      + (caster ? 18 * st.spellPct : 0) + (process.env.STAFF && st.spellPct >= 0.2 + (G.save.active.includes('mage') ? 0.15 : 0) ? 1000 : 0);
+    const tryOn = (it, slot) => { const equip = { ...G.save.equip }, off = wear(equip, it, slot); return { equip, off }; };
     for (const it of [...G.save.stash]) {
       G.save.stash.splice(G.save.stash.indexOf(it), 1);
       // Try each place the item can go (a weapon fits either hand); keep the best if it beats what's worn.
-      const best = slotsFor(it).map(slot => ({ slot, sc: score(g.computeStats({ ...G.save, equip: { ...G.save.equip, [slot]: it } })) }))
+      const best = slotsFor(it).map(slot => { const t = tryOn(it, slot); return { ...t, sc: score(g.computeStats({ ...G.save, equip: t.equip })) }; })
         .sort((a, b) => b.sc - a.sc)[0];
-      if (best.sc > score(g.computeStats(G.save))) { if (G.save.equip[best.slot]) G.save.gold += 5; G.save.equip = { ...G.save.equip, [best.slot]: it }; }
+      if (best.sc > score(g.computeStats(G.save))) { G.save.gold += 5 * best.off.length; G.save.equip = best.equip; }
       else G.save.gold += D.gear.rarity[it.rarity].price + 2 * it.ilvl;
     }
   }

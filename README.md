@@ -89,3 +89,5 @@ Settled the core design, then built a first playable dungeon run.
 - Cottage stash: lock items you want to keep (a padlock shows on the icon, and a locked item can't be sold), then "Sell all unlocked" sells the rest after one confirmation that says how many, for how much, and whether any magic or better items are in there.
 - The Pyromancer can be unlocked again: somewhere in Greyvein's catacombs lies the Emberwood Staff, a two-handed staff whose hits set enemies Burning. Kill the Hollow Abbot with it in your hands, and a Hooded Pyromancer turns up in Millbrook to teach you.
 - Two-handed weapons: wearing one takes off whatever's in your offhand, and putting something in your offhand takes the two-hander off.
+- Staves, a new two-handed weapon: they hit no harder than your bare hands, but add spell damage that grows with item level and make your spells hit 20% harder. The choice for a pure caster. The Emberwood Staff is one now too.
+- Comparing gear takes two-handers into account: it shows the offhand that would come off, and how much harder your spells would hit.

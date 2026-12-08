@@ -1182,3 +1182,30 @@ agrees to teach you.
 - New gear stat fireHit ("Your weapon hits set enemies Burning for N
   damage a turn"), and town folk can appear only at some states of their
   quest (onlyAt).
+
+## Staves (2026-12-08)
+
+Asked by the designer: a two-hander that hits no harder than your bare
+hands (you can still melee with it, it's just bad at it), with a bonus to
+spell damage in exchange, so going pure caster is a choice. Then: give
+them flat spell damage too, so they scale at higher levels.
+- **Staff** (weapon base, two-handed, drops like any weapon): damage is
+  always the unarmed 3-5, never scaled and never rolls "Sharp". Every
+  staff has +2 spell damage at level 5 (grows with the power curve, like
+  "of Embers") and spells hit 20% harder (spellPct, the Mage passive's
+  stat). Bonuses roll on top as usual.
+- The Emberwood Staff is a staff now: unarmed damage, the staff bonuses,
+  plus its fire on hit.
+- Comparing gear accounts for two-handers: the offhand that would come
+  off is shown and counted.
+- **Bot check (Briarwood, Mage alone, 150 characters):** a Mage made to
+  use a staff took 3.9 runs to first clear, against about 2.9-3.4 when it
+  picks freely. Trying spellPct at 40% and 60%, and adding max mana,
+  barely moved that (3.9-4.7, within noise). The limit is mana: a caster
+  is out of mana about 11% of the turns it wants a spell, and then it's
+  hitting with 3-5 damage. So at these levels a staff is a sidegrade at
+  best for a bot; how it feels to a person is for the designer's playtest.
+  Levers if it feels weak: a bigger spellPct, a staff-only "spells cost 1
+  less mana", or more flat spell damage.
+- Open: how dual wielding and two-handers should differ (asked
+  2026-12-08). Today the only two-handers are staves.

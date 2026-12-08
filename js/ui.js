@@ -8,7 +8,7 @@ import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, mig
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
-import { itemLines, rarityColor, sellPrice, unarmedDamage, slotsFor, canReforge, wear } from './gear.js';
+import { itemLines, rarityColor, sellPrice, unarmedDamage, slotsFor, canReforge, wear, twoHanded } from './gear.js';
 import { armorCut } from './scale.js';
 import { straightPath } from './path.js';
 
@@ -180,7 +180,7 @@ function statFacts() {
   const pct = v => `${Math.round(v * 1000) / 10}%`;
   const facts = [['Health', r ? `${r.hp} / ${st.maxHp}` : st.maxHp], ['Mana', r ? `${r.mana} / ${st.maxMana}` : st.maxMana], ['Weapon damage', dmgText(st)],
     ['Armor', `${st.armor} (${Math.round(100 * armorCut(st.armor, L))}% off hits from level ${L} foes)`], ['Crit', pct(st.crit)], ['Dodge', pct(st.dodge)],
-    st.spellAll && ['Spell damage', `+${st.spellAll}`], st.burningPct && ['Against Burning enemies', `+${pct(st.burningPct)} damage`]].filter(Boolean);
+    st.spellAll && ['Spell damage', `+${st.spellAll}`], st.spellPct && ['Spells hit harder by', pct(st.spellPct)], st.burningPct && ['Against Burning enemies', `+${pct(st.burningPct)} damage`]].filter(Boolean);
   return `<dl class="facts2">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 }
 
@@ -214,7 +214,7 @@ function homeDetail() {
   if (!f?.it) return `<h3>Item</h3><p class="muted small">Click something you're wearing or something in the stash and it shows up here, next to whatever it would replace.</p>`;
   const { it, slot } = f;
   if (slot) return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, `<button data-unequip="${esc(slot)}">Take off</button>`)}`;
-  const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">${esc(nowIn(sl))}</p>${itemHtml(worn(sl))}</div>` : '').join('');
+  const now = nowWorn(it);
   const sell = it.locked ? '<button disabled title="Unlock it first">Sell · locked</button>' : `<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`;
   const lock = `<button data-lock="${esc(it.uid)}">${it.locked ? 'Unlock' : 'Lock'}</button>`;
   return `<h3>From your stash${it.locked ? ' · locked' : ''}</h3>${itemHtml(it, `${equipButtons(it, 'equip')}${lock}${sell}`, compares(it))}${now}`;
@@ -279,6 +279,8 @@ function itemHtml(it, buttons = '', note = '') {
 
 // Equip buttons: a one-handed weapon can go in either hand.
 const HAND = { weapon: 'Main hand', offhand: 'Off hand' };
+// What an item would replace, shown next to it. A two-hander also takes off the offhand.
+const nowWorn = it => [...slotsFor(it), ...(twoHanded(it) ? ['offhand'] : [])].map(sl => worn(sl) ? `<div class="vs"><p class="muted small">${esc(nowIn(sl))}${twoHanded(it) && sl === 'offhand' ? ', which comes off too' : ''}</p>${itemHtml(worn(sl))}</div>` : '').join('');
 // Over what an item would replace: "Now in your main hand", "Now in your chest slot".
 const nowIn = sl => `Now in your ${HAND[sl] ? HAND[sl].toLowerCase() : `${SLOT_NAMES[sl].toLowerCase()} slot`}`;
 function equipButtons(it, attr, label = 'Equip') {
@@ -295,10 +297,14 @@ const dmgText = st => `${st.dmg[0]}–${st.dmg[1]}${st.offDmg ? `, plus ${offRan
 
 // What equipping this item would change, using the real stat math.
 function compare(it, slot = it.slot, where = '') {
-  const s = G.save, before = computeStats(s), after = computeStats({ ...s, equip: { ...s.equip, [slot]: it } });
+  // What you'd wear after: a two-hander also takes off the offhand, and the other way round.
+  const s = G.save, eq = { ...s.equip }, before = computeStats(s);
+  wear(eq, it, slot);
+  const after = computeStats({ ...s, equip: eq });
   const diffs = [['maxHp', 'Health'], ['maxMana', 'mana'], ['armor', 'armor']].map(([k, l]) => [after[k] - before[k], l])
     .concat([[Math.round(100 * (after.crit - before.crit)), '% crit'], [Math.round(100 * (after.dodge - before.dodge)), '% dodge'],
       [after.spellAll - before.spellAll, ' spell damage'],
+      [Math.round(100 * (after.spellPct - before.spellPct)), '% harder spells'],
       [Math.round(100 * (after.burningPct - before.burningPct)), '% damage to Burning enemies'],
       // Armor turns away a share of each hit; shown against monsters of the item's own level.
       [Math.round(100 * (armorCut(after.armor, it.ilvl || 1) - armorCut(before.armor, it.ilvl || 1))), `% less damage from level ${it.ilvl || 1} foes`]])
@@ -1096,7 +1102,7 @@ function bagDetail() {
   }
   const it = r.bag.find(i => i.uid === bagSel);
   if (!it) return `<h3>Item</h3><p class="muted small">Pick something you're wearing or something you found and it shows up here, next to whatever it would replace.</p>`;
-  const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">${esc(nowIn(sl))}</p>${itemHtml(worn(sl))}</div>` : '').join('');
+  const now = nowWorn(it);
   return `<h3>Found this run</h3>${itemHtml(it, equipButtons(it, 'wear', 'Put on'), compares(it))}${now}`;
 }
 
