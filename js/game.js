@@ -27,12 +27,20 @@ export const slotCount = s => Math.min(3, Object.values(s.clears).filter(n => n 
 export const dungeonOpen = (s, id) => !D.dungeons[id].requires || s.clears[D.dungeons[id].requires] > 0;
 export const BAR_SIZE = 8;
 
-// The ability bar. Its order is kept in the save and never shuffled: an
-// ability you gain (a level, a quest) only goes into an empty slot at the end.
-// s.barSeen lists every ability the bar has already been offered, so one you
-// took off the bar yourself doesn't come back.
+// The ability bar: BAR_SIZE slots, kept in the save as a list of ability ids
+// with null for an empty slot, so you can leave gaps on purpose. Its order is
+// never shuffled: an ability you gain (a level, a quest) only goes into an
+// empty slot (see freeSlot). s.barSeen lists every ability the bar has
+// already been offered, so one you took off the bar yourself doesn't come back.
+export const padBar = bar => Array.from({ length: BAR_SIZE }, (_, i) => bar?.[i] || null);
+// Where a new ability goes: the first empty slot after the last one in use,
+// so gaps you left in the middle stay empty unless there's nowhere else.
+export function freeSlot(bar) {
+  const after = bar.findLastIndex(Boolean) + 1;
+  return after < bar.length ? after : bar.indexOf(null);
+}
 export function barAbilities(s, st) {
-  const has = id => st.abilities.some(a => a.id === id);
+  const has = id => id && st.abilities.some(a => a.id === id);
   if (!s.bar) {
     // The first bar: class abilities before Adventurer's weaker ones, locked ones last.
     const rank = a => (a.locked ? 2 : 0) + (a.cls === 'adventurer' ? 1 : 0);
@@ -40,13 +48,15 @@ export function barAbilities(s, st) {
     s.barSeen = st.abilities.map(a => a.id);
   }
   s.barSeen ??= st.abilities.map(a => a.id); // saves from before barSeen: nothing counts as new
-  // Abilities that are gone (a class swapped out) leave the bar; new ones fill the end.
-  if (!s.bar.every(has)) s.bar = s.bar.filter(has);
+  // Saves from before gaps were packed lists; abilities that are gone (a class
+  // swapped out) leave their slot empty.
+  s.bar = padBar(s.bar).map(id => has(id) ? id : null);
   for (const a of st.abilities) if (!s.barSeen.includes(a.id)) {
     s.barSeen.push(a.id);
-    if (s.bar.length < BAR_SIZE && !s.bar.includes(a.id)) s.bar.push(a.id);
+    const i = freeSlot(s.bar);
+    if (i >= 0 && !s.bar.includes(a.id)) s.bar[i] = a.id;
   }
-  return s.bar.map(id => st.abilities.find(a => a.id === id)).slice(0, BAR_SIZE);
+  return s.bar.map(id => id && st.abilities.find(a => a.id === id) || null);
 }
 
 export function computeStats(s) {

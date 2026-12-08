@@ -98,3 +98,5 @@ Settled the core design, then built a first playable dungeon run.
 - Staves give mana each time you kill something, on top of the usual 1. Only staves have it. Staves you already own get it too.
 - The training hall shows your ability bar as eight numbered slots, like the one in the dungeon. Drag an ability onto a slot to put it there (swapping with whatever was in it), or drag it off the bar to take it off. Abilities not on the bar sit underneath; drag one onto a slot or click it to add it.
 - Ability buttons are tinted with their class's colour, in the hall and in the dungeon.
+- The ability bar can have gaps: drag an ability to any slot, empty ones included, and the slots in between stay empty. A newly unlocked ability goes in the first empty slot after your last one, so gaps you left on purpose stay empty.
+- The training hall lists your abilities in a row per class you have out, each with its key if it's on the bar. Click one to add it or take it off, or drag it onto a slot.

@@ -69,6 +69,11 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
 .hab.empty { border-style: dashed; background: none; cursor: default; color: var(--muted); justify-content: center; }
 .hab.over { outline: 2px solid var(--amber); outline-offset: 1px; } .hab.dragging, .chip.dragging { opacity: .3; }
 .chip[data-drag] { touch-action: none; }
+.abrow { display: flex; gap: 10px; align-items: center; margin: 6px 0; } .abcls { flex: none; width: 110px; display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.abcls .dot { width: 9px; height: 9px; border-radius: 50%; }
+.chip.onbar { opacity: .6; } .chip kbd { font-size: 10px; padding: 0 4px; }
+.ab.gap { border: 1px dashed var(--line); border-radius: 6px; justify-content: flex-start; min-width: 40px; opacity: .6; }
+@media (max-width: 600px) { .abrow { flex-direction: column; align-items: flex-start; gap: 4px; } }
 .hab .hx { position: absolute; top: 1px; right: 1px; padding: 0 4px; font-size: 10px; line-height: 14px; border: 0; background: none; color: var(--muted); }
 .hab .hx:hover { color: var(--ink); }
 .ghost { position: fixed; z-index: 60; pointer-events: none; opacity: .9; margin: 0; box-shadow: 0 6px 18px #000a; }

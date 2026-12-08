@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, abilityDesc, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, classXp } from './game.js';
+  interact, abilityDesc, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves } from './save.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
@@ -435,7 +435,7 @@ function hallHtml() {
   const hint = s.unlocked.length ? "The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level."
     : "For now you're just an Adventurer, which is about as impressive as it sounds. Clear the Goblin Warren and you'll get your first proper class.";
   return `<div class="hslots">${slots.join('')}</div>
-    <div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().length} / ${BAR_SIZE}</span></h3>${barHtml()}</div>
+    <div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().filter(Boolean).length} / ${BAR_SIZE}</span></h3>${barHtml()}</div>
     <div class="hcols">
       <div><h3>Classes</h3><div class="hlist">${list}</div><p class="muted small">${hint}</p><div class="hbuilds">${buildsHtml()}</div></div>
       <div>${hallActions(hallSel)}${classCard(hallSel)}</div>
@@ -460,14 +460,17 @@ function setSlots(active, added) {
   const s = G.save;
   s.active = [...new Set(active.filter(Boolean))].slice(0, slotCount(s));
   // A class put in a slot brings its abilities onto a hand-made bar while there's room.
-  if (s.bar && added) for (const ab of D.classes[added].abilities) if (s.bar.length < BAR_SIZE && !s.bar.includes(ab.id)) s.bar.push(ab.id);
+  if (s.bar && added) {
+    s.bar = padBar(s.bar);
+    for (const ab of D.classes[added].abilities) { const i = freeSlot(s.bar); if (i >= 0 && !s.bar.includes(ab.id)) s.bar[i] = ab.id; }
+  }
   tidyTalents(s, pointsTotal(s, levelFor(s.totalXp)));
 }
 
 // Saved builds: which classes are out, talent points and the ability bar. Gear stays as it is.
 const canon = v => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object'
   ? Object.fromEntries(Object.keys(v).sort().filter(k => v[k]).map(k => [k, canon(v[k])])) : v;
-const buildOf = s => JSON.stringify(canon({ active: s.active, talents: s.talents || {}, bar: s.bar || null }));
+const buildOf = s => JSON.stringify(canon({ active: s.active, talents: s.talents || {}, bar: s.bar ? padBar(s.bar) : null }));
 function buildsHtml() {
   const s = G.save, list = s.builds || [], now = buildOf(s);
   return `<h3>Builds</h3>
@@ -482,7 +485,7 @@ function buildPreview(b) {
   const pts = Object.entries(b.talents || {}).map(([t, rk]) => [t, Object.values(rk).reduce((x, y) => x + y, 0)]).filter(([, n]) => n);
   const all = Object.values(D.classes).flatMap(c => c.abilities), name = id => all.find(a => a.id === id)?.name || id;
   return { line: [b.active.map(id => D.classes[id].name).join(' + ') || 'Adventurer only', ...pts.map(([t, n]) => `${D.classes[t].name} ${n} pts`)].join(' · '),
-    bar: b.bar ? `Bar: ${b.bar.map(name).join(', ')}` : 'Bar: picked for you' };
+    bar: b.bar ? `Bar: ${b.bar.map((id, i) => `${i + 1} ${id ? name(id) : '(empty)'}`).join(', ')}` : 'Bar: picked for you' };
 }
 function loadBuild(b) {
   const s = G.save, missing = b.active.filter(id => !s.unlocked.includes(id));
@@ -491,44 +494,48 @@ function loadBuild(b) {
   const total = pointsTotal(s, levelFor(s.totalXp)), had = spentAll(s);
   tidyTalents(s, total);
   const st = computeStats(s);
-  s.bar = b.bar ? b.bar.filter(id => st.abilities.some(a => a.id === id)) : null;
+  s.bar = b.bar ? padBar(b.bar).map(id => st.abilities.some(a => a.id === id) ? id : null) : null;
   return `Loaded ${b.name}.${missing.length ? ` ${missing.map(id => D.classes[id].name).join(' and ')} isn't yours, so that slot is empty.` : ''}${had > total ? " It spends more talent points than you have, so they're all back in the pool." : ''}`;
 }
 
-// The hall's copy of the ability bar: eight numbered slots, tinted by class.
-// Drag a tile to another slot to swap them, onto an empty slot to move it to
-// the end, or off the bar to take it off. Abilities not on the bar sit below;
-// drag one onto a slot, or click it to add it at the end.
+// The hall's copy of the ability bar: eight numbered slots, tinted by class,
+// with gaps wherever you leave them. Drag a tile onto another slot to swap
+// them (an empty one included), or off the bar to take it off. Under it, one
+// row per class you have out with all of that class's abilities: drag one
+// onto a slot, or click it to add it (or, if it's on the bar, take it off).
 const tint = a => `--tint:${D.classes[a.cls]?.color || '#888'}`;
 const abSub = a => a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`;
 function barHtml() {
-  const on = abilities(), all = G.stats.abilities, off = all.filter(a => !on.includes(a));
-  const tiles = Array.from({ length: BAR_SIZE }, (_, i) => {
-    const a = on[i];
-    if (!a) return `<div class="ab hab empty" data-slot="${i}"><kbd>${i + 1}</kbd><small>Empty</small></div>`;
-    return `<div class="ab hab tinted ${a.locked ? 'locked' : ''}" data-slot="${i}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
-      <kbd>${i + 1}</kbd><b>${esc(a.name)}</b><small>${abSub(a)}</small><button class="hx" data-bar-remove="${esc(a.id)}" aria-label="Take ${esc(a.name)} off the bar">✕</button></div>`;
-  }).join('');
-  const chip = a => `<button class="chip tinted ${a.locked ? 'locked' : ''}" data-bar-add="${esc(a.id)}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
-    + ${esc(a.name)} <span class="muted">${abSub(a)}</span></button>`;
-  return `<div class="hotbar">${tiles}</div>
-    ${off.length ? `<p class="muted small">Not on the bar:</p><div class="chips">${off.map(chip).join('')}</div>` : ''}
-    <p class="muted small">Drag an ability onto a slot to put it there, or off the bar to take it off. Keys 1–8 go left to right.</p>`;
+  const on = abilities();
+  const tiles = on.map((a, i) => !a ? `<div class="ab hab empty" data-slot="${i}"><kbd>${i + 1}</kbd><small>Empty</small></div>`
+    : `<div class="ab hab tinted ${a.locked ? 'locked' : ''}" data-slot="${i}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
+      <kbd>${i + 1}</kbd><b>${esc(a.name)}</b><small>${abSub(a)}</small><button class="hx" data-bar-remove="${esc(a.id)}" aria-label="Take ${esc(a.name)} off the bar">✕</button></div>`).join('');
+  const chip = a => { const k = on.indexOf(a);
+    return `<button class="chip tinted ${a.locked ? 'locked' : ''} ${k >= 0 ? 'onbar' : ''}" data-bar-${k >= 0 ? 'remove' : 'add'}="${esc(a.id)}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
+    ${k >= 0 ? `<kbd>${k + 1}</kbd>` : '+'} ${esc(a.name)} <span class="muted">${abSub(a)}</span></button>`; };
+  const rows = classList(G.save).map(id => { const c = D.classes[id], list = G.stats.abilities.filter(a => a.cls === id);
+    return `<div class="abrow"><span class="abcls"><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.name)}</span><div class="chips">${list.map(chip).join('')}</div></div>`; }).join('');
+  return `<div class="hotbar">${tiles}</div>${rows}
+    <p class="muted small">Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there.</p>`;
 }
 
-// Put ability id into bar slot i. A slot that's taken swaps with where the
-// ability came from (or sends the one there off the bar, if it came from
-// below); an empty slot puts it at the end, since the bar has no gaps.
+// Put ability id into bar slot i: if it was already on the bar it swaps with
+// whatever's in slot i (empty or not); if not, it takes slot i and whatever
+// was there comes off the bar.
 function barPlace(id, i) {
-  const s = G.save, bar = abilities().map(a => a.id), from = bar.indexOf(id);
-  if (i >= bar.length) { if (from >= 0) bar.splice(from, 1); else if (bar.length >= BAR_SIZE) return; bar.push(id); }
-  else if (from >= 0) [bar[from], bar[i]] = [bar[i], bar[from]];
+  const s = G.save, bar = abilities().map(a => a?.id || null), from = bar.indexOf(id);
+  if (from >= 0) [bar[from], bar[i]] = [bar[i], bar[from]];
   else bar[i] = id;
   s.bar = bar; writeSave(s); refresh();
 }
 function barTakeOff(id) {
   const s = G.save;
-  s.bar = abilities().map(a => a.id).filter(x => x !== id); writeSave(s); refresh();
+  s.bar = abilities().map(a => a && a.id !== id ? a.id : null); writeSave(s); refresh();
+}
+function barAdd(id) {
+  const s = G.save, bar = abilities().map(a => a?.id || null), i = freeSlot(bar);
+  if (i < 0 || bar.includes(id)) return;
+  bar[i] = id; s.bar = bar; writeSave(s); refresh();
 }
 
 function talentsHtml(charLvl, pick) {
@@ -661,12 +668,8 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.unslot) { setSlots(s.active.filter(id => id !== b.dataset.unslot)); writeSave(s); refresh(''); return; }
   if (b.dataset.bload) { const m = loadBuild(s.builds[+b.dataset.bload]); writeSave(s); refresh(esc(m)); return; }
   if (b.dataset.bdel) { const [gone] = s.builds.splice(+b.dataset.bdel, 1); writeSave(s); refresh(`Deleted ${esc(gone.name)}.`); return; }
-  if (b.dataset.barAdd || b.dataset.barRemove) {
-    s.bar = abilities().map(a => a.id);
-    if (b.dataset.barRemove) s.bar = s.bar.filter(id => id !== b.dataset.barRemove);
-    else if (s.bar.length < BAR_SIZE) s.bar.push(b.dataset.barAdd);
-    writeSave(s); refresh(); return;
-  }
+  if (b.dataset.barRemove) { barTakeOff(b.dataset.barRemove); return; }
+  if (b.dataset.barAdd) { barAdd(b.dataset.barAdd); return; }
   if (b.dataset.look) { G.save.look = +b.dataset.look; writeSave(G.save); refresh(); return; }
 });
 
@@ -724,7 +727,9 @@ function draw() {
       <span>${r.gold} gold${r.bag.length ? `, ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found</span>
       <span>${classList(G.save).map(id => `${esc(D.classes[id].name)} ${levelFor(classXp(G.save, id))}`).join(' · ')}</span></div>`;
   const onStairs = (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) || (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y);
-  $('bar').innerHTML = abilities().map((a, i) => {
+  const bar = abilities(), last = bar.findLastIndex(Boolean);
+  $('bar').innerHTML = bar.slice(0, last + 1).map((a, i) => {
+    if (!a) return `<span class="ab gap"><kbd>${i + 1}</kbd></span>`;
     const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = r.mana < a.mana;
     return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
