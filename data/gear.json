@@ -37,7 +37,13 @@
     "cleaver":  { "name": "Chief's Cleaver", "base": "axe", "damage": [5, 10], "stats": { "maxMana": { "h": 5 }, "maxHp": { "p": 4 } },
       "desc": "The Goblin Chief's own axe. Still a bit sticky." },
     "martyr":   { "name": "Martyr's Shroud", "base": "jerkin", "stats": { "maxHp": { "p": 7 }, "wardOnHurt": { "p": 4 } },
-      "desc": "When you're hit and have no Guard, gain 4 Guard." }
+      "desc": "When you're hit and have no Guard, gain 4 Guard."
+    },
+    "censer": {
+      "name": "Abbot's Censer",
+      "base": "amulet",
+      "stats": { "spell": { "p": 3 }, "maxMana": { "h": 6 } },
+      "desc": "Still smoking, faintly. Better not to ask what's burning in there." }
   },
   "dropChance": 0.12,
   "floorItems": 1,

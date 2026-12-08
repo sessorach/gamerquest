@@ -18,6 +18,15 @@
       ],
       "clear": { "name": "Clear the Road", "why": "The merchants want the road open by market day." },
       "rewards": { "hunt": { "xp": 70, "gold": 30 }, "clear": { "xp": 130, "gold": 50 }, "objective": { "xp": 55, "gold": 20 } }
+    },
+    "mine": {
+      "hunts": [
+        { "monster": "kobold", "count": [8, 12], "name": "Kobold Trouble", "why": "The kobolds have started coming down out of the hills to steal lamp oil. Nobody knows what they want it for." },
+        { "monster": "spider", "count": [10, 15], "name": "Spider Season", "why": "The washerwoman found one in her basket. Now she wants all of them gone, everywhere, forever." },
+        { "monster": "skeleton", "count": [6, 10], "name": "Lay Them to Rest", "why": "The shrinekeeper would like the abbey's dead back where they belong, preferably in fewer pieces." }
+      ],
+      "clear": { "name": "Close the Dig", "why": "Something keeps getting the kobolds digging again. Go down and make it stop, again." },
+      "rewards": { "hunt": { "xp": 130, "gold": 50 }, "clear": { "xp": 250, "gold": 90 }, "objective": { "xp": 100, "gold": 40 } }
     }
   },
   "objectives": [

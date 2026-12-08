@@ -164,8 +164,13 @@ for (let c = 0; c < CAMPAIGNS; c++) {
   G.save = newSave();
   G.save.quests.warren = 'active'; // the Guard Captain's job, which opens the gate
   G.save.testTalents = !!process.env.TESTTALENTS;
-  // A later dungeon is played the way a player gets there: clear the Warren as an Adventurer first.
-  if (DUNGEON !== 'warren') for (let k = 0; k < 30 && !G.save.clears.warren; k++) { prep(); run('warren'); }
+  // A later dungeon is played the way a player gets there: clear each one before it first
+  // (the Warren as an Adventurer, the rest with BUILD if given).
+  const chain = []; for (let d = D.dungeons[DUNGEON].requires; d; d = D.dungeons[d].requires) chain.unshift(d);
+  for (const d of chain) {
+    if (d !== 'warren' && process.env.BUILD) G.save.active = process.env.BUILD.split(',');
+    for (let k = 0; k < 30 && !G.save.clears[d]; k++) { prep(); run(d); }
+  }
   if (process.env.BUILD) G.save.active = process.env.BUILD.split(',');
   for (let k = 1; k <= 30; k++) {
     prep();

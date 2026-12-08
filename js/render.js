@@ -81,17 +81,23 @@ function forestTile(ctx, m, x, y, px, py, ts, lit, wall) {
 }
 
 // Rooms and corridors: brick walls, stone floor with the odd bit of rubble.
-function stoneTile(ctx, x, y, px, py, ts, lit, wall) {
-  const S = D.sprites;
-  ctx.fillStyle = wall ? (lit ? '#544837' : '#26211b') : (lit ? '#3b3227' : '#1c1814');
+// Underground colours: warm brown earth and timber, or a crypt's cold grey stone.
+// Each is [wall, wall sprite, floor, rubble, no-sprite wall edge], lit then unlit.
+const STONE = {
+  earth: { wall: ['#544837', '#26211b'], brick: ['#73634f', '#332c23'], floor: ['#3b3227', '#1c1814'], rubble: ['#4d4233', '#241f19'], edge: ['#857360', '#383128'] },
+  crypt: { wall: ['#454852', '#1f2026'], brick: ['#6a6e7c', '#2c2e36'], floor: ['#2f3038', '#17171c'], rubble: ['#41434e', '#1e1f25'], edge: ['#7a7e8c', '#33353e'] },
+};
+function stoneTile(ctx, x, y, px, py, ts, lit, wall, style) {
+  const S = D.sprites, c = STONE[style] || STONE.earth, k = lit ? 0 : 1;
+  ctx.fillStyle = wall ? c.wall[k] : c.floor[k];
   ctx.fillRect(px, py, ts, ts);
   if (wall) {
-    if (sheet.img) tileSprite(ctx, S.wall, lit ? '#73634f' : '#332c23', px, py, ts);
-    else { ctx.fillStyle = lit ? '#857360' : '#383128'; ctx.fillRect(px, py, ts, ts * 0.18); }
+    if (sheet.img) tileSprite(ctx, S.wall, c.brick[k], px, py, ts);
+    else { ctx.fillStyle = c.edge[k]; ctx.fillRect(px, py, ts, ts * 0.18); }
     return;
   }
   ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.strokeRect(px + 0.5, py + 0.5, ts - 1, ts - 1);
-  if (hash(x, y) % 7 === 0) tileSprite(ctx, S.rubble, lit ? '#4d4233' : '#241f19', px, py, ts);
+  if (hash(x, y) % 7 === 0) tileSprite(ctx, S.rubble, c.rubble[k], px, py, ts);
 }
 
 const FX_MS = 900, FLASH_MS = 320;
@@ -161,7 +167,7 @@ export function render(cv, aim, now = performance.now()) {
     if (!r.seen[i]) continue;
     const lit = r.vis[i], wall = m.t[i] === WALL, px = x * ts - ox, py = y * ts - oy;
     if (m.forest) forestTile(ctx, m, x, y, px, py, ts, lit, wall);
-    else stoneTile(ctx, x, y, px, py, ts, lit, wall);
+    else stoneTile(ctx, x, y, px, py, ts, lit, wall, m.style);
   }
 
   const glyph = (x, y, ch, fill, ink, scale = 0.42) => {
@@ -360,7 +366,7 @@ function drawMinimap(ctx, r, W) {
   ctx.fillRect(x0 - pad, y0 - pad, w + 2 * pad, h + 2 * pad);
   ctx.strokeStyle = '#3a3026';
   ctx.strokeRect(x0 - pad + 0.5, y0 - pad + 0.5, w + 2 * pad - 1, h + 2 * pad - 1);
-  const [floor, wall] = m.forest ? ['#3d5532', '#1c2a16'] : ['#6a5a46', '#2c251d'];
+  const [floor, wall] = m.forest ? ['#3d5532', '#1c2a16'] : m.style === 'crypt' ? ['#5c5f6c', '#24252c'] : ['#6a5a46', '#2c251d'];
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
     const i = y * m.w + x;
     if (!r.seen[i]) continue;

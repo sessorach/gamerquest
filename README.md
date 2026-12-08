@@ -76,3 +76,6 @@ Settled the core design, then built a first playable dungeon run.
 - Gear no longer regenerates mana: "of Hunger" (mana per kill) and "of Fury" (mana per hit) are gone, so gear only raises max mana. Kindling Band now does +10% damage to Burning enemies, and Chief's Cleaver gives max mana. Old items convert on load.
 - The job board only shows a ! for special quests now, not for the bounties that are always up.
 - Shorter early dungeons, about a level per floor: the Warren covers levels 1-3, and the Briarwood is 4 floors over levels 3-7, so one clear should usually do it.
+- A third dungeon, Greyvein Mine: five floors (levels 7-11) down an old copper mine where kobolds have dug into a buried abbey's catacombs. Kobold diggers and slingers, tunnel spiders, then skeletons, ghouls and restless spirits on cold grey stone, and the Hollow Abbot at the bottom. It opens after the Briarwood and has its own main quest, bounties and a new unique.
+- The Lost Pilgrim and her shrine move to the mine's catacombs, so the Priest is now the mine's unlock.
+- No more Rusty Sword: with nothing in your weapon slot you fight bare-handed, for the same damage.

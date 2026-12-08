@@ -4,7 +4,7 @@ import { D } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, fov, WALL, BUSH } from './map.js';
 import { writeSave } from './save.js';
-import { makeItem, makeUnique, startingWeapon, slotsFor } from './gear.js';
+import { makeItem, makeUnique, unarmedDamage, slotsFor } from './gear.js';
 import { complete, bountyReward, pickObjective } from './quests.js';
 import { talentEffects } from './talents.js';
 import { restock } from './smith.js';
@@ -38,7 +38,7 @@ export function barAbilities(s, st) {
 
 export function computeStats(s) {
   const t = D.tuning;
-  const weapon = s.equip?.weapon || startingWeapon();
+  const weapon = s.equip?.weapon || { damage: unarmedDamage() }; // bare hands
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, spellAll: 0,
@@ -241,6 +241,7 @@ function questDone(id) {
 function newFloor() {
   const r = R(), dn = r.dungeon, f = dn.floors[r.floor], [w, h] = dn.size;
   const m = dn.map === 'forest' ? makeForest(w, h, dn.forest) : makeFloor(w, h, dn.rooms);
+  if (f.style) m.style = f.style; // how the floor is drawn: 'crypt' is cold grey stone
   Object.assign(r, { map: m, seen: new Uint8Array(w * h), vis: new Uint8Array(w * h),
     monsters: [], items: [], stairs: null, portal: null, npc: null, shrine: null });
   r.p = { ...m.start };
@@ -699,7 +700,6 @@ export function useAbility(a, dir) {
 }
 
 // Wear something found on this run. Takes a turn; what you take off goes in the bag.
-// The starting sword is just what you hold with no other weapon, so it never goes in the bag.
 // Swapping gear in the bag is free: the dungeon waits while the bag is open.
 // Health and mana keep the same share of the new maximum, rounded down, so
 // swapping back and forth can never refill either.
@@ -725,7 +725,7 @@ export function equipFromBag(uid, slot) {
   return true;
 }
 
-// Into the bag. The starting sword comes back on its own when the weapon slot is empty.
+// Into the bag. Take off your weapon and you fight bare-handed.
 export function unequipToBag(slot) {
   const r = R(), s = G.save, it = s.equip[slot];
   if (!it) return false;
@@ -840,7 +840,7 @@ function monstersAct() {
     const dist = Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y));
     if (dist <= 1) { r.beat++; lunge(m, r.p); monsterAttack(m); continue; }
     // Archers shoot whenever they can see you (sight is symmetric here) and you're in range.
-    if (m.def.range && dist <= m.def.range && r.vis[at(m.x, m.y)]) { r.beat++; shot('arrow', m, r.p); monsterAttack(m, true); continue; }
+    if (m.def.range && dist <= m.def.range && r.vis[at(m.x, m.y)]) { r.beat++; shot(m.def.shot || 'arrow', m, r.p); monsterAttack(m, true); continue; }
     let best = null, bestD = d[at(m.x, m.y)];
     for (const [dx, dy] of DIRS) {
       const x = m.x + dx, y = m.y + dy, v = d[at(x, y)];
@@ -850,9 +850,11 @@ function monstersAct() {
   }
 }
 
+// What a ranged monster's attack is called: what you dodge, and what it does to you.
+const SHOT_WORDS = { arrow: ['arrow', 'shoots'], rock: ['stone', 'pelts'], magic: ['bolt', 'blasts'], fire: ['fire', 'scorches'] };
 function monsterAttack(m, shot = false) {
   const r = R();
-  if (chance(G.stats.dodge)) { log(`You dodge the ${name(m)}'s ${shot ? 'arrow' : 'attack'}.`, 'good'); emit(null, 'dodge', '#c8c0b0'); return; }
+  if (chance(G.stats.dodge)) { log(`You dodge the ${name(m)}'s ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][0] : 'attack'}.`, 'good'); emit(null, 'dodge', '#c8c0b0'); return; }
   let dmg = rint(m.def.damage[0], m.def.damage[1]);
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
   dmg = Math.max(1, Math.round(dmg * (1 - armorCut(G.stats.armor, m.def.lvl))));
@@ -868,7 +870,7 @@ function monsterAttack(m, shot = false) {
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
   if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = G.stats.wardOnHurt; emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   gainMana(G.stats.manaOnHurt);
-  log(`The ${name(m)} ${shot ? 'shoots' : 'hits'} you for ${dmg}.`, 'bad');
+  log(`The ${name(m)} ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][1] : 'hits'} you for ${dmg}.`, 'bad');
   if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
 }
 

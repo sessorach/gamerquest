@@ -1042,8 +1042,7 @@ Priest, and the Wandering Scholar there gives the Mage.
 - **One class per dungeon, in this order:** the Warren unlocks the
   Warrior, the Briarwood the Mage, the third dungeon the Priest, and the
   fourth the Druid. The Pyromancer comes later.
-- Until the third dungeon exists, the Lost Pilgrim stays in the Briarwood
-  so the Priest can still be played.
+- (The Lost Pilgrim moved to the third dungeon, Greyvein Mine, the same day.)
 - **Shorter early dungeons, about a level per floor**, so your builds come
   online sooner:
   - Warren: 3 floors, levels 1-3 (was 1-4). A first clear takes you to
@@ -1068,3 +1067,43 @@ The board shows a ! only for a special quest (story or unlock) you can
 take, not for bounties, which are always up. Otherwise it would show a !
 all the time unless you took every bounty. A ? still shows when there's
 something to hand in, bounties included.
+
+## Greyvein Mine, the third dungeon (2026-12-08)
+
+The designer picked "a mine that breaks into catacombs" over the
+fire-themed mine.
+- **Greyvein Mine:** 5 floors, levels 7-11, opens once the Briarwood is
+  cleared. Floors 1-2 are mine (brown earth): Kobold Diggers, Kobold
+  Slingers (throw stones from 4 tiles), Tunnel Spiders in pairs, a few
+  bats. Floor 3 is where the kobolds broke through, the first catacomb
+  floor (cold grey stone), with kobolds and the first Skeletons. Floors
+  4-5 are catacombs: Skeletons (armored), Ghouls (tough), Restless
+  Spirits (dodgy and erratic, like bats).
+- **Boss: the Hollow Abbot.** He casts bolts from range, brings two
+  Skeletons, and raises two more at half Health. 30% chance to drop the
+  new unique, Abbot's Censer (amulet: spell damage and max mana).
+- **Story:** a new main quest, The Greyvein Dig, goes up on the board
+  after the Bandit Captain: her ledger says half the tolls paid for the
+  dig. Kill the Abbot. The Trader in town now wonders aloud about the
+  toll money after the Captain is gone. Who was paying, and why they
+  wanted the abbey dug out, is left open for the next part of the story.
+- **The Lost Pilgrim moves here,** so the Priest is the mine's unlock:
+  her shrine is in the catacombs, on floor 3 or 4. The quest goes up
+  after the Bandit Captain, like the Dig.
+- **Bounties:** Kobold Trouble, Spider Season, Lay Them to Rest
+  (skeletons), and Close the Dig.
+- **New tech:** a floor can have a style ('crypt' is grey stone, in the
+  map and the minimap), and a ranged monster can throw something other
+  than arrows (stones, magic bolts), with its own words in the log.
+- The old level-5 Skeleton (never used) was rewritten for this dungeon.
+- Bot check (80 characters each, Briarwood cleared first): Warrior and
+  Mage 1.26 runs to first clear, 64 of 80 on the first try, at about
+  level 10-12; Warrior alone 1.41 runs. Nearly every first-run death is
+  on the Abbot's floor. About as hard as the Briarwood.
+
+## Bare hands instead of the Rusty Sword (2026-12-08)
+
+The designer: rather than getting your rusty sword back when your weapon
+slot is empty, fight unarmed with the same damage (3-5 at level 5). It
+makes more sense in the story. The weapon slot shows "Bare hands", and
+there's no item to look after.

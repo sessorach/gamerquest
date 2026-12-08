@@ -3,12 +3,19 @@
   "rat":      { "name": "Rat",      "glyph": "r", "color": "#a08060", "hp": 9,  "damage": [3, 4.5], "xp": 4 },
   "bat":      { "name": "Bat",      "glyph": "b", "color": "#9a88c0", "hp": 8,  "damage": [1.5, 4.5], "xp": 5.5, "dodge": 0.35, "erratic": 0.5 },
   "goblin":   { "name": "Goblin",   "glyph": "g", "color": "#6aa050", "hp": 13, "damage": [2.5, 5], "xp": 7 },
-  "skeleton": { "name": "Skeleton", "glyph": "s", "color": "#d8d4c0", "hp": 17, "damage": [3.5, 7], "armor": 1, "xp": 10, "tags": ["undead"] },
   "chief":    { "name": "Goblin Chief", "glyph": "G", "color": "#4f9a30", "hp": 28, "damage": [2.2, 4.4], "armor": 0, "xp": 55,
                 "boss": true, "summon": { "at": 0.5, "id": "rat", "count": 2 }, "unique": { "id": "cleaver", "chance": 0.3 } },
   "wolf":     { "name": "Wolf", "plural": "Wolves", "glyph": "w", "color": "#9a9a9a", "hp": 5.5, "damage": [1.2, 2.4], "xp": 4.5, "pack": 3 },
   "thug":     { "name": "Bandit Thug",   "glyph": "t", "color": "#b07848", "hp": 9, "damage": [1.9, 3.1], "armor": 1, "xp": 7.5 },
   "archer":   { "name": "Bandit Archer", "glyph": "a", "color": "#c8a060", "hp": 5.5, "damage": [1.2, 2.4], "xp": 7.5, "range": 5 },
   "captain":  { "name": "Bandit Captain", "glyph": "C", "color": "#c04848", "hp": 24, "damage": [1.2, 2.5], "armor": 1, "xp": 90, "range": 6,
-                "boss": true, "escort": { "id": "wolf", "count": 3 }, "summon": { "at": 0.5, "id": "wolf", "count": 3 } }
+                "boss": true, "escort": { "id": "wolf", "count": 3 }, "summon": { "at": 0.5, "id": "wolf", "count": 3 } },
+  "kobold":   { "name": "Kobold Digger", "glyph": "k", "color": "#c89050", "hp": 8, "damage": [1.8, 3], "armor": 1, "xp": 6.5 },
+  "slinger":  { "name": "Kobold Slinger", "glyph": "k", "color": "#e0b070", "hp": 5.5, "damage": [1.2, 2.2], "xp": 6.5, "range": 4, "shot": "rock" },
+  "spider":   { "name": "Tunnel Spider", "glyph": "x", "color": "#a090b0", "hp": 4.5, "damage": [1.3, 2.4], "dodge": 0.2, "xp": 4, "pack": 2 },
+  "skeleton": { "name": "Skeleton", "glyph": "s", "color": "#d8d4c0", "hp": 9, "damage": [1.9, 3.2], "armor": 2, "xp": 7.5, "tags": ["undead"] },
+  "ghoul":    { "name": "Ghoul", "glyph": "z", "color": "#90b088", "hp": 13, "damage": [2.2, 3.8], "xp": 9, "tags": ["undead"] },
+  "spirit":   { "name": "Restless Spirit", "glyph": "S", "color": "#b8c8f0", "hp": 5, "damage": [1.4, 2.8], "dodge": 0.35, "erratic": 0.3, "xp": 6.5, "tags": ["undead"] },
+  "abbot":    { "name": "Hollow Abbot", "glyph": "A", "color": "#c0a0e0", "hp": 28, "damage": [1.4, 2.8], "armor": 2, "xp": 140, "range": 5, "shot": "magic",
+                "boss": true, "escort": { "id": "skeleton", "count": 2 }, "summon": { "at": 0.5, "id": "skeleton", "count": 2 }, "unique": { "id": "censer", "chance": 0.3 } }
 }

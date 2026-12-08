@@ -8,7 +8,7 @@ import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, mig
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
-import { itemLines, rarityColor, sellPrice, startingWeapon, slotsFor, canReforge } from './gear.js';
+import { itemLines, rarityColor, sellPrice, unarmedDamage, slotsFor, canReforge } from './gear.js';
 import { armorCut } from './scale.js';
 import { straightPath } from './path.js';
 
@@ -151,7 +151,10 @@ let homeSel = null, homeFilter = 'all';
 
 const icon = (it, cls = 'icon') => { const u = iconURL(D.sprites.gear[it.base], rarityColor(it));
   return u ? `<img class="${cls}" src="${u}" alt="">` : `<span class="${cls} glyph" style="color:${esc(rarityColor(it))}">${esc(D.gear.bases[it.base]?.glyph || '?')}</span>`; };
-const worn = slot => slot === 'weapon' ? (G.save.equip.weapon || startingWeapon()) : G.save.equip[slot];
+const worn = slot => G.save.equip[slot];
+// What an empty weapon slot says: you fight bare-handed.
+const unarmedNote = () => { const st = computeStats(G.save);
+  return `<p class="muted small">Nothing in your hands, so you fight with your fists: ${dmgText(st)} damage.</p>`; };
 function findItem(key) {
   const s = G.save;
   if (key?.startsWith('slot:')) return { it: worn(key.slice(5)), slot: key.slice(5) };
@@ -167,7 +170,7 @@ function dollHtml(sel, attr) {
   const s = G.save, look = iconURL(playerCell(), '#4fe3c1');
   return `<div class="doll">${D.gear.slots.map(slot => { const it = worn(slot), on = sel === `slot:${slot}` || (it && sel === it.uid);
     return `<button class="dslot ${on ? 'sel' : ''} ${it ? '' : 'empty'}" style="grid-area:${esc(slot)}${it ? `;border-color:${esc(rarityColor(it))}` : ''}" data-${attr}="slot:${esc(slot)}" title="${esc(it ? it.name : SLOT_NAMES[slot])}">
-      ${it ? icon(it) : '<span class="icon"></span>'}<span class="dname" ${it ? `style="color:${esc(rarityColor(it))}"` : ''}>${esc(it ? it.name : 'Empty')}</span><span class="dlabel">${esc(SLOT_NAMES[slot])}</span></button>`; }).join('')}
+      ${it ? icon(it) : '<span class="icon"></span>'}<span class="dname" ${it ? `style="color:${esc(rarityColor(it))}"` : ''}>${esc(it ? it.name : slot === 'weapon' ? D.items.unarmed.name : 'Empty')}</span><span class="dlabel">${esc(SLOT_NAMES[slot])}</span></button>`; }).join('')}
     <div class="dyou">${look ? `<img src="${look}" alt="">` : ''}<b>${esc(s.name || 'You')}</b></div></div>`;
 }
 
@@ -207,25 +210,12 @@ function homeHtml() {
 // The picked item: its lines, what wearing it would change, and what it would replace.
 function homeDetail() {
   const f = homeSel && findItem(homeSel);
+  if (homeSel === 'slot:weapon' && !f?.it) return `<h3>Weapon · bare hands</h3>${unarmedNote()}`;
   if (!f?.it) return `<h3>Item</h3><p class="muted small">Click something you're wearing or something in the stash and it shows up here, next to whatever it would replace.</p>`;
   const { it, slot } = f;
-  if (slot) return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, it.uid !== 'start' ? `<button data-unequip="${esc(slot)}">Take off</button>` : '')}
-    ${it.uid === 'start' ? '<p class="muted small">The sword you showed up with. You can\'t get rid of it, either. Leave your weapon slot empty and it\'s back in your hand.</p>' : ''}`;
+  if (slot) return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, `<button data-unequip="${esc(slot)}">Take off</button>`)}`;
   const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">Now in your ${esc(HAND[sl]?.toLowerCase() || SLOT_NAMES[sl].toLowerCase())}</p>${itemHtml(worn(sl))}</div>` : '').join('');
   return `<h3>From your stash</h3>${itemHtml(it, `${equipButtons(it, 'equip')}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it))}${now}`;
-}
-
-function equipmentHtml() {
-  const s = G.save;
-  return D.gear.slots.map(slot => { const it = slot === 'weapon' ? (s.equip.weapon || startingWeapon()) : s.equip[slot];
-    return `<div class="gear"><span class="slot">${esc(slot)}</span>${it ? itemHtml(it, `<button data-unequip="${esc(slot)}" ${slot === 'weapon' && !s.equip.weapon ? 'hidden' : ''}>Take off</button>`) : '<span class="muted">Empty</span>'}</div>`; }).join('');
-}
-
-function stashHtml() {
-  const s = G.save;
-  return `${s.stash.length ? s.stash.map(it => `<div class="gear">${itemHtml(it, `${equipButtons(it, 'equip')}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it))}</div>`).join('')
-      : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
-    ${s.stash.length > 1 ? '<button class="link" id="sellnormal">Sell all plain (white) items</button>' : ''}`;
 }
 
 const SLOT_NAMES = { weapon: 'Weapon', offhand: 'Offhand', helmet: 'Helmet', chest: 'Chest', gloves: 'Gloves', boots: 'Boots', ring: 'Ring', amulet: 'Amulet' };
@@ -1018,9 +1008,9 @@ function bagDetail() {
   const r = G.run;
   if (bagSel?.startsWith('slot:')) {
     const slot = bagSel.slice(5), it = worn(slot);
+    if (!it && slot === 'weapon') return `<h3>Weapon · bare hands</h3>${unarmedNote()}`;
     if (!it) return `<h3>${esc(SLOT_NAMES[slot])}</h3><p class="muted small">Nothing here. Pick something you found that fits this slot.</p>`;
-    return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, G.save.equip[slot] ? `<button data-boff="${esc(slot)}">Take off</button>` : '')}
-      ${G.save.equip[slot] ? '' : '<p class="muted small">The sword you showed up with. Leave your weapon slot empty and it\'s back in your hand.</p>'}`;
+    return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, `<button data-boff="${esc(slot)}">Take off</button>`)}`;
   }
   const it = r.bag.find(i => i.uid === bagSel);
   if (!it) return `<h3>Item</h3><p class="muted small">Pick something you're wearing or something you found and it shows up here, next to whatever it would replace.</p>`;

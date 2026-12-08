@@ -8,12 +8,11 @@ const RARE_WORDS = ['Grim', 'Bright', 'Old', 'Hollow', 'Bitter', 'Iron', 'Ashen'
 let counter = 0;
 const uid = () => `${Date.now().toString(36)}-${(counter++).toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
-export const startingWeapon = () => ({ uid: 'start', base: 'shortsword', slot: 'weapon', rarity: 'normal', ilvl: 0,
-  name: D.items.startWeapon.name, damage: [...D.items.startWeapon.damage], stats: {}, affixes: [] });
+// With nothing in your weapon slot you fight bare-handed, for the damage in data/items.json.
+export const unarmedDamage = () => [...D.items.unarmed.damage];
 
-// Where an item can be worn. A one-handed weapon also fits the offhand slot
-// (dual wielding); the starting sword is the default main hand, so it stays there.
-export const slotsFor = it => it.slot === 'weapon' && it.uid !== 'start' ? ['weapon', 'offhand'] : [it.slot];
+// Where an item can be worn. A one-handed weapon also fits the offhand slot (dual wielding).
+export const slotsFor = it => it.slot === 'weapon' ? ['weapon', 'offhand'] : [it.slot];
 
 // luck (from talents) makes every rarity above normal that much more likely: 0.2 = 20%.
 // slot, if given, limits the roll to bases for that slot (the smith's gambling).
@@ -51,7 +50,7 @@ function rollAffixes(item) {
 
 // Reforging: same base, rarity and item level, new bonuses. Uniques and plain
 // items have nothing to reroll.
-export const canReforge = it => it.uid !== 'start' && (it.rarity === 'magic' || it.rarity === 'rare');
+export const canReforge = it => (it.rarity === 'magic' || it.rarity === 'rare');
 export function reforge(it) { if (canReforge(it)) rollAffixes(it); return it; }
 
 export function makeUnique(id, ilvl) {

@@ -16,15 +16,10 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   then a third). Confirm once there are more dungeons.
 - Talent trees (parked): class-level gates per tier, then each class's
   tree. Layout, budget and levels are decided; all four kits are settled.
-- What the Bandit Captain quest opens (the third dungeon), and the main
-  quest line beyond it. Proposed 2026-12-08, not yet answered: an old
-  copper mine in the hills, levels 8-13, 6 floors. The Captain's papers
-  show her tolls were paying whoever's digging there. It unlocks the
-  Pyromancer (a singed teacher down there, item-fetch quest like the
-  Mage's). New map feature: fire vents that glow a turn, then flare and
-  burn whoever stands on them, monsters included. Kobold miners, fire
-  beetles that burst on death (the only fire-resistant enemy), cultists
-  who throw fire. Boss: whoever the Captain was paying.
+- The main quest line past Greyvein Mine: who was paying for the dig, and
+  why they wanted the abbey opened. (The fire-mine ideas, fire vents,
+  fire beetles and fire-throwing cultists, could come back for the
+  Pyromancer's dungeon later.)
 - The Druid's kit (drafted 2026-12-08, for review). Utility; mana costs
   in the middle. Passive: rooted enemies take 15% more damage from you.
   Entangle (L1, cheap): root the first enemy in a line, up to 5 tiles,
@@ -40,8 +35,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   own turns, and monsters that attack it), a rooted status, and bushes
   drawn in non-forest dungeons.
 - Where the Druid unlocks: answered 2026-12-08, the fourth dungeon. The
-  third dungeon unlocks the Priest instead of the Pyromancer, so the mine
-  proposal above needs a rethink (asked 2026-12-08).
+  third dungeon, Greyvein Mine, unlocks the Priest (built 2026-12-08).
 - Which archetype each planned class is (engine, damage, healer,
   utility). A first guess: Rogue engine, Ranger and Necromancer utility,
   Stormcaller damage, Paladin healer.
