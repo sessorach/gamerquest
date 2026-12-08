@@ -6,7 +6,8 @@ import { D } from './data.js';
 // Who's in town: story characters turn up as soon as you take their quest,
 // and wait there for you.
 const done = (s, q) => s?.quests?.[q] === 'done';
-const present = s => D.town.folk.filter(f => !f.only || s?.quests?.[f.only]);
+// 'onlyAt' narrows it to some states of that quest (the Pyromancer turns up once you've done the job).
+const present = s => D.town.folk.filter(f => !f.only || (f.onlyAt ? f.onlyAt.includes(s?.quests?.[f.only]) : s?.quests?.[f.only]));
 
 // What someone says next. They take turns through their lines, use their
 // 'waiting' lines while their quest is underway, and swap to their 'after'

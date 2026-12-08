@@ -1157,3 +1157,28 @@ else at once.
 - "Sell unlocked plain (white) items" is still there, without a
   confirmation since it's only plain items.
 - Locking only exists in the cottage for now, not in the bag mid-run.
+
+## The Pyromancer, for now: the Emberwood Staff (2026-12-08)
+
+A stopgap until the Pyromancer gets its own dungeon and a proper quest
+giver. Asked by the designer: find an old two-handed staff that deals fire
+damage, kill the mine's boss with it, and a mysterious pyromancer in town
+agrees to teach you.
+- **The Emberwood Staff** (unique, two-handed, never drops at random) lies
+  on floor 3 or 4 of Greyvein Mine. Picking it up starts the quest, The
+  Emberwood Staff. If you lose it (a death), it turns up again on a later
+  run until the quest is done; if it's in your stash, it doesn't.
+- Stats: 6-9 damage at level 5 (a one-hander is 4-6), +1 spell damage,
+  and its weapon hits set enemies Burning for 2 a turn for 3 turns (both
+  grow with item level). Basic attacks and weapon abilities count, spells
+  don't.
+- **Goal:** kill the Hollow Abbot while wielding it. Then the Hooded
+  Pyromancer appears in Millbrook with a ? and teaches the class when you
+  talk to her. She stays in town afterwards.
+- **Two-handed weapons** are new: a two-hander only fits the weapon slot,
+  wearing one takes off the offhand, and putting on an offhand takes the
+  two-hander off. Only the staff is two-handed for now; the base is kept
+  out of random drops.
+- New gear stat fireHit ("Your weapon hits set enemies Burning for N
+  damage a turn"), and town folk can appear only at some states of their
+  quest (onlyAt).

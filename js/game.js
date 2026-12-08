@@ -4,7 +4,7 @@ import { D } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, fov, WALL, BUSH } from './map.js';
 import { writeSave } from './save.js';
-import { makeItem, makeUnique, unarmedDamage, slotsFor } from './gear.js';
+import { makeItem, makeUnique, unarmedDamage, slotsFor, wear } from './gear.js';
 import { complete, bountyReward, pickObjective } from './quests.js';
 import { talentEffects } from './talents.js';
 import { restock } from './smith.js';
@@ -55,7 +55,7 @@ export function computeStats(s) {
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, spellAll: 0,
-    wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, abilities: [] };
+    wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, fireHit: 0, abilities: [] };
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   // Weapon damage bonuses stay with their own weapon.
@@ -298,10 +298,16 @@ function newFloor() {
     if (!p) continue;
     if (q.npc && !qs[id]) r.npc = { ...p, id, ...q.npc };
     if (q.goal.type === 'shrine' && qs[id] === 'active') r.shrine = { ...p, id };
+    // Something to find that starts a quest (the Emberwood Staff). It turns up
+    // again if you lose it before the quest's done.
+    if (q.find && qs[id] !== 'ready' && qs[id] !== 'done' && !ownsUnique(q.find)) r.items.push({ ...p, gear: makeUnique(q.find, floorLvl()), starts: id });
   }
   updateFov();
   if (tal().scout && r.stairs) { r.seen[at(r.stairs.x, r.stairs.y)] = 1; log('You know where the stairs are.'); }
 }
+
+// Whether you have a unique anywhere: worn, in the stash, or in the bag.
+const ownsUnique = id => [...Object.values(G.save.equip || {}), ...G.save.stash, ...(R()?.bag || [])].some(i => i?.unique === id);
 
 // A monster's stats are written at level 5 and grow with the floor's level.
 export function monsterAt(id, lvl) {
@@ -393,7 +399,12 @@ function pickUp(it) {
     const g = Math.round(it.gold * (1 + (tal().gold || 0)));
     r.gold += g; log(`You pick up ${g} gold.`, 'loot');
   }
-  else if (it.gear) { r.bag.push(it.gear); log(`You find ${it.gear.name} (${it.gear.rarity}).`, 'loot'); emit(null, it.gear.name, D.gear.rarity[it.gear.rarity].color); }
+  else if (it.gear) {
+    r.bag.push(it.gear);
+    log(`You find ${it.gear.name} (${it.gear.rarity}).`, 'loot'); emit(null, it.gear.name, D.gear.rarity[it.gear.rarity].color);
+    const q = it.starts && D.quests[it.starts];
+    if (q && !G.save.quests[it.starts]) { G.save.quests[it.starts] = 'active'; log(q.offer, 'big'); log(`New quest: ${q.name}.`, 'loot'); }
+  }
   else {
     r.pack[it.id] = (r.pack[it.id] || 0) + 1;
     r.found[it.id] = (r.found[it.id] || 0) + 1;
@@ -492,6 +503,8 @@ function strike(m, power, fixed, fx = {}) {
   if (m.hp <= 0) { kill(m); return true; }
   if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); emit(m, 'stunned', '#ffe680'); }
   if (fx.burn) ignite(m, burnWith(fx));
+  // A fire weapon (the Emberwood Staff) sets whatever it hits Burning.
+  if (!fixed && G.stats.fireHit) ignite(m, { dmg: G.stats.fireHit, turns: 3 });
   const s = m.def.summon;
   if (s && !m.summoned && m.hp <= m.def.hp * s.at) {
     m.summoned = true;
@@ -536,7 +549,7 @@ function kill(m) {
   for (const [id, q] of Object.entries(D.quests)) {
     const g = q.goal;
     if (qs[id] !== 'active') continue;
-    if (g.type === 'kill' && g.monster === m.id) questDone(id);
+    if (g.type === 'kill' && g.monster === m.id && (!g.wielding || G.save.equip.weapon?.unique === g.wielding)) questDone(id);
     // A quest item drops from its carrier, once, while you don't have it.
     if (g.type === 'bring' && g.from === m.id && !r.qitems[g.item] && !r.items.some(i => i.quest === g.item) && chance(g.chance))
       r.items.push({ x: m.x, y: m.y, quest: g.item, name: g.itemName });
@@ -739,8 +752,7 @@ export function equipFromBag(uid, slot) {
   slot = slotsFor(it).includes(slot) ? slot : it.slot;
   restat(() => {
     r.bag.splice(i, 1);
-    if (s.equip[slot]) r.bag.push(s.equip[slot]);
-    s.equip[slot] = it;
+    r.bag.push(...wear(s.equip, it, slot));
   });
   log(`You put on ${it.name}.`, 'loot');
   return true;

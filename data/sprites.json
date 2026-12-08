@@ -14,7 +14,7 @@
   "gear": {
     "shortsword": [32, 7], "axe": [42, 7], "mace": [37, 7], "buckler": [37, 4], "tome": [45, 5],
     "cap": [35, 0], "jerkin": [37, 1], "mail": [38, 1], "gloves": [41, 1], "boots": [40, 1],
-    "ring": [44, 6], "amulet": [44, 7]
+    "ring": [44, 6], "amulet": [44, 7], "staff": [34, 4]
   },
   "gold": [41, 4],
   "questItem": [34, 10],

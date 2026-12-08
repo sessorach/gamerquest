@@ -1,49 +1,306 @@
 {
   "note": "Item level = the level of the monster or floor it came from (bosses +1). Weapon damage is written at item level 5 and grows with the power curve P (see js/scale.js). A stat value is a number (always the same), {p: n} = n x P, {h: n} = n x the gentler mana curve, {base, per} = base + per x item level, or {base, every} = base + 1 every n item levels.",
-  "slots": ["weapon", "offhand", "helmet", "chest", "gloves", "boots", "ring", "amulet"],
+  "slots": [
+    "weapon",
+    "offhand",
+    "helmet",
+    "chest",
+    "gloves",
+    "boots",
+    "ring",
+    "amulet"
+  ],
   "offhandWeaponShare": 0.4,
   "bases": {
-    "shortsword": { "name": "Short Sword", "slot": "weapon", "damage": [4, 6], "glyph": "/" },
-    "axe":        { "name": "Hand Axe",    "slot": "weapon", "damage": [3, 8], "glyph": "/" },
-    "mace":       { "name": "Mace",        "slot": "weapon", "damage": [5, 6], "glyph": "/" },
-    "buckler":    { "name": "Buckler",     "slot": "offhand", "stats": { "armor": { "p": 1.5 } }, "glyph": "]" },
-    "tome":       { "name": "Tome",        "slot": "offhand", "stats": { "maxMana": { "h": 3 } }, "glyph": "]" },
-    "cap":        { "name": "Leather Cap", "slot": "helmet", "stats": { "maxHp": { "p": 3 } }, "glyph": "^" },
-    "jerkin":     { "name": "Jerkin",      "slot": "chest", "stats": { "maxHp": { "p": 5 } }, "glyph": "[" },
-    "mail":       { "name": "Chain Shirt", "slot": "chest", "stats": { "armor": { "p": 2 } }, "glyph": "[" },
-    "gloves":     { "name": "Gloves",      "slot": "gloves", "stats": { "crit": 0.02 }, "glyph": "%" },
-    "boots":      { "name": "Boots",       "slot": "boots", "stats": { "dodge": 0.02 }, "glyph": "_" },
-    "ring":       { "name": "Ring",        "slot": "ring", "glyph": "o" },
-    "amulet":     { "name": "Amulet",      "slot": "amulet", "glyph": "\"" }
+    "shortsword": {
+      "name": "Short Sword",
+      "slot": "weapon",
+      "damage": [
+        4,
+        6
+      ],
+      "glyph": "/"
+    },
+    "axe": {
+      "name": "Hand Axe",
+      "slot": "weapon",
+      "damage": [
+        3,
+        8
+      ],
+      "glyph": "/"
+    },
+    "mace": {
+      "name": "Mace",
+      "slot": "weapon",
+      "damage": [
+        5,
+        6
+      ],
+      "glyph": "/"
+    },
+    "buckler": {
+      "name": "Buckler",
+      "slot": "offhand",
+      "stats": {
+        "armor": {
+          "p": 1.5
+        }
+      },
+      "glyph": "]"
+    },
+    "tome": {
+      "name": "Tome",
+      "slot": "offhand",
+      "stats": {
+        "maxMana": {
+          "h": 3
+        }
+      },
+      "glyph": "]"
+    },
+    "cap": {
+      "name": "Leather Cap",
+      "slot": "helmet",
+      "stats": {
+        "maxHp": {
+          "p": 3
+        }
+      },
+      "glyph": "^"
+    },
+    "jerkin": {
+      "name": "Jerkin",
+      "slot": "chest",
+      "stats": {
+        "maxHp": {
+          "p": 5
+        }
+      },
+      "glyph": "["
+    },
+    "mail": {
+      "name": "Chain Shirt",
+      "slot": "chest",
+      "stats": {
+        "armor": {
+          "p": 2
+        }
+      },
+      "glyph": "["
+    },
+    "gloves": {
+      "name": "Gloves",
+      "slot": "gloves",
+      "stats": {
+        "crit": 0.02
+      },
+      "glyph": "%"
+    },
+    "boots": {
+      "name": "Boots",
+      "slot": "boots",
+      "stats": {
+        "dodge": 0.02
+      },
+      "glyph": "_"
+    },
+    "ring": {
+      "name": "Ring",
+      "slot": "ring",
+      "glyph": "o"
+    },
+    "amulet": {
+      "name": "Amulet",
+      "slot": "amulet",
+      "glyph": "\""
+    },
+    "staff": {
+      "name": "Staff",
+      "slot": "weapon",
+      "damage": [
+        6,
+        9
+      ],
+      "twoHanded": true,
+      "noDrop": true,
+      "glyph": "|"
+    }
   },
   "rarity": {
-    "normal": { "weight": 55, "affixes": [0, 0], "color": "#d8d0c0", "price": 4 },
-    "magic":  { "weight": 33, "affixes": [1, 1], "color": "#6f9cff", "price": 10 },
-    "rare":   { "weight": 11, "affixes": [2, 3], "color": "#ffd84a", "price": 25 },
-    "unique": { "weight": 1,  "affixes": [0, 0], "color": "#e0883a", "price": 60 }
+    "normal": {
+      "weight": 55,
+      "affixes": [
+        0,
+        0
+      ],
+      "color": "#d8d0c0",
+      "price": 4
+    },
+    "magic": {
+      "weight": 33,
+      "affixes": [
+        1,
+        1
+      ],
+      "color": "#6f9cff",
+      "price": 10
+    },
+    "rare": {
+      "weight": 11,
+      "affixes": [
+        2,
+        3
+      ],
+      "color": "#ffd84a",
+      "price": 25
+    },
+    "unique": {
+      "weight": 1,
+      "affixes": [
+        0,
+        0
+      ],
+      "color": "#e0883a",
+      "price": 60
+    }
   },
   "affixes": {
-    "vigor":     { "name": "of Vigor",      "stat": "maxHp",     "value": { "p": 6 } },
-    "mind":      { "name": "of the Mind",   "stat": "maxMana",   "value": { "h": 3 } },
-    "precision": { "name": "of Precision",  "stat": "crit",      "value": { "base": 0.025, "per": 0.0005 } },
-    "fox":       { "name": "of the Fox",    "stat": "dodge",     "value": { "base": 0.025, "per": 0.0005 } },
-    "sturdy":    { "name": "Sturdy",        "prefix": true, "stat": "armor", "value": { "p": 1.5 }, "slots": ["offhand", "helmet", "chest", "boots"] },
-    "sharp":     { "name": "Sharp",         "prefix": true, "stat": "damage", "value": { "p": 0.8 }, "slots": ["weapon", "gloves"] },
-    "embers":    { "name": "of Embers",     "stat": "spell",     "value": { "p": 1.25 } }
+    "vigor": {
+      "name": "of Vigor",
+      "stat": "maxHp",
+      "value": {
+        "p": 6
+      }
+    },
+    "mind": {
+      "name": "of the Mind",
+      "stat": "maxMana",
+      "value": {
+        "h": 3
+      }
+    },
+    "precision": {
+      "name": "of Precision",
+      "stat": "crit",
+      "value": {
+        "base": 0.025,
+        "per": 0.0005
+      }
+    },
+    "fox": {
+      "name": "of the Fox",
+      "stat": "dodge",
+      "value": {
+        "base": 0.025,
+        "per": 0.0005
+      }
+    },
+    "sturdy": {
+      "name": "Sturdy",
+      "prefix": true,
+      "stat": "armor",
+      "value": {
+        "p": 1.5
+      },
+      "slots": [
+        "offhand",
+        "helmet",
+        "chest",
+        "boots"
+      ]
+    },
+    "sharp": {
+      "name": "Sharp",
+      "prefix": true,
+      "stat": "damage",
+      "value": {
+        "p": 0.8
+      },
+      "slots": [
+        "weapon",
+        "gloves"
+      ]
+    },
+    "embers": {
+      "name": "of Embers",
+      "stat": "spell",
+      "value": {
+        "p": 1.25
+      }
+    }
   },
   "uniques": {
-    "kindling": { "name": "Kindling Band", "base": "ring", "stats": { "burningPct": 0.1, "crit": 0.03 },
-      "desc": "Warm to the touch, and warmer the closer you get to something on fire." },
-    "cleaver":  { "name": "Chief's Cleaver", "base": "axe", "damage": [5, 10], "stats": { "maxMana": { "h": 5 }, "maxHp": { "p": 4 } },
-      "desc": "The Goblin Chief's own axe. Still a bit sticky." },
-    "martyr":   { "name": "Martyr's Shroud", "base": "jerkin", "stats": { "maxHp": { "p": 7 }, "wardOnHurt": { "p": 4 } },
+    "kindling": {
+      "name": "Kindling Band",
+      "base": "ring",
+      "stats": {
+        "burningPct": 0.1,
+        "crit": 0.03
+      },
+      "desc": "Warm to the touch, and warmer the closer you get to something on fire."
+    },
+    "cleaver": {
+      "name": "Chief's Cleaver",
+      "base": "axe",
+      "damage": [
+        5,
+        10
+      ],
+      "stats": {
+        "maxMana": {
+          "h": 5
+        },
+        "maxHp": {
+          "p": 4
+        }
+      },
+      "desc": "The Goblin Chief's own axe. Still a bit sticky."
+    },
+    "martyr": {
+      "name": "Martyr's Shroud",
+      "base": "jerkin",
+      "stats": {
+        "maxHp": {
+          "p": 7
+        },
+        "wardOnHurt": {
+          "p": 4
+        }
+      },
       "desc": "When you're hit and have no Guard, gain 4 Guard."
     },
     "censer": {
       "name": "Abbot's Censer",
       "base": "amulet",
-      "stats": { "spell": { "p": 3 }, "maxMana": { "h": 6 } },
-      "desc": "Still smoking, faintly. Better not to ask what's burning in there." }
+      "stats": {
+        "spell": {
+          "p": 3
+        },
+        "maxMana": {
+          "h": 6
+        }
+      },
+      "desc": "Still smoking, faintly. Better not to ask what's burning in there."
+    },
+    "emberstaff": {
+      "name": "Emberwood Staff",
+      "base": "staff",
+      "noDrop": true,
+      "damage": [
+        6,
+        9
+      ],
+      "stats": {
+        "fireHit": {
+          "p": 2
+        },
+        "spell": {
+          "p": 1
+        }
+      },
+      "desc": "Charred black and still warm all the way through. Whoever carried it last didn't make it out of the catacombs."
+    }
   },
   "dropChance": 0.12,
   "floorItems": 1,

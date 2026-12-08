@@ -8,7 +8,7 @@ import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, mig
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
-import { itemLines, rarityColor, sellPrice, unarmedDamage, slotsFor, canReforge } from './gear.js';
+import { itemLines, rarityColor, sellPrice, unarmedDamage, slotsFor, canReforge, wear } from './gear.js';
 import { armorCut } from './scale.js';
 import { straightPath } from './path.js';
 
@@ -589,8 +589,7 @@ $('modal').addEventListener('click', e => {
   const take = uid => s.stash.splice(s.stash.findIndex(i => i.uid === uid), 1)[0];
   if (b.dataset.equip) {
     const it = take(b.dataset.equip), slot = b.dataset.hand || it.slot;
-    if (s.equip[slot]) s.stash.push(s.equip[slot]);
-    s.equip[slot] = it;
+    s.stash.push(...wear(s.equip, it, slot));
     writeSave(s); refresh(); return;
   }
   if (b.dataset.unequip) { s.stash.push(s.equip[b.dataset.unequip]); delete s.equip[b.dataset.unequip]; writeSave(s); refresh(); return; }

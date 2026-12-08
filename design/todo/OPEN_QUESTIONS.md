@@ -64,5 +64,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   void anything.
 - What the gold-sink abilities and per-class purchases are.
 - With one class per dungeon: which dungeon the Pyromancer goes in (the
-  Priest went to Greyvein Mine on 2026-12-08). Today nothing unlocks it.
+  Priest went to Greyvein Mine on 2026-12-08). For now the Emberwood Staff
+  quest in the mine unlocks it, and the Hooded Pyromancer in town is the
+  start of a proper quest giver later.
 - The arena (the path south from the market): what it is, and which classes it unlocks.

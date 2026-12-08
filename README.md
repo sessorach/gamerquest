@@ -87,3 +87,5 @@ Settled the core design, then built a first playable dungeon run.
 - Throw Rock costs 2 mana now, but hits for your full weapon damage and recharges faster: the Adventurer's first taste of spending mana.
 - A pass over the ability descriptions so they read less stiffly. Throw Rock's is unchanged, because it's a rock.
 - Cottage stash: lock items you want to keep (a padlock shows on the icon, and a locked item can't be sold), then "Sell all unlocked" sells the rest after one confirmation that says how many, for how much, and whether any magic or better items are in there.
+- The Pyromancer can be unlocked again: somewhere in Greyvein's catacombs lies the Emberwood Staff, a two-handed staff whose hits set enemies Burning. Kill the Hollow Abbot with it in your hands, and a Hooded Pyromancer turns up in Millbrook to teach you.
+- Two-handed weapons: wearing one takes off whatever's in your offhand, and putting something in your offhand takes the two-hander off.

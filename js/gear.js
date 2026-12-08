@@ -12,7 +12,21 @@ const uid = () => `${Date.now().toString(36)}-${(counter++).toString(36)}-${Math
 export const unarmedDamage = () => [...D.items.unarmed.damage];
 
 // Where an item can be worn. A one-handed weapon also fits the offhand slot (dual wielding).
-export const slotsFor = it => it.slot === 'weapon' ? ['weapon', 'offhand'] : [it.slot];
+export const slotsFor = it => it.slot === 'weapon' && !twoHanded(it) ? ['weapon', 'offhand'] : [it.slot];
+// A two-handed weapon (a staff) needs the offhand slot empty.
+export const twoHanded = it => !!(it && D.gear.bases[it.base]?.twoHanded);
+
+// Put an item on: equip[slot] = it. Returns whatever had to come off to make
+// room: the item in that slot, plus the offhand for a two-handed weapon, or a
+// two-handed weapon when something goes in the offhand.
+export function wear(equip, it, slot) {
+  const off = [];
+  if (equip[slot]) off.push(equip[slot]);
+  if (slot === 'weapon' && twoHanded(it) && equip.offhand) { off.push(equip.offhand); delete equip.offhand; }
+  if (slot === 'offhand' && twoHanded(equip.weapon)) { off.push(equip.weapon); delete equip.weapon; }
+  equip[slot] = it;
+  return off;
+}
 
 // luck (from talents) makes every rarity above normal that much more likely: 0.2 = 20%.
 // slot, if given, limits the roll to bases for that slot (the smith's gambling).
@@ -21,10 +35,10 @@ export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null) {
   const weights = Object.fromEntries(order.filter(k => order.indexOf(k) >= order.indexOf(minRarity))
     .map(k => [k, g.rarity[k].weight * (k === 'normal' ? 1 : 1 + luck)]));
   let rarity = weighted(weights);
-  const uniques = Object.keys(g.uniques).filter(id => !slot || g.bases[g.uniques[id].base].slot === slot);
+  const uniques = Object.keys(g.uniques).filter(id => !g.uniques[id].noDrop).filter(id => !slot || g.bases[g.uniques[id].base].slot === slot);
   if (rarity === 'unique' && uniques.length) return makeUnique(pick(uniques), ilvl);
   if (rarity === 'unique') rarity = 'rare'; // no unique for that slot yet
-  const baseId = pick(Object.keys(g.bases).filter(id => !slot || g.bases[id].slot === slot)), b = g.bases[baseId];
+  const baseId = pick(Object.keys(g.bases).filter(id => !g.bases[id].noDrop).filter(id => !slot || g.bases[id].slot === slot)), b = g.bases[baseId];
   // A plain ring or amulet would do nothing at all, so those always roll at least one bonus.
   if (rarity === 'normal' && !b.stats) rarity = 'magic';
   const item = { uid: uid(), base: baseId, slot: b.slot, rarity, ilvl, stats: {}, affixes: [] };
@@ -72,11 +86,12 @@ const LINES = {
   crit: v => `+${pct(v)} crit chance`, dodge: v => `+${pct(v)} dodge`, damage: v => `+${v} weapon damage`,
   spell: v => `+${v} spell damage`, burningPct: v => `Your hits do ${pct(v)} more damage to Burning enemies`,
   wardOnHurt: v => `When hit without Guard, gain ${v} Guard`,
+  fireHit: v => `Your weapon hits set enemies Burning for ${v} damage a turn`,
 };
 
 export function itemLines(item) {
   const out = [];
-  if (item.damage) out.push(`${item.damage[0]}–${item.damage[1]} damage`);
+  if (item.damage) out.push(`${item.damage[0]}–${item.damage[1]} damage${twoHanded(item) ? ', two-handed' : ''}`);
   // A unique's special effect is described in its own words, so skip its plain-stat line.
   const special = new Set(item.unique ? ['wardOnHurt'] : []);
   for (const [k, v] of Object.entries(item.stats)) if (!special.has(k)) out.push(LINES[k] ? LINES[k](v) : `${k} ${v}`);
