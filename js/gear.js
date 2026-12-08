@@ -90,11 +90,12 @@ const LINES = {
   wardOnHurt: v => `When hit without Guard, gain ${v} Guard`,
   fireHit: v => `Your weapon hits set enemies Burning for ${v} damage a turn`,
   spellPct: v => `Your spells hit ${pct(v)} harder`,
+  manaOnKill: v => `+${v} mana each time you kill something`,
 };
 
 export function itemLines(item) {
   const out = [];
-  if (item.damage) out.push(`${item.damage[0]}–${item.damage[1]} damage${twoHanded(item) ? ', two-handed' : ''}${D.gear.bases[item.base]?.ignoreArmor ? ', ignores armor' : ''}`);
+  if (item.damage) out.push(`${item.damage[0]}–${item.damage[1]} damage${twoHanded(item) ? ', two-handed' : ''}`);
   // A unique's special effect is described in its own words, so skip its plain-stat line.
   const special = new Set(item.unique ? ['wardOnHurt'] : []);
   for (const [k, v] of Object.entries(item.stats)) if (!special.has(k)) out.push(LINES[k] ? LINES[k](v) : `${k} ${v}`);
@@ -105,9 +106,13 @@ export function itemLines(item) {
 // Gear made before 2026-12-08 could regenerate mana (per kill or per hit). Gear
 // now only raises max mana, so old bonuses turn into the max-mana one at the
 // item's level, and the two uniques that had them get their new stats.
+// Staves have mana on kill again (from 2026-12-08), as a stat of their own.
 const OLD_REGEN = ['manaOnKill', 'manaOnHit', 'manaOnHitBurning'];
 export function fixOldGear(it) {
-  if (!it || !OLD_REGEN.some(k => k in (it.stats || {}))) return it;
+  if (!it) return it;
+  const kill = D.gear.bases[it.base]?.stats?.manaOnKill;
+  if (kill) { it.stats.manaOnKill ??= statAt('manaOnKill', kill, it.ilvl || 1); return it; }
+  if (!OLD_REGEN.some(k => k in (it.stats || {}))) return it;
   if (it.unique && D.gear.uniques[it.unique]) {
     const u = D.gear.uniques[it.unique], b = D.gear.bases[u.base];
     it.stats = statsAt({ ...(b.stats || {}), ...u.stats }, it.ilvl || 1);

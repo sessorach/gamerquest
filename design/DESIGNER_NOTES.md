@@ -1233,3 +1233,31 @@ two separate attacks, so on-hit effects apply twice.
 - Bot check (Warrior): Briarwood 1.18 runs to first clear (was 1.49), 131
   of 150 on the first try; Greyvein 1.44 (was 1.41). The Briarwood is a
   bit easier now, which fits "one clear should usually do it".
+
+## Armor for everyone, two hits for abilities, Tome and staff mana (2026-12-08)
+
+The designer's call: two-handers stay subject to armor, they just hit
+harder; dual wielding is the one that triggers on-hit effects more.
+- **Weapon abilities hit twice when dual wielding** (Power Strike, Iron
+  Strike, Wild Swing, Charge, Throw Rock), main hand then off hand at half,
+  same as a basic attack. Spells stay one hit. Iron Strike's Guard takes
+  the bigger of the two hits.
+- **Two-handers no longer ignore armor.** Damage up from 1.4x to 1.6x
+  (Greataxe 4-12, Maul 7-9). The 1.6x that was too strong before was too
+  strong because of armor-ignore. Item level 8, damage per turn, 20 swings:
+
+  | | Skeleton (3 armor) | Ghoul (no armor) |
+  |---|---|---|
+  | Sword | 3.3 | 6.4 |
+  | Sword and axe | 5.1 | 9.6 |
+  | Maul | 6.8 | 10.1 |
+  | Greataxe | 6.3 | 10.1 |
+
+  Power Strike with sword and axe: 13.8 against a Ghoul, sword alone 8.8.
+- **Tome:** offhand, spell {p:1} and spellPct 0.1, half a staff. It used to
+  give max mana; old Tomes keep what they rolled.
+- **Staff mana on kill:** manaOnKill {h:2} (2 at level 5, about 5 at 40),
+  staves only (never an affix). fixOldGear adds it to staves made before.
+- Bot, Briarwood: Warrior 1.05 runs to first clear (77 of 80 first try).
+  Mage forced into a staff 1.95 (was about 3.9). Mana on kill is the big
+  difference; short-of-mana turns fell from about 11% to 7.6%.

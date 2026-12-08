@@ -93,3 +93,6 @@ Settled the core design, then built a first playable dungeon run.
 - Comparing gear takes two-handers into account: it shows the offhand that would come off, and how much harder your spells would hit.
 - Dual wielding is now two attacks: every basic attack hits with your main hand, then your off hand for half its damage. Each hit crits on its own and counts for anything that happens on a hit, like Bloodlust. Abilities add the off hand's half into their one hit.
 - Two-handed weapons: the Greataxe and the Maul hit about 1.4 times as hard as a one-hander and ignore armor.
+- Weapon abilities hit twice when dual wielding too, so a dual wielder triggers on-hit effects twice as often. Armor now counts against two-handers like everything else; they hit about 1.6 times as hard as a one-hander in one hit, so armor takes a smaller share.
+- The Tome is now a small caster offhand: a bit of spell damage, and spells hit 10% harder.
+- Staves give mana each time you kill something, on top of the usual 1. Only staves have it. Staves you already own get it too.

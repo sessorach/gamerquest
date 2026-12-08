@@ -55,8 +55,7 @@ export function computeStats(s) {
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, spellAll: 0,
-    wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, fireHit: 0, abilities: [],
-    ignoreArmor: !!D.gear.bases[weapon.base]?.ignoreArmor };
+    wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, fireHit: 0, manaOnKill: 0, abilities: [] };
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   // Weapon damage bonuses stay with their own weapon.
@@ -472,14 +471,12 @@ function talk(npc) {
 // each with its own crit, dodge and armor, and each counts for on-hit effects.
 function basicAttack(m) {
   lunge(R().p, m);
-  if (!G.stats.offDmg) { strike(m, 1); return; }
-  strike(m, 1, null, { hand: 'main' });
-  if (m.hp > 0 && R().monsters.includes(m)) { R().beat++; lunge(R().p, m); strike(m, 1, null, { hand: 'off' }); }
+  strike(m, 1, null, {}, true);
 }
 
 // One roll of your weapon damage. hand 'main' or 'off' rolls one hand (the
 // off hand at its share); otherwise it's the main hand plus the off hand's
-// share in one, which is what weapon abilities use.
+// share in one (only used for estimates now: real hits are one hand each).
 export function rollWeapon(st, hand) {
   const main = () => rint(st.dmg[0], st.dmg[1]), off = () => Math.max(1, Math.round(D.gear.offhandWeaponShare * rint(st.offDmg[0], st.offDmg[1])));
   if (hand === 'main' || !st.offDmg) return main();
@@ -491,7 +488,18 @@ export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear
 // Every hit on a monster goes through here. Attacks always hit unless the
 // monster has dodge. Weapon attacks scale by power; spells have a fixed range
 // plus their class's spell bonus (fx.bonus). No bonuses by monster type, by design.
-function strike(m, power, fixed, fx = {}) {
+// A weapon hit while dual wielding is two hits, main hand then off hand; the
+// second only lands if the first left the monster standing. Spells are one hit.
+function strike(m, power, fixed, fx = {}, lungeOff = false) {
+  if (fixed || !G.stats.offDmg) return strikeOnce(m, power, fixed, fx);
+  const hit = strikeOnce(m, power, null, { ...fx, hand: 'main' });
+  if (m.hp <= 0 || !R().monsters.includes(m)) return hit;
+  R().beat++;
+  if (lungeOff) lunge(R().p, m);
+  return strikeOnce(m, power, null, { ...fx, hand: 'off' }) || hit;
+}
+
+function strikeOnce(m, power, fixed, fx = {}) {
   if (m.def.dodge && chance(m.def.dodge)) { log(`The ${name(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
   let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats, fx.hand) * power);
   if (fixed && G.stats.spellPct) d = Math.round(d * (1 + G.stats.spellPct));
@@ -499,8 +507,7 @@ function strike(m, power, fixed, fx = {}) {
   const crit = chance(G.stats.crit);
   if (crit) d = Math.round(d * D.tuning.critMult);
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
-  // A two-handed weapon (greataxe, maul) ignores armor with its weapon hits.
-  d = Math.max(1, d - (!fixed && G.stats.ignoreArmor ? 0 : m.def.armor || 0));
+  d = Math.max(1, d - (m.def.armor || 0));
   m.hp -= d;
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, Math.round(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   const bl = R().blood;
@@ -546,7 +553,8 @@ function kill(m) {
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
   const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp));
   log(`The ${name(m)} dies. (+${xp} XP)`, 'good');
-  gainMana(D.tuning.manaPerKill);
+  // A staff's mana on kill comes on top of the usual 1.
+  gainMana(D.tuning.manaPerKill + (G.stats.manaOnKill || 0));
   gainXp(xp);
   for (const b of [...(G.save.bounties || [])]) {
     if (!b.taken || b.kind !== 'hunt' || b.dungeon !== r.dungeonId || b.monster !== m.id) continue;
