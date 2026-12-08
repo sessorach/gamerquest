@@ -105,5 +105,18 @@ export function fov(m, px, py, R) {
     }
   };
   for (let i = -R; i <= R; i++) { cast(px + i, py - R); cast(px + i, py + R); cast(px - R, py + i); cast(px + R, py + i); }
+  // A wall (or tree) next to floor you can see is lit too. Rays alone miss
+  // some, mostly at room corners and along walls seen at a slant, which left
+  // odd dark wall tiles in the middle of lit ones.
+  const lit = [];
+  for (let y = Math.max(0, py - R); y <= Math.min(m.h - 1, py + R); y++) for (let x = Math.max(0, px - R); x <= Math.min(m.w - 1, px + R); x++) {
+    const i = y * m.w + x;
+    if (!vis[i] || m.t[i] !== FLOOR) continue;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && ny >= 0 && nx < m.w && ny < m.h && m.t[ny * m.w + nx] === WALL) lit.push(ny * m.w + nx);
+    }
+  }
+  for (const i of lit) vis[i] = 1;
   return vis;
 }

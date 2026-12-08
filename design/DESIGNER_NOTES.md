@@ -1415,3 +1415,15 @@ The designer's list, all done:
   trees along straight lines from you. Shaded tiles are ones you've seen but
   can't see now: room corners past the circle, and walls round a doorway
   edge. Explained to the designer; no change yet.
+
+## Wall lighting, bag order, learned abilities only (2026-12-08)
+
+- Sight: after the rays, any wall next to a floor tile you can see is lit
+  too (map.js fov). The rays could pass by a wall at a slant and leave it
+  dark between lit ones, which the designer found odd. Floor is unchanged,
+  so room corners past the circle still go dark with the floor beside them.
+- Bag screen: stats, then the paper doll, then found items, then potions.
+- The bar and the hall's class rows only hold learned abilities. A locked
+  one (level or quest) is offered when it unlocks and drops into the first
+  free slot after your last ability. Old saves with locked abilities on the
+  bar lose them from the bar; they come back when learned.

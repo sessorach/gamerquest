@@ -470,7 +470,8 @@ function setSlots(active, added) {
   // A class put in a slot brings its abilities onto a hand-made bar while there's room.
   if (s.bar && added) {
     s.bar = padBar(s.bar);
-    for (const ab of D.classes[added].abilities) { const i = freeSlot(s.bar); if (i >= 0 && !s.bar.includes(ab.id)) s.bar[i] = ab.id; }
+    const st = computeStats(s);
+    for (const ab of st.abilities) if (ab.cls === added && !ab.locked) { const i = freeSlot(s.bar); if (i >= 0 && !s.bar.includes(ab.id)) s.bar[i] = ab.id; }
   }
   tidyTalents(s, pointsTotal(s, levelFor(s.totalXp)));
 }
@@ -502,7 +503,7 @@ function loadBuild(b) {
   const total = pointsTotal(s, levelFor(s.totalXp)), had = spentAll(s);
   tidyTalents(s, total);
   const st = computeStats(s);
-  s.bar = b.bar ? padBar(b.bar).map(id => st.abilities.some(a => a.id === id) ? id : null) : null;
+  s.bar = b.bar ? padBar(b.bar).map(id => st.abilities.some(a => a.id === id && !a.locked) ? id : null) : null;
   return `Loaded ${b.name}.${missing.length ? ` ${missing.map(id => D.classes[id].name).join(' and ')} isn't yours, so that slot is empty.` : ''}${had > total ? " It spends more talent points than you have, so they're all back in the pool." : ''}`;
 }
 
@@ -521,8 +522,8 @@ function barHtml() {
   const chip = a => { const k = on.indexOf(a);
     return `<button class="chip tinted ${a.locked ? 'locked' : ''} ${k >= 0 ? 'onbar' : ''}" data-bar-${k >= 0 ? 'remove' : 'add'}="${esc(a.id)}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
     ${k >= 0 ? `<kbd>${k + 1}</kbd>` : '+'} ${esc(a.name)} <span class="muted">${abSub(a)}</span></button>`; };
-  const rows = classList(G.save).map(id => { const c = D.classes[id], list = G.stats.abilities.filter(a => a.cls === id);
-    return `<div class="abrow"><span class="abcls"><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.name)}</span><div class="chips">${list.map(chip).join('')}</div></div>`; }).join('');
+  const rows = classList(G.save).map(id => { const c = D.classes[id], list = G.stats.abilities.filter(a => a.cls === id && !a.locked);
+    return `<div class="abrow"><span class="abcls"><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.name)}</span><div class="chips">${list.map(chip).join('') || '<span class="muted small">Nothing learned yet.</span>'}</div></div>`; }).join('');
   return `<div class="hotbar">${tiles}</div>${rows}
     <p class="muted small">Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there.</p>`;
 }
@@ -1178,11 +1179,10 @@ function renderBag() {
     <div class="place-head"><h2>Bag</h2><span class="muted">${esc(r.dungeon.name)} · floor ${r.floor + 1}</span><span class="purse"><b>${r.gold}</b> gold found</span><button id="closebag">Back to the dungeon${touchy ? '' : ' <kbd>B</kbd>'}</button></div>
     <p class="muted small">Take your time. Nothing moves while your bag is open, and changing gear is free. If you fall, everything you found on this run is lost and you're back in whatever you wore in.</p>
     <div class="hcols home">
-      <div class="hworn"><h3>Wearing</h3>${dollHtml(bagSel, 'bsel')}</div>
+      <div class="hworn"><h3>${esc(G.save.name || 'You')}</h3>${statFacts()}<h3>Wearing</h3>${dollHtml(bagSel, 'bsel')}</div>
       <div class="hstash"><h3>Found this run <span class="muted">· ${r.bag.length} item${r.bag.length === 1 ? '' : 's'}</span></h3>
         ${r.bag.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing yet. Pick up some gear and it\'ll show up here.</p>'}
-        <h3>Potions and scrolls</h3><div class="pots">${pots}</div>
-        <h3>${esc(G.save.name || 'You')}</h3>${statFacts()}</div>
+        <h3>Potions and scrolls</h3><div class="pots">${pots}</div></div>
       <div class="hdetail">${bagDetail()}</div>
     </div></div>`;
   $('modal').hidden = false;

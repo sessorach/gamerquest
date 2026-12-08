@@ -109,3 +109,6 @@ Settled the core design, then built a first playable dungeon run.
 - Dungeon screen rearranged: Health and mana sit just above the ability bar, the minimap and your objectives are top left, and the log is top right. Each folds up with its own button (or N, J and L). The Map button on the bar is gone, since the minimap has its own now.
 - The training hall has three tabs: Classes, Ability bar, and Talents and builds. It only lists classes you've earned.
 - Ability descriptions are plainer: weapon attacks say how hard they hit as a percentage ("for 130% weapon damage"), and the jokes at the end are gone, except Throw Rock's.
+- Walls next to floor you can see are lit too, so room corners and walls seen at a slant no longer show odd dark tiles among lit ones.
+- The bag screen puts your stats first, then what you're wearing, then what you've found.
+- Abilities only go on the bar once you've learned them, and the training hall only lists learned ones. A new one drops into a free slot when you learn it.

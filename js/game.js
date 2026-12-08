@@ -41,18 +41,22 @@ export function freeSlot(bar) {
   return after < bar.length ? after : bar.indexOf(null);
 }
 export function barAbilities(s, st) {
-  const has = id => id && st.abilities.some(a => a.id === id);
+  // Only abilities you've learned go on the bar; one still locked (a level or
+  // a quest away) is offered when it unlocks, like any new ability.
+  const known = id => id && st.abilities.some(a => a.id === id && !a.locked);
+  const learned = st.abilities.filter(a => !a.locked);
   if (!s.bar) {
-    // The first bar: class abilities before Adventurer's weaker ones, locked ones last.
-    const rank = a => (a.locked ? 2 : 0) + (a.cls === 'adventurer' ? 1 : 0);
-    s.bar = [...st.abilities].sort((a, b) => rank(a) - rank(b)).slice(0, BAR_SIZE).map(a => a.id);
-    s.barSeen = st.abilities.map(a => a.id);
+    // The first bar: class abilities before Adventurer's weaker ones.
+    s.bar = [...learned].sort((a, b) => (a.cls === 'adventurer') - (b.cls === 'adventurer')).slice(0, BAR_SIZE).map(a => a.id);
+    s.barSeen = learned.map(a => a.id);
   }
-  s.barSeen ??= st.abilities.map(a => a.id); // saves from before barSeen: nothing counts as new
+  s.barSeen ??= learned.map(a => a.id); // saves from before barSeen: nothing counts as new
+  // Saves that offered locked abilities early: forget those, so they arrive when learned.
+  s.barSeen = s.barSeen.filter(id => !st.abilities.some(a => a.id === id && a.locked));
   // Saves from before gaps were packed lists; abilities that are gone (a class
-  // swapped out) leave their slot empty.
-  s.bar = padBar(s.bar).map(id => has(id) ? id : null);
-  for (const a of st.abilities) if (!s.barSeen.includes(a.id)) {
+  // swapped out) or not learned yet leave their slot empty.
+  s.bar = padBar(s.bar).map(id => known(id) ? id : null);
+  for (const a of learned) if (!s.barSeen.includes(a.id)) {
     s.barSeen.push(a.id);
     const i = freeSlot(s.bar);
     if (i >= 0 && !s.bar.includes(a.id)) s.bar[i] = a.id;
