@@ -72,3 +72,5 @@ Settled the core design, then built a first playable dungeon run.
 - The bag is now a full inventory page with a paper doll of your gear, everything you've found, your potions and your numbers. Changing gear in a dungeon is free, and the dungeon waits while the bag is open. The cottage uses the same paper doll.
 - Leaving mid-dungeon no longer loses the run. It's saved every turn, so a reload, a crash or closing the tab picks up on the same turn. A death is saved straight away, so reloading won't undo one.
 - A pass over the explainer text (the signpost, market, cottage, bag, job board, training hall, tooltips and a few class notes) so it reads less stiffly. Dialogue is unchanged.
+- Whole numbers everywhere except crit and dodge: XP is never fractional (an uneven split goes to your first slots), damage shows as a range rather than an average, and class growth shows the next level you gain a point.
+- Gear no longer regenerates mana: "of Hunger" (mana per kill) and "of Fury" (mana per hit) are gone, so gear only raises max mana. Kindling Band now does +10% damage to Burning enemies, and Chief's Cleaver gives max mana. Old items convert on load.

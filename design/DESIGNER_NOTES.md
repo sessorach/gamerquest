@@ -722,6 +722,9 @@ and levels alone already grow Health about 5.5x. The target instead:
   boss), Martyr's Shroud (shield when hit). One gear item per floor, 12%
   from a monster, two magic-or-better from the boss. Found gear is lost on
   death like other run loot. Equip, compare and sell in town only for now.
+  - **Superseded 2026-12-08:** "of Hunger" and "of Fury" are gone (see
+    "Gear raises max mana; it doesn't regenerate it"), and Kindling Band
+    and Chief's Cleaver got new stats.
 - **Bot: gear barely moves runs-to-first-clear** (Warrior 2.3 to 2.3,
   Warrior+Pyromancer 1.4 to 1.3), since a death loses the run's finds and
   the first clear comes within a couple of runs. It should matter more
@@ -976,3 +979,56 @@ shouldn't lose the whole run. Not a way to reload after a death.
 - If an update ever changes the game so an old run can't be read, the
   slot loads into town with an apology and your gear as you wore it in;
   that run's finds are lost.
+
+## Whole numbers (2026-12-08)
+
+The designer: avoid fractions on basically everything except crit and
+dodge chance.
+- **XP is always whole.** Kill XP is rounded (at least 1), Quick Study's
+  bonus is rounded, and when XP splits between your classes and doesn't
+  divide evenly, the leftover points go to the classes in the first
+  slots. Old saves round their XP on load.
+- **Damage shows as ranges, never averages.** The stat sheet says
+  "6-12, plus 1-2 from your off hand", and comparing a weapon shows the
+  range it would become ("damage 3-5 -> 4-6"). The off hand's 40% share
+  is rounded on every hit, so it never adds half a point.
+- **Class stat growth** shows what a class gives you now and the level of
+  the next point ("+2 Health, next point at level 10"), not "+0.25 per
+  level". Crit and dodge keep their decimals.
+- Mana gains are rounded, and Health and mana after a gear swap round
+  down (since 2026-12-07).
+
+## Gear raises max mana; it doesn't regenerate it (2026-12-08)
+
+From the designer's playthrough: mana per kill on gear was too strong
+(up to 6 a kill, so abilities were always ready). "I'd rather leave it as
+maximum mana, and let players manage it on their own. Worst case, the
+engine classes can have it buffed on them."
+- **Removed:** "of Hunger" (mana per kill) and "of Fury" (mana per basic
+  hit). Gear's only mana bonus is "of the Mind" (max mana).
+- **Kindling Band** (unique ring) no longer gives mana on hits against
+  Burning enemies. It's now +10% damage to Burning enemies and +3% crit:
+  still a Pyromancer piece, no longer a mana engine.
+- **Chief's Cleaver** gives max mana (about +5) instead of 2 mana a kill.
+- Old saves: each removed bonus turns into an "of the Mind" roll at the
+  item's level, and the two uniques get their new stats.
+- Every kill still gives the base 1 mana. Mana regeneration now comes
+  only from classes (the Warrior's passive, Brace, Catch Breath,
+  Bloodlust) and the stairs, which is where the engine classes earn
+  their keep.
+
+## Class archetypes, and the Druid (2026-12-08)
+
+The designer's framing for the roster: four kinds of class.
+- **Engine:** reliable, good at making mana (Warrior).
+- **Damage:** the damage dealers (Mage, Pyromancer).
+- **Healer:** a mixed bag, focused on survivability (Priest).
+- **Utility:** an even more mixed bag, abilities that don't fit the
+  other three. You pick one because your other two already set your
+  plan and you want a specific bit of spice to round it out.
+- The definitions get firmed up later; each new class will probably mean
+  reviewing the existing ones, and that's fine.
+- **The fourth class will be the Druid, as the first utility class and
+  the first with a summon.** Kit drafted for review in OPEN_QUESTIONS.
+  (The roster above had the Druid as a bear-form hybrid; this replaces
+  that.)

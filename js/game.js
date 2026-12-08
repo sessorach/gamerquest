@@ -41,8 +41,8 @@ export function computeStats(s) {
   const weapon = s.equip?.weapon || startingWeapon();
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
-    crit: t.baseCrit, dodge: t.baseDodge, manaOnHit: 0, manaOnHurt: 0, spellAll: 0,
-    manaOnKill: 0, manaOnHitBurning: 0, wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, abilities: [] };
+    crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, spellAll: 0,
+    wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, abilities: [] };
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   // Weapon damage bonuses stay with their own weapon.
@@ -67,7 +67,6 @@ export function computeStats(s) {
     armor += (p.armor || 0) * L;
     // Spell damage from any class powers every spell, so casters can stack classes.
     spell += (p.spell || 0) * L;
-    st.manaOnHit += c.passive?.manaOnHit || 0;
     st.manaOnHurt += c.passive?.manaOnHurt || 0;
     st.burningPct += c.passive?.burningPct || 0;
     st.healing += c.passive?.healing || 0;
@@ -135,7 +134,7 @@ const ring = (at, radius, color) => R().fx.push({ ring: radius, at: { x: at.x, y
 const beam = (from, to, color) => R().fx.push({ beam: color, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t0: 0, beat: R().beat });
 
 // Mana gained during one turn is shown once, at the end of the turn, as one number.
-function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + n); r.manaThisTurn += r.mana - before; }
+function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + Math.round(n)); r.manaThisTurn += r.mana - before; }
 // Heals are flat numbers, capped at full Health. Heals from abilities (not potions or the stairs) grow with the Priest's passive.
 const healAbility = n => heal(Math.round(n * (1 + G.stats.healing)));
 function heal(n) {
@@ -436,16 +435,15 @@ function talk(npc) {
 }
 
 function basicAttack(m) {
-  const burning = !!m.burn;
   lunge(R().p, m);
-  if (strike(m, 1)) gainMana(G.stats.manaOnHit + (burning ? G.stats.manaOnHitBurning : 0));
+  strike(m, 1);
 }
 
 // One roll of your weapon damage: the main hand, plus a share of the offhand
 // weapon's damage if you're dual wielding.
 export function rollWeapon(st) {
   let d = rint(st.dmg[0], st.dmg[1]);
-  if (st.offDmg) d += D.gear.offhandWeaponShare * rint(st.offDmg[0], st.offDmg[1]);
+  if (st.offDmg) d += Math.round(D.gear.offhandWeaponShare * rint(st.offDmg[0], st.offDmg[1]));
   return d;
 }
 export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear.offhandWeaponShare * (st.offDmg[0] + st.offDmg[1]) / 2 : 0);
@@ -503,9 +501,10 @@ function kill(m) {
   r.fx.push({ dying: true, who: m, t0: 0, beat: r.beat });
   r.kills++;
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
-  log(`The ${name(m)} dies. (+${Math.round(m.def.xp * D.tuning.killXp)} XP)`, 'good');
-  gainMana(D.tuning.manaPerKill + G.stats.manaOnKill);
-  gainXp(m.def.xp * D.tuning.killXp);
+  const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp));
+  log(`The ${name(m)} dies. (+${xp} XP)`, 'good');
+  gainMana(D.tuning.manaPerKill);
+  gainXp(xp);
   for (const b of [...(G.save.bounties || [])]) {
     if (!b.taken || b.kind !== 'hunt' || b.dungeon !== r.dungeonId || b.monster !== m.id) continue;
     const n = r.hunt[b.uid] = (r.hunt[b.uid] || 0) + 1; // counted for good once you're home
@@ -543,12 +542,15 @@ function kill(m) {
 // is the fastest way to level it.
 // XP into your character and each active class, split between the classes.
 // Returns what went up, as [line, floating text or null].
+// XP is always a whole number. A split that doesn't divide evenly gives the
+// leftover points to the classes in the first slots.
+const boosted = xp => Math.round(xp * (1 + (G.stats?.tal?.xp || 0)));
 function addXp(s, xp) {
-  xp *= 1 + (G.stats?.tal?.xp || 0);
-  const ups = [], share = xp / Math.max(1, s.active.length);
+  xp = boosted(xp);
+  const ups = [], n = Math.max(1, s.active.length), share = Math.floor(xp / n), extra = xp - share * n;
   for (const id of classList(s)) {
     const old = levelFor(classXp(s, id));
-    if (id !== 'adventurer') s.xp[id] = (s.xp[id] || 0) + share;
+    if (id !== 'adventurer') s.xp[id] = (s.xp[id] || 0) + share + (s.active.indexOf(id) < extra ? 1 : 0);
     const now = id === 'adventurer' ? levelFor((s.totalXp || 0) + xp) : levelFor(s.xp[id]);
     if (now > old) {
       ups.push([`${D.classes[id].name} reaches level ${now}!`, `${D.classes[id].name} ${now}!`]);
@@ -564,8 +566,8 @@ function addXp(s, xp) {
 
 function gainXp(xp) {
   const s = G.save, r = R(), before = G.stats;
+  r.xp += boosted(xp);
   for (const [line, float] of addXp(s, xp)) { log(line, 'big'); if (float) emit(null, float, '#e0a83a'); }
-  r.xp += xp * (1 + (before.tal.xp || 0));
   G.stats = computeStats(s);
   r.hp += G.stats.maxHp - before.maxHp;
   r.mana += G.stats.maxMana - before.maxMana;

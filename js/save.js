@@ -1,5 +1,7 @@
 // Three save slots in localStorage. The game reads and writes whichever slot
 // you picked on the title screen.
+import { fixOldGear } from './gear.js';
+
 const LEGACY = 'gamerquest-save-v1', key = n => `gamerquest-slot-${n}`;
 export const SLOTS = 3;
 let slot = 1;
@@ -65,6 +67,14 @@ export function loadSave(n = slot) {
       if (s.qitems?.notebook && m.quests.scholar === 'active') m.quests = { ...m.quests, scholar: 'ready' };
       delete m.qitems;
       delete m.tracker; // was always on; now it starts hidden on phones
+      // XP is whole numbers now; older saves could hold fractions.
+      m.totalXp = Math.round(m.totalXp || 0);
+      for (const id in m.xp) m.xp[id] = Math.round(m.xp[id]);
+      // Gear that regenerated mana becomes max-mana gear (see fixOldGear).
+      const r = m.run;
+      [...Object.values(m.equip || {}), ...(m.stash || []), ...(m.smith?.stock || []),
+        ...(r ? [...Object.values(r.equip || {}), ...Object.values(r.startEquip || {}), ...(r.bag || []), ...(r.items || []).map(i => i.gear)] : [])].forEach(fixOldGear);
+      if (r) r.xp = Math.round(r.xp || 0);
       return m;
     }
   } catch (e) { /* no storage */ }

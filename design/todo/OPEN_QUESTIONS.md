@@ -25,6 +25,25 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   burn whoever stands on them, monsters included. Kobold miners, fire
   beetles that burst on death (the only fire-resistant enemy), cultists
   who throw fire. Boss: whoever the Captain was paying.
+- The Druid's kit (drafted 2026-12-08, for review). Utility; mana costs
+  in the middle. Passive: rooted enemies take 15% more damage from you.
+  Entangle (L1, cheap): root the first enemy in a line, up to 5 tiles,
+  for 3 turns; it can't move but still hits you if it's next to you.
+  Call Wolf (L3, long cooldown): a wolf appears next to you and fights
+  for 10 turns or until it dies; the first summon. Thornskin (L6): for 6
+  turns, anything that hits you in melee takes 3 damage, plus spell
+  damage. Overgrowth (L10): bushes grow over the open ground in a 5x5
+  area; they block sight for everyone (archers included) but you can
+  walk through, so you can break line of sight on purpose, e.g. to read
+  an Escape Scroll. Quest ability: Grove Guardian, a slow treant that
+  draws enemies to it for 8 turns. New tech it needs: allies (a summon's
+  own turns, and monsters that attack it), a rooted status, and bushes
+  drawn in non-forest dungeons.
+- Where the Druid unlocks, and what that means for the third-dungeon
+  proposal (which unlocked the Pyromancer).
+- Which archetype each planned class is (engine, damage, healer,
+  utility). A first guess: Rogue engine, Ranger and Necromancer utility,
+  Stormcaller damage, Paladin healer.
 - Dungeon length and level spread later in the game: the 12-dungeon plan
   is penciled in, but later dungeons may get more floors and/or a
   narrower level range each (see "Max level 40" in DESIGNER_NOTES).

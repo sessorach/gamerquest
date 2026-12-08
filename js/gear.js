@@ -71,18 +71,40 @@ const pct = v => `${Math.round(v * 100)}%`;
 const LINES = {
   maxHp: v => `+${v} Health`, maxMana: v => `+${v} mana`, armor: v => `+${v} armor`,
   crit: v => `+${pct(v)} crit chance`, dodge: v => `+${pct(v)} dodge`, damage: v => `+${v} weapon damage`,
-  spell: v => `+${v} spell damage`, manaOnKill: v => `+${v} mana per kill`, manaOnHit: v => `+${+v.toFixed(1)} mana per basic hit`,
-  manaOnHitBurning: v => `+${v} mana per basic hit on a Burning enemy`, wardOnHurt: v => `When hit without Guard, gain ${v} Guard`,
+  spell: v => `+${v} spell damage`, burningPct: v => `Your hits do ${pct(v)} more damage to Burning enemies`,
+  wardOnHurt: v => `When hit without Guard, gain ${v} Guard`,
 };
 
 export function itemLines(item) {
   const out = [];
   if (item.damage) out.push(`${item.damage[0]}–${item.damage[1]} damage`);
   // A unique's special effect is described in its own words, so skip its plain-stat line.
-  const special = new Set(item.unique ? ['manaOnHitBurning', 'wardOnHurt'] : []);
+  const special = new Set(item.unique ? ['wardOnHurt'] : []);
   for (const [k, v] of Object.entries(item.stats)) if (!special.has(k)) out.push(LINES[k] ? LINES[k](v) : `${k} ${v}`);
   if (item.unique) out.push(D.gear.uniques[item.unique].desc);
   return out;
+}
+
+// Gear made before 2026-12-08 could regenerate mana (per kill or per hit). Gear
+// now only raises max mana, so old bonuses turn into the max-mana one at the
+// item's level, and the two uniques that had them get their new stats.
+const OLD_REGEN = ['manaOnKill', 'manaOnHit', 'manaOnHitBurning'];
+export function fixOldGear(it) {
+  if (!it || !OLD_REGEN.some(k => k in (it.stats || {}))) return it;
+  if (it.unique && D.gear.uniques[it.unique]) {
+    const u = D.gear.uniques[it.unique], b = D.gear.bases[u.base];
+    it.stats = statsAt({ ...(b.stats || {}), ...u.stats }, it.ilvl || 1);
+    return it;
+  }
+  for (const k of OLD_REGEN) delete it.stats[k];
+  const mind = D.gear.affixes.mind, had = (it.affixes || []).filter(id => !D.gear.affixes[id]).length;
+  it.affixes = (it.affixes || []).filter(id => D.gear.affixes[id]);
+  for (let n = 0; n < had; n++) {
+    if (!it.affixes.includes('mind')) it.affixes.push('mind');
+    it.stats.maxMana = (it.stats.maxMana || 0) + statAt('maxMana', mind.value, it.ilvl || 1);
+  }
+  if (it.rarity === 'magic') it.name = nameFor(it);
+  return it;
 }
 
 export const rarityColor = item => D.gear.rarity[item.rarity].color;

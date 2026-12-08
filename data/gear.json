@@ -29,15 +29,13 @@
     "fox":       { "name": "of the Fox",    "stat": "dodge",     "value": { "base": 0.025, "per": 0.0005 } },
     "sturdy":    { "name": "Sturdy",        "prefix": true, "stat": "armor", "value": { "p": 1.5 }, "slots": ["offhand", "helmet", "chest", "boots"] },
     "sharp":     { "name": "Sharp",         "prefix": true, "stat": "damage", "value": { "p": 0.8 }, "slots": ["weapon", "gloves"] },
-    "embers":    { "name": "of Embers",     "stat": "spell",     "value": { "p": 1.25 } },
-    "hunger":    { "name": "of Hunger",     "stat": "manaOnKill", "value": { "base": 1, "every": 30 }, "slots": ["weapon", "ring", "amulet"] },
-    "fury":      { "name": "of Fury",       "stat": "manaOnHit", "value": { "base": 0.5, "per": 0.0125 }, "slots": ["weapon", "gloves", "ring", "amulet"] }
+    "embers":    { "name": "of Embers",     "stat": "spell",     "value": { "p": 1.25 } }
   },
   "uniques": {
-    "kindling": { "name": "Kindling Band", "base": "ring", "stats": { "manaOnHitBurning": 2, "crit": 0.03 },
-      "desc": "Your basic attacks on a Burning enemy give 2 extra mana. Built for a Warrior feeding a Pyromancer." },
-    "cleaver":  { "name": "Chief's Cleaver", "base": "axe", "damage": [5, 10], "stats": { "manaOnKill": 2, "maxHp": { "p": 4 } },
-      "desc": "The Goblin Chief's own axe. Kills give 2 extra mana." },
+    "kindling": { "name": "Kindling Band", "base": "ring", "stats": { "burningPct": 0.1, "crit": 0.03 },
+      "desc": "Warm to the touch, and warmer the closer you get to something on fire." },
+    "cleaver":  { "name": "Chief's Cleaver", "base": "axe", "damage": [5, 10], "stats": { "maxMana": { "h": 5 }, "maxHp": { "p": 4 } },
+      "desc": "The Goblin Chief's own axe. Still a bit sticky." },
     "martyr":   { "name": "Martyr's Shroud", "base": "jerkin", "stats": { "maxHp": { "p": 7 }, "wardOnHurt": { "p": 4 } },
       "desc": "When you're hit and have no Guard, gain 4 Guard." }
   },

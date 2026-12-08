@@ -136,7 +136,7 @@ function prep() {
   for (const [id, st] of Object.entries(G.save.quests)) if (st === 'ready') g.handIn(id); // back in town: hand in finished jobs
   while (G.save.claims?.length) g.cashIn(0); // and the finished bounties and objectives at the board
   if (!process.env.NOGEAR) {
-    const score = st => st.maxHp + 0.6 * st.maxMana + 4 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll + 4 * st.manaOnKill + 6 * st.manaOnHit;
+    const score = st => st.maxHp + 0.6 * st.maxMana + 4 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll;
     for (const it of [...G.save.stash]) {
       G.save.stash.splice(G.save.stash.indexOf(it), 1);
       // Try each place the item can go (a weapon fits either hand); keep the best if it beats what's worn.

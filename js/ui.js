@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, avgWeapon, classXp } from './game.js';
+  interact, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves } from './save.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
@@ -175,9 +175,9 @@ function dollHtml(sel, attr) {
 function statFacts() {
   const s = G.save, st = computeStats(s), L = levelFor(s.totalXp), r = G.run;
   const pct = v => `${Math.round(v * 1000) / 10}%`;
-  const facts = [['Health', r ? `${r.hp} / ${st.maxHp}` : st.maxHp], ['Mana', r ? `${r.mana} / ${st.maxMana}` : st.maxMana], ['Weapon damage', `${st.dmg[0]}–${st.dmg[1]}${st.offDmg ? ` + off hand` : ''} (avg ${Math.round(avgWeapon(st) * 10) / 10})`],
+  const facts = [['Health', r ? `${r.hp} / ${st.maxHp}` : st.maxHp], ['Mana', r ? `${r.mana} / ${st.maxMana}` : st.maxMana], ['Weapon damage', dmgText(st)],
     ['Armor', `${st.armor} (${Math.round(100 * armorCut(st.armor, L))}% off hits from level ${L} foes)`], ['Crit', pct(st.crit)], ['Dodge', pct(st.dodge)],
-    st.spellAll && ['Spell damage', `+${st.spellAll}`], st.manaOnKill && ['Mana per kill', `+${st.manaOnKill}`], st.manaOnHit && ['Mana per basic hit', `+${Math.round(st.manaOnHit * 10) / 10}`]].filter(Boolean);
+    st.spellAll && ['Spell damage', `+${st.spellAll}`], st.burningPct && ['Against Burning enemies', `+${pct(st.burningPct)} damage`]].filter(Boolean);
   return `<dl class="facts2">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 }
 
@@ -275,16 +275,25 @@ function equipButtons(it, attr, label = 'Equip') {
 }
 const compares = it => slotsFor(it).map(sl => compare(it, sl, slotsFor(it).length > 1 ? HAND[sl].toLowerCase() : '')).join('');
 
+// Weapon damage as whole numbers: the main hand's range, plus what the off
+// hand adds when you're dual wielding (its share, rounded like a real hit).
+const offRange = st => st.offDmg ? st.offDmg.map(v => Math.round(D.gear.offhandWeaponShare * v)) : null;
+const dmgRange = st => { const o = offRange(st) || [0, 0]; return [st.dmg[0] + o[0], st.dmg[1] + o[1]]; };
+const dmgText = st => `${st.dmg[0]}–${st.dmg[1]}${st.offDmg ? `, plus ${offRange(st).join('–')} from your off hand` : ''}`;
+
 // What equipping this item would change, using the real stat math.
 function compare(it, slot = it.slot, where = '') {
   const s = G.save, before = computeStats(s), after = computeStats({ ...s, equip: { ...s.equip, [slot]: it } });
   const diffs = [['maxHp', 'Health'], ['maxMana', 'mana'], ['armor', 'armor']].map(([k, l]) => [after[k] - before[k], l])
     .concat([[Math.round(100 * (after.crit - before.crit)), '% crit'], [Math.round(100 * (after.dodge - before.dodge)), '% dodge'],
-      [avgWeapon(after) - avgWeapon(before), ' avg damage'], [after.spellAll - before.spellAll, ' spell damage'],
-      [after.manaOnKill - before.manaOnKill, ' mana per kill'],
+      [after.spellAll - before.spellAll, ' spell damage'],
+      [Math.round(100 * (after.burningPct - before.burningPct)), '% damage to Burning enemies'],
       // Armor turns away a share of each hit; shown against monsters of the item's own level.
       [Math.round(100 * (armorCut(after.armor, it.ilvl || 1) - armorCut(before.armor, it.ilvl || 1))), `% less damage from level ${it.ilvl || 1} foes`]])
-    .filter(([d]) => d).map(([d, l]) => `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${Math.round(d * 10) / 10}${l.startsWith(' ') || l.startsWith('%') ? l : ' ' + l}</span>`);
+    .filter(([d]) => d).map(([d, l]) => `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${d}${l.startsWith(' ') || l.startsWith('%') ? l : ' ' + l}</span>`);
+  // Damage shows as the range it would become, so there's no half a point to explain.
+  const [b0, b1] = dmgRange(before), [a0, a1] = dmgRange(after);
+  if (a0 !== b0 || a1 !== b1) diffs.unshift(`<span class="${a0 + a1 > b0 + b1 ? 'up' : a0 + a1 < b0 + b1 ? 'down' : ''}">damage ${b0}–${b1} → ${a0}–${a1}</span>`);
   return diffs.length ? `<div class="cmp">${where ? `In ${esc(where)}: ` : 'vs. worn: '}${diffs.join(' ')}</div>` : '';
 }
 
@@ -505,15 +514,19 @@ function talentsHtml(charLvl, pick) {
     ${later}${idle ? `<p class="note small">Put ${esc(D.classes[shown].name)} in a slot to spend points here.</p>` : ''}${trees}`;
 }
 
-// A class's stat growth, each line with the total it gives you at your level:
-// "+0.25 Health per level (+2 for you)".
+// A class's stat growth as whole numbers: what it gives you now, and the level
+// the next point comes at ("+2 Health, next at level 12"). Crit and dodge are
+// percentages and keep their decimals.
 const STAT_WORDS = { hp: 'Health', mana: 'mana', armor: 'armor', damage: 'weapon damage', spell: 'spell damage', crit: 'crit', dodge: 'dodge' };
 function statGrowth(c, L) {
   return Object.entries(c.perLevel || {}).map(([k, per]) => {
-    const pct = k === 'crit' || k === 'dodge', v = per * L;
-    const each = pct ? `${Math.round(per * 1000) / 10}%` : per;
-    const total = pct ? `${Math.round(v * 1000) / 10}%` : ['hp', 'mana'].includes(k) ? Math.round(v) : Math.floor(v);
-    return `<li>+${each} ${STAT_WORDS[k]} per level <span class="muted">(+${total} for you)</span></li>`;
+    if (k === 'crit' || k === 'dodge') return `<li>+${Math.round(per * 1000) / 10}% ${STAT_WORDS[k]} per level <span class="muted">(+${Math.round(per * L * 1000) / 10}% for you)</span></li>`;
+    const at = l => ['hp', 'mana'].includes(k) ? Math.round(per * l) : Math.floor(per * l);
+    const now = at(L);
+    let next = L + 1;
+    while (next <= D.tuning.maxLevel && at(next) === now) next++;
+    const nextText = next <= D.tuning.maxLevel ? ` <span class="muted">· ${now ? 'next' : 'first'} point at level ${next}</span>` : '';
+    return now ? `<li>+${now} ${STAT_WORDS[k]}${nextText}</li>` : `<li>${STAT_WORDS[k][0].toUpperCase() + STAT_WORDS[k].slice(1)}${nextText}</li>`;
   }).join('');
 }
 
