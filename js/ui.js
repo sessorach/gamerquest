@@ -601,7 +601,7 @@ function talentsHtml(charLvl, pick) {
         ${tier.map(t => { const r = rk[t.id] || 0, key = `${tree}:${t.id}`;
           return `<div class="tal ${r ? 'on' : ''} ${t.highlight ? 'hl' : ''}">
             <div class="row"><b class="grow">${esc(t.name)}</b><span class="rank">${r} / ${t.ranks}</span></div>
-            <p>${esc(t.desc)}</p>
+            <p>${esc(t.desc)}${t.total ? ` <span class="muted">(${esc(t.total)})</span>` : ''}</p>
             <div class="btns"><button data-tadd="${esc(key)}" ${!idle && canAdd(s, tree, t.id, total) ? '' : 'disabled'} aria-label="Add a point to ${esc(t.name)}">+</button>
               <button data-tsub="${esc(key)}" ${canRemove(s, tree, t.id) ? '' : 'disabled'} aria-label="Take a point from ${esc(t.name)}">−</button></div></div>`; }).join('')}
       </div></div>`;
@@ -637,6 +637,23 @@ function statGrowth(c, L) {
 // weapon; it's what "spells" means on passives, talents and gear. Tagged wherever abilities are listed.
 const SPELL_TIP = 'A spell does its own damage instead of hitting with your weapon. Anything that boosts spells boosts this.';
 const spellTag = a => a.damage ? ` <span class="spelltag" title="${esc(SPELL_TIP)}">Spell</span>` : '';
+// What an ability does in numbers, with your stats when it's yours to use
+// (st), or its base numbers otherwise: "Damage 7–9 (4–6 base, +3 spell damage, +15% to spells)".
+const range = ([a, b]) => a === b ? `${a}` : `${a}–${b}`;
+function abilityNumbers(a, st) {
+  const bonus = st?.spellAll || 0, out = [];
+  if (a.damage) {
+    const k = 1 + (st?.spellPct || 0), now = a.damage.map(d => Math.round((d + bonus) * k));
+    const parts = [`${range(a.damage)} base`, bonus && `+${bonus} spell damage`, k > 1 && `+${Math.round((k - 1) * 100)}% to spells`].filter(Boolean);
+    out.push(st ? `Damage ${range(now)}${parts.length > 1 ? ` (${parts.join(', ')})` : ''}` : `Damage ${range(a.damage)}, plus your spell damage`);
+  }
+  if (a.power && st) out.push(`Damage ${range(st.dmg.map(d => Math.round(d * a.power)))} (${Math.round(a.power * 100)}% of your weapon's ${range(st.dmg)})`);
+  if (a.burn) out.push(`Burning ${a.burn.dmg + Math.round(bonus / 3)} a turn for ${a.burn.turns} turns${bonus >= 2 ? ` (${a.burn.dmg} base, +a third of your spell damage)` : ''}`);
+  if (a.heal) { const h = Math.round((a.heal + bonus) * (1 + (st?.healing || 0))); out.push(st && h !== a.heal ? `Heals ${h} (${a.heal} base${bonus ? `, +${bonus} spell damage` : ''}${st.healing ? `, +${Math.round(st.healing * 100)}% healing` : ''})` : `Heals ${a.heal}`); }
+  if (a.ward) { const w = Math.round((a.ward + bonus) * (1 + (st?.tal?.guardPct || 0))); out.push(st && w !== a.ward ? `Guard ${w} (${a.ward} base${bonus ? `, +${bonus} spell damage` : ''}${st.tal?.guardPct ? `, +${Math.round(st.tal.guardPct * 100)}% Guard` : ''})` : `Guard ${a.ward}`); }
+  return out.join(' · ');
+}
+
 const recharge = a => a.killRecharge ? `recharges after ${a.killRecharge} kills` : a.cooldown ? `${a.cooldown} turn cooldown` : 'no cooldown';
 
 function classCard(id) {
@@ -644,7 +661,10 @@ function classCard(id) {
   const gateL = id === 'adventurer' ? levelFor(G.save.totalXp) : L, locked = a => a.quest ? !G.save.qabilities.includes(a.id) : gateL < a.level;
   const lo = xpFor(L), hi = xpFor(L + 1), pct = Math.round(100 * (xp - lo) / (hi - lo));
   // Ability text with your numbers (Bandage's heal, talents), where the class is active.
-  const live = computeStats(G.save).abilities, desc = a => (live.find(x => x.id === a.id) || { desc: abilityDesc(a) }).desc;
+  const st = computeStats(G.save), live = st.abilities, mine = a => live.find(x => x.id === a.id);
+  const desc = a => (mine(a) || { desc: abilityDesc(a) }).desc;
+  // Numbers with your stats for a class that's in a slot; base numbers for one that isn't.
+  const nums = a => mine(a) ? abilityNumbers(mine(a), st) : abilityNumbers(a, null);
   return `<div class="cls">
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}</b>
       <span class="muted small">${Math.floor(xp)} / ${hi} XP</span></div>
@@ -656,7 +676,7 @@ function classCard(id) {
       // Abilities still to come: greyed out, details on hover or tap.
       ? `<li class="locked" title="${esc(desc(a))}"><details><summary><b>${esc(a.name)}</b>${spellTag(a)}
           <span class="muted">${a.quest ? 'from a quest' : `at ${id === 'adventurer' ? 'character ' : ''}level ${a.level}`}</span></summary>${esc(desc(a))}</details></li>`
-      : `<li><b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${a.mana} mana · ${recharge(a)}</span><br>${esc(desc(a))}</li>`).join('')}</ul></div>`;
+      : `<li><b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${a.mana} mana · ${recharge(a)}</span><br>${esc(desc(a))}${nums(a) ? `<br><span class="nums">${esc(nums(a))}</span>` : ''}</li>`).join('')}</ul></div>`;
 }
 
 $('modal').addEventListener('click', e => {
@@ -1075,7 +1095,7 @@ function tipFor(b) {
   if (b.dataset.ab || b.dataset.tipab) {
     const a = b.dataset.tipab ? G.stats.abilities.find(x => x.id === b.dataset.tipab) : abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
     const cost = a.locked ? a.gate : [`${a.mana} mana`, recharge(a)].join(' · ');
-    return `<b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>`;
+    return `<b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>${abilityNumbers(a, G.stats) ? `<div class="nums">${esc(abilityNumbers(a, G.stats))}</div>` : ''}`;
   }
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found. Only works with no enemies in sight.';

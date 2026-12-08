@@ -42,3 +42,7 @@ declined" with a line on why.
   went with several Mystery Dungeon-style dungeons and fresh floors per
   run instead (2026-12-06).
 - Settings to consider: turn speed / animation speed; reduced motion as a game setting; whether Auto picks up items; confirm before the stairs; move the minimap and log folding from the save into settings.
+- Elite powers to iron out with the designer: the first list is Mighty,
+  Stoneskin, Elusive, Vampiric, Mana Burn, Regenerating, Thorns, Swift.
+  Ideas not in yet: Fire Enchanted (Burning hits), Summoner, Teleporting,
+  Aura (buffs its escort), Explodes on death.

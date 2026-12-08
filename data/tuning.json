@@ -12,7 +12,7 @@
     12
   ],
   "viewRadius": 8,
-  "dropChance": 0.08,
+  "dropChance": 0.063,
   "power": [
     7,
     12
@@ -22,5 +22,7 @@
   "critCap": 0.35,
   "dodgeCap": 0.3,
   "maxLevel": 40,
-  "killXp": 0.6
+  "killXp": 0.47,
+  "monsterHp": 0.9,
+  "monsterDamage": 0.92
 }

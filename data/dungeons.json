@@ -6,9 +6,9 @@
     "size": [48, 34],
     "rooms": 9,
     "floors": [
-      { "monsters": 5, "spawn": { "rat": 3, "bat": 2 }, "gold": 3, "items": 2 },
-      { "monsters": 6, "spawn": { "rat": 3, "bat": 1, "goblin": 2 }, "gold": 3, "items": 2 },
-      { "monsters": 4, "spawn": { "goblin": 1, "rat": 2 }, "gold": 4, "items": 2, "boss": "chief" }
+      { "monsters": 6, "spawn": { "rat": 3, "bat": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 8, "spawn": { "rat": 3, "bat": 1, "goblin": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 5, "spawn": { "goblin": 1, "rat": 2 }, "gold": 4, "items": 2, "boss": "chief" }
     ]
   },
   "briarwood": {
@@ -20,10 +20,10 @@
     "size": [44, 30],
     "forest": { "clusters": 28, "lone": 16, "bushes": 14, "lines": [1, 2] },
     "floors": [
-      { "monsters": 6, "spawn": { "wolf": 2, "thug": 3 }, "gold": 3, "items": 2 },
-      { "monsters": 7, "spawn": { "wolf": 2, "thug": 3, "archer": 2 }, "gold": 3, "items": 2 },
-      { "monsters": 8, "spawn": { "wolf": 2, "thug": 2, "archer": 3 }, "gold": 4, "items": 2 },
-      { "monsters": 4, "spawn": { "thug": 2, "archer": 2 }, "gold": 5, "items": 2, "boss": "captain" }
+      { "monsters": 8, "spawn": { "wolf": 2, "thug": 3 }, "gold": 3, "items": 2 },
+      { "monsters": 9, "spawn": { "wolf": 2, "thug": 3, "archer": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 10, "spawn": { "wolf": 2, "thug": 2, "archer": 3 }, "gold": 4, "items": 2 },
+      { "monsters": 5, "spawn": { "thug": 2, "archer": 2 }, "gold": 5, "items": 2, "boss": "captain" }
     ]
   },
   "mine": {
@@ -34,11 +34,11 @@
     "size": [48, 34],
     "rooms": 10,
     "floors": [
-      { "monsters": 7, "spawn": { "kobold": 3, "spider": 2, "bat": 1 }, "gold": 3, "items": 2 },
-      { "monsters": 8, "spawn": { "kobold": 3, "slinger": 2, "spider": 2 }, "gold": 3, "items": 2 },
-      { "monsters": 8, "spawn": { "kobold": 2, "slinger": 2, "skeleton": 2 }, "gold": 4, "items": 2, "style": "crypt" },
-      { "monsters": 8, "spawn": { "skeleton": 3, "ghoul": 2, "spirit": 2 }, "gold": 4, "items": 2, "style": "crypt" },
-      { "monsters": 5, "spawn": { "skeleton": 2, "ghoul": 1, "spirit": 2 }, "gold": 5, "items": 2, "style": "crypt", "boss": "abbot" }
+      { "monsters": 9, "spawn": { "kobold": 3, "spider": 2, "bat": 1 }, "gold": 3, "items": 2 },
+      { "monsters": 10, "spawn": { "kobold": 3, "slinger": 2, "spider": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 10, "spawn": { "kobold": 2, "slinger": 2, "skeleton": 2 }, "gold": 4, "items": 2, "style": "crypt" },
+      { "monsters": 10, "spawn": { "skeleton": 3, "ghoul": 2, "spirit": 2 }, "gold": 4, "items": 2, "style": "crypt" },
+      { "monsters": 6, "spawn": { "skeleton": 2, "ghoul": 1, "spirit": 2 }, "gold": 5, "items": 2, "style": "crypt", "boss": "abbot" }
     ]
   }
 }

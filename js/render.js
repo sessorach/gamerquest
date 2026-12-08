@@ -223,7 +223,13 @@ export function render(cv, aim, now = performance.now()) {
   for (const mo of r.monsters) {
     if (!visAt(mo.x, mo.y)) continue;
     const [lx, ly] = lungeOffset(r, mo, now);
-    thing(mo.x + lx, mo.y + ly, S.monsters[mo.id], mo.def.color, mo.def.glyph, mo.def.boss ? 1 : 0.8);
+    // An elite: a gold ring under it and its name over its head.
+    if (mo.elite) {
+      const cx = (mo.x + lx) * ts - ox + ts / 2, cy = (mo.y + ly) * ts - oy + ts / 2;
+      ctx.strokeStyle = '#ffcf4a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy + ts * 0.34, ts * 0.4, ts * 0.13, 0, 0, 7); ctx.stroke();
+    }
+    thing(mo.x + lx, mo.y + ly, S.monsters[mo.id], mo.def.color, mo.def.glyph, mo.def.boss ? 1 : mo.elite ? 0.92 : 0.8);
+
     if (mo.hp < mo.def.hp) {
       const px = mo.x * ts - ox + ts * 0.15, py = mo.y * ts - oy + 2;
       ctx.fillStyle = '#300'; ctx.fillRect(px, py, ts * 0.7, 4);
@@ -232,6 +238,14 @@ export function render(cv, aim, now = performance.now()) {
     if (mo.burn) { ctx.fillStyle = '#ff7a2a'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('*', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.25); }
     if (mo.weak) { ctx.fillStyle = '#c8a0ff'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('v', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.95); }
     if (mo.stun > 0) { ctx.fillStyle = '#ffe680'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('z', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.2); }
+  }
+  // Elites' names go on top of everything around them.
+  for (const mo of r.monsters) if (mo.elite && visAt(mo.x, mo.y)) {
+    const [lx, ly] = lungeOffset(r, mo, now), cx = (mo.x + lx) * ts - ox + ts / 2, top = (mo.y + ly) * ts - oy - 2;
+    ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.lineWidth = 3; ctx.strokeStyle = '#0b0908'; ctx.strokeText(mo.def.name, cx, top);
+    ctx.fillStyle = '#ffcf4a'; ctx.fillText(mo.def.name, cx, top);
+    ctx.textBaseline = 'middle';
   }
   // The target arrow (a setting): a small arrow pointing down at whoever Auto would go for.
   const mk = view.mark;
@@ -412,7 +426,7 @@ export function drawMinimap(cv, r) {
   if (seen(r.shrine)) dot(r.shrine.x, r.shrine.y, '#f0e6a0');
   if (seen(r.npc)) dot(r.npc.x, r.npc.y, r.npc.color);
   if (seen(r.onpc)) dot(r.onpc.x, r.onpc.y, r.onpc.color);
-  for (const mo of r.monsters) if (r.vis[mo.y * m.w + mo.x]) dot(mo.x, mo.y, '#ff5a4a', mo.def.boss ? 2.2 : 1.4);
+  for (const mo of r.monsters) if (r.vis[mo.y * m.w + mo.x]) dot(mo.x, mo.y, mo.elite ? '#ffcf4a' : '#ff5a4a', mo.def.boss || mo.elite ? 2.2 : 1.4);
   dot(r.p.x, r.p.y, '#4fe3c1', 2);
 }
 

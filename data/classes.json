@@ -8,7 +8,7 @@
       {"id": "throw", "anim": "rock", "name": "Throw Rock", "level": 1, "mana": 2, "cooldown": 2, "shape": "line", "range": 5, "power": 1,
         "desc": "Throw a rock at an enemy up to {range} tiles away, for {pct}% weapon damage. It's a rock." },
       {"id": "bandage", "name": "Bandage", "level": 2, "mana": 3, "cooldown": 2, "shape": "self", "heal": 4,
-        "desc": "Heal {heal} Health. The amount grows with your character level." },
+        "desc": "Heal {heal} Health. (Scales with Adventurer level)" },
       {"id": "breath", "name": "Catch Breath", "level": 3, "mana": 0, "killRecharge": 3, "shape": "self", "manaGain": 3,
         "desc": "Gain {manaGain} mana. Instead of recharging over time, it comes back once you've killed 3 more things." },
       {"id": "power", "name": "Power Strike", "level": 5, "mana": 3, "cooldown": 0, "shape": "melee", "power": 1.3,

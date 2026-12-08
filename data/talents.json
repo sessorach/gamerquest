@@ -1,5 +1,5 @@
 {
-  "note": "Draft numbers. One shared pool of points from character level, spent in the Adventurer's tree and your active classes' trees. A tier opens at a level: character level for the Adventurer's tree, that class's level for the rest ('levels', one per tier). Each talent's 'per' is what one rank gives. A key like 'iron.power' adds to that ability's field (a dotted path; a number added to a [min, max] adds to both); other keys are stats or effects read in game.js. Highlights are the one-point talents.",
+  "note": "Draft numbers. One shared pool of points from character level, spent in the Adventurer's tree and your active classes' trees. A tier opens at a level: character level for the Adventurer's tree, that class's level for the rest ('levels', one per tier). Each talent's 'per' is what one rank gives. A key like 'iron.power' adds to that ability's field (a dotted path; a number added to a [min, max] adds to both); other keys are stats or effects read in game.js. 'total' is a ranked talent's full effect, shown after its description. Highlights are the one-point talents.",
   "firstLevel": 6,
   "maxPoints": 35,
   "trees": {
@@ -22,7 +22,8 @@
             "per": {
               "gold": 0.1
             },
-            "desc": "+10% gold picked up per rank."
+            "desc": "+10% gold picked up per rank.",
+            "total": "+30% gold total"
           },
           {
             "id": "quickstudy",
@@ -31,7 +32,8 @@
             "per": {
               "xp": 0.04
             },
-            "desc": "+4% XP per rank."
+            "desc": "+4% XP per rank.",
+            "total": "+12% XP total"
           }
         ],
         [
@@ -42,7 +44,8 @@
             "per": {
               "luck": 0.2
             },
-            "desc": "Magic or better gear is 20% more likely per rank."
+            "desc": "Magic or better gear is 20% more likely per rank.",
+            "total": "60% more likely total"
           },
           {
             "id": "deeppockets",
@@ -51,7 +54,8 @@
             "per": {
               "freePotions": 1
             },
-            "desc": "Start each run with 1 extra Health Potion per rank. They're used first and don't come home."
+            "desc": "Start each run with 1 extra Health Potion per rank. They're used first and don't come home.",
+            "total": "3 extra potions total"
           },
           {
             "id": "scout",
@@ -72,7 +76,8 @@
             "per": {
               "maxHp": 3
             },
-            "desc": "+3 max Health per rank."
+            "desc": "+3 max Health per rank.",
+            "total": "+9 max Health total"
           },
           {
             "id": "lucky",
@@ -82,7 +87,8 @@
               "crit": 0.01,
               "dodge": 0.01
             },
-            "desc": "+1% crit and +1% dodge per rank."
+            "desc": "+1% crit and +1% dodge per rank.",
+            "total": "+3% crit and +3% dodge total"
           }
         ],
         [
@@ -93,7 +99,8 @@
             "per": {
               "forager": 0.1
             },
-            "desc": "10% chance per rank of an extra potion on each floor."
+            "desc": "10% chance per rank of an extra potion on each floor.",
+            "total": "30% chance total"
           },
           {
             "id": "fieldmedic",
@@ -102,7 +109,8 @@
             "per": {
               "potion": 0.1
             },
-            "desc": "Health and Mana Potions restore 10% more per rank."
+            "desc": "Health and Mana Potions restore 10% more per rank.",
+            "total": "30% more total"
           },
           {
             "id": "sling",
@@ -123,7 +131,8 @@
             "per": {
               "ilvl": 1
             },
-            "desc": "Gear you find is 1 item level higher per rank."
+            "desc": "Gear you find is 1 item level higher per rank.",
+            "total": "3 item levels higher total"
           },
           {
             "id": "secondbreath",
@@ -132,7 +141,8 @@
             "per": {
               "breath": 1
             },
-            "desc": "Catch Breath gives 1 more mana per rank."
+            "desc": "Catch Breath gives 1 more mana per rank.",
+            "total": "3 more mana total"
           }
         ],
         [
@@ -143,7 +153,8 @@
             "per": {
               "stairs": 0.05
             },
-            "desc": "The stairs restore 5% more Health and mana per rank."
+            "desc": "The stairs restore 5% more Health and mana per rank.",
+            "total": "15% more total"
           },
           {
             "id": "oldhand",
@@ -153,7 +164,8 @@
               "bandageHeal": 2,
               "powerStrike": 0.1
             },
-            "desc": "Per rank, Bandage heals 2 more and Power Strike hits 10% harder."
+            "desc": "Per rank, Bandage heals 2 more and Power Strike hits 10% harder.",
+            "total": "Bandage +6 and Power Strike 30% harder total"
           },
           {
             "id": "magpie",
@@ -197,7 +209,8 @@
             "per": {
               "iron.power": 0.1
             },
-            "desc": "Iron Strike hits 10% harder per rank."
+            "desc": "Iron Strike hits 10% harder per rank.",
+            "total": "30% harder total"
           },
           {
             "id": "thickskin",
@@ -206,7 +219,8 @@
             "per": {
               "maxHp": 4
             },
-            "desc": "+4 max Health per rank."
+            "desc": "+4 max Health per rank.",
+            "total": "+12 max Health total"
           }
         ],
         [
@@ -218,7 +232,8 @@
               "warcry.radius": 1,
               "warcry.weaken.turns": 1
             },
-            "desc": "Per rank, War Cry reaches 1 tile farther and lasts 1 turn longer."
+            "desc": "Per rank, War Cry reaches 1 tile farther and lasts 1 turn longer.",
+            "total": "2 tiles farther and 2 turns longer total"
           },
           {
             "id": "battlerhythm",
@@ -227,7 +242,8 @@
             "per": {
               "manaOnHurt": 1
             },
-            "desc": "+1 mana each time an attack hits you, per rank. Any class can spend it."
+            "desc": "+1 mana each time an attack hits you, per rank. Any class can spend it.",
+            "total": "+2 mana a hit total"
           }
         ],
         [
@@ -238,7 +254,8 @@
             "per": {
               "brace.brace.turns": 1
             },
-            "desc": "Brace lasts 1 turn longer per rank."
+            "desc": "Brace lasts 1 turn longer per rank.",
+            "total": "2 turns longer total"
           },
           {
             "id": "ironskin",
@@ -247,7 +264,8 @@
             "per": {
               "armor": 1
             },
-            "desc": "+1 armor per rank."
+            "desc": "+1 armor per rank.",
+            "total": "+3 armor total"
           },
           {
             "id": "bulwark",
@@ -256,7 +274,8 @@
             "per": {
               "guardPct": 0.15
             },
-            "desc": "All Guard you gain is 15% bigger per rank, from any class."
+            "desc": "All Guard you gain is 15% bigger per rank, from any class.",
+            "total": "30% bigger total"
           }
         ],
         [
@@ -278,7 +297,8 @@
             "per": {
               "bloodlust.bloodlust.heal": 1
             },
-            "desc": "Bloodlust heals 1 more per hit, per rank."
+            "desc": "Bloodlust heals 1 more per hit, per rank.",
+            "total": "2 more a hit total"
           },
           {
             "id": "weaponmaster",
@@ -287,7 +307,8 @@
             "per": {
               "damage": 1
             },
-            "desc": "+1 weapon damage per rank."
+            "desc": "+1 weapon damage per rank.",
+            "total": "+3 weapon damage total"
           }
         ],
         [
@@ -321,7 +342,8 @@
             "per": {
               "firebolt.burn.dmg": 1
             },
-            "desc": "Firebolt's Burn does 1 more damage a turn per rank."
+            "desc": "Firebolt's Burn does 1 more damage a turn per rank.",
+            "total": "3 more a turn total"
           },
           {
             "id": "hothands",
@@ -330,7 +352,8 @@
             "per": {
               "fireHit": 1
             },
-            "desc": "Your weapon hits set enemies Burning for 1 a turn per rank."
+            "desc": "Your weapon hits set enemies Burning for 1 a turn per rank.",
+            "total": "Burning for 2 a turn total"
           }
         ],
         [
@@ -351,7 +374,8 @@
             "per": {
               "burningPct": 0.05
             },
-            "desc": "Your hits do 5% more damage to Burning enemies per rank."
+            "desc": "Your hits do 5% more damage to Burning enemies per rank.",
+            "total": "15% more total"
           }
         ],
         [
@@ -362,7 +386,8 @@
             "per": {
               "immolate.burn.turns": 2
             },
-            "desc": "Immolate Burns 2 turns longer per rank."
+            "desc": "Immolate Burns 2 turns longer per rank.",
+            "total": "4 turns longer total"
           },
           {
             "id": "heatshield",
@@ -371,7 +396,8 @@
             "per": {
               "burnOnHurt": 1
             },
-            "desc": "Anything that hits you in melee starts Burning for 1 a turn per rank."
+            "desc": "Anything that hits you in melee starts Burning for 1 a turn per rank.",
+            "total": "Burning for 2 a turn total"
           }
         ],
         [
@@ -382,7 +408,8 @@
             "per": {
               "wildfire.spread.dmg": 1
             },
-            "desc": "Fire that Wildfire spreads Burns 1 harder per rank."
+            "desc": "Fire that Wildfire spreads Burns 1 harder per rank.",
+            "total": "2 harder total"
           },
           {
             "id": "fuel",
@@ -427,7 +454,8 @@
             "per": {
               "missile.damage": 1
             },
-            "desc": "Magic Missile does 1 more damage per rank."
+            "desc": "Magic Missile does 1 more damage per rank.",
+            "total": "3 more damage total"
           },
           {
             "id": "deepreserves",
@@ -436,7 +464,8 @@
             "per": {
               "maxMana": 4
             },
-            "desc": "+4 max mana per rank."
+            "desc": "+4 max mana per rank.",
+            "total": "+12 max mana total"
           }
         ],
         [
@@ -457,7 +486,8 @@
             "per": {
               "spellPct": 0.05
             },
-            "desc": "Spells from any class do 5% more damage per rank."
+            "desc": "Spells from any class do 5% more damage per rank.",
+            "total": "15% more total"
           },
           {
             "id": "siphon",
@@ -466,7 +496,8 @@
             "per": {
               "manaOnKill": 1
             },
-            "desc": "+1 mana per kill, per rank."
+            "desc": "+1 mana per kill, per rank.",
+            "total": "+2 mana a kill total"
           }
         ],
         [
@@ -478,7 +509,8 @@
               "blink.range": 1,
               "blink.cooldown": -2
             },
-            "desc": "Per rank, Blink goes 1 tile farther and comes back 2 turns sooner."
+            "desc": "Per rank, Blink goes 1 tile farther and comes back 2 turns sooner.",
+            "total": "2 tiles farther and 4 turns sooner total"
           },
           {
             "id": "studious",
@@ -487,7 +519,8 @@
             "per": {
               "spellAll": 1
             },
-            "desc": "+1 spell damage per rank. Spell damage powers every class's spells and heals."
+            "desc": "+1 spell damage per rank. Spell damage powers every class's spells and heals.",
+            "total": "+3 spell damage total"
           }
         ],
         [
@@ -499,7 +532,8 @@
               "lance.range": 2,
               "lance.damage": 1
             },
-            "desc": "Per rank, Arcane Lance reaches 2 tiles farther and does 1 more damage."
+            "desc": "Per rank, Arcane Lance reaches 2 tiles farther and does 1 more damage.",
+            "total": "4 tiles farther and 2 more damage total"
           },
           {
             "id": "feedback",
@@ -544,7 +578,8 @@
               "smite.range": 1,
               "smite.damage": 1
             },
-            "desc": "Per rank, Smite reaches 1 tile farther and does 1 more damage."
+            "desc": "Per rank, Smite reaches 1 tile farther and does 1 more damage.",
+            "total": "3 tiles farther and 3 more damage total"
           },
           {
             "id": "devotion",
@@ -553,7 +588,8 @@
             "per": {
               "healing": 0.05
             },
-            "desc": "Healing from any class's abilities is 5% stronger per rank."
+            "desc": "Healing from any class's abilities is 5% stronger per rank.",
+            "total": "15% stronger total"
           }
         ],
         [
@@ -564,7 +600,8 @@
             "per": {
               "mend.heal": 2
             },
-            "desc": "Mend heals 2 more per rank."
+            "desc": "Mend heals 2 more per rank.",
+            "total": "6 more total"
           },
           {
             "id": "renewal",
@@ -573,7 +610,8 @@
             "per": {
               "healOnKill": 1
             },
-            "desc": "Heal 1 Health per kill, per rank."
+            "desc": "Heal 1 Health per kill, per rank.",
+            "total": "2 Health a kill total"
           }
         ],
         [
@@ -584,7 +622,8 @@
             "per": {
               "blessing.ward": 3
             },
-            "desc": "Blessing gives 3 more Guard per rank."
+            "desc": "Blessing gives 3 more Guard per rank.",
+            "total": "6 more Guard total"
           },
           {
             "id": "martyr",
@@ -593,7 +632,8 @@
             "per": {
               "wardOnHurt": 2
             },
-            "desc": "Each time you're hit with no Guard up, gain 2 Guard per rank."
+            "desc": "Each time you're hit with no Guard up, gain 2 Guard per rank.",
+            "total": "4 Guard total"
           }
         ],
         [
@@ -604,7 +644,8 @@
             "per": {
               "renew.regen.turns": 2
             },
-            "desc": "Renew lasts 2 turns longer per rank."
+            "desc": "Renew lasts 2 turns longer per rank.",
+            "total": "4 turns longer total"
           },
           {
             "id": "zeal",

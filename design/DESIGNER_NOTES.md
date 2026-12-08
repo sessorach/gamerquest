@@ -1615,3 +1615,36 @@ The designer's list, all done:
   strike); those carry a Spell tag in tooltips and the hall, and the
   help page explains spells vs the spell damage stat (which also feeds
   ability heals, Guard and Burning).
+- Elites (2026-12-08), from the designer: "some sort of 'elite' enemies,
+  with some random powers similar to how e.g. Diablo 2 does it", "an enemy
+  from the dungeon but with slightly increased stats, a special power from
+  a list we can iron out, comes with a few regular enemies of their type,
+  and drops extra loot". Data in data/elites.json: per-dungeon chance per
+  floor (not the first floor or the boss floor) and power count; Health
+  x1.8, damage x1.2, XP x3; escort of 2-3; loot is one magic+ item and 3x a
+  gold pile. Names are two random halves plus "the <monster>". Powers:
+  Mighty, Stoneskin, Elusive, Vampiric, Mana Burn, Regenerating, Thorns
+  (can't kill you), Swift. The Warren has none: with them it took the bot
+  3.56 runs to clear the tutorial dungeon instead of 1.89.
+- Hunts (same day): the designer fully explored Greyvein and couldn't
+  finish a spider hunt. Now a taken hunt's monster spawns at about 130% of
+  the remaining count over the floors it lives on, replacing other spawns.
+- Density and normalizing (same day), from the designer: normalize "so
+  that these changes don't make dungeons reward too much", and "It's also
+  fine if monsters get their XP rewards tuned down, the dungeons could
+  stand to be a bit more dense with enemies". Monster groups per floor
+  x1.3; killXp 0.6 -> 0.47; potion/scroll drop 0.08 -> 0.063 and gear drop
+  0.12 -> 0.087 per kill; new tuning.monsterHp 0.9 and monsterDamage 0.92.
+  Bot, Warrior+Mage, per run before -> after: Warren XP 71->72, gold
+  35->43, gear 4.2->4.1; Briarwood XP 169->167, gold 57->57, gear
+  6.2->6.2; Greyvein XP 257->259, gold 76->79, gear 7.5->7.5. Runs to
+  first clear: 1.89/2.19/2.27 -> 1.73/3.09/3.03 (Greyvein was too easy,
+  per the designer, outside its boss).
+- Training hall numbers (same day), from the designer: "I'm not clear how
+  much damage spells do... clarify how much damage they do baseline, how
+  it scales". Each ability lists its damage/heal/Guard with your stats and
+  what goes into it. Talents get a hand-written 'total' (designer's
+  example: "+4% XP per rank" then "(12% total)").
+- Bandage tooltip (same day): the designer's wording, "Heal X Health.
+  (Scales with Adventurer level)". Pyromancer hand-in line is the
+  designer's own.

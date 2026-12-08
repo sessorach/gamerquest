@@ -1,0 +1,25 @@
+{
+  "note": "Elites: a named, tougher version of a regular monster from the floor, with special powers, a few regular ones of its kind in tow, and extra loot. Each floor past the first (not boss floors) has 'chance' of one elite group. Its name is a 'first' plus a 'second', then 'the' and its kind (Rotmaw the Kobold). 'stats' multiply its Health, damage and XP. Powers are picked at random, 'powers' of them per dungeon; what each does is coded in game.js under its id.",
+  "dungeons": {
+    "warren": { "chance": 0, "powers": 1 },
+    "briarwood": { "chance": 0.4, "powers": 1 },
+    "mine": { "chance": 0.6, "powers": 2 }
+  },
+  "stats": { "hp": 1.8, "damage": 1.2, "xp": 3 },
+  "escort": [2, 3],
+  "loot": { "gear": 1, "minRarity": "magic", "gold": 3 },
+  "names": {
+    "first": ["Grim", "Rot", "Ash", "Gloom", "Bone", "Blood", "Mold", "Soot", "Rust", "Bile", "Thorn", "Murk", "Pale", "Cinder", "Sludge", "Grit", "Wart", "Gnarl", "Dread", "Blight"],
+    "second": ["maw", "fang", "gut", "hide", "claw", "spine", "skull", "grin", "shank", "tooth", "howl", "scab", "hook", "belly", "nose", "knuckle", "tongue", "eye", "foot", "chin"]
+  },
+  "powers": {
+    "mighty": { "name": "Mighty", "desc": "hits 40% harder", "damage": 1.4 },
+    "stoneskin": { "name": "Stoneskin", "desc": "shrugs off part of every hit", "armor": 2, "armorPerLevel": 0.34 },
+    "elusive": { "name": "Elusive", "desc": "dodges a quarter of attacks", "dodge": 0.25 },
+    "vampiric": { "name": "Vampiric", "desc": "heals for half the damage it deals", "lifesteal": 0.5 },
+    "manaburn": { "name": "Mana Burn", "desc": "drains 3 of your mana with each hit", "manaBurn": 3 },
+    "regenerating": { "name": "Regenerating", "desc": "heals 5% of its Health every turn", "regen": 0.05 },
+    "thorns": { "name": "Thorns", "desc": "hurts you for 2 when you hit it in melee", "thorns": 2 },
+    "swift": { "name": "Swift", "desc": "moves two tiles a turn", "swift": 1 }
+  }
+}

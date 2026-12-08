@@ -169,6 +169,9 @@ export const walkable = (x, y) => { const r = R(), m = r.map; return x >= 0 && y
 export const monAt = (x, y) => R().monsters.find(m => m.x === x && m.y === y);
 const itemAt = (x, y) => R().items.find(i => i.x === x && i.y === y);
 const name = m => m.def.name;
+// How a log line names a monster: "the Kobold", or an elite's own name ("Rotmaw the Kobold").
+const the = m => m.def.elite ? m.def.name : `the ${m.def.name}`;
+const The = m => m.def.elite ? m.def.name : `The ${m.def.name}`;
 const tal = () => G.stats.tal;
 // Gear found on a run, with the Treasure Hunter and Keen Eye talents applied.
 export const floorLvl = () => floorLevel(R().dungeon, R().floor);
@@ -242,7 +245,7 @@ export function resumeRun(snap) {
   G.stats = computeStats(G.save);
   G.run = { ...rest, dungeon: D.dungeons[snap.dungeonId], fx: [], say: null,
     map: { ...map, t: unpack(map.t) }, seen: unpack(seen), vis: new Uint8Array(map.w * map.h),
-    monsters: monsters.map(({ lvl, ...m }) => ({ ...m, def: monsterAt(m.id, lvl) })) };
+    monsters: monsters.map(({ lvl, ...m }) => ({ ...m, def: m.elite ? eliteDef(monsterAt(m.id, lvl), m.elite) : monsterAt(m.id, lvl) })) };
   packIds = Math.max(packIds, ...G.run.monsters.map(m => m.pack || 0));
   updateFov();
   log('You pick up where you left off.', 'big');
@@ -315,6 +318,10 @@ function newFloor() {
     }
   };
   for (let i = 0; i < f.monsters; i++) { const p = free(); if (p) spawnGroup(weighted(f.spawn), p.x, p.y); }
+  // Maybe an elite and its escort (never on the first floor or a boss floor).
+  const ec = D.elites.dungeons[r.dungeonId];
+  if (ec && r.floor > 0 && !f.boss && chance(ec.chance)) { const p = free(); if (p) spawnElite(weighted(f.spawn), p.x, p.y, ec.powers); }
+  huntTopUp(free);
   const gp = D.items.goldPile;
   for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor }); }
   for (let i = 0; i < f.items; i++) { const p = free(); if (p) r.items.push({ ...p, id: weighted(D.items.drops) }); }
@@ -354,8 +361,10 @@ const ownsUnique = id => [...Object.values(G.save.equip || {}), ...G.save.stash,
 
 // A monster's stats are written at level 5 and grow with the floor's level.
 export function monsterAt(id, lvl) {
-  const b = D.monsters[id], k = P(lvl);
-  return { ...b, lvl, hp: Math.max(1, Math.round(b.hp * k)), damage: damageAt(b.damage, lvl),
+  // tuning.monsterHp and monsterDamage scale every monster at once (floors are
+  // dense, so each one is a little softer).
+  const b = D.monsters[id], k = P(lvl), t = D.tuning;
+  return { ...b, lvl, hp: Math.max(1, Math.round(b.hp * k * (t.monsterHp ?? 1))), damage: damageAt(b.damage, lvl).map(d => Math.max(1, Math.round(d * (t.monsterDamage ?? 1)))),
     armor: Math.round((b.armor || 0) * k), xp: Math.max(1, Math.round(b.xp * k)) };
 }
 
@@ -368,6 +377,62 @@ function spawnMonster(id, x, y, pack = 0) {
 // A monster plus whatever comes with it: a pack (several of the same kind) or
 // a boss's escort. A group shares a pack id, so they all wake together.
 let packIds = 0;
+// ---- elites ----
+// A named, tougher monster with powers from data/elites.json. Its def is a
+// copy with the powers folded in, so the rest of the game reads it as usual.
+export function eliteDef(def, e) {
+  const E = D.elites, st = E.stats;
+  const d = { ...def, name: e.name, elite: true, hp: Math.round(def.hp * st.hp), xp: Math.round(def.xp * st.xp), damage: def.damage.map(x => Math.round(x * st.damage)) };
+  for (const id of e.powers) {
+    const p = E.powers[id];
+    if (p.damage) d.damage = d.damage.map(x => Math.round(x * p.damage));
+    if (p.armor) d.armor = (d.armor || 0) + p.armor + Math.floor((p.armorPerLevel || 0) * def.lvl);
+    if (p.dodge) d.dodge = Math.max(d.dodge || 0, p.dodge);
+    for (const k of ['lifesteal', 'manaBurn', 'regen', 'thorns', 'swift']) if (p[k]) d[k] = p[k];
+  }
+  return d;
+}
+export const elitePowers = m => m.elite.powers.map(id => D.elites.powers[id]);
+function spawnElite(id, x, y, n) {
+  const E = D.elites, pack = ++packIds, ids = Object.keys(E.powers), powers = [];
+  while (powers.length < Math.min(n, ids.length)) { const p = pick(ids); if (!powers.includes(p)) powers.push(p); }
+  const m = spawnMonster(id, x, y, pack);
+  m.elite = { name: `${pick(E.names.first)}${pick(E.names.second)} the ${D.monsters[id].name}`, powers };
+  m.def = eliteDef(m.def, m.elite); m.hp = m.def.hp;
+  placeAround(m, id, rint(E.escort[0], E.escort[1]), pack);
+}
+
+// A taken hunt can always be finished in one full run: across the floors its
+// monster lives on, enough of them spawn for about 130% of what's left to kill.
+// They stand in for other monsters on the floor rather than adding to them, so
+// a floor holds as many as usual (and gives as much XP).
+const HUNT_SPARE = 1.3;
+function huntTopUp(free) {
+  const r = R(), floors = r.dungeon.floors;
+  for (const b of G.save.bounties || []) {
+    if (!b.taken || b.kind !== 'hunt' || b.dungeon !== r.dungeonId || b.progress >= b.count) continue;
+    const plan = (r.huntPlan ||= {})[b.uid] ||= { target: Math.ceil(HUNT_SPARE * (b.count - b.progress)), spawned: 0 };
+    const home = floors.map((f, i) => f.spawn?.[b.monster] ? i : -1).filter(i => i >= 0);
+    plan.spawned += r.monsters.filter(m => m.id === b.monster).length;
+    const k = home.indexOf(r.floor);
+    if (k < 0) continue;
+    const due = Math.ceil(plan.target * (k + 1) / home.length);
+    for (let tries = 0; plan.spawned < due && tries < 30; tries++) {
+      const p = free(); if (!p) break;
+      const before = r.monsters.length;
+      spawnGroup(b.monster, p.x, p.y);
+      const added = r.monsters.length - before;
+      plan.spawned += added;
+      // Make room: take out as many plain monsters of other kinds (not the boss, an elite or its escort).
+      for (let i = 0; i < added; i++) {
+        const spare = r.monsters.filter(m => m.id !== b.monster && !m.def.boss && !m.def.escort && !r.monsters.some(o => o.elite && o.pack && o.pack === m.pack));
+        if (!spare.length) break;
+        r.monsters.splice(r.monsters.indexOf(pick(spare)), 1);
+      }
+    }
+  }
+}
+
 function spawnGroup(id, x, y) {
   const def = D.monsters[id], pack = def.pack || def.escort ? ++packIds : 0;
   const lead = spawnMonster(id, x, y, pack);
@@ -395,6 +460,11 @@ function updateFov() {
   const r = R();
   r.vis = fov(r.map, r.p.x, r.p.y, D.tuning.viewRadius);
   for (let i = 0; i < r.vis.length; i++) if (r.vis[i]) r.seen[i] = 1;
+  // An elite says who it is the first time you see it.
+  for (const mo of r.monsters) if (mo.elite && !mo.met && r.vis[at(mo.x, mo.y)]) {
+    mo.met = true;
+    log(`${mo.def.name} is here. ${elitePowers(mo).map(p => `${p.name}: ${p.desc}.`).join(' ')}`, 'bad');
+  }
   for (const m of r.monsters) if (r.vis[at(m.x, m.y)]) wake(m);
 }
 
@@ -551,7 +621,7 @@ function strike(m, power, fixed, fx = {}, lungeOff = false) {
 }
 
 function strikeOnce(m, power, fixed, fx = {}) {
-  if (m.def.dodge && chance(m.def.dodge)) { log(`The ${name(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
+  if (m.def.dodge && chance(m.def.dodge)) { log(`${The(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
   let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats, fx.hand) * power);
   if (fixed && G.stats.spellPct) d = Math.round(d * (1 + G.stats.spellPct));
   m.lastSpell = !!fixed;
@@ -565,8 +635,13 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (bl) { healAbility(bl.heal); gainMana(bl.mana); }
   wake(m);
   emit(m, crit ? `${d}!` : `${d}`, crit ? '#ffb347' : '#ffffff', 'hit');
-  log(`${crit ? 'Critical! ' : ''}You hit the ${name(m)} for ${d}.`, crit ? 'crit' : '');
+  log(`${crit ? 'Critical! ' : ''}You hit ${the(m)} for ${d}.`, crit ? 'crit' : '');
   // The Mage's passive: mana back from every spell hit, paid once the spell's cost is.
+  // A Thorns elite hurts you back for a weapon hit up close (it can't finish you off).
+  if (!fixed && m.def.thorns && Math.max(Math.abs(m.x - R().p.x), Math.abs(m.y - R().p.y)) <= 1) {
+    const r = R(), t = Math.min(m.def.thorns, r.hp - 1);
+    if (t > 0) { r.hp -= t; emit(null, `-${t}`, '#ff5a4a'); }
+  }
   if (fixed) R().refund = (R().refund || 0) + G.stats.manaOnSpellHit;
   else if (tal().manaOnWeaponHit) gainMana(tal().manaOnWeaponHit); // the Priest's Zeal
   if (m.hp <= 0) { kill(m); return true; }
@@ -577,7 +652,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   const s = m.def.summon;
   if (s && !m.summoned && m.hp <= m.def.hp * s.at) {
     m.summoned = true;
-    log(`The ${name(m)} calls for help!`, 'bad');
+    log(`${The(m)} calls for help!`, 'bad');
     for (const o of placeAround(m, s.id, s.count, m.pack)) o.awake = true;
   }
   return true;
@@ -606,7 +681,7 @@ function kill(m) {
   r.kills++;
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
   const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp));
-  log(`The ${name(m)} dies. (+${xp} XP)`, 'good');
+  log(`${The(m)} dies. (+${xp} XP)`, 'good');
   // Kills give no mana by themselves (tuning.manaPerKill is 0): that's for
   // classes and staves to add.
   gainMana(D.tuning.manaPerKill + (G.stats.manaOnKill || 0) + (m.burn ? tal().manaOnBurnKill || 0 : 0));
@@ -637,7 +712,14 @@ function kill(m) {
     const u = m.def.unique;
     if (u && chance(u.chance)) loot.push(makeUnique(u.id, m.def.lvl + 1 + (tal().ilvl || 0)));
     loot.forEach((g, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], gear: g }));
-    log(`A way home opens where the ${name(m)} fell.`, 'big');
+    log(`A way home opens where ${the(m)} fell.`, 'big');
+  } else if (m.def.elite) {
+    // An elite drops its stash around where it fell: gear and a fat pile of gold.
+    const L = D.elites.loot, gp = D.items.goldPile;
+    const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y));
+    const loot = [...Array.from({ length: L.gear }, () => ({ gear: findGear(m.def.lvl + 1, L.minRarity) })),
+      { gold: L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor) }];
+    loot.forEach((it, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], ...it }));
   } else if (!itemAt(m.x, m.y)) {
     if (chance(D.gear.dropChance)) r.items.push({ x: m.x, y: m.y, gear: findGear(m.def.lvl) });
     else if (chance(D.tuning.dropChance)) r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
@@ -826,7 +908,7 @@ export function useAbility(a, dir) {
     if (a.shape === 'charge') { for (let i = 0; i < tiles.length - 1; i++) stepTo(r.p.x + dx, r.p.y + dy); lunge(r.p, target); }
     else shot(a.anim || 'magic', r.p, target);
     // An ability with no hit (Immolate) only sets its target alight.
-    if (!a.damage && !a.power) { ignite(target, burnWith(fx)); wake(target); emit(target, 'burning', '#ff8a3a'); log(`The ${name(target)} catches fire.`); }
+    if (!a.damage && !a.power) { ignite(target, burnWith(fx)); wake(target); emit(target, 'burning', '#ff8a3a'); log(`${The(target)} catches fire.`); }
     else strike(target, a.power, a.damage, fx);
     done = true;
   }
@@ -968,9 +1050,10 @@ function monstersAct() {
       m.hp -= m.burn.dmg;
       emit(m, `${m.burn.dmg}`, '#ff8a3a');
       if (--m.burn.turns <= 0) m.burn = null;
-      if (m.hp <= 0) { log(`The ${name(m)} burns up.`); kill(m); continue; }
+      if (m.hp <= 0) { log(`${The(m)} burns up.`); kill(m); continue; }
     }
     if (m.weak && --m.weak.turns < 0) m.weak = null;
+    if (m.def.regen && m.hp < m.def.hp) m.hp = Math.min(m.def.hp, m.hp + Math.max(1, Math.round(m.def.hp * m.def.regen)));
     if (!m.awake) continue;
     if (m.stun > 0) { m.stun--; continue; }
     const free = (x, y) => walkable(x, y) && !monAt(x, y) && !(x === r.p.x && y === r.p.y);
@@ -983,12 +1066,17 @@ function monstersAct() {
     if (dist <= 1) { r.beat++; lunge(m, r.p); monsterAttack(m); continue; }
     // Archers shoot whenever they can see you (sight is symmetric here) and you're in range.
     if (m.def.range && dist <= m.def.range && r.vis[at(m.x, m.y)]) { r.beat++; shot(m.def.shot || 'arrow', m, r.p); monsterAttack(m, true); continue; }
-    let best = null, bestD = d[at(m.x, m.y)];
-    for (const [dx, dy] of DIRS) {
-      const x = m.x + dx, y = m.y + dy, v = d[at(x, y)];
-      if (free(x, y) && v >= 0 && (bestD < 0 || v < bestD)) { best = [x, y]; bestD = v; }
+    // A Swift elite takes a second step, unless the first brought it next to you.
+    for (let step = 0; step < (m.def.swift ? 2 : 1); step++) {
+      if (step && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= 1) break;
+      let best = null, bestD = d[at(m.x, m.y)];
+      for (const [dx, dy] of DIRS) {
+        const x = m.x + dx, y = m.y + dy, v = d[at(x, y)];
+        if (free(x, y) && v >= 0 && (bestD < 0 || v < bestD)) { best = [x, y]; bestD = v; }
+      }
+      if (!best) break;
+      [m.x, m.y] = best;
     }
-    if (best) [m.x, m.y] = best;
   }
 }
 
@@ -996,7 +1084,7 @@ function monstersAct() {
 const SHOT_WORDS = { arrow: ['arrow', 'shoots'], rock: ['stone', 'pelts'], magic: ['bolt', 'blasts'], fire: ['fire', 'scorches'] };
 function monsterAttack(m, shot = false) {
   const r = R();
-  if (chance(G.stats.dodge)) { log(`You dodge the ${name(m)}'s ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][0] : 'attack'}.`, 'good'); emit(null, 'dodge', '#c8c0b0'); return; }
+  if (chance(G.stats.dodge)) { log(`You dodge ${the(m)}'s ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][0] : 'attack'}.`, 'good'); emit(null, 'dodge', '#c8c0b0'); return; }
   let dmg = rint(m.def.damage[0], m.def.damage[1]);
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
   dmg = Math.max(1, Math.round(dmg * (1 - armorCut(G.stats.armor, m.def.lvl))));
@@ -1006,15 +1094,18 @@ function monsterAttack(m, shot = false) {
     r.ward -= soak; dmg -= soak;
     emit(null, `guarded ${soak}`, '#bfe0ff');
     // A hit your Guard soaks still counts as a hit for the Warrior's mana.
-    if (!dmg) { gainMana(G.stats.manaOnHurt); log(`Your Guard soaks up the ${name(m)}'s hit.`, 'good'); return; }
+    if (!dmg) { gainMana(G.stats.manaOnHurt); log(`Your Guard soaks up ${the(m)}'s hit.`, 'good'); return; }
   }
   r.hp -= dmg;
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true;
+  // Elite powers that act on a hit.
+  if (m.def.lifesteal) { const h = Math.min(m.def.hp - m.hp, Math.ceil(dmg * m.def.lifesteal)); if (h > 0) { m.hp += h; emit(m, `+${h}`, '#7ee07a'); } }
+  if (m.def.manaBurn && r.mana >= 1) { const b = Math.min(Math.floor(r.mana), m.def.manaBurn); r.mana -= b; emit(null, `-${b} mana`, '#7fa8ff'); }
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
   if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = guardOf(G.stats.wardOnHurt); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   gainMana(G.stats.manaOnHurt);
   if (!shot && tal().burnOnHurt) ignite(m, { dmg: tal().burnOnHurt, turns: 3 }); // Heat Shield
-  log(`The ${name(m)} ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][1] : 'hits'} you for ${dmg}.`, 'bad');
+  log(`${The(m)} ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][1] : 'hits'} you for ${dmg}.`, 'bad');
   if (r.hp <= 0 && tal().miracle && !r.miracle) { r.miracle = true; r.hp = 1; log('A miracle! You hang on at 1 Health.', 'good'); emit(null, 'miracle', '#ffe680'); }
   if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
 }

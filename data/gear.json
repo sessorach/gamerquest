@@ -332,7 +332,7 @@
       "desc": "Charred black and still warm all the way through. Whoever carried it last didn't make it out of the catacombs."
     }
   },
-  "dropChance": 0.12,
+  "dropChance": 0.087,
   "floorItems": 1,
   "bossDrops": 2
 }
