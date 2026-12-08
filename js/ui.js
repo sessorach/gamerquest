@@ -758,14 +758,14 @@ function draw() {
   if (!r) { if (G.town) drawTown(); return; }
   const st = G.stats;
   $('hud').innerHTML = `
+    <span class="gslot">${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}</span>
     <div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
-    <div class="xpbars" title="${classList(G.save).map(id => `${D.classes[id].name} ${xpProg(id).L}`).join(' · ')}">${classList(G.save).map(id => `<span style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * xpProg(id).frac}%"></i></span>`).join('')}</div>
-    ${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}
+    <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => `<span style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * xpProg(id).frac}%"></i></span>`).join('')}</div>
+    ${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
-      <span>${r.gold} gold${r.bag.length ? `, ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found</span>
-      <span>${classList(G.save).map(id => `${esc(D.classes[id].name)} ${levelFor(classXp(G.save, id))}`).join(' · ')}</span>
       <button class="link" id="tosettings">Settings</button></div>`;
+  if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date
   const onStairs = (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) || (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y);
   const bar = abilities(), last = bar.findLastIndex(Boolean);
   $('bar').innerHTML = bar.slice(0, last + 1).map((a, i) => {
@@ -1051,6 +1051,8 @@ $('modal').addEventListener('pointerover', e => {
 
 // Tooltips on the bar: what a button does, before you press it.
 function tipFor(b) {
+  if (b.dataset.xptip) return classList(G.save).map(id => { const c = D.classes[id], p = xpProg(id);
+    return `<div><span class="dot" style="background:${esc(c.color)}"></span> <b>${esc(c.name)} ${p.L}</b> <span class="muted">${p.into} of ${p.need} XP to level ${p.L + 1}</span></div>`; }).join('');
   if (b.dataset.ab || b.dataset.tipab) {
     const a = b.dataset.tipab ? G.stats.abilities.find(x => x.id === b.dataset.tipab) : abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
     const cost = a.locked ? a.gate : [`${a.mana} mana`, recharge(a)].join(' · ');
@@ -1074,6 +1076,16 @@ function showTip(b) {
   const above = br.top - tip.offsetHeight - 8;
   tip.style.top = `${above >= 8 ? above : br.bottom + 8}px`;
 }
+// The XP bars by Health and mana: hover (or tap) for each class's level and XP.
+let xpTipOn = false;
+$('hud').addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && e.target.closest('[data-xptip]')) { xpTipOn = true; showTip(e.target.closest('[data-xptip]')); } });
+$('hud').addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && xpTipOn && !e.relatedTarget?.closest?.('[data-xptip]')) { xpTipOn = false; showTip(null); } });
+document.addEventListener('click', e => {
+  if (matchMedia('(hover: hover)').matches) return;
+  const x = e.target.closest?.('[data-xptip]');
+  if (x) { xpTipOn = !xpTipOn; showTip(xpTipOn ? x : null); } else if (xpTipOn) { xpTipOn = false; showTip(null); }
+});
+
 // A mouse shows the tooltip on hover. A finger has to press and hold, so a
 // quick tap just uses the button and nothing covers the map while you aim.
 let holdTimer = null, held = false;

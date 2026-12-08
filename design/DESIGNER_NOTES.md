@@ -1563,3 +1563,8 @@ The designer's list, all done:
   pick-up log is just "New job: ..." with no "It pays once..." tail, and
   the board card drops the same sentence. The designer flagged that "It
   pays once you're out of the dungeon" construction as LLM-ish.
+- HUD (same day): Guard sits in a fixed slot left of the Health bar, empty
+  when there's none, so the bars don't jump. Renew, Brace and Bloodlust
+  stay after the XP bars. Removed gold, items found and class levels from
+  the info line; the XP bars carry a tooltip (hover, or tap on touch
+  screens) with "Warrior 6 · 40 of 100 XP to level 7" per class.
