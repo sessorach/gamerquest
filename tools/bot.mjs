@@ -18,7 +18,7 @@ for (const n of FILES) D[n] = JSON.parse(fs.readFileSync(`${ROOT}data/${n}.json`
 for (const kv of (process.env.SET||'').split(';').filter(Boolean)) { const [path, v] = kv.split('='); const ks = path.split('.'); let o = D; for (const k of ks.slice(0,-1)) o = o[k]; o[ks.at(-1)] = JSON.parse(v); }
 const g = await import(ROOT + 'js/game.js');
 const { newSave } = await import(ROOT + 'js/save.js');
-const { slotsFor, wear } = await import(ROOT + 'js/gear.js');
+const { slotsFor, wear, makeItem } = await import(ROOT + 'js/gear.js');
 const T = await import(ROOT + 'js/talents.js');
 const Q = await import(ROOT + 'js/quests.js');
 const { G, DIRS } = g;
@@ -85,6 +85,8 @@ function turn() {
   }
   const basic = g.avgWeapon(st);
   if (best && (bestScore > basic * 1.1 || !adj.length)) { if (want(best[0])) return g.useAbility(best[0], best[1]); }
+  // A bow shoots the nearest enemy it can reach rather than closing in.
+  if (st.range) { const t = g.bowTargets()[0]; if (t) return g.shootAt(t); }
   if (adj.length) { const t = adj.sort((a, b) => a.hp - b.hp)[0]; return g.move(t.x - p.x, t.y - p.y); }
   // A caster steps to a tile that lines up a shot rather than walking into melee.
   const ranged = abs.filter(a => ['line', 'ball', 'pierce'].includes(a.shape) && ready(a) && a.mana > 0);
@@ -151,7 +153,8 @@ function prep() {
     // STAFF=1 makes the bot always take a staff, to compare.
     const caster = G.save.active.some(id => ['mage', 'pyromancer', 'priest'].includes(id));
     const score = st => st.maxHp + 0.6 * st.maxMana + 4 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll
-      + (caster ? 18 * st.spellPct : 0) + (process.env.STAFF && st.spellPct >= 0.2 + (G.save.active.includes('mage') ? 0.15 : 0) ? 1000 : 0);
+      + (caster ? 18 * st.spellPct : 0) + (process.env.STAFF && st.spellPct >= 0.2 + (G.save.active.includes('mage') ? 0.15 : 0) ? 1000 : 0)
+      + (process.env.BOW && st.range ? 1000 : 0); // BOW=1: always take a bow
     const tryOn = (it, slot) => { const equip = { ...G.save.equip }, off = wear(equip, it, slot); return { equip, off }; };
     for (const it of [...G.save.stash]) {
       G.save.stash.splice(G.save.stash.indexOf(it), 1);
@@ -182,6 +185,8 @@ for (let c = 0; c < CAMPAIGNS; c++) {
   G.save = newSave();
   G.save.quests.warren = 'active'; // the Guard Captain's job, which opens the gate
   G.save.testTalents = !!process.env.TESTTALENTS;
+  // START=bow (or any weapon base): begin with a plain one equipped, to compare weapons fairly.
+  if (process.env.START) { let it; do it = makeItem(1, 'normal', 0, 'weapon'); while (it.base !== process.env.START); it.rarity = 'normal'; G.save.equip.weapon = it; }
   // A later dungeon is played the way a player gets there: clear each one before it first
   // (the Warren as an Adventurer, the rest with every slot filled).
   const chain = []; for (let d = D.dungeons[DUNGEON].requires; d; d = D.dungeons[d].requires) chain.unshift(d);

@@ -99,6 +99,7 @@ const LINES = {
 export function itemLines(item) {
   const out = [];
   if (item.damage) out.push(`${item.damage[0]}–${item.damage[1]} damage${twoHanded(item) ? ', two-handed' : ''}`);
+  if (D.gear.bases[item.base]?.range) out.push(`Shoots anything in sight up to ${D.gear.bases[item.base].range} tiles away`);
   // A unique's special effect is described in its own words, so skip its plain-stat line.
   const special = new Set(item.unique ? ['wardOnHurt'] : []);
   for (const [k, v] of Object.entries(item.stats)) if (!special.has(k)) out.push(LINES[k] ? LINES[k](v) : `${k} ${v}`);

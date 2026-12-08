@@ -1513,3 +1513,22 @@ The designer's list, all done:
   Priest. The designer suggested tiers that open by class level, with the
   locked tier saying which level opens it (now tiers open by points spent
   in the tree).
+
+## Bows (2026-12-08)
+
+- Base "bow": two-handed, damage [3, 6] at item level 5 (a Short Sword is
+  [4, 6]), range 5. Stats get `range` from the equipped weapon's base.
+- Basic attack with a bow: clicking an enemy within range with a clear
+  shot (same rule as aimed abilities: visible, Chebyshev range, no WALL or
+  BUSH on the line) shoots it with a normal weapon strike, so crits and
+  on-hit effects apply. Clicking an enemy out of range or blocked pops
+  "out of range" / "no clear shot" over the player and does nothing else.
+  Bumping still melees at full damage. No keyboard shot yet; Auto and
+  clicking cover it.
+- Auto (and the bot) shoot the nearest target in reach before stepping.
+- Bot, starting with a plain bow vs a plain Short Sword (BOW=1 keeps
+  bows): Briarwood (Warrior) 1.77 vs 2.26 runs to first clear; Greyvein
+  (Warrior and Mage) 2.59 vs 2.00. Even overall, so no retune.
+  tools/bot.mjs: START=<weapon base> starts with that weapon equipped;
+  BOW=1 always prefers a bow.
+- Sprite: Kenney cell [37, 6].

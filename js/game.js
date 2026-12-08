@@ -70,7 +70,8 @@ export function computeStats(s) {
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, spellAll: 0,
-    wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, fireHit: 0, manaOnKill: 0, abilities: [] };
+    wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, fireHit: 0, manaOnKill: 0, abilities: [],
+    range: D.gear.bases[s.equip?.weapon?.base]?.range || 0 }; // a bow's reach for basic attacks
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   // Weapon damage bonuses stay with their own weapon.
@@ -489,6 +490,15 @@ function talk(npc) {
 function basicAttack(m) {
   lunge(R().p, m);
   strike(m, 1, null, {}, true);
+}
+
+// With a bow, your basic attack is a shot: anyone a shot could reach, nearest first.
+export const bowTargets = () => G.stats.range ? targetsFor({ range: G.stats.range }) : [];
+export function shootAt(m) {
+  if (!bowTargets().includes(m)) return false;
+  shot('arrow', R().p, m);
+  strike(m, 1, null, {}, true);
+  return endTurn();
 }
 
 // One hit's roll of weapon damage: the main hand, or with hand 'off' the off

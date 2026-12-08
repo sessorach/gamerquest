@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, abilityDesc, aimed, targetsFor, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
+  interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 // Your settings (save.js), shared by every save slot.
@@ -290,7 +290,7 @@ function helpHtml() {
       <li><kbd>WASD</kbd> or the arrow keys move you, with <kbd>Q E Z C</kbd> for diagonals, or click (or tap) where you want to go. On a phone, press and hold a button on the bar to see what it does.</li>
       <li>Walk into an enemy to hit it. <kbd>1</kbd>–<kbd>8</kbd> use your abilities.</li>
       <li><kbd>H</kbd> drinks a Health Potion and <kbd>M</kbd> a Mana Potion. <kbd>T</kbd> reads an Escape Scroll, which takes you home with everything you've found, but only once there are no enemies in sight. <kbd>B</kbd> opens your bag, where changing gear is free and the dungeon waits for you. <kbd>N</kbd> folds up the minimap, <kbd>J</kbd> your objectives and <kbd>L</kbd> the log.</li>
-      <li>A spare weapon can go in your off hand instead of a shield or tome. Then every basic attack and weapon ability is two hits, your main hand and then the off hand for 40% of its damage, and each hit can crit or trigger anything that happens on a hit. Armor counts against each hit, though. Two-handed weapons take both hands: a greataxe or maul lands one much bigger hit, and a staff is for casters. A tome in the off hand is a smaller dose of what a staff does.</li>
+      <li>A spare weapon can go in your off hand instead of a shield or tome. Then every basic attack and weapon ability is two hits, your main hand and then the off hand for 40% of its damage, and each hit can crit or trigger anything that happens on a hit. Armor counts against each hit, though. Two-handed weapons take both hands: a greataxe or maul lands one much bigger hit, and a staff is for casters. A tome in the off hand is a smaller dose of what a staff does. A bow takes both hands too, and turns your basic attack into a shot: click any enemy in sight within its range and you shoot it, for full damage, as long as no wall or bush is in the way. Walking into an enemy still hits it, and Auto shoots instead of walking up.</li>
       <li>Hold <kbd>F</kbd> or the Auto button to play on autopilot: it fights whatever's in sight, explores, picks things up and walks you to the stairs. Let go to stop. In Settings (<kbd>O</kbd>) you can have it take one turn per press once an enemy is in sight, or turn it off.</li>
       <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. To talk to someone, walk into them; people here are used to it.</li>
       <li>Mana comes back a little on the stairs down and when you level up. The rest comes from your classes (a Warrior makes it by getting hit) and a few abilities and staves, never from wandering around or waiting. Health doesn't come back by itself at all, which is what the potions are for.</li>
@@ -973,6 +973,13 @@ $('cv').addEventListener('click', e => {
   if (targeting) { if (dx || dy) direction([dx, dy]); return; }
   if (!dx && !dy) { act(interact); return; }
   if (Math.abs(tx - r.p.x) <= 1 && Math.abs(ty - r.p.y) <= 1) { direction([dx, dy]); return; }
+  // With a bow, clicking an enemy shoots it, or says why not. It never walks you over.
+  const foe = G.stats.range && monAt(tx, ty);
+  if (foe && r.vis[ty * r.map.w + tx]) {
+    if (bowTargets().includes(foe)) act(() => shootAt(foe));
+    else { emit(null, Math.max(Math.abs(tx - r.p.x), Math.abs(ty - r.p.y)) > G.stats.range ? 'out of range' : 'no clear shot', '#c8c0b0'); draw(); }
+    return;
+  }
   // Someone to talk to: walk up beside them, then talk, in one click.
   if ([r.npc, r.onpc].some(n => n && n.x === tx && n.y === ty)) {
     const path = pathBeside(tx, ty);
@@ -1114,9 +1121,11 @@ function autoStop() { autoOn = false; clearTimeout(autoTimer); }
 function autoLoop() {
   if (!autoOn || !G.run || G.run.over || !$('modal').hidden || targeting) { autoStop(); return; }
   if (!playing()) {
-    const step = autoStep();
-    if (!step) { autoStop(); return; }
-    act(() => move(step[0], step[1]));
+    // With a bow, shoot the nearest enemy in reach instead of walking up to it.
+    const shot = bowTargets()[0];
+    const step = shot ? null : autoStep();
+    if (!shot && !step) { autoStop(); return; }
+    act(() => shot ? shootAt(shot) : move(step[0], step[1]));
     // Careful: with an enemy in sight, one turn per press, like auto-walk stopping.
     if (settings.auto === 'careful' && enemyInSight()) { autoStop(); return; }
   }
