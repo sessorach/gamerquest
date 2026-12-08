@@ -1440,3 +1440,12 @@ The designer's list, all done:
   tile as a diamond (Manhattan distance), with a soft 4-tile edge made of
   shrinking diamonds per tile. 900 ms, ease-out. Runs whenever the town is
   shown (start, return from a run, load). Skipped under reduced motion.
+
+## XP bars (2026-12-08)
+
+- HUD: a 22px-tall stack of thin bars beside the mana bar, one per class
+  in classList order (Adventurer first), tinted with the class colour, no
+  labels. Each shows progress into the current level. Hover gives the
+  levels. 64px wide on phones so the row still fits.
+- Bag and cottage: under the stats, a row per class with name and level,
+  a bar, and "X of Y XP" counted from the start of the level.

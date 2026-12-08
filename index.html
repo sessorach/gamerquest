@@ -135,6 +135,11 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 #tip { position: fixed; z-index: 5; max-width: 300px; background: #0e0b08f2; border: 1px solid var(--amber); border-radius: 8px; padding: 8px 12px; font-size: 14px; pointer-events: none; }
 #tip[hidden] { display: none; } #tip .reach { color: #ffd25a; margin: 2px 0; }
 .meter.hurt { animation: hurt .4s; }
+.xpbars { display: flex; flex-direction: column; gap: 2px; width: 90px; height: 22px; }
+.xpbars span, .xpline { position: relative; flex: 1; background: #000; border-radius: 2px; overflow: hidden; }
+.xpbars i, .xpline i { position: absolute; inset: 0 auto 0 0; background: var(--tint); }
+.xprows { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin: 10px 0 4px; font-size: 14px; }
+.xprow { display: contents; } .xpline { height: 6px; display: block; }
 @keyframes hurt { 0%, 100% { transform: none; } 20% { transform: translateX(-4px); box-shadow: 0 0 0 2px #ff4a3a; } 50% { transform: translateX(4px); box-shadow: 0 0 0 2px #ff4a3a; } }
 @media (prefers-reduced-motion: reduce) { .meter.hurt { animation: none; } }
 #modal.page { padding: 0; place-items: stretch; background: var(--bg); }
@@ -198,7 +203,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 @media (max-width: 1000px) { .hcols { grid-template-columns: 1fr 1fr; } .hcols > :first-child { grid-column: 1 / -1; } .hlist { flex-direction: row; overflow-x: auto; } .hcls { flex: none; } }
 @media (max-width: 1000px) { .hcols.two, .hcols.two.talentsTab { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .hfacts { order: 9; flex-basis: 100%; } .hcols { grid-template-columns: 1fr; } .hslots { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .meter { width: 140px; } .ab { min-width: 60px; } .tier { grid-template-columns: 1fr; gap: 4px; } .tier .need { padding-top: 4px; } }
+@media (max-width: 600px) { .meter { width: 120px; } .xpbars { width: 64px; } .ab { min-width: 60px; } .tier { grid-template-columns: 1fr; gap: 4px; } .tier .need { padding-top: 4px; } }
 </style>
 </head>
 <body>

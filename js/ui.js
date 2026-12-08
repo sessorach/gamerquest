@@ -178,6 +178,18 @@ function dollHtml(sel, attr) {
     <div class="dyou">${look ? `<img src="${look}" alt="">` : ''}<b>${esc(s.name || 'You')}</b></div></div>`;
 }
 
+// How far each class is into its current level.
+function xpProg(id) {
+  const xp = classXp(G.save, id), L = levelFor(xp), lo = xpFor(L), hi = xpFor(L + 1);
+  return { L, into: xp - lo, need: hi - lo, frac: (xp - lo) / (hi - lo) };
+}
+// Each class you have out, with its XP into the level: "35 of 80 XP".
+function xpFacts() {
+  return `<div class="xprows">${classList(G.save).map(id => { const c = D.classes[id], p = xpProg(id);
+    return `<div class="xprow" style="--tint:${esc(c.color)}"><span><span class="dot" style="background:${esc(c.color)}"></span> ${esc(c.name)} ${p.L}</span>
+      <span class="xpline"><i style="width:${100 * p.frac}%"></i></span><span class="muted">${p.into} of ${p.need} XP</span></div>`; }).join('')}</div>`;
+}
+
 // Your numbers with what you're wearing. In a run, Health and mana show what's left.
 function statFacts() {
   const s = G.save, st = computeStats(s), L = levelFor(s.totalXp), r = G.run;
@@ -202,7 +214,7 @@ function homeHtml() {
       <form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
       <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>
       <h3>Equipped</h3>${dollHtml(homeSel, 'hsel')}
-      <h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}</div>
+      <h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}</div>
     <div class="hstash"><h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
       ${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
       ${s.stash.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
@@ -734,6 +746,7 @@ function draw() {
   $('hud').innerHTML = `
     <div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
+    <div class="xpbars" title="${classList(G.save).map(id => `${D.classes[id].name} ${xpProg(id).L}`).join(' · ')}">${classList(G.save).map(id => `<span style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * xpProg(id).frac}%"></i></span>`).join('')}</div>
     ${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <span>${r.gold} gold${r.bag.length ? `, ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found</span>
@@ -1191,7 +1204,7 @@ function renderBag() {
     <div class="place-head"><h2>Bag</h2><span class="muted">${esc(r.dungeon.name)} · floor ${r.floor + 1}</span><span class="purse"><b>${r.gold}</b> gold found</span><button id="closebag">Back to the dungeon${touchy ? '' : ' <kbd>B</kbd>'}</button></div>
     <p class="muted small">Take your time. Nothing moves while your bag is open, and changing gear is free. If you fall, everything you found on this run is lost and you're back to what you had equipped when you came in.</p>
     <div class="hcols home">
-      <div class="hworn"><h3>${esc(G.save.name || 'You')}</h3>${statFacts()}<h3>Equipped</h3>${dollHtml(bagSel, 'bsel')}</div>
+      <div class="hworn"><h3>${esc(G.save.name || 'You')}</h3>${statFacts()}${xpFacts()}<h3>Equipped</h3>${dollHtml(bagSel, 'bsel')}</div>
       <div class="hstash"><h3>Found this run <span class="muted">· ${r.bag.length} item${r.bag.length === 1 ? '' : 's'}</span></h3>
         ${r.bag.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing yet. Pick up some gear and it\'ll show up here.</p>'}
         <h3>Potions and scrolls</h3><div class="pots">${pots}</div></div>
