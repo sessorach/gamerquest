@@ -4,7 +4,6 @@ import { D } from './data.js';
 
 // s.quests: id -> 'active' | 'ready' | 'done'. A finished quest waits as 'ready'
 // until you hand it in, to whoever gave it or at the job board.
-export const questState = (s, id) => s.quests[id] || null;
 const lvl = (s, id, levelFor) => levelFor(id === 'adventurer' ? s.totalXp || 0 : s.xp[id] || 0);
 
 // Board quests you can see: their prerequisite is done and, for class trials,

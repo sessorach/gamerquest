@@ -1296,3 +1296,14 @@ Pyromancer and Priest in Greyvein), so the Warrior is the build to tune.
   win the first try, and deaths are on floor 4 (about 75%) and floor 3.
   Greyvein (Warrior) 1.55, Warren (Adventurer) 2.52, both about as before.
   Single 60-campaign runs wander by +/-0.4, so read any one number loosely.
+
+## Tidy pass (2026-12-08)
+
+Profiled six seconds of Auto in the Briarwood: about 70% of the time the
+page is idle, and the map render is about 2% (it only draws tiles on screen,
+and tinted sprites are cached). Nothing needed speeding up. Cleanups:
+- rollWeapon only rolls one hand now (nothing used the both-hands-in-one
+  roll after abilities became two hits); avgWeapon stays for the bot.
+- Dropped an unused import (ui.js) and an unused export (questState).
+- The dungeon bar and the hall share one "mana or level" label (abSub).
+- A tooltip no longer hangs around after the hall redraws under it.

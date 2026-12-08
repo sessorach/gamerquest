@@ -484,15 +484,13 @@ function basicAttack(m) {
   strike(m, 1, null, {}, true);
 }
 
-// One roll of your weapon damage. hand 'main' or 'off' rolls one hand (the
-// off hand at its share); otherwise it's the main hand plus the off hand's
-// share in one (only used for estimates now: real hits are one hand each).
+// One hit's roll of weapon damage: the main hand, or with hand 'off' the off
+// hand at its share (offhandWeaponShare).
 export function rollWeapon(st, hand) {
-  const main = () => rint(st.dmg[0], st.dmg[1]), off = () => Math.max(1, Math.round(D.gear.offhandWeaponShare * rint(st.offDmg[0], st.offDmg[1])));
-  if (hand === 'main' || !st.offDmg) return main();
-  if (hand === 'off') return off();
-  return main() + off();
+  if (hand === 'off') return Math.max(1, Math.round(D.gear.offhandWeaponShare * rint(st.offDmg[0], st.offDmg[1])));
+  return rint(st.dmg[0], st.dmg[1]);
 }
+// Average damage of one basic attack, both hands, before armor: for the bot and estimates.
 export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear.offhandWeaponShare * (st.offDmg[0] + st.offDmg[1]) / 2 : 0);
 
 // Every hit on a monster goes through here. Attacks always hit unless the

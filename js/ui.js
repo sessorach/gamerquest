@@ -8,7 +8,7 @@ import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, mig
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
 import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
-import { itemLines, rarityColor, sellPrice, unarmedDamage, slotsFor, canReforge, wear, twoHanded } from './gear.js';
+import { itemLines, rarityColor, sellPrice, slotsFor, canReforge, wear, twoHanded } from './gear.js';
 import { armorCut } from './scale.js';
 import { straightPath } from './path.js';
 
@@ -119,6 +119,7 @@ function renderPlace() {
 // After something changes in a place: redraw it, and the town's gold behind it.
 function refresh(note) {
   if (note !== undefined) placeNote = note;
+  showTip(null); // the button it pointed at is about to be redrawn
   G.stats = computeStats(G.save);
   if (place) renderPlace();
   drawTown();
@@ -733,7 +734,7 @@ function draw() {
     const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = r.mana < a.mana;
     return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
-      <small>${a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
+      <small>${abSub(a)}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found. Only works with no enemies in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
