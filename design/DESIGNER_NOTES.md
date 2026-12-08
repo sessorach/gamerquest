@@ -1598,3 +1598,20 @@ The designer's list, all done:
   Health. It doesn't: it's 4 Health scaled by character level, like the
   monsters. The tooltip now says so; switching it to a share of max
   Health is open.
+- Lost Pilgrim rework (2026-12-08), from the designer: "the lost pilgrim
+  quest could use a little more fanfare", the Pilgrim should be in town
+  after the Briarwood with a quest to check in on the shrine, and the
+  shrine should have "a few skeletons around it, so it's a bit of a fight
+  to get to." Done: a townsfolk 'appears' field (present once a quest is
+  done); the quest's source is 'folk' and it's handed in to the Pilgrim;
+  goal.guards spawns 3 skeletons in one pack around the shrine; praying
+  rings out light and fully restores Health and mana; any class reward
+  handed in to someone in town shows a "New class" banner.
+- Enter on the action bar (same day), from the designer: show the Enter
+  key "all the time down there, just grayed out if there's nothing to
+  interact with." It reads Descend / Go home / Pray, or a disabled Use.
+- What counts as a spell (same day): the designer asked to clarify it.
+  A spell is an ability with its own damage (the 'fixed' path in
+  strike); those carry a Spell tag in tooltips and the hall, and the
+  help page explains spells vs the spell damage stat (which also feeds
+  ability heals, Guard and Burning).

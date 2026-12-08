@@ -89,14 +89,26 @@ function townMove(dx, dy) {
     refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
   }
   else if (f && takesNow(f, G.save)) {
+    const id = takesNow(f, G.save);
     t.say = { x: f.x, y: f.y, name: f.name, text: f.handIn || 'Good work.' };
-    t.msg = handIn(takesNow(f, G.save));
+    t.msg = handIn(id);
+    for (const c of D.quests[id].reward.classes || []) banner(`New class: ${D.classes[c].name}`, 'Set up your classes at the training hall.', D.classes[c].color);
   }
   else if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
   else if (townWalkable(t, x, y)) t.p = { x, y };
   drawTown();
 }
 
+
+// A moment worth a fanfare (a new class): a big line over the screen that fades out.
+function banner(title, sub, color) {
+  const b = $('banner');
+  b.hidden = true; void b.offsetWidth; // restart the animation
+  b.style.setProperty('--c', color || '#e0a83a');
+  b.innerHTML = `<b>${esc(title)}</b><span>${esc(sub)}</span>`;
+  b.hidden = false;
+  clearTimeout(banner.t); banner.t = setTimeout(() => { b.hidden = true; }, 4300);
+}
 
 function openPlace(p) {
   place = p; placeNote = ''; sellArmed = false;
@@ -293,6 +305,7 @@ function helpHtml() {
       <li>A spare weapon can go in your off hand instead of a shield or tome. Then every basic attack and weapon ability is two hits, your main hand and then the off hand for 40% of its damage, and each hit can crit or trigger anything that happens on a hit. Armor counts against each hit, though. Two-handed weapons take both hands: a greataxe or maul lands one much bigger hit, and a staff is for casters. A tome in the off hand is a smaller dose of what a staff does. A bow takes both hands too, and turns your basic attack into a shot: click any enemy in sight within its range and you shoot it, for full damage, as long as no wall or bush is in the way. Walking into an enemy still hits it, and Auto shoots instead of walking up.</li>
       <li>Hold <kbd>F</kbd> or the Auto button to play on autopilot: it fights whatever's in sight, explores, picks things up and walks you to the stairs. Let go to stop. In Settings (<kbd>O</kbd>) you can have it take one turn per press once an enemy is in sight, or turn it off.</li>
       <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. To talk to someone, walk into them; people here are used to it.</li>
+      <li>A <b>spell</b> is any ability that does its own damage instead of hitting with your weapon, like Magic Missile, Firebolt or Smite. They're tagged Spell. Anything that says it boosts spells (the Mage's passive, some talents and gear) boosts those. <b>Spell damage</b> is a separate stat from Mage, Pyromancer and Priest levels and from gear: it adds to spells and to the heals, Guard and Burning that abilities give.</li>
       <li>Mana comes back a little on the stairs down and when you level up. The rest comes from your classes (a Warrior makes it by getting hit, a Mage by landing spells) and a few abilities and staves, never from wandering around or waiting. Health doesn't come back by itself at all, which is what the potions are for.</li>
       <li>Armor knocks a share off every hit you take, up to 60%. Tougher monsters get more of each hit through, and every hit does at least 1.</li>
       <li>In town, your cottage holds your gear and the training hall is where you set up classes and talents. The market sells potions and gear, and reforges it, and the job board next to it has work.</li>
@@ -620,6 +633,10 @@ function statGrowth(c, L) {
   }).join('');
 }
 
+// A spell is an ability that does its own damage instead of hitting with your
+// weapon; it's what "spells" means on passives, talents and gear. Tagged wherever abilities are listed.
+const SPELL_TIP = 'A spell does its own damage instead of hitting with your weapon. Anything that boosts spells boosts this.';
+const spellTag = a => a.damage ? ` <span class="spelltag" title="${esc(SPELL_TIP)}">Spell</span>` : '';
 const recharge = a => a.killRecharge ? `recharges after ${a.killRecharge} kills` : a.cooldown ? `${a.cooldown} turn cooldown` : 'no cooldown';
 
 function classCard(id) {
@@ -637,9 +654,9 @@ function classCard(id) {
     <p class="small"><b>Stat growth</b></p><ul class="growth small">${statGrowth(c, L)}</ul>
     <ul class="abil">${c.abilities.map(a => locked(a)
       // Abilities still to come: greyed out, details on hover or tap.
-      ? `<li class="locked" title="${esc(desc(a))}"><details><summary><b>${esc(a.name)}</b>
+      ? `<li class="locked" title="${esc(desc(a))}"><details><summary><b>${esc(a.name)}</b>${spellTag(a)}
           <span class="muted">${a.quest ? 'from a quest' : `at ${id === 'adventurer' ? 'character ' : ''}level ${a.level}`}</span></summary>${esc(desc(a))}</details></li>`
-      : `<li><b>${esc(a.name)}</b> <span class="muted">${a.mana} mana · ${recharge(a)}</span><br>${esc(desc(a))}</li>`).join('')}</ul></div>`;
+      : `<li><b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${a.mana} mana · ${recharge(a)}</span><br>${esc(desc(a))}</li>`).join('')}</ul></div>`;
 }
 
 $('modal').addEventListener('click', e => {
@@ -766,7 +783,9 @@ function draw() {
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <button class="link" id="tosettings">Settings</button></div>`;
   if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date
-  const onStairs = (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) || (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y);
+  // Enter's slot is always on the bar, lit up when there's something here to use.
+  const here = o => o && r.p.x === o.x && r.p.y === o.y;
+  const use = here(r.portal) ? 'Go home' : here(r.stairs) ? 'Descend' : here(r.shrine) ? 'Pray' : '';
   const bar = abilities(), last = bar.findLastIndex(Boolean);
   $('bar').innerHTML = bar.slice(0, last + 1).map((a, i) => {
     if (!a) return `<span class="ab gap"><kbd>${i + 1}</kbd></span>`;
@@ -780,7 +799,7 @@ function draw() {
     `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
     (settings.auto === 'off' ? '' : `<button class="ab item" data-auto="1"><kbd>F</kbd><b>Auto</b></button>`) +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
-    (onStairs ? `<button class="ab go" data-go="1"><kbd>Enter</kbd><b>${r.portal ? 'Go home' : 'Descend'}</b></button>` : '');
+    `<button class="ab ${use ? 'go' : 'item idle'}" data-go="1" ${use ? '' : 'disabled title="Nothing here to use. Stand on the stairs, the way home or a shrine."'}><kbd>Enter</kbd><b>${use || 'Use'}</b></button>`;
   const key = targeting && abilities().indexOf(targeting) + 1;
   $('prompt').textContent = !targeting ? '' : aimed(targeting)
     ? `${targeting.name}: ${touchy ? 'tap an enemy to aim at it' : `click an enemy, or press ${key ? `${key} or ` : ''}Enter for the marked one (Tab for the next)`}. Esc to cancel.`
@@ -1056,7 +1075,7 @@ function tipFor(b) {
   if (b.dataset.ab || b.dataset.tipab) {
     const a = b.dataset.tipab ? G.stats.abilities.find(x => x.id === b.dataset.tipab) : abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
     const cost = a.locked ? a.gate : [`${a.mana} mana`, recharge(a)].join(' · ');
-    return `<b>${esc(a.name)}</b> <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>`;
+    return `<b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>`;
   }
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found. Only works with no enemies in sight.';

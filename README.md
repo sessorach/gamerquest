@@ -138,3 +138,6 @@ Settled the core design, then built a first playable dungeon run.
 - Talent tiers now open by level instead of by points spent in the tree: a class's tiers at that class's level (1, 4, 7, 11, 15), the Adventurer's at character level. A shut tier says "Opens at Warrior level 11", on the tier and as a tooltip.
 - Ability tooltips show your real numbers when talents change them (War Cry's reach and length, Fireball's blast size, Renew's turns and so on).
 - Bandage's tooltip says its heal grows with your character level.
+- The Lost Pilgrim is reworked. Once the Bandit Captain is dead, the Pilgrim turns up in Millbrook and asks you to check on her shrine in Greyvein's catacombs (it's no longer on the job board). Three skeletons stand around the shrine now, so it takes a fight to get there. Praying at it fills the catacomb with light and restores all your Health and mana. When you hand it in, a "New class" banner comes up, and the same banner now marks every new class you earn.
+- Enter has a permanent slot on the action bar. It lights up as Descend, Go home or Pray when there's something to use where you're standing, and is greyed out otherwise.
+- Spells are marked: any ability that does its own damage carries a Spell tag in its tooltip and in the training hall, and the help page explains spells and spell damage.

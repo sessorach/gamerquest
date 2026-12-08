@@ -335,7 +335,12 @@ function newFloor() {
     const q = D.quests[id], p = free();
     if (!p) continue;
     if (q.npc && !qs[id]) r.npc = { ...p, id, ...q.npc };
-    if (q.goal.type === 'shrine' && qs[id] === 'active') r.shrine = { ...p, id };
+    if (q.goal.type === 'shrine' && qs[id] === 'active') {
+      r.shrine = { ...p, id };
+      // The dead standing around the Pilgrim's shrine: a fight to get to it, all waking together.
+      const g = q.goal.guards;
+      if (g) placeAround(r.shrine, g.id, g.count, ++packIds);
+    }
     // Something to find that starts a quest (the Emberwood Staff). It turns up
     // again if you lose it before the quest's done.
     if (q.find && qs[id] !== 'ready' && qs[id] !== 'done' && !ownsUnique(q.find)) r.items.push({ ...p, gear: makeUnique(q.find, floorLvl()), starts: id });
@@ -415,7 +420,7 @@ function stepTo(x, y) {
   const reach = tal().magpie;
   if (reach) for (const o of r.items.filter(o => (o.gold || o.id) && r.vis[at(o.x, o.y)] && Math.max(Math.abs(o.x - x), Math.abs(o.y - y)) <= reach)) pickUp(o);
   if (r.stairs && r.stairs.x === x && r.stairs.y === y) log('Stairs down. Press Enter to take them.', 'big');
-  if (r.shrine && r.shrine.x === x && r.shrine.y === y) log('A pilgrim\'s shrine. Press Enter to pray.', 'big');
+  if (r.shrine && r.shrine.x === x && r.shrine.y === y) log("The Pilgrim's shrine. Press Enter to pray.", 'big');
   if (r.portal && r.portal.x === x && r.portal.y === y) log('The way home. Press Enter to leave with your loot.', 'big');
 }
 
@@ -904,7 +909,11 @@ export function interact() {
     return true;
   }
   if (r.shrine && r.p.x === r.shrine.x && r.p.y === r.shrine.y) {
-    log('You pray at the shrine. Something answers.', 'good');
+    // A real moment: light spreads out from the shrine and patches you up completely.
+    log('You kneel at the shrine and pray. Warm light pours out of it and fills the catacomb, and every wound you have closes.', 'big');
+    ring(r.shrine, 4, '#ffe680');
+    const hp = r.hp; r.hp = G.stats.maxHp; r.mana = G.stats.maxMana;
+    emit(null, r.hp > hp ? `+${r.hp - hp}` : 'blessed', '#ffe680');
     questDone(r.shrine.id);
     r.shrine = null;
     return endTurn();
