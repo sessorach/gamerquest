@@ -786,7 +786,7 @@ export function equipFromBag(uid, slot) {
     r.bag.splice(i, 1);
     r.bag.push(...wear(s.equip, it, slot));
   });
-  log(`You put on ${it.name}.`, 'loot');
+  log(`You equip ${it.name}.`, 'loot');
   return true;
 }
 
@@ -795,7 +795,7 @@ export function unequipToBag(slot) {
   const r = R(), s = G.save, it = s.equip[slot];
   if (!it) return false;
   restat(() => { delete s.equip[slot]; r.bag.push(it); });
-  log(`You take off ${it.name}.`);
+  log(`You unequip ${it.name}.`);
   return true;
 }
 

@@ -112,3 +112,6 @@ Settled the core design, then built a first playable dungeon run.
 - Walls next to floor you can see are lit too, so room corners and walls seen at a slant no longer show odd dark tiles among lit ones.
 - The bag screen puts your stats first, then what you're wearing, then what you've found.
 - Abilities only go on the bar once you've learned them, and the training hall only lists learned ones. A new one drops into a free slot when you learn it.
+- Auto walks you to the stairs (or the way home) once the floor is explored and every item is picked up, and tells you to press Enter. It doesn't go down by itself.
+- Gear wording is the same everywhere: you equip and unequip items, and what you're wearing is "equipped".
+- Coming into town, from a run or when the game starts, the town fades in from where you're standing in a widening diamond. It's skipped if your system asks for reduced motion.

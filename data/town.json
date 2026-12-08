@@ -22,7 +22,7 @@
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "places": [
-    {"id": "home", "name": "Your cottage", "x": 3, "y": 11, "w": 2, "h": 2, "sprite": [2, 21], "color": "#d8c8a8", "blurb": "Home. What you're wearing, and everything you've dragged back from the dungeons."},
+    {"id": "home", "name": "Your cottage", "x": 3, "y": 11, "w": 2, "h": 2, "sprite": [2, 21], "color": "#d8c8a8", "blurb": "Home. Your equipped gear, and everything you've dragged back from the dungeons."},
     {"id": "hall", "name": "Training hall", "x": 11, "y": 8, "w": 2, "h": 2, "sprite": [2, 19], "color": "#c0c8d8", "blurb": "Where you choose your classes, spend talent points and sort out which abilities go on your bar."},
     {"id": "market", "name": "Market", "x": 20, "y": 5, "w": 2, "h": 2, "sprite": [5, 20], "color": "#e0b060", "blurb": "Where your gold goes. Potions and scrolls up front, the smith's gear out back, and a box of wrapped gear for anyone feeling lucky."},
     {"id": "board", "name": "Job board", "x": 18, "y": 6, "w": 1, "h": 1, "sprite": [16, 7], "color": "#d8a060", "blurb": "Work for adventurers. Most of it pays."},

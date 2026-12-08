@@ -40,6 +40,8 @@ function showTown(note = '', spawn = null) {
   G.stats = computeStats(s);
   G.town = makeTown(spawn || G.town?.p, s);
   G.town.msg = note;
+  // Fade in (see fadeIn in render.js), unless the device asks for less motion.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) G.town.fading = true;
   $('title').hidden = true;
   $('game').hidden = false;
   $('cv').focus();
@@ -199,7 +201,7 @@ function homeHtml() {
     <div class="hworn"><h3>Name and look</h3>
       <form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
       <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>
-      <h3>Wearing</h3>${dollHtml(homeSel, 'hsel')}
+      <h3>Equipped</h3>${dollHtml(homeSel, 'hsel')}
       <h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}</div>
     <div class="hstash"><h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
       ${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
@@ -213,9 +215,9 @@ function homeHtml() {
 function homeDetail() {
   const f = homeSel && findItem(homeSel);
   if (homeSel === 'slot:weapon' && !f?.it) return `<h3>Weapon · bare hands</h3>${unarmedNote()}`;
-  if (!f?.it) return `<h3>Item</h3><p class="muted small">Click something you're wearing or something in the stash and it shows up here, next to whatever it would replace.</p>`;
+  if (!f?.it) return `<h3>Item</h3><p class="muted small">Click something equipped or something in the stash and it shows up here, next to whatever it would replace.</p>`;
   const { it, slot } = f;
-  if (slot) return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, `<button data-unequip="${esc(slot)}">Take off</button>`)}`;
+  if (slot) return `<h3>Equipped · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, `<button data-unequip="${esc(slot)}">Unequip</button>`)}`;
   const now = nowWorn(it);
   const sell = it.locked ? '<button disabled title="Unlock it first">Sell · locked</button>' : `<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`;
   const lock = `<button data-lock="${esc(it.uid)}">${it.locked ? 'Unlock' : 'Lock'}</button>`;
@@ -243,7 +245,7 @@ function sellAllHtml() {
 const SLOT_NAMES = { weapon: 'Weapon', offhand: 'Offhand', helmet: 'Helmet', chest: 'Chest', gloves: 'Gloves', boots: 'Boots', ring: 'Ring', amulet: 'Amulet' };
 function smithHtml() {
   const s = G.save, stock = s.smith.stock, gp = gamblePrice(s);
-  const worn = Object.entries(s.equip).map(([slot, it]) => ({ it, where: `worn · ${slot}` }));
+  const worn = Object.entries(s.equip).map(([slot, it]) => ({ it, where: `equipped · ${slot}` }));
   const mine = [...worn, ...s.stash.map(it => ({ it, where: 'stash' }))].filter(({ it }) => canReforge(it));
   const sale = `<h3>For sale <span class="muted">· new stock after every run · item level ${smithIlvl(s)}</span></h3>
     ${stock.length ? '<div class="stock">' + stock.map(it => `<div class="gear">${itemHtml(it, `<button data-smbuy="${esc(it.uid)}" ${s.gold < buyPrice(it) ? 'disabled' : ''}>Buy · ${buyPrice(it)}g</button>`, compares(it))}</div>`).join('') + '</div>'
@@ -282,12 +284,12 @@ function itemHtml(it, buttons = '', note = '') {
 // Equip buttons: a one-handed weapon can go in either hand.
 const HAND = { weapon: 'Main hand', offhand: 'Off hand' };
 // What an item would replace, shown next to it. A two-hander also takes off the offhand.
-const nowWorn = it => [...slotsFor(it), ...(twoHanded(it) ? ['offhand'] : [])].map(sl => worn(sl) ? `<div class="vs"><p class="muted small">${esc(nowIn(sl))}${twoHanded(it) && sl === 'offhand' ? ', which comes off too' : ''}</p>${itemHtml(worn(sl))}</div>` : '').join('');
-// Over what an item would replace: "Now in your main hand", "Now in your chest slot".
-const nowIn = sl => `Now in your ${HAND[sl] ? HAND[sl].toLowerCase() : `${SLOT_NAMES[sl].toLowerCase()} slot`}`;
+const nowWorn = it => [...slotsFor(it), ...(twoHanded(it) ? ['offhand'] : [])].map(sl => worn(sl) ? `<div class="vs"><p class="muted small">${esc(nowIn(sl))}${twoHanded(it) && sl === 'offhand' ? ', which is unequipped too' : ''}</p>${itemHtml(worn(sl))}</div>` : '').join('');
+// Over what an item would replace: "Equipped in your main hand", "Equipped in your chest slot".
+const nowIn = sl => `Equipped in your ${HAND[sl] ? HAND[sl].toLowerCase() : `${SLOT_NAMES[sl].toLowerCase()} slot`}`;
 function equipButtons(it, attr, label = 'Equip') {
   const slots = slotsFor(it);
-  return slots.map(sl => `<button data-${attr}="${esc(it.uid)}" data-hand="${esc(sl)}">${slots.length > 1 ? HAND[sl] : label}</button>`).join('');
+  return slots.map(sl => `<button data-${attr}="${esc(it.uid)}" data-hand="${esc(sl)}">${slots.length > 1 ? `${label} in ${HAND[sl].toLowerCase()}` : label}</button>`).join('');
 }
 const compares = it => slotsFor(it).map(sl => compare(it, sl, slotsFor(it).length > 1 ? HAND[sl].toLowerCase() : '')).join('');
 
@@ -314,7 +316,7 @@ function compare(it, slot = it.slot, where = '') {
   // Damage shows as the range it would become, so there's no half a point to explain.
   const [b0, b1] = dmgRange(before), [a0, a1] = dmgRange(after);
   if (a0 !== b0 || a1 !== b1) diffs.unshift(`<span class="${a0 + a1 > b0 + b1 ? 'up' : a0 + a1 < b0 + b1 ? 'down' : ''}">damage ${b0}–${b1} → ${a0}–${a1}</span>`);
-  return diffs.length ? `<div class="cmp">${where ? `In ${esc(where)}: ` : 'vs. worn: '}${diffs.join(' ')}</div>` : '';
+  return diffs.length ? `<div class="cmp">${where ? `In ${esc(where)}: ` : 'vs. equipped: '}${diffs.join(' ')}</div>` : '';
 }
 
 // Finished work that's handed in here: board quests nobody else takes back, and claims.
@@ -803,7 +805,7 @@ function trackHtml() {
 }
 
 function paint() {
-  if (!G.run) { if (G.town) renderTown($('cv'), G.town); return; }
+  if (!G.run) { if (G.town && renderTown($('cv'), G.town) && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); return; }
   const busy = render($('cv'), targeting && { a: targeting, hover: hoverDir });
   if (pending && !playing()) { const fn = pending; pending = null; act(fn); return; }
   if ((busy || pending) && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); });
@@ -990,8 +992,8 @@ function tipFor(b) {
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found. Only works with no enemies in sight.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
-  if (b.dataset.bag) return '<b>Bag</b><div>What you\'re wearing and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
-  if (b.dataset.auto) return '<b>Auto</b><div>Hold it down to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Let go to stop.</div>';
+  if (b.dataset.bag) return '<b>Bag</b><div>What you have equipped and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
+  if (b.dataset.auto) return '<b>Auto</b><div>Hold it down to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. Let go to stop.</div>';
   if (b.dataset.wait) return '<b>Wait</b><div>Let a turn go by. Waiting doesn\'t bring back Health or mana, so it\'s mostly for letting enemies come to you.</div>';
   return '';
 }
@@ -1077,8 +1079,18 @@ function autoStep() {
       if (!seen(x, y) || !walkable(x, y)) continue;
       if (DIRS.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < m.w && ny < m.h && !seen(nx, ny); })) edge.push([x, y]);
     }
-    if (!edge.length) { log('Nothing left to explore on this floor.'); draw(); return null; }
-    path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y) && !monAt(x, y), from, edge);
+    const open = (x, y) => walkable(x, y) && seen(x, y) && !monAt(x, y);
+    if (edge.length) path = straightPath(m.w, m.h, open, from, edge);
+    // Explored and picked clean (or the rest is out of reach): head for the
+    // stairs, or the portal home, and stop on them. Going down is your call.
+    if (!path?.length) {
+      const goal = r.stairs && seen(r.stairs.x, r.stairs.y) ? r.stairs : r.portal;
+      if (!goal) { log('Nothing left to explore on this floor.'); draw(); return null; }
+      if (r.p.x === goal.x && r.p.y === goal.y) {
+        log(`This floor's explored. ${touchy ? `Tap ${r.portal === goal ? 'Go home' : 'Descend'}` : 'Press Enter'} to ${r.portal === goal ? 'go home' : 'go down'}.`); draw(); return null;
+      }
+      path = straightPath(m.w, m.h, open, from, [[goal.x, goal.y]]);
+    }
   }
   if (!path?.length) return null;
   return [path[0][0] - r.p.x, path[0][1] - r.p.y];
@@ -1177,9 +1189,9 @@ function renderBag() {
   $('modal').className = 'page';
   $('modal').innerHTML = `<div class="card place bag">
     <div class="place-head"><h2>Bag</h2><span class="muted">${esc(r.dungeon.name)} · floor ${r.floor + 1}</span><span class="purse"><b>${r.gold}</b> gold found</span><button id="closebag">Back to the dungeon${touchy ? '' : ' <kbd>B</kbd>'}</button></div>
-    <p class="muted small">Take your time. Nothing moves while your bag is open, and changing gear is free. If you fall, everything you found on this run is lost and you're back in whatever you wore in.</p>
+    <p class="muted small">Take your time. Nothing moves while your bag is open, and changing gear is free. If you fall, everything you found on this run is lost and you're back to what you had equipped when you came in.</p>
     <div class="hcols home">
-      <div class="hworn"><h3>${esc(G.save.name || 'You')}</h3>${statFacts()}<h3>Wearing</h3>${dollHtml(bagSel, 'bsel')}</div>
+      <div class="hworn"><h3>${esc(G.save.name || 'You')}</h3>${statFacts()}<h3>Equipped</h3>${dollHtml(bagSel, 'bsel')}</div>
       <div class="hstash"><h3>Found this run <span class="muted">· ${r.bag.length} item${r.bag.length === 1 ? '' : 's'}</span></h3>
         ${r.bag.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing yet. Pick up some gear and it\'ll show up here.</p>'}
         <h3>Potions and scrolls</h3><div class="pots">${pots}</div></div>
@@ -1195,12 +1207,12 @@ function bagDetail() {
     const slot = bagSel.slice(5), it = worn(slot);
     if (!it && slot === 'weapon') return `<h3>Weapon · bare hands</h3>${unarmedNote()}`;
     if (!it) return `<h3>${esc(SLOT_NAMES[slot])}</h3><p class="muted small">Nothing here. Pick something you found that fits this slot.</p>`;
-    return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, `<button data-boff="${esc(slot)}">Take off</button>`)}`;
+    return `<h3>Equipped · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, `<button data-boff="${esc(slot)}">Unequip</button>`)}`;
   }
   const it = r.bag.find(i => i.uid === bagSel);
-  if (!it) return `<h3>Item</h3><p class="muted small">Pick something you're wearing or something you found and it shows up here, next to whatever it would replace.</p>`;
+  if (!it) return `<h3>Item</h3><p class="muted small">Pick something equipped or something you found and it shows up here, next to whatever it would replace.</p>`;
   const now = nowWorn(it);
-  return `<h3>Found this run</h3>${itemHtml(it, equipButtons(it, 'wear', 'Put on'), compares(it))}${now}`;
+  return `<h3>Found this run</h3>${itemHtml(it, equipButtons(it, 'wear'), compares(it))}${now}`;
 }
 
 function closeBag() { $('modal').hidden = true; $('modal').className = ''; bagSel = null; draw(); $('cv').focus(); }

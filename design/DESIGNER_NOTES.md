@@ -1427,3 +1427,16 @@ The designer's list, all done:
   one (level or quest) is offered when it unlocks and drops into the first
   free slot after your last ability. Old saves with locked abilities on the
   bar lose them from the bar; they come back when learned.
+
+## Auto to the stairs, equip wording, town fade-in (2026-12-08)
+
+- Auto: with nothing left to explore or pick up (or nothing reachable),
+  it heads for the stairs, or the portal on the last floor, if seen. On
+  arrival it logs that the floor's explored and stops; taking the stairs
+  stays a deliberate Enter, so Auto never moves you to a new floor.
+- Gear terms: equip, unequip, equipped. "Wearing", "worn", "put on" and
+  "take off" are gone from gear text and log lines.
+- Town fade-in: a dark field drawn over the town recedes from the player's
+  tile as a diamond (Manhattan distance), with a soft 4-tile edge made of
+  shrinking diamonds per tile. 900 ms, ease-out. Runs whenever the town is
+  shown (start, return from a run, load). Skipped under reduced motion.

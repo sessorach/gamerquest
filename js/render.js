@@ -298,7 +298,7 @@ export function bubble(ctx, say, cx, top, W) {
 
 // The town: grass, dirt paths, trees, fences and a pond, then the places
 // (drawn across all their tiles, with a name under them), townsfolk and you.
-export function renderTown(cv, t) {
+export function renderTown(cv, t, now = performance.now()) {
   const ctx = cv.getContext('2d'), S = D.sprites;
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
@@ -353,6 +353,28 @@ export function renderTown(cv, t) {
   for (const k of t.marks || []) marker(ctx, k.m, k.x * ts - ox, k.y * ts - oy, ts);
   sprite(playerCell(), '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');
   if (t.say) bubble(ctx, t.say, (t.say.x + 0.5) * ts - ox, t.say.y * ts - oy, W);
+  return !!t.fading && fadeIn(ctx, t, ts, ox, oy, now);
+}
+
+// Arriving in town: every tile starts under a dark diamond, and the diamonds
+// shrink away in a wave that spreads out from where you're standing. True
+// while it's still going.
+const FADE_MS = 900, FADE_EDGE = 4;
+function fadeIn(ctx, t, ts, ox, oy, now) {
+  t.fadeAt ??= now;
+  const k = (now - t.fadeAt) / FADE_MS;
+  if (k >= 1) { t.fading = false; return false; }
+  const reach = t.w + t.h + FADE_EDGE, front = (1 - (1 - k) ** 2) * reach; // eases out
+  ctx.fillStyle = '#0b0908';
+  ctx.beginPath();
+  for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) {
+    const d = Math.abs(x - t.p.x) + Math.abs(y - t.p.y), cover = Math.min(1, Math.max(0, (d - front + FADE_EDGE) / FADE_EDGE));
+    if (!cover) continue;
+    const cx = x * ts - ox + ts / 2, cy = y * ts - oy + ts / 2, r = cover * ts;
+    ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r, cy); ctx.lineTo(cx, cy + r); ctx.lineTo(cx - r, cy); ctx.closePath();
+  }
+  ctx.fill();
+  return true;
 }
 
 // The minimap, in its own little canvas in the top-left panel: what you've
