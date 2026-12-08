@@ -52,7 +52,7 @@ function drawTown() {
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
     <button class="link toslots" id="toslots">Save slots</button></div>`;
-  $('bar').innerHTML = '<p class="hint">Walk into a building or a person to go in or say hi. The road at the top goes to the dungeons.</p>';
+  $('bar').innerHTML = '<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road at the top of town.</p>';
   $('prompt').hidden = true; $('track').hidden = true;
   $('log').innerHTML = t.msg ? `<div class="big">${esc(t.msg)}</div>` : '';
   // Quest markers: a ! over whoever or whatever has something for you.
@@ -141,7 +141,7 @@ function shopHtml() {
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span>
       <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}</span></span>
       <button data-buy="${esc(id)}" ${s.gold < c.price ? 'disabled' : ''}>Buy · ${c.price}g</button></div>`).join('')}
-    <p class="muted small">Potions you bring are safe if you fall. Gold, gear and quest items you find on a run are lost if you die before getting home. An Escape Scroll takes you home, but only with no enemies in sight. Sell gear from the stash in your cottage.</p>`;
+    <p class="muted small">Potions you bring along are yours even if you fall. Anything you pick up on a run, gold and gear and quest items, only counts once you've carried it home, and an Escape Scroll gets you there early as long as nothing is looking at you when you read it. To sell gear, go through the stash in your cottage.</p>`;
 }
 
 // ---- your cottage: a full-screen page ----
@@ -198,7 +198,7 @@ function homeHtml() {
       <h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}</div>
     <div class="hstash"><h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
       ${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
-      ${s.stash.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Gear you bring home lands here. Anything found on a run is lost if you fall.</p>'}
+      ${s.stash.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
       ${s.stash.some(i => i.rarity === 'normal') ? `<button class="link" id="sellnormal">Sell all plain (white) items · ${s.stash.filter(i => i.rarity === 'normal').reduce((n, i) => n + sellPrice(i), 0)}g</button>` : ''}</div>
     <div class="hdetail">${homeDetail()}</div>
   </div>`;
@@ -207,10 +207,10 @@ function homeHtml() {
 // The picked item: its lines, what wearing it would change, and what it would replace.
 function homeDetail() {
   const f = homeSel && findItem(homeSel);
-  if (!f?.it) return `<h3>Item</h3><p class="muted small">Pick something you're wearing or something in the stash to look at it here, next to what it would replace.</p>`;
+  if (!f?.it) return `<h3>Item</h3><p class="muted small">Click something you're wearing or something in the stash and it shows up here, next to whatever it would replace.</p>`;
   const { it, slot } = f;
   if (slot) return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, it.uid !== 'start' ? `<button data-unequip="${esc(slot)}">Take off</button>` : '')}
-    ${it.uid === 'start' ? '<p class="muted small">Your first sword. It stays with you, and comes back whenever your weapon slot is empty.</p>' : ''}`;
+    ${it.uid === 'start' ? '<p class="muted small">The sword you showed up with. You can\'t get rid of it, either. Leave your weapon slot empty and it\'s back in your hand.</p>' : ''}`;
   const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">Now in your ${esc(HAND[sl]?.toLowerCase() || SLOT_NAMES[sl].toLowerCase())}</p>${itemHtml(worn(sl))}</div>` : '').join('');
   return `<h3>From your stash</h3>${itemHtml(it, `${equipButtons(it, 'equip')}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it))}${now}`;
 }
@@ -224,7 +224,7 @@ function equipmentHtml() {
 function stashHtml() {
   const s = G.save;
   return `${s.stash.length ? s.stash.map(it => `<div class="gear">${itemHtml(it, `${equipButtons(it, 'equip')}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it))}</div>`).join('')
-      : '<p class="muted small">Gear you bring home lands here. Anything found on a run is lost if you fall.</p>'}
+      : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
     ${s.stash.length > 1 ? '<button class="link" id="sellnormal">Sell all plain (white) items</button>' : ''}`;
 }
 
@@ -235,30 +235,30 @@ function smithHtml() {
   const mine = [...worn, ...s.stash.map(it => ({ it, where: 'stash' }))].filter(({ it }) => canReforge(it));
   const sale = `<h3>For sale <span class="muted">· new stock after every run · item level ${smithIlvl(s)}</span></h3>
     ${stock.length ? '<div class="stock">' + stock.map(it => `<div class="gear">${itemHtml(it, `<button data-smbuy="${esc(it.uid)}" ${s.gold < buyPrice(it) ? 'disabled' : ''}>Buy · ${buyPrice(it)}g</button>`, compares(it))}</div>`).join('') + '</div>'
-      : '<p class="muted small">Sold out. New stock comes in after your next run.</p>'}`;
+      : '<p class="muted small">Sold out. The smith restocks while you\'re off in a dungeon.</p>'}`;
   const gamble = `<h3>Gamble <span class="muted">· ${gp}g a try</span></h3>
-    <p class="muted small">Pick a slot and pay for a wrapped item. It's always magic or better and sometimes rare or unique. No refunds.</p>
+    <p class="muted small">Pick a slot and pay for whatever the smith has wrapped up for it. It's always magic or better, now and then rare, and once in a while unique. No refunds.</p>
     <div class="chips">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${esc(sl)}" ${s.gold < gp ? 'disabled' : ''}>${esc(SLOT_NAMES[sl] || sl)}</button>`).join('')}</div>`;
   const reforge = `<h3>Reforge</h3>
-    <p class="muted small">Reroll an item's bonuses and keep its base and item level. Magic and rare items only. The new roll replaces the old one, even if it's worse.</p>
+    <p class="muted small">The smith rerolls the bonuses on a magic or rare item and leaves its base and item level alone. What comes out is what you get, even when it's worse than what went in.</p>
     ${mine.length ? mine.map(({ it, where }) => `<div class="row"><span class="grow"><b style="color:${esc(rarityColor(it))}">${esc(it.name)}</b><br><span class="muted small">${esc(where)} · item level ${it.ilvl || 1}</span></span>
       <button data-reforge="${esc(it.uid)}" ${s.gold < reforgePrice(it) ? 'disabled' : ''}>Reforge · ${reforgePrice(it)}g</button></div>`).join('')
-      : '<p class="muted small">Nothing to reforge yet. Bring home a magic or rare item first.</p>'}`;
+      : '<p class="muted small">Nothing to reforge yet. Bring home something magic or rare and the smith will happily take your money.</p>'}`;
   return { sale, gamble, reforge };
 }
 
 function helpHtml() {
   return `<ul class="help">
-      <li><kbd>WASD</kbd>/arrows move, <kbd>Q E Z C</kbd> diagonals, or click a tile. On a phone, press and hold a button to see what it does.</li>
-      <li>Walk into an enemy to attack. <kbd>1</kbd>–<kbd>8</kbd> use abilities.</li>
-      <li><kbd>H</kbd> health potion, <kbd>M</kbd> mana potion, <kbd>T</kbd> escape scroll (back to town with what you've found, only with no enemies in sight), <kbd>B</kbd> your bag (swap gear for free; the dungeon waits while it's open), <kbd>N</kbd> the minimap, <kbd>J</kbd> your objectives.</li>
-      <li>A spare weapon can go in your off hand. Your weapon hits add 40% of its damage, but you give up a shield or tome to do it.</li>
-      <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. Walk into people to talk.</li>
-      <li>Mana comes back from kills, the stairs and some abilities, never from walking around or waiting. Health doesn't come back on its own.</li>
-      <li>Armor takes a share off every hit, less against tougher monsters, and never more than 60%. Every hit still does at least 1.</li>
-      <li>In town: your cottage holds your gear, the training hall your classes and talents, the market sells potions and gear and reforges it, and the board by the market has quests.</li>
+      <li><kbd>WASD</kbd> or the arrow keys move you, with <kbd>Q E Z C</kbd> for diagonals, or click (or tap) where you want to go. On a phone, press and hold a button on the bar to see what it does.</li>
+      <li>Walk into an enemy to hit it. <kbd>1</kbd>–<kbd>8</kbd> use your abilities.</li>
+      <li><kbd>H</kbd> drinks a Health Potion and <kbd>M</kbd> a Mana Potion. <kbd>T</kbd> reads an Escape Scroll, which takes you home with everything you've found, but only once there are no enemies in sight. <kbd>B</kbd> opens your bag, where changing gear is free and the dungeon waits for you. <kbd>N</kbd> shows or hides the minimap, and <kbd>J</kbd> your objectives.</li>
+      <li>A spare weapon can go in your off hand instead of a shield or tome, and adds 40% of its damage to your weapon hits.</li>
+      <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. To talk to someone, walk into them; people here are used to it.</li>
+      <li>Mana comes back from kills, from the stairs and from a few abilities, never from wandering around or waiting. Health doesn't come back by itself at all, which is what the potions are for.</li>
+      <li>Armor knocks a share off every hit you take, up to 60%. Tougher monsters get more of each hit through, and every hit does at least 1.</li>
+      <li>In town, your cottage holds your gear and the training hall is where you set up classes and talents. The market sells potions and gear, and reforges it, and the job board next to it has work.</li>
     </ul>
-    <p class="muted small">Your game saves as you go, every turn in a dungeon too: close the page mid-run and you'll pick up on the same turn. A fall is saved the moment it happens, so reloading won't undo it. The Save slots button in town goes back to the title screen, where you can switch slots or delete one.</p>`;
+    <p class="muted small">The game saves as you go, every turn in a dungeon included, so if you close the page mid-run you'll pick up on the same turn. A fall is saved the moment it happens, though, so reloading won't get you out of one. To switch or delete save slots, use the Save slots button in town.</p>`;
 }
 
 function itemHtml(it, buttons = '', note = '') {
@@ -323,7 +323,7 @@ function questsHtml() {
   const takeable = id => (s.bounties || []).some(b => b.dungeon === id && !b.taken);
   const tabs = open.map(id => [id, `${D.dungeons[id].name.replace(/^The /, '')}${takeable(id) ? ' !' : ''}`]);
   return `<div class="hcols board">
-    <div>${handInHtml() || '<h3>Ready to hand in</h3><p class="muted small">Nothing yet. Finished jobs wait here for you to hand them in.</p>'}</div>
+    <div>${handInHtml() || '<h3>Ready to hand in</h3><p class="muted small">Nothing to hand in yet. Finish a job and it waits here for you.</p>'}</div>
     <div><h3>Special</h3>${specialHtml()}</div>
     <div><h3>Dungeon jobs</h3>${tabs.length ? `<div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${boardTab === id ? 'on' : ''}" data-btab="${esc(id)}">${esc(name)}</button>`).join('')}</div>
       ${jobsHtml(boardTab)}` : '<p class="muted small">Nothing posted yet.</p>'}</div></div>`;
@@ -355,7 +355,7 @@ function jobsHtml(d) {
       <p>${esc(bountyText(b))}${b.taken && b.kind === 'hunt' ? ` <span class="muted">${b.progress} / ${b.count}</span>` : ''}</p>
       <p class="muted small">Reward: ${esc(rw(bountyReward(b)))}</p>
       ${b.taken ? '<span class="muted small">Taken</span>' : `<button data-take="${esc(b.uid)}">Take it</button>`}</div>` : `<p class="muted small">${empty}</p>`}`;
-  return `<p class="muted small">Take a job and it shows up in your objectives. Progress counts even on a run you don't survive.</p>
+  return `<p class="muted small">Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly.</p>
     ${card('Quick job', bs.find(b => b.kind === 'hunt'), "A new one goes up next time you're in town.")}
     ${card('Big job', bs.find(b => b.kind === 'clear'), s.clears?.[d] ? "A new one goes up next time you're in town." : `Clear ${D.dungeons[d].name.replace(/^The /, 'the ')} once and there'll be work clearing it again.`)}
     <h4>Found inside</h4>${f ? `<div class="quest"><b>${esc(f.kind === 'return' ? `The ${f.npc.name}` : `The ${f.item}`)}</b>
@@ -399,13 +399,13 @@ function hallHtml() {
   const slots = [tile('adventurer', 'Always with you'), ...[0, 1, 2].map(i => i >= open
     ? `<div class="hslot shut"><span class="muted small">Slot ${i + 1}</span><span class="muted small">Opens after your ${['first', 'second', 'third'][i]} dungeon clear</span></div>`
     : s.active[i] ? tile(s.active[i], `Slot ${i + 1}`, `<button class="x" data-unslot="${esc(s.active[i])}" title="Take out of the slot" aria-label="Take ${esc(D.classes[s.active[i]].name)} out">✕</button>`)
-    : `<div class="hslot empty"><span class="muted small">Slot ${i + 1}</span><span class="muted">Empty. Pick a class and put it here.</span></div>`)];
+    : `<div class="hslot empty"><span class="muted small">Slot ${i + 1}</span><span class="muted">Empty. Pick a class from the list to fill it.</span></div>`)];
   const list = ids.map(id => { const c = D.classes[id], have = id === 'adventurer' || s.unlocked.includes(id), i = s.active.indexOf(id);
     const tag = id === 'adventurer' ? 'always' : i >= 0 ? `slot ${i + 1}` : have ? '' : 'locked';
     return `<button class="hcls ${hallSel === id ? 'sel' : ''} ${have ? '' : 'locked'}" data-pick="${esc(id)}"><span class="dot" style="background:${esc(c.color)}"></span>
       <span class="grow">${esc(c.name)}${have ? ` ${lvl(id)}` : ''}</span>${tag ? `<span class="muted small">${tag}</span>` : ''}</button>`; }).join('');
-  const hint = s.unlocked.length ? "Flip through with the arrow keys. A benched class keeps its level, and you can swap whenever you're in town."
-    : "For now you're just an Adventurer. Clear the Goblin Warren to unlock your first class.";
+  const hint = s.unlocked.length ? "The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level."
+    : "For now you're just an Adventurer, which is about as impressive as it sounds. Clear the Goblin Warren and you'll get your first proper class.";
   return `<div class="hslots">${slots.join('')}</div>
     <div class="hcols">
       <div><h3>Classes</h3><div class="hlist">${list}</div><p class="muted small">${hint}</p><div class="hbuilds">${buildsHtml()}</div></div>
@@ -420,11 +420,11 @@ function hallActions(id) {
   const s = G.save, open = slotCount(s), c = D.classes[id];
   if (id === 'adventurer') return '';
   if (!s.unlocked.includes(id)) { const q = unlockQuest(id);
-    return `<div class="note small">Not yours yet. ${q ? `It comes from the quest "${esc(q.name)}".` : ''}</div>`; }
+    return `<div class="note small">Not yours yet. ${q ? `You'll get it from the quest "${esc(q.name)}".` : ''}</div>`; }
   if (s.active.includes(id)) return `<div class="row"><button data-unslot="${esc(id)}">Take ${esc(c.name)} out</button></div>`;
   if (!open) return `<div class="note small">Your first slot opens after your first dungeon clear.</div>`;
   if (s.active.length < open) return `<div class="row"><button class="big" data-slotin="${esc(id)}">Put ${esc(c.name)} in slot ${s.active.length + 1}</button></div>`;
-  return `<div class="row wrap"><span class="muted small">Slots are full. Swap for</span>${s.active.map((a, i) =>
+  return `<div class="row wrap"><span class="muted small">Your slots are full. Swap it in for</span>${s.active.map((a, i) =>
     `<button data-swap="${esc(id)}:${i}">${esc(D.classes[a].name)}</button>`).join('')}</div>`;
 }
 
@@ -445,7 +445,7 @@ function buildsHtml() {
   return `<h3>Builds</h3>
     ${list.length ? list.map((b, i) => `<div class="build row ${buildOf(b) === now ? 'on' : ''}">
       <button class="grow" data-bload="${i}" title="${esc(buildPreview(b).bar)}">${esc(b.name)}<br><span class="muted small">${esc(buildPreview(b).line)}</span></button>
-      <button class="link" data-bdel="${i}">Delete</button></div>`).join('') : '<p class="muted small">Nothing saved yet. Saving keeps your classes, talent points and ability bar under a name so you can come back to them.</p>'}
+      <button class="link" data-bdel="${i}">Delete</button></div>`).join('') : '<p class="muted small">No builds yet. Save one and your classes, talents and ability bar are kept under a name, so you can switch back in one click.</p>'}
     <form class="row wrap" id="bsave"><input id="bname" maxlength="24" placeholder="Name this build" aria-label="Build name"><button>Save</button></form>`;
 }
 // What a saved build is, at a glance: its classes and where its talent points
@@ -473,13 +473,13 @@ function barHtml() {
     ${act === 'remove' ? '✕' : '+'} ${esc(a.name)} <span class="muted">${a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`}</span></button>`;
   return `<div class="chips">${on.map(a => chip(a, 'remove')).join('') || '<span class="muted">Empty</span>'}</div>
     ${off.length ? `<p class="muted small">Not on the bar:</p><div class="chips">${off.map(a => chip(a, 'add')).join('')}</div>` : ''}
-    <p class="muted small">Keys 1–8 follow this order.</p>`;
+    <p class="muted small">Keys 1–8 go left to right.</p>`;
 }
 
 function talentsHtml(charLvl, pick) {
   const s = G.save, total = pointsTotal(s, charLvl), left = total - spentAll(s);
   const has = D.talents.trees[pick], live = treeIds(s);
-  const later = has ? '' : `<p class="note small">The ${esc(D.classes[pick].name)} tree comes later. Here's the Adventurer's.</p>`;
+  const later = has ? '' : `<p class="note small">The ${esc(D.classes[pick].name)} doesn't have a talent tree yet. Here's the Adventurer's in the meantime.</p>`;
   const shown = has ? pick : 'adventurer', idle = !live.includes(shown);
   const trees = [shown].map(tree => {
     const n = spentIn(s, tree), rk = s.talents[tree] || {};
@@ -500,7 +500,7 @@ function talentsHtml(charLvl, pick) {
   const why = s.testTalents ? 'Testing: the full pool is on.'
     : charLvl < D.talents.firstLevel ? `Your first point comes at character level ${D.talents.firstLevel}.` : `One point per character level from level ${D.talents.firstLevel}.`;
   return `<h3>Talents <span class="muted">· ${left} of ${total} points left</span></h3>
-    <p class="muted small">${why} A tier opens once you've spent enough points in that tree. Respec is free here in town.</p>
+    <p class="muted small">${why} Each tier opens once you've put enough points into the tree. Changing your mind is free, as long as you're in town.</p>
     <label class="row small"><input type="checkbox" id="testtalents" ${s.testTalents ? 'checked' : ''}> Testing: give me all ${D.talents.maxPoints} points</label>
     ${later}${idle ? `<p class="note small">Put ${esc(D.classes[shown].name)} in a slot to spend points here.</p>` : ''}${trees}`;
 }
@@ -667,13 +667,13 @@ function draw() {
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
       <small>${a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
-    <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with what you\'ve found. Only with no enemies in sight."' : ''}><kbd>${esc(c.key)}</kbd>
+    <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found. Only works with no enemies in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
     `<button class="ab item ${G.save.minimap ? 'on' : ''}" data-map="1"><kbd>N</kbd><b>Map</b></button>` +
     (onStairs ? `<button class="ab go" data-go="1"><kbd>Enter</kbd><b>${r.portal ? 'Go home' : 'Descend'}</b></button>` : '');
-  $('prompt').textContent = targeting ? `${targeting.name}: ${reach(targeting).toLowerCase()}. Pick a direction (keys or click), Esc to cancel.` : '';
+  $('prompt').textContent = targeting ? `${targeting.name}: ${reach(targeting).toLowerCase()}. Pick a direction with the keys or a click, or Esc to cancel.` : '';
   $('prompt').hidden = !targeting;
   $('log').innerHTML = r.log.slice(-6).map(l => `<div class="${l.cls}">${esc(l.msg)}</div>`).join('');
   const tr = trackHtml();
@@ -849,11 +849,11 @@ function tipFor(b) {
     return `<b>${esc(a.name)}</b> <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>`;
   }
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
-    const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Leave the dungeon now and keep everything you found.';
+    const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found. Only works with no enemies in sight.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
-  if (b.dataset.map) return '<b>Map</b><div>Show or hide the minimap: where you\'ve been, what you\'ve spotted, and enemies in sight.</div>';
+  if (b.dataset.map) return '<b>Map</b><div>Shows or hides the minimap, which keeps track of where you\'ve been, the stairs and anything else you\'ve spotted, and any enemies in sight right now.</div>';
   if (b.dataset.bag) return '<b>Bag</b><div>What you\'re wearing and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
-  if (b.dataset.wait) return '<b>Wait</b><div>Skip a turn. Nothing comes back while you wait.</div>';
+  if (b.dataset.wait) return '<b>Wait</b><div>Let a turn go by. Waiting doesn\'t bring back Health or mana, so it\'s mostly for letting enemies come to you.</div>';
   return '';
 }
 function showTip(b) {
@@ -987,11 +987,11 @@ function renderBag() {
   $('modal').className = 'page';
   $('modal').innerHTML = `<div class="card place bag">
     <div class="place-head"><h2>Bag</h2><span class="muted">${esc(r.dungeon.name)} · floor ${r.floor + 1}</span><span class="purse"><b>${r.gold}</b> gold found</span><button id="closebag">Back to the dungeon${touchy ? '' : ' <kbd>B</kbd>'}</button></div>
-    <p class="muted small">The dungeon waits while your bag is open, and changing gear is free. If you fall, what you found is lost and your gear goes back to what you wore in.</p>
+    <p class="muted small">Take your time. Nothing moves while your bag is open, and changing gear is free. If you fall, everything you found on this run is lost and you're back in whatever you wore in.</p>
     <div class="hcols home">
       <div class="hworn"><h3>Wearing</h3>${dollHtml(bagSel, 'bsel')}</div>
       <div class="hstash"><h3>Found this run <span class="muted">· ${r.bag.length} item${r.bag.length === 1 ? '' : 's'}</span></h3>
-        ${r.bag.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing yet. Gear you pick up goes here.</p>'}
+        ${r.bag.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing yet. Pick up some gear and it\'ll show up here.</p>'}
         <h3>Potions and scrolls</h3><div class="pots">${pots}</div>
         <h3>${esc(G.save.name || 'You')}</h3>${statFacts()}</div>
       <div class="hdetail">${bagDetail()}</div>
@@ -1006,10 +1006,10 @@ function bagDetail() {
     const slot = bagSel.slice(5), it = worn(slot);
     if (!it) return `<h3>${esc(SLOT_NAMES[slot])}</h3><p class="muted small">Nothing here. Pick something you found that fits this slot.</p>`;
     return `<h3>Wearing · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, G.save.equip[slot] ? `<button data-boff="${esc(slot)}">Take off</button>` : '')}
-      ${G.save.equip[slot] ? '' : '<p class="muted small">Your first sword. It comes back whenever your weapon slot is empty.</p>'}`;
+      ${G.save.equip[slot] ? '' : '<p class="muted small">The sword you showed up with. Leave your weapon slot empty and it\'s back in your hand.</p>'}`;
   }
   const it = r.bag.find(i => i.uid === bagSel);
-  if (!it) return `<h3>Item</h3><p class="muted small">Pick something you're wearing or something you found to look at it here, next to what it would replace.</p>`;
+  if (!it) return `<h3>Item</h3><p class="muted small">Pick something you're wearing or something you found and it shows up here, next to whatever it would replace.</p>`;
   const now = slotsFor(it).map(sl => worn(sl) ? `<div class="vs"><p class="muted small">Now in your ${esc(HAND[sl]?.toLowerCase() || SLOT_NAMES[sl].toLowerCase())}</p>${itemHtml(worn(sl))}</div>` : '').join('');
   return `<h3>Found this run</h3>${itemHtml(it, equipButtons(it, 'wear', 'Put on'), compares(it))}${now}`;
 }
@@ -1056,7 +1056,7 @@ function startSlot(n, fresh) {
     catch (err) { console.error(err); G.run = null; G.save.equip = snap.startEquip || G.save.equip; writeSave(G.save);
       showTown("Your last run couldn't be picked back up after an update, so you're back in town. Sorry about that."); return; }
   }
-  showTown(fresh ? 'Welcome to Millbrook. Your cottage is right here: pop in and tell us who you are.' : '');
+  showTown(fresh ? 'Welcome to Millbrook. That\'s your cottage right there, so pop in and tell us who you are.' : '');
 }
 
 $('title').addEventListener('click', e => {

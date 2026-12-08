@@ -82,6 +82,10 @@ decision record; my habits go here.
   more than a couple of milliseconds, tell the user it's time for the
   split-save tidy-up in the ideas backlog. Browsers allow about 5 MB for
   all three slots together.
+- **Check syntax as modules.** `node --check js/x.js` passes files that
+  break in the browser (it doesn't parse them as ES modules). Use
+  `node --input-type=module --check < js/x.js` for every file. Text edits
+  are the usual cause: an apostrophe added inside a single-quoted string.
 - **Look before committing UI.** Serve it locally, drive it with
   Playwright, screenshot desktop and phone sizes, and look at the
   screenshots.

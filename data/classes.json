@@ -34,7 +34,7 @@
       {"id": "charge", "name": "Charge", "level": 10, "mana": 5, "cooldown": 5, "shape": "charge", "range": 5, "power": 1.5, "stun": 1,
         "desc": "Rush up to 5 tiles to the first enemy in a line, then hit it hard and stun it for a turn." },
       {"id": "bloodlust", "name": "Bloodlust", "level": 8, "quest": true, "mana": 6, "cooldown": 12, "shape": "self", "bloodlust": {"turns": 6, "heal": 2, "mana": 1},
-        "desc": "For 6 turns, every hit you land heals 2 and gives 1 mana. Later this comes from a quest that needs Warrior level 8. It's open for now so you can try it." }
+        "desc": "For 6 turns, every hit you land heals 2 and gives 1 mana. Eventually this comes from a quest that needs Warrior level 8. Until then it's free to try." }
     ]
   },
   "pyromancer": {
@@ -54,7 +54,7 @@
       {"id": "wildfire", "name": "Wildfire", "level": 10, "mana": 6, "cooldown": 6, "shape": "wildfire", "spread": {"dmg": 2, "turns": 3},
         "desc": "Every Burning enemy you can see takes all its remaining Burn damage at once, and the fire spreads to whatever is standing next to it." },
       {"id": "firestorm", "anim": "fire", "name": "Firestorm", "level": 8, "quest": true, "mana": 14, "cooldown": 12, "shape": "ball", "range": 6, "radius": 2, "damage": [6, 10], "burn": {"dmg": 3, "turns": 3},
-        "desc": "Everything in a 5x5 area takes heavy damage and starts Burning. Later this comes from a quest that needs Pyromancer level 8. It's open for now so you can try it." }
+        "desc": "Everything in a 5x5 area takes heavy damage and starts Burning. Eventually this comes from a quest that needs Pyromancer level 8. Until then it's free to try." }
     ]
   },
   "mage": {
@@ -62,7 +62,7 @@
     "color": "#7a9cff",
     "perLevel": {"spell": 0.12, "mana": 0.08},
     "passive": {"spellPct": 0.15},
-    "passiveText": "Your spells do 15% more damage. A spell is any ability with its own damage, as opposed to a weapon hit.",
+    "passiveText": "Your spells do 15% more damage. A spell is any ability that does its own damage instead of hitting with your weapon.",
     "role": "Big damage from far away, and not much else. Fragile, and goes through mana fast, so bring a class that makes some.",
     "abilities": [
       {"id": "missile", "anim": "magic", "name": "Magic Missile", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 7, "damage": [4, 6],
@@ -94,7 +94,7 @@
       {"id": "renew", "name": "Renew", "level": 10, "mana": 7, "cooldown": 6, "shape": "self", "regen": {"amount": 2, "turns": 6},
         "desc": "Heal 2 Health a turn for 6 turns, plus a third of your spell damage." },
       {"id": "consecrate", "name": "Consecrate", "level": 8, "quest": true, "mana": 8, "cooldown": 10, "shape": "ground", "radius": 1, "ground": {"dmg": 3, "turns": 5},
-        "desc": "Bless the ground around you (3x3) for 5 turns. Enemies standing on it take 3 holy damage a turn, plus your spell damage. Later this comes from a quest that needs Priest level 8. It's open for now so you can try it." }
+        "desc": "Bless the ground around you (3x3) for 5 turns. Enemies standing on it take 3 holy damage a turn, plus your spell damage. Eventually this comes from a quest that needs Priest level 8. Until then it's free to try." }
     ]
   }
 }
