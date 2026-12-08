@@ -1552,3 +1552,14 @@ The designer's list, all done:
 - Open: the Priest has no mana income either. Priest alone in Briarwood
   6.1 runs (3.95 with the same 1-per-spell-hit), Mage and Priest in
   Greyvein about 7. Raised with the designer.
+
+## Target arrow, job badge, job wording (2026-12-08)
+
+- Setting `arrow` ('off' default): a small amber arrow over the enemy
+  Auto would go for: with a bow, bowTargets()[0]; else an adjacent enemy;
+  else the enemy at the end of Auto's path. Hidden while aiming.
+- Job board dungeon tabs: a round amber badge instead of " !".
+- Wording: "Bring the X back to town" (was "Get the X home alive"); the
+  pick-up log is just "New job: ..." with no "It pays once..." tail, and
+  the board card drops the same sentence. The designer flagged that "It
+  pays once you're out of the dungeon" construction as LLM-ish.

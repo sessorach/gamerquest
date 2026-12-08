@@ -233,6 +233,13 @@ export function render(cv, aim, now = performance.now()) {
     if (mo.weak) { ctx.fillStyle = '#c8a0ff'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('v', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.95); }
     if (mo.stun > 0) { ctx.fillStyle = '#ffe680'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('z', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.2); }
   }
+  // The target arrow (a setting): a small arrow pointing down at whoever Auto would go for.
+  const mk = view.mark;
+  if (mk && r.monsters.includes(mk)) {
+    const cx = mk.x * ts - ox + ts / 2, top = mk.y * ts - oy - ts * 0.08, w = ts * 0.2;
+    ctx.fillStyle = '#ffd25a'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx - w, top - w * 1.2); ctx.lineTo(cx + w, top - w * 1.2); ctx.lineTo(cx, top); ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.lineWidth = 1;
+  }
   const [plx, ply] = lungeOffset(r, null, now);
   thing(r.p.x + plx, r.p.y + ply, playerCell(), '#4fe3c1', '@', 0.84, '#04121f'); // teal: no item or monster uses it
 

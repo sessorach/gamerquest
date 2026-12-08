@@ -377,13 +377,13 @@ function questsHtml() {
   if (gateShut(s)) return '<p class="muted">Nothing posted yet. The Guard Captain is standing right there, though, and looks like he wants a word.</p>';
   const open = Object.keys(D.dungeons).filter(id => dungeonOpen(s, id) && B_JOBS(id));
   if (!open.includes(boardTab)) boardTab = open[0];
-  // A tab with a job you can take gets a !.
+  // A tab with a job you can take gets a badge.
   const takeable = id => (s.bounties || []).some(b => b.dungeon === id && !b.taken);
-  const tabs = open.map(id => [id, `${D.dungeons[id].name.replace(/^The /, '')}${takeable(id) ? ' !' : ''}`]);
+  const tabs = open.map(id => [id, D.dungeons[id].name.replace(/^The /, ''), takeable(id)]);
   return `<div class="hcols board">
     <div>${handInHtml() || '<h3>Ready to hand in</h3><p class="muted small">Nothing to hand in yet. Finish a job and it waits here for you.</p>'}</div>
     <div><h3>Special</h3>${specialHtml()}</div>
-    <div><h3>Dungeon jobs</h3>${tabs.length ? `<div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${boardTab === id ? 'on' : ''}" data-btab="${esc(id)}">${esc(name)}</button>`).join('')}</div>
+    <div><h3>Dungeon jobs</h3>${tabs.length ? `<div class="chips tabs">${tabs.map(([id, name, fresh]) => `<button class="chip ${boardTab === id ? 'on' : ''}" data-btab="${esc(id)}">${esc(name)}${fresh ? '<span class="jobmark" title="Jobs to take" aria-label="Jobs to take">!</span>' : ''}</button>`).join('')}</div>
       ${jobsHtml(boardTab)}` : '<p class="muted small">Nothing posted yet.</p>'}</div></div>`;
 }
 const B_JOBS = id => (G.save.bounties || []).some(b => b.dungeon === id) || G.save.found?.[id];
@@ -417,7 +417,7 @@ function jobsHtml(d) {
     ${card('Quick job', bs.find(b => b.kind === 'hunt'), "A new one goes up next time you're in town.")}
     ${card('Big job', bs.find(b => b.kind === 'clear'), s.clears?.[d] ? "A new one goes up next time you're in town." : `Clear ${D.dungeons[d].name.replace(/^The /, 'the ')} once and there'll be work clearing it again.`)}
     <h4>Found inside</h4>${f ? `<div class="quest"><b>${esc(f.kind === 'return' ? `The ${f.npc.name}` : `The ${f.item}`)}</b>
-      <p>${esc(foundText(f))} It pays once you're out of the dungeon alive.</p>
+      <p>${esc(foundText(f))}</p>
       <p class="muted small">Reward: ${esc(rw(bountyReward({ dungeon: d, kind: 'objective' })))}</p></div>`
       : '<p class="muted small">Nothing yet. Somebody down there usually needs a hand.</p>'}`;
 }
@@ -830,7 +830,7 @@ function trackHtml() {
     const fl = `Floor ${o.floor + 1}`;
     const line = o.kind === 'return'
       ? o.got ? `Take the ${o.item} back to the ${o.npc.name}.` : o.met ? `Find the ${o.item} for the ${o.npc.name} (${fl.toLowerCase()}).` : null
-      : o.got ? `Get the ${o.item} home alive.` : G.save.found?.[here] ? `Find the ${o.item} again (${fl.toLowerCase()}) and get it home.` : null;
+      : o.got ? `Bring the ${o.item} back to town.` : G.save.found?.[here] ? `Find the ${o.item} again (${fl.toLowerCase()}) and bring it back to town.` : null;
     // Not met or found yet: just a placeholder, so the list stays short.
     rows.push(line ? `<li class="obj">${esc(line)}</li>` : '<li class="obj"><i>Undiscovered</i></li>');
   }
@@ -839,6 +839,7 @@ function trackHtml() {
 
 function paint() {
   if (!G.run) { if (G.town && renderTown($('cv'), G.town) && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); return; }
+  view.mark = settings.arrow === 'on' && !targeting ? autoTarget() : null;
   const busy = render($('cv'), targeting && { a: targeting, hover: hoverDir, at: aimAt });
   if (pending && !playing()) { const fn = pending; pending = null; act(fn); return; }
   if ((busy || pending) && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); });
@@ -1131,6 +1132,22 @@ function autoLoop() {
   }
   autoTimer = setTimeout(autoLoop, 40);
 }
+// The enemy Auto would go for next (for the target arrow): the nearest one a
+// bow can reach, else one next to you, else the one at the end of its path.
+function autoTarget() {
+  const r = G.run;
+  if (!r || r.over) return null;
+  const shot = bowTargets()[0];
+  if (shot) return shot;
+  const m = r.map, idx = (x, y) => y * m.w + x, foes = r.monsters.filter(o => r.vis[idx(o.x, o.y)]);
+  if (!foes.length) return null;
+  const next = foes.find(o => Math.max(Math.abs(o.x - r.p.x), Math.abs(o.y - r.p.y)) === 1);
+  if (next) return next;
+  const at = new Set(foes.map(o => idx(o.x, o.y)));
+  const path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && r.seen[idx(x, y)] && (!monAt(x, y) || at.has(idx(x, y))), [r.p.x, r.p.y], foes.map(o => [o.x, o.y]));
+  return path?.length ? monAt(...path.at(-1)) : null;
+}
+
 // The next step for Auto, as [dx, dy], or null when there's nothing to do.
 function autoStep() {
   const r = G.run, m = r.map, idx = (x, y) => y * m.w + x;
@@ -1365,6 +1382,9 @@ const SETTINGS = [
     ['on', 'On', 'Hold F or the Auto button and it plays until you let go.'],
     ['careful', 'Careful', 'The same, except that with an enemy in sight it takes one turn per press.'],
     ['off', 'Off', 'No Auto button, and F does nothing.']] },
+  { key: 'arrow', name: 'Target arrow', options: [
+    ['off', 'Off', 'No arrow.'],
+    ['on', 'On', 'A small arrow over the enemy Auto would go for next: with a bow, the nearest one you can shoot; otherwise one next to you, or the nearest one it would walk up to.']] },
 ];
 function openSettings() {
   autoStop(); walking = null; settingsOpen = true; $('tip').hidden = true;

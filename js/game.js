@@ -405,12 +405,12 @@ function pickUp(it) {
   if (it.quest) {
     r.qitems[it.quest] = 1; emit(null, it.name, '#ff9a4a');
     const [id] = Object.entries(D.quests).find(([, q]) => q.goal.item === it.quest);
-    log(`You pick up the ${it.name}. Get it home to the ${handInTo(id)?.name || 'job board'}.`, 'loot');
+    log(`You pick up the ${it.name}. Bring it back to ${handInTo(id) ? `the ${handInTo(id).name}` : 'the job board'}.`, 'loot');
   }
   else if (it.objective) {
     const o = r.objective, first = !G.save.found?.[r.dungeonId];
     o.got = true; emit(null, it.name, '#ff9a4a');
-    log(o.kind === 'home' ? `You pick up the ${it.name}. ${first ? o.text : 'Get it home this time.'}` : `You pick up the ${it.name}.`, 'loot');
+    log(o.kind === 'home' ? `You pick up the ${it.name}. ${first ? o.text : 'Bring it back to town this time.'}` : `You pick up the ${it.name}.`, 'loot');
     if (o.kind === 'home' && first) takeJob(o);
   }
   else if (it.gold) {
@@ -450,7 +450,7 @@ function claim(rw, label, objective = false) {
 function takeJob(o) {
   const r = R(), s = G.save, { got, done, reward, ...job } = o;
   (s.found ||= {})[r.dungeonId] = { ...job, met: true };
-  log(`New job: ${o.kind === 'return' ? `the ${o.npc.name}'s ${o.item}` : `get the ${o.item} home`}. It pays once you're out of the dungeon.`, 'loot');
+  log(`New job: ${o.kind === 'return' ? `find the ${o.npc.name}'s ${o.item}` : `bring the ${o.item} back to town`}.`, 'loot');
   saveRun();
 }
 

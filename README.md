@@ -128,3 +128,6 @@ Settled the core design, then built a first playable dungeon run.
 - Bows. A bow is two-handed and hits about like a one-hander (3–6 at item level 5), and it turns your basic attack into a shot: click or tap any enemy in sight within 5 tiles, with no wall or bush in the way, and you shoot it for full damage. Clicking an enemy out of reach just says "out of range" (or "no clear shot") over you, and never walks you toward it. Walking into an enemy still hits it for full damage. Auto shoots the nearest enemy in reach instead of walking up to it. The bow's description says how far it shoots.
 - The Mage gets mana back from its spells: every enemy a spell hits gives 1 mana, once the spell's cost is paid. A Mage on its own should now clear the Briarwood in two or three tries, like a Warrior.
 - Greyvein's monsters hit 15% harder, to keep a first clear at two or three tries.
+- New setting, Target arrow (off by default): a small arrow over the enemy Auto would go for next.
+- Dungeon tabs on the job board show a round badge when there's a job to take, instead of a plain "!".
+- Job wording: a found job reads "Bring the Old Locket back to town" in your objectives, and picking one up just logs "New job: bring the Old Locket back to town." The job board no longer adds "It pays once you're out of the dungeon alive."

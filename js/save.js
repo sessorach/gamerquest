@@ -9,8 +9,9 @@ export const useSlot = n => { slot = n; };
 
 // Settings belong to whoever's playing, not to a character, so there's one
 // set for every save slot. auto: 'on' (hold to play), 'careful' (one turn
-// per press once an enemy is in sight) or 'off' (no Auto button).
-const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on' };
+// per press once an enemy is in sight) or 'off' (no Auto button). arrow:
+// 'on' marks the enemy Auto would go for next.
+const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off' };
 export function loadSettings() {
   try { return { ...SETTINGS_DEFAULT, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return { ...SETTINGS_DEFAULT }; }
 }

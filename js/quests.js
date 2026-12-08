@@ -105,5 +105,5 @@ export function pickObjective(dungeonId, s) {
 // A found job in words, for the board and the objectives list.
 export function foundText(o) {
   return o.kind === 'return' ? `Find the ${o.npc.name}'s ${o.item} on floor ${o.floor + 1} and give it back.`
-    : `Find the ${o.item} on floor ${o.floor + 1} again and get it home.`;
+    : `Find the ${o.item} on floor ${o.floor + 1} again and bring it back to town.`;
 }
