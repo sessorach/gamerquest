@@ -64,8 +64,8 @@
     "name": "Mage",
     "color": "#7a9cff",
     "perLevel": {"spell": 0.12, "mana": 0.08},
-    "passive": {"spellPct": 0.15},
-    "passiveText": "Your spells do 15% more damage. A spell is any ability that does its own damage instead of hitting with your weapon.",
+    "passive": {"spellPct": 0.15, "manaOnSpellHit": 1},
+    "passiveText": "Your spells do 15% more damage, and each enemy a spell hits gives you 1 mana back. A spell is any ability that does its own damage instead of hitting with your weapon.",
     "role": "Big damage from far away, and not much else. Fragile, and goes through mana fast, so bring a class that makes some.",
     "abilities": [
       {"id": "missile", "anim": "magic", "name": "Magic Missile", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 7, "damage": [4, 6],

@@ -69,7 +69,7 @@ export function computeStats(s) {
   const weapon = s.equip?.weapon || { damage: unarmedDamage() }; // bare hands
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
-    crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, spellAll: 0,
+    crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, manaOnSpellHit: 0, spellAll: 0,
     wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, fireHit: 0, manaOnKill: 0, abilities: [],
     range: D.gear.bases[s.equip?.weapon?.base]?.range || 0 }; // a bow's reach for basic attacks
   let armor = 0, spell = 0;
@@ -97,6 +97,7 @@ export function computeStats(s) {
     // Spell damage from any class powers every spell, so casters can stack classes.
     spell += (p.spell || 0) * L;
     st.manaOnHurt += c.passive?.manaOnHurt || 0;
+    st.manaOnSpellHit += c.passive?.manaOnSpellHit || 0;
     st.burningPct += c.passive?.burningPct || 0;
     st.healing += c.passive?.healing || 0;
     st.spellPct += c.passive?.spellPct || 0;
@@ -540,6 +541,8 @@ function strikeOnce(m, power, fixed, fx = {}) {
   wake(m);
   emit(m, crit ? `${d}!` : `${d}`, crit ? '#ffb347' : '#ffffff', 'hit');
   log(`${crit ? 'Critical! ' : ''}You hit the ${name(m)} for ${d}.`, crit ? 'crit' : '');
+  // The Mage's passive: mana back from every spell hit, paid once the spell's cost is.
+  if (fixed) R().refund = (R().refund || 0) + G.stats.manaOnSpellHit;
   if (m.hp <= 0) { kill(m); return true; }
   if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); emit(m, 'stunned', '#ffe680'); }
   if (fx.burn) ignite(m, burnWith(fx));
@@ -802,6 +805,7 @@ export function useAbility(a, dir) {
   }
   if (!done) return false;
   r.mana -= a.mana;
+  if (r.refund) { gainMana(r.refund); r.refund = 0; }
   if (a.cooldown) r.cds[a.id] = a.cooldown + 1;
   if (a.killRecharge) r.kcds[a.id] = a.killRecharge;
   return endTurn();

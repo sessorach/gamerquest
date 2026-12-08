@@ -1532,3 +1532,23 @@ The designer's list, all done:
   tools/bot.mjs: START=<weapon base> starts with that weapon equipped;
   BOW=1 always prefers a bow.
 - Sprite: Kenney cell [37, 6].
+
+## Mage mana, bot fix, Greyvein retune (2026-12-08)
+
+- Diagnosis: with kills giving no mana, the Mage had no income at all.
+  Mage alone in Briarwood: 13 runs to first clear, 18% of turns wanting a
+  spell it couldn't afford. Free spells: 1.0 runs.
+- Bot fix: when its best attack couldn't be afforded the bot gave up and
+  walked into melee, instead of casting the best affordable one. Now it
+  does the latter (and still counts the starved turn). This alone took the
+  Mage to 4.15 and made the Warrior and Greyvein a little easier.
+- Mage passive gains manaOnSpellHit 1: each enemy a spell hits refunds 1
+  mana, paid after the spell's cost so it isn't lost at full mana. Tried:
+  1 per spell kill (3: 6.2 runs, 5: 3.4) but that's the mana-on-kill
+  saved for an engine class; 4 per spell crit (9.4); cheaper Magic Missile
+  (no real change). Result: Mage alone in Briarwood 2.26.
+- Greyvein monster damage x1.15 (kobold, slinger, spider, skeleton, ghoul,
+  spirit, abbot). Warrior and Mage 1.66 -> 2.32; Warrior and Priest 2.71.
+- Open: the Priest has no mana income either. Priest alone in Briarwood
+  6.1 runs (3.95 with the same 1-per-spell-hit), Mage and Priest in
+  Greyvein about 7. Raised with the designer.

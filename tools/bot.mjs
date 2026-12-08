@@ -60,17 +60,19 @@ function turn() {
   const fire = vis.filter(m => m.burn).reduce((t, m) => t + m.burn.dmg * m.burn.turns, 0);
   if (fire >= 10) { const w = abs.find(a => a.shape === 'wildfire' && ready(a)); if (w) return g.useAbility(w); }
   // Score each attack ability by expected damage over enemies it would hit.
-  let best = null, bestScore = 0;
+  let best = null, bestScore = 0, bestReady = null, bestReadyScore = 0;
+  // Keeps both the best attack and the best one there's mana for.
+  const offer = (cand, sc) => { if (sc > bestScore) { best = cand; bestScore = sc; } if (ready(cand[0]) && sc > bestReadyScore) { bestReady = cand; bestReadyScore = sc; } };
   const avgDmg = a => !a.damage && !a.power ? a.burn.dmg * a.burn.turns : a.damage ? (a.damage[0] + a.damage[1]) / 2 + st.spellAll + (a.burn ? a.burn.dmg * a.burn.turns : 0) : g.avgWeapon(st) * (a.power || 1);
   for (const a of abs) {
     if (a.shape === 'self') continue;
-    if (a.shape === 'sight') { const n = vis.length; if (n && avgDmg(a) * n > bestScore) { best = [a]; bestScore = avgDmg(a) * n; } continue; }
-    if (a.shape === 'around') { const n = adj.length; if (n && (n >= 2 || a.burn) && avgDmg(a) * n > bestScore) { best = [a]; bestScore = avgDmg(a) * n; } continue; }
+    if (a.shape === 'sight') { const n = vis.length; if (n) offer([a], avgDmg(a) * n); continue; }
+    if (a.shape === 'around') { const n = adj.length; if (n && (n >= 2 || a.burn)) offer([a], avgDmg(a) * n); continue; }
     if (g.aimed(a)) {
       for (const t of g.targetsFor(a)) {
         let n = a.shape === 'ball' ? g.blast(a, t).hits.length : 1;
         if (a.shape === 'line' && a.burn && t.burn) n *= 0.5;
-        if (n && avgDmg(a) * n > bestScore) { best = [a, t]; bestScore = avgDmg(a) * n; }
+        if (n) offer([a, t], avgDmg(a) * n);
       }
       continue;
     }
@@ -80,11 +82,13 @@ function turn() {
       else if (a.shape === 'pierce') n = g.abilityPath(a, d).tiles.filter(([x, y]) => g.monAt(x, y)).length;
       else { const t = g.abilityPath(a, d).target; n = t ? 1 : 0; if (t && a.burn && t.burn) n *= 0.5; }
       if (a.shape === 'charge' && adj.length) n = 0;
-      if (n && avgDmg(a) * n > bestScore) { best = [a, d]; bestScore = avgDmg(a) * n; }
+      if (n) offer([a, d], avgDmg(a) * n);
     }
   }
   const basic = g.avgWeapon(st);
+  // The best attack overall; if it can't be afforded, count that and use the best one that can.
   if (best && (bestScore > basic * 1.1 || !adj.length)) { if (want(best[0])) return g.useAbility(best[0], best[1]); }
+  if (bestReady && (bestReadyScore > basic * 1.1 || !adj.length)) return g.useAbility(bestReady[0], bestReady[1]);
   // A bow shoots the nearest enemy it can reach rather than closing in.
   if (st.range) { const t = g.bowTargets()[0]; if (t) return g.shootAt(t); }
   if (adj.length) { const t = adj.sort((a, b) => a.hp - b.hp)[0]; return g.move(t.x - p.x, t.y - p.y); }
