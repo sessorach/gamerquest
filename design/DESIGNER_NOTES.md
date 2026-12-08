@@ -1483,3 +1483,21 @@ The designer's list, all done:
   objective) are the name in bold green with a tick as the bullet, then
   "Ready for turn-in". Who to hand it to is left to the board and the town
   markers. A bring quest's item in hand reads "Get the X home."
+
+## Aimed shots, Guard and Warrior mana, dungeon hand-ins on death (2026-12-08)
+
+- 'line' and 'ball' abilities target an enemy: anything visible within
+  range (Chebyshev, like monster archers) with no WALL or BUSH tile on the
+  Bresenham line between (enemies in between don't block). A direction key
+  picks the nearest target within 45 degrees of it. UI: the ability key
+  marks the nearest target; click/tap one, press the key again or Enter to
+  fire, Tab cycles. 'charge', 'pierce' and 'blink' stay eight-way.
+- Warrior passive: a hit fully soaked by Guard also gives manaOnHurt.
+  Bot: Briarwood (Warrior) 1.95 before, 2.16 after; Greyvein (Warrior and
+  Mage) 2.44 before, 2.23 after. All noise-level, inside 2-3.
+- Run objectives of kind 'return' are claimed as normal quests once handed
+  over to the NPC, so a death keeps them. 'home' objectives (carry it out)
+  still pay only on getting home.
+- Found while testing: a Briarwood run with only the Mage out (Adventurer
+  plus Mage) takes about 12.7 runs to first clear in the bot, before and
+  after the aiming change. Raised with the designer.

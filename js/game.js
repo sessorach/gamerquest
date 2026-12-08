@@ -460,7 +460,8 @@ function talkObjective() {
   if (o.got) {
     log(`You hand over the ${o.item}. ${npc.name}: ${o.thanks}`, 'good'); say(npc, o.thanks);
     o.done = true; r.onpc = null;
-    claim(o.reward, `Helped the ${npc.name}`, true);
+    // Handed over in person, so it's done even if you fall on the way out.
+    claim(o.reward, `Helped the ${npc.name}`);
     return endTurn();
   }
   if (!o.met) { o.met = true; log(`${npc.name}: ${o.offer}`, 'big'); say(npc, o.offer); takeJob(o); return true; }
@@ -641,12 +642,39 @@ function gainXp(xp) {
 
 // The tiles an aimed ability passes over in one direction, stopping at a wall
 // or at the first enemy (the target). Shared by the rules and the aiming preview.
-// A ball explodes on the target, or at the end of its path, hitting everything
-// within its radius.
-export function blast(a, dir) {
-  const { tiles, target } = abilityPath(a, dir);
-  if (!tiles.length) return { center: null, hits: [] };
-  const c = target ? { x: target.x, y: target.y } : { x: tiles.at(-1)[0], y: tiles.at(-1)[1] };
+// Shots and balls aim at an enemy, not a direction: anyone you can see within
+// range, with no wall or bush on the line between you.
+export const aimed = a => a.shape === 'line' || a.shape === 'ball';
+// The tiles a shot crosses from (x0, y0) to (x1, y1), both ends left out.
+export function shotLine(x0, y0, x1, y1) {
+  const tiles = [], dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0), sx = Math.sign(x1 - x0), sy = Math.sign(y1 - y0);
+  let err = dx - dy, x = x0, y = y0;
+  for (;;) {
+    const e2 = 2 * err;
+    if (e2 > -dy) { err -= dy; x += sx; }
+    if (e2 < dx) { err += dx; y += sy; }
+    if (x === x1 && y === y1) return tiles;
+    tiles.push([x, y]);
+  }
+}
+const clearShot = (from, to) => shotLine(from.x, from.y, to.x, to.y).every(([x, y]) => { const t = R().map.t[y * R().map.w + x]; return t !== WALL && t !== BUSH; });
+// Everyone an aimed ability could hit, nearest first. from: where you'd stand
+// (the bot tries tiles); away from where you are, sight is the clear line alone.
+export function targetsFor(a, from = R().p) {
+  const r = R(), here = from === r.p, dist = m => Math.max(Math.abs(m.x - from.x), Math.abs(m.y - from.y));
+  return r.monsters.filter(m => dist(m) <= a.range && (!here || r.vis[m.y * r.map.w + m.x]) && clearShot(from, m))
+    .sort((m, n) => dist(m) - dist(n) || m.hp - n.hp);
+}
+// The target a direction key points at: the nearest within 45 degrees of it.
+export function targetToward(a, [dx, dy]) {
+  const r = R(), want = Math.atan2(dy, dx);
+  const off = m => { const d = Math.abs(Math.atan2(m.y - r.p.y, m.x - r.p.x) - want); return Math.min(d, 2 * Math.PI - d); };
+  return targetsFor(a).filter(m => off(m) <= Math.PI / 4 + 1e-9).sort((m, n) => off(m) - off(n) > 0.3 ? 1 : off(n) - off(m) > 0.3 ? -1 : 0)[0] || null;
+}
+// A ball explodes on its target, hitting everything within its radius.
+export function blast(a, target) {
+  if (!target) return { center: null, hits: [] };
+  const c = { x: target.x, y: target.y };
   return { center: c, hits: R().monsters.filter(m => Math.abs(m.x - c.x) <= a.radius && Math.abs(m.y - c.y) <= a.radius) };
 }
 
@@ -666,14 +694,18 @@ export function abilityPath(a, [dx, dy]) {
   return { tiles, target };
 }
 
+// dir: a direction [dx, dy], or for an aimed ability, the enemy to aim at
+// (a direction then picks the nearest target that way).
 export function useAbility(a, dir) {
   const r = R();
+  let aim = null;
+  if (aimed(a) && dir) aim = Array.isArray(dir) ? targetToward(a, dir) : targetsFor(a).includes(dir) ? dir : null;
   if (a.locked) { log(`${a.name}: ${a.gate.toLowerCase()}.`); return false; }
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
   const fx = { stun: a.stun, burn: a.burn, guard: a.guard, bonus: G.stats.spellAll };
-  const [dx, dy] = dir || [0, 0];
+  const [dx, dy] = Array.isArray(dir) ? dir : [0, 0];
   let done = false;
   if (a.shape === 'self') {
     if (a.heal) healAbility(a.heal + fx.bonus);
@@ -705,8 +737,8 @@ export function useAbility(a, dir) {
     for (const m of lit) { const d = m.burn.dmg * m.burn.turns; m.burn = null; hurt(m, d, '#ff8a3a'); }
     done = true;
   } else if (a.shape === 'ball') {
-    const { hits, center } = blast(a, dir);
-    if (!hits.length) { log('Nothing in the blast.'); return false; }
+    const { hits, center } = blast(a, aim);
+    if (!aim) { log(dir && !Array.isArray(dir) ? 'No clear shot at that.' : 'No target that way.'); return false; }
     log(`${a.name} explodes!`);
     shot(a.anim || 'magic', r.p, center);
     ring(center, a.radius, a.anim === 'fire' ? '#ff8a3a' : '#a8c0ff');
@@ -749,8 +781,8 @@ export function useAbility(a, dir) {
     strike(m, a.power, a.damage, fx);
     done = true;
   } else if (a.shape === 'line' || a.shape === 'charge') {
-    const { tiles, target } = abilityPath(a, dir);
-    if (!target) { log('No target that way.'); return false; }
+    const { tiles, target } = a.shape === 'charge' ? abilityPath(a, dir) : { tiles: [], target: aim };
+    if (!target) { log(a.shape === 'line' && dir && !Array.isArray(dir) ? 'No clear shot at that.' : 'No target that way.'); return false; }
     if (a.shape === 'charge') { for (let i = 0; i < tiles.length - 1; i++) stepTo(r.p.x + dx, r.p.y + dy); lunge(r.p, target); }
     else shot(a.anim || 'magic', r.p, target);
     // An ability with no hit (Immolate) only sets its target alight.
@@ -928,7 +960,8 @@ function monsterAttack(m, shot = false) {
     const soak = Math.min(r.ward, dmg);
     r.ward -= soak; dmg -= soak;
     emit(null, `guarded ${soak}`, '#bfe0ff');
-    if (!dmg) { log(`Your Guard soaks up the ${name(m)}'s hit.`, 'good'); return; }
+    // A hit your Guard soaks still counts as a hit for the Warrior's mana.
+    if (!dmg) { gainMana(G.stats.manaOnHurt); log(`Your Guard soaks up the ${name(m)}'s hit.`, 'good'); return; }
   }
   r.hp -= dmg;
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true;
@@ -954,6 +987,7 @@ export function endRun(kind) {
     r.claims = r.claims.filter(c => !c.objective);
     r.questLog = r.questLog.filter(m => !lost.some(l => m.startsWith(l)));
     if (lost.length) r.questLog.push(`Lost with you: ${lost.join(', ')}. That'll need doing again.`);
+    if (r.objective?.done) delete s.found?.[r.dungeonId]; // handed over in the dungeon: nothing left to do
   } else {
     s.potions = { ...r.pack };
     r.questLog = r.questLog.map(m => m.replace('Get home, then hand', 'Hand')); // you're home now

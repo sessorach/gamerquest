@@ -3,7 +3,7 @@
 // colour from the data. If the sheet hasn't loaded, things fall back to
 // lettered discs and plain coloured tiles.
 import { D, STAMP } from './data.js';
-import { G, DIRS, abilityPath, blast, monAt } from './game.js';
+import { G, DIRS, abilityPath, monAt, aimed, targetsFor, shotLine } from './game.js';
 import { WALL, BUSH } from './map.js';
 
 export const view = { ts: 32, ox: 0, oy: 0 };
@@ -406,7 +406,8 @@ export function drawMinimap(cv, r) {
 
 // Every direction the ability could go, like a sea mine's spikes, with the
 // hovered one bright and its target marked.
-function drawAim(ctx, { a, hover }, ts, ox, oy) {
+function drawAim(ctx, { a, hover, at }, ts, ox, oy) {
+  if (aimed(a)) { drawTargets(ctx, a, at, ts, ox, oy); return; }
   for (const d of DIRS) {
     const { tiles, target } = abilityPath(a, d), on = hover && hover[0] === d[0] && hover[1] === d[1];
     for (const [x, y] of tiles) {
@@ -415,15 +416,21 @@ function drawAim(ctx, { a, hover }, ts, ox, oy) {
       ctx.fillRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4);
       if (on) { ctx.strokeStyle = hit ? '#ff6a50' : '#ffd25a'; ctx.lineWidth = 2; ctx.strokeRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4); ctx.lineWidth = 1; }
     }
-    // A ball shows its blast area on the hovered direction.
-    if (on && a.shape === 'ball') {
-      const { center } = blast(a, d);
-      if (center) {
-        const k = a.radius;
-        ctx.fillStyle = 'rgba(255,110,40,.3)';
-        ctx.fillRect((center.x - k) * ts - ox, (center.y - k) * ts - oy, (2 * k + 1) * ts, (2 * k + 1) * ts);
-      }
-    }
+  }
+}
+
+// An aimed ability: every enemy it could hit gets a faint box, and the picked
+// one a bright box, the line the shot takes, and for a ball its blast.
+function drawTargets(ctx, a, at, ts, ox, oy) {
+  const p = G.run.p, box = (x, y, fill, line) => { ctx.fillStyle = fill; ctx.fillRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4);
+    if (line) { ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.strokeRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4); ctx.lineWidth = 1; } };
+  for (const m of targetsFor(a)) box(m.x, m.y, m === at ? 'rgba(255,80,60,.5)' : 'rgba(255,80,60,.18)', m === at ? '#ff6a50' : 'rgba(255,106,80,.6)');
+  if (!at) return;
+  for (const [x, y] of shotLine(p.x, p.y, at.x, at.y)) box(x, y, 'rgba(255,210,90,.2)');
+  if (a.shape === 'ball') {
+    const k = a.radius;
+    ctx.fillStyle = 'rgba(255,110,40,.25)';
+    ctx.fillRect((at.x - k) * ts - ox, (at.y - k) * ts - oy, (2 * k + 1) * ts, (2 * k + 1) * ts);
   }
 }
 

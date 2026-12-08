@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tierNeeds, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, abilityDesc, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
+  interact, abilityDesc, aimed, targetsFor, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 // Your settings (save.js), shared by every save slot.
@@ -18,7 +18,7 @@ import { straightPath } from './path.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-let targeting = null, hoverDir = null, walking = null, raf = 0, lastHp = null;
+let targeting = null, aimAt = null, hoverDir = null, walking = null, raf = 0, lastHp = null;
 
 const KEYS = {
   ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0],
@@ -781,7 +781,10 @@ function draw() {
     (settings.auto === 'off' ? '' : `<button class="ab item" data-auto="1"><kbd>F</kbd><b>Auto</b></button>`) +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
     (onStairs ? `<button class="ab go" data-go="1"><kbd>Enter</kbd><b>${r.portal ? 'Go home' : 'Descend'}</b></button>` : '');
-  $('prompt').textContent = targeting ? `${targeting.name}: ${reach(targeting).toLowerCase()}. Pick a direction with the keys or a click, or Esc to cancel.` : '';
+  const key = targeting && abilities().indexOf(targeting) + 1;
+  $('prompt').textContent = !targeting ? '' : aimed(targeting)
+    ? `${targeting.name}: ${touchy ? 'tap an enemy to aim at it' : `click an enemy, or press ${key ? `${key} or ` : ''}Enter for the marked one (Tab for the next)`}. Esc to cancel.`
+    : `${targeting.name}: ${reach(targeting).toLowerCase()}. Pick a direction with the keys or a click, or Esc to cancel.`;
   $('prompt').hidden = !targeting;
   $('game').classList.add('run');
   // The panels: minimap (N) top left over the objectives (J), the log (L) top right.
@@ -836,7 +839,7 @@ function trackHtml() {
 
 function paint() {
   if (!G.run) { if (G.town && renderTown($('cv'), G.town) && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); return; }
-  const busy = render($('cv'), targeting && { a: targeting, hover: hoverDir });
+  const busy = render($('cv'), targeting && { a: targeting, hover: hoverDir, at: aimAt });
   if (pending && !playing()) { const fn = pending; pending = null; act(fn); return; }
   if ((busy || pending) && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); });
 }
@@ -848,9 +851,9 @@ function reach(a) {
     wildfire: 'Every Burning enemy you can see',
     ground: `The ${a.radius * 2 + 1}x${a.radius * 2 + 1} ground around you`,
     melee: 'An enemy next to you, in the direction you pick',
-    line: `The first enemy in a straight line, up to ${a.range} tiles`,
+    line: `Any enemy you can see within ${a.range} tiles, with no wall or bush in the way`,
     charge: `Rush along a straight line, up to ${a.range} tiles, to the first enemy`,
-    ball: `Explodes on the first enemy in a line, up to ${a.range} tiles, hitting a ${a.radius * 2 + 1}x${a.radius * 2 + 1} area`,
+    ball: `Explodes on any enemy you can see within ${a.range} tiles, hitting a ${a.radius * 2 + 1}x${a.radius * 2 + 1} area`,
     pierce: `Every enemy in a straight line, up to ${a.range} tiles`,
     blink: `Up to ${a.range} tiles in a straight line, past enemies`,
     sight: 'Every enemy you can see' }[a.shape];
@@ -871,9 +874,21 @@ function act(fn) {
 function pickAbility(i) {
   const a = abilities()[i];
   if (!a) return;
-  if (targeting === a) { targeting = null; draw(); return; }
-  if (needsDir(a) && !a.locked && !(G.run.cds[a.id] > 0) && !(G.run.kcds[a.id] > 0) && G.run.mana >= a.mana) { targeting = a; hoverDir = null; draw(); return; }
+  // Pressing an aimed ability again fires it at the picked enemy; anything else cancels.
+  if (targeting === a) { if (aimed(a) && aimAt) { fireAt(aimAt); return; } targeting = null; draw(); return; }
+  if (needsDir(a) && !a.locked && !(G.run.cds[a.id] > 0) && !(G.run.kcds[a.id] > 0) && G.run.mana >= a.mana) {
+    if (aimed(a)) { const ts = targetsFor(a); if (!ts.length) { log(`No enemy in range for ${a.name}.`); draw(); return; } aimAt = ts[0]; }
+    targeting = a; hoverDir = null; draw(); return;
+  }
   act(() => useAbility(a));
+}
+
+function fireAt(m) { const a = targeting; targeting = null; aimAt = null; act(() => useAbility(a, m)); }
+// Tab: the next enemy an aimed ability could hit.
+function nextTarget(step = 1) {
+  const ts = targetsFor(targeting);
+  if (!ts.length) return;
+  aimAt = ts[(ts.indexOf(aimAt) + step + ts.length) % ts.length]; paint();
 }
 
 function direction(d) {
@@ -903,7 +918,11 @@ document.addEventListener('keydown', e => {
   const d = KEYS[e.code];
   if (d) { e.preventDefault(); direction(d); return; }
   if (/^Digit[1-8]$/.test(e.code)) { e.preventDefault(); pickAbility(+e.code.slice(5) - 1); return; }
-  if (e.code === 'Escape') { targeting = null; draw(); return; }
+  if (e.code === 'Escape') { targeting = null; aimAt = null; draw(); return; }
+  if (targeting && aimed(targeting)) {
+    if (e.code === 'Tab') { e.preventDefault(); nextTarget(e.shiftKey ? -1 : 1); return; }
+    if ((e.code === 'Enter' || e.code === 'NumpadEnter') && aimAt) { e.preventDefault(); fireAt(aimAt); return; }
+  }
   if (targeting) return;
   if (e.code === 'KeyB') { e.preventDefault(); openBag(); return; }
   if (e.code === 'KeyN') { e.preventDefault(); toggleMap(); return; }
@@ -950,6 +969,7 @@ $('cv').addEventListener('click', e => {
   const rect = $('cv').getBoundingClientRect();
   const tx = Math.floor((e.clientX - rect.left + view.ox) / view.ts), ty = Math.floor((e.clientY - rect.top + view.oy) / view.ts);
   const dx = Math.sign(tx - r.p.x), dy = Math.sign(ty - r.p.y);
+  if (targeting && aimed(targeting)) { const m = targetsFor(targeting).find(o => o.x === tx && o.y === ty); if (m) fireAt(m); return; }
   if (targeting) { if (dx || dy) direction([dx, dy]); return; }
   if (!dx && !dy) { act(interact); return; }
   if (Math.abs(tx - r.p.x) <= 1 && Math.abs(ty - r.p.y) <= 1) { direction([dx, dy]); return; }
@@ -968,6 +988,7 @@ $('cv').addEventListener('mousemove', e => {
   if (!targeting || !G.run) return;
   const rect = $('cv').getBoundingClientRect();
   const tx = Math.floor((e.clientX - rect.left + view.ox) / view.ts), ty = Math.floor((e.clientY - rect.top + view.oy) / view.ts);
+  if (aimed(targeting)) { const m = targetsFor(targeting).find(o => o.x === tx && o.y === ty); if (m && m !== aimAt) { aimAt = m; paint(); } return; }
   const d = [Math.sign(tx - G.run.p.x), Math.sign(ty - G.run.p.y)];
   const next = d[0] || d[1] ? d : null;
   if (String(next) !== String(hoverDir)) { hoverDir = next; paint(); }

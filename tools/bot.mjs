@@ -66,10 +66,17 @@ function turn() {
     if (a.shape === 'self') continue;
     if (a.shape === 'sight') { const n = vis.length; if (n && avgDmg(a) * n > bestScore) { best = [a]; bestScore = avgDmg(a) * n; } continue; }
     if (a.shape === 'around') { const n = adj.length; if (n && (n >= 2 || a.burn) && avgDmg(a) * n > bestScore) { best = [a]; bestScore = avgDmg(a) * n; } continue; }
+    if (g.aimed(a)) {
+      for (const t of g.targetsFor(a)) {
+        let n = a.shape === 'ball' ? g.blast(a, t).hits.length : 1;
+        if (a.shape === 'line' && a.burn && t.burn) n *= 0.5;
+        if (n && avgDmg(a) * n > bestScore) { best = [a, t]; bestScore = avgDmg(a) * n; }
+      }
+      continue;
+    }
     for (const d of DIRS) {
       let n = 0;
       if (a.shape === 'blink') continue;
-      if (a.shape === 'ball') n = g.blast(a, d).hits.length;
       else if (a.shape === 'pierce') n = g.abilityPath(a, d).tiles.filter(([x, y]) => g.monAt(x, y)).length;
       else { const t = g.abilityPath(a, d).target; n = t ? 1 : 0; if (t && a.burn && t.burn) n *= 0.5; }
       if (a.shape === 'charge' && adj.length) n = 0;
@@ -87,7 +94,7 @@ function turn() {
       const x = home.x + dx, y = home.y + dy;
       if (!g.walkable(x, y) || g.monAt(x, y)) continue;
       r.p = { x, y };
-      const lined = ranged.some(a => DIRS.some(d => g.abilityPath(a, d).target));
+      const lined = ranged.some(a => g.aimed(a) ? g.targetsFor(a, { x, y }).length : DIRS.some(d => g.abilityPath(a, d).target));
       r.p = home;
       if (lined) return g.move(dx, dy);
     }
