@@ -165,7 +165,12 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .hcols.home { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); }
 @media (min-width: 1000px) { .dpair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .dnow > .vs:first-child { border-top: 0; margin-top: 0; } .dnow { border-left: 1px solid var(--line); padding-left: 20px; } }
 .hstash > .hdetail { border: 1px solid var(--line); border-radius: 8px; padding: 2px 14px 12px; margin: 4px 0 10px; background: #15110d; }
-.hcols.board, .hcols.market { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.hcols.market { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.boardpage { max-width: 1100px; margin: 0 auto; }
+.hcols.board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.handins { margin-bottom: 18px; padding-bottom: 6px; border-bottom: 1px solid var(--line, #3a3128); } .handins > h3 { margin-top: 4px; }
+.handins .hgrid .quest { border-top: 0; }
+.handins .hgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 20px; }
 #title { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
 .titlecard { width: min(560px, 100%); } .titlecard h1 { font-size: 44px; margin: 0; color: var(--amber); letter-spacing: .02em; }
 .slots { display: grid; gap: 10px; margin-top: 22px; }
@@ -178,7 +183,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .hcols.market { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
 .hcols.market .stock { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .hcols.market .stock .gear:nth-child(2) { border-top: 0; }
 .hcols.board > div > h3:first-child, .hcols.market > div > h3:first-child { margin-top: 4px; } .hcols .chips.tabs { margin: 4px 0 8px; } .hcols h4 { margin: 14px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #a99a84); }
-@media (max-width: 1000px) { .hcols.board, .hcols.market { grid-template-columns: 1fr 1fr; } .hcols.board > :first-child, .hcols.market > :first-child { grid-column: auto; } }
+@media (max-width: 1000px) { .hcols.market { grid-template-columns: 1fr 1fr; } .hcols.board > :first-child, .hcols.market > :first-child { grid-column: auto; } }
 @media (max-width: 700px) { .hcols.board, .hcols.market, .hcols.market .stock { grid-template-columns: 1fr; } }
 .wslots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .wslot .grow { min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
 .wslot { display: flex; align-items: center; gap: 10px; text-align: left; padding: 6px 10px; min-height: 52px; } .wslot.sel, .sitem.sel { outline: 2px solid var(--amber); outline-offset: 1px; }

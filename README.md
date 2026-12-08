@@ -133,3 +133,4 @@ Settled the core design, then built a first playable dungeon run.
 - Job wording: a found job reads "Bring the Old Locket back to town" in your objectives, and picking one up just logs "New job: bring the Old Locket back to town." The job board no longer adds "It pays once you're out of the dungeon alive."
 - Dungeon screen tidied: Guard shows in its own spot just left of the Health bar (empty when you have none), and the gold, items-found and class-level text is gone (it's all on the bag screen). Hover over the XP bars (or tap them) to see each class's level and XP to the next one.
 - The Wandering Scholar has a new line when you return the notebook, and speech bubbles can now break a long line into paragraphs.
+- Job board: anything ready to hand in now sits in a strip across the top (and the strip is gone when there's nothing), with Special and Dungeon jobs in two columns below. On wide screens the page stays a readable width instead of stretching across.

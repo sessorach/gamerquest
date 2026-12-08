@@ -1572,3 +1572,8 @@ The designer's list, all done:
   a small gap. The Scholar's hand-in line is the designer's own: "My book!
   Stupendous, ..." The designer's note: a scholar reaches for bigger, less
   common words; silly but grounded; a line break for readability.
+- Job board layout (2026-12-08): hand-ins go front and center in a strip
+  across the top, shown only when there's something to hand in; Special
+  and Dungeon jobs sit in two columns below, the page capped at 1100px.
+  The designer's notes: three columns looked spread out on a wide PC
+  screen, and they like jobs to hand in being front and center.

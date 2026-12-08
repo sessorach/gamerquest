@@ -364,13 +364,14 @@ function handInHtml() {
   if (!qs.length && !cs.length) return '';
   const rw = r => [r.xp ? `${r.xp} XP` : '', r.gold ? `${r.gold} gold` : ''].filter(Boolean).join(', ');
   const row = (name, reward, key) => `<div class="quest done"><b>✓ ${esc(name)}</b><p class="muted small">Reward: ${esc(reward)}</p><button data-handin="${esc(key)}">Hand in</button></div>`;
-  return `<h3>Ready to hand in</h3>
+  return `<div class="handins"><h3>Ready to hand in</h3><div class="hgrid">
     ${qs.map(id => row(D.quests[id].name, rewardText(D.quests[id]), `q:${id}`)).join('')}
-    ${cs.map((c, i) => row(c.name, rw(c.reward), `c:${i}`)).join('')}`;
+    ${cs.map((c, i) => row(c.name, rw(c.reward), `c:${i}`)).join('')}</div></div>`;
 }
 
-// The board, a full-screen page in three columns: what's ready to hand in,
-// story and unlock quests ('Special'), and each open dungeon's jobs in tabs.
+// The board, a full-screen page: what's ready to hand in across the top (only
+// when there is some), then story and unlock quests ('Special') beside each
+// open dungeon's jobs in tabs.
 let boardTab = null;
 function questsHtml() {
   const s = G.save;
@@ -380,11 +381,10 @@ function questsHtml() {
   // A tab with a job you can take gets a badge.
   const takeable = id => (s.bounties || []).some(b => b.dungeon === id && !b.taken);
   const tabs = open.map(id => [id, D.dungeons[id].name.replace(/^The /, ''), takeable(id)]);
-  return `<div class="hcols board">
-    <div>${handInHtml() || '<h3>Ready to hand in</h3><p class="muted small">Nothing to hand in yet. Finish a job and it waits here for you.</p>'}</div>
+  return `<div class="boardpage">${handInHtml()}<div class="hcols board">
     <div><h3>Special</h3>${specialHtml()}</div>
     <div><h3>Dungeon jobs</h3>${tabs.length ? `<div class="chips tabs">${tabs.map(([id, name, fresh]) => `<button class="chip ${boardTab === id ? 'on' : ''}" data-btab="${esc(id)}">${esc(name)}${fresh ? '<span class="jobmark" title="Jobs to take" aria-label="Jobs to take">!</span>' : ''}</button>`).join('')}</div>
-      ${jobsHtml(boardTab)}` : '<p class="muted small">Nothing posted yet.</p>'}</div></div>`;
+      ${jobsHtml(boardTab)}` : '<p class="muted small">Nothing posted yet.</p>'}</div></div></div>`;
 }
 const B_JOBS = id => (G.save.bounties || []).some(b => b.dungeon === id) || G.save.found?.[id];
 
