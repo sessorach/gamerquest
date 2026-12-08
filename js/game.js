@@ -561,7 +561,8 @@ function kill(m) {
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
   const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp));
   log(`The ${name(m)} dies. (+${xp} XP)`, 'good');
-  // A staff's mana on kill comes on top of the usual 1.
+  // Kills give no mana by themselves (tuning.manaPerKill is 0): that's for
+  // classes and staves to add.
   gainMana(D.tuning.manaPerKill + (G.stats.manaOnKill || 0));
   gainXp(xp);
   for (const b of [...(G.save.bounties || [])]) {

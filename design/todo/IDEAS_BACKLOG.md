@@ -26,6 +26,10 @@ declined" with a line on why.
   maps, or slow phones. The thing to get right: both parts must always
   agree (write the run part last, and treat a run part that doesn't match
   its slot as unreadable).
+- An "engine" class built around mana on kill (2026-12-08). Kills no
+  longer give everyone 1 mana (tuning.manaPerKill is 0, kept as a knob), so
+  mana on kill is free for a class passive or talents. Staves already have
+  it, as the one gear source.
 
 ## Reviewed and declined
 

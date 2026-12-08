@@ -1307,3 +1307,29 @@ and tinted sprites are cached). Nothing needed speeding up. Cleanups:
 - Dropped an unused import (ui.js) and an unused export (questState).
 - The dungeon bar and the hall share one "mana or level" label (abSub).
 - A tooltip no longer hangs around after the hall redraws under it.
+
+## No mana from kills; Warrior passive 2 (2026-12-08)
+
+The designer wants the baseline (what every character gets) kept small, so
+mana comes from the classes you pick. Kills gave everyone 1 mana; that's
+gone (tuning.manaPerKill 0), and mana on kill is saved for a coming "engine"
+class. What everyone still gets: 15% of max mana on the stairs down (more
+with Trailwise), the max-mana increase when you level up mid-run, and Mana
+Potions. The designer suggested trying the Warrior's passive at 2 mana per
+hit if mana felt short; it did, so it's in.
+
+Bot, 60 campaigns each, runs to first clear (and turns short of mana):
+
+| | Before | No kill mana | + Warrior 2 per hit |
+|---|---|---|---|
+| Warren, Adventurer | 2.72 (2.9%) | 3.00 (4.9%) | (no Warrior) |
+| Briarwood, Warrior | 2.48 (3.1%) | 3.37 and 3.02 (5%) | 2.33 and 2.15 (3.1%) |
+| Greyvein, Warrior | 1.55 | | 1.42 (2.9%) |
+| Greyvein, Mage | 2.17 (10.7%) | 3.37 (14.2%) | (no Warrior) |
+
+- The Warren is a touch harder for the Adventurer (3.0 runs), which still
+  fits "you'll probably fall to the Goblin Chief once or twice".
+- A lone caster feels it most: a Mage in Greyvein went from 2.17 to 3.37
+  runs. That's the point of the change (pair casters with a class that
+  makes mana), but if solo casting feels too starved, the levers are staff
+  mana on kill, the stairs share, or the engine class.

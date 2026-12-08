@@ -21,8 +21,8 @@
     "name": "Warrior",
     "color": "#d0704a",
     "perLevel": {"hp": 0.25, "armor": 0.1, "damage": 0.15},
-    "passive": {"manaOnHurt": 1},
-    "passiveText": "Gain 1 mana each time an attack hits you.",
+    "passive": {"manaOnHurt": 2},
+    "passiveText": "Gain 2 mana each time an attack hits you.",
     "role": "Hard to kill, and good at making enemies hit softer. Getting hit is how the Warrior makes mana, so it pairs well with a class that spends it.",
     "abilities": [
       {"id": "iron", "name": "Iron Strike", "level": 1, "mana": 4, "cooldown": 2, "shape": "melee", "power": 1.3, "guard": 0.5,

@@ -4,7 +4,7 @@
   "baseCrit": 0.05,
   "baseDodge": 0.03,
   "critMult": 2,
-  "manaPerKill": 1,
+  "manaPerKill": 0,
   "stairsHeal": 0.25,
   "stairsMana": 0.15,
   "xpCurve": [
