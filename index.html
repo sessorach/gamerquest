@@ -63,6 +63,15 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
 .ab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 74px; min-height: 58px; padding: 6px 8px; }
 .ab b { font-size: 12px; line-height: 1.1; } .ab small { font-size: 11px; color: #8fb3ff; }
 .ab.item small { color: var(--ink); } .ab.item { min-width: 54px; }
+.ab.tinted, .chip.tinted { background: color-mix(in srgb, var(--tint) 14%, #2a2219); border-color: color-mix(in srgb, var(--tint) 40%, var(--line)); box-shadow: inset 0 2px 0 color-mix(in srgb, var(--tint) 70%, transparent); }
+.hotbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.hab { border: 1px solid var(--line); border-radius: 6px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.hab.empty { border-style: dashed; background: none; cursor: default; color: var(--muted); justify-content: center; }
+.hab.over { outline: 2px solid var(--amber); outline-offset: 1px; } .hab.dragging, .chip.dragging { opacity: .3; }
+.chip[data-drag] { touch-action: none; }
+.hab .hx { position: absolute; top: 1px; right: 1px; padding: 0 4px; font-size: 10px; line-height: 14px; border: 0; background: none; color: var(--muted); }
+.hab .hx:hover { color: var(--ink); }
+.ghost { position: fixed; z-index: 60; pointer-events: none; opacity: .9; margin: 0; box-shadow: 0 6px 18px #000a; }
 .ab.locked { opacity: .4; } .ab.item.short { opacity: .45; } .ab.short b { color: #c98; } .ab.on { border-color: var(--amber); background: #3a2c16; }
 .ab em { position: absolute; inset: 0; display: grid; place-items: center; background: #000a; border-radius: 6px; font-style: normal; font-weight: 700; font-size: 20px; }
 .ab em.kills { font-size: 15px; }

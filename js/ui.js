@@ -435,10 +435,10 @@ function hallHtml() {
   const hint = s.unlocked.length ? "The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level."
     : "For now you're just an Adventurer, which is about as impressive as it sounds. Clear the Goblin Warren and you'll get your first proper class.";
   return `<div class="hslots">${slots.join('')}</div>
+    <div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().length} / ${BAR_SIZE}</span></h3>${barHtml()}</div>
     <div class="hcols">
       <div><h3>Classes</h3><div class="hlist">${list}</div><p class="muted small">${hint}</p><div class="hbuilds">${buildsHtml()}</div></div>
-      <div>${hallActions(hallSel)}${classCard(hallSel)}
-        <div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().length} / ${BAR_SIZE}</span></h3>${barHtml()}</div></div>
+      <div>${hallActions(hallSel)}${classCard(hallSel)}</div>
       <div class="talents">${talentsHtml(levelFor(s.totalXp), hallSel)}</div>
     </div>`;
 }
@@ -495,13 +495,40 @@ function loadBuild(b) {
   return `Loaded ${b.name}.${missing.length ? ` ${missing.map(id => D.classes[id].name).join(' and ')} isn't yours, so that slot is empty.` : ''}${had > total ? " It spends more talent points than you have, so they're all back in the pool." : ''}`;
 }
 
+// The hall's copy of the ability bar: eight numbered slots, tinted by class.
+// Drag a tile to another slot to swap them, onto an empty slot to move it to
+// the end, or off the bar to take it off. Abilities not on the bar sit below;
+// drag one onto a slot, or click it to add it at the end.
+const tint = a => `--tint:${D.classes[a.cls]?.color || '#888'}`;
+const abSub = a => a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`;
 function barHtml() {
   const on = abilities(), all = G.stats.abilities, off = all.filter(a => !on.includes(a));
-  const chip = (a, act) => `<button class="chip ${a.locked ? 'locked' : ''}" data-bar-${act}="${esc(a.id)}" title="${esc(a.desc)}">
-    ${act === 'remove' ? '✕' : '+'} ${esc(a.name)} <span class="muted">${a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`}</span></button>`;
-  return `<div class="chips">${on.map(a => chip(a, 'remove')).join('') || '<span class="muted">Empty</span>'}</div>
-    ${off.length ? `<p class="muted small">Not on the bar:</p><div class="chips">${off.map(a => chip(a, 'add')).join('')}</div>` : ''}
-    <p class="muted small">Keys 1–8 go left to right.</p>`;
+  const tiles = Array.from({ length: BAR_SIZE }, (_, i) => {
+    const a = on[i];
+    if (!a) return `<div class="ab hab empty" data-slot="${i}"><kbd>${i + 1}</kbd><small>Empty</small></div>`;
+    return `<div class="ab hab tinted ${a.locked ? 'locked' : ''}" data-slot="${i}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
+      <kbd>${i + 1}</kbd><b>${esc(a.name)}</b><small>${abSub(a)}</small><button class="hx" data-bar-remove="${esc(a.id)}" aria-label="Take ${esc(a.name)} off the bar">✕</button></div>`;
+  }).join('');
+  const chip = a => `<button class="chip tinted ${a.locked ? 'locked' : ''}" data-bar-add="${esc(a.id)}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
+    + ${esc(a.name)} <span class="muted">${abSub(a)}</span></button>`;
+  return `<div class="hotbar">${tiles}</div>
+    ${off.length ? `<p class="muted small">Not on the bar:</p><div class="chips">${off.map(chip).join('')}</div>` : ''}
+    <p class="muted small">Drag an ability onto a slot to put it there, or off the bar to take it off. Keys 1–8 go left to right.</p>`;
+}
+
+// Put ability id into bar slot i. A slot that's taken swaps with where the
+// ability came from (or sends the one there off the bar, if it came from
+// below); an empty slot puts it at the end, since the bar has no gaps.
+function barPlace(id, i) {
+  const s = G.save, bar = abilities().map(a => a.id), from = bar.indexOf(id);
+  if (i >= bar.length) { if (from >= 0) bar.splice(from, 1); else if (bar.length >= BAR_SIZE) return; bar.push(id); }
+  else if (from >= 0) [bar[from], bar[i]] = [bar[i], bar[from]];
+  else bar[i] = id;
+  s.bar = bar; writeSave(s); refresh();
+}
+function barTakeOff(id) {
+  const s = G.save;
+  s.bar = abilities().map(a => a.id).filter(x => x !== id); writeSave(s); refresh();
 }
 
 function talentsHtml(charLvl, pick) {
@@ -699,7 +726,7 @@ function draw() {
   const onStairs = (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) || (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y);
   $('bar').innerHTML = abilities().map((a, i) => {
     const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = r.mana < a.mana;
-    return `<button class="ab ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a ? 'on' : ''}" data-ab="${i}"
+    return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
       <small>${a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
@@ -882,10 +909,57 @@ $('cv').addEventListener('mousemove', e => {
   if (String(next) !== String(hoverDir)) { hoverDir = next; paint(); }
 });
 
+// Dragging abilities around the hall's bar. Pointer events, so it works with
+// a finger as well as a mouse; a press that doesn't move is still a click.
+let drag = null, dragClick = false;
+$('modal').addEventListener('pointerdown', e => {
+  const el = e.target.closest('[data-drag]');
+  if (!el || e.button > 0 || e.target.closest('.hx')) return;
+  drag = { id: el.dataset.drag, el, x: e.clientX, y: e.clientY, onBar: el.matches('.hab'), ghost: null };
+});
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (!drag.ghost) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    const r = drag.el.getBoundingClientRect(), g = drag.ghost = drag.el.cloneNode(true);
+    g.classList.add('ghost'); g.style.width = `${r.width}px`; g.style.height = `${r.height}px`;
+    drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
+    document.body.append(g); drag.el.classList.add('dragging'); showTip(null);
+  }
+  e.preventDefault();
+  drag.ghost.style.left = `${e.clientX - drag.dx}px`; drag.ghost.style.top = `${e.clientY - drag.dy}px`;
+  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-slot]');
+  document.querySelectorAll('.hab.over').forEach(x => x !== over && x.classList.remove('over'));
+  over?.classList.add('over');
+});
+function endDrag(e, drop) {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.ghost) return;
+  d.ghost.remove(); d.el.classList.remove('dragging');
+  dragClick = true; setTimeout(() => { dragClick = false; }, 0);
+  if (!drop) { refresh(); return; }
+  const at = document.elementFromPoint(e.clientX, e.clientY), slot = at?.closest('[data-slot]');
+  if (slot) barPlace(d.id, +slot.dataset.slot);
+  else if (d.onBar && !at?.closest('.hotbar')) barTakeOff(d.id);
+  else refresh();
+}
+addEventListener('pointerup', e => endDrag(e, true));
+addEventListener('pointercancel', e => endDrag(e, false));
+// The click that ends a drag isn't a click on the chip.
+$('modal').addEventListener('click', e => { if (dragClick) { dragClick = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+$('modal').addEventListener('pointerleave', () => showTip(null));
+// Hovering a tile or chip in the hall shows the same tooltip as the dungeon bar.
+$('modal').addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse' || drag?.ghost) return;
+  const el = e.target.closest('[data-tipab]');
+  showTip(el && !e.target.closest('.hx') ? el : null);
+});
+
 // Tooltips on the bar: what a button does, before you press it.
 function tipFor(b) {
-  if (b.dataset.ab) {
-    const a = abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
+  if (b.dataset.ab || b.dataset.tipab) {
+    const a = b.dataset.tipab ? G.stats.abilities.find(x => x.id === b.dataset.tipab) : abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
     const cost = a.locked ? a.gate : [`${a.mana} mana`, recharge(a)].join(' · ');
     return `<b>${esc(a.name)}</b> <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>`;
   }
@@ -905,7 +979,8 @@ function showTip(b) {
   if (tip.hidden) return;
   const br = b.getBoundingClientRect();
   tip.style.left = `${Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, br.left + br.width / 2 - tip.offsetWidth / 2))}px`;
-  tip.style.top = `${br.top - tip.offsetHeight - 8}px`;
+  const above = br.top - tip.offsetHeight - 8;
+  tip.style.top = `${above >= 8 ? above : br.bottom + 8}px`;
 }
 // A mouse shows the tooltip on hover. A finger has to press and hold, so a
 // quick tap just uses the button and nothing covers the map while you aim.

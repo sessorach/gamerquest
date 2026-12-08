@@ -96,3 +96,5 @@ Settled the core design, then built a first playable dungeon run.
 - Weapon abilities hit twice when dual wielding too, so a dual wielder triggers on-hit effects twice as often. Armor now counts against two-handers like everything else; they hit about 1.6 times as hard as a one-hander in one hit, so armor takes a smaller share.
 - The Tome is now a small caster offhand: a bit of spell damage, and spells hit 10% harder.
 - Staves give mana each time you kill something, on top of the usual 1. Only staves have it. Staves you already own get it too.
+- The training hall shows your ability bar as eight numbered slots, like the one in the dungeon. Drag an ability onto a slot to put it there (swapping with whatever was in it), or drag it off the bar to take it off. Abilities not on the bar sit underneath; drag one onto a slot or click it to add it.
+- Ability buttons are tinted with their class's colour, in the hall and in the dungeon.

@@ -1261,3 +1261,20 @@ harder; dual wielding is the one that triggers on-hit effects more.
 - Bot, Briarwood: Warrior 1.05 runs to first clear (77 of 80 first try).
   Mage forced into a staff 1.95 (was about 3.9). Mana on kill is the big
   difference; short-of-mana turns fell from about 11% to 7.6%.
+
+## Hall hotbar with drag and drop (2026-12-08)
+
+The designer asked for the 1-8 hotbar in the training hall, with drag and
+drop between slots and a slight tint by class.
+- The hall shows eight slots full width under the class slots. Drag a tile
+  onto another to swap them, off the bar to take it off. Abilities not on
+  the bar are chips underneath: drag onto a slot (the one there goes off the
+  bar) or click to add at the end. A small x on each tile also takes it off.
+- The bar still has no gaps (s.bar stays a plain list), so dropping on an
+  empty slot puts the ability at the end. Gaps would let you leave key 4
+  empty on purpose; worth it only if asked, since the bar, the keys, builds
+  and the bot all read the list as packed.
+- Pointer events rather than HTML drag and drop, so it works by touch too.
+  A press that doesn't move is still a click.
+- Tint: the class colour mixed 14% into the button background, a 40% border
+  and a thin top line. Same on the dungeon bar.
