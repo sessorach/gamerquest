@@ -1207,5 +1207,29 @@ them flat spell damage too, so they scale at higher levels.
   best for a bot; how it feels to a person is for the designer's playtest.
   Levers if it feels weak: a bigger spellPct, a staff-only "spells cost 1
   less mana", or more flat spell damage.
-- Open: how dual wielding and two-handers should differ (asked
-  2026-12-08). Today the only two-handers are staves.
+- Dual wielding vs two-handers: settled the same day (next section).
+
+## Dual wielding vs two-handed weapons (2026-12-08)
+
+The designer took the proposal (two-handers hit harder and ignore armor;
+dual wielding rolls each hand separately) and asked for dual wielding to be
+two separate attacks, so on-hit effects apply twice.
+- **Dual wielding:** a basic attack is two hits, the main hand and then the
+  off hand for half its damage (offhandWeaponShare, was 40% added into one
+  hit). Each hit rolls its own crit and the monster's dodge, loses armor
+  separately, and counts for on-hit effects. On-hit effects today:
+  Bloodlust's heal and mana, crits, the Pyromancer's +10% against Burning,
+  and fire on hit (only the Emberwood Staff has it, so far). Weapon
+  abilities stay one hit, with the off hand's half added in.
+- **Two-handed melee:** Greataxe (4-11 at level 5) and Maul (7-8), about
+  1.4x a one-hander, and their weapon hits ignore armor. No offhand.
+- How they fall out, at item level 8 against a level 9 Skeleton (3 armor),
+  damage per turn: one sword 3.5, sword and axe 5.4, maul 10.6, greataxe
+  8.7. Against unarmored enemies dual wielding comes out ahead. So:
+  dual wielding for soft targets and on-hit builds, a two-hander for
+  armored ones, a shield or tome for defence or mana.
+- A first try at 1.6x made two-handers about as good as dual wielding even
+  against unarmored enemies, so they came down to 1.4x.
+- Bot check (Warrior): Briarwood 1.18 runs to first clear (was 1.49), 131
+  of 150 on the first try; Greyvein 1.44 (was 1.41). The Briarwood is a
+  bit easier now, which fits "one clear should usually do it".

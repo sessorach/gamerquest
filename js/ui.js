@@ -262,7 +262,7 @@ function helpHtml() {
       <li><kbd>WASD</kbd> or the arrow keys move you, with <kbd>Q E Z C</kbd> for diagonals, or click (or tap) where you want to go. On a phone, press and hold a button on the bar to see what it does.</li>
       <li>Walk into an enemy to hit it. <kbd>1</kbd>–<kbd>8</kbd> use your abilities.</li>
       <li><kbd>H</kbd> drinks a Health Potion and <kbd>M</kbd> a Mana Potion. <kbd>T</kbd> reads an Escape Scroll, which takes you home with everything you've found, but only once there are no enemies in sight. <kbd>B</kbd> opens your bag, where changing gear is free and the dungeon waits for you. <kbd>N</kbd> shows or hides the minimap, and <kbd>J</kbd> your objectives.</li>
-      <li>A spare weapon can go in your off hand instead of a shield or tome, and adds 40% of its damage to your weapon hits.</li>
+      <li>A spare weapon can go in your off hand instead of a shield or tome. Then every basic attack is two hits, your main hand and then the off hand for half its damage, and each hit can crit or trigger anything that happens on a hit. Abilities add the off hand's half into their one hit. Two-handed weapons take both hands: a greataxe or maul hits much harder and ignores armor, and a staff is for casters.</li>
       <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. To talk to someone, walk into them; people here are used to it.</li>
       <li>Mana comes back from kills, from the stairs and from a few abilities, never from wandering around or waiting. Health doesn't come back by itself at all, which is what the potions are for.</li>
       <li>Armor knocks a share off every hit you take, up to 60%. Tougher monsters get more of each hit through, and every hit does at least 1.</li>
@@ -293,7 +293,7 @@ const compares = it => slotsFor(it).map(sl => compare(it, sl, slotsFor(it).lengt
 // hand adds when you're dual wielding (its share, rounded like a real hit).
 const offRange = st => st.offDmg ? st.offDmg.map(v => Math.round(D.gear.offhandWeaponShare * v)) : null;
 const dmgRange = st => { const o = offRange(st) || [0, 0]; return [st.dmg[0] + o[0], st.dmg[1] + o[1]]; };
-const dmgText = st => `${st.dmg[0]}–${st.dmg[1]}${st.offDmg ? `, plus ${offRange(st).join('–')} from your off hand` : ''}`;
+const dmgText = st => `${st.dmg[0]}–${st.dmg[1]}${st.offDmg ? `, then a second hit of ${offRange(st).join('–')} from your off hand` : ''}${st.ignoreArmor ? ', ignores armor' : ''}`;
 
 // What equipping this item would change, using the real stat math.
 function compare(it, slot = it.slot, where = '') {

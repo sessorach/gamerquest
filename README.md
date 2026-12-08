@@ -91,3 +91,5 @@ Settled the core design, then built a first playable dungeon run.
 - Two-handed weapons: wearing one takes off whatever's in your offhand, and putting something in your offhand takes the two-hander off.
 - Staves, a new two-handed weapon: they hit no harder than your bare hands, but add spell damage that grows with item level and make your spells hit 20% harder. The choice for a pure caster. The Emberwood Staff is one now too.
 - Comparing gear takes two-handers into account: it shows the offhand that would come off, and how much harder your spells would hit.
+- Dual wielding is now two attacks: every basic attack hits with your main hand, then your off hand for half its damage. Each hit crits on its own and counts for anything that happens on a hit, like Bloodlust. Abilities add the off hand's half into their one hit.
+- Two-handed weapons: the Greataxe and the Maul hit about 1.4 times as hard as a one-hander and ignore armor.

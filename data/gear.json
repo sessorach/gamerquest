@@ -1,5 +1,5 @@
 {
-  "note": "Item level = the level of the monster or floor it came from (bosses +1). Weapon damage is written at item level 5 and grows with the power curve P (see js/scale.js). A stat value is a number (always the same), {p: n} = n x P, {h: n} = n x the gentler mana curve, {base, per} = base + per x item level, or {base, every} = base + 1 every n item levels. A staff is two-handed and hits no harder than your bare hands (data/items.json, never scaled), but every staff adds spell damage that grows with item level (spell) and makes your spells hit harder (spellPct); it never rolls weapon-damage bonuses.",
+  "note": "Item level = the level of the monster or floor it came from (bosses +1). Weapon damage is written at item level 5 and grows with the power curve P (see js/scale.js). A stat value is a number (always the same), {p: n} = n x P, {h: n} = n x the gentler mana curve, {base, per} = base + per x item level, or {base, every} = base + 1 every n item levels. A staff is two-handed and hits no harder than your bare hands (data/items.json, never scaled), but every staff adds spell damage that grows with item level (spell) and makes your spells hit harder (spellPct); it never rolls weapon-damage bonuses. Dual wielding: a basic attack is two hits, the main hand then the off hand for offhandWeaponShare of its damage; abilities add that share into their one hit. Two-handed weapons (greataxe, maul) hit about 1.4x a one-hander and ignore armor.",
   "slots": [
     "weapon",
     "offhand",
@@ -10,7 +10,7 @@
     "ring",
     "amulet"
   ],
-  "offhandWeaponShare": 0.4,
+  "offhandWeaponShare": 0.5,
   "bases": {
     "shortsword": {
       "name": "Short Sword",
@@ -37,6 +37,28 @@
         5,
         6
       ],
+      "glyph": "/"
+    },
+    "greataxe": {
+      "name": "Greataxe",
+      "slot": "weapon",
+      "damage": [
+        4,
+        11
+      ],
+      "twoHanded": true,
+      "ignoreArmor": true,
+      "glyph": "/"
+    },
+    "maul": {
+      "name": "Maul",
+      "slot": "weapon",
+      "damage": [
+        7,
+        8
+      ],
+      "twoHanded": true,
+      "ignoreArmor": true,
       "glyph": "/"
     },
     "buckler": {

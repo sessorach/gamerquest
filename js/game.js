@@ -55,7 +55,8 @@ export function computeStats(s) {
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, spellAll: 0,
-    wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, fireHit: 0, abilities: [] };
+    wardOnHurt: 0, burningPct: 0, healing: 0, spellPct: 0, fireHit: 0, abilities: [],
+    ignoreArmor: !!D.gear.bases[weapon.base]?.ignoreArmor };
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   // Weapon damage bonuses stay with their own weapon.
@@ -467,17 +468,23 @@ function talk(npc) {
   return true;
 }
 
+// A basic attack. Dual wielding makes it two hits, main hand then off hand,
+// each with its own crit, dodge and armor, and each counts for on-hit effects.
 function basicAttack(m) {
   lunge(R().p, m);
-  strike(m, 1);
+  if (!G.stats.offDmg) { strike(m, 1); return; }
+  strike(m, 1, null, { hand: 'main' });
+  if (m.hp > 0 && R().monsters.includes(m)) { R().beat++; lunge(R().p, m); strike(m, 1, null, { hand: 'off' }); }
 }
 
-// One roll of your weapon damage: the main hand, plus a share of the offhand
-// weapon's damage if you're dual wielding.
-export function rollWeapon(st) {
-  let d = rint(st.dmg[0], st.dmg[1]);
-  if (st.offDmg) d += Math.round(D.gear.offhandWeaponShare * rint(st.offDmg[0], st.offDmg[1]));
-  return d;
+// One roll of your weapon damage. hand 'main' or 'off' rolls one hand (the
+// off hand at its share); otherwise it's the main hand plus the off hand's
+// share in one, which is what weapon abilities use.
+export function rollWeapon(st, hand) {
+  const main = () => rint(st.dmg[0], st.dmg[1]), off = () => Math.max(1, Math.round(D.gear.offhandWeaponShare * rint(st.offDmg[0], st.offDmg[1])));
+  if (hand === 'main' || !st.offDmg) return main();
+  if (hand === 'off') return off();
+  return main() + off();
 }
 export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear.offhandWeaponShare * (st.offDmg[0] + st.offDmg[1]) / 2 : 0);
 
@@ -486,13 +493,14 @@ export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear
 // plus their class's spell bonus (fx.bonus). No bonuses by monster type, by design.
 function strike(m, power, fixed, fx = {}) {
   if (m.def.dodge && chance(m.def.dodge)) { log(`The ${name(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
-  let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats) * power);
+  let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats, fx.hand) * power);
   if (fixed && G.stats.spellPct) d = Math.round(d * (1 + G.stats.spellPct));
   m.lastSpell = !!fixed;
   const crit = chance(G.stats.crit);
   if (crit) d = Math.round(d * D.tuning.critMult);
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
-  d = Math.max(1, d - (m.def.armor || 0));
+  // A two-handed weapon (greataxe, maul) ignores armor with its weapon hits.
+  d = Math.max(1, d - (!fixed && G.stats.ignoreArmor ? 0 : m.def.armor || 0));
   m.hp -= d;
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, Math.round(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   const bl = R().blood;
