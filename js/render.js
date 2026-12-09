@@ -301,7 +301,7 @@ export function render(cv, aim, now = performance.now()) {
     if (w !== r.npc && w !== r.onpc && w.glyph) thing(w.x, w.y, S.npcs[w.id] || S.npcs.traveller, w.color, w.glyph, 0.85);
     bubble(ctx, r.say, w.x * ts - ox + ts / 2, w.y * ts - oy, W);
   }
-  return busy;
+  return drawWipe(ctx, W, H, ts, r.p.x * ts - ox + ts / 2, r.p.y * ts - oy + ts / 2, now) || busy;
 }
 
 // The classic quest marker over someone's head: ! has something for you,
@@ -410,7 +410,55 @@ export function renderTown(cv, t, now = performance.now()) {
   for (const k of t.marks || []) marker(ctx, k.m, k.x * ts - ox, k.y * ts - oy, ts);
   sprite(playerCell(), '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');
   if (t.say) bubble(ctx, t.say, (t.say.x + 0.5) * ts - ox, t.say.y * ts - oy, W);
-  return !!t.fading && fadeIn(ctx, t, ts, ox, oy, now);
+  const fading = !!t.fading && fadeIn(ctx, t, ts, ox, oy, now);
+  return drawWipe(ctx, W, H, ts, t.p.x * ts - ox + ts / 2, t.p.y * ts - oy + ts / 2, now) || fading;
+}
+
+// Screen wipes between town and dungeons, drawn over everything in screen
+// tiles. 'in' uncovers the screen in a wave out from you; 'out' covers it,
+// the far edges first and you last, then stays dark until the next wipe or
+// clearWipe. kind 'diamond' is the usual one; 'checker' (Escape Scrolls)
+// fills a checkerboard, one colour of squares and then the other.
+const WIPE_MS = { in: 700, out: 650 };
+let wipe = null;
+export function startWipe(kind, dir, done = null) { wipe = { kind, dir, t0: null, done }; }
+export function clearWipe() { wipe = null; }
+export const wiping = () => !!wipe && !wipe.held;
+function drawWipe(ctx, W, H, ts, cx, cy, now) {
+  if (!wipe) return false;
+  wipe.t0 ??= now;
+  const k = Math.min(1, (now - wipe.t0) / WIPE_MS[wipe.dir]);
+  if (wipe.dir === 'in' && k >= 1) { const d = wipe.done; wipe = null; d?.(); return false; }
+  const n0x = Math.floor(-cx / ts) - 1, n1x = Math.ceil((W - cx) / ts) + 1, n0y = Math.floor(-cy / ts) - 1, n1y = Math.ceil((H - cy) / ts) + 1;
+  const reach = Math.max(-n0x, n1x) + Math.max(-n0y, n1y) + FADE_EDGE;
+  ctx.fillStyle = '#0b0908';
+  ctx.beginPath();
+  for (let y = n0y; y <= n1y; y++) for (let x = n0x; x <= n1x; x++) {
+    let cover;
+    if (wipe.kind === 'checker') {
+      // Each half of the board fills in its own half of the time, with a little ripple from you.
+      const half = (x + y) & 1, d = (Math.abs(x) + Math.abs(y)) / reach, t = Math.min(1, Math.max(0, (k * 2 - half - d * 0.4) / 0.6));
+      cover = wipe.dir === 'out' ? t : 1 - t;
+      if (cover <= 0) continue;
+      const px = cx + x * ts, py = cy + y * ts, r = cover * ts / 2 + 0.5;
+      ctx.rect(px - r, py - r, r * 2, r * 2);
+      continue;
+    }
+    const d = Math.abs(x) + Math.abs(y);
+    if (wipe.dir === 'in') { const front = (1 - (1 - k) ** 2) * reach; cover = (d - front + FADE_EDGE) / FADE_EDGE; }
+    else { const front = (1 - k ** 2) * reach; cover = (d - front + FADE_EDGE) / FADE_EDGE; }
+    cover = Math.min(1, Math.max(0, cover));
+    if (!cover) continue;
+    const px = cx + x * ts, py = cy + y * ts, r = cover * ts;
+    ctx.moveTo(px, py - r); ctx.lineTo(px + r, py); ctx.lineTo(px, py + r); ctx.lineTo(px - r, py); ctx.closePath();
+  }
+  ctx.fill();
+  if (wipe.dir === 'out' && k >= 1) {
+    ctx.fillRect(0, 0, W, H); // fully covered: hold it dark
+    if (!wipe.held) { wipe.held = true; const d = wipe.done; wipe.done = null; if (d) setTimeout(d, 0); }
+    return false;
+  }
+  return true;
 }
 
 // Arriving in town: every tile starts under a dark diamond, and the diamonds

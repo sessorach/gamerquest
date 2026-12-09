@@ -1856,3 +1856,10 @@ The designer's list, all done:
   item level, times 1.6 for each reroll since you last headed out
   (16g, 26g, 41g, 66g... at item level 3). Numbers in data/town.json
   "smith".
+- **Screen wipes (designer request).** Heading into a dungeon, a diamond
+  wipe closes over town (far edges first, you last) and then opens on the
+  dungeon's first floor, out from you. Falling or taking the portal home
+  closes the screen with the same diamond wipe before the summary; an
+  Escape Scroll uses a checkerboard instead, one colour of squares and
+  then the other. Town keeps its own fade-in. Input waits while a wipe
+  plays, and reduced-motion settings skip them.

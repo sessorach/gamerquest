@@ -9,7 +9,7 @@ import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, mig
 // Your settings (save.js), shared by every save slot.
 const settings = loadSettings();
 let settingsOpen = false;
-import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap } from './render.js';
+import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
 import { restock, smithIlvl, buyPrice, rerollPrice, buy, reroll } from './smith.js';
 import { itemLines, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded } from './gear.js';
@@ -36,6 +36,7 @@ let place = null, placeNote = '';
 
 function showTown(note = '', spawn = null) {
   G.run = null;
+  clearWipe(); // town brings its own fade-in
   const s = G.save;
   s.active = s.active.slice(0, slotCount(s)); // older saves may have more classes out than slots
   tidyTalents(s, pointsTotal(s, levelFor(s.totalXp)));
@@ -814,10 +815,15 @@ $('modal').addEventListener('submit', e => {
 
 // ---- dungeon ----
 
+// Heading out: a diamond wipe closes over town, then opens on the dungeon.
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const enterNow = id => { startRun(id); saveRun(); showRun(); }; // no wipe (and the debug handle's version)
 function enterDungeon(id) {
-  startRun(id);
-  saveRun();
-  showRun();
+  const go = () => enterNow(id);
+  if (calm()) { go(); return; }
+  autoStop(); walking = null;
+  startWipe('diamond', 'out', () => { go(); startWipe('diamond', 'in'); paint(); });
+  paint();
 }
 
 function showRun() {
@@ -979,6 +985,7 @@ function direction(d) {
 
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (wiping()) { e.preventDefault(); return; } // nothing moves mid-wipe
   if (settingsOpen) { if (e.code === 'Escape' || e.code === 'KeyO') { e.preventDefault(); closeSettings(); } return; }
   if (e.code === 'KeyO' && $('modal').hidden && !$('game').hidden && !targeting && (G.run ? !G.run.over : G.town)) { e.preventDefault(); openSettings(); return; }
   if (!G.run && G.town && !$('game').hidden) {
@@ -1024,6 +1031,7 @@ function trackerOn() { return G.save.showTracker ?? innerWidth >= 700; }
 function toggleTracker() { G.save.showTracker = !trackerOn(); saveRun(); draw(); }
 
 $('bar').addEventListener('click', e => {
+  if (wiping()) return;
   const b = e.target.closest('button');
   if (!b || b.dataset.auto) return;
   walking = null;
@@ -1044,6 +1052,7 @@ $('logbtn').addEventListener('click', () => { if (G.run) toggleLog(); });
 // Click a tile: with an ability picked, aim it that way; next to you, step or
 // attack; further away, walk there until something comes into view.
 $('cv').addEventListener('click', e => {
+  if (wiping()) return;
   if (!G.run && G.town) { townClick(e); return; }
   const r = G.run;
   if (!r || r.over) return;
@@ -1337,7 +1346,11 @@ function townPath(t, tx, ty) {
 let homeSpawn = null;
 G.onEnd = kind => {
   draw(); // plays the last turn back before the summary shows
-  setTimeout(() => showEnd(kind), Math.max(0, anim.until - performance.now()) + 250);
+  // Then the screen wipes out (a checkerboard for an Escape Scroll) and the summary shows.
+  setTimeout(() => {
+    if (calm()) { showEnd(kind); return; }
+    startWipe(kind === 'escape' ? 'checker' : 'diamond', 'out', () => showEnd(kind)); paint();
+  }, Math.max(0, anim.until - performance.now()) + 250);
 };
 function showEnd(kind) {
   const r = G.run;
@@ -1577,4 +1590,4 @@ $('modal').addEventListener('click', e => {
 })();
 
 // For the test bot and debugging in the console.
-window.GQ = { G, log, openPlace, enterDungeon };
+window.GQ = { G, log, openPlace, enterDungeon: enterNow };
