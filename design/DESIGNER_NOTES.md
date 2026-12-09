@@ -1702,3 +1702,22 @@ The designer's list, all done:
     two or three tiles wide, side branches ending in chambers, and
     stalagmites in the wider spots. The last two floors stay rooms. Bot
     (Warrior + Mage): 3.15 runs to first clear, was 3.03.
+- **2026-12-09: the core classes fleshed out, and a balance baseline.**
+  Designer: "getting a solid set of talents in place for the warrior,
+  mage, and priest ... use a build of warrior, mage, priest as kind of
+  our default, and test character out against each of the dungeons",
+  then "A class doesn't need more than 5 or so abilities ... the idea is
+  that you keep going to get deeper talent trees."
+  - Five abilities each, all by class level 12: the Warrior adds Cleave,
+    the Mage Frost Nova, the Priest Radiance. Earlier abilities moved
+    down (War Cry 3, Brace 5, Charge 8; Arcane Blast 3, Blink 5, Lance 8;
+    Mend 3, Blessing 5, Renew 8). Quest abilities stay as they were.
+  - Talent trees go to class level 22: tiers at 1, 4, 7, 11, 15, 19 and
+    22, the last a choice of two capstones. New talents include Last
+    Stand (Brace keeps you above 1 Health), Retaliate, Warlord, Mana
+    Shield (on Blink), Shatter, Archmage, Penance (Smite heals), Saint,
+    and Miracle reworked to once per floor at 30% Health.
+  - With three classes sharing XP, each reaches about class level 23 by
+    character level 40, so the deepest tier is endgame.
+  - The baseline, its tuning and the first build comparisons are in
+    design/BALANCE_BASELINE.md.

@@ -24,5 +24,5 @@
   "maxLevel": 40,
   "killXp": 0.47,
   "monsterHp": 0.9,
-  "monsterDamage": 0.92
+  "monsterDamage": 0.92, "monsterRamp": [11, 0.025]
 }
