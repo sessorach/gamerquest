@@ -1676,3 +1676,9 @@ The designer's list, all done:
   strange"; the Rogue's engine is "killing/damage", and with one more
   engine "we'd just need a couple of damage and healing/sustain classes
   to mix in". Ideas for the strange engine are in DUNGEON_DRAFTS.md.
+- The third engine (2026-12-09), from the designer: "Do virtuoso, but
+  style it as "The Esotericist" instead. Something about gaining mana
+  when you use an ability, as long as it's not one of the last 3 (or so)
+  taht you've used." Class #9, unlocked in Galecrown Spire. First kit
+  draft (Recollection, Clean Slate, Echo, Forgotten Rite) is in
+  DUNGEON_DRAFTS.md; the Stormcaller leaves that slot.

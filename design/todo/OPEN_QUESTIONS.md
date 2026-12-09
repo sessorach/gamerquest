@@ -42,7 +42,8 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   the Paladin is healer/sustain (healing turning into Guard), the
   Necromancer is the fourth specialist/summoner, the Rogue is the second
   engine, and another engine should come after the Necromancer
-  (class #9: something strange, ideas in design/DUNGEON_DRAFTS.md).
+  (class #9: the Esotericist, picked 2026-12-09; kit drafted in
+  design/DUNGEON_DRAFTS.md).
 - Dungeon length and level spread later in the game: the 12-dungeon plan
   is penciled in (drafted in design/DUNGEON_DRAFTS.md, 2026-12-09), but later dungeons may get more floors and/or a
   narrower level range each (see "Max level 40" in DESIGNER_NOTES).

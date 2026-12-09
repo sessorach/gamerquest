@@ -14,7 +14,7 @@ in DESIGNER_NOTES ("Max level 40", "Unlock order and early pacing").
   The last two are long enough that you're not expected to clear them in
   one go (see "New tech" below).
 - **A class in most dungeons.** Seven classes are left to unlock (the
-  Druid, Rogue, Ranger, Necromancer, Stormcaller and Paladin, plus a
+  Druid, Rogue, Ranger, Necromancer, Esotericist and Paladin, plus a
   proper home for the Pyromancer). Dungeons 4 to 10 take one each.
   Dungeons 11 and 12 give quest abilities and uniques instead, and the
   arena stays free for a class later if we want one.
@@ -31,7 +31,7 @@ in DESIGNER_NOTES ("Max level 40", "Unlock order and early pacing").
 | 6 | Cinderdeep | 17-22 | 7 | rooms with fire vents | Pyromancer (moved here) |
 | 7 | The Ashen Bastion | 21-25 | 7 | fortress halls and courtyards | Paladin |
 | 8 | Sallow Fen | 24-29 | 8 | swamp (forest with deep water) | Necromancer |
-| 9 | Galecrown Spire | 28-32 | 8 | a tower, climbing up | the third engine (to pick) |
+| 9 | Galecrown Spire | 28-32 | 8 | a tower, climbing up | Esotericist (third engine) |
 | 10 | Frostfang Pass | 31-35 | 9 | open caves, ice | Ranger |
 | 11 | The Deepvault | 34-38 | 10 | vaults, every floor different | quest abilities, uniques |
 | 12 | The Hollow Gate | 37-40 | 10 | the other side | the story's big moment, a unique per class |
@@ -41,8 +41,8 @@ in DESIGNER_NOTES ("Max level 40", "Unlock order and early pacing").
 What each class is for, as it stands (2026-12-09):
 - **Engines** (they generate their own mana): the Rogue is the second,
   making mana off kills and damage. Class #9, after the Necromancer, is
-  the third: the designer wants something strange, still to pick (see
-  "The third engine" below).
+  the third: the Esotericist, who gets mana from not repeating itself
+  (picked 2026-12-09).
 - **With one more engine in, the rest are damage and healing/sustain**
   classes to mix in (the designer, 2026-12-09).
 - **Healer and sustain:** the Priest, and the Paladin, whose healing
@@ -147,25 +147,43 @@ someone's been raising them on purpose.
 - **New tech:** corpses that matter, monsters that come back, healing
   reduction on the player, monsters hidden in water.
 
-### 9. Galecrown Spire (levels 28-32, 8 floors) - the third engine
+### 9. Galecrown Spire (levels 28-32, 8 floors) - the Esotericist
 
-A wizard's tower on a sea cliff, struck by lightning so often it's
-started to like it. You climb instead of going down.
+A tower on a sea cliff where an order of esotericists studies things
+nobody else finds worth studying, each of them only once. Lightning hits
+it so often it's started to like it. You climb instead of going down.
 - **Map:** small round floors, stairs up; windows where the wind pushes
   you a tile.
 - **Monsters:** Storm Elemental (chain lightning hits you and anything
   next to you), Animated Armor, Gargoyle (stone until you come close),
-  Apprentice (blinks away when you get next to it).
-- **Boss:** the Storm Warden, an old wizard who calls lightning on
-  marked tiles a turn ahead.
-- **Unlock:** the Stormcaller. The Wandering Scholar's old teacher lives
-  at the top and wants proof you're worth teaching.
-- **Class #9 is the third engine (designer, 2026-12-09),** something
-  strange. The Stormcaller is a placeholder here: the tower and its
-  unlock story will change to suit whichever engine we pick, and the
-  Stormcaller can move or become a damage class.
+  Initiate (blinks away when you get next to it, and never uses the same
+  trick twice in a row).
+- **Boss:** the Storm Warden, the order's doorkeeper, who calls lightning
+  on marked tiles a turn ahead.
+- **Unlock:** the Esotericist. The Wandering Scholar's old teacher lives
+  at the top and wants proof you're worth teaching; the test is to reach
+  her without leaning on the same trick twice.
 - **New tech:** telegraphed tiles (a warning a turn before the hit),
   wind pushing you, statues that wake up.
+
+**The Esotericist (designer, 2026-12-09): the third engine.** Its mana
+comes from variety. A first draft of the kit, numbers to tune:
+- **Passive:** using an ability that isn't one of the last 3 you used
+  gives you mana back (about 3). Repeating a recent one gives nothing.
+  Any ability counts, from any class, so it wants a full, varied bar.
+- **Recollection (L1):** a cheap hit at range that does more the longer
+  it's been since you last used it.
+- **Clean Slate (L3):** forget your last 3 abilities, so the next ones
+  all count as fresh.
+- **Echo (L6):** use the ability from three uses ago again, for free.
+- **Forgotten Rite (L10):** a big hit on everything in sight, stronger
+  for each different ability you've used on this floor.
+- **Quest ability idea:** a trial to clear a dungeon without using any
+  ability twice in a row.
+- **Tech it needs:** a list of your last few abilities, and the ability
+  bar marking the ones that won't give mana right now.
+- The Stormcaller from the first draft is out of this slot. It can come
+  back later as a damage class.
 
 ### 10. Frostfang Pass (levels 31-35, 9 floors) - Ranger
 
@@ -222,7 +240,7 @@ indefinitely. The story's last dungeon is a high point, and after it:
   points system that keeps going, or raising the cap), and what the delve
   pays that's worth chasing.
 
-## The third engine: ideas
+## The third engine: ideas (picked: the Esotericist, from "Never repeat yourself")
 
 Mana engines so far: the Warrior gets it from being hit, the Mage from
 landing spells, and the Rogue will from kills and damage. Stranger ideas
@@ -269,5 +287,4 @@ So we can see what each dungeon costs to build, roughly in order:
 - Floors per dungeon: 6 rising to 10 is a guess. Longer dungeons with a
   way out partway are the other option for the middle of the game too.
 - Whether the arena takes a class.
-- Which strange engine is class #9 (ideas above).
 - Growth past level 40, and what the endless delve pays.
