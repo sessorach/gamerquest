@@ -149,3 +149,4 @@ Settled the core design, then built a first playable dungeon run.
 - Bandage's tooltip: "Heal X Health. (Scales with Adventurer level)".
 - The Hooded Pyromancer has a new hand-in line.
 - Title screen: the tagline is now "Real quests for real gamers", with a large portrait underneath that switches to the next character look every second. The heading and tagline are centered over it.
+- Design only: drafts of the nine dungeons after Greyvein Mine (levels 11-40, each with its theme, monsters, boss, unlock and what it needs built) are in `design/DUNGEON_DRAFTS.md`.

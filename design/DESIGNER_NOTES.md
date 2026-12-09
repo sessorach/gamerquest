@@ -1653,3 +1653,9 @@ The designer's list, all done:
   just have it toggle between the available character portraits, maybe a
   new one every second. Just to give it some visual splash." It cycles
   sprites.looks at 96px; the heading and tagline are centered to match.
+- Dungeon drafts (2026-12-09): the designer asked to "pencil in drafts of
+  what the rest of the dungeons will look like". They're in
+  design/DUNGEON_DRAFTS.md: nine more dungeons over levels 11-40, 6 to 10
+  floors each, a class in each of dungeons 4-10, a story thread (the
+  Patron, who paid for the Greyvein dig), and the new tech each needs.
+  Nothing built; all of it is open to change.

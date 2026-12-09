@@ -40,7 +40,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   utility). A first guess: Rogue engine, Ranger and Necromancer utility,
   Stormcaller damage, Paladin healer.
 - Dungeon length and level spread later in the game: the 12-dungeon plan
-  is penciled in, but later dungeons may get more floors and/or a
+  is penciled in (drafted in design/DUNGEON_DRAFTS.md, 2026-12-09), but later dungeons may get more floors and/or a
   narrower level range each (see "Max level 40" in DESIGNER_NOTES).
 - Combat basics still open: the stat list, damage formula, armor.
 - Town: a bank and other buildings, and the wider economy (the smithy's
