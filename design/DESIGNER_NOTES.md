@@ -1987,3 +1987,11 @@ The designer's list, all done:
   the town between runs, as one leg of a loop with adventuring and idling
   dungeons you know you can clear. A death stops the idling. Not designed
   yet; see IDEAS_BACKLOG.
+- **Class unlocks mean clearing a new dungeon (designer, 2026-12-09, "at
+  least for now").** The Druid's unlock is reworked to match: the Grove
+  Warden turns up in Millbrook once Greyvein is done (as the Pyromancer
+  does) and asks you to kill the Heartrot. Telling her gives the Druid and
+  300 XP. Gone: meeting her on floor 3 and carrying the Heartseed back.
+  The Mage (the Scholar's notebook, a 25% drop from Bandit Thugs) and the
+  Priest (the Pilgrim's shrine on Greyvein floor 3-4) don't follow the rule
+  yet.

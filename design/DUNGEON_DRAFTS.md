@@ -51,6 +51,11 @@ What each class is for, as it stands (2026-12-09):
   No survivability tools at all. Not "mana per kill" stapled to a class:
   the kill has to be a particular kind, for example an enemy next to you.
   To be worked out after the Druid.
+- **Unlocks (designer, 2026-12-09):** a class unlock requires clearing a
+  new dungeon, at least for now. The Warrior (the Warren), Pyromancer
+  (Cinderdeep) and Druid (Thornwick Grove) work that way. The Mage (a
+  thug's drop in the Briarwood) and Priest (the shrine in Greyvein) don't
+  yet. Every drafted unlock from the Underways on ends at the boss.
 - **Order of work (designer, 2026-12-09):** iron out the Druid and turn
   it on first, then the Rogue.
 - **With one more engine in, the rest are damage and healing/sustain**
@@ -301,14 +306,16 @@ attack (4 tiles).
 - Burning it pauses the growing for as long as it Burns, which gives
   the Pyromancer a reason to come back here.
 
-**Unlock: the Druid.**
-1. On floor 3 you meet the Grove Warden, an old woman sitting very
-   still among the brambles. She asks you to burn out the rot at the
-   grove's root.
-2. Kill the Heartrot. It drops the Heartseed.
-3. Bring the Heartseed to the Warden, who's moved into Millbrook by
-   then (she appears in town once you've met her). She plants it in
-   the square, and teaches you the Druid.
+**Unlock: the Druid** (reworked 2026-12-09: a class unlock means
+clearing a new dungeon).
+1. Once Greyvein is done, the Grove Warden turns up in Millbrook, an old
+   woman who moved into town when the trees started following her home.
+   She asks you to kill the Heartrot at the bottom of Thornwick Grove.
+2. Kill the Heartrot.
+3. Tell her. She teaches you the Druid (and 300 XP), the same shape as
+   the Pyromancer's Cinderdeep quest.
+- The first version had you meet her on floor 3 and carry the Heartrot's
+  seed back. Gone: the unlock is the clear.
 - The Druid's kit is below, under "The Druid's kit". Call Wolf, its
   summon, needs allies with their own turn (see "New tech" below).
 

@@ -180,3 +180,4 @@ Settled the core design, then built a first playable dungeon run.
 - Fixed: Radiance cost no mana, took no turn and had no cooldown.
 - Idle mode for Auto: tap once and it plays the whole dungeon, stairs and portal included. Auto can drink potions and read Escape Scrolls at set Health and mana levels.
 - Design: first kit drafts for the Rogue, Paladin, Necromancer and Ranger, and Esotericist talents (design/DUNGEON_DRAFTS.md).
+- The Druid's unlock is now a town quest: the Grove Warden turns up in Millbrook after Greyvein and asks you to kill the Heartrot at the bottom of Thornwick Grove.
