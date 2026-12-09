@@ -198,7 +198,9 @@
         4,
         7,
         11,
-        15
+        15,
+        19,
+        22
       ],
       "tiers": [
         [
@@ -313,6 +315,69 @@
         ],
         [
           {
+            "id": "widearc",
+            "name": "Wide Arc",
+            "ranks": 2,
+            "per": {
+              "cleave.power": 0.15,
+              "cleave.guard": 0.1
+            },
+            "desc": "Per rank, Cleave hits 15% harder and keeps 10% more of its damage as Guard.",
+            "total": "+30% damage and +20% Guard total"
+          },
+          {
+            "id": "concussive",
+            "name": "Concussive",
+            "ranks": 1,
+            "per": {
+              "iron.stun": 1
+            },
+            "desc": "Iron Strike stuns what it hits for 1 turn."
+          },
+          {
+            "id": "intimidate",
+            "name": "Intimidate",
+            "ranks": 2,
+            "per": {
+              "warcry.weaken.mult": -0.05
+            },
+            "desc": "War Cry makes enemies hit 5% softer per rank.",
+            "total": "10% softer total"
+          }
+        ],
+        [
+          {
+            "id": "retaliate",
+            "name": "Retaliate",
+            "ranks": 3,
+            "per": {
+              "retaliate": 2
+            },
+            "desc": "Anything that hits you in melee takes 2 damage per rank.",
+            "total": "6 damage total"
+          },
+          {
+            "id": "laststand",
+            "name": "Last Stand",
+            "ranks": 1,
+            "per": {
+              "braceStand": 1
+            },
+            "desc": "While Brace is up, nothing can take you below 1 Health."
+          },
+          {
+            "id": "vanguard",
+            "name": "Vanguard",
+            "ranks": 3,
+            "per": {
+              "maxHp": 6
+            },
+            "desc": "+6 max Health per rank.",
+            "total": "+18 max Health total"
+          }
+        ],
+        [
+          {
             "id": "relentless",
             "name": "Relentless",
             "ranks": 1,
@@ -321,6 +386,15 @@
               "iron.cooldown": -2
             },
             "desc": "Capstone. Iron Strike has no cooldown."
+          },
+          {
+            "id": "warlord",
+            "name": "Warlord",
+            "ranks": 1,
+            "per": {
+              "cryGuard": 4
+            },
+            "desc": "Capstone. War Cry gives you 4 Guard for every enemy it reaches."
           }
         ]
       ]
@@ -443,7 +517,9 @@
         4,
         7,
         11,
-        15
+        15,
+        19,
+        22
       ],
       "tiers": [
         [
@@ -548,6 +624,68 @@
         ],
         [
           {
+            "id": "deepfreeze",
+            "name": "Deep Freeze",
+            "ranks": 1,
+            "per": {
+              "frostnova.stun": 1
+            },
+            "desc": "Frost Nova freezes for 1 turn longer."
+          },
+          {
+            "id": "glacial",
+            "name": "Glacial Reach",
+            "ranks": 1,
+            "per": {
+              "frostnova.radius": 1
+            },
+            "desc": "Frost Nova reaches 1 tile farther."
+          },
+          {
+            "id": "manashield",
+            "name": "Mana Shield",
+            "ranks": 1,
+            "per": {
+              "blinkShield": 1
+            },
+            "desc": "Blink also gives you a Mana Shield for 5 turns: hits take your mana before your Health, 1 mana for every 2 damage."
+          }
+        ],
+        [
+          {
+            "id": "shatter",
+            "name": "Shatter",
+            "ranks": 2,
+            "per": {
+              "frostnova.damage": 2
+            },
+            "desc": "Frost Nova does 2 more damage per rank.",
+            "total": "+4 damage total"
+          },
+          {
+            "id": "quickening",
+            "name": "Quickening",
+            "ranks": 2,
+            "per": {
+              "arcaneblast.cooldown": -1,
+              "lance.cooldown": -1
+            },
+            "desc": "Arcane Blast and Arcane Lance come back 1 turn sooner per rank.",
+            "total": "2 turns sooner total"
+          },
+          {
+            "id": "wellspring",
+            "name": "Wellspring",
+            "ranks": 3,
+            "per": {
+              "maxMana": 5
+            },
+            "desc": "+5 max mana per rank.",
+            "total": "+15 max mana total"
+          }
+        ],
+        [
+          {
             "id": "effortless",
             "name": "Effortless",
             "ranks": 1,
@@ -556,6 +694,16 @@
               "missile.mana": -1
             },
             "desc": "Capstone. Magic Missile costs 1 less mana."
+          },
+          {
+            "id": "archmage",
+            "name": "Archmage",
+            "ranks": 1,
+            "per": {
+              "spellAll": 2,
+              "spellPct": 0.1
+            },
+            "desc": "Capstone. +2 spell damage, and spells from any class do 10% more damage."
           }
         ]
       ]
@@ -566,7 +714,9 @@
         4,
         7,
         11,
-        15
+        15,
+        19,
+        22
       ],
       "tiers": [
         [
@@ -656,9 +806,7 @@
               "manaOnWeaponHit": 1
             },
             "desc": "Each weapon hit you land gives you 1 mana."
-          }
-        ],
-        [
+          },
           {
             "id": "hallowed",
             "name": "Hallowed Ground",
@@ -668,7 +816,73 @@
               "consecrate.radius": 1
             },
             "desc": "Consecrate covers a 5x5 area."
+          }
+        ],
+        [
+          {
+            "id": "blinding",
+            "name": "Blinding Light",
+            "ranks": 1,
+            "per": {
+              "radiance.stun": 1
+            },
+            "desc": "Radiance stuns everything it hits for 1 turn."
           },
+          {
+            "id": "shining",
+            "name": "Shining",
+            "ranks": 2,
+            "per": {
+              "radiance.healPer": 1
+            },
+            "desc": "Radiance heals 1 more for each enemy hit, per rank.",
+            "total": "+2 per enemy total"
+          },
+          {
+            "id": "penance",
+            "name": "Penance",
+            "ranks": 2,
+            "per": {
+              "smite.drain": 0.2
+            },
+            "desc": "Smite heals you for 20% of the damage it does, per rank.",
+            "total": "40% total"
+          }
+        ],
+        [
+          {
+            "id": "serenity",
+            "name": "Serenity",
+            "ranks": 2,
+            "per": {
+              "mend.mana": -1,
+              "blessing.mana": -1
+            },
+            "desc": "Mend and Blessing cost 1 less mana per rank.",
+            "total": "2 less mana total"
+          },
+          {
+            "id": "lastingblessing",
+            "name": "Lasting Blessing",
+            "ranks": 1,
+            "per": {
+              "blessing.cooldown": -3
+            },
+            "desc": "Blessing comes back 3 turns sooner."
+          },
+          {
+            "id": "sanctity",
+            "name": "Sanctity",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4,
+              "maxMana": 3
+            },
+            "desc": "+4 max Health and +3 max mana per rank.",
+            "total": "+12 Health and +9 mana total"
+          }
+        ],
+        [
           {
             "id": "miracle",
             "name": "Miracle",
@@ -677,7 +891,16 @@
             "per": {
               "miracle": 1
             },
-            "desc": "Capstone. Once a run, a hit that would kill you leaves you at 1 Health instead."
+            "desc": "Capstone. Once per floor, a hit that would kill you leaves you at 30% Health instead."
+          },
+          {
+            "id": "saint",
+            "name": "Saint",
+            "ranks": 1,
+            "per": {
+              "healing": 0.25
+            },
+            "desc": "Capstone. Healing from any class's abilities is 25% stronger."
           }
         ]
       ]

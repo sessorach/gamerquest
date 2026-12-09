@@ -68,7 +68,9 @@ export function refreshBounties(s, isOpen) {
   }
 }
 
-export const bountyReward = b => B().dungeons[b.dungeon].rewards[b.kind];
+// A dungeon's 'xp' (dungeons.json) scales the XP its jobs pay, like its kills.
+const scaled = (rw, id) => rw && D.dungeons[id]?.xp != null ? { ...rw, xp: Math.round(rw.xp * D.dungeons[id].xp / 5) * 5 } : rw;
+export const bountyReward = b => scaled(B().dungeons[b.dungeon].rewards[b.kind], b.dungeon);
 // Where a quest is done: its goal's dungeon, its own, or wherever its target is the boss.
 export function questDungeon(q) {
   const g = q.goal || {};
@@ -99,7 +101,7 @@ export function pickObjective(dungeonId, s) {
   if (!B().dungeons[dungeonId] || d.floors.length < 2) return null;
   const kept = s?.found?.[dungeonId];
   const o = kept || { ...all[Math.floor(Math.random() * all.length)], floor: Math.floor((d.floors.length - 1) / 2) };
-  return { ...o, got: false, done: false, reward: B().dungeons[dungeonId].rewards.objective };
+  return { ...o, got: false, done: false, reward: scaled(B().dungeons[dungeonId].rewards.objective, dungeonId) };
 }
 
 // A found job in words, for the board and the objectives list.

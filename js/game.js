@@ -16,7 +16,7 @@ export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0],
 // ---- levels and stats ----
 
 export const xpFor = L => { const n = L - 1, [a, b] = D.tuning.xpCurve; return a * n * n + b * n; };
-export function levelFor(xp) { let L = 1; while (xp >= xpFor(L + 1)) L++; return L; }
+export function levelFor(xp) { let L = 1; while (L < D.tuning.maxLevel && xp >= xpFor(L + 1)) L++; return L; }
 // The Adventurer is always first and never counted twice.
 export const classList = s => ['adventurer', ...s.active.filter(id => id !== 'adventurer')];
 // Adventurer's level is your character level: all the XP you've earned.
@@ -365,8 +365,10 @@ const ownsUnique = id => [...Object.values(G.save.equip || {}), ...G.save.stash,
 export function monsterAt(id, lvl) {
   // tuning.monsterHp and monsterDamage scale every monster at once (floors are
   // dense, so each one is a little softer).
-  const b = D.monsters[id], k = P(lvl), t = D.tuning;
-  return { ...b, lvl, hp: Math.max(1, Math.round(b.hp * k * (t.monsterHp ?? 1))), damage: damageAt(b.damage, lvl).map(d => Math.max(1, Math.round(d * (t.monsterDamage ?? 1)))),
+  // Past the early game, monsters gain on you a little each level ('monsterRamp':
+  // [from level, extra per level]), to keep pace with talents and class abilities.
+  const b = D.monsters[id], k = P(lvl), t = D.tuning, [r0, rk] = t.monsterRamp || [0, 0], ramp = 1 + Math.max(0, lvl - r0) * rk;
+  return { ...b, lvl, hp: Math.max(1, Math.round(b.hp * k * ramp * (t.monsterHp ?? 1))), damage: damageAt(b.damage, lvl).map(d => Math.max(1, Math.round(d * ramp * (t.monsterDamage ?? 1)))),
     armor: Math.round((b.armor || 0) * k), xp: Math.max(1, Math.round(b.xp * k)) };
 }
 
@@ -633,6 +635,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   d = Math.max(1, d - (m.def.armor || 0));
   m.hp -= d;
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, guardOf(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
+  if (fx.drain) healAbility(Math.round(d * fx.drain)); // Penance
   const bl = R().blood;
   if (bl) { healAbility(bl.heal); gainMana(bl.mana); }
   wake(m);
@@ -682,7 +685,7 @@ function kill(m) {
   r.fx.push({ dying: true, who: m, t0: 0, beat: r.beat });
   r.kills++;
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
-  const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp));
+  const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp * (r.dungeon.xp ?? 1))); // a dungeon's 'xp' scales its kills and jobs
   log(`${The(m)} dies. (+${xp} XP)`, 'good');
   // Kills give no mana by themselves (tuning.manaPerKill is 0): that's for
   // classes and staves to add.
@@ -828,7 +831,7 @@ export function useAbility(a, dir) {
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
-  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, bonus: G.stats.spellAll };
+  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, drain: a.drain, bonus: G.stats.spellAll };
   const [dx, dy] = Array.isArray(dir) ? dir : [0, 0];
   let done = false;
   if (a.shape === 'self') {
@@ -846,7 +849,17 @@ export function useAbility(a, dir) {
     log(`${a.name}!`, 'good');
     ring(r.p, a.radius, '#c8a0ff');
     for (const m of hits) { m.weak = { ...a.weaken }; wake(m); emit(m, 'weakened', '#c8a0ff'); }
+    // Warlord: Guard for each enemy the cry reaches.
+    if (tal().cryGuard) { r.ward = Math.max(r.ward, guardOf(tal().cryGuard * hits.length)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
     done = true;
+  } else if (a.shape === 'nova') {
+    // A burst around you: every enemy you can see within the radius (Frost Nova, Radiance).
+    const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)] && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= a.radius);
+    if (!hits.length) { log('No enemies close enough.'); return false; }
+    log(`${a.name}!`, 'good');
+    ring(r.p, a.radius, a.anim === 'holy' ? '#ffe680' : '#a8e0ff');
+    for (const m of [...hits]) strike(m, a.power, a.damage, fx);
+    if (a.healPer) healAbility(a.healPer * hits.length);
   } else if (a.shape === 'ground') {
     r.ground = { x: r.p.x, y: r.p.y, radius: a.radius, dmg: a.ground.dmg + fx.bonus, turns: a.ground.turns };
     ring(r.p, a.radius, '#ffe680');
@@ -895,6 +908,7 @@ export function useAbility(a, dir) {
     ring(r.p, 0, tone);
     stepTo(land[0], land[1]);
     updateFov();
+    if (tal().blinkShield) { r.mshield = { turns: 6, per: 2 }; emit(null, 'mana shield', '#7fa8ff'); } // the Mage's Mana Shield talent
     emit(null, a.name.toLowerCase(), tone);
     log(`${a.name}.`, 'good');
     done = true;
@@ -978,7 +992,7 @@ export function usePotion(id) {
 export function interact() {
   const r = R();
   if (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) {
-    r.floor++;
+    r.floor++; r.miracle = false; // Miracle comes back each floor
     const hp = r.hp, mana = r.mana;
     const extra = tal().stairs || 0;
     heal(Math.round(G.stats.maxHp * (D.tuning.stairsHeal + extra)));
@@ -1022,6 +1036,7 @@ function endTurn() {
   // After the monsters, so Brace covers 3 of their turns and Bloodlust 6 of yours.
   if (r.brace && --r.brace.turns <= 0) r.brace = null;
   if (r.blood && --r.blood.turns <= 0) r.blood = null;
+  if (r.mshield && --r.mshield.turns <= 0) r.mshield = null;
   if (r.manaThisTurn >= 1) emit(null, `+${Math.floor(r.manaThisTurn)} mana`, '#7fa8ff');
   r.manaThisTurn = 0;
   if (!r.over) updateFov();
@@ -1098,7 +1113,15 @@ function monsterAttack(m, shot = false) {
     // A hit your Guard soaks still counts as a hit for the Warrior's mana.
     if (!dmg) { gainMana(G.stats.manaOnHurt); log(`Your Guard soaks up ${the(m)}'s hit.`, 'good'); return; }
   }
+  // Mana Shield: mana soaks the hit first, 1 mana for every 'per' damage.
+  if (r.mshield && r.mana >= 1) {
+    const soak = Math.min(dmg, Math.floor(r.mana) * r.mshield.per);
+    r.mana -= Math.ceil(soak / r.mshield.per); dmg -= soak;
+    emit(null, `shield ${soak}`, '#7fa8ff');
+    if (!dmg) { log(`Your Mana Shield soaks up ${the(m)}'s hit.`, 'good'); return; }
+  }
   r.hp -= dmg;
+  if (r.brace && tal().braceStand && r.hp < 1) r.hp = 1; // the Warrior's Last Stand talent
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true;
   // Elite powers that act on a hit.
   if (m.def.lifesteal) { const h = Math.min(m.def.hp - m.hp, Math.ceil(dmg * m.def.lifesteal)); if (h > 0) { m.hp += h; emit(m, `+${h}`, '#7ee07a'); } }
@@ -1106,9 +1129,11 @@ function monsterAttack(m, shot = false) {
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
   if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = guardOf(G.stats.wardOnHurt); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   gainMana(G.stats.manaOnHurt);
+  if (!shot && tal().retaliate && r.hp > 0) hurt(m, tal().retaliate, '#e8e0d0'); // Retaliate
   if (!shot && tal().burnOnHurt) ignite(m, { dmg: tal().burnOnHurt, turns: 3 }); // Heat Shield
   log(`${The(m)} ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][1] : 'hits'} you for ${dmg}.`, 'bad');
-  if (r.hp <= 0 && tal().miracle && !r.miracle) { r.miracle = true; r.hp = 1; log('A miracle! You hang on at 1 Health.', 'good'); emit(null, 'miracle', '#ffe680'); }
+  // Miracle: once per floor (it's reset on the stairs), a killing hit leaves you at 30% Health.
+  if (r.hp <= 0 && tal().miracle && !r.miracle) { r.miracle = true; r.hp = Math.max(1, Math.round(G.stats.maxHp * 0.3)); log('A miracle! You get back up.', 'good'); emit(null, 'miracle', '#ffe680'); }
   if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
 }
 

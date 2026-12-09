@@ -67,6 +67,7 @@ function turn() {
   for (const a of abs) {
     if (a.shape === 'self') continue;
     if (a.shape === 'sight') { const n = vis.length; if (n) offer([a], avgDmg(a) * n); continue; }
+    if (a.shape === 'nova') { const n = vis.filter(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) <= a.radius).length; if (n) offer([a], avgDmg(a) * n + (a.healPer || 0) * n * (r.hp < st.maxHp * 0.8 ? 1 : 0)); continue; }
     if (a.shape === 'around') { const n = adj.length; if (n && (n >= 2 || a.burn)) offer([a], avgDmg(a) * n); continue; }
     if (g.aimed(a)) {
       for (const t of g.targetsFor(a)) {
@@ -136,7 +137,8 @@ function run(dungeon) {
   g.startRun(dungeon);
   let n = 0, lastFloor = -1, picked = new Set(), elites = 0;
   const startPots = G.run.pack.health;
-  while (!ended && n++ < 4000) {
+  const cap = 900 * D.dungeons[dungeon].floors.length;
+  while (!ended && n++ < cap) {
     for (const it of G.run.bag) picked.add(it);
     const before = G.run.monsters.filter(m => m.elite).length;
     if (G.run.floor !== lastFloor) { lastFloor = G.run.floor; (FL[lastFloor] ||= []).push([G.run.hp / G.stats.maxHp, G.run.mana / G.stats.maxMana]); }
@@ -179,7 +181,9 @@ function prep() {
   T.tidyTalents(G.save, total);
   if (!process.env.NOTALENTS) for (let more = true; more;) {
     more = false;
-    for (const tree of T.treeIds(G.save)) for (const tier of T.tiersOf(tree)) for (const t of tier)
+    // CAREER spends class trees first, the Adventurer's last; otherwise top of the list down.
+    const trees = process.env.CAREER ? [...T.treeIds(G.save).filter(t => t !== 'adventurer'), 'adventurer'] : T.treeIds(G.save);
+    for (const tree of trees) for (const tier of T.tiersOf(tree)) for (const t of tier)
       if (!more && T.canAdd(G.save, tree, t.id, total)) { T.addPoint(G.save, tree, t.id); more = true; }
   }
   Q.refreshBounties(G.save, g.dungeonOpen);
@@ -190,6 +194,41 @@ function prep() {
 const DUNGEON = process.env.DUNGEON || 'warren';
 const BUILD = [...new Set((process.env.BUILD || 'warrior,mage,priest').split(',').map(c => c.trim()).filter(c => c && c !== 'adventurer'))];
 const fillSlots = () => { G.save.active = BUILD.slice(0, g.slotCount(G.save)); };
+// CAREER=1: one character plays every dungeon in order, Warren to Hollow Gate, and
+// reports each one: runs to first clear, how the first run ended, and the levels on
+// arrival. A dungeon not cleared in 30 runs counts as stuck and is skipped past.
+if (process.env.CAREER) {
+  const order = []; for (let d = Object.keys(D.dungeons).find(id => !D.dungeons[id].requires); d; d = Object.keys(D.dungeons).find(id => D.dungeons[id].requires === d)) order.push(d);
+  const stats = Object.fromEntries(order.map(d => [d, { runs: [], first: { death: 0, victory: 0, timeout: 0 }, deathFloor: {}, lvl: [], cls: [], stuck: 0, pots: [], killxp: 0, claimxp: 0, questxp: 0, xp0: 0, xp1: 0 }]));
+  const BUILDS = process.env.BUILDS ? process.env.BUILDS.split(';') : null;
+  for (let c = 0; c < CAMPAIGNS; c++) {
+    G.save = newSave(); G.save.quests.warren = 'active';
+    for (const d of order) {
+      const sd = stats[d]; sd.lvl.push(g.levelFor(G.save.totalXp || 0)); sd.xp0 += G.save.totalXp || 0;
+      let k = 1;
+      for (; k <= 30; k++) {
+        fillSlots(); prep();
+        if (k === 1) sd.cls.push(g.classList(G.save).map(id => g.levelFor(g.classXp(G.save, id))).join('/'));
+        const p0 = POT.length, x0 = XPR.length, q0 = G.save.totalXp || 0, res = run(d); sd.pots.push(POT[p0]);
+        sd.killxp += G.run.xp; sd.claimxp += XPR[x0] - G.run.xp;
+        if (k === 1) { sd.first[res.ended]++; if (res.ended !== 'victory') sd.deathFloor[res.floor] = (sd.deathFloor[res.floor] || 0) + 1; }
+        if (res.ended === 'victory') break;
+      }
+      if (k > 30) { sd.stuck++; G.save.clears[d] = 1; } else sd.runs.push(k);
+      sd.xp1 += G.save.totalXp || 0;
+    }
+  }
+  const avg = a => a.length ? (a.reduce((s, x) => s + x, 0) / a.length).toFixed(2) : '-';
+  console.log(`CAREER build ${BUILD.join(',')} · ${CAMPAIGNS} characters`);
+  console.log('dungeon      levels  arrive  runs   first-run wins  stuck  potions/run  class levels on arrival (sample)  first-run losses by floor');
+  for (const d of order) { const sd = stats[d], L = D.dungeons[d].levels;
+    console.log(`${d.padEnd(12)} ${(L[0] + '-' + L[1]).padEnd(7)} ${avg(sd.lvl).padEnd(7)} ${avg(sd.runs).padEnd(6)} ${String(Math.round(100 * sd.first.victory / CAMPAIGNS) + '%').padEnd(15)} ${String(sd.stuck).padEnd(6)} ${avg(sd.pots).padEnd(12)} ${sd.cls.slice(0, 3).join(' ').padEnd(33)} ${JSON.stringify(sd.deathFloor)}`); }
+  console.log('XP earned in each dungeon up to its first clear, per character: total = kills + bounties and objectives (face value) + quests and other');
+  for (const d of order) { const sd = stats[d], n = CAMPAIGNS, tot = (sd.xp1 - sd.xp0) / n;
+    console.log(`  ${d.padEnd(12)} ${Math.round(tot)} = ${Math.round(sd.killxp / n)} kills + ${Math.round(sd.claimxp / n)} jobs + ${Math.round(tot - sd.killxp / n - sd.claimxp / n)} other`); }
+  console.log('final character level', avg(Object.values(stats).at(-1).lvl), '(on arriving at the last dungeon)');
+  process.exit(0);
+}
 for (let c = 0; c < CAMPAIGNS; c++) {
   G.save = newSave();
   G.save.quests.warren = 'active'; // the Guard Captain's job, which opens the gate
