@@ -120,3 +120,76 @@ export function fov(m, px, py, R) {
   for (const i of lit) vis[i] = 1;
   return vis;
 }
+
+// Caves: twisty tunnels a few tiles wide instead of rooms. A main tunnel
+// wanders from the left edge to the right, with side passages (some dead-end
+// in a small chamber, one loops back) and stalagmites dotted around the open
+// bits. "rooms" are stretches of tunnel, so spawning works as it does in rooms.
+// stal: the stalagmites, as tile indices (they're walls to everything else).
+export function makeCaves(w, h, o = {}) {
+  const { branches = [3, 5], stal = 0.08 } = o;
+  const t = new Uint8Array(w * h), B = 2;
+  const inside = (x, y) => x >= B && y >= B && x < w - B && y < h - B;
+  // r 1 is a plus shape (tunnels about 2-3 wide as it moves), r 2 a 3x3 block, r 3 a small round chamber.
+  const carve = (x, y, r) => {
+    const lim = r === 1 ? 1 : r === 2 ? 2 : r * r + 1;
+    const R = r === 1 ? 1 : r === 2 ? 1 : r;
+    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++)
+      if (dx * dx + dy * dy <= lim && inside(x + dx, y + dy)) t[(y + dy) * w + x + dx] = FLOOR;
+  };
+  // A worm: steps one tile at a time, its heading drifting, pulled toward a
+  // target when it has one. Returns the tiles it passed through.
+  const worm = (x, y, steps, target) => {
+    let a = target ? Math.atan2(target.y - y, target.x - x) : Math.random() * 7, fx = x, fy = y;
+    const path = [];
+    for (let i = 0; i < steps; i++) {
+      a += (Math.random() - 0.5) * 0.7;
+      if (target) { const want = Math.atan2(target.y - fy, target.x - fx); a += Math.atan2(Math.sin(want - a), Math.cos(want - a)) * 0.2; }
+      fx = Math.min(w - B - 2, Math.max(B + 1, fx + Math.cos(a))); fy = Math.min(h - B - 2, Math.max(B + 1, fy + Math.sin(a)));
+      const px = Math.round(fx), py = Math.round(fy);
+      carve(px, py, Math.random() < 0.3 ? 2 : 1);
+      path.push({ x: px, y: py });
+      if (target && Math.abs(px - target.x) <= 1 && Math.abs(py - target.y) <= 1) break;
+    }
+    return path;
+  };
+  const start = { x: B + 2, y: rint(B + 4, h - B - 5) }, end = { x: w - B - 3, y: rint(B + 4, h - B - 5) };
+  // The main tunnel goes by way of a couple of points, so it snakes up and down.
+  // Alternating high and low, so it snakes up and down the map.
+  const flip = Math.random() < 0.5, nv = 3;
+  const via = [start, ...Array.from({ length: nv }, (_, i) => ({ x: Math.round(B + (w - 2 * B) * (i + 1) / (nv + 1)), y: (i % 2 === 0) === flip ? rint(B + 3, (h >> 1) - 3) : rint((h >> 1) + 3, h - B - 4) })), end];
+  let main = [];
+  for (let i = 1; i < via.length; i++) main = main.concat(worm(via[i - 1].x, via[i - 1].y, 400, via[i]));
+  carve(start.x, start.y, 2); carve(end.x, end.y, 2);
+  // Wider spots along the way.
+  for (let i = 0; i < 3; i++) { const p = main[rint(5, main.length - 6)]; carve(p.x, p.y, rint(2, 3)); }
+  // Side passages: wander off and open into a small chamber; the last one
+  // heads back to a later bit of the main tunnel to make a loop.
+  const rooms = [], nb = rint(branches[0], branches[1]);
+  for (let b = 0; b < nb; b++) {
+    const k = rint(5, main.length - 6), from = main[k];
+    const loop = b === nb - 1 && main.length > 40;
+    const path = loop ? worm(from.x, from.y, 120, main[Math.min(main.length - 1, k + rint(20, 40))]) : worm(from.x, from.y, rint(10, 22));
+    const tip = path[path.length - 1];
+    if (tip && !loop) { carve(tip.x, tip.y, 2); rooms.push(box(path)); }
+  }
+  // Stretches of the main tunnel make the rest of the "rooms", the first one at the start.
+  const n = 6, seg = Math.ceil(main.length / n);
+  for (let i = n - 1; i >= 0; i--) { const part = main.slice(i * seg, (i + 1) * seg); if (part.length) rooms.unshift(box(part)); }
+  // Stalagmites: only on a tile with open ground all round it, so none of
+  // them can ever cut a passage off.
+  const stalTiles = [];
+  for (let y = B + 1; y < h - B - 1; y++) for (let x = B + 1; x < w - B - 1; x++) {
+    if (Math.random() >= stal || Math.abs(x - start.x) + Math.abs(y - start.y) < 4 || Math.abs(x - end.x) + Math.abs(y - end.y) < 4) continue;
+    let open = true;
+    for (let dy = -1; dy <= 1 && open; dy++) for (let dx = -1; dx <= 1; dx++) if (t[(y + dy) * w + x + dx] !== FLOOR) { open = false; break; }
+    if (open) { t[y * w + x] = WALL; stalTiles.push(y * w + x); }
+  }
+  return { w, h, t, rooms, start, end, cave: true, stal: stalTiles };
+
+  function box(path) {
+    const xs = path.map(p => p.x), ys = path.map(p => p.y);
+    const x0 = Math.max(B, Math.min(...xs) - 2), y0 = Math.max(B, Math.min(...ys) - 2);
+    return { x: x0, y: y0, w: Math.min(w - B, Math.max(...xs) + 3) - x0, h: Math.min(h - B, Math.max(...ys) + 3) - y0 };
+  }
+}

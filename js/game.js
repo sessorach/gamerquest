@@ -2,7 +2,7 @@
 // code can be driven by a test bot.
 import { D } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
-import { makeFloor, makeForest, fov, WALL, BUSH } from './map.js';
+import { makeFloor, makeForest, makeCaves, fov, WALL, BUSH } from './map.js';
 import { writeSave } from './save.js';
 import { makeItem, makeUnique, unarmedDamage, slotsFor, wear } from './gear.js';
 import { complete, bountyReward, pickObjective } from './quests.js';
@@ -302,7 +302,9 @@ function questDone(id) {
 
 function newFloor() {
   const r = R(), dn = r.dungeon, f = dn.floors[r.floor], [w, h] = dn.size;
-  const m = dn.map === 'forest' ? makeForest(w, h, dn.forest) : makeFloor(w, h, dn.rooms);
+  // The map can change floor by floor (Greyvein's mine tunnels give way to its catacombs).
+  const kind = f.map || dn.map;
+  const m = kind === 'forest' ? makeForest(w, h, dn.forest) : kind === 'caves' ? makeCaves(w, h, dn.caves) : makeFloor(w, h, dn.rooms);
   if (f.style) m.style = f.style; // how the floor is drawn: 'crypt' is cold grey stone
   Object.assign(r, { map: m, seen: new Uint8Array(w * h), vis: new Uint8Array(w * h),
     monsters: [], items: [], stairs: null, portal: null, npc: null, shrine: null });

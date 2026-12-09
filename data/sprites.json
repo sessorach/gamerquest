@@ -30,6 +30,8 @@
   "tree": [4, 1],
   "thicket": [3, 1],
   "bush": [3, 0],
+  "caveWall": [2, 0],
+  "stalagmite": [5, 2],
   "trees": [[4, 1], [2, 1], [0, 1]],
   "fence": [1, 3]
 }

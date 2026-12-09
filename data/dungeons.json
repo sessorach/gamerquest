@@ -31,14 +31,16 @@
     "levels": [7, 11],
     "blurb": "Five floors down an old copper mine in the hills. Somebody's been paying kobolds to dig it out again, and two floors down they broke into the catacombs of a buried abbey. The dead have been up ever since.",
     "requires": "briarwood",
+    "map": "caves",
     "size": [48, 34],
     "rooms": 10,
+    "caves": { "branches": [3, 5], "stal": 0.08 },
     "floors": [
       { "monsters": 9, "spawn": { "kobold": 3, "spider": 2, "bat": 1 }, "gold": 3, "items": 2 },
       { "monsters": 10, "spawn": { "kobold": 3, "slinger": 2, "spider": 2 }, "gold": 3, "items": 2 },
       { "monsters": 10, "spawn": { "kobold": 2, "slinger": 2, "skeleton": 2 }, "gold": 4, "items": 2, "style": "crypt" },
-      { "monsters": 10, "spawn": { "skeleton": 3, "ghoul": 2, "spirit": 2 }, "gold": 4, "items": 2, "style": "crypt" },
-      { "monsters": 6, "spawn": { "skeleton": 2, "ghoul": 1, "spirit": 2 }, "gold": 5, "items": 2, "style": "crypt", "boss": "abbot" }
+      { "monsters": 10, "spawn": { "skeleton": 3, "ghoul": 2, "spirit": 2 }, "gold": 4, "items": 2, "style": "crypt", "map": "rooms" },
+      { "monsters": 6, "spawn": { "skeleton": 2, "ghoul": 1, "spirit": 2 }, "gold": 5, "items": 2, "style": "crypt", "map": "rooms", "boss": "abbot" }
     ]
   }
 }

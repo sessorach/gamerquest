@@ -99,6 +99,31 @@ function stoneTile(ctx, x, y, px, py, ts, lit, wall, style) {
   if (hash(x, y) % 7 === 0) tileSprite(ctx, S.rubble, c.rubble[k], px, py, ts);
 }
 
+// Caves: rough rock instead of brick, and stalagmites standing on the floor.
+const stalOf = new WeakMap();
+function caveTile(ctx, m, i, x, y, px, py, ts, lit, wall) {
+  const S = D.sprites, c = STONE[m.style] || STONE.earth, k = lit ? 0 : 1;
+  if (!stalOf.has(m)) stalOf.set(m, new Set(m.stal || []));
+  if (wall && stalOf.get(m).has(i)) {
+    ctx.fillStyle = c.floor[k]; ctx.fillRect(px, py, ts, ts);
+    if (sheet.img) tileSprite(ctx, S.stalagmite, c.edge[k], px, py, ts);
+    else { ctx.fillStyle = c.edge[k]; ctx.beginPath(); ctx.moveTo(px + ts / 2, py + ts * 0.15); ctx.lineTo(px + ts * 0.8, py + ts * 0.9); ctx.lineTo(px + ts * 0.2, py + ts * 0.9); ctx.fill(); }
+    return;
+  }
+  // Solid rock with no open ground beside it stays dark, so the tunnels read as tunnels.
+  if (wall) {
+    let edge = false;
+    for (let dy = -1; dy <= 1 && !edge; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < m.w && ny < m.h && m.t[ny * m.w + nx] !== WALL) { edge = true; break; } }
+    if (!edge) return;
+    ctx.fillStyle = c.wall[k]; ctx.fillRect(px, py, ts, ts);
+    if (sheet.img) tileSprite(ctx, S.caveWall, c.brick[k], px, py, ts);
+    return;
+  }
+  ctx.fillStyle = c.floor[k];
+  ctx.fillRect(px, py, ts, ts);
+  if (hash(x, y) % 6 === 0) tileSprite(ctx, S.rubble, c.rubble[k], px, py, ts);
+}
+
 const FX_MS = 900, FLASH_MS = 320;
 // Playback of a turn: projectiles fly at TILE_MS a tile (FLY_MIN..FLY_MAX), a lunge
 // connects at LUNGE_HIT, and each beat leaves BEAT_GAP before the next starts.
@@ -166,6 +191,7 @@ export function render(cv, aim, now = performance.now()) {
     if (!r.seen[i]) continue;
     const lit = r.vis[i], wall = m.t[i] === WALL, px = x * ts - ox, py = y * ts - oy;
     if (m.forest) forestTile(ctx, m, x, y, px, py, ts, lit, wall);
+    else if (m.cave) caveTile(ctx, m, i, x, y, px, py, ts, lit, wall);
     else stoneTile(ctx, x, y, px, py, ts, lit, wall, m.style);
   }
 
