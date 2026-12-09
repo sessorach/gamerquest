@@ -20,7 +20,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   why they wanted the abbey opened. (The fire-mine ideas, fire vents,
   fire beetles and fire-throwing cultists, could come back for the
   Pyromancer's dungeon later.)
-- The Druid's kit (drafted 2026-12-08, for review). Utility; mana costs
+- The Druid's kit: second draft 2026-12-09 in design/DUNGEON_DRAFTS.md (Thornwick Grove), which replaces this first one. First draft (2026-12-08): Utility; mana costs
   in the middle. Passive: rooted enemies take 15% more damage from you.
   Entangle (L1, cheap): root the first enemy in a line, up to 5 tiles,
   for 3 turns; it can't move but still hits you if it's next to you.

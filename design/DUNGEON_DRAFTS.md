@@ -140,9 +140,58 @@ attack (4 tiles).
 3. Bring the Heartseed to the Warden, who's moved into Millbrook by
    then (she appears in town once you've met her). She plants it in
    the square, and teaches you the Druid.
-- The Druid's first ability is Call Wolf, a summoned ally. That needs
-  allies with their own turn (see "New tech" below), so the Druid waits
-  on it.
+- The Druid's kit is below, under "The Druid's kit". Call Wolf, its
+  summon, needs allies with their own turn (see "New tech" below).
+
+**The Druid's kit (second draft, 2026-12-09).** A utility class: you bring
+it for one or two specific tools, not the whole kit. Each ability is the
+answer to a different problem, so different builds want different parts
+of it. No engine: mid-range mana costs.
+- **Passive: Rootbound.** Enemies that are Rooted take 15% more damage
+  from you.
+- **Entangle (level 1, 3 mana, no cooldown).** Roots the first enemy in a
+  line up to 5 tiles away for 3 turns. It can't move, but it still hits
+  you if you're next to it. For kiting: casters and bow users.
+- **Call Wolf (level 3, 6 mana, 20-turn cooldown).** A wolf appears next
+  to you and fights for 12 turns or until it dies. Enemies next to it
+  turn on it, so it pulls a pack off you. Its Health and bite grow with
+  Druid level. The tactical "I'm swarmed" button for a Mage build.
+- **Thornskin (level 5, 5 mana, 12-turn cooldown).** For 6 turns, anything
+  that hits you in melee takes 3 damage plus your spell damage. For
+  builds that stand in melee anyway: Warrior, Paladin.
+- **Overgrowth (level 8, 6 mana, 15-turn cooldown).** Thick brush grows
+  over the open ground in a 5x5 area around you for 10 turns. It blocks
+  sight for everyone, archers and casters included, but anyone can walk
+  through it. Breaks line of sight on purpose: to get away from ranged
+  enemies, or to read an Escape Scroll in peace.
+- **Wild Growth (level 12, 7 mana, 10-turn cooldown).** Roots every enemy
+  within 2 tiles of you for 2 turns. The area version of Entangle, for
+  when you need a step of distance from a crowd.
+- **Quest ability: Grove Guardian.** A slow treant that every enemy
+  within 4 tiles turns on, for 8 turns. The big version of the wolf.
+
+There's no direct heal: Bandage already covers that, and the Priest is
+the healer. The Druid's healing comes from talents instead, through
+control (Strangling Roots, below).
+
+**Talent ideas** (two 3-rank talents per tier, a free milestone from tier
+2 on, the capstone alone in tier 7, as in the other trees):
+- Ranked: wolf Health and bite, Entangle reach and cost, Thornskin
+  damage, Overgrowth size, max Health, spell damage.
+- Tier 2 milestone, **Deep Roots:** Entangle lasts a turn longer.
+- Tier 3 milestone, **Pack Bond:** the wolf lasts until it dies.
+- Tier 4 milestone, **Strangling Roots:** Rooted enemies lose 2 Health a
+  turn, and you heal that much. Your heal comes from rooting things.
+- Tier 5 milestone, **Alpha:** Call Wolf brings two wolves.
+- Tier 6 milestone, **Hidden Paths:** while you stand in Overgrowth,
+  enemies that can't see you lose track of you.
+- Capstone, **Heart of the Grove:** your summons get your spell damage on
+  every hit, and Call Wolf recharges twice as fast.
+
+**What it needs built:** allies (a summon with its own turn, that
+monsters can attack and that Auto and the bar understand), a Rooted
+status for monsters and for you (the Grove's brambles use it too), brush
+that blocks sight in any dungeon, and the bot taught to use all of it.
 
 **Uniques**
 - **Heartwood Bark** (chest, from the Heartrot, 30%): +Health, and
