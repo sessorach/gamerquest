@@ -208,27 +208,6 @@
               "fortune": 1
             },
             "desc": "Capstone. Bosses drop an extra item, always rare or better."
-          },
-          {
-            "id": "seasoned",
-            "name": "Seasoned",
-            "ranks": 3,
-            "per": {
-              "armor": 1
-            },
-            "desc": "+1 armor per rank.",
-            "sum": "+{1} armor total"
-          },
-          {
-            "id": "wayfarer",
-            "name": "Wayfarer",
-            "ranks": 3,
-            "per": {
-              "maxHp": 4,
-              "maxMana": 2
-            },
-            "desc": "+4 max Health and +2 max mana per rank.",
-            "sum": "+{4} max Health and +{2} max mana total"
           }
         ]
       ]
@@ -438,28 +417,6 @@
               "maxHp": 15
             },
             "desc": "Capstone. War Cry gives you 6 Guard for every enemy it reaches, and you have 15 more max Health."
-          },
-          {
-            "id": "unbroken",
-            "name": "Unbroken",
-            "ranks": 3,
-            "per": {
-              "armor": 1,
-              "maxHp": 5
-            },
-            "desc": "+1 armor and +5 max Health per rank.",
-            "sum": "+{1} armor and +{5} max Health total"
-          },
-          {
-            "id": "warmonger",
-            "name": "Warmonger",
-            "ranks": 3,
-            "per": {
-              "crit": 0.02,
-              "damage": 1
-            },
-            "desc": "+2% crit and +1 weapon damage per rank.",
-            "sum": "+{2}% crit and +{1} weapon damage total"
           }
         ]
       ]
@@ -670,27 +627,6 @@
               "spellPct": 0.2
             },
             "desc": "Capstone. +3 spell damage, and spells from any class do 20% more damage."
-          },
-          {
-            "id": "effortless",
-            "name": "Effortless",
-            "ranks": 3,
-            "per": {
-              "arcaneblast.mana": -1
-            },
-            "desc": "Arcane Blast costs 1 less mana per rank.",
-            "sum": "{1} less mana total"
-          },
-          {
-            "id": "arcanedepths",
-            "name": "Arcane Depths",
-            "ranks": 3,
-            "per": {
-              "spellAll": 1,
-              "maxMana": 4
-            },
-            "desc": "+1 spell damage and +4 max mana per rank.",
-            "sum": "+{1} spell damage and +{4} max mana total"
           }
         ]
       ]
@@ -901,26 +837,6 @@
               "miracle": 0.5
             },
             "desc": "Capstone. Once per floor, a hit that would kill you leaves you at half Health instead."
-          },
-          {
-            "id": "saint",
-            "name": "Saint",
-            "ranks": 3,
-            "per": {
-              "healing": 0.06
-            },
-            "desc": "Healing from any class's abilities is 6% stronger per rank.",
-            "sum": "{6}% stronger total"
-          },
-          {
-            "id": "sanctuary",
-            "name": "Sanctuary",
-            "ranks": 3,
-            "per": {
-              "guardian.cooldown": -4
-            },
-            "desc": "Guardian Spirit comes back 4 turns sooner per rank.",
-            "sum": "{4 turn} sooner total"
           }
         ]
       ]
@@ -1129,27 +1045,6 @@
               "burningPct": 0.15
             },
             "desc": "Capstone. When a Burning enemy dies, its fire jumps to everything next to it, and your hits do 15% more damage to Burning enemies."
-          },
-          {
-            "id": "pyromania",
-            "name": "Pyromania",
-            "ranks": 3,
-            "per": {
-              "burningPct": 0.05
-            },
-            "desc": "Your hits do 5% more damage to Burning enemies per rank.",
-            "sum": "{5}% more total"
-          },
-          {
-            "id": "emberheart",
-            "name": "Ember Heart",
-            "ranks": 3,
-            "per": {
-              "maxHp": 5,
-              "armor": 1
-            },
-            "desc": "+5 max Health and +1 armor per rank.",
-            "sum": "+{5} max Health and +{1} armor total"
           }
         ]
       ]

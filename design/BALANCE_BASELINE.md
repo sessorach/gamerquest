@@ -317,3 +317,18 @@ Tiers 4 and 5 got milestones that change how you play, capstones got stronger, a
 | Warrior 12, Mage 12, Priest 9 | 1.73 | 1.97 | 2.30 | 3.57 | 1.60 | 1.67 | 1.37 | 1.50 | 1.70 | 1.67 | 2.13 | 1.27 |
 
 Deep, spread and three-way builds now land close together, 1.1–3.9 runs, mostly 1.5–2.5. Going deep in the Priest is still a little ahead. These ran before the 6-point tiers were added.
+
+## Seventh pass: tier 7 capstone-only, class trials
+
+Warrior/Mage/Priest career, 24 characters, monster ramp [14, 0.04]. Runs to first clear:
+Warren 2.0, Briarwood 1.6, Greyvein 2.1, Grove 3.4, Underways 1.6, Cinderdeep 2.9, Bastion 1.4,
+Fen 1.8, Spire 2.6, Frostfang 3.8, Deepvault 2.8 (1 stuck), Gate 2.1. At ramp 0.045 the
+Spire was 3.6 and the Deepvault 4.8. With 24 characters each number moves by about half a run.
+
+Class trials (TRIALS=1, trial class at level 8; % clears, averaged over the clear point
+and the next three arrivals). With one empty slot almost everything up to the Spire is
+80–100%. With the trial class alone:
+- Warrior: 85–100% to the Bastion, 79% Fen, 62% Spire.
+- Mage: 80–100% everywhere to the Fen, 56% Spire.
+- Priest: 85% Grove, 77% Underways, 56% Cinderdeep.
+- Pyromancer: 100% Grove, 75% Underways, about 40% Cinderdeep and Bastion.

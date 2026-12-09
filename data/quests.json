@@ -25,15 +25,15 @@
     "goal": { "type": "bring", "item": "notebook", "itemName": "Scholar's Notebook", "from": "thug", "chance": 0.25 },
     "reward": { "classes": ["mage"] } },
   "scholartest": { "name": "The Scholar's Test", "source": "board", "needs": { "class": "mage", "level": 8 },
-    "text": "Clear the Briarwood as a Mage, and finish off the Bandit Captain with a spell.",
-    "goal": { "type": "clear", "dungeon": "briarwood", "bossSpell": true }, "reward": { "ability": "starfall" } },
+    "text": "Clear the Underways as a Mage, and finish off the Fence with a spell.",
+    "goal": { "type": "clear", "dungeon": "underways", "bossSpell": true }, "reward": { "ability": "starfall" } },
   "ironwill": { "name": "Iron Will", "source": "board", "needs": { "class": "warrior", "level": 8 },
-    "text": "Clear the Briarwood as a Warrior, without drinking a potion.",
-    "goal": { "type": "clear", "dungeon": "briarwood", "noPotions": true }, "reward": { "ability": "bloodlust" } },
+    "text": "Clear Cinderdeep as a Warrior, without drinking a potion.",
+    "goal": { "type": "clear", "dungeon": "cinderdeep", "noPotions": true }, "reward": { "ability": "bloodlust" } },
   "trialfire": { "name": "Trial by Fire", "source": "board", "needs": { "class": "pyromancer", "level": 8 },
-    "text": "Clear the Briarwood as a Pyromancer, and kill the Bandit Captain while she's Burning.",
-    "goal": { "type": "clear", "dungeon": "briarwood", "bossBurning": true }, "reward": { "ability": "firestorm" } },
+    "text": "Clear the Ashen Bastion as a Pyromancer, and make sure the Ashen Marshal is Burning when it falls. A fire spell's killing blow counts.",
+    "goal": { "type": "clear", "dungeon": "bastion", "bossBurning": true }, "reward": { "ability": "firestorm" } },
   "vigil": { "name": "The Vigil", "source": "board", "needs": { "class": "priest", "level": 8 },
-    "text": "Clear the Briarwood as a Priest, without ever dropping below half Health.",
-    "goal": { "type": "clear", "dungeon": "briarwood", "aboveHalf": true }, "reward": { "ability": "consecrate" } }
+    "text": "Clear Thornwick Grove as a Priest, without ever dropping below half Health.",
+    "goal": { "type": "clear", "dungeon": "grove", "aboveHalf": true }, "reward": { "ability": "consecrate" } }
 }

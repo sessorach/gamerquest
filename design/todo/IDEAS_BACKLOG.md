@@ -46,3 +46,19 @@ declined" with a line on why.
   Stoneskin, Elusive, Vampiric, Mana Burn, Regenerating, Thorns, Swift.
   Ideas not in yet: Fire Enchanted (Burning hits), Summoner, Teleporting,
   Aura (buffs its escort), Explodes on death.
+
+
+## Talent idea queue
+
+Talents taken out of the trees, to shuffle back in where they fit. Tier 7 is the capstone alone now (designer request), so the 3-rank talents that sat beside each capstone moved here.
+
+- **Seasoned** (Adventurer, was tier 7, 3 ranks): +1 armor per rank. `per: {"armor": 1}`
+- **Wayfarer** (Adventurer, was tier 7, 3 ranks): +4 max Health and +2 max mana per rank. `per: {"maxHp": 4, "maxMana": 2}`
+- **Unbroken** (Warrior, was tier 7, 3 ranks): +1 armor and +5 max Health per rank. `per: {"armor": 1, "maxHp": 5}`
+- **Warmonger** (Warrior, was tier 7, 3 ranks): +2% crit and +1 weapon damage per rank. `per: {"crit": 0.02, "damage": 1}`
+- **Effortless** (Mage, was tier 7, 3 ranks): Arcane Blast costs 1 less mana per rank. `per: {"arcaneblast.mana": -1}`
+- **Arcane Depths** (Mage, was tier 7, 3 ranks): +1 spell damage and +4 max mana per rank. `per: {"spellAll": 1, "maxMana": 4}`
+- **Saint** (Priest, was tier 7, 3 ranks): Healing from any class's abilities is 6% stronger per rank. `per: {"healing": 0.06}`
+- **Sanctuary** (Priest, was tier 7, 3 ranks): Guardian Spirit comes back 4 turns sooner per rank. `per: {"guardian.cooldown": -4}`
+- **Pyromania** (Pyromancer, was tier 7, 3 ranks): Your hits do 5% more damage to Burning enemies per rank. `per: {"burningPct": 0.05}`
+- **Ember Heart** (Pyromancer, was tier 7, 3 ranks): +5 max Health and +1 armor per rank. `per: {"maxHp": 5, "armor": 1}`

@@ -81,6 +81,8 @@ export function resetTree(s, tree) { delete s.talents[tree]; }
 export function tidyTalents(s, total) {
   s.talents ||= {};
   for (const id of Object.keys(s.talents)) if (!treeIds(s).includes(id)) delete s.talents[id];
+  // A talent that's been taken out of its tree (moved to the idea queue) is refunded.
+  for (const tree of Object.keys(s.talents)) for (const id of Object.keys(s.talents[tree])) if (!tiersOf(tree).flat().some(t => t.id === id)) delete s.talents[tree][id];
   // Shutting one tier can shut the next, so go top down; milestones are never stored.
   for (const tree of Object.keys(s.talents)) tiersOf(tree).forEach((tier, i) => {
     for (const t of tier) if (t.milestone || !tierOpen(s, tree, i)) delete s.talents[tree][t.id];

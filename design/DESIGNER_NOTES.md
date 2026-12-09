@@ -1889,3 +1889,21 @@ The designer's list, all done:
   quests you couldn't take yet with a "Needs Mage level N" line, which read as
   confusing. Those now stay hidden until you can take them; what you can take
   sits under "New".
+- **Class trials moved to later dungeons (designer request).** All four
+  trials sat in the Briarwood, so a level-8 Pyromancer could one-shot the
+  Bandit Captain with Firebolt and miss the "while Burning" condition. The
+  bot's TRIALS=1 mode (with CAREER) measured what a character can clear with
+  the trial class at level 8 and one or two slots empty. Each trial is pinned
+  where a character with one empty slot clears about 85–95% of the time and
+  one with only the trial class clears about 40–90%:
+  - Iron Will (Warrior, no potions): Cinderdeep.
+  - The Scholar's Test (Mage, finish the boss with a spell): the Underways.
+  - The Vigil (Priest, never below half Health): Thornwick Grove.
+  - Trial by Fire (Pyromancer, boss Burning when it dies): the Ashen Bastion.
+  A trial only shows on the board once you can reach its dungeon. A fire
+  ability's killing blow now counts as Burning.
+- **Tier 7 is the capstone alone (designer request).** The 3-rank talents
+  beside each capstone went to the talent idea queue in
+  design/todo/IDEAS_BACKLOG.md. Saves with points in them get those points
+  back. The late game got a little harder without them, so the monster ramp
+  past level 14 went from 4.5% to 4% a level.

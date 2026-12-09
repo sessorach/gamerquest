@@ -171,3 +171,5 @@ Settled the core design, then built a first playable dungeon run.
 - The Menu groups the Auto settings together and the Menu button stands out more. Auto hands in quests to people in the dungeon once you've got what they asked for.
 - Mana Shield moved from a Mage talent to a Mage spell you raise and lower (replacing Frost Nova). New Mage talents: Spell Echo, Attunement, Resonance, Concussive Blast.
 - Job board: special quests appear only once you can take them.
+- Class trials moved to later dungeons (Grove, Underways, Cinderdeep, Ashen Bastion) and only show once you can reach them; a fire spell's killing blow counts as Burning.
+- Tier 7 of each talent tree is now just the capstone; the other tier-7 talents are in the idea queue.

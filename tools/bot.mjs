@@ -226,6 +226,26 @@ const PLAN = process.env.TALENTS ? process.env.TALENTS.split(',').map(x => { con
 // CAREER=1: one character plays every dungeon in order, Warren to Hollow Gate, and
 // reports each one: runs to first clear, how the first run ended, and the levels on
 // arrival. A dungeon not cleared in 30 runs counts as stuck and is skipped past.
+// TRIALS=1 (with CAREER): after each first clear, a class trial is tried the way a
+// player would: the new class at level TRIALLVL (default 8) in a slot, with one other
+// class beside it ("1 gap") or alone ("2 gaps"), in this dungeon and the ones before
+// it. Reports how often each dungeon is cleared and the trial's condition met.
+const TR = {}; // TR[cls][config][dungeon] = [tries, clears, conditionMet]
+const TRIAL_COND = { warrior: r => !r.potionsUsed, mage: r => r.bossSpell, pyromancer: r => r.bossBurning, priest: r => !r.lowHp };
+function trialsAt(cur) {
+  const order = []; for (let d = Object.keys(D.dungeons).find(id => !D.dungeons[id].requires); d; d = Object.keys(D.dungeons).find(id => D.dungeons[id].requires === d)) order.push(d);
+  const cands = order.slice(0, order.indexOf(cur) + 1).slice(-4), snap = JSON.stringify(G.save), lvl = +(process.env.TRIALLVL || 8);
+  for (const cls of unlocked()) for (const gaps of [1, 2]) for (const d of cands) {
+    G.save = JSON.parse(snap); fillSlots();
+    const other = G.save.active.filter(c => c !== cls).slice(0, 1);
+    G.save.xp[cls] = Math.min(G.save.xp[cls] || 0, g.xpFor(lvl));
+    G.save.active = gaps === 1 ? [cls, ...other] : [cls];
+    prep(); G.save.active = gaps === 1 ? [cls, ...other] : [cls];
+    const res = run(d), t = (((TR[cls] ||= {})[gaps] ||= {})[d] ||= [0, 0, 0]);
+    t[0]++; if (res.ended === 'victory') { t[1]++; if (TRIAL_COND[cls](G.run)) t[2]++; }
+  }
+  G.save = JSON.parse(snap);
+}
 if (process.env.CAREER) {
   const order = []; for (let d = Object.keys(D.dungeons).find(id => !D.dungeons[id].requires); d; d = Object.keys(D.dungeons).find(id => D.dungeons[id].requires === d)) order.push(d);
   const stats = Object.fromEntries(order.map(d => [d, { runs: [], first: { death: 0, victory: 0, timeout: 0 }, deathFloor: {}, lvl: [], cls: [], stuck: 0, pots: [], killxp: 0, claimxp: 0, questxp: 0, xp0: 0, xp1: 0 }]));
@@ -244,6 +264,7 @@ if (process.env.CAREER) {
         if (res.ended === 'victory') break;
       }
       if (k > 30) { sd.stuck++; G.save.clears[d] = 1; } else sd.runs.push(k);
+      if (process.env.TRIALS) trialsAt(d);
       sd.xp1 += G.save.totalXp || 0;
     }
   }
@@ -256,6 +277,9 @@ if (process.env.CAREER) {
   for (const d of order) { const sd = stats[d], n = CAMPAIGNS, tot = (sd.xp1 - sd.xp0) / n;
     console.log(`  ${d.padEnd(12)} ${Math.round(tot)} = ${Math.round(sd.killxp / n)} kills + ${Math.round(sd.claimxp / n)} jobs + ${Math.round(tot - sd.killxp / n - sd.claimxp / n)} other`); }
   console.log('final character level', avg(Object.values(stats).at(-1).lvl), '(on arriving at the last dungeon)');
+  if (process.env.TRIALS) for (const cls in TR) for (const gaps in TR[cls]) {
+    console.log(`TRIAL ${cls} L${process.env.TRIALLVL || 8}, ${gaps} gap${gaps > 1 ? 's' : ''}: ` + order.filter(d => TR[cls][gaps][d]).map(d => { const [n, w, c] = TR[cls][gaps][d]; return `${d} ${Math.round(100 * w / n)}%/${Math.round(100 * c / n)}%`; }).join(' · '));
+  }
   process.exit(0);
 }
 for (let c = 0; c < CAMPAIGNS; c++) {

@@ -682,7 +682,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
     const e = Math.max(1, Math.min(m.hp, d)); m.hp -= e; emit(m, `echo ${e}`, '#b49cff', 'hit'); log(`Echo! ${The(m)} takes ${e} more.`);
   }
   else if (tal().manaOnWeaponHit) gainMana(tal().manaOnWeaponHit); // the Priest's Zeal
-  if (m.hp <= 0) { kill(m); return true; }
+  if (m.hp <= 0) { if (fx.burn) m.burnedDown = true; kill(m); return true; } // a fire ability's killing blow counts as Burning
   if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); emit(m, 'stunned', '#ffe680'); }
   if (fx.burn) ignite(m, burnWith(fx));
   if (fx.ability && tal().firebrand) ignite(m, { dmg: tal().firebrand, turns: 3 }); // the Pyromancer's Firebrand
@@ -744,7 +744,7 @@ function kill(m) {
       r.items.push({ x: m.x, y: m.y, quest: g.item, name: g.itemName });
   }
   if (m.def.boss) {
-    r.bossBurning = !!m.burn;
+    r.bossBurning = !!(m.burn || m.burnedDown);
     r.bossSpell = !!m.lastSpell;
     r.portal = { x: m.x, y: m.y };
     // The boss drops its share of loot around where it fell: better than usual, sometimes its own unique.
