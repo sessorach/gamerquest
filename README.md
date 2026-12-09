@@ -168,3 +168,4 @@ Settled the core design, then built a first playable dungeon run.
 - Auto can now use your abilities: switch on Auto abilities in the Menu and choose which ones, in order.
 - The smith now has one item for each slot, and you can pay to reroll the whole stock. Each reroll costs more until your next run. Gambling and reforging are gone.
 - Diamond screen wipes going into a dungeon and coming out of one, and a checkerboard wipe for Escape Scrolls.
+- The Menu groups the Auto settings together and the Menu button stands out more. Auto hands in quests to people in the dungeon once you've got what they asked for.

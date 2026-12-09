@@ -88,7 +88,7 @@ const LINES = {
   spell: v => `+${v} spell damage`, burningPct: v => `Your hits do ${pct(v)} more damage to Burning enemies`,
   wardOnHurt: v => `When hit without Guard, gain ${v} Guard`,
   fireHit: v => `Your weapon hits set enemies Burning for ${v} damage a turn`,
-  spellPct: v => `Your spells hit ${pct(v)} harder`,
+  spellPct: v => `+${pct(v)} spell damage`,
   manaOnKill: v => `+${v} mana each time you kill something`,
 };
 

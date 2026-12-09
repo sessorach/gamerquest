@@ -59,7 +59,7 @@ function drawTown() {
   $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>${s.name ? `<span>${esc(s.name)}</span>` : ''}
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
-    <span class="hlinks"><button class="link" id="tosettings">Menu</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
+    <span class="hlinks"><button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
   $('bar').innerHTML = '<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road at the top of town.</p>';
   $('prompt').hidden = true; $('track').hidden = true;
   $('log').innerHTML = t.msg ? `<div class="big">${esc(t.msg)}</div>` : '';
@@ -383,7 +383,7 @@ function compare(it, slot = it.slot, where = '') {
   const diffs = [['maxHp', 'Health'], ['maxMana', 'mana'], ['armor', 'armor']].map(([k, l]) => [after[k] - before[k], l])
     .concat([[Math.round(100 * (after.crit - before.crit)), '% crit'], [Math.round(100 * (after.dodge - before.dodge)), '% dodge'],
       [after.spellAll - before.spellAll, ' spell damage'],
-      [Math.round(100 * (after.spellPct - before.spellPct)), '% harder spells'],
+      [Math.round(100 * (after.spellPct - before.spellPct)), '% spell damage'],
       [Math.round(100 * (after.burningPct - before.burningPct)), '% damage to Burning enemies'],
       // Armor turns away a share of each hit; shown against monsters of the item's own level.
       [Math.round(100 * (armorCut(after.armor, it.ilvl || 1) - armorCut(before.armor, it.ilvl || 1))), `% less damage from level ${it.ilvl || 1} foes`]])
@@ -683,13 +683,13 @@ function statGrowth(c, L) {
 const SPELL_TIP = 'A spell does its own damage instead of hitting with your weapon. Anything that boosts spells boosts this.';
 const spellTag = a => a.damage ? ` <span class="spelltag" title="${esc(SPELL_TIP)}">Spell</span>` : '';
 // What an ability does in numbers, with your stats when it's yours to use
-// (st), or its base numbers otherwise: "Damage 7–9 (4–6 base, +3 spell damage, +15% to spells)".
+// (st), or its base numbers otherwise: "Damage 7–9 (4–6 base, +3 spell damage, +15% spell damage)".
 const range = ([a, b]) => a === b ? `${a}` : `${a}–${b}`;
 function abilityNumbers(a, st) {
   const bonus = st?.spellAll || 0, out = [];
   if (a.damage) {
     const k = 1 + (st?.spellPct || 0), now = a.damage.map(d => Math.round((d + bonus) * k));
-    const parts = [`${range(a.damage)} base`, bonus && `+${bonus} spell damage`, k > 1 && `+${Math.round((k - 1) * 100)}% to spells`].filter(Boolean);
+    const parts = [`${range(a.damage)} base`, bonus && `+${bonus} spell damage`, k > 1 && `+${Math.round((k - 1) * 100)}% spell damage`].filter(Boolean);
     out.push(st ? `Damage ${range(now)}${parts.length > 1 ? ` (${parts.join(', ')})` : ''}` : `Damage ${range(a.damage)}, plus your spell damage`);
   }
   if (a.power && st) out.push(`Damage ${range(st.dmg.map(d => Math.round(d * a.power)))} (${Math.round(a.power * 100)}% of your weapon's ${range(st.dmg)})`);
@@ -848,7 +848,7 @@ function draw() {
     <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => `<span style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * xpProg(id).frac}%"></i></span>`).join('')}</div>
     ${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
-      <button class="link" id="tosettings">Menu</button></div>`;
+      <button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button></div>`;
   if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date
   // Enter's slot is always on the bar, lit up when there's something here to use.
   const here = o => o && r.p.x === o.x && r.p.y === o.y;
@@ -1225,7 +1225,8 @@ function autoLoop() {
   if (!playing()) {
     // With a bow, shoot the nearest enemy in reach instead of walking up to it.
     // Auto abilities first, if they're on: the first one on your list with something to do.
-    const pick = settings.autoAb === 'on' ? autoAbilityPick(G.save.autoAbilities) : null;
+    const barIds = settings.autoAb === 'on' ? abilities().filter(Boolean).map(a => a.id) : [];
+    const pick = settings.autoAb === 'on' ? autoAbilityPick((G.save.autoAbilities || []).filter(id => barIds.includes(id))) : null;
     const shot = pick ? null : bowTargets()[0];
     const step = pick || shot ? null : autoStep();
     if (!pick && !shot && !step) { autoStop(); return; }
@@ -1263,7 +1264,15 @@ function autoStep() {
     // Monsters block the way, except the ones you're heading for.
     const at = new Set(foes.map(o => idx(o.x, o.y)));
     path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y) && (!monAt(x, y) || at.has(idx(x, y))), from, foes.map(o => [o.x, o.y]));
-  } else {
+  } else if (r.onpc && r.objective?.got && seen(r.onpc.x, r.onpc.y)) {
+    // Someone in here is waiting on what you've found (their '?'): go and hand it in.
+    // Walking into them talks to them.
+    const n = r.onpc;
+    if (Math.max(Math.abs(n.x - r.p.x), Math.abs(n.y - r.p.y)) === 1) return [n.x - r.p.x, n.y - r.p.y];
+    const near = DIRS.map(([dx, dy]) => [n.x + dx, n.y + dy]).filter(([x, y]) => walkable(x, y) && seen(x, y));
+    path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y) && !monAt(x, y), from, near);
+  }
+  if (!path?.length && !foes.length) {
     // Loot you've seen, and the edge of what you've seen (seen, walkable tiles
     // with an unseen neighbour): head for whichever is nearest.
     const edge = r.items.filter(o => seen(o.x, o.y)).map(o => [o.x, o.y]);
@@ -1495,14 +1504,14 @@ $('hud').addEventListener('click', e => { if (e.target.id === 'toslots' && !G.ru
 
 // ---- the Menu: settings and the guide, open from town or a run ----
 const SETTINGS = [
-  { key: 'auto', name: 'Auto', options: [
+  { key: 'auto', name: 'Mode', options: [
     ['on', 'On', 'Hold F or the Auto button and it plays until you let go.'],
     ['careful', 'Careful', 'Same as On, but once an enemy is in sight it takes one turn per press.'],
     ['off', 'Off', 'No Auto button, and F does nothing.']] },
   { key: 'arrow', name: 'Target arrow', options: [
     ['off', 'Off', 'No arrow.'],
     ['on', 'On', 'A small arrow over the enemy Auto would go for next. With a bow that\'s the nearest one you can shoot. Otherwise it\'s one next to you, or the nearest one it would walk up to.']] },
-  { key: 'autoAb', name: 'Auto abilities', options: [
+  { key: 'autoAb', name: 'Abilities', options: [
     ['off', 'Off', 'Auto only walks and swings your weapon.'],
     ['on', 'On', 'Each turn, Auto uses the first ability on your list that\'s ready and has something to do, and walks and swings when none does.']],
     extra: '<button id="openautoabs">Choose abilities</button>' },
@@ -1517,14 +1526,19 @@ let guideOpen = false, abOpen = false;
 function autoAbsHtml() {
   const s = G.save, list = (s.autoAbilities ||= []);
   const all = computeStats(s).abilities.filter(a => !a.locked && a.shape !== 'blink');
-  const on = list.map(id => all.find(a => a.id === id)).filter(Boolean), off = all.filter(a => !list.includes(a.id));
-  const row = (a, i) => `<div class="row abrow"><span class="grow"><b>${esc(a.name)}</b> <span class="muted small">${esc(D.classes[a.cls]?.name || '')}</span></span>
-    ${i >= 0 ? `<button class="chip" data-abup="${esc(a.id)}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} up">↑</button><button class="chip" data-abdown="${esc(a.id)}" ${i === on.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} down">↓</button>` : ''}
-    <button class="chip ${i >= 0 ? 'on' : ''}" data-abtoggle="${esc(a.id)}">${i >= 0 ? 'On' : 'Off'}</button></div>`;
-  return `<p class="muted small">Auto tries the abilities that are on, top to bottom, and uses the first one that's ready and has a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. Moves like Blink aren't listed. This list belongs to this character.${settings.autoAb === 'on' ? '' : ' Turn Auto abilities on in the Menu to use it.'}</p>
-    ${on.length ? `<h3>In order</h3>${on.map((a, i) => row(a, i)).join('')}` : ''}
-    ${off.length ? `<h3>Not used</h3>${off.map(a => row(a, -1)).join('')}` : ''}
-    ${all.length ? '' : '<p>No abilities learned yet.</p>'}`;
+  const barIds = barAbilities(s, computeStats(s)).filter(Boolean).map(a => a.id), onBar = a => barIds.includes(a.id);
+  // On your bar first: the ones Auto uses, in order, then the rest; below the line, everything else.
+  const used = list.map(id => all.find(a => a.id === id)).filter(a => a && onBar(a));
+  const barOff = barIds.map(id => all.find(a => a.id === id)).filter(a => a && !list.includes(a.id));
+  const rest = all.filter(a => !onBar(a));
+  const row = (a, i) => `<div class="row abrow ${onBar(a) ? '' : 'offbar'}"><span class="grow"><b>${esc(a.name)}</b> <span class="muted small">${esc(D.classes[a.cls]?.name || '')}</span></span>
+    ${i >= 0 ? `<button class="chip" data-abup="${esc(a.id)}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} up">↑</button><button class="chip" data-abdown="${esc(a.id)}" ${i === used.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} down">↓</button>` : ''}
+    <button class="chip ${list.includes(a.id) ? 'on' : ''}" data-abtoggle="${esc(a.id)}">${list.includes(a.id) ? 'On' : 'Off'}</button></div>`;
+  return `<p class="muted small">Auto goes down the abilities that are on and uses the first one that's ready and has a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. It only uses what's on your bar, and moves like Blink aren't listed. This list belongs to this character.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now: switch them on in the Menu.'}</p>
+    <h3>On your bar</h3>
+    ${used.map((a, i) => row(a, i)).join('')}${used.length && barOff.length ? '<div class="abgap"></div>' : ''}${barOff.map(a => row(a, -1)).join('')}
+    ${barIds.length ? '' : '<p class="muted small">Nothing on your bar yet.</p>'}
+    ${rest.length ? `<hr class="abdiv"><h3>Not on your bar</h3>${rest.map(a => row(a, -1)).join('')}` : ''}`;
 }
 function renderSettings() {
   $('modal').className = '';
@@ -1545,11 +1559,11 @@ function renderSettings() {
   $('modal').innerHTML = `<div class="card place settings">
     <div class="place-head"><h2>Menu</h2><button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></div>
     <button id="openguide" class="guidebtn">How the game works</button>
-    <h2 class="sub">Settings</h2>
-    <p class="muted small">Settings apply to every save slot.</p>
+    <div class="menubox"><h2 class="sub">Auto</h2>
+    <p class="muted small">Hold <kbd>F</kbd> or the Auto button to play on autopilot. These apply to every save slot.</p>
     ${SETTINGS.map(st => { const now = st.options.find(o => o[0] === settings[st.key]) || st.options[0];
       return `<h3>${esc(st.name)}</h3><div class="chips">${st.options.map(([v, label]) => `<button class="chip ${settings[st.key] === v ? 'on' : ''}" data-setting="${esc(st.key)}" data-value="${esc(v)}">${esc(label)}</button>`).join('')}</div>
-      <p class="muted small">${esc(now[2])}</p>${st.extra || ''}`; }).join('')}</div>`;
+      <p class="muted small">${esc(now[2])}</p>${st.extra || ''}`; }).join('')}</div></div>`;
   $('modal').hidden = false;
 }
 function closeSettings() {
@@ -1568,7 +1582,13 @@ $('modal').addEventListener('click', e => {
   if (id) {
     const i = list.indexOf(id);
     if (b.dataset.abtoggle) { if (i >= 0) list.splice(i, 1); else list.push(id); }
-    else { const j = b.dataset.abup ? i - 1 : i + 1; if (i >= 0 && j >= 0 && j < list.length) [list[i], list[j]] = [list[j], list[i]]; }
+    else {
+      // Swap with the next one up or down that's also on your bar.
+      const st = computeStats(G.save), bar = barAbilities(G.save, st).filter(Boolean).map(a => a.id);
+      const step = b.dataset.abup ? -1 : 1;
+      let j = i + step; while (j >= 0 && j < list.length && !bar.includes(list[j])) j += step;
+      if (i >= 0 && j >= 0 && j < list.length) [list[i], list[j]] = [list[j], list[i]];
+    }
     writeSave(G.save); renderSettings(); return;
   }
   if (b?.dataset.setting) { settings[b.dataset.setting] = b.dataset.value; writeSettings(settings); renderSettings(); }

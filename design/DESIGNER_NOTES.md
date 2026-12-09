@@ -1863,3 +1863,15 @@ The designer's list, all done:
   Escape Scroll uses a checkerboard instead, one colour of squares and
   then the other. Town keeps its own fade-in. Input waits while a wipe
   plays, and reduced-motion settings skip them.
+- **Menu tidy (designer request).** The Menu's settings sit in one Auto
+  box: Mode (On, Careful, Off), Target arrow, and Abilities with its
+  Choose abilities page. That page lists what's on your bar first (the
+  ones Auto uses, in order, then the rest, with a dashed line between),
+  then a line and everything not on your bar, dimmed. Auto only uses
+  abilities on your bar. The Menu button on the bottom bar and in town is
+  now a gold button with its key.
+- **Auto hands in dungeon quests.** With nothing in sight, if someone in
+  the dungeon is waiting on an item you've found (their "?") and you've
+  seen them, Auto walks over and talks to them before exploring further.
+- "Your spells hit X% harder" and "% harder spells" now read "+X% spell
+  damage" (designer request).
