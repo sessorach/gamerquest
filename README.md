@@ -159,3 +159,4 @@ Settled the core design, then built a first playable dungeon run.
 - Each of the nine later dungeons is designed out in full in `design/DUNGEON_DRAFTS.md`: floors, monsters and their tricks, boss phases, its new mechanic, the class unlock quest, uniques and jobs.
 - You can carry 3 Health Potions, 2 Mana Potions and 1 Escape Scroll into a dungeon. Spares wait on the potion shelf in your cottage and top you up each time you set out.
 - The Priest is now all about keeping you alive: Mend, Blessing, Renew, Guardian Spirit (for 10 turns, a killing blow heals you to half Health instead) and Radiance (a heal that grows with each enemy close by, and dazes them). Smite is gone.
+- Potions and scrolls turn up less often in the dungeons after Greyvein Mine, on the floors and from monsters (about a third as often). There's still no limit on how many you can pick up during a run.

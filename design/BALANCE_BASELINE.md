@@ -150,3 +150,58 @@ final character level 38.23 (on arriving at the last dungeon)
 - The Pyromancer's kit hasn't been fleshed out like the other three yet
   (abilities to class level 10, talents to 15), so these comparisons
   will move once it is.
+
+## Fewer potions on the floors (2026-12-09, third pass)
+
+Designer: "just have them show up less frequently in runs, no cap during
+run". Each later dungeon now has `potionRate` 0.3 in data/dungeons.json:
+each floor's potions and scrolls appear 30% as often, and monsters drop
+them 30% as often. The first three dungeons are unchanged, since they're
+played before the Priest.
+
+### warrior,mage,priest
+
+```
+dungeon      levels  arrive  runs   first-run wins  stuck  potions/run  cla
+warren       1-3     1.00    1.77   70%             0      4.92         1 1
+briarwood    3-7     3.00    2.83   30%             0      6.16         4/3
+mine         7-11    8.97    1.87   50%             0      6.95         12/
+grove        11-15   13.37   3.37   23%             0      0.87         15/
+underways    14-18   16.77   2.00   47%             0      0.02         18/
+cinderdeep   17-22   19.80   2.27   37%             0      0.01         20/
+bastion      21-25   24.73   1.40   70%             0      0.00         26/
+fen          24-29   27.43   1.50   73%             0      0.02         27/
+spire        28-32   30.30   2.10   47%             0      0.14         30/
+frostfang    31-35   33.33   2.23   43%             0      0.25         32/
+deepvault    34-38   36.07   4.11   30%             2      0.20         36/
+gate         37-40   38.83   2.23   47%             0      0.12         38/
+final character level 38.83 (on arriving at the last dungeon)
+```
+
+### warrior,mage,pyromancer
+
+```
+dungeon      levels  arrive  runs   first-run wins  stuck  potions/run  cla
+warren       1-3     1.00    1.90   50%             0      4.30         1 1
+briarwood    3-7     3.17    2.43   23%             0      5.70         4/3
+mine         7-11    8.53    1.53   67%             0      6.46         7/6
+grove        11-15   12.57   1.93   50%             0      3.88         16/
+underways    14-18   14.97   1.23   80%             0      2.59         17/
+cinderdeep   17-22   17.27   1.17   83%             0      2.94         22/
+bastion      21-25   20.70   2.00   57%             0      3.83         25/
+fen          24-29   24.40   2.33   30%             0      3.37         27/
+spire        28-32   28.80   3.57   27%             0      4.67         29/
+frostfang    31-35   33.47   2.13   43%             0      4.39         34/
+deepvault    34-38   36.17   5.27   30%             0      4.79         37/
+gate         37-40   38.77   1.70   67%             0      4.80         40/
+final character level 38.77 (on arriving at the last dungeon)
+```
+
+- With the Priest in, nothing changes: it barely drinks potions anyway.
+  Its runs move around by about half a run between batches (the
+  Deepvault's 4.1 is that noise, with 2 characters stuck there).
+- With a Pyromancer in place of the Priest, it now drinks 3-5 potions a
+  run instead of 4-8, and averages about the same runs as the baseline.
+  It's still quicker in the Underways and Cinderdeep (1.2 runs) and
+  slower in the Spire and the Deepvault (3.6 and 5.3). Two damage
+  classes clear the middle fast and run out of healing at the end.

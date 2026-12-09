@@ -337,7 +337,8 @@ function newFloor() {
   huntTopUp(free);
   const gp = D.items.goldPile;
   for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor }); }
-  for (let i = 0; i < f.items; i++) { const p = free(); if (p) r.items.push({ ...p, id: weighted(D.items.drops) }); }
+  // A dungeon's 'potionRate' thins out the potions and scrolls lying around (and dropped by monsters).
+  for (let i = 0; i < f.items; i++) { const p = chance(dn.potionRate ?? 1) && free(); if (p) r.items.push({ ...p, id: weighted(D.items.drops) }); }
   if (chance(tal().forager || 0)) { const p = free(); if (p) r.items.push({ ...p, id: weighted({ health: 1, mana: 1 }) }); }
   for (let i = 0; i < D.gear.floorItems; i++) { const p = free(); if (p) r.items.push({ ...p, gear: findGear(floorLvl()) }); }
   // This run's objective: its item somewhere on the middle floor, and for a
@@ -738,7 +739,7 @@ function kill(m) {
     loot.forEach((it, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], ...it }));
   } else if (!itemAt(m.x, m.y)) {
     if (chance(D.gear.dropChance)) r.items.push({ x: m.x, y: m.y, gear: findGear(m.def.lvl) });
-    else if (chance(D.tuning.dropChance)) r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
+    else if (chance(D.tuning.dropChance * (r.dungeon.potionRate ?? 1))) r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
   }
 }
 

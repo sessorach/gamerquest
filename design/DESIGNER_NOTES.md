@@ -1738,3 +1738,7 @@ The designer's list, all done:
     new.
   - The monster ramp went from 2.5% to 3% a level to bring the baseline
     back to 2-3 runs per dungeon.
+- **2026-12-09: fewer potions found.** Designer: "just have them show up
+  less frequently in runs, no cap during run". The later dungeons have
+  `potionRate` 0.3: potions and scrolls on the floors and from monsters
+  turn up 30% as often. The first three dungeons are unchanged.
