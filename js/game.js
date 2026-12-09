@@ -861,12 +861,27 @@ export function abilityPath(a, [dx, dy]) {
 // Auto's ability picks: the first ability in ids (your priority list) that's
 // ready and has something to do, as { a, dir } for useAbility, or null.
 // Blink-type moves are never used this way.
-export function autoAbilityPick(ids) {
+// Conditions the player can set on an ability in the Auto list (all must hold):
+// hp / mana: use it only below that % of max; manaOver: only above that %;
+// foes: only with at least that many enemies in sight. 0 or missing means any.
+export const AUTO_CONDS = {
+  hp: { label: 'Health under', opts: [100, 75, 50, 25], fmt: v => `${v}%` },
+  mana: { label: 'Mana under', opts: [100, 75, 50, 25], fmt: v => `${v}%` },
+  manaOver: { label: 'Mana over', opts: [25, 50, 75], fmt: v => `${v}%` },
+  foes: { label: 'Enemies in sight', opts: [2, 3, 4], fmt: v => `${v}+` },
+};
+export function autoCondsOk(c, foes) {
+  if (!c) return true;
+  const r = R(), st = G.stats, hp = 100 * r.hp / st.maxHp, mp = 100 * r.mana / st.maxMana;
+  return !((c.hp && hp >= c.hp) || (c.mana && mp >= c.mana) || (c.manaOver && mp <= c.manaOver) || (c.foes && foes < c.foes));
+}
+export function autoAbilityPick(ids, conds = {}) {
   const r = R(), st = G.stats, vis = m => r.vis[m.y * r.map.w + m.x];
   const foes = r.monsters.filter(vis), near = d => foes.filter(m => Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= d);
   for (const id of ids || []) {
     const a = st.abilities.find(x => x.id === id);
     if (!a || a.locked || r.cds[a.id] > 0 || r.kcds[a.id] > 0 || !affordable(a)) continue;
+    if (!autoCondsOk(conds[id], foes.length)) continue;
     // Blood Price: don't pay Health below half.
     if (r.mana < a.mana && r.hp - Math.ceil(a.mana - r.mana) * (tal().bloodPrice || 0) < st.maxHp / 2) continue;
     switch (a.shape) {
@@ -910,13 +925,13 @@ export function useAbility(a, dir) {
   // Mana Shield and the like: using it again lowers it, for free.
   if (a.toggle && r[a.toggle]) { r[a.toggle] = null; log(`You lower your ${a.name}.`); emit(null, 'shield down', '#7fa8ff'); return endTurn(); }
   if (!affordable(a)) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
-  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, drain: a.drain, bonus: G.stats.spellAll, ability: true };
+  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, drain: a.drain, bonus: G.stats.spellAll, ability: true }, kills0 = r.kills;
   const [dx, dy] = Array.isArray(dir) ? dir : [0, 0];
   let done = false;
   if (a.shape === 'self') {
     if (a.heal) healAbility(a.heal + fx.bonus);
     if (a.ward) { r.ward = Math.max(r.ward, guardOf(a.ward + fx.bonus)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
-    if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + Math.round(fx.bonus / 3) }; emit(null, 'renew', '#7ee07a'); }
+    if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + Math.round(fx.bonus / a.regen.turns) }; emit(null, 'renew', '#7ee07a'); }
     if (a.manaGain) gainMana(a.manaGain);
     if (a.brace) { r.brace = { ...a.brace }; emit(null, 'brace', '#d8c8a8'); }
     if (a.bloodlust) { r.blood = { ...a.bloodlust, turns: a.bloodlust.turns + 1 }; emit(null, 'bloodlust', '#ff6a5a'); }
@@ -1013,6 +1028,8 @@ export function useAbility(a, dir) {
   r.mana = Math.max(0, r.mana - a.mana);
   if (short) { r.hp -= blood; emit(null, `-${blood}`, '#ff5a4a', 'hurt'); log(`${a.name} costs you ${blood} Health.`); }
   if (r.refund) { gainMana(r.refund); r.refund = 0; }
+  // The Mage's Arcane Feedback: a spell that kills 2 or more at once gives half its cost back.
+  if (a.damage && tal().killRefund && r.kills - kills0 >= 2) { const back = Math.floor(a.mana * tal().killRefund); if (back) { gainMana(back); log(`Arcane Feedback: ${back} mana back.`, 'good'); } }
   if (a.cooldown) r.cds[a.id] = a.cooldown + 1;
   if (a.killRecharge) r.kcds[a.id] = a.killRecharge;
   return endTurn();

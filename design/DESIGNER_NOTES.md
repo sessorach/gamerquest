@@ -1907,3 +1907,28 @@ The designer's list, all done:
   design/todo/IDEAS_BACKLOG.md. Saves with points in them get those points
   back. The late game got a little harder without them, so the monster ramp
   past level 14 went from 4.5% to 4% a level.
+- **Mana back belongs to the engine classes (designer report, 2026-12-09).**
+  A full Mage build with Priest's Renew and spell gear never ran out of mana
+  and auto'd through everything. The Mage had three mana-back sources: its
+  passive (1 per enemy a spell hits), Arcane Feedback (1 more per hit) and
+  Siphon (mana per kill). All three are gone:
+  - Mage passive: spells do 20% more damage (was 15% plus mana per hit).
+  - Siphon became **Focus**, +5% spell damage per rank.
+  - **Arcane Feedback** (T3 milestone) now gives half a spell's cost back
+    when it kills 2 or more enemies at once. That's the designer's suggestion.
+  - Spellblade no longer mentions mana.
+  - Renew added a third of your spell damage to *every* tick, so spell gear
+    made it heal a lot. Now your spell damage is added once, spread over its
+    turns, the same total Mend gets.
+  - Bot, Mage 18 / Priest 12 / Warrior 3: wanted an ability but was short of
+    mana on 7.3% of turns (was 4.6%); the Warrior/Mage/Priest baseline 2.9%
+    (was 2.5%). Cinderdeep went from 2.8 to 4.1 runs and Sallow Fen from
+    2.2 to 3.2 for the Mage build; late dungeons stayed easy for it.
+  - Still open: a staff gives mana on every kill, the last regen a non-engine
+    build can lean on.
+- **Auto conditions (designer request).** Each ability that's on in the Auto
+  list has a "When" line. Opening it shows four pickers: Health under
+  (100/75/50/25%), Mana under (same), Mana over (25/50/75%) and Enemies in
+  sight (2+/3+/4+). Auto skips the ability unless every condition you set
+  holds. "Health under 100%" is "missing any Health". Saved per character in
+  `autoConds`.

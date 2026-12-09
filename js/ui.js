@@ -2,7 +2,7 @@
 import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
-import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, autoAbilityPick, usePotion,
+import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, autoAbilityPick, AUTO_CONDS, usePotion,
   interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
@@ -1227,7 +1227,7 @@ function autoLoop() {
     // With a bow, shoot the nearest enemy in reach instead of walking up to it.
     // Auto abilities first, if they're on: the first one on your list with something to do.
     const barIds = settings.autoAb === 'on' ? abilities().filter(Boolean).map(a => a.id) : [];
-    const pick = settings.autoAb === 'on' ? autoAbilityPick((G.save.autoAbilities || []).filter(id => barIds.includes(id))) : null;
+    const pick = settings.autoAb === 'on' ? autoAbilityPick((G.save.autoAbilities || []).filter(id => barIds.includes(id)), G.save.autoConds || {}) : null;
     const shot = pick ? null : bowTargets()[0];
     const step = pick || shot ? null : autoStep();
     if (!pick && !shot && !step) { autoStop(); return; }
@@ -1522,7 +1522,7 @@ function openSettings() {
   renderSettings();
   $('closesettings').focus();
 }
-let guideOpen = false, abOpen = false;
+let guideOpen = false, abOpen = false, whenOpen = null;
 // Auto's ability list, in priority order, kept with the character.
 function autoAbsHtml() {
   const s = G.save, list = (s.autoAbilities ||= []);
@@ -1532,10 +1532,17 @@ function autoAbsHtml() {
   const used = list.map(id => all.find(a => a.id === id)).filter(a => a && onBar(a));
   const barOff = barIds.map(id => all.find(a => a.id === id)).filter(a => a && !list.includes(a.id));
   const rest = all.filter(a => !onBar(a));
-  const row = (a, i) => `<div class="row abrow ${onBar(a) ? '' : 'offbar'}"><span class="grow"><b>${esc(a.name)}</b> <span class="muted small">${esc(D.classes[a.cls]?.name || '')}</span></span>
+  const conds = (s.autoConds ||= {});
+  // An ability that's on gets a "When" button: a short summary of its conditions, opening a row of pickers.
+  const when = a => { const c = conds[a.id] || {}, set = Object.keys(AUTO_CONDS).filter(k => c[k]);
+    return set.length ? set.map(k => `${AUTO_CONDS[k].label} ${AUTO_CONDS[k].fmt(c[k])}`).join(', ') : 'Always'; };
+  const condRow = a => `<div class="abconds">${Object.entries(AUTO_CONDS).map(([k, d]) => `<label>${esc(d.label)} <select data-cond="${esc(a.id)}" data-key="${k}">
+      <option value="0">any</option>${d.opts.map(v => `<option value="${v}" ${conds[a.id]?.[k] === v ? 'selected' : ''}>${esc(d.fmt(v))}</option>`).join('')}</select></label>`).join('')}</div>`;
+  const row = (a, i) => `<div class="row abrow ${onBar(a) ? '' : 'offbar'}"><span class="grow"><b>${esc(a.name)}</b> <span class="muted small">${esc(D.classes[a.cls]?.name || '')}</span>
+    ${list.includes(a.id) ? `<br><button class="linkish small ${conds[a.id] && Object.values(conds[a.id]).some(Boolean) ? 'set' : ''}" data-abwhen="${esc(a.id)}">When: ${esc(when(a))}</button>` : ''}</span>
     ${i >= 0 ? `<button class="chip" data-abup="${esc(a.id)}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} up">↑</button><button class="chip" data-abdown="${esc(a.id)}" ${i === used.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} down">↓</button>` : ''}
-    <button class="chip ${list.includes(a.id) ? 'on' : ''}" data-abtoggle="${esc(a.id)}">${list.includes(a.id) ? 'On' : 'Off'}</button></div>`;
-  return `<p class="muted small">Auto goes down the abilities that are on and uses the first one that's ready and has a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. It only uses what's on your bar, and moves like Blink aren't listed. This list belongs to this character.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now: switch them on in the Menu.'}</p>
+    <button class="chip ${list.includes(a.id) ? 'on' : ''}" data-abtoggle="${esc(a.id)}">${list.includes(a.id) ? 'On' : 'Off'}</button></div>${list.includes(a.id) && whenOpen === a.id ? condRow(a) : ''}`;
+  return `<p class="muted small">Auto goes down the abilities that are on and uses the first one that's ready and has a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. Tap When under one to give it conditions, like Health under 50%. Auto skips it unless every one holds. It only uses what's on your bar, and moves like Blink aren't listed. This list belongs to this character.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now: switch them on in the Menu.'}</p>
     <h3>On your bar</h3>
     ${used.map((a, i) => row(a, i)).join('')}${used.length && barOff.length ? '<div class="abgap"></div>' : ''}${barOff.map(a => row(a, -1)).join('')}
     ${barIds.length ? '' : '<p class="muted small">Nothing on your bar yet.</p>'}
@@ -1579,6 +1586,7 @@ $('modal').addEventListener('click', e => {
   if (b?.id === 'openguide') { guideOpen = true; renderSettings(); $('modal').scrollTop = 0; return; }
   if (b?.id === 'backmenu') { guideOpen = false; abOpen = false; renderSettings(); return; }
   if (b?.id === 'openautoabs') { abOpen = true; renderSettings(); return; }
+  if (b?.dataset.abwhen) { whenOpen = whenOpen === b.dataset.abwhen ? null : b.dataset.abwhen; renderSettings(); return; }
   const list = (G.save.autoAbilities ||= []), id = b?.dataset.abtoggle || b?.dataset.abup || b?.dataset.abdown;
   if (id) {
     const i = list.indexOf(id);
@@ -1593,6 +1601,14 @@ $('modal').addEventListener('click', e => {
     writeSave(G.save); renderSettings(); return;
   }
   if (b?.dataset.setting) { settings[b.dataset.setting] = b.dataset.value; writeSettings(settings); renderSettings(); }
+});
+// An Auto condition picked: stored per ability, any (0) clears it.
+$('modal').addEventListener('change', e => {
+  const sel = e.target.closest?.('select[data-cond]'); if (!sel) return;
+  const c = ((G.save.autoConds ||= {})[sel.dataset.cond] ||= {}), v = +sel.value;
+  if (v) c[sel.dataset.key] = v; else delete c[sel.dataset.key];
+  if (!Object.keys(c).length) delete G.save.autoConds[sel.dataset.cond];
+  writeSave(G.save); renderSettings();
 });
 
 // ---- boot ----

@@ -226,7 +226,11 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 @media (max-width: 600px) { .meter { width: 104px; } .xpbars { width: 56px; } .gslot { min-width: 58px; } .gslot .status { font-size: 12px; padding: 2px 6px; } #game.run #hud { column-gap: 8px; } .ab { min-width: 60px; } .tier { grid-template-columns: 1fr; gap: 4px; } .tier .need { padding-top: 4px; } }
 .settings .guidebtn { width: 100%; margin: 4px 0 8px; padding: 8px; }
 .settings .abrow { gap: 6px; align-items: center; margin: 4px 0; } .settings #openautoabs { margin-top: 4px; }
-.settings .abrow.offbar { opacity: .6; } .settings .abgap { height: 6px; border-top: 1px dashed #3a332a; margin: 6px 0; }
+.settings .abrow.offbar { opacity: .6; }
+.settings .linkish { background: none; border: none; padding: 0; color: #a89c84; cursor: pointer; text-decoration: underline dotted; font: inherit; }
+.settings .linkish.set { color: #ffd27a; }
+.settings .abconds { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px 12px; padding: 6px 10px; border-left: 2px solid #5a4e3c; font-size: 13px; }
+.settings .abconds select { margin-left: 4px; } .settings .abgap { height: 6px; border-top: 1px dashed #3a332a; margin: 6px 0; }
 .settings hr.abdiv { border: 0; border-top: 1px solid #4a4034; margin: 14px 0 6px; }
 .settings .menubox { border: 1px solid #3a332a; border-radius: 8px; padding: 2px 12px 10px; margin-top: 10px; }
 .menubtn { background: #3a2c14; border: 1px solid #e0b060; color: #ffd27a; font-weight: 600; padding: 3px 10px; border-radius: 6px; cursor: pointer; }

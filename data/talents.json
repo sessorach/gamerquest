@@ -466,14 +466,14 @@
             "sum": "{5}% more total"
           },
           {
-            "id": "siphon",
-            "name": "Siphon",
-            "ranks": 3,
-            "per": {
-              "manaOnKill": 1
-            },
-            "desc": "+1 mana per kill, per rank.",
-            "sum": "+{1} mana a kill total"
+              "id": "focus",
+              "name": "Focus",
+              "ranks": 3,
+              "per": {
+                  "spellPct": 0.05
+              },
+              "desc": "+5% spell damage per rank.",
+              "sum": "+{5}% spell damage total"
           },
           {
             "id": "widerblast",
@@ -509,14 +509,14 @@
             "sum": "{1 tile} farther and {1 turn} sooner total"
           },
           {
-            "id": "feedback",
-            "name": "Arcane Feedback",
-            "ranks": 1,
-            "milestone": true,
-            "per": {
-              "manaOnSpellHit": 1
-            },
-            "desc": "Each enemy a spell hits gives you 1 more mana back, from any class's spell."
+              "id": "feedback",
+              "name": "Arcane Feedback",
+              "ranks": 1,
+              "milestone": true,
+              "per": {
+                  "killRefund": 0.5
+              },
+              "desc": "When a spell kills 2 or more enemies at once, you get half its mana cost back."
           }
         ],
         [
@@ -579,7 +579,7 @@
             "per": {
               "spellblade": 1
             },
-            "desc": "Your weapon hits count as spells. They get your spell damage and spell boosts, and give mana back the way spells do.",
+            "desc": "Your weapon hits count as spells. They get your spell damage and spell boosts.",
             "ranks": 1,
             "milestone": true
           }

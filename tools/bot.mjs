@@ -277,6 +277,7 @@ if (process.env.CAREER) {
   for (const d of order) { const sd = stats[d], n = CAMPAIGNS, tot = (sd.xp1 - sd.xp0) / n;
     console.log(`  ${d.padEnd(12)} ${Math.round(tot)} = ${Math.round(sd.killxp / n)} kills + ${Math.round(sd.claimxp / n)} jobs + ${Math.round(tot - sd.killxp / n - sd.claimxp / n)} other`); }
   console.log('final character level', avg(Object.values(stats).at(-1).lvl), '(on arriving at the last dungeon)');
+  console.log('turns an ability was wanted but mana was short:', (100 * STARVED / TURNS).toFixed(1) + '%');
   if (process.env.TRIALS) for (const cls in TR) for (const gaps in TR[cls]) {
     console.log(`TRIAL ${cls} L${process.env.TRIALLVL || 8}, ${gaps} gap${gaps > 1 ? 's' : ''}: ` + order.filter(d => TR[cls][gaps][d]).map(d => { const [n, w, c] = TR[cls][gaps][d]; return `${d} ${Math.round(100 * w / n)}%/${Math.round(100 * c / n)}%`; }).join(' · '));
   }
