@@ -322,10 +322,12 @@
       "name": "Emberwood Staff",
       "base": "staff",
       "noDrop": true,
+      "damage": [4, 7],
       "stats": {
         "fireHit": {
           "p": 2
-        }
+        },
+        "spellblade": 1
       },
       "desc": "Charred black and still warm all the way through. Whoever carried it last didn't make it out of the catacombs."
     }

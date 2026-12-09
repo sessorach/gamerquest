@@ -71,7 +71,8 @@ export function makeUnique(id, ilvl) {
   const u = D.gear.uniques[id], b = D.gear.bases[u.base];
   return { uid: uid(), base: u.base, slot: b.slot, rarity: 'unique', unique: id, ilvl, name: u.name,
     stats: statsAt({ ...(b.stats || {}), ...u.stats }, ilvl), affixes: [],
-    damage: b.unarmedDamage ? unarmedDamage() : (u.damage || b.damage) && damageAt(u.damage || b.damage, ilvl) };
+    // A unique's own damage wins (the Emberwood Staff hits like a real weapon, unlike other staves).
+    damage: u.damage ? damageAt(u.damage, ilvl) : b.unarmedDamage ? unarmedDamage() : b.damage && damageAt(b.damage, ilvl) };
 }
 
 function nameFor(item) {
@@ -90,6 +91,7 @@ const LINES = {
   fireHit: v => `Your weapon hits set enemies Burning for ${v} damage a turn`,
   spellPct: v => `+${pct(v)} spell damage`,
   manaOnKill: v => `+${v} mana each time you kill something`,
+  spellblade: () => 'Your weapon hits count as spells, with your spell damage and spell boosts',
 };
 
 export function itemLines(item) {
@@ -111,6 +113,11 @@ export function itemLines(item) {
 const OLD_REGEN = ['manaOnKill', 'manaOnHit', 'manaOnHitBurning'];
 export function fixOldGear(it) {
   if (!it) return it;
+  // A unique always matches its entry in data/gear.json (the Emberwood Staff became a
+  // hybrid on 2026-12-09: real weapon damage, and Spellblade).
+  const u = it.unique && D.gear.uniques[it.unique];
+  if (u) { const b = D.gear.bases[u.base]; it.stats = statsAt({ ...(b.stats || {}), ...u.stats }, it.ilvl || 1);
+    if (u.damage) it.damage = damageAt(u.damage, it.ilvl || 1); return it; }
   const kill = D.gear.bases[it.base]?.stats?.manaOnKill;
   if (kill) { it.stats.manaOnKill = statAt('manaOnKill', kill, it.ilvl || 1); return it; }
   if (!OLD_REGEN.some(k => k in (it.stats || {}))) return it;

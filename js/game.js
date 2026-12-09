@@ -695,10 +695,10 @@ export const unaware = m => !m.awake || m.stun > 0 || m.root > 0 || !!m.exposed 
 function strikeOnce(m, power, fixed, fx = {}) {
   const r = R();
   if (m.def.dodge && chance(m.def.dodge)) { log(`${The(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
-  // The Mage's Spellblade: weapon hits count as spells.
-  const spell = !!fixed || !!tal().spellblade;
+  // The Mage's Spellblade (a talent, or carried by the Emberwood Staff): weapon hits count as spells.
+  const blade = !!(tal().spellblade || G.stats.spellblade), spell = !!fixed || blade;
   // fx.extra: flat damage on top (Shield Slam's spent Guard).
-  let d = (fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats, fx.hand) * power) + (tal().spellblade ? G.stats.spellAll : 0)) + (fx.extra || 0);
+  let d = (fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats, fx.hand) * power) + (blade ? G.stats.spellAll : 0)) + (fx.extra || 0);
   if (spell && G.stats.spellPct) d = Math.round(d * (1 + G.stats.spellPct));
   // The Warrior's Berserker: harder hits the more Health you're missing.
   if (tal().berserk) d = Math.round(d * (1 + tal().berserk * Math.max(0, 1 - r.hp / G.stats.maxHp)));

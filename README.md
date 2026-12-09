@@ -187,3 +187,4 @@ Settled the core design, then built a first playable dungeon run.
 - Design: sixteen more class ideas, four each for engine, damage, healer and utility (design/DUNGEON_DRAFTS.md, "More class ideas").
 - The Pyromancer gets a fifth ability like every other class: Flashfire (level 12), a burst of fire around you that hits and sets alight every enemy within 2 tiles.
 - Auto conditions: "Enemies in sight" can now be set to none, so an ability like a heal only goes off between fights.
+- The Emberwood Staff is a hybrid now: it hits like a real weapon (other staves hit like bare hands), and it carries Spellblade, so its weapon hits count as spells and get your spell damage and spell boosts. It still sets what it hits Burning. A staff you already have updates when your save loads.

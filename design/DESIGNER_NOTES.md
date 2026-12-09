@@ -2050,3 +2050,15 @@ The designer's list, all done:
   enemies in sight". Auto still checks abilities on every step, so a heal
   set this way fires between fights as soon as you're missing enough
   Health.
+- **The Emberwood Staff as a hybrid (designer request, 2026-12-09: "the
+  staff is awkward for a non-caster. could the staff maybe be a sort of
+  hybrid weapon that adds some spell damage to weapon attacks, or carries
+  a version of the mage talent spellblade on it?").** The quest asks you to
+  kill the Hollow Abbot with it in your hands, and a staff hit like bare
+  fists. Now the unique has its own damage, 4-7 at level 5 (one-hander
+  numbers on a two-handed weapon, for all it carries), and a `spellblade`
+  stat that works like the Mage's Spellblade milestone: weapon hits count
+  as spells and get spell damage and spell boosts. It keeps the staff's
+  own stats and Burning on hit. A unique's own `damage` now wins over a
+  staff's bare-hands damage, and every unique is refreshed from
+  data/gear.json when a save loads.
