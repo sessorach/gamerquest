@@ -182,3 +182,8 @@ Settled the core design, then built a first playable dungeon run.
 - Design: first kit drafts for the Rogue, Paladin, Necromancer and Ranger, and Esotericist talents (design/DUNGEON_DRAFTS.md).
 - The Druid's unlock is now a town quest: the Grove Warden turns up in Millbrook after Greyvein and asks you to kill the Heartrot at the bottom of Thornwick Grove.
 - The Mage and Priest can't be missed: the Bandit Captain always drops the Scholar's notebook if you don't have it, and killing the Hollow Abbot finishes the Pilgrim's quest.
+- Five new classes, playable as first drafts: the Rogue (an engine: mana from kills up close), Paladin (healing past full becomes Guard), Necromancer (corpses become Skeletons or blow up), Esotericist (an engine: mana from abilities you haven't used lately) and Ranger (shots that hit harder from far away, traps). Each has five abilities, a talent tree, a quest ability from a board trial, and someone in Millbrook who unlocks it: Wren, Brother Aldric, Orrin Gale, Ilse and Brenna. Three unlocks are elite packs that wait on a set floor while you have the quest.
+- Fixed: hand-in lines no longer say "the" before a person's name ("Report back to Wren").
+- Design: sixteen more class ideas, four each for engine, damage, healer and utility (design/DUNGEON_DRAFTS.md, "More class ideas").
+- The Pyromancer gets a fifth ability like every other class: Flashfire (level 12), a burst of fire around you that hits and sets alight every enemy within 2 tiles.
+- Auto conditions: "Enemies in sight" can now be set to none, so an ability like a heal only goes off between fights.

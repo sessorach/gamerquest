@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
-  interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
+  interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 // Your settings (save.js), shared by every save slot.
@@ -311,6 +311,7 @@ function helpHtml() {
 }
 
 // The full guide, opened from the Menu.
+const andList = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`;
 function guideHtml() {
   const cap = D.tuning.potionCap || {}, tl = D.talents, per = tl.perTier ?? 3;
   const sec = (h, ps) => `<h3>${h}</h3>${ps.map(x => `<p>${x}</p>`).join('')}`;
@@ -324,8 +325,8 @@ function guideHtml() {
       'Guard takes damage before your Health does.'])
     + sec('Fighting', [
       'Armor knocks a share off every hit you take, up to 60%. Monsters above your level get more of each hit through, and every hit does at least 1.',
-      'A Spell is any ability that does its own damage instead of swinging your weapon. Spells are tagged in their tooltips, and anything that boosts spells boosts those. Spell damage is a separate stat that comes from Mage, Pyromancer and Priest levels and from gear. It adds to spells, and to any heal, Guard or Burning an ability gives.',
-      'A Burning enemy takes damage every turn until the fire goes out. A dazed one loses its next turn.',
+      `A Spell is any ability that does its own damage instead of swinging your weapon. Spells are tagged in their tooltips, and anything that boosts spells boosts those. Spell damage is a separate stat that comes from gear and from levels in the casting classes: ${andList(Object.values(D.classes).filter(c => c.perLevel?.spell).map(c => `the ${c.name}`))}. It adds to spells, and to any heal, Guard or Burning an ability gives.`,
+      'A Burning enemy takes damage every turn until the fire goes out. A dazed one loses its next turn. A Rooted one can\'t move, but it can still hit you if you\'re next to it. A Bleeding one loses a little Health every turn for a few turns.',
       'Elites have a name, a couple of special powers and a few followers. They\'re tougher than the monsters around them and drop better loot. Every dungeon has a boss at the bottom.'])
     + sec('Gear', [
       'Changing gear in your bag is free, and the dungeon waits while it\'s open.',
@@ -448,7 +449,7 @@ function specialHtml() {
   const board = boardQuests(s, levelFor).filter(b => b.ready);
   const tag = q => q.main ? '<span class="tag main">main</span>' : '';
   return `${active.length ? `<h4>Underway</h4>${active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
-      <p>${esc(s.quests[id] === 'ready' ? `Done. Report back to the ${handInTo(id).name} for your reward.` : Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('')}` : ''}
+      <p>${esc(s.quests[id] === 'ready' ? `Done. Report back to ${folkName(handInTo(id))} for your reward.` : Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('')}` : ''}
     ${board.length ? `<h4>New</h4>${board.map(({ id, q }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
       <p>${esc(q.text)}</p><p class="muted small">Reward: ${esc(rewardText(q))}</p>
       <button data-accept="${esc(id)}">Take it</button></div>`).join('')}` : ''}
@@ -1583,14 +1584,14 @@ function autoAbsHtml() {
   const conds = (s.autoConds ||= {});
   // An ability that's on gets a "When" button: a short summary of its conditions, opening a row of pickers.
   const when = a => { const c = conds[a.id] || {}, set = Object.keys(AUTO_CONDS).filter(k => c[k]);
-    return set.length ? set.map(k => `${AUTO_CONDS[k].label} ${AUTO_CONDS[k].fmt(c[k])}`).join(', ') : 'Always'; };
+    return set.length ? set.map(k => AUTO_CONDS[k].say ? AUTO_CONDS[k].say(c[k]) : `${AUTO_CONDS[k].label} ${AUTO_CONDS[k].fmt(c[k])}`).join(', ') : 'Always'; };
   const condRow = a => `<div class="abconds">${Object.entries(AUTO_CONDS).map(([k, d]) => `<label>${esc(d.label)} <select data-cond="${esc(a.id)}" data-key="${k}">
       <option value="0">any</option>${d.opts.map(v => `<option value="${v}" ${conds[a.id]?.[k] === v ? 'selected' : ''}>${esc(d.fmt(v))}</option>`).join('')}</select></label>`).join('')}</div>`;
   const row = (a, i) => `<div class="row abrow ${onBar(a) ? '' : 'offbar'}"><span class="grow"><b>${esc(a.name)}</b> <span class="muted small">${esc(D.classes[a.cls]?.name || '')}</span>
     ${list.includes(a.id) ? `<br><button class="linkish small ${conds[a.id] && Object.values(conds[a.id]).some(Boolean) ? 'set' : ''}" data-abwhen="${esc(a.id)}">When: ${esc(when(a))}</button>` : ''}</span>
     ${i >= 0 ? `<button class="chip" data-abup="${esc(a.id)}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} up">↑</button><button class="chip" data-abdown="${esc(a.id)}" ${i === used.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} down">↓</button>` : ''}
     <button class="chip ${list.includes(a.id) ? 'on' : ''}" data-abtoggle="${esc(a.id)}">${list.includes(a.id) ? 'On' : 'Off'}</button></div>${list.includes(a.id) && whenOpen === a.id ? condRow(a) : ''}`;
-  return `<p class="muted small">Auto goes down the abilities that are on and uses the first one that's ready and has a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. Tap When under one to give it conditions, like Health under 50%. Auto skips it unless every one holds. It only uses what's on your bar, and moves like Blink aren't listed. This list belongs to this character.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now: switch them on in the Menu.'}</p>
+  return `<p class="muted small">Auto goes down the abilities that are on and uses the first one that's ready and has a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. Tap When under one to give it conditions, like Health under 50%, or no enemies in sight for a heal between fights. Auto skips it unless every one holds. It only uses what's on your bar, and moves like Blink aren't listed. This list belongs to this character.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now: switch them on in the Menu.'}</p>
     <h3>On your bar</h3>
     ${used.map((a, i) => row(a, i)).join('')}${used.length && barOff.length ? '<div class="abgap"></div>' : ''}${barOff.map(a => row(a, -1)).join('')}
     ${barIds.length ? '' : '<p class="muted small">Nothing on your bar yet.</p>'}

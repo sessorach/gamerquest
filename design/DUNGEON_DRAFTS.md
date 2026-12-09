@@ -58,9 +58,10 @@ What each class is for, as it stands (2026-12-09):
   - Full clear: the Warrior (the Warren), Druid (Thornwick Grove),
     Pyromancer (Cinderdeep), Paladin (the Ashen Bastion), Esotericist
     (Galecrown Spire).
-  - Elite pack: the Rogue (Magpie's crew, the Underways), Necromancer
-    (the Lantern-keeper's coven, Sallow Fen), Ranger (the Pale Pack,
-    Frostfang Pass).
+  - Elite pack: the Rogue (Wren and her crew, the Underways),
+    Necromancer (Sedge the Lantern-keeper and her coven, Sallow Fen),
+    Ranger (Palefang and the Pale Pack, Frostfang Pass). All three built
+    2026-12-09.
   - The first ones are easier, and you always have a class for every
     slot you open until you have all three. Slots open on your first,
     second and third different dungeon cleared (the Warren, the
@@ -70,7 +71,8 @@ What each class is for, as it stands (2026-12-09):
     the Pilgrim's quest even if you never found the shrine (or took her
     quest). The thug drop and the shrine are still the early way in.
 - **Order of work (designer, 2026-12-09):** iron out the Druid and turn
-  it on first, then the Rogue.
+  it on first, then the Rogue. Done: the Druid, then all five remaining
+  classes as first drafts (2026-12-09).
 - **With one more engine in, the rest are damage and healing/sustain**
   classes to mix in (the designer, 2026-12-09).
 - **Healer and sustain:** the Priest, and the Paladin, whose healing
@@ -78,174 +80,403 @@ What each class is for, as it stands (2026-12-09):
 - **Specialist / summoner:** the Necromancer is the fourth.
 - **Utility:** the Druid (built 2026-12-09). You bring it for one or two
   tools, not the whole kit.
-- **Damage:** the Pyromancer, and the Ranger (drafted under "Class kit
-  drafts").
+- **Damage:** the Pyromancer, and the Ranger (under "Class kits").
+- **Sixteen more ideas** for later, four for each role, are under "More
+  class ideas".
 
-## Class kit drafts (2026-12-09)
+## Class kits (built 2026-12-09, first drafts)
 
-First drafts of the classes still to build, in the same shape as the
-built ones: a passive, five abilities at class levels 1, 3, 5, 8 and 12,
-a quest ability from a trial, and a talent tree of two 3-rank talents per
-tier with a free milestone in tiers 2-6 and the capstone alone in tier 7.
-Numbers are first guesses. The Esotericist's kit is under Galecrown Spire;
-its talents are here.
+All five are in the game: kits, talent trees, unlock quests and trials.
+The kit lists below come straight from the game's data, so they match
+it. Numbers are first guesses, checked with the bot (see
+BALANCE_BASELINE). The shape is the same as the other classes: a
+passive, five abilities at class levels 1, 3, 5, 8 and 12, a quest
+ability from a board trial, and a talent tree of two 3-rank talents per
+tier with a free milestone in tiers 2-6 and the capstone alone in tier
+7. The Esotericist's place in its dungeon is under Galecrown Spire.
 
 ### Rogue: the second engine (the Underways)
 
 Mana from kills up close, and nothing to keep you alive. The class you
 pair with a Mage: the Mage softens things at range, the Rogue steps in
 and finishes them.
-- **Passive: Cutthroat.** Killing an enemy that's next to you gives 4
-  mana. Kills at range give nothing.
-- **Backstab (L1, 2 mana).** A weapon hit for 150% on an enemy next to
-  you. Double that if it isn't fighting you: asleep, Rooted, dazed, or
-  busy with one of your allies.
-- **Shadowstep (L3, 3 mana, 8-turn cooldown).** Step to a free tile next
-  to an enemy up to 5 tiles away. How a Mage/Rogue gets the kill up close.
-- **Mark for Death (L5, 3 mana, 10-turn cooldown).** Mark an enemy in
-  sight for 8 turns. It takes 25% more from you, and if it dies while
-  marked, it counts as an up-close kill wherever you are. The one way to
-  bank Cutthroat from range: one target at a time.
-- **Fan of Knives (L8, 5 mana, 6-turn cooldown).** A weapon hit at 80% on
-  every enemy next to you. Several up-close kills at once.
-- **Killing Spree (L12, 6 mana, 20-turn cooldown).** For 8 turns, each
-  up-close kill gives 2 more mana and resets Shadowstep.
-- **Quest ability: Execute.** A weapon hit at 300% on an enemy next to you
-  under 30% Health; if it dies, Execute is free.
-- **Trial idea:** clear a later dungeon (the Spire, to pin with the bot)
-  as a Rogue, with the boss killed by a hit from next to it.
-- **Milestones:** T2 Quick Hands (Shadowstep cooldown -3). T3 Bloodletting
-  (Backstab makes the target bleed 2 a turn for 3 turns; a bleed kill
-  counts as up close). T4 Twin Fangs (Fan of Knives hits twice). T5 Open
-  Season (when a marked enemy dies, the mark jumps to the nearest enemy).
-  T6 Ghost Step (Shadowstep takes no turn if it lands next to an enemy
-  under half Health).
-- **Capstone: Assassin.** Up-close kills give double mana, and your first
-  hit after Shadowstep always counts as a Backstab on an enemy not
-  fighting you.
-- **Ranked ideas:** weapon damage, mana per up-close kill (+1 a rank),
-  Backstab bonus, Mark duration and bonus, Fan of Knives cost. No dodge,
-  no Health: it stays fragile on purpose.
-- **Works with:** the Druid's wolf and the Necromancer's dead (Backstab
-  enemies busy with them), Druid roots (Rooted counts as not fighting
-  you), Mage (Mark plus Magic Missile).
-- **Tech it needs:** knowing who landed a kill and from how far, whether a
-  monster's target is you, a step-next-to teleport (Blink has most of it),
-  a bleed status, a mark.
+
+- **Passive.** Gain 4 mana whenever an enemy dies next to you.
+- **Backstab** (L1, 2 mana). Hit an adjacent enemy for 140% weapon damage, or double that if it isn't paying attention to you: asleep, stunned, Rooted, or busy with one of your summons.
+- **Shadowstep** (L3, 3 mana, 8-turn cooldown). Step behind an enemy up to 5 tiles away. It loses track of you until your next hit, so a Backstab does double damage.
+- **Mark for Death** (L5, 3 mana, 10-turn cooldown). Mark an enemy up to 7 tiles away for 8 turns. It takes 25% more damage from you, and if it dies while marked, Cutthroat counts it wherever it is.
+- **Fan of Knives** (L8, 5 mana, 4-turn cooldown). Throw knives at every enemy you can see within 2 tiles, for 80% weapon damage each.
+- **Killing Spree** (L12, 6 mana, 20-turn cooldown). For 8 turns, you hit 20% harder, Cutthroat counts every kill wherever it happens, and each kill brings Shadowstep back.
+- **Quest ability: Execute** (4 mana). Finish off an adjacent enemy below 30% Health, for 300% weapon damage. If it dies, you get the mana back. From the trial "Up Close": Clear Galecrown Spire as a Rogue, and be standing next to the Storm Warden when it falls.
+- **Ranked talents (3 ranks each):** T1 Sharp Edges (+2% crit chance a rank), Ruthless (Backstab hits 15% harder a rank); T2 Cold Blood (Shadowstep comes back 1 turn sooner a rank), Opportunist (Cutthroat gives 1 more mana a rank); T3 Lingering Mark (Mark for Death lasts 2 turns longer a rank), Serrated (Backstab and Fan of Knives make what they hit Bleed for 1 damage a turn per rank, for 4 turns); T4 Exposed (Marked enemies take 10% more damage from you a rank), Whirling Blades (Fan of Knives costs 1 less mana a rank); T5 Deep Cuts (Fan of Knives hits 15% harder a rank), Swift Death (Killing Spree lasts 2 turns longer a rank); T6 Nimble (+2% dodge chance a rank), Exploit (Every hit on an enemy that isn't paying attention to you does 20% more a rank).
+- **Milestones:** T2 Quick Hands (Backstab costs 1 less mana). T3 Bloodletting (An enemy that dies while Bleeding counts for Cutthroat wherever it is). T4 Ambush (Shadowstep dazes the enemy you step behind for 1 turn). T5 Open Season (Mark for Death costs no mana and comes back 4 turns sooner). T6 Ghost Step (Shadowstep doesn't take a turn).
+- **Capstone: Assassin.** Cutthroat gives double mana, and your first hit after a Shadowstep is always a critical hit.
+
+**Unlock (an elite pack).** Wren turns up in Millbrook once Thornwick
+Grove is cleared. Taking her dare costs you 20 gold. While it's active,
+she and her crew (an elite Cutpurse with two powers and three
+Cutpurses) are always on floor 3 or 4 of the Underways. Beat her, then
+find her in town: she teaches you the Rogue and pays you back 60.
+
+**Changed from the draft.** Shadowstep puts you behind the enemy and
+it loses track of you, so the Backstab after it doubles. Fan of Knives
+reaches 2 tiles. Killing Spree makes every kill count for Cutthroat
+instead of adding mana. Magpie became Wren, since Magpie is already an
+Adventurer talent.
 
 ### Paladin: healer and sustain (the Ashen Bastion)
 
 Healing that doesn't go to waste. The Priest keeps you topped up; the
 Paladin turns topping up into a shield, and the shield into damage. For
-builds that stand in the fight: Warrior, Rogue.
-- **Passive: Overflow.** Healing past your max Health becomes Guard, up
-  to 25% of your max Health. Any heal counts: Bandage, the Priest, potions.
-- **Holy Strike (L1, 3 mana).** A weapon hit for 120% that heals you for
-  half the damage it does.
-- **Lay on Hands (L3, 6 mana, 15-turn cooldown).** Heal 40% of your max
-  Health. At full, it's mostly Guard.
-- **Aura of Devotion (L5, 5 mana, 20-turn cooldown).** For 15 turns, heal
-  2 each time you hit or get hit.
-- **Shield Slam (L8, 4 mana, 6-turn cooldown).** Hit an enemy next to you
-  for your weapon hit plus your Guard, daze it for a turn, and spend half
-  your Guard. Heal, Guard, Slam is the loop.
-- **Judgment (L12, 7 mana, 12-turn cooldown).** Every enemy within 2
-  tiles takes your weapon hit plus spell damage, and you heal 2 for each
-  one hit.
-- **Quest ability: Divine Shield.** For 3 turns you take no damage.
-  40-turn cooldown.
-- **Milestones:** T2 Deep Well (Overflow's cap goes to 40% of max Health).
-  T3 Retribution (when your Guard breaks, enemies next to you take what
-  it had left). T4 Shared Light (allies next to you heal when you do).
-  T5 Bulwark (while you have Guard, you take 1 less from every hit).
-  T6 Zealot (Shield Slam doesn't spend Guard if it kills).
-- **Capstone: Unbreakable.** Guard from Overflow has no cap, and each turn
-  you hold Guard you heal 1.
-- **Ranked ideas:** heal power, Holy Strike's heal share, Aura length,
-  armor, max Health, Shield Slam damage.
-- **Tech it needs:** Guard that adds up instead of keeping the larger of
-  two numbers (today Guard is max(old, new)), and an overflow hook in the
-  one place healing happens.
+builds that stand in the fight.
+
+- **Passive.** Healing past your full Health becomes Guard, up to a quarter of your max Health.
+- **Holy Strike** (L1, 3 mana). Hit an adjacent enemy for 120% weapon damage, and heal half the damage you do.
+- **Lay on Hands** (L3, 6 mana, 15-turn cooldown). Heal 40% of your max Health, plus your spell damage.
+- **Aura of Devotion** (L5, 5 mana, 20-turn cooldown). For 15 turns, every hit you land or take heals you 2 Health.
+- **Shield Slam** (L8, 4 mana, 6-turn cooldown). Spend 50% of your Guard to hit an adjacent enemy for 100% weapon damage plus the Guard you spent. It's stunned for 1 turn.
+- **Holy Wrath** (L12, 7 mana, 10-turn cooldown). Holy light hits every enemy you can see within 2 tiles, and heals you 2 for each one.
+- **Quest ability: Divine Shield** (6 mana, 40-turn cooldown). For 3 turns, nothing can hurt you. From the trial "The Unbroken Oath": Clear Frostfang Pass as a Paladin, and be holding Guard when the White Stag falls.
+- **Ranked talents (3 ranks each):** T1 Fortitude (+5 max Health a rank), Righteous (Holy Strike hits 15% harder a rank); T2 Deep Well (Overflow holds 10% more of your max Health as Guard a rank), Mercy (Lay on Hands comes back 2 turns sooner a rank); T3 Devotion (Aura of Devotion heals 1 more a rank), Steadfast (Aura of Devotion lasts 3 turns longer a rank); T4 Heavy Shield (Shield Slam hits 20% harder a rank), Gleaming Shield (+10% Guard from everything a rank); T5 Wrathful (Holy Wrath heals 1 more for each enemy it hits, a rank), Sacred (+1 spell damage a rank); T6 Unyielding (+1 armor a rank), Ever Devoted (Aura of Devotion comes back 3 turns sooner a rank).
+- **Milestones:** T2 Watchful (Start each floor with Guard equal to 10% of your max Health). T3 Retribution (While Aura of Devotion is up, anything that hits you up close takes 3 damage, plus your spell damage). T4 Zealot (Holy Strike costs no mana). T5 Beacon (Lay on Hands also gives you back a quarter of your max mana). T6 Hallowed (Holy Wrath dazes whatever it hits for 1 turn).
+- **Capstone: Unbreakable.** Overflow can hold as much Guard as your max Health, and while you hold any Guard you heal 1 Health a turn.
+
+**Unlock (a full clear).** Brother Aldric, who was chaplain to
+Commander Venn, comes to Millbrook once Cinderdeep is cleared. Venn is
+the Ashen Marshal now. Put him to rest and go back to Aldric.
+
+**Changed from the draft.** Aldric gives the quest instead of the
+Guard Captain, and there's no oath-stone to kneel at. Judgment became
+Holy Wrath. Guard from Overflow adds to the Guard you have, up to the
+cap.
 
 ### Necromancer: specialist, summoner (Sallow Fen)
 
-The dead fight for you. The second class on the ally system the Druid
-built, and the one that leans on it: many allies, short-lived, fuelled by
-the bodies on the floor.
-- **Passive: Gravecaller.** Enemies that die within 4 tiles of you leave a
-  corpse for 15 turns. Your abilities use corpses.
-- **Raise Dead (L1, 4 mana).** A corpse within 5 tiles gets up as a
-  Skeleton ally for 20 turns, as strong as the floor's monsters. Up to 2
-  at once.
-- **Bone Spear (L3, 3 mana).** A spell that goes through every enemy in a
-  line, 5 tiles.
-- **Corpse Explosion (L5, 4 mana, 5-turn cooldown).** A corpse in sight
-  bursts, hitting everything within 1 tile of it. Your allies are safe.
-- **Bone Armor (L8, 5 mana, 15-turn cooldown).** Guard: 3 for each ally
-  you have out, plus spell damage.
-- **Army of the Dead (L12, 10 mana, 30-turn cooldown).** Every corpse in
-  sight gets up for 10 turns, over the cap.
-- **Quest ability: Bone Golem.** One big ally that lasts the whole floor
-  and gets stronger each time it eats a corpse.
-- **Milestones:** T2 Grave Robber (Raise Dead cap 3). T3 Final Gift (a
-  Skeleton bursts like Corpse Explosion when it falls). T4 Bone Archers
-  (one in two Skeletons shoots instead). T5 Chain Reaction (a Corpse
-  Explosion kill leaves a corpse that bursts next turn). T6 Soul Siphon
-  (when an ally of yours dies, you heal 3).
-- **Capstone: Lord of the Dead.** Your Skeletons last until they fall,
-  and get your spell damage on every hit.
-- **Ranked ideas:** Skeleton Health and damage, corpse duration, Bone
-  Spear damage, Corpse Explosion radius, max mana.
-- **Tech it needs:** corpses (a tile mark with a timer), several allies at
-  once with a cap per ability (the ally system has one per ability
-  today), ranged allies.
+The dead fight for you. Many allies, short-lived, fuelled by the
+bodies on the floor.
+
+- **Passive.** Enemies that die within 4 tiles of you leave a corpse for 15 turns, for your abilities to raise or blow up.
+- **Raise Dead** (L1, 4 mana). Raise a Skeleton from a corpse up to 5 tiles away. It fights beside you for 20 turns, or until it dies. You can have 2 at once; raising another lets the oldest go.
+- **Bone Spear** (L3, 3 mana). A spear of bone that goes through every enemy in a line, up to 5 tiles.
+- **Corpse Explosion** (L5, 4 mana, 4-turn cooldown). Blow up a corpse up to 6 tiles away, whichever has the most enemies around it. Every enemy in the 3x3 blast gets hit, and your summons are safe.
+- **Bone Armor** (L8, 5 mana, 15-turn cooldown). Gain 4 Guard, plus 3 for each of your summons, plus your spell damage.
+- **Army of the Dead** (L12, 10 mana, 30-turn cooldown). Every corpse you can see gets up as a Skeleton for 10 turns. They don't count toward Raise Dead's limit.
+- **Quest ability: Bone Golem** (12 mana, 30-turn cooldown). A Bone Golem pulls itself together next to you for 40 turns, or until it dies. Enemies within 3 tiles of it go after it instead of you. From the trial "The Gathering": Clear the Deepvault as a Necromancer, with at least three of your summons standing when the Patron's Keeper falls.
+- **Ranked talents (3 ranks each):** T1 Dark Pact (+1 spell damage a rank), Grave Dust (+3 max mana a rank); T2 Sturdy Bones (Your Skeletons have 30% more Health a rank), Restless (Your Skeletons last 5 turns longer a rank); T3 Sharp Bones (Your Skeletons hit 20% harder a rank), Splinter (Bone Spear does 1 more damage a rank); T4 Volatile (Corpse Explosion does 2 more damage a rank), Shallow Graves (Corpses last 5 turns longer a rank); T5 Bone Wall (Bone Armor gives 1 more Guard for each summon, a rank), Rabble (Army of the Dead lasts 3 turns longer a rank); T6 Deathly (+5% spell damage a rank), Unliving (+4 max Health and +2 max mana a rank).
+- **Milestones:** T2 Grave Robber (You can have one more Skeleton from Raise Dead). T3 Final Gift (When one of your Skeletons falls apart, it bursts for 4 damage, plus your spell damage, on every enemy next to it). T4 Bone Archers (Your Skeletons shoot at enemies up to 4 tiles away when nothing's next to them). T5 Grim Harvest (Corpse Explosion heals you 2 for each enemy it hits). T6 Bone Prison (Bone Spear Roots everything it hits for 1 turn).
+- **Capstone: Lord of the Dead.** Your summons add your spell damage to every hit, and Skeletons from Raise Dead stay until they die.
+
+**Unlock (an elite pack).** Orrin Gale moves into the house at the edge
+of Millbrook once the Bastion is cleared. While his quest is active,
+Sedge the Lantern-keeper and her coven (an elite Bog Witch with two
+powers and three witches) are on floor 4 or 5 of Sallow Fen. She drops
+the Grave Lantern; bring it to Orrin.
+
+**Changed from the draft.** Corpse Explosion picks the corpse with the
+most enemies around it for you. The Bone Golem draws enemies off you
+instead of eating corpses. Chain Reaction and Soul Siphon became Grim
+Harvest and Bone Prison.
+
+### Esotericist: the third engine (Galecrown Spire)
+
+Mana from never doing the same thing twice. It rewards a full, varied
+bar, from every class you've got in a slot.
+
+- **Passive.** Using an ability that isn't one of the last 3 you used gives you 3 mana. Abilities that cost nothing don't count.
+- **Recollection** (L1, 2 mana). Hit an enemy up to 6 tiles away. It does 1 more damage for every turn since you last used it, up to 8 more.
+- **Clean Slate** (L3, 1 mana, 10-turn cooldown). Forget the abilities you've used lately, so the next ones all count as fresh.
+- **Reprise** (L5, 4 mana, 8-turn cooldown). Your next ability costs no mana and doesn't go on cooldown.
+- **Litany** (L8, 6 mana, 4-turn cooldown). Hit an enemy up to 6 tiles away once for each different ability among the last 3 you used.
+- **Forgotten Rite** (L12, 10 mana, 12-turn cooldown). Hit every enemy you can see. It does 1 more damage for each different ability you've used on this floor, up to 10 more.
+- **Quest ability: Perfect Recall** (6 mana, 30-turn cooldown). For 6 turns, every ability you use counts as fresh. From the trial "Empty Vessel": Clear the Deepvault as an Esotericist, without drinking a Mana Potion.
+- **Ranked talents (3 ranks each):** T1 Studious (+3 max mana a rank), Obscure Lore (+1 spell damage a rank); T2 Insight (Fresh Mind gives 1 more mana a rank), Long Recall (Recollection can build up 2 more damage a rank); T3 Palimpsest (Clean Slate comes back 2 turns sooner a rank), Refrain (Reprise comes back 1 turn sooner a rank); T4 Chorus (Litany's hits do 1 more damage a rank), Mnemonic Ward (Every fresh ability also gives you 1 Guard a rank); T5 Ritualist (Forgotten Rite can build up 3 more damage a rank), Eidetic (+5% spell damage a rank); T6 Deep Mind (+4 max mana a rank), Novelty (Fresh abilities do 5% more damage a rank).
+- **Milestones:** T2 Short Memory (Only your last 2 abilities count as recent, not your last 3). T3 Encore (Reprise covers your next two abilities, not just one). T4 Antiphon (Litany hits one more time). T5 Tabula Rasa (Clean Slate also brings every recharging ability 3 turns closer). T6 Flow (A fresh ability with a cooldown comes back 1 turn sooner).
+- **Capstone: The Unrepeated.** Fresh Mind gives double mana, and fresh abilities do 20% more damage.
+
+**Unlock (a full clear, with a catch).** Ilse, the Wandering Scholar's
+old teacher, comes to Millbrook once Sallow Fen is cleared. Clear
+Galecrown Spire without using the same ability twice in a row, then go
+to see her.
+
+**Changed from the draft.** Echo became Reprise (your next ability is
+free and skips its cooldown), and Litany is new. The bar crosses out
+the cost of anything you've used lately, so you can see what gives mana
+right now.
 
 ### Ranger: damage at range (Frostfang Pass)
 
-A damage class for the late game, built on bows. The Mage hits hardest
+A damage class for the late game, built on shots. The Mage hits hardest
 from far away; the Ranger is steadier and has tools for keeping its
 distance.
-- **Passive: Steady Aim.** Your shots and ranged abilities do 15% more to
-  enemies 3 or more tiles away.
-- **Aimed Shot (L1, 3 mana).** A weapon hit at range for 160%. With a bow,
-  your bow's reach; without one, 4 tiles.
-- **Snare Trap (L3, 3 mana).** Set a trap on a tile next to you. The first
-  enemy that steps on it is Rooted for 3 turns and takes a weapon hit. Up
-  to 3 traps.
-- **Volley (L5, 5 mana, 8-turn cooldown).** Arrows on a 3x3 area up to 6
-  tiles away, a weapon hit at 70% to each.
-- **Disengage (L8, 3 mana, 10-turn cooldown).** Jump up to 3 tiles away
-  from the enemies next to you, and they're slowed for a turn. The
-  Ranger's one survival tool.
-- **Piercing Shot (L12, 6 mana, 8-turn cooldown).** A shot that goes
-  through every enemy in a line, as far as your reach.
-- **Quest ability: Call the Hounds.** Brenna's three hounds fight beside
-  you for 15 turns. Ties to the unlock, and reuses the ally system.
-- **Milestones:** T2 Long Shot (+1 reach on every shot). T3 Hair Trigger
-  (traps re-arm once). T4 Pin Down (Aimed Shot Roots for a turn). T5
-  Rain of Arrows (Volley covers 5x5). T6 Wind Runner (Disengage takes no
-  turn).
-- **Capstone: Deadeye.** Every third shot at an enemy 3 or more tiles
-  away hits for double.
-- **Ranked ideas:** bow damage, reach, trap damage, Volley damage, crit
-  chance at range.
-- **Tech it needs:** traps (a tile with a trigger), a jump away from
-  enemies (Blink in reverse), a per-shot counter.
-- **Open:** whether the Ranger has a pet of its own. The Druid's wolf is
-  the pet today, so I've kept the hounds to the quest ability.
 
-### Esotericist talents (the third engine; kit under Galecrown Spire)
+- **Passive.** Your hits do 15% more damage to enemies 3 or more tiles away.
+- **Aimed Shot** (L1, 3 mana). Shoot an enemy up to 6 tiles away for 150% weapon damage.
+- **Snare Trap** (L3, 3 mana, 3-turn cooldown). Set a trap on your tile. The first enemy to step on it takes 100% weapon damage and is Rooted for 3 turns. You can have 3 out at once.
+- **Volley** (L5, 5 mana, 6-turn cooldown). Arrows come down on an enemy up to 6 tiles away and everything in the 3x3 area around it, for 80% weapon damage each.
+- **Disengage** (L8, 3 mana, 10-turn cooldown). Jump up to 3 tiles away from the nearest enemy. Anything that was next to you is dazed for 1 turn.
+- **Piercing Shot** (L12, 6 mana, 6-turn cooldown). An arrow that goes through every enemy in a line, up to 7 tiles, for 130% weapon damage each.
+- **Quest ability: Call the Hounds** (10 mana, 30-turn cooldown). Brenna's three hounds come running and fight beside you for 15 turns, or until they die. From the trial "The Long Shot": Clear the Hollow Gate as a Ranger, and be at least 3 tiles from the Patron when it falls.
+- **Ranked talents (3 ranks each):** T1 Eagle Eye (Aimed Shot reaches 1 tile farther a rank), Steady Hand (+2% crit chance a rank); T2 Strong Snares (Snare Trap holds 1 turn longer a rank), Trapper (You can have 1 more trap out a rank); T3 Long Shot (Your hits do 5% more damage to enemies 3 or more tiles away, a rank), Barbed Arrows (Volley hits 10% harder a rank); T4 Deadly Aim (Aimed Shot hits 15% harder a rank), Fleet (Disengage comes back 2 turns sooner a rank); T5 Bodkin Points (Piercing Shot hits 15% harder a rank), Predator (+2% dodge chance a rank); T6 Keen Edge (+1 weapon damage a rank), Fieldcraft (+4 max Health a rank).
+- **Milestones:** T2 Hair Trigger (Snare Trap costs no mana and comes back 2 turns sooner). T3 Pin Down (Aimed Shot Roots what it hits for 1 turn). T4 Rain of Arrows (Volley covers a 5x5 area). T5 Blast Trap (Snare Trap also hits everything next to the enemy that sets it off). T6 Wind Runner (Disengage jumps 2 tiles farther and costs no mana).
+- **Capstone: Deadeye.** Every third hit you land on an enemy 3 or more tiles away is a critical hit.
 
-- **Milestones:** T2 Long Memory (abilities count as fresh once they're 2
-  back, not 3). T3 Overflowing Mind (a fresh ability's mana back goes to
-  4). T4 Palimpsest (Clean Slate also refunds Echo's cooldown). T5 Perfect
-  Recall (Echo casts the ability from two uses ago as well). T6 Ritualist
-  (Forgotten Rite costs no mana if you've used 5 different abilities on
-  this floor).
-- **Capstone: The Unrepeated.** Every fifth fresh ability in a row is free
-  and hits twice.
-- **Ranked ideas:** mana per fresh ability, Recollection's build-up,
-  spell damage, max mana, Echo cooldown.
+**Unlock (an elite pack).** Brenna, the Lost Trapper's sister, comes
+to Millbrook once Galecrown Spire is cleared. Palefang, an elite Frost
+Wolf, runs with the Pale Pack on floors 4 to 6 of Frostfang Pass. Kill
+Palefang and go back to her.
+
+**Changed from the draft.** Snare Trap goes on your own tile, and you
+step off it. Disengage jumps from the nearest enemy and dazes anything
+that was next to you. Deadeye's every-third hit is a crit instead of
+double damage.
+
+## More class ideas (2026-12-09)
+
+Sixteen more classes that would fit the mold, four for each role. Each
+starts from a class in another game and gets a hook of its own, built
+from what this game already has: tiles, turns, mana, Guard, Burning,
+Rooted, summons, corpses, traps. None of them are built.
+
+Every dungeon already has a class, so these would come from somewhere
+else: the endless delve, the arena, or new dungeons later on.
+
+| Class | Role | Hook | Draws on |
+|---|---|---|---|
+| Monk | Engine | Mana for standing your ground | the D&D monk; martial artists in WoW and Diablo |
+| Dancer | Engine | Mana for circling an enemy | Final Fantasy's dancers; D&D's swashbuckler |
+| Alchemist | Engine | Mana from everything you pick up | the alchemists of Final Fantasy Tactics and Ragnarok Online |
+| Mimic | Engine | Mana from enemy tricks, and copying them | Final Fantasy's Blue Mage; D&D's spellthief |
+| Lancer | Damage | Reach, and a jump that lands on a target | Final Fantasy's Dragoon |
+| Warlock | Damage | Doom: a big hit a few turns from now | D&D and WoW warlocks; the Doom spell from Final Fantasy |
+| Blademaster | Damage | A hit that charges while you wait | Final Fantasy's Samurai; D&D's kensei |
+| Stormcaller | Damage | Lightning that jumps, and totems | WoW's shaman; D&D's storm sorcerer |
+| Apothecary | Healer | Potions that do more, and potions you make | Final Fantasy Tactics' Chemist |
+| Oracle | Healer | Stops damage before it lands | D&D's divination wizard and its Portent |
+| Spiritbinder | Healer | Shares your pain with enemies and summons | WoW's Spirit Link; D&D's Warding Bond |
+| Hemomancer | Healer | The dying heal you | blood mages in Dragon Age and Diablo |
+| Chronomancer | Utility | Haste, slow, and a rewind | Final Fantasy's Time Mage |
+| Geomancer | Utility | Walls where you want them | Final Fantasy's Geomancer; D&D's earth spells |
+| Bard | Utility | Songs that play while you fight | the D&D bard; Final Fantasy's bards |
+| Beastmaster | Utility | Tame a monster as a pet | WoW's hunter pets; Final Fantasy's Beastmaster |
+
+Older ideas folded in: the Spellthief and the Scrapper from the third
+engine list became the Mimic and the Alchemist. The Debtor's idea is
+already the Warrior's Blood Price talent, so the Hemomancer heals from
+kills instead.
+
+### Engines
+
+**Monk.** The Warrior makes mana by being hit. The Monk makes it by not
+moving.
+- **Passive: Centered.** Each turn you don't move while an enemy is next
+  to you gives 2 mana. Taking a step starts it over.
+- **Palm Strike.** Knock an enemy 2 tiles back. If it hits a wall, it's
+  dazed for a turn.
+- **Flurry.** Three weapon hits at 50% on one enemy, each able to crit.
+- **Iron Skin.** For 6 turns, gain 2 Guard each turn you don't move.
+- **Still Water.** The next hit against you up close goes back to the
+  one who swung it.
+- **Pairs with** casters who stand still anyway: the Mage, the
+  Esotericist.
+- **Needs** knockback (pushing along a line, stopping at walls) and a
+  count of turns without moving.
+
+**Dancer.** The opposite of the Monk: mana for moving around a fight.
+- **Passive: Footwork.** A step from one tile next to an enemy to
+  another tile next to the same enemy gives 2 mana. Circle it.
+- **Feint.** Step to any free tile around an enemy next to you. It
+  loses track of you, so a Backstab does double.
+- **Tango.** Swap places with an enemy next to you.
+- **Tempo.** For 5 turns, every step you take next to an enemy also hits
+  it for 50% weapon damage.
+- **Whirl.** Hit every enemy next to you, then take a free step.
+- **Pairs with** the Rogue (Feint sets up Backstab) and the Paladin
+  (Aura of Devotion heals on every hit).
+- **Needs** swapping places. The rest is Shadowstep and Blink.
+
+**Alchemist.** Mana from loot. Every gold pile, potion and piece of gear
+you pick up feeds it, so it wants to open every room.
+- **Passive: Transmute.** Picking up anything gives 3 mana.
+- **Break Down.** Turn a piece of gear in your bag into mana on the
+  spot: 5 for common, up to 25 for legendary.
+- **Acid Flask.** A 3x3 splash up to 5 tiles away that does spell
+  damage and takes 2 armor off what it hits.
+- **Quicksilver.** Your next potion doesn't take a turn.
+- **Gold to Lead.** Spend 20 gold for 10 mana. A gold sink in a pinch.
+- **Pairs with** the Adventurer's loot talents (Magpie, Treasure
+  Sense), and full clears.
+- **Needs** breaking gear down during a run. Pickups and splash shapes
+  are already there.
+
+**Mimic.** Mana from what enemies do, and the trick of doing it back.
+- **Passive: Study.** Gain 2 mana whenever an enemy you can see shoots,
+  summons, or uses an elite power.
+- **Mimicry.** Use the last enemy trick that hit you, at your own
+  power: an archer's shot, a shaman's summon, an elite's Frost Nova.
+- **Absorb.** For 4 turns, shots at you give mana instead of damage.
+- **Reflect.** The next shot at you goes back to whoever fired it.
+- **Pairs with** the Warrior (both like being attacked), and dungeons
+  full of archers and casters: the Underways, the Spire.
+- **Needs** a hook on monster actions, and monster tricks turned into
+  abilities you can use. The tricks themselves exist.
+
+### Damage
+
+**Lancer.** Reach, and the jump.
+- **Passive: Reach.** With a spear, your attacks hit an enemy 2 tiles
+  away in a straight line.
+- **Jump.** Leave the floor for 2 turns, where nothing can hit you, then
+  land on an enemy up to 5 tiles away for 250% weapon damage.
+- **Skewer.** Hit both tiles in a line at once.
+- **Set Spear.** For 5 turns, anything that steps next to you takes a
+  weapon hit first.
+- **Pairs with** the Paladin (Jump covers the turns Divine Shield
+  can't), and the Ranger (both like distance).
+- **Needs** spears as a weapon type, a turn off the map (Divine Shield
+  has most of it), and a delayed landing.
+
+**Warlock.** Damage on a timer. Doom marks an enemy for a big hit a few
+turns away, so the Warlock plans ahead.
+- **Passive: Pact.** Your curses do 20% more.
+- **Doom.** In 4 turns, the target takes 300% spell damage. If it dies
+  first, Doom moves to the nearest enemy.
+- **Hex of Pain.** The target takes 3 a turn for 6 turns. Like Burning,
+  but it doesn't spread.
+- **Bewitch.** For 3 turns, the target attacks its nearest friend
+  instead of you.
+- **Drain Soul.** A beam that heals you each turn you hold it.
+- **Pairs with** the Monk and the Blademaster (they wait anyway), and
+  the Necromancer (a Doom kill leaves a corpse where you want one).
+- **Needs** effects on a timer and monsters attacking monsters. The
+  ally system has most of the second.
+
+**Blademaster.** A hit that charges while you wait.
+- **Passive: Sheathed.** Each turn you wait adds 50% to your next hit up
+  close, up to 3 times. Moving keeps the charge; attacking spends it.
+- **Draw Cut.** Hit every enemy in a 3-tile line with your charged hit.
+- **Parry.** The next hit against you up close misses, and whoever
+  swung is dazed.
+- **Flowing Step.** Move 2 tiles in one turn without losing your charge.
+- **Pairs with** the Monk (both stand still), and the Paladin (Guard
+  keeps you up while you charge).
+- **Needs** a charge counter. The Esotericist's memory has the pattern.
+
+**Stormcaller.** Lightning that jumps. It held the Galecrown Spire's
+slot before the Esotericist.
+- **Passive: Static.** Lightning leaves Static on what it hits. The next
+  hit on a Static enemy jumps to another one within 2 tiles.
+- **Chain Lightning.** Hit a target, then up to 3 more, each within 2
+  tiles of the last.
+- **Storm Totem.** A totem that stays put for 10 turns and zaps the
+  nearest enemy within 3 tiles each turn.
+- **Thunderclap.** Everything next to you is pushed back a tile and
+  dazed.
+- **Pairs with** the Necromancer and the Druid (enemies bunch up around
+  your summons), and the Mage.
+- **Needs** chain targeting, and a summon that doesn't move.
+
+### Healers
+
+**Apothecary.** Healing from potions. The potion cap becomes its
+toolbox.
+- **Passive: Steady Hands.** Health Potions heal 50% more.
+- **Field Brew.** Once a floor, make a Health Potion from what's lying
+  around.
+- **Salve.** Heal 3 a turn for 6 turns. You can put it on a summon
+  instead.
+- **Tonic.** For this floor, +5 max Health and +2 max mana.
+- **Quick Draught.** Drinking a potion doesn't take a turn, once a
+  floor.
+- **Pairs with** builds without an engine that live on potions, like
+  the Pyromancer's. Gold turns into healing.
+- **Needs** almost nothing new.
+
+**Oracle.** The healer that never heals. It changes what's about to
+happen instead.
+- **Passive: Foresight.** The first hit against you on each floor
+  misses.
+- **Premonition.** The next 2 hits against you do half damage.
+- **Fate's Turn.** The next hit meant for you lands on another enemy
+  next to you.
+- **Omen.** See every enemy on the floor, and the stairs, for 10 turns.
+- **Pairs with** anything fragile: the Rogue, the Mage.
+- **Needs** a way to catch a hit before it lands. Divine Shield's hook
+  has most of it.
+
+**Spiritbinder.** Healing by sharing the pain out.
+- **Passive: Spirit Link.** When you're hit, half the damage goes to
+  your summons instead, split between them.
+- **Soul Tether.** Tie an enemy to you for 5 turns. Half the damage you
+  take goes to it.
+- **Mending Totem.** A totem that stays put and heals you and your
+  summons 2 a turn within 2 tiles.
+- **Spirit Walk.** Swap places with one of your summons.
+- **Pairs with** the Necromancer and the Druid, who have summons to
+  share with.
+- **Needs** a damage redirect, and the Stormcaller's totems.
+
+**Hemomancer.** The dying heal you. A healer that wants to be where the
+killing is.
+- **Passive: Sanguine.** When an enemy dies within 2 tiles of you, heal
+  5% of your max Health.
+- **Transfuse.** A beam that takes 3 Health a turn from an enemy and
+  gives it to you, while you hold it.
+- **Blood Boil.** Every Bleeding enemy within 2 tiles takes all its
+  bleed at once.
+- **Blood Rite.** Turn 10 Health into 10 mana.
+- **Pairs with** the Rogue (bleeds and kills up close), and the Warrior
+  (Blood Price likes a Health bar that refills).
+- **Needs** little. Bleeding is in now.
+
+### Utility
+
+**Chronomancer.** Time. Haste and slow, and a rewind, which nobody
+else has.
+- **Passive: Borrowed Time.** Your cooldowns are 10% shorter.
+- **Haste.** For 3 turns, you act twice for each enemy turn.
+- **Slow.** For 4 turns, enemies within 2 tiles act every other turn.
+- **Rewind.** Go back to where you were 3 turns ago, with the Health
+  and mana you had then. Once a floor.
+- **Stop.** Freeze an enemy for 3 turns. Nothing can hurt it meanwhile.
+- **Pairs with** anything. A splash class for Rewind alone.
+- **Needs** a record of your last few turns, and extra turns for you.
+
+**Geomancer.** Shapes the floor.
+- **Passive: Tremor Sense.** See enemies through walls within 6 tiles.
+- **Stone Wall.** Raise a wall on 3 tiles in a line, for 8 turns.
+  Corridors become yours.
+- **Quicksand.** A 3x3 patch for 10 turns. Anything that walks in is
+  Rooted.
+- **Quake.** Everything within 2 tiles is dazed, and takes more the
+  closer it stands to a wall.
+- **Pairs with** ranged builds that want enemies kept out: the Ranger,
+  the Mage.
+- **Needs** walls that come and go, with sight and pathing keeping up.
+
+**Bard.** Songs that keep playing while you fight, one at a time.
+- **Passive: Inspiring.** Your summons hit 15% harder.
+- **Song of Valor.** While it plays, you and your summons hit 10%
+  harder. Starting another song ends it.
+- **Lullaby.** Enemies within 2 tiles fall asleep for 3 turns. Asleep
+  counts as not paying attention, so Backstab does double.
+- **Ballad of Rest.** While it plays, heal 1 a turn.
+- **Discord.** An enemy attacks its nearest friend for 2 turns.
+- **Pairs with** the Rogue (Lullaby feeds Backstab), and summoners.
+- **Needs** a song slot that keeps going (like the Aura), and putting
+  monsters back to sleep. Asleep monsters already exist.
+
+**Beastmaster.** Tame a monster and keep it.
+- **Tame.** An enemy under 25% Health that isn't a boss or an elite
+  becomes your pet for the floor. One pet at a time.
+- **Command.** Your pet attacks the enemy you point at, for double on
+  that hit.
+- **Mend Pet.** Heal your pet half its Health.
+- **Pack Leader** (an idea for a milestone). You can tame elites, and
+  they keep one of their powers.
+- **Pairs with** the Rogue (a pet to hide behind), the Necromancer and
+  the Druid (a whole crowd of summons).
+- **Needs** turning a monster into an ally. Summons already use monster
+  stats.
 
 ## The story thread
 
@@ -456,15 +687,14 @@ Bodyguards (14 Health, armor 1) stand with him.
 - At 50% he calls three Cutpurses, who go straight for your gold.
 - Killing him returns everything stolen on the floor.
 
-**Unlock: the Rogue** (an elite pack, 2026-12-09).
-1. In Millbrook, a pickpocket called Magpie lifts your coin purse (you
-   lose 20 gold) and dares you to follow her into the Underways.
-2. She runs with a crew. On floor 3 or 4 there's always an elite
-   Cutpurse pack led by Magpie herself: a named elite with two powers and
-   her cutpurses, who steal and scatter like any others.
-3. Beat Magpie. Back in town she gives your gold back with interest and
-   teaches you the Rogue: the second engine, with mana from kills up
-   close.
+**Unlock: the Rogue** (an elite pack, built 2026-12-09).
+1. Once Thornwick Grove is cleared, a pickpocket called Wren turns up in
+   Millbrook. Taking her dare costs you 20 gold.
+2. While the quest is active, she and her crew are always on floor 3 or
+   4: an elite Cutpurse with two powers and three Cutpurses.
+3. Beat Wren, then find her in town. She pays you back 60 and teaches
+   you the Rogue: the second engine, with mana from kills up close.
+   (Magpie became Wren, since Magpie is an Adventurer talent.)
 
 **Uniques**
 - **Fence's Ledger** (offhand, from the Fence, 30%): +gold found, and
@@ -476,8 +706,8 @@ Bodyguards (14 Health, armor 1) stand with him.
 Market.
 
 **Built so far:** map (rooms, no water), monsters, boss, jobs and
-elites, with plain stats. Not built: water, stealing, the rat
-swarm bonus, reloading, hiding in water, smoke, Magpie and her quest.
+elites, with plain stats, and Wren's quest. Not built: water,
+stealing, the rat swarm bonus, reloading, hiding in water, smoke.
 
 ### 6. Cinderdeep (levels 17-22, 7 floors) - Pyromancer
 
@@ -575,14 +805,13 @@ as an honor guard.
 - When he dies, he thanks you. The Guard Captain gets after-lines about
   it.
 
-**Unlock: the Paladin** (healer/sustain; healing turns into Guard).
-1. The Guard Captain asks you to find her old commander in the Bastion
-   and put him to rest.
-2. Kill the Marshal. In the chapel, kneel at his oath-stone (Enter, as
-   at the Pilgrim's shrine).
-3. Back in town, the Guard Captain gives you his oath, which teaches
-   the Paladin. First draft of the passive: healing past your max
-   Health becomes Guard.
+**Unlock: the Paladin** (healer/sustain; healing turns into Guard;
+built 2026-12-09).
+1. Once Cinderdeep is cleared, Brother Aldric comes to Millbrook. He was
+   chaplain to Commander Venn, who's the Ashen Marshal now.
+2. Kill the Marshal.
+3. Back in town, Aldric teaches you the Paladin. (Built with Aldric
+   instead of the Guard Captain, and without the oath-stone.)
 
 **Uniques**
 - **Venn's Oath** (offhand shield, 30%): +armor, and 25% of the healing
@@ -594,8 +823,8 @@ as an honor guard.
 the Wall.
 
 **Built so far:** map (rooms in ash grey), monsters, boss, jobs and
-elites. Not built: facing and shields, gatehouses, banners, the hounds'
-speed, the honor guard's protection, the quest.
+elites, and Aldric's quest. Not built: facing and shields, gatehouses,
+banners, the hounds' speed, the honor guard's protection.
 
 ### 8. Sallow Fen (levels 24-29, 8 floors) - Necromancer
 
@@ -643,7 +872,8 @@ Drowned with her.
    Mother is doing it all wrong: wasteful, messy. Her coven has his
    Grave Lantern.
 2. On floor 4 or 5 of Sallow Fen there's always an elite Bog Witch pack,
-   the Lantern-keeper and her coven. Kill her; she drops the Lantern.
+   Sedge the Lantern-keeper and her coven. Kill her; she drops the
+   Lantern. (Built 2026-12-09.)
 3. Bring it to Orrin. He teaches you the Necromancer, whose dead come
    back as your allies.
 
@@ -656,8 +886,9 @@ Drowned with her.
 **Jobs.** Hunts: Drowned (8-12), Crows (15-20). Clear: Drain the Fen.
 
 **Built so far:** map (forest, no water yet), monsters, boss, jobs and
-elites. Not built: corpses, getting back up, the curse, hiding in
-water, the raise phases, Orrin and his quest.
+elites, Orrin and his quest, and corpses (the Necromancer's). Not
+built: monsters getting back up, the curse, hiding in water, the raise
+phases.
 
 ### 9. Galecrown Spire (levels 28-32, 8 floors) - the Esotericist
 
@@ -703,8 +934,9 @@ two Animated Armors.
 2. The trial: clear the Spire without using the same ability twice in
    a row (the game tracks it; breaking it fails the trial for that run,
    not the quest).
-3. Ilse waits above the Storm Warden. She teaches you the Esotericist.
-   Its kit draft is below.
+3. Ilse teaches you the Esotericist. As built (2026-12-09), she comes to
+   Millbrook once Sallow Fen is cleared and gives the quest there, and
+   you go back to her in town. The kit is under "Class kits".
 
 **Uniques**
 - **Quill's Spectacles** (helm, from the Storm Warden, 30%): +spell
@@ -716,27 +948,14 @@ two Animated Armors.
 Climb Again.
 
 **Built so far:** map (rooms, going down), monsters, boss, jobs and
-elites. Not built: climbing, marked tiles, wind, statues, the
-Initiate's pattern, chain lightning, the trial and Ilse.
+elites, and Ilse's trial. Not built: climbing, marked tiles, wind,
+statues, the Initiate's pattern, chain lightning.
 
 **The Esotericist (designer, 2026-12-09): the third engine.** Its mana
-comes from variety. A first draft of the kit, numbers to tune:
-- **Passive:** using an ability that isn't one of the last 3 you used
-  gives you mana back (about 3). Repeating a recent one gives nothing.
-  Any ability counts, from any class, so it wants a full, varied bar.
-- **Recollection (L1):** a cheap hit at range that does more the longer
-  it's been since you last used it.
-- **Clean Slate (L3):** forget your last 3 abilities, so the next ones
-  all count as fresh.
-- **Echo (L6):** use the ability from three uses ago again, for free.
-- **Forgotten Rite (L10):** a big hit on everything in sight, stronger
-  for each different ability you've used on this floor.
-- **Quest ability idea:** a trial to clear a dungeon without using any
-  ability twice in a row.
-- **Tech it needs:** a list of your last few abilities, and the ability
-  bar marking the ones that won't give mana right now.
-- The Stormcaller from the first draft is out of this slot. It can come
-  back later as a damage class.
+comes from variety. Built 2026-12-09; the kit as it stands is under
+"Class kits". From the first draft, Echo became Reprise and Litany is
+new. The Stormcaller is out of this slot, and is back as an idea under
+"More class ideas".
 
 ### 10. Frostfang Pass (levels 31-35, 9 floors) - Ranger
 
@@ -777,7 +996,7 @@ snowfields with long sight lines, so ranged monsters matter.
 1. In Millbrook, a trapper called Brenna (the Lost Trapper's sister)
    asks you to find what scattered her hounds on the pass.
 2. It's the Pale Pack: on floor 4, 5 or 6 there's always an elite Frost
-   Wolf pack, a named white wolf and its pack.
+   Wolf pack, Palefang and its pack. (Built 2026-12-09.)
 3. Kill the leader. Brenna's hounds find their way home, and she
    teaches you the Ranger. Her three hounds come back as the Ranger's
    quest ability.
@@ -792,8 +1011,8 @@ snowfields with long sight lines, so ranged monsters matter.
 the Pass.
 
 **Built so far:** map (ice caves), monsters, boss, jobs and elites. Not
-built: ice, flying over walls, the trolls' regeneration, slowing, hit and
-run, Brenna and the hounds.
+built: ice, flying over walls, the trolls' regeneration, slowing, hit
+and run. Brenna, her quest and the hounds are in.
 
 ### 11. The Deepvault (levels 34-38, 10 floors) - quest abilities
 
@@ -943,12 +1162,13 @@ So we can see what each dungeon costs to build, roughly in order:
 - Allies: a summon with its own turn (Druid's Call Wolf).
 - Quest elite packs: a named elite with its escort, always placed on a
   set floor while its quest is active; killing the leader finishes the
-  quest (Rogue, Necromancer, Ranger unlocks).
+  quest (Rogue, Necromancer, Ranger unlocks). Built 2026-12-09.
 - Water tiles, stealing, hiding monsters (Underways).
 - Burning on the player, timed floor hazards, immunities (Cinderdeep).
 - Facing and shields, monster auras, rooms that lock until clear
   (Bastion).
-- Corpses, monsters that come back, healing reduction (Fen).
+- Corpses (built for the Necromancer), monsters that come back, healing
+  reduction (Fen).
 - Telegraphed tiles, pushing, sleeping statues; a tower that goes up
   (Spire).
 - Ice sliding, flying over walls, hit-and-run (Frostfang).
@@ -958,8 +1178,8 @@ So we can see what each dungeon costs to build, roughly in order:
 ## Open, for the designer
 
 - The Patron as the main thread, or something else entirely.
-- Moving the Pyromancer's unlock to Cinderdeep (the Emberwood Staff
-  stays as a unique).
+- Where the sixteen new class ideas would unlock from, with every
+  dungeon's class taken.
 - Floors per dungeon: 6 rising to 10 is a guess. Longer dungeons with a
   way out partway are the other option for the middle of the game too.
 - Whether the arena takes a class.

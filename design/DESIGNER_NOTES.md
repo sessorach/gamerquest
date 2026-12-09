@@ -2006,3 +2006,47 @@ The designer's list, all done:
   finishes the Pilgrim's quest, taking it first if needed. The Pilgrim's
   hand-in line is reworded to fit either way. The split for the later
   classes is in DUNGEON_DRAFTS, "Classes in the plan".
+- **The five remaining classes are built (designer request, 2026-12-09:
+  "Draft up all the remaining classes").** The Rogue, Paladin,
+  Necromancer, Esotericist and Ranger are playable first drafts, each with
+  a passive, five abilities, a talent tree, a quest ability from a board
+  trial, and an unlock quest. Kits and talents are in DUNGEON_DRAFTS,
+  "Class kits", generated from the data.
+  - Shared tech: quest elite packs (`goal.elite` on a quest, spawned on a
+    floor from `goal.floors` while the quest is active; an `elite` quest
+    is done when it dies, a `bring` quest drops its item), several
+    summons per ability (`summon.count`, `summon.max`), corpses, traps,
+    Bleeding, marks, the Esotericist's memory of recent abilities,
+    Overflow (heal() spills into Guard), Reprise (`costOf`), Divine
+    Shield, and three new shapes: step, leap and corpse.
+  - Who unlocks what, and when they arrive in Millbrook (`afterClear`):
+    Wren after the Grove (was Magpie in the draft, renamed since Magpie
+    is an Adventurer talent), Brother Aldric after Cinderdeep (instead of
+    the Guard Captain; no oath-stone), Orrin Gale after the Bastion (Sedge
+    the Lantern-keeper drops the Grave Lantern), Ilse after the Fen, and
+    Brenna after the Spire (Palefang). Folk with `proper: true` are named
+    without "the" in quest lines.
+  - Board trials for the quest abilities, at class level 8: Up Close
+    (Spire, Rogue: Execute), The Unbroken Oath (Frostfang, Paladin:
+    Divine Shield), The Gathering (Deepvault, Necromancer: Bone Golem),
+    Empty Vessel (Deepvault, Esotericist: Perfect Recall), The Long Shot
+    (Hollow Gate, Ranger: Call the Hounds).
+  - Fixed while testing: Clean Slate itself counted as a fresh ability
+    (1 mana in, 3 back), and abilities that Reprise made free still paid
+    Fresh Mind. Neither pays now.
+- **Sixteen more class ideas (designer request, 2026-12-09):** four each
+  for engine, damage, healer and utility, drawn from D&D, WoW, Final
+  Fantasy and the like. In DUNGEON_DRAFTS, "More class ideas". Every
+  dungeon has its class, so where they'd unlock from is open.
+- **The Pyromancer's fifth ability (2026-12-09).** It was the only class
+  with four. Flashfire (class level 12, 8 mana, 8-turn cooldown): every
+  enemy in sight within 2 tiles takes 5-8 plus spell damage and Burns for
+  3 a turn over 3 turns. A burst around you, for when things get close;
+  Fireball stays the ranged one.
+- **Auto: "no enemies in sight" (designer request, 2026-12-09: "an option
+  for abilities on auto to NOT cast them when enemies are in sight would
+  be nice for things like healing").** The Enemies in sight condition
+  gained a "none" setting (stored as -1). The When summary reads "No
+  enemies in sight". Auto still checks abilities on every step, so a heal
+  set this way fires between fights as soon as you're missing enough
+  Health.

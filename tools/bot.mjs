@@ -74,9 +74,14 @@ function turn() {
   }
   // Rogue: a Killing Spree for a crowd, a Mark on the toughest thing in sight, Shadowstep to close in.
   if (vis.length >= 2 && !r.spree) { const k = self(a => a.spree); if (k) return g.useAbility(k); }
-  { const mk = abs.find(a => a.mark && ready(a)), big = mk && g.targetsFor(mk).filter(m => !m.mark && m.hp > 2.5 * g.avgWeapon(st)).sort((a, b) => b.hp - a.hp)[0];
+  // (Not something across the room while another enemy is hitting you.)
+  { const mk = abs.find(a => a.mark && ready(a)), big = mk && g.targetsFor(mk).filter(m => !m.mark && m.hp > 2.5 * g.avgWeapon(st) && (!adj.length || adj.includes(m))).sort((a, b) => b.hp - a.hp)[0];
     if (big) return g.useAbility(mk, big); }
-  { const ss = abs.find(a => a.shape === 'step' && ready(a)), t = ss && !adj.length && r.hp > st.maxHp * 0.5 && g.targetsFor(ss).filter(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) >= 2)[0];
+  // Shadowstep the way a player would: to finish something a Backstab can kill (Cutthroat's mana), not into a crowd.
+  { const ss = abs.find(a => a.shape === 'step' && ready(a)), bs = abs.find(a => a.unaware && a.shape === 'melee');
+    const kill = m => m.hp <= g.avgWeapon(st) * (bs ? bs.power * bs.unaware : 1.5);
+    const crowd = m => r.monsters.filter(o => o !== m && Math.max(Math.abs(o.x - m.x), Math.abs(o.y - m.y)) <= 1).length;
+    const t = ss && !adj.length && r.hp > st.maxHp * 0.5 && g.targetsFor(ss).filter(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) >= 2 && kill(m) && crowd(m) <= 1)[0];
     if (t) return g.useAbility(ss, t); }
   // Ranger: traps on the way in, and a jump back out once something's close.
   if (vis.length && !adj.length && !g.trapAt(p.x, p.y)) { const t = self(a => a.trap); if (t) return g.useAbility(t); }
@@ -267,7 +272,12 @@ const UNLOCK = { warren: 'warrior', briarwood: 'mage', mine: 'priest', grove: 'd
   bastion: 'paladin', fen: 'necromancer', spire: 'esotericist', frostfang: 'ranger' };
 // EARLY=rogue,paladin: classes you have from the start, to try one in the early dungeons (and in place of the Warrior).
 const EARLY = (process.env.EARLY || '').split(',').map(c => c.trim()).filter(Boolean);
-const unlocked = () => [...new Set([...EARLY, ...Object.entries(UNLOCK).filter(([d]) => G.save.clears[d] > 0).map(([, c]) => c)])];
+// SWAP=mine:warrior>rogue (with CAREER): play the build as given up to that dungeon's first clear,
+// then put the second class in the first one's slot with the same XP, as if you'd levelled it
+// just as much. It compares classes at equal investment, wherever they'd really unlock.
+const SWAP = process.env.SWAP ? (([at, pair]) => { const [from, to] = pair.split('>'); return { at, from, to }; })(process.env.SWAP.split(':')) : null;
+const SWAPPED = [];
+const unlocked = () => [...new Set([...EARLY, ...SWAPPED, ...Object.entries(UNLOCK).filter(([d]) => G.save.clears[d] > 0).map(([, c]) => c)])];
 // BUILD's classes first, in its order; a slot they can't fill yet takes any other class you have.
 const fillSlots = () => { const have = unlocked();
   G.save.active = [...BUILD.filter(c => have.includes(c)), ...have.filter(c => !BUILD.includes(c))].slice(0, g.slotCount(G.save)); };
@@ -303,6 +313,7 @@ if (process.env.CAREER) {
   const BUILDS = process.env.BUILDS ? process.env.BUILDS.split(';') : null;
   for (let c = 0; c < CAMPAIGNS; c++) {
     G.save = newSave(); G.save.quests.warren = 'active';
+    if (SWAP) { SWAPPED.length = 0; const i = BUILD.indexOf(SWAP.to); if (i >= 0) BUILD[i] = SWAP.from; }
     for (const d of order) {
       const sd = stats[d]; sd.lvl.push(g.levelFor(G.save.totalXp || 0)); sd.xp0 += G.save.totalXp || 0;
       let k = 1;
@@ -317,10 +328,13 @@ if (process.env.CAREER) {
       if (k > 30) { sd.stuck++; G.save.clears[d] = 1; } else sd.runs.push(k);
       if (process.env.TRIALS) trialsAt(d);
       sd.xp1 += G.save.totalXp || 0;
+      if (SWAP && d === SWAP.at) { G.save.xp[SWAP.to] = G.save.xp[SWAP.from] || 0; SWAPPED.push(SWAP.to); BUILD[BUILD.indexOf(SWAP.from)] = SWAP.to; }
+      if (d === process.env.UPTO) break; // UPTO=mine: stop the career after that dungeon
     }
   }
   const avg = a => a.length ? (a.reduce((s, x) => s + x, 0) / a.length).toFixed(2) : '-';
-  console.log(`CAREER build ${BUILD.join(',')}${PLAN ? ' · talents ' + process.env.TALENTS : ''} · ${CAMPAIGNS} characters`);
+  if (SWAP) { const i = BUILD.indexOf(SWAP.to); if (i >= 0) BUILD[i] = SWAP.from; }
+  console.log(`CAREER build ${BUILD.join(',')}${SWAP ? ` · swap ${SWAP.from} for ${SWAP.to} after ${SWAP.at}` : ''}${EARLY.length ? ' · early ' + EARLY.join(',') : ''}${PLAN ? ' · talents ' + process.env.TALENTS : ''} · ${CAMPAIGNS} characters`);
   console.log('dungeon      levels  arrive  runs   first-run wins  stuck  potions/run  class levels on arrival (sample)  first-run losses by floor');
   for (const d of order) { const sd = stats[d], L = D.dungeons[d].levels;
     console.log(`${d.padEnd(12)} ${(L[0] + '-' + L[1]).padEnd(7)} ${avg(sd.lvl).padEnd(7)} ${avg(sd.runs).padEnd(6)} ${String(Math.round(100 * sd.first.victory / CAMPAIGNS) + '%').padEnd(15)} ${String(sd.stuck).padEnd(6)} ${avg(sd.pots).padEnd(12)} ${sd.cls.slice(0, 3).join(' ').padEnd(33)} ${JSON.stringify(sd.deathFloor)}`); }

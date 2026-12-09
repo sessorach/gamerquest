@@ -326,7 +326,9 @@ export function cashIn(i) {
 }
 
 // Where a finished job goes, and, for the run's objective, that you have to get home first.
-const handInLine = (who, getHome) => `${getHome ? 'Get home, then ' : ''}${who ? `report back to the ${who.name} in Millbrook` : 'hand it in at the job board'}.`
+// How a line names someone in town: "the Guard Captain", but just "Wren".
+export const folkName = f => f.proper ? f.name : `the ${f.name}`;
+const handInLine = (who, getHome) => `${getHome ? 'Get home, then ' : ''}${who ? `report back to ${folkName(who)} in Millbrook` : 'hand it in at the job board'}.`
   .replace(/^./, c => c.toUpperCase());
 
 // A quest finished on a run. It turns 'ready' (to hand in) once you're home.
@@ -565,9 +567,9 @@ function pickUp(it) {
     const [id] = Object.entries(D.quests).find(([, q]) => q.goal.item === it.quest), who = handInTo(id);
     if (!G.save.quests[id]) { // found before you met its owner (the Captain's notebook): the quest starts here
       G.save.quests[id] = 'active';
-      log(`You pick up the ${it.name}. It belongs to the ${who.name}, who's waiting in Millbrook.`, 'loot');
+      log(`You pick up the ${it.name}. It belongs to ${folkName(who)}, who's waiting in Millbrook.`, 'loot');
       log(`New quest: ${D.quests[id].name}.`, 'loot');
-    } else log(`You pick up the ${it.name}. Bring it back to ${who ? `the ${who.name}` : 'the job board'}.`, 'loot');
+    } else log(`You pick up the ${it.name}. Bring it back to ${who ? folkName(who) : 'the job board'}.`, 'loot');
   }
   else if (it.objective) {
     const o = r.objective, first = !G.save.found?.[r.dungeonId];
@@ -716,7 +718,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (crit) d = Math.round(d * D.tuning.critMult);
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
   if (m.root && G.stats.rootedPct) d = Math.round(d * (1 + G.stats.rootedPct)); // the Druid's Rootbound
-  d = Math.max(1, d - (m.def.armor || 0));
+  d = Math.max(1, d - (fx.ignoreArmor ? 0 : (m.def.armor || 0))); // Backstab finds the gaps in armor
   m.hp -= d;
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, guardOf(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   if (fx.drain) healAbility(Math.round(d * fx.drain)); // Holy Strike
@@ -944,17 +946,18 @@ export function abilityPath(a, [dx, dy]) {
 // Blink-type moves are never used this way.
 // Conditions the player can set on an ability in the Auto list (all must hold):
 // hp / mana: use it only below that % of max; manaOver: only above that %;
-// foes: only with at least that many enemies in sight. 0 or missing means any.
+// foes: only with at least that many enemies in sight, or (-1) only with none in sight,
+// say for a heal between fights. 0 or missing means any. `say` is the summary line's wording.
 export const AUTO_CONDS = {
   hp: { label: 'Health under', opts: [100, 75, 50, 25], fmt: v => `${v}%` },
   mana: { label: 'Mana under', opts: [100, 75, 50, 25], fmt: v => `${v}%` },
   manaOver: { label: 'Mana over', opts: [25, 50, 75], fmt: v => `${v}%` },
-  foes: { label: 'Enemies in sight', opts: [2, 3, 4], fmt: v => `${v}+` },
+  foes: { label: 'Enemies in sight', opts: [-1, 2, 3, 4], fmt: v => v < 0 ? 'none' : `${v}+`, say: v => v < 0 ? 'No enemies in sight' : `${v}+ enemies in sight` },
 };
 export function autoCondsOk(c, foes) {
   if (!c) return true;
   const r = R(), st = G.stats, hp = 100 * r.hp / st.maxHp, mp = 100 * r.mana / st.maxMana;
-  return !((c.hp && hp >= c.hp) || (c.mana && mp >= c.mana) || (c.manaOver && mp <= c.manaOver) || (c.foes && foes < c.foes));
+  return !((c.hp && hp >= c.hp) || (c.mana && mp >= c.mana) || (c.manaOver && mp <= c.manaOver) || (c.foes && (c.foes < 0 ? foes > 0 : foes < c.foes)));
 }
 export function autoAbilityPick(ids, conds = {}) {
   const r = R(), st = G.stats, vis = m => r.vis[m.y * r.map.w + m.x];
@@ -1086,7 +1089,7 @@ export function useAbility(a, dir) {
   if (a.toggle && r[a.toggle]) { r[a.toggle] = null; log(`You lower your ${a.name}.`); emit(null, 'shield down', '#7fa8ff'); return endTurn(); }
   if (!affordable(a)) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
   const fresh = isFresh(a);
-  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, drain: a.drain, root: a.root, unaware: a.unaware, bonus: G.stats.spellAll, ability: true }, kills0 = r.kills;
+  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, drain: a.drain, root: a.root, unaware: a.unaware, ignoreArmor: a.ignoreArmor, bonus: G.stats.spellAll, ability: true }, kills0 = r.kills;
   // The Esotericist: Novelty and The Unrepeated make a fresh ability hit harder; Recollection and Forgotten Rite build up.
   if (fresh && (tal().freshPct || tal().unrepeated)) fx.mult = 1 + (tal().freshPct || 0) + (tal().unrepeated ? 0.2 : 0);
   if (a.recall) fx.bonus += Math.min(a.recall.max, (r.turn || 0) - (r.lastUse?.[a.id] ?? -999));
@@ -1159,7 +1162,7 @@ export function useAbility(a, dir) {
     const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)] && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= a.radius);
     if (!hits.length && !a.heal) { log('No enemies close enough.'); return false; }
     log(`${a.name}!`, 'good');
-    ring(r.p, a.radius, a.anim === 'holy' ? '#ffe680' : a.anim === 'vine' ? '#7ec850' : a.anim === 'knife' ? '#e0d8f0' : '#a8e0ff');
+    ring(r.p, a.radius, a.anim === 'holy' ? '#ffe680' : a.anim === 'vine' ? '#7ec850' : a.anim === 'knife' ? '#e0d8f0' : a.anim === 'fire' ? '#ff8a3a' : '#a8e0ff');
     // Radiance only heals and dazes; a nova with damage hits as well.
     for (const m of [...hits]) if (a.damage || a.power) strike(m, a.power, a.damage, fx); else {
       if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); wake(m); emit(m, 'dazed', '#ffe680'); }
@@ -1277,8 +1280,9 @@ export function useAbility(a, dir) {
   if (executed && cost) { gainMana(cost); log(`${a.name}: the mana comes back.`, 'good'); }
   // The Mage's Arcane Feedback: a spell that kills 2 or more at once gives half its cost back.
   if (a.damage && tal().killRefund && r.kills - kills0 >= 2) { const back = Math.floor(cost * tal().killRefund); if (back) { gainMana(back); log(`Arcane Feedback: ${back} mana back.`, 'good'); } }
-  // The Esotericist's Fresh Mind (and Mnemonic Ward): a fresh ability that costs something pays you back.
-  if (fresh && a.mana > 0 && G.stats.freshMind) {
+  // The Esotericist's Fresh Mind (and Mnemonic Ward): a fresh ability you paid mana for pays you back.
+  // Not Clean Slate itself, and not an ability Reprise made free.
+  if (fresh && cost > 0 && !a.forget && G.stats.freshMind) {
     gainMana(G.stats.freshMind * (tal().unrepeated ? 2 : 1));
     const cap = Math.round(G.stats.maxHp / 4);
     if (tal().freshWard && r.ward < cap) { r.ward = Math.min(cap, r.ward + guardOf(tal().freshWard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
