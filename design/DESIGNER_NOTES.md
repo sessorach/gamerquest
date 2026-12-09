@@ -1932,3 +1932,19 @@ The designer's list, all done:
   sight (2+/3+/4+). Auto skips the ability unless every condition you set
   holds. "Health under 100%" is "missing any Health". Saved per character in
   `autoConds`.
+- **Casters without an engine are meant to be fragile (designer,
+  2026-12-09).** A staff keeps a modest mana per kill: giving up a real
+  weapon means no useful basic attack, so you need mana more, and that's
+  a fair trade. A staff plus Catch Breath can carry a caster with no
+  engine class, but only just, and leaning on Mana Potions as backup. An
+  engine class is what makes you safe: with a Warrior, getting swarmed
+  refills your mana by itself. The designer's over-levelled test (Magic
+  Missile one-shotting things, a staff, Catch Breath) was mana-positive
+  all the time, which is what this is meant to stop.
+  - Staff mana on kill is now a flat 2 at every item level (it grew to
+    about 5 by level 40). Magic Missile costs 3, so one-shotting everything
+    still loses 1 mana a kill, and Catch Breath (3 mana every 3 kills) only
+    just covers it. Older staves are reset to 2 on load.
+  - Auto checks its list before moving: with Magic Missile then Catch
+    Breath, it fires Missile while it can, uses Catch Breath when it can't,
+    and with no enemies in sight still uses Catch Breath to top up.

@@ -175,3 +175,4 @@ Settled the core design, then built a first playable dungeon run.
 - Tier 7 of each talent tree is now just the capstone; the other tier-7 talents are in the idea queue.
 - Auto abilities can have conditions (Health under, Mana under, Mana over, Enemies in sight).
 - Mage no longer regenerates mana on its own: passive is +20% spell damage, Siphon became Focus, Arcane Feedback refunds half a spell's cost on a 2+ kill. Renew's spell-damage bonus is now spread over its duration.
+- Staves give a flat 2 mana per kill at every item level (older staves are reset on load).

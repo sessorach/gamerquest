@@ -106,12 +106,13 @@ export function itemLines(item) {
 // Gear made before 2026-12-08 could regenerate mana (per kill or per hit). Gear
 // now only raises max mana, so old bonuses turn into the max-mana one at the
 // item's level, and the two uniques that had them get their new stats.
-// Staves have mana on kill again (from 2026-12-08), as a stat of their own.
+// Staves have mana on kill again (from 2026-12-08), as a stat of their own. It's
+// a flat amount from 2026-12-09, so an older staff's is reset to it on load.
 const OLD_REGEN = ['manaOnKill', 'manaOnHit', 'manaOnHitBurning'];
 export function fixOldGear(it) {
   if (!it) return it;
   const kill = D.gear.bases[it.base]?.stats?.manaOnKill;
-  if (kill) { it.stats.manaOnKill ??= statAt('manaOnKill', kill, it.ilvl || 1); return it; }
+  if (kill) { it.stats.manaOnKill = statAt('manaOnKill', kill, it.ilvl || 1); return it; }
   if (!OLD_REGEN.some(k => k in (it.stats || {}))) return it;
   if (it.unique && D.gear.uniques[it.unique]) {
     const u = D.gear.uniques[it.unique], b = D.gear.bases[u.base];

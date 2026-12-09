@@ -41,10 +41,18 @@ in DESIGNER_NOTES ("Max level 40", "Unlock order and early pacing").
 ## Classes in the plan
 
 What each class is for, as it stands (2026-12-09):
-- **Engines** (they generate their own mana): the Rogue is the second,
-  making mana off kills and damage. Class #9, after the Necromancer, is
-  the third: the Esotericist, who gets mana from not repeating itself
-  (picked 2026-12-09).
+- **Engines** (they generate their own mana): the Warrior is the first,
+  from being hit. The Rogue is the second, from kills, but a narrow kind
+  of kill (see below). Class #9, after the Necromancer, is the third: the
+  Esotericist, who gets mana from not repeating itself (picked 2026-12-09).
+  The Mage is not an engine (it lost its mana-back passive 2026-12-09).
+- **The Rogue, as an engine (designer, 2026-12-09):** the one you pair
+  with a Mage, so a Mage/Rogue build keeps its mana up by killing things.
+  No survivability tools at all. Not "mana per kill" stapled to a class:
+  the kill has to be a particular kind, for example an enemy next to you.
+  To be worked out after the Druid.
+- **Order of work (designer, 2026-12-09):** iron out the Druid and turn
+  it on first, then the Rogue.
 - **With one more engine in, the rest are damage and healing/sustain**
   classes to mix in (the designer, 2026-12-09).
 - **Healer and sustain:** the Priest, and the Paladin, whose healing
@@ -202,7 +210,7 @@ Bodyguards (14 Health, armor 1) stand with him.
 3. Caught, she offers a deal: beat her to the Fence. Kill him before she
    gets her hands on the seal. She's racing you down floors 5-6.
 4. Back in town she gives your gold back, plus interest, and teaches
-   you the Rogue: the second engine, with mana from kills and damage.
+   you the Rogue: the second engine, with mana from kills up close.
 
 **Uniques**
 - **Fence's Ledger** (offhand, from the Fence, 30%): +gold found, and
@@ -648,8 +656,9 @@ indefinitely. The story's last dungeon is a high point, and after it:
 
 ## The third engine: ideas (picked: the Esotericist, from "Never repeat yourself")
 
-Mana engines so far: the Warrior gets it from being hit, the Mage from
-landing spells, and the Rogue will from kills and damage. Stranger ideas
+Mana engines so far: the Warrior gets it from being hit, and the Rogue
+will from a narrow kind of kill. (The Mage got mana from landing spells
+until 2026-12-09.) Stranger ideas
 for the third, collected 2026-12-09 for the designer to choose from:
 - **Never repeat yourself:** mana each time you use an ability different
   from the last one; repeating one gives nothing. A bard-like virtuoso

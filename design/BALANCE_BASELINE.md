@@ -332,3 +332,10 @@ and the next three arrivals). With one empty slot almost everything up to the Sp
 - Mage: 80–100% everywhere to the Fen, 56% Spire.
 - Priest: 85% Grove, 77% Underways, 56% Cinderdeep.
 - Pyromancer: 100% Grove, 75% Underways, about 40% Cinderdeep and Bastion.
+
+## Eighth pass: Mage mana-back removed, flat staff mana
+
+Mage 18 / Priest 12 / Warrior 3, 10 characters: short of mana on 6.3–7.3% of turns
+(4.6% before the Mage changes). Runs to first clear 1.0–2.9, except Sallow Fen at 4.7. The
+Warrior in the third slot is an engine, so this build is still covered. A build with no
+engine at all isn't measured yet.
