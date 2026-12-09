@@ -2,7 +2,7 @@
 import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
-import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
+import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, autoAbilityPick, usePotion,
   interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
@@ -324,7 +324,7 @@ function guideHtml() {
   return `<div class="guidetext">` + sec('Controls', [
       'Move with <kbd>WASD</kbd> or the arrow keys, and <kbd>Q</kbd> <kbd>E</kbd> <kbd>Z</kbd> <kbd>C</kbd> for the diagonals, or click or tap where you want to go. Walk into an enemy to hit it, or into a person to talk to them. <kbd>1</kbd>–<kbd>8</kbd> use your abilities and <kbd>Space</kbd> waits a turn.',
       '<kbd>Enter</kbd> uses whatever you\'re standing on, whether that\'s the stairs down, the way home or a shrine. <kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll. <kbd>B</kbd> opens your bag. <kbd>N</kbd>, <kbd>J</kbd> and <kbd>L</kbd> fold up the minimap, your objectives and the log, and <kbd>O</kbd> opens this menu.',
-      'Hold <kbd>F</kbd> or the Auto button and the game plays for you: it fights anything in sight, explores, picks things up, and once the floor is done it walks you to the stairs. Let go to stop. On a phone, press and hold any button on the bar to see what it does.'])
+      'Hold <kbd>F</kbd> or the Auto button and the game plays for you: it fights anything in sight, explores, picks things up, and once the floor is done it walks you to the stairs. Let go to stop. Under Auto abilities in the menu, you can also give it a list of abilities to use, in order, whenever they\'re ready and something\'s in range. On a phone, press and hold any button on the bar to see what it does.'])
     + sec('Health and mana', [
       'Health doesn\'t come back on its own. Potions, heals and a few talents are all you get.',
       'Mana comes back a little each time you take the stairs down or level up. The rest comes from your classes, since a Warrior makes mana by getting hit and a Mage by landing spells, plus a few abilities and staves. Waiting around never makes any.',
@@ -344,7 +344,7 @@ function guideHtml() {
       'XP is split evenly between the classes in your slots, while your character level gets all of it. A class learns new abilities as it levels, and you pick which ones go on your bar at the training hall.'])
     + sec('Talents', [
       `Talent points start at character level ${tl.firstLevel} and keep coming until you have ${tl.maxPoints} at level ${D.tuning.maxLevel}. You spend them in the Adventurer's tree and in the trees of the classes in your slots.`,
-      `Each tree has 7 tiers. A tier opens once you've spent ${per} points per tier above it in that tree (${per} for tier 2, ${2 * per} for tier 3, and so on) and the class has reached the level it shows. Every tier past the first has a milestone talent that's yours for free the moment the tier opens. Tier 7's is the capstone.`,
+      `Each tree has 7 tiers. A tier opens once you've spent ${per} points per tier above it in that tree (${per} for tier 2, ${2 * per} for tier 3, and so on) and the class has reached the level it shows. Every tier past the first has a milestone talent that's yours for free the moment the tier opens. Tier 7's is the capstone. The milestones in tiers 4 and 5 change how you play, and most of them work with every class you have, so a Warrior's Blood Price pays for a Mage's spells too.`,
       `${tl.maxPoints} points takes one tree to its capstone with plenty left over, but never two. ${per} points in a class is enough for its first milestone, which is often reason enough to bring it along. Changing talents in town is free.`])
     + sec('Dungeons', [
       'Each dungeon is a few floors deep with a boss at the bottom. Beat the boss and it\'s cleared, and the next one opens.',
@@ -632,6 +632,12 @@ function barAdd(id) {
   bar[i] = id; s.bar = bar; writeSave(s); refresh();
 }
 
+// A ranked talent's effect at your rank, from its 'sum' template: {4} is 4 per rank,
+// {1 turn} is 1 turn per rank, plural past 1.
+function talentSum(tpl, r) {
+  const n = v => +(v * r).toFixed(1);
+  return tpl.replace(/\{([\d.]+)(?: ([^}]+))?\}/g, (_, v, w) => w ? `${n(v)} ${n(v) === 1 ? w : w.replace(/(\S+)$/, '$1s')}` : `${n(v)}`);
+}
 function talentsHtml(charLvl, pick) {
   const s = G.save, total = pointsTotal(s, charLvl), left = total - spentAll(s);
   const has = D.talents.trees[pick], live = treeIds(s);
@@ -648,18 +654,18 @@ function talentsHtml(charLvl, pick) {
             <p>${esc(t.desc)}</p><p class="muted small">Free once tier ${i + 1} opens.</p></div>`;
           return `<div class="tal ${r ? 'on' : ''} ${t.highlight ? 'hl' : ''}">
             <div class="row"><b class="grow">${esc(t.name)}</b><span class="rank">${r} / ${t.ranks}</span></div>
-            <p>${esc(t.desc)}${t.total ? ` <span class="muted">(${esc(t.total)})</span>` : ''}</p>
+            <p>${esc(t.desc)}${r && t.sum ? ` <span class="muted">(${esc(talentSum(t.sum, r))})</span>` : ''}</p>
             <div class="btns"><button data-tadd="${esc(key)}" ${!idle && canAdd(s, tree, t.id, total) ? '' : 'disabled'} aria-label="Add a point to ${esc(t.name)}">+</button>
               <button data-tsub="${esc(key)}" ${canRemove(s, tree, t.id) ? '' : 'disabled'} aria-label="Take a point from ${esc(t.name)}">−</button></div></div>`; }).join('')}
       </div></div>`;
     }).join('');
-    return `<h3>${esc(D.classes[tree].name)} tree <span class="muted">· ${n} points</span>
+    return `<h3>${esc(D.classes[tree].name)} tree <span class="muted">· ${n} point${n === 1 ? '' : 's'}</span>
       ${n ? `<button class="link" data-treset="${esc(tree)}">Reset</button>` : ''}</h3><div class="tree">${rows}</div>`;
   }).join('');
   const why = s.testTalents ? 'Testing: the full pool is on.'
     : charLvl < D.talents.firstLevel ? `Your first point comes at character level ${D.talents.firstLevel}.` : `Points come steadily from character level ${D.talents.firstLevel}, up to ${D.talents.maxPoints} at level ${D.tuning.maxLevel}.`;
-  return `<h3>Talents <span class="muted">· ${left} of ${total} points left</span></h3>
-    <p class="muted small">${why} Every tree draws on the same points. Each tier opens once you've spent 3 points per tier above it in that tree (3 for tier 2, up to 18 for tier 7), and at a level. The talent marked Milestone in each tier is free: it's yours as soon as the tier opens. That's enough to take one tree to its capstone and another four tiers deep. Changing your mind is free, as long as you're in town.</p>
+  return `<h3>Talents <span class="muted">· ${left} of ${total} points left</span>${spentAll(s) ? ' <button class="link" data-tresetall="1">Reset all</button>' : ''}</h3>
+    <p class="muted small">${why} Every tree draws on the same points. Each tier opens once you've spent 3 points per tier above it in that tree (3 for tier 2, up to 18 for tier 7), and at a level. The talent marked Milestone in each tier is free: it's yours as soon as the tier opens. That's enough to take one tree to its capstone and another five tiers deep, but never two capstones. Changing your mind is free, as long as you're in town.</p>
     <label class="row small"><input type="checkbox" id="testtalents" ${s.testTalents ? 'checked' : ''}> Testing: give me all ${D.talents.maxPoints} points</label>
     ${later}${idle ? `<p class="note small">Put ${esc(D.classes[shown].name)} in a slot to spend points here.</p>` : ''}${trees}`;
 }
@@ -777,6 +783,7 @@ $('modal').addEventListener('click', e => {
     writeSave(s); refresh(); return;
   }
   if (b.dataset.treset) { resetTree(s, b.dataset.treset); writeSave(s); refresh(); return; }
+  if (b.dataset.tresetall) { s.talents = {}; writeSave(s); refresh(); return; }
   if (b.dataset.pick) { hallSel = b.dataset.pick; renderPlace(); return; }
   if (b.dataset.htab) { hallTab = b.dataset.htab; renderPlace(); return; }
   if (b.dataset.hsel) {
@@ -856,7 +863,7 @@ function draw() {
   const bar = abilities(), last = bar.findLastIndex(Boolean);
   $('bar').innerHTML = bar.slice(0, last + 1).map((a, i) => {
     if (!a) return `<span class="ab gap"><kbd>${i + 1}</kbd></span>`;
-    const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = r.mana < a.mana;
+    const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = !affordable(a);
     return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
       <small>${abSub(a)}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
@@ -963,7 +970,7 @@ function pickAbility(i) {
   if (!a) return;
   // Pressing an aimed ability again fires it at the picked enemy; anything else cancels.
   if (targeting === a) { if (aimed(a) && aimAt) { fireAt(aimAt); return; } targeting = null; draw(); return; }
-  if (needsDir(a) && !a.locked && !(G.run.cds[a.id] > 0) && !(G.run.kcds[a.id] > 0) && G.run.mana >= a.mana) {
+  if (needsDir(a) && !a.locked && !(G.run.cds[a.id] > 0) && !(G.run.kcds[a.id] > 0) && affordable(a)) {
     if (aimed(a)) { const ts = targetsFor(a); if (!ts.length) { log(`No enemy in range for ${a.name}.`); draw(); return; } aimAt = ts[0]; }
     targeting = a; hoverDir = null; draw(); return;
   }
@@ -1148,7 +1155,7 @@ function tipFor(b) {
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found. Only works with no enemies in sight.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
   if (b.dataset.bag) return '<b>Bag</b><div>What you have equipped and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
-  if (b.dataset.auto) return `<b>Auto</b><div>Hold it down to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. Let go to stop.${settings.auto === 'careful' ? ' With an enemy in sight it takes one turn per press (Careful, in the Menu).' : ''}</div>`;
+  if (b.dataset.auto) return `<b>Auto</b><div>Hold it down to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. Let go to stop.${settings.auto === 'careful' ? ' With an enemy in sight it takes one turn per press (Careful, in the Menu).' : ''}${settings.autoAb === 'on' ? ' It uses the abilities on your Auto abilities list first.' : ''}</div>`;
   if (b.dataset.wait) return '<b>Wait</b><div>Let a turn go by. Waiting doesn\'t bring back Health or mana, so it\'s mostly for letting enemies come to you.</div>';
   return '';
 }
@@ -1221,10 +1228,12 @@ function autoLoop() {
   if (!autoOn || !G.run || G.run.over || !$('modal').hidden || targeting) { autoStop(); return; }
   if (!playing()) {
     // With a bow, shoot the nearest enemy in reach instead of walking up to it.
-    const shot = bowTargets()[0];
-    const step = shot ? null : autoStep();
-    if (!shot && !step) { autoStop(); return; }
-    act(() => shot ? shootAt(shot) : move(step[0], step[1]));
+    // Auto abilities first, if they're on: the first one on your list with something to do.
+    const pick = settings.autoAb === 'on' ? autoAbilityPick(G.save.autoAbilities) : null;
+    const shot = pick ? null : bowTargets()[0];
+    const step = pick || shot ? null : autoStep();
+    if (!pick && !shot && !step) { autoStop(); return; }
+    act(() => pick ? useAbility(pick.a, pick.dir) : shot ? shootAt(shot) : move(step[0], step[1]));
     // Careful: with an enemy in sight, one turn per press, like auto-walk stopping.
     if (settings.auto === 'careful' && enemyInSight()) { autoStop(); return; }
   }
@@ -1493,15 +1502,39 @@ const SETTINGS = [
   { key: 'arrow', name: 'Target arrow', options: [
     ['off', 'Off', 'No arrow.'],
     ['on', 'On', 'A small arrow over the enemy Auto would go for next. With a bow that\'s the nearest one you can shoot. Otherwise it\'s one next to you, or the nearest one it would walk up to.']] },
+  { key: 'autoAb', name: 'Auto abilities', options: [
+    ['off', 'Off', 'Auto only walks and swings your weapon.'],
+    ['on', 'On', 'Each turn, Auto uses the first ability on your list that\'s ready and has something to do, and walks and swings when none does.']],
+    extra: '<button id="openautoabs">Choose abilities</button>' },
 ];
 function openSettings() {
   autoStop(); walking = null; settingsOpen = true; $('tip').hidden = true;
   renderSettings();
   $('closesettings').focus();
 }
-let guideOpen = false;
+let guideOpen = false, abOpen = false;
+// Auto's ability list, in priority order, kept with the character.
+function autoAbsHtml() {
+  const s = G.save, list = (s.autoAbilities ||= []);
+  const all = computeStats(s).abilities.filter(a => !a.locked && a.shape !== 'blink');
+  const on = list.map(id => all.find(a => a.id === id)).filter(Boolean), off = all.filter(a => !list.includes(a.id));
+  const row = (a, i) => `<div class="row abrow"><span class="grow"><b>${esc(a.name)}</b> <span class="muted small">${esc(D.classes[a.cls]?.name || '')}</span></span>
+    ${i >= 0 ? `<button class="chip" data-abup="${esc(a.id)}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} up">↑</button><button class="chip" data-abdown="${esc(a.id)}" ${i === on.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} down">↓</button>` : ''}
+    <button class="chip ${i >= 0 ? 'on' : ''}" data-abtoggle="${esc(a.id)}">${i >= 0 ? 'On' : 'Off'}</button></div>`;
+  return `<p class="muted small">Auto tries the abilities that are on, top to bottom, and uses the first one that's ready and has a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. Moves like Blink aren't listed. This list belongs to this character.${settings.autoAb === 'on' ? '' : ' Turn Auto abilities on in the Menu to use it.'}</p>
+    ${on.length ? `<h3>In order</h3>${on.map((a, i) => row(a, i)).join('')}` : ''}
+    ${off.length ? `<h3>Not used</h3>${off.map(a => row(a, -1)).join('')}` : ''}
+    ${all.length ? '' : '<p>No abilities learned yet.</p>'}`;
+}
 function renderSettings() {
   $('modal').className = '';
+  if (abOpen) {
+    $('modal').innerHTML = `<div class="card place settings">
+      <div class="place-head"><h2>Auto abilities</h2><span><button id="backmenu">Back</button> <button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></span></div>
+      ${autoAbsHtml()}</div>`;
+    $('modal').hidden = false;
+    return;
+  }
   if (guideOpen) {
     $('modal').innerHTML = `<div class="card place settings guide">
       <div class="place-head"><h2>Guide</h2><span><button id="backmenu">Back</button> <button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></span></div>
@@ -1516,11 +1549,11 @@ function renderSettings() {
     <p class="muted small">Settings apply to every save slot.</p>
     ${SETTINGS.map(st => { const now = st.options.find(o => o[0] === settings[st.key]) || st.options[0];
       return `<h3>${esc(st.name)}</h3><div class="chips">${st.options.map(([v, label]) => `<button class="chip ${settings[st.key] === v ? 'on' : ''}" data-setting="${esc(st.key)}" data-value="${esc(v)}">${esc(label)}</button>`).join('')}</div>
-      <p class="muted small">${esc(now[2])}</p>`; }).join('')}</div>`;
+      <p class="muted small">${esc(now[2])}</p>${st.extra || ''}`; }).join('')}</div>`;
   $('modal').hidden = false;
 }
 function closeSettings() {
-  settingsOpen = false; guideOpen = false; $('modal').hidden = true; $('modal').className = '';
+  settingsOpen = false; guideOpen = false; abOpen = false; $('modal').hidden = true; $('modal').className = '';
   if (G.run) draw(); else drawTown();
   $('cv').focus();
 }
@@ -1529,7 +1562,15 @@ $('modal').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b?.id === 'closesettings' || e.target.id === 'modal') { closeSettings(); return; }
   if (b?.id === 'openguide') { guideOpen = true; renderSettings(); $('modal').scrollTop = 0; return; }
-  if (b?.id === 'backmenu') { guideOpen = false; renderSettings(); return; }
+  if (b?.id === 'backmenu') { guideOpen = false; abOpen = false; renderSettings(); return; }
+  if (b?.id === 'openautoabs') { abOpen = true; renderSettings(); return; }
+  const list = (G.save.autoAbilities ||= []), id = b?.dataset.abtoggle || b?.dataset.abup || b?.dataset.abdown;
+  if (id) {
+    const i = list.indexOf(id);
+    if (b.dataset.abtoggle) { if (i >= 0) list.splice(i, 1); else list.push(id); }
+    else { const j = b.dataset.abup ? i - 1 : i + 1; if (i >= 0 && j >= 0 && j < list.length) [list[i], list[j]] = [list[j], list[i]]; }
+    writeSave(G.save); renderSettings(); return;
+  }
   if (b?.dataset.setting) { settings[b.dataset.setting] = b.dataset.value; writeSettings(settings); renderSettings(); }
 });
 

@@ -163,3 +163,6 @@ Settled the core design, then built a first playable dungeon run.
 - Talent trees work the classic way: each tier opens once you've spent 3 points per tier above it in that tree. Every tier past the first has a milestone talent that's yours for free as soon as the tier opens, ending in a capstone at tier 7. You get 30 points by level 40, enough to take one tree to its capstone and another four tiers deep. All five trees are rebuilt to fit, and the Pyromancer's abilities now come at class levels 1, 3, 5 and 8.
 - The talent pool is now 33 points: enough for one capstone and a second tree to tier 6, but never two capstones.
 - The signpost now lists just the basic controls. Settings became a Menu, which also opens a full guide to how the game works.
+- Tiers 4 and 5 of each class tree now have milestones that change how you play (Blood Price, Berserker, Mana Shield, Spellblade, Lifebond, Judgment, Fire Eater, Firebrand), and capstones are stronger.
+- Every talent tier now has 6 points of talents to choose from. A talent shows its running total once you've put a point in it, and Reset all clears every tree at once.
+- Auto can now use your abilities: switch on Auto abilities in the Menu and choose which ones, in order.

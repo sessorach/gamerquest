@@ -304,3 +304,16 @@ What it shows:
 - **The Adventurer's tree is utility.** Putting 12 points in it (G) makes the late dungeons hard, as you'd expect.
 - **The Deepvault** is the hardest dungeon for most builds.
 - The bot plays simply: it picks the first talent in a tier and doesn't plan around a capstone, so deep builds may be undersold a little.
+
+## Sixth pass: mid-tier milestones, 6-point tiers (December 2026)
+
+Tiers 4 and 5 got milestones that change how you play, capstones got stronger, and every tier has 6 points of ranked talents. That made everything easier (late dungeons 1.0–1.6 runs), so the monster ramp moved from 3% a level past 11 to 4.5% a level past 14. Starting it at 14 keeps Thornwick Grove where it was.
+
+| Build | Warren | Briarwood | Mine | Grove | Underways | Cinderdeep | Bastion | Fen | Spire | Frostfang | Deepvault | Gate |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Warrior 18, Mage 15 | 1.63 | 1.60 | 2.47 | 2.77 | 2.07 | 2.10 | 1.70 | 1.40 | 2.43 | 3.00 | 1.80 | 1.17 |
+| Priest 18, Warrior 12, Mage 3 | 1.60 | 1.67 | 2.30 | 1.47 | 1.33 | 1.10 | 1.50 | 1.67 | 3.87 | 1.77 | 1.60 | 1.30 |
+| Warrior 9, Mage 9, Priest 9, Adventurer 6 | 1.83 | 1.97 | 2.53 | 2.93 | 1.47 | 1.87 | 1.47 | 1.87 | 2.40 | 2.50 | 3.83 | 2.10 |
+| Warrior 12, Mage 12, Priest 9 | 1.73 | 1.97 | 2.30 | 3.57 | 1.60 | 1.67 | 1.37 | 1.50 | 1.70 | 1.67 | 2.13 | 1.27 |
+
+Deep, spread and three-way builds now land close together, 1.1–3.9 runs, mostly 1.5–2.5. Going deep in the Priest is still a little ahead. These ran before the 6-point tiers were added.

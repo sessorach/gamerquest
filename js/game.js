@@ -208,7 +208,16 @@ function carryPotions(owned, free) {
 // Heals are flat numbers, capped at full Health. Heals from abilities (not potions or the stairs) grow with the Priest's passive.
 // Guard gained, with the Bulwark talent.
 const guardOf = n => Math.round(n * (1 + (tal().guardPct || 0)));
-const healAbility = n => heal(Math.round(n * (1 + G.stats.healing)));
+function healAbility(n) {
+  n = Math.round(n * (1 + G.stats.healing));
+  heal(n);
+  // The Priest's Judgment: the heal also lands on the nearest enemy in sight.
+  if (tal().judgment && n > 0) {
+    const r = R(), seen = r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]);
+    const m = seen.sort((a, b) => Math.max(Math.abs(a.x - r.p.x), Math.abs(a.y - r.p.y)) - Math.max(Math.abs(b.x - r.p.x), Math.abs(b.y - r.p.y)))[0];
+    if (m) hurt(m, n, '#ffe680');
+  }
+}
 function heal(n) {
   const r = R(), before = r.hp;
   r.hp = Math.min(G.stats.maxHp, r.hp + n);
@@ -639,9 +648,13 @@ function strike(m, power, fixed, fx = {}, lungeOff = false) {
 
 function strikeOnce(m, power, fixed, fx = {}) {
   if (m.def.dodge && chance(m.def.dodge)) { log(`${The(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
-  let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats, fx.hand) * power);
-  if (fixed && G.stats.spellPct) d = Math.round(d * (1 + G.stats.spellPct));
-  m.lastSpell = !!fixed;
+  // The Mage's Spellblade: weapon hits count as spells.
+  const spell = !!fixed || !!tal().spellblade;
+  let d = fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats, fx.hand) * power) + (tal().spellblade ? G.stats.spellAll : 0);
+  if (spell && G.stats.spellPct) d = Math.round(d * (1 + G.stats.spellPct));
+  // The Warrior's Berserker: harder hits the more Health you're missing.
+  if (tal().berserk) { const r = R(); d = Math.round(d * (1 + tal().berserk * Math.max(0, 1 - r.hp / G.stats.maxHp))); }
+  m.lastSpell = spell;
   const crit = chance(G.stats.crit);
   if (crit) d = Math.round(d * D.tuning.critMult);
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
@@ -649,6 +662,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   m.hp -= d;
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, guardOf(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   if (fx.drain) healAbility(Math.round(d * fx.drain)); // Penance
+  if (spell && tal().spellLeech) healAbility(Math.round(d * tal().spellLeech)); // the Priest's Lifebond
   const bl = R().blood;
   if (bl) { healAbility(bl.heal); gainMana(bl.mana); }
   wake(m);
@@ -661,10 +675,12 @@ function strikeOnce(m, power, fixed, fx = {}) {
     if (t > 0) { r.hp -= t; emit(null, `-${t}`, '#ff5a4a'); }
   }
   if (fixed) R().refund = (R().refund || 0) + G.stats.manaOnSpellHit;
+  else if (spell) gainMana(G.stats.manaOnSpellHit); // Spellblade
   else if (tal().manaOnWeaponHit) gainMana(tal().manaOnWeaponHit); // the Priest's Zeal
   if (m.hp <= 0) { kill(m); return true; }
   if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); emit(m, 'stunned', '#ffe680'); }
   if (fx.burn) ignite(m, burnWith(fx));
+  if (fx.ability && tal().firebrand) ignite(m, { dmg: tal().firebrand, turns: 3 }); // the Pyromancer's Firebrand
   // A fire weapon (the Emberwood Staff) sets whatever it hits Burning.
   if (!fixed && G.stats.fireHit) ignite(m, { dmg: G.stats.fireHit, turns: 3 });
   const s = m.def.summon;
@@ -837,8 +853,45 @@ export function abilityPath(a, [dx, dy]) {
   return { tiles, target };
 }
 
+// Auto's ability picks: the first ability in ids (your priority list) that's
+// ready and has something to do, as { a, dir } for useAbility, or null.
+// Blink-type moves are never used this way.
+export function autoAbilityPick(ids) {
+  const r = R(), st = G.stats, vis = m => r.vis[m.y * r.map.w + m.x];
+  const foes = r.monsters.filter(vis), near = d => foes.filter(m => Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= d);
+  for (const id of ids || []) {
+    const a = st.abilities.find(x => x.id === id);
+    if (!a || a.locked || r.cds[a.id] > 0 || r.kcds[a.id] > 0 || !affordable(a)) continue;
+    // Blood Price: don't pay Health below half.
+    if (r.mana < a.mana && r.hp - Math.ceil(a.mana - r.mana) * (tal().bloodPrice || 0) < st.maxHp / 2) continue;
+    switch (a.shape) {
+      case 'line': case 'ball': { const t = targetsFor(a)[0]; if (t) return { a, dir: t }; break; }
+      case 'melee': case 'charge': case 'pierce':
+        for (const d of DIRS) if (abilityPath(a, d).target) return { a, dir: d };
+        break;
+      case 'self':
+        if (a.heal) { if (r.hp <= st.maxHp - a.heal) return { a }; }
+        else if (a.manaGain) { if (r.mana <= st.maxMana - a.manaGain) return { a }; }
+        else if (foes.length) return { a }; // Guard, Brace, Renew, Guardian Spirit and the like: once a fight's on
+        break;
+      case 'shout': case 'around': case 'nova': case 'ground':
+        if (near(a.radius || 1).length) return { a };
+        if (a.shape === 'nova' && a.heal && r.hp <= st.maxHp - a.heal) return { a };
+        break;
+      case 'sight': if (foes.length) return { a }; break;
+      case 'wildfire': if (foes.some(m => m.burn)) return { a }; break;
+    }
+  }
+  return null;
+}
+
 // dir: a direction [dx, dy], or for an aimed ability, the enemy to aim at
 // (a direction then picks the nearest target that way).
+// Whether you can pay for an ability now: in mana, or with Blood Price in Health for what you're short.
+export function affordable(a) {
+  const r = R(), short = Math.max(0, Math.ceil(a.mana - r.mana)), blood = short * (tal().bloodPrice || 0);
+  return !short || (blood > 0 && r.hp - blood >= 1);
+}
 export function useAbility(a, dir) {
   const r = R();
   let aim = null;
@@ -846,8 +899,10 @@ export function useAbility(a, dir) {
   if (a.locked) { log(`${a.name}: ${a.gate.toLowerCase()}.`); return false; }
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
-  if (r.mana < a.mana) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
-  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, drain: a.drain, bonus: G.stats.spellAll };
+  // The Warrior's Blood Price: Health for the mana you're short.
+  const short = Math.max(0, Math.ceil(a.mana - r.mana)), blood = short * (tal().bloodPrice || 0);
+  if (!affordable(a)) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
+  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, drain: a.drain, bonus: G.stats.spellAll, ability: true };
   const [dx, dy] = Array.isArray(dir) ? dir : [0, 0];
   let done = false;
   if (a.shape === 'self') {
@@ -947,7 +1002,8 @@ export function useAbility(a, dir) {
     done = true;
   }
   if (!done) return false;
-  r.mana -= a.mana;
+  r.mana = Math.max(0, r.mana - a.mana);
+  if (short) { r.hp -= blood; emit(null, `-${blood}`, '#ff5a4a', 'hurt'); log(`${a.name} costs you ${blood} Health.`); }
   if (r.refund) { gainMana(r.refund); r.refund = 0; }
   if (a.cooldown) r.cds[a.id] = a.cooldown + 1;
   if (a.killRecharge) r.kcds[a.id] = a.killRecharge;
@@ -1055,6 +1111,8 @@ function endTurn() {
   if (r.brace && --r.brace.turns <= 0) r.brace = null;
   if (r.blood && --r.blood.turns <= 0) r.blood = null;
   for (const k of ['mshield', 'guardian']) if (r[k] && --r[k].turns <= 0) r[k] = null;
+  // The Pyromancer's Fire Eater: mana from the fires around you.
+  if (tal().fireEater && !r.over) gainMana(tal().fireEater * r.monsters.filter(m => m.burn && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= 3).length);
   if (r.manaThisTurn >= 1) emit(null, `+${Math.floor(r.manaThisTurn)} mana`, '#7fa8ff');
   r.manaThisTurn = 0;
   if (!r.over) updateFov();
@@ -1132,9 +1190,10 @@ function monsterAttack(m, shot = false) {
     if (!dmg) { gainMana(G.stats.manaOnHurt); log(`Your Guard soaks up ${the(m)}'s hit.`, 'good'); return; }
   }
   // Mana Shield: mana soaks the hit first, 1 mana for every 'per' damage.
-  if (r.mshield && r.mana >= 1) {
-    const soak = Math.min(dmg, Math.floor(r.mana) * r.mshield.per);
-    r.mana -= Math.ceil(soak / r.mshield.per); dmg -= soak;
+  const msPer = r.mshield?.per || tal().manaShield;
+  if (msPer && r.mana >= 1) {
+    const soak = Math.min(dmg, Math.floor(r.mana) * msPer);
+    r.mana -= Math.ceil(soak / msPer); dmg -= soak;
     emit(null, `shield ${soak}`, '#7fa8ff');
     if (!dmg) { log(`Your Mana Shield soaks up ${the(m)}'s hit.`, 'good'); return; }
   }
@@ -1153,7 +1212,7 @@ function monsterAttack(m, shot = false) {
   // Guardian Spirit: while it lasts, a killing hit heals you to half instead (once).
   if (r.hp <= 0 && r.guardian) { r.hp = Math.max(1, Math.round(G.stats.maxHp * r.guardian.heal)); r.guardian = null; log('Your Guardian Spirit catches you.', 'good'); emit(null, 'saved', '#ffe680'); }
   // Miracle: once per floor (it's reset on the stairs), a killing hit leaves you at 30% Health.
-  if (r.hp <= 0 && tal().miracle && !r.miracle) { r.miracle = true; r.hp = Math.max(1, Math.round(G.stats.maxHp * 0.3)); log('A miracle! You get back up.', 'good'); emit(null, 'miracle', '#ffe680'); }
+  if (r.hp <= 0 && tal().miracle && !r.miracle) { r.miracle = true; r.hp = Math.max(1, Math.round(G.stats.maxHp * tal().miracle)); log('A miracle! You get back up.', 'good'); emit(null, 'miracle', '#ffe680'); }
   if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
 }
 

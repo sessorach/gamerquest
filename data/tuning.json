@@ -24,5 +24,5 @@
   "maxLevel": 40,
   "killXp": 0.47,
   "monsterHp": 0.9,
-  "monsterDamage": 0.92, "potionCap": {"health": 3, "mana": 2, "escape": 1}, "monsterRamp": [11, 0.03]
+  "monsterDamage": 0.92, "potionCap": {"health": 3, "mana": 2, "escape": 1}, "monsterRamp": [14, 0.045]
 }

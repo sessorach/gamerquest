@@ -1802,3 +1802,50 @@ The designer's list, all done:
   and menu text are in the voice repo's web voice, on the rules base:
   paragraphs, not bullets, with varied sentence length. The guide reads its
   numbers (talent points, potion caps) from the data files.
+- **Mid-tier milestones that change how you play (designer call).** The
+  default build is one deep tree plus the rest spread out. Tiers 4 and 5
+  (9 and 12 points) should hold talents interesting enough that taking
+  two or three of them, across trees, is a real alternative to a
+  capstone. Most work across classes, so they're where splash builds
+  come together. These replaced the old ability tweaks in those tiers:
+
+  | Tree | Tier 4 | Tier 5 |
+  |---|---|---|
+  | Warrior | Blood Price: short on mana, pay 2 Health per mana instead (not below 1) | Berserker: +1% damage per 2% Health missing, all attacks and spells |
+  | Mage | Mana Shield: always on; hits take mana before Health, 1 for 1, after Guard | Spellblade: weapon hits count as spells (spell damage, boosts, mana back) |
+  | Priest | Lifebond: spells heal you for 20% of their damage | Judgment: whenever an ability heals you, the nearest enemy in sight takes the same |
+  | Pyromancer | Fire Eater: 1 mana a turn per Burning enemy within 3 tiles | Firebrand: every ability hit sets the target Burning for 2 a turn |
+
+  Unstoppable, Concussive, Blink's Mana Shield, Glacial Reach, Eternal
+  Watch, Blinding Light, Inferno and Smolder are gone. Capstones got
+  stronger so going deep still pays: Warlord 6 Guard per enemy and +15
+  max Health, Archmage +3 spell damage and +20% spells, Miracle to half
+  Health, Living Flame also +15% damage to Burning enemies.
+- The bot spends Health on Blood Price only while above 60% Health.
+- **Six points a tier (designer call).** Every tier has 6 points of ranked
+  talents (two talents of 3 ranks), plus its milestone from tier 2 on, so
+  you pick where to sink the 3 points that open the next tier. No talent
+  should be strictly worse than the other in its tier. Talents that were
+  2 ranks went to 3. Where three ranks would have taken a cooldown to
+  zero, the talent changed: Rallying Cry is weakening turns only,
+  Quickening became Thrift (Arcane Lance costs 2 less mana a rank),
+  Relentless is gone. New tier 7 talents: Unbroken and Warmonger
+  (Warrior), Effortless (now Arcane Blast) and Arcane Depths (Mage),
+  Sanctuary (Priest), Ember Heart (Pyromancer), Wayfarer (Adventurer).
+- **Totals follow your rank.** A talent's "sum" is a template ({4} is 4 a
+  rank, {1 turn} pluralises), shown after the description only once you
+  have a point in it: "(+8% XP total)" at 2 ranks.
+- **Reset all** next to the points count clears every tree at once.
+- **Auto abilities (designer request).** A Menu setting, Auto abilities
+  On/Off, and a page that lists your learned abilities to switch on and
+  put in order. The list is kept with the character. While Auto runs,
+  each turn it uses the first ability on the list that's ready, affordable
+  and has something to do: aimed shots at the nearest target, melee,
+  charge and pierce in any direction with a target, area abilities with
+  an enemy in reach, heals once you're missing that much Health,
+  mana abilities once you're missing that much mana, other self buffs
+  once an enemy is in sight. Blink moves aren't offered. With Blood
+  Price it won't pay Health below half. Otherwise it walks and swings
+  as before. Meant for farming a dungeon you can clear easily.
+- Monster ramp is now 4.5% Health and damage a level past 14 (was 3%
+  past 11).

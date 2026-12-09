@@ -40,7 +40,7 @@ function bfs(r, from, goal) { // first step toward nearest tile satisfying goal,
 // runs dry shows up as "starved" turns.
 function turn() {
   const r = G.run, st = G.stats, p = r.p, abs = st.abilities.filter(a => !a.locked);
-  const ready = a => !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && r.mana >= a.mana;
+  const ready = a => !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && (r.mana >= a.mana || (g.affordable(a) && r.hp > st.maxHp * 0.6)); // Blood Price only while healthy
   const want = a => { if (!ready(a)) { if (!(r.cds[a.id] > 0)) STARVED++; return false; } return true; };
   const self = (pred) => abs.find(a => a.shape === 'self' && pred(a) && ready(a));
   const low = r.hp < st.maxHp * (abs.some(a => a.cls === 'priest') ? 0.5 : 0.4); // a Priest heals a little earlier
