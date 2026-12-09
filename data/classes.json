@@ -78,8 +78,8 @@
         "desc": "Teleport up to {range} tiles in a straight line, past enemies, to the farthest open tile." },
       {"id": "lance", "name": "Arcane Lance", "level": 8, "mana": 10, "cooldown": 3, "shape": "pierce", "range": 6, "damage": [6, 9],
         "desc": "A beam that goes through every enemy in a line, up to {range} tiles." },
-      {"id": "frostnova", "name": "Frost Nova", "anim": "magic", "level": 12, "mana": 7, "cooldown": 6, "shape": "nova", "radius": 2, "damage": [3, 5], "stun": 1,
-        "desc": "Hit every enemy within {radius} tiles and freeze them in place for {stun} {stun:turn}." },
+      {"id": "manashield", "name": "Mana Shield", "anim": "magic", "level": 12, "mana": 3, "cooldown": 0, "shape": "self", "toggle": "mshield", "shield": 2,
+        "desc": "Raise a shield that takes hits on your mana before your Health, 1 mana for every {shield} damage, once any Guard is gone. It stays up until you use it again or your mana runs out." },
       {"id": "starfall", "anim": "magic", "name": "Starfall", "level": 8, "quest": true, "mana": 14, "cooldown": 12, "shape": "sight", "damage": [4, 6],
         "desc": "Hit every enemy you can see, all at once." }
     ]

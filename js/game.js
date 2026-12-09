@@ -677,6 +677,10 @@ function strikeOnce(m, power, fixed, fx = {}) {
   }
   if (fixed) R().refund = (R().refund || 0) + G.stats.manaOnSpellHit;
   else if (spell) gainMana(G.stats.manaOnSpellHit); // Spellblade
+  // The Mage's Spell Echo: a spell hit may land again, once.
+  if (spell && m.hp > 0 && tal().echo && chance(tal().echo)) {
+    const e = Math.max(1, Math.min(m.hp, d)); m.hp -= e; emit(m, `echo ${e}`, '#b49cff', 'hit'); log(`Echo! ${The(m)} takes ${e} more.`);
+  }
   else if (tal().manaOnWeaponHit) gainMana(tal().manaOnWeaponHit); // the Priest's Zeal
   if (m.hp <= 0) { kill(m); return true; }
   if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); emit(m, 'stunned', '#ffe680'); }
@@ -873,6 +877,7 @@ export function autoAbilityPick(ids) {
       case 'self':
         if (a.heal) { if (r.hp <= st.maxHp - a.heal) return { a }; }
         else if (a.manaGain) { if (r.mana <= st.maxMana - a.manaGain) return { a }; }
+        else if (a.toggle) { if (!r[a.toggle] && foes.length) return { a }; } // raise Mana Shield for a fight, never lower it
         else if (foes.length) return { a }; // Guard, Brace, Renew, Guardian Spirit and the like: once a fight's on
         break;
       case 'shout': case 'around': case 'nova': case 'ground':
@@ -902,6 +907,8 @@ export function useAbility(a, dir) {
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   // The Warrior's Blood Price: Health for the mana you're short.
   const short = Math.max(0, Math.ceil(a.mana - r.mana)), blood = short * (tal().bloodPrice || 0);
+  // Mana Shield and the like: using it again lowers it, for free.
+  if (a.toggle && r[a.toggle]) { r[a.toggle] = null; log(`You lower your ${a.name}.`); emit(null, 'shield down', '#7fa8ff'); return endTurn(); }
   if (!affordable(a)) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
   const fx = { stun: a.stun, burn: a.burn, guard: a.guard, drain: a.drain, bonus: G.stats.spellAll, ability: true };
   const [dx, dy] = Array.isArray(dir) ? dir : [0, 0];
@@ -913,6 +920,7 @@ export function useAbility(a, dir) {
     if (a.manaGain) gainMana(a.manaGain);
     if (a.brace) { r.brace = { ...a.brace }; emit(null, 'brace', '#d8c8a8'); }
     if (a.bloodlust) { r.blood = { ...a.bloodlust, turns: a.bloodlust.turns + 1 }; emit(null, 'bloodlust', '#ff6a5a'); }
+    if (a.toggle === 'mshield') { r.mshield = { per: a.shield + (tal().shieldPer || 0), turns: 1e9 }; emit(null, 'mana shield', '#7fa8ff'); log(`You raise your ${a.name}.`, 'good'); }
     if (a.guardian) { r.guardian = { ...a.guardian, turns: a.guardian.turns + 1 }; emit(null, 'guardian', '#ffe680'); }
     log(`${a.name}.`, 'good');
     done = true;
@@ -926,12 +934,12 @@ export function useAbility(a, dir) {
     if (tal().cryGuard) { r.ward = Math.max(r.ward, guardOf(tal().cryGuard * hits.length)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
     done = true;
   } else if (a.shape === 'nova') {
-    // A burst around you: every enemy you can see within the radius (Frost Nova, Radiance).
+    // A burst around you: every enemy you can see within the radius (Radiance).
     const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)] && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= a.radius);
     if (!hits.length && !a.heal) { log('No enemies close enough.'); return false; }
     log(`${a.name}!`, 'good');
     ring(r.p, a.radius, a.anim === 'holy' ? '#ffe680' : '#a8e0ff');
-    // Radiance only heals and dazes; a nova with damage (Frost Nova) hits as well.
+    // Radiance only heals and dazes; a nova with damage hits as well.
     for (const m of [...hits]) if (a.damage || a.power) strike(m, a.power, a.damage, fx); else if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); wake(m); emit(m, 'dazed', '#ffe680'); }
     if (a.heal || a.healPer) healAbility((a.heal ? a.heal + fx.bonus : 0) + (a.healPer || 0) * hits.length);
   } else if (a.shape === 'ground') {
@@ -982,7 +990,6 @@ export function useAbility(a, dir) {
     ring(r.p, 0, tone);
     stepTo(land[0], land[1]);
     updateFov();
-    if (tal().blinkShield) { r.mshield = { turns: 6, per: 2 }; emit(null, 'mana shield', '#7fa8ff'); } // the Mage's Mana Shield talent
     emit(null, a.name.toLowerCase(), tone);
     log(`${a.name}.`, 'good');
     done = true;
@@ -1191,10 +1198,11 @@ function monsterAttack(m, shot = false) {
     if (!dmg) { gainMana(G.stats.manaOnHurt); log(`Your Guard soaks up ${the(m)}'s hit.`, 'good'); return; }
   }
   // Mana Shield: mana soaks the hit first, 1 mana for every 'per' damage.
-  const msPer = r.mshield?.per || tal().manaShield;
+  const msPer = r.mshield?.per;
   if (msPer && r.mana >= 1) {
-    const soak = Math.min(dmg, Math.floor(r.mana) * msPer);
-    r.mana -= Math.ceil(soak / msPer); dmg -= soak;
+    const soak = Math.min(dmg, Math.floor(Math.floor(r.mana) * msPer));
+    r.mana = Math.max(0, r.mana - Math.ceil(soak / msPer)); dmg -= soak;
+    if (r.mana < 1) { r.mshield = null; log('Your Mana Shield fails.', 'bad'); }
     emit(null, `shield ${soak}`, '#7fa8ff');
     if (!dmg) { log(`Your Mana Shield soaks up ${the(m)}'s hit.`, 'good'); return; }
   }

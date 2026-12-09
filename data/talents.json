@@ -585,26 +585,26 @@
             "sum": "+{5} max mana total"
           },
           {
-            "id": "manashield",
-            "name": "Mana Shield",
-            "per": {
-              "manaShield": 1
-            },
-            "desc": "Hits take your mana before your Health, 1 mana for each point of damage, once any Guard is gone.",
+            "id": "echo",
+            "name": "Spell Echo",
             "ranks": 1,
-            "milestone": true
+            "milestone": true,
+            "per": {
+              "echo": 0.2
+            },
+            "desc": "Each enemy your spells hit has a 20% chance to be hit again for the same damage, from any class's spells."
           }
         ],
         [
           {
-            "id": "shatter",
-            "name": "Shatter",
+            "id": "attunement",
+            "name": "Attunement",
             "ranks": 3,
             "per": {
-              "frostnova.damage": 2
+              "shieldPer": 0.5
             },
-            "desc": "Frost Nova does 2 more damage per rank.",
-            "sum": "+{2} damage total"
+            "desc": "Mana Shield takes 0.5 more damage for each mana, per rank.",
+            "sum": "+{0.5} damage a mana total"
           },
           {
             "id": "thrift",
@@ -639,24 +639,24 @@
             "sum": "+{1.5}% crit total"
           },
           {
-            "id": "coldsnap",
-            "name": "Cold Snap",
+            "id": "resonance",
+            "name": "Resonance",
             "ranks": 3,
             "per": {
-              "frostnova.cooldown": -1
+              "echo": 0.05
             },
-            "desc": "Frost Nova comes back 1 turn sooner per rank.",
-            "sum": "{1 turn} sooner total"
+            "desc": "Spell Echo is 5% more likely per rank.",
+            "sum": "+{5}% total"
           },
           {
-            "id": "deepfreeze",
-            "name": "Deep Freeze",
+            "id": "concussiveblast",
+            "name": "Concussive Blast",
             "ranks": 1,
             "milestone": true,
             "per": {
-              "frostnova.stun": 1
+              "arcaneblast.stun": 1
             },
-            "desc": "Frost Nova freezes for 1 turn longer."
+            "desc": "Arcane Blast dazes everything it hits for 1 turn."
           }
         ],
         [

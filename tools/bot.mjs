@@ -55,6 +55,7 @@ function turn() {
   if (rad && r.hp < st.maxHp * 0.7 && (r.hp < st.maxHp * 0.5 || vis.some(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) <= rad.radius))) return g.useAbility(rad);
   if (r.mana < st.maxMana * 0.4) { const b = self(a => a.manaGain); if (b) return g.useAbility(b); }
   if (adj.length && !r.brace) { const b = self(a => a.brace); if (b) return g.useAbility(b); }
+  if (vis.length && !r.mshield && r.mana > st.maxMana * 0.5) { const b = self(a => a.toggle === 'mshield'); if (b) return g.useAbility(b); }
   if (adj.length && !r.blood) { const b = self(a => a.bloodlust); if (b) return g.useAbility(b); }
   const near = vis.filter(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) <= 3);
   if (near.length && !near.some(m => m.weak)) { const c = abs.find(a => a.shape === 'shout' && ready(a)); if (c) return g.useAbility(c); }

@@ -1875,3 +1875,17 @@ The designer's list, all done:
   seen them, Auto walks over and talks to them before exploring further.
 - "Your spells hit X% harder" and "% harder spells" now read "+X% spell
   damage" (designer request).
+- **Mana Shield is a Mage spell (designer request).** It was a passive
+  talent you couldn't turn off. It now replaces Frost Nova at Mage level 12:
+  3 mana to raise, then hits come off your mana (1 per 2 damage) once Guard
+  is gone. Using it again lowers it for free; it drops when mana runs out.
+  Auto raises it only with enemies in sight.
+  - The Mage tree's T4 milestone is now **Spell Echo**: a spell hit has a 20%
+    chance to land again for the same damage. T5 Shatter became
+    **Attunement** (+0.5 damage soaked per mana, per rank), T6 Cold Snap
+    became **Resonance** (+5% echo chance per rank), and T6 Deep Freeze
+    became the **Concussive Blast** milestone (Arcane Blast dazes 1 turn).
+- **Job board, Special tab (designer request).** The "On offer" list showed
+  quests you couldn't take yet with a "Needs Mage level N" line, which read as
+  confusing. Those now stay hidden until you can take them; what you can take
+  sits under "New".

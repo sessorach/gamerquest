@@ -437,19 +437,20 @@ function questsHtml() {
 }
 const B_JOBS = id => (G.save.bounties || []).some(b => b.dungeon === id) || G.save.found?.[id];
 
-// Story quests and unlocks: what you've taken, what's on offer, what's done.
+// Story quests and unlocks: what you've taken, what you can take now, what's done.
+// A quest you can't take yet (class level too low) stays hidden until you can.
 function specialHtml() {
   const s = G.save, Q = D.quests;
   // A quest an older save has that no longer exists (the Scorched Hermit) is skipped.
   const active = Object.keys(s.quests).filter(id => (s.quests[id] === 'active' || (s.quests[id] === 'ready' && handInTo(id))) && Q[id]);
   const done = Object.keys(s.quests).filter(id => s.quests[id] === 'done' && Q[id]);
-  const board = boardQuests(s, levelFor);
+  const board = boardQuests(s, levelFor).filter(b => b.ready);
   const tag = q => q.main ? '<span class="tag main">main</span>' : '';
   return `${active.length ? `<h4>Underway</h4>${active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
       <p>${esc(s.quests[id] === 'ready' ? `Done. Report back to the ${handInTo(id).name} for your reward.` : Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('')}` : ''}
-    ${board.length ? `<h4>On offer</h4>${board.map(({ id, q, ready }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
+    ${board.length ? `<h4>New</h4>${board.map(({ id, q }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
       <p>${esc(q.text)}</p><p class="muted small">Reward: ${esc(rewardText(q))}</p>
-      ${ready ? `<button data-accept="${esc(id)}">Take it</button>` : `<span class="muted small">Needs ${esc(D.classes[q.needs.class].name)} level ${q.needs.level}</span>`}</div>`).join('')}` : ''}
+      <button data-accept="${esc(id)}">Take it</button></div>`).join('')}` : ''}
     ${!active.length && !board.length ? '<p class="muted">Nothing special on the board right now.</p>' : ''}
     ${done.length ? `<p class="muted small">Done: ${done.map(id => esc(Q[id].name)).join(', ')}</p>` : ''}`;
 }
@@ -857,7 +858,7 @@ function draw() {
   $('bar').innerHTML = bar.slice(0, last + 1).map((a, i) => {
     if (!a) return `<span class="ab gap"><kbd>${i + 1}</kbd></span>`;
     const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = !affordable(a);
-    return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"
+    return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a || (a.toggle && r[a.toggle]) ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
       <small>${abSub(a)}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
