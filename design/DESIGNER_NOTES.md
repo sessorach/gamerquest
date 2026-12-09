@@ -1995,3 +1995,14 @@ The designer's list, all done:
   The Mage (the Scholar's notebook, a 25% drop from Bandit Thugs) and the
   Priest (the Pilgrim's shrine on Greyvein floor 3-4) don't follow the rule
   yet.
+- **Class unlocks, revised (designer, 2026-12-09):** about half by a full
+  clear of a new dungeon, half by beating an elite pack in it. "The
+  earlier ones should be easier to unlock, or at least ensure you always
+  have classes to fill any slots you unlock, until you get all 3." The
+  Mage and Priest keep their story quests (the designer agreed), with a
+  guarantee at the boss whose clear opens their slot: the Bandit Captain
+  always drops the Scholar's notebook if you haven't got it (picking it up
+  starts the quest if you never met him), and the Hollow Abbot's death
+  finishes the Pilgrim's quest, taking it first if needed. The Pilgrim's
+  hand-in line is reworded to fit either way. The split for the later
+  classes is in DUNGEON_DRAFTS, "Classes in the plan".

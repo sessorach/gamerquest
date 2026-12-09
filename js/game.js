@@ -542,8 +542,12 @@ function pickUp(it) {
   r.items.splice(r.items.indexOf(it), 1);
   if (it.quest) {
     r.qitems[it.quest] = 1; emit(null, it.name, '#ff9a4a');
-    const [id] = Object.entries(D.quests).find(([, q]) => q.goal.item === it.quest);
-    log(`You pick up the ${it.name}. Bring it back to ${handInTo(id) ? `the ${handInTo(id).name}` : 'the job board'}.`, 'loot');
+    const [id] = Object.entries(D.quests).find(([, q]) => q.goal.item === it.quest), who = handInTo(id);
+    if (!G.save.quests[id]) { // found before you met its owner (the Captain's notebook): the quest starts here
+      G.save.quests[id] = 'active';
+      log(`You pick up the ${it.name}. It belongs to the ${who.name}, who's waiting in Millbrook.`, 'loot');
+      log(`New quest: ${D.quests[id].name}.`, 'loot');
+    } else log(`You pick up the ${it.name}. Bring it back to ${who ? `the ${who.name}` : 'the job board'}.`, 'loot');
   }
   else if (it.objective) {
     const o = r.objective, first = !G.save.found?.[r.dungeonId];
@@ -753,7 +757,11 @@ function kill(m) {
   }
   const qs = G.save.quests;
   for (const [id, q] of Object.entries(D.quests)) {
-    const g = q.goal;
+    const g = q.goal, open = !qs[id] || qs[id] === 'active';
+    // The early class quests can't be missed: the boss of the dungeon that opens their
+    // class slot finishes them (the Pilgrim's) or carries their item (the Scholar's), met or not.
+    if (g.orKill === m.id && open && !r.readied.includes(id)) { qs[id] = 'active'; log(g.orKillLog, 'big'); questDone(id); continue; }
+    if (g.always === m.id && open && !r.qitems[g.item] && !r.items.some(i => i.quest === g.item)) { r.items.push({ x: m.x, y: m.y, quest: g.item, name: g.itemName }); continue; }
     if (qs[id] !== 'active') continue;
     if (g.type === 'kill' && g.monster === m.id && (!g.wielding || G.save.equip.weapon?.unique === g.wielding)) questDone(id);
     // A quest item drops from its carrier, once, while you don't have it.

@@ -51,11 +51,24 @@ What each class is for, as it stands (2026-12-09):
   No survivability tools at all. Not "mana per kill" stapled to a class:
   the kill has to be a particular kind, for example an enemy next to you.
   To be worked out after the Druid.
-- **Unlocks (designer, 2026-12-09):** a class unlock requires clearing a
-  new dungeon, at least for now. The Warrior (the Warren), Pyromancer
-  (Cinderdeep) and Druid (Thornwick Grove) work that way. The Mage (a
-  thug's drop in the Briarwood) and Priest (the shrine in Greyvein) don't
-  yet. Every drafted unlock from the Underways on ends at the boss.
+- **Unlocks (designer, 2026-12-09):** about half the classes unlock by
+  clearing a new dungeon, and the other half by beating an elite pack
+  there: a named elite and its escort that's always on a set floor while
+  the quest is active.
+  - Full clear: the Warrior (the Warren), Druid (Thornwick Grove),
+    Pyromancer (Cinderdeep), Paladin (the Ashen Bastion), Esotericist
+    (Galecrown Spire).
+  - Elite pack: the Rogue (Magpie's crew, the Underways), Necromancer
+    (the Lantern-keeper's coven, Sallow Fen), Ranger (the Pale Pack,
+    Frostfang Pass).
+  - The first ones are easier, and you always have a class for every
+    slot you open until you have all three. Slots open on your first,
+    second and third different dungeon cleared (the Warren, the
+    Briarwood, Greyvein), so the Mage and Priest are guaranteed by those
+    clears: the Bandit Captain always drops the Scholar's notebook if you
+    don't have it, met him or not, and killing the Hollow Abbot finishes
+    the Pilgrim's quest even if you never found the shrine (or took her
+    quest). The thug drop and the shrine are still the early way in.
 - **Order of work (designer, 2026-12-09):** iron out the Druid and turn
   it on first, then the Rogue.
 - **With one more engine in, the rest are damage and healing/sustain**
@@ -443,15 +456,15 @@ Bodyguards (14 Health, armor 1) stand with him.
 - At 50% he calls three Cutpurses, who go straight for your gold.
 - Killing him returns everything stolen on the floor.
 
-**Unlock: the Rogue.**
+**Unlock: the Rogue** (an elite pack, 2026-12-09).
 1. In Millbrook, a pickpocket called Magpie lifts your coin purse (you
    lose 20 gold) and dares you to follow her into the Underways.
-2. She's on floor 4 and runs as soon as she sees you. Catch her (get
-   next to her) before she reaches the stairs.
-3. Caught, she offers a deal: beat her to the Fence. Kill him before she
-   gets her hands on the seal. She's racing you down floors 5-6.
-4. Back in town she gives your gold back, plus interest, and teaches
-   you the Rogue: the second engine, with mana from kills up close.
+2. She runs with a crew. On floor 3 or 4 there's always an elite
+   Cutpurse pack led by Magpie herself: a named elite with two powers and
+   her cutpurses, who steal and scatter like any others.
+3. Beat Magpie. Back in town she gives your gold back with interest and
+   teaches you the Rogue: the second engine, with mana from kills up
+   close.
 
 **Uniques**
 - **Fence's Ledger** (offhand, from the Fence, 30%): +gold found, and
@@ -623,13 +636,16 @@ Drowned with her.
 - Fire and holy damage keep corpses from rising, which is the Priest's
   moment.
 
-**Unlock: the Necromancer** (specialist, summoner).
-1. On floor 4 a necromancer called Orrin Gale is hiding in the village
-   chapel's bell tower. He thinks the Mire Mother is doing it all wrong:
-   wasteful, messy.
-2. Kill the Mire Mother. Bring Orrin her Grave Lantern, which she drops.
-3. He moves into the abandoned house at the edge of Millbrook and
-   teaches you the Necromancer, whose dead come back as your allies.
+**Unlock: the Necromancer** (specialist, summoner; an elite pack,
+2026-12-09).
+1. Once the Bastion is done, a necromancer called Orrin Gale moves into
+   the abandoned house at the edge of Millbrook. He thinks the Mire
+   Mother is doing it all wrong: wasteful, messy. Her coven has his
+   Grave Lantern.
+2. On floor 4 or 5 of Sallow Fen there's always an elite Bog Witch pack,
+   the Lantern-keeper and her coven. Kill her; she drops the Lantern.
+3. Bring it to Orrin. He teaches you the Necromancer, whose dead come
+   back as your allies.
 
 **Uniques**
 - **Grave Lantern** (offhand, quest drop, then from the Mire Mother,
@@ -757,13 +773,14 @@ snowfields with long sight lines, so ranged monsters matter.
 - At 50% it calls three more wolves and freezes the snowfield (patches
   of ice all over the floor).
 
-**Unlock: the Ranger.**
+**Unlock: the Ranger** (an elite pack, 2026-12-09).
 1. In Millbrook, a trapper called Brenna (the Lost Trapper's sister)
-   asks you to find her three hounds, lost on the pass.
-2. The hounds are on floors 2, 5 and 8, each cornered by wolves. Get to
-   each one and it follows you (an ally, once allies exist; until then
-   it waits and counts as found).
-3. Kill the White Stag. Brenna teaches you the Ranger.
+   asks you to find what scattered her hounds on the pass.
+2. It's the Pale Pack: on floor 4, 5 or 6 there's always an elite Frost
+   Wolf pack, a named white wolf and its pack.
+3. Kill the leader. Brenna's hounds find their way home, and she
+   teaches you the Ranger. Her three hounds come back as the Ranger's
+   quest ability.
 
 **Uniques**
 - **Stagheart Bow** (bow, from the White Stag, 30%): +range, and your
@@ -924,6 +941,9 @@ for the third, collected 2026-12-09 for the designer to choose from:
 So we can see what each dungeon costs to build, roughly in order:
 - Rooted, and monsters that heal others (Grove).
 - Allies: a summon with its own turn (Druid's Call Wolf).
+- Quest elite packs: a named elite with its escort, always placed on a
+  set floor while its quest is active; killing the leader finishes the
+  quest (Rogue, Necromancer, Ranger unlocks).
 - Water tiles, stealing, hiding monsters (Underways).
 - Burning on the player, timed floor hazards, immunities (Cinderdeep).
 - Facing and shields, monster auras, rooms that lock until clear
