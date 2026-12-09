@@ -49,103 +49,104 @@ CAREER=1 BUILD=pyromancer,mage,priest node tools/bot.mjs 30
   dungeons.
 - **Levels cap at 40** (they didn't before).
 
-## Results, 30 characters each
+## Results, 30 characters each (2026-12-09, second pass)
 
-### warrior,mage,priest
+After the Priest rework and the potion cap (3 Health Potions, 2 Mana
+Potions and 1 Escape Scroll carried in; the rest wait in the cottage),
+with the monster ramp at 3% a level.
 
-```
-dungeon      levels  arrive  runs   first-run wins  stuck  potions/run  cla
-warren       1-3     1.00    1.80   53%             0      4.63         1 1
-briarwood    3-7     3.23    1.90   43%             0      6.72         4/3
-mine         7-11    7.90    1.80   60%             0      7.15         8/8
-grove        11-15   12.07   3.43   37%             0      2.17         14/
-underways    14-18   15.87   1.57   53%             0      0.11         17/
-cinderdeep   17-22   18.60   1.57   63%             0      0.00         19/
-bastion      21-25   22.57   1.70   67%             0      0.12         23/
-fen          24-29   25.57   2.10   57%             0      0.00         24/
-spire        28-32   29.43   2.43   50%             0      0.05         32/
-frostfang    31-35   32.87   3.67   40%             0      0.09         34/
-deepvault    34-38   36.03   2.45   50%             1      0.05         36/
-gate         37-40   38.37   1.33   80%             0      0.20         39/
-final character level 38.37 (on arriving at the last dungeon)
-```
-
-### pyromancer,mage,priest
+### warrior,mage,priest (the baseline)
 
 ```
 dungeon      levels  arrive  runs   first-run wins  stuck  potions/run  cla
-warren       1-3     1.00    1.77   60%             0      4.30         1 1
-briarwood    3-7     2.97    6.13   20%             0      5.57         4/3
-mine         7-11    11.53   3.33   37%             0      7.19         12/
-grove        11-15   16.10   5.83   27%             0      9.27         17/
-underways    14-18   20.40   2.97   33%             0      8.13         22/
-cinderdeep   17-22   24.07   2.97   37%             0      9.63         24/
-bastion      21-25   29.20   1.70   63%             0      8.08         32/
-fen          24-29   31.70   2.57   40%             0      7.08         35/
-spire        28-32   35.13   4.63   40%             0      7.88         39/
-frostfang    31-35   38.07   1.47   77%             0      4.34         40/
-deepvault    34-38   39.13   3.14   47%             2      9.16         40/
-gate         37-40   39.70   1.93   67%             0      8.71         40/
-final character level 39.70 (on arriving at the last dungeon)
+warren       1-3     1.00    1.90   50%             0      4.14         1 1
+briarwood    3-7     3.23    2.13   37%             0      6.23         4/3
+mine         7-11    8.33    2.23   30%             0      6.72         9/8
+grove        11-15   13.23   2.93   37%             0      0.73         14/
+underways    14-18   16.40   2.03   43%             0      0.02         18/
+cinderdeep   17-22   19.60   2.00   53%             0      0.03         22/
+bastion      21-25   23.93   1.97   53%             0      0.00         26/
+fen          24-29   27.23   1.57   63%             0      0.00         28/
+spire        28-32   30.17   2.93   33%             0      0.16         31/
+frostfang    31-35   33.67   2.80   53%             0      0.05         39/
+deepvault    34-38   36.33   2.77   50%             0      0.17         40/
+gate         37-40   38.33   1.33   73%             0      0.40         40/
+final character level 38.33 (on arriving at the last dungeon)
 ```
 
-### warrior,pyromancer,priest
+### warrior,mage,pyromancer (Pyromancer in place of the Priest)
+
+```
+dungeon      levels  arrive  runs   first-run wins  stuck  potions/run  cla
+warren       1-3     1.00    1.67   63%             0      4.22         1 1
+briarwood    3-7     2.90    2.33   27%             0      5.81         5/3
+mine         7-11    8.43    1.90   47%             0      6.35         12/
+grove        11-15   12.73   1.50   73%             0      5.53         14/
+underways    14-18   15.13   1.03   97%             0      2.35         16/
+cinderdeep   17-22   17.13   1.23   77%             0      3.68         18/
+bastion      21-25   20.63   1.50   73%             0      5.27         22/
+fen          24-29   23.97   2.07   50%             0      4.90         24/
+spire        28-32   27.80   2.73   33%             0      7.59         26/
+frostfang    31-35   31.70   2.27   53%             0      5.19         28/
+deepvault    34-38   34.53   2.10   63%             0      8.14         31/
+gate         37-40   37.03   1.20   83%             0      6.11         34/
+final character level 37.03 (on arriving at the last dungeon)
+```
+
+### pyromancer,mage,priest (Pyromancer in place of the Warrior; ramp 2.5%)
 
 ```
 dungeon      levels  arrive  runs   first-run wins  stuck  potions/run  cla
 warren       1-3     1.00    1.57   70%             0      4.45         1 1
-briarwood    3-7     2.80    2.10   40%             0      6.00         4/3
-mine         7-11    8.03    2.07   50%             0      7.63         7/6
-grove        11-15   12.63   3.27   30%             0      2.37         14/
-underways    14-18   16.17   1.60   63%             0      0.46         16/
-cinderdeep   17-22   18.77   2.07   57%             0      0.08         20/
-bastion      21-25   23.43   1.83   60%             0      0.04         23/
-fen          24-29   26.37   2.67   30%             0      0.00         27/
-spire        28-32   30.90   4.40   40%             0      0.05         35/
-frostfang    31-35   35.13   2.97   33%             0      0.04         36/
-deepvault    34-38   37.50   3.07   57%             2      0.66         40/
-gate         37-40   38.87   2.13   73%             0      0.11         40/
-final character level 38.87 (on arriving at the last dungeon)
+briarwood    3-7     2.87    5.53   27%             0      5.30         6/3
+mine         7-11    10.63   4.00   37%             0      6.37         11/
+grove        11-15   16.17   5.87   27%             0      8.31         16/
+underways    14-18   20.67   2.83   30%             0      7.65         22/
+cinderdeep   17-22   23.97   2.10   60%             0      7.51         26/
+bastion      21-25   27.87   1.57   63%             0      5.91         30/
+fen          24-29   30.23   1.87   57%             0      6.43         33/
+spire        28-32   33.30   3.37   43%             0      7.10         38/
+frostfang    31-35   36.77   1.33   80%             0      1.68         39/
+deepvault    34-38   38.30   1.97   57%             1      6.87         40/
+gate         37-40   39.60   1.70   67%             0      5.96         40/
+final character level 39.60 (on arriving at the last dungeon)
 ```
 
-### warrior,mage,pyromancer
+### warrior,pyromancer,priest (Pyromancer in place of the Mage; ramp 2.5%)
 
 ```
 dungeon      levels  arrive  runs   first-run wins  stuck  potions/run  cla
-warren       1-3     1.00    1.57   73%             0      4.79         1 1
-briarwood    3-7     2.73    2.23   27%             0      6.79         5/3
-mine         7-11    8.23    1.77   53%             0      7.08         8/7
-grove        11-15   12.37   1.20   83%             0      6.19         15/
-underways    14-18   14.43   1.10   90%             0      2.73         16/
-cinderdeep   17-22   16.63   1.10   90%             0      5.33         18/
-bastion      21-25   20.27   1.23   87%             0      4.73         22/
-fen          24-29   22.97   2.07   60%             0      3.65         24/
-spire        28-32   27.10   1.97   57%             0      8.36         27/
-frostfang    31-35   30.47   1.77   57%             0      4.83         32/
-deepvault    34-38   33.37   1.60   77%             0      6.35         34/
-gate         37-40   36.03   1.10   90%             0      4.18         37/
-final character level 36.03 (on arriving at the last dungeon)
+warren       1-3     1.00    1.77   60%             0      4.34         1 1
+briarwood    3-7     3.00    2.33   20%             0      5.97         4/3
+mine         7-11    8.30    2.13   33%             0      6.80         9/8
+grove        11-15   13.03   3.20   37%             0      1.46         14/
+underways    14-18   16.53   1.93   73%             0      0.00         15/
+cinderdeep   17-22   19.37   1.47   77%             0      0.00         18/
+bastion      21-25   22.93   1.87   60%             0      0.00         21/
+fen          24-29   26.10   1.60   57%             0      0.02         23/
+spire        28-32   29.33   2.27   43%             0      0.01         30/
+frostfang    31-35   32.63   2.77   37%             0      0.05         32/
+deepvault    34-38   35.63   3.03   43%             0      0.22         35/
+gate         37-40   38.23   1.33   80%             0      0.05         37/
+final character level 38.23 (on arriving at the last dungeon)
 ```
 
 ## What the swaps show
 
-- **Baseline (Warrior, Mage, Priest):** 1.3 to 3.7 runs per dungeon.
-  Thornwick Grove (3.4) and Frostfang Pass (3.7) are a little over the
-  target, and the Hollow Gate (1.3) under it. The Priest's heals mean it
-  drinks almost no potions after Greyvein.
-- **Pyromancer instead of the Warrior (no engine):** much harder early.
-  The Briarwood takes 6 runs and Thornwick Grove almost 6, and it drinks
-  7-9 potions a run all game. Without an engine, mana runs out. That's
-  the engine working as intended, maybe a bit too strongly in the
-  Briarwood.
-- **Pyromancer instead of the Mage:** about the same as the baseline.
-  The two damage classes are in line with each other.
-- **Pyromancer instead of the Priest:** much easier from Thornwick Grove
-  to the Bastion (1.1-1.2 runs, 83-90% first-run wins), even though it
-  arrives a level or two lower, because it drinks 4-8 potions a run
-  instead of healing. A damage class plus potions beats the Priest's
-  healing. Either the Priest is too weak or potions are too strong in
-  the middle of the game.
+- **Baseline (Warrior, Mage, Priest):** 1.3 to 2.9 runs per dungeon,
+  arriving about a level into each one. The Priest heals well enough
+  that it drinks almost nothing after Greyvein. The Hollow Gate (1.3) is
+  the easiest; it's at the level cap, and the character arrives at 38.
+- **Pyromancer in place of the Warrior (no engine):** much harder early.
+  The Briarwood and Thornwick Grove take about 6 runs each, and it
+  drinks 6-8 potions a run all game. Without an engine, mana runs out.
+- **Pyromancer in place of the Mage:** close to the baseline. The two
+  damage classes are in line.
+- **Pyromancer in place of the Priest:** still easier from Thornwick
+  Grove to the Bastion (1.0-1.5 runs), and it drinks 2-8 potions a run.
+  The cap only limits what you bring in. Most of those potions are
+  found on the floors, so two damage classes plus found potions still
+  out-heal the Priest in the middle of the game.
 - The Pyromancer's kit hasn't been fleshed out like the other three yet
-  (abilities to class level 10, talents to 15), so it will get stronger
-  once it is.
+  (abilities to class level 10, talents to 15), so these comparisons
+  will move once it is.

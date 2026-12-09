@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, usePotion,
-  interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
+  interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 // Your settings (save.js), shared by every save slot.
@@ -159,9 +159,9 @@ function shopHtml() {
   const s = G.save, cons = D.items.consumables;
   return `${Object.entries(cons).map(([id, c]) => `
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span>
-      <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}</span></span>
+      <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}, carry ${potionCap(id)}</span></span>
       <button data-buy="${esc(id)}" ${s.gold < c.price ? 'disabled' : ''}>Buy · ${c.price}g</button></div>`).join('')}
-    <p class="muted small">Potions you bring along are yours even if you fall. Anything you pick up on a run, gold and gear and quest items, only counts once you've carried it home, and an Escape Scroll gets you there early as long as nothing is looking at you when you read it. To sell gear, go through the stash in your cottage.</p>`;
+    <p class="muted small">You can carry ${Object.keys(cons).map(id => `${potionCap(id)} ${cons[id].name}${potionCap(id) === 1 ? '' : 's'}`).join(', ')} into a dungeon. Any more wait in your cottage, and you top up from there each time you set out. Potions you bring along are yours even if you fall. Anything you pick up on a run, gold and gear and quest items, only counts once you've carried it home, and an Escape Scroll gets you there early as long as nothing is looking at you when you read it. To sell gear, go through the stash in your cottage.</p>`;
 }
 
 // ---- your cottage: a full-screen page ----
@@ -217,6 +217,15 @@ function statFacts() {
   return `<dl class="facts2">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 }
 
+// Spare potions on the cottage shelf: whatever you own past what you can carry.
+function potionShelf() {
+  const s = G.save, cons = D.items.consumables;
+  const rows = Object.keys(cons).filter(id => (s.potions[id] || 0) > 0)
+    .map(id => `<li>${esc(cons[id].name)}: ${s.potions[id]} (you take ${Math.min(s.potions[id], potionCap(id))}, ${Math.max(0, s.potions[id] - potionCap(id))} stay here)</li>`);
+  return `<h3>Potion shelf</h3>${rows.length ? `<ul class="small">${rows.join('')}</ul>` : '<p class="muted small">No potions. The market sells them.</p>'}
+    <p class="muted small">You carry up to ${Object.keys(cons).map(id => `${potionCap(id)} ${cons[id].name}${potionCap(id) === 1 ? '' : 's'}`).join(', ')} into a dungeon, and top up from this shelf each time you set out.</p>`;
+}
+
 function homeHtml() {
   const s = G.save, L = levelFor(s.totalXp);
   if (homeSel && !findItem(homeSel)?.it && !homeSel.startsWith('slot:')) homeSel = null;
@@ -235,7 +244,7 @@ function homeHtml() {
     <div class="hstash">${detailBox(homeDetail())}<h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
       ${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
       ${s.stash.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
-      ${sellAllHtml()}</div>
+      ${sellAllHtml()}${potionShelf()}</div>
   </div>`;
 }
 

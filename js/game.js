@@ -195,6 +195,16 @@ const beam = (from, to, color) => R().fx.push({ beam: color, from: { x: from.x, 
 
 // Mana gained during one turn is shown once, at the end of the turn, as one number.
 function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + Math.round(n)); r.manaThisTurn += r.mana - before; }
+// Potions: what you own splits into what you carry (up to the cap for each kind)
+// and what stays at home in the cottage. Deep Pockets' free ones come on top.
+export const potionCap = id => D.tuning.potionCap?.[id] ?? Infinity;
+function carryPotions(owned, free) {
+  const pack = {}, home = {};
+  for (const k of Object.keys(D.items.consumables)) { const n = owned[k] || 0; pack[k] = Math.min(n, potionCap(k)); home[k] = n - pack[k]; }
+  pack.health += free;
+  return { pack, home };
+}
+
 // Heals are flat numbers, capped at full Health. Heals from abilities (not potions or the stairs) grow with the Priest's passive.
 // Guard gained, with the Bulwark talent.
 const guardOf = n => Math.round(n * (1 + (tal().guardPct || 0)));
@@ -214,7 +224,8 @@ export function startRun(dungeonId) {
     dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, over: false, log: [], fx: [],
     hp: G.stats.maxHp, mana: G.stats.maxMana, manaThisTurn: 0, cds: {}, kcds: {},
     ward: 0, regen: null, ground: null, brace: null, blood: null, // your active effects
-    pack: { ...s.potions, health: (s.potions.health || 0) + (G.stats.tal.freePotions || 0) }, freePots: G.stats.tal.freePotions || 0, found: {}, gold: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
+    // You carry at most tuning.potionCap of each potion; the rest wait in the cottage ('home').
+    ...carryPotions(s.potions, G.stats.tal.freePotions || 0), freePots: G.stats.tal.freePotions || 0, found: {}, gold: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
     // Quest bookkeeping: items carried, where quest things appear, and how the run went (for trials).
     beat: 0, objective: pickObjective(dungeonId, s), onpc: null, qitems: {},
     // Work finished on this run, saved when it ends. A death keeps it, except
@@ -841,6 +852,7 @@ export function useAbility(a, dir) {
     if (a.manaGain) gainMana(a.manaGain);
     if (a.brace) { r.brace = { ...a.brace }; emit(null, 'brace', '#d8c8a8'); }
     if (a.bloodlust) { r.blood = { ...a.bloodlust, turns: a.bloodlust.turns + 1 }; emit(null, 'bloodlust', '#ff6a5a'); }
+    if (a.guardian) { r.guardian = { ...a.guardian, turns: a.guardian.turns + 1 }; emit(null, 'guardian', '#ffe680'); }
     log(`${a.name}.`, 'good');
     done = true;
   } else if (a.shape === 'shout') {
@@ -855,11 +867,12 @@ export function useAbility(a, dir) {
   } else if (a.shape === 'nova') {
     // A burst around you: every enemy you can see within the radius (Frost Nova, Radiance).
     const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)] && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= a.radius);
-    if (!hits.length) { log('No enemies close enough.'); return false; }
+    if (!hits.length && !a.heal) { log('No enemies close enough.'); return false; }
     log(`${a.name}!`, 'good');
     ring(r.p, a.radius, a.anim === 'holy' ? '#ffe680' : '#a8e0ff');
-    for (const m of [...hits]) strike(m, a.power, a.damage, fx);
-    if (a.healPer) healAbility(a.healPer * hits.length);
+    // Radiance only heals and dazes; a nova with damage (Frost Nova) hits as well.
+    for (const m of [...hits]) if (a.damage || a.power) strike(m, a.power, a.damage, fx); else if (fx.stun) { m.stun = Math.max(m.stun, fx.stun); wake(m); emit(m, 'dazed', '#ffe680'); }
+    if (a.heal || a.healPer) healAbility((a.heal ? a.heal + fx.bonus : 0) + (a.healPer || 0) * hits.length);
   } else if (a.shape === 'ground') {
     r.ground = { x: r.p.x, y: r.p.y, radius: a.radius, dmg: a.ground.dmg + fx.bonus, turns: a.ground.turns };
     ring(r.p, a.radius, '#ffe680');
@@ -1036,7 +1049,7 @@ function endTurn() {
   // After the monsters, so Brace covers 3 of their turns and Bloodlust 6 of yours.
   if (r.brace && --r.brace.turns <= 0) r.brace = null;
   if (r.blood && --r.blood.turns <= 0) r.blood = null;
-  if (r.mshield && --r.mshield.turns <= 0) r.mshield = null;
+  for (const k of ['mshield', 'guardian']) if (r[k] && --r[k].turns <= 0) r[k] = null;
   if (r.manaThisTurn >= 1) emit(null, `+${Math.floor(r.manaThisTurn)} mana`, '#7fa8ff');
   r.manaThisTurn = 0;
   if (!r.over) updateFov();
@@ -1132,6 +1145,8 @@ function monsterAttack(m, shot = false) {
   if (!shot && tal().retaliate && r.hp > 0) hurt(m, tal().retaliate, '#e8e0d0'); // Retaliate
   if (!shot && tal().burnOnHurt) ignite(m, { dmg: tal().burnOnHurt, turns: 3 }); // Heat Shield
   log(`${The(m)} ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][1] : 'hits'} you for ${dmg}.`, 'bad');
+  // Guardian Spirit: while it lasts, a killing hit heals you to half instead (once).
+  if (r.hp <= 0 && r.guardian) { r.hp = Math.max(1, Math.round(G.stats.maxHp * r.guardian.heal)); r.guardian = null; log('Your Guardian Spirit catches you.', 'good'); emit(null, 'saved', '#ffe680'); }
   // Miracle: once per floor (it's reset on the stairs), a killing hit leaves you at 30% Health.
   if (r.hp <= 0 && tal().miracle && !r.miracle) { r.miracle = true; r.hp = Math.max(1, Math.round(G.stats.maxHp * 0.3)); log('A miracle! You get back up.', 'good'); emit(null, 'miracle', '#ffe680'); }
   if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
@@ -1146,7 +1161,7 @@ export function endRun(kind) {
   if (kind === 'death') {
     // For now a death also undoes gear swaps made on the run (the real penalty is still open).
     s.equip = r.startEquip;
-    for (const k in r.pack) s.potions[k] = Math.max(0, r.pack[k] - (r.found[k] || 0));
+    for (const k in r.pack) s.potions[k] = (r.home?.[k] || 0) + Math.max(0, r.pack[k] - (r.found[k] || 0));
     const lost = [...r.claims.filter(c => c.objective).map(c => c.name),
       ...Object.keys(r.qitems).map(k => `the ${Object.values(D.quests).find(q => q.goal.item === k).goal.itemName}`)];
     r.claims = r.claims.filter(c => !c.objective);
@@ -1154,7 +1169,7 @@ export function endRun(kind) {
     if (lost.length) r.questLog.push(`Lost with you: ${lost.join(', ')}. That'll need doing again.`);
     if (r.objective?.done) delete s.found?.[r.dungeonId]; // handed over in the dungeon: nothing left to do
   } else {
-    s.potions = { ...r.pack };
+    for (const k in r.pack) s.potions[k] = (r.home?.[k] || 0) + r.pack[k];
     r.questLog = r.questLog.map(m => m.replace('Get home, then hand', 'Hand')); // you're home now
     s.gold += r.gold;
     s.stash.push(...r.bag);

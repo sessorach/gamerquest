@@ -721,15 +721,14 @@
       "tiers": [
         [
           {
-            "id": "righteous",
-            "name": "Righteous",
+            "id": "greatermend",
+            "name": "Greater Mend",
             "ranks": 3,
             "per": {
-              "smite.range": 1,
-              "smite.damage": 1
+              "mend.heal": 2
             },
-            "desc": "Per rank, Smite reaches 1 tile farther and does 1 more damage.",
-            "total": "3 tiles farther and 3 more damage total"
+            "desc": "Mend heals 2 more per rank.",
+            "total": "6 more total"
           },
           {
             "id": "devotion",
@@ -744,14 +743,14 @@
         ],
         [
           {
-            "id": "greatermend",
-            "name": "Greater Mend",
-            "ranks": 3,
+            "id": "shieldoffaith",
+            "name": "Shield of Faith",
+            "ranks": 2,
             "per": {
-              "mend.heal": 2
+              "blessing.ward": 3
             },
-            "desc": "Mend heals 2 more per rank.",
-            "total": "6 more total"
+            "desc": "Blessing gives 3 more Guard per rank.",
+            "total": "6 more Guard total"
           },
           {
             "id": "renewal",
@@ -766,14 +765,14 @@
         ],
         [
           {
-            "id": "shieldoffaith",
-            "name": "Shield of Faith",
+            "id": "lastingrenew",
+            "name": "Lasting Renew",
             "ranks": 2,
             "per": {
-              "blessing.ward": 3
+              "renew.regen.turns": 2
             },
-            "desc": "Blessing gives 3 more Guard per rank.",
-            "total": "6 more Guard total"
+            "desc": "Renew lasts 2 turns longer per rank.",
+            "total": "4 turns longer total"
           },
           {
             "id": "martyr",
@@ -788,14 +787,14 @@
         ],
         [
           {
-            "id": "lastingrenew",
-            "name": "Lasting Renew",
-            "ranks": 2,
+            "id": "eternal",
+            "name": "Eternal Watch",
+            "ranks": 1,
             "per": {
-              "renew.regen.turns": 2
+              "guardian.guardian.turns": 5,
+              "guardian.cooldown": -8
             },
-            "desc": "Renew lasts 2 turns longer per rank.",
-            "total": "4 turns longer total"
+            "desc": "Guardian Spirit lasts 5 turns longer and comes back 8 turns sooner."
           },
           {
             "id": "zeal",
@@ -820,15 +819,6 @@
         ],
         [
           {
-            "id": "blinding",
-            "name": "Blinding Light",
-            "ranks": 1,
-            "per": {
-              "radiance.stun": 1
-            },
-            "desc": "Radiance stuns everything it hits for 1 turn."
-          },
-          {
             "id": "shining",
             "name": "Shining",
             "ranks": 2,
@@ -839,14 +829,22 @@
             "total": "+2 per enemy total"
           },
           {
-            "id": "penance",
-            "name": "Penance",
-            "ranks": 2,
+            "id": "blinding",
+            "name": "Blinding Light",
+            "ranks": 1,
             "per": {
-              "smite.drain": 0.2
+              "radiance.stun": 1
             },
-            "desc": "Smite heals you for 20% of the damage it does, per rank.",
-            "total": "40% total"
+            "desc": "Radiance dazes for 1 turn longer."
+          },
+          {
+            "id": "wideradiance",
+            "name": "Wide Radiance",
+            "ranks": 1,
+            "per": {
+              "radiance.radius": 1
+            },
+            "desc": "Radiance reaches 1 tile farther."
           }
         ],
         [

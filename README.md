@@ -157,3 +157,5 @@ Settled the core design, then built a first playable dungeon run.
 - Character level caps at 40.
 - The later dungeons are tuned against a Warrior, Mage and Priest character: they pay less XP than before and their monsters grow a little stronger past level 11, so a first clear takes about 2-3 runs and you arrive at each about a level into its range. The full results are in `design/BALANCE_BASELINE.md`.
 - Each of the nine later dungeons is designed out in full in `design/DUNGEON_DRAFTS.md`: floors, monsters and their tricks, boss phases, its new mechanic, the class unlock quest, uniques and jobs.
+- You can carry 3 Health Potions, 2 Mana Potions and 1 Escape Scroll into a dungeon. Spares wait on the potion shelf in your cottage and top you up each time you set out.
+- The Priest is now all about keeping you alive: Mend, Blessing, Renew, Guardian Spirit (for 10 turns, a killing blow heals you to half Health instead) and Radiance (a heal that grows with each enemy close by, and dazes them). Smite is gone.

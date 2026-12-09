@@ -1721,3 +1721,20 @@ The designer's list, all done:
     character level 40, so the deepest tier is endgame.
   - The baseline, its tuning and the first build comparisons are in
     design/BALANCE_BASELINE.md.
+- **2026-12-09: potion cap, and the Priest as the healer.** Designer:
+  "Cap how many potions you can bring with you to the dungeon initially,
+  let you keep spare ones in th cottage. ANd yeah, the Priest should be
+  healing as job #1, with other abilities concerned around
+  survivability".
+  - You carry at most 3 Health Potions, 2 Mana Potions and 1 Escape
+    Scroll into a dungeon (`potionCap` in data/tuning.json). The rest
+    stay on the cottage's potion shelf and top you up when you set out.
+    Potions found on a run aren't capped.
+  - The Priest's kit is all healing and survival: Mend (1), Blessing (3),
+    Renew (5), Guardian Spirit (8: for 10 turns, a killing hit heals you
+    to half instead) and Radiance (12: a heal that grows with each enemy
+    within 2 tiles, and dazes them). Smite is gone, and with it the
+    Righteous and Penance talents. Eternal Watch and Wide Radiance are
+    new.
+  - The monster ramp went from 2.5% to 3% a level to bring the baseline
+    back to 2-3 runs per dungeon.

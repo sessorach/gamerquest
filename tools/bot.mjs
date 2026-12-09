@@ -43,12 +43,16 @@ function turn() {
   const ready = a => !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && r.mana >= a.mana;
   const want = a => { if (!ready(a)) { if (!(r.cds[a.id] > 0)) STARVED++; return false; } return true; };
   const self = (pred) => abs.find(a => a.shape === 'self' && pred(a) && ready(a));
-  const low = r.hp < st.maxHp * 0.4;
+  const low = r.hp < st.maxHp * (abs.some(a => a.cls === 'priest') ? 0.5 : 0.4); // a Priest heals a little earlier
   const vis = r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]);
   const adj = vis.filter(m => Math.abs(m.x - p.x) <= 1 && Math.abs(m.y - p.y) <= 1);
   TURNS++; if (adj.length) ADJ[Math.min(adj.length, 4)]++;
   if (low) { const h = abs.filter(a => a.heal && a.shape === 'self' && ready(a)).sort((a, b) => b.heal - a.heal)[0] || abs.find(a => a.heal && a.shape === 'self'); if (h && want(h)) return g.useAbility(h); if (r.pack.health > 0) return g.usePotion('health'); }
   if (adj.length && !r.ward) { const w = self(a => a.ward); if (w) return g.useAbility(w); }
+  // The Priest's survival kit: Guardian Spirit when it's getting close, Radiance to heal when hurt.
+  if (r.hp < st.maxHp * 0.5 && vis.length && !r.guardian) { const b = self(a => a.guardian); if (b) return g.useAbility(b); }
+  const rad = abs.find(a => a.shape === 'nova' && !a.damage && ready(a));
+  if (rad && r.hp < st.maxHp * 0.7 && (r.hp < st.maxHp * 0.5 || vis.some(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) <= rad.radius))) return g.useAbility(rad);
   if (r.mana < st.maxMana * 0.4) { const b = self(a => a.manaGain); if (b) return g.useAbility(b); }
   if (adj.length && !r.brace) { const b = self(a => a.brace); if (b) return g.useAbility(b); }
   if (adj.length && !r.blood) { const b = self(a => a.bloodlust); if (b) return g.useAbility(b); }
@@ -67,6 +71,7 @@ function turn() {
   for (const a of abs) {
     if (a.shape === 'self') continue;
     if (a.shape === 'sight') { const n = vis.length; if (n) offer([a], avgDmg(a) * n); continue; }
+    if (a.shape === 'nova' && !a.damage) continue;
     if (a.shape === 'nova') { const n = vis.filter(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) <= a.radius).length; if (n) offer([a], avgDmg(a) * n + (a.healPer || 0) * n * (r.hp < st.maxHp * 0.8 ? 1 : 0)); continue; }
     if (a.shape === 'around') { const n = adj.length; if (n && (n >= 2 || a.burn)) offer([a], avgDmg(a) * n); continue; }
     if (g.aimed(a)) {
@@ -188,8 +193,9 @@ function prep() {
   }
   Q.refreshBounties(G.save, g.dungeonOpen);
   for (const b of G.save.bounties) b.taken = true; // the bot takes every job going
-  // Top health potions up to 4.
-  while (G.save.gold >= 15 && G.save.potions.health < 4) { G.save.gold -= 15; G.save.potions.health++; }
+  // Own as many health potions as can be carried (POTS=n to try another number).
+  const want = +(process.env.POTS || D.tuning.potionCap?.health || 4);
+  while (G.save.gold >= 15 && G.save.potions.health < want) { G.save.gold -= 15; G.save.potions.health++; }
 }
 const DUNGEON = process.env.DUNGEON || 'warren';
 const BUILD = [...new Set((process.env.BUILD || 'warrior,mage,priest').split(',').map(c => c.trim()).filter(c => c && c !== 'adventurer'))];
