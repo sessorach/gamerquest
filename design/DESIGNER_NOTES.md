@@ -1795,3 +1795,10 @@ The designer's list, all done:
   empty slot with another class you have. `TALENTS=warrior:18,mage:12,priest:3`
   gives it a talent plan: it respecs before each run, fills each tree up
   to its share in order, and puts the rest in the Adventurer's.
+- **Menu and guide.** The signpost has only the basic controls and points
+  to the guide. The Settings link is now Menu: the settings, plus a "How
+  the game works" button that opens the full guide (controls, Health and
+  mana, fighting, gear, classes, talents, dungeons, town, saving). Guide
+  and menu text are in the voice repo's web voice, on the rules base:
+  paragraphs, not bullets, with varied sentence length. The guide reads its
+  numbers (talent points, potion caps) from the data files.

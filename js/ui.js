@@ -58,7 +58,7 @@ function drawTown() {
   $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>${s.name ? `<span>${esc(s.name)}</span>` : ''}
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
-    <span class="hlinks"><button class="link" id="tosettings">Settings</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
+    <span class="hlinks"><button class="link" id="tosettings">Menu</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
   $('bar').innerHTML = '<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road at the top of town.</p>';
   $('prompt').hidden = true; $('track').hidden = true;
   $('log').innerHTML = t.msg ? `<div class="big">${esc(t.msg)}</div>` : '';
@@ -308,18 +308,53 @@ function smithHtml() {
 
 function helpHtml() {
   return `<ul class="help">
-      <li><kbd>WASD</kbd> or the arrow keys move you, with <kbd>Q E Z C</kbd> for diagonals, or click (or tap) where you want to go. On a phone, press and hold a button on the bar to see what it does.</li>
-      <li>Walk into an enemy to hit it. <kbd>1</kbd>–<kbd>8</kbd> use your abilities.</li>
-      <li><kbd>H</kbd> drinks a Health Potion and <kbd>M</kbd> a Mana Potion. <kbd>T</kbd> reads an Escape Scroll, which takes you home with everything you've found, but only once there are no enemies in sight. <kbd>B</kbd> opens your bag, where changing gear is free and the dungeon waits for you. <kbd>N</kbd> folds up the minimap, <kbd>J</kbd> your objectives and <kbd>L</kbd> the log.</li>
-      <li>A spare weapon can go in your off hand instead of a shield or tome. Then every basic attack and weapon ability is two hits, your main hand and then the off hand for 40% of its damage, and each hit can crit or trigger anything that happens on a hit. Armor counts against each hit, though. Two-handed weapons take both hands: a greataxe or maul lands one much bigger hit, and a staff is for casters. A tome in the off hand is a smaller dose of what a staff does. A bow takes both hands too, and turns your basic attack into a shot: click any enemy in sight within its range and you shoot it, for full damage, as long as no wall or bush is in the way. Walking into an enemy still hits it, and Auto shoots instead of walking up.</li>
-      <li>Hold <kbd>F</kbd> or the Auto button to play on autopilot: it fights whatever's in sight, explores, picks things up and walks you to the stairs. Let go to stop. In Settings (<kbd>O</kbd>) you can have it take one turn per press once an enemy is in sight, or turn it off.</li>
-      <li><kbd>Space</kbd> waits a turn. <kbd>Enter</kbd> takes the stairs or prays at a shrine. To talk to someone, walk into them; people here are used to it.</li>
-      <li>A <b>spell</b> is any ability that does its own damage instead of hitting with your weapon, like Magic Missile, Firebolt or Smite. They're tagged Spell. Anything that says it boosts spells (the Mage's passive, some talents and gear) boosts those. <b>Spell damage</b> is a separate stat from Mage, Pyromancer and Priest levels and from gear: it adds to spells and to the heals, Guard and Burning that abilities give.</li>
-      <li>Mana comes back a little on the stairs down and when you level up. The rest comes from your classes (a Warrior makes it by getting hit, a Mage by landing spells) and a few abilities and staves, never from wandering around or waiting. Health doesn't come back by itself at all, which is what the potions are for.</li>
-      <li>Armor knocks a share off every hit you take, up to 60%. Tougher monsters get more of each hit through, and every hit does at least 1.</li>
-      <li>In town, your cottage holds your gear and the training hall is where you set up classes and talents. The market sells potions and gear, and reforges it, and the job board next to it has work.</li>
+      <li><kbd>WASD</kbd> or the arrow keys move you, with <kbd>Q E Z C</kbd> for diagonals, or click (or tap) where you want to go.</li>
+      <li>Walk into an enemy to hit it. <kbd>1</kbd>–<kbd>8</kbd> use your abilities. <kbd>Space</kbd> waits a turn.</li>
+      <li><kbd>Enter</kbd> takes the stairs or prays at a shrine. To talk to someone, walk into them.</li>
+      <li><kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll home.</li>
+      <li><kbd>B</kbd> opens your bag. Hold <kbd>F</kbd> to play on Auto.</li>
     </ul>
-    <p class="muted small">The game saves as you go, every turn in a dungeon included, so if you close the page mid-run you'll pick up on the same turn. A fall is saved the moment it happens, though, so reloading won't get you out of one. To switch or delete save slots, use the Save slots button in town.</p>`;
+    <p>Everything else is in the guide, under Menu${touchy ? '' : ' (<kbd>O</kbd>)'}.</p>`;
+}
+
+// The full guide, opened from the Menu.
+function guideHtml() {
+  const cap = D.tuning.potionCap || {}, tl = D.talents, per = tl.perTier ?? 3;
+  const sec = (h, ps) => `<h3>${h}</h3>${ps.map(x => `<p>${x}</p>`).join('')}`;
+  return `<div class="guidetext">` + sec('Controls', [
+      'Move with <kbd>WASD</kbd> or the arrow keys, and <kbd>Q</kbd> <kbd>E</kbd> <kbd>Z</kbd> <kbd>C</kbd> for the diagonals, or click or tap where you want to go. Walk into an enemy to hit it, or into a person to talk to them. <kbd>1</kbd>–<kbd>8</kbd> use your abilities and <kbd>Space</kbd> waits a turn.',
+      '<kbd>Enter</kbd> uses whatever you\'re standing on, whether that\'s the stairs down, the way home or a shrine. <kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll. <kbd>B</kbd> opens your bag. <kbd>N</kbd>, <kbd>J</kbd> and <kbd>L</kbd> fold up the minimap, your objectives and the log, and <kbd>O</kbd> opens this menu.',
+      'Hold <kbd>F</kbd> or the Auto button and the game plays for you: it fights anything in sight, explores, picks things up, and once the floor is done it walks you to the stairs. Let go to stop. On a phone, press and hold any button on the bar to see what it does.'])
+    + sec('Health and mana', [
+      'Health doesn\'t come back on its own. Potions, heals and a few talents are all you get.',
+      'Mana comes back a little each time you take the stairs down or level up. The rest comes from your classes, since a Warrior makes mana by getting hit and a Mage by landing spells, plus a few abilities and staves. Waiting around never makes any.',
+      'Guard takes damage before your Health does.'])
+    + sec('Fighting', [
+      'Armor knocks a share off every hit you take, up to 60%. Monsters above your level get more of each hit through, and every hit does at least 1.',
+      'A Spell is any ability that does its own damage instead of swinging your weapon. Spells are tagged in their tooltips, and anything that boosts spells boosts those. Spell damage is a separate stat that comes from Mage, Pyromancer and Priest levels and from gear. It adds to spells, and to any heal, Guard or Burning an ability gives.',
+      'A Burning enemy takes damage every turn until the fire goes out. A dazed one loses its next turn.',
+      'Elites have a name, a couple of special powers and a few followers. They\'re tougher than the monsters around them and drop better loot. Every dungeon has a boss at the bottom.'])
+    + sec('Gear', [
+      'Changing gear in your bag is free, and the dungeon waits while it\'s open.',
+      'You may put a spare one-handed weapon in your off hand. If you do, every basic attack and weapon ability hits twice, the second time with the off hand for 40% of its damage. Each hit can crit. Armor counts against each hit too, so two small hits do less to a well-armored enemy than one big one.',
+      'Two-handed weapons take both hands. A greataxe or maul lands one much bigger hit, and a staff is for casters. A tome in the off hand is a smaller dose of what a staff does. A bow turns your basic attack into a shot at any enemy in sight and in range, as long as no wall or bush is in the way.',
+      'Gear is normal, magic, rare or unique. The smith at the market sells it, gambles it, and rerolls the bonuses on magic and rare items.'])
+    + sec('Classes', [
+      'The Adventurer is always with you, and its level is your character level. Every other class comes from a quest. You get a class slot for each dungeon you\'ve cleared, up to 3, and you choose what goes in them at the training hall.',
+      'XP is split evenly between the classes in your slots, while your character level gets all of it. A class learns new abilities as it levels, and you pick which ones go on your bar at the training hall.'])
+    + sec('Talents', [
+      `Talent points start at character level ${tl.firstLevel} and keep coming until you have ${tl.maxPoints} at level ${D.tuning.maxLevel}. You spend them in the Adventurer's tree and in the trees of the classes in your slots.`,
+      `Each tree has 7 tiers. A tier opens once you've spent ${per} points per tier above it in that tree (${per} for tier 2, ${2 * per} for tier 3, and so on) and the class has reached the level it shows. Every tier past the first has a milestone talent that's yours for free the moment the tier opens. Tier 7's is the capstone.`,
+      `${tl.maxPoints} points takes one tree to its capstone with plenty left over, but never two. ${per} points in a class is enough for its first milestone, which is often reason enough to bring it along. Changing talents in town is free.`])
+    + sec('Dungeons', [
+      'Each dungeon is a few floors deep with a boss at the bottom. Beat the boss and it\'s cleared, and the next one opens.',
+      'Expect a new dungeon to take a couple of tries. If it\'s too much, read an Escape Scroll and go home, or spend a few runs in an earlier dungeon levelling up and finding better gear. An Escape Scroll takes you home with everything you\'ve found, but only when no enemies are in sight.',
+      'If you fall, you lose the gold, gear and quest items you found on that run. You keep your XP, and quests and jobs keep their progress.'])
+    + sec('Town', [
+      `Your cottage holds your gear and your spare potions. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon. The rest wait on the cottage shelf and top you up each time you head out. Anything you find on a run, you keep.`,
+      'The training hall is where you set up your classes, ability bar and talents. The market sells potions and gear, and the job board beside it has hunts and clearing jobs that pay gold and XP. Anyone in town with a ! over their head wants something from you.'])
+    + sec('Saving', [
+      'The game saves as you go, every turn in a dungeon included. That means a fall is saved the moment it happens, so reloading won\'t get you out of one. To switch or delete save slots, use Save slots in town.']) + `</div>`;
 }
 
 function itemHtml(it, buttons = '', note = '') {
@@ -813,7 +848,7 @@ function draw() {
     <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => `<span style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * xpProg(id).frac}%"></i></span>`).join('')}</div>
     ${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
-      <button class="link" id="tosettings">Settings</button></div>`;
+      <button class="link" id="tosettings">Menu</button></div>`;
   if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date
   // Enter's slot is always on the bar, lit up when there's something here to use.
   const here = o => o && r.p.x === o.x && r.p.y === o.y;
@@ -1113,7 +1148,7 @@ function tipFor(b) {
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found. Only works with no enemies in sight.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
   if (b.dataset.bag) return '<b>Bag</b><div>What you have equipped and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
-  if (b.dataset.auto) return `<b>Auto</b><div>Hold it down to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. Let go to stop.${settings.auto === 'careful' ? ' With an enemy in sight it takes one turn per press (Careful, in Settings).' : ''}</div>`;
+  if (b.dataset.auto) return `<b>Auto</b><div>Hold it down to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. Let go to stop.${settings.auto === 'careful' ? ' With an enemy in sight it takes one turn per press (Careful, in the Menu).' : ''}</div>`;
   if (b.dataset.wait) return '<b>Wait</b><div>Let a turn go by. Waiting doesn\'t bring back Health or mana, so it\'s mostly for letting enemies come to you.</div>';
   return '';
 }
@@ -1449,33 +1484,43 @@ $('title').addEventListener('click', e => {
 
 $('hud').addEventListener('click', e => { if (e.target.id === 'toslots' && !G.run) showTitle(); if (e.target.id === 'tosettings') openSettings(); });
 
-// ---- settings: a small page, open from town or a run ----
+// ---- the Menu: settings and the guide, open from town or a run ----
 const SETTINGS = [
   { key: 'auto', name: 'Auto', options: [
     ['on', 'On', 'Hold F or the Auto button and it plays until you let go.'],
-    ['careful', 'Careful', 'The same, except that with an enemy in sight it takes one turn per press.'],
+    ['careful', 'Careful', 'Same as On, but once an enemy is in sight it takes one turn per press.'],
     ['off', 'Off', 'No Auto button, and F does nothing.']] },
   { key: 'arrow', name: 'Target arrow', options: [
     ['off', 'Off', 'No arrow.'],
-    ['on', 'On', 'A small arrow over the enemy Auto would go for next: with a bow, the nearest one you can shoot; otherwise one next to you, or the nearest one it would walk up to.']] },
+    ['on', 'On', 'A small arrow over the enemy Auto would go for next. With a bow that\'s the nearest one you can shoot. Otherwise it\'s one next to you, or the nearest one it would walk up to.']] },
 ];
 function openSettings() {
   autoStop(); walking = null; settingsOpen = true; $('tip').hidden = true;
   renderSettings();
   $('closesettings').focus();
 }
+let guideOpen = false;
 function renderSettings() {
   $('modal').className = '';
+  if (guideOpen) {
+    $('modal').innerHTML = `<div class="card place settings guide">
+      <div class="place-head"><h2>Guide</h2><span><button id="backmenu">Back</button> <button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></span></div>
+      ${guideHtml()}</div>`;
+    $('modal').hidden = false;
+    return;
+  }
   $('modal').innerHTML = `<div class="card place settings">
-    <div class="place-head"><h2>Settings</h2><button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></div>
-    <p class="muted small">These are saved for every save slot.</p>
+    <div class="place-head"><h2>Menu</h2><button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></div>
+    <button id="openguide" class="guidebtn">How the game works</button>
+    <h2 class="sub">Settings</h2>
+    <p class="muted small">Settings apply to every save slot.</p>
     ${SETTINGS.map(st => { const now = st.options.find(o => o[0] === settings[st.key]) || st.options[0];
       return `<h3>${esc(st.name)}</h3><div class="chips">${st.options.map(([v, label]) => `<button class="chip ${settings[st.key] === v ? 'on' : ''}" data-setting="${esc(st.key)}" data-value="${esc(v)}">${esc(label)}</button>`).join('')}</div>
       <p class="muted small">${esc(now[2])}</p>`; }).join('')}</div>`;
   $('modal').hidden = false;
 }
 function closeSettings() {
-  settingsOpen = false; $('modal').hidden = true; $('modal').className = '';
+  settingsOpen = false; guideOpen = false; $('modal').hidden = true; $('modal').className = '';
   if (G.run) draw(); else drawTown();
   $('cv').focus();
 }
@@ -1483,6 +1528,8 @@ $('modal').addEventListener('click', e => {
   if (!settingsOpen) return;
   const b = e.target.closest('button');
   if (b?.id === 'closesettings' || e.target.id === 'modal') { closeSettings(); return; }
+  if (b?.id === 'openguide') { guideOpen = true; renderSettings(); $('modal').scrollTop = 0; return; }
+  if (b?.id === 'backmenu') { guideOpen = false; renderSettings(); return; }
   if (b?.dataset.setting) { settings[b.dataset.setting] = b.dataset.value; writeSettings(settings); renderSettings(); }
 });
 
