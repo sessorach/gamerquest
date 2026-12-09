@@ -339,3 +339,33 @@ Mage 18 / Priest 12 / Warrior 3, 10 characters: short of mana on 6.3–7.3% of t
 (4.6% before the Mage changes). Runs to first clear 1.0–2.9, except Sallow Fen at 4.7. The
 Warrior in the third slot is an engine, so this build is still covered. A build with no
 engine at all isn't measured yet.
+
+## Ninth pass: the Druid as a third class
+
+Career runs, 8 characters per build, talents first 18 / second 12 / third 3. The
+nova fix (Radiance now costs a turn, mana and cooldown) is in all of them. Runs to
+first clear; "stuck" is characters that didn't clear it in 30 runs.
+
+| Build | Warren | Briar | Mine | Grove | Underways | Cinder | Bastion | Fen | Spire | Frostfang | Deepvault | Gate | Mana short |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Warrior / Mage / Priest | 1.6 | 2.0 | 2.2 | 4.1 | 2.5 | 3.8 | 1.4 | 2.2 | 1.2 | 2.1 | 2.4 | 2.2 | 4-6% |
+| Warrior / Mage / Pyromancer | 1.5 | 1.9 | 3.0 | 4.5 | 2.5 | 4.1 | 1.9 | 3.5 | 2.9 | 2.1 | 2.2 | 1.1 | 8.5-9% |
+| Warrior / Mage / Druid | 1.8 | 2.4 | 2.1 | 3.2 | 3.9 | 5.1 | 2.9 | 3.5 | 4.6 (1) | 10.8 (3) | 13.8 (5) | 8.0 (5) | 12-14.5% |
+| Warrior / Druid / Mage | 2.0 | 2.4 | 2.5 | 2.8 | 3.6 | 4.5 | 2.2 | 3.2 | 9.5 (1) | 8.0 (2) | 6.8 (6) | all 8 stuck | |
+
+Potions drunk per run, late dungeons: Priest builds 1.2-2.5, Pyromancer and
+Druid builds 4.4-6.
+
+Warrior / Mage / Druid with the bot told to skip abilities, 8 characters each:
+- Skip Entangle: Frostfang 7.9 (4 stuck), Deepvault 10.0 (6 stuck).
+- Skip Entangle, Thornskin and Overgrowth: Frostfang 8.7 (1), Deepvault 8.8 (3).
+- Skip Call Wolf: Frostfang 5.6 (1), Deepvault 7.7 (2).
+- A tougher wolf (Health 6, bite 1.6), with or without more Druid spell damage
+  per level: Frostfang 6.3-6.9, Deepvault 5.9-6.3, 2-4 stuck in each.
+
+None of these moves the needle much: the Druid as the bot plays it adds tools but
+almost no damage. The Pyromancer in the same slot carries the late dungeons with
+burn and spell damage; the Priest with healing. Kept: wolf Health 5, bite 1.4,
+as strong as the floor's monsters or the Druid's level, whichever is higher.
+The bot is also a poor Druid player: it doesn't pull enemies onto the wolf,
+fight from inside brush or root a charging pack on purpose.

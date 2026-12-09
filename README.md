@@ -179,3 +179,4 @@ Settled the core design, then built a first playable dungeon run.
 - The Druid: a utility class unlocked in Thornwick Grove (Grove Warden quest). Entangle, Call Wolf, Thornskin, Overgrowth, Wild Growth; summons, Rooted and sight-blocking brush are new systems.
 - Fixed: Radiance cost no mana, took no turn and had no cooldown.
 - Idle mode for Auto: tap once and it plays the whole dungeon, stairs and portal included. Auto can drink potions and read Escape Scrolls at set Health and mana levels.
+- Design: first kit drafts for the Rogue, Paladin, Necromancer and Ranger, and Esotericist talents (design/DUNGEON_DRAFTS.md).

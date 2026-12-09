@@ -58,7 +58,176 @@ What each class is for, as it stands (2026-12-09):
 - **Healer and sustain:** the Priest, and the Paladin, whose healing
   turns into Guard.
 - **Specialist / summoner:** the Necromancer is the fourth.
-- Still to place: the Druid, Pyromancer and Ranger.
+- **Utility:** the Druid (built 2026-12-09). You bring it for one or two
+  tools, not the whole kit.
+- **Damage:** the Pyromancer, and the Ranger (drafted under "Class kit
+  drafts").
+
+## Class kit drafts (2026-12-09)
+
+First drafts of the classes still to build, in the same shape as the
+built ones: a passive, five abilities at class levels 1, 3, 5, 8 and 12,
+a quest ability from a trial, and a talent tree of two 3-rank talents per
+tier with a free milestone in tiers 2-6 and the capstone alone in tier 7.
+Numbers are first guesses. The Esotericist's kit is under Galecrown Spire;
+its talents are here.
+
+### Rogue: the second engine (the Underways)
+
+Mana from kills up close, and nothing to keep you alive. The class you
+pair with a Mage: the Mage softens things at range, the Rogue steps in
+and finishes them.
+- **Passive: Cutthroat.** Killing an enemy that's next to you gives 4
+  mana. Kills at range give nothing.
+- **Backstab (L1, 2 mana).** A weapon hit for 150% on an enemy next to
+  you. Double that if it isn't fighting you: asleep, Rooted, dazed, or
+  busy with one of your allies.
+- **Shadowstep (L3, 3 mana, 8-turn cooldown).** Step to a free tile next
+  to an enemy up to 5 tiles away. How a Mage/Rogue gets the kill up close.
+- **Mark for Death (L5, 3 mana, 10-turn cooldown).** Mark an enemy in
+  sight for 8 turns. It takes 25% more from you, and if it dies while
+  marked, it counts as an up-close kill wherever you are. The one way to
+  bank Cutthroat from range: one target at a time.
+- **Fan of Knives (L8, 5 mana, 6-turn cooldown).** A weapon hit at 80% on
+  every enemy next to you. Several up-close kills at once.
+- **Killing Spree (L12, 6 mana, 20-turn cooldown).** For 8 turns, each
+  up-close kill gives 2 more mana and resets Shadowstep.
+- **Quest ability: Execute.** A weapon hit at 300% on an enemy next to you
+  under 30% Health; if it dies, Execute is free.
+- **Trial idea:** clear a later dungeon (the Spire, to pin with the bot)
+  as a Rogue, with the boss killed by a hit from next to it.
+- **Milestones:** T2 Quick Hands (Shadowstep cooldown -3). T3 Bloodletting
+  (Backstab makes the target bleed 2 a turn for 3 turns; a bleed kill
+  counts as up close). T4 Twin Fangs (Fan of Knives hits twice). T5 Open
+  Season (when a marked enemy dies, the mark jumps to the nearest enemy).
+  T6 Ghost Step (Shadowstep takes no turn if it lands next to an enemy
+  under half Health).
+- **Capstone: Assassin.** Up-close kills give double mana, and your first
+  hit after Shadowstep always counts as a Backstab on an enemy not
+  fighting you.
+- **Ranked ideas:** weapon damage, mana per up-close kill (+1 a rank),
+  Backstab bonus, Mark duration and bonus, Fan of Knives cost. No dodge,
+  no Health: it stays fragile on purpose.
+- **Works with:** the Druid's wolf and the Necromancer's dead (Backstab
+  enemies busy with them), Druid roots (Rooted counts as not fighting
+  you), Mage (Mark plus Magic Missile).
+- **Tech it needs:** knowing who landed a kill and from how far, whether a
+  monster's target is you, a step-next-to teleport (Blink has most of it),
+  a bleed status, a mark.
+
+### Paladin: healer and sustain (the Ashen Bastion)
+
+Healing that doesn't go to waste. The Priest keeps you topped up; the
+Paladin turns topping up into a shield, and the shield into damage. For
+builds that stand in the fight: Warrior, Rogue.
+- **Passive: Overflow.** Healing past your max Health becomes Guard, up
+  to 25% of your max Health. Any heal counts: Bandage, the Priest, potions.
+- **Holy Strike (L1, 3 mana).** A weapon hit for 120% that heals you for
+  half the damage it does.
+- **Lay on Hands (L3, 6 mana, 15-turn cooldown).** Heal 40% of your max
+  Health. At full, it's mostly Guard.
+- **Aura of Devotion (L5, 5 mana, 20-turn cooldown).** For 15 turns, heal
+  2 each time you hit or get hit.
+- **Shield Slam (L8, 4 mana, 6-turn cooldown).** Hit an enemy next to you
+  for your weapon hit plus your Guard, daze it for a turn, and spend half
+  your Guard. Heal, Guard, Slam is the loop.
+- **Judgment (L12, 7 mana, 12-turn cooldown).** Every enemy within 2
+  tiles takes your weapon hit plus spell damage, and you heal 2 for each
+  one hit.
+- **Quest ability: Divine Shield.** For 3 turns you take no damage.
+  40-turn cooldown.
+- **Milestones:** T2 Deep Well (Overflow's cap goes to 40% of max Health).
+  T3 Retribution (when your Guard breaks, enemies next to you take what
+  it had left). T4 Shared Light (allies next to you heal when you do).
+  T5 Bulwark (while you have Guard, you take 1 less from every hit).
+  T6 Zealot (Shield Slam doesn't spend Guard if it kills).
+- **Capstone: Unbreakable.** Guard from Overflow has no cap, and each turn
+  you hold Guard you heal 1.
+- **Ranked ideas:** heal power, Holy Strike's heal share, Aura length,
+  armor, max Health, Shield Slam damage.
+- **Tech it needs:** Guard that adds up instead of keeping the larger of
+  two numbers (today Guard is max(old, new)), and an overflow hook in the
+  one place healing happens.
+
+### Necromancer: specialist, summoner (Sallow Fen)
+
+The dead fight for you. The second class on the ally system the Druid
+built, and the one that leans on it: many allies, short-lived, fuelled by
+the bodies on the floor.
+- **Passive: Gravecaller.** Enemies that die within 4 tiles of you leave a
+  corpse for 15 turns. Your abilities use corpses.
+- **Raise Dead (L1, 4 mana).** A corpse within 5 tiles gets up as a
+  Skeleton ally for 20 turns, as strong as the floor's monsters. Up to 2
+  at once.
+- **Bone Spear (L3, 3 mana).** A spell that goes through every enemy in a
+  line, 5 tiles.
+- **Corpse Explosion (L5, 4 mana, 5-turn cooldown).** A corpse in sight
+  bursts, hitting everything within 1 tile of it. Your allies are safe.
+- **Bone Armor (L8, 5 mana, 15-turn cooldown).** Guard: 3 for each ally
+  you have out, plus spell damage.
+- **Army of the Dead (L12, 10 mana, 30-turn cooldown).** Every corpse in
+  sight gets up for 10 turns, over the cap.
+- **Quest ability: Bone Golem.** One big ally that lasts the whole floor
+  and gets stronger each time it eats a corpse.
+- **Milestones:** T2 Grave Robber (Raise Dead cap 3). T3 Final Gift (a
+  Skeleton bursts like Corpse Explosion when it falls). T4 Bone Archers
+  (one in two Skeletons shoots instead). T5 Chain Reaction (a Corpse
+  Explosion kill leaves a corpse that bursts next turn). T6 Soul Siphon
+  (when an ally of yours dies, you heal 3).
+- **Capstone: Lord of the Dead.** Your Skeletons last until they fall,
+  and get your spell damage on every hit.
+- **Ranked ideas:** Skeleton Health and damage, corpse duration, Bone
+  Spear damage, Corpse Explosion radius, max mana.
+- **Tech it needs:** corpses (a tile mark with a timer), several allies at
+  once with a cap per ability (the ally system has one per ability
+  today), ranged allies.
+
+### Ranger: damage at range (Frostfang Pass)
+
+A damage class for the late game, built on bows. The Mage hits hardest
+from far away; the Ranger is steadier and has tools for keeping its
+distance.
+- **Passive: Steady Aim.** Your shots and ranged abilities do 15% more to
+  enemies 3 or more tiles away.
+- **Aimed Shot (L1, 3 mana).** A weapon hit at range for 160%. With a bow,
+  your bow's reach; without one, 4 tiles.
+- **Snare Trap (L3, 3 mana).** Set a trap on a tile next to you. The first
+  enemy that steps on it is Rooted for 3 turns and takes a weapon hit. Up
+  to 3 traps.
+- **Volley (L5, 5 mana, 8-turn cooldown).** Arrows on a 3x3 area up to 6
+  tiles away, a weapon hit at 70% to each.
+- **Disengage (L8, 3 mana, 10-turn cooldown).** Jump up to 3 tiles away
+  from the enemies next to you, and they're slowed for a turn. The
+  Ranger's one survival tool.
+- **Piercing Shot (L12, 6 mana, 8-turn cooldown).** A shot that goes
+  through every enemy in a line, as far as your reach.
+- **Quest ability: Call the Hounds.** Brenna's three hounds fight beside
+  you for 15 turns. Ties to the unlock, and reuses the ally system.
+- **Milestones:** T2 Long Shot (+1 reach on every shot). T3 Hair Trigger
+  (traps re-arm once). T4 Pin Down (Aimed Shot Roots for a turn). T5
+  Rain of Arrows (Volley covers 5x5). T6 Wind Runner (Disengage takes no
+  turn).
+- **Capstone: Deadeye.** Every third shot at an enemy 3 or more tiles
+  away hits for double.
+- **Ranked ideas:** bow damage, reach, trap damage, Volley damage, crit
+  chance at range.
+- **Tech it needs:** traps (a tile with a trigger), a jump away from
+  enemies (Blink in reverse), a per-shot counter.
+- **Open:** whether the Ranger has a pet of its own. The Druid's wolf is
+  the pet today, so I've kept the hounds to the quest ability.
+
+### Esotericist talents (the third engine; kit under Galecrown Spire)
+
+- **Milestones:** T2 Long Memory (abilities count as fresh once they're 2
+  back, not 3). T3 Overflowing Mind (a fresh ability's mana back goes to
+  4). T4 Palimpsest (Clean Slate also refunds Echo's cooldown). T5 Perfect
+  Recall (Echo casts the ability from two uses ago as well). T6 Ritualist
+  (Forgotten Rite costs no mana if you've used 5 different abilities on
+  this floor).
+- **Capstone: The Unrepeated.** Every fifth fresh ability in a row is free
+  and hits twice.
+- **Ranked ideas:** mana per fresh ability, Recollection's build-up,
+  spell damage, max mana, Echo cooldown.
 
 ## The story thread
 
@@ -143,7 +312,8 @@ attack (4 tiles).
 - The Druid's kit is below, under "The Druid's kit". Call Wolf, its
   summon, needs allies with their own turn (see "New tech" below).
 
-**The Druid's kit (second draft, 2026-12-09).** A utility class: you bring
+**The Druid's kit (built 2026-12-09; this is the draft it was built
+from, with what changed in the notes after it).** A utility class: you bring
 it for one or two specific tools, not the whole kit. Each ability is the
 answer to a different problem, so different builds want different parts
 of it. No engine: mid-range mana costs.
@@ -188,10 +358,25 @@ control (Strangling Roots, below).
 - Capstone, **Heart of the Grove:** your summons get your spell damage on
   every hit, and Call Wolf recharges twice as fast.
 
-**What it needs built:** allies (a summon with its own turn, that
-monsters can attack and that Auto and the bar understand), a Rooted
-status for monsters and for you (the Grove's brambles use it too), brush
-that blocks sight in any dungeon, and the bot taught to use all of it.
+**As built (2026-12-09), where it differs from the draft:**
+- Allies, Rooted on monsters, sight-blocking brush and the bot's Druid
+  play are all in. Rooted on you (for the brambles) isn't yet.
+- The wolf has Health 5 and bite 1.4 at its level, and its level is the
+  floor's monster level or your Druid level, whichever is higher. Tied
+  to Druid level alone it was paper in the late dungeons, since the
+  Druid unlocks at dungeon 4.
+- Talents as built: Barkhide (Health), Wild Heart (spell damage), Thick
+  Fur (wolf Health), Long Vines (Entangle reach), Sharp Fangs (wolf
+  bite), Briars (Thornskin damage), Thicket (Overgrowth lasts longer),
+  Rootwise (more Rootbound damage), Calloused (armor), Quick Call (wolf
+  cooldown), Creeping Roots (Wild Growth lasts longer), Verdant (Health
+  and mana). Milestones and capstone as in the draft.
+- Auto and the bot only Entangle a second enemy coming in, never the
+  nearest. Rooting the nearest one forever was a loop.
+- The trial, Roots and Teeth: clear Sallow Fen as a Druid with the Mire
+  Mother Rooted when she falls. It gives Grove Guardian.
+- Bot results (BALANCE_BASELINE ninth pass): as a third class the Druid
+  is far behind the Pyromancer or Priest from Galecrown Spire on.
 
 **Uniques**
 - **Heartwood Bark** (chest, from the Heartrot, 30%): +Health, and
