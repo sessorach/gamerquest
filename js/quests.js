@@ -17,7 +17,13 @@ export function boardQuests(s, levelFor) {
     .map(([id, q]) => ({ id, q, ready: !q.needs || lvl(s, q.needs.class, levelFor) >= q.needs.level }));
 }
 
-export function accept(s, id) { if (!s.quests[id]) s.quests[id] = 'active'; }
+// Some quests cost you something up front: Wren lifts 20 gold, and gives it back with interest.
+export function accept(s, id) {
+  if (s.quests[id]) return;
+  s.quests[id] = 'active';
+  const q = D.quests[id];
+  if (q?.takeGold) s.gold = Math.max(0, (s.gold || 0) - q.takeGold);
+}
 
 // Mark a quest done and give its reward. Returns a line saying what you got.
 export function complete(s, id, slotCount) {

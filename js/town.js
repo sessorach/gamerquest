@@ -10,8 +10,9 @@ const done = (s, q) => s?.quests?.[q] === 'done';
 // and 'appears' brings someone to town once a quest is done (the Pilgrim, after the Bandit Captain).
 // Someone with both turns up for either (the Pyromancer: the staff job, or once Greyvein's done).
 const onlyMet = (f, s) => f.onlyAt ? f.onlyAt.includes(s?.quests?.[f.only]) : !!s?.quests?.[f.only];
-const present = s => D.town.folk.filter(f => f.appears && f.only ? done(s, f.appears) || onlyMet(f, s)
-  : (!f.appears || done(s, f.appears)) && (!f.only || onlyMet(f, s)));
+// 'afterClear' keeps someone away until you've cleared that dungeon (the later class teachers).
+const present = s => D.town.folk.filter(f => (!f.afterClear || s?.clears?.[f.afterClear] > 0) && (f.appears && f.only ? done(s, f.appears) || onlyMet(f, s)
+  : (!f.appears || done(s, f.appears)) && (!f.only || onlyMet(f, s))));
 
 // What someone says next. They take turns through their lines, use their
 // 'waiting' lines while their quest is underway, and swap to their 'after'

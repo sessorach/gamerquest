@@ -234,6 +234,9 @@ export function render(cv, aim, now = performance.now()) {
   }
   if (r.ground) { const g = r.ground; ctx.fillStyle = 'rgba(255,230,120,.16)';
     ctx.fillRect((g.x - g.radius) * ts - ox, (g.y - g.radius) * ts - oy, (2 * g.radius + 1) * ts, (2 * g.radius + 1) * ts); }
+  // The Necromancer's corpses (fading as they run out) and the Ranger's traps.
+  for (const c of r.corpses || []) if (visAt(c.x, c.y)) { ctx.globalAlpha = Math.min(1, 0.35 + c.turns / 10); thing(c.x, c.y, S.corpse, '#b8b4a0', '%', 0.6); ctx.globalAlpha = 1; }
+  for (const t of r.traps || []) if (seenAt(t.x, t.y)) thing(t.x, t.y, S.trap, '#5cc8c0', '^', 0.55);
   if (r.shrine && seenAt(r.shrine.x, r.shrine.y)) thing(r.shrine.x, r.shrine.y, S.shrine, '#f0e6a0', '+', 0.8, '#3a3010');
   if (r.npc && seenAt(r.npc.x, r.npc.y)) thing(r.npc.x, r.npc.y, S.npcs[r.npc.id], r.npc.color, r.npc.glyph, 0.85);
   if (r.onpc && seenAt(r.onpc.x, r.onpc.y)) thing(r.onpc.x, r.onpc.y, S.npcs.traveller, r.onpc.color, r.onpc.glyph, 0.85);
@@ -269,6 +272,10 @@ export function render(cv, aim, now = performance.now()) {
     if (mo.burn) { ctx.fillStyle = '#ff7a2a'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('*', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.25); }
     if (mo.weak) { ctx.fillStyle = '#c8a0ff'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('v', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.95); }
     if (mo.stun > 0) { ctx.fillStyle = '#ffe680'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('z', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.2); }
+    // Bleeding (the Rogue's Serrated): a red drop. Marked for Death: purple brackets around it.
+    if (mo.bleed) { ctx.fillStyle = '#e05050'; ctx.font = `bold ${Math.round(ts * 0.4)}px system-ui`; ctx.fillText('•', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.9); }
+    if (mo.mark) { if (sheet.img) ctx.drawImage(tinted(S.mark, '#d890f0'), mo.x * ts - ox, mo.y * ts - oy, ts, ts);
+      else { ctx.strokeStyle = '#d890f0'; ctx.strokeRect(mo.x * ts - ox + 2, mo.y * ts - oy + 2, ts - 4, ts - 4); } }
     // Rooted: green vines around its feet.
     if (mo.root > 0) { const cx = mo.x * ts - ox + ts / 2, cy = mo.y * ts - oy + ts * 0.86; ctx.strokeStyle = '#7ec850'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.ellipse(cx, cy, ts * 0.36, ts * 0.1, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1; }
@@ -278,7 +285,8 @@ export function render(cv, aim, now = performance.now()) {
     if (!visAt(al.x, al.y)) continue;
     const [lx, ly] = lungeOffset(r, al, now), cx = (al.x + lx) * ts - ox + ts / 2, cy = (al.y + ly) * ts - oy + ts / 2;
     ctx.strokeStyle = '#7ec850'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy + ts * 0.34, ts * 0.4, ts * 0.13, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
-    thing(al.x + lx, al.y + ly, S.monsters[al.id], '#a8d888', al.id === 'treant' ? 'T' : 'w', al.id === 'treant' ? 0.95 : 0.8);
+    const bony = al.id === 'skeleton' || al.id === 'bonegolem'; // the Necromancer's dead are pale green
+    thing(al.x + lx, al.y + ly, S.monsters[al.id], bony ? '#c8ecd8' : '#a8d888', D.monsters[al.id]?.glyph || 'w', al.id === 'treant' || al.id === 'bonegolem' ? 0.95 : 0.8);
     const px = al.x * ts - ox + ts * 0.15, py = al.y * ts - oy + 2;
     ctx.fillStyle = '#132a10'; ctx.fillRect(px, py, ts * 0.7, 4);
     ctx.fillStyle = '#7ec850'; ctx.fillRect(px, py, ts * 0.7 * Math.max(0, al.hp) / al.max, 4);

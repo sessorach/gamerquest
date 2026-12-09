@@ -41,7 +41,7 @@ function bfs(r, from, goal) { // first step toward nearest tile satisfying goal,
 const SKIP = (process.env.SKIP || '').split(',').filter(Boolean); // SKIP=entangle,thornskin: abilities the bot never uses
 function turn() {
   const r = G.run, st = G.stats, p = r.p, abs = st.abilities.filter(a => !a.locked && !SKIP.includes(a.id));
-  const ready = a => !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && (r.mana >= a.mana || (g.affordable(a) && r.hp > st.maxHp * 0.6)); // Blood Price only while healthy
+  const ready = a => !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && (r.mana >= g.costOf(a) || (g.affordable(a) && r.hp > st.maxHp * 0.6)); // Blood Price only while healthy
   const want = a => { if (!ready(a)) { if (!(r.cds[a.id] > 0)) STARVED++; return false; } return true; };
   const self = (pred) => abs.find(a => a.shape === 'self' && pred(a) && ready(a));
   const low = r.hp < st.maxHp * (abs.some(a => a.cls === 'priest') ? 0.5 : 0.4); // a Priest heals a little earlier
@@ -62,7 +62,29 @@ function turn() {
   // what's coming (a caster roots and shoots), brush when archers have you.
   const allies = r.allies || [];
   const room = DIRS.some(([dx, dy]) => g.walkable(p.x + dx, p.y + dy) && !g.monAt(p.x + dx, p.y + dy) && !g.allyAt(p.x + dx, p.y + dy));
-  if ((vis.length >= 2 || adj.length) && !allies.length && room) { const w = self(a => a.summon); if (w) return g.useAbility(w); }
+  if ((vis.length >= 2 || adj.length) && room) { const w = self(a => a.summon && !allies.some(x => x.from === a.id)); if (w) return g.useAbility(w); }
+  // The newer classes. Paladin: the Aura for a fight, Divine Shield when it's going badly.
+  if (vis.length && !r.aura) { const a = self(a => a.aura); if (a) return g.useAbility(a); }
+  if (adj.length && r.hp < st.maxHp * 0.35 && !r.divine) { const d = self(a => a.divine); if (d) return g.useAbility(d); }
+  // Necromancer: raise the dead up to the limit, or everything at once with two or more corpses about.
+  if (vis.length) {
+    const army = self(a => a.army); if (army && g.corpsesFor({ range: D.tuning.viewRadius }).length >= 2) return g.useAbility(army);
+    const raise = abs.find(a => a.shape === 'corpse' && a.summon && ready(a));
+    if (raise && allies.filter(x => x.from === raise.id).length < raise.summon.max && g.corpsePick(raise)) return g.useAbility(raise);
+  }
+  // Rogue: a Killing Spree for a crowd, a Mark on the toughest thing in sight, Shadowstep to close in.
+  if (vis.length >= 2 && !r.spree) { const k = self(a => a.spree); if (k) return g.useAbility(k); }
+  { const mk = abs.find(a => a.mark && ready(a)), big = mk && g.targetsFor(mk).filter(m => !m.mark && m.hp > 2.5 * g.avgWeapon(st)).sort((a, b) => b.hp - a.hp)[0];
+    if (big) return g.useAbility(mk, big); }
+  { const ss = abs.find(a => a.shape === 'step' && ready(a)), t = ss && !adj.length && r.hp > st.maxHp * 0.5 && g.targetsFor(ss).filter(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) >= 2)[0];
+    if (t) return g.useAbility(ss, t); }
+  // Ranger: traps on the way in, and a jump back out once something's close.
+  if (vis.length && !adj.length && !g.trapAt(p.x, p.y)) { const t = self(a => a.trap); if (t) return g.useAbility(t); }
+  if (adj.length) { const d = abs.find(a => a.shape === 'leap' && ready(a)); if (d && g.leapSpot(d)) return g.useAbility(d); }
+  // Esotericist: Reprise and Perfect Recall for a fight, Clean Slate once the memory's full.
+  if (vis.length && !(r.reprise > 0)) { const rp = self(a => a.reprise); if (rp) return g.useAbility(rp); }
+  if (vis.length >= 2 && !r.perfect) { const pr = self(a => a.perfect); if (pr) return g.useAbility(pr); }
+  if (vis.length && (r.recent || []).length >= 3) { const cs = self(a => a.forget); if (cs) return g.useAbility(cs); }
   if (adj.length && !r.thorns) { const t = self(a => a.thorns); if (t) return g.useAbility(t); }
   if (adj.length >= 2) { const wg = abs.find(a => a.shape === 'nova' && a.root && ready(a)); if (wg && adj.some(m => !m.root)) return g.useAbility(wg); }
   if (vis.some(m => m.def.range) && r.hp < st.maxHp * 0.6 && !r.growth) { const o = self(a => a.growth); if (o) return g.useAbility(o); }
@@ -81,9 +103,14 @@ function turn() {
   let best = null, bestScore = 0, bestReady = null, bestReadyScore = 0;
   // Keeps both the best attack and the best one there's mana for.
   const offer = (cand, sc) => { if (sc > bestScore) { best = cand; bestScore = sc; } if (ready(cand[0]) && sc > bestReadyScore) { bestReady = cand; bestReadyScore = sc; } };
-  const avgDmg = a => !a.damage && !a.power ? a.burn.dmg * a.burn.turns : a.damage ? (a.damage[0] + a.damage[1]) / 2 + st.spellAll + (a.burn ? a.burn.dmg * a.burn.turns : 0) : g.avgWeapon(st) * (a.power || 1);
+  const avgDmg0 = a => !a.damage && !a.power ? a.burn.dmg * a.burn.turns : a.damage ? (a.damage[0] + a.damage[1]) / 2 + st.spellAll + (a.burn ? a.burn.dmg * a.burn.turns : 0) : g.avgWeapon(st) * (a.power || 1);
+  // Recollection and Forgotten Rite build up; Litany hits once per different ability remembered;
+  // the Esotericist leans toward fresh abilities (they pay mana back).
+  const avgDmg = a => (avgDmg0(a) + (a.recall ? Math.min(a.recall.max, r.turn - (r.lastUse?.[a.id] ?? -999)) : 0) + (a.rite ? Math.min(a.rite.max, (r.floorUsed || []).length) : 0))
+    * (a.litany != null ? Math.max(1, new Set(r.recent || []).size) + a.litany : 1) * (st.freshMind && g.isFresh(a) && a.mana > 0 ? 1.3 : 1);
   for (const a of abs) {
-    if (a.shape === 'self') continue;
+    if (a.shape === 'self' || a.shape === 'step' || a.shape === 'leap') continue;
+    if (a.shape === 'corpse') { if (a.damage) { const c = g.corpsePick(a); if (c) offer([a], avgDmg(a) * r.monsters.filter(m => Math.max(Math.abs(m.x - c.x), Math.abs(m.y - c.y)) <= a.radius).length); } continue; }
     if (!a.damage && !a.power && !a.burn) continue; // roots and the like are used above
     if (a.shape === 'sight') { const n = vis.length; if (n) offer([a], avgDmg(a) * n); continue; }
     if (a.shape === 'nova' && !a.damage) continue;
@@ -101,7 +128,9 @@ function turn() {
       let n = 0;
       if (a.shape === 'blink') continue;
       else if (a.shape === 'pierce') n = g.abilityPath(a, d).tiles.filter(([x, y]) => g.monAt(x, y)).length;
-      else { const t = g.abilityPath(a, d).target; n = t ? 1 : 0; if (t && a.burn && t.burn) n *= 0.5; }
+      else { const t = g.abilityPath(a, d).target; n = t ? 1 : 0; if (t && a.burn && t.burn) n *= 0.5;
+        if (t && a.unaware && g.unaware(t)) n *= a.unaware; // Backstab on something that isn't looking
+        if (t && a.execute && t.hp > t.def.hp * a.execute / 100) n = 0; }
       if (a.shape === 'charge' && adj.length) n = 0;
       if (n) offer([a, d], avgDmg(a) * n);
     }
@@ -183,10 +212,11 @@ function prep() {
   if (!process.env.NOGEAR) {
     // A caster (Mage, Pyromancer or Priest out) values harder spells: about one average spell's worth per 100%.
     // STAFF=1 makes the bot always take a staff, to compare.
-    const caster = G.save.active.some(id => ['mage', 'pyromancer', 'priest'].includes(id));
+    const caster = G.save.active.some(id => ['mage', 'pyromancer', 'priest', 'necromancer', 'esotericist'].includes(id));
     const score = st => st.maxHp + 0.6 * st.maxMana + 4 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll
       + (caster ? 18 * st.spellPct : 0) + (process.env.STAFF && st.spellPct >= 0.2 + (G.save.active.includes('mage') ? 0.15 : 0) ? 1000 : 0)
-      + (process.env.BOW && st.range ? 1000 : 0); // BOW=1: always take a bow
+      + (process.env.BOW && st.range ? 1000 : 0) // BOW=1: always take a bow
+      + (G.save.active.includes('ranger') && st.range ? 40 : 0); // a Ranger likes a bow
     const tryOn = (it, slot) => { const equip = { ...G.save.equip }, off = wear(equip, it, slot); return { equip, off }; };
     for (const it of [...G.save.stash]) {
       G.save.stash.splice(G.save.stash.indexOf(it), 1);
@@ -231,8 +261,13 @@ const DUNGEON = process.env.DUNGEON || 'warren';
 const BUILD = [...new Set((process.env.BUILD || 'warrior,mage,priest').split(',').map(c => c.trim()).filter(c => c && c !== 'adventurer'))];
 // A class is only yours once you've earned it. The quests that give them finish with
 // these dungeons' first clears (near enough: the Mage's comes partway through the Briarwood).
-const UNLOCK = { warren: 'warrior', briarwood: 'mage', mine: 'priest', grove: 'druid', cinderdeep: 'pyromancer' };
-const unlocked = () => Object.entries(UNLOCK).filter(([d]) => G.save.clears[d] > 0).map(([, c]) => c);
+// The later ones come from that dungeon's quest: Wren's crew (the Underways), the Marshal, the Lantern-keeper,
+// the Spire climb and the Pale Pack, all counted here at the first clear.
+const UNLOCK = { warren: 'warrior', briarwood: 'mage', mine: 'priest', grove: 'druid', underways: 'rogue', cinderdeep: 'pyromancer',
+  bastion: 'paladin', fen: 'necromancer', spire: 'esotericist', frostfang: 'ranger' };
+// EARLY=rogue,paladin: classes you have from the start, to try one in the early dungeons (and in place of the Warrior).
+const EARLY = (process.env.EARLY || '').split(',').map(c => c.trim()).filter(Boolean);
+const unlocked = () => [...new Set([...EARLY, ...Object.entries(UNLOCK).filter(([d]) => G.save.clears[d] > 0).map(([, c]) => c)])];
 // BUILD's classes first, in its order; a slot they can't fill yet takes any other class you have.
 const fillSlots = () => { const have = unlocked();
   G.save.active = [...BUILD.filter(c => have.includes(c)), ...have.filter(c => !BUILD.includes(c))].slice(0, g.slotCount(G.save)); };
@@ -246,7 +281,8 @@ const PLAN = process.env.TALENTS ? process.env.TALENTS.split(',').map(x => { con
 // class beside it ("1 gap") or alone ("2 gaps"), in this dungeon and the ones before
 // it. Reports how often each dungeon is cleared and the trial's condition met.
 const TR = {}; // TR[cls][config][dungeon] = [tries, clears, conditionMet]
-const TRIAL_COND = { warrior: r => !r.potionsUsed, mage: r => r.bossSpell, pyromancer: r => r.bossBurning, priest: r => !r.lowHp };
+const TRIAL_COND = { warrior: r => !r.potionsUsed, mage: r => r.bossSpell, pyromancer: r => r.bossBurning, priest: r => !r.lowHp, druid: r => r.bossRooted,
+  rogue: r => r.bossClose, paladin: r => r.bossGuarded, necromancer: r => (r.bossAllies || 0) >= 3, esotericist: r => !r.manaPotions, ranger: r => r.bossFar };
 function trialsAt(cur) {
   const order = []; for (let d = Object.keys(D.dungeons).find(id => !D.dungeons[id].requires); d; d = Object.keys(D.dungeons).find(id => D.dungeons[id].requires === d)) order.push(d);
   const cands = order.slice(0, order.indexOf(cur) + 1).slice(-4), snap = JSON.stringify(G.save), lvl = +(process.env.TRIALLVL || 8);

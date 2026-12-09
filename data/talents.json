@@ -1257,6 +1257,1046 @@
           }
         ]
       ]
+    },
+    "rogue": {
+      "levels": [
+        1,
+        3,
+        5,
+        8,
+        12,
+        16,
+        20
+      ],
+      "tiers": [
+        [
+          {
+            "id": "sharpedges",
+            "name": "Sharp Edges",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% crit chance per rank.",
+            "sum": "+{2}% crit chance total"
+          },
+          {
+            "id": "ruthless",
+            "name": "Ruthless",
+            "ranks": 3,
+            "per": {
+              "backstab.power": 0.15
+            },
+            "desc": "Backstab hits 15% harder per rank.",
+            "sum": "{15}% harder total"
+          }
+        ],
+        [
+          {
+            "id": "coldblood",
+            "name": "Cold Blood",
+            "ranks": 3,
+            "per": {
+              "shadowstep.cooldown": -1
+            },
+            "desc": "Shadowstep comes back 1 turn sooner per rank.",
+            "sum": "{1 turn} sooner total"
+          },
+          {
+            "id": "opportunist",
+            "name": "Opportunist",
+            "ranks": 3,
+            "per": {
+              "cutthroat": 1
+            },
+            "desc": "Cutthroat gives 1 more mana per rank.",
+            "sum": "+{1} mana total"
+          },
+          {
+            "id": "quickhands",
+            "name": "Quick Hands",
+            "ranks": 1,
+            "per": {
+              "backstab.mana": -1
+            },
+            "desc": "Backstab costs 1 less mana.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "longmark",
+            "name": "Lingering Mark",
+            "ranks": 3,
+            "per": {
+              "markdeath.mark.turns": 2
+            },
+            "desc": "Mark for Death lasts 2 turns longer per rank.",
+            "sum": "{2 turn} longer total"
+          },
+          {
+            "id": "serrated",
+            "name": "Serrated",
+            "ranks": 3,
+            "per": {
+              "bleed": 1
+            },
+            "desc": "Backstab and Fan of Knives make what they hit Bleed for 1 damage a turn per rank, for 4 turns.",
+            "sum": "{1} damage a turn total"
+          },
+          {
+            "id": "bloodletting",
+            "name": "Bloodletting",
+            "ranks": 1,
+            "per": {
+              "bleedCounts": 1
+            },
+            "desc": "An enemy that dies while Bleeding counts for Cutthroat wherever it is.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "exposed",
+            "name": "Exposed",
+            "ranks": 3,
+            "per": {
+              "markdeath.mark.pct": 10
+            },
+            "desc": "Marked enemies take 10% more damage from you per rank.",
+            "sum": "{10}% more total"
+          },
+          {
+            "id": "whirl",
+            "name": "Whirling Blades",
+            "ranks": 3,
+            "per": {
+              "fan.mana": -1
+            },
+            "desc": "Fan of Knives costs 1 less mana per rank.",
+            "sum": "{1} less total"
+          },
+          {
+            "id": "ambush",
+            "name": "Ambush",
+            "ranks": 1,
+            "per": {
+              "shadowstep.stun": 1
+            },
+            "desc": "Shadowstep dazes the enemy you step behind for 1 turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "deepcuts",
+            "name": "Deep Cuts",
+            "ranks": 3,
+            "per": {
+              "fan.power": 0.15
+            },
+            "desc": "Fan of Knives hits 15% harder per rank.",
+            "sum": "{15}% harder total"
+          },
+          {
+            "id": "swiftdeath",
+            "name": "Swift Death",
+            "ranks": 3,
+            "per": {
+              "spree.spree.turns": 2
+            },
+            "desc": "Killing Spree lasts 2 turns longer per rank.",
+            "sum": "{2 turn} longer total"
+          },
+          {
+            "id": "openseason",
+            "name": "Open Season",
+            "ranks": 1,
+            "per": {
+              "markdeath.mana": -3,
+              "markdeath.cooldown": -4
+            },
+            "desc": "Mark for Death costs no mana and comes back 4 turns sooner.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "nimble",
+            "name": "Nimble",
+            "ranks": 3,
+            "per": {
+              "dodge": 0.02
+            },
+            "desc": "+2% dodge chance per rank.",
+            "sum": "+{2}% dodge chance total"
+          },
+          {
+            "id": "exploit",
+            "name": "Exploit",
+            "ranks": 3,
+            "per": {
+              "unawarePct": 0.2
+            },
+            "desc": "Every hit on an enemy that isn't paying attention to you does 20% more per rank.",
+            "sum": "{20}% more total"
+          },
+          {
+            "id": "ghoststep",
+            "name": "Ghost Step",
+            "ranks": 1,
+            "per": {
+              "freeStep": 1
+            },
+            "desc": "Shadowstep doesn't take a turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "assassin",
+            "name": "Assassin",
+            "ranks": 1,
+            "per": {
+              "assassin": 1
+            },
+            "desc": "Capstone. Cutthroat gives double mana, and your first hit after a Shadowstep is always a critical hit.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "paladin": {
+      "levels": [
+        1,
+        3,
+        5,
+        8,
+        12,
+        16,
+        20
+      ],
+      "tiers": [
+        [
+          {
+            "id": "fortitude",
+            "name": "Fortitude",
+            "ranks": 3,
+            "per": {
+              "maxHp": 5
+            },
+            "desc": "+5 max Health per rank.",
+            "sum": "+{5} max Health total"
+          },
+          {
+            "id": "righteous",
+            "name": "Righteous",
+            "ranks": 3,
+            "per": {
+              "holystrike.power": 0.15
+            },
+            "desc": "Holy Strike hits 15% harder per rank.",
+            "sum": "{15}% harder total"
+          }
+        ],
+        [
+          {
+            "id": "deepwell",
+            "name": "Deep Well",
+            "ranks": 3,
+            "per": {
+              "overflow": 0.1
+            },
+            "desc": "Overflow holds 10% more of your max Health as Guard per rank.",
+            "sum": "{10}% more total"
+          },
+          {
+            "id": "mercy",
+            "name": "Mercy",
+            "ranks": 3,
+            "per": {
+              "layonhands.cooldown": -2
+            },
+            "desc": "Lay on Hands comes back 2 turns sooner per rank.",
+            "sum": "{2 turn} sooner total"
+          },
+          {
+            "id": "watchful",
+            "name": "Watchful",
+            "ranks": 1,
+            "per": {
+              "floorGuard": 0.1
+            },
+            "desc": "Start each floor with Guard equal to 10% of your max Health.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "devotion",
+            "name": "Devotion",
+            "ranks": 3,
+            "per": {
+              "aura.aura.heal": 1
+            },
+            "desc": "Aura of Devotion heals 1 more per rank.",
+            "sum": "+{1} total"
+          },
+          {
+            "id": "steadfast",
+            "name": "Steadfast",
+            "ranks": 3,
+            "per": {
+              "aura.aura.turns": 3
+            },
+            "desc": "Aura of Devotion lasts 3 turns longer per rank.",
+            "sum": "{3 turn} longer total"
+          },
+          {
+            "id": "retribution",
+            "name": "Retribution",
+            "ranks": 1,
+            "per": {
+              "retribution": 3
+            },
+            "desc": "While Aura of Devotion is up, anything that hits you up close takes 3 damage, plus your spell damage.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "heavyshield",
+            "name": "Heavy Shield",
+            "ranks": 3,
+            "per": {
+              "shieldslam.power": 0.2
+            },
+            "desc": "Shield Slam hits 20% harder per rank.",
+            "sum": "{20}% harder total"
+          },
+          {
+            "id": "gleaming",
+            "name": "Gleaming Shield",
+            "ranks": 3,
+            "per": {
+              "guardPct": 0.1
+            },
+            "desc": "+10% Guard from everything per rank.",
+            "sum": "+{10}% Guard total"
+          },
+          {
+            "id": "zealot",
+            "name": "Zealot",
+            "ranks": 1,
+            "per": {
+              "holystrike.mana": -3
+            },
+            "desc": "Holy Strike costs no mana.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "wrathful",
+            "name": "Wrathful",
+            "ranks": 3,
+            "per": {
+              "wrath.healPer": 1
+            },
+            "desc": "Holy Wrath heals 1 more for each enemy it hits, per rank.",
+            "sum": "+{1} total"
+          },
+          {
+            "id": "sacred",
+            "name": "Sacred",
+            "ranks": 3,
+            "per": {
+              "spellAll": 1
+            },
+            "desc": "+1 spell damage per rank.",
+            "sum": "+{1} spell damage total"
+          },
+          {
+            "id": "beacon",
+            "name": "Beacon",
+            "ranks": 1,
+            "per": {
+              "layMana": 0.25
+            },
+            "desc": "Lay on Hands also gives you back a quarter of your max mana.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "unyielding",
+            "name": "Unyielding",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "everdevoted",
+            "name": "Ever Devoted",
+            "ranks": 3,
+            "per": {
+              "aura.cooldown": -3
+            },
+            "desc": "Aura of Devotion comes back 3 turns sooner per rank.",
+            "sum": "{3 turn} sooner total"
+          },
+          {
+            "id": "hallowed",
+            "name": "Hallowed",
+            "ranks": 1,
+            "per": {
+              "wrath.stun": 1
+            },
+            "desc": "Holy Wrath dazes whatever it hits for 1 turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "unbreakable",
+            "name": "Unbreakable",
+            "ranks": 1,
+            "per": {
+              "unbreakable": 1
+            },
+            "desc": "Capstone. Overflow can hold as much Guard as your max Health, and while you hold any Guard you heal 1 Health a turn.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "necromancer": {
+      "levels": [
+        1,
+        3,
+        5,
+        8,
+        12,
+        16,
+        20
+      ],
+      "tiers": [
+        [
+          {
+            "id": "darkpact",
+            "name": "Dark Pact",
+            "ranks": 3,
+            "per": {
+              "spellAll": 1
+            },
+            "desc": "+1 spell damage per rank.",
+            "sum": "+{1} spell damage total"
+          },
+          {
+            "id": "gravedust",
+            "name": "Grave Dust",
+            "ranks": 3,
+            "per": {
+              "maxMana": 3
+            },
+            "desc": "+3 max mana per rank.",
+            "sum": "+{3} max mana total"
+          }
+        ],
+        [
+          {
+            "id": "sturdybones",
+            "name": "Sturdy Bones",
+            "ranks": 3,
+            "per": {
+              "raise.summon.hp": 0.45
+            },
+            "desc": "Your Skeletons have 30% more Health per rank.",
+            "sum": "{30}% more total"
+          },
+          {
+            "id": "restless",
+            "name": "Restless",
+            "ranks": 3,
+            "per": {
+              "raise.summon.turns": 5
+            },
+            "desc": "Your Skeletons last 5 turns longer per rank.",
+            "sum": "{5 turn} longer total"
+          },
+          {
+            "id": "graverobber",
+            "name": "Grave Robber",
+            "ranks": 1,
+            "per": {
+              "raise.summon.max": 1
+            },
+            "desc": "You can have one more Skeleton from Raise Dead.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "sharpbones",
+            "name": "Sharp Bones",
+            "ranks": 3,
+            "per": {
+              "raise.summon.dmg": 0.16
+            },
+            "desc": "Your Skeletons hit 20% harder per rank.",
+            "sum": "{20}% harder total"
+          },
+          {
+            "id": "splinter",
+            "name": "Splinter",
+            "ranks": 3,
+            "per": {
+              "bonespear.damage": 1
+            },
+            "desc": "Bone Spear does 1 more damage per rank.",
+            "sum": "+{1} damage total"
+          },
+          {
+            "id": "finalgift",
+            "name": "Final Gift",
+            "ranks": 1,
+            "per": {
+              "finalGift": 4
+            },
+            "desc": "When one of your Skeletons falls apart, it bursts for 4 damage, plus your spell damage, on every enemy next to it.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "volatile",
+            "name": "Volatile",
+            "ranks": 3,
+            "per": {
+              "explode.damage": 2
+            },
+            "desc": "Corpse Explosion does 2 more damage per rank.",
+            "sum": "+{2} damage total"
+          },
+          {
+            "id": "shallowgraves",
+            "name": "Shallow Graves",
+            "ranks": 3,
+            "per": {
+              "corpseTurns": 5
+            },
+            "desc": "Corpses last 5 turns longer per rank.",
+            "sum": "{5 turn} longer total"
+          },
+          {
+            "id": "bonearchers",
+            "name": "Bone Archers",
+            "ranks": 1,
+            "per": {
+              "boneArchers": 4
+            },
+            "desc": "Your Skeletons shoot at enemies up to 4 tiles away when nothing's next to them.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "bonewall",
+            "name": "Bone Wall",
+            "ranks": 3,
+            "per": {
+              "bonearmor.wardPer": 1
+            },
+            "desc": "Bone Armor gives 1 more Guard for each summon, per rank.",
+            "sum": "+{1} total"
+          },
+          {
+            "id": "rabble",
+            "name": "Rabble",
+            "ranks": 3,
+            "per": {
+              "army.army.turns": 3
+            },
+            "desc": "Army of the Dead lasts 3 turns longer per rank.",
+            "sum": "{3 turn} longer total"
+          },
+          {
+            "id": "grimharvest",
+            "name": "Grim Harvest",
+            "ranks": 1,
+            "per": {
+              "explode.healPer": 2
+            },
+            "desc": "Corpse Explosion heals you 2 for each enemy it hits.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "deathly",
+            "name": "Deathly",
+            "ranks": 3,
+            "per": {
+              "spellPct": 0.05
+            },
+            "desc": "+5% spell damage per rank.",
+            "sum": "+{5}% spell damage total"
+          },
+          {
+            "id": "unliving",
+            "name": "Unliving",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4,
+              "maxMana": 2
+            },
+            "desc": "+4 max Health and +2 max mana per rank.",
+            "sum": "+{4} max Health and +{2} max mana total"
+          },
+          {
+            "id": "boneprison",
+            "name": "Bone Prison",
+            "ranks": 1,
+            "per": {
+              "bonespear.root": 1
+            },
+            "desc": "Bone Spear Roots everything it hits for 1 turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "lordofdead",
+            "name": "Lord of the Dead",
+            "ranks": 1,
+            "per": {
+              "summonSpell": 1,
+              "raise.summon.turns": 1000
+            },
+            "desc": "Capstone. Your summons add your spell damage to every hit, and Skeletons from Raise Dead stay until they die.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "esotericist": {
+      "levels": [
+        1,
+        3,
+        5,
+        8,
+        12,
+        16,
+        20
+      ],
+      "tiers": [
+        [
+          {
+            "id": "studious",
+            "name": "Studious",
+            "ranks": 3,
+            "per": {
+              "maxMana": 3
+            },
+            "desc": "+3 max mana per rank.",
+            "sum": "+{3} max mana total"
+          },
+          {
+            "id": "obscurelore",
+            "name": "Obscure Lore",
+            "ranks": 3,
+            "per": {
+              "spellAll": 1
+            },
+            "desc": "+1 spell damage per rank.",
+            "sum": "+{1} spell damage total"
+          }
+        ],
+        [
+          {
+            "id": "insight",
+            "name": "Insight",
+            "ranks": 3,
+            "per": {
+              "freshMind": 1
+            },
+            "desc": "Fresh Mind gives 1 more mana per rank.",
+            "sum": "+{1} mana total"
+          },
+          {
+            "id": "longrecall",
+            "name": "Long Recall",
+            "ranks": 3,
+            "per": {
+              "recollection.recall.max": 2
+            },
+            "desc": "Recollection can build up 2 more damage per rank.",
+            "sum": "+{2} total"
+          },
+          {
+            "id": "shortmemory",
+            "name": "Short Memory",
+            "ranks": 1,
+            "per": {
+              "memory": -1
+            },
+            "desc": "Only your last 2 abilities count as recent, not your last 3.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "palimpsest",
+            "name": "Palimpsest",
+            "ranks": 3,
+            "per": {
+              "cleanslate.cooldown": -2
+            },
+            "desc": "Clean Slate comes back 2 turns sooner per rank.",
+            "sum": "{2 turn} sooner total"
+          },
+          {
+            "id": "refrain",
+            "name": "Refrain",
+            "ranks": 3,
+            "per": {
+              "reprise.cooldown": -1
+            },
+            "desc": "Reprise comes back 1 turn sooner per rank.",
+            "sum": "{1 turn} sooner total"
+          },
+          {
+            "id": "encore",
+            "name": "Encore",
+            "ranks": 1,
+            "per": {
+              "reprise.reprise": 1
+            },
+            "desc": "Reprise covers your next two abilities, not just one.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "chorus",
+            "name": "Chorus",
+            "ranks": 3,
+            "per": {
+              "litany.damage": 1
+            },
+            "desc": "Litany's hits do 1 more damage per rank.",
+            "sum": "+{1} damage total"
+          },
+          {
+            "id": "mnemonic",
+            "name": "Mnemonic Ward",
+            "ranks": 3,
+            "per": {
+              "freshWard": 1
+            },
+            "desc": "Every fresh ability also gives you 1 Guard per rank.",
+            "sum": "+{1} Guard total"
+          },
+          {
+            "id": "antiphon",
+            "name": "Antiphon",
+            "ranks": 1,
+            "per": {
+              "litany.litany": 1
+            },
+            "desc": "Litany hits one more time.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "ritualist",
+            "name": "Ritualist",
+            "ranks": 3,
+            "per": {
+              "rite.rite.max": 3
+            },
+            "desc": "Forgotten Rite can build up 3 more damage per rank.",
+            "sum": "+{3} total"
+          },
+          {
+            "id": "eidetic",
+            "name": "Eidetic",
+            "ranks": 3,
+            "per": {
+              "spellPct": 0.05
+            },
+            "desc": "+5% spell damage per rank.",
+            "sum": "+{5}% spell damage total"
+          },
+          {
+            "id": "tabularasa",
+            "name": "Tabula Rasa",
+            "ranks": 1,
+            "per": {
+              "slateCd": 3
+            },
+            "desc": "Clean Slate also brings every recharging ability 3 turns closer.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "deepmind",
+            "name": "Deep Mind",
+            "ranks": 3,
+            "per": {
+              "maxMana": 4
+            },
+            "desc": "+4 max mana per rank.",
+            "sum": "+{4} max mana total"
+          },
+          {
+            "id": "novelty",
+            "name": "Novelty",
+            "ranks": 3,
+            "per": {
+              "freshPct": 0.05
+            },
+            "desc": "Fresh abilities do 5% more damage per rank.",
+            "sum": "{5}% more total"
+          },
+          {
+            "id": "flow",
+            "name": "Flow",
+            "ranks": 1,
+            "per": {
+              "freshCd": 1
+            },
+            "desc": "A fresh ability with a cooldown comes back 1 turn sooner.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "unrepeated",
+            "name": "The Unrepeated",
+            "ranks": 1,
+            "per": {
+              "unrepeated": 1
+            },
+            "desc": "Capstone. Fresh Mind gives double mana, and fresh abilities do 20% more damage.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "ranger": {
+      "levels": [
+        1,
+        3,
+        5,
+        8,
+        12,
+        16,
+        20
+      ],
+      "tiers": [
+        [
+          {
+            "id": "eagleeye",
+            "name": "Eagle Eye",
+            "ranks": 3,
+            "per": {
+              "aimed.range": 1
+            },
+            "desc": "Aimed Shot reaches 1 tile farther per rank.",
+            "sum": "{1 tile} farther total"
+          },
+          {
+            "id": "steadyhand",
+            "name": "Steady Hand",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% crit chance per rank.",
+            "sum": "+{2}% crit chance total"
+          }
+        ],
+        [
+          {
+            "id": "strongsnares",
+            "name": "Strong Snares",
+            "ranks": 3,
+            "per": {
+              "snare.trap.root": 1
+            },
+            "desc": "Snare Trap holds 1 turn longer per rank.",
+            "sum": "{1 turn} longer total"
+          },
+          {
+            "id": "trapper",
+            "name": "Trapper",
+            "ranks": 3,
+            "per": {
+              "snare.trap.max": 1
+            },
+            "desc": "You can have 1 more trap out per rank.",
+            "sum": "+{1} total"
+          },
+          {
+            "id": "hairtrigger",
+            "name": "Hair Trigger",
+            "ranks": 1,
+            "per": {
+              "snare.mana": -3,
+              "snare.cooldown": -2
+            },
+            "desc": "Snare Trap costs no mana and comes back 2 turns sooner.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "longshot",
+            "name": "Long Shot",
+            "ranks": 3,
+            "per": {
+              "farPct": 0.05
+            },
+            "desc": "Your hits do 5% more damage to enemies 3 or more tiles away, per rank.",
+            "sum": "{5}% more total"
+          },
+          {
+            "id": "barbed",
+            "name": "Barbed Arrows",
+            "ranks": 3,
+            "per": {
+              "volley.power": 0.1
+            },
+            "desc": "Volley hits 10% harder per rank.",
+            "sum": "{10}% harder total"
+          },
+          {
+            "id": "pindown",
+            "name": "Pin Down",
+            "ranks": 1,
+            "per": {
+              "aimed.root": 1
+            },
+            "desc": "Aimed Shot Roots what it hits for 1 turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "deadlyaim",
+            "name": "Deadly Aim",
+            "ranks": 3,
+            "per": {
+              "aimed.power": 0.15
+            },
+            "desc": "Aimed Shot hits 15% harder per rank.",
+            "sum": "{15}% harder total"
+          },
+          {
+            "id": "fleet",
+            "name": "Fleet",
+            "ranks": 3,
+            "per": {
+              "disengage.cooldown": -2
+            },
+            "desc": "Disengage comes back 2 turns sooner per rank.",
+            "sum": "{2 turn} sooner total"
+          },
+          {
+            "id": "rainofarrows",
+            "name": "Rain of Arrows",
+            "ranks": 1,
+            "per": {
+              "volley.radius": 1
+            },
+            "desc": "Volley covers a 5x5 area.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "bodkin",
+            "name": "Bodkin Points",
+            "ranks": 3,
+            "per": {
+              "piercingshot.power": 0.15
+            },
+            "desc": "Piercing Shot hits 15% harder per rank.",
+            "sum": "{15}% harder total"
+          },
+          {
+            "id": "predator",
+            "name": "Predator",
+            "ranks": 3,
+            "per": {
+              "dodge": 0.02
+            },
+            "desc": "+2% dodge chance per rank.",
+            "sum": "+{2}% dodge chance total"
+          },
+          {
+            "id": "blasttrap",
+            "name": "Blast Trap",
+            "ranks": 1,
+            "per": {
+              "trapBlast": 1
+            },
+            "desc": "Snare Trap also hits everything next to the enemy that sets it off.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "keenedge",
+            "name": "Keen Edge",
+            "ranks": 3,
+            "per": {
+              "damage": 1
+            },
+            "desc": "+1 weapon damage per rank.",
+            "sum": "+{1} weapon damage total"
+          },
+          {
+            "id": "fieldcraft",
+            "name": "Fieldcraft",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "windrunner",
+            "name": "Wind Runner",
+            "ranks": 1,
+            "per": {
+              "disengage.range": 2,
+              "disengage.mana": -3
+            },
+            "desc": "Disengage jumps 2 tiles farther and costs no mana.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "deadeye",
+            "name": "Deadeye",
+            "ranks": 1,
+            "per": {
+              "deadeye": 1
+            },
+            "desc": "Capstone. Every third hit you land on an enemy 3 or more tiles away is a critical hit.",
+            "milestone": true
+          }
+        ]
+      ]
     }
   },
   "perTier": 3

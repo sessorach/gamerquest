@@ -2,7 +2,7 @@
 import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
-import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
+import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
   interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
@@ -91,7 +91,8 @@ function townMove(dx, dy) {
   else if (f && f.gives && !G.save.quests[f.gives]) {
     const s = G.save; accept(s, f.gives); writeSave(s);
     t.say = { x: f.x, y: f.y, name: f.name, text: f.offer };
-    t.msg = `New quest: ${D.quests[f.gives].name}.${t.gate && !gateShut(s) ? ' The gate on the north road is open.' : ''}`;
+    const took = D.quests[f.gives].takeGold;
+    t.msg = `New quest: ${D.quests[f.gives].name}.${took ? ` You're ${took} gold lighter.` : ''}${t.gate && !gateShut(s) ? ' The gate on the north road is open.' : ''}`;
     if (t.gate && !gateShut(s)) { t.block[t.gate.y * t.w + t.gate.x] = 0; t.gate = null; }
     refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
   }
@@ -319,7 +320,7 @@ function guideHtml() {
       'Hold <kbd>F</kbd> or the Auto button and the game plays for you: it fights anything in sight, explores, picks things up, and once the floor is done it walks you to the stairs. Let go to stop. Set Mode to Idle in the menu and one tap is enough: it plays the whole dungeon, takes the stairs and the way home, and stops if you fall or press a key. The menu also sets when Auto drinks a potion or reads an Escape Scroll. Under Auto abilities in the menu, you can also give it a list of abilities to use, in order, whenever they\'re ready and something\'s in range. On a phone, press and hold any button on the bar to see what it does.'])
     + sec('Health and mana', [
       'Health doesn\'t come back on its own. Potions, heals and a few talents are all you get.',
-      'Mana comes back a little each time you take the stairs down or level up. The rest comes from your classes, since a Warrior makes mana by getting hit and a Mage by landing spells, plus a few abilities and staves. Waiting around never makes any.',
+      'Mana comes back a little each time you take the stairs down or level up. The rest comes from engine classes. A Warrior makes mana by getting hit, a Rogue by killing up close, an Esotericist by using things it hasn\'t used lately. Staves and a few abilities give a little too. Waiting never makes any.',
       'Guard takes damage before your Health does.'])
     + sec('Fighting', [
       'Armor knocks a share off every hit you take, up to 60%. Monsters above your level get more of each hit through, and every hit does at least 1.',
@@ -701,7 +702,7 @@ function abilityNumbers(a, st) {
     out.push(`${a.summon.name}: ${Math.round(m.hp * a.summon.hp)} Health, bites for ${range(m.damage.map(d => Math.max(1, Math.round(d * a.summon.dmg)) + add))}`);
   }
   if (a.thorns) out.push(`Thorns ${a.thorns.dmg + bonus}${bonus ? ` (${a.thorns.dmg} base, +${bonus} spell damage)` : ''}`);
-  if (a.ward) { const w = Math.round((a.ward + bonus) * (1 + (st?.tal?.guardPct || 0))); out.push(st && w !== a.ward ? `Guard ${w} (${a.ward} base${bonus ? `, +${bonus} spell damage` : ''}${st.tal?.guardPct ? `, +${Math.round(st.tal.guardPct * 100)}% Guard` : ''})` : `Guard ${a.ward}`); }
+  if (a.ward) { const w = Math.round((a.ward + bonus) * (1 + (st?.tal?.guardPct || 0))); out.push((st && w !== a.ward ? `Guard ${w} (${a.ward} base${bonus ? `, +${bonus} spell damage` : ''}${st.tal?.guardPct ? `, +${Math.round(st.tal.guardPct * 100)}% Guard` : ''})` : `Guard ${a.ward}`) + (a.wardPer ? `, +${a.wardPer} per summon` : '')); }
   return out.join(' · ');
 }
 
@@ -842,6 +843,21 @@ function showRun() {
 }
 
 function abilities() { return barAbilities(G.save, G.stats); }
+// The newer classes' effects in the HUD: the Paladin's Aura and Divine Shield,
+// the Rogue's Killing Spree, the Ranger's traps, and what the Esotericist remembers using.
+function statusMore(r) {
+  const named = id => G.stats.abilities.find(a => a.id === id)?.name || id;
+  return [r.aura && `<span class="status regen">Aura ${r.aura.turns - 1}</span>`,
+    r.divine && `<span class="status ward">Divine Shield ${r.divine.turns - 1}</span>`,
+    r.spree && `<span class="status blood">Killing Spree ${r.spree.turns - 1}</span>`,
+    r.reprise > 0 && `<span class="status mind">Reprise${r.reprise > 1 ? ` ×${r.reprise}` : ''}</span>`,
+    r.perfect && `<span class="status mind">Perfect Recall ${r.perfect.turns - 1}</span>`,
+    r.traps?.length && `<span class="status regen">Traps ${r.traps.length}</span>`,
+    G.stats.freshMind && r.recent?.length && `<span class="status mind" title="Using any of these again gives no Fresh Mind mana">Recent: ${r.recent.map(id => esc(named(id))).join(', ')}</span>`,
+  ].filter(Boolean).join('');
+}
+// In a run, the bar shows what an ability costs right now (free under Reprise).
+const runSub = a => a.locked ? abSub(a) : costOf(a) !== a.mana ? 'free' : `${a.mana} mp`;
 
 function draw() {
   const r = G.run;
@@ -852,7 +868,7 @@ function draw() {
     <div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
     <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => `<span style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * xpProg(id).frac}%"></i></span>`).join('')}</div>
-    ${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}
+    ${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${statusMore(r)}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button></div>`;
   if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date
@@ -863,9 +879,11 @@ function draw() {
   $('bar').innerHTML = bar.slice(0, last + 1).map((a, i) => {
     if (!a) return `<span class="ab gap"><kbd>${i + 1}</kbd></span>`;
     const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = !affordable(a);
-    return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${targeting === a || (a.toggle && r[a.toggle]) ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"
+    // The Esotericist: an ability used lately gives no Fresh Mind mana, so it's marked stale.
+    const stale = st.freshMind && a.mana > 0 && !a.locked && !isFresh(a);
+    return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${stale ? 'stale' : ''} ${targeting === a || (a.toggle && r[a.toggle]) ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"${stale ? ' title="Used lately: no Fresh Mind mana"' : ''}
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
-      <small>${abSub(a)}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
+      <small>${runSub(a)}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found. Only works with no enemies in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
