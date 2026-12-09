@@ -228,6 +228,7 @@ function heal(n) {
 
 export function startRun(dungeonId) {
   const s = G.save;
+  if (s.smith) s.smith.rerolls = 0; // the smith's reroll price starts over
   G.stats = computeStats(s);
   G.run = {
     dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, over: false, log: [], fx: [],

@@ -1849,3 +1849,10 @@ The designer's list, all done:
   as before. Meant for farming a dungeon you can clear easily.
 - Monster ramp is now 4.5% Health and damage a level past 14 (was 3%
   past 11).
+- **Shop streamlined (designer call).** No more gambling or reforging. The
+  smith stocks one item for each slot (weapon, offhand, helmet, chest,
+  gloves, boots, ring, amulet), rarity rolled the usual way, new after
+  every run. The gold sink is rerolling the whole stock: 10g + 2g per
+  item level, times 1.6 for each reroll since you last headed out
+  (16g, 26g, 41g, 66g... at item level 3). Numbers in data/town.json
+  "smith".

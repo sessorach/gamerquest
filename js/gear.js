@@ -32,7 +32,7 @@ export function wear(equip, it, slot) {
 }
 
 // luck (from talents) makes every rarity above normal that much more likely: 0.2 = 20%.
-// slot, if given, limits the roll to bases for that slot (the smith's gambling).
+// slot, if given, limits the roll to bases for that slot (the smith's one-per-slot stock).
 export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null) {
   const g = D.gear, order = Object.keys(g.rarity);
   const weights = Object.fromEntries(order.filter(k => order.indexOf(k) >= order.indexOf(minRarity))
@@ -66,10 +66,6 @@ function rollAffixes(item) {
   item.name = nameFor(item);
 }
 
-// Reforging: same base, rarity and item level, new bonuses. Uniques and plain
-// items have nothing to reroll.
-export const canReforge = it => (it.rarity === 'magic' || it.rarity === 'rare');
-export function reforge(it) { if (canReforge(it)) rollAffixes(it); return it; }
 
 export function makeUnique(id, ilvl) {
   const u = D.gear.uniques[id], b = D.gear.bases[u.base];

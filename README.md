@@ -166,3 +166,4 @@ Settled the core design, then built a first playable dungeon run.
 - Tiers 4 and 5 of each class tree now have milestones that change how you play (Blood Price, Berserker, Mana Shield, Spellblade, Lifebond, Judgment, Fire Eater, Firebrand), and capstones are stronger.
 - Every talent tier now has 6 points of talents to choose from. A talent shows its running total once you've put a point in it, and Reset all clears every tree at once.
 - Auto can now use your abilities: switch on Auto abilities in the Menu and choose which ones, in order.
+- The smith now has one item for each slot, and you can pay to reroll the whole stock. Each reroll costs more until your next run. Gambling and reforging are gone.

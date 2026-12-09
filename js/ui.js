@@ -11,8 +11,8 @@ const settings = loadSettings();
 let settingsOpen = false;
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
-import { restock, smithIlvl, buyPrice, gamblePrice, reforgePrice, buy, gamble, reforgeItem } from './smith.js';
-import { itemLines, rarityColor, sellPrice, slotsFor, equipSlots, canReforge, wear, twoHanded } from './gear.js';
+import { restock, smithIlvl, buyPrice, rerollPrice, buy, reroll } from './smith.js';
+import { itemLines, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded } from './gear.js';
 import { armorCut } from './scale.js';
 import { straightPath } from './path.js';
 
@@ -121,7 +121,7 @@ function closePlace() { place = null; $('modal').hidden = true; $('modal').class
 function renderPlace() {
   const p = place, body = {
     home: homeHtml,
-    market: () => { const m = smithHtml(); return `<div class="hcols market"><div><h3>Potions and scrolls</h3>${shopHtml()}${m.gamble}</div><div>${m.sale}</div><div>${m.reforge}</div></div>`; }, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
+    market: () => `<div class="hcols market"><div><h3>Potions and scrolls</h3>${shopHtml()}</div><div>${smithHtml()}</div></div>`, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
     hall: hallHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
@@ -286,24 +286,15 @@ function sellAllHtml() {
 }
 
 const SLOT_NAMES = { weapon: 'Weapon', offhand: 'Offhand', helmet: 'Helmet', chest: 'Chest', gloves: 'Gloves', boots: 'Boots', ring: 'Left ring', ring2: 'Right ring', amulet: 'Amulet' };
-// A kind of item, where it differs from the slot's name (filters, gambling).
+// A kind of item, where it differs from the slot's name (the cottage's filters).
 const KIND_NAMES = { ring: 'Ring' };
 function smithHtml() {
-  const s = G.save, stock = s.smith.stock, gp = gamblePrice(s);
-  const worn = Object.entries(s.equip).map(([slot, it]) => ({ it, where: `equipped · ${SLOT_NAMES[slot].toLowerCase()}` }));
-  const mine = [...worn, ...s.stash.map(it => ({ it, where: 'stash' }))].filter(({ it }) => canReforge(it));
-  const sale = `<h3>For sale <span class="muted">· new stock after every run · item level ${smithIlvl(s)}</span></h3>
+  const s = G.save, stock = s.smith.stock, rp = rerollPrice(s);
+  return `<h3>For sale <span class="muted">· one for each slot · item level ${smithIlvl(s)}</span></h3>
+    <div class="row"><button data-reroll="1" ${s.gold < rp ? 'disabled' : ''}>Reroll the stock · ${rp}g</button>
+      <span class="muted small grow">New stock every time you come back from a dungeon. Each reroll costs more, until you next head out.</span></div>
     ${stock.length ? '<div class="stock">' + stock.map(it => `<div class="gear">${itemHtml(it, `<button data-smbuy="${esc(it.uid)}" ${s.gold < buyPrice(it) ? 'disabled' : ''}>Buy · ${buyPrice(it)}g</button>`, compares(it))}</div>`).join('') + '</div>'
-      : '<p class="muted small">Sold out. The smith restocks while you\'re off in a dungeon.</p>'}`;
-  const gamble = `<h3>Gamble <span class="muted">· ${gp}g a try</span></h3>
-    <p class="muted small">Pick a slot and pay for whatever the smith has wrapped up for it. It's always magic or better, now and then rare, and once in a while unique. No refunds.</p>
-    <div class="chips">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${esc(sl)}" ${s.gold < gp ? 'disabled' : ''}>${esc(KIND_NAMES[sl] || SLOT_NAMES[sl] || sl)}</button>`).join('')}</div>`;
-  const reforge = `<h3>Reforge</h3>
-    <p class="muted small">The smith rerolls the bonuses on a magic or rare item and leaves its base and item level alone. What comes out is what you get, even when it's worse than what went in.</p>
-    ${mine.length ? mine.map(({ it, where }) => `<div class="row"><span class="grow"><b style="color:${esc(rarityColor(it))}">${esc(it.name)}</b><br><span class="muted small">${esc(where)} · item level ${it.ilvl || 1}</span></span>
-      <button data-reforge="${esc(it.uid)}" ${s.gold < reforgePrice(it) ? 'disabled' : ''}>Reforge · ${reforgePrice(it)}g</button></div>`).join('')
-      : '<p class="muted small">Nothing to reforge yet. Bring home something magic or rare and the smith will happily take your money.</p>'}`;
-  return { sale, gamble, reforge };
+      : '<p class="muted small">Sold out. Reroll, or come back after your next run.</p>'}`;
 }
 
 function helpHtml() {
@@ -338,7 +329,7 @@ function guideHtml() {
       'Changing gear in your bag is free, and the dungeon waits while it\'s open.',
       'You may put a spare one-handed weapon in your off hand. If you do, every basic attack and weapon ability hits twice, the second time with the off hand for 40% of its damage. Each hit can crit. Armor counts against each hit too, so two small hits do less to a well-armored enemy than one big one.',
       'Two-handed weapons take both hands. A greataxe or maul lands one much bigger hit, and a staff is for casters. A tome in the off hand is a smaller dose of what a staff does. A bow turns your basic attack into a shot at any enemy in sight and in range, as long as no wall or bush is in the way.',
-      'Gear is normal, magic, rare or unique. The smith at the market sells it, gambles it, and rerolls the bonuses on magic and rare items.'])
+      'Gear is normal, magic, rare or unique. The smith at the market has one piece for each slot, new every time you come back, and will bring out a whole new lot if you pay. That gets pricier each time, until you next head into a dungeon.'])
     + sec('Classes', [
       'The Adventurer is always with you, and its level is your character level. Every other class comes from a quest. You get a class slot for each dungeon you\'ve cleared, up to 3, and you choose what goes in them at the training hall.',
       'XP is split evenly between the classes in your slots, while your character level gets all of it. A class learns new abilities as it levels, and you pick which ones go on your bar at the training hall.'])
@@ -771,11 +762,7 @@ $('modal').addEventListener('click', e => {
     writeSave(s); refresh(`Sold ${n} item${n === 1 ? '' : 's'} for ${g}g.`); return;
   }
   if (b.dataset.smbuy) { const m = buy(s, b.dataset.smbuy); writeSave(s); refresh(m ? esc(m) : ''); return; }
-  if (b.dataset.gamble) { const g = gamble(s, b.dataset.gamble); writeSave(s); refresh(g ? `${esc(g.msg)}${itemHtml(g.it)}` : ''); return; }
-  if (b.dataset.reforge) {
-    const it = [...Object.values(s.equip), ...s.stash].find(i => i.uid === b.dataset.reforge), m = it && reforgeItem(s, it);
-    writeSave(s); refresh(m ? `${esc(m)}${itemHtml(it)}` : ''); return;
-  }
+  if (b.dataset.reroll) { const m = reroll(s); writeSave(s); refresh(m ? esc(m) : ''); return; }
   if (b.dataset.tadd || b.dataset.tsub) {
     const [tree, id] = (b.dataset.tadd || b.dataset.tsub).split(':');
     if (b.dataset.tadd && canAdd(s, tree, id, pointsTotal(s, levelFor(s.totalXp)))) addPoint(s, tree, id);

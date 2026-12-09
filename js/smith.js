@@ -1,9 +1,9 @@
-// The smithy in town: a few pieces of gear for sale that change after every
-// run, gambling on an unknown item for a slot, and reforging an item's
-// bonuses. Numbers live in data/town.json under "smith".
+// The smithy in town: one piece of gear for each slot, new every time you
+// come back from a dungeon. Rerolling the whole stock costs gold, more each
+// time, and the price resets when you next head into a dungeon. Numbers live
+// in data/town.json under "smith".
 import { D } from './data.js';
-import { chance } from './rng.js';
-import { makeItem, reforge, canReforge, sellPrice } from './gear.js';
+import { makeItem, sellPrice } from './gear.js';
 
 const S = () => D.town.smith;
 
@@ -16,14 +16,14 @@ export function smithIlvl(s) {
   return best;
 }
 
-export function restock(s) {
+// One item for each slot, rarity rolled the usual way.
+export function restock(s, rerolls = 0) {
   const ilvl = smithIlvl(s);
-  s.smith = { stock: Array.from({ length: S().stock }, () => makeItem(ilvl, chance(S().rareChance) ? 'rare' : 'magic')) };
+  s.smith = { stock: D.gear.slots.map(slot => makeItem(ilvl, 'normal', 0, slot)), rerolls };
 }
 
 export const buyPrice = it => Math.round(sellPrice(it) * S().priceMult);
-export const gamblePrice = s => S().gamble.base + S().gamble.perIlvl * smithIlvl(s);
-export const reforgePrice = it => Math.round((S().reforge.base + S().reforge.perIlvl * it.ilvl) * (it.rarity === 'rare' ? S().reforge.rareMult : 1));
+export const rerollPrice = s => Math.round((S().reroll.base + S().reroll.perIlvl * smithIlvl(s)) * S().reroll.growth ** (s.smith?.rerolls || 0));
 
 // Each returns a message for the player, or null if it couldn't be done.
 export function buy(s, uid) {
@@ -35,20 +35,10 @@ export function buy(s, uid) {
   return `You buy ${it.name}. It's in your cottage.`;
 }
 
-// Gambling: magic or better, with the usual odds of rare and unique above that.
-export function gamble(s, slot) {
-  const price = gamblePrice(s);
+export function reroll(s) {
+  const price = rerollPrice(s);
   if (s.gold < price) return null;
   s.gold -= price;
-  const it = makeItem(smithIlvl(s), 'magic', 0, slot);
-  s.stash.push(it);
-  return { it, msg: `You get ${it.name} (${it.rarity}). It's in your cottage.` };
-}
-
-export function reforgeItem(s, it) {
-  if (!canReforge(it) || s.gold < reforgePrice(it)) return null;
-  s.gold -= reforgePrice(it);
-  const old = it.name;
-  reforge(it);
-  return `${old} is now ${it.name}.`;
+  restock(s, (s.smith?.rerolls || 0) + 1);
+  return `The smith clears the shelves and brings out a new lot for ${price}g.`;
 }
