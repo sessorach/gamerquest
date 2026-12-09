@@ -31,17 +31,20 @@ in DESIGNER_NOTES ("Max level 40", "Unlock order and early pacing").
 | 6 | Cinderdeep | 17-22 | 7 | rooms with fire vents | Pyromancer (moved here) |
 | 7 | The Ashen Bastion | 21-25 | 7 | fortress halls and courtyards | Paladin |
 | 8 | Sallow Fen | 24-29 | 8 | swamp (forest with deep water) | Necromancer |
-| 9 | Galecrown Spire | 28-32 | 8 | a tower, climbing up | Stormcaller |
+| 9 | Galecrown Spire | 28-32 | 8 | a tower, climbing up | the third engine (to pick) |
 | 10 | Frostfang Pass | 31-35 | 9 | open caves, ice | Ranger |
 | 11 | The Deepvault | 34-38 | 10 | vaults, every floor different | quest abilities, uniques |
-| 12 | The Hollow Gate | 37-40 | 10 | the other side | the ending, a unique per class |
+| 12 | The Hollow Gate | 37-40 | 10 | the other side | the story's big moment, a unique per class |
 
 ## Classes in the plan
 
 What each class is for, as it stands (2026-12-09):
-- **Engines** (they generate their own mana): the Rogue is the second
-  engine, and the Stormcaller is drafted as the next one, after the
-  Necromancer.
+- **Engines** (they generate their own mana): the Rogue is the second,
+  making mana off kills and damage. Class #9, after the Necromancer, is
+  the third: the designer wants something strange, still to pick (see
+  "The third engine" below).
+- **With one more engine in, the rest are damage and healing/sustain**
+  classes to mix in (the designer, 2026-12-09).
 - **Healer and sustain:** the Priest, and the Paladin, whose healing
   turns into Guard.
 - **Specialist / summoner:** the Necromancer is the fourth.
@@ -144,7 +147,7 @@ someone's been raising them on purpose.
 - **New tech:** corpses that matter, monsters that come back, healing
   reduction on the player, monsters hidden in water.
 
-### 9. Galecrown Spire (levels 28-32, 8 floors) - Stormcaller
+### 9. Galecrown Spire (levels 28-32, 8 floors) - the third engine
 
 A wizard's tower on a sea cliff, struck by lightning so often it's
 started to like it. You climb instead of going down.
@@ -157,10 +160,10 @@ started to like it. You climb instead of going down.
   marked tiles a turn ahead.
 - **Unlock:** the Stormcaller. The Wandering Scholar's old teacher lives
   at the top and wants proof you're worth teaching.
-- **The Stormcaller as an engine (draft, 2026-12-09):** the designer
-  wants another engine class after the Necromancer, with the Rogue as the
-  second. So the Stormcaller becomes one: its abilities build Static, and
-  spending Static gives mana back and makes the next spell hit harder.
+- **Class #9 is the third engine (designer, 2026-12-09),** something
+  strange. The Stormcaller is a placeholder here: the tower and its
+  unlock story will change to suit whichever engine we pick, and the
+  Stormcaller can move or become a damage class.
 - **New tech:** telegraphed tiles (a warning a turn before the hit),
   wind pushing you, statues that wake up.
 
@@ -192,7 +195,7 @@ The Patron's own vault, under everything, where the seals are kept.
 - **New tech:** a way out partway (a portal every few floors, and the
   next run can start from it), since 10 floors at this level is long.
 
-### 12. The Hollow Gate (levels 37-40, 10 floors) - the ending
+### 12. The Hollow Gate (levels 37-40, 10 floors) - the story's big moment
 
 Whatever the seals held shut, on the far side of the abbey. The Patron
 gets here first.
@@ -201,8 +204,46 @@ gets here first.
 - **Monsters:** Hollow versions of things you've fought (the Hollow
   Abbot was the first), plus a couple of new ones.
 - **Boss:** the Patron, then what the Patron let out.
-- **Rewards:** the ending, and a unique per class.
-- **New tech:** a two-phase boss, and an epilogue in town.
+- **Rewards:** a unique per class. Not an ending: the game carries on
+  afterwards (see "No ending" below).
+- **New tech:** a two-phase boss, and the town changing afterwards.
+
+## No ending: the arena and the endless delve
+
+The designer, 2026-12-09: no set ending, the game should be playable
+indefinitely. The story's last dungeon is a high point, and after it:
+- **A battle arena** (the path south from the market, already penciled
+  in): waves or set fights, with its own rewards. It may still unlock a
+  class.
+- **An infinitely scaling delve:** floors that keep going down, each a
+  little harder than the last, with no bottom. Your deepest floor is the
+  score.
+- Open: how characters keep growing past max level 40 (gear alone, a
+  points system that keeps going, or raising the cap), and what the delve
+  pays that's worth chasing.
+
+## The third engine: ideas
+
+Mana engines so far: the Warrior gets it from being hit, the Mage from
+landing spells, and the Rogue will from kills and damage. Stranger ideas
+for the third, collected 2026-12-09 for the designer to choose from:
+- **Never repeat yourself:** mana each time you use an ability different
+  from the last one; repeating one gives nothing. A bard-like virtuoso
+  that rewards a full, varied ability bar.
+- **Spend gold:** abilities cost gold, not mana, or gold you pick up turns
+  into mana. A coin-mage, and a gold sink for the economy.
+- **Go into debt:** cast with mana you don't have, go below zero, and pay
+  it back in Health over the next turns.
+- **Stand still:** Wait gives mana while an enemy is in sight (today it
+  gives nothing). A monk who bides its time.
+- **Explore:** mana for each tile you step on for the first time. Pushes
+  you onward and punishes sitting in a corridor.
+- **Eat your loot:** destroy gear you found this run for mana, more for
+  rarer items. A scrapper.
+- **Steal spells:** mana whenever an enemy near you uses an ability or
+  shoots. A spellthief that wants the dangerous ones close.
+- **Roll dice:** each turn a die is rolled. Abilities do more or less
+  with the roll, and doubles refill mana. A gambler.
 
 ## New tech, all together
 
@@ -218,7 +259,7 @@ So we can see what each dungeon costs to build, roughly in order:
   (Spire).
 - Ice sliding, flying over walls, hit-and-run (Frostfang).
 - Leaving partway and starting from there next time (Deepvault).
-- Two-phase bosses, an epilogue (Hollow Gate).
+- Two-phase bosses, the town changing after the Gate (Hollow Gate).
 
 ## Open, for the designer
 
@@ -228,5 +269,5 @@ So we can see what each dungeon costs to build, roughly in order:
 - Floors per dungeon: 6 rising to 10 is a guess. Longer dungeons with a
   way out partway are the other option for the middle of the game too.
 - Whether the arena takes a class.
-- The engine line after the Necromancer: the designer's message about it
-  was cut off, so the Stormcaller-as-engine reading needs checking.
+- Which strange engine is class #9 (ideas above).
+- Growth past level 40, and what the endless delve pays.

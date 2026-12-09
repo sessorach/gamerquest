@@ -1668,3 +1668,11 @@ The designer's list, all done:
   Pass (Ranger) dungeon 10 at 31-35, each keeping its theme. The
   Stormcaller (dungeon 9) is drafted as the next engine; the message was
   cut off there, so that reading needs confirming.
+- No set ending (2026-12-09), from the designer: "I don't want a set
+  ending for the game, Id like it to be playable indefinitely. At some
+  point here I'll want to add in some kind of battle arena, and some kind
+  of infinitely scaling delve." The Hollow Gate stays the story's big
+  moment, not an ending. Class #9 is "a third engine", something "very
+  strange"; the Rogue's engine is "killing/damage", and with one more
+  engine "we'd just need a couple of damage and healing/sustain classes
+  to mix in". Ideas for the strange engine are in DUNGEON_DRAFTS.md.
