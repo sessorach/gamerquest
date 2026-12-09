@@ -8,8 +8,10 @@ import { D } from './data.js';
 const done = (s, q) => s?.quests?.[q] === 'done';
 // 'onlyAt' narrows it to some states of that quest (the Pyromancer turns up once you've done the job),
 // and 'appears' brings someone to town once a quest is done (the Pilgrim, after the Bandit Captain).
-const present = s => D.town.folk.filter(f => (!f.appears || done(s, f.appears))
-  && (!f.only || (f.onlyAt ? f.onlyAt.includes(s?.quests?.[f.only]) : s?.quests?.[f.only])));
+// Someone with both turns up for either (the Pyromancer: the staff job, or once Greyvein's done).
+const onlyMet = (f, s) => f.onlyAt ? f.onlyAt.includes(s?.quests?.[f.only]) : !!s?.quests?.[f.only];
+const present = s => D.town.folk.filter(f => f.appears && f.only ? done(s, f.appears) || onlyMet(f, s)
+  : (!f.appears || done(s, f.appears)) && (!f.only || onlyMet(f, s)));
 
 // What someone says next. They take turns through their lines, use their
 // 'waiting' lines while their quest is underway, and swap to their 'after'
@@ -27,13 +29,16 @@ export const gateShut = s => !!D.town.gate && !s?.quests?.[D.town.gate.opens];
 
 // Who has something for you: '!' for a quest to pick up, '?' for one to hand
 // in, and a grey ? ('waiting') while their quest is still underway.
+// Someone can take one quest and give another (the Pyromancer takes the
+// staff job, then gives Cinderdeep's): a hand-in comes first.
 export function folkMark(f, s) {
   const q = s?.quests || {};
+  if (takesNow(f, s)) return '?';
   if (f.gives && !q[f.gives]) return '!';
-  return { ready: '?', active: 'waiting' }[q[f.gives || f.takes]] || '';
+  return q[f.gives] === 'active' || (!f.gives && q[f.takes] === 'active') ? 'waiting' : '';
 }
-// Whose quest is waiting on them: the giver's, or the one they're waiting for.
-export const takesNow = (f, s) => { const id = f.gives || f.takes; return id && s?.quests?.[id] === 'ready' ? id : null; };
+// Whose quest is waiting on them: the one they take, or the one they gave.
+export const takesNow = (f, s) => [f.takes, f.gives].find(id => id && s?.quests?.[id] === 'ready') || null;
 export function placeMark(p, s) {
   if (p.id === 'help' && !s?.readHelp) return '!';
   if (p.id === 'home' && !s?.name) return '!'; // until you've told the town your name

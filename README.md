@@ -150,3 +150,6 @@ Settled the core design, then built a first playable dungeon run.
 - The Hooded Pyromancer has a new hand-in line.
 - Title screen: the tagline is now "Real quests for real gamers", with a large portrait underneath that switches to the next character look every second. The heading and tagline are centered over it.
 - Design only: drafts of the nine dungeons after Greyvein Mine (levels 11-40, each with its theme, monsters, boss, unlock and what it needs built) are in `design/DUNGEON_DRAFTS.md`.
+- Greyvein Mine's first three floors are now twisty cave tunnels, two or three tiles wide, with side passages, small chambers and stalagmites. The bottom two floors are still the abbey's rooms.
+- The Pyromancer is now unlocked in Cinderdeep. The Hooded Pyromancer comes to Millbrook once Greyvein is done, takes the Emberwood Staff job (which now pays gold and XP) and asks you to put out the Forgemaster at the bottom of Cinderdeep.
+- Rough drafts of all nine later dungeons are playable: Thornwick Grove, the Underways, Cinderdeep, the Ashen Bastion, Sallow Fen, Galecrown Spire, Frostfang Pass, the Deepvault and the Hollow Gate. Each has its own monsters, boss, colours, bounties and elites. None of them is tuned yet, and their special mechanics come later.

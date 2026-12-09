@@ -81,18 +81,18 @@ function townMove(dx, dy) {
   if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the job board has the key." }; drawTown(); return; }
   // What townsfolk say goes over their heads until you move on. Someone with
   // a job for you gives it the first time you talk to them.
-  if (f && f.gives && !G.save.quests[f.gives]) {
+  if (f && takesNow(f, G.save)) {
+    const id = takesNow(f, G.save);
+    t.say = { x: f.x, y: f.y, name: f.name, text: f.handIns?.[id] || f.handIn || 'Good work.' };
+    t.msg = handIn(id);
+    for (const c of D.quests[id].reward.classes || []) banner(`New class: ${D.classes[c].name}`, 'Set up your classes at the training hall.', D.classes[c].color);
+  }
+  else if (f && f.gives && !G.save.quests[f.gives]) {
     const s = G.save; accept(s, f.gives); writeSave(s);
     t.say = { x: f.x, y: f.y, name: f.name, text: f.offer };
     t.msg = `New quest: ${D.quests[f.gives].name}.${t.gate && !gateShut(s) ? ' The gate on the north road is open.' : ''}`;
     if (t.gate && !gateShut(s)) { t.block[t.gate.y * t.w + t.gate.x] = 0; t.gate = null; }
     refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
-  }
-  else if (f && takesNow(f, G.save)) {
-    const id = takesNow(f, G.save);
-    t.say = { x: f.x, y: f.y, name: f.name, text: f.handIn || 'Good work.' };
-    t.msg = handIn(id);
-    for (const c of D.quests[id].reward.classes || []) banner(`New class: ${D.classes[c].name}`, 'Set up your classes at the training hall.', D.classes[c].color);
   }
   else if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
   else if (townWalkable(t, x, y)) t.p = { x, y };

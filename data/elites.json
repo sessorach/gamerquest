@@ -3,7 +3,16 @@
   "dungeons": {
     "warren": { "chance": 0, "powers": 1 },
     "briarwood": { "chance": 0.4, "powers": 1 },
-    "mine": { "chance": 0.6, "powers": 2 }
+    "mine": { "chance": 0.6, "powers": 2 },
+    "grove": { "chance": 0.6, "powers": 2 },
+    "underways": { "chance": 0.6, "powers": 2 },
+    "cinderdeep": { "chance": 0.6, "powers": 2 },
+    "bastion": { "chance": 0.6, "powers": 2 },
+    "fen": { "chance": 0.6, "powers": 2 },
+    "spire": { "chance": 0.7, "powers": 3 },
+    "frostfang": { "chance": 0.7, "powers": 3 },
+    "deepvault": { "chance": 0.7, "powers": 3 },
+    "gate": { "chance": 0.7, "powers": 3 }
   },
   "stats": { "hp": 1.8, "damage": 1.2, "xp": 3 },
   "escort": [2, 3],

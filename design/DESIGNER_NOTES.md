@@ -1682,3 +1682,23 @@ The designer's list, all done:
   taht you've used." Class #9, unlocked in Galecrown Spire. First kit
   draft (Recollection, Clean Slate, Echo, Forgotten Rite) is in
   DUNGEON_DRAFTS.md; the Stormcaller leaves that slot.
+- **2026-12-09: Pyromancer to Cinderdeep, rough drafts of dungeons 4-12,
+  Greyvein as caves.** Designer: "Move the Pyromancer unlock to
+  Cinderdeep, and start very basic drafts of the new dungeons." and,
+  for Greyvein, "long tunnels a few spaces wide, maybe with some
+  stalagmites and other terrain scattered around. Twisty cave tunnels,
+  rather than square rooms."
+  - The Emberwood Staff quest now pays 120 gold and 200 XP. The Hooded
+    Pyromancer turns up once Greyvein is done (or the staff job is ready
+    to hand in), takes the staff job, then gives "Cinderdeep": kill the
+    Forgemaster for the Pyromancer class. Saves that already have the
+    class keep it.
+  - Dungeons 4-12 are in the data and playable end to end, using only
+    monster tricks we already have (packs, range, dodge, erratic, armor,
+    escorts and summons). None of their new tech from DUNGEON_DRAFTS is
+    built, and they aren't tuned: bosses, rewards and bounty pay are
+    scaled up from Greyvein by level as a first guess.
+  - Greyvein's first three floors are twisty caves (map "caves"): tunnels
+    two or three tiles wide, side branches ending in chambers, and
+    stalagmites in the wider spots. The last two floors stay rooms. Bot
+    (Warrior + Mage): 3.15 runs to first clear, was 3.03.

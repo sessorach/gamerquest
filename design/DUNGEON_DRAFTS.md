@@ -1,7 +1,9 @@
 # Dungeon drafts (penciled in 2026-12-09)
 
 Drafts of the nine dungeons after Greyvein Mine, for the designer to pick
-over. Nothing here is built. Names, monsters and bosses are first ideas;
+over. Since 2026-12-09 each one has a rough playable version in the data
+(map, monsters, boss, bounties, elites) using only the monster tricks we
+already have. The new tech listed for each is not built yet. Names, monsters and bosses are first ideas;
 the level ranges and the class per dungeon follow what's already decided
 in DESIGNER_NOTES ("Max level 40", "Unlock order and early pacing").
 

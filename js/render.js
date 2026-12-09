@@ -85,6 +85,11 @@ function forestTile(ctx, m, x, y, px, py, ts, lit, wall) {
 const STONE = {
   earth: { wall: ['#544837', '#26211b'], brick: ['#73634f', '#332c23'], floor: ['#3b3227', '#1c1814'], rubble: ['#4d4233', '#241f19'], edge: ['#857360', '#383128'] },
   crypt: { wall: ['#454852', '#1f2026'], brick: ['#6a6e7c', '#2c2e36'], floor: ['#2f3038', '#17171c'], rubble: ['#41434e', '#1e1f25'], edge: ['#7a7e8c', '#33353e'] },
+  ember: { wall: ['#583026', '#281511'], brick: ['#8a4a34', '#3c2018'], floor: ['#3a2420', '#1c1210'], rubble: ['#6a3a28', '#2e1a14'], edge: ['#b0603c', '#4a281c'] },
+  ash: { wall: ['#4c4844', '#22201e'], brick: ['#78726a', '#34312e'], floor: ['#35322f', '#191817'], rubble: ['#4a4641', '#21201d'], edge: ['#8c857c', '#3c3934'] },
+  ice: { wall: ['#3e5464', '#1b252c'], brick: ['#7a98ac', '#33424c'], floor: ['#2c3a44', '#141b20'], rubble: ['#46606e', '#1f2a31'], edge: ['#a8c4d4', '#44545e'] },
+  vault: { wall: ['#4e4632', '#231f16'], brick: ['#8a7a4e', '#3a3422'], floor: ['#34301f', '#18160e'], rubble: ['#4e4630', '#221f15'], edge: ['#b0a068', '#4a432c'] },
+  hollow: { wall: ['#3e3450', '#1c1724'], brick: ['#6c5a8a', '#2e263c'], floor: ['#2a2434', '#141018'], rubble: ['#463a58', '#1f1a28'], edge: ['#9a86be', '#40364e'] },
 };
 function stoneTile(ctx, x, y, px, py, ts, lit, wall, style) {
   const S = D.sprites, c = STONE[style] || STONE.earth, k = lit ? 0 : 1;
@@ -437,7 +442,7 @@ export function drawMinimap(cv, r) {
   const ctx = cv.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
-  const [floor, wall] = m.forest ? ['#3d5532', '#1c2a16'] : m.style === 'crypt' ? ['#5c5f6c', '#24252c'] : ['#6a5a46', '#2c251d'];
+  const [floor, wall] = m.forest ? ['#3d5532', '#1c2a16'] : m.style && STONE[m.style] && m.style !== 'earth' ? [STONE[m.style].edge[0], STONE[m.style].wall[1]] : ['#6a5a46', '#2c251d'];
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
     const i = y * m.w + x;
     if (!r.seen[i]) continue;

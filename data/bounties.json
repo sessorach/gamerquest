@@ -27,6 +27,76 @@
       ],
       "clear": { "name": "Close the Dig", "why": "Something keeps getting the kobolds digging again. Go down and make it stop, again." },
       "rewards": { "hunt": { "xp": 130, "gold": 50 }, "clear": { "xp": 250, "gold": 90 }, "objective": { "xp": 100, "gold": 40 } }
+    },
+    "grove": {
+      "hunts": [
+        { "monster": "crawler", "count": [10, 15], "name": "Bramble Season", "why": "The herbalist went up to the grove for mushrooms and came back wearing half a hedge. She'd like the rest of it dealt with." },
+        { "monster": "stag", "count": [6, 10], "name": "Antlers Down", "why": "Something with antlers flattened the trapper's fence, then came back to flatten the new one." }
+      ],
+      "clear": { "name": "Weed the Grove", "why": "The rot at the grove's heart grows back if you let it. Go cut it out again." },
+      "rewards": { "hunt": { "xp": 225, "gold": 85 }, "clear": { "xp": 435, "gold": 155 }, "objective": { "xp": 175, "gold": 70 } }
+    },
+    "underways": {
+      "hunts": [
+        { "monster": "cutpurse", "count": [8, 12], "name": "Light Fingers", "why": "Half the market's been robbed this month, and the other half is accusing each other. Find the real culprits." },
+        { "monster": "sewerrat", "count": [16, 24], "name": "Rat Catcher", "why": "The rats under the river road have gotten big enough that the cats have stopped going down there." }
+      ],
+      "clear": { "name": "Shut the Market", "why": "The Fence has a new face and the same business. Close it down again." },
+      "rewards": { "hunt": { "xp": 310, "gold": 120 }, "clear": { "xp": 595, "gold": 215 }, "objective": { "xp": 235, "gold": 95 } }
+    },
+    "cinderdeep": {
+      "hunts": [
+        { "monster": "firebeetle", "count": [10, 15], "name": "Beetle Burning", "why": "The smith wants fire beetle shells for her forge. Don't ask her what for, she'll tell you for an hour." },
+        { "monster": "cultist", "count": [8, 12], "name": "Ash and Ashes", "why": "The Ash Cult's been leaving pamphlets on doorsteps. On fire." }
+      ],
+      "clear": { "name": "Bank the Fires", "why": "The Ash Cult has relit the forge. Put it out again." },
+      "rewards": { "hunt": { "xp": 415, "gold": 160 }, "clear": { "xp": 795, "gold": 285 }, "objective": { "xp": 320, "gold": 130 } }
+    },
+    "bastion": {
+      "hunts": [
+        { "monster": "knight", "count": [6, 10], "name": "The Last Watch", "why": "The fallen knights still march the walls at night. Somebody should relieve them of duty." },
+        { "monster": "hound", "count": [12, 18], "name": "Call Off the Dogs", "why": "The bastion's war hounds have started hunting the farms below the wall." }
+      ],
+      "clear": { "name": "Hold the Wall", "why": "The Ashen Marshal has called his knights back to the walls." },
+      "rewards": { "hunt": { "xp": 530, "gold": 205 }, "clear": { "xp": 1020, "gold": 370 }, "objective": { "xp": 410, "gold": 165 } }
+    },
+    "fen": {
+      "hunts": [
+        { "monster": "drowned", "count": [8, 12], "name": "Stay Down", "why": "The fen's dead keep walking into town to sit in their old chairs. It's upsetting the new owners." },
+        { "monster": "crow", "count": [15, 20], "name": "Murder of Crows", "why": "The scarecrows quit. Somebody has to do their job now." }
+      ],
+      "clear": { "name": "Drain the Fen", "why": "The Mire Mother has risen again, and so has everyone she drowned." },
+      "rewards": { "hunt": { "xp": 655, "gold": 255 }, "clear": { "xp": 1265, "gold": 455 }, "objective": { "xp": 505, "gold": 200 } }
+    },
+    "spire": {
+      "hunts": [
+        { "monster": "stormling", "count": [8, 12], "name": "Ground the Storm", "why": "The lightning off the spire keeps hitting the bell tower. The bell's started ringing on its own." },
+        { "monster": "gargoyle", "count": [6, 10], "name": "Stone Cold", "why": "A gargoyle flew off the spire and sat on the Fisher's roof for three days. He'd like the others dealt with first." }
+      ],
+      "clear": { "name": "Climb Again", "why": "The Storm Warden's back at the top of the spire, and so is the weather." },
+      "rewards": { "hunt": { "xp": 790, "gold": 305 }, "clear": { "xp": 1520, "gold": 550 }, "objective": { "xp": 610, "gold": 245 } }
+    },
+    "frostfang": {
+      "hunts": [
+        { "monster": "frostwolf", "count": [12, 18], "name": "Wolves at the Pass", "why": "The caravans won't try the pass while the frost wolves are hunting it." },
+        { "monster": "troll", "count": [4, 7], "name": "Troll Toll", "why": "A snow troll is charging tolls on the high road. Unlike the bandits, it doesn't give receipts." }
+      ],
+      "clear": { "name": "Clear the Pass", "why": "The White Stag is hunting the pass again." },
+      "rewards": { "hunt": { "xp": 915, "gold": 350 }, "clear": { "xp": 1755, "gold": 630 }, "objective": { "xp": 700, "gold": 280 } }
+    },
+    "deepvault": {
+      "hunts": [
+        { "monster": "vaultguard", "count": [8, 12], "name": "Break the Guard", "why": "The Patron's guardians are the only thing keeping the deeper vaults shut." }
+      ],
+      "clear": { "name": "Empty the Vault", "why": "The Patron's Keeper has been rebuilt, somehow." },
+      "rewards": { "hunt": { "xp": 1040, "gold": 400 }, "clear": { "xp": 2000, "gold": 720 }, "objective": { "xp": 800, "gold": 320 } }
+    },
+    "gate": {
+      "hunts": [
+        { "monster": "voidling", "count": [16, 24], "name": "Plug the Leaks", "why": "Little hollow things keep crawling up out of the abbey. The Pilgrim keeps sweeping them out of the shrine." }
+      ],
+      "clear": { "name": "Close the Gate", "why": "The Hollow Gate is open again. Somebody has to go close it." },
+      "rewards": { "hunt": { "xp": 1150, "gold": 440 }, "clear": { "xp": 2210, "gold": 795 }, "objective": { "xp": 885, "gold": 355 } }
     }
   },
   "objectives": [

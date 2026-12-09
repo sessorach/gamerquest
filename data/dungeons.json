@@ -42,5 +42,174 @@
       { "monsters": 10, "spawn": { "skeleton": 3, "ghoul": 2, "spirit": 2 }, "gold": 4, "items": 2, "style": "crypt", "map": "rooms" },
       { "monsters": 6, "spawn": { "skeleton": 2, "ghoul": 1, "spirit": 2 }, "gold": 5, "items": 2, "style": "crypt", "map": "rooms", "boss": "abbot" }
     ]
+  },
+  "grove": {
+    "name": "Thornwick Grove",
+    "levels": [11, 15],
+    "requires": "mine",
+    "map": "forest",
+    "size": [46, 32],
+    "forest": {"clusters": 36, "lone": 16, "bushes": 22, "lines": [1, 2]},
+    "blurb": "An old grove north of the Briarwood that's grown wrong. The trees have started moving, and the deer don't run any more. Something sick sits at the heart of it.",
+    "floors": [
+      { "monsters": 8, "spawn": { "crawler": 3, "stag": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 8, "spawn": { "crawler": 3, "stag": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 9, "spawn": { "crawler": 2, "stag": 2, "sapsprite": 2 }, "gold": 4, "items": 2 },
+      { "monsters": 9, "spawn": { "crawler": 2, "stag": 2, "sapsprite": 2 }, "gold": 4, "items": 2 },
+      { "monsters": 10, "spawn": { "stag": 2, "sapsprite": 2, "treant": 2 }, "gold": 5, "items": 2 },
+      { "monsters": 6, "spawn": { "crawler": 2, "treant": 1, "sapsprite": 1 }, "gold": 5, "items": 2, "boss": "heartrot" }
+    ]
+  },
+  "underways": {
+    "name": "The Underways",
+    "levels": [14, 18],
+    "requires": "grove",
+    "size": [48, 34],
+    "rooms": 10,
+    "blurb": "Smugglers' tunnels and old drains under the river road, where the Patron's money changes hands. Mind your purse.",
+    "floors": [
+      { "monsters": 8, "spawn": { "sewerrat": 2, "cutpurse": 2, "leech": 1 }, "gold": 3, "items": 2 },
+      { "monsters": 8, "spawn": { "sewerrat": 2, "cutpurse": 2, "leech": 1 }, "gold": 3, "items": 2 },
+      { "monsters": 9, "spawn": { "cutpurse": 2, "crossbow": 2, "sewerrat": 2 }, "gold": 4, "items": 2 },
+      { "monsters": 9, "spawn": { "cutpurse": 2, "crossbow": 2, "sewerrat": 2 }, "gold": 4, "items": 2 },
+      { "monsters": 10, "spawn": { "crossbow": 2, "leech": 2, "cutpurse": 2 }, "gold": 5, "items": 2 },
+      { "monsters": 6, "spawn": { "cutpurse": 2, "crossbow": 2 }, "gold": 5, "items": 2, "boss": "fence" }
+    ]
+  },
+  "cinderdeep": {
+    "name": "Cinderdeep",
+    "levels": [17, 22],
+    "requires": "underways",
+    "map": "caves",
+    "size": [48, 34],
+    "rooms": 10,
+    "caves": {"branches": [3, 5], "stal": 0.08},
+    "blurb": "A working mine that hit something hot and kept digging. The Ash Cult moved in when the miners moved out, and the fires have been lit ever since.",
+    "floors": [
+      { "monsters": 8, "spawn": { "firebeetle": 3, "emberbat": 2 }, "gold": 3, "items": 2, "style": "ember" },
+      { "monsters": 8, "spawn": { "firebeetle": 3, "emberbat": 2 }, "gold": 3, "items": 2, "style": "ember" },
+      { "monsters": 8, "spawn": { "firebeetle": 3, "emberbat": 2 }, "gold": 3, "items": 2, "style": "ember" },
+      { "monsters": 9, "spawn": { "firebeetle": 2, "cultist": 2, "emberbat": 1 }, "gold": 4, "items": 2, "style": "ember" },
+      { "monsters": 9, "spawn": { "firebeetle": 2, "cultist": 2, "emberbat": 1 }, "gold": 4, "items": 2, "style": "ember" },
+      { "monsters": 10, "spawn": { "cultist": 2, "slaggolem": 2, "firebeetle": 2 }, "gold": 5, "items": 2, "style": "ember", "map": "rooms" },
+      { "monsters": 6, "spawn": { "cultist": 2, "slaggolem": 1 }, "gold": 5, "items": 2, "style": "ember", "map": "rooms", "boss": "forgemaster" }
+    ]
+  },
+  "bastion": {
+    "name": "The Ashen Bastion",
+    "levels": [21, 25],
+    "requires": "cinderdeep",
+    "size": [50, 34],
+    "rooms": 11,
+    "blurb": "A border fortress that fell in one night. Its knights still hold the walls against anyone who comes, you included.",
+    "floors": [
+      { "monsters": 8, "spawn": { "hound": 3, "knight": 2 }, "gold": 3, "items": 2, "style": "ash" },
+      { "monsters": 8, "spawn": { "hound": 3, "knight": 2 }, "gold": 3, "items": 2, "style": "ash" },
+      { "monsters": 8, "spawn": { "hound": 3, "knight": 2 }, "gold": 3, "items": 2, "style": "ash" },
+      { "monsters": 9, "spawn": { "knight": 2, "bearer": 2, "siege": 2 }, "gold": 4, "items": 2, "style": "ash" },
+      { "monsters": 9, "spawn": { "knight": 2, "bearer": 2, "siege": 2 }, "gold": 4, "items": 2, "style": "ash" },
+      { "monsters": 10, "spawn": { "knight": 2, "siege": 2, "hound": 2, "bearer": 1 }, "gold": 5, "items": 2, "style": "ash" },
+      { "monsters": 6, "spawn": { "knight": 2, "bearer": 1, "siege": 1 }, "gold": 5, "items": 2, "style": "ash", "boss": "marshal" }
+    ]
+  },
+  "fen": {
+    "name": "Sallow Fen",
+    "levels": [24, 29],
+    "requires": "bastion",
+    "map": "forest",
+    "size": [46, 32],
+    "forest": {"clusters": 26, "lone": 16, "bushes": 20, "lines": [1, 2]},
+    "blurb": "A drowned village in a marsh. The dead don't stay down here, and somebody's been raising them on purpose.",
+    "floors": [
+      { "monsters": 8, "spawn": { "crow": 3, "drowned": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 8, "spawn": { "crow": 3, "drowned": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 8, "spawn": { "crow": 3, "drowned": 2 }, "gold": 3, "items": 2 },
+      { "monsters": 9, "spawn": { "drowned": 2, "lurker": 2, "crow": 2 }, "gold": 4, "items": 2 },
+      { "monsters": 9, "spawn": { "drowned": 2, "lurker": 2, "crow": 2 }, "gold": 4, "items": 2 },
+      { "monsters": 9, "spawn": { "drowned": 2, "lurker": 2, "crow": 2 }, "gold": 4, "items": 2 },
+      { "monsters": 10, "spawn": { "drowned": 2, "bogwitch": 2, "lurker": 2 }, "gold": 5, "items": 2 },
+      { "monsters": 6, "spawn": { "drowned": 2, "bogwitch": 2 }, "gold": 5, "items": 2, "boss": "miremother" }
+    ]
+  },
+  "spire": {
+    "name": "Galecrown Spire",
+    "levels": [28, 32],
+    "requires": "fen",
+    "size": [44, 32],
+    "rooms": 9,
+    "blurb": "A tower on a sea cliff, home to an order that studies everything exactly once. Lightning hits it so often it's started to like it. You climb this one.",
+    "floors": [
+      { "monsters": 8, "spawn": { "stormling": 2, "armor": 2 }, "gold": 3, "items": 2, "style": "crypt" },
+      { "monsters": 8, "spawn": { "stormling": 2, "armor": 2 }, "gold": 3, "items": 2, "style": "crypt" },
+      { "monsters": 8, "spawn": { "stormling": 2, "armor": 2 }, "gold": 3, "items": 2, "style": "crypt" },
+      { "monsters": 9, "spawn": { "initiate": 2, "gargoyle": 2, "stormling": 1 }, "gold": 4, "items": 2, "style": "crypt" },
+      { "monsters": 9, "spawn": { "initiate": 2, "gargoyle": 2, "stormling": 1 }, "gold": 4, "items": 2, "style": "crypt" },
+      { "monsters": 9, "spawn": { "initiate": 2, "gargoyle": 2, "stormling": 1 }, "gold": 4, "items": 2, "style": "crypt" },
+      { "monsters": 10, "spawn": { "initiate": 2, "armor": 2, "gargoyle": 2 }, "gold": 5, "items": 2, "style": "crypt" },
+      { "monsters": 6, "spawn": { "initiate": 2, "armor": 2 }, "gold": 5, "items": 2, "style": "crypt", "boss": "warden" }
+    ]
+  },
+  "frostfang": {
+    "name": "Frostfang Pass",
+    "levels": [31, 35],
+    "requires": "spire",
+    "map": "caves",
+    "size": [50, 34],
+    "rooms": 10,
+    "caves": {"branches": [4, 6], "stal": 0.05},
+    "blurb": "The high pass over the hills, snowed in. Something's been hunting the caravans that try it, and it's very fast.",
+    "floors": [
+      { "monsters": 8, "spawn": { "frostwolf": 3, "harpy": 2 }, "gold": 3, "items": 2, "style": "ice" },
+      { "monsters": 8, "spawn": { "frostwolf": 3, "harpy": 2 }, "gold": 3, "items": 2, "style": "ice" },
+      { "monsters": 8, "spawn": { "frostwolf": 3, "harpy": 2 }, "gold": 3, "items": 2, "style": "ice" },
+      { "monsters": 9, "spawn": { "frostwolf": 2, "icearcher": 2, "harpy": 2 }, "gold": 4, "items": 2, "style": "ice" },
+      { "monsters": 9, "spawn": { "frostwolf": 2, "icearcher": 2, "harpy": 2 }, "gold": 4, "items": 2, "style": "ice" },
+      { "monsters": 9, "spawn": { "frostwolf": 2, "icearcher": 2, "harpy": 2 }, "gold": 4, "items": 2, "style": "ice" },
+      { "monsters": 10, "spawn": { "troll": 2, "icearcher": 2, "frostwolf": 2 }, "gold": 5, "items": 2, "style": "ice" },
+      { "monsters": 10, "spawn": { "troll": 2, "icearcher": 2, "frostwolf": 2 }, "gold": 5, "items": 2, "style": "ice" },
+      { "monsters": 6, "spawn": { "frostwolf": 2, "troll": 1 }, "gold": 5, "items": 2, "style": "ice", "boss": "whitestag" }
+    ]
+  },
+  "deepvault": {
+    "name": "The Deepvault",
+    "levels": [34, 38],
+    "requires": "frostfang",
+    "size": [50, 34],
+    "rooms": 11,
+    "blurb": "The Patron's own vault, under everything, where the seals are kept. Each floor is built like somewhere you've already been.",
+    "forest": {"clusters": 30, "lone": 16, "bushes": 16, "lines": [1, 2]},
+    "caves": {"branches": [3, 5], "stal": 0.08},
+    "floors": [
+      { "monsters": 8, "spawn": { "treant": 2, "stag": 2, "sapsprite": 1 }, "gold": 3, "items": 2, "map": "forest" },
+      { "monsters": 8, "spawn": { "treant": 2, "stag": 2, "sapsprite": 1 }, "gold": 3, "items": 2, "map": "rooms" },
+      { "monsters": 8, "spawn": { "crossbow": 2, "cutpurse": 2, "leech": 2 }, "gold": 3, "items": 2, "style": "ember", "map": "caves" },
+      { "monsters": 8, "spawn": { "slaggolem": 2, "cultist": 2 }, "gold": 3, "items": 2, "style": "ember", "map": "caves" },
+      { "monsters": 9, "spawn": { "knight": 2, "bearer": 1, "siege": 2 }, "gold": 4, "items": 2, "style": "ash" },
+      { "monsters": 9, "spawn": { "drowned": 2, "bogwitch": 2 }, "gold": 4, "items": 2, "style": "ash" },
+      { "monsters": 9, "spawn": { "drowned": 2, "bogwitch": 2 }, "gold": 4, "items": 2, "style": "crypt" },
+      { "monsters": 10, "spawn": { "armor": 2, "initiate": 2 }, "gold": 5, "items": 2, "style": "crypt" },
+      { "monsters": 10, "spawn": { "troll": 1, "frostwolf": 3, "icearcher": 1 }, "gold": 5, "items": 2, "style": "ice", "map": "caves" },
+      { "monsters": 6, "spawn": { "vaultguard": 2, "initiate": 1 }, "gold": 5, "items": 2, "style": "vault", "boss": "keeper" }
+    ]
+  },
+  "gate": {
+    "name": "The Hollow Gate",
+    "levels": [37, 40],
+    "requires": "deepvault",
+    "size": [50, 34],
+    "rooms": 11,
+    "blurb": "Whatever the seals held shut, on the far side of the abbey. The Patron got here first.",
+    "floors": [
+      { "monsters": 8, "spawn": { "voidling": 3, "wraith": 2 }, "gold": 3, "items": 2, "style": "hollow" },
+      { "monsters": 8, "spawn": { "voidling": 3, "wraith": 2 }, "gold": 3, "items": 2, "style": "hollow" },
+      { "monsters": 8, "spawn": { "voidling": 3, "wraith": 2 }, "gold": 3, "items": 2, "style": "hollow" },
+      { "monsters": 8, "spawn": { "voidling": 3, "wraith": 2 }, "gold": 3, "items": 2, "style": "hollow" },
+      { "monsters": 9, "spawn": { "hknight": 2, "wraith": 2, "voidling": 2 }, "gold": 4, "items": 2, "style": "hollow" },
+      { "monsters": 9, "spawn": { "hknight": 2, "wraith": 2, "voidling": 2 }, "gold": 4, "items": 2, "style": "hollow" },
+      { "monsters": 9, "spawn": { "hknight": 2, "wraith": 2, "voidling": 2 }, "gold": 4, "items": 2, "style": "hollow" },
+      { "monsters": 10, "spawn": { "hknight": 2, "hseer": 2, "wraith": 2 }, "gold": 5, "items": 2, "style": "hollow" },
+      { "monsters": 10, "spawn": { "hknight": 2, "hseer": 2, "wraith": 2 }, "gold": 5, "items": 2, "style": "hollow" },
+      { "monsters": 6, "spawn": { "hknight": 2, "hseer": 2 }, "gold": 5, "items": 2, "style": "hollow", "boss": "patron" }
+    ]
   }
 }
