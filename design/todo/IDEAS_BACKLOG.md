@@ -62,3 +62,22 @@ Talents taken out of the trees, to shuffle back in where they fit. Tier 7 is the
 - **Sanctuary** (Priest, was tier 7, 3 ranks): Guardian Spirit comes back 4 turns sooner per rank. `per: {"guardian.cooldown": -4}`
 - **Pyromania** (Pyromancer, was tier 7, 3 ranks): Your hits do 5% more damage to Burning enemies per rank. `per: {"burningPct": 0.05}`
 - **Ember Heart** (Pyromancer, was tier 7, 3 ranks): +5 max Health and +1 armor per rank. `per: {"maxHp": 5, "armor": 1}`
+
+## Base building (designer, 2026-12-09)
+
+"Ways to improve the town screen." The loop the designer is after: building
+up the town, adventuring in new dungeons, and idling dungeons you know you
+can clear (Idle mode), with a death stopping the idle. Not designed yet.
+Threads to pull on when it is:
+- What the town gets: new buildings (a bank, a herbalist that brews potions,
+  a kennel for the Druid's wolves), upgrades to existing ones (the smith's
+  stock quality, the market's potion caps, the cottage's stash), and
+  decoration.
+- What it costs: gold, which needs a sink anyway, and maybe materials that
+  only some dungeons drop, so idling a particular dungeon has a purpose.
+- What idling feeds: a queue of idle runs on a cleared dungeon, each paying
+  out materials and gold, stopping at the first death. Repeat runs aren't
+  built; Idle mode stops at the end of one dungeon.
+- Ties to the existing loop: town upgrades that change runs (a shrine that
+  gives a blessing for the next run, a training dummy that grants class XP
+  while you're away).

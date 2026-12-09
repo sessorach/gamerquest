@@ -38,8 +38,9 @@ function bfs(r, from, goal) { // first step toward nearest tile satisfying goal,
 // that has a target, otherwise walk to the nearest enemy, then loot, then
 // explore, then the stairs. It spends mana whenever it can, so a build that
 // runs dry shows up as "starved" turns.
+const SKIP = (process.env.SKIP || '').split(',').filter(Boolean); // SKIP=entangle,thornskin: abilities the bot never uses
 function turn() {
-  const r = G.run, st = G.stats, p = r.p, abs = st.abilities.filter(a => !a.locked);
+  const r = G.run, st = G.stats, p = r.p, abs = st.abilities.filter(a => !a.locked && !SKIP.includes(a.id));
   const ready = a => !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && (r.mana >= a.mana || (g.affordable(a) && r.hp > st.maxHp * 0.6)); // Blood Price only while healthy
   const want = a => { if (!ready(a)) { if (!(r.cds[a.id] > 0)) STARVED++; return false; } return true; };
   const self = (pred) => abs.find(a => a.shape === 'self' && pred(a) && ready(a));
@@ -51,12 +52,24 @@ function turn() {
   if (adj.length && !r.ward) { const w = self(a => a.ward); if (w) return g.useAbility(w); }
   // The Priest's survival kit: Guardian Spirit when it's getting close, Radiance to heal when hurt.
   if (r.hp < st.maxHp * 0.5 && vis.length && !r.guardian) { const b = self(a => a.guardian); if (b) return g.useAbility(b); }
-  const rad = abs.find(a => a.shape === 'nova' && !a.damage && ready(a));
+  const rad = abs.find(a => a.shape === 'nova' && a.heal && ready(a));
   if (rad && r.hp < st.maxHp * 0.7 && (r.hp < st.maxHp * 0.5 || vis.some(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) <= rad.radius))) return g.useAbility(rad);
   if (r.mana < st.maxMana * 0.4) { const b = self(a => a.manaGain); if (b) return g.useAbility(b); }
   if (adj.length && !r.brace) { const b = self(a => a.brace); if (b) return g.useAbility(b); }
   if (vis.length && !r.mshield && r.mana > st.maxMana * 0.5) { const b = self(a => a.toggle === 'mshield'); if (b) return g.useAbility(b); }
   if (adj.length && !r.blood) { const b = self(a => a.bloodlust); if (b) return g.useAbility(b); }
+  // The Druid: a wolf for a fight, thorns when something's on you, roots to hold
+  // what's coming (a caster roots and shoots), brush when archers have you.
+  const allies = r.allies || [];
+  const room = DIRS.some(([dx, dy]) => g.walkable(p.x + dx, p.y + dy) && !g.monAt(p.x + dx, p.y + dy) && !g.allyAt(p.x + dx, p.y + dy));
+  if ((vis.length >= 2 || adj.length) && !allies.length && room) { const w = self(a => a.summon); if (w) return g.useAbility(w); }
+  if (adj.length && !r.thorns) { const t = self(a => a.thorns); if (t) return g.useAbility(t); }
+  if (adj.length >= 2) { const wg = abs.find(a => a.shape === 'nova' && a.root && ready(a)); if (wg && adj.some(m => !m.root)) return g.useAbility(wg); }
+  if (vis.some(m => m.def.range) && r.hp < st.maxHp * 0.6 && !r.growth) { const o = self(a => a.growth); if (o) return g.useAbility(o); }
+  { const en = abs.find(a => a.shape === 'line' && a.root && ready(a));
+    const d = m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)), nearest = vis.slice().sort((a, b) => d(a) - d(b))[0];
+    const t = en && vis.length >= 2 && r.mana > st.maxMana * 0.4 && g.targetsFor(en).find(m => m !== nearest && !m.root && d(m) >= 2);
+    if (t) return g.useAbility(en, t); }
   const near = vis.filter(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) <= 3);
   if (near.length && !near.some(m => m.weak)) { const c = abs.find(a => a.shape === 'shout' && ready(a)); if (c) return g.useAbility(c); }
   if (r.hp < st.maxHp * 0.7 && !r.regen) { const rg = self(a => a.regen); if (rg) return g.useAbility(rg); }
@@ -71,6 +84,7 @@ function turn() {
   const avgDmg = a => !a.damage && !a.power ? a.burn.dmg * a.burn.turns : a.damage ? (a.damage[0] + a.damage[1]) / 2 + st.spellAll + (a.burn ? a.burn.dmg * a.burn.turns : 0) : g.avgWeapon(st) * (a.power || 1);
   for (const a of abs) {
     if (a.shape === 'self') continue;
+    if (!a.damage && !a.power && !a.burn) continue; // roots and the like are used above
     if (a.shape === 'sight') { const n = vis.length; if (n) offer([a], avgDmg(a) * n); continue; }
     if (a.shape === 'nova' && !a.damage) continue;
     if (a.shape === 'nova') { const n = vis.filter(m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)) <= a.radius).length; if (n) offer([a], avgDmg(a) * n + (a.healPer || 0) * n * (r.hp < st.maxHp * 0.8 ? 1 : 0)); continue; }
@@ -148,9 +162,10 @@ function run(dungeon) {
     for (const it of G.run.bag) picked.add(it);
     const before = G.run.monsters.filter(m => m.elite).length;
     if (G.run.floor !== lastFloor) { lastFloor = G.run.floor; (FL[lastFloor] ||= []).push([G.run.hp / G.stats.maxHp, G.run.mana / G.stats.maxMana]); }
-    turn();
+    if (!turn()) g.wait(); // an action that was refused would otherwise be tried forever
     if (G.run && !ended) { const live = G.run.monsters.filter(m => m.elite).length; if (live < before && G.run.floor === lastFloor) elites += before - live; }
   }
+  if (process.env.DEBUGRUN && ended !== 'victory') console.log('RUN', dungeon, ended || 'timeout', 'floor', G.run.floor + 1, 'turns', n, '|', G.run.log.slice(-5).map(l => l.msg).join(' / '));
   for (const it of G.run.bag) picked.add(it);
   GEARR.push(picked.size); MAGICR.push([...picked].filter(it => it.rarity !== 'normal').length); ELITES.push(elites);
   POT.push(startPots + (G.run.found.health || 0) - G.run.pack.health);
@@ -216,7 +231,7 @@ const DUNGEON = process.env.DUNGEON || 'warren';
 const BUILD = [...new Set((process.env.BUILD || 'warrior,mage,priest').split(',').map(c => c.trim()).filter(c => c && c !== 'adventurer'))];
 // A class is only yours once you've earned it. The quests that give them finish with
 // these dungeons' first clears (near enough: the Mage's comes partway through the Briarwood).
-const UNLOCK = { warren: 'warrior', briarwood: 'mage', mine: 'priest', cinderdeep: 'pyromancer' };
+const UNLOCK = { warren: 'warrior', briarwood: 'mage', mine: 'priest', grove: 'druid', cinderdeep: 'pyromancer' };
 const unlocked = () => Object.entries(UNLOCK).filter(([d]) => G.save.clears[d] > 0).map(([, c]) => c);
 // BUILD's classes first, in its order; a slot they can't fill yet takes any other class you have.
 const fillSlots = () => { const have = unlocked();

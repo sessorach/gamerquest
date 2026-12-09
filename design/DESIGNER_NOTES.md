@@ -1948,3 +1948,42 @@ The designer's list, all done:
   - Auto checks its list before moving: with Magic Missile then Catch
     Breath, it fires Missile while it can, uses Catch Breath when it can't,
     and with no enemies in sight still uses Catch Breath to top up.
+- **The Druid is built (designer request, 2026-12-09).** Utility class,
+  unlocked in Thornwick Grove: the Grove Warden on floor 3 asks you to kill
+  the Heartrot, which drops the Heartseed; she waits in Millbrook for it.
+  - Kit: Rootbound passive (Rooted enemies take 15% more from you), Entangle
+    (L1), Call Wolf (L3), Thornskin (L5), Overgrowth (L8), Wild Growth (L12),
+    and Grove Guardian from the trial "Roots and Teeth" (Sallow Fen, with the
+    Mire Mother Rooted when she falls).
+  - New systems: allies (r.allies; their own turn after yours; monsters
+    within the taunt range, or that they bite, go after them; they trade
+    places with you; they follow you downstairs), Rooted (monsters can't move
+    but still attack and shoot), brush from Overgrowth that blocks sight.
+  - A summon is as strong as the monsters of the floor you're on, or your
+    class level if that's higher: the Druid unlocks at dungeon 4 and only gets
+    a share of the XP, so a wolf tied to Druid level was paper late.
+  - Auto: Entangle only goes on a second enemy coming, never the nearest
+    (otherwise Auto roots one distant enemy forever and never closes in).
+- **Bug fixed: Radiance (and any burst-around-you ability) took no turn, no
+  mana and no cooldown.** It's been free since it was made. Wild Growth
+  found it. The Warrior/Mage/Priest baseline barely moved, since the bot
+  only used Radiance when hurt.
+- **Bot check, Druid builds (8 characters each):** Warrior 18 / Mage 12 /
+  Druid 3 clears the first eight dungeons in about 2-5 runs each but takes
+  5-14 from Galecrown Spire on, with some characters stuck; Warrior / Druid
+  / Mage the same. Warrior/Mage/Pyromancer is 1-4 throughout. Having the
+  bot skip Entangle, Thornskin and Overgrowth, or even the wolf, changes
+  little: the Druid adds tools but no damage, and the Pyromancer's burn and
+  spell damage per level carry the late dungeons. Open: how strong a utility
+  third class should be.
+- **Idle mode (designer request).** A fourth Auto mode: tap F or the Auto
+  button once and it plays on its own, takes every staircase and the portal
+  home at the end, and stops when the run ends, you fall, you tap again or
+  press any other key. It keeps going if the window loses focus. New Auto
+  settings (all Auto modes): drink a Health Potion under 25/40/60% (default
+  40%), a Mana Potion under 10/25/50% in a fight, and read an Escape Scroll
+  under 15/25% Health once nothing can see you.
+- **Base building (designer, thinking out loud, 2026-12-09):** improving
+  the town between runs, as one leg of a loop with adventuring and idling
+  dungeons you know you can clear. A death stops the idling. Not designed
+  yet; see IDEAS_BACKLOG.

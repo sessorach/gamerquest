@@ -2,7 +2,7 @@
 import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
-import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, autoAbilityPick, AUTO_CONDS, usePotion,
+import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
   interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
@@ -696,6 +696,11 @@ function abilityNumbers(a, st) {
   if (a.power && st) out.push(`Damage ${range(st.dmg.map(d => Math.round(d * a.power)))} (${Math.round(a.power * 100)}% of your weapon's ${range(st.dmg)})`);
   if (a.burn) out.push(`Burning ${a.burn.dmg + Math.round(bonus / 3)} a turn for ${a.burn.turns} turns${bonus >= 2 ? ` (${a.burn.dmg} base, +a third of your spell damage)` : ''}`);
   if (a.heal) { const h = Math.round((a.heal + bonus) * (1 + (st?.healing || 0))); out.push(st && h !== a.heal ? `Heals ${h} (${a.heal} base${bonus ? `, +${bonus} spell damage` : ''}${st.healing ? `, +${Math.round(st.healing * 100)}% healing` : ''})` : `Heals ${a.heal}`); }
+  if (a.summon && st) {
+    const L = summonLevel(a), m = monsterAt(a.summon.id, L), add = st.tal?.summonSpell ? bonus : 0;
+    out.push(`${a.summon.name}: ${Math.round(m.hp * a.summon.hp)} Health, bites for ${range(m.damage.map(d => Math.max(1, Math.round(d * a.summon.dmg)) + add))}`);
+  }
+  if (a.thorns) out.push(`Thorns ${a.thorns.dmg + bonus}${bonus ? ` (${a.thorns.dmg} base, +${bonus} spell damage)` : ''}`);
   if (a.ward) { const w = Math.round((a.ward + bonus) * (1 + (st?.tal?.guardPct || 0))); out.push(st && w !== a.ward ? `Guard ${w} (${a.ward} base${bonus ? `, +${bonus} spell damage` : ''}${st.tal?.guardPct ? `, +${Math.round(st.tal.guardPct * 100)}% Guard` : ''})` : `Guard ${a.ward}`); }
   return out.join(' · ');
 }
@@ -847,7 +852,7 @@ function draw() {
     <div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
     <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => `<span style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * xpProg(id).frac}%"></i></span>`).join('')}</div>
-    ${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}
+    ${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button></div>`;
   if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date
@@ -865,7 +870,7 @@ function draw() {
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found. Only works with no enemies in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
-    (settings.auto === 'off' ? '' : `<button class="ab item" data-auto="1"><kbd>F</kbd><b>Auto</b></button>`) +
+    (settings.auto === 'off' ? '' : `<button class="ab item${autoOn ? ' on' : ''}" data-auto="1"><kbd>F</kbd><b>${idling() ? 'Idle' : 'Auto'}</b></button>`) +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
     `<button class="ab ${use ? 'go' : 'item idle'}" data-go="1" ${use ? '' : 'disabled title="Nothing here to use. Stand on the stairs, the way home or a shrine."'}><kbd>Enter</kbd><b>${use || 'Use'}</b></button>`;
   const key = targeting && abilities().indexOf(targeting) + 1;
@@ -1002,7 +1007,8 @@ document.addEventListener('keydown', e => {
   }
   if (!G.run || G.run.over) return;
   if (!$('modal').hidden) { if (e.code === 'Escape' || e.code === 'KeyB') { e.preventDefault(); closeBag(); } return; }
-  if (e.code === 'KeyF') { e.preventDefault(); if (!e.repeat && !targeting) autoStart(); return; }
+  if (e.code === 'KeyF') { e.preventDefault(); if (!e.repeat && !targeting) idling() ? autoToggle() : autoStart(); return; }
+  if (autoOn && idling() && !/^(Shift|Control|Alt|Meta)/.test(e.code)) { autoStop(); e.preventDefault(); return; } // any key stops Idle
   walking = null;
   const d = KEYS[e.code];
   if (d) { e.preventDefault(); direction(d); return; }
@@ -1022,8 +1028,8 @@ document.addEventListener('keydown', e => {
   for (const [id, c] of Object.entries(D.items.consumables)) if (e.code === `Key${c.key}`) { e.preventDefault(); act(() => usePotion(id)); return; }
 });
 
-document.addEventListener('keyup', e => { if (e.code === 'KeyF') autoStop(); });
-addEventListener('blur', () => autoStop());
+document.addEventListener('keyup', e => { if (e.code === 'KeyF' && !idling()) autoStop(); });
+addEventListener('blur', () => { if (!idling()) autoStop(); }); // Idle keeps going in the background
 
 $('track').addEventListener('click', () => { if (G.run) toggleTracker(); });
 // The objectives list starts hidden on narrow screens, where it covers the map, until you choose.
@@ -1152,7 +1158,7 @@ function tipFor(b) {
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found. Only works with no enemies in sight.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
   if (b.dataset.bag) return '<b>Bag</b><div>What you have equipped and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
-  if (b.dataset.auto) return `<b>Auto</b><div>Hold it down to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. Let go to stop.${settings.auto === 'careful' ? ' With an enemy in sight it takes one turn per press (Careful, in the Menu).' : ''}${settings.autoAb === 'on' ? ' It uses the abilities on your Auto abilities list first.' : ''}</div>`;
+  if (b.dataset.auto) return `<b>Auto</b><div>${idling() ? 'Tap it' : 'Hold it down'} to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. ${idling() ? ' Idle mode: tap once to start and again to stop. It takes the stairs and the way home by itself, and any other key stops it.' : 'Let go to stop.'}${settings.auto === 'careful' ? ' With an enemy in sight it takes one turn per press (Careful, in the Menu).' : ''}${settings.autoAb === 'on' ? ' It uses the abilities on your Auto abilities list first.' : ''}</div>`;
   if (b.dataset.wait) return '<b>Wait</b><div>Let a turn go by. Waiting doesn\'t bring back Health or mana, so it\'s mostly for letting enemies come to you.</div>';
   return '';
 }
@@ -1185,9 +1191,11 @@ $('bar').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') 
 $('bar').addEventListener('pointerdown', e => {
   const a = e.target.closest('button[data-auto]');
   if (!a) return;
-  e.preventDefault(); showTip(null); a.setPointerCapture?.(e.pointerId); autoStart();
+  e.preventDefault(); showTip(null);
+  if (idling()) { autoToggle(); return; }
+  a.setPointerCapture?.(e.pointerId); autoStart();
 });
-for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $('bar').addEventListener(ev, () => autoStop());
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $('bar').addEventListener(ev, () => { if (!idling()) autoStop(); });
 $('bar').addEventListener('pointerdown', e => {
   if (e.pointerType === 'mouse' || e.target.closest('button[data-auto]')) return;
   const b = e.target.closest('button');
@@ -1219,19 +1227,34 @@ function walkStep() {
 // the nearest tile you haven't seen yet. One turn at a time, at the pace the
 // turns play back.
 let autoOn = false, autoTimer = 0;
-function autoStart() { if (autoOn || !G.run || G.run.over || settings.auto === 'off') return; autoOn = true; walking = null; autoLoop(); }
-function autoStop() { autoOn = false; clearTimeout(autoTimer); }
+const idling = () => settings.auto === 'idle';
+function autoStart() { if (autoOn || !G.run || G.run.over || settings.auto === 'off') return; autoOn = true; walking = null; autoLoop(); markAuto(); }
+function autoStop() { if (!autoOn) return; autoOn = false; clearTimeout(autoTimer); markAuto(); }
+// In Idle mode F (or the Auto button) is a switch: on, then off.
+function autoToggle() { if (autoOn) autoStop(); else autoStart(); }
+function markAuto() { document.querySelector('#bar [data-auto]')?.classList.toggle('on', autoOn); }
+// Potions and the Escape Scroll, at the thresholds set in the Menu.
+function autoPotion() {
+  const r = G.run, st = G.stats, hp = 100 * r.hp / st.maxHp, mp = 100 * r.mana / st.maxMana, fight = enemyInSight();
+  const esc = +settings.escapeAt || 0, ph = +settings.potHp || 0, pm = +settings.potMp || 0;
+  if (esc && hp < esc && r.pack.escape > 0 && !fight) return 'escape';
+  if ((ph && hp < ph || esc && hp < esc) && r.pack.health > 0) return 'health';
+  if (pm && mp < pm && fight && r.pack.mana > 0) return 'mana';
+  return null;
+}
 function autoLoop() {
   if (!autoOn || !G.run || G.run.over || !$('modal').hidden || targeting) { autoStop(); return; }
   if (!playing()) {
     // With a bow, shoot the nearest enemy in reach instead of walking up to it.
     // Auto abilities first, if they're on: the first one on your list with something to do.
+    const pot = autoPotion();
+    if (pot) { act(() => usePotion(pot)); autoTimer = setTimeout(autoLoop, 40); return; }
     const barIds = settings.autoAb === 'on' ? abilities().filter(Boolean).map(a => a.id) : [];
     const pick = settings.autoAb === 'on' ? autoAbilityPick((G.save.autoAbilities || []).filter(id => barIds.includes(id)), G.save.autoConds || {}) : null;
     const shot = pick ? null : bowTargets()[0];
     const step = pick || shot ? null : autoStep();
     if (!pick && !shot && !step) { autoStop(); return; }
-    act(() => pick ? useAbility(pick.a, pick.dir) : shot ? shootAt(shot) : move(step[0], step[1]));
+    act(() => pick ? useAbility(pick.a, pick.dir) : shot ? shootAt(shot) : step === 'enter' ? interact() : move(step[0], step[1]));
     // Careful: with an enemy in sight, one turn per press, like auto-walk stopping.
     if (settings.auto === 'careful' && enemyInSight()) { autoStop(); return; }
   }
@@ -1289,6 +1312,7 @@ function autoStep() {
       const goal = r.stairs && seen(r.stairs.x, r.stairs.y) ? r.stairs : r.portal;
       if (!goal) { log('Nothing left to explore on this floor.'); draw(); return null; }
       if (r.p.x === goal.x && r.p.y === goal.y) {
+        if (idling()) return 'enter'; // Idle takes the stairs, and the way home, itself
         log(`This floor's explored. ${touchy ? `Tap ${r.portal === goal ? 'Go home' : 'Descend'}` : 'Press Enter'} to ${r.portal === goal ? 'go home' : 'go down'}.`); draw(); return null;
       }
       path = straightPath(m.w, m.h, open, from, [[goal.x, goal.y]]);
@@ -1504,11 +1528,17 @@ $('title').addEventListener('click', e => {
 $('hud').addEventListener('click', e => { if (e.target.id === 'toslots' && !G.run) showTitle(); if (e.target.id === 'tosettings') openSettings(); });
 
 // ---- the Menu: settings and the guide, open from town or a run ----
+// A threshold setting's options: Never, then 'Under n%' for each n.
+const under = (ns, never, help) => [['off', 'Never', never], ...ns.map(n => [String(n), `Under ${n}%`, help])];
 const SETTINGS = [
   { key: 'auto', name: 'Mode', options: [
     ['on', 'On', 'Hold F or the Auto button and it plays until you let go.'],
     ['careful', 'Careful', 'Same as On, but once an enemy is in sight it takes one turn per press.'],
+    ['idle', 'Idle', 'Tap F or Auto once and it keeps going on its own: every floor, down the stairs, and home through the portal at the end. Tap again, or press any other key, to stop. It also stops if you fall. For a dungeon you know you can clear.'],
     ['off', 'Off', 'No Auto button, and F does nothing.']] },
+  { key: 'potHp', name: 'Health Potion', options: under([25, 40, 60], 'Auto never drinks one.', 'Auto drinks a Health Potion when your Health drops under this.') },
+  { key: 'potMp', name: 'Mana Potion', options: under([10, 25, 50], 'Auto never drinks one.', 'In a fight, Auto drinks a Mana Potion when your mana drops under this.') },
+  { key: 'escapeAt', name: 'Escape Scroll', options: under([15, 25], 'Auto never reads one.', 'When your Health drops under this, Auto reads an Escape Scroll as soon as no enemy can see you, and drinks Health Potions until then.') },
   { key: 'arrow', name: 'Target arrow', options: [
     ['off', 'Off', 'No arrow.'],
     ['on', 'On', 'A small arrow over the enemy Auto would go for next. With a bow that\'s the nearest one you can shoot. Otherwise it\'s one next to you, or the nearest one it would walk up to.']] },
@@ -1568,7 +1598,7 @@ function renderSettings() {
     <div class="place-head"><h2>Menu</h2><button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></div>
     <button id="openguide" class="guidebtn">How the game works</button>
     <div class="menubox"><h2 class="sub">Auto</h2>
-    <p class="muted small">Hold <kbd>F</kbd> or the Auto button to play on autopilot. These apply to every save slot.</p>
+    <p class="muted small">Hold <kbd>F</kbd> or the Auto button to play on autopilot, or tap it in Idle mode. These apply to every save slot.</p>
     ${SETTINGS.map(st => { const now = st.options.find(o => o[0] === settings[st.key]) || st.options[0];
       return `<h3>${esc(st.name)}</h3><div class="chips">${st.options.map(([v, label]) => `<button class="chip ${settings[st.key] === v ? 'on' : ''}" data-setting="${esc(st.key)}" data-value="${esc(v)}">${esc(label)}</button>`).join('')}</div>
       <p class="muted small">${esc(now[2])}</p>${st.extra || ''}`; }).join('')}</div></div>`;

@@ -24,6 +24,12 @@
     "text": "Bring the Wandering Scholar his notebook. One of the Bandit Thugs has it.",
     "goal": { "type": "bring", "item": "notebook", "itemName": "Scholar's Notebook", "from": "thug", "chance": 0.25 },
     "reward": { "classes": ["mage"] } },
+  "warden": { "name": "The Grove Warden", "source": "dungeon", "dungeon": "grove", "floors": [2, 2],
+    "npc": { "name": "Grove Warden", "glyph": "W", "color": "#7ec850" },
+    "offer": "\"Sit a moment. No? Young ones never do. The rot at the heart of this grove is eating the roots of everything, and I'm too old to cut it out. Kill the Heartrot. It'll be holding a seed, the last clean thing in here. Bring it to me in Millbrook and I'll show you how to talk to the wild things.\"",
+    "text": "Kill the Heartrot at the bottom of Thornwick Grove and bring its Heartseed to the Grove Warden in Millbrook.",
+    "goal": { "type": "bring", "item": "heartseed", "itemName": "Heartseed", "from": "heartrot", "chance": 1 },
+    "reward": { "classes": ["druid"] } },
   "scholartest": { "name": "The Scholar's Test", "source": "board", "needs": { "class": "mage", "level": 8 },
     "text": "Clear the Underways as a Mage, and finish off the Fence with a spell.",
     "goal": { "type": "clear", "dungeon": "underways", "bossSpell": true }, "reward": { "ability": "starfall" } },
@@ -35,5 +41,8 @@
     "goal": { "type": "clear", "dungeon": "bastion", "bossBurning": true }, "reward": { "ability": "firestorm" } },
   "vigil": { "name": "The Vigil", "source": "board", "needs": { "class": "priest", "level": 8 },
     "text": "Clear Thornwick Grove as a Priest, without ever dropping below half Health.",
-    "goal": { "type": "clear", "dungeon": "grove", "aboveHalf": true }, "reward": { "ability": "consecrate" } }
+    "goal": { "type": "clear", "dungeon": "grove", "aboveHalf": true }, "reward": { "ability": "consecrate" } },
+  "wardentest": { "name": "Roots and Teeth", "source": "board", "needs": { "class": "druid", "level": 8 },
+    "text": "Clear Sallow Fen as a Druid, with the Mire Mother Rooted when she falls.",
+    "goal": { "type": "clear", "dungeon": "fen", "bossRooted": true }, "reward": { "ability": "guardian_treant" } }
 }

@@ -269,6 +269,19 @@ export function render(cv, aim, now = performance.now()) {
     if (mo.burn) { ctx.fillStyle = '#ff7a2a'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('*', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.25); }
     if (mo.weak) { ctx.fillStyle = '#c8a0ff'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('v', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.95); }
     if (mo.stun > 0) { ctx.fillStyle = '#ffe680'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('z', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.2); }
+    // Rooted: green vines around its feet.
+    if (mo.root > 0) { const cx = mo.x * ts - ox + ts / 2, cy = mo.y * ts - oy + ts * 0.86; ctx.strokeStyle = '#7ec850'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(cx, cy, ts * 0.36, ts * 0.1, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1; }
+  }
+  // Your summons: a green ring under them, and a green Health bar.
+  for (const al of r.allies || []) {
+    if (!visAt(al.x, al.y)) continue;
+    const [lx, ly] = lungeOffset(r, al, now), cx = (al.x + lx) * ts - ox + ts / 2, cy = (al.y + ly) * ts - oy + ts / 2;
+    ctx.strokeStyle = '#7ec850'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy + ts * 0.34, ts * 0.4, ts * 0.13, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
+    thing(al.x + lx, al.y + ly, S.monsters[al.id], '#a8d888', al.id === 'treant' ? 'T' : 'w', al.id === 'treant' ? 0.95 : 0.8);
+    const px = al.x * ts - ox + ts * 0.15, py = al.y * ts - oy + 2;
+    ctx.fillStyle = '#132a10'; ctx.fillRect(px, py, ts * 0.7, 4);
+    ctx.fillStyle = '#7ec850'; ctx.fillRect(px, py, ts * 0.7 * Math.max(0, al.hp) / al.max, 4);
   }
   // Elites' names go on top of everything around them.
   for (const mo of r.monsters) if (mo.elite && visAt(mo.x, mo.y)) {
@@ -506,6 +519,7 @@ export function drawMinimap(cv, r) {
   if (seen(r.npc)) dot(r.npc.x, r.npc.y, r.npc.color);
   if (seen(r.onpc)) dot(r.onpc.x, r.onpc.y, r.onpc.color);
   for (const mo of r.monsters) if (r.vis[mo.y * m.w + mo.x]) dot(mo.x, mo.y, mo.elite ? '#ffcf4a' : '#ff5a4a', mo.def.boss || mo.elite ? 2.2 : 1.4);
+  for (const al of r.allies || []) dot(al.x, al.y, '#7ec850', 1.4);
   dot(r.p.x, r.p.y, '#4fe3c1', 2);
 }
 

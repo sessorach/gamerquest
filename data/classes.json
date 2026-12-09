@@ -105,5 +105,27 @@
       {"id": "consecrate", "name": "Consecrate", "level": 8, "quest": true, "mana": 8, "cooldown": 10, "shape": "ground", "radius": 1, "ground": {"dmg": 3, "turns": 5},
         "desc": "Bless the {size}x{size} patch of ground around you for {ground.turns} turns. Any enemy standing on it takes {ground.dmg} holy damage a turn, plus your spell damage." }
     ]
+  },
+  "druid": {
+    "name": "Druid",
+    "color": "#7ec850",
+    "perLevel": {"hp": 0.25, "mana": 0.08, "spell": 0.05},
+    "passive": {"rootedPct": 0.15},
+    "passiveText": "Rooted enemies take 15% more damage from you.",
+    "role": "A toolbox. Roots that hold enemies in place, a wolf that pulls them off you, thorns for standing in melee, and brush to hide in. You bring it for one or two of those, not all of them.",
+    "abilities": [
+      {"id": "entangle", "anim": "vine", "name": "Entangle", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 5, "root": 3,
+        "desc": "Root an enemy up to {range} tiles away for {root} turns. It can't move, but it can still hit anything next to it, and an archer can still shoot." },
+      {"id": "callwolf", "name": "Call Wolf", "level": 3, "mana": 6, "cooldown": 20, "shape": "self", "summon": {"id": "wolf", "name": "Wolf", "turns": 12, "hp": 5, "dmg": 1.4, "taunt": 2},
+        "desc": "A wolf comes to fight beside you for {summon.turns} turns, or until it dies. Enemies within {summon.taunt} tiles of it, and anything it bites, go after it instead of you. It's as strong as the monsters on the floor you're on, or your Druid level if that's higher." },
+      {"id": "thornskin", "name": "Thornskin", "level": 5, "mana": 5, "cooldown": 12, "shape": "self", "thorns": {"dmg": 3, "turns": 6},
+        "desc": "For {thorns.turns} turns, anything that hits you up close takes {thorns.dmg} damage, plus your spell damage." },
+      {"id": "overgrowth", "name": "Overgrowth", "level": 8, "mana": 6, "cooldown": 15, "shape": "self", "radius": 2, "growth": {"turns": 10},
+        "desc": "Brush grows over the open ground around you, {size}x{size}, for {growth.turns} turns. Nobody can see through it, archers included, but anyone can walk through." },
+      {"id": "wildgrowth", "anim": "vine", "name": "Wild Growth", "level": 12, "mana": 7, "cooldown": 10, "shape": "nova", "radius": 2, "root": 2,
+        "desc": "Root every enemy within {radius} tiles of you for {root} turns." },
+      {"id": "guardian_treant", "name": "Grove Guardian", "level": 8, "quest": true, "mana": 12, "cooldown": 25, "shape": "self", "summon": {"id": "treant", "name": "Grove Guardian", "turns": 8, "hp": 6, "dmg": 0.8, "taunt": 4, "slow": true},
+        "desc": "A treant rises next to you for {summon.turns} turns. Every enemy within {summon.taunt} tiles of it goes after it instead of you. It's slow and tough." }
+    ]
   }
 }

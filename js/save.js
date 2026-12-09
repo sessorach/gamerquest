@@ -9,9 +9,11 @@ export const useSlot = n => { slot = n; };
 
 // Settings belong to whoever's playing, not to a character, so there's one
 // set for every save slot. auto: 'on' (hold to play), 'careful' (one turn
-// per press once an enemy is in sight) or 'off' (no Auto button). arrow:
+// per press once an enemy is in sight), 'idle' (tap to start and stop; it takes
+// the stairs and the way home itself) or 'off' (no Auto button). potHp, potMp,
+// escapeAt: the Health or mana % under which Auto drinks or reads ('off': never). arrow:
 // 'on' marks the enemy Auto would go for next.
-const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', autoAb: 'off' };
+const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', autoAb: 'off', potHp: '40', potMp: 'off', escapeAt: 'off' };
 export function loadSettings() {
   try { return { ...SETTINGS_DEFAULT, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return { ...SETTINGS_DEFAULT }; }
 }

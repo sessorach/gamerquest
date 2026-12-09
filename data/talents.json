@@ -466,14 +466,14 @@
             "sum": "{5}% more total"
           },
           {
-              "id": "focus",
-              "name": "Focus",
-              "ranks": 3,
-              "per": {
-                  "spellPct": 0.05
-              },
-              "desc": "+5% spell damage per rank.",
-              "sum": "+{5}% spell damage total"
+            "id": "focus",
+            "name": "Focus",
+            "ranks": 3,
+            "per": {
+              "spellPct": 0.05
+            },
+            "desc": "+5% spell damage per rank.",
+            "sum": "+{5}% spell damage total"
           },
           {
             "id": "widerblast",
@@ -509,14 +509,14 @@
             "sum": "{1 tile} farther and {1 turn} sooner total"
           },
           {
-              "id": "feedback",
-              "name": "Arcane Feedback",
-              "ranks": 1,
-              "milestone": true,
-              "per": {
-                  "killRefund": 0.5
-              },
-              "desc": "When a spell kills 2 or more enemies at once, you get half its mana cost back."
+            "id": "feedback",
+            "name": "Arcane Feedback",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "killRefund": 0.5
+            },
+            "desc": "When a spell kills 2 or more enemies at once, you get half its mana cost back."
           }
         ],
         [
@@ -1045,6 +1045,215 @@
               "burningPct": 0.15
             },
             "desc": "Capstone. When a Burning enemy dies, its fire jumps to everything next to it, and your hits do 15% more damage to Burning enemies."
+          }
+        ]
+      ]
+    },
+    "druid": {
+      "levels": [
+        1,
+        3,
+        5,
+        8,
+        12,
+        16,
+        20
+      ],
+      "tiers": [
+        [
+          {
+            "id": "barkhide",
+            "name": "Barkhide",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "wildheart",
+            "name": "Wild Heart",
+            "ranks": 3,
+            "per": {
+              "spellAll": 1
+            },
+            "desc": "+1 spell damage per rank.",
+            "sum": "+{1} spell damage total"
+          }
+        ],
+        [
+          {
+            "id": "packhealth",
+            "name": "Thick Fur",
+            "ranks": 3,
+            "per": {
+              "callwolf.summon.hp": 0.5
+            },
+            "desc": "Your wolf has 50% more Health per rank.",
+            "sum": "{50}% more total"
+          },
+          {
+            "id": "longvines",
+            "name": "Long Vines",
+            "ranks": 3,
+            "per": {
+              "entangle.range": 1
+            },
+            "desc": "Entangle reaches 1 tile farther per rank.",
+            "sum": "{1 tile} farther total"
+          },
+          {
+            "id": "deeproots",
+            "name": "Deep Roots",
+            "ranks": 1,
+            "per": {
+              "entangle.root": 1
+            },
+            "desc": "Entangle lasts a turn longer.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "sharpfangs",
+            "name": "Sharp Fangs",
+            "ranks": 3,
+            "per": {
+              "callwolf.summon.dmg": 0.2
+            },
+            "desc": "Your wolf bites 20% harder per rank.",
+            "sum": "{20}% harder total"
+          },
+          {
+            "id": "briars",
+            "name": "Briars",
+            "ranks": 3,
+            "per": {
+              "thornskin.thorns.dmg": 2
+            },
+            "desc": "Thornskin does 2 more damage per rank.",
+            "sum": "+{2} damage total"
+          },
+          {
+            "id": "packbond",
+            "name": "Pack Bond",
+            "ranks": 1,
+            "per": {
+              "callwolf.summon.turns": 1000
+            },
+            "desc": "Your wolf stays until it dies, even down the stairs.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "thicket",
+            "name": "Thicket",
+            "ranks": 3,
+            "per": {
+              "overgrowth.growth.turns": 3
+            },
+            "desc": "Overgrowth lasts 3 turns longer per rank.",
+            "sum": "{3 turn} longer total"
+          },
+          {
+            "id": "rootwise",
+            "name": "Rootwise",
+            "ranks": 3,
+            "per": {
+              "rootedPct": 0.05
+            },
+            "desc": "Rooted enemies take 5% more damage from you per rank.",
+            "sum": "{5}% more total"
+          },
+          {
+            "id": "strangle",
+            "name": "Strangling Roots",
+            "ranks": 1,
+            "per": {
+              "strangle": 2
+            },
+            "desc": "Rooted enemies lose 2 Health a turn, and you heal that much.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "calloused",
+            "name": "Calloused",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "quickcall",
+            "name": "Quick Call",
+            "ranks": 3,
+            "per": {
+              "callwolf.cooldown": -3
+            },
+            "desc": "Call Wolf comes back 3 turns sooner per rank.",
+            "sum": "{3 turn} sooner total"
+          },
+          {
+            "id": "alpha",
+            "name": "Alpha",
+            "ranks": 1,
+            "per": {
+              "twoWolves": 1
+            },
+            "desc": "Call Wolf brings two wolves.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "overrun",
+            "name": "Creeping Roots",
+            "ranks": 3,
+            "per": {
+              "wildgrowth.root": 1
+            },
+            "desc": "Wild Growth's roots hold 1 turn longer per rank.",
+            "sum": "{1 turn} longer total"
+          },
+          {
+            "id": "verdant",
+            "name": "Verdant",
+            "ranks": 3,
+            "per": {
+              "maxHp": 5,
+              "maxMana": 3
+            },
+            "desc": "+5 max Health and +3 max mana per rank.",
+            "sum": "+{5} max Health and +{3} max mana total"
+          },
+          {
+            "id": "hiddenpaths",
+            "name": "Hidden Paths",
+            "ranks": 1,
+            "per": {
+              "hiddenPaths": 1
+            },
+            "desc": "While you stand in Overgrowth, enemies that can't see you lose track of you.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "heartgrove",
+            "name": "Heart of the Grove",
+            "ranks": 1,
+            "per": {
+              "summonSpell": 1,
+              "callwolf.cooldown": -8
+            },
+            "desc": "Capstone. Your summons add your spell damage to every hit, and Call Wolf comes back 8 turns sooner.",
+            "milestone": true
           }
         ]
       ]

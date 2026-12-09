@@ -176,3 +176,6 @@ Settled the core design, then built a first playable dungeon run.
 - Auto abilities can have conditions (Health under, Mana under, Mana over, Enemies in sight).
 - Mage no longer regenerates mana on its own: passive is +20% spell damage, Siphon became Focus, Arcane Feedback refunds half a spell's cost on a 2+ kill. Renew's spell-damage bonus is now spread over its duration.
 - Staves give a flat 2 mana per kill at every item level (older staves are reset on load).
+- The Druid: a utility class unlocked in Thornwick Grove (Grove Warden quest). Entangle, Call Wolf, Thornskin, Overgrowth, Wild Growth; summons, Rooted and sight-blocking brush are new systems.
+- Fixed: Radiance cost no mana, took no turn and had no cooldown.
+- Idle mode for Auto: tap once and it plays the whole dungeon, stairs and portal included. Auto can drink potions and read Escape Scrolls at set Health and mana levels.
