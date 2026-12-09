@@ -1782,3 +1782,16 @@ The designer's list, all done:
     dungeon, and when you pick up a new class you go back to an older
     dungeon to level it and try it out. The endless delve is where you
     test a finished build.
+- **How a new dungeon should feel (designer call).** Each one should
+  either take a couple of stabs (maybe reading an Escape Scroll once it's
+  clear you can't finish) or a couple of runs back in earlier dungeons to
+  level up and sort out your build. The bot's "runs to first clear" of
+  2–3 is the yardstick; it always retries the new dungeon and never
+  escapes, so it measures the stabs, not the grinding.
+- **Bot: class unlocks and talent plans.** The bot used to slot classes
+  before they were earned (a Pyromancer from the Warren on). It now
+  unlocks each class with the dungeon whose quest gives it (Warrior: Warren,
+  Mage: Briarwood, Priest: Greyvein, Pyromancer: Cinderdeep) and fills an
+  empty slot with another class you have. `TALENTS=warrior:18,mage:12,priest:3`
+  gives it a talent plan: it respecs before each run, fills each tree up
+  to its share in order, and puts the rest in the Adventurer's.

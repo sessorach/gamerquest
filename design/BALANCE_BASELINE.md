@@ -281,3 +281,26 @@ A Priest in the first slot has no damage of its own, so the Briarwood takes abou
 | gate | 40.00 | 10.83 | 3% | 5.51 |
 
 With no engine class the bot runs out of mana: 4–10 runs from the Grove on, and it gets stuck in the Spire, the Deepvault and the Gate. An engine (Warrior, Rogue, Esotericist) or Mage's mana return is close to required, which is the intended design.
+
+## Fifth pass: splash builds (December 2026)
+
+The bot now earns each class with the dungeon whose quest gives it, instead of slotting classes it doesn't have yet. That makes earlier Pyromancer comparisons, and anything with a class out of unlock order, unreliable. It also follows a talent plan, respecs before each run, and puts any points its plan can't use yet in the Adventurer's tree. 30 characters per build. Each cell is runs to first clear; a number in brackets is characters stuck there (30 runs without a clear).
+
+| Build | Warren | Briarwood | Mine | Grove | Underways | Cinderdeep | Bastion | Fen | Spire | Frostfang | Deepvault | Gate |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A: Warrior 18, Mage 15 (deep, the old baseline) | 2.33 | 1.67 | 1.67 | 2.27 | 1.93 | 3.00 | 1.67 | 2.70 | 3.93 (1) | 2.80 | 4.00 (4) | 3.73 |
+| B: Warrior 18, Mage 12, Priest 3 | 2.00 | 1.90 | 1.53 | 2.47 | 1.73 | 2.57 | 1.97 | 2.33 | 3.87 | 2.27 | 6.93 (1) | 3.10 |
+| C: Mage 18, Warrior 12, Priest 3 | 1.57 | 1.53 | 1.60 | 2.97 | 1.67 | 3.20 | 3.47 | 2.43 | 2.27 | 2.67 | 4.45 (1) | 2.53 |
+| D: Priest 18, Warrior 12, Mage 3 | 1.77 | 1.83 | 1.53 | 1.60 | 1.23 | 1.03 | 1.13 | 2.63 | 2.90 | 1.63 | 2.83 | 1.73 |
+| E: Warrior 18, Pyromancer 12, Priest 3 (Pyromancer slotted instead of Mage) | 1.73 | 2.00 | 1.70 | 2.40 | 1.73 | 2.17 | 2.53 | 3.83 | 6.13 | 7.46 (2) | 9.13 (7) | 4.92 (4) |
+| F: Warrior 9, Mage 9, Priest 9, Adventurer 6 | 1.67 | 2.03 | 1.27 | 2.27 | 1.80 | 2.13 | 1.60 | 2.07 | 1.70 | 1.93 | 2.10 | 2.10 |
+| G: Warrior 15, Mage 3, Priest 3, Adventurer 12 | 1.90 | 1.93 | 1.80 | 2.37 | 2.07 | 2.13 | 2.47 | 3.27 | 3.47 | 6.45 (1) | 4.62 (9) | 5.92 (4) |
+| H: Warrior 18, Mage 12, Pyromancer 3 (Pyromancer slotted instead of Priest) | 1.83 | 1.60 | 1.53 | 2.20 | 1.73 | 2.57 | 1.23 | 1.70 | 2.83 | 2.10 | 7.20 | 2.73 |
+
+What it shows:
+- **Spreading wins.** Nine points in each class tree (F) is the strongest build here, 1.3–2.3 runs everywhere. Each tree's first three tiers give two milestones and the cheap tier 1 talents, and that adds up to more than one capstone.
+- **Going deep in the Priest (D)** is second best. Deep Warrior (A) and deep Mage (C) are behind it.
+- **The Pyromancer falls off late.** Slotted instead of the Mage (E), it struggles from the Fen on and gets stuck in the Deepvault. As a 3-point splash (H) it's fine.
+- **The Adventurer's tree is utility.** Putting 12 points in it (G) makes the late dungeons hard, as you'd expect.
+- **The Deepvault** is the hardest dungeon for most builds.
+- The bot plays simply: it picks the first talent in a tier and doesn't plan around a capstone, so deep builds may be undersold a little.

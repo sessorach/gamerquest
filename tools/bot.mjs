@@ -184,7 +184,20 @@ function prep() {
   // Spend talent points: the first talent that can take one, top of the tree down.
   const total = T.pointsTotal(G.save, g.levelFor(G.save.totalXp));
   T.tidyTalents(G.save, total);
-  if (!process.env.NOTALENTS) for (let more = true; more;) {
+  if (PLAN && !process.env.NOTALENTS) {
+    // TALENTS=warrior:18,mage:12,priest:3 respecs every time (as a player can in town):
+    // each tree in turn gets up to its share, deepest open tier first; what's left goes
+    // to the Adventurer. A tree whose class isn't slotted yet waits, and its share
+    // goes to the Adventurer meanwhile.
+    G.save.talents = {};
+    const spendIn = (tree, cap) => { for (let more = true; more && T.spentIn(G.save, tree) < cap;) {
+      more = false;
+      for (const tier of [...T.tiersOf(tree)].reverse()) for (const t of tier)
+        if (!more && T.canAdd(G.save, tree, t.id, total)) { T.addPoint(G.save, tree, t.id); more = true; }
+    } };
+    for (const [tree, cap] of PLAN) if (T.treeIds(G.save).includes(tree)) spendIn(tree, cap);
+    spendIn('adventurer', Infinity);
+  } else if (!process.env.NOTALENTS) for (let more = true; more;) {
     more = false;
     // CAREER goes deep: the first class's tree to its capstone, then the next; the Adventurer's last.
     // Within a tree it spends in the deepest open tier first. Otherwise top of the list down.
@@ -200,7 +213,15 @@ function prep() {
 }
 const DUNGEON = process.env.DUNGEON || 'warren';
 const BUILD = [...new Set((process.env.BUILD || 'warrior,mage,priest').split(',').map(c => c.trim()).filter(c => c && c !== 'adventurer'))];
-const fillSlots = () => { G.save.active = BUILD.slice(0, g.slotCount(G.save)); };
+// A class is only yours once you've earned it. The quests that give them finish with
+// these dungeons' first clears (near enough: the Mage's comes partway through the Briarwood).
+const UNLOCK = { warren: 'warrior', briarwood: 'mage', mine: 'priest', cinderdeep: 'pyromancer' };
+const unlocked = () => Object.entries(UNLOCK).filter(([d]) => G.save.clears[d] > 0).map(([, c]) => c);
+// BUILD's classes first, in its order; a slot they can't fill yet takes any other class you have.
+const fillSlots = () => { const have = unlocked();
+  G.save.active = [...BUILD.filter(c => have.includes(c)), ...have.filter(c => !BUILD.includes(c))].slice(0, g.slotCount(G.save)); };
+// TALENTS=warrior:18,mage:12,priest:3 — a talent plan (see prep).
+const PLAN = process.env.TALENTS ? process.env.TALENTS.split(',').map(x => { const [t, n] = x.split(':'); return [t.trim(), +n]; }) : null;
 // CAREER=1: one character plays every dungeon in order, Warren to Hollow Gate, and
 // reports each one: runs to first clear, how the first run ended, and the levels on
 // arrival. A dungeon not cleared in 30 runs counts as stuck and is skipped past.
@@ -226,7 +247,7 @@ if (process.env.CAREER) {
     }
   }
   const avg = a => a.length ? (a.reduce((s, x) => s + x, 0) / a.length).toFixed(2) : '-';
-  console.log(`CAREER build ${BUILD.join(',')} · ${CAMPAIGNS} characters`);
+  console.log(`CAREER build ${BUILD.join(',')}${PLAN ? ' · talents ' + process.env.TALENTS : ''} · ${CAMPAIGNS} characters`);
   console.log('dungeon      levels  arrive  runs   first-run wins  stuck  potions/run  class levels on arrival (sample)  first-run losses by floor');
   for (const d of order) { const sd = stats[d], L = D.dungeons[d].levels;
     console.log(`${d.padEnd(12)} ${(L[0] + '-' + L[1]).padEnd(7)} ${avg(sd.lvl).padEnd(7)} ${avg(sd.runs).padEnd(6)} ${String(Math.round(100 * sd.first.victory / CAMPAIGNS) + '%').padEnd(15)} ${String(sd.stuck).padEnd(6)} ${avg(sd.pots).padEnd(12)} ${sd.cls.slice(0, 3).join(' ').padEnd(33)} ${JSON.stringify(sd.deathFloor)}`); }
