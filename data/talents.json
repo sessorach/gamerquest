@@ -1,17 +1,17 @@
 {
-  "note": "Draft numbers. One shared pool of points from character level, spent in the Adventurer's tree and your active classes' trees. A tier opens at a level: character level for the Adventurer's tree, that class's level for the rest ('levels', one per tier). Each talent's 'per' is what one rank gives. A key like 'iron.power' adds to that ability's field (a dotted path; a number added to a [min, max] adds to both); other keys are stats or effects read in game.js. 'total' is a ranked talent's full effect, shown after its description. Highlights are the one-point talents.",
-  "firstLevel": 6,
-  "maxPoints": 35,
+  "note": "Draft numbers. One shared pool of points from character level (firstLevel to maxPoints at the level cap), spent in the Adventurer's tree and your active classes' trees. A tier opens once you've spent perTier points per tier above it in that tree (3 for tier 2, 6 for tier 3, up to 18 for tier 7), and the tree's level ('levels', one per tier: character level for the Adventurer's, that class's level for the rest). A 'milestone' talent costs nothing: you have it as soon as its tier opens. Each talent's 'per' is what one rank gives. A key like 'iron.power' adds to that ability's field (a dotted path; a number added to a [min, max] adds to both); other keys are stats or effects read in game.js. 'total' is a ranked talent's full effect, shown after its description.",
+  "firstLevel": 4,
+  "maxPoints": 30,
   "trees": {
     "adventurer": {
       "levels": [
+        4,
         6,
-        8,
-        10,
-        13,
+        9,
+        12,
         16,
         20,
-        25
+        26
       ],
       "tiers": [
         [
@@ -38,38 +38,6 @@
         ],
         [
           {
-            "id": "keeneye",
-            "name": "Keen Eye",
-            "ranks": 3,
-            "per": {
-              "luck": 0.2
-            },
-            "desc": "Magic or better gear is 20% more likely per rank.",
-            "total": "60% more likely total"
-          },
-          {
-            "id": "deeppockets",
-            "name": "Deep Pockets",
-            "ranks": 3,
-            "per": {
-              "freePotions": 1
-            },
-            "desc": "Start each run with 1 extra Health Potion per rank. They're used first and don't come home.",
-            "total": "3 extra potions total"
-          },
-          {
-            "id": "scout",
-            "name": "Scout",
-            "ranks": 1,
-            "highlight": true,
-            "per": {
-              "scout": 1
-            },
-            "desc": "The stairs show on your map as soon as you arrive on a floor."
-          }
-        ],
-        [
-          {
             "id": "hardy",
             "name": "Hardy",
             "ranks": 3,
@@ -80,6 +48,38 @@
             "total": "+9 max Health total"
           },
           {
+            "id": "keeneye",
+            "name": "Keen Eye",
+            "ranks": 3,
+            "per": {
+              "luck": 0.2
+            },
+            "desc": "Magic or better gear is 20% more likely per rank.",
+            "total": "60% more likely total"
+          },
+          {
+            "id": "scout",
+            "name": "Scout",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "scout": 1
+            },
+            "desc": "The stairs show on your map as soon as you arrive on a floor."
+          }
+        ],
+        [
+          {
+            "id": "deeppockets",
+            "name": "Deep Pockets",
+            "ranks": 3,
+            "per": {
+              "freePotions": 1
+            },
+            "desc": "Start each run with 1 extra Health Potion per rank, on top of what you can carry. They're used first and don't come home.",
+            "total": "3 extra potions total"
+          },
+          {
             "id": "lucky",
             "name": "Lucky",
             "ranks": 3,
@@ -88,20 +88,20 @@
               "dodge": 0.01
             },
             "desc": "+1% crit and +1% dodge per rank.",
-            "total": "+3% crit and +3% dodge total"
+            "total": "+3% crit and dodge total"
+          },
+          {
+            "id": "sling",
+            "name": "Sling",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "sling": 1
+            },
+            "desc": "Throw Rock reaches 2 tiles farther and dazes its target for 1 turn."
           }
         ],
         [
-          {
-            "id": "forager",
-            "name": "Forager",
-            "ranks": 3,
-            "per": {
-              "forager": 0.1
-            },
-            "desc": "10% chance per rank of an extra potion on each floor.",
-            "total": "30% chance total"
-          },
           {
             "id": "fieldmedic",
             "name": "Field Medic",
@@ -113,14 +113,24 @@
             "total": "30% more total"
           },
           {
-            "id": "sling",
-            "name": "Sling",
-            "ranks": 1,
-            "highlight": true,
+            "id": "forager",
+            "name": "Forager",
+            "ranks": 3,
             "per": {
-              "sling": 1
+              "forager": 0.1
             },
-            "desc": "Throw Rock reaches 2 tiles farther and dazes its target for 1 turn."
+            "desc": "10% chance per rank of an extra potion on each floor.",
+            "total": "30% chance total"
+          },
+          {
+            "id": "magpie",
+            "name": "Magpie",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "magpie": 2
+            },
+            "desc": "You pick up gold and potions within 2 tiles of you without walking to them."
           }
         ],
         [
@@ -132,7 +142,7 @@
               "ilvl": 1
             },
             "desc": "Gear you find is 1 item level higher per rank.",
-            "total": "3 item levels higher total"
+            "total": "3 item levels total"
           },
           {
             "id": "secondbreath",
@@ -142,7 +152,17 @@
               "breath": 1
             },
             "desc": "Catch Breath gives 1 more mana per rank.",
-            "total": "3 more mana total"
+            "total": "+3 mana total"
+          },
+          {
+            "id": "escapeartist",
+            "name": "Escape Artist",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "escapeArtist": 1
+            },
+            "desc": "You can read an Escape Scroll with enemies in sight."
           }
         ],
         [
@@ -165,17 +185,17 @@
               "powerStrike": 0.1
             },
             "desc": "Per rank, Bandage heals 2 more and Power Strike hits 10% harder.",
-            "total": "Bandage +6 and Power Strike 30% harder total"
+            "total": "+6 healing and 30% harder total"
           },
           {
-            "id": "magpie",
-            "name": "Magpie",
+            "id": "treasuresense",
+            "name": "Treasure Sense",
             "ranks": 1,
-            "highlight": true,
+            "milestone": true,
             "per": {
-              "magpie": 2
+              "treasureSense": 1
             },
-            "desc": "You pick up gold and potions within 2 tiles of you without walking to them."
+            "desc": "Gear lying on a floor shows on your map as soon as you arrive."
           }
         ],
         [
@@ -183,11 +203,21 @@
             "id": "fortune",
             "name": "Fortune's Favor",
             "ranks": 1,
-            "highlight": true,
+            "milestone": true,
             "per": {
               "fortune": 1
             },
             "desc": "Capstone. Bosses drop an extra item, always rare or better."
+          },
+          {
+            "id": "seasoned",
+            "name": "Seasoned",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "total": "+3 armor total"
           }
         ]
       ]
@@ -195,12 +225,12 @@
     "warrior": {
       "levels": [
         1,
-        4,
-        7,
-        11,
-        15,
-        19,
-        22
+        3,
+        5,
+        8,
+        12,
+        16,
+        20
       ],
       "tiers": [
         [
@@ -235,7 +265,7 @@
               "warcry.weaken.turns": 1
             },
             "desc": "Per rank, War Cry reaches 1 tile farther and lasts 1 turn longer.",
-            "total": "2 tiles farther and 2 turns longer total"
+            "total": "2 tiles and 2 turns total"
           },
           {
             "id": "battlerhythm",
@@ -246,6 +276,16 @@
             },
             "desc": "+1 mana each time an attack hits you, per rank. Any class can spend it.",
             "total": "+2 mana a hit total"
+          },
+          {
+            "id": "sturdy",
+            "name": "Sturdy",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor."
           }
         ],
         [
@@ -272,36 +312,15 @@
           {
             "id": "bulwark",
             "name": "Bulwark",
-            "ranks": 2,
+            "ranks": 1,
+            "milestone": true,
             "per": {
-              "guardPct": 0.15
+              "guardPct": 0.25
             },
-            "desc": "All Guard you gain is 15% bigger per rank, from any class.",
-            "total": "30% bigger total"
+            "desc": "All Guard you gain is 25% bigger, from any class."
           }
         ],
         [
-          {
-            "id": "unstoppable",
-            "name": "Unstoppable",
-            "ranks": 1,
-            "highlight": true,
-            "per": {
-              "charge.range": 2,
-              "charge.stun": 1
-            },
-            "desc": "Charge reaches 2 tiles farther and stuns for 2 turns."
-          },
-          {
-            "id": "bloodthirst",
-            "name": "Bloodthirst",
-            "ranks": 2,
-            "per": {
-              "bloodlust.bloodlust.heal": 1
-            },
-            "desc": "Bloodlust heals 1 more per hit, per rank.",
-            "total": "2 more a hit total"
-          },
           {
             "id": "weaponmaster",
             "name": "Weapon Master",
@@ -311,6 +330,27 @@
             },
             "desc": "+1 weapon damage per rank.",
             "total": "+3 weapon damage total"
+          },
+          {
+            "id": "intimidate",
+            "name": "Intimidate",
+            "ranks": 2,
+            "per": {
+              "warcry.weaken.mult": -0.05
+            },
+            "desc": "War Cry makes enemies hit 5% softer per rank.",
+            "total": "10% softer total"
+          },
+          {
+            "id": "unstoppable",
+            "name": "Unstoppable",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "charge.range": 2,
+              "charge.stun": 1
+            },
+            "desc": "Charge reaches 2 tiles farther and stuns for 2 turns."
           }
         ],
         [
@@ -326,23 +366,24 @@
             "total": "+30% damage and +20% Guard total"
           },
           {
+            "id": "vanguard",
+            "name": "Vanguard",
+            "ranks": 3,
+            "per": {
+              "maxHp": 6
+            },
+            "desc": "+6 max Health per rank.",
+            "total": "+18 max Health total"
+          },
+          {
             "id": "concussive",
             "name": "Concussive",
             "ranks": 1,
+            "milestone": true,
             "per": {
               "iron.stun": 1
             },
             "desc": "Iron Strike stuns what it hits for 1 turn."
-          },
-          {
-            "id": "intimidate",
-            "name": "Intimidate",
-            "ranks": 2,
-            "per": {
-              "warcry.weaken.mult": -0.05
-            },
-            "desc": "War Cry makes enemies hit 5% softer per rank.",
-            "total": "10% softer total"
           }
         ],
         [
@@ -357,156 +398,46 @@
             "total": "6 damage total"
           },
           {
+            "id": "secondwind",
+            "name": "Second Wind",
+            "ranks": 3,
+            "per": {
+              "healOnKill": 2
+            },
+            "desc": "Heal 2 Health per kill, per rank.",
+            "total": "6 Health a kill total"
+          },
+          {
             "id": "laststand",
             "name": "Last Stand",
             "ranks": 1,
+            "milestone": true,
             "per": {
               "braceStand": 1
             },
             "desc": "While Brace is up, nothing can take you below 1 Health."
-          },
-          {
-            "id": "vanguard",
-            "name": "Vanguard",
-            "ranks": 3,
-            "per": {
-              "maxHp": 6
-            },
-            "desc": "+6 max Health per rank.",
-            "total": "+18 max Health total"
           }
         ],
         [
-          {
-            "id": "relentless",
-            "name": "Relentless",
-            "ranks": 1,
-            "highlight": true,
-            "per": {
-              "iron.cooldown": -2
-            },
-            "desc": "Capstone. Iron Strike has no cooldown."
-          },
           {
             "id": "warlord",
             "name": "Warlord",
             "ranks": 1,
+            "milestone": true,
             "per": {
               "cryGuard": 4
             },
             "desc": "Capstone. War Cry gives you 4 Guard for every enemy it reaches."
-          }
-        ]
-      ]
-    },
-    "pyromancer": {
-      "levels": [
-        1,
-        4,
-        7,
-        11,
-        15
-      ],
-      "tiers": [
-        [
-          {
-            "id": "kindling",
-            "name": "Kindling",
-            "ranks": 3,
-            "per": {
-              "firebolt.burn.dmg": 1
-            },
-            "desc": "Firebolt's Burn does 1 more damage a turn per rank.",
-            "total": "3 more a turn total"
           },
           {
-            "id": "hothands",
-            "name": "Hot Hands",
+            "id": "relentless",
+            "name": "Relentless",
             "ranks": 2,
             "per": {
-              "fireHit": 1
+              "iron.cooldown": -1
             },
-            "desc": "Your weapon hits set enemies Burning for 1 a turn per rank.",
-            "total": "Burning for 2 a turn total"
-          }
-        ],
-        [
-          {
-            "id": "biggerboom",
-            "name": "Bigger Boom",
-            "ranks": 1,
-            "highlight": true,
-            "per": {
-              "fireball.radius": 1
-            },
-            "desc": "Fireball's blast grows to 5x5."
-          },
-          {
-            "id": "pyre",
-            "name": "Pyre",
-            "ranks": 3,
-            "per": {
-              "burningPct": 0.05
-            },
-            "desc": "Your hits do 5% more damage to Burning enemies per rank.",
-            "total": "15% more total"
-          }
-        ],
-        [
-          {
-            "id": "slowburn",
-            "name": "Slow Burn",
-            "ranks": 2,
-            "per": {
-              "immolate.burn.turns": 2
-            },
-            "desc": "Immolate Burns 2 turns longer per rank.",
-            "total": "4 turns longer total"
-          },
-          {
-            "id": "heatshield",
-            "name": "Heat Shield",
-            "ranks": 2,
-            "per": {
-              "burnOnHurt": 1
-            },
-            "desc": "Anything that hits you in melee starts Burning for 1 a turn per rank.",
-            "total": "Burning for 2 a turn total"
-          }
-        ],
-        [
-          {
-            "id": "spreadingflame",
-            "name": "Spreading Flame",
-            "ranks": 2,
-            "per": {
-              "wildfire.spread.dmg": 1
-            },
-            "desc": "Fire that Wildfire spreads Burns 1 harder per rank.",
-            "total": "2 harder total"
-          },
-          {
-            "id": "fuel",
-            "name": "Fuel",
-            "ranks": 1,
-            "highlight": true,
-            "per": {
-              "manaOnBurnKill": 2
-            },
-            "desc": "Gain 2 mana whenever a Burning enemy dies."
-          }
-        ],
-        [
-          {
-            "id": "inferno",
-            "name": "Inferno",
-            "ranks": 1,
-            "highlight": true,
-            "per": {
-              "fireball.mana": -2,
-              "fireball.cooldown": -1
-            },
-            "desc": "Capstone. Fireball costs 2 less mana and comes back a turn sooner."
+            "desc": "Iron Strike comes back 1 turn sooner per rank.",
+            "total": "no cooldown at 2 ranks"
           }
         ]
       ]
@@ -514,12 +445,12 @@
     "mage": {
       "levels": [
         1,
-        4,
-        7,
-        11,
-        15,
-        19,
-        22
+        3,
+        5,
+        8,
+        12,
+        16,
+        20
       ],
       "tiers": [
         [
@@ -531,7 +462,7 @@
               "missile.damage": 1
             },
             "desc": "Magic Missile does 1 more damage per rank.",
-            "total": "3 more damage total"
+            "total": "+3 damage total"
           },
           {
             "id": "deepreserves",
@@ -545,16 +476,6 @@
           }
         ],
         [
-          {
-            "id": "widerblast",
-            "name": "Wider Blast",
-            "ranks": 1,
-            "highlight": true,
-            "per": {
-              "arcaneblast.radius": 1
-            },
-            "desc": "Arcane Blast's area grows to 5x5."
-          },
           {
             "id": "arcanemind",
             "name": "Arcane Mind",
@@ -574,20 +495,19 @@
             },
             "desc": "+1 mana per kill, per rank.",
             "total": "+2 mana a kill total"
+          },
+          {
+            "id": "widerblast",
+            "name": "Wider Blast",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "arcaneblast.radius": 1
+            },
+            "desc": "Arcane Blast's area grows to 5x5."
           }
         ],
         [
-          {
-            "id": "longblink",
-            "name": "Long Blink",
-            "ranks": 2,
-            "per": {
-              "blink.range": 1,
-              "blink.cooldown": -2
-            },
-            "desc": "Per rank, Blink goes 1 tile farther and comes back 2 turns sooner.",
-            "total": "2 tiles farther and 4 turns sooner total"
-          },
           {
             "id": "studious",
             "name": "Studious",
@@ -597,6 +517,27 @@
             },
             "desc": "+1 spell damage per rank. Spell damage powers every class's spells and heals.",
             "total": "+3 spell damage total"
+          },
+          {
+            "id": "longblink",
+            "name": "Long Blink",
+            "ranks": 2,
+            "per": {
+              "blink.range": 1,
+              "blink.cooldown": -2
+            },
+            "desc": "Per rank, Blink goes 1 tile farther and comes back 2 turns sooner.",
+            "total": "2 tiles and 4 turns total"
+          },
+          {
+            "id": "feedback",
+            "name": "Arcane Feedback",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "manaOnSpellHit": 1
+            },
+            "desc": "Each enemy a spell hits gives you 1 more mana back, from any class's spell."
           }
         ],
         [
@@ -609,42 +550,23 @@
               "lance.damage": 1
             },
             "desc": "Per rank, Arcane Lance reaches 2 tiles farther and does 1 more damage.",
-            "total": "4 tiles farther and 2 more damage total"
+            "total": "4 tiles and 2 damage total"
           },
           {
-            "id": "feedback",
-            "name": "Arcane Feedback",
-            "ranks": 1,
-            "highlight": true,
+            "id": "wellspring",
+            "name": "Wellspring",
+            "ranks": 3,
             "per": {
-              "manaOnSpellHit": 1
+              "maxMana": 5
             },
-            "desc": "Each enemy a spell hits gives you 1 more mana back, from any class's spell."
-          }
-        ],
-        [
-          {
-            "id": "deepfreeze",
-            "name": "Deep Freeze",
-            "ranks": 1,
-            "per": {
-              "frostnova.stun": 1
-            },
-            "desc": "Frost Nova freezes for 1 turn longer."
-          },
-          {
-            "id": "glacial",
-            "name": "Glacial Reach",
-            "ranks": 1,
-            "per": {
-              "frostnova.radius": 1
-            },
-            "desc": "Frost Nova reaches 1 tile farther."
+            "desc": "+5 max mana per rank.",
+            "total": "+15 max mana total"
           },
           {
             "id": "manashield",
             "name": "Mana Shield",
             "ranks": 1,
+            "milestone": true,
             "per": {
               "blinkShield": 1
             },
@@ -674,36 +596,68 @@
             "total": "2 turns sooner total"
           },
           {
-            "id": "wellspring",
-            "name": "Wellspring",
-            "ranks": 3,
+            "id": "glacial",
+            "name": "Glacial Reach",
+            "ranks": 1,
+            "milestone": true,
             "per": {
-              "maxMana": 5
+              "frostnova.radius": 1
             },
-            "desc": "+5 max mana per rank.",
-            "total": "+15 max mana total"
+            "desc": "Frost Nova reaches 1 tile farther."
           }
         ],
         [
           {
-            "id": "effortless",
-            "name": "Effortless",
-            "ranks": 1,
-            "highlight": true,
+            "id": "volatile",
+            "name": "Volatile",
+            "ranks": 3,
             "per": {
-              "missile.mana": -1
+              "crit": 0.015
             },
-            "desc": "Capstone. Magic Missile costs 1 less mana."
+            "desc": "+1.5% crit per rank.",
+            "total": "+4.5% crit total"
           },
+          {
+            "id": "coldsnap",
+            "name": "Cold Snap",
+            "ranks": 2,
+            "per": {
+              "frostnova.cooldown": -1
+            },
+            "desc": "Frost Nova comes back 1 turn sooner per rank.",
+            "total": "2 turns sooner total"
+          },
+          {
+            "id": "deepfreeze",
+            "name": "Deep Freeze",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "frostnova.stun": 1
+            },
+            "desc": "Frost Nova freezes for 1 turn longer."
+          }
+        ],
+        [
           {
             "id": "archmage",
             "name": "Archmage",
             "ranks": 1,
+            "milestone": true,
             "per": {
               "spellAll": 2,
               "spellPct": 0.1
             },
             "desc": "Capstone. +2 spell damage, and spells from any class do 10% more damage."
+          },
+          {
+            "id": "effortless",
+            "name": "Effortless",
+            "ranks": 1,
+            "per": {
+              "missile.mana": -1
+            },
+            "desc": "Magic Missile costs 1 less mana."
           }
         ]
       ]
@@ -711,12 +665,12 @@
     "priest": {
       "levels": [
         1,
-        4,
-        7,
-        11,
-        15,
-        19,
-        22
+        3,
+        5,
+        8,
+        12,
+        16,
+        20
       ],
       "tiers": [
         [
@@ -728,7 +682,7 @@
               "mend.heal": 2
             },
             "desc": "Mend heals 2 more per rank.",
-            "total": "6 more total"
+            "total": "+6 healing total"
           },
           {
             "id": "devotion",
@@ -750,7 +704,7 @@
               "blessing.ward": 3
             },
             "desc": "Blessing gives 3 more Guard per rank.",
-            "total": "6 more Guard total"
+            "total": "+6 Guard total"
           },
           {
             "id": "renewal",
@@ -761,6 +715,16 @@
             },
             "desc": "Heal 1 Health per kill, per rank.",
             "total": "2 Health a kill total"
+          },
+          {
+            "id": "lastingblessing",
+            "name": "Lasting Blessing",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "blessing.cooldown": -3
+            },
+            "desc": "Blessing comes back 3 turns sooner."
           }
         ],
         [
@@ -783,91 +747,20 @@
             },
             "desc": "Each time you're hit with no Guard up, gain 2 Guard per rank.",
             "total": "4 Guard total"
-          }
-        ],
-        [
-          {
-            "id": "eternal",
-            "name": "Eternal Watch",
-            "ranks": 1,
-            "per": {
-              "guardian.guardian.turns": 5,
-              "guardian.cooldown": -8
-            },
-            "desc": "Guardian Spirit lasts 5 turns longer and comes back 8 turns sooner."
           },
-          {
-            "id": "zeal",
-            "name": "Zeal",
-            "ranks": 1,
-            "highlight": true,
-            "per": {
-              "manaOnWeaponHit": 1
-            },
-            "desc": "Each weapon hit you land gives you 1 mana."
-          },
-          {
-            "id": "hallowed",
-            "name": "Hallowed Ground",
-            "ranks": 1,
-            "highlight": true,
-            "per": {
-              "consecrate.radius": 1
-            },
-            "desc": "Consecrate covers a 5x5 area."
-          }
-        ],
-        [
-          {
-            "id": "shining",
-            "name": "Shining",
-            "ranks": 2,
-            "per": {
-              "radiance.healPer": 1
-            },
-            "desc": "Radiance heals 1 more for each enemy hit, per rank.",
-            "total": "+2 per enemy total"
-          },
-          {
-            "id": "blinding",
-            "name": "Blinding Light",
-            "ranks": 1,
-            "per": {
-              "radiance.stun": 1
-            },
-            "desc": "Radiance dazes for 1 turn longer."
-          },
-          {
-            "id": "wideradiance",
-            "name": "Wide Radiance",
-            "ranks": 1,
-            "per": {
-              "radiance.radius": 1
-            },
-            "desc": "Radiance reaches 1 tile farther."
-          }
-        ],
-        [
           {
             "id": "serenity",
             "name": "Serenity",
-            "ranks": 2,
+            "ranks": 1,
+            "milestone": true,
             "per": {
               "mend.mana": -1,
               "blessing.mana": -1
             },
-            "desc": "Mend and Blessing cost 1 less mana per rank.",
-            "total": "2 less mana total"
-          },
-          {
-            "id": "lastingblessing",
-            "name": "Lasting Blessing",
-            "ranks": 1,
-            "per": {
-              "blessing.cooldown": -3
-            },
-            "desc": "Blessing comes back 3 turns sooner."
-          },
+            "desc": "Mend and Blessing cost 1 less mana."
+          }
+        ],
+        [
           {
             "id": "sanctity",
             "name": "Sanctity",
@@ -878,6 +771,92 @@
             },
             "desc": "+4 max Health and +3 max mana per rank.",
             "total": "+12 Health and +9 mana total"
+          },
+          {
+            "id": "shining",
+            "name": "Shining",
+            "ranks": 2,
+            "per": {
+              "radiance.healPer": 1
+            },
+            "desc": "Radiance heals 1 more for each enemy close by, per rank.",
+            "total": "+2 per enemy total"
+          },
+          {
+            "id": "eternal",
+            "name": "Eternal Watch",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "guardian.guardian.turns": 5,
+              "guardian.cooldown": -8
+            },
+            "desc": "Guardian Spirit lasts 5 turns longer and comes back 8 turns sooner."
+          }
+        ],
+        [
+          {
+            "id": "faithful",
+            "name": "Faithful",
+            "ranks": 3,
+            "per": {
+              "spellAll": 1
+            },
+            "desc": "+1 spell damage per rank, which makes every heal bigger.",
+            "total": "+3 spell damage total"
+          },
+          {
+            "id": "quickprayers",
+            "name": "Quick Prayers",
+            "ranks": 2,
+            "per": {
+              "renew.cooldown": -1,
+              "radiance.cooldown": -1
+            },
+            "desc": "Renew and Radiance come back 1 turn sooner per rank.",
+            "total": "2 turns sooner total"
+          },
+          {
+            "id": "blinding",
+            "name": "Blinding Light",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "radiance.stun": 1
+            },
+            "desc": "Radiance dazes for 1 turn longer."
+          }
+        ],
+        [
+          {
+            "id": "grace",
+            "name": "Grace",
+            "ranks": 3,
+            "per": {
+              "maxHp": 5
+            },
+            "desc": "+5 max Health per rank.",
+            "total": "+15 max Health total"
+          },
+          {
+            "id": "steadfast",
+            "name": "Steadfast",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "total": "+3 armor total"
+          },
+          {
+            "id": "wideradiance",
+            "name": "Wide Radiance",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "radiance.radius": 1
+            },
+            "desc": "Radiance reaches 1 tile farther."
           }
         ],
         [
@@ -885,7 +864,7 @@
             "id": "miracle",
             "name": "Miracle",
             "ranks": 1,
-            "highlight": true,
+            "milestone": true,
             "per": {
               "miracle": 1
             },
@@ -894,14 +873,234 @@
           {
             "id": "saint",
             "name": "Saint",
-            "ranks": 1,
+            "ranks": 2,
             "per": {
-              "healing": 0.25
+              "healing": 0.08
             },
-            "desc": "Capstone. Healing from any class's abilities is 25% stronger."
+            "desc": "Healing from any class's abilities is 8% stronger per rank.",
+            "total": "16% stronger total"
+          }
+        ]
+      ]
+    },
+    "pyromancer": {
+      "levels": [
+        1,
+        3,
+        5,
+        8,
+        12,
+        16,
+        20
+      ],
+      "tiers": [
+        [
+          {
+            "id": "kindling",
+            "name": "Kindling",
+            "ranks": 3,
+            "per": {
+              "firebolt.burn.dmg": 1
+            },
+            "desc": "Firebolt's Burn does 1 more damage a turn per rank.",
+            "total": "+3 a turn total"
+          },
+          {
+            "id": "hothands",
+            "name": "Hot Hands",
+            "ranks": 2,
+            "per": {
+              "fireHit": 1
+            },
+            "desc": "Your weapon hits set enemies Burning for 1 a turn per rank.",
+            "total": "2 a turn total"
+          }
+        ],
+        [
+          {
+            "id": "pyre",
+            "name": "Pyre",
+            "ranks": 3,
+            "per": {
+              "burningPct": 0.05
+            },
+            "desc": "Your hits do 5% more damage to Burning enemies per rank.",
+            "total": "15% more total"
+          },
+          {
+            "id": "slowburn",
+            "name": "Slow Burn",
+            "ranks": 2,
+            "per": {
+              "immolate.burn.turns": 2
+            },
+            "desc": "Immolate Burns 2 turns longer per rank.",
+            "total": "4 turns longer total"
+          },
+          {
+            "id": "biggerboom",
+            "name": "Bigger Boom",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "fireball.radius": 1
+            },
+            "desc": "Fireball's blast grows to 5x5."
+          }
+        ],
+        [
+          {
+            "id": "searing",
+            "name": "Searing",
+            "ranks": 3,
+            "per": {
+              "firebolt.damage": 1
+            },
+            "desc": "Firebolt does 1 more damage per rank.",
+            "total": "+3 damage total"
+          },
+          {
+            "id": "heatshield",
+            "name": "Heat Shield",
+            "ranks": 2,
+            "per": {
+              "burnOnHurt": 1
+            },
+            "desc": "Anything that hits you in melee starts Burning for 1 a turn per rank.",
+            "total": "2 a turn total"
+          },
+          {
+            "id": "fuel",
+            "name": "Fuel",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "manaOnBurnKill": 2
+            },
+            "desc": "Gain 2 mana whenever a Burning enemy dies."
+          }
+        ],
+        [
+          {
+            "id": "spreadingflame",
+            "name": "Spreading Flame",
+            "ranks": 2,
+            "per": {
+              "wildfire.spread.dmg": 1
+            },
+            "desc": "Fire that Wildfire spreads Burns 1 harder per rank.",
+            "total": "+2 a turn total"
+          },
+          {
+            "id": "combustion",
+            "name": "Combustion",
+            "ranks": 3,
+            "per": {
+              "fireball.damage": 1
+            },
+            "desc": "Fireball does 1 more damage per rank.",
+            "total": "+3 damage total"
+          },
+          {
+            "id": "inferno",
+            "name": "Inferno",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "fireball.mana": -2,
+              "fireball.cooldown": -1
+            },
+            "desc": "Fireball costs 2 less mana and comes back a turn sooner."
+          }
+        ],
+        [
+          {
+            "id": "embersoul",
+            "name": "Ember Soul",
+            "ranks": 3,
+            "per": {
+              "maxMana": 4
+            },
+            "desc": "+4 max mana per rank.",
+            "total": "+12 max mana total"
+          },
+          {
+            "id": "kindledmind",
+            "name": "Kindled Mind",
+            "ranks": 2,
+            "per": {
+              "spellAll": 1
+            },
+            "desc": "+1 spell damage per rank.",
+            "total": "+2 spell damage total"
+          },
+          {
+            "id": "smolder",
+            "name": "Smolder",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "burnTurns": 1
+            },
+            "desc": "Everything you set Burning Burns 1 turn longer."
+          }
+        ],
+        [
+          {
+            "id": "ashenskin",
+            "name": "Ashen Skin",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "total": "+12 max Health total"
+          },
+          {
+            "id": "stoked",
+            "name": "Stoked",
+            "ranks": 2,
+            "per": {
+              "wildfire.mana": -1
+            },
+            "desc": "Wildfire costs 1 less mana per rank.",
+            "total": "2 less mana total"
+          },
+          {
+            "id": "conflagration",
+            "name": "Conflagration",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "wildfire.spread.turns": 2
+            },
+            "desc": "Fire that Wildfire spreads Burns 2 turns longer."
+          }
+        ],
+        [
+          {
+            "id": "livingflame",
+            "name": "Living Flame",
+            "ranks": 1,
+            "milestone": true,
+            "per": {
+              "spreadOnDeath": 1
+            },
+            "desc": "Capstone. When a Burning enemy dies, its fire jumps to everything next to it."
+          },
+          {
+            "id": "pyromania",
+            "name": "Pyromania",
+            "ranks": 2,
+            "per": {
+              "burningPct": 0.05
+            },
+            "desc": "Your hits do 5% more damage to Burning enemies per rank.",
+            "total": "10% more total"
           }
         ]
       ]
     }
-  }
+  },
+  "perTier": 3
 }

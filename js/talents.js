@@ -1,8 +1,11 @@
 // Talent trees, classic WoW style. One pool of points from character level,
 // spent across the Adventurer's tree and your active classes' trees: which
-// classes you bring decides which talents you can reach. A tier opens at a
-// level, character level for the Adventurer's tree and the class's own level
-// for the rest. Respec in town is free. Data lives in data/talents.json.
+// classes you bring decides which talents you can reach. A tier opens once
+// you've put enough points into the tiers above it (3 per tier), and at a
+// level: character level for the Adventurer's tree, the class's own level for
+// the rest. Each tier past the first has a milestone talent you get for free
+// when it opens. The pool fills about one tree to its capstone and another
+// four tiers deep. Respec in town is free. Data lives in data/talents.json.
 import { D } from './data.js';
 import { levelFor } from './game.js';
 
@@ -15,16 +18,31 @@ export const treeIds = s => ['adventurer', ...s.active].filter(id => T().trees[i
 // The level a tier opens at, and the level that counts for that tree.
 export const tierLevel = (tree, i) => T().trees[tree].levels[i];
 export const treeLevel = (s, tree) => levelFor(tree === 'adventurer' ? s.totalXp || 0 : s.xp?.[tree] || 0);
+// Points a tier needs in the tiers above it: 0, 3, 6 ... 18.
+export const tierNeed = i => i * (T().perTier ?? 3);
+const spentAbove = (rk, tree, i) => tiersOf(tree).slice(0, i).flat().reduce((n, t) => n + (t.milestone ? 0 : rk[t.id] || 0), 0);
 // The testing switch opens every tier as well as handing out the full pool.
-export const tierOpen = (s, tree, i) => !!s.testTalents || treeLevel(s, tree) >= tierLevel(tree, i);
-export const tierGate = (tree, i) => `Opens at ${tree === 'adventurer' ? 'character' : D.classes[tree].name} level ${tierLevel(tree, i)}`;
-
-export function pointsTotal(s, charLevel) {
-  if (s.testTalents) return T().maxPoints;
-  return Math.max(0, Math.min(T().maxPoints, charLevel - T().firstLevel + 1));
+export const tierOpen = (s, tree, i) => !!s.testTalents
+  || (treeLevel(s, tree) >= tierLevel(tree, i) && spentAbove(ranksIn(s, tree), tree, i) >= tierNeed(i));
+// Why a shut tier is shut: the points still to spend above it, and the level, whichever apply.
+export function tierGate(s, tree, i) {
+  const need = tierNeed(i) - spentAbove(ranksIn(s, tree), tree, i), lvl = tierLevel(tree, i);
+  return [need > 0 && `Spend ${need} more point${need === 1 ? '' : 's'} above`,
+    treeLevel(s, tree) < lvl && `${tree === 'adventurer' ? 'character' : D.classes[tree].name} level ${lvl}`].filter(Boolean).join(', and ')
+    .replace(/^c/, 'C') || 'Open';
 }
 
-export const spentIn = (s, tree) => Object.values(ranksIn(s, tree)).reduce((a, b) => a + b, 0);
+// Points come at a steady rate from firstLevel to the level cap, reaching maxPoints there.
+export function pointsTotal(s, charLevel) {
+  if (s.testTalents) return T().maxPoints;
+  const f = T().firstLevel, span = D.tuning.maxLevel - f + 1;
+  return Math.max(0, Math.min(T().maxPoints, Math.ceil((charLevel - f + 1) * T().maxPoints / span)));
+}
+// The character level a given number of points arrives at.
+export function levelForPoints(n) { for (let L = 1; L <= D.tuning.maxLevel; L++) if (pointsTotal({}, L) >= n) return L; return null; }
+
+// Milestones aren't spent on, so they don't count.
+export const spentIn = (s, tree) => tiersOf(tree).flat().reduce((n, t) => n + (t.milestone ? 0 : ranksIn(s, tree)[t.id] || 0), 0);
 export const spentAll = s => treeIds(s).reduce((n, id) => n + spentIn(s, id), 0);
 
 function find(tree, id) {
@@ -34,11 +52,16 @@ function find(tree, id) {
 
 export function canAdd(s, tree, id, total) {
   const f = find(tree, id);
-  return !!f && (ranksIn(s, tree)[id] || 0) < f.t.ranks && spentAll(s) < total && tierOpen(s, tree, f.tier);
+  return !!f && !f.t.milestone && (ranksIn(s, tree)[id] || 0) < f.t.ranks && spentAll(s) < total && tierOpen(s, tree, f.tier);
 }
 
-// Tiers don't lean on each other, so any point can come back out.
-export const canRemove = (s, tree, id) => !!ranksIn(s, tree)[id];
+// A point can come back out unless a deeper tier you've spent in would shut.
+export function canRemove(s, tree, id) {
+  const rk = ranksIn(s, tree);
+  if (!rk[id]) return false;
+  const after = { ...rk, [id]: rk[id] - 1 };
+  return tiersOf(tree).every((tier, i) => !tier.some(t => after[t.id]) || spentAbove(after, tree, i) >= tierNeed(i));
+}
 
 export function addPoint(s, tree, id) {
   const rk = ((s.talents ||= {})[tree] ||= {});
@@ -58,8 +81,9 @@ export function resetTree(s, tree) { delete s.talents[tree]; }
 export function tidyTalents(s, total) {
   s.talents ||= {};
   for (const id of Object.keys(s.talents)) if (!treeIds(s).includes(id)) delete s.talents[id];
+  // Shutting one tier can shut the next, so go top down; milestones are never stored.
   for (const tree of Object.keys(s.talents)) tiersOf(tree).forEach((tier, i) => {
-    if (!tierOpen(s, tree, i)) for (const t of tier) delete s.talents[tree][t.id];
+    for (const t of tier) if (t.milestone || !tierOpen(s, tree, i)) delete s.talents[tree][t.id];
   });
   if (spentAll(s) > total) s.talents = {};
 }
@@ -69,9 +93,12 @@ export function talentEffects(s) {
   const out = {};
   for (const tree of treeIds(s)) {
     const rk = ranksIn(s, tree);
-    for (const tier of tiersOf(tree)) for (const t of tier) {
-      if (rk[t.id]) for (const [k, v] of Object.entries(t.per)) out[k] = (out[k] || 0) + v * rk[t.id];
-    }
+    tiersOf(tree).forEach((tier, i) => {
+      for (const t of tier) {
+        const n = t.milestone ? (tierOpen(s, tree, i) ? 1 : 0) : rk[t.id] || 0; // a milestone comes with its tier
+        if (n) for (const [k, v] of Object.entries(t.per)) out[k] = (out[k] || 0) + v * n;
+      }
+    });
   }
   return out;
 }

@@ -605,9 +605,12 @@ function talentsHtml(charLvl, pick) {
   const trees = [shown].map(tree => {
     const n = spentIn(s, tree), rk = s.talents[tree] || {};
     const rows = tiersOf(tree).map((tier, i) => {
-      const open = tierOpen(s, tree, i), gate = tierGate(tree, i);
-      return `<div class="tier ${open ? '' : 'shut'}" ${open ? '' : `title="${esc(`This tier ${gate[0].toLowerCase()}${gate.slice(1)}.`)}"`}><span class="need">${open ? `Tier ${i + 1}` : esc(gate)}</span><div class="tals">
+      const open = tierOpen(s, tree, i), gate = tierGate(s, tree, i);
+      return `<div class="tier ${open ? '' : 'shut'}" ${open ? '' : `title="${esc(`To open this tier: ${gate[0].toLowerCase()}${gate.slice(1)}.`)}"`}><span class="need">Tier ${i + 1}${open ? '' : `<br><span class="small">${esc(gate)}</span>`}</span><div class="tals">
         ${tier.map(t => { const r = rk[t.id] || 0, key = `${tree}:${t.id}`;
+          if (t.milestone) return `<div class="tal milestone ${open ? 'on' : ''}">
+            <div class="row"><b class="grow">${esc(t.name)}</b><span class="rank">${open ? 'Yours' : 'Milestone'}</span></div>
+            <p>${esc(t.desc)}</p><p class="muted small">Free once tier ${i + 1} opens.</p></div>`;
           return `<div class="tal ${r ? 'on' : ''} ${t.highlight ? 'hl' : ''}">
             <div class="row"><b class="grow">${esc(t.name)}</b><span class="rank">${r} / ${t.ranks}</span></div>
             <p>${esc(t.desc)}${t.total ? ` <span class="muted">(${esc(t.total)})</span>` : ''}</p>
@@ -619,9 +622,9 @@ function talentsHtml(charLvl, pick) {
       ${n ? `<button class="link" data-treset="${esc(tree)}">Reset</button>` : ''}</h3><div class="tree">${rows}</div>`;
   }).join('');
   const why = s.testTalents ? 'Testing: the full pool is on.'
-    : charLvl < D.talents.firstLevel ? `Your first point comes at character level ${D.talents.firstLevel}.` : `One point per character level from level ${D.talents.firstLevel}.`;
+    : charLvl < D.talents.firstLevel ? `Your first point comes at character level ${D.talents.firstLevel}.` : `Points come steadily from character level ${D.talents.firstLevel}, up to ${D.talents.maxPoints} at level ${D.tuning.maxLevel}.`;
   return `<h3>Talents <span class="muted">· ${left} of ${total} points left</span></h3>
-    <p class="muted small">${why} Every tree draws on the same points. A class's tiers open as that class levels up, and the Adventurer's as your character does. Changing your mind is free, as long as you're in town.</p>
+    <p class="muted small">${why} Every tree draws on the same points. Each tier opens once you've spent 3 points per tier above it in that tree (3 for tier 2, up to 18 for tier 7), and at a level. The talent marked Milestone in each tier is free: it's yours as soon as the tier opens. That's enough to take one tree to its capstone and another four tiers deep. Changing your mind is free, as long as you're in town.</p>
     <label class="row small"><input type="checkbox" id="testtalents" ${s.testTalents ? 'checked' : ''}> Testing: give me all ${D.talents.maxPoints} points</label>
     ${later}${idle ? `<p class="note small">Put ${esc(D.classes[shown].name)} in a slot to spend points here.</p>` : ''}${trees}`;
 }

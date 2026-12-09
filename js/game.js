@@ -368,6 +368,7 @@ function newFloor() {
   }
   updateFov();
   if (tal().scout && r.stairs) { r.seen[at(r.stairs.x, r.stairs.y)] = 1; log('You know where the stairs are.'); }
+  if (tal().treasureSense) for (const it of r.items) if (it.gear) r.seen[at(it.x, it.y)] = 1; // Treasure Sense
 }
 
 // Whether you have a unique anywhere: worn, in the stash, or in the bag.
@@ -679,6 +680,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
 const burnWith = fx => ({ ...fx.burn, dmg: fx.burn.dmg + Math.round((fx.bonus || 0) / 3) });
 
 function ignite(m, burn) {
+  if (tal().burnTurns) burn = { ...burn, turns: burn.turns + tal().burnTurns }; // the Pyromancer's Smolder
   m.burn = { dmg: Math.max(m.burn?.dmg || 0, burn.dmg), turns: Math.max(m.burn?.turns || 0, burn.turns) };
 }
 
@@ -697,6 +699,8 @@ function kill(m) {
   r.fx.push({ dying: true, who: m, t0: 0, beat: r.beat });
   r.kills++;
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
+  // Living Flame: a Burning enemy's fire jumps to whatever's next to it when it dies.
+  if (m.burn && tal().spreadOnDeath) for (const o of r.monsters) if (!o.burn && Math.max(Math.abs(o.x - m.x), Math.abs(o.y - m.y)) <= 1) { ignite(o, m.burn); wake(o); emit(o, 'burning', '#ff8a3a'); }
   const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp * (r.dungeon.xp ?? 1))); // a dungeon's 'xp' scales its kills and jobs
   log(`${The(m)} dies. (+${xp} XP)`, 'good');
   // Kills give no mana by themselves (tuning.manaPerKill is 0): that's for
@@ -990,7 +994,7 @@ export const enemyInSight = () => R().monsters.some(m => R().vis[at(m.x, m.y)]);
 export function usePotion(id) {
   const r = R(), c = D.items.consumables[id];
   if (!(r.pack[id] > 0)) { log(`No ${c.name}s left.`); return false; }
-  if (c.escape && enemyInSight()) { log("You can't read the scroll with enemies in sight. Lose them first."); return false; }
+  if (c.escape && enemyInSight() && !tal().escapeArtist) { log("You can't read the scroll with enemies in sight. Lose them first."); return false; }
   r.pack[id]--;
   if (id === 'health' && r.freePots > 0) r.freePots--; // Deep Pockets' potions go first
   r.potionsUsed++;

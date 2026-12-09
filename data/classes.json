@@ -54,9 +54,9 @@
         "desc": "Hit an enemy up to {range} tiles away and set it Burning for {burn.dmg} damage a turn over {burn.turns} turns." },
       {"id": "fireball", "anim": "fire", "name": "Fireball", "level": 3, "mana": 8, "cooldown": 3, "shape": "ball", "range": 6, "radius": 1, "damage": [4, 7], "burn": {"dmg": 2, "turns": 3},
         "desc": "Goes off on an enemy up to {range} tiles away. Everything in the {size}x{size} blast gets hit and starts Burning." },
-      {"id": "immolate", "anim": "fire", "name": "Immolate", "level": 6, "mana": 4, "cooldown": 0, "shape": "line", "range": 6, "burn": {"dmg": 3, "turns": 6},
+      {"id": "immolate", "anim": "fire", "name": "Immolate", "level": 5, "mana": 4, "cooldown": 0, "shape": "line", "range": 6, "burn": {"dmg": 3, "turns": 6},
         "desc": "Set an enemy up to {range} tiles away on fire without hitting it. It Burns for {burn.dmg} a turn for {burn.turns} turns." },
-      {"id": "wildfire", "name": "Wildfire", "level": 10, "mana": 6, "cooldown": 6, "shape": "wildfire", "spread": {"dmg": 2, "turns": 3},
+      {"id": "wildfire", "name": "Wildfire", "level": 8, "mana": 6, "cooldown": 6, "shape": "wildfire", "spread": {"dmg": 2, "turns": 3},
         "desc": "Every Burning enemy you can see takes all its remaining Burn damage at once, and then the fire jumps to whatever's standing next to it, Burning for {spread.dmg} a turn." },
       {"id": "firestorm", "anim": "fire", "name": "Firestorm", "level": 8, "quest": true, "mana": 14, "cooldown": 12, "shape": "ball", "range": 6, "radius": 2, "damage": [6, 10], "burn": {"dmg": 3, "turns": 3},
         "desc": "Set a {size}x{size} area alight. Everything in it takes heavy damage and starts Burning." }

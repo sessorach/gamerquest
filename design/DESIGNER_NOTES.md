@@ -1742,3 +1742,30 @@ The designer's list, all done:
   less frequently in runs, no cap during run". The later dungeons have
   `potionRate` 0.3: potions and scrolls on the floors and from monsters
   turn up 30% as often. The first three dungeons are unchanged.
+- **2026-12-09: talent trees gate on points, with free milestones.**
+  Designer: "the whole point of the talent trees is that you have to
+  spend points in each one to unlock the next one ... to unlock the
+  second one, you need at least 3 points spent across the whole tree,
+  and the tier after that requires 6, and so on", and "once you've
+  unlocked a tree, then you get the bonus from the next tier up. You
+  effectively get those little 1-pointers automatic ... give people
+  enough points to open up ... Filling out 6 tiers and then 4 tiers, so
+  that you can basically pick which 10 special little milestone talents
+  you're getting across your different classes." Rarer, more specific
+  milestones go deeper; standard ones early.
+  - Every tree has 7 tiers. Tier n opens once 3(n-1) points are spent in
+    the tiers above it in that tree (and at a level, as before: class
+    tiers at class levels 1, 3, 5, 8, 12, 16 and 20; the Adventurer's at
+    character levels 4, 6, 9, 12, 16, 20 and 26).
+  - Tier 1 has two ranked talents. Tiers 2-6 have two ranked talents and
+    a milestone. Tier 7 has the capstone (a milestone) and one ranked
+    talent for spare points.
+  - The pool is 30 points: 18 takes one tree to its capstone, 12 more
+    opens a second tree to tier 5. That's 10 milestones.
+  - Points come steadily from character level 4 to 30 at level 40
+    (about 0.8 a level).
+  - A point can't come out if that would shut a deeper tier you've spent
+    in.
+  - All five trees were rebuilt to this shape, the Pyromancer's included
+    (its abilities now come at class levels 1, 3, 5 and 8). Quest-ability
+    talents (Bloodthirst, Hallowed Ground) and Zeal are gone.

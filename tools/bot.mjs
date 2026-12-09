@@ -186,9 +186,10 @@ function prep() {
   T.tidyTalents(G.save, total);
   if (!process.env.NOTALENTS) for (let more = true; more;) {
     more = false;
-    // CAREER spends class trees first, the Adventurer's last; otherwise top of the list down.
+    // CAREER goes deep: the first class's tree to its capstone, then the next; the Adventurer's last.
+    // Within a tree it spends in the deepest open tier first. Otherwise top of the list down.
     const trees = process.env.CAREER ? [...T.treeIds(G.save).filter(t => t !== 'adventurer'), 'adventurer'] : T.treeIds(G.save);
-    for (const tree of trees) for (const tier of T.tiersOf(tree)) for (const t of tier)
+    for (const tree of trees) for (const tier of (process.env.CAREER ? [...T.tiersOf(tree)].reverse() : T.tiersOf(tree))) for (const t of tier)
       if (!more && T.canAdd(G.save, tree, t.id, total)) { T.addPoint(G.save, tree, t.id); more = true; }
   }
   Q.refreshBounties(G.save, g.dungeonOpen);
