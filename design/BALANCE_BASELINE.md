@@ -205,3 +205,79 @@ final character level 38.77 (on arriving at the last dungeon)
   It's still quicker in the Underways and Cinderdeep (1.2 runs) and
   slower in the Spire and the Deepvault (3.6 and 5.3). Two damage
   classes clear the middle fast and run out of healing at the end.
+
+## Fourth pass: 33-point talent pool (December 2026)
+
+Talent tiers now open on points spent in the tree, every tier past the first has a free milestone, and the pool is 33 points (one capstone plus a second tree to tier 6). Galecrown Spire was the one outlier for every build, so its normal floors have one monster fewer and Initiates hit for 2–4.5 instead of 2.5–5. The global monster ramp is unchanged.
+
+### Warrior, Mage, Priest (the baseline)
+
+| Dungeon | Arrive at level | Runs to first clear | First-run wins | Potions per run |
+|---|---|---|---|---|
+| warren | 1.00 | 2.23 | 37% | 4.46 |
+| briarwood | 3.70 | 1.67 | 43% | 5.08 |
+| mine | 7.80 | 1.33 | 70% | 5.65 |
+| grove | 11.50 | 2.50 | 47% | 0.83 |
+| underways | 14.83 | 1.97 | 47% | 0.07 |
+| cinderdeep | 18.17 | 2.53 | 47% | 0.37 |
+| bastion | 23.47 | 1.60 | 53% | 0.48 |
+| fen | 26.43 | 1.77 | 50% | 0.34 |
+| spire | 29.67 | 2.67 | 40% | 0.93 |
+| frostfang | 32.97 | 2.80 | 57% | 0.26 |
+| deepvault | 36.17 | 2.17 | 53% | 0.54 |
+| gate | 38.23 | 1.57 | 63% | 0.30 |
+
+### Warrior, Mage, Pyromancer (before the Spire change)
+
+| Dungeon | Arrive at level | Runs to first clear | First-run wins | Potions per run |
+|---|---|---|---|---|
+| warren | 1.00 | 2.17 | 43% | 4.06 |
+| briarwood | 3.47 | 1.60 | 57% | 5.50 |
+| mine | 7.50 | 1.43 | 63% | 5.98 |
+| grove | 11.53 | 1.53 | 63% | 3.78 |
+| underways | 14.17 | 1.50 | 67% | 3.49 |
+| cinderdeep | 16.93 | 1.63 | 60% | 3.84 |
+| bastion | 21.17 | 1.57 | 77% | 3.91 |
+| fen | 24.37 | 1.90 | 43% | 4.39 |
+| spire | 28.10 | 2.33 | 37% | 4.37 |
+| frostfang | 31.60 | 1.50 | 60% | 3.07 |
+| deepvault | 34.13 | 1.67 | 67% | 4.94 |
+| gate | 36.87 | 1.13 | 90% | 2.76 |
+
+### Priest, Mage, Warrior (before the Spire change)
+
+| Dungeon | Arrive at level | Runs to first clear | First-run wins | Potions per run |
+|---|---|---|---|---|
+| warren | 1.00 | 2.00 | 47% | 4.27 |
+| briarwood | 3.27 | 5.80 | 10% | 5.47 |
+| mine | 11.27 | 3.77 | 33% | 6.42 |
+| grove | 16.23 | 1.03 | 97% | 1.16 |
+| underways | 17.83 | 1.03 | 97% | 0.29 |
+| cinderdeep | 19.63 | 1.27 | 87% | 2.13 |
+| bastion | 22.73 | 1.57 | 73% | 3.68 |
+| fen | 25.67 | 2.20 | 50% | 3.47 |
+| spire | 29.57 | 4.97 | 30% | 3.98 |
+| frostfang | 33.47 | 3.13 | 37% | 3.06 |
+| deepvault | 36.77 | 4.39 | 23% | 4.25 |
+| gate | 39.03 | 3.14 | 47% | 5.46 |
+
+A Priest in the first slot has no damage of its own, so the Briarwood takes about 6 runs. That order can't happen in play, since the Priest is the third class you unlock.
+
+### Pyromancer, Mage, Priest (before the Spire change)
+
+| Dungeon | Arrive at level | Runs to first clear | First-run wins | Potions per run |
+|---|---|---|---|---|
+| warren | 1.00 | 1.77 | 67% | 4.49 |
+| briarwood | 3.00 | 4.93 | 10% | 5.49 |
+| mine | 10.60 | 1.53 | 63% | 3.72 |
+| grove | 13.80 | 7.00 | 7% | 4.30 |
+| underways | 19.33 | 2.73 | 50% | 3.57 |
+| cinderdeep | 22.60 | 4.83 | 17% | 4.05 |
+| bastion | 29.77 | 4.87 | 27% | 4.25 |
+| fen | 34.30 | 5.21 | 23% | 5.17 |
+| spire | 38.43 | 14.22 | 3% | 4.38 |
+| frostfang | 39.90 | 3.93 | 30% | 4.41 |
+| deepvault | 40.00 | 21.75 | 0% | 4.19 |
+| gate | 40.00 | 10.83 | 3% | 5.51 |
+
+With no engine class the bot runs out of mana: 4–10 runs from the Grove on, and it gets stuck in the Spire, the Deepvault and the Gate. An engine (Warrior, Rogue, Esotericist) or Mage's mana return is close to required, which is the intended design.

@@ -1,7 +1,7 @@
 {
   "note": "Draft numbers. One shared pool of points from character level (firstLevel to maxPoints at the level cap), spent in the Adventurer's tree and your active classes' trees. A tier opens once you've spent perTier points per tier above it in that tree (3 for tier 2, 6 for tier 3, up to 18 for tier 7), and the tree's level ('levels', one per tier: character level for the Adventurer's, that class's level for the rest). A 'milestone' talent costs nothing: you have it as soon as its tier opens. Each talent's 'per' is what one rank gives. A key like 'iron.power' adds to that ability's field (a dotted path; a number added to a [min, max] adds to both); other keys are stats or effects read in game.js. 'total' is a ranked talent's full effect, shown after its description.",
   "firstLevel": 4,
-  "maxPoints": 30,
+  "maxPoints": 33,
   "trees": {
     "adventurer": {
       "levels": [

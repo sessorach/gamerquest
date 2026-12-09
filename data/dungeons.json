@@ -151,13 +151,13 @@
     "rooms": 9,
     "blurb": "A tower on a sea cliff, home to an order that studies everything exactly once. Lightning hits it so often it's started to like it. You climb this one.",
     "floors": [
-      { "monsters": 8, "spawn": { "stormling": 2, "armor": 2 }, "gold": 3, "items": 2, "style": "crypt" },
-      { "monsters": 8, "spawn": { "stormling": 2, "armor": 2 }, "gold": 3, "items": 2, "style": "crypt" },
-      { "monsters": 8, "spawn": { "stormling": 2, "armor": 2 }, "gold": 3, "items": 2, "style": "crypt" },
-      { "monsters": 9, "spawn": { "initiate": 2, "gargoyle": 2, "stormling": 1 }, "gold": 4, "items": 2, "style": "crypt" },
-      { "monsters": 9, "spawn": { "initiate": 2, "gargoyle": 2, "stormling": 1 }, "gold": 4, "items": 2, "style": "crypt" },
-      { "monsters": 9, "spawn": { "initiate": 2, "gargoyle": 2, "stormling": 1 }, "gold": 4, "items": 2, "style": "crypt" },
-      { "monsters": 10, "spawn": { "initiate": 2, "armor": 2, "gargoyle": 2 }, "gold": 5, "items": 2, "style": "crypt" },
+      { "monsters": 7, "spawn": { "stormling": 2, "armor": 2 }, "gold": 3, "items": 2, "style": "crypt" },
+      { "monsters": 7, "spawn": { "stormling": 2, "armor": 2 }, "gold": 3, "items": 2, "style": "crypt" },
+      { "monsters": 7, "spawn": { "stormling": 2, "armor": 2 }, "gold": 3, "items": 2, "style": "crypt" },
+      { "monsters": 8, "spawn": { "initiate": 2, "gargoyle": 2, "stormling": 1 }, "gold": 4, "items": 2, "style": "crypt" },
+      { "monsters": 8, "spawn": { "initiate": 2, "gargoyle": 2, "stormling": 1 }, "gold": 4, "items": 2, "style": "crypt" },
+      { "monsters": 8, "spawn": { "initiate": 2, "gargoyle": 2, "stormling": 1 }, "gold": 4, "items": 2, "style": "crypt" },
+      { "monsters": 9, "spawn": { "initiate": 2, "armor": 2, "gargoyle": 2 }, "gold": 5, "items": 2, "style": "crypt" },
       { "monsters": 6, "spawn": { "initiate": 2, "armor": 2 }, "gold": 5, "items": 2, "style": "crypt", "boss": "warden" }
     ]
   },

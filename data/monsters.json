@@ -47,7 +47,7 @@
   "stormling": {"name": "Storm Elemental", "glyph": "e", "color": "#a8c8ff", "hp": 9, "damage": [3, 5.5], "xp": 8, "range": 4, "shot": "magic", "erratic": 0.2},
   "armor": {"name": "Animated Armor", "glyph": "A", "color": "#b0b4c0", "hp": 18, "damage": [3.5, 6], "armor": 3, "xp": 10},
   "gargoyle": {"name": "Gargoyle", "glyph": "g", "color": "#8a8a98", "hp": 14, "damage": [3.5, 6], "armor": 2, "xp": 9, "dodge": 0.1},
-  "initiate": {"name": "Initiate", "glyph": "i", "color": "#c0a8f0", "hp": 7, "damage": [2.5, 5], "xp": 9, "range": 5, "shot": "magic", "dodge": 0.25, "erratic": 0.2},
+  "initiate": {"name": "Initiate", "glyph": "i", "color": "#c0a8f0", "hp": 7, "damage": [2, 4.5], "xp": 9, "range": 5, "shot": "magic", "dodge": 0.25, "erratic": 0.2},
   "warden": {"name": "Storm Warden", "glyph": "W", "color": "#d0e0ff", "hp": 40, "damage": [3, 5.5], "armor": 2, "xp": 380, "range": 5, "shot": "magic", "boss": true, "escort": {"id": "armor", "count": 2}, "summon": {"at": 0.5, "id": "stormling", "count": 3}},
   "frostwolf": {"name": "Frost Wolf", "glyph": "w", "color": "#c8d8e8", "plural": "Frost Wolves", "hp": 7, "damage": [2.5, 4.5], "xp": 5, "pack": 3},
   "harpy": {"name": "Harpy", "glyph": "y", "color": "#b0a0c0", "hp": 8, "damage": [3, 5], "xp": 7, "dodge": 0.3, "erratic": 0.3},

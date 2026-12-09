@@ -1769,3 +1769,16 @@ The designer's list, all done:
   - All five trees were rebuilt to this shape, the Pyromancer's included
     (its abilities now come at class levels 1, 3, 5 and 8). Quest-ability
     talents (Bloodthirst, Hallowed Ground) and Zeal are gone.
+
+- **Talent pool raised to 33 points (designer call).**
+  - 18 takes one tree to its capstone and 15 takes a second to tier 6, so
+    you can't have two capstones but can spread across trees.
+  - Designer's intent: a build is which classes, and how deep into each.
+    A 3-point dip into a class to get its first milestone (say Priest for
+    a bit of self-healing next to a Warrior/Pyromancer build) is a good
+    build, not a wasted one. Four trees to mix (three classes plus the
+    Adventurer) makes it a spectrum on several axes.
+  - XP totals don't need to be huge: it should take a couple of runs per
+    dungeon, and when you pick up a new class you go back to an older
+    dungeon to level it and try it out. The endless delve is where you
+    test a finished build.
