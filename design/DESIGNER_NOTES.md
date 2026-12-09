@@ -1659,3 +1659,12 @@ The designer's list, all done:
   floors each, a class in each of dungeons 4-10, a story thread (the
   Patron, who paid for the Greyvein dig), and the new tech each needs.
   Nothing built; all of it is open to change.
+- Dungeon drafts, first tweaks (2026-12-09), from the designer: "Swap
+  paladin in place with the ranger, it can be a sort of healer/sustain
+  type character, with the healing -> guard conversion or something
+  similar", and "Necromancer being the fourth specialist/summoner, I'd
+  like to see another engine class after that - rogue is the second". The
+  Ashen Bastion (Paladin) is now dungeon 7 at levels 21-25 and Frostfang
+  Pass (Ranger) dungeon 10 at 31-35, each keeping its theme. The
+  Stormcaller (dungeon 9) is drafted as the next engine; the message was
+  cut off there, so that reading needs confirming.

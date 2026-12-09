@@ -29,12 +29,23 @@ in DESIGNER_NOTES ("Max level 40", "Unlock order and early pacing").
 | 4 | Thornwick Grove | 11-15 | 6 | forest, overgrown | Druid |
 | 5 | The Underways | 14-18 | 6 | rooms with water channels | Rogue |
 | 6 | Cinderdeep | 17-22 | 7 | rooms with fire vents | Pyromancer (moved here) |
-| 7 | Frostfang Pass | 21-25 | 7 | open caves, ice | Ranger |
+| 7 | The Ashen Bastion | 21-25 | 7 | fortress halls and courtyards | Paladin |
 | 8 | Sallow Fen | 24-29 | 8 | swamp (forest with deep water) | Necromancer |
 | 9 | Galecrown Spire | 28-32 | 8 | a tower, climbing up | Stormcaller |
-| 10 | The Ashen Bastion | 31-35 | 9 | fortress halls and courtyards | Paladin |
+| 10 | Frostfang Pass | 31-35 | 9 | open caves, ice | Ranger |
 | 11 | The Deepvault | 34-38 | 10 | vaults, every floor different | quest abilities, uniques |
 | 12 | The Hollow Gate | 37-40 | 10 | the other side | the ending, a unique per class |
+
+## Classes in the plan
+
+What each class is for, as it stands (2026-12-09):
+- **Engines** (they generate their own mana): the Rogue is the second
+  engine, and the Stormcaller is drafted as the next one, after the
+  Necromancer.
+- **Healer and sustain:** the Priest, and the Paladin, whose healing
+  turns into Guard.
+- **Specialist / summoner:** the Necromancer is the fourth.
+- Still to place: the Druid, Pyromancer and Ranger.
 
 ## The story thread
 
@@ -98,20 +109,24 @@ something hot and kept digging.
 - **New tech:** Burning on the player, floor hazards on a timer, and fire
   immunity.
 
-### 7. Frostfang Pass (levels 21-25, 7 floors) - Ranger
+### 7. The Ashen Bastion (levels 21-25, 7 floors) - Paladin
 
-The high pass over the hills, snowed in, with something hunting the
-caravans that try it.
-- **Map:** wide open caves and snowfields, long sight lines, so ranged
-  enemies matter more. Ice patches slide you one extra tile.
-- **Monsters:** Frost Wolf packs, Harpy (flies over walls, dives in),
-  Snow Troll (regenerates unless it's Burning), Ice Archer.
-- **Boss:** the White Stag, fast, hits and backs off, with a pack of
-  frost wolves.
-- **Unlock:** the Ranger. A trapper (the Lost Trapper's sister, maybe)
-  needs her hounds found.
-- **New tech:** sliding on ice, flying monsters that cross walls, and a
-  hit-and-run boss.
+A border fortress that fell in one night; its knights still hold the
+walls against anyone, including you.
+- **Map:** halls and courtyards, gates that close behind you until the
+  room is clear.
+- **Monsters:** Fallen Knight (shield: blocks hits from the front),
+  Banner Bearer (makes others nearby hit harder), Siege Archer, Hound
+  Master with dogs.
+- **Boss:** the Ashen Marshal and his honor guard; he only takes full
+  damage once his guard is down.
+- **Unlock:** the Paladin. The Guard Captain's old commander is among the
+  fallen; she asks you to put him to rest, and his oath passes to you.
+- **The Paladin (designer, 2026-12-09):** a healer and sustain class whose
+  healing turns into Guard: healing past your full Health becomes Guard
+  instead of going to waste, or something along those lines.
+- **New tech:** facing (shields), auras on monsters, rooms that lock
+  until they're clear.
 
 ### 8. Sallow Fen (levels 24-29, 8 floors) - Necromancer
 
@@ -142,24 +157,27 @@ started to like it. You climb instead of going down.
   marked tiles a turn ahead.
 - **Unlock:** the Stormcaller. The Wandering Scholar's old teacher lives
   at the top and wants proof you're worth teaching.
+- **The Stormcaller as an engine (draft, 2026-12-09):** the designer
+  wants another engine class after the Necromancer, with the Rogue as the
+  second. So the Stormcaller becomes one: its abilities build Static, and
+  spending Static gives mana back and makes the next spell hit harder.
 - **New tech:** telegraphed tiles (a warning a turn before the hit),
   wind pushing you, statues that wake up.
 
-### 10. The Ashen Bastion (levels 31-35, 9 floors) - Paladin
+### 10. Frostfang Pass (levels 31-35, 9 floors) - Ranger
 
-A border fortress that fell in one night; its knights still hold the
-walls against anyone, including you.
-- **Map:** halls and courtyards, gates that close behind you until the
-  room is clear.
-- **Monsters:** Fallen Knight (shield: blocks hits from the front),
-  Banner Bearer (makes others nearby hit harder), Siege Archer, Hound
-  Master with dogs.
-- **Boss:** the Ashen Marshal and his honor guard; he only takes full
-  damage once his guard is down.
-- **Unlock:** the Paladin. The Guard Captain's old commander is among the
-  fallen; she asks you to put him to rest, and his oath passes to you.
-- **New tech:** facing (shields), auras on monsters, rooms that lock
-  until they're clear.
+The high pass over the hills, snowed in, with something hunting the
+caravans that try it.
+- **Map:** wide open caves and snowfields, long sight lines, so ranged
+  enemies matter more. Ice patches slide you one extra tile.
+- **Monsters:** Frost Wolf packs, Harpy (flies over walls, dives in),
+  Snow Troll (regenerates unless it's Burning), Ice Archer.
+- **Boss:** the White Stag, fast, hits and backs off, with a pack of
+  frost wolves.
+- **Unlock:** the Ranger. A trapper (the Lost Trapper's sister, maybe)
+  needs her hounds found.
+- **New tech:** sliding on ice, flying monsters that cross walls, and a
+  hit-and-run boss.
 
 ### 11. The Deepvault (levels 34-38, 10 floors) - quest abilities
 
@@ -193,12 +211,12 @@ So we can see what each dungeon costs to build, roughly in order:
 - Allies: a summon with its own turn (Druid's Call Wolf).
 - Water tiles, stealing, hiding monsters (Underways).
 - Burning on the player, timed floor hazards, immunities (Cinderdeep).
-- Ice sliding, flying over walls, hit-and-run (Frostfang).
+- Facing and shields, monster auras, rooms that lock until clear
+  (Bastion).
 - Corpses, monsters that come back, healing reduction (Fen).
 - Telegraphed tiles, pushing, sleeping statues; a tower that goes up
   (Spire).
-- Facing and shields, monster auras, rooms that lock until clear
-  (Bastion).
+- Ice sliding, flying over walls, hit-and-run (Frostfang).
 - Leaving partway and starting from there next time (Deepvault).
 - Two-phase bosses, an epilogue (Hollow Gate).
 
@@ -210,3 +228,5 @@ So we can see what each dungeon costs to build, roughly in order:
 - Floors per dungeon: 6 rising to 10 is a guess. Longer dungeons with a
   way out partway are the other option for the middle of the game too.
 - Whether the arena takes a class.
+- The engine line after the Necromancer: the designer's message about it
+  was cut off, so the Stormcaller-as-engine reading needs checking.

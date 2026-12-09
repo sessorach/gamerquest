@@ -38,7 +38,11 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   third dungeon, Greyvein Mine, unlocks the Priest (built 2026-12-08).
 - Which archetype each planned class is (engine, damage, healer,
   utility). A first guess: Rogue engine, Ranger and Necromancer utility,
-  Stormcaller damage, Paladin healer.
+  Stormcaller damage, Paladin healer. Update 2026-12-09 from the designer:
+  the Paladin is healer/sustain (healing turning into Guard), the
+  Necromancer is the fourth specialist/summoner, the Rogue is the second
+  engine, and another engine should come after the Necromancer
+  (drafted as the Stormcaller; the message was cut off, so confirm).
 - Dungeon length and level spread later in the game: the 12-dungeon plan
   is penciled in (drafted in design/DUNGEON_DRAFTS.md, 2026-12-09), but later dungeons may get more floors and/or a
   narrower level range each (see "Max level 40" in DESIGNER_NOTES).
