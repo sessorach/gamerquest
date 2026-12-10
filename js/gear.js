@@ -92,6 +92,7 @@ const LINES = {
   spellPct: v => `+${pct(v)} spell damage`,
   manaOnKill: v => `+${v} mana each time you kill something`,
   spellblade: () => 'Your weapon hits count as spells, with your spell damage and spell boosts',
+  goldFind: v => `+${pct(v)} gold found`, xpFind: v => `+${pct(v)} XP earned`, magicFind: v => `+${pct(v)} chance of magic or better gear`,
 };
 
 export function itemLines(item) {
@@ -139,3 +140,35 @@ export function fixOldGear(it) {
 
 export const rarityColor = item => D.gear.rarity[item.rarity].color;
 export const sellPrice = item => D.gear.rarity[item.rarity].price + Math.round(0.8 * item.ilvl);
+
+// ---- gear sets: named outfits saved in the cottage (s.gearSets) ----
+// A set remembers which item was in each slot, by uid. Saving one locks its
+// items so a "sell all" can't take them. Equipping a set swaps everything at
+// once; a slot the set left empty is emptied, and an item that's gone (sold,
+// or lost in a fall) leaves whatever was in that slot where it is.
+export function saveGearSet(s, name, at = -1) {
+  const set = { name: name.slice(0, 24), equip: Object.fromEntries(Object.entries(s.equip || {}).filter(([, it]) => it).map(([sl, it]) => [sl, it.uid])) };
+  for (const it of Object.values(s.equip || {})) if (it) it.locked = true;
+  s.gearSets ||= [];
+  if (at >= 0 && s.gearSets[at]) s.gearSets[at] = set; else s.gearSets.push(set);
+  return set;
+}
+export function equipGearSet(s, i) {
+  const set = s.gearSets?.[i];
+  if (!set) return null;
+  const prev = { ...s.equip }, pool = [...Object.values(s.equip).filter(Boolean), ...s.stash], equip = {}, missing = [];
+  const take = uid => { const k = pool.findIndex(it => it.uid === uid); return k >= 0 ? pool.splice(k, 1)[0] : null; };
+  for (const sl of equipSlots()) {
+    const want = set.equip[sl];
+    const it = want ? take(want) : null;
+    if (want && !it) { missing.push(sl); if (prev[sl] && pool.includes(prev[sl])) pool.push(...wear(equip, take(prev[sl].uid), sl)); }
+    else if (it) pool.push(...wear(equip, it, sl));
+  }
+  s.equip = equip; s.stash = pool;
+  return { missing };
+}
+// The set you're wearing right now, if every item it names is on you.
+export const wornSet = s => (s.gearSets || []).findIndex(set => Object.keys(set.equip).length
+  && Object.entries(set.equip).every(([sl, uid]) => s.equip[sl]?.uid === uid)
+  && Object.keys(s.equip).filter(sl => s.equip[sl]).every(sl => set.equip[sl]));
+export const setsWith = (s, uid) => (s.gearSets || []).filter(set => Object.values(set.equip).includes(uid)).map(set => set.name);

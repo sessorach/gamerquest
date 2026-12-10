@@ -13,7 +13,7 @@ import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawM
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble } from './smith.js';
-import { itemLines, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded } from './gear.js';
+import { itemLines, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith } from './gear.js';
 import { armorCut } from './scale.js';
 import { straightPath } from './path.js';
 import { autoChoice, autoStep, enemyInSight } from './auto.js';
@@ -228,7 +228,8 @@ function statFacts() {
   const pct = v => `${Math.round(v * 1000) / 10}%`;
   const facts = [['Health', r ? `${r.hp} / ${st.maxHp}` : st.maxHp], ['Mana', r ? `${r.mana} / ${st.maxMana}` : st.maxMana], ['Weapon damage', dmgText(st)],
     ['Armor', `${st.armor} (${Math.round(100 * armorCut(st.armor, L))}% off hits from level ${L} foes)`], ['Crit', pct(st.crit)], ['Dodge', pct(st.dodge)],
-    st.spellAll && ['Spell damage', `+${st.spellAll}`], st.spellPct && ['Spells hit harder by', pct(st.spellPct)], st.burningPct && ['Against Burning enemies', `+${pct(st.burningPct)} damage`]].filter(Boolean);
+    (st.spellAll || st.spellPct) && ['Spell damage', [st.spellAll && `+${st.spellAll}`, st.spellPct && `+${pct(st.spellPct)}`].filter(Boolean).join(', ')], st.burningPct && ['Against Burning enemies', `+${pct(st.burningPct)} damage`],
+    st.goldFind && ['Gold found', `+${pct(st.goldFind)}`], st.xpFind && ['XP earned', `+${pct(st.xpFind)}`], st.magicFind && ['Magic find', `+${pct(st.magicFind)}`]].filter(Boolean);
   return `<dl class="facts2">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 }
 
@@ -262,13 +263,26 @@ function homeHtml() {
     <div class="hworn"><h3>Name and look</h3>
       <form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
       <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>
-      <h3>Equipped</h3>${dollHtml(homeSel, 'hsel')}
+      <h3>Equipped</h3>${dollHtml(homeSel, 'hsel')}${gearSetsHtml()}
       <h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}</div>
     <div class="hstash">${detailBox(homeDetail())}<h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
       ${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
       ${s.stash.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
       ${sellAllHtml()}${potionShelf()}</div>
   </div>`;
+}
+
+// Gear sets: save what you've got equipped under a name, and put the whole lot back on in one go.
+function gearSetsHtml() {
+  const s = G.save, sets = s.gearSets || [], on = wornSet(s), any = Object.values(s.equip).some(Boolean);
+  const rows = sets.map((set, i) => `<div class="row gset ${on === i ? 'on' : ''}"><span class="grow"><b>${esc(set.name)}</b>
+      <span class="muted small">${Object.keys(set.equip).length} item${Object.keys(set.equip).length === 1 ? '' : 's'}${on === i ? ' · equipped' : ''}</span></span>
+      ${on === i ? '' : `<button data-gsetwear="${i}">Equip</button>`}
+      <button class="link" data-gsetsave="${i}" ${any ? '' : 'disabled'} title="Replace this set with what you have equipped now">Save over</button>
+      <button class="x" data-gsetdel="${i}" aria-label="Delete ${esc(set.name)}">✕</button></div>`).join('');
+  return `<h3>Gear sets</h3>${rows || '<p class="muted small">None yet. Save an outfit for each job, say one for fighting and one for gold farming, and swap between them here.</p>'}
+    <form id="gsetform" class="row"><input id="gsetname" maxlength="24" placeholder="Name this outfit" autocomplete="off"><button ${any ? '' : 'disabled'}>Save what I have equipped</button></form>
+    <p class="muted small">Saving a set locks its items, so selling in bulk leaves them alone.</p>`;
 }
 
 // The picked item sits at the top of the item list, so its buttons are next
@@ -287,7 +301,8 @@ function homeDetail() {
   const now = nowWorn(it);
   const sell = it.locked ? '<button disabled title="Unlock it first">Sell · locked</button>' : `<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`;
   const lock = `<button data-lock="${esc(it.uid)}">${it.locked ? 'Unlock' : 'Lock'}</button>`;
-  return pair(`<h3>From your stash${it.locked ? ' · locked' : ''}</h3>${itemHtml(it, `${equipButtons(it, 'equip')}${lock}${sell}`, compares(it))}`, now);
+  const inSets = setsWith(G.save, it.uid), setNote = inSets.length ? `<p class="muted small">In your ${andList(inSets.map(n => `"${esc(n)}"`))} set${inSets.length > 1 ? 's' : ''}.</p>` : '';
+  return pair(`<h3>From your stash${it.locked ? ' · locked' : ''}</h3>${itemHtml(it, `${equipButtons(it, 'equip')}${lock}${sell}`, compares(it) + setNote)}`, now);
 }
 
 // Selling in bulk skips anything locked. "Sell all" asks once before it goes.
@@ -357,7 +372,10 @@ function guideHtml() {
       'You can change gear for free whenever your bag is open. The dungeon waits.',
       'You may put a spare one-handed weapon in your off hand. If you do, every basic attack and weapon ability hits twice, the second time with the off hand for 40% of its damage. Each hit rolls its own crit, but armor counts against each one as well, so two small hits do less to a well-armored enemy than one big one.',
       'A two-handed weapon takes both hands. Greataxes and mauls land one much bigger hit, staves are for casters, and a tome in the off hand is a smaller dose of what a staff does. A bow turns your basic attack into a shot at any enemy you can see within range, as long as no wall or bush is in the way.',
-      'Gear comes as normal, magic, rare or unique. The smith at the market doesn\'t keep a shelf. You pick a slot and pay, and he brings out whatever he\'s got for it, at the same price every time and with better odds than a drop.'])
+      'Gear comes as normal, magic, rare or unique. The smith at the market doesn\'t keep a shelf. You pick a slot and pay, and he brings out whatever he\'s got for it, at the same price every time and with better odds than a drop.',
+      'Monsters carry the loot. Nothing waits on the floor but gold, so a monster you walk past takes whatever it had with it.',
+      'Some magic gear finds you more gold, more XP or better drops. In your cottage you can save what you have equipped as a gear set, say one for fighting and one for farming gold, and swap between them with one click. Anything in a set is locked, so you won\'t sell it by mistake.',
+      'Gold buys potions and the smith\'s gambles, and the Guild Hall\'s teachers want a lot of it. If you\'re short, the Underways has more coin lying about than anywhere else.'])
     + sec('Classes', [
       'The Adventurer is always with you and its level is your character level. The other classes come from two places. Each dungeon has one to earn, usually through a quest from someone in town, and a few teachers will take you on for a price once you\'ve put up a building for them. You get a class slot for each of your first three dungeon clears, and you choose what goes in them at the training hall.',
       'XP is split evenly between the classes in your slots, while your character level gets all of it. A class learns new abilities as it levels up, and you choose which ones go on your bar.'])
@@ -375,7 +393,7 @@ function guideHtml() {
       'The training hall is where you set up your classes, your ability bar and your talents. The market has potions and the smith, and the job board next to it has hunts and clearing jobs that pay gold and XP. Anyone with a ! over their head wants something from you.'])
     + sec('Building', [
       'Every dungeon drops a supply of its own, Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. They come home with you like gold does, which means a fall loses them too.',
-      `Once you've cleared the Goblin Warren, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. Each one costs gold and supplies. You can have as many gardens, Wells and Lanterns as you like, but most buildings are one of a kind.`,
+      `Once you've cleared the Goblin Warren, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. They cost supplies, not gold. You can have as many gardens, Wells and Lanterns as you like, but most buildings are one of a kind.`,
       'What stands on the eight tiles around a building changes how well it works. A Well speeds up the gardens beside it, a Lantern helps anything, and a noisy Salvager slows gardens down. While you\'re placing one, the map shows where it fits and how well it would work there.',
       'You can pick up a building and move it for free, or take it down and get back everything it cost. Nothing you build is a mistake for good.',
       'The town gets on with things each time you come home from a run, however the run ended. Gardens grow potions and the Counting House pays interest. Other buildings change how you play instead. The Training Yard teaches your benched classes, the Watchtower keeps an Idle Repeat chain going past a fall, and the Guild Hall has teachers for classes you won\'t find in any dungeon.'])
@@ -419,6 +437,9 @@ function compare(it, slot = it.slot, where = '') {
       [after.spellAll - before.spellAll, ' spell damage'],
       [Math.round(100 * (after.spellPct - before.spellPct)), '% spell damage'],
       [Math.round(100 * (after.burningPct - before.burningPct)), '% damage to Burning enemies'],
+      [Math.round(100 * ((after.goldFind || 0) - (before.goldFind || 0))), '% gold found'],
+      [Math.round(100 * ((after.xpFind || 0) - (before.xpFind || 0))), '% XP'],
+      [Math.round(100 * ((after.magicFind || 0) - (before.magicFind || 0))), '% magic find'],
       // Armor turns away a share of each hit; shown against monsters of the item's own level.
       [Math.round(100 * (armorCut(after.armor, it.ilvl || 1) - armorCut(before.armor, it.ilvl || 1))), `% less damage from level ${it.ilvl || 1} foes`]])
     .filter(([d]) => d).map(([d, l]) => `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${d}${l.startsWith(' ') || l.startsWith('%') ? l : ' ' + l}</span>`);
@@ -816,6 +837,10 @@ $('modal').addEventListener('click', e => {
   }
   if (b.dataset.unequip) { s.stash.push(s.equip[b.dataset.unequip]); delete s.equip[b.dataset.unequip]; writeSave(s); refresh(); return; }
   if (b.dataset.sell) { s.gold += sellPrice(take(b.dataset.sell)); writeSave(s); refresh(); return; }
+  if (b.dataset.gsetwear) { const r = equipGearSet(s, +b.dataset.gsetwear), set = s.gearSets[+b.dataset.gsetwear];
+    writeSave(s); refresh(r?.missing.length ? `Equipped ${esc(set.name)}, minus what's gone: ${r.missing.map(sl => SLOT_NAMES[sl].toLowerCase()).join(', ')}.` : `Equipped ${esc(set.name)}.`); return; }
+  if (b.dataset.gsetsave) { const i = +b.dataset.gsetsave; saveGearSet(s, s.gearSets[i].name, i); writeSave(s); refresh(`Saved what you have equipped as ${esc(s.gearSets[i].name)}.`); return; }
+  if (b.dataset.gsetdel) { const [set] = s.gearSets.splice(+b.dataset.gsetdel, 1); writeSave(s); refresh(`Deleted the ${esc(set.name)} set. Its items stay locked until you unlock them.`); return; }
   if (b.dataset.lock) { const it = s.stash.find(i => i.uid === b.dataset.lock); if (it) it.locked = !it.locked || undefined; sellArmed = false; writeSave(s); refresh(); return; }
   if (b.id === 'sellarm') { sellArmed = true; refresh(); return; }
   if (b.id === 'sellcancel') { sellArmed = false; refresh(); return; }
@@ -862,6 +887,13 @@ $('modal').addEventListener('change', e => {
 });
 
 $('modal').addEventListener('submit', e => {
+  if (e.target.id === 'gsetform') {
+    e.preventDefault();
+    const name = $('gsetname').value.trim();
+    if (!name) { $('gsetname').focus(); return; }
+    const s = G.save, i = (s.gearSets || []).findIndex(x => x.name.toLowerCase() === name.toLowerCase());
+    saveGearSet(s, name, i); writeSave(s); refresh(`Saved what you have equipped as ${esc(name)}.`); return;
+  }
   if (e.target.id === 'youform') {
     e.preventDefault();
     const name = $('yname').value.trim().slice(0, 20);

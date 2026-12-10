@@ -263,7 +263,10 @@
       "value": {
         "p": 1.25
       }
-    }
+    },
+    "gilded": { "name": "Gilded", "prefix": true, "stat": "goldFind", "value": { "base": 0.1, "per": 0.002 }, "slots": ["gloves", "ring", "amulet"] },
+    "scholar": { "name": "of the Scholar", "stat": "xpFind", "value": { "base": 0.04, "per": 0.0006 }, "slots": ["helmet", "ring", "amulet"] },
+    "fortune": { "name": "of Fortune", "stat": "magicFind", "value": { "base": 0.1, "per": 0.002 }, "slots": ["helmet", "boots", "ring", "amulet"] }
   },
   "uniques": {
     "kindling": {

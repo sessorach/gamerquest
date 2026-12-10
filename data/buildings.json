@@ -20,57 +20,57 @@
   "buildings": {
     "garden": {
       "name": "Herb Garden", "sprite": [16, 6], "color": "#7cc46a", "max": null,
-      "cost": { "gold": 30, "timber": 3 }, "requires": "warren",
+      "cost": { "timber": 5 }, "requires": "warren",
       "makes": { "item": "health", "every": 4 },
       "desc": "Grows the makings of a Health Potion every 4 trips home. Plant a few, and give them water."
     },
     "well": {
       "name": "Well", "sprite": [7, 6], "color": "#7aa8d0", "max": null,
-      "cost": { "gold": 20, "scrap": 4 }, "requires": "warren",
+      "cost": { "scrap": 6 }, "requires": "warren",
       "boosts": { "garden": 0.25, "herbalist": 0.25 },
       "desc": "Does nothing on its own. Gardens and the Herbalist next to it work 25% faster."
     },
     "lantern": {
       "name": "Lantern", "sprite": [15, 18], "color": "#f0d070", "max": null,
-      "cost": { "gold": 15, "scrap": 2 }, "requires": "warren",
+      "cost": { "scrap": 3 }, "requires": "warren",
       "boosts": { "*": 0.1 },
       "desc": "Lights up its corner. Every other kind of building next to it works 10% better."
     },
     "herbalist": {
       "name": "Herbalist", "sprite": [8, 20], "color": "#a8d890", "max": 1,
-      "cost": { "gold": 120, "timber": 6, "ore": 4 }, "requires": "briarwood",
+      "cost": { "timber": 12, "ore": 6 }, "requires": "briarwood",
       "makes": { "item": "mana", "every": 5 },
       "boosts": { "garden": 0.25 },
       "desc": "Brews a Mana Potion every 5 trips home, and keeps the gardens next to her 25% faster."
     },
     "watchtower": {
       "name": "Watchtower", "sprite": [4, 19], "color": "#c8c0b0", "max": 1,
-      "cost": { "gold": 100, "timber": 8, "scrap": 6 }, "requires": "briarwood",
+      "cost": { "timber": 14, "scrap": 10 }, "requires": "briarwood",
       "forgive": 1,
       "desc": "Someone up here keeps an eye on the road, and on you. While it stands, an Idle Repeat chain carries on past one fall, though that run's finds are still lost."
     },
     "yard": {
       "name": "Training Yard", "sprite": [5, 19], "color": "#d8b078", "max": 1,
-      "cost": { "gold": 150, "ore": 8, "timber": 4 }, "requires": "mine",
+      "cost": { "ore": 20, "timber": 10 }, "requires": "mine",
       "benchXp": 0.15, "near": { "hall": 0.25 },
       "desc": "Your benched classes earn 15% of the XP the ones in your slots do. Works 25% better next to the Training hall."
     },
     "salvager": {
       "name": "Salvager", "sprite": [11, 20], "color": "#d89058", "max": 1,
-      "cost": { "gold": 150, "ore": 10, "scrap": 6 }, "requires": "mine",
+      "cost": { "ore": 20, "scrap": 12 }, "requires": "mine",
       "salvage": { "normal": 1, "magic": 3 },
       "boosts": { "garden": -0.25, "yard": -0.15 },
       "desc": "On Idle, breaks gear you don't want down into its dungeon's supply. You choose what it takes in the Menu. It's also loud enough to slow the gardens next to it by 25% and a Training Yard by 15%."
     },
     "counting": {
       "name": "Counting House", "sprite": [5, 20], "color": "#e0b060", "max": 1,
-      "cost": { "gold": 250, "heartwood": 6, "ore": 6 }, "requires": "grove",
-      "interest": { "rate": 0.02, "cap": 60 }, "near": { "market": 0.25 },
-      "desc": "Pays 2% of your gold each trip home, up to 60. Works 25% better next to the Market."
+      "cost": { "heartwood": 20, "ore": 15 }, "requires": "grove",
+      "interest": { "rate": 0.02, "cap": 200 }, "near": { "market": 0.25 },
+      "desc": "Pays 2% of your gold each trip home, up to 200. Works 25% better next to the Market."
     },
     "guildhall": {
       "name": "Guild Hall", "sprite": [3, 20], "color": "#c8a0e8", "max": 1,
-      "cost": { "gold": 300, "heartwood": 10, "ore": 8 }, "requires": "grove",
+      "cost": { "heartwood": 30, "ore": 20, "scrap": 10 }, "requires": "grove",
       "guild": true,
       "desc": "Teachers who don't go down dungeons set up here. Walk in to see who'll take you on, and what they want first."
     }
@@ -79,7 +79,7 @@
     "apothecary": {
       "at": "guildhall", "teacher": "Old Wenna",
       "needs": [ { "building": "herbalist" }, { "potions": 30 } ],
-      "cost": { "gold": 250, "contraband": 10 },
+      "cost": { "gold": 4000, "contraband": 25 },
       "pitch": "\"You drink them like water and couldn't brew one if your life hung on it. Which it does. Bring me what the Underways smugglers keep in their crates and I'll show you.\""
     }
   }

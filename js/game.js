@@ -188,7 +188,7 @@ const The = m => m.def.elite ? m.def.name : `The ${m.def.name}`;
 const tal = () => G.stats.tal;
 // Gear found on a run, with the Treasure Hunter and Keen Eye talents applied.
 export const floorLvl = () => floorLevel(R().dungeon, R().floor);
-const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, tal().luck || 0);
+const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, (tal().luck || 0) + (G.stats.magicFind || 0));
 export const needsDir = a => ['melee', 'line', 'charge', 'ball', 'blink', 'pierce', 'step'].includes(a.shape);
 
 // Visual feedback for the UI to animate: floating text and hit flashes on a
@@ -378,11 +378,19 @@ function newFloor() {
   if (ec && r.floor > 0 && !f.boss && chance(ec.chance)) { const p = free(); if (p) spawnElite(weighted(f.spawn), p.x, p.y, ec.powers); }
   huntTopUp(free);
   const gp = D.items.goldPile;
-  for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor }); }
-  // A dungeon's 'potionRate' thins out the potions and scrolls lying around (and dropped by monsters).
-  for (let i = 0; i < f.items; i++) { const p = chance(dn.potionRate ?? 1) && free(); if (p) r.items.push({ ...p, id: weighted(D.items.drops) }); }
-  if (chance(tal().forager || 0)) { const p = free(); if (p) r.items.push({ ...p, id: weighted({ health: 1, mana: 1 }) }); }
-  for (let i = 0; i < D.gear.floorItems; i++) { const p = free(); if (p) r.items.push({ ...p, gear: findGear(floorLvl()) }); }
+  for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: Math.round((rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor) * (dn.goldRate ?? 1)) }); }
+  // A floor's potions, scrolls and gear are carried by its monsters and drop when
+  // they die, rather than lying about. A dungeon's 'potionRate' thins out the
+  // potions and scrolls (and the ones monsters drop at random too).
+  const stock = [];
+  for (let i = 0; i < f.items; i++) if (chance(dn.potionRate ?? 1)) stock.push({ id: weighted(D.items.drops) });
+  if (chance(tal().forager || 0)) stock.push({ id: weighted({ health: 1, mana: 1 }) });
+  for (let i = 0; i < D.gear.floorItems; i++) stock.push({ gear: findGear(floorLvl()) });
+  const carriers = r.monsters.filter(mo => !mo.ally && !mo.def.boss);
+  for (const it of stock) {
+    if (carriers.length) (pick(carriers).carry ||= []).push(it);
+    else { const p = free(); if (p) r.items.push({ ...p, ...it }); }
+  }
   // This run's objective: its item somewhere on the middle floor, and for a
   // 'return' one, the character who wants it back.
   const o = r.objective;
@@ -414,7 +422,8 @@ function newFloor() {
   }
   updateFov();
   if (tal().scout && r.stairs) { r.seen[at(r.stairs.x, r.stairs.y)] = 1; log('You know where the stairs are.'); }
-  if (tal().treasureSense) for (const it of r.items) if (it.gear) r.seen[at(it.x, it.y)] = 1; // Treasure Sense
+  r.sense = !!tal().treasureSense;
+  if (tal().treasureSense) for (const mo of r.monsters) if (mo.carry?.some(it => it.gear)) r.seen[at(mo.x, mo.y)] = 1; // Treasure Sense
 }
 
 // Whether you have a unique anywhere: worn, in the stash, or in the bag.
@@ -592,7 +601,7 @@ function pickUp(it) {
     if (o.kind === 'home' && first) takeJob(o);
   }
   else if (it.gold) {
-    const g = Math.round(it.gold * (1 + (tal().gold || 0)));
+    const g = Math.round(it.gold * (1 + (tal().gold || 0) + (G.stats.goldFind || 0)));
     r.gold += g; log(`You pick up ${g} gold.`, 'loot');
   }
   else if (it.gear) {
@@ -867,11 +876,18 @@ function kill(m) {
     // Never on your own tile: you pick things up by stepping onto them.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.p.x && y === r.p.y));
     const loot = [...Array.from({ length: L.gear }, () => ({ gear: findGear(m.def.lvl + 2, L.minRarity) })),
-      { gold: L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor) }];
+      { gold: Math.round(L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor) * (r.dungeon.goldRate ?? 1)) }];
     loot.forEach((it, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], ...it }));
   } else if (!itemAt(m.x, m.y)) {
     if (chance(D.gear.dropChance)) r.items.push({ x: m.x, y: m.y, gear: findGear(m.def.lvl) });
     else if (chance(D.tuning.dropChance * (r.dungeon.potionRate ?? 1))) r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
+  }
+  // Whatever it was carrying for this floor (see newFloor), spread around where it fell.
+  if (m.carry?.length) {
+    const spots = [[0, 0], ...DIRS, [2, 0], [-2, 0], [0, 2], [0, -2]].map(([dx, dy]) => [m.x + dx, m.y + dy])
+      .filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.p.x && y === r.p.y) && !(r.portal && x === r.portal.x && y === r.portal.y));
+    m.carry.forEach((it, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], ...it }));
+    m.carry = null;
   }
 }
 
@@ -882,7 +898,7 @@ function kill(m) {
 // Returns what went up, as [line, floating text or null].
 // XP is always a whole number. A split that doesn't divide evenly gives the
 // leftover points to the classes in the first slots.
-const boosted = xp => Math.round(xp * (1 + (G.stats?.tal?.xp || 0)));
+const boosted = xp => Math.round(xp * (1 + (G.stats?.tal?.xp || 0) + (G.stats?.xpFind || 0)));
 function addXp(s, xp) {
   xp = boosted(xp);
   const ups = [], n = Math.max(1, s.active.length), share = Math.floor(xp / n), extra = xp - share * n;

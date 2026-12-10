@@ -94,14 +94,14 @@ ticks the town every run, so idling is what grows it.
 
 | building | max | needs | cost | does |
 |---|---|---|---|---|
-| Herb Garden | any | Warren | 30 gold, 3 Timber | a Health Potion every 4 trips |
-| Well | any | Warren | 20 gold, 4 Scrap | +25% to each neighbouring garden and Herbalist |
-| Lantern | any | Warren | 15 gold, 2 Scrap | +10% to every neighbour |
-| Herbalist | 1 | Briarwood | 120 gold, 6 Timber, 4 Ore | a Mana Potion every 5 trips; +25% to neighbouring gardens |
-| Watchtower | 1 | Briarwood | 100 gold, 8 Timber, 6 Scrap | a Repeat chain carries on past one fall |
-| Training Yard | 1 | Greyvein | 150 gold, 8 Ore, 4 Timber | benched classes get 15% of the XP you earn; +25% next to the Training hall |
-| Salvager | 1 | Greyvein | 150 gold, 10 Ore, 6 Scrap | on Idle, breaks gear up to a rarity you pick into supplies; noisy: -25% to gardens, -15% to the Yard |
-| Counting House | 1 | Thornwick Grove | 250 gold, 6 Heartwood, 6 Ore | 2% interest a trip, up to 60 gold; +25% next to the Market |
+| Herb Garden | any | Warren | 5 Timber | a Health Potion every 4 trips |
+| Well | any | Warren | 6 Scrap | +25% to each neighbouring garden and Herbalist |
+| Lantern | any | Warren | 3 Scrap | +10% to every neighbour |
+| Herbalist | 1 | Briarwood | 12 Timber, 6 Ore | a Mana Potion every 5 trips; +25% to neighbouring gardens |
+| Watchtower | 1 | Briarwood | 14 Timber, 10 Scrap | a Repeat chain carries on past one fall |
+| Training Yard | 1 | Greyvein | 20 Ore, 10 Timber | benched classes get 15% of the XP you earn; +25% next to the Training hall |
+| Salvager | 1 | Greyvein | 20 Ore, 12 Scrap | on Idle, breaks gear up to a rarity you pick into supplies; noisy: -25% to gardens, -15% to the Yard |
+| Counting House | 1 | Thornwick Grove | 20 Heartwood, 15 Ore | 2% interest a trip, up to 200 gold; +25% next to the Market |
 
 A building's percentage scales its effect: a garden at 150% makes a potion
 every 2.7 trips, the Yard at 125% shares 19%.
@@ -129,29 +129,39 @@ payment that's gone for good (taking the building down later doesn't undo
 it). The payment leans on a dungeon past the one the building needs, so a
 town class pulls you forward as well as back.
 
-Built: the **Guild Hall** (needs Thornwick Grove; 300 gold, 10 Heartwood,
-8 Ore) and its first teacher, Old Wenna, who teaches the **Apothecary**
-once a Herbalist stands in town and you've drunk 30 potions, for 250 gold
-and 10 Contraband (the Underways).
+Built: the **Guild Hall** (needs Thornwick Grove; 30 Heartwood, 20 Ore,
+10 Scrap) and its first teacher, Old Wenna, who teaches the **Apothecary**
+once a Herbalist stands in town and you've drunk 30 potions, for 4,000 gold
+and 25 Contraband (the Underways).
+
+**Costs (designer direction).** Buildings cost supplies only, never gold.
+Gold goes on potions, the smith's gambles and the town teachers, whose
+fee is big on purpose: about ten clearing runs of the dungeon their
+supplies come from. That makes gold something you farm now and then.
+The Underways (piles x2.5) and the Deepvault (x2) are the rich dungeons,
+and Gilded gear finds more. A clearing run paid, in the bot: Warren 65,
+Briarwood 128, Greyvein 223, Grove 353, Underways 405, Cinderdeep 533,
+Bastion 592, Fen 737, Spire 868, Frostfang 996, Deepvault 1137, Gate 1239
+(before the gold rates).
 
 Draft for the rest, each with the building that houses its teacher:
 
 | class | role | taught at | first | payment |
 |---|---|---|---|---|
-| Apothecary (built) | healer | Guild Hall | a Herbalist; drink 30 potions | 250 gold, 10 Contraband |
-| Bard | utility | Tavern | 3 buildings next to the Tavern | 300 gold, 12 Contraband |
-| Beastmaster | utility | Kennel | clear Frostfang Pass | 400 gold, 15 Rime |
-| Alchemist | engine | Alchemy Lab | salvage 40 items | 350 gold, 12 Cinderstone |
-| Monk | engine | Dojo | win 25 fights without a potion on the floor | 350 gold, 12 Steel |
-| Blademaster | damage | Dojo | a Monk in a slot at level 20 | 400 gold, 15 Steel |
-| Lancer | damage | Dojo | clear the Ashen Bastion | 400 gold, 12 Steel, 8 Rime |
-| Dancer | engine | Tavern | a Bard at level 20 | 350 gold, 12 Peat |
-| Stormcaller | damage | Observatory | clear Galecrown Spire | 400 gold, 15 Stormglass |
-| Oracle | healer | Observatory | read 20 Escape Scrolls | 400 gold, 10 Stormglass, 8 Relics |
-| Chronomancer | utility | Observatory | clear the Deepvault | 500 gold, 15 Relics |
-| Hemomancer | healer | Shrine | 1,000 kills | 400 gold, 15 Peat |
-| Spiritbinder | healer | Shrine | a summoner (Druid or Necromancer) at level 30 | 400 gold, 12 Peat, 8 Relics |
-| Geomancer | utility | Quarry | 10 buildings standing | 450 gold, 20 Ore, 10 Cinderstone |
+| Apothecary (built) | healer | Guild Hall | a Herbalist; drink 30 potions | 4,000 gold, 25 Contraband |
+| Bard | utility | Tavern | 3 buildings next to the Tavern | 5,000 gold, 30 Contraband |
+| Beastmaster | utility | Kennel | clear Frostfang Pass | 8,000 gold, 40 Rime |
+| Alchemist | engine | Alchemy Lab | salvage 40 items | 6,000 gold, 30 Cinderstone |
+| Monk | engine | Dojo | win 25 fights without a potion on the floor | 6,000 gold, 30 Steel |
+| Blademaster | damage | Dojo | a Monk in a slot at level 20 | 8,000 gold, 40 Steel |
+| Lancer | damage | Dojo | clear the Ashen Bastion | 8,000 gold, 30 Steel, 20 Rime |
+| Dancer | engine | Tavern | a Bard at level 20 | 6,000 gold, 30 Peat |
+| Stormcaller | damage | Observatory | clear Galecrown Spire | 8,000 gold, 40 Stormglass |
+| Oracle | healer | Observatory | read 20 Escape Scrolls | 8,000 gold, 25 Stormglass, 20 Relics |
+| Chronomancer | utility | Observatory | clear the Deepvault | 12,000 gold, 40 Relics |
+| Hemomancer | healer | Shrine | 1,000 kills | 8,000 gold, 40 Peat |
+| Spiritbinder | healer | Shrine | a summoner (Druid or Necromancer) at level 30 | 8,000 gold, 30 Peat, 20 Relics |
+| Geomancer | utility | Quarry | 10 buildings standing | 9,000 gold, 50 Ore, 25 Cinderstone |
 
 The "first" column mixes three kinds of condition on purpose: a deed
 counted over your career (potions, kills, scrolls), something in town (a

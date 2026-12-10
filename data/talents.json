@@ -195,7 +195,7 @@
             "per": {
               "treasureSense": 1
             },
-            "desc": "Gear lying on a floor shows on your map as soon as you arrive."
+            "desc": "Monsters carrying gear glint, and show on your map where they start each floor."
           }
         ],
         [

@@ -210,3 +210,11 @@ Settled the core design, then built a first playable dungeon run.
 - The Guild Hall (needs Thornwick Grove): teachers who stay in town. The first is Old Wenna, who teaches the Apothecary once a Herbalist stands in town and you've drunk 30 potions, for 250 gold and 10 Contraband. What you pay is gone for good, and the class stays yours.
 - New class, the Apothecary: Salve, Field Brew (a potion once a floor), Acid Flask, Quick Draught (a potion without spending a turn, once a floor) and Panacea. Its passive makes potions do 50% more.
 - Text pass: the guide, the Menu, and several blurbs and quest lines were rewritten to read more naturally. The guide has a new section on Auto and Idle, and now mentions classes learned in town.
+
+### Gear sets, find stats, monsters carry the loot, supply-only buildings
+- New magic affixes: Gilded (gold found), of the Scholar (XP earned), of Fortune (better drops).
+- The cottage can save what you have equipped as a named gear set and swap sets in one click.
+- A floor's potions, scrolls and gear are carried by its monsters and drop when they die. Only gold lies on the floor. Treasure Sense now makes gear carriers glint.
+- Buildings cost supplies only. The Apothecary costs 4,000 gold and 25 Contraband. The Counting House pays up to 200 a trip.
+- The Underways (gold piles x2.5) and the Deepvault (x2) are the places to farm gold.
+- The page loads every script and data file with a fresh version tag, so an update never runs on stale cached code.

@@ -2216,3 +2216,14 @@ The designer's list, all done:
   blurbs, and four quest lines. Checked with the voice repo's rhythm tool.
   Lines the designer wrote and NPC dialogue were left as they are. The
   Galecrown Spire blurb lost "You climb this one.", which isn't true yet.
+
+- **Loot lives on monsters (designer request).** A floor's potions, scrolls
+  and gear are handed to its monsters when the floor is made, and drop when
+  they die. Gold piles stay on the floor. Gear per run in the bot went from
+  6.3 to 5.8 in the Briarwood (20 characters), since a monster you skip
+  keeps what it had.
+- **Gold vs. supplies (designer direction).** Buildings cost supplies only.
+  Gold buys potions, the smith's gambles and town teachers, who charge
+  about ten clearing runs' worth. The Underways and the Deepvault are the
+  rich dungeons, and Gilded gear finds more, so farming gold is a choice you
+  make now and then.

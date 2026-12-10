@@ -172,7 +172,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .hcols .cls { border-top: 0; margin-top: 4px; } .row.wrap { flex-wrap: wrap; }
 .hbar, .hbuilds { border-top: 1px solid var(--line); margin-top: 14px; }
 .build { padding: 2px 0; } .build button.grow { text-align: left; } .build.on button.grow { border-color: var(--amber); background: #3a2c16; }
-#bsave input, #youform input { flex: 1 1 120px; font: inherit; color: var(--ink); background: #120f0c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 36px; }
+#bsave input, #youform input, #gsetform input { flex: 1 1 120px; font: inherit; color: var(--ink); background: #120f0c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 36px; }
 #modal .card.place.home .place-head { gap: 8px 16px; }
 .hcols.home { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); }
 @media (min-width: 1000px) { .dpair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .dnow > .vs:first-child { border-top: 0; margin-top: 0; } .dnow { border-left: 1px solid var(--line); padding-left: 20px; } }
@@ -245,6 +245,8 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .bldlist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .bldchip { display: inline-flex; align-items: center; gap: 6px; } .bldchip .muted { font-size: 12px; }
 .needs { list-style: none; padding: 0; margin: 4px 0 10px; }
+.gset { padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; margin: 2px 0; } .gset.on { border-color: #e0a83a55; background: #e0a83a14; }
+#gsetform { margin: 6px 0 2px; } #gsetform input { flex: 1; min-width: 0; }
 .needs li { margin: 2px 0; }
 .needs li.good { color: #9fdc8a; }
 .settings h2.sub { font-size: 1.05em; margin: 12px 0 4px; }
@@ -275,6 +277,23 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
   }
   window.addEventListener('error', function (e) { gqFailed(e.message || 'A file failed to load.'); });
 </script>
-<script type="module" src="js/ui.js" onerror="gqFailed('js/ui.js failed to load.')"></script>
+<script>
+  // Load the newest code every time. Each file gets a fresh ?v= through an import
+  // map, so a browser (or a host's cache) can't run an old copy of one file next to
+  // a new copy of another. data.js passes the same ?v= on to the JSON and sprites.
+  // A new file in js/ needs adding to this list.
+  (function () {
+    var v = '?v=' + Date.now().toString(36), files = ['auto', 'buildings', 'data', 'game', 'gear', 'map', 'path', 'quests',
+      'render', 'rng', 'save', 'scale', 'smith', 'talents', 'town', 'ui'], imports = {};
+    files.forEach(function (f) { imports['./js/' + f + '.js'] = './js/' + f + '.js' + v; });
+    var map = document.createElement('script');
+    map.type = 'importmap'; map.textContent = JSON.stringify({ imports: imports });
+    document.head.appendChild(map);
+    var main = document.createElement('script');
+    main.type = 'module'; main.src = 'js/ui.js' + v;
+    main.onerror = function () { gqFailed('js/ui.js failed to load.'); };
+    document.body.appendChild(main);
+  })();
+</script>
 </body>
 </html>

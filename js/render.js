@@ -263,6 +263,12 @@ export function render(cv, aim, now = performance.now()) {
       ctx.strokeStyle = '#ffcf4a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy + ts * 0.34, ts * 0.4, ts * 0.13, 0, 0, 7); ctx.stroke();
     }
     thing(mo.x + lx, mo.y + ly, S.monsters[mo.id], mo.def.color, mo.def.glyph, mo.def.boss ? 1 : mo.elite ? 0.92 : 0.8);
+    // Treasure Sense: a monster carrying gear glints.
+    if (r.sense && mo.carry?.some(it => it.gear) && Math.floor(now / 400) % 3 === 0) {
+      ctx.fillStyle = '#ffe680'; const gx = (mo.x + lx) * ts - ox + ts * 0.82, gy = (mo.y + ly) * ts - oy + ts * 0.18, k = ts * 0.09;
+      ctx.beginPath(); ctx.moveTo(gx, gy - 2 * k); ctx.lineTo(gx + k / 2, gy - k / 2); ctx.lineTo(gx + 2 * k, gy); ctx.lineTo(gx + k / 2, gy + k / 2);
+      ctx.lineTo(gx, gy + 2 * k); ctx.lineTo(gx - k / 2, gy + k / 2); ctx.lineTo(gx - 2 * k, gy); ctx.lineTo(gx - k / 2, gy - k / 2); ctx.fill();
+    }
 
     if (mo.hp < mo.def.hp) {
       const px = mo.x * ts - ox + ts * 0.15, py = mo.y * ts - oy + 2;

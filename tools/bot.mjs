@@ -345,7 +345,7 @@ function trialsAt(cur) {
 }
 if (process.env.CAREER) {
   const order = []; for (let d = Object.keys(D.dungeons).find(id => !D.dungeons[id].requires); d; d = Object.keys(D.dungeons).find(id => D.dungeons[id].requires === d)) order.push(d);
-  const stats = Object.fromEntries(order.map(d => [d, { runs: [], first: { death: 0, victory: 0, timeout: 0 }, deathFloor: {}, lvl: [], cls: [], stuck: 0, pots: [], killxp: 0, claimxp: 0, questxp: 0, xp0: 0, xp1: 0 }]));
+  const stats = Object.fromEntries(order.map(d => [d, { runs: [], first: { death: 0, victory: 0, timeout: 0 }, deathFloor: {}, lvl: [], cls: [], gold: [], sup: [], stuck: 0, pots: [], killxp: 0, claimxp: 0, questxp: 0, xp0: 0, xp1: 0 }]));
   const BUILDS = process.env.BUILDS ? process.env.BUILDS.split(';') : null;
   // PACE=1: the slower loop. Each new dungeon is tried by hand; after a failed try the
   // character farms the dungeon before it on Idle (FARM runs, default 2) and tries again.
@@ -413,7 +413,8 @@ if (process.env.CAREER) {
         const p0 = POT.length, x0 = XPR.length, q0 = G.save.totalXp || 0, res = run(d); sd.pots.push(POT[p0]);
         sd.killxp += G.run.xp; sd.claimxp += XPR[x0] - G.run.xp;
         if (k === 1) { sd.first[res.ended]++; if (res.ended !== 'victory') sd.deathFloor[res.floor] = (sd.deathFloor[res.floor] || 0) + 1; }
-        if (res.ended === 'victory') break;
+        // Gold and supplies from a run that clears it: what farming this dungeon pays.
+        if (res.ended === 'victory') { sd.gold.push(GOLDR.at(-1)); sd.sup.push(SUPR.at(-1)); break; }
       }
       if (k > 30) { sd.stuck++; G.save.clears[d] = 1; } else sd.runs.push(k);
       if (process.env.TRIALS) trialsAt(d);
@@ -433,6 +434,7 @@ if (process.env.CAREER) {
   console.log('XP earned in each dungeon up to its first clear, per character: total = kills + bounties and objectives (face value) + quests and other');
   for (const d of order) { const sd = stats[d], n = CAMPAIGNS, tot = (sd.xp1 - sd.xp0) / n;
     console.log(`  ${d.padEnd(12)} ${Math.round(tot)} = ${Math.round(sd.killxp / n)} kills + ${Math.round(sd.claimxp / n)} jobs + ${Math.round(tot - sd.killxp / n - sd.claimxp / n)} other`); }
+  console.log('A clearing run pays (gold / supplies), per dungeon:', order.map(d => `${d} ${Math.round(avg(stats[d].gold))}/${avg(stats[d].sup)}`).join(' · '));
   console.log('final character level', avg(Object.values(stats).at(-1).lvl), '(on arriving at the last dungeon)');
   console.log('turns an ability was wanted but mana was short:', (100 * STARVED / TURNS).toFixed(1) + '%');
   if (IDLECMP) { console.log(`On arrival, ${IDLECMP} tries each per character: played normally / on Idle (${IDLE}) / the dungeon before on Idle; Idle's losses by floor`);
