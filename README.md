@@ -204,3 +204,6 @@ Settled the core design, then built a first playable dungeon run.
 - Idle is safe five levels past a dungeon's top now (it was two, in the old levels).
 - Fixed: older saves now really do keep their levels after the slower pacing; the XP stretch hadn't been applied to them.
 - Balance: the level-100 rescale (design/BALANCE_BASELINE.md, fourteenth pass).
+- Town building: once the Warren is cleared, the Build button (B) lets you place buildings on open grass in Millbrook. Neighbours help or hinder each other, moving is free, and taking one down refunds it. Eight buildings to start: Herb Garden, Well, Lantern, Herbalist, Watchtower, Training Yard, Salvager and Counting House.
+- Supplies: each dungeon drops its own (Scrap, Timber, Ore and so on), from kills, elites and the boss. They're lost on a fall like gold, and shown in the cottage.
+- The town ticks once each time you come home, so a Repeat chain grows it as it runs.

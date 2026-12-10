@@ -1,0 +1,200 @@
+// Buildings you put up in town, from data/buildings.json. No DOM here: placing,
+// moving and taking down buildings, how hard each one works (its neighbours),
+// and what the town does each time you come home (a trip).
+//
+// A save keeps them in s.buildings: [{ uid, id, x, y, prog }], where prog is
+// how far a maker has got towards its next thing. Supplies are in s.supplies.
+import { D } from './data.js';
+
+const B = () => D.buildings;
+export const defOf = id => B().buildings[id];
+export const supplyOf = dungeonId => Object.entries(B().supplies).find(([, v]) => v.dungeon === dungeonId)?.[0] || null;
+export const supplyName = id => B().supplies[id]?.name || id;
+const built = s => s.buildings || [];
+export const countOf = (s, id) => built(s).filter(b => b.id === id).length;
+export const has = (s, id) => countOf(s, id) > 0;
+
+// What shows on the build list: its dungeon cleared, and room for another.
+export const available = s => Object.entries(B().buildings).filter(([, d]) => !d.requires || s.clears?.[d.requires] > 0);
+export const atMax = (s, id) => defOf(id).max != null && countOf(s, id) >= defOf(id).max;
+export function canAfford(s, id) {
+  return Object.entries(defOf(id).cost).every(([k, n]) => (k === 'gold' ? s.gold : s.supplies?.[k] || 0) >= n);
+}
+// "30 gold, 3 Timber"
+export const costText = cost => Object.entries(cost).map(([k, n]) => `${n} ${k === 'gold' ? 'gold' : supplyName(k)}`).join(', ');
+
+// ---- where a building can go ----
+
+const town = () => D.town;
+const W = () => town().map[0].length, H = () => town().map.length;
+const ring = (x, y) => [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]].map(([dx, dy]) => [x + dx, y + dy]);
+const placeTiles = p => { const out = []; for (let dy = 0; dy < p.h; dy++) for (let dx = 0; dx < p.w; dx++) out.push([p.x + dx, p.y + dy]); return out; };
+
+// Tiles that are never built on and stay reachable: places, everyone who ever
+// stands in town (whether they're here yet or not), the gate and where you arrive.
+function fixedBlocks() {
+  const T = town(), out = new Map();
+  for (const p of T.places) for (const [x, y] of placeTiles(p)) out.set(`${x},${y}`, { kind: 'place', p });
+  for (const f of T.folk) out.set(`${f.x},${f.y}`, { kind: 'folk', f });
+  if (T.gate) out.set(`${T.gate.x},${T.gate.y}`, { kind: 'gate' });
+  return out;
+}
+
+// Why (x, y) won't do for a building, or null if it will. 'skip' is a building
+// being moved, which doesn't count as in the way.
+export function whyNot(s, x, y, skip = null) {
+  const T = town();
+  if (x < 0 || y < 0 || x >= W() || y >= H()) return 'Off the edge of town.';
+  if (T.map[y][x] !== '.') return T.map[y][x] === ',' ? 'Keep the path clear.' : 'Only on open grass.';
+  if (fixedBlocks().has(`${x},${y}`)) return 'Something already stands there.';
+  const [sx, sy] = T.start;
+  if (x === sx && y === sy) return 'That\'s where you come home to.';
+  if (built(s).some(b => b !== skip && b.x === x && b.y === y)) return 'Something already stands there.';
+  return reachable(s, x, y, skip) ? null : 'That would wall something off.';
+}
+
+// With a building at (x, y), can you still walk from where you arrive to
+// every place, every townsperson, the gate and every building?
+function reachable(s, nx, ny, skip) {
+  const T = town(), w = W(), h = H(), block = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ('T#~'.includes(T.map[y][x])) block[y * w + x] = 1;
+  // The gate opens in time, so it counts as a way through; nothing can be built on it all the same.
+  const fixed = fixedBlocks();
+  for (const [k, v] of fixed) if (v.kind !== 'gate') { const [x, y] = k.split(',').map(Number); block[y * w + x] = 1; }
+  const others = built(s).filter(b => b !== skip);
+  for (const b of others) block[b.y * w + b.x] = 1;
+  block[ny * w + nx] = 1;
+  const [sx, sy] = T.start, seen = new Uint8Array(w * h), q = [[sx, sy]];
+  seen[sy * w + sx] = 1;
+  while (q.length) {
+    const [x, y] = q.pop();
+    for (const [ax, ay] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+      if (ax < 0 || ay < 0 || ax >= w || ay >= h) continue;
+      const i = ay * w + ax;
+      if (!seen[i] && !block[i]) { seen[i] = 1; q.push([ax, ay]); }
+    }
+  }
+  // Something is reachable when you can stand next to it (side by side, not on a corner).
+  const touch = tiles => tiles.some(([x, y]) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].some(([ax, ay]) => ax >= 0 && ay >= 0 && ax < w && ay < h && seen[ay * w + ax]));
+  const wants = [...T.places.map(placeTiles), ...T.folk.map(f => [[f.x, f.y]]), ...(T.gate ? [[[T.gate.x, T.gate.y]]] : []),
+    ...others.map(b => [[b.x, b.y]]), [[nx, ny]]];
+  return wants.every(touch);
+}
+
+// ---- how hard a building works ----
+
+// What's next to (x, y): buildings (not 'skip') and the town's own places.
+export function neighboursAt(s, x, y, skip = null) {
+  const near = ring(x, y), key = new Set(near.map(([a, b]) => `${a},${b}`));
+  const bs = built(s).filter(b => b !== skip && key.has(`${b.x},${b.y}`));
+  const ps = town().places.filter(p => placeTiles(p).some(([a, b]) => key.has(`${a},${b}`)));
+  return { buildings: bs, places: ps };
+}
+
+// A building of kind id at (x, y): its work (1 = 100%) and where it comes from,
+// as [[name, +0.25], ...].
+export function workAt(s, id, x, y, skip = null) {
+  const d = defOf(id), { buildings, places } = neighboursAt(s, x, y, skip), parts = [];
+  for (const n of buildings) {
+    const nd = defOf(n.id), v = nd.boosts?.[id] ?? (n.id !== id ? nd.boosts?.['*'] : undefined);
+    if (v) parts.push([nd.name, v]);
+  }
+  for (const p of places) if (d.near?.[p.id]) parts.push([p.name, d.near[p.id]]);
+  return { work: Math.max(0, 1 + parts.reduce((t, [, v]) => t + v, 0)), parts };
+}
+export const workOf = (s, b) => workAt(s, b.id, b.x, b.y, b).work;
+// What a building of kind id at (x, y) would give the buildings next to it: [[their name, +0.25], ...].
+export function givesAt(s, id, x, y, skip = null) {
+  const d = defOf(id);
+  return neighboursAt(s, x, y, skip).buildings.map(n => [defOf(n.id).name, d.boosts?.[n.id] ?? (n.id !== id ? d.boosts?.['*'] : undefined)]).filter(([, v]) => v);
+}
+// Whether a building does something itself, or only helps (or hinders) its neighbours.
+export const worksItself = id => { const d = defOf(id); return !!(d.makes || d.benchXp || d.interest || d.salvage || d.forgive); };
+
+// What every building adds up to: read where each one acts.
+export function townEffects(s) {
+  const e = { benchXp: 0, forgive: 0, salvage: null };
+  for (const b of built(s)) {
+    const d = defOf(b.id), w = workOf(s, b);
+    if (d.benchXp) e.benchXp += d.benchXp * w;
+    if (d.forgive) e.forgive += d.forgive;
+    if (d.salvage) e.salvage = Object.fromEntries(Object.entries(d.salvage).map(([k, v]) => [k, v * w]));
+  }
+  return e;
+}
+
+// ---- putting them up, moving them, taking them down ----
+
+let uids = 0;
+const nextUid = s => Math.max(uids, ...built(s).map(b => b.uid || 0)) + 1;
+
+export function build(s, id, x, y) {
+  const d = defOf(id);
+  if (!d || atMax(s, id) || !canAfford(s, id) || whyNot(s, x, y)) return false;
+  for (const [k, n] of Object.entries(d.cost)) { if (k === 'gold') s.gold -= n; else s.supplies[k] -= n; }
+  (s.buildings ||= []).push({ uid: uids = nextUid(s), id, x, y, prog: 0 });
+  return true;
+}
+export function moveBuilding(s, uid, x, y) {
+  const b = built(s).find(b => b.uid === uid);
+  if (!b || whyNot(s, x, y, b)) return false;
+  b.x = x; b.y = y;
+  return true;
+}
+// Everything it cost comes back, so nothing you build is a mistake for good.
+export function takeDown(s, uid) {
+  const b = built(s).find(b => b.uid === uid);
+  if (!b) return false;
+  for (const [k, n] of Object.entries(defOf(b.id).cost)) { if (k === 'gold') s.gold += n; else s.supplies[k] = (s.supplies[k] || 0) + n; }
+  s.buildings = built(s).filter(x => x !== b);
+  return true;
+}
+
+// ---- the town at work ----
+
+// Coming home from a run, however it ended: makers get on with it, the Counting
+// House pays out. Returns lines for the summary ("The gardens grew a Health Potion.").
+export function townTrip(s) {
+  const lines = [], made = {};
+  s.trips = (s.trips || 0) + 1;
+  for (const b of built(s)) {
+    const d = defOf(b.id), w = workOf(s, b);
+    if (d.makes) {
+      b.prog = (b.prog || 0) + w / d.makes.every;
+      while (b.prog >= 1) { b.prog -= 1; made[d.makes.item] = (made[d.makes.item] || 0) + 1; }
+    }
+    if (d.interest) {
+      const pay = Math.min(Math.round(d.interest.cap * w), Math.floor(s.gold * d.interest.rate * w));
+      if (pay > 0) { s.gold += pay; lines.push(`The ${d.name} paid ${pay} gold.`); }
+    }
+  }
+  for (const [item, n] of Object.entries(made)) {
+    s.potions[item] = (s.potions[item] || 0) + n;
+    const name = D.items.consumables[item]?.name || item;
+    lines.push(`Your town made ${n} ${name}${n > 1 ? 's' : ''}. They're on your cottage shelf.`);
+  }
+  return lines;
+}
+
+// How long until a maker's next thing, in trips, for its tooltip.
+export function tripsLeft(s, b) {
+  const d = defOf(b.id), w = workOf(s, b);
+  if (!d.makes || w <= 0) return null;
+  return Math.max(1, Math.ceil((1 - (b.prog || 0)) * d.makes.every / w));
+}
+
+// On Idle with the Salvager, gear up to the rarity you chose is broken into the
+// dungeon's supply instead of coming home. Returns [kept, supplies].
+const RANK = { normal: 0, magic: 1, rare: 2, unique: 3 };
+export function salvageBag(s, bag, upTo, dungeonId) {
+  const sv = townEffects(s).salvage, sup = supplyOf(dungeonId);
+  if (!sv || !upTo || upTo === 'off' || !sup) return [bag, 0];
+  let n = 0;
+  const kept = bag.filter(it => {
+    if (it.unique || it.locked || RANK[it.rarity] > RANK[upTo] || !sv[it.rarity]) return true;
+    n += sv[it.rarity];
+    return false;
+  });
+  n = Math.round(n);
+  return [kept, n];
+}

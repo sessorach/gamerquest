@@ -10,7 +10,8 @@ import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, mig
 const settings = loadSettings();
 let settingsOpen = false;
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
-import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
+import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
+import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble } from './smith.js';
 import { itemLines, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded } from './gear.js';
 import { armorCut } from './scale.js';
@@ -60,8 +61,10 @@ function drawTown() {
   $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>${s.name ? `<span>${esc(s.name)}</span>` : ''}
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
-    <span class="hlinks"><button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
-  $('bar').innerHTML = '<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road at the top of town.</p>';
+    <span class="hlinks">${canBuild() ? `<button class="menubtn ${t.build ? 'on' : ''}" id="tobuild">${t.build ? 'Done building' : 'Build'}${touchy ? '' : ' <kbd>B</kbd>'}</button>` : ''}<button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
+  $('bar').innerHTML = t.build ? buildBarHtml() : '<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road at the top of town.</p>';
+  $('bar').classList.toggle('building', !!t.build);
+  t.buildView = t.build ? buildView() : null;
   $('prompt').hidden = true; $('track').hidden = true;
   $('log').innerHTML = t.msg ? `<div class="big">${esc(t.msg)}</div>` : '';
   // Quest markers: a ! over whoever or whatever has something for you.
@@ -77,9 +80,11 @@ function drawTown() {
 // Walking around town. Bumping a place opens it; bumping a person, they talk.
 function townMove(dx, dy) {
   const t = G.town, x = t.p.x + dx, y = t.p.y + dy;
-  const p = placeAt(t, x, y), f = folkAt(t, x, y);
+  if (t.build) { buildNudge(dx, dy); return; }
+  const p = placeAt(t, x, y), f = folkAt(t, x, y), b = buildingAt(t, x, y);
   t.msg = ''; t.say = null;
   if (p) { openPlace(p); return; }
+  if (b) { t.say = { x, y, name: defOf(b.id).name, text: buildingStatus(b) }; drawTown(); return; }
   if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the job board has the key." }; drawTown(); return; }
   // What townsfolk say goes over their heads until you move on. Someone with
   // a job for you gives it the first time you talk to them.
@@ -232,7 +237,15 @@ function potionShelf() {
   const rows = Object.keys(cons).filter(id => (s.potions[id] || 0) > 0)
     .map(id => `<li>${esc(cons[id].name)}: ${s.potions[id]} (you take ${Math.min(s.potions[id], potionCap(id))}, ${Math.max(0, s.potions[id] - potionCap(id))} stay here)</li>`);
   return `<h3>Potion shelf</h3>${rows.length ? `<ul class="small">${rows.join('')}</ul>` : '<p class="muted small">No potions. The market sells them.</p>'}
-    <p class="muted small">You carry up to ${Object.keys(cons).map(id => `${potionCap(id)} ${cons[id].name}${potionCap(id) === 1 ? '' : 's'}`).join(', ')} into a dungeon, and top up from this shelf each time you set out.</p>`;
+    <p class="muted small">You carry up to ${Object.keys(cons).map(id => `${potionCap(id)} ${cons[id].name}${potionCap(id) === 1 ? '' : 's'}`).join(', ')} into a dungeon, and top up from this shelf each time you set out.</p>
+    ${supplyBox()}`;
+}
+// Building supplies, one kind from each dungeon.
+function supplyBox() {
+  const s = G.save, rows = Object.entries(D.buildings.supplies).filter(([id]) => (s.supplies?.[id] || 0) > 0)
+    .map(([id, v]) => `<li><span class="dot" style="background:${esc(v.color)}"></span> ${esc(v.name)}: ${s.supplies[id]} <span class="muted">from ${esc(D.dungeons[v.dungeon].name)}</span></li>`);
+  return `<h3>Supplies</h3>${rows.length ? `<ul class="small">${rows.join('')}</ul>` : '<p class="muted small">None yet. Every dungeon drops its own.</p>'}
+    <p class="muted small">For putting up buildings in town${canBuild() ? `: press Build${touchy ? '' : ' (<kbd>B</kbd>)'} outside` : ', once you\'ve cleared the Goblin Warren'}.</p>`;
 }
 
 function homeHtml() {
@@ -353,6 +366,12 @@ function guideHtml() {
     + sec('Town', [
       `Your cottage holds your gear and your spare potions. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon. The rest wait on the cottage shelf and top you up each time you head out. Anything you find on a run, you keep.`,
       'The training hall is where you set up your classes, ability bar and talents. The market sells potions and gear, and the job board beside it has hunts and clearing jobs that pay gold and XP. Anyone in town with a ! over their head wants something from you.'])
+    + sec('Building', [
+      'Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein, and so on. They come home with you like gold, and a fall loses them.',
+      `Once you've cleared the Goblin Warren, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. Each costs gold and supplies. Some you can have as many of as you like, like gardens and lanterns; others only one.`,
+      'What\'s next to a building, on any of the eight tiles around it, changes how well it works. A Well speeds up the gardens beside it, a Lantern helps anything, and a noisy Salvager slows gardens down. When you\'re placing one, the map shows where it can go and how well it would work there.',
+      'Pick a building you\'ve put up to move it, which is free, or take it down, which gives back everything it cost. Nothing you build is a mistake for good.',
+      'The town works each time you come home from a run, however it ended: gardens grow potions, the Counting House pays interest. Other buildings change how you play: the Training Yard teaches your benched classes, the Watchtower keeps an Idle Repeat chain going past a fall, and the Salvager breaks unwanted gear into supplies on Idle.'])
     + sec('Saving', [
       'The game saves as you go, every turn in a dungeon included. That means a fall is saved the moment it happens, so reloading won\'t get you out of one. To switch or delete save slots, use Save slots in town.']) + `</div>`;
 }
@@ -1027,6 +1046,11 @@ document.addEventListener('keydown', e => {
       if (place?.id === 'hall' && !typing && /^Arrow(Up|Down|Left|Right)$/.test(e.code)) { e.preventDefault(); hallPick(/Up|Left/.test(e.code) ? -1 : 1); }
       return;
     }
+    if (e.code === 'KeyB' && canBuild()) { e.preventDefault(); toggleBuild(); return; }
+    if (G.town.build) {
+      if (e.code === 'Escape') { e.preventDefault(); buildBack(); return; }
+      if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); buildConfirm(); return; }
+    }
     const d = KEYS[e.code];
     if (d) { e.preventDefault(); townWalking = null; townMove(d[0], d[1]); }
     return;
@@ -1115,6 +1139,13 @@ $('cv').addEventListener('click', e => {
 
 // While aiming, the direction under the mouse lights up its path.
 $('cv').addEventListener('mousemove', e => {
+  const bm = !G.run && G.town?.build;
+  if (bm && (bm.sel || bm.moving)) {
+    const rect = $('cv').getBoundingClientRect();
+    const x = Math.floor((e.clientX - rect.left + view.ox) / view.ts), y = Math.floor((e.clientY - rect.top + view.oy) / view.ts);
+    if (bm.at?.x !== x || bm.at?.y !== y) { bm.at = { x, y }; drawTown(); }
+    return;
+  }
   if (!targeting || !G.run) return;
   const rect = $('cv').getBoundingClientRect();
   const tx = Math.floor((e.clientX - rect.left + view.ox) / view.ts), ty = Math.floor((e.clientY - rect.top + view.oy) / view.ts);
@@ -1173,6 +1204,7 @@ $('modal').addEventListener('pointerover', e => {
 
 // Tooltips on the bar: what a button does, before you press it.
 function tipFor(b) {
+  if (b.dataset.bldsel) { const d = defOf(b.dataset.bldsel); return `<b>${esc(d.name)}</b><div>${esc(d.desc)}</div><div class="muted">${esc(costText(d.cost))}${d.max ? ` · at most ${d.max}` : ' · build as many as you like'}</div>`; }
   if (b.dataset.xptip) return classList(G.save).map(id => { const c = D.classes[id], p = xpProg(id);
     return `<div><span class="dot" style="background:${esc(c.color)}"></span> <b>${esc(c.name)} ${p.L}</b> <span class="muted">${p.into} of ${p.need} XP to level ${p.L + 1}</span></div>`; }).join('');
   if (b.dataset.ab || b.dataset.tipab) {
@@ -1253,7 +1285,13 @@ function walkStep() {
 // turns play back.
 let autoOn = false, autoTimer = 0;
 const idling = () => settings.auto === 'idle';
-function autoStart() { if (autoOn || !G.run || G.run.over || settings.auto === 'off') return; autoOn = true; walking = null; autoLoop(); markAuto(); }
+function autoStart() {
+  if (autoOn || !G.run || G.run.over || settings.auto === 'off') return;
+  autoOn = true; walking = null;
+  // On Idle, the Salvager (if you've built one) takes the gear you chose for it when you get home.
+  if (idling() && hasBuilding(G.save, 'salvager') && settings.salvage !== 'off') G.run.salvage = settings.salvage;
+  autoLoop(); markAuto();
+}
 function autoStop() { if (!autoOn) return; autoOn = false; clearTimeout(autoTimer); markAuto(); }
 // In Idle mode F (or the Auto button) is a switch: on, then off.
 function autoToggle() { if (autoOn) autoStop(); else autoStart(); }
@@ -1328,6 +1366,7 @@ let townWalking = null;
 function townClick(e) {
   const t = G.town, rect = $('cv').getBoundingClientRect();
   const tx = Math.floor((e.clientX - rect.left + view.ox) / view.ts), ty = Math.floor((e.clientY - rect.top + view.oy) / view.ts);
+  if (t.build) { buildClick(tx, ty); return; }
   const dx = Math.sign(tx - t.p.x), dy = Math.sign(ty - t.p.y);
   if (!dx && !dy) return;
   if (Math.abs(tx - t.p.x) <= 1 && Math.abs(ty - t.p.y) <= 1) { townMove(dx, dy); return; }
@@ -1348,6 +1387,136 @@ function townStep() {
   if (w.target) townMove(Math.sign(w.target[0] - t.p.x), Math.sign(w.target[1] - t.p.y));
 }
 
+// ---- building in town (js/buildings.js) ----
+// Build mode: pick a building from the bar and put it on the grass, or pick one
+// you've built to move it or take it down (everything it cost comes back).
+// t.build = { sel: kind being placed, moving: uid being moved, pick: uid picked, at: {x, y} }.
+
+const canBuild = () => !!G.save.clears?.warren; // the first dungeon's Scrap is the first supply
+const pctText = w => `${Math.round(w * 100)}%`;
+const partsText = parts => parts.length ? ` (${parts.map(([n, v]) => `${n} ${v > 0 ? '+' : '−'}${Math.round(Math.abs(v) * 100)}%`).join(', ')})` : '';
+const builtOne = uid => (G.save.buildings || []).find(b => b.uid === uid);
+
+function toggleBuild() {
+  const t = G.town;
+  t.build = t.build ? null : { sel: null, moving: null, pick: null, at: null };
+  t.say = null; townWalking = null;
+  drawTown();
+}
+// Esc: put down what you're holding first, then leave build mode.
+function buildBack() {
+  const bm = G.town.build;
+  if (bm.sel || bm.moving || bm.pick) { bm.sel = bm.moving = bm.pick = null; bm.at = null; drawTown(); } else toggleBuild();
+}
+// After building, moving or taking down: rebuild the town's map, keeping build mode.
+function refreshTown(note = '') {
+  const old = G.town;
+  G.town = makeTown(old.p, G.save);
+  Object.assign(G.town, { build: old.build, said: old.said, msg: note });
+  G.stats = computeStats(G.save);
+  writeSave(G.save);
+  drawTown();
+}
+// The arrow keys move the building you're holding around.
+function buildNudge(dx, dy) {
+  const bm = G.town.build, t = G.town;
+  if (!bm.sel && !bm.moving) return;
+  const at = bm.at || { ...t.p };
+  bm.at = { x: Math.max(0, Math.min(t.w - 1, at.x + dx)), y: Math.max(0, Math.min(t.h - 1, at.y + dy)) };
+  drawTown();
+}
+function buildClick(x, y) {
+  const bm = G.town.build;
+  if (bm.sel || bm.moving) {
+    if (bm.at?.x === x && bm.at?.y === y) buildConfirm(); else { bm.at = { x, y }; drawTown(); }
+    return;
+  }
+  bm.pick = buildingAt(G.town, x, y)?.uid ?? null;
+  drawTown();
+}
+function buildConfirm() {
+  const s = G.save, bm = G.town.build;
+  if (!bm.at || !(bm.sel || bm.moving)) return;
+  const { x, y } = bm.at;
+  if (bm.moving) {
+    if (!moveBuilding(s, bm.moving, x, y)) return;
+    bm.pick = bm.moving; bm.moving = null; bm.at = null;
+    refreshTown(`Moved the ${defOf(builtOne(bm.pick).id).name}.`);
+    return;
+  }
+  const id = bm.sel;
+  if (!putUp(s, id, x, y)) return;
+  // Keep the same kind in hand while you can afford another, for laying out rows of gardens.
+  if (atMax(s, id) || !canAfford(s, id)) { bm.sel = null; bm.at = null; }
+  refreshTown(`Built a ${defOf(id).name}.`);
+}
+
+// What a building's doing, for its bubble and the build bar.
+function buildingStatus(b) {
+  const s = G.save, d = defOf(b.id), { work, parts } = workAt(s, b.id, b.x, b.y, b), out = [`Working at ${pctText(work)}${partsText(parts)}.`];
+  if (d.makes) { const n = tripsLeft(s, b), name = D.items.consumables[d.makes.item].name;
+    out.push(n == null ? 'It\'s stopped: something next to it is too noisy.' : `Next ${name} in ${n} trip${n === 1 ? '' : 's'} home.`); }
+  if (d.benchXp) out.push(`Classes on the bench earn ${Math.round(d.benchXp * work * 100)}% of your XP.`);
+  if (d.interest) out.push(`Pays ${Math.round(d.interest.rate * work * 1000) / 10}% of your gold a trip, up to ${Math.round(d.interest.cap * work)}.`);
+  if (d.forgive) out.push('An Idle Repeat chain carries on past one fall.');
+  if (d.salvage) out.push(`Salvage on Idle gives ${Object.entries(d.salvage).map(([k, v]) => `${Math.round(v * work * 10) / 10} a ${k} item`).join(', ')}.`);
+  if (!d.makes && !d.benchXp && !d.interest && !d.forgive && !d.salvage && d.boosts) out.push('It helps whatever\'s next to it.');
+  return out.join(' ');
+}
+
+function buildBarHtml() {
+  const s = G.save, bm = G.town.build, tap = touchy ? 'Tap' : 'Click';
+  const sup = Object.entries(D.buildings.supplies).filter(([id]) => (s.supplies?.[id] || 0) > 0)
+    .map(([id, v]) => `<span class="sup"><span class="dot" style="background:${esc(v.color)}"></span>${esc(v.name)} <b>${s.supplies[id]}</b></span>`).join('');
+  const head = `<div class="bldhead"><span><b class="gold">${s.gold}</b> gold</span>${sup || '<span class="muted">No supplies yet. Every dungeon drops its own.</span>'}</div>`;
+  if (bm.sel || bm.moving) {
+    const b = bm.moving && builtOne(bm.moving), id = bm.sel || b.id, d = defOf(id);
+    const why = bm.at ? whyNot(s, bm.at.x, bm.at.y, b || null) : null;
+    const wk = bm.at && !why ? workAt(s, id, bm.at.x, bm.at.y, b || null) : null;
+    const gives = wk ? givesAt(s, id, bm.at.x, bm.at.y, b || null) : [];
+    const here = !wk ? '' : [worksItself(id) ? `Here it works at <b>${pctText(wk.work)}</b>${esc(partsText(wk.parts))}.` : '',
+      gives.length ? `It gives ${esc(gives.map(([n, v]) => `${n} ${v > 0 ? '+' : '−'}${Math.round(Math.abs(v) * 100)}%`).join(', '))}.` : (worksItself(id) ? '' : 'Nothing next to it gains from it here.')].filter(Boolean).join(' ');
+    return `${head}<div class="bldline"><span class="grow"><b>${bm.moving ? 'Moving' : 'Placing'} ${esc(d.name)}.</b> ${tap} a grass tile, then ${tap.toLowerCase()} it again to ${bm.moving ? 'move it there' : 'build it'}${touchy ? '' : ', or use the arrows and Enter'}.
+      ${why ? `<span class="bad">${esc(why)}</span>` : here}<br><span class="muted small">${esc(d.desc)}</span></span>
+      ${bm.at && !why ? `<button class="chip on" data-bldok="1">${bm.moving ? 'Move here' : `Build here`}</button>` : ''}<button class="chip" data-bldcancel="1">Cancel <kbd>Esc</kbd></button></div>`;
+  }
+  if (bm.pick) {
+    const b = builtOne(bm.pick), d = defOf(b.id);
+    return `${head}<div class="bldline"><span class="grow"><b>${esc(d.name)}.</b> ${esc(buildingStatus(b))}<br><span class="muted small">${esc(d.desc)}</span></span>
+      <button class="chip" data-bldmove="${b.uid}">Move</button><button class="chip" data-blddown="${b.uid}">Take down <span class="muted">(get back ${esc(costText(d.cost))})</span></button><button class="chip" data-bldcancel="1">Close</button></div>`;
+  }
+  const kinds = available(s).map(([id, d]) => {
+    const n = countOf(s, id), full = atMax(s, id), poor = !canAfford(s, id);
+    return `<button class="chip bldchip" data-bldsel="${esc(id)}" ${full || poor ? 'disabled' : ''}><span class="dot" style="background:${esc(d.color)}"></span><b>${esc(d.name)}</b>
+      <span class="muted">${full ? `built${d.max > 1 ? ` ${n}/${d.max}` : ''}` : `${esc(costText(d.cost))}${n && d.max == null ? ` · ${n} up` : ''}`}</span></button>`;
+  }).join('');
+  return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass. What's next to a building changes how well it works. ${tap} one you've built to move it or take it down: you get everything back. The town works each time you come home from a run.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div><div class="bldlist">${kinds}</div>`;
+}
+
+// What the map draws in build mode: where it can go, the one in your hand, and
+// the neighbours that help or hinder it.
+function buildView() {
+  const s = G.save, t = G.town, bm = t.build, v = { ok: [], ghost: null, pick: null, near: [] };
+  const holding = bm.sel || bm.moving, skip = bm.moving ? builtOne(bm.moving) : null;
+  if (holding) {
+    for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) if (t.rows[y][x] === '.' && !whyNot(s, x, y, skip)) v.ok.push([x, y]);
+    if (bm.at) {
+      const id = bm.sel || skip.id, d = defOf(id), why = whyNot(s, bm.at.x, bm.at.y, skip);
+      const wk = why ? null : workAt(s, id, bm.at.x, bm.at.y, skip);
+      // Over it: how hard it would work, or for a helper what it would give out.
+      const given = wk ? givesAt(s, id, bm.at.x, bm.at.y, skip).reduce((t, [, v]) => t + v, 0) : 0;
+      const label = !wk ? '' : worksItself(id) ? pctText(wk.work) : given ? `${given > 0 ? '+' : '−'}${Math.round(Math.abs(given) * 100)}%` : '';
+      v.ghost = { ...bm.at, sprite: d.sprite, color: d.color, ok: !why, label };
+      if (!why) for (const b of s.buildings || []) if (b !== skip && Math.abs(b.x - bm.at.x) <= 1 && Math.abs(b.y - bm.at.y) <= 1) {
+        // How this neighbour's work would change with the new one next to it.
+        const nd = defOf(b.id), give = d.boosts?.[b.id] ?? (b.id !== id ? d.boosts?.['*'] : undefined), get = nd.boosts?.[id] ?? (b.id !== id ? nd.boosts?.['*'] : undefined);
+        if (give || get) v.near.push({ x: b.x, y: b.y, good: (give || 0) + (get || 0) >= 0 });
+      }
+    }
+  } else if (bm.pick) { const b = builtOne(bm.pick); if (b) v.pick = { x: b.x, y: b.y }; }
+  return v;
+}
+
 // Shortest path to (tx, ty), or to a tile next to it when it can't be stood on.
 function townPath(t, tx, ty) {
   const goals = townWalkable(t, tx, ty) ? [[tx, ty]] : DIRS.map(([dx, dy]) => [tx + dx, ty + dy]);
@@ -1359,8 +1528,9 @@ function townPath(t, tx, ty) {
 let homeSpawn = null;
 // Idle's Repeat: whether the run that just ended was on Idle with Repeat on,
 // how many runs in a row so far, and the countdown to the next one.
-let repeatNext = false, repeatRuns = 0, repeatTimer = 0, repeatStart = false;
-function repeatStop() { clearTimeout(repeatTimer); repeatNext = false; repeatRuns = 0; }
+// repeatFalls: falls the Watchtower has let the chain carry on past.
+let repeatNext = false, repeatRuns = 0, repeatTimer = 0, repeatStart = false, repeatFalls = 0;
+function repeatStop() { clearTimeout(repeatTimer); repeatNext = false; repeatRuns = 0; repeatFalls = 0; }
 G.onEnd = kind => {
   repeatNext = autoOn && idling() && settings.repeat === 'on';
   if (repeatNext) repeatRuns++;
@@ -1376,19 +1546,27 @@ function showEnd(kind) {
   homeSpawn = spawnFor();
   const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared' }[kind];
   const lost = kind === 'death';
+  // The Watchtower lets an Idle Repeat chain carry on past a fall or two.
+  const forgiven = lost && repeatNext && repeatFalls < townEffects(G.save).forgive;
+  if (forgiven) repeatFalls++;
+  const go = repeatNext && (!lost || forgiven);
+  const sup = supplyOf(r.dungeonId), supTxt = sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '';
   $('modal').innerHTML = `<div class="card">
     <h2>${title}</h2>
     <p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
-    <p>${lost ? `Lost ${r.gold} gold${r.bag.length ? ` and ${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''} found on this run.`
-      : `Banked ${r.gold} gold${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.`}</p>
+    <p>${lost ? `Lost ${[`${r.gold} gold`, supTxt, r.bag.length ? `${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ')} found on this run.`
+      : `Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.`}</p>
+    ${r.salvaged ? `<p class="note">The Salvager broke ${r.salvaged} item${r.salvaged > 1 ? 's' : ''} down for ${esc(supplyName(sup))} on the way in.</p>` : ''}
+    ${(r.townLines || []).map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.bag.length ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
-    ${repeatNext && lost ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
-    ${repeatNext && !lost ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. Back into ${esc(r.dungeon.name)} in <b id="rptn">3</b>.</p>` : ''}
-    <div class="row"><button class="big" id="home">Back to town</button>${repeatNext && !lost ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}</div></div>`;
+    ${repeatNext && !go ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
+    ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
+    ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. Back into ${esc(r.dungeon.name)} in <b id="rptn">3</b>.</p>` : ''}
+    <div class="row"><button class="big" id="home">Back to town</button>${go ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}</div></div>`;
   $('modal').hidden = false;
   $('home').focus();
-  if (!repeatNext || lost) { repeatStop(); return; }
+  if (!go) { repeatStop(); return; }
   const id = r.dungeonId;
   let n = 3;
   const tick = () => {
@@ -1521,7 +1699,22 @@ $('title').addEventListener('click', e => {
   }
 });
 
-$('hud').addEventListener('click', e => { if (e.target.id === 'toslots' && !G.run) showTitle(); if (e.target.id === 'tosettings') openSettings(); });
+$('hud').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b?.id === 'toslots' && !G.run) showTitle();
+  if (b?.id === 'tosettings') openSettings();
+  if (b?.id === 'tobuild' && !G.run && G.town) toggleBuild();
+});
+$('bar').addEventListener('click', e => {
+  const b = e.target.closest('button'), t = G.town, bm = t?.build, s = G.save;
+  if (G.run || !bm || !b) return;
+  if (b.dataset.bldexit) toggleBuild();
+  else if (b.dataset.bldcancel) buildBack();
+  else if (b.dataset.bldok) buildConfirm();
+  else if (b.dataset.bldsel) { bm.sel = b.dataset.bldsel; bm.pick = null; bm.at = null; drawTown(); }
+  else if (b.dataset.bldmove) { bm.moving = +b.dataset.bldmove; bm.pick = null; const o = builtOne(bm.moving); bm.at = { x: o.x, y: o.y }; drawTown(); }
+  else if (b.dataset.blddown) { const o = builtOne(+b.dataset.blddown), d = defOf(o.id); takeDown(s, o.uid); bm.pick = null; refreshTown(`Took down the ${d.name}. Got back ${costText(d.cost)}.`); }
+});
 
 // ---- the Menu: settings and the guide, open from town or a run ----
 // A threshold setting's options: Never, then 'Under n%' for each n.
@@ -1545,6 +1738,10 @@ const SETTINGS = [
     ['off', 'Off', 'Auto only walks and swings your weapon.'],
     ['on', 'On', 'Each turn, Auto uses the first ability on your list that\'s ready and has something to do, and walks and swings when none does.']],
     extra: '<button id="openautoabs">Choose abilities</button>' },
+  { key: 'salvage', name: 'Salvage', show: s => hasBuilding(s, 'salvager'), options: [
+    ['off', 'Off', 'Everything you find on Idle comes home.'],
+    ['normal', 'Normal', 'On Idle, the Salvager breaks plain gear into the dungeon\'s supply when you get home.'],
+    ['magic', 'Normal and magic', 'On Idle, the Salvager breaks plain and magic gear into the dungeon\'s supply when you get home. Rares and uniques always come home.']] },
 ];
 function openSettings() {
   autoStop(); walking = null; settingsOpen = true; $('tip').hidden = true;
@@ -1598,7 +1795,7 @@ function renderSettings() {
     <button id="openguide" class="guidebtn">How the game works</button>
     <div class="menubox"><h2 class="sub">Auto</h2>
     <p class="muted small">Hold <kbd>F</kbd> or the Auto button to play on autopilot, or tap it in Idle mode. These apply to every save slot.</p>
-    ${SETTINGS.map(st => { const now = st.options.find(o => o[0] === settings[st.key]) || st.options[0];
+    ${SETTINGS.filter(st => !st.show || st.show(G.save)).map(st => { const now = st.options.find(o => o[0] === settings[st.key]) || st.options[0];
       return `<h3>${esc(st.name)}</h3><div class="chips">${st.options.map(([v, label]) => `<button class="chip ${settings[st.key] === v ? 'on' : ''}" data-setting="${esc(st.key)}" data-value="${esc(v)}">${esc(label)}</button>`).join('')}</div>
       <p class="muted small">${esc(now[2])}</p>${st.extra || ''}`; }).join('')}</div></div>`;
   $('modal').hidden = false;
@@ -1656,4 +1853,4 @@ $('modal').addEventListener('change', e => {
 })();
 
 // For the test bot and debugging in the console.
-window.GQ = { G, log, openPlace, enterDungeon: enterNow };
+window.GQ = { G, log, openPlace, enterDungeon: enterNow, view, drawTown };

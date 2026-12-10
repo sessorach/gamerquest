@@ -23,7 +23,7 @@ export const useSlot = n => { slot = n; };
 // escapeAt: the Health or mana % under which Auto drinks or reads ('off': never). arrow:
 // 'on' marks the enemy Auto would go for next. repeat: 'on' sends Idle back into the
 // same dungeon after a clear or an Escape Scroll, until you stop it or fall.
-const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', autoAb: 'off', potHp: '40', potMp: 'off', escapeAt: 'off', repeat: 'off' };
+const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', autoAb: 'off', potHp: '40', potMp: 'off', escapeAt: 'off', repeat: 'off', salvage: 'off' };
 export function loadSettings() {
   try { return { ...SETTINGS_DEFAULT, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return { ...SETTINGS_DEFAULT }; }
 }
@@ -38,6 +38,9 @@ export function newSave() {
     xp: { adventurer: 0 },
     totalXp: 0,
     xpScale: XP_SCALE, // see XP_SCALE
+    supplies: {}, // building supplies by id (data/buildings.json)
+    buildings: [], // what you've put up in town: { uid, id, x, y, prog } (js/buildings.js)
+    trips: 0, // runs come home from, however they ended: the town works once a trip
     levelCap: LEVEL_CAP, // see LEVEL_CAP
     // You start as only an Adventurer; dungeon clears unlock classes.
     unlocked: [],

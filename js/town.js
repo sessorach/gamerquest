@@ -57,13 +57,17 @@ export function makeTown(spawn, s) {
   for (const f of folk) block[f.y * w + f.x] = 1;
   const g = T.gate, gate = g && gateShut(s) ? g : null;
   if (gate) block[g.y * w + g.x] = 1;
+  // Buildings you've put up (js/buildings.js) stand on the grass and block it too.
+  const buildings = s?.buildings || [], bld = new Array(w * h).fill(null);
+  for (const b of buildings) { block[b.y * w + b.x] = 1; bld[b.y * w + b.x] = b; }
   const [sx, sy] = T.start;
-  return { w, h, rows, block, place, folk, gate, p: spawn || { x: sx, y: sy }, msg: '', say: null, said: {} };
+  return { w, h, rows, block, place, bld, buildings, folk, gate, p: spawn || { x: sx, y: sy }, msg: '', say: null, said: {} };
 }
 
 const inside = (t, x, y) => x >= 0 && y >= 0 && x < t.w && y < t.h;
 export const townWalkable = (t, x, y) => inside(t, x, y) && !t.block[y * t.w + x];
 export const placeAt = (t, x, y) => inside(t, x, y) ? t.place[y * t.w + x] : null;
+export const buildingAt = (t, x, y) => inside(t, x, y) ? t.bld[y * t.w + x] : null;
 export const folkAt = (t, x, y) => t.folk.find(f => f.x === x && f.y === y);
 
 // Coming home from a dungeon, you arrive in front of your cottage.

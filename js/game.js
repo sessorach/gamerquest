@@ -8,6 +8,7 @@ import { makeItem, makeUnique, unarmedDamage, slotsFor, wear } from './gear.js';
 import { complete, bountyReward, pickObjective } from './quests.js';
 import { talentEffects } from './talents.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
+import { supplyOf, supplyName, townTrip, townEffects, salvageBag } from './buildings.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
 export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
@@ -249,7 +250,7 @@ export function startRun(dungeonId) {
     hp: G.stats.maxHp, mana: G.stats.maxMana, manaThisTurn: 0, cds: {}, kcds: {},
     ward: 0, regen: null, ground: null, brace: null, blood: null, // your active effects
     // You carry at most tuning.potionCap of each potion; the rest wait in the cottage ('home').
-    ...carryPotions(s.potions, G.stats.tal.freePotions || 0), freePots: G.stats.tal.freePotions || 0, found: {}, gold: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
+    ...carryPotions(s.potions, G.stats.tal.freePotions || 0), freePots: G.stats.tal.freePotions || 0, found: {}, gold: 0, supply: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
     // Quest bookkeeping: items carried, where quest things appear, and how the run went (for trials).
     beat: 0, objective: pickObjective(dungeonId, s), onpc: null, qitems: {},
     // Work finished on this run, saved when it ends. A death keeps it, except
@@ -795,6 +796,12 @@ function kill(m) {
   // Living Flame: a Burning enemy's fire jumps to whatever's next to it when it dies.
   if (m.burn && tal().spreadOnDeath) for (const o of r.monsters) if (!o.burn && Math.max(Math.abs(o.x - m.x), Math.abs(o.y - m.y)) <= 1) { ignite(o, m.burn); wake(o); emit(o, 'burning', '#ff8a3a'); }
   const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp * (r.dungeon.xp ?? 1))); // a dungeon's 'xp' scales its kills and jobs
+  // Supplies: every dungeon drops its own, for building in town. Picked up as it falls.
+  const sup = !m.summoned && supplyOf(r.dungeonId), Bd = D.buildings;
+  if (sup) {
+    const n = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : chance(Bd.supplyChance) ? 1 : 0;
+    if (n) { r.supply = (r.supply || 0) + n; emit(m, `+${n} ${supplyName(sup)}`, Bd.supplies[sup].color); }
+  }
   const qe = m.questElite && D.quests[m.questElite]?.goal.elite; // a quest's named elite has its own last words
   log(qe?.doneLog ? `${qe.doneLog} (+${xp} XP)` : `${The(m)} dies. (+${xp} XP)`, qe ? 'big' : 'good');
   // The Rogue's Cutthroat: mana when something dies next to you (or marked, Bleeding with Bloodletting, or on a Killing Spree).
@@ -884,6 +891,14 @@ function addXp(s, xp) {
       ups.push([`${D.classes[id].name} reaches level ${now}!`, `${D.classes[id].name} ${now}!`]);
       if (id !== 'adventurer') for (const a of D.classes[id].abilities) if (!a.quest && a.level > old && a.level <= now) ups.push([`New ability: ${a.name}.`, null]);
     }
+  }
+  // The Training Yard: classes on the bench learn a share of it too.
+  const bench = townEffects(s).benchXp, benched = (s.unlocked || []).filter(id => id !== 'adventurer' && !s.active.includes(id));
+  if (bench && benched.length) {
+    s.benchCarry = (s.benchCarry || 0) + xp * bench;
+    const give = Math.floor(s.benchCarry);
+    s.benchCarry -= give;
+    for (const id of benched) s.xp[id] = (s.xp[id] || 0) + give;
   }
   const oldChar = levelFor(s.totalXp || 0);
   s.totalXp = (s.totalXp || 0) + xp;
@@ -1723,6 +1738,10 @@ export function endRun(kind) {
     for (const k in r.pack) s.potions[k] = (r.home?.[k] || 0) + r.pack[k];
     r.questLog = r.questLog.map(m => m.replace('Get home, then hand', 'Hand')); // you're home now
     s.gold += r.gold;
+    // On Idle, the Salvager breaks the gear you chose into supplies on the way in.
+    if (r.salvage) { const [kept, n] = salvageBag(s, r.bag, r.salvage, r.dungeonId); r.salvaged = r.bag.length - kept.length; r.bag = kept; r.supply = (r.supply || 0) + n; }
+    const sup = supplyOf(r.dungeonId);
+    if (sup && r.supply) (s.supplies ||= {})[sup] = (s.supplies[sup] || 0) + r.supply;
     s.stash.push(...r.bag);
     // Quest items brought home finish their quest.
     for (const [id, q] of Object.entries(D.quests)) if (q.goal.type === 'bring' && r.qitems[q.goal.item] && s.quests[id] === 'active') questDone(id);
@@ -1744,6 +1763,8 @@ export function endRun(kind) {
       for (const b of s.bounties || []) if (b.taken && b.kind === 'clear' && b.dungeon === r.dungeonId) claim(bountyReward(b), b.name);
     }
   }
+  // The town gets on with things while you're away: one 'trip' a run, however it ended.
+  r.townLines = townTrip(s);
   // This run's work is saved; finished bounties come off the board.
   for (const id of r.readied) s.quests[id] = 'ready';
   (s.claims ||= []).push(...r.claims);

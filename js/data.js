@@ -3,7 +3,7 @@ export const D = {};
 // The published copy loads with ?v=<version> on every file (tools/stamp.mjs), so a
 // browser never mixes a cached old file with new ones; fetches carry the same stamp.
 export const STAMP = new URL(import.meta.url).search;
-export const FILES = ['tuning', 'classes', 'monsters', 'dungeons', 'items', 'gear', 'quests', 'talents', 'sprites', 'town', 'bounties', 'elites'];
+export const FILES = ['tuning', 'classes', 'monsters', 'dungeons', 'items', 'gear', 'quests', 'talents', 'sprites', 'town', 'bounties', 'elites', 'buildings'];
 
 export async function loadData() {
   await Promise.all(FILES.map(async n => {

@@ -2190,3 +2190,11 @@ The designer's list, all done:
   early dungeons but dies on Idle most of the time from Frostfang on. A
   fuller list with the heals held for under half Health farms every
   dungeon, dying 16-27% of the time in the late ones.
+- **Town building, first slice (designer request).** Buildings are placed
+  on open grass in Millbrook, one tile each, and work better or worse by
+  what stands next to them. Moving is free and taking one down refunds it,
+  so there are no permanent mistakes. Gardens, Wells and Lanterns can be
+  built any number of times; the rest are one of a kind. The town ticks
+  once per trip home; offline production is on the back burner. Each
+  dungeon drops its own supply. Eight buildings so far; none unlocks a
+  class yet. Full rules in design/TOWN_AND_IDLE.md.

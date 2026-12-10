@@ -427,6 +427,31 @@ export function renderTown(cv, t, now = performance.now()) {
     const below = p.y + p.h >= t.h;
     label(p.name, (p.x + p.w / 2) * ts - ox, below ? (p.y - 0.42) * ts - oy : (p.y + p.h) * ts - oy + 2, false);
   }
+  // Buildings you've put up, and in build mode where things can go.
+  const bv = t.buildView;
+  if (bv) {
+    ctx.fillStyle = 'rgba(159,220,138,.2)';
+    for (const [x, y] of bv.ok) { const [px, py] = at(x, y); ctx.fillRect(px + 1, py + 1, ts - 2, ts - 2); }
+  }
+  for (const b of t.buildings || []) {
+    const d = D.buildings.buildings[b.id];
+    if (bv?.ghost && t.build?.moving === b.uid) ctx.globalAlpha = 0.3; // the one being moved, where it was
+    sprite(d.sprite, d.color, b.x, b.y, ts, d.name[0]);
+    ctx.globalAlpha = 1;
+  }
+  if (bv) {
+    const box = (x, y, color, w = 2) => { const [px, py] = at(x, y); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.strokeRect(px + 1.5, py + 1.5, ts - 3, ts - 3); };
+    for (const n of bv.near) box(n.x, n.y, n.good ? '#9fdc8a' : '#ff8a7a');
+    if (bv.pick) box(bv.pick.x, bv.pick.y, '#f0d070', 3);
+    const g = bv.ghost;
+    if (g) {
+      ctx.globalAlpha = g.ok ? 0.85 : 0.45;
+      sprite(g.sprite, g.color, g.x, g.y, ts, '?');
+      ctx.globalAlpha = 1;
+      box(g.x, g.y, g.ok ? '#9fdc8a' : '#ff8a7a', 3);
+      if (g.label) label(g.label, (g.x + 0.5) * ts - ox, (g.y - 0.45) * ts - oy, false);
+    }
+  }
   for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
   for (const k of t.marks || []) marker(ctx, k.m, k.x * ts - ox, k.y * ts - oy, ts);
   sprite(playerCell(), '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');

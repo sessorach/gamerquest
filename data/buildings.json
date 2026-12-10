@@ -1,0 +1,72 @@
+{
+  "note": "Buildings you put up in town (js/buildings.js). Each goes on a grass tile, one tile each. 'cost' is gold and supplies; taking a building down gives all of it back, and moving one is free. 'max' is how many you can have (null: as many as you like). 'requires' is a dungeon you must have cleared before it shows up. A building's 'work' is 100% plus what its neighbours give it: 'boosts' is what this building adds to the ones next to it (by id, '*' for any other kind; negative slows them down), and 'near' is what being next to one of the town's own places adds to this one. Next to means the eight tiles around it. The town works each time you come home from a run (a 'trip'), however the run ended: 'makes' fills a store at 'every' trips (faster with more work) and puts the thing on your cottage shelf; 'interest' pays a share of your gold, up to 'cap' (both times work). The rest are read where they act: 'benchXp' (Training Yard), 'forgive' (Watchtower), 'salvage' (Salvager: supplies per item of each rarity, times work). Supplies: each dungeon drops its own, from kills ('supplyChance' a kill, 'supplyElite' from an elite, 'supplyBoss' from the boss). They go home with you like gold, and a fall loses them.",
+  "supplyChance": 0.2,
+  "supplyElite": 3,
+  "supplyBoss": 4,
+  "supplies": {
+    "scrap": { "name": "Scrap", "dungeon": "warren", "color": "#b8a888" },
+    "timber": { "name": "Timber", "dungeon": "briarwood", "color": "#b08050" },
+    "ore": { "name": "Ore", "dungeon": "mine", "color": "#c07850" },
+    "heartwood": { "name": "Heartwood", "dungeon": "grove", "color": "#8ab060" },
+    "contraband": { "name": "Contraband", "dungeon": "underways", "color": "#a890c0" },
+    "cinderstone": { "name": "Cinderstone", "dungeon": "cinderdeep", "color": "#e07040" },
+    "steel": { "name": "Steel", "dungeon": "bastion", "color": "#a8b4c4" },
+    "peat": { "name": "Peat", "dungeon": "fen", "color": "#7a8a58" },
+    "stormglass": { "name": "Stormglass", "dungeon": "spire", "color": "#80c8e8" },
+    "rime": { "name": "Rime", "dungeon": "frostfang", "color": "#d0e8f4" },
+    "relics": { "name": "Relics", "dungeon": "deepvault", "color": "#e0c070" },
+    "voidshards": { "name": "Void Shards", "dungeon": "gate", "color": "#b070e0" }
+  },
+  "buildings": {
+    "garden": {
+      "name": "Herb Garden", "sprite": [16, 6], "color": "#7cc46a", "max": null,
+      "cost": { "gold": 30, "timber": 3 }, "requires": "warren",
+      "makes": { "item": "health", "every": 4 },
+      "desc": "Grows the makings of a Health Potion every 4 trips home. Plant a few, and give them water."
+    },
+    "well": {
+      "name": "Well", "sprite": [7, 6], "color": "#7aa8d0", "max": null,
+      "cost": { "gold": 20, "scrap": 4 }, "requires": "warren",
+      "boosts": { "garden": 0.25, "herbalist": 0.25 },
+      "desc": "Does nothing on its own. Gardens and the Herbalist next to it work 25% faster."
+    },
+    "lantern": {
+      "name": "Lantern", "sprite": [15, 18], "color": "#f0d070", "max": null,
+      "cost": { "gold": 15, "scrap": 2 }, "requires": "warren",
+      "boosts": { "*": 0.1 },
+      "desc": "Lights up its corner. Every other kind of building next to it works 10% better."
+    },
+    "herbalist": {
+      "name": "Herbalist", "sprite": [8, 20], "color": "#a8d890", "max": 1,
+      "cost": { "gold": 120, "timber": 6, "ore": 4 }, "requires": "briarwood",
+      "makes": { "item": "mana", "every": 5 },
+      "boosts": { "garden": 0.25 },
+      "desc": "Brews a Mana Potion every 5 trips home, and keeps the gardens next to her 25% faster."
+    },
+    "watchtower": {
+      "name": "Watchtower", "sprite": [4, 19], "color": "#c8c0b0", "max": 1,
+      "cost": { "gold": 100, "timber": 8, "scrap": 6 }, "requires": "briarwood",
+      "forgive": 1,
+      "desc": "Someone up here watches the road. An Idle Repeat chain carries on past one fall (the run's finds are still lost)."
+    },
+    "yard": {
+      "name": "Training Yard", "sprite": [5, 19], "color": "#d8b078", "max": 1,
+      "cost": { "gold": 150, "ore": 8, "timber": 4 }, "requires": "mine",
+      "benchXp": 0.15, "near": { "hall": 0.25 },
+      "desc": "Classes on the bench earn 15% of the XP your slotted classes earn. Works 25% better next to the Training hall."
+    },
+    "salvager": {
+      "name": "Salvager", "sprite": [11, 20], "color": "#d89058", "max": 1,
+      "cost": { "gold": 150, "ore": 10, "scrap": 6 }, "requires": "mine",
+      "salvage": { "normal": 1, "magic": 3 },
+      "boosts": { "garden": -0.25, "yard": -0.15 },
+      "desc": "Breaks gear you don't want into its dungeon's supply: on Idle, choose what it takes in the Menu. It's noisy: gardens next to it are 25% slower, a Training Yard 15%."
+    },
+    "counting": {
+      "name": "Counting House", "sprite": [5, 20], "color": "#e0b060", "max": 1,
+      "cost": { "gold": 250, "heartwood": 6, "ore": 6 }, "requires": "grove",
+      "interest": { "rate": 0.02, "cap": 60 }, "near": { "market": 0.25 },
+      "desc": "Pays 2% of your gold each trip home, up to 60. Works 25% better next to the Market."
+    }
+  }
+}

@@ -218,7 +218,7 @@ let STARVED = 0, TURNS = 0;
 const ADJ = [0, 0, 0, 0, 0]; // turns in melee, by enemies adjacent (4 = 4+)
 const GEAR = { dual: 0, gloves: 0 }, TP = []; // what the bot wears at its first clear
 const FL = {}, POT = []; // Health and mana on arriving at each floor; health potions used per run
-const XPR = [], GOLDR = [], GEARR = [], MAGICR = [], ELITES = []; // per run: XP, gold (kills, quests, bounties), gear picked up, magic or better, elites killed
+const SUPR = [], XPR = [], GOLDR = [], GEARR = [], MAGICR = [], ELITES = []; // per run: XP, gold (kills, quests, bounties), gear picked up, magic or better, elites killed
 function run(dungeon) {
   const gold0 = G.save.gold, claims0 = G.save.claims?.length || 0;
   let ended = null; G.onEnd = k => ended = k;
@@ -236,6 +236,7 @@ function run(dungeon) {
   if (process.env.DEBUGRUN && ended !== 'victory') console.log('RUN', dungeon, ended || 'timeout', 'floor', G.run.floor + 1, 'turns', n, '|', G.run.log.slice(-5).map(l => l.msg).join(' / '));
   for (const it of G.run.bag) picked.add(it);
   GEARR.push(picked.size); MAGICR.push([...picked].filter(it => it.rarity !== 'normal').length); ELITES.push(elites);
+  SUPR.push(ended === 'death' ? 0 : G.run.supply || 0);
   POT.push(startPots + (G.run.found.health || 0) - G.run.pack.health);
   // Claims are paid at the board later; count this run's here, at their face value.
   const got = (G.save.claims || []).slice(claims0).reduce((t, c) => [t[0] + (c.reward.xp || 0), t[1] + (c.reward.gold || 0)], [0, 0]);
@@ -468,7 +469,7 @@ console.log('at first clear: dual wielding', GEAR.dual, '· wearing gloves', GEA
 console.log('class levels (Adventurer first) at first clear, sample:', lvls.slice(0, 12).join(' '));
 for (const f in FL) console.log('floor', +f + 1, 'arrive hp%', avg(FL[f].map(x => x[0] * 100)), 'mana%', avg(FL[f].map(x => x[1] * 100)));
 console.log('health potions used per run', avg(POT));
-console.log('per run: XP', Math.round(avg(XPR)), '· gold', Math.round(avg(GOLDR)), '· gear picked up', avg(GEARR), '(magic+', avg(MAGICR) + ') · elites killed', avg(ELITES));
+console.log('per run: XP', Math.round(avg(XPR)), '· gold', Math.round(avg(GOLDR)), '· gear picked up', avg(GEARR), '(magic+', avg(MAGICR) + ') · elites killed', avg(ELITES), '· supplies', avg(SUPR));
 const melee = ADJ.reduce((a, b) => a + b);
 console.log('turns in melee:', (100 * melee / TURNS).toFixed(0) + '%; of those, enemies adjacent 1/2/3/4+:', ADJ.slice(1).map(n => (100 * n / melee).toFixed(0) + '%').join(' / '));
 console.log('turns an ability was wanted but mana was short:', (100 * STARVED / TURNS).toFixed(1) + '%');

@@ -1,11 +1,20 @@
-# Town building and the idle loop (draft, 2026-12-10)
+# Town building and the idle loop
 
 Designer: "I'd like to start considering the main gameplay loop as having
 the game idle dungeons to get levels and supplies to update the town and do
 a base building mini game of sorts, maybe to unlock some of the idling
 features, splash some idle game design in there too."
 
-Nothing here is built. Numbers are first guesses.
+Second designer note: "Let's put the idea to have it produce while closed
+on the back burner for now, until we have a feel for the gameplay loop. For
+base building I like the idea that you actually place buildings in town,
+and maybe there's some strategy to what buffs each other when placed
+adjacent. With some ability to move and deconstruct buildings so you can't
+make permanent mistakes. Some buildings you can have multiples of, but you
+have to update your plan over time, some unlock new features and classes,
+etc"
+
+A first slice is built (below). Numbers are first guesses.
 
 ## The loop
 
@@ -23,11 +32,12 @@ The level gap already does the work of an idle game's zones. Old dungeons
 are safe and cheap to idle; the newest one pays the most and is the most
 likely to end a chain.
 
-## Supplies
+## Supplies (built)
 
-Each dungeon drops one supply of its own, from kills, chests and the boss.
-A building's levels each want a particular one, so idling an old, safe
-dungeon is worth doing for what only it drops.
+Each dungeon drops one supply of its own (`data/buildings.json`,
+`supplies`): a 20% chance per kill, 3 from an elite, 4 from the boss.
+Summoned monsters drop none. They go home with you like gold: a fall loses
+that run's. The cottage shows what you've banked.
 
 | dungeon | supply |
 |---|---|
@@ -44,87 +54,68 @@ dungeon is worth doing for what only it drops.
 | The Deepvault | Relics |
 | The Hollow Gate | Void Shards |
 
-Supplies go home with you like gold: a death loses that run's. The
-Salvager (below) also breaks gear you don't want into the supply of the
-dungeon it came from.
+Bot check (Warrior/Mage/Priest, 20 runs each, cleared or not): about 1.9
+supplies a run in the Warren, 2.3 in the Briarwood, 2.5 in Greyvein. A run
+that kills the boss brings home about 5. A building costs one to four
+runs' worth, so a dungeon's 6-8 runs pay for two or three buildings.
 
-## Buildings
+## Placing buildings (built)
 
-Millbrook gets empty lots along its path. Each building is put up once,
-then levelled. Costs grow by about 1.6 times a level, in gold and in the
-supplies of later and later dungeons. A building's level is capped by your
-furthest clear, so the town can't outrun your adventuring.
+Build mode opens from the Build button in town (key B) once the Warren is
+cleared. Buildings stand on open grass, one tile each, anywhere in
+Millbrook. The ghost shows where it would go, what it would get from its
+neighbours and what it would give them; a second click (or Enter) places it.
 
-Three kinds:
+- **Rules.** Not on the path, trees, water or fences, not on the tile you
+  come home to, and never walling off the gate, a place, a townsperson or
+  another building (the town checks every one can still be reached).
+- **Nothing is permanent.** Moving a building is free. Taking one down
+  gives back everything it cost. A moved building starts fresh on its
+  counter.
+- **Neighbours.** The eight tiles around a building count. Helpers add to
+  what their neighbours do; some buildings get a bonus next to a fixed
+  place (the Training Yard by the Training hall, the Counting House by the
+  Market). A noisy building takes away instead. A building works at 100%
+  plus all of that, never below zero.
+- **Multiples.** Gardens, Wells and Lanterns have no limit. Everything else
+  is one of a kind. The puzzle is fitting more gardens around fewer
+  Wells, and the Herbalist, without the Salvager next door.
+- **Unlocks.** A building's on the list once you've cleared the dungeon it
+  needs.
 
-**Makers** produce over real time, into a store that fills up. Collect by
-walking in. A full store stops producing, which is the reason to check in.
-- **Herbalist.** Brews Health and mana potions. Levels: faster brewing, a
-  bigger store, Escape Scrolls at level 5.
-- **Lumber yard and quarry.** Slowly make the first three supplies
-  (Scrap, Timber, Ore), so the early buildings never stall.
-- **Counting house.** Interest on banked gold, a small share per hour, up
-  to a cap that grows with its level. A gold sink that pays back.
+## The town's clock (built)
 
-**Run boosters** change every run.
-- **Training yard.** Benched classes earn a share of the XP your active
-  classes earn (10% a level). Makes swapping builds cheap.
-- **Shrine.** A blessing for the next run or Repeat chain: more XP, more
-  supplies, or one fall forgiven (you wake at the floor's start with half
-  Health instead of ending the run). Picked from a short list that grows
-  with its level.
-- **Armory.** More slots in the cottage stash, and lets you save named
-  gear sets.
-- **Kennel.** Druid and Ranger summons start with more Health.
+The town ticks once per trip home, whatever ended the run: a clear, an
+Escape Scroll or a fall. There's no real-time or offline production;
+that's on the back burner until the loop has been played. A Repeat chain
+ticks the town every run, so idling is what grows it.
 
-**Idle workshops** unlock idle features. Repeat and Auto's conditions stay
-free; these add to them.
-- **Watchtower.** Repeat chains can carry on past a death once per chain
-  at level 1 (twice at 3, three times at 5), losing that run's finds.
-- **Salvager.** On Idle, gear under a rarity you pick is broken into
-  supplies instead of carried home.
-- **Quartermaster.** Between Repeat runs, buys potions with your gold to
-  keep your carry topped up.
-- **Expedition board.** Send a hireling to a cleared dungeon while you're
-  away, even with the game closed. They come back after a set time with
-  that dungeon's supplies and some gold (no XP, no gear). One hireling at
-  level 1, more with levels; longer trips pay more.
+## The first buildings (built)
 
-## The mini game
+| building | max | needs | cost | does |
+|---|---|---|---|---|
+| Herb Garden | any | Warren | 30 gold, 3 Timber | a Health Potion every 4 trips |
+| Well | any | Warren | 20 gold, 4 Scrap | +25% to each neighbouring garden and Herbalist |
+| Lantern | any | Warren | 15 gold, 2 Scrap | +10% to every neighbour |
+| Herbalist | 1 | Briarwood | 120 gold, 6 Timber, 4 Ore | a Mana Potion every 5 trips; +25% to neighbouring gardens |
+| Watchtower | 1 | Briarwood | 100 gold, 8 Timber, 6 Scrap | a Repeat chain carries on past one fall |
+| Training Yard | 1 | Greyvein | 150 gold, 8 Ore, 4 Timber | benched classes get 15% of the XP you earn; +25% next to the Training hall |
+| Salvager | 1 | Greyvein | 150 gold, 10 Ore, 6 Scrap | on Idle, breaks gear up to a rarity you pick into supplies; noisy: -25% to gardens, -15% to the Yard |
+| Counting House | 1 | Thornwick Grove | 250 gold, 6 Heartwood, 6 Ore | 2% interest a trip, up to 60 gold; +25% next to the Market |
 
-Lots sit along the town path, and where a building goes matters a little:
-- **Neighbours.** Some pairs help each other, like the Herbalist next to a
-  garden or the Kennel next to the Training yard: +10% to both.
-- **Decorations.** Gardens, lamps and banners on the small lots, bought
-  with gold. Each adds a little to a neighbour and makes the town look
-  lived in.
-- **Town level.** The sum of all building levels. It's shown with the
-  town's name and unlocks more lots.
+A building's percentage scales its effect: a garden at 150% makes a potion
+every 2.7 trips, the Yard at 125% shares 19%.
 
-Moving a building is free, so it's a puzzle you come back to.
+## Still to come
 
-## Idle-game touches
-
-- **Numbers going up:** town level, building levels, a supplies bar with
-  the totals.
-- **Check-in rhythm:** stores fill in about the time a Repeat chain takes,
-  so coming back means collecting, building and tuning.
-- **A run summary per chain:** runs, XP, gold, supplies, levels gained,
-  and what ended it.
-- **Later:** a prestige layer, for example re-founding the town for a
-  permanent bonus. Parked until the rest exists.
-
-## What it needs built
-
-1. Supplies: drops, a counter in the save, totals in the run summary.
-2. The town lots, building data (`data/buildings.json`), a build/upgrade
-   page, and building sprites.
-3. Real-time production with a capped store, worked out on load from the
-   time saved (so it also runs while the game is closed).
-4. Each building's effect, one at a time.
-5. Bot support: idle chains that collect supplies, to tune costs so a
-   building level takes a sensible number of chains.
-
-Suggested first slice: supplies, the Herbalist, the Training yard and the
-Watchtower, with a plain list of buildings before the lots and the map
-come in.
+- **Buildings that unlock classes.** The designer wants some. The first
+  candidate: a building whose upkeep stands in for one of the
+  "elite pack" unlocks, or a hall a trainer moves into. Not decided.
+- **More of each kind:** the Shrine (a blessing per chain), Armory (stash
+  and gear sets), Kennel (summons), Quartermaster (tops up potions between
+  Repeat runs), Expedition board (hirelings).
+- **Building levels**, capped by your furthest clear, each wanting a later
+  dungeon's supply.
+- **Town level** shown with the town's name.
+- **Real-time and offline production.** Back burner.
+- **Prestige.** Parked.

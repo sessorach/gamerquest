@@ -237,6 +237,13 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .settings .menubox { border: 1px solid #3a332a; border-radius: 8px; padding: 2px 12px 10px; margin-top: 10px; }
 .menubtn { background: #3a2c14; border: 1px solid #e0b060; color: #ffd27a; font-weight: 600; padding: 3px 10px; border-radius: 6px; cursor: pointer; }
 .menubtn:hover { background: #4a3818; } .menubtn kbd { margin-left: 4px; }
+.menubtn.on { background: #e0b060; color: #1a140c; } .hlinks .menubtn + .menubtn { margin-left: 6px; }
+#bar.building { display: block; text-align: left; max-height: 40vh; overflow-y: auto; }
+.bldhead { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 13px; margin-bottom: 6px; } .bldhead b.gold { color: var(--amber); }
+.bldhead .sup { display: inline-flex; align-items: center; gap: 4px; }
+.bldline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .bldline .grow { flex: 1 1 260px; } .bldline .bad { color: #ff8a7a; }
+.bldlist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.bldchip { display: inline-flex; align-items: center; gap: 6px; } .bldchip .muted { font-size: 12px; }
 .settings h2.sub { font-size: 1.05em; margin: 12px 0 4px; }
 #modal .card.place.settings.guide { max-width: 760px; }
 .settings.guide h3 { margin: 14px 0 4px; } .guidetext p { margin: 0 0 8px; line-height: 1.5; }
