@@ -68,7 +68,7 @@
   "underways": {
     "name": "The Underways",
     "levels": [14, 18],
-    "xp": 0.42,
+    "xp": 0.46,
     "potionRate": 0.3,
     "requires": "grove",
     "size": [48, 34],
@@ -86,7 +86,7 @@
   "cinderdeep": {
     "name": "Cinderdeep",
     "levels": [17, 22],
-    "xp": 0.4,
+    "xp": 0.46,
     "potionRate": 0.3,
     "requires": "underways",
     "map": "caves",
@@ -107,7 +107,7 @@
   "bastion": {
     "name": "The Ashen Bastion",
     "levels": [21, 25],
-    "xp": 0.27,
+    "xp": 0.3,
     "potionRate": 0.3,
     "requires": "cinderdeep",
     "size": [50, 34],
@@ -126,7 +126,7 @@
   "fen": {
     "name": "Sallow Fen",
     "levels": [24, 29],
-    "xp": 0.36,
+    "xp": 0.42,
     "potionRate": 0.3,
     "requires": "bastion",
     "map": "forest",
@@ -147,7 +147,7 @@
   "spire": {
     "name": "Galecrown Spire",
     "levels": [28, 32],
-    "xp": 0.26,
+    "xp": 0.29,
     "potionRate": 0.3,
     "requires": "fen",
     "size": [44, 32],
@@ -167,7 +167,7 @@
   "frostfang": {
     "name": "Frostfang Pass",
     "levels": [31, 35],
-    "xp": 0.28,
+    "xp": 0.3,
     "potionRate": 0.3,
     "requires": "spire",
     "map": "caves",
@@ -190,7 +190,7 @@
   "deepvault": {
     "name": "The Deepvault",
     "levels": [34, 38],
-    "xp": 0.21,
+    "xp": 0.23,
     "potionRate": 0.3,
     "requires": "frostfang",
     "size": [50, 34],

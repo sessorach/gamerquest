@@ -2160,6 +2160,16 @@ The designer's list, all done:
 - **Blood Price no longer loops on Auto.** With Blood Price, Auto would
   pay Health for Mend and then Mend it back, over and over. Auto now pays
   Health only in a fight, never for a heal, and never below half Health.
+- **Idle is only safe when you out-level the dungeon (designer,
+  2026-12-10).** "idle should only be safe when you're a higher level than
+  the dungeon by a decent margin, or have a particularly good build".
+  Built as `levelGap` in tuning: a monster above your character level has
+  8% more Health and 12% more damage per level, one below has that much
+  less (never under half). Measured in BALANCE_BASELINE, thirteenth pass:
+  Idle at a dungeon's own level dies a third to a half of the time in the
+  mid and late game, and never two levels past its top. The road-out list
+  tags each open dungeon "above you", "your level" or "well under you"
+  (two levels past its top), and the guide says where Idle is safe.
 - **Auto lists matter (finding).** A list with only Iron Strike farms the
   early dungeons but dies on Idle most of the time from Frostfang on. A
   fuller list with the heals held for under half Health farms every

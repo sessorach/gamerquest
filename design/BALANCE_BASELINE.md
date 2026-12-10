@@ -542,3 +542,67 @@ Breath, with Mend and Guardian Spirit only under 50% Health.
   A Pyromancer build with a fuller list took 74 runs, 14 for the Deepvault.
 - These scales fit the current 12 dungeons. The planned 20-dungeon layout,
   two levels apiece, will need them set again.
+
+## Thirteenth pass: Idle is only safe when you out-level the dungeon (2026-12-10)
+
+Designer: "idle should only be safe when you're a higher level than the
+dungeon by a decent margin, or have a particularly good build".
+
+Before this pass, Idle was safe at a dungeon's own level: farming the
+dungeon you'd just cleared died 1-7% of the time from the Grove to the
+Fen, and even a brand-new dungeon on Idle often got through.
+
+Change: `levelGap` [0.08, 0.12] in tuning. Monsters gain 8% Health and 12%
+damage for each level they're above your character, and lose the same
+for each level below (never under half, capped at 8 levels either way).
+
+Same PACE test as the twelfth pass, 18 characters, with `PROBE=3`. From
+the same save, Idle tries a dungeon 3 times without the runs counting:
+- on arriving at the dungeon (new);
+- right after your first clear (just cleared);
+- on leaving the next dungeon (one later);
+- on leaving the one after (two later).
+
+Idle deaths, with levels over the dungeon's top level in brackets:
+
+| dungeon | new | just cleared | one later | two later |
+|---|---|---|---|---|
+| warren | 100% (-2.0) | 4% (-0.8) | 0% (+4.1) | 0% (+8.7) |
+| briarwood | 89% (-3.8) | 9% (-1.3) | 0% (+4.7) | 0% (+7.4) |
+| mine | 61% (-3.9) | 0% (-0.8) | 0% (+3.4) | 0% (+6.0) |
+| grove | 87% (-3.3) | 13% (-1.2) | 0% (+2.0) | 0% (+6.0) |
+| underways | 78% (-3.6) | 46% (-3.0) | 0% (+3.0) | 0% (+6.2) |
+| cinderdeep | 96% (-5.0) | 32% (-2.8) | 0% (+2.2) | 0% (+6.2) |
+| bastion | 82% (-4.0) | 31% (-2.3) | 0% (+3.2) | 0% (+6.0) |
+| fen | 100% (-4.8) | 35% (-2.7) | 0% (+2.0) | 0% (+5.1) |
+| spire | 100% (-3.8) | 44% (-1.8) | 0% (+2.1) | 0% (+5.1) |
+| frostfang | 91% (-4.0) | 39% (-2.1) | 0% (+2.1) | 0% (+2.9) |
+| deepvault | 100% (-3.9) | 61% (-2.4) | 2% (-0.1) | - |
+| gate | 72% (-2.9) | 24% (-2.1) | - | - |
+
+Runs to move on, by hand and on Idle, after the change (XP scales for the
+Underways to the Deepvault raised about 10% to make up for deaths):
+
+| dungeon | runs | by hand | farm before | farm here |
+|---|---|---|---|---|
+| warren | 3.5 | 2.9 | 0.0 | 0.7 |
+| briarwood | 3.9 | 1.6 | 1.2 | 1.1 |
+| mine | 3.5 | 1.5 | 1.0 | 1.0 |
+| grove | 4.9 | 1.6 | 1.1 | 2.2 |
+| underways | 7.1 | 1.5 | 1.0 | 4.6 |
+| cinderdeep | 8.8 | 2.4 | 2.8 | 3.6 |
+| bastion | 7.7 | 1.9 | 1.9 | 3.8 |
+| fen | 8.6 | 2.5 | 2.9 | 3.3 |
+| spire | 6.8 | 2.1 | 2.4 | 2.3 |
+| frostfang | 7.7 | 2.5 | 2.9 | 2.4 |
+| deepvault | 9.8 | 1.9 | 1.9 | 5.9 |
+| gate | 2.5 | 1.5 | 1.0 | 0.0 |
+
+75 runs in all. The shape:
+- A new dungeon takes about two tries by hand, the "couple of stabs".
+- Farming a dungeon at its own level is a gamble, a third to a half of
+  Idle runs dying in the mid and late game.
+- Two levels past a dungeon's top, Idle is safe.
+
+The bot's build is plain; a strong build should be safe a little sooner,
+which is the designer's "or have a particularly good build".

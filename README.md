@@ -198,3 +198,5 @@ Settled the core design, then built a first playable dungeon run.
 - Pacing: levels take much more XP now, so each dungeon takes about 6-8 runs, a try or two by hand and the rest on Idle. The first three dungeons stay quick. Existing characters keep their levels.
 - Fixed: with Blood Price, Auto no longer pays Health for Mend and heals it back in a loop.
 - Balance: pacing tests (design/BALANCE_BASELINE.md, twelfth pass).
+- Monsters above your level hit harder and take longer to kill, and ones below you are softer. Idle at a dungeon's own level is a gamble now; two levels past its top, it's safe. The road out tags each dungeon "above you", "your level" or "well under you".
+- Balance: Idle safety by level (design/BALANCE_BASELINE.md, thirteenth pass).

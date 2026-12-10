@@ -282,7 +282,7 @@ export function resumeRun(snap) {
   G.stats = computeStats(G.save);
   G.run = { ...rest, dungeon: D.dungeons[snap.dungeonId], fx: [], say: null,
     map: { ...map, t: unpack(map.t) }, seen: unpack(seen), vis: new Uint8Array(map.w * map.h),
-    monsters: monsters.map(({ lvl, ...m }) => ({ ...m, def: m.elite ? eliteDef(monsterAt(m.id, lvl), m.elite) : monsterAt(m.id, lvl) })) };
+    monsters: monsters.map(({ lvl, ...m }) => ({ ...m, def: m.elite ? eliteDef(foeAt(m.id, lvl), m.elite) : foeAt(m.id, lvl) })) };
   packIds = Math.max(packIds, ...G.run.monsters.map(m => m.pack || 0));
   allyIds = Math.max(allyIds, ...(G.run.allies || []).map(a => a.uid));
   updateFov();
@@ -427,8 +427,19 @@ export function monsterAt(id, lvl) {
     armor: Math.round((b.armor || 0) * k), xp: Math.max(1, Math.round(b.xp * k)) };
 }
 
+// A monster above your character level hits harder and takes longer to kill; one
+// below you is softer ('levelGap': [Health, damage] per level of difference, never
+// below half). Being a few levels over a dungeon is what makes it safe to idle.
+export function foeAt(id, lvl) {
+  const def = monsterAt(id, lvl), [kh, kd] = D.tuning.levelGap || [0, 0];
+  const gap = Math.max(-8, Math.min(8, lvl - levelFor(G.save?.totalXp || 0)));
+  if (!gap) return def;
+  const mh = Math.max(0.5, 1 + kh * gap), md = Math.max(0.5, 1 + kd * gap);
+  return { ...def, hp: Math.max(1, Math.round(def.hp * mh)), damage: def.damage.map(d => Math.max(1, Math.round(d * md))) };
+}
+
 function spawnMonster(id, x, y, pack = 0) {
-  const def = monsterAt(id, floorLvl()), m = { id, def, x, y, hp: def.hp, awake: false, stun: 0, summoned: false, pack };
+  const def = foeAt(id, floorLvl()), m = { id, def, x, y, hp: def.hp, awake: false, stun: 0, summoned: false, pack };
   R().monsters.push(m);
   return m;
 }

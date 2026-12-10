@@ -148,10 +148,16 @@ function refresh(note) {
 }
 
 // The road out: every dungeon, in order. Ones you haven't opened yet say what opens them.
+// Each open one says how it sits against your level: monsters above you hit harder,
+// ones below you are softer, and two levels past a dungeon's top it's safe to idle.
+function levelTag(d) {
+  const L = levelFor(G.save.totalXp || 0), [lo, hi] = d.levels;
+  return L >= hi + 2 ? '<span class="good">well under you</span>' : L >= lo ? 'your level' : '<span class="bad">above you</span>';
+}
 function dungeonsHtml() {
   return Object.entries(D.dungeons).map(([id, d]) => {
     const open = dungeonOpen(G.save, id), n = G.save.clears[id];
-    const facts = `Levels ${d.levels[0]}-${d.levels[1]} · ${d.floors.length} floors${n ? ` · cleared ${n}×` : open ? ' · not cleared yet' : ''}`;
+    const facts = `Levels ${d.levels[0]}-${d.levels[1]}${open ? `, ${levelTag(d)}` : ''} · ${d.floors.length} floors${n ? ` · cleared ${n}×` : open ? ' · not cleared yet' : ''}`;
     return `<div class="dungeon ${open ? '' : 'locked'}"><div class="row"><b class="grow">${esc(d.name)}</b>
         ${open ? `<button data-enter="${esc(id)}">Set out</button>` : `<span class="muted small">Clear ${esc(D.dungeons[d.requires].name)} first</span>`}</div>
       <p class="muted small">${facts}</p>${open ? `<p class="small">${esc(d.blurb)}</p>` : ''}</div>`;
@@ -318,7 +324,7 @@ function guideHtml() {
   return `<div class="guidetext">` + sec('Controls', [
       'Move with <kbd>WASD</kbd> or the arrow keys, and <kbd>Q</kbd> <kbd>E</kbd> <kbd>Z</kbd> <kbd>C</kbd> for the diagonals, or click or tap where you want to go. Walk into an enemy to hit it, or into a person to talk to them. <kbd>1</kbd>–<kbd>8</kbd> use your abilities and <kbd>Space</kbd> waits a turn.',
       '<kbd>Enter</kbd> uses whatever you\'re standing on, whether that\'s the stairs down, the way home or a shrine. <kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll. <kbd>B</kbd> opens your bag. <kbd>N</kbd>, <kbd>J</kbd> and <kbd>L</kbd> fold up the minimap, your objectives and the log, and <kbd>O</kbd> opens this menu.',
-      'Hold <kbd>F</kbd> or the Auto button and the game plays for you: it fights anything in sight, explores, picks things up, and once the floor is done it walks you to the stairs. Let go to stop. Set Mode to Idle in the menu and one tap is enough: it plays the whole dungeon, takes the stairs and the way home, and stops if you fall or press a key. The menu also sets when Auto drinks a potion or reads an Escape Scroll. Under Auto abilities in the menu, you can also give it a list of abilities to use, in order, whenever they\'re ready and something\'s in range. On a phone, press and hold any button on the bar to see what it does.'])
+      'Hold <kbd>F</kbd> or the Auto button and the game plays for you: it fights anything in sight, explores, picks things up, and once the floor is done it walks you to the stairs. Let go to stop. Set Mode to Idle in the menu and one tap is enough: it plays the whole dungeon, takes the stairs and the way home, and stops if you fall or press a key. The menu also sets when Auto drinks a potion or reads an Escape Scroll. Under Auto abilities in the menu, you can also give it a list of abilities to use, in order, whenever they\'re ready and something\'s in range. Idle is a gamble at your own level. Monsters above your level hit harder and take longer to kill, and ones below you are softer, so a dungeon two levels under you is where Idle is safe. On a phone, press and hold any button on the bar to see what it does.'])
     + sec('Health and mana', [
       'Health doesn\'t come back on its own. Potions, heals and a few talents are all you get.',
       'Mana comes back a little each time you take the stairs down or level up. The rest comes from engine classes. A Warrior makes mana by getting hit, a Rogue by killing up close, an Esotericist by using things it hasn\'t used lately. Staves and a few abilities give a little too. Waiting never makes any.',

@@ -353,12 +353,25 @@ if (process.env.CAREER) {
   // worked on. Needs IDLE (the Auto list).
   if (process.env.PACE) {
     const FARM = +(process.env.FARM || 2), CAP = +(process.env.CAP || 80), PS = {};
+    // PROBE=3: from the same save, try a dungeon on Idle 3 times and count deaths, without
+    // the runs counting. Done on arriving at a dungeon (Idle on a new dungeon) and on
+    // leaving one (Idle in the two dungeons before it, by then out-levelled).
+    const PROBE = +process.env.PROBE || 0, PR = {};
+    const probe = (dun, label) => {
+      if (!PROBE || !dun) return;
+      const snap = JSON.stringify(G.save), lens = [POT, XPR, GOLDR, GEARR, MAGICR, ELITES].map(a => a.length);
+      const pr = ((PR[dun] ||= {})[label] ||= { n: 0, dead: 0, over: [] });
+      pr.over.push(g.levelFor(G.save.totalXp || 0) - D.dungeons[dun].levels[1]);
+      for (let k = 0; k < PROBE; k++) { G.save = JSON.parse(snap); fillSlots(); prep(); PLAYIDLE = true; const res = run(dun); PLAYIDLE = false; pr.n++; if (res.ended !== 'victory') pr.dead++; }
+      G.save = JSON.parse(snap); [POT, XPR, GOLDR, GEARR, MAGICR, ELITES].forEach((a, j) => { a.length = lens[j]; });
+    };
     for (let c = 0; c < CAMPAIGNS; c++) {
       G.save = newSave(); G.save.quests.warren = 'active';
       for (let i = 0; i < order.length; i++) {
         const d = order[i], next = order[i + 1], prev = order.slice(0, i).filter(x => G.save.clears[x]).at(-1);
         const ps = (PS[d] ||= { runs: [], hand: [], farmPrev: [], farmHere: [], idleDeaths: 0, idleRuns: 0, arrive: [], leave: [], stuck: 0 });
         ps.arrive.push(g.levelFor(G.save.totalXp || 0));
+        probe(d, 'new');
         let runs = 0, hand = 0, fp = 0, fh = 0;
         const go = (dun, idle) => { fillSlots(); prep(); PLAYIDLE = idle; const res = run(dun); PLAYIDLE = false; runs++;
           if (idle) { ps.idleRuns++; if (res.ended !== 'victory') ps.idleDeaths++; } return res; };
@@ -366,9 +379,10 @@ if (process.env.CAREER) {
           hand++; if (go(d, false).ended === 'victory') break;
           for (let k = 0; k < FARM && prev; k++) { fp++; go(prev, true); }
         }
-        if (!G.save.clears[d]) { ps.stuck++; G.save.clears[d] = 1; }
+        if (G.save.clears[d]) probe(d, 'clear'); else { ps.stuck++; G.save.clears[d] = 1; }
         const need = next ? D.dungeons[next].levels[0] : 0;
         while (next && g.levelFor(G.save.totalXp || 0) < need && runs < CAP) { fh++; go(d, true); }
+        probe(order[i - 1], 'over1'); probe(order[i - 2], 'over2');
         ps.runs.push(runs); ps.hand.push(hand); ps.farmPrev.push(fp); ps.farmHere.push(fh); ps.leave.push(g.levelFor(G.save.totalXp || 0));
         for (const [id, st] of Object.entries(G.save.quests)) if (st === 'ready') g.handIn(id);
       }
@@ -380,6 +394,9 @@ if (process.env.CAREER) {
     for (const d of order) { const p = PS[d], L = D.dungeons[d].levels; tot += +avg(p.runs);
       console.log(`${d.padEnd(12)} ${(L[0] + '-' + L[1]).padEnd(7)} ${avg(p.arrive).padEnd(6)} ${avg(p.leave).padEnd(6)} ${avg(p.runs).padEnd(5)} ${avg(p.hand).padEnd(5)} ${avg(p.farmPrev).padEnd(12)} ${avg(p.farmHere).padEnd(11)} ${(p.idleRuns ? Math.round(100 * p.idleDeaths / p.idleRuns) + '%' : '-').padEnd(12)} ${p.stuck}`); }
     console.log('total runs', tot.toFixed(0));
+    if (PROBE) { console.log(`Idle deaths, ${PROBE} tries per character each: on a new dungeon / just cleared / one dungeon later / two later (levels over the dungeon's top level)`);
+      const f = p => p ? `${Math.round(100 * p.dead / p.n)}% (${avg(p.over)})`.padEnd(14) : '-'.padEnd(14);
+      for (const d of order) { const p = PR[d] || {}; console.log(`  ${d.padEnd(12)} ${f(p.new)} ${f(p.clear)} ${f(p.over1)} ${f(p.over2)}`); } }
     process.exit(0);
   }
   for (let c = 0; c < CAMPAIGNS; c++) {
