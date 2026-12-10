@@ -70,7 +70,7 @@ export function computeStats(s) {
   const off = s.equip?.offhand?.damage ? s.equip.offhand : null; // a second weapon, if dual wielding
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, manaOnSpellHit: 0, spellAll: 0,
-    wardOnHurt: 0, burningPct: 0, rootedPct: 0, healing: 0, spellPct: 0, fireHit: 0, manaOnKill: 0, abilities: [],
+    wardOnHurt: 0, potionPower: 0, burningPct: 0, rootedPct: 0, healing: 0, spellPct: 0, fireHit: 0, manaOnKill: 0, abilities: [],
     // The newer classes' passives: Cutthroat, Overflow, Gravecaller, Fresh Mind and Steady Aim.
     cutthroat: 0, falter: 0, overflow: 0, gravecaller: 0, freshMind: 0, farPct: 0,
     range: D.gear.bases[s.equip?.weapon?.base]?.range || 0 }; // a bow's reach for basic attacks
@@ -144,6 +144,9 @@ function talentAbility(a, tal) {
   if (a.id === 'bandage' && tal.bandageHeal) a.heal += tal.bandageHeal;
   if (a.id === 'power' && tal.powerStrike) a.power = Math.round(a.power * (1 + tal.powerStrike) * 100) / 100;
   if (a.id === 'breath' && tal.breath) a.manaGain += tal.breath;
+  if (a.id === 'acid' && a.burn) a.desc = a.desc.replace(' gets hit.', ' gets hit and starts Burning.');
+  if (a.id === 'quickdraught' && a.twice) a.desc = a.desc.replace('Once a floor', 'Twice a floor');
+  if (a.id === 'fieldbrew' && tal.bottledMana) a.desc = a.desc.replace(' It goes', ', and a Mana Potion. They go');
   // The Druid's Pack Bond: the wolf stays until it dies.
   if (a.summon && a.summon.turns > 500) { a.summon = { ...a.summon, forever: true }; a.desc = a.desc.replace(' for {summon.turns} turns, or until it dies', ' until it dies, even down the stairs'); }
   if (a.id === 'callwolf' && tal.twoWolves) a.desc = a.desc.replace('A wolf comes', 'Two wolves come').replace(' of it, and anything it bites, go after it', ' of them, and anything they bite, go after them').replace("It's as strong", "They're as strong");
@@ -351,7 +354,7 @@ function newFloor() {
     monsters: [], items: [], stairs: null, portal: null, npc: null, shrine: null });
   r.p = { ...m.start };
   r.growth = null; r.thorns = null;
-  r.corpses = []; r.traps = []; r.floorUsed = [];
+  r.corpses = []; r.traps = []; r.floorUsed = []; r.once = {};
   // The Paladin's Watchful: some Guard to start each floor with.
   if (tal().floorGuard) r.ward = Math.max(r.ward, guardOf(G.stats.maxHp * tal().floorGuard));
   // Summons come down the stairs with you, onto the tiles around you.
@@ -1042,7 +1045,10 @@ export function autoAbilityPick(ids, conds = {}) {
 // Whether you can pay for an ability now: in mana, or with Blood Price in Health for what you're short.
 // What an ability costs right now: nothing under the Esotericist's Reprise.
 export const costOf = a => (R().reprise > 0 && a.id !== 'reprise') ? 0 : a.mana;
+// The Apothecary's Field Brew and Quick Draught: so many uses a floor (Steady Pour makes it two).
+export const onceLeft = a => !a.floorOnce ? Infinity : (a.twice ? 2 : 1) - ((R().once || {})[a.id] || 0);
 export function affordable(a) {
+  if (onceLeft(a) <= 0 || (a.quaff && !(R().pack[a.quaff] > 0))) return false;
   const r = R(), short = Math.max(0, Math.ceil(costOf(a) - r.mana)), blood = short * (tal().bloodPrice || 0);
   return !short || (blood > 0 && r.hp - blood >= 1);
 }
@@ -1110,6 +1116,10 @@ export function useAbility(a, dir) {
   if (aimed(a) && dir) aim = Array.isArray(dir) ? targetToward(a, dir) : targetsFor(a).includes(dir) ? dir : null;
   if (a.locked) { log(`${a.name}: ${a.gate.toLowerCase()}.`); return false; }
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
+  if (onceLeft(a) <= 0) { log(`${a.name} works ${a.twice ? 'twice' : 'once'} a floor. It's back on the next one.`); return false; }
+  if (a.quaff && !(r.pack[a.quaff] > 0)) { log(`No ${D.items.consumables[a.quaff].name}s left.`); return false; }
+  if (a.quaff) { (r.once ||= {})[a.id] = (r.once[a.id] || 0) + 1; r.pack[a.quaff]--; if (a.quaff === 'health' && r.freePots > 0) r.freePots--; r.potionsUsed++;
+    drink(a.quaff); log(`You knock back a ${D.items.consumables[a.quaff].name} without missing a step.`, 'good'); updateFov(); return true; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   // The Esotericist's Reprise: this one's free, and doesn't go on cooldown.
   const free = r.reprise > 0 && a.id !== 'reprise', cost = free ? 0 : a.mana;
@@ -1136,6 +1146,11 @@ export function useAbility(a, dir) {
     if (a.ward) { r.ward = Math.max(r.ward, guardOf(a.ward + fx.bonus + (a.wardPer || 0) * (r.allies || []).length)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
     if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + Math.round(fx.bonus / a.regen.turns) }; emit(null, 'renew', '#7ee07a'); }
     if (a.manaGain) gainMana(a.manaGain);
+    if (a.manaPct) gainMana(Math.round(G.stats.maxMana * a.manaPct / 100));
+    // Brewed potions count as found: a fall loses them, like ones picked up.
+    if (a.brew) { r.pack.health = (r.pack.health || 0) + a.brew; r.found.health = (r.found.health || 0) + a.brew;
+      if (tal().bottledMana) { r.pack.mana = (r.pack.mana || 0) + 1; r.found.mana = (r.found.mana || 0) + 1; }
+      emit(null, `+${a.brew} potion${a.brew > 1 ? 's' : ''}`, '#7ed8a8'); log(`You brew ${a.brew > 1 ? `${a.brew} Health Potions` : 'a Health Potion'}${tal().bottledMana ? ' and a Mana Potion' : ''}.`, 'good'); }
     if (a.brace) { r.brace = { ...a.brace }; emit(null, 'brace', '#d8c8a8'); }
     if (a.bloodlust) { r.blood = { ...a.bloodlust, turns: a.bloodlust.turns + 1 }; emit(null, 'bloodlust', '#ff6a5a'); }
     if (a.toggle === 'mshield') { r.mshield = { per: a.shield + (tal().shieldPer || 0), turns: 1e9 }; emit(null, 'mana shield', '#7fa8ff'); log(`You raise your ${a.name}.`, 'good'); }
@@ -1218,7 +1233,7 @@ export function useAbility(a, dir) {
     if (!aim) { log(dir && !Array.isArray(dir) ? 'No clear shot at that.' : 'No target that way.'); return false; }
     log(`${a.name} explodes!`);
     shot(a.anim || 'magic', r.p, center);
-    ring(center, a.radius, a.anim === 'fire' ? '#ff8a3a' : a.anim === 'arrow' ? '#d8c8a0' : '#a8c0ff');
+    ring(center, a.radius, a.anim === 'fire' ? '#ff8a3a' : a.anim === 'arrow' ? '#d8c8a0' : a.anim === 'poison' ? '#9ee050' : '#a8c0ff');
     for (const m of hits) strike(m, a.power, a.damage, fx);
     done = true;
   } else if (a.shape === 'around') {
@@ -1322,6 +1337,7 @@ export function useAbility(a, dir) {
   if (r.lastAbility === a.id) r.repeated = true;
   r.lastAbility = a.id;
   if (!(r.floorUsed ||= []).includes(a.id)) r.floorUsed.push(a.id);
+  if (a.floorOnce) (r.once ||= {})[a.id] = (r.once[a.id] || 0) + 1;
   (r.lastUse ||= {})[a.id] = r.turn || 0;
   if (free) r.reprise--;
   else {
@@ -1379,11 +1395,17 @@ export function usePotion(id) {
   r.potionsUsed++;
   if (id === 'mana') r.manaPotions = (r.manaPotions || 0) + 1;
   if (c.escape) { log('You read the scroll and fade back to town.', 'big'); endRun('escape'); return true; }
-  const boost = 1 + (tal().potion || 0);
-  if (c.heal) heal(Math.round(G.stats.maxHp * c.heal * boost));
-  if (c.mana) gainMana(Math.round(G.stats.maxMana * c.mana * boost));
+  drink(id);
   log(`You drink a ${c.name}.`, 'good');
   return endTurn();
+}
+// What a potion does: Pack Mule's talent and the Apothecary's passive make it stronger,
+// and Philosopher's Draught fills the other bar by the same share.
+function drink(id) {
+  const c = D.items.consumables[id], boost = 1 + (tal().potion || 0) + (G.stats.potionPower || 0);
+  const hp = (c.heal || 0) + (tal().philosopher ? c.mana || 0 : 0), mp = (c.mana || 0) + (tal().philosopher ? c.heal || 0 : 0);
+  if (hp) heal(Math.round(G.stats.maxHp * hp * boost));
+  if (mp) gainMana(Math.round(G.stats.maxMana * mp * boost));
 }
 
 // Enter on the stairs or the portal.
@@ -1764,6 +1786,7 @@ export function endRun(kind) {
     }
   }
   // The town gets on with things while you're away: one 'trip' a run, however it ended.
+  (s.lifetime ||= {}).potions = (s.lifetime.potions || 0) + r.potionsUsed; // the Apothecary's teacher counts these
   r.townLines = townTrip(s);
   // This run's work is saved; finished bounties come off the board.
   for (const id of r.readied) s.quests[id] = 'ready';

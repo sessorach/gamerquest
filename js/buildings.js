@@ -198,3 +198,29 @@ export function salvageBag(s, bag, upTo, dungeonId) {
   n = Math.round(n);
   return [kept, n];
 }
+
+// ---- classes taught in town ----
+// Some classes come from a building, not a dungeon (data/buildings.json, townClasses).
+// Learning one is a permanent spend, once its teacher's conditions are met.
+export const townClassIds = () => Object.keys(B().townClasses || {});
+export const townClassOf = id => B().townClasses?.[id];
+export function classNeeds(s, id) {
+  const tc = townClassOf(id), out = [];
+  for (const n of tc.needs || []) {
+    if (n.building) out.push({ text: `A ${defOf(n.building).name} standing in town`, ok: has(s, n.building) });
+    if (n.potions) { const k = s.lifetime?.potions || 0; out.push({ text: `Drink ${n.potions} potions on your runs (${Math.min(k, n.potions)} so far)`, ok: k >= n.potions }); }
+    if (n.clear) out.push({ text: `Clear ${D.dungeons[n.clear].name}`, ok: s.clears?.[n.clear] > 0 });
+  }
+  return out;
+}
+export const canPayFor = (s, cost) => Object.entries(cost).every(([k, n]) => (k === 'gold' ? s.gold : s.supplies?.[k] || 0) >= n);
+export function canLearn(s, id) {
+  const tc = townClassOf(id);
+  return !!tc && !s.unlocked.includes(id) && has(s, tc.at) && classNeeds(s, id).every(n => n.ok) && canPayFor(s, tc.cost);
+}
+export function learnClass(s, id) {
+  if (!canLearn(s, id)) return false;
+  for (const [k, n] of Object.entries(townClassOf(id).cost)) { if (k === 'gold') s.gold -= n; else s.supplies[k] -= n; }
+  s.unlocked.push(id);
+  return true;
+}

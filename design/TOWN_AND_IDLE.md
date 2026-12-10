@@ -106,11 +106,141 @@ ticks the town every run, so idling is what grows it.
 A building's percentage scales its effect: a garden at 150% makes a potion
 every 2.7 trips, the Yard at 125% shares 19%.
 
+## Classes: one per dungeon, the rest from town
+
+Designer: "Each dungeon should open up a new class, and other classes can
+come from town upgrades. Permanent expenditures of resources at a training
+building to unlock, once you meet some criteria, or just requiring enough
+materials from a later dungeon."
+
+**Dungeon classes.** Ten of the twelve dungeons already give one. The last
+two would come from the class ideas in design/DUNGEON_DRAFTS.md:
+
+| dungeon | class | why it fits |
+|---|---|---|
+| The Deepvault | Mimic (engine) | Its floors are built from every earlier dungeon's monsters, so there's every trick in the game to copy. |
+| The Hollow Gate | Warlock (damage) | The Patron's pact, turned on the Patron. Doom is a fitting thing to learn at the end of the story. |
+
+Neither is built yet.
+
+**Town classes.** The other ideas are learned from teachers in town. Each
+teacher lives in a building, wants something done first, and wants a
+payment that's gone for good (taking the building down later doesn't undo
+it). The payment leans on a dungeon past the one the building needs, so a
+town class pulls you forward as well as back.
+
+Built: the **Guild Hall** (needs Thornwick Grove; 300 gold, 10 Heartwood,
+8 Ore) and its first teacher, Old Wenna, who teaches the **Apothecary**
+once a Herbalist stands in town and you've drunk 30 potions, for 250 gold
+and 10 Contraband (the Underways).
+
+Draft for the rest, each with the building that houses its teacher:
+
+| class | role | taught at | first | payment |
+|---|---|---|---|---|
+| Apothecary (built) | healer | Guild Hall | a Herbalist; drink 30 potions | 250 gold, 10 Contraband |
+| Bard | utility | Tavern | 3 buildings next to the Tavern | 300 gold, 12 Contraband |
+| Beastmaster | utility | Kennel | clear Frostfang Pass | 400 gold, 15 Rime |
+| Alchemist | engine | Alchemy Lab | salvage 40 items | 350 gold, 12 Cinderstone |
+| Monk | engine | Dojo | win 25 fights without a potion on the floor | 350 gold, 12 Steel |
+| Blademaster | damage | Dojo | a Monk in a slot at level 20 | 400 gold, 15 Steel |
+| Lancer | damage | Dojo | clear the Ashen Bastion | 400 gold, 12 Steel, 8 Rime |
+| Dancer | engine | Tavern | a Bard at level 20 | 350 gold, 12 Peat |
+| Stormcaller | damage | Observatory | clear Galecrown Spire | 400 gold, 15 Stormglass |
+| Oracle | healer | Observatory | read 20 Escape Scrolls | 400 gold, 10 Stormglass, 8 Relics |
+| Chronomancer | utility | Observatory | clear the Deepvault | 500 gold, 15 Relics |
+| Hemomancer | healer | Shrine | 1,000 kills | 400 gold, 15 Peat |
+| Spiritbinder | healer | Shrine | a summoner (Druid or Necromancer) at level 30 | 400 gold, 12 Peat, 8 Relics |
+| Geomancer | utility | Quarry | 10 buildings standing | 450 gold, 20 Ore, 10 Cinderstone |
+
+The "first" column mixes three kinds of condition on purpose: a deed
+counted over your career (potions, kills, scrolls), something in town (a
+building, a number of them), and another class's level, which chains
+classes together. Numbers are guesses.
+
+## Building ideas for review
+
+Not built. Grouped by what they're for; each has a neighbour hook, since
+that's where the puzzle is.
+
+**Teachers' buildings** (one each, from the table above)
+- **Tavern.** Bard and Dancer teachers. Its neighbours work 10% better (the
+  workers drink there). Also where hirelings for the Expedition Board come
+  from.
+- **Dojo.** Monk, Blademaster and Lancer. Wants quiet: every neighbour
+  that isn't a garden or a Well costs it 10%, and its teachers won't take
+  you on below 100%.
+- **Observatory.** Stormcaller, Oracle, Chronomancer. Lanterns next to it
+  cost it 25% (light pollution). Shows the stairs on the first floor of
+  every run once it's at 100%.
+- **Kennel.** Beastmaster. Your summons start with 20% more Health. Loud:
+  -15% to the Shrine and Dojo.
+- **Alchemy Lab.** Alchemist. Next to the Herbalist, each makes things 25%
+  faster. Next to anything else, a 1-in-20 chance each trip that it blows
+  and stops for 3 trips.
+
+**Makers**
+- **Beehive** (any number). A Health Potion every 6 trips; +15% to
+  neighbouring gardens. Two hives next to each other fight and both drop
+  to 50%.
+- **Mushroom Cellar** (any number). A Mana Potion every 6 trips. Likes the
+  dark: +20% for each side with no Lantern, -50% next to one.
+- **Scriptorium.** An Escape Scroll every 8 trips; +25% next to a Lantern.
+- **Smokehouse.** Turns 2 Peat into rations: start runs with +10% max
+  Health on the first floor.
+- **Kiln.** Turns Cinderstone into Fire Pots, a new throwable that sets a
+  3x3 Burning.
+- **Windmill.** Doesn't make anything. Every maker in its row and column
+  (not just touching) works 15% better. The first building with a reach
+  longer than its neighbours.
+
+**Run boosters**
+- **Shrine.** Pick a blessing for the next run or Repeat chain: more XP,
+  more supplies, or one fall forgiven. Hemomancer and Spiritbinder
+  teachers.
+- **Bathhouse.** Start every floor with Guard worth 5% of your max Health;
+  +50% next to a Well.
+- **Map Room.** The first floor of each dungeon starts mapped. At 150%+,
+  every floor's stairs are marked.
+- **Practice Dummies** (any number). Each gives benched classes 3% of your
+  XP; +100% next to the Training Yard. Stacks with it.
+- **Bounty Office.** One more job on the board at a time; +25% next to the
+  Job board.
+- **Trophy Hall.** Each boss you've killed leaves a trophy here for a small,
+  permanent bonus of its own (the Hollow Abbot's: +2% healing). Full means
+  more lots in town.
+
+**Idle workshops**
+- **Quartermaster.** Between Repeat runs, buys potions with your gold to
+  top up your carry. Its neighbour the Market makes them 10% cheaper.
+- **Expedition Board.** Sends hirelings to a cleared dungeon; they bring
+  its supplies back a few trips later. Needs a Tavern somewhere in town.
+- **Bell Tower.** Stops a Repeat chain on its own when something you care
+  about happens: a legendary drops, the bag's full, a level's gained. You
+  pick which.
+- **Ledger Office.** Sells plain gear at the end of each Idle run, and
+  keeps a per-chain summary.
+- **Armory.** Named gear sets, swapped between Repeat runs by dungeon.
+
+**Town shape**
+- **Clearing land.** The forest round Millbrook can be cut back a tile at
+  a time, for a little Timber and more room. The town grows outward as you
+  do.
+- **Houses and workers.** Each house brings two workers; every building
+  past the first few needs one. Houses next to a Well or Bathhouse bring
+  three. This is the "update your plan over time" pressure: more
+  buildings means more houses means less room.
+- **Roads.** Pavement you lay between buildings. Buildings joined by a
+  road count as neighbours however far apart they are, so the town can
+  spread out without losing its bonuses.
+- **Statue** (one, gets bigger). Everything within 2 tiles works 5% better,
+  10% at its second size. The first area bonus.
+- **Graveyard.** The Necromancer starts each floor with a Skeleton. -10%
+  to everything next to it except the Shrine, which gets +25%.
+
 ## Still to come
 
-- **Buildings that unlock classes.** The designer wants some. The first
-  candidate: a building whose upkeep stands in for one of the
-  "elite pack" unlocks, or a hall a trainer moves into. Not decided.
+- **The other teachers and their buildings** (table above).
 - **More of each kind:** the Shrine (a blessing per chain), Armory (stash
   and gear sets), Kennel (summons), Quartermaster (tops up potions between
   Repeat runs), Expedition board (hirelings).

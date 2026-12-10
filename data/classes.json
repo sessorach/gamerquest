@@ -239,5 +239,25 @@
       {"id": "hounds", "name": "Call the Hounds", "level": 19, "quest": true, "mana": 10, "cooldown": 30, "shape": "self", "summon": {"id": "hound", "name": "Hound", "count": 3, "turns": 15, "hp": 2, "dmg": 0.8, "taunt": 2},
         "desc": "Brenna's three hounds come running and fight beside you for {summon.turns} turns, or until they die." }
     ]
+  },
+  "apothecary": {
+    "name": "Apothecary", "color": "#7ed8a8",
+    "perLevel": {"hp": 0.07879, "mana": 0.03152, "spell": 0.01576},
+    "passive": {"potionPower": 0.5},
+    "passiveText": "Your potions do 50% more.",
+    "town": true,
+    "role": "Healing from potions, and potions made on the spot. Turns gold into staying alive, so it suits a build with no engine that lives on its pack. Learned at the Guild Hall, not in a dungeon.",
+    "abilities": [
+      {"id": "salve", "name": "Salve", "level": 1, "mana": 4, "cooldown": 6, "shape": "self", "regen": {"amount": 2, "turns": 5},
+        "desc": "Heal {regen.amount} Health a turn for {regen.turns} turns. Your spell damage adds to the total, spread over those turns."},
+      {"id": "fieldbrew", "name": "Field Brew", "level": 6, "mana": 6, "cooldown": 0, "floorOnce": true, "shape": "self", "brew": 1,
+        "desc": "Once a floor, brew {brew} Health {brew:Potion} from what's lying around. It goes in your pack."},
+      {"id": "acid", "anim": "poison", "name": "Acid Flask", "level": 11, "mana": 6, "cooldown": 3, "shape": "ball", "range": 5, "radius": 1, "damage": [4, 6],
+        "desc": "Smashes on an enemy up to {range} tiles away. Everything in the {size}x{size} splash gets hit."},
+      {"id": "quickdraught", "name": "Quick Draught", "level": 19, "mana": 0, "cooldown": 0, "floorOnce": true, "shape": "self", "quaff": "health",
+        "desc": "Once a floor, drink a Health Potion without spending a turn."},
+      {"id": "panacea", "name": "Panacea", "level": 29, "mana": 8, "cooldown": 20, "shape": "self", "healPct": 30, "heal": 0, "manaPct": 15,
+        "desc": "Heal {heal} Health ({healPct}% of your max Health), plus your spell damage, and get back {manaPct}% of your max mana."}
+    ]
   }
 }

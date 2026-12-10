@@ -641,3 +641,25 @@ Same PACE test, 10 characters:
 
 70 runs in all (75 before, within noise). The game plays the same; the
 numbers are bigger.
+
+## Fifteenth pass: the Apothecary (2026-12-10)
+
+`CAREER=1 node tools/bot.mjs 10` against `CAREER=1 SWAP="underways:priest>apothecary"`
+(the Apothecary takes the Priest's slot, at the Priest's XP, from the Underways
+on, where its payment first comes in). No Idle farming in either, so run counts
+include every retry.
+
+| dungeon | Warrior/Mage/Priest runs | with the Apothecary | potions a run (Priest / Apothecary) |
+|---|---|---|---|
+| Underways | 21.2 | 9.6 | 3.7 / 3.6 |
+| Cinderdeep | 18.7 | 18.0 | 3.3 / 4.4 |
+| Bastion | 17.4 | 13.1 | 3.5 / 4.1 |
+| Fen | 15.5 | 16.2 | 3.4 / 4.4 |
+| Spire | 16.2 | 19.0 | 2.4 / 4.1 |
+| Frostfang | 15.1 | 13.0 | 1.7 / 3.6 |
+| Deepvault | 18.3 | 19.0 | 1.9 / 3.7 |
+| Gate | 13.4 | 11.3 | 1.4 / 3.6 |
+
+About level with the Priest, drinking twice the potions late on, which is its
+whole idea. Ten characters each, so a few runs either way is noise. The bot
+uses its abilities generically (Field Brew whenever it's up); no tuning yet.

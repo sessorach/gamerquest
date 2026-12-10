@@ -2198,3 +2198,12 @@ The designer's list, all done:
   once per trip home; offline production is on the back burner. Each
   dungeon drops its own supply. Eight buildings so far; none unlocks a
   class yet. Full rules in design/TOWN_AND_IDLE.md.
+- **Classes: one per dungeon, the rest from town (designer request).**
+  Every dungeon opens a class: the Mimic is pencilled in for the Deepvault
+  and the Warlock for the Hollow Gate. Other classes are learned from
+  teachers in town buildings, for a permanent payment once a condition is
+  met. Built: the Guild Hall and the Apothecary (healing from potions:
+  Salve, Field Brew, Acid Flask, Quick Draught, Panacea; passive +50% to
+  potions). Abilities can now be once a floor (`floorOnce`). A career count
+  of potions drunk is kept in `s.lifetime`. Plans and a list of building
+  ideas for review are in design/TOWN_AND_IDLE.md.

@@ -2297,6 +2297,214 @@
           }
         ]
       ]
+    },
+    "apothecary": {
+      "levels": [
+        1,
+        6,
+        11,
+        19,
+        29,
+        39,
+        49
+      ],
+      "tiers": [
+        [
+          {
+            "id": "herbalism",
+            "name": "Herbalism",
+            "ranks": 3,
+            "per": {
+              "salve.regen.amount": 1
+            },
+            "desc": "Salve heals 1 more a turn per rank.",
+            "sum": "+{1} a turn total"
+          },
+          {
+            "id": "hardy",
+            "name": "Hardy",
+            "ranks": 3,
+            "per": {
+              "maxHp": 5
+            },
+            "desc": "+5 max Health per rank.",
+            "sum": "+{5} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "potent",
+            "name": "Potent",
+            "ranks": 3,
+            "per": {
+              "potionPower": 0.1
+            },
+            "desc": "Your potions do 10% more per rank.",
+            "sum": "{10}% more total"
+          },
+          {
+            "id": "longsalve",
+            "name": "Slow Release",
+            "ranks": 3,
+            "per": {
+              "salve.regen.turns": 2
+            },
+            "desc": "Salve lasts 2 turns longer per rank.",
+            "sum": "{2 turn} longer total"
+          },
+          {
+            "id": "doublebatch",
+            "name": "Double Batch",
+            "ranks": 1,
+            "per": {
+              "fieldbrew.brew": 1
+            },
+            "desc": "Field Brew makes 2 Health Potions.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "volatile",
+            "name": "Volatile",
+            "ranks": 3,
+            "per": {
+              "acid.power": 0.15
+            },
+            "desc": "Acid Flask hits 15% harder per rank.",
+            "sum": "{15}% harder total"
+          },
+          {
+            "id": "reagents",
+            "name": "Reagents",
+            "ranks": 3,
+            "per": {
+              "spellAll": 1
+            },
+            "desc": "+1 spell damage per rank.",
+            "sum": "+{1} spell damage total"
+          },
+          {
+            "id": "caustic",
+            "name": "Caustic",
+            "ranks": 1,
+            "per": {
+              "acid.burn.dmg": 2,
+              "acid.burn.turns": 3
+            },
+            "desc": "Acid Flask leaves what it hits Burning.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "measured",
+            "name": "Measured Dose",
+            "ranks": 3,
+            "per": {
+              "panacea.cooldown": -3
+            },
+            "desc": "Panacea comes back 3 turns sooner per rank.",
+            "sum": "{3 turn} sooner total"
+          },
+          {
+            "id": "stomach",
+            "name": "Iron Stomach",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "bottled",
+            "name": "Bottled Mana",
+            "ranks": 1,
+            "per": {
+              "bottledMana": 1
+            },
+            "desc": "Field Brew also makes a Mana Potion.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "cure",
+            "name": "Cure-all",
+            "ranks": 3,
+            "per": {
+              "panacea.healPct": 5
+            },
+            "desc": "Panacea heals 5% more of your max Health per rank.",
+            "sum": "{5}% more total"
+          },
+          {
+            "id": "splash",
+            "name": "Wide Splash",
+            "ranks": 3,
+            "per": {
+              "acid.cooldown": -1
+            },
+            "desc": "Acid Flask comes back a turn sooner per rank.",
+            "sum": "{1 turn} sooner total"
+          },
+          {
+            "id": "fieldmedic",
+            "name": "Field Medic",
+            "ranks": 1,
+            "per": {
+              "salve.mana": -4
+            },
+            "desc": "Salve costs no mana.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "vitality",
+            "name": "Vitality",
+            "ranks": 3,
+            "per": {
+              "maxHp": 5
+            },
+            "desc": "+5 max Health per rank.",
+            "sum": "+{5} max Health total"
+          },
+          {
+            "id": "distill",
+            "name": "Distillation",
+            "ranks": 3,
+            "per": {
+              "potionPower": 0.1
+            },
+            "desc": "Your potions do 10% more per rank.",
+            "sum": "{10}% more total"
+          },
+          {
+            "id": "secondwind",
+            "name": "Steady Pour",
+            "ranks": 1,
+            "per": {
+              "quickdraught.twice": 1
+            },
+            "desc": "Quick Draught works twice a floor.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "philosopher",
+            "name": "Philosopher's Draught",
+            "ranks": 1,
+            "per": {
+              "philosopher": 1
+            },
+            "desc": "Capstone. Every potion you drink fills the other bar by the same share: Health Potions give mana, Mana Potions give Health.",
+            "milestone": true
+          }
+        ]
+      ]
     }
   },
   "perTier": 3

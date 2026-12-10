@@ -39,7 +39,7 @@ export function newSave() {
     totalXp: 0,
     xpScale: XP_SCALE, // see XP_SCALE
     supplies: {}, // building supplies by id (data/buildings.json)
-    buildings: [], // what you've put up in town: { uid, id, x, y, prog } (js/buildings.js)
+    buildings: [], lifetime: {}, // what you've put up in town: { uid, id, x, y, prog } (js/buildings.js)
     trips: 0, // runs come home from, however they ended: the town works once a trip
     levelCap: LEVEL_CAP, // see LEVEL_CAP
     // You start as only an Adventurer; dungeon clears unlock classes.

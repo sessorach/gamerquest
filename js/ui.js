@@ -2,7 +2,7 @@
 import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
-import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
+import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
   interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
@@ -11,7 +11,7 @@ const settings = loadSettings();
 let settingsOpen = false;
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
-import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName } from './buildings.js';
+import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble } from './smith.js';
 import { itemLines, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded } from './gear.js';
 import { armorCut } from './scale.js';
@@ -84,6 +84,7 @@ function townMove(dx, dy) {
   const p = placeAt(t, x, y), f = folkAt(t, x, y), b = buildingAt(t, x, y);
   t.msg = ''; t.say = null;
   if (p) { openPlace(p); return; }
+  if (b && defOf(b.id).guild) { openPlace({ id: 'guild', name: defOf(b.id).name, blurb: 'Teachers who never go underground. They want proof, and payment, before they take you on. What you pay is gone for good; what you learn stays.' }); return; }
   if (b) { t.say = { x, y, name: defOf(b.id).name, text: buildingStatus(b) }; drawTown(); return; }
   if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the job board has the key." }; drawTown(); return; }
   // What townsfolk say goes over their heads until you move on. Someone with
@@ -130,7 +131,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: () => `<div class="hcols market"><div><h3>Potions and scrolls</h3>${shopHtml()}</div><div>${smithHtml()}</div></div>`, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml,
+    hall: hallHtml, guild: guildHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) ? 'page' : '';
@@ -503,7 +504,7 @@ function jobsHtml(d) {
 // Your build along the top (Adventurer plus three slots), then three tabs:
 // Classes (the ones you have, and the picked one's card), Ability bar, and
 // Talents and builds (the picked class's tree and your saved builds).
-const PAGES = new Set(['hall', 'home', 'board', 'market']);
+const PAGES = new Set(['hall', 'home', 'board', 'market', 'guild']);
 let hallSel = null, hallTab = 'classes';
 
 // The quest that gives a class, if any: how a locked class says where it comes from.
@@ -541,7 +542,7 @@ function hallHtml() {
     return `<button class="hcls ${hallSel === id ? 'sel' : ''}" data-pick="${esc(id)}"><span class="dot" style="background:${esc(c.color)}"></span>
       <span class="grow">${esc(c.name)} ${lvl(id)}</span>${tag ? `<span class="muted small">${tag}</span>` : ''}</button>`; }).join('');
   const more = Object.keys(D.classes).some(id => id !== 'adventurer' && !s.unlocked.includes(id));
-  const hint = s.unlocked.length ? `The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level.${more ? ' There are more classes to earn out in the dungeons.' : ''}`
+  const hint = s.unlocked.length ? `The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level.${more ? ' There are more classes to earn, out in the dungeons and from teachers in town.' : ''}`
     : "For now you're just an Adventurer. Clear the Goblin Warren and you'll get your first proper class.";
   const L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
   const tabs = [['classes', 'Classes'], ['bar', 'Ability bar'], ['talents', `Talents and builds${left > 0 ? ` (${left})` : ''}`]];
@@ -554,6 +555,29 @@ function hallHtml() {
   return `<div class="hslots">${slots.join('')}</div>
     <div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${hallTab === id ? 'on' : ''}" data-htab="${id}">${esc(name)}</button>`).join('')}</div>
     ${body}`;
+}
+
+// The Guild Hall: classes learned in town. Each teacher wants something done
+// first and a payment that's gone for good. Their kit shows underneath.
+let guildSel = null;
+function guildHtml() {
+  const s = G.save, ids = townClassIds();
+  if (!ids.includes(guildSel)) guildSel = ids.find(id => !s.unlocked.includes(id)) || ids[0];
+  const list = ids.map(id => { const c = D.classes[id], known = s.unlocked.includes(id), ready = canLearn(s, id);
+    return `<button class="hcls ${guildSel === id ? 'sel' : ''}" data-gpick="${esc(id)}"><span class="dot" style="background:${esc(c.color)}"></span>
+      <span class="grow">${esc(c.name)}</span><span class="muted small">${known ? 'learned' : ready ? '<span class="good">ready</span>' : ''}</span></button>`; }).join('');
+  const id = guildSel, tc = townClassOf(id), c = D.classes[id], known = s.unlocked.includes(id);
+  const have = k => k === 'gold' ? s.gold : s.supplies?.[k] || 0;
+  const needs = classNeeds(s, id).map(n => `<li class="${n.ok ? 'good' : ''}">${n.ok ? '✓' : '·'} ${esc(n.text)}</li>`).join('');
+  const cost = Object.entries(tc.cost).map(([k, n]) => `<li class="${have(k) >= n ? 'good' : ''}">${have(k) >= n ? '✓' : '·'} ${n} ${esc(k === 'gold' ? 'gold' : supplyName(k))} <span class="muted">(you have ${have(k)})</span></li>`).join('');
+  const act = known ? `<div class="note small">You know this one. Put it in a slot at the training hall.</div>`
+    : `<div class="row"><button class="big" data-learn="${esc(id)}" ${canLearn(s, id) ? '' : 'disabled'}>Learn the ${esc(c.name)}</button>
+      <span class="muted small">Paid for good, even if the Guild Hall comes down.</span></div>`;
+  return `<div class="hcols two"><div><h3>Teachers</h3><div class="hlist">${list}</div>
+      <p class="muted small">More teachers will come as the town grows.</p></div>
+    <div><h3>${esc(tc.teacher)} <span class="muted">· ${esc(c.name)}</span></h3><p>${esc(tc.pitch)}</p>
+      ${known ? '' : `<p class="small"><b>First</b></p><ul class="needs small">${needs}</ul><p class="small"><b>Payment</b></p><ul class="needs small">${cost}</ul>`}
+      ${act}${classCard(id)}</div></div>`;
 }
 
 // What you can do with the class you're looking at: put it in, swap it for one that's in, or take it out.
@@ -804,7 +828,11 @@ $('modal').addEventListener('click', e => {
   }
   if (b.dataset.treset) { resetTree(s, b.dataset.treset); writeSave(s); refresh(); return; }
   if (b.dataset.tresetall) { s.talents = {}; writeSave(s); refresh(); return; }
+  if (b.dataset.learn) { const id = b.dataset.learn, c = D.classes[id];
+    if (learnClass(s, id)) { writeSave(s); banner(`New class: ${c.name}`, 'Set it up at the training hall.', c.color); refresh(`${esc(townClassOf(id).teacher)} takes you on. The ${esc(c.name)} is yours: put it in a slot at the training hall.`); }
+    return; }
   if (b.dataset.pick) { hallSel = b.dataset.pick; renderPlace(); return; }
+  if (b.dataset.gpick) { guildSel = b.dataset.gpick; renderPlace(); return; }
   if (b.dataset.htab) { hallTab = b.dataset.htab; renderPlace(); return; }
   if (b.dataset.hsel) {
     homeSel = homeSel === b.dataset.hsel ? null : b.dataset.hsel; renderPlace();
@@ -910,7 +938,7 @@ function draw() {
     const stale = st.freshMind && a.mana > 0 && !a.locked && !isFresh(a);
     return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${stale ? 'stale' : ''} ${targeting === a || (a.toggle && r[a.toggle]) ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"${stale ? ' title="Used lately: no Fresh Mind mana"' : ''}
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
-      <small>${runSub(a)}</small>${cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
+      <small>${runSub(a)}</small>${onceLeft(a) <= 0 ? '<em title="Back on the next floor">0</em>' : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found. Only works with no enemies in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
@@ -1453,6 +1481,7 @@ function buildConfirm() {
 
 // What a building's doing, for its bubble and the build bar.
 function buildingStatus(b) {
+  if (defOf(b.id).guild) return "Walk in to see who'll teach you.";
   const s = G.save, d = defOf(b.id), { work, parts } = workAt(s, b.id, b.x, b.y, b), out = [`Working at ${pctText(work)}${partsText(parts)}.`];
   if (d.makes) { const n = tripsLeft(s, b), name = D.items.consumables[d.makes.item].name;
     out.push(n == null ? 'It\'s stopped: something next to it is too noisy.' : `Next ${name} in ${n} trip${n === 1 ? '' : 's'} home.`); }

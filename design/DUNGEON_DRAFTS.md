@@ -241,8 +241,11 @@ starts from a class in another game and gets a hook of its own, built
 from what this game already has: tiles, turns, mana, Guard, Burning,
 Rooted, summons, corpses, traps. None of them are built.
 
-Every dungeon already has a class, so these would come from somewhere
-else: the endless delve, the arena, or new dungeons later on.
+Update (designer, 2026-12-10): every dungeon opens a class, and the rest
+come from teachers in town. The Mimic goes to the Deepvault and the Warlock
+to the Hollow Gate; the others are taught in town buildings, and the
+Apothecary is built. Who teaches what, and what they want, is in
+design/TOWN_AND_IDLE.md.
 
 | Class | Role | Hook | Draws on |
 |---|---|---|---|

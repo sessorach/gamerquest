@@ -207,3 +207,5 @@ Settled the core design, then built a first playable dungeon run.
 - Town building: once the Warren is cleared, the Build button (B) lets you place buildings on open grass in Millbrook. Neighbours help or hinder each other, moving is free, and taking one down refunds it. Eight buildings to start: Herb Garden, Well, Lantern, Herbalist, Watchtower, Training Yard, Salvager and Counting House.
 - Supplies: each dungeon drops its own (Scrap, Timber, Ore and so on), from kills, elites and the boss. They're lost on a fall like gold, and shown in the cottage.
 - The town ticks once each time you come home, so a Repeat chain grows it as it runs.
+- The Guild Hall (needs Thornwick Grove): teachers who stay in town. The first is Old Wenna, who teaches the Apothecary once a Herbalist stands in town and you've drunk 30 potions, for 250 gold and 10 Contraband. What you pay is gone for good, and the class stays yours.
+- New class, the Apothecary: Salve, Field Brew (a potion once a floor), Acid Flask, Quick Draught (a potion without spending a turn, once a floor) and Panacea. Its passive makes potions do 50% more.
