@@ -106,7 +106,7 @@ export function loadSave(n = slot) {
       }
       // Class buildings now stand on lots in town. A save already on a teacher's quest gets
       // their building, and a Guild Hall put up in the fields moves onto its lot.
-      const lots = { forge: ['cinder', 'embers'], grove: ['warden'], den: ['wren'], chapterhouse: ['aldric'], observatory: ['orrin'], graveyard: ['ilse'], kennel: ['brenna'] };
+      const lots = { forge: ['cinder', 'embers'], grove: ['warden'], den: ['wren'], chapterhouse: ['aldric'], observatory: ['ilse'], graveyard: ['orrin'], kennel: ['brenna'] };
       m.upgrades ||= [];
       for (const [u, qs] of Object.entries(lots)) if (!m.upgrades.includes(u) && qs.some(q => m.quests?.[q])) m.upgrades.push(u);
       if (m.buildings?.some(b => b.id === 'guildhall')) { m.buildings = m.buildings.filter(b => b.id !== 'guildhall'); if (!m.upgrades.includes('guildhall')) m.upgrades.push('guildhall'); }

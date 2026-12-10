@@ -224,7 +224,7 @@
         20
       ],
       "color": "#80c8e8",
-      "blurb": "A tower of a shed with a hole in the roof, on purpose. Orrin Gale watches the sky from it.",
+      "blurb": "A tower of a shed with a hole in the roof, on purpose. Ilse watches the sky from it.",
       "needs": "observatory",
       "unbuilt": "A flat patch with a good view of the sky. Tobin has plans.",
       "landmark": true
@@ -241,7 +241,7 @@
         14
       ],
       "color": "#b070e0",
-      "blurb": "A tidy little graveyard. Ilse says the residents are good company.",
+      "blurb": "A tidy little graveyard. Orrin Gale says the residents are good company.",
       "needs": "graveyard",
       "unbuilt": "An overgrown corner. Tobin thinks it wants a fence and some headstones.",
       "landmark": true
@@ -262,6 +262,54 @@
       "needs": "kennel",
       "unbuilt": "A muddy run by the trees. Tobin could put up a kennel.",
       "landmark": true
+    },
+    {
+      "id": "barracks",
+      "name": "Barracks",
+      "x": 19,
+      "y": 8,
+      "sprite": [
+        3,
+        19
+      ],
+      "needs": "barracks",
+      "landmark": true,
+      "blurb": "The town watch's barracks. The Guard Captain drills anyone who'll stand still for it.",
+      "unbuilt": "A trampled yard by the Guard Captain's post. Tobin could put up barracks.",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "x": 5,
+      "y": 3,
+      "sprite": [
+        3,
+        21
+      ],
+      "needs": "library",
+      "landmark": true,
+      "blurb": "Shelves, a reading lamp and a Scholar who keeps his notebook chained to the desk.",
+      "unbuilt": "An empty plot. The Wandering Scholar has opinions about what should go on it.",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "chapel",
+      "name": "Chapel",
+      "x": 6,
+      "y": 9,
+      "sprite": [
+        6,
+        20
+      ],
+      "needs": "chapel",
+      "landmark": true,
+      "blurb": "A small chapel the Pilgrim keeps. It's quiet, and it smells of candles.",
+      "unbuilt": "A patch of wildflowers. The Pilgrim prays here anyway.",
+      "w": 1,
+      "h": 1
     }
   ],
   "gate": {
@@ -280,7 +328,10 @@
       ],
       "color": "#c8d4e8",
       "name": "Guard Captain",
-      "gives": "warren",
+      "gives": [
+        "warren",
+        "warcap"
+      ],
       "offer": "Before you start taking jobs off the board, I need to know you can handle yourself out there. Under the old mill, goblins have been digging tunnels and established a small clan, and soon they're going to be a real problem for us. Deal with them, and if you can take out their Chief while you're at it then I can give you a bit of proper training as thanks.",
       "lines": [
         "Mill's up the north road. Goblins are the short ones. Off you go.",
@@ -294,7 +345,18 @@
           "If anyone in town gives you trouble, send them my way. Not that they would, after the mill."
         ]
       },
-      "handIn": "The miller came by to tell me his flour's safe, which is the happiest I've ever seen him. You earned this. Let's start with how to take a hit without falling over."
+      "handIn": "The miller came by to tell me his flour's safe, which is the happiest I've ever seen him. You earned this. Let's start with how to take a hit without falling over.",
+      "offers": {
+        "warcap": "You've had the run of every dungeon from here to the Gate. One more drill. Clear the Hollow Gate without a single potion. Do that, and there's nothing left I can teach you."
+      },
+      "waitings": {
+        "warcap": [
+          "Not one potion. Not even a sip."
+        ]
+      },
+      "handIns": {
+        "warcap": "That's it, then. You're better than I ever was. Don't tell the recruits."
+      }
     },
     {
       "x": 7,
@@ -408,7 +470,10 @@
       "color": "#e8dca0",
       "name": "Pilgrim",
       "appears": "captain",
-      "gives": "pilgrim",
+      "gives": [
+        "pilgrim",
+        "priestcap"
+      ],
       "offer": "I was praying at my shrine down in Greyvein, in the old abbey under the mine, when the dead in the catacombs got up and stood around it. Just stood there, staring. I ran, which I'm not proud of. Would you go and check on it, and say a prayer there for me? My knees won't make that trip twice.",
       "waiting": [
         "The shrine's on the third or fourth floor of the catacombs. It'll be the only thing down there that's glad to see you.",
@@ -424,6 +489,17 @@
           "I'll go back down to the shrine once my knees forgive me. Next spring, maybe.",
           "I still pray for you every morning. Today's was about your posture."
         ]
+      },
+      "offers": {
+        "priestcap": "There's one prayer left I haven't taught you. It's learned at the Hollow Gate, by going all the way down and never falling below half your strength."
+      },
+      "waitings": {
+        "priestcap": [
+          "Stay above half. It's a prayer as much as a plan."
+        ]
+      },
+      "handIns": {
+        "priestcap": "You kept your feet the whole way. Sit with me a moment. Here's the last of it."
       }
     },
     {
@@ -442,7 +518,10 @@
       ],
       "appears": "greyvein",
       "takes": "embers",
-      "gives": "cinder",
+      "gives": [
+        "cinder",
+        "pyrocap"
+      ],
       "offer": "There's a mine past the river road called Cinderdeep. The miners dug into something hot, then a cult moved in and started feeding it. Their Forgemaster thinks fire is something you worship. It isn't, it's something you use.\n\nGo down there and put him out. Do that, and I'll teach you the rest of what that staff was trying to tell you.",
       "waiting": [
         "Cinderdeep's past the Underways. You'll want to be a good deal tougher before you try it.",
@@ -457,14 +536,23 @@
       },
       "handIn": "So that staff found a worthy wielder? Looks like you've taken your first steps on the path of flame... let's see where you go from here.",
       "handIns": {
-        "cinder": "You smell like a forge. Good, that means it went well.\n\nNow, hold your hand out flat. Don't think about the fire, think about where you want it to go. It'll do the rest."
+        "cinder": "You smell like a forge. Good, that means it went well.\n\nNow, hold your hand out flat. Don't think about the fire, think about where you want it to go. It'll do the rest.",
+        "pyrocap": "There it is. You're not on the path of flame anymore. You are the path."
       },
       "lines": [
         "Where I'm from doesn't matter. Somewhere warmer, let's leave it at that.",
         "The Abbot and I had some history. Now we don't, thanks to you.",
         "The Scholar keeps asking to see my notes. I keep setting them on fire. It's turned into a whole thing."
       ],
-      "needs": "forge"
+      "needs": "forge",
+      "offers": {
+        "pyrocap": "The forge burns hotter than it has in years. Prove you do too. The Patron at the bottom of the Hollow Gate, Burning when it falls."
+      },
+      "waitings": {
+        "pyrocap": [
+          "Burning, or killed with fire outright. Either will do."
+        ]
+      }
     },
     {
       "x": 10,
@@ -476,7 +564,10 @@
       "color": "#7ec850",
       "name": "Grove Warden",
       "appears": "greyvein",
-      "gives": "warden",
+      "gives": [
+        "warden",
+        "druidcap"
+      ],
       "offer": "Sit a moment. No? Young ones never do.\n\nThere's a grove north of the Briarwood that's gone bad from the root up. Trees walking about, deer that don't run. Something called the Heartrot is sitting at the bottom of it, eating the roots of everything. I'm too old to go and cut it out.\n\nYou aren't. Kill it, come back and tell me, and I'll show you how to talk to the wild things.",
       "waiting": [
         "The Heartrot's at the bottom. Big, slow, smells like a wet cellar. You'll know it.",
@@ -494,7 +585,18 @@
         "I lived out by the grove for forty years. Moved into town when the trees started following me home.",
         "You've got the look of someone who doesn't listen. That's fine. The wild things don't either."
       ],
-      "needs": "grove"
+      "needs": "grove",
+      "offers": {
+        "druidcap": "The oak's never been so green. It wants one more thing from you: the Patron Rooted when it falls, at the bottom of the Hollow Gate."
+      },
+      "waitings": {
+        "druidcap": [
+          "Root it, then finish it. The order matters."
+        ]
+      },
+      "handIns": {
+        "druidcap": "The oak heard. Everything that grows did. Come and learn the rest."
+      }
     },
     {
       "x": 10,
@@ -516,7 +618,21 @@
         "After all that business with the bandits I've started a second notebook. This one doesn't leave my coat.",
         "The bandits drew some caricatures in the margins while they had it. I'm keeping the one of their Captain, it's incredibly unflattering.",
         "If anything in town explodes in the next few days, I never taught you a thing."
-      ]
+      ],
+      "gives": [
+        "magecap"
+      ],
+      "offers": {
+        "magecap": "I've written a chapter about you. It needs an ending. Clear the Hollow Gate and finish the Patron with a spell, and I'll write the last page."
+      },
+      "waitings": {
+        "magecap": [
+          "A spell for the last blow. Swinging a stick at it doesn't count, I'm afraid."
+        ]
+      },
+      "handIns": {
+        "magecap": "Stupendous. That's the ending. I may cry. I'm not going to, but I may."
+      }
     },
     {
       "x": 26,
@@ -529,7 +645,10 @@
       "name": "Wren",
       "proper": true,
       "afterClear": "grove",
-      "gives": "wren",
+      "gives": [
+        "wren",
+        "roguecap"
+      ],
       "offer": "Nice purse. Was, anyway.\n\nDon't look at me like that, you'll get it back. I run with a crew down in the Underways, and I'm curious what you're made of. We hold out on the third or fourth floor. Come and take it off me, if you can.",
       "waiting": [
         "Still here? Your gold's getting lonely.",
@@ -547,7 +666,18 @@
         "Relax, I only rob people who can afford it. You looked like you could afford it.",
         "The Guard Captain knows exactly who I am. We have an understanding. Mostly, I understand where she is."
       ],
-      "needs": "den"
+      "needs": "den",
+      "offers": {
+        "roguecap": "Last dare, and it's a big one. Clear the Hollow Gate and be standing right next to the Patron when it drops. I want you close enough to smell it."
+      },
+      "waitings": {
+        "roguecap": [
+          "Right next to it. Close enough to pick its pocket."
+        ]
+      },
+      "handIns": {
+        "roguecap": "You actually did it. Fine. Here's the trick I never show anyone."
+      }
     },
     {
       "x": 15,
@@ -560,7 +690,10 @@
       "name": "Brother Aldric",
       "proper": true,
       "afterClear": "cinderdeep",
-      "gives": "aldric",
+      "gives": [
+        "aldric",
+        "palcap"
+      ],
       "offer": "I was chaplain to the Watch, back when Commander Venn held the Bastion. When the fire came, he held the gate long enough for the rest of us to get out. He's still holding it. Something keeps him on his feet down there in the ash.\n\nThey call him the Ashen Marshal now. Put him to rest for me, and I'll teach you the oath he kept.",
       "waiting": [
         "The Marshal's at the bottom of the Bastion. He won't come to you. He never once left his post.",
@@ -578,7 +711,18 @@
         "The Guard Captain served under Venn when she was young. Ask her about him sometime. Bring a drink.",
         "I've buried a lot of people. It's the ones who won't stay down that wear on you."
       ],
-      "needs": "chapterhouse"
+      "needs": "chapterhouse",
+      "offers": {
+        "palcap": "My order has one last vow, and it's kept at the Hollow Gate. Be holding Guard when the Patron falls."
+      },
+      "waitings": {
+        "palcap": [
+          "Keep your Guard up to the very end."
+        ]
+      },
+      "handIns": {
+        "palcap": "The vow is kept. Kneel, and I'll give you the last of what the order knows."
+      }
     },
     {
       "x": 2,
@@ -591,7 +735,10 @@
       "name": "Orrin Gale",
       "proper": true,
       "afterClear": "bastion",
-      "gives": "orrin",
+      "gives": [
+        "orrin",
+        "necrocap"
+      ],
       "offer": "Ah, you're the one who kills things for a living. Wonderful. I have a job.\n\nThe witches in Sallow Fen took my Grave Lantern. Their Mother raises the dead the way a toddler paints: everything, everywhere, none of it on purpose. One of her coven carries my Lantern now. Sedge, she calls herself the Lantern-keeper, and her lot hold out on the fourth or fifth floor.\n\nBring it back, and I'll show you how it's meant to be done.",
       "waiting": [
         "Fourth or fifth floor. Look for the witch holding a light she doesn't deserve.",
@@ -609,7 +756,18 @@
         "The house was empty, so I took it. Nobody else was using it. Well, nobody alive.",
         "The Pilgrim keeps leaving prayers on my doorstep. I think they're for me, not about me. It's hard to tell."
       ],
-      "needs": "observatory"
+      "needs": "graveyard",
+      "offers": {
+        "necrocap": "The residents tell me you're ready. Clear the Hollow Gate with three of your summons still standing when the Patron falls. I'd like to meet them."
+      },
+      "waitings": {
+        "necrocap": [
+          "Three standing at the end. Bones count."
+        ]
+      },
+      "handIns": {
+        "necrocap": "Lovely. They're lovely. Now, the part I was saving."
+      }
     },
     {
       "x": 9,
@@ -622,7 +780,10 @@
       "name": "Ilse",
       "proper": true,
       "afterClear": "fen",
-      "gives": "ilse",
+      "gives": [
+        "ilse",
+        "esocap"
+      ],
       "offer": "My old student tells me you're interesting. He says that about most things, but he's usually right.\n\nI keep a tower called Galecrown. Something unpleasant has moved in and I'd like it out, but that's the easy part. Climb it without using the same ability twice in a row. Every time you lean on what worked a moment ago, you stop paying attention.\n\nDo that, and I'll teach you what I teach.",
       "waiting": [
         "Never the same ability twice in a row. A different one in between is enough. It's harder than it sounds.",
@@ -640,7 +801,18 @@
         "I study everything exactly once. It's a rule. At the moment I'm studying this town.",
         "Ask me something you've already asked someone else, and I'll pretend I didn't hear it."
       ],
-      "needs": "graveyard"
+      "needs": "observatory",
+      "offers": {
+        "esocap": "You climbed my tower. Now go down the Hollow Gate without using the same ability twice in a row."
+      },
+      "waitings": {
+        "esocap": [
+          "A different one in between, every time, all the way down."
+        ]
+      },
+      "handIns": {
+        "esocap": "You weren't leaning on anything. That's the last lesson, and you'd already learned it."
+      }
     },
     {
       "x": 27,
@@ -653,7 +825,10 @@
       "name": "Brenna",
       "proper": true,
       "afterClear": "spire",
-      "gives": "brenna",
+      "gives": [
+        "brenna",
+        "rangercap"
+      ],
       "offer": "You've been everywhere, I hear. Good, I need someone who has.\n\nI run hounds up on Frostfang Pass. A week ago something came down on us in the snow and scattered them, all three. The trappers up there talk about a white wolf running with a pale pack, somewhere on the fourth, fifth or sixth stretch of the pass.\n\nFind it and kill it. My hounds will find their own way home after that.",
       "waiting": [
         "A white wolf, bigger than the rest. Where it goes, the pack goes.",
@@ -671,7 +846,48 @@
         "My brother's the one they call the Lost Trapper. He isn't lost, he just never tells anyone where he's going.",
         "Snow tells you everything, if you can read it. Mostly it tells you you're cold."
       ],
-      "needs": "kennel"
+      "needs": "kennel",
+      "offers": {
+        "rangercap": "The hounds want one more hunt. The Patron at the Hollow Gate, taken from three tiles off or more."
+      },
+      "waitings": {
+        "rangercap": [
+          "Keep your distance. Three tiles or more when it drops."
+        ]
+      },
+      "handIns": {
+        "rangercap": "Clean shot. The hounds won't stop howling about it. Here's the last thing I know."
+      }
+    },
+    {
+      "x": 14,
+      "y": 12,
+      "sprite": [
+        25,
+        1
+      ],
+      "color": "#c8e0a0",
+      "name": "Old Wenna",
+      "proper": true,
+      "needs": "guildhall3",
+      "gives": [
+        "apocap"
+      ],
+      "offers": {
+        "apocap": "You've drunk more of my potions than anyone alive. Now go and clear the Hollow Gate without ever dropping below half your Health. Drink as much as you like."
+      },
+      "waitings": {
+        "apocap": [
+          "Above half, the whole way. That's what the potions are for."
+        ]
+      },
+      "handIns": {
+        "apocap": "Not a scratch worth mentioning. Here's the recipe I don't write down."
+      },
+      "lines": [
+        "The Guild Hall's got a proper roof now. Leaks less than my last one.",
+        "Drink your potions. Not all at once."
+      ]
     }
   ],
   "carpenter": {
@@ -682,6 +898,124 @@
       "cottage": "Your cottage"
     },
     "upgrades": {
+      "barracks": {
+        "name": "Barracks",
+        "cost": {
+          "scrap": 30,
+          "timber": 15
+        },
+        "passive": {
+          "maxHp": 5
+        },
+        "desc": "Barracks for the town watch. The Guard Captain gets somewhere to drill recruits, including you.",
+        "group": "landmark"
+      },
+      "barracks2": {
+        "name": "Barracks, second level",
+        "cost": {
+          "scrap": 80,
+          "gold": 1500
+        },
+        "passive": {
+          "maxHp": 5
+        },
+        "requires": "barracks",
+        "group": "landmark",
+        "desc": "Builds the Barracks up. Its bonus doubles."
+      },
+      "barracks3": {
+        "name": "Barracks, third level",
+        "cost": {
+          "scrap": 150,
+          "relics": 30,
+          "voidshards": 30,
+          "gold": 6000
+        },
+        "passive": {
+          "maxHp": 5
+        },
+        "requires": "barracks2",
+        "group": "landmark",
+        "desc": "Its bonus triples, and the Guard Captain offers the Warrior's capstone trial. Finish it to open the Warrior's last talent tier."
+      },
+      "library": {
+        "name": "Library",
+        "cost": {
+          "timber": 40
+        },
+        "passive": {
+          "maxMana": 5
+        },
+        "desc": "A library for the Wandering Scholar, so his notebooks stop going missing.",
+        "group": "landmark"
+      },
+      "library2": {
+        "name": "Library, second level",
+        "cost": {
+          "timber": 80,
+          "gold": 1500
+        },
+        "passive": {
+          "maxMana": 5
+        },
+        "requires": "library",
+        "group": "landmark",
+        "desc": "Builds the Library up. Its bonus doubles."
+      },
+      "library3": {
+        "name": "Library, third level",
+        "cost": {
+          "timber": 150,
+          "relics": 30,
+          "voidshards": 30,
+          "gold": 6000
+        },
+        "passive": {
+          "maxMana": 5
+        },
+        "requires": "library2",
+        "group": "landmark",
+        "desc": "Its bonus triples, and the Wandering Scholar offers the Mage's capstone trial. Finish it to open the Mage's last talent tier."
+      },
+      "chapel": {
+        "name": "Chapel",
+        "cost": {
+          "ore": 40
+        },
+        "passive": {
+          "healing": 0.05
+        },
+        "desc": "A small chapel for the Pilgrim.",
+        "group": "landmark"
+      },
+      "chapel2": {
+        "name": "Chapel, second level",
+        "cost": {
+          "ore": 80,
+          "gold": 1500
+        },
+        "passive": {
+          "healing": 0.05
+        },
+        "requires": "chapel",
+        "group": "landmark",
+        "desc": "Builds the Chapel up. Its bonus doubles."
+      },
+      "chapel3": {
+        "name": "Chapel, third level",
+        "cost": {
+          "ore": 150,
+          "relics": 30,
+          "voidshards": 30,
+          "gold": 6000
+        },
+        "passive": {
+          "healing": 0.05
+        },
+        "requires": "chapel2",
+        "group": "landmark",
+        "desc": "Its bonus triples, and the Pilgrim offers the Priest's capstone trial. Finish it to open the Priest's last talent tier."
+      },
       "forge": {
         "name": "Forge",
         "cost": {
@@ -693,6 +1027,34 @@
         },
         "desc": "Get the cold forge behind the market going again. The smith comes back to make gear for any slot you pay for, and it draws the Hooded Pyromancer to town.",
         "group": "landmark"
+      },
+      "forge2": {
+        "name": "Forge, second level",
+        "cost": {
+          "cinderstone": 80,
+          "gold": 1500
+        },
+        "passive": {
+          "burningPct": 0.1
+        },
+        "requires": "forge",
+        "group": "landmark",
+        "desc": "Builds the Forge up. Its bonus doubles."
+      },
+      "forge3": {
+        "name": "Forge, third level",
+        "cost": {
+          "cinderstone": 150,
+          "relics": 30,
+          "voidshards": 30,
+          "gold": 6000
+        },
+        "passive": {
+          "burningPct": 0.1
+        },
+        "requires": "forge2",
+        "group": "landmark",
+        "desc": "Its bonus triples, and the Hooded Pyromancer offers the Pyromancer's capstone trial. Finish it to open the Pyromancer's last talent tier."
       },
       "grove": {
         "name": "Old oak",
@@ -706,6 +1068,34 @@
         "desc": "Bring the old oak back to life. The Grove Warden comes to see it, and has a job for you in Thornwick Grove.",
         "group": "landmark"
       },
+      "grove2": {
+        "name": "Old oak, second level",
+        "cost": {
+          "heartwood": 80,
+          "gold": 1500
+        },
+        "passive": {
+          "dodge": 0.02
+        },
+        "requires": "grove",
+        "group": "landmark",
+        "desc": "Builds the Old oak up. Its bonus doubles."
+      },
+      "grove3": {
+        "name": "Old oak, third level",
+        "cost": {
+          "heartwood": 150,
+          "relics": 30,
+          "voidshards": 30,
+          "gold": 6000
+        },
+        "passive": {
+          "dodge": 0.02
+        },
+        "requires": "grove2",
+        "group": "landmark",
+        "desc": "Its bonus triples, and the Grove Warden offers the Druid's capstone trial. Finish it to open the Druid's last talent tier."
+      },
       "den": {
         "name": "Card den",
         "cost": {
@@ -716,6 +1106,34 @@
         },
         "desc": "A back room where nobody asks questions. Wren turns up, with a job in the Underways.",
         "group": "landmark"
+      },
+      "den2": {
+        "name": "Card den, second level",
+        "cost": {
+          "contraband": 80,
+          "gold": 1500
+        },
+        "passive": {
+          "goldFind": 0.1
+        },
+        "requires": "den",
+        "group": "landmark",
+        "desc": "Builds the Card den up. Its bonus doubles."
+      },
+      "den3": {
+        "name": "Card den, third level",
+        "cost": {
+          "contraband": 150,
+          "relics": 30,
+          "voidshards": 30,
+          "gold": 6000
+        },
+        "passive": {
+          "goldFind": 0.1
+        },
+        "requires": "den2",
+        "group": "landmark",
+        "desc": "Its bonus triples, and Wren offers the Rogue's capstone trial. Finish it to open the Rogue's last talent tier."
       },
       "guildhall": {
         "name": "Guild Hall",
@@ -730,6 +1148,33 @@
         "desc": "Teachers who never go underground set up here, for classes you won't find in any dungeon.",
         "group": "landmark"
       },
+      "guildhall2": {
+        "name": "Guild Hall, second level",
+        "cost": {
+          "relics": 80,
+          "gold": 1500
+        },
+        "passive": {
+          "magicFind": 0.05
+        },
+        "requires": "guildhall",
+        "group": "landmark",
+        "desc": "Builds the Guild Hall up. Its bonus doubles."
+      },
+      "guildhall3": {
+        "name": "Guild Hall, third level",
+        "cost": {
+          "relics": 30,
+          "voidshards": 30,
+          "gold": 6000
+        },
+        "passive": {
+          "magicFind": 0.05
+        },
+        "requires": "guildhall2",
+        "group": "landmark",
+        "desc": "Its bonus triples, and Old Wenna offers the Apothecary's capstone trial. Finish it to open the Apothecary's last talent tier."
+      },
       "chapterhouse": {
         "name": "Chapterhouse",
         "cost": {
@@ -741,27 +1186,111 @@
         "desc": "A hall for an old order. Brother Aldric comes looking for someone to carry its banner into the Ashen Bastion.",
         "group": "landmark"
       },
-      "observatory": {
-        "name": "Observatory",
+      "chapterhouse2": {
+        "name": "Chapterhouse, second level",
         "cost": {
-          "steel": 65
+          "steel": 80,
+          "gold": 1500
         },
         "passive": {
-          "spellPct": 0.05
+          "armor": 2
         },
-        "desc": "A place to watch the sky. Orrin Gale arrives, with questions about Galecrown Spire.",
-        "group": "landmark"
+        "requires": "chapterhouse",
+        "group": "landmark",
+        "desc": "Builds the Chapterhouse up. Its bonus doubles."
       },
-      "graveyard": {
-        "name": "Graveyard",
+      "chapterhouse3": {
+        "name": "Chapterhouse, third level",
+        "cost": {
+          "steel": 150,
+          "relics": 30,
+          "voidshards": 30,
+          "gold": 6000
+        },
+        "passive": {
+          "armor": 2
+        },
+        "requires": "chapterhouse2",
+        "group": "landmark",
+        "desc": "Its bonus triples, and Brother Aldric offers the Paladin's capstone trial. Finish it to open the Paladin's last talent tier."
+      },
+      "observatory": {
+        "name": "Observatory",
         "cost": {
           "peat": 65
         },
         "passive": {
+          "spellPct": 0.05
+        },
+        "desc": "A place to watch the sky. Ilse arrives, with a tower called Galecrown she wants climbed.",
+        "group": "landmark"
+      },
+      "observatory2": {
+        "name": "Observatory, second level",
+        "cost": {
+          "stormglass": 80,
+          "gold": 1500
+        },
+        "passive": {
+          "spellPct": 0.05
+        },
+        "requires": "observatory",
+        "group": "landmark",
+        "desc": "Builds the Observatory up. Its bonus doubles."
+      },
+      "observatory3": {
+        "name": "Observatory, third level",
+        "cost": {
+          "stormglass": 150,
+          "relics": 30,
+          "voidshards": 30,
+          "gold": 6000
+        },
+        "passive": {
+          "spellPct": 0.05
+        },
+        "requires": "observatory2",
+        "group": "landmark",
+        "desc": "Its bonus triples, and Ilse offers the Esotericist's capstone trial. Finish it to open the Esotericist's last talent tier."
+      },
+      "graveyard": {
+        "name": "Graveyard",
+        "cost": {
+          "steel": 65
+        },
+        "passive": {
           "xpFind": 0.05
         },
-        "desc": "Somewhere quiet for the dead. Ilse comes to tend it, and to talk about Sallow Fen.",
+        "desc": "Somewhere quiet for the dead. Orrin Gale comes to tend it, and to talk about Sallow Fen.",
         "group": "landmark"
+      },
+      "graveyard2": {
+        "name": "Graveyard, second level",
+        "cost": {
+          "peat": 80,
+          "gold": 1500
+        },
+        "passive": {
+          "xpFind": 0.05
+        },
+        "requires": "graveyard",
+        "group": "landmark",
+        "desc": "Builds the Graveyard up. Its bonus doubles."
+      },
+      "graveyard3": {
+        "name": "Graveyard, third level",
+        "cost": {
+          "peat": 150,
+          "relics": 30,
+          "voidshards": 30,
+          "gold": 6000
+        },
+        "passive": {
+          "xpFind": 0.05
+        },
+        "requires": "graveyard2",
+        "group": "landmark",
+        "desc": "Its bonus triples, and Orrin Gale offers the Necromancer's capstone trial. Finish it to open the Necromancer's last talent tier."
       },
       "kennel": {
         "name": "Kennel",
@@ -773,6 +1302,34 @@
         },
         "desc": "Runs and kennels by the trees. Brenna brings her hounds, and news from Frostfang Pass.",
         "group": "landmark"
+      },
+      "kennel2": {
+        "name": "Kennel, second level",
+        "cost": {
+          "rime": 80,
+          "gold": 1500
+        },
+        "passive": {
+          "crit": 0.02
+        },
+        "requires": "kennel",
+        "group": "landmark",
+        "desc": "Builds the Kennel up. Its bonus doubles."
+      },
+      "kennel3": {
+        "name": "Kennel, third level",
+        "cost": {
+          "rime": 150,
+          "relics": 30,
+          "voidshards": 30,
+          "gold": 6000
+        },
+        "passive": {
+          "crit": 0.02
+        },
+        "requires": "kennel2",
+        "group": "landmark",
+        "desc": "Its bonus triples, and Brenna offers the Ranger's capstone trial. Finish it to open the Ranger's last talent tier."
       },
       "auto": {
         "group": "adventure",

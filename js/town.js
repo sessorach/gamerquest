@@ -44,7 +44,10 @@ export function folkMark(f, s) {
 export const gives = f => [].concat(f.gives || []);
 export function givesNow(f, s) {
   const id = gives(f).find(id => !done(s, id));
-  const after = id && D.quests[id]?.after;
+  const q = id && D.quests[id], after = q?.after;
+  // A capstone trial waits for its lot's third level, and for you to have the class.
+  if (q?.needsUpgrade && !globalThis.GQ_UNLOCK_ALL && !s?.upgrades?.includes(q.needsUpgrade)) return null;
+  if (q?.needs?.class && !s?.unlocked?.includes(q.needs.class)) return null;
   return id && (!after || done(s, after)) ? id : null;
 }
 // Whose quest is waiting on them: the one they take, or the ones they gave.

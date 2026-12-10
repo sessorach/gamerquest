@@ -42,6 +42,10 @@ export function complete(s, id, slotCount) {
   }
   if (rw.gold) { s.gold += rw.gold; got.push(`${rw.gold} gold`); }
   if (rw.xp) got.push(`${rw.xp} XP`); // granted by the caller, which knows about levels
+  if (rw.capstone && !(s.capstones ||= []).includes(rw.capstone)) {
+    s.capstones.push(rw.capstone);
+    got.push(`the ${D.classes[rw.capstone].name}'s last talent tier`);
+  }
   if (rw.ability && !s.qabilities.includes(rw.ability)) {
     s.qabilities.push(rw.ability);
     const a = Object.values(D.classes).flatMap(c => c.abilities).find(a => a.id === rw.ability);

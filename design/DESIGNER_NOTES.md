@@ -2310,3 +2310,21 @@ The designer's list, all done:
   closed or hidden.
 - **Town layout.** The bar at the bottom of town is a fixed height; the build
   panel grows up over the map instead of pushing it.
+- **Lot levels and capstone trials (designer request).** Every class has a lot
+  in the town proper, the Warrior, Mage and Priest included (Barracks, Library,
+  Chapel). Each lot has two more levels. Level 2: 80 of the class's own dungeon
+  supply and 1,500 gold, doubles the bonus. Level 3: 150 of it, 30 Relics, 30
+  Void Shards and 6,000 gold, triples the bonus, and the teacher offers the
+  capstone trial: clear the Hollow Gate as that class with its trial condition.
+  Finishing it opens the class's tier 7 (which still needs class level 100).
+  Old Wenna turns up at the Guild Hall at its third level for the Apothecary.
+- **Talent mix.** Every class tree now has 6 ranked talents that improve a
+  specific ability and 6 that raise broader stats, so a build doesn't hang on
+  one ability. Swapped: Vanguard → Momentum (Charge), Mage's duplicate Focus →
+  Blastcraft (Arcane Blast), Grace → Watchful Spirit (Guardian Spirit), Long
+  Vines → Wild Stride (dodge), Whirling Blades → Keen Blades (weapon damage),
+  Steadfast → Benevolence (healing), Restless → Soul Harvest (heal per kill),
+  Deep Mind → Cantor (Litany), Trapper → Leathers (armor). The Adventurer's
+  tree stays all broad, as the shared utility tree.
+- Orrin Gale (Necromancer) now lives at the graveyard and Ilse (Esotericist) at
+  the observatory; their lots were the wrong way round.

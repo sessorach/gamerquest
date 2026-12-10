@@ -22,13 +22,16 @@ export const treeLevel = (s, tree) => levelFor(tree === 'adventurer' ? s.totalXp
 export const tierNeed = i => i * (T().perTier ?? 3);
 const spentAbove = (rk, tree, i) => tiersOf(tree).slice(0, i).flat().reduce((n, t) => n + (t.milestone ? 0 : rk[t.id] || 0), 0);
 // The testing switch opens every tier as well as handing out the full pool.
+// A class's last tier also needs its capstone trial, from the teacher at that class's lot.
+const capShut = (s, tree, i) => tree !== 'adventurer' && i === tiersOf(tree).length - 1 && !globalThis.GQ_UNLOCK_ALL && !s.capstones?.includes(tree);
 export const tierOpen = (s, tree, i) => !!s.testTalents
-  || (treeLevel(s, tree) >= tierLevel(tree, i) && spentAbove(ranksIn(s, tree), tree, i) >= tierNeed(i));
+  || (treeLevel(s, tree) >= tierLevel(tree, i) && spentAbove(ranksIn(s, tree), tree, i) >= tierNeed(i) && !capShut(s, tree, i));
 // Why a shut tier is shut: the points still to spend above it, and the level, whichever apply.
 export function tierGate(s, tree, i) {
   const need = tierNeed(i) - spentAbove(ranksIn(s, tree), tree, i), lvl = tierLevel(tree, i);
   return [need > 0 && `Spend ${need} more point${need === 1 ? '' : 's'} above`,
-    treeLevel(s, tree) < lvl && `${tree === 'adventurer' ? 'character' : D.classes[tree].name} level ${lvl}`].filter(Boolean).join(', and ')
+    treeLevel(s, tree) < lvl && `${tree === 'adventurer' ? 'character' : D.classes[tree].name} level ${lvl}`,
+    capShut(s, tree, i) && `the ${D.classes[tree].name}'s capstone trial`].filter(Boolean).join(', and ')
     .replace(/^c/, 'C') || 'Open';
 }
 

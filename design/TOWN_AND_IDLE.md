@@ -211,13 +211,21 @@ The Mage and Priest are untouched: they fill the first slots and come
 from the early story. Older saves get any lot whose quest they'd already
 started.
 
-### Draft: class upgrades through the lots (not built)
+### Lot levels and capstone trials (built)
 
-Each lot can be upgraded twice more with that dungeon's supplies plus
-gold. Upgrades raise the passive, and the last one opens that class's
-capstone quest: a hard version of its trial, in a dungeon well past where
-the class was found. Finishing it unlocks the class's tier 7 talent, so
-capstones are earned in town and in a dungeon, not just by level.
+Every lot has two more levels, bought at Tobin's like the first.
+
+| level | cost | effect |
+|---|---|---|
+| 2 | 80 of the class's own dungeon supply, 1,500 gold | the bonus doubles |
+| 3 | 150 of it, 30 Relics, 30 Void Shards, 6,000 gold | the bonus triples; the teacher offers the capstone trial |
+
+The capstone trial is a clear of the Hollow Gate as that class, with its
+condition (no potions, a spell for the killing blow, above half Health, and so
+on). Finishing it opens the class's tier 7, which still needs class level 100.
+The Warrior, Mage and Priest got lots of their own: Barracks (+5 max Health),
+Library (+5 max mana) and Chapel (+5% healing). The Apothecary's teacher, Old
+Wenna, comes to the Guild Hall at its third level.
 
 ## Building ideas for review
 

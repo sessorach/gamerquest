@@ -102,7 +102,7 @@ function townMove(dx, dy) {
   t.msg = ''; t.say = null;
   if (p && !placeBuilt(p, G.save)) { t.say = { x, y, text: p.unbuilt }; drawTown(); return; }
   if (p?.id === 'guildhall') { openPlace({ ...p, id: 'guild' }); return; }
-  if (p?.landmark) { const pas = landmarkLine(p.id); t.say = { x, y, name: p.name, text: p.blurb + (pas ? ` (${pas}.)` : '') }; drawTown(); return; }
+  if (p?.landmark) { const pas = landmarkLine(p.id, G.save); t.say = { x, y, name: p.name, text: p.blurb + (pas ? ` (${pas}.)` : '') }; drawTown(); return; }
   if (p) { openPlace(p); return; }
   if (b) { t.say = { x, y, name: defOf(b.id).name, text: buildingStatus(b) }; drawTown(); return; }
   if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the market has the key." }; drawTown(); return; }
@@ -431,7 +431,7 @@ function guideHtml() {
       'XP is split evenly between the classes in your slots, while your character level gets all of it. A class learns new abilities as it levels up, and you choose which ones go on your bar.'])
     + sec('Talents', [
       `Talent points start at character level ${tl.firstLevel} and keep coming until you have ${tl.maxPoints} at level ${D.tuning.maxLevel}. They all come out of one pool, which you spend in the Adventurer's tree and in the trees of whatever classes are in your slots.`,
-      `Each tree has 7 tiers. To open a tier you need ${per} points spent per tier above it in that tree, so ${per} for tier 2 and ${6 * per} for tier 7, and the class has to be at the level the tier shows. Every tier past the first comes with a milestone talent that's free the moment it opens. Tier 7's is the capstone.`,
+      `Each tree has 7 tiers. To open a tier you need ${per} points spent per tier above it in that tree, so ${per} for tier 2 and ${6 * per} for tier 7, and the class has to be at the level the tier shows. Every tier past the first comes with a milestone talent that's free the moment it opens. Tier 7's is the capstone, and a class's capstone tier also needs its capstone trial, which its teacher offers once that class's lot in town is at its third level.`,
       'The milestones in tiers 4 and 5 are the ones that change how you play. Most of them work with every class you have, so a Warrior\'s Blood Price will pay for a Mage\'s spells.',
       `${tl.maxPoints} points take one tree to its capstone with plenty left over, but never two. ${per} points in a class gets you its first milestone, and that alone is often reason enough to bring it along. Changing talents is free in town.`])
     + sec('Dungeons', [
@@ -446,7 +446,8 @@ function guideHtml() {
       `Once Tobin the carpenter has set up shop, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. They cost supplies, not gold. You can have as many gardens, Wells and Lanterns as you like, but most buildings are one of a kind.`,
       'What stands on the eight tiles around a building changes how well it works. A Well speeds up the gardens beside it, a Lantern helps anything, and a noisy Salvager slows gardens down. While you\'re placing one, the map shows where it fits and how well it would work there.',
       'Your own buildings go out in the fields east of town, where trees and a pond get in the way. You can pick one up and move it for free whenever you like, but you can\'t take it down, so think before you build a fifth garden.',
-      'The town proper has its own lots, kept for the buildings that bring people to Millbrook: the forge, the old oak, the Guild Hall and the rest. Tobin builds those at his workshop. Each one brings someone with a class to teach, and gives you a small bonus for as long as it stands.',
+      'The town proper has its own lots, one for each class: the barracks, the library, the chapel, the forge, the old oak, the Guild Hall and the rest. Tobin builds those at his workshop. Each one brings that class\'s teacher if they\'re not in town already, and gives you a small bonus for as long as it stands.',
+      'Every lot can be built up twice more. The second level costs a stack of that class\'s own dungeon supply and some gold, and doubles the bonus. The third costs more, plus Relics from the Deepvault and Void Shards from the Hollow Gate, triples the bonus, and gets the teacher to offer the class\'s capstone trial: a clear of the Hollow Gate with a condition attached.',
       'The town gets on with things each time you come home from a run, however the run ended. Gardens grow potions and the Counting House pays interest. Other buildings change how you play instead. The Training Yard teaches your benched classes, the Watchtower keeps an Idle Repeat chain going past a fall, and the Guild Hall has teachers for classes you won\'t find in any dungeon.'])
     + sec('Saving', [
       'The game saves in town and whenever a run ends. Close it partway through a dungeon and that run is gone, along with anything you found in it. Tobin\'s travel journal changes that: with it, the run is saved at every flight of stairs and whenever you close the game, and you pick up where you left off. To switch characters or delete one, use Save slots in town.']) + `</div>`;
@@ -641,22 +642,24 @@ let guildSel = null;
 // Tobin's workshop: things for your cottage, paid for in supplies. Each one is
 // built once and stays. Some need an earlier one first.
 // A town building's passive, as a line: "+10% damage to Burning enemies".
-function landmarkLine(id) {
-  const pas = D.town.carpenter.upgrades[id]?.passive;
-  return pas ? itemLines({ stats: pas, affixes: [] }).join(', ') : '';
+function landmarkLine(id, s) {
+  const U = D.town.carpenter.upgrades, pas = { ...(U[id]?.passive || {}) };
+  // Bumping a built lot: its bonus with every level you've added.
+  if (s) for (const lv of [id + '2', id + '3']) if (hasUpgrade(s, lv)) for (const [k, v] of Object.entries(U[lv].passive || {})) pas[k] = (pas[k] || 0) + v;
+  return Object.keys(pas).length ? itemLines({ stats: pas, affixes: [] }).join(', ') : '';
 }
 function carpenterHtml() {
-  const s = G.save, C = D.town.carpenter, U = C.upgrades, have = k => s.supplies?.[k] || 0;
+  const s = G.save, C = D.town.carpenter, U = C.upgrades, have = k => k === 'gold' ? s.gold : s.supplies?.[k] || 0, nm = k => k === 'gold' ? 'gold' : supplyName(k);
   const row = ([id, u]) => {
     const owned = hasUpgrade(s, id), needs = u.requires && !hasUpgrade(s, u.requires);
     const can = !owned && !needs && canPayFor(s, u.cost);
-    const cost = Object.entries(u.cost).map(([k, n]) => `<span class="${have(k) >= n ? 'good' : ''}">${n} ${esc(supplyName(k))}</span>`).join(', ');
-    return `<div class="quest ${owned ? 'done' : ''}"><b>${owned ? '✓ ' : ''}${esc(u.name)}</b><p class="small">${esc(u.desc)}</p>${u.passive ? `<p class="small muted">While it stands: ${esc(landmarkLine(id))}.</p>` : ''}
+    const cost = Object.entries(u.cost).map(([k, n]) => `<span class="${have(k) >= n ? 'good' : ''}">${n} ${esc(nm(k))}</span>`).join(', ');
+    return `<div class="quest ${owned ? 'done' : ''}"><b>${owned ? '✓ ' : ''}${esc(u.name)}</b><p class="small">${esc(u.desc)}</p>${u.passive ? `<p class="small muted">${u.requires && U[u.requires]?.passive ? 'Adds' : 'While it stands'}: ${esc(landmarkLine(id))}.</p>` : ''}
       ${owned ? '<p class="muted small">Built.</p>' : needs ? `<p class="muted small">Needs the ${esc(U[u.requires].name.toLowerCase())} first.</p>`
-        : `<p class="small">${cost} <span class="muted">(you have ${Object.keys(u.cost).map(k => `${have(k)} ${esc(supplyName(k))}`).join(', ')})</span></p>
+        : `<p class="small">${cost} <span class="muted">(you have ${Object.keys(u.cost).map(k => `${have(k)} ${esc(nm(k))}`).join(', ')})</span></p>
         <button data-upbuy="${esc(id)}" ${can ? '' : 'disabled'}>Build it</button>`}</div>`;
   };
-  const groups = Object.entries(C.groups).map(([g, name]) => `<h3>${esc(name)}</h3><div class="qgrid">${Object.entries(U).filter(([, u]) => u.group === g).map(row).join('')}</div>`).join('');
+  const groups = Object.entries(C.groups).map(([g, name]) => `<h3>${esc(name)}</h3><div class="qgrid">${Object.entries(U).filter(([, u]) => u.group === g && !(g === 'landmark' && u.requires && !hasUpgrade(s, u.requires))).map(row).join('')}</div>`).join('');
   return `<p class="muted small">"Bring me the makings and I'll build it. Your cottage could do with some help, I'd say. I've seen it."</p>
     ${groups}
     <p class="muted small">Tobin builds for the town too: press Build${touchy ? '' : ' (<kbd>B</kbd>)'} outside to put up buildings on the grass.</p>`;
@@ -946,7 +949,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.gpick) { guildSel = b.dataset.gpick; renderPlace(); return; }
   if (b.dataset.upbuy) { const u = D.town.carpenter.upgrades[b.dataset.upbuy];
     if (u && !hasUpgrade(s, b.dataset.upbuy) && canPayFor(s, u.cost)) {
-      for (const [k, n] of Object.entries(u.cost)) s.supplies[k] -= n;
+      for (const [k, n] of Object.entries(u.cost)) if (k === 'gold') s.gold -= n; else s.supplies[k] -= n;
       s.upgrades.push(b.dataset.upbuy); checkSupplyQuests(s); writeSave(s);
       refresh(`Tobin builds you the ${esc(u.name.toLowerCase())}.${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
     }

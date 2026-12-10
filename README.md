@@ -241,3 +241,8 @@ Settled the core design, then built a first playable dungeon run.
 - Supplies drop mostly from elites and bosses; costs went up about 2.5×. The road out says which supply each dungeon drops.
 - The game saves when a run ends. Tobin's travel journal adds saves at every flight of stairs and when you close the game.
 - In town, the bottom bar no longer pushes the map up when the build panel opens.
+
+### Lot levels, capstone trials, talent mix
+- Every class has a lot in town, including new Barracks, Library and Chapel for the Warrior, Mage and Priest. Each lot builds up twice more: level 2 doubles its bonus, level 3 triples it and brings the class's capstone trial.
+- A class's last talent tier needs its capstone trial: clear the Hollow Gate as that class with a condition, such as no potions for the Warrior.
+- Each class tree now has 6 talents that improve one ability and 6 broader ones.

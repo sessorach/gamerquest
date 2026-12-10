@@ -354,14 +354,15 @@
             "sum": "{10}% harder and {10}% more Guard total"
           },
           {
-            "id": "vanguard",
-            "name": "Vanguard",
-            "ranks": 3,
+            "id": "momentum",
+            "name": "Momentum",
             "per": {
-              "maxHp": 6
+              "charge.range": 1,
+              "charge.power": 0.1
             },
-            "desc": "+6 max Health per rank.",
-            "sum": "+{6} max Health total"
+            "desc": "Per rank, Charge reaches 1 tile farther and hits 10% harder.",
+            "ranks": 3,
+            "sum": "{1 tile} farther and {10}% harder total"
           },
           {
             "id": "berserker",
@@ -466,14 +467,14 @@
             "sum": "{5}% more total"
           },
           {
-            "id": "focus",
-            "name": "Focus",
-            "ranks": 3,
+            "id": "blastcraft",
+            "name": "Blastcraft",
             "per": {
-              "spellPct": 0.05
+              "arcaneblast.damage": 1
             },
-            "desc": "+5% spell damage per rank.",
-            "sum": "+{5}% spell damage total"
+            "desc": "Arcane Blast does 1 more damage per rank.",
+            "ranks": 3,
+            "sum": "+{1} damage total"
           },
           {
             "id": "widerblast",
@@ -797,14 +798,14 @@
         ],
         [
           {
-            "id": "grace",
-            "name": "Grace",
-            "ranks": 3,
+            "id": "watchfulspirit",
+            "name": "Watchful Spirit",
             "per": {
-              "maxHp": 5
+              "guardian.guardian.turns": 2
             },
-            "desc": "+5 max Health per rank.",
-            "sum": "+{5} max Health total"
+            "desc": "Guardian Spirit lasts 2 turns longer per rank.",
+            "ranks": 3,
+            "sum": "{2} turns longer total"
           },
           {
             "id": "steadfast",
@@ -1094,14 +1095,14 @@
             "sum": "{50}% more total"
           },
           {
-            "id": "longvines",
-            "name": "Long Vines",
-            "ranks": 3,
+            "id": "wildstride",
+            "name": "Wild Stride",
             "per": {
-              "entangle.range": 1
+              "dodge": 0.02
             },
-            "desc": "Entangle reaches 1 tile farther per rank.",
-            "sum": "{1 tile} farther total"
+            "desc": "+2% dodge chance per rank.",
+            "ranks": 3,
+            "sum": "+{2}% dodge total"
           },
           {
             "id": "deeproots",
@@ -1367,14 +1368,14 @@
             "sum": "{10}% more total"
           },
           {
-            "id": "whirl",
-            "name": "Whirling Blades",
-            "ranks": 3,
+            "id": "keenblades",
+            "name": "Keen Blades",
             "per": {
-              "fan.mana": -1
+              "damage": 1
             },
-            "desc": "Fan of Knives costs 1 less mana per rank.",
-            "sum": "{1} less total"
+            "desc": "+1 weapon damage per rank.",
+            "ranks": 3,
+            "sum": "+{1} weapon damage total"
           },
           {
             "id": "ambush",
@@ -1543,14 +1544,14 @@
             "sum": "+{1} total"
           },
           {
-            "id": "steadfast",
-            "name": "Steadfast",
-            "ranks": 3,
+            "id": "benevolence",
+            "name": "Benevolence",
             "per": {
-              "aura.aura.turns": 3
+              "healing": 0.05
             },
-            "desc": "Aura of Devotion lasts 3 turns longer per rank.",
-            "sum": "{3 turn} longer total"
+            "desc": "Healing from any class's abilities is 5% stronger per rank.",
+            "ranks": 3,
+            "sum": "+{5}% healing total"
           },
           {
             "id": "retribution",
@@ -1718,14 +1719,14 @@
             "sum": "{30}% more total"
           },
           {
-            "id": "restless",
-            "name": "Restless",
-            "ranks": 3,
+            "id": "soulharvest",
+            "name": "Soul Harvest",
             "per": {
-              "raise.summon.turns": 5
+              "healOnKill": 1
             },
-            "desc": "Your Skeletons last 5 turns longer per rank.",
-            "sum": "{5 turn} longer total"
+            "desc": "Heal 1 Health per kill, per rank.",
+            "ranks": 3,
+            "sum": "{1} Health per kill total"
           },
           {
             "id": "graverobber",
@@ -2045,14 +2046,14 @@
         ],
         [
           {
-            "id": "deepmind",
-            "name": "Deep Mind",
-            "ranks": 3,
+            "id": "cantor",
+            "name": "Cantor",
             "per": {
-              "maxMana": 4
+              "litany.mana": -1
             },
-            "desc": "+4 max mana per rank.",
-            "sum": "+{4} max mana total"
+            "desc": "Litany costs 1 less mana per rank.",
+            "ranks": 3,
+            "sum": "{1} less mana total"
           },
           {
             "id": "novelty",
@@ -2134,14 +2135,14 @@
             "sum": "{1 turn} longer total"
           },
           {
-            "id": "trapper",
-            "name": "Trapper",
-            "ranks": 3,
+            "id": "leathers",
+            "name": "Leathers",
             "per": {
-              "snare.trap.max": 1
+              "armor": 1
             },
-            "desc": "You can have 1 more trap out per rank.",
-            "sum": "+{1} total"
+            "desc": "+1 armor per rank.",
+            "ranks": 3,
+            "sum": "+{1} armor total"
           },
           {
             "id": "hairtrigger",
