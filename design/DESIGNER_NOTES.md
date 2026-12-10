@@ -2088,3 +2088,64 @@ The designer's list, all done:
     Warrior's damage cuts carry them.
   - Necromancer buff kept; Fresh Mind 2 kept; a harder, faster Volley
     for the Ranger tested and not kept.
+- **The smith gambles (designer request, 2026-12-10: "Gambling style
+  item buying makes sense. You're usually shopping for a specific slot,
+  and just want to burn gold to see what you get.").** Replaces the shelf
+  of one item per slot and the rising-price reroll. Pick a slot and pay;
+  the smith brings out a random item for it at his item level (the top of
+  the furthest dungeon you've cleared). Price is flat per item level:
+  20 + 10 per level (50g at level 3, 420g at level 40), set in
+  data/town.json under "smith". Odds are a drop's with luck 0.5, which
+  comes to about 45% normal, 41% magic, 13% rare, 2% unique. The last
+  thing he brought out is shown at the market with how it compares to
+  what you wear. It goes to your cottage like before.
+- **Idle Repeat (designer request, 2026-12-10: "it might be fun to be
+  able to toggle a run to be fully idle, repeating the same dungeon over
+  and over").** A Repeat setting in the Menu under Auto. With Idle on and
+  Repeat on, a run that ends in a clear or an Escape Scroll shows its
+  summary with a 3-second countdown, goes home, and heads straight back
+  into the same dungeon on Idle. It keeps going until you press Back to
+  town or Stop repeating, or you fall (the summary then says how many
+  runs it managed). Gear goes to the cottage and board jobs wait at the
+  board, as for any run. Fits the base-building note in
+  todo/IDEAS_BACKLOG.md: a death ends the idle.
+- **Idle stalls after a fight, fixed (designer report, 2026-12-10: "the
+  auto-idle sometimes gets hung up after killing some enemies").** When an
+  elite or boss died next to you, its loot could spread onto your own
+  tile. Picking up works by stepping onto a tile, so it stayed there, and
+  Auto took it as the nearest thing to walk to: a path of no steps, which
+  it read as "nothing left to explore" and stopped when the stairs
+  couldn't be reached yet. Now loot never lands on your tile, and Auto
+  never counts your own tile as somewhere to go. Two more fixes in the
+  same place: only monsters in view block Auto's paths (one you saw
+  earlier, asleep in a doorway, no longer makes the rest of the floor look
+  unreachable), and an enemy in view that can't be reached no longer
+  stops Auto; it explores instead. An action the game turns down (no turn
+  taken) now makes Auto take a plain step or stop, never retry forever.
+  Auto's turn logic moved to js/auto.js, with no DOM, so the test bot
+  plays exactly like Idle (tools/bot.mjs IDLE=..., IDLECMP=...).
+- **Idle balance check (designer request, 2026-12-10: "what if someone
+  just runs this on idle").** BALANCE_BASELINE, eleventh pass. Idle with
+  Iron Strike clears a new dungeon about half as often as playing it, and
+  farms the one before reliably through the Underways but not past
+  Cinderdeep. Not tuned yet: it depends on the pacing change below.
+- **Direction: slower pacing, more dungeons (designer, 2026-12-10, not
+  built yet).** "A nicer pacing might be a class unlock every other
+  dungeon, and a lot more dungeons. With the idle settings in, it might
+  be nice to have the pacing be to run each dungeon a number of times to
+  get XP and things, then go back to town to check your build and update
+  it. With XP cut down dramatically, it will take many runs to get high
+  enough level to get to the next dungeon." Draft plan:
+  - About 20 dungeons over the 40 levels, two levels apiece, with a class
+    unlock every other one (the ten classes so far fill that). The first
+    three slots still fill quickly, so a new player has a full build early.
+  - Much less XP per run, so getting to the next dungeon's level takes
+    several runs: a first try or two by hand, then Idle with Repeat.
+  - Shorter dungeons (about 3-6 floors), since each is run many times; the
+    current late dungeons run to 10 floors.
+  - Idle tuned so the dungeon you're on can be farmed on Idle once you're
+    at its level, including the late ones (it can't today, see the
+    eleventh balance pass). A new dungeon should still want a hand at the
+    wheel.
+  - Between runs, town is where the build gets updated: gear from the
+    smith's gamble and the cottage, talents, the bar and Auto's list.

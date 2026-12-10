@@ -12,8 +12,9 @@ export const useSlot = n => { slot = n; };
 // per press once an enemy is in sight), 'idle' (tap to start and stop; it takes
 // the stairs and the way home itself) or 'off' (no Auto button). potHp, potMp,
 // escapeAt: the Health or mana % under which Auto drinks or reads ('off': never). arrow:
-// 'on' marks the enemy Auto would go for next.
-const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', autoAb: 'off', potHp: '40', potMp: 'off', escapeAt: 'off' };
+// 'on' marks the enemy Auto would go for next. repeat: 'on' sends Idle back into the
+// same dungeon after a clear or an Escape Scroll, until you stop it or fall.
+const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', autoAb: 'off', potHp: '40', potMp: 'off', escapeAt: 'off', repeat: 'off' };
 export function loadSettings() {
   try { return { ...SETTINGS_DEFAULT, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return { ...SETTINGS_DEFAULT }; }
 }
@@ -40,7 +41,7 @@ export function newSave() {
     bounties: [], // repeatable work on the board: { uid, dungeon, kind, monster, count, progress }
     qabilities: [], // quest abilities earned
     talents: {}, // tree id -> { talent id: rank }
-    smith: null, // { stock: [items] }, restocked after every run
+    smithLast: null, // uid of the last thing the smith brought out, shown at the market
     minimap: true, // shown in dungeons; N toggles it
     testTalents: false, // testing switch: the full pool of talent points
     builds: [], // saved builds: { name, active, talents, bar }

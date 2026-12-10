@@ -180,6 +180,39 @@ function turn() {
   if (r.stairs) { if (p.x === r.stairs.x && p.y === r.stairs.y) return g.interact(); const s2 = bfs(r, p, (x, y) => x === r.stairs.x && y === r.stairs.y); if (s2) return g.move(...s2); }
   return g.wait();
 }
+// IDLE=iron (the abilities on the Auto list, in order; IDLE=none for none) plays every
+// run the way Idle mode does in the game, with js/auto.js: potions at POTHP (default 40)
+// and POTMP / ESCAPEAT (default off), the list, a bow shot, then a step. Where Idle would
+// stop (nothing it knows to do), the bot plays that turn itself and counts it.
+const IDLE = process.env.IDLE, A = IDLE ? await import(ROOT + 'js/auto.js') : null;
+const IDLESET = { potHp: process.env.POTHP || '40', potMp: process.env.POTMP || 'off', escapeAt: process.env.ESCAPEAT || 'off' };
+let IDLESTOPS = 0, IDLEREFUSED = 0, STOPWHY = {}, PLAYIDLE = !!IDLE && !process.env.IDLECMP;
+// IDLECMP=3 (with IDLE): the career itself is played normally, but on arriving at each
+// dungeon the same character, from the same save, tries it 3 times played normally and
+// 3 times on Idle, and tries the dungeon before it 3 times on Idle (farming it).
+const IDLECMP = +process.env.IDLECMP || 0, CMP = {};
+function idleCompare(d, prev) {
+  const snap = JSON.stringify(G.save), lens = [POT, XPR, GOLDR, GEARR, MAGICR, ELITES].map(a => a.length);
+  const c = (CMP[d] ||= { active: [0, 0], idle: [0, 0], farm: [0, 0], idleFloor: {}, farmDeaths: {} });
+  for (let i = 0; i < IDLECMP; i++) for (const [mode, dun] of [['active', d], ['idle', d], ['farm', prev]]) {
+    if (!dun) continue;
+    G.save = JSON.parse(snap); fillSlots(); prep(); PLAYIDLE = mode !== 'active';
+    const res = run(dun); c[mode][0]++;
+    if (res.ended === 'victory') c[mode][1]++;
+    else if (mode === 'idle') c.idleFloor[res.floor] = (c.idleFloor[res.floor] || 0) + 1;
+  }
+  PLAYIDLE = false; G.save = JSON.parse(snap);
+  [POT, XPR, GOLDR, GEARR, MAGICR, ELITES].forEach((a, i) => { a.length = lens[i]; });
+}
+function idleTurn() {
+  const ids = IDLE === 'none' ? [] : IDLE.split(','), st = G.stats;
+  const c = A.autoChoice(IDLESET, ids.filter(id => st.abilities.some(a => a.id === id && !a.locked)), {}, true);
+  if (c.stop) { IDLESTOPS++; STOPWHY[c.stop] = (STOPWHY[c.stop] || 0) + 1; return turn(); }
+  TURNS++;
+  const ok = c.potion ? g.usePotion(c.potion) : c.ability ? g.useAbility(c.ability, c.dir) : c.shot ? g.shootAt(c.shot) : c.step === 'enter' ? g.interact() : g.move(...c.step);
+  if (!ok) IDLEREFUSED++; // in the game this would be Idle trying the same thing forever
+  return ok;
+}
 let STARVED = 0, TURNS = 0;
 const ADJ = [0, 0, 0, 0, 0]; // turns in melee, by enemies adjacent (4 = 4+)
 const GEAR = { dual: 0, gloves: 0 }, TP = []; // what the bot wears at its first clear
@@ -196,7 +229,7 @@ function run(dungeon) {
     for (const it of G.run.bag) picked.add(it);
     const before = G.run.monsters.filter(m => m.elite).length;
     if (G.run.floor !== lastFloor) { lastFloor = G.run.floor; (FL[lastFloor] ||= []).push([G.run.hp / G.stats.maxHp, G.run.mana / G.stats.maxMana]); }
-    if (!turn()) g.wait(); // an action that was refused would otherwise be tried forever
+    if (!(PLAYIDLE ? idleTurn() : turn())) g.wait(); // an action that was refused would otherwise be tried forever
     if (G.run && !ended) { const live = G.run.monsters.filter(m => m.elite).length; if (live < before && G.run.floor === lastFloor) elites += before - live; }
   }
   if (process.env.DEBUGRUN && ended !== 'victory') console.log('RUN', dungeon, ended || 'timeout', 'floor', G.run.floor + 1, 'turns', n, '|', G.run.log.slice(-5).map(l => l.msg).join(' / '));
@@ -316,6 +349,7 @@ if (process.env.CAREER) {
     G.save = newSave(); G.save.quests.warren = 'active';
     if (SWAP) { SWAPPED.length = 0; const i = BUILD.indexOf(SWAP.to); if (i >= 0) BUILD[i] = SWAP.from; }
     for (const d of order) {
+      if (IDLECMP) { fillSlots(); idleCompare(d, order[order.indexOf(d) - 1]); }
       const sd = stats[d]; sd.lvl.push(g.levelFor(G.save.totalXp || 0)); sd.xp0 += G.save.totalXp || 0;
       let k = 1;
       for (; k <= 30; k++) {
@@ -337,7 +371,7 @@ if (process.env.CAREER) {
   }
   const avg = a => a.length ? (a.reduce((s, x) => s + x, 0) / a.length).toFixed(2) : '-';
   if (SWAP) { const i = BUILD.indexOf(SWAP.to); if (i >= 0) BUILD[i] = SWAP.from; }
-  console.log(`CAREER build ${BUILD.join(',')}${SWAP ? ` · swap ${SWAP.from} for ${SWAP.to} after ${SWAP.at}` : ''}${EARLY.length ? ' · early ' + EARLY.join(',') : ''}${PLAN ? ' · talents ' + process.env.TALENTS : ''} · ${CAMPAIGNS} characters`);
+  console.log(`CAREER build ${BUILD.join(',')}${IDLE ? ` · IDLE ${IDLE} (potions under ${IDLESET.potHp}%)` : ''}${SWAP ? ` · swap ${SWAP.from} for ${SWAP.to} after ${SWAP.at}` : ''}${EARLY.length ? ' · early ' + EARLY.join(',') : ''}${PLAN ? ' · talents ' + process.env.TALENTS : ''} · ${CAMPAIGNS} characters`);
   console.log('dungeon      levels  arrive  runs   first-run wins  stuck  potions/run  class levels on arrival (sample)  first-run losses by floor');
   for (const d of order) { const sd = stats[d], L = D.dungeons[d].levels;
     console.log(`${d.padEnd(12)} ${(L[0] + '-' + L[1]).padEnd(7)} ${avg(sd.lvl).padEnd(7)} ${avg(sd.runs).padEnd(6)} ${String(Math.round(100 * sd.first.victory / CAMPAIGNS) + '%').padEnd(15)} ${String(sd.stuck).padEnd(6)} ${avg(sd.pots).padEnd(12)} ${sd.cls.slice(0, 3).join(' ').padEnd(33)} ${JSON.stringify(sd.deathFloor)}`); }
@@ -346,6 +380,10 @@ if (process.env.CAREER) {
     console.log(`  ${d.padEnd(12)} ${Math.round(tot)} = ${Math.round(sd.killxp / n)} kills + ${Math.round(sd.claimxp / n)} jobs + ${Math.round(tot - sd.killxp / n - sd.claimxp / n)} other`); }
   console.log('final character level', avg(Object.values(stats).at(-1).lvl), '(on arriving at the last dungeon)');
   console.log('turns an ability was wanted but mana was short:', (100 * STARVED / TURNS).toFixed(1) + '%');
+  if (IDLECMP) { console.log(`On arrival, ${IDLECMP} tries each per character: played normally / on Idle (${IDLE}) / the dungeon before on Idle; Idle's losses by floor`);
+    const pc = ([n, w]) => n ? (Math.round(100 * w / n) + '%').padEnd(6) : '-     ';
+    for (const d of order) { const c = CMP[d]; if (c) console.log(`  ${d.padEnd(12)} ${pc(c.active)} ${pc(c.idle)} ${pc(c.farm)} ${JSON.stringify(c.idleFloor)}`); } }
+  if (IDLE) console.log(`Idle: stopped on ${IDLESTOPS} turns ${JSON.stringify(STOPWHY)} (the bot played those), refused ${IDLEREFUSED} actions, of ${TURNS} turns`);
   if (process.env.TRIALS) for (const cls in TR) for (const gaps in TR[cls]) {
     console.log(`TRIAL ${cls} L${process.env.TRIALLVL || 8}, ${gaps} gap${gaps > 1 ? 's' : ''}: ` + order.filter(d => TR[cls][gaps][d]).map(d => { const [n, w, c] = TR[cls][gaps][d]; return `${d} ${Math.round(100 * w / n)}%/${Math.round(100 * c / n)}%`; }).join(' · '));
   }

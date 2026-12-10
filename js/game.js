@@ -7,7 +7,6 @@ import { writeSave } from './save.js';
 import { makeItem, makeUnique, unarmedDamage, slotsFor, wear } from './gear.js';
 import { complete, bountyReward, pickObjective } from './quests.js';
 import { talentEffects } from './talents.js';
-import { restock } from './smith.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
@@ -244,7 +243,6 @@ function heal(n, spill = true) {
 
 export function startRun(dungeonId) {
   const s = G.save;
-  if (s.smith) s.smith.rerolls = 0; // the smith's reroll price starts over
   G.stats = computeStats(s);
   G.run = {
     dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, over: false, log: [], fx: [],
@@ -834,7 +832,7 @@ function kill(m) {
     r.bossClose = cheb(m, r.p) <= 1; r.bossFar = cheb(m, r.p) >= 3; r.bossGuarded = r.ward > 0; r.bossAllies = (r.allies || []).length;
     r.portal = { x: m.x, y: m.y };
     // The boss drops its share of loot around where it fell: better than usual, sometimes its own unique.
-    const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y));
+    const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y) && !(x === r.p.x && y === r.p.y));
     const loot = Array.from({ length: D.gear.bossDrops }, () => findGear(m.def.lvl + 1, 'magic'));
     if (tal().fortune) loot.push(findGear(m.def.lvl + 1, 'rare'));
     const u = m.def.unique;
@@ -844,7 +842,8 @@ function kill(m) {
   } else if (m.def.elite) {
     // An elite drops its stash around where it fell: gear and a fat pile of gold.
     const L = D.elites.loot, gp = D.items.goldPile;
-    const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y));
+    // Never on your own tile: you pick things up by stepping onto them.
+    const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.p.x && y === r.p.y));
     const loot = [...Array.from({ length: L.gear }, () => ({ gear: findGear(m.def.lvl + 1, L.minRarity) })),
       { gold: L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor) }];
     loot.forEach((it, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], ...it }));
@@ -1737,7 +1736,6 @@ export function endRun(kind) {
   (s.claims ||= []).push(...r.claims);
   for (const b of s.bounties || []) b.progress += r.hunt[b.uid] || 0;
   s.bounties = (s.bounties || []).filter(b => !(b.progress >= b.count || (b.taken && b.kind === 'clear' && kind === 'victory' && b.dungeon === r.dungeonId)));
-  restock(s); // the smith has new wares every time you come back
   writeSave(s);
   G.onEnd(kind);
 }

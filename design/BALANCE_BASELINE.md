@@ -446,3 +446,49 @@ Bot changes in this pass: Shadowstep only to finish a lone enemy a
 Backstab can kill; no Mark for Death on a far enemy while something is
 hitting you; a Ranger keeps a bow (and gets a plain one when it's
 swapped in); a Rogue never takes one.
+
+## Eleventh pass: what if you just run it on Idle
+
+New bot option IDLE=iron plays a run the way Idle does in the game, with
+the same code (js/auto.js): potions under 40% Health, the abilities on the
+Auto list in order (here Iron Strike alone), else a bow shot, else a step.
+IDLECMP=3 keeps the career itself played normally, but on arriving at each
+dungeon the same character, from the same save, tries it 3 times played
+normally, 3 times on Idle, and tries the dungeon before it 3 times on Idle
+(farming what you just cleared). 12 characters, Warrior/Mage/Priest.
+
+| Dungeon | Played normally | Idle, Iron Strike | Idle, the one before | Idle, no abilities |
+|---|---|---|---|---|
+| warren | 58% | 8% | - | 14% |
+| briarwood | 67% | 19% | 94% | 0% |
+| mine | 47% | 17% | 92% | 0% |
+| grove | 31% | 31% | 94% | 0% |
+| underways | 56% | 19% | 92% | 0% |
+| cinderdeep | 25% | 0% | 69% | 0% |
+| bastion | 50% | 25% | 53% | 3% |
+| fen | 44% | 28% | 61% | 0% |
+| spire | 28% | 0% | 72% | 0% |
+| frostfang | 28% | 3% | 11% | 0% |
+| deepvault | 31% | 0% | 3% | 0% |
+| gate | 47% | 0% | 3% | 0% |
+
+(The last column is a separate run with IDLE=none: Idle swinging the
+weapon only. It farms the dungeon before 92% of the time in the Briarwood,
+then 25%, 39% and under 10% from the Underways on.)
+
+- Idle with Iron Strike clears a new dungeon about half as often as
+  playing it, and never in the hardest ones. Iron Strike carries it: its
+  Guard soaks most hits, and with no abilities Idle almost never clears.
+- Farming the dungeon you just cleared works through the Underways (over
+  90%), gets shaky from Cinderdeep to the Spire (53-72%), and fails from
+  Frostfang on. The late dungeons punish a fixed one-button plan: ranged
+  casters, elites and long floors.
+- Nothing here is tuned yet. Whether Idle should farm the late dungeons
+  reliably depends on the pacing change under discussion (many runs per
+  dungeon, much less XP), where Idle becomes the main way to grind.
+
+Stalls: across about 1.9 million Idle turns Idle stopped 216 times with
+the run still going. All were loot under your feet: an elite's or boss's
+stash spread onto your own tile, and Idle took "the loot here" for
+"nothing left to reach" and gave up when the stairs couldn't be reached
+yet. Fixed (see DESIGNER_NOTES); after the fix, no stops in 113,000 turns.

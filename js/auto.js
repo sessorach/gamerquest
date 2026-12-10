@@ -1,0 +1,98 @@
+// Auto and Idle: what to do with this turn. No DOM here, so the test bot
+// (tools/bot.mjs, IDLE=...) plays exactly the way Idle does in the game.
+import { G, DIRS, walkable, monAt, autoAbilityPick, bowTargets } from './game.js';
+import { straightPath } from './path.js';
+
+const cheb = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+export const enemyInSight = () => { const r = G.run; return r.monsters.some(m => r.vis[m.y * r.map.w + m.x]); };
+
+// Potions and the Escape Scroll, at the thresholds set in the Menu.
+// o: the settings (potHp, potMp, escapeAt as percentages, or 'off').
+export function autoPotion(o) {
+  const r = G.run, st = G.stats, hp = 100 * r.hp / st.maxHp, mp = 100 * r.mana / st.maxMana, fight = enemyInSight();
+  const esc = +o.escapeAt || 0, ph = +o.potHp || 0, pm = +o.potMp || 0;
+  if (esc && hp < esc && r.pack.escape > 0 && !fight) return 'escape';
+  if ((ph && hp < ph || esc && hp < esc) && r.pack.health > 0) return 'health';
+  if (pm && mp < pm && fight && r.pack.mana > 0) return 'mana';
+  return null;
+}
+
+// The next step: [dx, dy], 'enter' (on the shrine, or on the stairs or the
+// way home in Idle), or { stop } when there's nothing to do: 'explored' (on
+// the stairs or the way home outside Idle; portal says which), 'nothing' (no
+// stairs found and nowhere left to look) or 'blocked'.
+//
+// Only the monsters you can see right now block a path. One you saw earlier
+// and walked away from (asleep in a doorway, say) isn't known to be there any
+// more, so Auto heads that way and fights it once it comes into view, instead
+// of deciding the rest of the floor can't be reached.
+export function autoStep(idle) {
+  const r = G.run, m = r.map, idx = (x, y) => y * m.w + x;
+  const seen = (x, y) => r.seen[idx(x, y)], from = [r.p.x, r.p.y];
+  const foes = r.monsters.filter(o => r.vis[idx(o.x, o.y)]);
+  const inView = (x, y) => r.vis[idx(x, y)] && monAt(x, y);
+  const open = (x, y) => walkable(x, y) && seen(x, y) && !inView(x, y);
+  let path;
+  if (foes.length) {
+    const next = foes.find(o => cheb(o, r.p) === 1);
+    if (next) return [next.x - r.p.x, next.y - r.p.y];
+    // Every monster in view is a goal, so none of them is in the way of another.
+    path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y), from, foes.map(o => [o.x, o.y]));
+  } else {
+    // Quest errands on this floor come before exploring on, and so before the stairs:
+    // hand what you've found to whoever's waiting on it (their '?'), pray at the
+    // Pilgrim's shrine, and meet anyone with a quest to give. Walking into someone
+    // talks to them; standing on the shrine, Enter prays.
+    const errand = r.onpc && r.objective?.got && seen(r.onpc.x, r.onpc.y) ? { at: r.onpc, talk: true }
+      : r.shrine && seen(r.shrine.x, r.shrine.y) ? { at: r.shrine }
+      : r.npc && seen(r.npc.x, r.npc.y) ? { at: r.npc, talk: true } : null;
+    const n = errand?.at;
+    if (errand?.talk) {
+      if (cheb(n, r.p) === 1) return [n.x - r.p.x, n.y - r.p.y];
+      path = straightPath(m.w, m.h, open, from, DIRS.map(([dx, dy]) => [n.x + dx, n.y + dy]).filter(([x, y]) => open(x, y)));
+    } else if (errand) {
+      if (r.p.x === n.x && r.p.y === n.y) return 'enter';
+      path = straightPath(m.w, m.h, open, from, [[n.x, n.y]]);
+    }
+  }
+  // Nothing to fight that can be reached, and no errand: explore. Loot you've
+  // seen, and the edge of what you've seen (seen, walkable tiles with an unseen
+  // neighbour): head for whichever is nearest.
+  if (!path?.length) {
+    // Never where you stand: a goal there is a path of no steps, which would read as
+    // nothing left to explore.
+    const here = (x, y) => x === r.p.x && y === r.p.y;
+    const edge = r.items.filter(o => seen(o.x, o.y) && !here(o.x, o.y)).map(o => [o.x, o.y]);
+    for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+      if (!seen(x, y) || !walkable(x, y) || here(x, y)) continue;
+      if (DIRS.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < m.w && ny < m.h && !seen(nx, ny); })) edge.push([x, y]);
+    }
+    if (edge.length) path = straightPath(m.w, m.h, open, from, edge);
+    // Explored and picked clean (or the rest is out of reach): head for the
+    // stairs, or the portal home, and stop on them. Going down is your call,
+    // except in Idle, which takes them itself.
+    if (!path?.length) {
+      const goal = r.stairs && seen(r.stairs.x, r.stairs.y) ? r.stairs : r.portal;
+      if (!goal) return foes.length ? { stop: 'blocked' } : { stop: 'nothing' };
+      if (r.p.x === goal.x && r.p.y === goal.y) return idle ? 'enter' : { stop: 'explored', portal: goal === r.portal };
+      path = straightPath(m.w, m.h, open, from, [[goal.x, goal.y]]);
+    }
+  }
+  if (!path?.length) return { stop: 'blocked' };
+  return [path[0][0] - r.p.x, path[0][1] - r.p.y];
+}
+
+// One turn of Auto: { potion }, { ability, dir }, { shot }, { step } or { stop }.
+// o: the settings; ids: the abilities on the Auto list (null when abilities are
+// off for Auto); conds: their conditions; idle: Idle mode.
+export function autoChoice(o, ids, conds, idle) {
+  const potion = autoPotion(o);
+  if (potion) return { potion };
+  const pick = ids ? autoAbilityPick(ids, conds) : null;
+  if (pick) return { ability: pick.a, dir: pick.dir };
+  // With a bow, shoot the nearest enemy in reach instead of walking up to it.
+  const shot = bowTargets()[0];
+  if (shot) return { shot };
+  const step = autoStep(idle);
+  return step?.stop ? step : { step };
+}

@@ -191,3 +191,7 @@ Settled the core design, then built a first playable dungeon run.
 - The Rogue's Cutthroat now also dazes: when an enemy dies next to you, the other enemies next to you are dazed for a turn (bosses aren't) and a Backstab on one does double.
 - Auto runs quest errands before the stairs: once no enemy is in sight it hands in what you've found, prays at the Pilgrim's shrine, and meets anyone in the dungeon with a quest to give.
 - Balance: the five new classes tested against Warrior/Mage/Priest (design/BALANCE_BASELINE.md, tenth pass).
+- The smith gambles now: pick a slot, pay a flat price, and he brings out a random item for it, with better odds of magic and rare than a drop. The shelf and the reroll are gone.
+- Idle can repeat: turn on Repeat in the Menu, and a run that ends in a clear or an Escape Scroll goes home and straight back into the same dungeon, until you stop it or fall.
+- Fixed: Idle no longer stops after killing an elite or boss next to you. Their loot could land on your own tile, and Idle took that as nothing left to explore. Loot never lands under you now.
+- Balance: a check of what Idle alone can clear (design/BALANCE_BASELINE.md, eleventh pass).

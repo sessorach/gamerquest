@@ -11,10 +11,11 @@ const settings = loadSettings();
 let settingsOpen = false;
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
-import { restock, smithIlvl, buyPrice, rerollPrice, buy, reroll } from './smith.js';
+import { smithIlvl, gamblePrice, gamble } from './smith.js';
 import { itemLines, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded } from './gear.js';
 import { armorCut } from './scale.js';
 import { straightPath } from './path.js';
+import { autoChoice, autoStep, enemyInSight } from './auto.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -40,7 +41,7 @@ function showTown(note = '', spawn = null) {
   const s = G.save;
   s.active = s.active.slice(0, slotCount(s)); // older saves may have more classes out than slots
   tidyTalents(s, pointsTotal(s, levelFor(s.totalXp)));
-  if (!s.smith) { restock(s); writeSave(s); }
+  delete s.smith; // the old shelf of stock, from before the smith gambled
   refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
   G.stats = computeStats(s);
   G.town = makeTown(spawn || G.town?.p, s);
@@ -291,12 +292,11 @@ const SLOT_NAMES = { weapon: 'Weapon', offhand: 'Offhand', helmet: 'Helmet', che
 // A kind of item, where it differs from the slot's name (the cottage's filters).
 const KIND_NAMES = { ring: 'Ring' };
 function smithHtml() {
-  const s = G.save, stock = s.smith.stock, rp = rerollPrice(s);
-  return `<h3>For sale <span class="muted">· one for each slot · item level ${smithIlvl(s)}</span></h3>
-    <div class="row"><button data-reroll="1" ${s.gold < rp ? 'disabled' : ''}>Reroll the stock · ${rp}g</button>
-      <span class="muted small grow">New stock every time you come back from a dungeon. Each reroll costs more, until you next head out.</span></div>
-    ${stock.length ? '<div class="stock">' + stock.map(it => `<div class="gear">${itemHtml(it, `<button data-smbuy="${esc(it.uid)}" ${s.gold < buyPrice(it) ? 'disabled' : ''}>Buy · ${buyPrice(it)}g</button>`, compares(it))}</div>`).join('') + '</div>'
-      : '<p class="muted small">Sold out. Reroll, or come back after your next run.</p>'}`;
+  const s = G.save, price = gamblePrice(s), last = s.stash.find(it => it.uid === s.smithLast);
+  return `<h3>The smith <span class="muted">· item level ${smithIlvl(s)} · ${price}g a try</span></h3>
+    <p class="muted small">Pick a slot and pay. He brings out something for it, sight unseen. Better odds of magic and rare than a drop.</p>
+    <div class="chips gamble">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${sl}" ${s.gold < price ? 'disabled' : ''}>${sl === "ring" ? "Ring" : SLOT_NAMES[sl]}</button>`).join('')}</div>
+    ${last ? `<h3>Last one</h3><div class="gear">${itemHtml(last, '', compares(last))}</div>` : ''}`;
 }
 
 function helpHtml() {
@@ -332,7 +332,7 @@ function guideHtml() {
       'Changing gear in your bag is free, and the dungeon waits while it\'s open.',
       'You may put a spare one-handed weapon in your off hand. If you do, every basic attack and weapon ability hits twice, the second time with the off hand for 40% of its damage. Each hit can crit. Armor counts against each hit too, so two small hits do less to a well-armored enemy than one big one.',
       'Two-handed weapons take both hands. A greataxe or maul lands one much bigger hit, and a staff is for casters. A tome in the off hand is a smaller dose of what a staff does. A bow turns your basic attack into a shot at any enemy in sight and in range, as long as no wall or bush is in the way.',
-      'Gear is normal, magic, rare or unique. The smith at the market has one piece for each slot, new every time you come back, and will bring out a whole new lot if you pay. That gets pricier each time, until you next head into a dungeon.'])
+      'Gear is normal, magic, rare or unique. At the market, the smith gambles: pick a slot, pay, and see what he brings out. Same price every time, and better odds than a drop.'])
     + sec('Classes', [
       'The Adventurer is always with you, and its level is your character level. Every other class comes from a quest. You get a class slot for each dungeon you\'ve cleared, up to 3, and you choose what goes in them at the training hall.',
       'XP is split evenly between the classes in your slots, while your character level gets all of it. A class learns new abilities as it levels, and you pick which ones go on your bar at the training hall.'])
@@ -770,8 +770,7 @@ $('modal').addEventListener('click', e => {
     s.gold += g; sellArmed = false;
     writeSave(s); refresh(`Sold ${n} item${n === 1 ? '' : 's'} for ${g}g.`); return;
   }
-  if (b.dataset.smbuy) { const m = buy(s, b.dataset.smbuy); writeSave(s); refresh(m ? esc(m) : ''); return; }
-  if (b.dataset.reroll) { const m = reroll(s); writeSave(s); refresh(m ? esc(m) : ''); return; }
+  if (b.dataset.gamble) { const m = gamble(s, b.dataset.gamble); writeSave(s); refresh(m ? esc(m) : ''); return; }
   if (b.dataset.tadd || b.dataset.tsub) {
     const [tree, id] = (b.dataset.tadd || b.dataset.tsub).split(':');
     if (b.dataset.tadd && canAdd(s, tree, id, pointsTotal(s, levelFor(s.totalXp)))) addPoint(s, tree, id);
@@ -841,6 +840,8 @@ function showRun() {
   $('modal').hidden = true; $('modal').className = '';
   draw();
   $('cv').focus();
+  // Repeat: Idle picks up again once the wipe in has played.
+  if (repeatStart) { repeatStart = false; setTimeout(() => { if (G.run && !G.run.over && idling()) autoStart(); }, calm() ? 100 : 700); }
 }
 
 function abilities() { return barAbilities(G.save, G.stats); }
@@ -1227,7 +1228,6 @@ for (const ev of ['pointerup', 'pointercancel']) $('bar').addEventListener(ev, e
 $('bar').addEventListener('click', e => { if (held) { held = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 $('bar').addEventListener('contextmenu', e => e.preventDefault());
 
-const enemyInSight = () => G.run.monsters.some(m => G.run.vis[m.y * G.run.map.w + m.x]);
 
 function walkStep() {
   if (!walking || !G.run || G.run.over) { walking = null; return; }
@@ -1252,30 +1252,30 @@ function autoStop() { if (!autoOn) return; autoOn = false; clearTimeout(autoTime
 // In Idle mode F (or the Auto button) is a switch: on, then off.
 function autoToggle() { if (autoOn) autoStop(); else autoStart(); }
 function markAuto() { document.querySelector('#bar [data-auto]')?.classList.toggle('on', autoOn); }
-// Potions and the Escape Scroll, at the thresholds set in the Menu.
-function autoPotion() {
-  const r = G.run, st = G.stats, hp = 100 * r.hp / st.maxHp, mp = 100 * r.mana / st.maxMana, fight = enemyInSight();
-  const esc = +settings.escapeAt || 0, ph = +settings.potHp || 0, pm = +settings.potMp || 0;
-  if (esc && hp < esc && r.pack.escape > 0 && !fight) return 'escape';
-  if ((ph && hp < ph || esc && hp < esc) && r.pack.health > 0) return 'health';
-  if (pm && mp < pm && fight && r.pack.mana > 0) return 'mana';
-  return null;
-}
 function autoLoop() {
   if (!autoOn || !G.run || G.run.over || !$('modal').hidden || targeting) { autoStop(); return; }
   if (!playing()) {
-    // With a bow, shoot the nearest enemy in reach instead of walking up to it.
-    // Auto abilities first, if they're on: the first one on your list with something to do.
-    const pot = autoPotion();
-    if (pot) { act(() => usePotion(pot)); autoTimer = setTimeout(autoLoop, 40); return; }
-    const barIds = settings.autoAb === 'on' ? abilities().filter(Boolean).map(a => a.id) : [];
-    const pick = settings.autoAb === 'on' ? autoAbilityPick((G.save.autoAbilities || []).filter(id => barIds.includes(id)), G.save.autoConds || {}) : null;
-    const shot = pick ? null : bowTargets()[0];
-    const step = pick || shot ? null : autoStep();
-    if (!pick && !shot && !step) { autoStop(); return; }
-    act(() => pick ? useAbility(pick.a, pick.dir) : shot ? shootAt(shot) : step === 'enter' ? interact() : move(step[0], step[1]));
+    // Potions first, then the abilities on the Auto list if they're on (the first
+    // one with something to do), then a bow shot, then a step (js/auto.js).
+    const ids = settings.autoAb === 'on' ? (G.save.autoAbilities || []).filter(id => abilities().some(a => a?.id === id)) : null;
+    const c = autoChoice(settings, ids, G.save.autoConds || {}, idling());
+    if (c.stop) {
+      const portal = c.portal ? 'Go home' : 'Descend';
+      if (c.stop === 'explored') log(`This floor's explored. ${touchy ? `Tap ${portal}` : 'Press Enter'} to ${c.portal ? 'go home' : 'go down'}.`);
+      else if (c.stop === 'nothing') log('Nothing left to explore on this floor.');
+      draw(); autoStop(); return;
+    }
+    // An action the game turns down takes no turn, so trying it again would go
+    // on forever: take a plain step instead, or stop.
+    let done;
+    act(() => {
+      const step = st => st === 'enter' ? interact() : Array.isArray(st) && move(st[0], st[1]);
+      done = c.potion ? usePotion(c.potion) : c.ability ? useAbility(c.ability, c.dir) : c.shot ? shootAt(c.shot) : step(c.step);
+      if (!done && !c.step && G.run && !G.run.over) done = step(autoStep(idling()));
+    });
+    if (!done) { autoStop(); return; }
     // Careful: with an enemy in sight, one turn per press, like auto-walk stopping.
-    if (settings.auto === 'careful' && enemyInSight()) { autoStop(); return; }
+    if (!c.potion && settings.auto === 'careful' && enemyInSight()) { autoStop(); return; }
   }
   autoTimer = setTimeout(autoLoop, 40);
 }
@@ -1290,65 +1290,10 @@ function autoTarget() {
   if (!foes.length) return null;
   const next = foes.find(o => Math.max(Math.abs(o.x - r.p.x), Math.abs(o.y - r.p.y)) === 1);
   if (next) return next;
-  const at = new Set(foes.map(o => idx(o.x, o.y)));
-  const path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && r.seen[idx(x, y)] && (!monAt(x, y) || at.has(idx(x, y))), [r.p.x, r.p.y], foes.map(o => [o.x, o.y]));
+  const path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && r.seen[idx(x, y)], [r.p.x, r.p.y], foes.map(o => [o.x, o.y]));
   return path?.length ? monAt(...path.at(-1)) : null;
 }
 
-// The next step for Auto, as [dx, dy], or null when there's nothing to do.
-function autoStep() {
-  const r = G.run, m = r.map, idx = (x, y) => y * m.w + x;
-  const seen = (x, y) => r.seen[idx(x, y)], from = [r.p.x, r.p.y];
-  const foes = r.monsters.filter(o => r.vis[idx(o.x, o.y)]);
-  let path;
-  if (foes.length) {
-    const next = foes.find(o => Math.max(Math.abs(o.x - r.p.x), Math.abs(o.y - r.p.y)) === 1);
-    if (next) return [next.x - r.p.x, next.y - r.p.y];
-    // Monsters block the way, except the ones you're heading for.
-    const at = new Set(foes.map(o => idx(o.x, o.y)));
-    path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y) && (!monAt(x, y) || at.has(idx(x, y))), from, foes.map(o => [o.x, o.y]));
-  } else {
-    // Quest errands on this floor come before exploring on, and so before the stairs:
-    // hand what you've found to whoever's waiting on it (their '?'), pray at the
-    // Pilgrim's shrine, and meet anyone with a quest to give. Walking into someone
-    // talks to them; standing on the shrine, Enter prays.
-    const errand = r.onpc && r.objective?.got && seen(r.onpc.x, r.onpc.y) ? { at: r.onpc, talk: true }
-      : r.shrine && seen(r.shrine.x, r.shrine.y) ? { at: r.shrine }
-      : r.npc && seen(r.npc.x, r.npc.y) ? { at: r.npc, talk: true } : null;
-    const n = errand?.at, open = (x, y) => walkable(x, y) && seen(x, y) && !monAt(x, y);
-    if (errand?.talk) {
-      if (Math.max(Math.abs(n.x - r.p.x), Math.abs(n.y - r.p.y)) === 1) return [n.x - r.p.x, n.y - r.p.y];
-      path = straightPath(m.w, m.h, open, from, DIRS.map(([dx, dy]) => [n.x + dx, n.y + dy]).filter(([x, y]) => open(x, y)));
-    } else if (errand) {
-      if (r.p.x === n.x && r.p.y === n.y) return 'enter';
-      path = straightPath(m.w, m.h, open, from, [[n.x, n.y]]);
-    }
-  }
-  if (!path?.length && !foes.length) {
-    // Loot you've seen, and the edge of what you've seen (seen, walkable tiles
-    // with an unseen neighbour): head for whichever is nearest.
-    const edge = r.items.filter(o => seen(o.x, o.y)).map(o => [o.x, o.y]);
-    for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
-      if (!seen(x, y) || !walkable(x, y)) continue;
-      if (DIRS.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < m.w && ny < m.h && !seen(nx, ny); })) edge.push([x, y]);
-    }
-    const open = (x, y) => walkable(x, y) && seen(x, y) && !monAt(x, y);
-    if (edge.length) path = straightPath(m.w, m.h, open, from, edge);
-    // Explored and picked clean (or the rest is out of reach): head for the
-    // stairs, or the portal home, and stop on them. Going down is your call.
-    if (!path?.length) {
-      const goal = r.stairs && seen(r.stairs.x, r.stairs.y) ? r.stairs : r.portal;
-      if (!goal) { log('Nothing left to explore on this floor.'); draw(); return null; }
-      if (r.p.x === goal.x && r.p.y === goal.y) {
-        if (idling()) return 'enter'; // Idle takes the stairs, and the way home, itself
-        log(`This floor's explored. ${touchy ? `Tap ${r.portal === goal ? 'Go home' : 'Descend'}` : 'Press Enter'} to ${r.portal === goal ? 'go home' : 'go down'}.`); draw(); return null;
-      }
-      path = straightPath(m.w, m.h, open, from, [[goal.x, goal.y]]);
-    }
-  }
-  if (!path?.length) return null;
-  return [path[0][0] - r.p.x, path[0][1] - r.p.y];
-}
 
 // Shortest path over tiles you've seen, as straight as the walls allow.
 function findPath(tx, ty) {
@@ -1406,7 +1351,13 @@ function townPath(t, tx, ty) {
 // ---- end of a run ----
 
 let homeSpawn = null;
+// Idle's Repeat: whether the run that just ended was on Idle with Repeat on,
+// how many runs in a row so far, and the countdown to the next one.
+let repeatNext = false, repeatRuns = 0, repeatTimer = 0, repeatStart = false;
+function repeatStop() { clearTimeout(repeatTimer); repeatNext = false; repeatRuns = 0; }
 G.onEnd = kind => {
+  repeatNext = autoOn && idling() && settings.repeat === 'on';
+  if (repeatNext) repeatRuns++;
   draw(); // plays the last turn back before the summary shows
   // Then the screen wipes out (a checkerboard for an Escape Scroll) and the summary shows.
   setTimeout(() => {
@@ -1426,12 +1377,23 @@ function showEnd(kind) {
       : `Banked ${r.gold} gold${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.`}</p>
     ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.bag.length ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
-    <button class="big" id="home">Back to town</button></div>`;
+    ${repeatNext && lost ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
+    ${repeatNext && !lost ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. Back into ${esc(r.dungeon.name)} in <b id="rptn">3</b>.</p>` : ''}
+    <div class="row"><button class="big" id="home">Back to town</button>${repeatNext && !lost ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}</div></div>`;
   $('modal').hidden = false;
   $('home').focus();
+  if (!repeatNext || lost) { repeatStop(); return; }
+  const id = r.dungeonId;
+  let n = 3;
+  const tick = () => {
+    if (--n > 0) { const el = $('rptn'); if (el) el.textContent = n; repeatTimer = setTimeout(tick, 1000); return; }
+    repeatNext = false; $('modal').hidden = true; showTown('', homeSpawn); repeatStart = true; enterDungeon(id);
+  };
+  repeatTimer = setTimeout(tick, 1000);
 };
 $('modal').addEventListener('click', e => {
-  if (e.target.id === 'home') { $('modal').hidden = true; showTown('', homeSpawn); }
+  if (e.target.id === 'home') { repeatStop(); $('modal').hidden = true; showTown('', homeSpawn); }
+  if (e.target.id === 'stoprepeat') { repeatStop(); e.target.remove(); $("rptnote")?.remove(); $('home').focus(); }
   const b = e.target.closest('button');
   if (!b || !G.run) return;
   if (b.id === 'closebag') closeBag();
@@ -1564,6 +1526,9 @@ const SETTINGS = [
     ['careful', 'Careful', 'Same as On, but once an enemy is in sight it takes one turn per press.'],
     ['idle', 'Idle', 'Tap F or Auto once and it keeps going on its own: every floor, down the stairs, and home through the portal at the end. Tap again, or press any other key, to stop. It also stops if you fall. For a dungeon you know you can clear.'],
     ['off', 'Off', 'No Auto button, and F does nothing.']] },
+  { key: 'repeat', name: 'Repeat', options: [
+    ['off', 'Off', 'Idle stops at the end of the dungeon.'],
+    ['on', 'On', 'With Idle, a run that ends in a clear or an Escape Scroll goes home and straight back into the same dungeon, over and over, until you stop it or fall. What you find waits in your cottage.']] },
   { key: 'potHp', name: 'Health Potion', options: under([25, 40, 60], 'Auto never drinks one.', 'Auto drinks a Health Potion when your Health drops under this.') },
   { key: 'potMp', name: 'Mana Potion', options: under([10, 25, 50], 'Auto never drinks one.', 'In a fight, Auto drinks a Mana Potion when your mana drops under this.') },
   { key: 'escapeAt', name: 'Escape Scroll', options: under([15, 25], 'Auto never reads one.', 'When your Health drops under this, Auto reads an Escape Scroll as soon as no enemy can see you, and drinks Health Potions until then.') },
