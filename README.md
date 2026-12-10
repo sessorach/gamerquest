@@ -209,3 +209,4 @@ Settled the core design, then built a first playable dungeon run.
 - The town ticks once each time you come home, so a Repeat chain grows it as it runs.
 - The Guild Hall (needs Thornwick Grove): teachers who stay in town. The first is Old Wenna, who teaches the Apothecary once a Herbalist stands in town and you've drunk 30 potions, for 250 gold and 10 Contraband. What you pay is gone for good, and the class stays yours.
 - New class, the Apothecary: Salve, Field Brew (a potion once a floor), Acid Flask, Quick Draught (a potion without spending a turn, once a floor) and Panacea. Its passive makes potions do 50% more.
+- Text pass: the guide, the Menu, and several blurbs and quest lines were rewritten to read more naturally. The guide has a new section on Auto and Idle, and now mentions classes learned in town.

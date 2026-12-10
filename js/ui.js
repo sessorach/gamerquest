@@ -84,7 +84,7 @@ function townMove(dx, dy) {
   const p = placeAt(t, x, y), f = folkAt(t, x, y), b = buildingAt(t, x, y);
   t.msg = ''; t.say = null;
   if (p) { openPlace(p); return; }
-  if (b && defOf(b.id).guild) { openPlace({ id: 'guild', name: defOf(b.id).name, blurb: 'Teachers who never go underground. They want proof, and payment, before they take you on. What you pay is gone for good; what you learn stays.' }); return; }
+  if (b && defOf(b.id).guild) { openPlace({ id: 'guild', name: defOf(b.id).name, blurb: 'Teachers who never go underground. They\'ll want to see you\'ve done something first, and they want paying, but what they teach you stays yours even if the building comes down.' }); return; }
   if (b) { t.say = { x, y, name: defOf(b.id).name, text: buildingStatus(b) }; drawTown(); return; }
   if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the job board has the key." }; drawTown(); return; }
   // What townsfolk say goes over their heads until you move on. Someone with
@@ -176,7 +176,7 @@ function shopHtml() {
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span>
       <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}, carry ${potionCap(id)}</span></span>
       <button data-buy="${esc(id)}" ${s.gold < c.price ? 'disabled' : ''}>Buy · ${c.price}g</button></div>`).join('')}
-    <p class="muted small">You can carry ${Object.keys(cons).map(id => `${potionCap(id)} ${cons[id].name}${potionCap(id) === 1 ? '' : 's'}`).join(', ')} into a dungeon. Any more wait in your cottage, and you top up from there each time you set out. Potions you bring along are yours even if you fall. Anything you pick up on a run, gold and gear and quest items, only counts once you've carried it home, and an Escape Scroll gets you there early as long as nothing is looking at you when you read it. To sell gear, go through the stash in your cottage.</p>`;
+    <p class="muted small">You can carry ${Object.keys(cons).map(id => `${potionCap(id)} ${cons[id].name}${potionCap(id) === 1 ? '' : 's'}`).join(', ')} into a dungeon, and any more wait in your cottage to top you up each time you set out. Potions you bring along stay yours even if you fall. Anything you pick up on a run only counts once it's home, gold and gear and quest items alike, and an Escape Scroll gets you there early as long as nothing's looking at you when you read it. Gear is sold from the stash in your cottage.</p>`;
 }
 
 // ---- your cottage: a full-screen page ----
@@ -314,7 +314,7 @@ const KIND_NAMES = { ring: 'Ring' };
 function smithHtml() {
   const s = G.save, price = gamblePrice(s), last = s.stash.find(it => it.uid === s.smithLast);
   return `<h3>The smith <span class="muted">· item level ${smithIlvl(s)} · ${price}g a try</span></h3>
-    <p class="muted small">Pick a slot and pay. He brings out something for it, sight unseen. Better odds of magic and rare than a drop.</p>
+    <p class="muted small">Pick a slot and pay, and he brings out something for it, sight unseen. The odds of magic and rare are better than a drop's.</p>
     <div class="chips gamble">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${sl}" ${s.gold < price ? 'disabled' : ''}>${sl === "ring" ? "Ring" : SLOT_NAMES[sl]}</button>`).join('')}</div>
     ${last ? `<h3>Last one</h3><div class="gear">${itemHtml(last, '', compares(last))}</div>` : ''}`;
 }
@@ -336,45 +336,51 @@ function guideHtml() {
   const cap = D.tuning.potionCap || {}, tl = D.talents, per = tl.perTier ?? 3;
   const sec = (h, ps) => `<h3>${h}</h3>${ps.map(x => `<p>${x}</p>`).join('')}`;
   return `<div class="guidetext">` + sec('Controls', [
-      'Move with <kbd>WASD</kbd> or the arrow keys, and <kbd>Q</kbd> <kbd>E</kbd> <kbd>Z</kbd> <kbd>C</kbd> for the diagonals, or click or tap where you want to go. Walk into an enemy to hit it, or into a person to talk to them. <kbd>1</kbd>–<kbd>8</kbd> use your abilities and <kbd>Space</kbd> waits a turn.',
-      '<kbd>Enter</kbd> uses whatever you\'re standing on, whether that\'s the stairs down, the way home or a shrine. <kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll. <kbd>B</kbd> opens your bag. <kbd>N</kbd>, <kbd>J</kbd> and <kbd>L</kbd> fold up the minimap, your objectives and the log, and <kbd>O</kbd> opens this menu.',
-      'Hold <kbd>F</kbd> or the Auto button and the game plays for you: it fights anything in sight, explores, picks things up, and once the floor is done it walks you to the stairs. Let go to stop. Set Mode to Idle in the menu and one tap is enough: it plays the whole dungeon, takes the stairs and the way home, and stops if you fall or press a key. The menu also sets when Auto drinks a potion or reads an Escape Scroll. Under Auto abilities in the menu, you can also give it a list of abilities to use, in order, whenever they\'re ready and something\'s in range. Idle is a gamble at your own level. Monsters above your level hit harder and take longer to kill, and ones below you are softer, so a dungeon five levels under you is where Idle is safe. On a phone, press and hold any button on the bar to see what it does.'])
+      'Move with <kbd>WASD</kbd> or the arrow keys, using <kbd>Q</kbd> <kbd>E</kbd> <kbd>Z</kbd> <kbd>C</kbd> for the diagonals, or click or tap where you want to go. Walking into an enemy attacks it and walking into a person talks to them. <kbd>1</kbd>–<kbd>8</kbd> use your abilities, and <kbd>Space</kbd> waits a turn.',
+      '<kbd>Enter</kbd> uses whatever you\'re standing on, whether that\'s the stairs down, the way home or a shrine. <kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll. <kbd>B</kbd> opens your bag. If the minimap, your objectives or the log are in the way, <kbd>N</kbd>, <kbd>J</kbd> and <kbd>L</kbd> fold them up, and <kbd>O</kbd> opens this menu.',
+      'On a phone, press and hold any button on the bar to see what it does.'])
+    + sec('Auto and Idle', [
+      'Hold <kbd>F</kbd>, or the Auto button, and the game plays for you. It fights whatever\'s in sight, explores, picks things up and heads for the stairs once the floor is done, and it stops the moment you let go.',
+      'Idle goes further. With Mode set to Idle in this menu, one tap plays the whole dungeon, stairs and the way home included, and it keeps going until you fall or press a key. Turn Repeat on as well and it goes straight back in for another run when it\'s done, which is how you farm a dungeon you\'ve outgrown.',
+      'Left alone, Auto only swings your weapon. Under Abilities in the menu you can give it a list to work down instead, and the settings next to it decide when it drinks a potion and when it gives up and reads an Escape Scroll.',
+      'How safe any of this is comes down to levels. Monsters above your level hit harder and take longer to kill, while ones below you go down easier, so idling a dungeon you\'ve only just cleared is a gamble. Five levels past its top, it\'s safe.'])
     + sec('Health and mana', [
-      'Health doesn\'t come back on its own. Potions, heals and a few talents are all you get.',
-      'Mana comes back a little each time you take the stairs down or level up. The rest comes from engine classes. A Warrior makes mana by getting hit, a Rogue by killing up close, an Esotericist by using things it hasn\'t used lately. Staves and a few abilities give a little too. Waiting never makes any.',
-      'Guard takes damage before your Health does.'])
+      'Health doesn\'t come back on its own. Everything you get back comes from potions, heals and a handful of talents.',
+      'Mana comes back a little each time you go down the stairs or level up, and the rest is what engine classes are for. A Warrior gets mana from being hit, a Rogue from killing things up close, and an Esotericist from using abilities it hasn\'t used lately. Staves and a few abilities give a little too. Waiting never does.',
+      'Guard takes hits before your Health does.'])
     + sec('Fighting', [
-      'Armor knocks a share off every hit you take, up to 60%. Monsters above your level get more of each hit through, and every hit does at least 1.',
-      `A Spell is any ability that does its own damage instead of swinging your weapon. Spells are tagged in their tooltips, and anything that boosts spells boosts those. Spell damage is a separate stat that comes from gear and from levels in the casting classes: ${andList(Object.values(D.classes).filter(c => c.perLevel?.spell).map(c => `the ${c.name}`))}. It adds to spells, and to any heal, Guard or Burning an ability gives.`,
-      'A Burning enemy takes damage every turn until the fire goes out. A dazed one loses its next turn. A Rooted one can\'t move, but it can still hit you if you\'re next to it. A Bleeding one loses a little Health every turn for a few turns.',
-      'Elites have a name, a couple of special powers and a few followers. They\'re tougher than the monsters around them and drop better loot. Every dungeon has a boss at the bottom.'])
+      'Armor knocks a share off every hit you take, up to 60%. It does less against monsters above your level. Whatever your armor, every hit does at least 1.',
+      `Anything that does its own damage instead of swinging your weapon is a Spell, and its tooltip says so. Boosts to spells apply to those. Spell damage is a stat of its own that you get from gear and from levels in ${andList(Object.values(D.classes).filter(c => c.perLevel?.spell).map(c => `the ${c.name}`))}, and it adds to Spells as well as to any heal, Guard or Burning an ability gives.`,
+      'A Burning enemy takes damage every turn until the fire goes out, and a dazed one loses its next turn. Rooted enemies can\'t move, though they\'ll still hit you if you\'re standing next to them. Bleeding takes a little Health every turn for a few turns.',
+      'Elites have a name, a couple of special powers and a few followers of their own kind. Short of the boss, they\'re the toughest thing on a floor, and they drop better loot to match.'])
     + sec('Gear', [
-      'Changing gear in your bag is free, and the dungeon waits while it\'s open.',
-      'You may put a spare one-handed weapon in your off hand. If you do, every basic attack and weapon ability hits twice, the second time with the off hand for 40% of its damage. Each hit can crit. Armor counts against each hit too, so two small hits do less to a well-armored enemy than one big one.',
-      'Two-handed weapons take both hands. A greataxe or maul lands one much bigger hit, and a staff is for casters. A tome in the off hand is a smaller dose of what a staff does. A bow turns your basic attack into a shot at any enemy in sight and in range, as long as no wall or bush is in the way.',
-      'Gear is normal, magic, rare or unique. At the market, the smith gambles: pick a slot, pay, and see what he brings out. Same price every time, and better odds than a drop.'])
+      'You can change gear for free whenever your bag is open. The dungeon waits.',
+      'You may put a spare one-handed weapon in your off hand. If you do, every basic attack and weapon ability hits twice, the second time with the off hand for 40% of its damage. Each hit rolls its own crit, but armor counts against each one as well, so two small hits do less to a well-armored enemy than one big one.',
+      'A two-handed weapon takes both hands. Greataxes and mauls land one much bigger hit, staves are for casters, and a tome in the off hand is a smaller dose of what a staff does. A bow turns your basic attack into a shot at any enemy you can see within range, as long as no wall or bush is in the way.',
+      'Gear comes as normal, magic, rare or unique. The smith at the market doesn\'t keep a shelf. You pick a slot and pay, and he brings out whatever he\'s got for it, at the same price every time and with better odds than a drop.'])
     + sec('Classes', [
-      'The Adventurer is always with you, and its level is your character level. Every other class comes from a quest. You get a class slot for each dungeon you\'ve cleared, up to 3, and you choose what goes in them at the training hall.',
-      'XP is split evenly between the classes in your slots, while your character level gets all of it. A class learns new abilities as it levels, and you pick which ones go on your bar at the training hall.'])
+      'The Adventurer is always with you and its level is your character level. The other classes come from two places. Each dungeon has one to earn, usually through a quest from someone in town, and a few teachers will take you on for a price once you\'ve put up a building for them. You get a class slot for each of your first three dungeon clears, and you choose what goes in them at the training hall.',
+      'XP is split evenly between the classes in your slots, while your character level gets all of it. A class learns new abilities as it levels up, and you choose which ones go on your bar.'])
     + sec('Talents', [
-      `Talent points start at character level ${tl.firstLevel} and keep coming until you have ${tl.maxPoints} at level ${D.tuning.maxLevel}. You spend them in the Adventurer's tree and in the trees of the classes in your slots.`,
-      `Each tree has 7 tiers. A tier opens once you've spent ${per} points per tier above it in that tree (${per} for tier 2, ${2 * per} for tier 3, and so on) and the class has reached the level it shows. Every tier past the first has a milestone talent that's yours for free the moment the tier opens. Tier 7's is the capstone. The milestones in tiers 4 and 5 change how you play, and most of them work with every class you have, so a Warrior's Blood Price pays for a Mage's spells too.`,
-      `${tl.maxPoints} points takes one tree to its capstone with plenty left over, but never two. ${per} points in a class is enough for its first milestone, which is often reason enough to bring it along. Changing talents in town is free.`])
+      `Talent points start at character level ${tl.firstLevel} and keep coming until you have ${tl.maxPoints} at level ${D.tuning.maxLevel}. They all come out of one pool, which you spend in the Adventurer's tree and in the trees of whatever classes are in your slots.`,
+      `Each tree has 7 tiers. To open a tier you need ${per} points spent per tier above it in that tree, so ${per} for tier 2 and ${6 * per} for tier 7, and the class has to be at the level the tier shows. Every tier past the first comes with a milestone talent that's free the moment it opens. Tier 7's is the capstone.`,
+      'The milestones in tiers 4 and 5 are the ones that change how you play. Most of them work with every class you have, so a Warrior\'s Blood Price will pay for a Mage\'s spells.',
+      `${tl.maxPoints} points take one tree to its capstone with plenty left over, but never two. ${per} points in a class gets you its first milestone, and that alone is often reason enough to bring it along. Changing talents is free in town.`])
     + sec('Dungeons', [
-      'Each dungeon is a few floors deep with a boss at the bottom. Beat the boss and it\'s cleared, and the next one opens.',
-      'Expect a new dungeon to take a couple of tries. If it\'s too much, read an Escape Scroll and go home, or spend a few runs in an earlier dungeon levelling up and finding better gear. An Escape Scroll takes you home with everything you\'ve found, but only when no enemies are in sight.',
-      'If you fall, you lose the gold, gear and quest items you found on that run. You keep your XP, and quests and jobs keep their progress.'])
+      'Each dungeon is a few floors deep with a boss at the bottom. Beat the boss and the dungeon is cleared, and the next one opens up.',
+      'Expect a new dungeon to take a couple of tries. When a run is going badly, read an Escape Scroll and go home with what you\'ve found, which works as long as no enemies are in sight. When it keeps going badly, a few runs in an earlier dungeon will level you up and find you better gear.',
+      'If you fall, the gold, gear, supplies and quest items from that run are lost. You keep your XP. Quests and jobs keep their progress too.'])
     + sec('Town', [
-      `Your cottage holds your gear and your spare potions. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon. The rest wait on the cottage shelf and top you up each time you head out. Anything you find on a run, you keep.`,
-      'The training hall is where you set up your classes, ability bar and talents. The market sells potions and gear, and the job board beside it has hunts and clearing jobs that pay gold and XP. Anyone in town with a ! over their head wants something from you.'])
+      `Your cottage holds your gear and your spare potions. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest wait on the shelf to top you up the next time you head out. Anything you find on a run, you keep.`,
+      'The training hall is where you set up your classes, your ability bar and your talents. The market has potions and the smith, and the job board next to it has hunts and clearing jobs that pay gold and XP. Anyone with a ! over their head wants something from you.'])
     + sec('Building', [
-      'Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein, and so on. They come home with you like gold, and a fall loses them.',
-      `Once you've cleared the Goblin Warren, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. Each costs gold and supplies. Some you can have as many of as you like, like gardens and lanterns; others only one.`,
-      'What\'s next to a building, on any of the eight tiles around it, changes how well it works. A Well speeds up the gardens beside it, a Lantern helps anything, and a noisy Salvager slows gardens down. When you\'re placing one, the map shows where it can go and how well it would work there.',
-      'Pick a building you\'ve put up to move it, which is free, or take it down, which gives back everything it cost. Nothing you build is a mistake for good.',
-      'The town works each time you come home from a run, however it ended: gardens grow potions, the Counting House pays interest. Other buildings change how you play: the Training Yard teaches your benched classes, the Watchtower keeps an Idle Repeat chain going past a fall, and the Salvager breaks unwanted gear into supplies on Idle.'])
+      'Every dungeon drops a supply of its own, Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. They come home with you like gold does, which means a fall loses them too.',
+      `Once you've cleared the Goblin Warren, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. Each one costs gold and supplies. You can have as many gardens, Wells and Lanterns as you like, but most buildings are one of a kind.`,
+      'What stands on the eight tiles around a building changes how well it works. A Well speeds up the gardens beside it, a Lantern helps anything, and a noisy Salvager slows gardens down. While you\'re placing one, the map shows where it fits and how well it would work there.',
+      'You can pick up a building and move it for free, or take it down and get back everything it cost. Nothing you build is a mistake for good.',
+      'The town gets on with things each time you come home from a run, however the run ended. Gardens grow potions and the Counting House pays interest. Other buildings change how you play instead. The Training Yard teaches your benched classes, the Watchtower keeps an Idle Repeat chain going past a fall, and the Guild Hall has teachers for classes you won\'t find in any dungeon.'])
     + sec('Saving', [
-      'The game saves as you go, every turn in a dungeon included. That means a fall is saved the moment it happens, so reloading won\'t get you out of one. To switch or delete save slots, use Save slots in town.']) + `</div>`;
+      'The game saves as you go, every turn in a dungeon included. A fall is saved the moment it happens, so reloading won\'t get you out of one. To switch characters or delete one, use Save slots in town.']) + `</div>`;
 }
 
 function itemHtml(it, buttons = '', note = '') {
@@ -572,7 +578,7 @@ function guildHtml() {
   const cost = Object.entries(tc.cost).map(([k, n]) => `<li class="${have(k) >= n ? 'good' : ''}">${have(k) >= n ? '✓' : '·'} ${n} ${esc(k === 'gold' ? 'gold' : supplyName(k))} <span class="muted">(you have ${have(k)})</span></li>`).join('');
   const act = known ? `<div class="note small">You know this one. Put it in a slot at the training hall.</div>`
     : `<div class="row"><button class="big" data-learn="${esc(id)}" ${canLearn(s, id) ? '' : 'disabled'}>Learn the ${esc(c.name)}</button>
-      <span class="muted small">Paid for good, even if the Guild Hall comes down.</span></div>`;
+      <span class="muted small">You don't get the payment back.</span></div>`;
   return `<div class="hcols two"><div><h3>Teachers</h3><div class="hlist">${list}</div>
       <p class="muted small">More teachers will come as the town grows.</p></div>
     <div><h3>${esc(tc.teacher)} <span class="muted">· ${esc(c.name)}</span></h3><p>${esc(tc.pitch)}</p>
@@ -709,7 +715,7 @@ function talentsHtml(charLvl, pick) {
   const why = s.testTalents ? 'Testing: the full pool is on.'
     : charLvl < D.talents.firstLevel ? `Your first point comes at character level ${D.talents.firstLevel}.` : `Points come steadily from character level ${D.talents.firstLevel}, up to ${D.talents.maxPoints} at level ${D.tuning.maxLevel}.`;
   return `<h3>Talents <span class="muted">· ${left} of ${total} points left</span>${spentAll(s) ? ' <button class="link" data-tresetall="1">Reset all</button>' : ''}</h3>
-    <p class="muted small">${why} Every tree draws on the same points. Each tier opens once you've spent 3 points per tier above it in that tree (3 for tier 2, up to 18 for tier 7), and at a level. The talent marked Milestone in each tier is free: it's yours as soon as the tier opens. That's enough to take one tree to its capstone and another five tiers deep, but never two capstones. Changing your mind is free, as long as you're in town.</p>
+    <p class="muted small">${why} Every tree draws on the same points. A tier opens once you've spent 3 points per tier above it in that tree, 3 for tier 2 and up to 18 for tier 7, and the class has reached the level it shows. The talent marked Milestone in each tier is free as soon as the tier opens. That's enough to take one tree to its capstone and another five tiers deep, but never two capstones. Changing your mind is free while you're in town.</p>
     <label class="row small"><input type="checkbox" id="testtalents" ${s.testTalents ? 'checked' : ''}> Testing: give me all ${D.talents.maxPoints} points</label>
     ${later}${idle ? `<p class="note small">Put ${esc(D.classes[shown].name)} in a slot to spend points here.</p>` : ''}${trees}`;
 }
@@ -940,7 +946,7 @@ function draw() {
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
       <small>${runSub(a)}</small>${onceLeft(a) <= 0 ? '<em title="Back on the next floor">0</em>' : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
-    <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found. Only works with no enemies in sight."' : ''}><kbd>${esc(c.key)}</kbd>
+    <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found, as long as no enemies are in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
     (settings.auto === 'off' ? '' : `<button class="ab item${autoOn ? ' on' : ''}" data-auto="1"><kbd>F</kbd><b>${idling() ? 'Idle' : 'Auto'}</b></button>`) +
@@ -1241,7 +1247,7 @@ function tipFor(b) {
     return `<b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>${abilityNumbers(a, G.stats) ? `<div class="nums">${esc(abilityNumbers(a, G.stats))}</div>` : ''}`;
   }
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
-    const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found. Only works with no enemies in sight.';
+    const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found, as long as no enemies are in sight.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
   if (b.dataset.bag) return '<b>Bag</b><div>What you have equipped and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
   if (b.dataset.auto) return `<b>Auto</b><div>${idling() ? 'Tap it' : 'Hold it down'} to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. ${idling() ? ' Idle mode: tap once to start and again to stop. It takes the stairs and the way home by itself, and any other key stops it.' : 'Let go to stop.'}${settings.auto === 'careful' ? ' With an enemy in sight it takes one turn per press (Careful, in the Menu).' : ''}${settings.autoAb === 'on' ? ' It uses the abilities on your Auto abilities list first.' : ''}</div>`;
@@ -1750,27 +1756,27 @@ $('bar').addEventListener('click', e => {
 const under = (ns, never, help) => [['off', 'Never', never], ...ns.map(n => [String(n), `Under ${n}%`, help])];
 const SETTINGS = [
   { key: 'auto', name: 'Mode', options: [
-    ['on', 'On', 'Hold F or the Auto button and it plays until you let go.'],
-    ['careful', 'Careful', 'Same as On, but once an enemy is in sight it takes one turn per press.'],
-    ['idle', 'Idle', 'Tap F or Auto once and it keeps going on its own: every floor, down the stairs, and home through the portal at the end. Tap again, or press any other key, to stop. It also stops if you fall. For a dungeon you know you can clear.'],
+    ['on', 'On', 'Hold F or the Auto button, and it plays until you let go.'],
+    ['careful', 'Careful', 'Like On, except that once an enemy is in sight it takes one turn per press.'],
+    ['idle', 'Idle', 'Tap F or Auto once and it keeps going by itself, down every floor and home through the portal at the end. Tapping again or pressing any other key stops it, and so does a fall. Best kept for a dungeon you know you can clear.'],
     ['off', 'Off', 'No Auto button, and F does nothing.']] },
   { key: 'repeat', name: 'Repeat', options: [
-    ['off', 'Off', 'Idle stops at the end of the dungeon.'],
-    ['on', 'On', 'With Idle, a run that ends in a clear or an Escape Scroll goes home and straight back into the same dungeon, over and over, until you stop it or fall. What you find waits in your cottage.']] },
-  { key: 'potHp', name: 'Health Potion', options: under([25, 40, 60], 'Auto never drinks one.', 'Auto drinks a Health Potion when your Health drops under this.') },
-  { key: 'potMp', name: 'Mana Potion', options: under([10, 25, 50], 'Auto never drinks one.', 'In a fight, Auto drinks a Mana Potion when your mana drops under this.') },
-  { key: 'escapeAt', name: 'Escape Scroll', options: under([15, 25], 'Auto never reads one.', 'When your Health drops under this, Auto reads an Escape Scroll as soon as no enemy can see you, and drinks Health Potions until then.') },
+    ['off', 'Off', 'Idle stops when the dungeon is done.'],
+    ['on', 'On', 'On Idle, a run that ends in a clear or an Escape Scroll heads home and goes straight back into the same dungeon. It keeps that up until you stop it or fall, and whatever you find waits in your cottage.']] },
+  { key: 'potHp', name: 'Health Potion', options: under([25, 40, 60], 'Auto never drinks one.', 'Auto drinks a Health Potion once your Health drops under this.') },
+  { key: 'potMp', name: 'Mana Potion', options: under([10, 25, 50], 'Auto never drinks one.', 'In a fight, Auto drinks a Mana Potion once your mana drops under this.') },
+  { key: 'escapeAt', name: 'Escape Scroll', options: under([15, 25], 'Auto never reads one.', 'Once your Health drops under this, Auto reads an Escape Scroll the first moment nothing can see you, drinking Health Potions until then.') },
   { key: 'arrow', name: 'Target arrow', options: [
     ['off', 'Off', 'No arrow.'],
-    ['on', 'On', 'A small arrow over the enemy Auto would go for next. With a bow that\'s the nearest one you can shoot. Otherwise it\'s one next to you, or the nearest one it would walk up to.']] },
+    ['on', 'On', 'A small arrow over whichever enemy Auto would go for next. With a bow that\'s the nearest one you can shoot, and otherwise it\'s one next to you or the nearest one it would walk up to.']] },
   { key: 'autoAb', name: 'Abilities', options: [
     ['off', 'Off', 'Auto only walks and swings your weapon.'],
-    ['on', 'On', 'Each turn, Auto uses the first ability on your list that\'s ready and has something to do, and walks and swings when none does.']],
+    ['on', 'On', 'Each turn Auto uses the first ability on your list that\'s ready and has something to do. When none does, it walks and swings.']],
     extra: '<button id="openautoabs">Choose abilities</button>' },
   { key: 'salvage', name: 'Salvage', show: s => hasBuilding(s, 'salvager'), options: [
     ['off', 'Off', 'Everything you find on Idle comes home.'],
-    ['normal', 'Normal', 'On Idle, the Salvager breaks plain gear into the dungeon\'s supply when you get home.'],
-    ['magic', 'Normal and magic', 'On Idle, the Salvager breaks plain and magic gear into the dungeon\'s supply when you get home. Rares and uniques always come home.']] },
+    ['normal', 'Normal', 'When you get home from Idle, the Salvager breaks plain gear down into that dungeon\'s supply.'],
+    ['magic', 'Normal and magic', 'When you get home from Idle, the Salvager breaks plain and magic gear down into that dungeon\'s supply. Rares and uniques always come home whole.']] },
 ];
 function openSettings() {
   autoStop(); walking = null; settingsOpen = true; $('tip').hidden = true;
@@ -1797,7 +1803,7 @@ function autoAbsHtml() {
     ${list.includes(a.id) ? `<br><button class="linkish small ${conds[a.id] && Object.values(conds[a.id]).some(Boolean) ? 'set' : ''}" data-abwhen="${esc(a.id)}">When: ${esc(when(a))}</button>` : ''}</span>
     ${i >= 0 ? `<button class="chip" data-abup="${esc(a.id)}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} up">↑</button><button class="chip" data-abdown="${esc(a.id)}" ${i === used.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} down">↓</button>` : ''}
     <button class="chip ${list.includes(a.id) ? 'on' : ''}" data-abtoggle="${esc(a.id)}">${list.includes(a.id) ? 'On' : 'Off'}</button></div>${list.includes(a.id) && whenOpen === a.id ? condRow(a) : ''}`;
-  return `<p class="muted small">Auto goes down the abilities that are on and uses the first one that's ready and has a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. Tap When under one to give it conditions, like Health under 50%, or no enemies in sight for a heal between fights. Auto skips it unless every one holds. It only uses what's on your bar, and moves like Blink aren't listed. This list belongs to this character.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now: switch them on in the Menu.'}</p>
+  return `<p class="muted small">Auto works down the abilities that are on and uses the first one that's ready with a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. Tap When under any of them to add conditions. Health under 50% is a common one, or no enemies in sight for a heal you'd rather save for between fights. Auto skips the ability unless every condition holds. It only uses what's on your bar, moves like Blink aren't listed, and this list belongs to this character alone.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now, so switch them on in the Menu first.'}</p>
     <h3>On your bar</h3>
     ${used.map((a, i) => row(a, i)).join('')}${used.length && barOff.length ? '<div class="abgap"></div>' : ''}${barOff.map(a => row(a, -1)).join('')}
     ${barIds.length ? '' : '<p class="muted small">Nothing on your bar yet.</p>'}

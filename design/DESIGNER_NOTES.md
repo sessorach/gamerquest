@@ -2207,3 +2207,12 @@ The designer's list, all done:
   potions). Abilities can now be once a floor (`floorOnce`). A career count
   of potions drunk is kept in `s.lifetime`. Plans and a list of building
   ideas for review are in design/TOWN_AND_IDLE.md.
+- **Web-voice pass (designer request).** "Redo all the text we haven't
+  manually updated to better match the default Web Voice, to make it a bit
+  more natural." Rewritten: the guide (new "Auto and Idle" section; classes
+  now say they come from dungeons and from town teachers), the Menu's
+  setting descriptions, the Auto abilities and talents explainers, the
+  market and smith notes, the Guild Hall blurb, some building and class
+  blurbs, and four quest lines. Checked with the voice repo's rhythm tool.
+  Lines the designer wrote and NPC dialogue were left as they are. The
+  Galecrown Spire blurb lost "You climb this one.", which isn't true yet.

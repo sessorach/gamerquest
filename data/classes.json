@@ -92,7 +92,7 @@
     "perLevel": {"mana": 0.04727, "spell": 0.02364},
     "passive": {"healing": 0.2},
     "passiveText": "Your abilities heal 20% more.",
-    "role": "Keeps you alive: heals, Guard, healing over time, and a spirit that catches you when you fall. It does no damage of its own, so pair it with a class that does. Spell damage from any class makes its heals bigger.",
+    "role": "Keeps you alive with heals, Guard, healing over time and a spirit that catches you when you fall. It has no damage of its own, so pair it with something that does. Spell damage from any class makes its heals bigger.",
     "abilities": [
       {"id": "mend", "name": "Mend", "level": 1, "mana": 5, "cooldown": 0, "shape": "self", "heal": 8,
         "desc": "Heal {heal} Health, plus your spell damage." },
@@ -139,7 +139,7 @@
     "role": "Gets in close, kills things and gets mana for it. It has nothing to heal or protect itself with, so bring a class that does, or kill fast enough that it doesn't matter.",
     "abilities": [
       {"id": "backstab", "name": "Backstab", "level": 1, "mana": 2, "cooldown": 0, "shape": "melee", "power": 1.4, "unaware": 2,
-        "desc": "Hit an adjacent enemy for {pct}% weapon damage, or double that if it isn't paying attention to you: asleep, stunned, Rooted, or busy with one of your summons." },
+        "desc": "Hit an adjacent enemy for {pct}% weapon damage, or double that if it isn't paying attention to you, which means asleep, stunned, Rooted or busy with one of your summons." },
       {"id": "shadowstep", "name": "Shadowstep", "level": 6, "mana": 3, "cooldown": 8, "shape": "step", "range": 5,
         "desc": "Step behind an enemy up to {range} tiles away. It loses track of you until your next hit, so a Backstab does double damage." },
       {"id": "markdeath", "anim": "knife", "name": "Mark for Death", "level": 11, "mana": 3, "cooldown": 10, "shape": "line", "range": 7, "mark": {"turns": 8, "pct": 25},
@@ -246,7 +246,7 @@
     "passive": {"potionPower": 0.5},
     "passiveText": "Your potions do 50% more.",
     "town": true,
-    "role": "Healing from potions, and potions made on the spot. Turns gold into staying alive, so it suits a build with no engine that lives on its pack. Learned at the Guild Hall, not in a dungeon.",
+    "role": "Heals with potions, including ones it brews on the spot. It turns gold into staying alive, which suits a build with no engine that lives out of its pack. You learn it at the Guild Hall, not in a dungeon.",
     "abilities": [
       {"id": "salve", "name": "Salve", "level": 1, "mana": 4, "cooldown": 6, "shape": "self", "regen": {"amount": 2, "turns": 5},
         "desc": "Heal {regen.amount} Health a turn for {regen.turns} turns. Your spell damage adds to the total, spread over those turns."},
