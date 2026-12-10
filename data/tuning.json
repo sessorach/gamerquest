@@ -8,8 +8,8 @@
   "stairsHeal": 0.25,
   "stairsMana": 0.15,
   "xpCurve": [
-    8,
-    12
+    44,
+    66
   ],
   "viewRadius": 8,
   "dropChance": 0.063,

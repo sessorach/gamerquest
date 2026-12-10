@@ -968,8 +968,9 @@ export function autoAbilityPick(ids, conds = {}) {
     const a = st.abilities.find(x => x.id === id);
     if (!a || a.locked || r.cds[a.id] > 0 || r.kcds[a.id] > 0 || !affordable(a)) continue;
     if (!autoCondsOk(conds[id], foes.length)) continue;
-    // Blood Price: don't pay Health below half.
-    if (r.mana < a.mana && r.hp - Math.ceil(a.mana - r.mana) * (tal().bloodPrice || 0) < st.maxHp / 2) continue;
+    // Blood Price: pay Health only in a fight, never below half, and never for a heal
+    // (paying Health to get it back would go round forever).
+    if (r.mana < a.mana && (a.heal || !foes.length || r.hp - Math.ceil(a.mana - r.mana) * (tal().bloodPrice || 0) < st.maxHp / 2)) continue;
     switch (a.shape) {
       case 'line': case 'ball': case 'step': {
         // A root on its own (Entangle) holds back the second enemy coming, never the nearest: that one you fight.

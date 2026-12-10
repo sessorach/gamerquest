@@ -4,6 +4,11 @@ import { fixOldGear } from './gear.js';
 
 const LEGACY = 'gamerquest-save-v1', key = n => `gamerquest-slot-${n}`;
 export const SLOTS = 3;
+// How far the XP curve (tuning.xpCurve) has been stretched since saves began:
+// 5.5 since the slower pacing (2026-12-10), when every level came to need 5.5 times
+// the XP. A save from before has its XP stretched the same way on load, so it
+// keeps its levels.
+const XP_SCALE = 5.5;
 let slot = 1;
 export const useSlot = n => { slot = n; };
 
@@ -28,6 +33,7 @@ export function newSave() {
     potions: { health: 4, mana: 1, escape: 0 }, // no gold to start, so the potions the old 30 gold bought come with you
     xp: { adventurer: 0 },
     totalXp: 0,
+    xpScale: XP_SCALE, // see XP_SCALE
     // You start as only an Adventurer; dungeon clears unlock classes.
     unlocked: [],
     active: [],
@@ -81,8 +87,10 @@ export function loadSave(n = slot) {
       delete m.qitems;
       delete m.tracker; // was always on; now it starts hidden on phones
       // XP is whole numbers now; older saves could hold fractions.
-      m.totalXp = Math.round(m.totalXp || 0);
-      for (const id in m.xp) m.xp[id] = Math.round(m.xp[id]);
+      const k = XP_SCALE / (m.xpScale || 1);
+      m.xpScale = XP_SCALE;
+      m.totalXp = Math.round((m.totalXp || 0) * k);
+      for (const id in m.xp) m.xp[id] = Math.round(m.xp[id] * k);
       // Gear that regenerated mana becomes max-mana gear (see fixOldGear).
       const r = m.run;
       [...Object.values(m.equip || {}), ...(m.stash || []), ...(m.smith?.stock || []),

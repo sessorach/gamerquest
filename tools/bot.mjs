@@ -186,6 +186,7 @@ function turn() {
 // stop (nothing it knows to do), the bot plays that turn itself and counts it.
 const IDLE = process.env.IDLE, A = IDLE ? await import(ROOT + 'js/auto.js') : null;
 const IDLESET = { potHp: process.env.POTHP || '40', potMp: process.env.POTMP || 'off', escapeAt: process.env.ESCAPEAT || 'off' };
+const IDLECONDS = JSON.parse(process.env.IDLECONDS || '{}'); // IDLECONDS='{"mend":{"hp":50}}': Auto conditions
 let IDLESTOPS = 0, IDLEREFUSED = 0, STOPWHY = {}, PLAYIDLE = !!IDLE && !process.env.IDLECMP;
 // IDLECMP=3 (with IDLE): the career itself is played normally, but on arriving at each
 // dungeon the same character, from the same save, tries it 3 times played normally and
@@ -206,7 +207,7 @@ function idleCompare(d, prev) {
 }
 function idleTurn() {
   const ids = IDLE === 'none' ? [] : IDLE.split(','), st = G.stats;
-  const c = A.autoChoice(IDLESET, ids.filter(id => st.abilities.some(a => a.id === id && !a.locked)), {}, true);
+  const c = A.autoChoice(IDLESET, ids.filter(id => st.abilities.some(a => a.id === id && !a.locked)), IDLECONDS, true);
   if (c.stop) { IDLESTOPS++; STOPWHY[c.stop] = (STOPWHY[c.stop] || 0) + 1; return turn(); }
   TURNS++;
   const ok = c.potion ? g.usePotion(c.potion) : c.ability ? g.useAbility(c.ability, c.dir) : c.shot ? g.shootAt(c.shot) : c.step === 'enter' ? g.interact() : g.move(...c.step);
@@ -345,6 +346,42 @@ if (process.env.CAREER) {
   const order = []; for (let d = Object.keys(D.dungeons).find(id => !D.dungeons[id].requires); d; d = Object.keys(D.dungeons).find(id => D.dungeons[id].requires === d)) order.push(d);
   const stats = Object.fromEntries(order.map(d => [d, { runs: [], first: { death: 0, victory: 0, timeout: 0 }, deathFloor: {}, lvl: [], cls: [], stuck: 0, pots: [], killxp: 0, claimxp: 0, questxp: 0, xp0: 0, xp1: 0 }]));
   const BUILDS = process.env.BUILDS ? process.env.BUILDS.split(';') : null;
+  // PACE=1: the slower loop. Each new dungeon is tried by hand; after a failed try the
+  // character farms the dungeon before it on Idle (FARM runs, default 2) and tries again.
+  // Once it's cleared, the character farms it on Idle until it reaches the next
+  // dungeon's lowest level, then moves on. Every run counts toward the dungeon being
+  // worked on. Needs IDLE (the Auto list).
+  if (process.env.PACE) {
+    const FARM = +(process.env.FARM || 2), CAP = +(process.env.CAP || 80), PS = {};
+    for (let c = 0; c < CAMPAIGNS; c++) {
+      G.save = newSave(); G.save.quests.warren = 'active';
+      for (let i = 0; i < order.length; i++) {
+        const d = order[i], next = order[i + 1], prev = order.slice(0, i).filter(x => G.save.clears[x]).at(-1);
+        const ps = (PS[d] ||= { runs: [], hand: [], farmPrev: [], farmHere: [], idleDeaths: 0, idleRuns: 0, arrive: [], leave: [], stuck: 0 });
+        ps.arrive.push(g.levelFor(G.save.totalXp || 0));
+        let runs = 0, hand = 0, fp = 0, fh = 0;
+        const go = (dun, idle) => { fillSlots(); prep(); PLAYIDLE = idle; const res = run(dun); PLAYIDLE = false; runs++;
+          if (idle) { ps.idleRuns++; if (res.ended !== 'victory') ps.idleDeaths++; } return res; };
+        while (!G.save.clears[d] && runs < CAP) {
+          hand++; if (go(d, false).ended === 'victory') break;
+          for (let k = 0; k < FARM && prev; k++) { fp++; go(prev, true); }
+        }
+        if (!G.save.clears[d]) { ps.stuck++; G.save.clears[d] = 1; }
+        const need = next ? D.dungeons[next].levels[0] : 0;
+        while (next && g.levelFor(G.save.totalXp || 0) < need && runs < CAP) { fh++; go(d, true); }
+        ps.runs.push(runs); ps.hand.push(hand); ps.farmPrev.push(fp); ps.farmHere.push(fh); ps.leave.push(g.levelFor(G.save.totalXp || 0));
+        for (const [id, st] of Object.entries(G.save.quests)) if (st === 'ready') g.handIn(id);
+      }
+    }
+    const avg = a => a.length ? (a.reduce((s, x) => s + x, 0) / a.length).toFixed(1) : '-';
+    console.log(`PACE build ${BUILD.join(',')} · Idle list ${IDLE} · XP curve ${D.tuning.xpCurve} · ${CAMPAIGNS} characters`);
+    console.log('dungeon      levels  arrive leave  runs  =hand +farm before +farm here   idle deaths  stuck');
+    let tot = 0;
+    for (const d of order) { const p = PS[d], L = D.dungeons[d].levels; tot += +avg(p.runs);
+      console.log(`${d.padEnd(12)} ${(L[0] + '-' + L[1]).padEnd(7)} ${avg(p.arrive).padEnd(6)} ${avg(p.leave).padEnd(6)} ${avg(p.runs).padEnd(5)} ${avg(p.hand).padEnd(5)} ${avg(p.farmPrev).padEnd(12)} ${avg(p.farmHere).padEnd(11)} ${(p.idleRuns ? Math.round(100 * p.idleDeaths / p.idleRuns) + '%' : '-').padEnd(12)} ${p.stuck}`); }
+    console.log('total runs', tot.toFixed(0));
+    process.exit(0);
+  }
   for (let c = 0; c < CAMPAIGNS; c++) {
     G.save = newSave(); G.save.quests.warren = 'active';
     if (SWAP) { SWAPPED.length = 0; const i = BUILD.indexOf(SWAP.to); if (i >= 0) BUILD[i] = SWAP.from; }

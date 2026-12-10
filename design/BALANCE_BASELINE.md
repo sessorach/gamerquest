@@ -492,3 +492,53 @@ the run still going. All were loot under your feet: an elite's or boss's
 stash spread onto your own tile, and Idle took "the loot here" for
 "nothing left to reach" and gave up when the stairs couldn't be reached
 yet. Fixed (see DESIGNER_NOTES); after the fix, no stops in 113,000 turns.
+
+## Twelfth pass: pacing, about 6-8 runs a dungeon (2026-12-10)
+
+Goal from the designer: each dungeon takes several runs before you're the
+level for the next one, a try or two by hand and then a handful on Idle.
+
+Changes:
+- The XP curve is 5.5 times as steep (`xpCurve` [44, 66], was [8, 12]).
+  Saves are migrated on load, so a character keeps its levels.
+- Each dungeon has its own XP scale (`xp` in data/dungeons.json), set so
+  the runs come out even: Warren 1.8, Briarwood 2.1, Greyvein 1.9, Grove
+  0.2, Underways 0.42, Cinderdeep 0.4, Bastion 0.27, Fen 0.36, Spire
+  0.26, Frostfang 0.28, Deepvault 0.21, Gate 0.35.
+- Job rewards are scaled by the dungeon's XP scale in every dungeon now
+  (they weren't in the first three).
+
+Test: `CAREER=1 PACE=1 IDLE=... node tools/bot.mjs 16`. Per dungeon, the
+bot tries it by hand. After a failed try it farms the dungeon before on
+Idle twice. Once it clears, it farms the dungeon on Idle until it reaches
+the next dungeon's first level. Warrior/Mage/Priest, Idle list Iron
+Strike, Cleave, Arcane Blast, War Cry, Mend, Guardian Spirit, Catch
+Breath, with Mend and Guardian Spirit only under 50% Health.
+
+| dungeon | levels | arrive | leave | runs | by hand | farm before | farm here | Idle deaths |
+|---|---|---|---|---|---|---|---|---|
+| warren | 1-3 | 1.0 | 3.0 | 2.5 | 1.3 | 0.0 | 1.2 | 0% |
+| briarwood | 3-7 | 3.0 | 7.6 | 3.3 | 1.1 | 0.3 | 1.9 | 0% |
+| mine | 7-11 | 7.6 | 11.8 | 2.9 | 1.1 | 0.1 | 1.7 | 0% |
+| grove | 11-15 | 11.8 | 14.2 | 5.2 | 1.1 | 0.3 | 3.8 | 2% |
+| underways | 14-18 | 14.2 | 17.0 | 6.1 | 1.0 | 0.0 | 5.1 | 1% |
+| cinderdeep | 17-22 | 17.0 | 21.0 | 7.3 | 1.1 | 0.1 | 6.1 | 1% |
+| bastion | 21-25 | 21.0 | 24.0 | 7.1 | 1.0 | 0.0 | 6.1 | 0% |
+| fen | 24-29 | 24.0 | 28.0 | 7.4 | 1.3 | 0.5 | 5.7 | 2% |
+| spire | 28-32 | 28.0 | 31.0 | 7.5 | 1.2 | 0.4 | 5.9 | 27% |
+| frostfang | 31-35 | 31.0 | 34.0 | 6.9 | 1.1 | 0.3 | 5.6 | 24% |
+| deepvault | 34-38 | 34.0 | 37.0 | 7.9 | 1.3 | 0.6 | 5.9 | 16% |
+| gate | 37-40 | 37.0 | 37.5 | 1.9 | 1.3 | 0.6 | 0.0 | 10% |
+
+66 runs in all, against about 25 before.
+
+- The first three dungeons stay quick (2.5-3.3 runs), on purpose: they fill
+  the three class slots.
+- From the Grove to the Deepvault it's 5-8 runs, about one by hand and the
+  rest on Idle.
+- Idle dies 16-27% of the time from the Spire on, which ends a Repeat chain.
+- The Idle list matters a lot. Iron Strike alone took 115 runs, dying on
+  Idle 84-99% of the time from Frostfang on and 43 runs for the Deepvault.
+  A Pyromancer build with a fuller list took 74 runs, 14 for the Deepvault.
+- These scales fit the current 12 dungeons. The planned 20-dungeon layout,
+  two levels apiece, will need them set again.

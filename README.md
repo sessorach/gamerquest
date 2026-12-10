@@ -195,3 +195,6 @@ Settled the core design, then built a first playable dungeon run.
 - Idle can repeat: turn on Repeat in the Menu, and a run that ends in a clear or an Escape Scroll goes home and straight back into the same dungeon, until you stop it or fall.
 - Fixed: Idle no longer stops after killing an elite or boss next to you. Their loot could land on your own tile, and Idle took that as nothing left to explore. Loot never lands under you now.
 - Balance: a check of what Idle alone can clear (design/BALANCE_BASELINE.md, eleventh pass).
+- Pacing: levels take much more XP now, so each dungeon takes about 6-8 runs, a try or two by hand and the rest on Idle. The first three dungeons stay quick. Existing characters keep their levels.
+- Fixed: with Blood Price, Auto no longer pays Health for Mend and heals it back in a loop.
+- Balance: pacing tests (design/BALANCE_BASELINE.md, twelfth pass).

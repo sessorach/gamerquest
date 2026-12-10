@@ -2149,3 +2149,18 @@ The designer's list, all done:
     wheel.
   - Between runs, town is where the build gets updated: gear from the
     smith's gamble and the cottage, talents, the bar and Auto's list.
+- **Pacing: 6-8 runs a dungeon (designer, 2026-12-10).** The designer
+  agreed to aim for about 6-8 runs a dungeon, one or two by hand and the
+  rest on Idle. The XP curve is 5.5 times as steep and each dungeon has its
+  own XP scale; see BALANCE_BASELINE, twelfth pass. Saves record which
+  curve they were made under (`xpScale`) and their XP is scaled up on load,
+  so nobody loses levels. The first three dungeons stay at about 3 runs,
+  since they fill the class slots. Built for the current 12 dungeons; the
+  20-dungeon plan will need the scales set again.
+- **Blood Price no longer loops on Auto.** With Blood Price, Auto would
+  pay Health for Mend and then Mend it back, over and over. Auto now pays
+  Health only in a fight, never for a heal, and never below half Health.
+- **Auto lists matter (finding).** A list with only Iron Strike farms the
+  early dungeons but dies on Idle most of the time from Frostfang on. A
+  fuller list with the heals held for under half Health farms every
+  dungeon, dying 16-27% of the time in the late ones.
