@@ -97,11 +97,12 @@ tier with a free milestone in tiers 2-6 and the capstone alone in tier
 
 ### Rogue: the second engine (the Underways)
 
-Mana from kills up close, and nothing to keep you alive. The class you
-pair with a Mage: the Mage softens things at range, the Rogue steps in
-and finishes them.
+Mana from kills up close, and nothing to keep you alive but the killing
+itself: each kill up close leaves the enemies around you dazed for a
+turn. The class you pair with a Mage: the Mage softens things at range,
+the Rogue steps in and finishes them.
 
-- **Passive.** Gain 4 mana whenever an enemy dies next to you.
+- **Passive.** Gain 4 mana whenever an enemy dies next to you, and the other enemies next to you are dazed for a turn (bosses aren't). A dazed enemy isn't paying attention, so Backstab does double on it.
 - **Backstab** (L1, 2 mana). Hit an adjacent enemy for 140% weapon damage, or double that if it isn't paying attention to you: asleep, stunned, Rooted, or busy with one of your summons.
 - **Shadowstep** (L3, 3 mana, 8-turn cooldown). Step behind an enemy up to 5 tiles away. It loses track of you until your next hit, so a Backstab does double damage.
 - **Mark for Death** (L5, 3 mana, 10-turn cooldown). Mark an enemy up to 7 tiles away for 8 turns. It takes 25% more damage from you, and if it dies while marked, Cutthroat counts it wherever it is.
@@ -122,7 +123,8 @@ find her in town: she teaches you the Rogue and pays you back 60.
 it loses track of you, so the Backstab after it doubles. Fan of Knives
 reaches 2 tiles. Killing Spree makes every kill count for Cutthroat
 instead of adding mana. Magpie became Wren, since Magpie is already an
-Adventurer talent.
+Adventurer talent. Cutthroat's daze (Falter) was added after the first
+bot tests, which had the Rogue dying in trades it couldn't win.
 
 ### Paladin: healer and sustain (the Ashen Bastion)
 
@@ -182,9 +184,9 @@ Harvest and Bone Prison.
 Mana from never doing the same thing twice. It rewards a full, varied
 bar, from every class you've got in a slot.
 
-- **Passive.** Using an ability that isn't one of the last 3 you used gives you 3 mana. Abilities that cost nothing don't count.
+- **Passive.** Using an ability that isn't one of the last 3 you used gives you 2 mana. Abilities that cost nothing don't count.
 - **Recollection** (L1, 2 mana). Hit an enemy up to 6 tiles away. It does 1 more damage for every turn since you last used it, up to 8 more.
-- **Clean Slate** (L3, 1 mana, 10-turn cooldown). Forget the abilities you've used lately, so the next ones all count as fresh.
+- **Clean Slate** (L3, 1 mana, 10-turn cooldown). Forget the abilities you've used lately, so the next ones all count as fresh. Clean Slate itself gives no Fresh Mind mana.
 - **Reprise** (L5, 4 mana, 8-turn cooldown). Your next ability costs no mana and doesn't go on cooldown.
 - **Litany** (L8, 6 mana, 4-turn cooldown). Hit an enemy up to 6 tiles away once for each different ability among the last 3 you used.
 - **Forgotten Rite** (L12, 10 mana, 12-turn cooldown). Hit every enemy you can see. It does 1 more damage for each different ability you've used on this floor, up to 10 more.

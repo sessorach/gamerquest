@@ -2062,3 +2062,29 @@ The designer's list, all done:
   own stats and Burning on hit. A unique's own `damage` now wins over a
   staff's bare-hands damage, and every unique is refreshed from
   data/gear.json when a save loads.
+- **Auto runs quest errands before the stairs (designer request,
+  2026-12-10: "make sure the auto-adventure hands in quests befor going
+  down stairs").** It already handed a found objective to whoever wanted
+  it. The gap was the Pilgrim's shrine: Auto never went to pray, so Idle
+  could leave the floor with that step undone. Now, once no enemy is in
+  sight, Auto hands in a found objective, prays at the shrine (stands on
+  it and uses it), and meets anyone with a quest to give (the Wandering
+  Scholar), in that order, before it explores on or heads for the stairs.
+- **Balance pass on the five new classes (2026-12-10).** Full tables in
+  BALANCE_BASELINE, tenth pass. A new bot option, SWAP, compares a class
+  at equal investment: the baseline build through Greyvein, then the new
+  class in the slot of the one it replaces, with its XP.
+  - Esotericist and Paladin (as a dip for the Priest) are in line.
+    Necromancer is in line to the Spire, then 6-8 runs in each of the
+    last three dungeons. Ranger likewise from the Spire on.
+  - The Rogue is far behind: it dies in melee trades with no way to
+    soften them. Extra damage changed nothing. Added Falter to its
+    passive (a kill up close dazes the other adjacent enemies for a turn,
+    bosses excepted, and leaves them open to a double Backstab), which
+    keeps "no survival tools" while making kills buy safety. It helped,
+    but the Rogue is still 4-10 runs a dungeon from the Grove on.
+  - The last three dungeons favour Warrior/Mage/Priest (1.1-1.9 runs)
+    over every other build (4-10). The Mage's area spells and the
+    Warrior's damage cuts carry them.
+  - Necromancer buff kept; Fresh Mind 2 kept; a harder, faster Volley
+    for the Ranger tested and not kept.

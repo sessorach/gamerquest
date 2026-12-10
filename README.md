@@ -188,3 +188,6 @@ Settled the core design, then built a first playable dungeon run.
 - The Pyromancer gets a fifth ability like every other class: Flashfire (level 12), a burst of fire around you that hits and sets alight every enemy within 2 tiles.
 - Auto conditions: "Enemies in sight" can now be set to none, so an ability like a heal only goes off between fights.
 - The Emberwood Staff is a hybrid now: it hits like a real weapon (other staves hit like bare hands), and it carries Spellblade, so its weapon hits count as spells and get your spell damage and spell boosts. It still sets what it hits Burning. A staff you already have updates when your save loads.
+- The Rogue's Cutthroat now also dazes: when an enemy dies next to you, the other enemies next to you are dazed for a turn (bosses aren't) and a Backstab on one does double.
+- Auto runs quest errands before the stairs: once no enemy is in sight it hands in what you've found, prays at the Pilgrim's shrine, and meets anyone in the dungeon with a quest to give.
+- Balance: the five new classes tested against Warrior/Mage/Priest (design/BALANCE_BASELINE.md, tenth pass).

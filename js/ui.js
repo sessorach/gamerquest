@@ -1307,13 +1307,22 @@ function autoStep() {
     // Monsters block the way, except the ones you're heading for.
     const at = new Set(foes.map(o => idx(o.x, o.y)));
     path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y) && (!monAt(x, y) || at.has(idx(x, y))), from, foes.map(o => [o.x, o.y]));
-  } else if (r.onpc && r.objective?.got && seen(r.onpc.x, r.onpc.y)) {
-    // Someone in here is waiting on what you've found (their '?'): go and hand it in.
-    // Walking into them talks to them.
-    const n = r.onpc;
-    if (Math.max(Math.abs(n.x - r.p.x), Math.abs(n.y - r.p.y)) === 1) return [n.x - r.p.x, n.y - r.p.y];
-    const near = DIRS.map(([dx, dy]) => [n.x + dx, n.y + dy]).filter(([x, y]) => walkable(x, y) && seen(x, y));
-    path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y) && !monAt(x, y), from, near);
+  } else {
+    // Quest errands on this floor come before exploring on, and so before the stairs:
+    // hand what you've found to whoever's waiting on it (their '?'), pray at the
+    // Pilgrim's shrine, and meet anyone with a quest to give. Walking into someone
+    // talks to them; standing on the shrine, Enter prays.
+    const errand = r.onpc && r.objective?.got && seen(r.onpc.x, r.onpc.y) ? { at: r.onpc, talk: true }
+      : r.shrine && seen(r.shrine.x, r.shrine.y) ? { at: r.shrine }
+      : r.npc && seen(r.npc.x, r.npc.y) ? { at: r.npc, talk: true } : null;
+    const n = errand?.at, open = (x, y) => walkable(x, y) && seen(x, y) && !monAt(x, y);
+    if (errand?.talk) {
+      if (Math.max(Math.abs(n.x - r.p.x), Math.abs(n.y - r.p.y)) === 1) return [n.x - r.p.x, n.y - r.p.y];
+      path = straightPath(m.w, m.h, open, from, DIRS.map(([dx, dy]) => [n.x + dx, n.y + dy]).filter(([x, y]) => open(x, y)));
+    } else if (errand) {
+      if (r.p.x === n.x && r.p.y === n.y) return 'enter';
+      path = straightPath(m.w, m.h, open, from, [[n.x, n.y]]);
+    }
   }
   if (!path?.length && !foes.length) {
     // Loot you've seen, and the edge of what you've seen (seen, walkable tiles

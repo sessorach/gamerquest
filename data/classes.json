@@ -134,8 +134,8 @@
     "name": "Rogue",
     "color": "#c06ad8",
     "perLevel": {"damage": 0.15, "crit": 0.002, "mana": 0.05},
-    "passive": {"cutthroat": 4},
-    "passiveText": "Gain 4 mana whenever an enemy dies next to you.",
+    "passive": {"cutthroat": 4, "falter": 1},
+    "passiveText": "Gain 4 mana whenever an enemy dies next to you, and the other enemies next to you are dazed for a turn (bosses aren't). A dazed enemy isn't paying attention, so Backstab does double on it.",
     "role": "Gets in close, kills things and gets mana for it. It has nothing to heal or protect itself with, so bring a class that does, or kill fast enough that it doesn't matter.",
     "abilities": [
       {"id": "backstab", "name": "Backstab", "level": 1, "mana": 2, "cooldown": 0, "shape": "melee", "power": 1.4, "unaware": 2,

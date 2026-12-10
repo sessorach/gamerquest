@@ -72,7 +72,7 @@ export function computeStats(s) {
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, manaOnSpellHit: 0, spellAll: 0,
     wardOnHurt: 0, burningPct: 0, rootedPct: 0, healing: 0, spellPct: 0, fireHit: 0, manaOnKill: 0, abilities: [],
     // The newer classes' passives: Cutthroat, Overflow, Gravecaller, Fresh Mind and Steady Aim.
-    cutthroat: 0, overflow: 0, gravecaller: 0, freshMind: 0, farPct: 0,
+    cutthroat: 0, falter: 0, overflow: 0, gravecaller: 0, freshMind: 0, farPct: 0,
     range: D.gear.bases[s.equip?.weapon?.base]?.range || 0 }; // a bow's reach for basic attacks
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
@@ -790,6 +790,9 @@ function kill(m) {
   // The Rogue's Cutthroat: mana when something dies next to you (or marked, Bleeding with Bloodletting, or on a Killing Spree).
   if (G.stats.cutthroat && (cheb(m, r.p) <= 1 || m.mark || r.spree || (m.bleed && tal().bleedCounts))) gainMana(G.stats.cutthroat * (tal().assassin ? 2 : 1));
   if (r.spree && r.cds.shadowstep) r.cds.shadowstep = 0; // Killing Spree brings Shadowstep back
+  // The Rogue's Falter: a kill up close leaves the other enemies next to you dazed for a turn,
+  // and they lose track of you until your next hit (a Backstab on one does double).
+  if (G.stats.falter && cheb(m, r.p) <= 1) for (const o of r.monsters) if (cheb(o, r.p) <= 1 && !o.def.boss) { o.stun = Math.max(o.stun || 0, G.stats.falter); o.exposed = true; emit(o, 'dazed', '#ffe680'); }
   // The Necromancer's Gravecaller: what dies near you leaves a corpse for a while.
   if (G.stats.gravecaller && cheb(m, r.p) <= 4) {
     r.corpses = (r.corpses || []).filter(c => c.x !== m.x || c.y !== m.y);

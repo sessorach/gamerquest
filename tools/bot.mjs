@@ -221,7 +221,8 @@ function prep() {
     const score = st => st.maxHp + 0.6 * st.maxMana + 4 * st.armor + 80 * (st.crit + st.dodge) + 3 * g.avgWeapon(st) + 3 * st.spellAll
       + (caster ? 18 * st.spellPct : 0) + (process.env.STAFF && st.spellPct >= 0.2 + (G.save.active.includes('mage') ? 0.15 : 0) ? 1000 : 0)
       + (process.env.BOW && st.range ? 1000 : 0) // BOW=1: always take a bow
-      + (G.save.active.includes('ranger') && st.range ? 40 : 0); // a Ranger likes a bow
+      // A Ranger keeps a bow, the way a player would; a Rogue never takes one (its kit and mana are up close).
+      + (G.save.active.includes('ranger') && st.range ? 1000 : 0) - (G.save.active.includes('rogue') && st.range ? 1000 : 0);
     const tryOn = (it, slot) => { const equip = { ...G.save.equip }, off = wear(equip, it, slot); return { equip, off }; };
     for (const it of [...G.save.stash]) {
       G.save.stash.splice(G.save.stash.indexOf(it), 1);
@@ -328,7 +329,9 @@ if (process.env.CAREER) {
       if (k > 30) { sd.stuck++; G.save.clears[d] = 1; } else sd.runs.push(k);
       if (process.env.TRIALS) trialsAt(d);
       sd.xp1 += G.save.totalXp || 0;
-      if (SWAP && d === SWAP.at) { G.save.xp[SWAP.to] = G.save.xp[SWAP.from] || 0; SWAPPED.push(SWAP.to); BUILD[BUILD.indexOf(SWAP.from)] = SWAP.to; }
+      if (SWAP && d === SWAP.at) { G.save.xp[SWAP.to] = G.save.xp[SWAP.from] || 0; SWAPPED.push(SWAP.to); BUILD[BUILD.indexOf(SWAP.from)] = SWAP.to;
+        // A player taking up the Ranger would get a bow: a plain one at their level, from the market.
+        if (SWAP.to === 'ranger' && !G.stats?.range) { let it; do it = makeItem(g.levelFor(G.save.totalXp), 'normal', 0, 'weapon'); while (it.base !== 'bow'); it.rarity = 'normal'; G.save.equip.weapon = it; delete G.save.equip.offhand; } }
       if (d === process.env.UPTO) break; // UPTO=mine: stop the career after that dungeon
     }
   }

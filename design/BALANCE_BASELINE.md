@@ -369,3 +369,80 @@ burn and spell damage; the Priest with healing. Kept: wolf Health 5, bite 1.4,
 as strong as the floor's monsters or the Druid's level, whichever is higher.
 The bot is also a poor Druid player: it doesn't pull enemies onto the wolf,
 fight from inside brush or root a charging pack on purpose.
+
+## Tenth pass: the five new classes
+
+Career runs, 16 characters per build. "Stuck" (in brackets) is characters
+that didn't clear a dungeon in 30 runs. With 16 characters, each number
+moves by about half a run between tests.
+
+### With the class from the start (EARLY)
+
+The new class is in its slot from the first dungeon it can be. This
+tests it at every level, but it also puts it alone in the Briarwood,
+which never happens in play.
+
+| Build | Warren | Briar | Mine | Grove | Underways | Cinder | Bastion | Fen | Spire | Frostfang | Deepvault | Gate | Potions a run, late | Mana short |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Warrior 18 / Mage 12 / Priest 3 | 2.63 | 1.56 | 1.88 | 3.19 | 1.75 | 3.44 | 1.63 | 2.31 | 2.88 | 1.94 | 1.63 | 1.06 | 2.0 | 4.5% |
+| Esotericist 18 / Mage 12 / Priest 3 | 1.81 | 1.19 | 1.06 | 1.38 | 1.13 | 2.06 | 2.69 | 1.88 | 4.94 | 1.94 | 3.56 | 2.06 | 1.7 | 0.5% |
+| Warrior 18 / Mage 12 / Paladin 3 | 1.81 | 1.75 | 2.63 | 2.13 | 1.56 | 1.75 | 1.50 | 2.69 | 3.88 | 1.75 | 2.25 | 1.31 | 4.5 | 7.8% |
+| Warrior 18 / Necromancer 12 / Priest 3, first draft | 1.25 | 2.56 | 2.44 | 3.88 | 2.69 | 3.19 | 2.00 | 1.94 | 2.80 (1) | 3.29 (2) | 6.07 (2) | 4.43 (2) | 1.9 | 3.3% |
+| same, after the buff | 2.19 | 2.06 | 2.13 | 3.88 | 2.00 | 4.19 | 1.56 | 1.19 | 2.94 | 3.13 | 9.69 | 4.19 | 1.6 | 2.8% |
+| Rogue 18 / Mage 12 / Priest 3, first draft | 1.75 | 6.63 | 7.38 | 5.38 | 4.13 | 8.56 | 3.56 | 6.25 | 9.46 (3) | 14.50 (12) | 7.00 (14) | 12.67 (10) | 3.3 | 2.9% |
+
+The Necromancer buff kept: spell damage 0.1 a level (was 0.08), Bone
+Spear 4-6 (was 3-5), Skeleton bite 1 (was 0.8). The Esotericist's Fresh
+Mind went from 3 mana to 2, with no real change in results; its mana is
+close to unlimited either way.
+
+### At equal investment (SWAP)
+
+A new bot option, `SWAP=mine:warrior>rogue`: the character plays
+Warrior/Mage/Priest through Greyvein, then the new class takes the
+slot of the class it would replace, with that class's XP, as if you'd
+levelled it just as much. Each class is compared where it'd be used,
+from Thornwick Grove on. The rows before the Grove are the baseline
+build every time, so they show the noise.
+
+| Build | Warren | Briar | Mine | Grove | Underways | Cinder | Bastion | Fen | Spire | Frostfang | Deepvault | Gate | Potions a run, late | Mana short |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Warrior / Mage / Priest (no swap) | 2.63 | 1.56 | 1.88 | 3.19 | 1.75 | 3.44 | 1.63 | 2.31 | 2.88 | 1.94 | 1.63 | 1.06 | 2.0 | 4.5% |
+| Rogue for the Warrior, first draft | 1.75 | 1.94 | 1.81 | 9.75 | 4.44 | 8.81 | 1.75 | 2.88 | 7.19 | 12.40 (6) | 8.00 (8) | 7.18 (5) | 3.6 | 3.8% |
+| Rogue for the Warrior, with Falter | 2.56 | 1.94 | 1.63 | 6.31 | 4.19 | 7.06 | 1.81 | 2.63 | 7.07 (1) | 4.33 (10) | 6.50 (10) | 9.73 (5) | 3.4 | 3.1% |
+| Esotericist for the Warrior | 1.13 | 2.00 | 2.81 | 1.50 | 1.31 | 2.25 | 2.19 | 2.06 | 2.81 | 1.38 | 4.27 (1) | 4.06 | 1.5 | 1.2% |
+| Paladin for the Priest (3-point dip) | 1.50 | 1.63 | 3.13 | 1.50 | 1.06 | 1.56 | 2.69 | 3.00 | 3.25 | 2.19 | 3.50 | 1.44 | 4.4 | 7.4% |
+| Necromancer for the Mage | 1.81 | 1.50 | 2.38 | 3.19 | 2.00 | 3.63 | 2.56 | 1.81 | 3.44 | 5.87 (1) | 8.21 (2) | 7.19 | 1.8 | 2.5% |
+| Ranger for the Mage, bot dropping its bow | 1.50 | 1.94 | 1.69 | 5.00 | 2.88 | 2.75 | 3.25 | 3.25 | 4.40 (1) | 7.20 (1) | 8.00 (6) | 7.07 (2) | 3.6 | 4.8% |
+| Ranger for the Mage, keeping a bow | 2.06 | 1.81 | 2.06 | 3.88 | 2.63 | 3.88 | 1.75 | 2.19 | 6.38 | 5.64 (2) | 5.50 (10) | 9.67 (1) | 3.4 | 4.3% |
+| same, Volley every 3 turns at 100% (not kept) | 2.50 | 1.25 | 3.06 | 2.63 | 2.38 | 4.38 | 2.69 | 3.19 | 7.71 (2) | 6.07 (1) | 11.71 (9) | 5.75 (4) | 3.7 | 5.4% |
+
+- **Esotericist and Paladin** are in line with the baseline. The
+  Esotericist runs out of mana on 1% of turns against the Warrior's
+  4.5%, and is a little harder in the Deepvault and the Hollow Gate.
+- **Necromancer** is in line up to Galecrown Spire, then takes 6-8
+  runs for each of the last three dungeons.
+- **Ranger** is in line through Sallow Fen once the bot keeps a bow,
+  then 5.5-9.7 runs from the Spire on. A faster, harder Volley didn't
+  help, so it wasn't kept.
+- **Rogue** is the weakest by far. The bot's logs show it dying in
+  melee trades: the Warrior blunts every fight with War Cry and Brace
+  (about 300 uses in six Grove careers), the Rogue has nothing like
+  them. More damage didn't help (Backstab 170%, ignoring armor, more
+  damage and crit a level: no change), a little dodge helped a little.
+  Falter (a kill up close dazes the enemies next to you for a turn and
+  leaves them open to a double Backstab) helped most and fits "no
+  survival tools", so it's in. It's still 4-10 runs a dungeon from the
+  Grove on.
+- **The last three dungeons favour Warrior/Mage/Priest.** The baseline
+  clears Frostfang, the Deepvault and the Gate in 1.1-1.9 runs; every
+  other build takes 4-10 there, or gets stuck. Losing the Mage hurts
+  late (the Necromancer and Ranger), losing the Warrior hurts all the
+  way (the Rogue). Stats on arrival are similar across builds (Health
+  85-230, weapon 23-41, spell damage 9-30), so it's the kits: the
+  Mage's area spells every other turn, and the Warrior's damage cuts.
+
+Bot changes in this pass: Shadowstep only to finish a lone enemy a
+Backstab can kill; no Mark for Death on a far enemy while something is
+hitting you; a Ranger keeps a bow (and gets a plain one when it's
+swapped in); a Rogue never takes one.
