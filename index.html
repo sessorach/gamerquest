@@ -103,7 +103,7 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
 .titlecard > h1, .titlecard > p { text-align: center; }
 .titlecard .portrait { display: block; width: 96px; height: 96px; margin: 4px auto 18px; image-rendering: pixelated; }
 .spelltag { font-size: 11px; font-weight: 600; color: #b9a8ff; border: 1px solid #b9a8ff66; border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
-#modal { position: fixed; inset: 0; background: #000a; display: grid; place-items: center; padding: 16px; }
+#modal { position: fixed; inset: 0; z-index: 30; background: #000a; display: grid; place-items: center; padding: 16px; }
 #modal[hidden] { display: none; }
 #modal .card { background: var(--panel); border: 1px solid var(--amber); border-radius: 12px; padding: 22px 26px; max-width: 420px; text-align: center; }
 #modal h2 { margin: 0 0 8px; color: var(--amber); }
@@ -144,7 +144,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .town-name { color: var(--amber); font-weight: 700; } .facts b.gold { color: var(--amber); } .facts .good { color: #9fdc8a; }
 .hint { margin: 6px 8px; color: var(--muted); font-size: 14px; text-align: center; }
 .found { text-align: left; margin: 0 auto 14px; width: fit-content; padding-left: 20px; }
-#tip { position: fixed; z-index: 5; max-width: 300px; background: #0e0b08f2; border: 1px solid var(--amber); border-radius: 8px; padding: 8px 12px; font-size: 14px; pointer-events: none; }
+#tip { position: fixed; z-index: 40; max-width: 300px; background: #0e0b08f2; border: 1px solid var(--amber); border-radius: 8px; padding: 8px 12px; font-size: 14px; pointer-events: none; }
 #tip[hidden] { display: none; } #tip .reach { color: #ffd25a; margin: 2px 0; }
 .meter.hurt { animation: hurt .4s; }
 .gslot { min-width: 74px; display: inline-flex; justify-content: flex-end; } #tip .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
@@ -175,6 +175,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 #bsave input, #youform input, #gsetform input { flex: 1 1 120px; font: inherit; color: var(--ink); background: #120f0c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 36px; }
 #modal .card.place.home .place-head { gap: 8px 16px; }
 .hcols.home { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); }
+ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size: 14px; } ul.wornlist li { margin: 2px 0; break-inside: avoid; }
 @media (min-width: 1000px) { .dpair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .dnow > .vs:first-child { border-top: 0; margin-top: 0; } .dnow { border-left: 1px solid var(--line); padding-left: 20px; } }
 .hstash > .hdetail { border: 1px solid var(--line); border-radius: 8px; padding: 2px 14px 12px; margin: 4px 0 10px; background: #15110d; }
 .hcols.market { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
@@ -226,7 +227,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 @media (max-width: 1000px) { .hcols.two, .hcols.two.talentsTab { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .hfacts { order: 9; flex-basis: 100%; } .hcols { grid-template-columns: 1fr; } .hslots { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .meter { width: 104px; } .xpbars { width: 56px; } .gslot { min-width: 58px; } .gslot .status { font-size: 12px; padding: 2px 6px; } #game.run #hud { column-gap: 8px; } .ab { min-width: 60px; } .tier { grid-template-columns: 1fr; gap: 4px; } .tier .need { padding-top: 4px; } }
-.settings .guidebtn { width: 100%; margin: 4px 0 8px; padding: 8px; }
+.settings .guidebtn { width: 100%; margin: 4px 0 8px; padding: 8px; } .settings .menutabs { margin: 4px 0 12px; }
 .settings .abrow { gap: 6px; align-items: center; margin: 4px 0; } .settings #openautoabs { margin-top: 4px; }
 .settings .abrow.offbar { opacity: .6; }
 .settings .linkish { background: none; border: none; padding: 0; color: #a89c84; cursor: pointer; text-decoration: underline dotted; font: inherit; }
@@ -239,6 +240,10 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .menubtn:hover { background: #4a3818; } .menubtn kbd { margin-left: 4px; }
 .menubtn.on { background: #e0b060; color: #1a140c; } .hlinks .menubtn + .menubtn { margin-left: 6px; }
 #bar.building { display: block; text-align: left; max-height: 40vh; overflow-y: auto; }
+/* In town the bar's row is a fixed height. Anything taller (the build panel, a long message)
+   grows upward over the map instead of pushing it, so the town never shifts. */
+#game:not(.run) { grid-template-rows: auto 1fr 50px; }
+#game:not(.run) #bar { align-self: end; position: relative; z-index: 10; min-height: 50px; box-sizing: border-box; }
 .bldhead { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 13px; margin-bottom: 6px; } .bldhead b.gold { color: var(--amber); }
 .bldhead .sup { display: inline-flex; align-items: center; gap: 4px; }
 .bldline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .bldline .grow { flex: 1 1 260px; } .bldline .bad { color: #ff8a7a; }

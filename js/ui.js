@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
-  interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
+  interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 // Your settings (save.js), shared by every save slot.
@@ -182,7 +182,9 @@ function levelTag(d) {
 function dungeonsHtml() {
   return Object.entries(D.dungeons).map(([id, d]) => {
     const open = dungeonOpen(G.save, id), n = G.save.clears[id];
-    const facts = `Levels ${d.levels[0]}-${d.levels[1]}${open ? `, ${levelTag(d)}` : ''} · ${d.floors.length} floors${n ? ` · cleared ${n}×` : open ? ' · not cleared yet' : ''}`;
+    const sup = supplyOf(id), have = G.save.supplies?.[sup] || 0;
+    const supLine = sup ? ` · drops <span style="color:${esc(D.buildings.supplies[sup].color)}">${esc(supplyName(sup))}</span>${have ? ` (you have ${have})` : ''}` : '';
+    const facts = `Levels ${d.levels[0]}-${d.levels[1]}${open ? `, ${levelTag(d)}` : ''} · ${d.floors.length} floors${n ? ` · cleared ${n}×` : open ? ' · not cleared yet' : ''}${supLine}`;
     return `<div class="dungeon ${open ? '' : 'locked'}"><div class="row"><b class="grow">${esc(d.name)}</b>
         ${open ? `<button data-enter="${esc(id)}">Set out</button>` : `<span class="muted small">Clear ${esc(D.dungeons[d.requires].name)} first</span>`}</div>
       <p class="muted small">${facts}</p>${open ? `<p class="small">${esc(d.blurb)}</p>` : ''}</div>`;
@@ -233,7 +235,7 @@ function dollHtml(sel, attr) {
 
 // How far each class is into its current level.
 function xpProg(id) {
-  const xp = classXp(G.save, id), L = levelFor(xp), lo = xpFor(L), hi = xpFor(L + 1);
+  const xp = classXp(G.save, id), L = classLevel(G.save, id), lo = classXpFor(id, L), hi = classXpFor(id, L + 1);
   return { L, into: xp - lo, need: hi - lo, frac: (xp - lo) / (hi - lo) };
 }
 // Each class you have out, with its XP into the level: "35 of 80 XP".
@@ -366,7 +368,19 @@ function smithHtml() {
   return `<h3>The smith <span class="muted">· item level ${smithIlvl(s)} · ${price}g a try</span></h3>
     <p class="muted small">Pick a slot and pay, and he brings out something for it, sight unseen. The odds of magic and rare are better than a drop's.</p>
     <div class="chips gamble">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${sl}" ${s.gold < price ? 'disabled' : ''}>${sl === "ring" ? "Ring" : SLOT_NAMES[sl]}</button>`).join('')}</div>
-    ${last ? `<h3>Last one</h3><div class="gear">${itemHtml(last, '', compares(last))}</div>` : ''}`;
+    ${smithLastHtml(s, last)}
+    <h3>What you have equipped</h3><ul class="wornlist">${D.gear.slots.flatMap(sl => sl === 'ring' ? ['ring', 'ring2'] : [sl]).map(sl => {
+      const it = s.equip[sl];
+      return `<li><span class="muted">${esc(SLOT_NAMES[sl])}</span> ${it ? `<b style="color:${esc(rarityColor(it))}">${esc(it.name)}</b> <span class="muted small">item level ${it.ilvl || '?'}</span>` : '<span class="muted">nothing</span>'}</li>`; }).join('')}</ul>`;
+}
+// What he just brought out, next to what it would replace, with Equip and Sell.
+// Once it's equipped it says so; anything it pushed off goes to the cottage.
+function smithLastHtml(s, last) {
+  if (!last) {
+    const on = Object.entries(s.equip).find(([, it]) => it?.uid === s.smithLast);
+    return on ? `<p class="muted small">Equipped. Whatever it replaced is in your cottage.</p>` : '';
+  }
+  return `<h3>He brings out</h3>${pair(itemHtml(last, `${equipButtons(last, 'equip')}<button data-sell="${esc(last.uid)}">Sell · ${sellPrice(last)}g</button>`, compares(last)), nowWorn(last))}`;
 }
 
 function helpHtml() {
@@ -428,14 +442,14 @@ function guideHtml() {
       `Your cottage holds your gear and your spare potions. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest wait on the shelf to top you up the next time you head out. Anything you find on a run, you keep.`,
       'The training hall is where you set up your classes, your ability bar and your talents. The market has potions, and the smith once his forge is lit. Once Tobin the carpenter has put one up, the job board next to it has hunts and clearing jobs that pay gold and XP. Anyone with a ! over their head wants something from you.'])
     + sec('Building', [
-      'Every dungeon drops a supply of its own, Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. They come home with you like gold does, which means a fall loses them too.',
+      'Every dungeon drops a supply of its own, Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out lists which. Now and then an ordinary monster drops some, but elites and bosses carry a bundle each, so they\'re worth hunting. Supplies come home with you like gold does, which means a fall loses them too.',
       `Once Tobin the carpenter has set up shop, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. They cost supplies, not gold. You can have as many gardens, Wells and Lanterns as you like, but most buildings are one of a kind.`,
       'What stands on the eight tiles around a building changes how well it works. A Well speeds up the gardens beside it, a Lantern helps anything, and a noisy Salvager slows gardens down. While you\'re placing one, the map shows where it fits and how well it would work there.',
       'Your own buildings go out in the fields east of town, where trees and a pond get in the way. You can pick one up and move it for free whenever you like, but you can\'t take it down, so think before you build a fifth garden.',
       'The town proper has its own lots, kept for the buildings that bring people to Millbrook: the forge, the old oak, the Guild Hall and the rest. Tobin builds those at his workshop. Each one brings someone with a class to teach, and gives you a small bonus for as long as it stands.',
       'The town gets on with things each time you come home from a run, however the run ended. Gardens grow potions and the Counting House pays interest. Other buildings change how you play instead. The Training Yard teaches your benched classes, the Watchtower keeps an Idle Repeat chain going past a fall, and the Guild Hall has teachers for classes you won\'t find in any dungeon.'])
     + sec('Saving', [
-      'The game saves as you go, every turn in a dungeon included. A fall is saved the moment it happens, so reloading won\'t get you out of one. To switch characters or delete one, use Save slots in town.']) + `</div>`;
+      'The game saves in town and whenever a run ends. Close it partway through a dungeon and that run is gone, along with anything you found in it. Tobin\'s travel journal changes that: with it, the run is saved at every flight of stairs and whenever you close the game, and you pick up where you left off. To switch characters or delete one, use Save slots in town.']) + `</div>`;
 }
 
 function itemHtml(it, buttons = '', note = '') {
@@ -592,8 +606,8 @@ function hallFacts() {
 function hallHtml() {
   const s = G.save, ids = hallClasses(), open = slotCount(s);
   if (!ids.includes(hallSel)) hallSel = s.active[0] || 'adventurer';
-  const lvl = id => levelFor(classXp(s, id));
-  const tile = (id, label, x = '') => { const c = D.classes[id], xp = classXp(s, id), L = levelFor(xp), lo = xpFor(L), hi = xpFor(L + 1);
+  const lvl = id => classLevel(s, id);
+  const tile = (id, label, x = '') => { const c = D.classes[id], xp = classXp(s, id), L = classLevel(s, id), lo = classXpFor(id, L), hi = classXpFor(id, L + 1);
     return `<div class="hslot ${hallSel === id ? 'sel' : ''}"><button class="hpick" data-pick="${esc(id)}">
       <span class="muted small">${label}</span><span><span class="dot" style="background:${esc(c.color)}"></span> <b>${esc(c.name)} ${L}</b></span>
       <span class="xpbar"><i style="width:${Math.round(100 * (xp - lo) / (hi - lo))}%"></i></span></button>${x}</div>`; };
@@ -848,7 +862,7 @@ function abilityNumbers(a, st) {
 const recharge = a => a.killRecharge ? `recharges after ${a.killRecharge} kills` : a.cooldown ? `${a.cooldown} turn cooldown` : 'no cooldown';
 
 function classCard(id) {
-  const c = D.classes[id], xp = classXp(G.save, id), L = levelFor(xp);
+  const c = D.classes[id], xp = classXp(G.save, id), L = classLevel(G.save, id);
   const gateL = id === 'adventurer' ? levelFor(G.save.totalXp) : L, locked = a => a.quest ? !G.save.qabilities.includes(a.id) : gateL < a.level;
   const lo = xpFor(L), hi = xpFor(L + 1), pct = Math.round(100 * (xp - lo) / (hi - lo));
   // Ability text with your numbers (Bandage's heal, talents), where the class is active.
@@ -1150,7 +1164,7 @@ function act(fn) {
   if (playing()) { pending = fn; if (!raf) paint(); return; }
   G.run.say = null; // a speech bubble lasts until your next move
   fn();
-  if (G.run && !G.run.over) { saveRun(); draw(); }
+  if (G.run && !G.run.over) draw();
 }
 
 function pickAbility(i) {
@@ -1874,7 +1888,7 @@ const SETTINGS = [
   { key: 'potHp', name: 'Health Potion', needs: 'potrules', options: under([25, 40, 60], 'Auto never drinks one.', 'Auto drinks a Health Potion once your Health drops under this.') },
   { key: 'potMp', name: 'Mana Potion', needs: 'potrules', options: under([10, 25, 50], 'Auto never drinks one.', 'In a fight, Auto drinks a Mana Potion once your mana drops under this.') },
   { key: 'escapeAt', name: 'Escape Scroll', needs: 'potrules', options: under([15, 25], 'Auto never reads one.', 'Once your Health drops under this, Auto reads an Escape Scroll the first moment nothing can see you, drinking Health Potions until then.') },
-  { key: 'arrow', name: 'Target arrow', needs: 'auto', options: [
+  { key: 'arrow', name: 'Target arrow', needs: 'auto', tab: 'display', options: [
     ['off', 'Off', 'No arrow.'],
     ['on', 'On', 'A small arrow over whichever enemy Auto would go for next. With a bow that\'s the nearest one you can shoot, and otherwise it\'s one next to you or the nearest one it would walk up to.']] },
   { key: 'autoAb', name: 'Abilities', needs: 'autoab', options: [
@@ -1897,7 +1911,7 @@ function openSettings() {
   renderSettings();
   $('closesettings').focus();
 }
-let guideOpen = false, abOpen = false, whenOpen = null;
+let guideOpen = false, abOpen = false, whenOpen = null, menuTab = null;
 // Auto's ability list, in priority order, kept with the character.
 function autoAbsHtml() {
   const s = G.save, list = (s.autoAbilities ||= []);
@@ -1932,26 +1946,30 @@ function renderSettings() {
     $('modal').hidden = false;
     return;
   }
-  if (guideOpen) {
-    $('modal').innerHTML = `<div class="card place settings guide">
-      <div class="place-head"><h2>Guide</h2><span><button id="backmenu">Back</button> <button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></span></div>
-      ${guideHtml()}</div>`;
-    $('modal').hidden = false;
-    return;
-  }
-  $('modal').innerHTML = `<div class="card place settings">
-    <div class="place-head"><h2>Menu</h2><button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></div>
-    <button id="openguide" class="guidebtn">How the game works</button>
-    <div class="menubox"><h2 class="sub">Auto</h2>
+  if (guideOpen) menuTab = 'guide';
+  menuTab ||= can('auto') ? 'auto' : 'guide';
+  const tabs = [['guide', 'How the game works', 'openguide'], ['auto', 'Auto and Idle', 'tabauto'], ['display', 'Display', 'tabdisplay']];
+  const shownSettings = tab => SETTINGS.filter(st => (st.tab || 'auto') === tab && (!st.show || st.show(G.save)) && (!st.needs || can(st.needs)));
+  const body = menuTab === 'guide' ? guideHtml()
+    : menuTab === 'display' ? `<div class="menubox">${shownSettings('display').length ? settingRows(shownSettings('display'))
+      : '<p class="muted small">Nothing to change yet. Display options come with the things they show: the target arrow comes with Tobin\'s trail map.</p>'}</div>`
+    : `<div class="menubox">
     ${can('auto') ? `<p class="muted small">Hold <kbd>F</kbd> or the Auto button to play on autopilot${can('idle') ? ', or tap it in Idle mode' : ''}. These apply to every save slot.</p>`
       : '<p class="muted small">Nothing here yet. Tobin the carpenter builds what Auto needs, starting with a trail map, once he\'s set up shop.</p>'}
-    ${SETTINGS.filter(st => (!st.show || st.show(G.save)) && (!st.needs || can(st.needs))).map(st => {
+    ${settingRows(shownSettings('auto'))}
+    ${lockedFeatures()}</div>`;
+  $('modal').innerHTML = `<div class="card place settings ${menuTab === 'guide' ? 'guide' : ''}">
+    <div class="place-head"><h2>Menu</h2><button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></div>
+    <div class="chips tabs menutabs">${tabs.map(([k, label, id]) => `<button id="${id}" class="chip ${menuTab === k ? 'on' : ''}" data-mtab="${k}">${label}</button>`).join('')}</div>
+    ${body}</div>`;
+  $('modal').hidden = false;
+}
+function settingRows(list) {
+  return list.map(st => {
       const shown = st.key === 'auto' && !can('idle') ? st.options.filter(o => o[0] !== 'idle') : st.options;
       const now = shown.find(o => o[0] === opt(st.key)) || shown[0];
       return `<h3>${esc(st.name)}</h3><div class="chips">${shown.map(([v, label]) => `<button class="chip ${opt(st.key) === v ? 'on' : ''}" data-setting="${esc(st.key)}" data-value="${esc(v)}">${esc(label)}</button>`).join('')}</div>
-      <p class="muted small">${esc(now[2])}</p>${st.extra || ''}`; }).join('')}
-    ${lockedFeatures()}</div></div>`;
-  $('modal').hidden = false;
+      <p class="muted small">${esc(now[2])}</p>${st.extra || ''}`; }).join('');
 }
 function closeSettings() {
   settingsOpen = false; guideOpen = false; abOpen = false; $('modal').hidden = true; $('modal').className = '';
@@ -1962,8 +1980,8 @@ $('modal').addEventListener('click', e => {
   if (!settingsOpen) return;
   const b = e.target.closest('button');
   if (b?.id === 'closesettings' || e.target.id === 'modal') { closeSettings(); return; }
-  if (b?.id === 'openguide') { guideOpen = true; renderSettings(); $('modal').scrollTop = 0; return; }
-  if (b?.id === 'backmenu') { guideOpen = false; abOpen = false; renderSettings(); return; }
+  if (b?.dataset.mtab) { menuTab = b.dataset.mtab; guideOpen = false; renderSettings(); $('modal').scrollTop = 0; return; }
+  if (b?.id === 'backmenu') { guideOpen = false; abOpen = false; menuTab = 'auto'; renderSettings(); return; }
   if (b?.id === 'openautoabs') { abOpen = true; renderSettings(); return; }
   if (b?.dataset.abwhen) { whenOpen = whenOpen === b.dataset.abwhen ? null : b.dataset.abwhen; renderSettings(); return; }
   const list = (G.save.autoAbilities ||= []), id = b?.dataset.abtoggle || b?.dataset.abup || b?.dataset.abdown;
@@ -2007,3 +2025,7 @@ $('modal').addEventListener('change', e => {
 
 // For the test bot and debugging in the console.
 window.GQ = { G, log, openPlace, enterDungeon: enterNow, view, drawTown };
+
+// With the travel journal, closing or hiding the tab saves the run where it stands.
+addEventListener('pagehide', () => saveRun());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveRun(); });

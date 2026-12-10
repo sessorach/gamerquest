@@ -2288,3 +2288,25 @@ The designer's list, all done:
   buildings go in irregular fields east of town. Buildings move freely but
   can't be taken down. A lot brings its teacher and gives a passive while it
   stands; later lot upgrades are where capstone quests could come from.
+- **Class levels (designer request).** Classes level on their own curve (half
+  the character's XP per level, `classXpScale`) and keep levelling past the
+  character cap. Abilities come at class levels 1, 10, 20, 35 and 50 (quest
+  abilities at 20); talent tiers open at 1, 10, 20, 35, 50, 75 and 100, so a
+  capstone means playing a class well past the end of the story. The
+  Adventurer's abilities come at character levels 1–45 and its tiers at 5–100.
+  Per-level class stats were cut to 70% so the faster class levels don't add
+  power.
+- **Smith.** Item level follows the furthest dungeon cleared (it already did).
+  The market now shows what you have equipped, and what he brings out sits
+  next to what it would replace, with Equip and Sell.
+- **Menu.** Three tabs: How the game works, Auto and Idle, Display. Every
+  option there is unlocked by something Tobin builds.
+- **Supplies.** Ordinary monsters drop supplies less often (12%); elites carry
+  4 and bosses 4. Building and upgrade costs went up about 2.5x, aiming at
+  roughly 30–40 runs of a dungeon to buy everything its supply goes into. The
+  road out lists each dungeon's supply.
+- **Saving.** The game saves when a run ends, not every turn. Tobin's travel
+  journal adds mid-run saves: at every flight of stairs and when the tab is
+  closed or hidden.
+- **Town layout.** The bar at the bottom of town is a fixed height; the build
+  panel grows up over the map instead of pushing it.

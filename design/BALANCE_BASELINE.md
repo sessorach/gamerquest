@@ -663,3 +663,22 @@ include every retry.
 About level with the Priest, drinking twice the potions late on, which is its
 whole idea. Ten characters each, so a few runs either way is noise. The bot
 uses its abilities generically (Field Brew whenever it's up); no tuning yet.
+
+## Class levels to 100 (Warrior/Mage/Priest, 4 characters, PACE)
+
+A class kept in a slot the whole way reaches about class 16 at character 20,
+48 at 60, 75 at the Gate and 81 at the character cap. Its last talent tier
+(class 100) takes about 1.5 times a full career's XP.
+
+| dungeon | runs | idle deaths farming it |
+|---|---|---|
+| Warren to Grove | 2.8–4.8 | 0% |
+| Underways | 7.8 | 50% |
+| Cinderdeep | 9.8 | 38% |
+| Bastion | 8.5 | 63% |
+| Fen | 11.0 | 10% |
+| Spire / Frostfang / Deepvault | 6.0–9.0 | 14–58% |
+
+Total 76 runs (66 before). Abilities and tiers now open later in character
+levels, so the mid-game is harder and farming the dungeon you just cleared
+is risky; farming the one before it stays safe.

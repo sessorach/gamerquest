@@ -16,6 +16,7 @@
   "critCap": 0.35,
   "dodgeCap": 0.3,
   "maxLevel": 100,
+  "classXpScale": 0.5,
   "killXp": 0.47,
   "monsterHp": 0.9,
   "monsterDamage": 0.92, "potionCap": {"health": 3, "mana": 2, "escape": 1}, "monsterRamp": [34, 0.016], "levelGap": [0.032, 0.047, 20], "idleSafe": 5

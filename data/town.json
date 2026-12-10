@@ -312,16 +312,16 @@
         "jobboard"
       ],
       "offers": {
-        "workshop": "New in town. Tobin, carpenter. I'd set up shop on that patch by your cottage, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back ten Scrap and I'll build you whatever you like.",
-        "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. That's twenty Timber, and the only decent wood left is out in the Briarwood. Mind the bandits."
+        "workshop": "New in town. Tobin, carpenter. I'd set up shop on that patch by your cottage, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back twelve Scrap and I'll build you whatever you like.",
+        "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. That's forty Timber, and the only decent wood left is out in the Briarwood. Mind the bandits."
       },
       "waitings": {
         "workshop": [
-          "Ten Scrap. Goblins carry it about, and they drop it when you knock them over.",
+          "Twelve Scrap. Goblins carry it about, and they drop it when you knock them over.",
           "Don't bring me goblin cutlery. I mean it."
         ],
         "jobboard": [
-          "Twenty Timber from the Briarwood. You won't get it all in one trip, so don't try.",
+          "Forty Timber from the Briarwood. You won't get it all in one trip, so don't try.",
           "Once that board's up, you'll never be short of work. Or of people telling you what to do."
         ]
       },
@@ -685,8 +685,8 @@
       "forge": {
         "name": "Forge",
         "cost": {
-          "timber": 10,
-          "scrap": 6
+          "timber": 25,
+          "scrap": 15
         },
         "passive": {
           "burningPct": 0.1
@@ -697,8 +697,8 @@
       "grove": {
         "name": "Old oak",
         "cost": {
-          "ore": 15,
-          "timber": 10
+          "ore": 40,
+          "timber": 25
         },
         "passive": {
           "dodge": 0.02
@@ -709,7 +709,7 @@
       "den": {
         "name": "Card den",
         "cost": {
-          "heartwood": 20
+          "heartwood": 50
         },
         "passive": {
           "goldFind": 0.1
@@ -720,9 +720,9 @@
       "guildhall": {
         "name": "Guild Hall",
         "cost": {
-          "heartwood": 30,
-          "ore": 20,
-          "scrap": 10
+          "heartwood": 75,
+          "ore": 50,
+          "scrap": 25
         },
         "passive": {
           "magicFind": 0.05
@@ -733,7 +733,7 @@
       "chapterhouse": {
         "name": "Chapterhouse",
         "cost": {
-          "cinderstone": 25
+          "cinderstone": 65
         },
         "passive": {
           "armor": 2
@@ -744,7 +744,7 @@
       "observatory": {
         "name": "Observatory",
         "cost": {
-          "steel": 25
+          "steel": 65
         },
         "passive": {
           "spellPct": 0.05
@@ -755,7 +755,7 @@
       "graveyard": {
         "name": "Graveyard",
         "cost": {
-          "peat": 25
+          "peat": 65
         },
         "passive": {
           "xpFind": 0.05
@@ -766,7 +766,7 @@
       "kennel": {
         "name": "Kennel",
         "cost": {
-          "stormglass": 25
+          "stormglass": 65
         },
         "passive": {
           "crit": 0.02
@@ -779,16 +779,26 @@
         "name": "Trail map",
         "desc": "Auto: hold F or the Auto button and you explore and fight by yourself until you let go.",
         "cost": {
-          "scrap": 5
+          "scrap": 8
         }
+      },
+      "journal": {
+        "group": "adventure",
+        "name": "Travel journal",
+        "desc": "Saves your run partway: at every flight of stairs, and when you close the game. Without it, the game only saves when a run ends.",
+        "cost": {
+          "timber": 25,
+          "scrap": 20
+        },
+        "requires": "workshop"
       },
       "autoab": {
         "group": "adventure",
         "name": "Practice dummy",
         "desc": "Auto uses the abilities you pick, in the order you pick them.",
         "cost": {
-          "scrap": 8,
-          "timber": 4
+          "scrap": 20,
+          "timber": 10
         },
         "requires": "auto"
       },
@@ -797,7 +807,7 @@
         "name": "Potion belt",
         "desc": "Auto drinks potions and reads Escape Scrolls at the Health and mana you choose. Without it, Auto never touches them.",
         "cost": {
-          "timber": 8
+          "timber": 20
         },
         "requires": "auto"
       },
@@ -806,7 +816,7 @@
         "name": "Tactics board",
         "desc": "Give each Auto ability conditions, like only under half Health or only with three enemies in sight.",
         "cost": {
-          "timber": 12
+          "timber": 30
         },
         "requires": "autoab"
       },
@@ -815,8 +825,8 @@
         "name": "Waymarkers",
         "desc": "Idle mode: tap Auto once and it plays the whole dungeon by itself, stairs and all, and walks you home at the end.",
         "cost": {
-          "timber": 15,
-          "ore": 8
+          "timber": 40,
+          "ore": 20
         },
         "requires": "auto"
       },
@@ -825,7 +835,7 @@
         "name": "Signal bell",
         "desc": "Repeat: after a clear, Idle heads home and goes straight back into the same dungeon.",
         "cost": {
-          "ore": 15
+          "ore": 40
         },
         "requires": "idle"
       },
@@ -834,7 +844,7 @@
         "name": "Build ledger",
         "desc": "Save and load builds (your classes, bar and talents) at the training hall.",
         "cost": {
-          "timber": 6
+          "timber": 15
         }
       },
       "chest": {
@@ -842,7 +852,7 @@
         "desc": "Saved items in your cottage, for gear you mean to keep. Nothing in the chest is ever sold.",
         "holds": 20,
         "cost": {
-          "scrap": 6
+          "scrap": 15
         },
         "group": "cottage"
       },
@@ -850,7 +860,7 @@
         "name": "Sorting shelves",
         "desc": "Sort your stash and saved items by level, slot or rarity.",
         "cost": {
-          "scrap": 8
+          "scrap": 20
         },
         "group": "cottage"
       },
@@ -859,7 +869,7 @@
         "desc": "Save what you have equipped as a gear set and swap sets in one click. Holds 2 sets.",
         "sets": 2,
         "cost": {
-          "timber": 12
+          "timber": 30
         },
         "requires": "chest",
         "group": "cottage"
@@ -868,7 +878,7 @@
         "name": "Appraiser's lens",
         "desc": "Filter your gear by a stat, like gold found or spell damage.",
         "cost": {
-          "timber": 10
+          "timber": 25
         },
         "requires": "shelves",
         "group": "cottage"
@@ -878,7 +888,7 @@
         "desc": "Saved items holds 50.",
         "holds": 50,
         "cost": {
-          "timber": 15
+          "timber": 40
         },
         "requires": "chest",
         "group": "cottage"
@@ -888,7 +898,7 @@
         "desc": "Holds 5 gear sets.",
         "sets": 5,
         "cost": {
-          "ore": 15
+          "ore": 40
         },
         "requires": "rack",
         "group": "cottage"
@@ -898,7 +908,7 @@
         "desc": "Saved items holds 120.",
         "holds": 120,
         "cost": {
-          "ore": 25
+          "ore": 65
         },
         "requires": "chest2",
         "group": "cottage"
@@ -908,7 +918,7 @@
         "desc": "Holds 10 gear sets.",
         "sets": 10,
         "cost": {
-          "heartwood": 20
+          "heartwood": 50
         },
         "requires": "rack2",
         "group": "cottage"

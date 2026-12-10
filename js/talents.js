@@ -17,7 +17,7 @@ export const tiersOf = tree => T().trees[tree].tiers;
 export const treeIds = s => ['adventurer', ...s.active].filter(id => T().trees[id]);
 // The level a tier opens at, and the level that counts for that tree.
 export const tierLevel = (tree, i) => T().trees[tree].levels[i];
-export const treeLevel = (s, tree) => levelFor(tree === 'adventurer' ? s.totalXp || 0 : s.xp?.[tree] || 0);
+export const treeLevel = (s, tree) => levelFor(tree === 'adventurer' ? s.totalXp || 0 : (s.xp?.[tree] || 0) / (D.tuning.classXpScale || 1));
 // Points a tier needs in the tiers above it: 0, 3, 6 ... 18.
 export const tierNeed = i => i * (T().perTier ?? 3);
 const spentAbove = (rk, tree, i) => tiersOf(tree).slice(0, i).flat().reduce((n, t) => n + (t.milestone ? 0 : rk[t.id] || 0), 0);

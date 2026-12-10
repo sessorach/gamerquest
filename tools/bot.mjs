@@ -409,7 +409,7 @@ if (process.env.CAREER) {
       let k = 1;
       for (; k <= 30; k++) {
         fillSlots(); prep();
-        if (k === 1) sd.cls.push(g.classList(G.save).map(id => g.levelFor(g.classXp(G.save, id))).join('/'));
+        if (k === 1) sd.cls.push(g.classList(G.save).map(id => g.classLevel(G.save, id)).join('/'));
         const p0 = POT.length, x0 = XPR.length, q0 = G.save.totalXp || 0, res = run(d); sd.pots.push(POT[p0]);
         sd.killxp += G.run.xp; sd.claimxp += XPR[x0] - G.run.xp;
         if (k === 1) { sd.first[res.ended]++; if (res.ended !== 'victory') sd.deathFloor[res.floor] = (sd.deathFloor[res.floor] || 0) + 1; }
@@ -460,7 +460,7 @@ for (let c = 0; c < CAMPAIGNS; c++) {
     fillSlots(); prep();
     const res = run(DUNGEON);
     if (k === 1) { firstRun[res.ended]++; if (res.ended === 'death') deathFloor[res.floor] = (deathFloor[res.floor] || 0) + 1; }
-    if (res.ended === 'victory') { const e = G.save.equip; if (e.offhand?.damage) GEAR.dual++; if (e.gloves) GEAR.gloves++; runsToWin.push(k); TP.push(T.spentAll(G.save)); lvls.push(g.classList(G.save).map(id => g.levelFor(g.classXp(G.save, id))).join('/')); break; }
+    if (res.ended === 'victory') { const e = G.save.equip; if (e.offhand?.damage) GEAR.dual++; if (e.gloves) GEAR.gloves++; runsToWin.push(k); TP.push(T.spentAll(G.save)); lvls.push(g.classList(G.save).map(id => g.classLevel(G.save, id)).join('/')); break; }
   }
 }
 const avg = a => (a.reduce((s, x) => s + x, 0) / a.length).toFixed(2);

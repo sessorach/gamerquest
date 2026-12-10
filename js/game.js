@@ -4,7 +4,7 @@ import { D } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, makeCaves, fov, WALL, BUSH, FLOOR } from './map.js';
 import { writeSave } from './save.js';
-import { makeItem, makeUnique, unarmedDamage, slotsFor, wear } from './gear.js';
+import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade } from './gear.js';
 import { complete, bountyReward, pickObjective } from './quests.js';
 import { talentEffects } from './talents.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
@@ -21,6 +21,11 @@ export function levelFor(xp) { let L = 1; while (L < D.tuning.maxLevel && xp >= 
 export const classList = s => ['adventurer', ...s.active.filter(id => id !== 'adventurer')];
 // Adventurer's level is your character level: all the XP you've earned.
 export const classXp = (s, id) => id === 'adventurer' ? s.totalXp || 0 : s.xp[id] || 0;
+// Classes run on their own, cheaper curve (classXpScale of the character's),
+// and keep levelling past the character cap: a class at 100 is a long-term goal.
+const cScale = id => id === 'adventurer' ? 1 : D.tuning.classXpScale || 1;
+export const classLevel = (s, id) => levelFor(classXp(s, id) / cScale(id));
+export const classXpFor = (id, L) => Math.round(xpFor(L) * cScale(id));
 
 // Class slots: one per different dungeon cleared, up to three. The first run is Adventurer only.
 export const slotCount = s => Math.min(3, Object.values(s.clears).filter(n => n > 0).length);
@@ -91,7 +96,7 @@ export function computeStats(s) {
   // you anything. Adventurer grows with character level, the others with their own.
   const charL = levelFor(s.totalXp || 0);
   for (const id of classList(s)) {
-    const c = D.classes[id], L = id === 'adventurer' ? charL : levelFor(s.xp[id] || 0), p = c.perLevel;
+    const c = D.classes[id], L = id === 'adventurer' ? charL : classLevel(s, id), p = c.perLevel;
     st.maxHp += Math.round((p.hp || 0) * L);
     st.maxMana += Math.round((p.mana || 0) * L);
     const bonus = Math.floor((p.damage || 0) * L);
@@ -281,7 +286,9 @@ export function runSnapshot() {
 }
 
 // The save keeps the gear you came in with (a death puts it back); the run carries what you wear now.
-export function saveRun() { if (G.run && !G.run.over) writeSave({ ...G.save, equip: G.run.startEquip, run: runSnapshot() }); }
+// The game saves when a run ends. Mid-run saves (each floor, and when you close
+// the game) come with Tobin's travel journal; without it, a closed tab loses the run.
+export function saveRun() { if (G.run && !G.run.over && hasUpgrade(G.save, 'journal')) writeSave({ ...G.save, equip: G.run.startEquip, run: runSnapshot() }); }
 
 export function resumeRun(snap) {
   const { equip, map, seen, monsters, ...rest } = snap;
@@ -906,9 +913,9 @@ function addXp(s, xp) {
   xp = boosted(xp);
   const ups = [], n = Math.max(1, s.active.length), share = Math.floor(xp / n), extra = xp - share * n;
   for (const id of classList(s)) {
-    const old = levelFor(classXp(s, id));
+    const old = classLevel(s, id);
     if (id !== 'adventurer') s.xp[id] = (s.xp[id] || 0) + share + (s.active.indexOf(id) < extra ? 1 : 0);
-    const now = id === 'adventurer' ? levelFor((s.totalXp || 0) + xp) : levelFor(s.xp[id]);
+    const now = id === 'adventurer' ? levelFor((s.totalXp || 0) + xp) : classLevel(s, id);
     if (now > old) {
       ups.push([`${D.classes[id].name} reaches level ${now}!`, `${D.classes[id].name} ${now}!`]);
       if (id !== 'adventurer') for (const a of D.classes[id].abilities) if (!a.quest && a.level > old && a.level <= now) ups.push([`New ability: ${a.name}.`, null]);
@@ -1504,7 +1511,7 @@ let allyIds = 0;
 // that kind at the floor's level (or your level in the class, if that's higher),
 // times the summon's multipliers. A class you picked up late still calls
 // something that can stand up to what's around it.
-export const summonLevel = a => Math.max(1, levelFor(G.save.xp?.[a.cls] || 0), G.run && !G.run.over ? floorLvl() : 0);
+export const summonLevel = a => Math.max(1, classLevel(G.save, a.cls), G.run && !G.run.over ? floorLvl() : 0);
 // spot: where it appears (a corpse, for Raise Dead), else next to you. sm.count
 // calls several (Brenna's hounds); sm.max keeps that many from one ability,
 // letting the oldest go, where most summons replace the last one.

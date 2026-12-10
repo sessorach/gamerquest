@@ -4,7 +4,7 @@ import { D } from './data.js';
 
 // s.quests: id -> 'active' | 'ready' | 'done'. A finished quest waits as 'ready'
 // until you hand it in, to whoever gave it or at the job board.
-const lvl = (s, id, levelFor) => levelFor(id === 'adventurer' ? s.totalXp || 0 : s.xp[id] || 0);
+const lvl = (s, id, levelFor) => levelFor(id === 'adventurer' ? s.totalXp || 0 : (s.xp[id] || 0) / (D.tuning.classXpScale || 1));
 
 // Board quests you can see: their prerequisite is done, you can reach the dungeon
 // it sends you to, and, for class trials, you have the class. `ready` says whether

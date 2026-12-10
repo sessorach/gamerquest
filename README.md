@@ -233,3 +233,11 @@ Settled the core design, then built a first playable dungeon run.
 - Millbrook now has a town proper with fixed lots for class buildings, and fields to the east (trees, a pond) for everything you build yourself.
 - Tobin builds the lots: Forge, Old oak, Card den, Guild Hall, Chapterhouse, Observatory, Graveyard, Kennel. Each brings its class's teacher and gives a small passive while it stands.
 - Buildings can be moved but not taken down.
+
+### Class levels, market, menu, supplies, saving
+- Class abilities come over class levels 1–50, and the last talent tier opens at class level 100. Classes level on a cheaper curve of their own and keep going past the character cap.
+- The smith shows what you have equipped, and what he brings out sits next to what it would replace, with Equip and Sell.
+- The Menu has tabs: How the game works, Auto and Idle, Display.
+- Supplies drop mostly from elites and bosses; costs went up about 2.5×. The road out says which supply each dungeon drops.
+- The game saves when a run ends. Tobin's travel journal adds saves at every flight of stairs and when you close the game.
+- In town, the bottom bar no longer pushes the map up when the build panel opens.
