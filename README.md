@@ -218,3 +218,13 @@ Settled the core design, then built a first playable dungeon run.
 - Buildings cost supplies only. The Apothecary costs 4,000 gold and 25 Contraband. The Counting House pays up to 200 a trip.
 - The Underways (gold piles x2.5) and the Deepvault (x2) are the places to farm gold.
 - The page loads every script and data file with a fresh version tag, so an update never runs on stale cached code.
+
+### Tobin the carpenter
+- After the Warren, Tobin moves in. His first two jobs (10 Scrap, then 20 Timber) set up his workshop and put up the job board, which is no longer there from the start.
+- His workshop builds cottage upgrades for supplies: a chest for Saved items (never sold), sorting shelves, a stat filter, and racks for gear sets. Item locking is gone.
+- Build mode opens with his workshop.
+
+### The unlock tree
+- Every convenience is now built by Tobin for supplies: Auto (trail map), Auto abilities (practice dummy), potion rules (potion belt), Auto conditions (tactics board), Idle (waymarkers), Repeat (signal bell), the smith (forge) and saved builds (build ledger), alongside the cottage upgrades.
+- A fresh character starts with the market's potions and the Guard Captain. The Menu shows what's next at the workshop.
+- Older saves keep everything they could already use. `?unlockall` in the address counts everything as built, for testing.

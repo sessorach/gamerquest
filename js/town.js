@@ -18,8 +18,8 @@ const present = s => D.town.folk.filter(f => (!f.afterClear || s?.clears?.[f.aft
 // 'waiting' lines while their quest is underway, and swap to their 'after'
 // lines once that quest is done.
 export function nextLine(t, f, s) {
-  const lines = f.after && done(s, f.after.quest) ? f.after.lines
-    : f.waiting && s?.quests?.[f.gives || f.takes] === 'active' ? f.waiting : f.lines || [f.says];
+  const g = givesNow(f, s), wait = s?.quests?.[g || f.takes] === 'active' && (f.waitings?.[g] || f.waiting);
+  const lines = f.after && done(s, f.after.quest) ? f.after.lines : wait || f.lines || [f.says];
   const k = `${f.x},${f.y}`, i = t.said[k] || 0;
   t.said[k] = i + 1;
   return lines[i % lines.length];
@@ -33,13 +33,25 @@ export const gateShut = s => !!D.town.gate && !s?.quests?.[D.town.gate.opens];
 // Someone can take one quest and give another (the Pyromancer takes the
 // staff job, then gives Cinderdeep's): a hand-in comes first.
 export function folkMark(f, s) {
-  const q = s?.quests || {};
+  const q = s?.quests || {}, g = givesNow(f, s);
   if (takesNow(f, s)) return '?';
-  if (f.gives && !q[f.gives]) return '!';
-  return q[f.gives] === 'active' || (!f.gives && q[f.takes] === 'active') ? 'waiting' : '';
+  if (g && !q[g]) return '!';
+  return q[g] === 'active' || (!g && q[f.takes] === 'active') ? 'waiting' : '';
 }
-// Whose quest is waiting on them: the one they take, or the one they gave.
-export const takesNow = (f, s) => [f.takes, f.gives].find(id => id && s?.quests?.[id] === 'ready') || null;
+// Someone can give a chain of quests, one after another (Tobin: his workshop,
+// then the job board). The one they're on is the first that isn't done; it
+// waits until the quest before it is.
+export const gives = f => [].concat(f.gives || []);
+export function givesNow(f, s) {
+  const id = gives(f).find(id => !done(s, id));
+  const after = id && D.quests[id]?.after;
+  return id && (!after || done(s, after)) ? id : null;
+}
+// Whose quest is waiting on them: the one they take, or the ones they gave.
+export const takesNow = (f, s) => [f.takes, ...gives(f)].find(id => id && s?.quests?.[id] === 'ready') || null;
+// Some places have to be built first (the job board, Tobin's workshop).
+// Until then they show as an empty lot.
+export const placeBuilt = (p, s) => !p.needs || !!globalThis.GQ_UNLOCK_ALL || !!s?.upgrades?.includes(p.needs);
 export function placeMark(p, s) {
   if (p.id === 'help' && !s?.readHelp) return '!';
   if (p.id === 'home' && !s?.name) return '!'; // until you've told the town your name
@@ -61,7 +73,7 @@ export function makeTown(spawn, s) {
   const buildings = s?.buildings || [], bld = new Array(w * h).fill(null);
   for (const b of buildings) { block[b.y * w + b.x] = 1; bld[b.y * w + b.x] = b; }
   const [sx, sy] = T.start;
-  return { w, h, rows, block, place, bld, buildings, folk, gate, p: spawn || { x: sx, y: sy }, msg: '', say: null, said: {} };
+  return { w, h, rows, block, place, bld, buildings, folk, gate, upgrades: s?.upgrades || [], p: spawn || { x: sx, y: sy }, msg: '', say: null, said: {} };
 }
 
 const inside = (t, x, y) => x >= 0 && y >= 0 && x < t.w && y < t.h;

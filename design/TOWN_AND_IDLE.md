@@ -168,6 +168,34 @@ counted over your career (potions, kills, scrolls), something in town (a
 building, a number of them), and another class's level, which chains
 classes together. Numbers are guesses.
 
+## Tobin and the unlock tree (built)
+
+The town starts with the market (potions only), the Guard Captain and your
+cottage. After the Warren, Tobin the carpenter moves in. His first two jobs
+are supply runs (10 Scrap from the Warren for his workshop, 20 Timber from
+the Briarwood for the job board), so the first dungeons get played a few
+times over. His workshop then sells every convenience as a one-off upgrade
+for supplies: Auto and each of its pieces, Idle, Repeat, the smith's forge,
+saved builds, and the cottage's storage, sorting and gear sets. The full
+table is in `DESIGNER_NOTES.md`.
+
+## Proposal: buildings bring the class quests (for review)
+
+Each class's quest-giver turns up once you've built something that suits
+them. Some of their quests are supply runs, some are the usual boss kills.
+
+| class | who | turns up once you've built | their quest |
+|---|---|---|---|
+| Mage | Wandering Scholar | the job board | as now: the notebook from the Briarwood |
+| Priest | Pilgrim | a Chapel (new: 10 Timber, 10 Ore) | as now: her shrine in Greyvein |
+| Druid | Grove Warden | an Herb Garden | bring 25 Heartwood, then kill the Heartrot |
+| Rogue | Wren | the Counting House | as now: Magpie's crew in the Underways |
+| Pyromancer | Hooded Pyromancer | the smith's forge | bring 30 Cinderstone, then kill the Forgemaster |
+| Paladin | Brother Aldric | a Chapel | as now: clear the Ashen Bastion |
+| Necromancer | Ilse | a Graveyard (new) | as now: the Lantern-keeper's coven |
+| Esotericist | Orrin Gale | an Observatory (new) | bring 30 Stormglass, then clear the Spire |
+| Ranger | Brenna | a Kennel (new) | as now: the Pale Pack in Frostfang |
+
 ## Building ideas for review
 
 Not built. Grouped by what they're for; each has a neighbour hook, since

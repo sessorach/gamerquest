@@ -429,9 +429,12 @@ export function renderTown(cv, t, now = performance.now()) {
   if (t.gate) sprite(S.fence, t.gate.color, t.gate.x, t.gate.y, ts, '='); // under the Dungeons label
   for (const p of D.town.places) {
     if (p.id === 'dungeons') { const [px, py] = at(p.x, p.y); ctx.fillStyle = '#5a4a36'; ctx.fillRect(px, py, ts, ts); }
+    const up = !p.needs || globalThis.GQ_UNLOCK_ALL || t.upgrades?.includes(p.needs); // not built yet: a faint outline of what's coming
+    if (!up) ctx.globalAlpha = 0.25;
     sprite(p.sprite, p.color, p.x, p.y, ts * p.w, p.name[0]);
+    ctx.globalAlpha = 1;
     const below = p.y + p.h >= t.h;
-    label(p.name, (p.x + p.w / 2) * ts - ox, below ? (p.y - 0.42) * ts - oy : (p.y + p.h) * ts - oy + 2, false);
+    label(p.name, (p.x + p.w / 2) * ts - ox, below ? (p.y - 0.42) * ts - oy : (p.y + p.h) * ts - oy + 2, !up);
   }
   // Buildings you've put up, and in build mode where things can go.
   const bv = t.buildView;

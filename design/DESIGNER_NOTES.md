@@ -2227,3 +2227,59 @@ The designer's list, all done:
   about ten clearing runs' worth. The Underways and the Deepvault are the
   rich dungeons, and Gilded gear finds more, so farming gold is a choice you
   make now and then.
+
+- **Tobin the carpenter, and a town you build up (designer request).** The
+  job board isn't there from the start any more. After the Warren, Tobin
+  moves in beside your cottage with two supply jobs: 10 Scrap from the
+  Warren to set up his workshop (which also opens Build mode), then 20
+  Timber from the Briarwood for the job board. Each takes two or three runs
+  of that dungeon, which is the point: the early dungeons get re-run a
+  handful of times before the board's work (the Bandit Captain, Greyvein)
+  opens up. A supply job is ready as soon as you have enough at home, and
+  handing it in spends the supplies.
+- **The cottage, fitted out by Tobin.** His workshop sells one-off upgrades
+  for supplies (`data/town.json`, carpenter):
+
+  | upgrade | cost | does |
+  |---|---|---|
+  | Storage chest | 6 Scrap | Saved items, 20 slots; never sold |
+  | Sorting shelves | 8 Scrap | sort by newest, item level, slot, rarity |
+  | Gear rack | 12 Timber (needs the chest) | 2 gear sets |
+  | Appraiser's lens | 10 Timber (needs the shelves) | filter gear by a stat |
+  | Bigger chest | 15 Timber | 50 slots |
+  | Bigger rack | 15 Ore | 5 gear sets |
+  | Strongroom | 25 Ore | 120 slots |
+  | Armory wall | 20 Heartwood | 10 gear sets |
+
+  Locking is gone. Saved items replace it: selling the stash never touches
+  them, and gear a set uses goes back there when it comes off. Saves from
+  before keep the board and workshop if they'd used them, and locked gear
+  moves into a free chest.
+
+- **Everything is earned (designer direction).** The town works like an
+  idle game's unlock tree: you start with the market (potions only) and the
+  Guard Captain, and every other feature is something you farm supplies
+  for. Tobin's workshop sells them, grouped:
+
+  | group | upgrade | cost | unlocks |
+  |---|---|---|---|
+  | Adventuring | Trail map | 5 Scrap | Auto (hold F), Careful mode, the target arrow |
+  | | Practice dummy | 8 Scrap, 4 Timber | Auto uses your ability list |
+  | | Potion belt | 8 Timber | Auto drinks potions and reads scrolls |
+  | | Tactics board | 12 Timber | conditions on Auto abilities |
+  | | Waymarkers | 15 Timber, 8 Ore | Idle mode |
+  | | Signal bell | 15 Ore | Repeat |
+  | Around town | Smith's forge | 10 Timber, 6 Scrap | the smith's gambles at the market |
+  | | Build ledger | 6 Timber | saved builds at the training hall |
+  | Your cottage | chest, shelves, rack, lens and their bigger versions | see above | |
+
+  The Menu's settings are shared by every save slot, so a feature a
+  character hasn't built reads as off for that character, and the Menu
+  lists what's next at the workshop. Saves from before keep everything they
+  could already use. `?unlockall` in the address is a testing switch that
+  counts everything as built.
+- **Next step of the same idea (not built): buildings that bring class
+  quests.** The designer wants building something to be what brings the
+  next class's quest-giver to town, mixing supply-farming quests with the
+  usual "kill the boss, bring back the thing". Proposed mapping is in
+  `design/TOWN_AND_IDLE.md` for review.

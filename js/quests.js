@@ -34,6 +34,12 @@ export function complete(s, id, slotCount) {
     if (s.active.length < slotCount(s)) s.active.push(c);
     got.push(`the ${D.classes[c].name} class`);
   }
+  // A supply job takes what it asked for (Tobin's Scrap and Timber).
+  if (q.goal?.type === 'supply') s.supplies[q.goal.supply] = Math.max(0, (s.supplies[q.goal.supply] || 0) - q.goal.count);
+  if (rw.upgrade && !s.upgrades.includes(rw.upgrade)) {
+    s.upgrades.push(rw.upgrade);
+    got.push(rw.upgrade === 'board' ? 'a job board in town' : rw.upgrade === 'workshop' ? 'Tobin\'s workshop' : rw.upgrade);
+  }
   if (rw.gold) { s.gold += rw.gold; got.push(`${rw.gold} gold`); }
   if (rw.xp) got.push(`${rw.xp} XP`); // granted by the caller, which knows about levels
   if (rw.ability && !s.qabilities.includes(rw.ability)) {
@@ -44,9 +50,20 @@ export function complete(s, id, slotCount) {
   return got.length ? `${q.name} done. Reward: ${got.join(', ')}.` : `${q.name} done.`;
 }
 
+// Supply jobs are ready as soon as you have enough at home, and go back to
+// waiting if you spend it on something else first.
+export function checkSupplyQuests(s) {
+  for (const [id, st] of Object.entries(s.quests || {})) {
+    const g = D.quests[id]?.goal;
+    if (g?.type !== 'supply' || (st !== 'active' && st !== 'ready')) continue;
+    s.quests[id] = (s.supplies?.[g.supply] || 0) >= g.count ? 'ready' : 'active';
+  }
+}
+
 export function rewardText(q) {
   const rw = q.reward;
-  return [...(rw.classes || []).map(c => `the ${D.classes[c].name} class`), rw.gold ? `${rw.gold} gold` : '', rw.xp ? `${rw.xp} XP` : '',
+  return [...(rw.classes || []).map(c => `the ${D.classes[c].name} class`), rw.upgrade === 'board' ? 'a job board' : rw.upgrade === 'workshop' ? 'Tobin\'s workshop' : '',
+    rw.gold ? `${rw.gold} gold` : '', rw.xp ? `${rw.xp} XP` : '',
     rw.ability ? Object.values(D.classes).flatMap(c => c.abilities).find(a => a.id === rw.ability).name : ''].filter(Boolean).join(', ');
 }
 

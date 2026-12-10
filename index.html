@@ -246,6 +246,8 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 .bldchip { display: inline-flex; align-items: center; gap: 6px; } .bldchip .muted { font-size: 12px; }
 .needs { list-style: none; padding: 0; margin: 4px 0 10px; }
 .gset { padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; margin: 2px 0; } .gset.on { border-color: #e0a83a55; background: #e0a83a14; }
+.qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 20px; } .qgrid .quest:first-of-type { border-top: 1px solid var(--line); }
+.quest .good { color: #9fdc8a; } .hsort { gap: 6px; flex-wrap: wrap; align-items: center; margin: 4px 0 8px; } .hsort select { font: inherit; color: var(--ink); background: #120f0c; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
 #gsetform { margin: 6px 0 2px; } #gsetform input { flex: 1; min-width: 0; }
 .needs li { margin: 2px 0; }
 .needs li.good { color: #9fdc8a; }

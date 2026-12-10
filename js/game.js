@@ -305,7 +305,7 @@ function questFloors(dungeonId) {
 
 // Who takes a finished quest back: the person who gave it, or the one who's
 // waiting for it (the Scholar). Nobody means the job board.
-export const handInTo = id => D.town.folk.find(f => f.gives === id || f.takes === id) || null;
+export const handInTo = id => D.town.folk.find(f => [].concat(f.gives || []).includes(id) || f.takes === id) || null;
 
 // Handing a finished quest in, in town: its reward, XP included. Returns what you got.
 export function handIn(id) {

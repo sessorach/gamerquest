@@ -39,7 +39,7 @@ export function newSave() {
     totalXp: 0,
     xpScale: XP_SCALE, // see XP_SCALE
     supplies: {}, // building supplies by id (data/buildings.json)
-    buildings: [], lifetime: {}, gearSets: [], // what you've put up in town: { uid, id, x, y, prog } (js/buildings.js)
+    buildings: [], lifetime: {}, gearSets: [], vault: [], upgrades: [], // vault: Saved items (Tobin's chest); upgrades: what Tobin has built you // what you've put up in town: { uid, id, x, y, prog } (js/buildings.js)
     trips: 0, // runs come home from, however they ended: the town works once a trip
     levelCap: LEVEL_CAP, // see LEVEL_CAP
     // You start as only an Adventurer; dungeon clears unlock classes.
@@ -90,6 +90,20 @@ export function loadSave(n = slot) {
       const m = { ...n, ...s, unlocked: [...new Set([...n.unlocked, ...(s.unlocked || [])])] };
       // Saves from before quests: a Warren clear means its quest is done.
       if (m.clears.warren && !s.quests) m.quests = { ...m.quests, warren: 'done' };
+      // Before Tobin the carpenter: the job board and building were there from the start.
+      // A save that already used them keeps them, and his first jobs count as done.
+      if (!s.upgrades) {
+        m.upgrades = [];
+        if (m.quests.warren === 'done') { m.upgrades.push('workshop'); m.quests = { ...m.quests, workshop: 'done' }; }
+        if (m.quests.captain || m.clears.briarwood) { m.upgrades.push('board'); m.quests = { ...m.quests, jobboard: 'done' }; }
+        // Locked gear moves to a free chest; saved gear sets get a free rack.
+        const locked = (m.stash || []).filter(i => i.locked);
+        if (locked.length || m.gearSets?.length) { m.upgrades.push('chest'); m.vault = [...(m.vault || []), ...locked]; m.stash = m.stash.filter(i => !i.locked); }
+        if (m.gearSets?.length) m.upgrades.push('rack', 'rack2');
+        // Auto, Idle, the smith and saved builds were free before; a save past the Warren keeps them.
+        if (m.quests.warren === 'done') m.upgrades.push('auto', 'autoab', 'potrules', 'autocond', 'idle', 'repeat', 'forge', 'ledger');
+        for (const it of [...Object.values(m.equip || {}), ...(m.vault || [])]) if (it) delete it.locked;
+      }
       // Quest items used to be kept in the save; one brought home means its quest is finished.
       if (s.qitems?.notebook && m.quests.scholar === 'active') m.quests = { ...m.quests, scholar: 'ready' };
       delete m.qitems;

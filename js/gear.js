@@ -141,22 +141,66 @@ export function fixOldGear(it) {
 export const rarityColor = item => D.gear.rarity[item.rarity].color;
 export const sellPrice = item => D.gear.rarity[item.rarity].price + Math.round(0.8 * item.ilvl);
 
-// ---- gear sets: named outfits saved in the cottage (s.gearSets) ----
-// A set remembers which item was in each slot, by uid. Saving one locks its
-// items so a "sell all" can't take them. Equipping a set swaps everything at
-// once; a slot the set left empty is emptied, and an item that's gone (sold,
-// or lost in a fall) leaves whatever was in that slot where it is.
+// ---- Saved items, sorting and gear sets: the cottage, as Tobin builds it up ----
+// Saved items (s.vault) are gear you mean to keep: never sold, never salvaged,
+// and where gear sets keep what they're not wearing. Its size and the number of
+// gear sets come from what Tobin has built you (data/town.json, carpenter).
+// ?unlockall in the address is a testing switch: everything counts as built.
+export const unlockAll = () => !!globalThis.GQ_UNLOCK_ALL;
+const ups = s => (unlockAll() ? Object.keys(D.town.carpenter.upgrades) : s.upgrades || []).map(id => D.town.carpenter.upgrades[id]).filter(Boolean);
+export const hasUpgrade = (s, id) => unlockAll() || !!s?.upgrades?.includes(id);
+export const vaultSize = s => Math.max(0, ...ups(s).map(u => u.holds || 0));
+export const setLimit = s => Math.max(0, ...ups(s).map(u => u.sets || 0));
+export const vaultRoom = s => vaultSize(s) - (s.vault || []).length;
+
+// Move an item between the stash and Saved items. False if there's no room.
+export function toVault(s, uid) {
+  const k = s.stash.findIndex(i => i.uid === uid);
+  if (k < 0 || vaultRoom(s) <= 0) return false;
+  (s.vault ||= []).push(s.stash.splice(k, 1)[0]);
+  return true;
+}
+export function fromVault(s, uid) {
+  const k = (s.vault || []).findIndex(i => i.uid === uid);
+  if (k < 0) return false;
+  s.stash.push(s.vault.splice(k, 1)[0]);
+  return true;
+}
+
+// Sorting and filtering a list of gear (Sorting shelves, Appraiser's lens).
+const RANK = it => Object.keys(D.gear.rarity).indexOf(it.rarity);
+export const SORTS = { new: 'Newest', level: 'Item level', slot: 'Slot', rarity: 'Rarity' };
+export function sortGear(list, how) {
+  const by = { level: (a, b) => b.ilvl - a.ilvl, rarity: (a, b) => RANK(b) - RANK(a) || b.ilvl - a.ilvl,
+    slot: (a, b) => D.gear.slots.indexOf(a.slot) - D.gear.slots.indexOf(b.slot) || b.ilvl - a.ilvl }[how];
+  return by ? [...list].sort(by) : [...list].reverse(); // 'new': most recent first
+}
+export const STAT_NAMES = { maxHp: 'Health', maxMana: 'Mana', armor: 'Armor', damage: 'Weapon damage', crit: 'Crit chance', dodge: 'Dodge',
+  spell: 'Spell damage', spellPct: 'Spell damage %', burningPct: 'Damage to Burning', wardOnHurt: 'Guard when hit', fireHit: 'Burning hits',
+  manaOnKill: 'Mana per kill', goldFind: 'Gold found', xpFind: 'XP earned', magicFind: 'Magic find' };
+export const statsOn = list => [...new Set(list.flatMap(it => Object.keys(it.stats || {}).filter(k => STAT_NAMES[k])))];
+
+// Gear sets (s.gearSets) remember which item was in each slot, by uid. Equipping
+// a set swaps everything at once, taking items from wherever they are; what comes
+// off goes back to Saved items if another set uses it and there's room, otherwise
+// to the stash. A slot the set left empty is emptied, and an item that's gone
+// (sold, or lost in a fall) leaves whatever was in that slot where it is.
 export function saveGearSet(s, name, at = -1) {
   const set = { name: name.slice(0, 24), equip: Object.fromEntries(Object.entries(s.equip || {}).filter(([, it]) => it).map(([sl, it]) => [sl, it.uid])) };
-  for (const it of Object.values(s.equip || {})) if (it) it.locked = true;
   s.gearSets ||= [];
-  if (at >= 0 && s.gearSets[at]) s.gearSets[at] = set; else s.gearSets.push(set);
+  if (at >= 0 && s.gearSets[at]) s.gearSets[at] = set;
+  else if (s.gearSets.length < setLimit(s)) s.gearSets.push(set);
+  else return null;
   return set;
 }
 export function equipGearSet(s, i) {
   const set = s.gearSets?.[i];
   if (!set) return null;
-  const prev = { ...s.equip }, pool = [...Object.values(s.equip).filter(Boolean), ...s.stash], equip = {}, missing = [];
+  s.vault ||= [];
+  const prev = { ...s.equip }, home = new Map(), equip = {}, missing = [];
+  for (const it of s.stash) home.set(it.uid, 'stash');
+  for (const it of s.vault) home.set(it.uid, 'vault');
+  const pool = [...Object.values(s.equip).filter(Boolean), ...s.stash, ...s.vault];
   const take = uid => { const k = pool.findIndex(it => it.uid === uid); return k >= 0 ? pool.splice(k, 1)[0] : null; };
   for (const sl of equipSlots()) {
     const want = set.equip[sl];
@@ -164,11 +208,24 @@ export function equipGearSet(s, i) {
     if (want && !it) { missing.push(sl); if (prev[sl] && pool.includes(prev[sl])) pool.push(...wear(equip, take(prev[sl].uid), sl)); }
     else if (it) pool.push(...wear(equip, it, sl));
   }
-  s.equip = equip; s.stash = pool;
+  s.equip = equip;
+  // Everything left over goes back where it was; what just came off goes to Saved
+  // items if a set uses it, room permitting.
+  s.stash = []; s.vault = [];
+  for (const it of pool) {
+    const where = home.get(it.uid) || (inASet(s, it.uid) && s.vault.length < vaultSize(s) ? 'vault' : 'stash');
+    (where === 'vault' ? s.vault : s.stash).push(it);
+  }
   return { missing };
 }
+const inASet = (s, uid) => (s.gearSets || []).some(set => Object.values(set.equip).includes(uid));
 // The set you're wearing right now, if every item it names is on you.
 export const wornSet = s => (s.gearSets || []).findIndex(set => Object.keys(set.equip).length
   && Object.entries(set.equip).every(([sl, uid]) => s.equip[sl]?.uid === uid)
   && Object.keys(s.equip).filter(sl => s.equip[sl]).every(sl => set.equip[sl]));
 export const setsWith = (s, uid) => (s.gearSets || []).filter(set => Object.values(set.equip).includes(uid)).map(set => set.name);
+// After swapping gear by hand: anything a set uses that ended up in the stash
+// goes to Saved items, so a set's gear is never sold by accident.
+export function tidySets(s) {
+  for (const it of [...s.stash]) if (inASet(s, it.uid) && vaultRoom(s) > 0) toVault(s, it.uid);
+}

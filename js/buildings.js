@@ -40,6 +40,21 @@ function fixedBlocks() {
   return out;
 }
 
+// A building standing where something fixed has since moved in (Tobin and his
+// workshop arrived after the first towns were built) moves to the nearest free grass.
+export function fixOverlaps(s) {
+  const fixed = fixedBlocks(); let moved = 0;
+  for (const b of built(s)) {
+    if (!fixed.has(`${b.x},${b.y}`)) continue;
+    const spots = [];
+    for (let y = 0; y < H(); y++) for (let x = 0; x < W(); x++) spots.push([x, y, Math.abs(x - b.x) + Math.abs(y - b.y)]);
+    spots.sort((a, c) => a[2] - c[2]);
+    const to = spots.find(([x, y]) => !whyNot(s, x, y, b));
+    if (to) { b.x = to[0]; b.y = to[1]; moved++; }
+  }
+  return moved;
+}
+
 // Why (x, y) won't do for a building, or null if it will. 'skip' is a building
 // being moved, which doesn't count as in the way.
 export function whyNot(s, x, y, skip = null) {

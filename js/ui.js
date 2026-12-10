@@ -1,6 +1,6 @@
 // Screens, HUD, ability bar and input.
 import { D, loadData } from './data.js';
-import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText } from './quests.js';
+import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
   interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp } from './game.js';
@@ -8,12 +8,26 @@ import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, mig
 
 // Your settings (save.js), shared by every save slot.
 const settings = loadSettings();
+if (new URLSearchParams(location.search).has('unlockall')) globalThis.GQ_UNLOCK_ALL = true; // testing: everything Tobin builds counts as built
+// Features Tobin builds (data/town.json, carpenter). The Menu's settings are
+// shared by every save slot, so one this character hasn't got reads as off.
+const can = id => hasUpgrade(G.save, id);
+function opt(key) {
+  const v = settings[key];
+  if (key === 'auto') return !can('auto') ? 'off' : v === 'idle' && !can('idle') ? 'on' : v;
+  if (key === 'arrow') return can('auto') ? v : 'off';
+  if (key === 'autoAb') return can('autoab') ? v : 'off';
+  if (key === 'repeat') return can('repeat') ? v : 'off';
+  if (key === 'potHp' || key === 'potMp' || key === 'escapeAt') return can('potrules') ? v : 'off';
+  return v;
+}
+const opts = () => Object.fromEntries(Object.keys(settings).map(k => [k, opt(k)]));
 let settingsOpen = false;
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
-import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow } from './town.js';
-import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass } from './buildings.js';
+import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
+import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble } from './smith.js';
-import { itemLines, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith } from './gear.js';
+import { itemLines, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
 import { straightPath } from './path.js';
 import { autoChoice, autoStep, enemyInSight } from './auto.js';
@@ -45,6 +59,7 @@ function showTown(note = '', spawn = null) {
   delete s.smith; // the old shelf of stock, from before the smith gambled
   refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
   G.stats = computeStats(s);
+  fixOverlaps(s);
   G.town = makeTown(spawn || G.town?.p, s);
   G.town.msg = note;
   // Fade in (see fadeIn in render.js), unless the device asks for less motion.
@@ -58,6 +73,7 @@ function showTown(note = '', spawn = null) {
 function drawTown() {
   $('game').classList.remove('run');
   const s = G.save, t = G.town, L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
+  checkSupplyQuests(s);
   $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>${s.name ? `<span>${esc(s.name)}</span>` : ''}
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
@@ -71,6 +87,7 @@ function drawTown() {
   t.marks = [];
   for (const f of t.folk) { const m = folkMark(f, s); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
   for (const p of D.town.places) {
+    if (!placeBuilt(p, s)) continue;
     const m = placeMark(p, s) || (p.id === 'board' ? boardMark(s) : '');
     if (m) t.marks.push({ x: p.x + p.w / 2, y: p.y, m });
   }
@@ -83,10 +100,11 @@ function townMove(dx, dy) {
   if (t.build) { buildNudge(dx, dy); return; }
   const p = placeAt(t, x, y), f = folkAt(t, x, y), b = buildingAt(t, x, y);
   t.msg = ''; t.say = null;
+  if (p && !placeBuilt(p, G.save)) { t.say = { x, y, text: p.unbuilt }; drawTown(); return; }
   if (p) { openPlace(p); return; }
   if (b && defOf(b.id).guild) { openPlace({ id: 'guild', name: defOf(b.id).name, blurb: 'Teachers who never go underground. They\'ll want to see you\'ve done something first, and they want paying, but what they teach you stays yours even if the building comes down.' }); return; }
   if (b) { t.say = { x, y, name: defOf(b.id).name, text: buildingStatus(b) }; drawTown(); return; }
-  if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the job board has the key." }; drawTown(); return; }
+  if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the market has the key." }; drawTown(); return; }
   // What townsfolk say goes over their heads until you move on. Someone with
   // a job for you gives it the first time you talk to them.
   if (f && takesNow(f, G.save)) {
@@ -95,11 +113,11 @@ function townMove(dx, dy) {
     t.msg = handIn(id);
     for (const c of D.quests[id].reward.classes || []) banner(`New class: ${D.classes[c].name}`, 'Set up your classes at the training hall.', D.classes[c].color);
   }
-  else if (f && f.gives && !G.save.quests[f.gives]) {
-    const s = G.save; accept(s, f.gives); writeSave(s);
-    t.say = { x: f.x, y: f.y, name: f.name, text: f.offer };
-    const took = D.quests[f.gives].takeGold;
-    t.msg = `New quest: ${D.quests[f.gives].name}.${took ? ` You're ${took} gold lighter.` : ''}${t.gate && !gateShut(s) ? ' The gate on the north road is open.' : ''}`;
+  else if (f && givesNow(f, G.save) && !G.save.quests[givesNow(f, G.save)]) {
+    const s = G.save, gid = givesNow(f, s); accept(s, gid); writeSave(s);
+    t.say = { x: f.x, y: f.y, name: f.name, text: f.offers?.[gid] || f.offer };
+    const took = D.quests[gid].takeGold;
+    t.msg = `New quest: ${D.quests[gid].name}.${took ? ` You're ${took} gold lighter.` : ''}${t.gate && !gateShut(s) ? ' The gate on the north road is open.' : ''}`;
     if (t.gate && !gateShut(s)) { t.block[t.gate.y * t.w + t.gate.x] = 0; t.gate = null; }
     refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
   }
@@ -131,7 +149,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: () => `<div class="hcols market"><div><h3>Potions and scrolls</h3>${shopHtml()}</div><div>${smithHtml()}</div></div>`, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) ? 'page' : '';
@@ -182,7 +200,7 @@ function shopHtml() {
 // ---- your cottage: a full-screen page ----
 // What you're wearing and your stats on the left, the stash as a grid in the
 // middle, and the item you picked on the right, next to what it would replace.
-let homeSel = null, homeFilter = 'all';
+let homeSel = null, homeFilter = 'all', homeSort = 'new', homeStat = '';
 
 const icon = (it, cls = 'icon') => { const u = iconURL(D.sprites.gear[it.base], rarityColor(it));
   return u ? `<img class="${cls}" src="${u}" alt="">` : `<span class="${cls} glyph" style="color:${esc(rarityColor(it))}">${esc(D.gear.bases[it.base]?.glyph || '?')}</span>`; };
@@ -196,7 +214,9 @@ function findItem(key) {
   const slot = Object.keys(s.equip).find(k => s.equip[k]?.uid === key);
   if (slot) return { it: s.equip[slot], slot };
   const it = s.stash.find(i => i.uid === key);
-  return it ? { it, slot: null } : null;
+  if (it) return { it, slot: null };
+  const v = (s.vault || []).find(i => i.uid === key);
+  return v ? { it: v, slot: null, vault: true } : null;
 }
 
 // Your gear laid out around you, mirrored: head and body down the middle,
@@ -247,42 +267,54 @@ function supplyBox() {
   const s = G.save, rows = Object.entries(D.buildings.supplies).filter(([id]) => (s.supplies?.[id] || 0) > 0)
     .map(([id, v]) => `<li><span class="dot" style="background:${esc(v.color)}"></span> ${esc(v.name)}: ${s.supplies[id]} <span class="muted">from ${esc(D.dungeons[v.dungeon].name)}</span></li>`);
   return `<h3>Supplies</h3>${rows.length ? `<ul class="small">${rows.join('')}</ul>` : '<p class="muted small">None yet. Every dungeon drops its own.</p>'}
-    <p class="muted small">For putting up buildings in town${canBuild() ? `: press Build${touchy ? '' : ' (<kbd>B</kbd>)'} outside` : ', once you\'ve cleared the Goblin Warren'}.</p>`;
+    <p class="muted small">For putting up buildings in town${canBuild() ? `: press Build${touchy ? '' : ' (<kbd>B</kbd>)'} outside` : ', once Tobin the carpenter has set up shop'}.</p>`;
 }
 
 function homeHtml() {
   const s = G.save, L = levelFor(s.totalXp);
   if (homeSel && !findItem(homeSel)?.it && !homeSel.startsWith('slot:')) homeSel = null;
-  const slots = D.gear.slots.filter(sl => s.stash.some(i => i.slot === sl));
+  const vault = s.vault || [], all = [...s.stash, ...vault];
+  const slots = D.gear.slots.filter(sl => all.some(i => i.slot === sl));
   if (homeFilter !== 'all' && !slots.includes(homeFilter)) homeFilter = 'all';
-  const shown = s.stash.filter(i => homeFilter === 'all' || i.slot === homeFilter);
-  const grid = shown.map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
-      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${it.locked ? '<span class="lock" title="Locked">🔒</span>' : ''}</button>`).join('');
+  if (!hasUpgrade(s, 'shelves')) homeSort = 'new';
+  const stats = hasUpgrade(s, 'lens') ? statsOn(all) : [];
+  if (!stats.includes(homeStat)) homeStat = '';
+  // The slot chips, sorting (Tobin's shelves) and the stat filter (his lens) apply to both lists.
+  const pick = list => sortGear(list.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (!homeStat || i.stats?.[homeStat])), homeSort);
+  const gridOf = list => list.map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
+      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${setsWith(s, it.uid).length ? '<span class="lock" title="In a gear set">★</span>' : ''}</button>`).join('');
+  const grid = gridOf(pick(s.stash)), vgrid = gridOf(pick(vault)), narrowed = homeFilter !== 'all' || homeStat;
+  const tools = `${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
+      ${hasUpgrade(s, 'shelves') || stats.length ? `<div class="row hsort">${hasUpgrade(s, 'shelves') ? `<span class="muted small">Sort</span>${Object.entries(SORTS).map(([k, n]) => `<button class="chip ${homeSort === k ? 'on' : ''}" data-hsort="${k}">${n}</button>`).join('')}` : ''}
+        ${stats.length ? `<select id="hstat" aria-label="Only gear with this stat"><option value="">Any stat</option>${stats.map(k => `<option value="${k}" ${homeStat === k ? 'selected' : ''}>${esc(STAT_NAMES[k])}</option>`).join('')}</select>` : ''}</div>` : ''}`;
+  const chest = vaultSize(s) ? `<h3>Saved items <span class="muted">· ${vault.length} of ${vaultSize(s)}</span></h3>
+      ${vault.length ? (vgrid ? `<div class="sgrid">${vgrid}</div>` : '<p class="muted small">Nothing saved matches.</p>') : '<p class="muted small">Empty. Pick something in your stash and Save it to keep it here for good. Nothing in here is ever sold.</p>'}`
+    : s.upgrades?.includes('workshop') ? '<p class="muted small">Tobin can build you a storage chest at his workshop, for gear you want to keep.</p>' : '';
   const looks = D.sprites.looks || [D.sprites.player];
   return `<div class="hcols home">
     <div class="hworn"><h3>Name and look</h3>
       <form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
       <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>
-      <h3>Equipped</h3>${dollHtml(homeSel, 'hsel')}${gearSetsHtml()}
+      <h3>Equipped</h3>${dollHtml(homeSel, 'hsel')}${setLimit(s) ? gearSetsHtml() : ''}
       <h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}</div>
-    <div class="hstash">${detailBox(homeDetail())}<h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
-      ${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
-      ${s.stash.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
-      ${sellAllHtml()}${potionShelf()}</div>
+    <div class="hstash">${detailBox(homeDetail())}${tools}<h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
+      ${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
+      ${narrowed ? '' : sellAllHtml()}${chest}${potionShelf()}</div>
   </div>`;
 }
 
 // Gear sets: save what you've got equipped under a name, and put the whole lot back on in one go.
 function gearSetsHtml() {
-  const s = G.save, sets = s.gearSets || [], on = wornSet(s), any = Object.values(s.equip).some(Boolean);
+  const s = G.save, sets = s.gearSets || [], on = wornSet(s), any = Object.values(s.equip).some(Boolean), full = sets.length >= setLimit(s);
   const rows = sets.map((set, i) => `<div class="row gset ${on === i ? 'on' : ''}"><span class="grow"><b>${esc(set.name)}</b>
       <span class="muted small">${Object.keys(set.equip).length} item${Object.keys(set.equip).length === 1 ? '' : 's'}${on === i ? ' · equipped' : ''}</span></span>
       ${on === i ? '' : `<button data-gsetwear="${i}">Equip</button>`}
       <button class="link" data-gsetsave="${i}" ${any ? '' : 'disabled'} title="Replace this set with what you have equipped now">Save over</button>
       <button class="x" data-gsetdel="${i}" aria-label="Delete ${esc(set.name)}">✕</button></div>`).join('');
-  return `<h3>Gear sets</h3>${rows || '<p class="muted small">None yet. Save an outfit for each job, say one for fighting and one for gold farming, and swap between them here.</p>'}
-    <form id="gsetform" class="row"><input id="gsetname" maxlength="24" placeholder="Name this outfit" autocomplete="off"><button ${any ? '' : 'disabled'}>Save what I have equipped</button></form>
-    <p class="muted small">Saving a set locks its items, so selling in bulk leaves them alone.</p>`;
+  return `<h3>Gear sets <span class="muted">· ${sets.length} of ${setLimit(s)}</span></h3>${rows || '<p class="muted small">None yet. Save an outfit for each job, say one for fighting and one for gold farming, and swap between them here.</p>'}
+    ${full ? '<p class="muted small">Your rack is full. Save over a set, or ask Tobin for a bigger rack.</p>'
+      : `<form id="gsetform" class="row"><input id="gsetname" maxlength="24" placeholder="Name this outfit" autocomplete="off"><button ${any ? '' : 'disabled'}>Save what I have equipped</button></form>`}
+    <p class="muted small">What a set isn't wearing waits in Saved items, where it's never sold.</p>`;
 }
 
 // The picked item sits at the top of the item list, so its buttons are next
@@ -298,29 +330,30 @@ function homeDetail() {
   if (!f?.it) return '';
   const { it, slot } = f;
   if (slot) return `<h3>Equipped · ${esc(SLOT_NAMES[slot])}</h3>${itemHtml(it, `<button data-unequip="${esc(slot)}">Unequip</button>`)}`;
-  const now = nowWorn(it);
-  const sell = it.locked ? '<button disabled title="Unlock it first">Sell · locked</button>' : `<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`;
-  const lock = `<button data-lock="${esc(it.uid)}">${it.locked ? 'Unlock' : 'Lock'}</button>`;
-  const inSets = setsWith(G.save, it.uid), setNote = inSets.length ? `<p class="muted small">In your ${andList(inSets.map(n => `"${esc(n)}"`))} set${inSets.length > 1 ? 's' : ''}.</p>` : '';
-  return pair(`<h3>From your stash${it.locked ? ' · locked' : ''}</h3>${itemHtml(it, `${equipButtons(it, 'equip')}${lock}${sell}`, compares(it) + setNote)}`, now);
+  const now = nowWorn(it), s = G.save;
+  const inSets = setsWith(s, it.uid), setNote = inSets.length ? `<p class="muted small">In your ${andList(inSets.map(n => `"${esc(n)}"`))} set${inSets.length > 1 ? 's' : ''}.</p>` : '';
+  if (f.vault) return pair(`<h3>Saved item</h3>${itemHtml(it, `${equipButtons(it, 'equip')}<button data-fromvault="${esc(it.uid)}" ${inSets.length ? 'disabled title="A gear set uses it"' : ''}>Take out</button>`, compares(it) + setNote)}`, now);
+  const room = vaultSize(s) - (s.vault || []).length;
+  const save = vaultSize(s) ? `<button data-tovault="${esc(it.uid)}" ${room > 0 ? '' : 'disabled title="Saved items is full"'}>Save</button>` : '';
+  return pair(`<h3>From your stash</h3>${itemHtml(it, `${equipButtons(it, 'equip')}${save}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it) + setNote)}`, now);
 }
 
-// Selling in bulk skips anything locked. "Sell all" asks once before it goes.
+// Selling in bulk takes the whole stash; Saved items are never touched. "Sell all" asks once before it goes.
 let sellArmed = false;
 function sellAllHtml() {
-  const s = G.save, open = s.stash.filter(i => !i.locked), plain = open.filter(i => i.rarity === 'normal');
+  const s = G.save, open = s.stash, plain = open.filter(i => i.rarity === 'normal');
   const gold = list => list.reduce((n, i) => n + sellPrice(i), 0);
-  if (!open.length) { sellArmed = false; return s.stash.length ? '<p class="muted small">Everything here is locked, so nothing gets sold by accident.</p>' : ''; }
+  if (!open.length) { sellArmed = false; return ''; }
   const good = open.filter(i => i.rarity !== 'normal');
   const kinds = Object.keys(D.gear.rarity).filter(r => r !== 'normal').map(r => [r, good.filter(i => i.rarity === r).length]).filter(([, n]) => n);
   const warn = kinds.length ? ` That includes ${kinds.map(([r, n]) => `${n} ${r}`).join(', ')}.` : '';
-  const n = open.length, what = `${n} unlocked item${n === 1 ? '' : 's'}`;
+  const n = open.length, what = `everything in your stash (${n} item${n === 1 ? '' : 's'})`, chest = vaultSize(s) > 0;
   return `<div class="sellrow">
-    ${plain.length && plain.length < n ? `<button class="link" id="sellnormal">Sell unlocked plain (white) items · ${gold(plain)}g</button>` : ''}
-    ${sellArmed ? `<p class="small warn">Sell ${what} for ${gold(open)}g?${esc(warn)} Locked items stay.</p>
+    ${plain.length && plain.length < n ? `<button class="link" id="sellnormal">Sell plain (white) items · ${gold(plain)}g</button>` : ''}
+    ${sellArmed ? `<p class="small warn">Sell ${what} for ${gold(open)}g?${esc(warn)}${chest ? ' Saved items stay.' : ''}</p>
       <button id="sellall" class="danger">Yes, sell them</button> <button id="sellcancel">Cancel</button>`
-      : `<button id="sellarm">Sell all unlocked · ${n} item${n === 1 ? '' : 's'} · ${gold(open)}g</button>`}
-    <p class="muted small">Lock anything you want to keep, then sell the rest in one go.</p></div>`;
+      : `<button id="sellarm">Sell the stash · ${n} item${n === 1 ? '' : 's'} · ${gold(open)}g</button>`}
+    ${chest ? '<p class="muted small">Save anything you want to keep, then sell the rest in one go.</p>' : ''}</div>`;
 }
 
 const SLOT_NAMES = { weapon: 'Weapon', offhand: 'Offhand', helmet: 'Helmet', chest: 'Chest', gloves: 'Gloves', boots: 'Boots', ring: 'Left ring', ring2: 'Right ring', amulet: 'Amulet' };
@@ -328,6 +361,7 @@ const SLOT_NAMES = { weapon: 'Weapon', offhand: 'Offhand', helmet: 'Helmet', che
 const KIND_NAMES = { ring: 'Ring' };
 function smithHtml() {
   const s = G.save, price = gamblePrice(s), last = s.stash.find(it => it.uid === s.smithLast);
+  if (!can('forge')) return `<h3>The forge</h3><p class="muted small">Cold, and has been since the smith left. ${can('workshop') ? 'Tobin could get it going again, and the smith would come back.' : 'Someone handy could get it going again.'}</p>`;
   return `<h3>The smith <span class="muted">· item level ${smithIlvl(s)} · ${price}g a try</span></h3>
     <p class="muted small">Pick a slot and pay, and he brings out something for it, sight unseen. The odds of magic and rare are better than a drop's.</p>
     <div class="chips gamble">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${sl}" ${s.gold < price ? 'disabled' : ''}>${sl === "ring" ? "Ring" : SLOT_NAMES[sl]}</button>`).join('')}</div>
@@ -355,6 +389,7 @@ function guideHtml() {
       '<kbd>Enter</kbd> uses whatever you\'re standing on, whether that\'s the stairs down, the way home or a shrine. <kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll. <kbd>B</kbd> opens your bag. If the minimap, your objectives or the log are in the way, <kbd>N</kbd>, <kbd>J</kbd> and <kbd>L</kbd> fold them up, and <kbd>O</kbd> opens this menu.',
       'On a phone, press and hold any button on the bar to see what it does.'])
     + sec('Auto and Idle', [
+      'None of this is there at the start. Tobin the carpenter builds each piece at his workshop, for supplies: a trail map for Auto, then a practice dummy for abilities, a potion belt, a tactics board for conditions, waymarkers for Idle and a signal bell for Repeat.',
       'Hold <kbd>F</kbd>, or the Auto button, and the game plays for you. It fights whatever\'s in sight, explores, picks things up and heads for the stairs once the floor is done, and it stops the moment you let go.',
       'Idle goes further. With Mode set to Idle in this menu, one tap plays the whole dungeon, stairs and the way home included, and it keeps going until you fall or press a key. Turn Repeat on as well and it goes straight back in for another run when it\'s done, which is how you farm a dungeon you\'ve outgrown.',
       'Left alone, Auto only swings your weapon. Under Abilities in the menu you can give it a list to work down instead, and the settings next to it decide when it drinks a potion and when it gives up and reads an Escape Scroll.',
@@ -372,9 +407,9 @@ function guideHtml() {
       'You can change gear for free whenever your bag is open. The dungeon waits.',
       'You may put a spare one-handed weapon in your off hand. If you do, every basic attack and weapon ability hits twice, the second time with the off hand for 40% of its damage. Each hit rolls its own crit, but armor counts against each one as well, so two small hits do less to a well-armored enemy than one big one.',
       'A two-handed weapon takes both hands. Greataxes and mauls land one much bigger hit, staves are for casters, and a tome in the off hand is a smaller dose of what a staff does. A bow turns your basic attack into a shot at any enemy you can see within range, as long as no wall or bush is in the way.',
-      'Gear comes as normal, magic, rare or unique. The smith at the market doesn\'t keep a shelf. You pick a slot and pay, and he brings out whatever he\'s got for it, at the same price every time and with better odds than a drop.',
+      'Gear comes as normal, magic, rare or unique. The smith at the market (once Tobin has his forge going again) doesn\'t keep a shelf. You pick a slot and pay, and he brings out whatever he\'s got for it, at the same price every time and with better odds than a drop.',
       'Monsters carry the loot. Nothing waits on the floor but gold, so a monster you walk past takes whatever it had with it.',
-      'Some magic gear finds you more gold, more XP or better drops. In your cottage you can save what you have equipped as a gear set, say one for fighting and one for farming gold, and swap between them with one click. Anything in a set is locked, so you won\'t sell it by mistake.',
+      'Some magic gear finds you more gold, more XP or better drops. Tobin the carpenter can fit out your cottage to keep track of it all: a chest for Saved items, which are never sold, shelves to sort your gear, a lens to find everything with a given stat, and a rack for gear sets, say one for fighting and one for farming gold, that you swap between in one click.',
       'Gold buys potions and the smith\'s gambles, and the Guild Hall\'s teachers want a lot of it. If you\'re short, the Underways has more coin lying about than anywhere else.'])
     + sec('Classes', [
       'The Adventurer is always with you and its level is your character level. The other classes come from two places. Each dungeon has one to earn, usually through a quest from someone in town, and a few teachers will take you on for a price once you\'ve put up a building for them. You get a class slot for each of your first three dungeon clears, and you choose what goes in them at the training hall.',
@@ -390,10 +425,10 @@ function guideHtml() {
       'If you fall, the gold, gear, supplies and quest items from that run are lost. You keep your XP. Quests and jobs keep their progress too.'])
     + sec('Town', [
       `Your cottage holds your gear and your spare potions. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest wait on the shelf to top you up the next time you head out. Anything you find on a run, you keep.`,
-      'The training hall is where you set up your classes, your ability bar and your talents. The market has potions and the smith, and the job board next to it has hunts and clearing jobs that pay gold and XP. Anyone with a ! over their head wants something from you.'])
+      'The training hall is where you set up your classes, your ability bar and your talents. The market has potions, and the smith once his forge is lit. Once Tobin the carpenter has put one up, the job board next to it has hunts and clearing jobs that pay gold and XP. Anyone with a ! over their head wants something from you.'])
     + sec('Building', [
       'Every dungeon drops a supply of its own, Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. They come home with you like gold does, which means a fall loses them too.',
-      `Once you've cleared the Goblin Warren, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. They cost supplies, not gold. You can have as many gardens, Wells and Lanterns as you like, but most buildings are one of a kind.`,
+      `Once Tobin the carpenter has set up shop, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. They cost supplies, not gold. You can have as many gardens, Wells and Lanterns as you like, but most buildings are one of a kind.`,
       'What stands on the eight tiles around a building changes how well it works. A Well speeds up the gardens beside it, a Lantern helps anything, and a noisy Salvager slows gardens down. While you\'re placing one, the map shows where it fits and how well it would work there.',
       'You can pick up a building and move it for free, or take it down and get back everything it cost. Nothing you build is a mistake for good.',
       'The town gets on with things each time you come home from a run, however the run ended. Gardens grow potions and the Counting House pays interest. Other buildings change how you play instead. The Training Yard teaches your benched classes, the Watchtower keeps an Idle Repeat chain going past a fall, and the Guild Hall has teachers for classes you won\'t find in any dungeon.'])
@@ -531,7 +566,7 @@ function jobsHtml(d) {
 // Your build along the top (Adventurer plus three slots), then three tabs:
 // Classes (the ones you have, and the picked one's card), Ability bar, and
 // Talents and builds (the picked class's tree and your saved builds).
-const PAGES = new Set(['hall', 'home', 'board', 'market', 'guild']);
+const PAGES = new Set(['hall', 'home', 'board', 'market', 'guild', 'carpenter']);
 let hallSel = null, hallTab = 'classes';
 
 // The quest that gives a class, if any: how a locked class says where it comes from.
@@ -587,6 +622,25 @@ function hallHtml() {
 // The Guild Hall: classes learned in town. Each teacher wants something done
 // first and a payment that's gone for good. Their kit shows underneath.
 let guildSel = null;
+// Tobin's workshop: things for your cottage, paid for in supplies. Each one is
+// built once and stays. Some need an earlier one first.
+function carpenterHtml() {
+  const s = G.save, C = D.town.carpenter, U = C.upgrades, have = k => s.supplies?.[k] || 0;
+  const row = ([id, u]) => {
+    const owned = hasUpgrade(s, id), needs = u.requires && !hasUpgrade(s, u.requires);
+    const can = !owned && !needs && canPayFor(s, u.cost);
+    const cost = Object.entries(u.cost).map(([k, n]) => `<span class="${have(k) >= n ? 'good' : ''}">${n} ${esc(supplyName(k))}</span>`).join(', ');
+    return `<div class="quest ${owned ? 'done' : ''}"><b>${owned ? '✓ ' : ''}${esc(u.name)}</b><p class="small">${esc(u.desc)}</p>
+      ${owned ? '<p class="muted small">Built.</p>' : needs ? `<p class="muted small">Needs the ${esc(U[u.requires].name.toLowerCase())} first.</p>`
+        : `<p class="small">${cost} <span class="muted">(you have ${Object.keys(u.cost).map(k => `${have(k)} ${esc(supplyName(k))}`).join(', ')})</span></p>
+        <button data-upbuy="${esc(id)}" ${can ? '' : 'disabled'}>Build it</button>`}</div>`;
+  };
+  const groups = Object.entries(C.groups).map(([g, name]) => `<h3>${esc(name)}</h3><div class="qgrid">${Object.entries(U).filter(([, u]) => u.group === g).map(row).join('')}</div>`).join('');
+  return `<p class="muted small">"Bring me the makings and I'll build it. Your cottage could do with some help, I'd say. I've seen it."</p>
+    ${groups}
+    <p class="muted small">Tobin builds for the town too: press Build${touchy ? '' : ' (<kbd>B</kbd>)'} outside to put up buildings on the grass.</p>`;
+}
+
 function guildHtml() {
   const s = G.save, ids = townClassIds();
   if (!ids.includes(guildSel)) guildSel = ids.find(id => !s.unlocked.includes(id)) || ids[0];
@@ -638,11 +692,12 @@ const canon = v => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object'
 const buildOf = s => JSON.stringify(canon({ active: s.active, talents: s.talents || {}, bar: s.bar ? padBar(s.bar) : null }));
 function buildsHtml() {
   const s = G.save, list = s.builds || [], now = buildOf(s);
+  if (!can('ledger')) return `<h3>Builds</h3><p class="muted small">${can('workshop') ? 'Tobin can make you a build ledger, to save your classes, talents and bar under a name and switch back in one click.' : 'Saving builds comes later.'}</p>`;
   return `<h3>Builds</h3>
     ${list.length ? list.map((b, i) => `<div class="build row ${buildOf(b) === now ? 'on' : ''}">
       <button class="grow" data-bload="${i}" title="${esc(buildPreview(b).bar)}">${esc(b.name)}<br><span class="muted small">${esc(buildPreview(b).line)}</span></button>
       <button class="link" data-bdel="${i}">Delete</button></div>`).join('') : '<p class="muted small">No builds yet. Save one and your classes, talents and ability bar are kept under a name, so you can switch back in one click.</p>'}
-    <form class="row wrap" id="bsave"><input id="bname" maxlength="24" placeholder="Name this build" aria-label="Build name"><button>Save</button></form>`;
+    <form class="row wrap" id="bsave" ${''}><input id="bname" maxlength="24" placeholder="Name this build" aria-label="Build name"><button>Save</button></form>`;
 }
 // What a saved build is, at a glance: its classes and where its talent points
 // went; hovering shows its ability bar.
@@ -829,24 +884,28 @@ $('modal').addEventListener('click', e => {
     return;
   }
   const s = G.save;
-  const take = uid => s.stash.splice(s.stash.findIndex(i => i.uid === uid), 1)[0];
+  // Gear comes out of the stash or Saved items, whichever has it.
+  const take = uid => { const k = s.stash.findIndex(i => i.uid === uid); if (k >= 0) return s.stash.splice(k, 1)[0];
+    const v = (s.vault || []).findIndex(i => i.uid === uid); return v >= 0 ? s.vault.splice(v, 1)[0] : null; };
   if (b.dataset.equip) {
     const it = take(b.dataset.equip), slot = b.dataset.hand || it.slot;
-    s.stash.push(...wear(s.equip, it, slot));
+    s.stash.push(...wear(s.equip, it, slot)); tidySets(s);
     writeSave(s); refresh(); return;
   }
-  if (b.dataset.unequip) { s.stash.push(s.equip[b.dataset.unequip]); delete s.equip[b.dataset.unequip]; writeSave(s); refresh(); return; }
+  if (b.dataset.unequip) { s.stash.push(s.equip[b.dataset.unequip]); delete s.equip[b.dataset.unequip]; tidySets(s); writeSave(s); refresh(); return; }
+  if (b.dataset.tovault) { toVault(s, b.dataset.tovault); sellArmed = false; writeSave(s); refresh(); return; }
+  if (b.dataset.fromvault) { fromVault(s, b.dataset.fromvault); writeSave(s); refresh(); return; }
+  if (b.dataset.hsort) { homeSort = b.dataset.hsort; renderPlace(); return; }
   if (b.dataset.sell) { s.gold += sellPrice(take(b.dataset.sell)); writeSave(s); refresh(); return; }
   if (b.dataset.gsetwear) { const r = equipGearSet(s, +b.dataset.gsetwear), set = s.gearSets[+b.dataset.gsetwear];
     writeSave(s); refresh(r?.missing.length ? `Equipped ${esc(set.name)}, minus what's gone: ${r.missing.map(sl => SLOT_NAMES[sl].toLowerCase()).join(', ')}.` : `Equipped ${esc(set.name)}.`); return; }
   if (b.dataset.gsetsave) { const i = +b.dataset.gsetsave; saveGearSet(s, s.gearSets[i].name, i); writeSave(s); refresh(`Saved what you have equipped as ${esc(s.gearSets[i].name)}.`); return; }
-  if (b.dataset.gsetdel) { const [set] = s.gearSets.splice(+b.dataset.gsetdel, 1); writeSave(s); refresh(`Deleted the ${esc(set.name)} set. Its items stay locked until you unlock them.`); return; }
-  if (b.dataset.lock) { const it = s.stash.find(i => i.uid === b.dataset.lock); if (it) it.locked = !it.locked || undefined; sellArmed = false; writeSave(s); refresh(); return; }
+  if (b.dataset.gsetdel) { const [set] = s.gearSets.splice(+b.dataset.gsetdel, 1); writeSave(s); refresh(`Deleted the ${esc(set.name)} set. Its gear stays in Saved items.`); return; }
   if (b.id === 'sellarm') { sellArmed = true; refresh(); return; }
   if (b.id === 'sellcancel') { sellArmed = false; refresh(); return; }
   if (b.id === 'sellnormal' || b.id === 'sellall') {
     let n = 0, g = 0;
-    for (const it of s.stash.filter(i => !i.locked && (b.id === 'sellall' || i.rarity === 'normal'))) { g += sellPrice(take(it.uid)); n++; }
+    for (const it of s.stash.filter(i => b.id === 'sellall' || i.rarity === 'normal')) { g += sellPrice(take(it.uid)); n++; }
     s.gold += g; sellArmed = false;
     writeSave(s); refresh(`Sold ${n} item${n === 1 ? '' : 's'} for ${g}g.`); return;
   }
@@ -864,6 +923,13 @@ $('modal').addEventListener('click', e => {
     return; }
   if (b.dataset.pick) { hallSel = b.dataset.pick; renderPlace(); return; }
   if (b.dataset.gpick) { guildSel = b.dataset.gpick; renderPlace(); return; }
+  if (b.dataset.upbuy) { const u = D.town.carpenter.upgrades[b.dataset.upbuy];
+    if (u && !hasUpgrade(s, b.dataset.upbuy) && canPayFor(s, u.cost)) {
+      for (const [k, n] of Object.entries(u.cost)) s.supplies[k] -= n;
+      s.upgrades.push(b.dataset.upbuy); checkSupplyQuests(s); writeSave(s);
+      refresh(`Tobin builds you the ${esc(u.name.toLowerCase())}.${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
+    }
+    return; }
   if (b.dataset.htab) { hallTab = b.dataset.htab; renderPlace(); return; }
   if (b.dataset.hsel) {
     homeSel = homeSel === b.dataset.hsel ? null : b.dataset.hsel; renderPlace();
@@ -884,6 +950,7 @@ $('modal').addEventListener('click', e => {
 $('modal').addEventListener('change', e => {
   if (!place) return;
   if (e.target.id === 'testtalents') { G.save.testTalents = e.target.checked; writeSave(G.save); refresh(); return; }
+  if (e.target.id === 'hstat') { homeStat = e.target.value; renderPlace(); return; }
 });
 
 $('modal').addEventListener('submit', e => {
@@ -981,7 +1048,7 @@ function draw() {
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found, as long as no enemies are in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
-    (settings.auto === 'off' ? '' : `<button class="ab item${autoOn ? ' on' : ''}" data-auto="1"><kbd>F</kbd><b>${idling() ? 'Idle' : 'Auto'}</b></button>`) +
+    (opt('auto') === 'off' ? '' : `<button class="ab item${autoOn ? ' on' : ''}" data-auto="1"><kbd>F</kbd><b>${idling() ? 'Idle' : 'Auto'}</b></button>`) +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
     `<button class="ab ${use ? 'go' : 'item idle'}" data-go="1" ${use ? '' : 'disabled title="Nothing here to use. Stand on the stairs, the way home or a shrine."'}><kbd>Enter</kbd><b>${use || 'Use'}</b></button>`;
   const key = targeting && abilities().indexOf(targeting) + 1;
@@ -1020,6 +1087,10 @@ function trackHtml() {
     if (st !== 'active' || !q || questDungeon(q) !== here) continue;
     if (r.readied.includes(id)) rows.push(ready(q.name));
     else if (q.goal.type === 'bring' && r.qitems[q.goal.item]) rows.push(`<li><b>${esc(q.name)}</b> Get the ${esc(q.goal.itemName)} home.</li>`);
+    else if (q.goal.type === 'supply') {
+      const n = Math.min(q.goal.count, (s.supplies?.[q.goal.supply] || 0) + (r.supply || 0));
+      rows.push(n >= q.goal.count ? ready(q.name) : `<li><b>${esc(q.name)}</b> ${esc(q.text)} <span class="n">${n} / ${q.goal.count}</span></li>`);
+    }
     else rows.push(`<li><b>${esc(q.name)}</b> ${esc(q.text)}</li>`);
   }
   for (const b of s.bounties || []) if (b.taken && b.dungeon === here) {
@@ -1042,7 +1113,7 @@ function trackHtml() {
 
 function paint() {
   if (!G.run) { if (G.town && renderTown($('cv'), G.town) && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); return; }
-  view.mark = settings.arrow === 'on' && !targeting ? autoTarget() : null;
+  view.mark = opt('arrow') === 'on' && !targeting ? autoTarget() : null;
   const busy = render($('cv'), targeting && { a: targeting, hover: hoverDir, at: aimAt });
   if (pending && !playing()) { const fn = pending; pending = null; act(fn); return; }
   if ((busy || pending) && !raf) raf = requestAnimationFrame(() => { raf = 0; paint(); });
@@ -1123,7 +1194,7 @@ document.addEventListener('keydown', e => {
   }
   if (!G.run || G.run.over) return;
   if (!$('modal').hidden) { if (e.code === 'Escape' || e.code === 'KeyB') { e.preventDefault(); closeBag(); } return; }
-  if (e.code === 'KeyF') { e.preventDefault(); if (!e.repeat && !targeting) idling() ? autoToggle() : autoStart(); return; }
+  if (e.code === 'KeyF') { e.preventDefault(); if (!e.repeat && !targeting && opt('auto') !== 'off') idling() ? autoToggle() : autoStart(); return; }
   if (autoOn && idling() && !/^(Shift|Control|Alt|Meta)/.test(e.code)) { autoStop(); e.preventDefault(); return; } // any key stops Idle
   walking = null;
   const d = KEYS[e.code];
@@ -1282,7 +1353,7 @@ function tipFor(b) {
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found, as long as no enemies are in sight.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
   if (b.dataset.bag) return '<b>Bag</b><div>What you have equipped and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
-  if (b.dataset.auto) return `<b>Auto</b><div>${idling() ? 'Tap it' : 'Hold it down'} to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. ${idling() ? ' Idle mode: tap once to start and again to stop. It takes the stairs and the way home by itself, and any other key stops it.' : 'Let go to stop.'}${settings.auto === 'careful' ? ' With an enemy in sight it takes one turn per press (Careful, in the Menu).' : ''}${settings.autoAb === 'on' ? ' It uses the abilities on your Auto abilities list first.' : ''}</div>`;
+  if (b.dataset.auto) return `<b>Auto</b><div>${idling() ? 'Tap it' : 'Hold it down'} to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. ${idling() ? ' Idle mode: tap once to start and again to stop. It takes the stairs and the way home by itself, and any other key stops it.' : 'Let go to stop.'}${opt('auto') === 'careful' ? ' With an enemy in sight it takes one turn per press (Careful, in the Menu).' : ''}${opt('autoAb') === 'on' ? ' It uses the abilities on your Auto abilities list first.' : ''}</div>`;
   if (b.dataset.wait) return '<b>Wait</b><div>Let a turn go by. Waiting doesn\'t bring back Health or mana, so it\'s mostly for letting enemies come to you.</div>';
   return '';
 }
@@ -1350,9 +1421,9 @@ function walkStep() {
 // the nearest tile you haven't seen yet. One turn at a time, at the pace the
 // turns play back.
 let autoOn = false, autoTimer = 0;
-const idling = () => settings.auto === 'idle';
+const idling = () => opt('auto') === 'idle';
 function autoStart() {
-  if (autoOn || !G.run || G.run.over || settings.auto === 'off') return;
+  if (autoOn || !G.run || G.run.over || opt('auto') === 'off') return;
   autoOn = true; walking = null;
   // On Idle, the Salvager (if you've built one) takes the gear you chose for it when you get home.
   if (idling() && hasBuilding(G.save, 'salvager') && settings.salvage !== 'off') G.run.salvage = settings.salvage;
@@ -1367,8 +1438,8 @@ function autoLoop() {
   if (!playing()) {
     // Potions first, then the abilities on the Auto list if they're on (the first
     // one with something to do), then a bow shot, then a step (js/auto.js).
-    const ids = settings.autoAb === 'on' ? (G.save.autoAbilities || []).filter(id => abilities().some(a => a?.id === id)) : null;
-    const c = autoChoice(settings, ids, G.save.autoConds || {}, idling());
+    const ids = opt('autoAb') === 'on' ? (G.save.autoAbilities || []).filter(id => abilities().some(a => a?.id === id)) : null;
+    const c = autoChoice(opts(), ids, can('autocond') ? G.save.autoConds || {} : {}, idling());
     if (c.stop) {
       const portal = c.portal ? 'Go home' : 'Descend';
       if (c.stop === 'explored') log(`This floor's explored. ${touchy ? `Tap ${portal}` : 'Press Enter'} to ${c.portal ? 'go home' : 'go down'}.`);
@@ -1385,7 +1456,7 @@ function autoLoop() {
     });
     if (!done) { autoStop(); return; }
     // Careful: with an enemy in sight, one turn per press, like auto-walk stopping.
-    if (!c.potion && settings.auto === 'careful' && enemyInSight()) { autoStop(); return; }
+    if (!c.potion && opt('auto') === 'careful' && enemyInSight()) { autoStop(); return; }
   }
   autoTimer = setTimeout(autoLoop, 40);
 }
@@ -1458,7 +1529,7 @@ function townStep() {
 // you've built to move it or take it down (everything it cost comes back).
 // t.build = { sel: kind being placed, moving: uid being moved, pick: uid picked, at: {x, y} }.
 
-const canBuild = () => !!G.save.clears?.warren; // the first dungeon's Scrap is the first supply
+const canBuild = () => hasUpgrade(G.save, 'workshop'); // Tobin builds them, once he's set up shop
 const pctText = w => `${Math.round(w * 100)}%`;
 const partsText = parts => parts.length ? ` (${parts.map(([n, v]) => `${n} ${v > 0 ? '+' : '−'}${Math.round(Math.abs(v) * 100)}%`).join(', ')})` : '';
 const builtOne = uid => (G.save.buildings || []).find(b => b.uid === uid);
@@ -1599,7 +1670,7 @@ let homeSpawn = null;
 let repeatNext = false, repeatRuns = 0, repeatTimer = 0, repeatStart = false, repeatFalls = 0;
 function repeatStop() { clearTimeout(repeatTimer); repeatNext = false; repeatRuns = 0; repeatFalls = 0; }
 G.onEnd = kind => {
-  repeatNext = autoOn && idling() && settings.repeat === 'on';
+  repeatNext = autoOn && idling() && opt('repeat') === 'on';
   if (repeatNext) repeatRuns++;
   draw(); // plays the last turn back before the summary shows
   // Then the screen wipes out (a checkerboard for an Escape Scroll) and the summary shows.
@@ -1787,21 +1858,21 @@ $('bar').addEventListener('click', e => {
 // A threshold setting's options: Never, then 'Under n%' for each n.
 const under = (ns, never, help) => [['off', 'Never', never], ...ns.map(n => [String(n), `Under ${n}%`, help])];
 const SETTINGS = [
-  { key: 'auto', name: 'Mode', options: [
+  { key: 'auto', name: 'Mode', needs: 'auto', options: [
     ['on', 'On', 'Hold F or the Auto button, and it plays until you let go.'],
     ['careful', 'Careful', 'Like On, except that once an enemy is in sight it takes one turn per press.'],
     ['idle', 'Idle', 'Tap F or Auto once and it keeps going by itself, down every floor and home through the portal at the end. Tapping again or pressing any other key stops it, and so does a fall. Best kept for a dungeon you know you can clear.'],
     ['off', 'Off', 'No Auto button, and F does nothing.']] },
-  { key: 'repeat', name: 'Repeat', options: [
+  { key: 'repeat', name: 'Repeat', needs: 'repeat', options: [
     ['off', 'Off', 'Idle stops when the dungeon is done.'],
     ['on', 'On', 'On Idle, a run that ends in a clear or an Escape Scroll heads home and goes straight back into the same dungeon. It keeps that up until you stop it or fall, and whatever you find waits in your cottage.']] },
-  { key: 'potHp', name: 'Health Potion', options: under([25, 40, 60], 'Auto never drinks one.', 'Auto drinks a Health Potion once your Health drops under this.') },
-  { key: 'potMp', name: 'Mana Potion', options: under([10, 25, 50], 'Auto never drinks one.', 'In a fight, Auto drinks a Mana Potion once your mana drops under this.') },
-  { key: 'escapeAt', name: 'Escape Scroll', options: under([15, 25], 'Auto never reads one.', 'Once your Health drops under this, Auto reads an Escape Scroll the first moment nothing can see you, drinking Health Potions until then.') },
-  { key: 'arrow', name: 'Target arrow', options: [
+  { key: 'potHp', name: 'Health Potion', needs: 'potrules', options: under([25, 40, 60], 'Auto never drinks one.', 'Auto drinks a Health Potion once your Health drops under this.') },
+  { key: 'potMp', name: 'Mana Potion', needs: 'potrules', options: under([10, 25, 50], 'Auto never drinks one.', 'In a fight, Auto drinks a Mana Potion once your mana drops under this.') },
+  { key: 'escapeAt', name: 'Escape Scroll', needs: 'potrules', options: under([15, 25], 'Auto never reads one.', 'Once your Health drops under this, Auto reads an Escape Scroll the first moment nothing can see you, drinking Health Potions until then.') },
+  { key: 'arrow', name: 'Target arrow', needs: 'auto', options: [
     ['off', 'Off', 'No arrow.'],
     ['on', 'On', 'A small arrow over whichever enemy Auto would go for next. With a bow that\'s the nearest one you can shoot, and otherwise it\'s one next to you or the nearest one it would walk up to.']] },
-  { key: 'autoAb', name: 'Abilities', options: [
+  { key: 'autoAb', name: 'Abilities', needs: 'autoab', options: [
     ['off', 'Off', 'Auto only walks and swings your weapon.'],
     ['on', 'On', 'Each turn Auto uses the first ability on your list that\'s ready and has something to do. When none does, it walks and swings.']],
     extra: '<button id="openautoabs">Choose abilities</button>' },
@@ -1810,6 +1881,12 @@ const SETTINGS = [
     ['normal', 'Normal', 'When you get home from Idle, the Salvager breaks plain gear down into that dungeon\'s supply.'],
     ['magic', 'Normal and magic', 'When you get home from Idle, the Salvager breaks plain and magic gear down into that dungeon\'s supply. Rares and uniques always come home whole.']] },
 ];
+// What's still to build for Auto, and where: one line each, so the Menu shows what's coming.
+function lockedFeatures() {
+  if (!can('workshop')) return '';
+  const U = D.town.carpenter.upgrades, next = Object.entries(U).filter(([id, u]) => u.group === 'adventure' && !can(id) && (!u.requires || can(u.requires)));
+  return next.length ? `<p class="muted small">At Tobin's workshop: ${next.map(([, u]) => `<b>${esc(u.name)}</b> (${esc(u.desc.split(':')[0].split('.')[0])})`).join(', ')}.</p>` : '';
+}
 function openSettings() {
   autoStop(); walking = null; settingsOpen = true; $('tip').hidden = true;
   renderSettings();
@@ -1832,7 +1909,7 @@ function autoAbsHtml() {
   const condRow = a => `<div class="abconds">${Object.entries(AUTO_CONDS).map(([k, d]) => `<label>${esc(d.label)} <select data-cond="${esc(a.id)}" data-key="${k}">
       <option value="0">any</option>${d.opts.map(v => `<option value="${v}" ${conds[a.id]?.[k] === v ? 'selected' : ''}>${esc(d.fmt(v))}</option>`).join('')}</select></label>`).join('')}</div>`;
   const row = (a, i) => `<div class="row abrow ${onBar(a) ? '' : 'offbar'}"><span class="grow"><b>${esc(a.name)}</b> <span class="muted small">${esc(D.classes[a.cls]?.name || '')}</span>
-    ${list.includes(a.id) ? `<br><button class="linkish small ${conds[a.id] && Object.values(conds[a.id]).some(Boolean) ? 'set' : ''}" data-abwhen="${esc(a.id)}">When: ${esc(when(a))}</button>` : ''}</span>
+    ${list.includes(a.id) && can('autocond') ? `<br><button class="linkish small ${conds[a.id] && Object.values(conds[a.id]).some(Boolean) ? 'set' : ''}" data-abwhen="${esc(a.id)}">When: ${esc(when(a))}</button>` : ''}</span>
     ${i >= 0 ? `<button class="chip" data-abup="${esc(a.id)}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} up">↑</button><button class="chip" data-abdown="${esc(a.id)}" ${i === used.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} down">↓</button>` : ''}
     <button class="chip ${list.includes(a.id) ? 'on' : ''}" data-abtoggle="${esc(a.id)}">${list.includes(a.id) ? 'On' : 'Off'}</button></div>${list.includes(a.id) && whenOpen === a.id ? condRow(a) : ''}`;
   return `<p class="muted small">Auto works down the abilities that are on and uses the first one that's ready with a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. Tap When under any of them to add conditions. Health under 50% is a common one, or no enemies in sight for a heal you'd rather save for between fights. Auto skips the ability unless every condition holds. It only uses what's on your bar, moves like Blink aren't listed, and this list belongs to this character alone.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now, so switch them on in the Menu first.'}</p>
@@ -1861,10 +1938,14 @@ function renderSettings() {
     <div class="place-head"><h2>Menu</h2><button id="closesettings">Done${touchy ? '' : ' <kbd>O</kbd>'}</button></div>
     <button id="openguide" class="guidebtn">How the game works</button>
     <div class="menubox"><h2 class="sub">Auto</h2>
-    <p class="muted small">Hold <kbd>F</kbd> or the Auto button to play on autopilot, or tap it in Idle mode. These apply to every save slot.</p>
-    ${SETTINGS.filter(st => !st.show || st.show(G.save)).map(st => { const now = st.options.find(o => o[0] === settings[st.key]) || st.options[0];
-      return `<h3>${esc(st.name)}</h3><div class="chips">${st.options.map(([v, label]) => `<button class="chip ${settings[st.key] === v ? 'on' : ''}" data-setting="${esc(st.key)}" data-value="${esc(v)}">${esc(label)}</button>`).join('')}</div>
-      <p class="muted small">${esc(now[2])}</p>${st.extra || ''}`; }).join('')}</div></div>`;
+    ${can('auto') ? `<p class="muted small">Hold <kbd>F</kbd> or the Auto button to play on autopilot${can('idle') ? ', or tap it in Idle mode' : ''}. These apply to every save slot.</p>`
+      : '<p class="muted small">Nothing here yet. Tobin the carpenter builds what Auto needs, starting with a trail map, once he\'s set up shop.</p>'}
+    ${SETTINGS.filter(st => (!st.show || st.show(G.save)) && (!st.needs || can(st.needs))).map(st => {
+      const shown = st.key === 'auto' && !can('idle') ? st.options.filter(o => o[0] !== 'idle') : st.options;
+      const now = shown.find(o => o[0] === opt(st.key)) || shown[0];
+      return `<h3>${esc(st.name)}</h3><div class="chips">${shown.map(([v, label]) => `<button class="chip ${opt(st.key) === v ? 'on' : ''}" data-setting="${esc(st.key)}" data-value="${esc(v)}">${esc(label)}</button>`).join('')}</div>
+      <p class="muted small">${esc(now[2])}</p>${st.extra || ''}`; }).join('')}
+    ${lockedFeatures()}</div></div>`;
   $('modal').hidden = false;
 }
 function closeSettings() {
