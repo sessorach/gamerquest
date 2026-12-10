@@ -138,4 +138,4 @@ export function fixOldGear(it) {
 }
 
 export const rarityColor = item => D.gear.rarity[item.rarity].color;
-export const sellPrice = item => D.gear.rarity[item.rarity].price + 2 * item.ilvl;
+export const sellPrice = item => D.gear.rarity[item.rarity].price + Math.round(0.8 * item.ilvl);

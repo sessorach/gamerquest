@@ -1,10 +1,11 @@
-// How the game grows from level 1 to 40. One power curve scales monster
+// How the game grows from level 1 to 100. One power curve scales monster
 // Health and damage, weapon damage and most gear bonuses; mana grows on a
-// gentler half curve. Both are 1.0 at level 5, where base numbers in the data
+// gentler half curve. Both are 1.0 at level 11, where base numbers in the data
 // files are written. Numbers live in data/tuning.json under "power".
 import { D } from './data.js';
 
-// P(5) = 1, P(40) ≈ 3.9 with the defaults [7, 12].
+// P(11) ≈ 1, P(100) ≈ 3.9 with [19.3, 30.5]. (Levels went from 40 to 100 on
+// 2026-12-10, with this curve stretched to match: level 100 is as strong as 40 was.)
 export const P = L => { const [a, b] = D.tuning.power; return (L + a) / b; };
 export const H = L => (1 + P(L)) / 2;
 
@@ -35,7 +36,7 @@ export function statAt(stat, spec, ilvl) {
 }
 export const statsAt = (specs, ilvl) => Object.fromEntries(Object.entries(specs || {}).map(([k, s]) => [k, statAt(k, s, ilvl)]));
 
-// Weapon damage: the base range (written at level 5) times P, at least 1.
+// Weapon damage: the base range (written at level 11) times P, at least 1.
 export const damageAt = (d, L) => [Math.max(1, Math.round(d[0] * P(L))), Math.max(1, Math.round(d[1] * P(L)))];
 
 // Armor turns away a share of each hit, smaller against higher-level monsters.

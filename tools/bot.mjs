@@ -322,7 +322,7 @@ const PLAN = process.env.TALENTS ? process.env.TALENTS.split(',').map(x => { con
 // reports each one: runs to first clear, how the first run ended, and the levels on
 // arrival. A dungeon not cleared in 30 runs counts as stuck and is skipped past.
 // TRIALS=1 (with CAREER): after each first clear, a class trial is tried the way a
-// player would: the new class at level TRIALLVL (default 8) in a slot, with one other
+// player would: the new class at level TRIALLVL (default 19) in a slot, with one other
 // class beside it ("1 gap") or alone ("2 gaps"), in this dungeon and the ones before
 // it. Reports how often each dungeon is cleared and the trial's condition met.
 const TR = {}; // TR[cls][config][dungeon] = [tries, clears, conditionMet]
@@ -330,7 +330,7 @@ const TRIAL_COND = { warrior: r => !r.potionsUsed, mage: r => r.bossSpell, pyrom
   rogue: r => r.bossClose, paladin: r => r.bossGuarded, necromancer: r => (r.bossAllies || 0) >= 3, esotericist: r => !r.manaPotions, ranger: r => r.bossFar };
 function trialsAt(cur) {
   const order = []; for (let d = Object.keys(D.dungeons).find(id => !D.dungeons[id].requires); d; d = Object.keys(D.dungeons).find(id => D.dungeons[id].requires === d)) order.push(d);
-  const cands = order.slice(0, order.indexOf(cur) + 1).slice(-4), snap = JSON.stringify(G.save), lvl = +(process.env.TRIALLVL || 8);
+  const cands = order.slice(0, order.indexOf(cur) + 1).slice(-4), snap = JSON.stringify(G.save), lvl = +(process.env.TRIALLVL || 19);
   for (const cls of unlocked()) for (const gaps of [1, 2]) for (const d of cands) {
     G.save = JSON.parse(snap); fillSlots();
     const other = G.save.active.filter(c => c !== cls).slice(0, 1);
@@ -439,7 +439,7 @@ if (process.env.CAREER) {
     for (const d of order) { const c = CMP[d]; if (c) console.log(`  ${d.padEnd(12)} ${pc(c.active)} ${pc(c.idle)} ${pc(c.farm)} ${JSON.stringify(c.idleFloor)}`); } }
   if (IDLE) console.log(`Idle: stopped on ${IDLESTOPS} turns ${JSON.stringify(STOPWHY)} (the bot played those), refused ${IDLEREFUSED} actions, of ${TURNS} turns`);
   if (process.env.TRIALS) for (const cls in TR) for (const gaps in TR[cls]) {
-    console.log(`TRIAL ${cls} L${process.env.TRIALLVL || 8}, ${gaps} gap${gaps > 1 ? 's' : ''}: ` + order.filter(d => TR[cls][gaps][d]).map(d => { const [n, w, c] = TR[cls][gaps][d]; return `${d} ${Math.round(100 * w / n)}%/${Math.round(100 * c / n)}%`; }).join(' · '));
+    console.log(`TRIAL ${cls} L${process.env.TRIALLVL || 19}, ${gaps} gap${gaps > 1 ? 's' : ''}: ` + order.filter(d => TR[cls][gaps][d]).map(d => { const [n, w, c] = TR[cls][gaps][d]; return `${d} ${Math.round(100 * w / n)}%/${Math.round(100 * c / n)}%`; }).join(' · '));
   }
   process.exit(0);
 }

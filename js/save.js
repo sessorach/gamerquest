@@ -9,6 +9,10 @@ export const SLOTS = 3;
 // the XP. A save from before has its XP stretched the same way on load, so it
 // keeps its levels.
 const XP_SCALE = 5.5;
+// The level cap saves were made under. It went from 40 to 100 on 2026-12-10, with
+// the XP curve and the power curve stretched to match, so XP needs no change, but
+// item levels (and the monster levels in a run in progress) are stretched too.
+const LEVEL_CAP = 100, stretchLevel = L => Math.round(1 + (L - 1) * 99 / 39);
 let slot = 1;
 export const useSlot = n => { slot = n; };
 
@@ -34,6 +38,7 @@ export function newSave() {
     xp: { adventurer: 0 },
     totalXp: 0,
     xpScale: XP_SCALE, // see XP_SCALE
+    levelCap: LEVEL_CAP, // see LEVEL_CAP
     // You start as only an Adventurer; dungeon clears unlock classes.
     unlocked: [],
     active: [],
@@ -87,14 +92,20 @@ export function loadSave(n = slot) {
       delete m.qitems;
       delete m.tracker; // was always on; now it starts hidden on phones
       // XP is whole numbers now; older saves could hold fractions.
-      const k = XP_SCALE / (m.xpScale || 1);
+      const k = XP_SCALE / (s.xpScale || 1); // s: the save as stored (m already has newSave's values)
       m.xpScale = XP_SCALE;
       m.totalXp = Math.round((m.totalXp || 0) * k);
       for (const id in m.xp) m.xp[id] = Math.round(m.xp[id] * k);
       // Gear that regenerated mana becomes max-mana gear (see fixOldGear).
       const r = m.run;
-      [...Object.values(m.equip || {}), ...(m.stash || []), ...(m.smith?.stock || []),
-        ...(r ? [...Object.values(r.equip || {}), ...Object.values(r.startEquip || {}), ...(r.bag || []), ...(r.items || []).map(i => i.gear)] : [])].forEach(fixOldGear);
+      const gear = [...Object.values(m.equip || {}), ...(m.stash || []), ...(m.smith?.stock || []), m.smithLast,
+        ...(r ? [...Object.values(r.equip || {}), ...Object.values(r.startEquip || {}), ...(r.bag || []), ...(r.items || []).map(i => i.gear)] : [])].filter(Boolean);
+      if ((s.levelCap || 40) !== LEVEL_CAP) {
+        for (const it of new Set(gear)) if (it.ilvl) it.ilvl = stretchLevel(it.ilvl);
+        for (const mo of r?.monsters || []) if (mo.lvl) mo.lvl = stretchLevel(mo.lvl);
+        m.levelCap = LEVEL_CAP;
+      }
+      gear.forEach(fixOldGear);
       if (r) r.xp = Math.round(r.xp || 0);
       return m;
     }

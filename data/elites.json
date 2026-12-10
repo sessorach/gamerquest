@@ -23,7 +23,7 @@
   },
   "powers": {
     "mighty": { "name": "Mighty", "desc": "hits 40% harder", "damage": 1.4 },
-    "stoneskin": { "name": "Stoneskin", "desc": "shrugs off part of every hit", "armor": 2, "armorPerLevel": 0.34 },
+    "stoneskin": { "name": "Stoneskin", "desc": "shrugs off part of every hit", "armor": 2, "armorPerLevel": 0.134 },
     "elusive": { "name": "Elusive", "desc": "dodges a quarter of attacks", "dodge": 0.25 },
     "vampiric": { "name": "Vampiric", "desc": "heals for half the damage it deals", "lifesteal": 0.5 },
     "manaburn": { "name": "Mana Burn", "desc": "drains 3 of your mana with each hit", "manaBurn": 3 },

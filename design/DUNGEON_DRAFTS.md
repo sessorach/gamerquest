@@ -1,5 +1,7 @@
 # Dungeon drafts (penciled in 2026-12-09)
 
+> Levels in this file are the old 1-40 levels. Since 2026-12-10 the cap is 100: old level L is now about 1 + (L - 1) x 2.54 (5 is 11, 8 is 19, 12 is 29, 20 is 49, 40 is 100). The live numbers are in data/.
+
 Drafts of the nine dungeons after Greyvein Mine, for the designer to pick
 over. Since 2026-12-09 each one has a rough playable version in the data
 (map, monsters, boss, bounties, elites) using only the monster tricks we

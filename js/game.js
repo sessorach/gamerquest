@@ -14,7 +14,7 @@ export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0],
 
 // ---- levels and stats ----
 
-export const xpFor = L => { const n = L - 1, [a, b] = D.tuning.xpCurve; return a * n * n + b * n; };
+export const xpFor = L => { const n = L - 1, [a, b] = D.tuning.xpCurve; return Math.round(a * n * n + b * n); };
 export function levelFor(xp) { let L = 1; while (L < D.tuning.maxLevel && xp >= xpFor(L + 1)) L++; return L; }
 // The Adventurer is always first and never counted twice.
 export const classList = s => ['adventurer', ...s.active.filter(id => id !== 'adventurer')];
@@ -416,7 +416,7 @@ function newFloor() {
 // Whether you have a unique anywhere: worn, in the stash, or in the bag.
 const ownsUnique = id => [...Object.values(G.save.equip || {}), ...G.save.stash, ...(R()?.bag || [])].some(i => i?.unique === id);
 
-// A monster's stats are written at level 5 and grow with the floor's level.
+// A monster's stats are written where the power curve is 1 (level 11) and grow with the floor's level.
 export function monsterAt(id, lvl) {
   // tuning.monsterHp and monsterDamage scale every monster at once (floors are
   // dense, so each one is a little softer).
@@ -429,10 +429,11 @@ export function monsterAt(id, lvl) {
 
 // A monster above your character level hits harder and takes longer to kill; one
 // below you is softer ('levelGap': [Health, damage] per level of difference, never
-// below half). Being a few levels over a dungeon is what makes it safe to idle.
+// below half, counting at most `cap` levels). Being a few levels over a dungeon is
+// what makes it safe to idle.
 export function foeAt(id, lvl) {
-  const def = monsterAt(id, lvl), [kh, kd] = D.tuning.levelGap || [0, 0];
-  const gap = Math.max(-8, Math.min(8, lvl - levelFor(G.save?.totalXp || 0)));
+  const def = monsterAt(id, lvl), [kh, kd, cap = 20] = D.tuning.levelGap || [0, 0];
+  const gap = Math.max(-cap, Math.min(cap, lvl - levelFor(G.save?.totalXp || 0)));
   if (!gap) return def;
   const mh = Math.max(0.5, 1 + kh * gap), md = Math.max(0.5, 1 + kd * gap);
   return { ...def, hp: Math.max(1, Math.round(def.hp * mh)), damage: def.damage.map(d => Math.max(1, Math.round(d * md))) };
@@ -844,10 +845,10 @@ function kill(m) {
     r.portal = { x: m.x, y: m.y };
     // The boss drops its share of loot around where it fell: better than usual, sometimes its own unique.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y) && !(x === r.p.x && y === r.p.y));
-    const loot = Array.from({ length: D.gear.bossDrops }, () => findGear(m.def.lvl + 1, 'magic'));
-    if (tal().fortune) loot.push(findGear(m.def.lvl + 1, 'rare'));
+    const loot = Array.from({ length: D.gear.bossDrops }, () => findGear(m.def.lvl + 2, 'magic'));
+    if (tal().fortune) loot.push(findGear(m.def.lvl + 2, 'rare'));
     const u = m.def.unique;
-    if (u && chance(u.chance)) loot.push(makeUnique(u.id, m.def.lvl + 1 + (tal().ilvl || 0)));
+    if (u && chance(u.chance)) loot.push(makeUnique(u.id, m.def.lvl + 2 + (tal().ilvl || 0)));
     loot.forEach((g, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], gear: g }));
     log(`A way home opens where ${the(m)} fell.`, 'big');
   } else if (m.def.elite) {
@@ -855,7 +856,7 @@ function kill(m) {
     const L = D.elites.loot, gp = D.items.goldPile;
     // Never on your own tile: you pick things up by stepping onto them.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.p.x && y === r.p.y));
-    const loot = [...Array.from({ length: L.gear }, () => ({ gear: findGear(m.def.lvl + 1, L.minRarity) })),
+    const loot = [...Array.from({ length: L.gear }, () => ({ gear: findGear(m.def.lvl + 2, L.minRarity) })),
       { gold: L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor) }];
     loot.forEach((it, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], ...it }));
   } else if (!itemAt(m.x, m.y)) {

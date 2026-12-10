@@ -65,6 +65,8 @@ Talents taken out of the trees, to shuffle back in where they fit. Tier 7 is the
 
 ## Base building (designer, 2026-12-09)
 
+Superseded by design/TOWN_AND_IDLE.md (2026-12-10), which makes it the main loop.
+
 "Ways to improve the town screen." The loop the designer is after: building
 up the town, adventuring in new dungeons, and idling dungeons you know you
 can clear (Idle mode), with a death stopping the idle. Not designed yet.

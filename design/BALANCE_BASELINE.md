@@ -606,3 +606,38 @@ Underways to the Deepvault raised about 10% to make up for deaths):
 
 The bot's build is plain; a strong build should be safe a little sooner,
 which is the designer's "or have a particularly good build".
+
+## Fourteenth pass: level cap 100 (2026-12-10)
+
+Designer: "let's just make all the numbers bigger to pad it out, levels I
+mean. keep the player numbers roughly the same from early on to max level,
+but change max level to 100."
+
+Every level number is stretched the same way: old level L becomes
+1 + (L - 1) x 99/39, so 1 stays 1, 5 becomes 11, 8 becomes 19, 12 becomes
+29, 20 becomes 49 and 40 becomes 100. The curves are re-expressed in the
+new levels, so a character at a stretched level is exactly as strong as
+before: power [19.3, 30.5] (was [7, 12]), XP curve [6.83, 26] (was [44, 66]),
+per-level class stats divided by 2.54, monster ramp from level 34 at 1.6%
+a level, level gap 3.2% Health and 4.7% damage a level counted up to 20
+levels. Idle is safe five levels past a dungeon's top (was two).
+
+Same PACE test, 10 characters:
+
+| dungeon | levels | arrive | runs | Idle deaths just cleared | one dungeon later |
+|---|---|---|---|---|---|
+| warren | 1-6 | 1.0 | 3.1 | 0% | 0% (+11.5) |
+| briarwood | 6-16 | 6.7 | 4.2 | 6% | 0% (+11.6) |
+| mine | 16-26 | 17.5 | 3.0 | 0% | 0% (+9.8) |
+| grove | 26-37 | 27.6 | 5.3 | 14% | 0% (+5.1) |
+| underways | 34-44 | 35.8 | 6.4 | 46% | 0% (+8.8) |
+| cinderdeep | 42-54 | 42.1 | 8.6 | 50% | 0% (+5.2) |
+| bastion | 52-62 | 52.8 | 6.1 | 30% | 0% (+8.5) |
+| fen | 59-72 | 59.2 | 9.9 | 30% | 0% (+7.4) |
+| spire | 70-80 | 70.5 | 7.5 | 30% | 0% (+6.0) |
+| frostfang | 77-87 | 79.4 | 6.4 | 24% | 0% (+6.1) |
+| deepvault | 85-95 | 86.0 | 7.9 | 30% | 4% (+0.2) |
+| gate | 92-100 | 93.1 | 1.9 | 24% | - |
+
+70 runs in all (75 before, within noise). The game plays the same; the
+numbers are bigger.

@@ -7,22 +7,16 @@
   "manaPerKill": 0,
   "stairsHeal": 0.25,
   "stairsMana": 0.15,
-  "xpCurve": [
-    44,
-    66
-  ],
+  "xpCurve": [6.83, 26],
   "viewRadius": 8,
   "dropChance": 0.063,
-  "power": [
-    7,
-    12
-  ],
+  "power": [19.3, 30.5],
   "armorK": 10,
   "armorCap": 0.6,
   "critCap": 0.35,
   "dodgeCap": 0.3,
-  "maxLevel": 40,
+  "maxLevel": 100,
   "killXp": 0.47,
   "monsterHp": 0.9,
-  "monsterDamage": 0.92, "potionCap": {"health": 3, "mana": 2, "escape": 1}, "monsterRamp": [14, 0.04], "levelGap": [0.08, 0.12]
+  "monsterDamage": 0.92, "potionCap": {"health": 3, "mana": 2, "escape": 1}, "monsterRamp": [34, 0.016], "levelGap": [0.032, 0.047, 20], "idleSafe": 5
 }

@@ -1,5 +1,5 @@
 {
-  "note": "Item level = the level of the monster or floor it came from (bosses +1). Weapon damage is written at item level 5 and grows with the power curve P (see js/scale.js). A stat value is a number (always the same), {p: n} = n x P, {h: n} = n x the gentler mana curve, {base, per} = base + per x item level, or {base, every} = base + 1 every n item levels. A staff is two-handed and hits no harder than your bare hands (data/items.json, never scaled), but every staff adds spell damage that grows with item level (spell), makes your spells hit harder (spellPct) and gives a flat 2 mana on each kill (manaOnKill, staves only; nothing else does; it doesn't grow with item level, so it stays a little under Magic Missile's cost); it never rolls weapon-damage bonuses. A tome is the offhand version, about half a staff's spell stats. Dual wielding: a basic attack is two hits, the main hand then the off hand for offhandWeaponShare of its damage; weapon abilities hit twice the same way, so dual wielding triggers on-hit effects twice as often. Two-handed weapons (greataxe, maul) hit about 1.6x a one-hander in one hit, so armor takes less of a share. A bow is two-handed and hits about like a one-hander, but its basic attack reaches any enemy in sight within its range (tiles, with no wall or bush in the way).",
+  "note": "Item level = the level of the monster or floor it came from (bosses +2). Weapon damage is written at item level 5 and grows with the power curve P (see js/scale.js). A stat value is a number (always the same), {p: n} = n x P, {h: n} = n x the gentler mana curve, {base, per} = base + per x item level, or {base, every} = base + 1 every n item levels. A staff is two-handed and hits no harder than your bare hands (data/items.json, never scaled), but every staff adds spell damage that grows with item level (spell), makes your spells hit harder (spellPct) and gives a flat 2 mana on each kill (manaOnKill, staves only; nothing else does; it doesn't grow with item level, so it stays a little under Magic Missile's cost); it never rolls weapon-damage bonuses. A tome is the offhand version, about half a staff's spell stats. Dual wielding: a basic attack is two hits, the main hand then the off hand for offhandWeaponShare of its damage; weapon abilities hit twice the same way, so dual wielding triggers on-hit effects twice as often. Two-handed weapons (greataxe, maul) hit about 1.6x a one-hander in one hit, so armor takes less of a share. A bow is two-handed and hits about like a one-hander, but its basic attack reaches any enemy in sight within its range (tiles, with no wall or bush in the way).",
   "slots": [
     "weapon",
     "offhand",
@@ -220,7 +220,7 @@
       "stat": "crit",
       "value": {
         "base": 0.025,
-        "per": 0.0005
+        "per": 0.0002
       }
     },
     "fox": {
@@ -228,7 +228,7 @@
       "stat": "dodge",
       "value": {
         "base": 0.025,
-        "per": 0.0005
+        "per": 0.0002
       }
     },
     "sturdy": {

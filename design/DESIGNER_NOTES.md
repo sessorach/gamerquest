@@ -2170,6 +2170,22 @@ The designer's list, all done:
   mid and late game, and never two levels past its top. The road-out list
   tags each open dungeon "above you", "your level" or "well under you"
   (two levels past its top), and the guide says where Idle is safe.
+- **Level cap 100 (designer, 2026-12-10).** "let's just make all the
+  numbers bigger to pad it out, levels I mean. keep the player numbers
+  roughly the same from early on to max level, but change max level to
+  100." Every level number in the data was stretched by the same map (old
+  L to 1 + (L - 1) x 99/39): dungeon ranges, ability unlocks, talent tier
+  levels, the first talent point (level 9), trial levels (19), and the
+  power, XP, ramp and level-gap curves, so a stretched level is exactly as
+  strong as the old one. Saves keep their XP, which lands on the stretched
+  level, and their gear's item levels are stretched on load (`levelCap` in
+  the save). Item-level steps that were 1 became 2 (Treasure Hunter, boss
+  loot). Anything older in these notes or the drafts that names a level is
+  in the old 1-40 levels. BALANCE_BASELINE, fourteenth pass.
+- **Fixed: save migrations read the merged save.** The XP stretch from the
+  slower pacing never ran on old saves, because the loader compared the
+  stored save after merging in a fresh one. Both migrations now read the
+  save as stored.
 - **Auto lists matter (finding).** A list with only Iron Strike farms the
   early dungeons but dies on Idle most of the time from Frostfang on. A
   fuller list with the heals held for under half Health farms every

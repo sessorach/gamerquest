@@ -200,3 +200,7 @@ Settled the core design, then built a first playable dungeon run.
 - Balance: pacing tests (design/BALANCE_BASELINE.md, twelfth pass).
 - Monsters above your level hit harder and take longer to kill, and ones below you are softer. Idle at a dungeon's own level is a gamble now; two levels past its top, it's safe. The road out tags each dungeon "above you", "your level" or "well under you".
 - Balance: Idle safety by level (design/BALANCE_BASELINE.md, thirteenth pass).
+- Levels now go to 100. Everything that counts levels was stretched to match, so you're as strong at a level as you were at the old equivalent (old 40 is the new 100). Your save keeps its XP and lands on the stretched level; your gear's item levels are stretched too.
+- Idle is safe five levels past a dungeon's top now (it was two, in the old levels).
+- Fixed: older saves now really do keep their levels after the slower pacing; the XP stretch hadn't been applied to them.
+- Balance: the level-100 rescale (design/BALANCE_BASELINE.md, fourteenth pass).
