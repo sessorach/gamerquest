@@ -77,7 +77,10 @@ export function computeStats(s) {
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
   // Weapon damage bonuses stay with their own weapon.
-  for (const item of Object.values(s.equip || {})) for (const [k, v] of Object.entries(item.stats || {})) {
+  // Buildings in town give small passives (data/town.json, carpenter: 'passive'), counted like gear without a slot.
+  const town = { stats: {} };
+  for (const id of s.upgrades || []) for (const [k, v] of Object.entries(D.town.carpenter.upgrades[id]?.passive || {})) town.stats[k] = (town.stats[k] || 0) + v;
+  for (const item of [...Object.values(s.equip || {}), town]) for (const [k, v] of Object.entries(item?.stats || {})) {
     if (k === 'armor') armor += v;
     else if (k === 'damage' && item === off) st.offDmg = [st.offDmg[0] + v, st.offDmg[1] + v];
     else if (k === 'damage') st.dmg = [st.dmg[0] + v, st.dmg[1] + v];

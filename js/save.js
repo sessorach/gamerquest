@@ -104,6 +104,12 @@ export function loadSave(n = slot) {
         if (m.quests.warren === 'done') m.upgrades.push('auto', 'autoab', 'potrules', 'autocond', 'idle', 'repeat', 'forge', 'ledger');
         for (const it of [...Object.values(m.equip || {}), ...(m.vault || [])]) if (it) delete it.locked;
       }
+      // Class buildings now stand on lots in town. A save already on a teacher's quest gets
+      // their building, and a Guild Hall put up in the fields moves onto its lot.
+      const lots = { forge: ['cinder', 'embers'], grove: ['warden'], den: ['wren'], chapterhouse: ['aldric'], observatory: ['orrin'], graveyard: ['ilse'], kennel: ['brenna'] };
+      m.upgrades ||= [];
+      for (const [u, qs] of Object.entries(lots)) if (!m.upgrades.includes(u) && qs.some(q => m.quests?.[q])) m.upgrades.push(u);
+      if (m.buildings?.some(b => b.id === 'guildhall')) { m.buildings = m.buildings.filter(b => b.id !== 'guildhall'); if (!m.upgrades.includes('guildhall')) m.upgrades.push('guildhall'); }
       // Quest items used to be kept in the save; one brought home means its quest is finished.
       if (s.qitems?.notebook && m.quests.scholar === 'active') m.quests = { ...m.quests, scholar: 'ready' };
       delete m.qitems;

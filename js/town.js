@@ -11,7 +11,7 @@ const done = (s, q) => s?.quests?.[q] === 'done';
 // Someone with both turns up for either (the Pyromancer: the staff job, or once Greyvein's done).
 const onlyMet = (f, s) => f.onlyAt ? f.onlyAt.includes(s?.quests?.[f.only]) : !!s?.quests?.[f.only];
 // 'afterClear' keeps someone away until you've cleared that dungeon (the later class teachers).
-const present = s => D.town.folk.filter(f => (!f.afterClear || s?.clears?.[f.afterClear] > 0) && (f.appears && f.only ? done(s, f.appears) || onlyMet(f, s)
+const present = s => D.town.folk.filter(f => (!f.needs || !!globalThis.GQ_UNLOCK_ALL || !!s?.upgrades?.includes(f.needs)) && (!f.afterClear || s?.clears?.[f.afterClear] > 0) && (f.appears && f.only ? done(s, f.appears) || onlyMet(f, s)
   : (!f.appears || done(s, f.appears)) && (!f.only || onlyMet(f, s))));
 
 // What someone says next. They take turns through their lines, use their

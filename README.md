@@ -228,3 +228,8 @@ Settled the core design, then built a first playable dungeon run.
 - Every convenience is now built by Tobin for supplies: Auto (trail map), Auto abilities (practice dummy), potion rules (potion belt), Auto conditions (tactics board), Idle (waymarkers), Repeat (signal bell), the smith (forge) and saved builds (build ledger), alongside the cottage upgrades.
 - A fresh character starts with the market's potions and the Guard Captain. The Menu shows what's next at the workshop.
 - Older saves keep everything they could already use. `?unlockall` in the address counts everything as built, for testing.
+
+### Town proper and the fields
+- Millbrook now has a town proper with fixed lots for class buildings, and fields to the east (trees, a pond) for everything you build yourself.
+- Tobin builds the lots: Forge, Old oak, Card den, Guild Hall, Chapterhouse, Observatory, Graveyard, Kennel. Each brings its class's teacher and gives a small passive while it stands.
+- Buildings can be moved but not taken down.

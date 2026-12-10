@@ -101,8 +101,9 @@ function townMove(dx, dy) {
   const p = placeAt(t, x, y), f = folkAt(t, x, y), b = buildingAt(t, x, y);
   t.msg = ''; t.say = null;
   if (p && !placeBuilt(p, G.save)) { t.say = { x, y, text: p.unbuilt }; drawTown(); return; }
+  if (p?.id === 'guildhall') { openPlace({ ...p, id: 'guild' }); return; }
+  if (p?.landmark) { const pas = landmarkLine(p.id); t.say = { x, y, name: p.name, text: p.blurb + (pas ? ` (${pas}.)` : '') }; drawTown(); return; }
   if (p) { openPlace(p); return; }
-  if (b && defOf(b.id).guild) { openPlace({ id: 'guild', name: defOf(b.id).name, blurb: 'Teachers who never go underground. They\'ll want to see you\'ve done something first, and they want paying, but what they teach you stays yours even if the building comes down.' }); return; }
   if (b) { t.say = { x, y, name: defOf(b.id).name, text: buildingStatus(b) }; drawTown(); return; }
   if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the market has the key." }; drawTown(); return; }
   // What townsfolk say goes over their heads until you move on. Someone with
@@ -430,7 +431,8 @@ function guideHtml() {
       'Every dungeon drops a supply of its own, Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. They come home with you like gold does, which means a fall loses them too.',
       `Once Tobin the carpenter has set up shop, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. They cost supplies, not gold. You can have as many gardens, Wells and Lanterns as you like, but most buildings are one of a kind.`,
       'What stands on the eight tiles around a building changes how well it works. A Well speeds up the gardens beside it, a Lantern helps anything, and a noisy Salvager slows gardens down. While you\'re placing one, the map shows where it fits and how well it would work there.',
-      'You can pick up a building and move it for free, or take it down and get back everything it cost. Nothing you build is a mistake for good.',
+      'Your own buildings go out in the fields east of town, where trees and a pond get in the way. You can pick one up and move it for free whenever you like, but you can\'t take it down, so think before you build a fifth garden.',
+      'The town proper has its own lots, kept for the buildings that bring people to Millbrook: the forge, the old oak, the Guild Hall and the rest. Tobin builds those at his workshop. Each one brings someone with a class to teach, and gives you a small bonus for as long as it stands.',
       'The town gets on with things each time you come home from a run, however the run ended. Gardens grow potions and the Counting House pays interest. Other buildings change how you play instead. The Training Yard teaches your benched classes, the Watchtower keeps an Idle Repeat chain going past a fall, and the Guild Hall has teachers for classes you won\'t find in any dungeon.'])
     + sec('Saving', [
       'The game saves as you go, every turn in a dungeon included. A fall is saved the moment it happens, so reloading won\'t get you out of one. To switch characters or delete one, use Save slots in town.']) + `</div>`;
@@ -624,13 +626,18 @@ function hallHtml() {
 let guildSel = null;
 // Tobin's workshop: things for your cottage, paid for in supplies. Each one is
 // built once and stays. Some need an earlier one first.
+// A town building's passive, as a line: "+10% damage to Burning enemies".
+function landmarkLine(id) {
+  const pas = D.town.carpenter.upgrades[id]?.passive;
+  return pas ? itemLines({ stats: pas, affixes: [] }).join(', ') : '';
+}
 function carpenterHtml() {
   const s = G.save, C = D.town.carpenter, U = C.upgrades, have = k => s.supplies?.[k] || 0;
   const row = ([id, u]) => {
     const owned = hasUpgrade(s, id), needs = u.requires && !hasUpgrade(s, u.requires);
     const can = !owned && !needs && canPayFor(s, u.cost);
     const cost = Object.entries(u.cost).map(([k, n]) => `<span class="${have(k) >= n ? 'good' : ''}">${n} ${esc(supplyName(k))}</span>`).join(', ');
-    return `<div class="quest ${owned ? 'done' : ''}"><b>${owned ? '✓ ' : ''}${esc(u.name)}</b><p class="small">${esc(u.desc)}</p>
+    return `<div class="quest ${owned ? 'done' : ''}"><b>${owned ? '✓ ' : ''}${esc(u.name)}</b><p class="small">${esc(u.desc)}</p>${u.passive ? `<p class="small muted">While it stands: ${esc(landmarkLine(id))}.</p>` : ''}
       ${owned ? '<p class="muted small">Built.</p>' : needs ? `<p class="muted small">Needs the ${esc(U[u.requires].name.toLowerCase())} first.</p>`
         : `<p class="small">${cost} <span class="muted">(you have ${Object.keys(u.cost).map(k => `${have(k)} ${esc(supplyName(k))}`).join(', ')})</span></p>
         <button data-upbuy="${esc(id)}" ${can ? '' : 'disabled'}>Build it</button>`}</div>`;
@@ -1590,7 +1597,6 @@ function buildConfirm() {
 
 // What a building's doing, for its bubble and the build bar.
 function buildingStatus(b) {
-  if (defOf(b.id).guild) return "Walk in to see who'll teach you.";
   const s = G.save, d = defOf(b.id), { work, parts } = workAt(s, b.id, b.x, b.y, b), out = [`Working at ${pctText(work)}${partsText(parts)}.`];
   if (d.makes) { const n = tripsLeft(s, b), name = D.items.consumables[d.makes.item].name;
     out.push(n == null ? 'It\'s stopped: something next to it is too noisy.' : `Next ${name} in ${n} trip${n === 1 ? '' : 's'} home.`); }
@@ -1621,14 +1627,14 @@ function buildBarHtml() {
   if (bm.pick) {
     const b = builtOne(bm.pick), d = defOf(b.id);
     return `${head}<div class="bldline"><span class="grow"><b>${esc(d.name)}.</b> ${esc(buildingStatus(b))}<br><span class="muted small">${esc(d.desc)}</span></span>
-      <button class="chip" data-bldmove="${b.uid}">Move</button><button class="chip" data-blddown="${b.uid}">Take down <span class="muted">(get back ${esc(costText(d.cost))})</span></button><button class="chip" data-bldcancel="1">Close</button></div>`;
+      <button class="chip" data-bldmove="${b.uid}">Move</button><button class="chip" data-bldcancel="1">Close</button></div>`;
   }
   const kinds = available(s).map(([id, d]) => {
     const n = countOf(s, id), full = atMax(s, id), poor = !canAfford(s, id);
     return `<button class="chip bldchip" data-bldsel="${esc(id)}" ${full || poor ? 'disabled' : ''}><span class="dot" style="background:${esc(d.color)}"></span><b>${esc(d.name)}</b>
       <span class="muted">${full ? `built${d.max > 1 ? ` ${n}/${d.max}` : ''}` : `${esc(costText(d.cost))}${n && d.max == null ? ` · ${n} up` : ''}`}</span></button>`;
   }).join('');
-  return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass. What's next to a building changes how well it works. ${tap} one you've built to move it or take it down: you get everything back. The town works each time you come home from a run.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div><div class="bldlist">${kinds}</div>`;
+  return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass. What's next to a building changes how well it works. ${tap} one you've built to move it. Buildings go out in the fields east of town, and once up they stay up. The town works each time you come home from a run.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div><div class="bldlist">${kinds}</div>`;
 }
 
 // What the map draws in build mode: where it can go, the one in your hand, and
@@ -1851,7 +1857,6 @@ $('bar').addEventListener('click', e => {
   else if (b.dataset.bldok) buildConfirm();
   else if (b.dataset.bldsel) { bm.sel = b.dataset.bldsel; bm.pick = null; bm.at = null; drawTown(); }
   else if (b.dataset.bldmove) { bm.moving = +b.dataset.bldmove; bm.pick = null; const o = builtOne(bm.moving); bm.at = { x: o.x, y: o.y }; drawTown(); }
-  else if (b.dataset.blddown) { const o = builtOne(+b.dataset.blddown), d = defOf(o.id); takeDown(s, o.uid); bm.pick = null; refreshTown(`Took down the ${d.name}. Got back ${costText(d.cost)}.`); }
 });
 
 // ---- the Menu: settings and the guide, open from town or a run ----

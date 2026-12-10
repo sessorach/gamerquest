@@ -45,7 +45,7 @@ function fixedBlocks() {
 export function fixOverlaps(s) {
   const fixed = fixedBlocks(); let moved = 0;
   for (const b of built(s)) {
-    if (!fixed.has(`${b.x},${b.y}`)) continue;
+    if (!fixed.has(`${b.x},${b.y}`) && town().map[b.y]?.[b.x] === '.') continue;
     const spots = [];
     for (let y = 0; y < H(); y++) for (let x = 0; x < W(); x++) spots.push([x, y, Math.abs(x - b.x) + Math.abs(y - b.y)]);
     spots.sort((a, c) => a[2] - c[2]);
@@ -60,7 +60,7 @@ export function fixOverlaps(s) {
 export function whyNot(s, x, y, skip = null) {
   const T = town();
   if (x < 0 || y < 0 || x >= W() || y >= H()) return 'Off the edge of town.';
-  if (T.map[y][x] !== '.') return T.map[y][x] === ',' ? 'Keep the path clear.' : 'Only on open grass.';
+  if (T.map[y][x] !== '.') return T.map[y][x] === ',' ? 'Keep the path clear.' : T.map[y][x] === '_' ? 'Not in the town proper. Build out in the fields, east of town.' : 'Only on open grass.';
   if (fixedBlocks().has(`${x},${y}`)) return 'Something already stands there.';
   const [sx, sy] = T.start;
   if (x === sx && y === sy) return 'That\'s where you come home to.';
@@ -231,7 +231,7 @@ export function classNeeds(s, id) {
 export const canPayFor = (s, cost) => Object.entries(cost).every(([k, n]) => (k === 'gold' ? s.gold : s.supplies?.[k] || 0) >= n);
 export function canLearn(s, id) {
   const tc = townClassOf(id);
-  return !!tc && !s.unlocked.includes(id) && has(s, tc.at) && classNeeds(s, id).every(n => n.ok) && canPayFor(s, tc.cost);
+  return !!tc && !s.unlocked.includes(id) && !!s.upgrades?.includes(tc.at) && classNeeds(s, id).every(n => n.ok) && canPayFor(s, tc.cost);
 }
 export function learnClass(s, id) {
   if (!canLearn(s, id)) return false;

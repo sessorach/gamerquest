@@ -401,9 +401,10 @@ export function renderTown(cv, t, now = performance.now()) {
 
   for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) {
     const ch = t.rows[y][x], [px, py] = at(x, y);
-    ctx.fillStyle = ch === ',' ? '#5a4a36' : ch === '~' ? '#24465e' : '#33452a';
+    // The town proper ('_') is mown; the fields you build on ('.') are rougher, with more tufts.
+    ctx.fillStyle = ch === ',' ? '#5a4a36' : ch === '~' ? '#24465e' : ch === '.' ? '#2e4126' : '#33452a';
     ctx.fillRect(px, py, ts, ts);
-    if (ch === '.' && hash(x, y) % 5 === 0) tileSprite(ctx, S.grass, '#466238', px, py, ts);
+    if ((ch === '.' && hash(x, y) % 3 === 0) || (ch === '_' && hash(x, y) % 7 === 0)) tileSprite(ctx, S.grass, '#466238', px, py, ts);
     if (ch === 'T') tileSprite(ctx, y === 0 || y === t.h - 1 || x === 0 || x === t.w - 1 ? S.thicket : S.tree, '#5a9a44', px, py, ts);
     if (ch === '#') tileSprite(ctx, S.fence, '#a07850', px, py, ts);
   }

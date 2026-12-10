@@ -1,80 +1,923 @@
 {
   "note": "The town you walk around between runs. Map legend: T tree, # fence, . grass, , path, ~ water. You arrive at 'start', in front of your cottage, and the path winds past the signpost and the training hall up to the market and the road out ('dungeons', which leads to every dungeon). The path south from the market is kept for a later arena. Places sit on top of the map; their tiles block movement and walking into one opens it. Folk say their 'lines' in turn; 'waiting' lines replace them while the quest they give or take is underway, 'after' swaps in other lines once that quest is done, and 'only' keeps someone away until you've taken their quest (story characters move to town as soon as you do). The 'gate' on the road out stays shut until its quest is given; a folk entry with 'gives' hands out that quest ('offer' is what they say). Every finished quest waits to be handed in before it pays: to the folk entry that 'gives' it or 'takes' it ('handIn' is their line), or else at the job board, which also holds finished bounties and run objectives. Someone with a quest for you gets a ! over their head, a grey ? while it's underway, and a yellow ? once it's finished and waiting to be handed in. Sprite cells are on the Kenney 1-Bit sheet.",
   "name": "Millbrook",
-  "start": [5, 13],
+  "start": [
+    5,
+    13
+  ],
   "map": [
-    "TTTTTTTTTTTTTTTTTTTTTTTTT,TTTT",
-    "TTT.....TT......T.......#,#TTT",
-    "TT.........TT............,..TT",
-    "T......T...T............,,...T",
-    "T.......................,....T",
-    "T...TT.......T.........,,...TT",
-    "T....T.................,...T.T",
-    "TT...............,,,,,,,.....T",
-    "TT.............,,,.....,....TT",
-    "T..............,......,,.....T",
-    "T###.##..,,,,,,,...TT.,...TT.T",
-    "T.....#,,,.....,......,....T.T",
-    "T.....#,.......,,,,...,......T",
-    "T...,,,,.........~~~..,......T",
-    "TT........TT....~~~~~.,.....TT",
-    "TTT.........TT........,....TTT",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTTT",
+    "TTT_____TT______T_______#,#TTT...........T",
+    "TT_________TT____________,__TT......T....T",
+    "T______T___T____________,,___T...TT......T",
+    "T_______________________,____TT..T.......T",
+    "T___TT_______T_________,,___TT...........T",
+    "T____T_________________,___T_T........TT.T",
+    "TT_______________,,,,,,,_____T........T..T",
+    "TT_____________,,,_____,____TT...........T",
+    "T______________,______,,_____T.T.........T",
+    "T###_##__,,,,,,,___TT_,___TT_T.TT...~~..TT",
+    "T_____#,,,_____,______,____T_T......~~...T",
+    "T_____#,_______,,,,___,______T.......~...T",
+    "T___,,,,_________~~~__,,,,,,,,,,,......T.T",
+    "TT________TT____~~~~~_,_____TT....TT.....T",
+    "TTT_________TT________,____TTT...........T",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "places": [
-    {"id": "home", "name": "Your cottage", "x": 3, "y": 11, "w": 2, "h": 2, "sprite": [2, 21], "color": "#d8c8a8", "blurb": "Home. Your equipped gear, and everything you've dragged back from the dungeons."},
-    {"id": "hall", "name": "Training hall", "x": 11, "y": 8, "w": 2, "h": 2, "sprite": [2, 19], "color": "#c0c8d8", "blurb": "Where you choose your classes, spend talent points and sort out which abilities go on your bar."},
-    {"id": "market", "name": "Market", "x": 20, "y": 5, "w": 2, "h": 2, "sprite": [5, 20], "color": "#e0b060", "blurb": "Where your gold goes. Potions and scrolls are up front. Out back, the smith will make you something for any slot you like, though what comes out is up to him."},
-    {"id": "board", "name": "Job board", "x": 18, "y": 6, "w": 1, "h": 1, "sprite": [16, 7], "color": "#d8a060", "blurb": "Work for adventurers. Most of it pays.", "needs": "board", "unbuilt": "An empty post where a job board ought to be. Tobin the carpenter could put one up, given the wood."},
-    {"id": "carpenter", "name": "Workshop", "x": 6, "y": 7, "w": 1, "h": 1, "sprite": [2, 7], "color": "#c89868", "blurb": "Tobin's workshop. Pay him in supplies and he'll build things for your cottage, and for the town.", "needs": "workshop", "unbuilt": "A patch of sawdust. Tobin the carpenter wants to set up shop here, once he has the Scrap for it."},
-    {"id": "help", "name": "Signpost", "x": 8, "y": 12, "w": 1, "h": 1, "sprite": [1, 7], "color": "#c8a070", "blurb": "How to play, for anyone who skipped straight to the dungeons."},
-    {"id": "dungeons", "name": "Dungeons", "x": 25, "y": 0, "w": 1, "h": 1, "sprite": [0, 7], "color": "#9ac070", "blurb": "The road out of Millbrook. Pick where you're headed."}
-  ],
-  "gate": {"x": 25, "y": 1, "opens": "warren", "color": "#e0b060"},
-  "folk": [
-    {"x": 17, "y": 6, "sprite": [29, 0], "color": "#c8d4e8", "name": "Guard Captain", "gives": "warren", "offer": "Before you start taking jobs off the board, I need to know you can handle yourself out there. Under the old mill, goblins have been digging tunnels and established a small clan, and soon they're going to be a real problem for us. Deal with them, and if you can take out their Chief while you're at it then I can give you a bit of proper training as thanks.", "lines": ["Mill's up the north road. Goblins are the short ones. Off you go.", "Still here? Their Chief's at the bottom of those tunnels, and he isn't coming up to meet you."], "after": {"quest": "warren", "lines": ["Good to see you in one piece. A carpenter's just moved in, Tobin, and he needs someone to fetch him supplies. Help him out and we'll have a proper job board.", "Whatever else you forget out there, keep your guard up. Honestly, that's most of what I taught you.", "If anyone in town gives you trouble, send them my way. Not that they would, after the mill."]}, "handIn": "The miller came by to tell me his flour's safe, which is the happiest I've ever seen him. You earned this. Let's start with how to take a hit without falling over."},
-    {"x": 7, "y": 7, "sprite": [25, 2], "color": "#c89868", "name": "Tobin", "proper": true, "appears": "warren", "gives": ["workshop", "jobboard"], "offers": {"workshop": "New in town. Tobin, carpenter. I'd set up shop on that patch by your cottage, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back ten Scrap and I'll build you whatever you like.", "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. That's twenty Timber, and the only decent wood left is out in the Briarwood. Mind the bandits."}, "waitings": {"workshop": ["Ten Scrap. Goblins carry it about, and they drop it when you knock them over.", "Don't bring me goblin cutlery. I mean it."], "jobboard": ["Twenty Timber from the Briarwood. You won't get it all in one trip, so don't try.", "Once that board's up, you'll never be short of work. Or of people telling you what to do."]}, "handIns": {"workshop": "That'll do nicely. Come by the workshop when you want something built. I can do you a chest for your cottage, for a start, so your best gear isn't living on the floor.", "jobboard": "There. One job board, right by the Captain, so he can watch people read it. Folk have already started nailing things to it."}, "lines": ["If it's made of wood, I can build it. If it's made of goblin, I'd rather not."], "after": {"quest": "jobboard", "lines": ["If it's made of wood, I can build it. If it's made of goblin, I'd rather not.", "Come by the workshop if your cottage is getting cluttered. It usually is.", "I build the town's bigger things too. Bring the supplies and pick a spot."]}},
-    {"x": 13, "y": 11, "sprite": [25, 1], "color": "#c8b898", "name": "Miller", "lines": ["Goblins got into the mill again, up through the floor like they own the place. Third time this month.", "They don't even want the grain, they've been going straight for the flour. Goblins bake, apparently."], "after": {"quest": "warren", "lines": ["It's been quiet under the mill since you went down there. Well, quieter.", "Found a tiny goblin apron in the flour bin this morning. I'm choosing not to think about it."]}},
-    {"x": 24, "y": 8, "sprite": [30, 3], "color": "#d0a0b0", "name": "Trader", "lines": ["Nobody takes the forest road alone anymore. Between the wolves and the bandits, I'd take the wolves.", "The bandits on the forest road have started charging a toll. They even give you a receipt."], "after": {"quest": "captain", "lines": ["With their Captain gone, the carts are rolling on the forest road again. Prices went right back up, of course.", "Kept one of the bandits' receipts and had it framed. Seemed a shame to waste it.", "Read the back of those receipts, though. Half the toll money went up to Greyvein. Who pays bandits to dig a mine that's been dead forty years?"]}},
-    {"x": 16, "y": 13, "sprite": [26, 1], "color": "#a8c0d0", "name": "Fisher", "lines": ["Fish haven't been biting since the goblins moved in under the mill. Can't say I blame them.", "Caught a boot yesterday, and a good one too, plenty of wear left in it. Not my size."]},
-    {"x": 5, "y": 8, "sprite": [24, 0], "color": "#e8dca0", "name": "Pilgrim", "appears": "captain", "gives": "pilgrim", "offer": "I was praying at my shrine down in Greyvein, in the old abbey under the mine, when the dead in the catacombs got up and stood around it. Just stood there, staring. I ran, which I'm not proud of. Would you go and check on it, and say a prayer there for me? My knees won't make that trip twice.", "waiting": ["The shrine's on the third or fourth floor of the catacombs. It'll be the only thing down there that's glad to see you.", "I've been praying for you every morning. Mostly that you remember to duck."], "handIn": "It's quiet down there now, isn't it? I felt it, all the way up here. Like somebody opening a window in a stuffy room.\n\nKneel down a moment. Whatever answered you down there has been waiting a long time for someone to carry it, and I think it's picked you.", "lines": ["Forty years I've walked to that shrine. Never once had to step over a skeleton."], "after": {"quest": "pilgrim", "lines": ["I'll go back down to the shrine once my knees forgive me. Next spring, maybe.", "I still pray for you every morning. Today's was about your posture."]}},
-    {"x": 22, "y": 10, "sprite": [24, 2], "color": "#e07a40", "name": "Hooded Pyromancer", "only": "embers", "onlyAt": ["ready", "done"], "appears": "greyvein", "takes": "embers", "gives": "cinder", "offer": "There's a mine past the river road called Cinderdeep. The miners dug into something hot, then a cult moved in and started feeding it. Their Forgemaster thinks fire is something you worship. It isn't, it's something you use.\n\nGo down there and put him out. Do that, and I'll teach you the rest of what that staff was trying to tell you.", "waiting": ["Cinderdeep's past the Underways. You'll want to be a good deal tougher before you try it.", "The Forgemaster's at the bottom. Everything on the way down will be on fire, so dress for it."], "after": {"quest": "cinder", "lines": ["The cult's fires went out the night you came back. Shame, really. They were very good fires.", "Keep practicing. Fire listens to people who practice."]}, "handIn": "So that staff found a worthy wielder? Looks like you've taken your first steps on the path of flame... let's see where you go from here.", "handIns": {"cinder": "You smell like a forge. Good, that means it went well.\n\nNow, hold your hand out flat. Don't think about the fire, think about where you want it to go. It'll do the rest."}, "lines": ["Where I'm from doesn't matter. Somewhere warmer, let's leave it at that.", "The Abbot and I had some history. Now we don't, thanks to you.", "The Scholar keeps asking to see my notes. I keep setting them on fire. It's turned into a whole thing."]},
     {
-     "x": 7,
-     "y": 12,
-     "sprite": [
-      25,
-      1
-     ],
-     "color": "#7ec850",
-     "name": "Grove Warden",
-     "appears": "greyvein",
-     "gives": "warden",
-     "offer": "Sit a moment. No? Young ones never do.\n\nThere's a grove north of the Briarwood that's gone bad from the root up. Trees walking about, deer that don't run. Something called the Heartrot is sitting at the bottom of it, eating the roots of everything. I'm too old to go and cut it out.\n\nYou aren't. Kill it, come back and tell me, and I'll show you how to talk to the wild things.",
-     "waiting": [
-      "The Heartrot's at the bottom. Big, slow, smells like a wet cellar. You'll know it.",
-      "I'd come with you, but my knees have opinions about brambles."
-     ],
-     "handIn": "You smell like the bottom of a pond. Good, that means it's dead.\n\nNow. Hold still and listen past the noise. Everything out there is talking. Most of it's saying \"food\". Some of it will come when you call.",
-     "after": {
-      "quest": "warden",
-      "lines": [
-       "The grove's quieter since you went down there. The deer have started running away from people again. Very reassuring.",
-       "Wolves are honest. They want to eat you or they don't. People could learn from that."
-      ]
-     },
-     "lines": [
-      "I lived out by the grove for forty years. Moved into town when the trees started following me home.",
-      "You've got the look of someone who doesn't listen. That's fine. The wild things don't either."
-     ]
+      "id": "home",
+      "name": "Your cottage",
+      "x": 3,
+      "y": 11,
+      "w": 2,
+      "h": 2,
+      "sprite": [
+        2,
+        21
+      ],
+      "color": "#d8c8a8",
+      "blurb": "Home. Your equipped gear, and everything you've dragged back from the dungeons."
     },
-    {"x": 10, "y": 8, "sprite": [24, 1], "color": "#a8a0e0", "name": "Wandering Scholar", "only": "scholar", "takes": "scholar", "waiting": ["No notebook yet? One of the thugs has it. The big one. They're all big.", "I've started rewriting it from memory. So far it's three pages of 'something about fire'."], "handIn": "My book! Stupendous, I hope you gave that Captain a good thumping.\n\nAh, but I promised you some lessons. Okay, first hold your hands out like this, and focus into your pinky fingers...", "lines": ["After all that business with the bandits I've started a second notebook. This one doesn't leave my coat.", "The bandits drew some caricatures in the margins while they had it. I'm keeping the one of their Captain, it's incredibly unflattering.", "If anything in town explodes in the next few days, I never taught you a thing."]},
-    {"x": 26, "y": 12, "sprite": [31, 1], "color": "#c06ad8", "name": "Wren", "proper": true, "afterClear": "grove", "gives": "wren", "offer": "Nice purse. Was, anyway.\n\nDon't look at me like that, you'll get it back. I run with a crew down in the Underways, and I'm curious what you're made of. We hold out on the third or fourth floor. Come and take it off me, if you can.", "waiting": ["Still here? Your gold's getting lonely.", "Third or fourth floor of the Underways. Bring something sharp. We will."], "handIn": "There you are. Here's your purse back, with a bit extra for your trouble. Don't count it in front of me, it's rude.\n\nYou fight like someone who's never been told to stand still. Good. Let me show you where the knife goes.", "after": {"quest": "wren", "lines": ["The Fence never did pay me what he owed. Somebody should've gone through his pockets before you killed him.", "Free tip: if they never see you coming, they never get to hit back."]}, "lines": ["Relax, I only rob people who can afford it. You looked like you could afford it.", "The Guard Captain knows exactly who I am. We have an understanding. Mostly, I understand where she is."]},
-    {"x": 15, "y": 5, "sprite": [28, 0], "color": "#e8c050", "name": "Brother Aldric", "proper": true, "afterClear": "cinderdeep", "gives": "aldric", "offer": "I was chaplain to the Watch, back when Commander Venn held the Bastion. When the fire came, he held the gate long enough for the rest of us to get out. He's still holding it. Something keeps him on his feet down there in the ash.\n\nThey call him the Ashen Marshal now. Put him to rest for me, and I'll teach you the oath he kept.", "waiting": ["The Marshal's at the bottom of the Bastion. He won't come to you. He never once left his post.", "Don't hate the knights down there. They're doing what they swore to do. It's just gone on too long."], "handIn": "I felt him go. Forty years, and it finally let go of him.\n\nKneel. This is the oath Venn took, and I took, and now you take: stand between them and harm, and when you heal, heal enough for two. The rest you'll learn by doing.", "after": {"quest": "aldric", "lines": ["I'll carve his name on the stone by the Bastion gate. Somebody ought to.", "An oath isn't a cage. It's a promise you keep picking back up."]}, "lines": ["The Guard Captain served under Venn when she was young. Ask her about him sometime. Bring a drink.", "I've buried a lot of people. It's the ones who won't stay down that wear on you."]},
-    {"x": 2, "y": 6, "sprite": [24, 4], "color": "#a0e0c0", "name": "Orrin Gale", "proper": true, "afterClear": "bastion", "gives": "orrin", "offer": "Ah, you're the one who kills things for a living. Wonderful. I have a job.\n\nThe witches in Sallow Fen took my Grave Lantern. Their Mother raises the dead the way a toddler paints: everything, everywhere, none of it on purpose. One of her coven carries my Lantern now. Sedge, she calls herself the Lantern-keeper, and her lot hold out on the fourth or fifth floor.\n\nBring it back, and I'll show you how it's meant to be done.", "waiting": ["Fourth or fifth floor. Look for the witch holding a light she doesn't deserve.", "No, I won't come with you. The fen ruins my boots."], "handIn": "Careful with it. Careful! Thank you.\n\nNow. The first thing to understand is that the dead don't want anything. They're not angry, they're not sad, they're just waiting for somebody to give them something to do. Let me show you how to ask.", "after": {"quest": "orrin", "lines": ["The Mire Mother was very sloppy. You saw the state of that fen.", "If any of your skeletons start talking, let me know. That's not supposed to happen."]}, "lines": ["The house was empty, so I took it. Nobody else was using it. Well, nobody alive.", "The Pilgrim keeps leaving prayers on my doorstep. I think they're for me, not about me. It's hard to tell."]},
-    {"x": 9, "y": 5, "sprite": [30, 1], "color": "#e888c8", "name": "Ilse", "proper": true, "afterClear": "fen", "gives": "ilse", "offer": "My old student tells me you're interesting. He says that about most things, but he's usually right.\n\nI keep a tower called Galecrown. Something unpleasant has moved in and I'd like it out, but that's the easy part. Climb it without using the same ability twice in a row. Every time you lean on what worked a moment ago, you stop paying attention.\n\nDo that, and I'll teach you what I teach.", "waiting": ["Never the same ability twice in a row. A different one in between is enough. It's harder than it sounds.", "If you slip up, the climb still counts as a climb. Just not for me. Try again."], "handIn": "You noticed, didn't you? Halfway up, it stopped being hard and started being interesting.\n\nThat's the whole lesson. The mind pays you for novelty. Here, let me show you how to collect.", "after": {"quest": "ilse", "lines": ["The Storm Warden kept my books very dry, I'll give it that.", "My student still repeats himself. Don't tell him I said so."]}, "lines": ["I study everything exactly once. It's a rule. At the moment I'm studying this town.", "Ask me something you've already asked someone else, and I'll pretend I didn't hear it."]},
-    {"x": 27, "y": 3, "sprite": [26, 4], "color": "#5cc8c0", "name": "Brenna", "proper": true, "afterClear": "spire", "gives": "brenna", "offer": "You've been everywhere, I hear. Good, I need someone who has.\n\nI run hounds up on Frostfang Pass. A week ago something came down on us in the snow and scattered them, all three. The trappers up there talk about a white wolf running with a pale pack, somewhere on the fourth, fifth or sixth stretch of the pass.\n\nFind it and kill it. My hounds will find their own way home after that.", "waiting": ["A white wolf, bigger than the rest. Where it goes, the pack goes.", "Bring a bow if you've got one. You don't want to be close to that pack."], "handIn": "They came home last night, all three of them, half frozen and very pleased with themselves.\n\nYou did that. So let me teach you what the pass taught me, which is how to hit something before it knows you're there and how to be somewhere else when it finds out.", "after": {"quest": "brenna", "lines": ["The hounds sleep by the fire now. They've earned it.", "If you ever want them along, you know where to find us."]}, "lines": ["My brother's the one they call the Lost Trapper. He isn't lost, he just never tells anyone where he's going.", "Snow tells you everything, if you can read it. Mostly it tells you you're cold."]}
+    {
+      "id": "hall",
+      "name": "Training hall",
+      "x": 11,
+      "y": 8,
+      "w": 2,
+      "h": 2,
+      "sprite": [
+        2,
+        19
+      ],
+      "color": "#c0c8d8",
+      "blurb": "Where you choose your classes, spend talent points and sort out which abilities go on your bar."
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "x": 20,
+      "y": 5,
+      "w": 2,
+      "h": 2,
+      "sprite": [
+        5,
+        20
+      ],
+      "color": "#e0b060",
+      "blurb": "Where your gold goes. Potions and scrolls are up front. Out back, the smith will make you something for any slot you like, though what comes out is up to him."
+    },
+    {
+      "id": "board",
+      "name": "Job board",
+      "x": 18,
+      "y": 6,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        16,
+        7
+      ],
+      "color": "#d8a060",
+      "blurb": "Work for adventurers. Most of it pays.",
+      "needs": "board",
+      "unbuilt": "An empty post where a job board ought to be. Tobin the carpenter could put one up, given the wood."
+    },
+    {
+      "id": "carpenter",
+      "name": "Workshop",
+      "x": 6,
+      "y": 7,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        2,
+        7
+      ],
+      "color": "#c89868",
+      "blurb": "Tobin's workshop. Pay him in supplies and he'll build things for your cottage, and for the town.",
+      "needs": "workshop",
+      "unbuilt": "A patch of sawdust. Tobin the carpenter wants to set up shop here, once he has the Scrap for it."
+    },
+    {
+      "id": "help",
+      "name": "Signpost",
+      "x": 8,
+      "y": 12,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        1,
+        7
+      ],
+      "color": "#c8a070",
+      "blurb": "How to play, for anyone who skipped straight to the dungeons."
+    },
+    {
+      "id": "dungeons",
+      "name": "Dungeons",
+      "x": 25,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        0,
+        7
+      ],
+      "color": "#9ac070",
+      "blurb": "The road out of Millbrook. Pick where you're headed."
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "x": 22,
+      "y": 5,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        6,
+        19
+      ],
+      "color": "#e07a3a",
+      "blurb": "The smith's forge, lit again. The smith takes orders at the market, and the Hooded Pyromancer likes the heat.",
+      "needs": "forge",
+      "unbuilt": "A cold forge behind the market. Tobin could get it going again.",
+      "landmark": true
+    },
+    {
+      "id": "grove",
+      "name": "Old oak",
+      "x": 9,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        2,
+        1
+      ],
+      "color": "#8ab060",
+      "blurb": "An old oak Tobin fenced and tended. The Grove Warden sleeps under it, she says.",
+      "needs": "grove",
+      "unbuilt": "A dead stump. Tobin says something could grow here, with care.",
+      "landmark": true
+    },
+    {
+      "id": "den",
+      "name": "Card den",
+      "x": 27,
+      "y": 12,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        1,
+        20
+      ],
+      "color": "#a890c0",
+      "blurb": "A back room with a card table. Wren holds court here.",
+      "needs": "den",
+      "unbuilt": "A boarded-up shed. Tobin could make it somewhere people wouldn't ask questions.",
+      "landmark": true
+    },
+    {
+      "id": "guildhall",
+      "name": "Guild Hall",
+      "x": 13,
+      "y": 13,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        3,
+        20
+      ],
+      "color": "#c8a0e8",
+      "blurb": "Teachers who don't go down dungeons. Walk in to see who'll take you on, and what they want first.",
+      "needs": "guildhall",
+      "unbuilt": "An empty plot with a sign: Guild Hall, coming soon. It says that on most plots in Millbrook.",
+      "landmark": true
+    },
+    {
+      "id": "chapterhouse",
+      "name": "Chapterhouse",
+      "x": 15,
+      "y": 4,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        7,
+        19
+      ],
+      "color": "#e0d070",
+      "blurb": "A small hall with a banner over the door. Brother Aldric keeps his order's rules here.",
+      "needs": "chapterhouse",
+      "unbuilt": "A cleared lot. Tobin's saving it for something with a banner.",
+      "landmark": true
+    },
+    {
+      "id": "observatory",
+      "name": "Observatory",
+      "x": 2,
+      "y": 5,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        4,
+        20
+      ],
+      "color": "#80c8e8",
+      "blurb": "A tower of a shed with a hole in the roof, on purpose. Orrin Gale watches the sky from it.",
+      "needs": "observatory",
+      "unbuilt": "A flat patch with a good view of the sky. Tobin has plans.",
+      "landmark": true
+    },
+    {
+      "id": "graveyard",
+      "name": "Graveyard",
+      "x": 9,
+      "y": 4,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        2,
+        14
+      ],
+      "color": "#b070e0",
+      "blurb": "A tidy little graveyard. Ilse says the residents are good company.",
+      "needs": "graveyard",
+      "unbuilt": "An overgrown corner. Tobin thinks it wants a fence and some headstones.",
+      "landmark": true
+    },
+    {
+      "id": "kennel",
+      "name": "Kennel",
+      "x": 27,
+      "y": 2,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        0,
+        21
+      ],
+      "color": "#d0e8f4",
+      "blurb": "Brenna's hounds live here and eat better than you do.",
+      "needs": "kennel",
+      "unbuilt": "A muddy run by the trees. Tobin could put up a kennel.",
+      "landmark": true
+    }
   ],
-  "carpenter": {"groups": {"adventure": "Adventuring", "town": "Around town", "cottage": "Your cottage"}, "upgrades": {"auto": {"group": "adventure", "name": "Trail map", "desc": "Auto: hold F or the Auto button and you explore and fight by yourself until you let go.", "cost": {"scrap": 5}}, "autoab": {"group": "adventure", "name": "Practice dummy", "desc": "Auto uses the abilities you pick, in the order you pick them.", "cost": {"scrap": 8, "timber": 4}, "requires": "auto"}, "potrules": {"group": "adventure", "name": "Potion belt", "desc": "Auto drinks potions and reads Escape Scrolls at the Health and mana you choose. Without it, Auto never touches them.", "cost": {"timber": 8}, "requires": "auto"}, "autocond": {"group": "adventure", "name": "Tactics board", "desc": "Give each Auto ability conditions, like only under half Health or only with three enemies in sight.", "cost": {"timber": 12}, "requires": "autoab"}, "idle": {"group": "adventure", "name": "Waymarkers", "desc": "Idle mode: tap Auto once and it plays the whole dungeon by itself, stairs and all, and walks you home at the end.", "cost": {"timber": 15, "ore": 8}, "requires": "auto"}, "repeat": {"group": "adventure", "name": "Signal bell", "desc": "Repeat: after a clear, Idle heads home and goes straight back into the same dungeon.", "cost": {"ore": 15}, "requires": "idle"}, "forge": {"group": "town", "name": "Smith's forge", "desc": "Get the cold forge behind the market going again. The smith comes back, and for gold he'll make you gear for any slot you like.", "cost": {"timber": 10, "scrap": 6}}, "ledger": {"group": "town", "name": "Build ledger", "desc": "Save and load builds (your classes, bar and talents) at the training hall.", "cost": {"timber": 6}}, "chest": {"name": "Storage chest", "desc": "Saved items in your cottage, for gear you mean to keep. Nothing in the chest is ever sold.", "holds": 20, "cost": {"scrap": 6}, "group": "cottage"}, "shelves": {"name": "Sorting shelves", "desc": "Sort your stash and saved items by level, slot or rarity.", "cost": {"scrap": 8}, "group": "cottage"}, "rack": {"name": "Gear rack", "desc": "Save what you have equipped as a gear set and swap sets in one click. Holds 2 sets.", "sets": 2, "cost": {"timber": 12}, "requires": "chest", "group": "cottage"}, "lens": {"name": "Appraiser's lens", "desc": "Filter your gear by a stat, like gold found or spell damage.", "cost": {"timber": 10}, "requires": "shelves", "group": "cottage"}, "chest2": {"name": "Bigger chest", "desc": "Saved items holds 50.", "holds": 50, "cost": {"timber": 15}, "requires": "chest", "group": "cottage"}, "rack2": {"name": "Bigger rack", "desc": "Holds 5 gear sets.", "sets": 5, "cost": {"ore": 15}, "requires": "rack", "group": "cottage"}, "chest3": {"name": "Strongroom", "desc": "Saved items holds 120.", "holds": 120, "cost": {"ore": 25}, "requires": "chest2", "group": "cottage"}, "rack3": {"name": "Armory wall", "desc": "Holds 10 gear sets.", "sets": 10, "cost": {"heartwood": 20}, "requires": "rack2", "group": "cottage"}}},
-  "smith": { "base": 20, "perIlvl": 4, "luck": 0.5 }
+  "gate": {
+    "x": 25,
+    "y": 1,
+    "opens": "warren",
+    "color": "#e0b060"
+  },
+  "folk": [
+    {
+      "x": 17,
+      "y": 6,
+      "sprite": [
+        29,
+        0
+      ],
+      "color": "#c8d4e8",
+      "name": "Guard Captain",
+      "gives": "warren",
+      "offer": "Before you start taking jobs off the board, I need to know you can handle yourself out there. Under the old mill, goblins have been digging tunnels and established a small clan, and soon they're going to be a real problem for us. Deal with them, and if you can take out their Chief while you're at it then I can give you a bit of proper training as thanks.",
+      "lines": [
+        "Mill's up the north road. Goblins are the short ones. Off you go.",
+        "Still here? Their Chief's at the bottom of those tunnels, and he isn't coming up to meet you."
+      ],
+      "after": {
+        "quest": "warren",
+        "lines": [
+          "Good to see you in one piece. A carpenter's just moved in, Tobin, and he needs someone to fetch him supplies. Help him out and we'll have a proper job board.",
+          "Whatever else you forget out there, keep your guard up. Honestly, that's most of what I taught you.",
+          "If anyone in town gives you trouble, send them my way. Not that they would, after the mill."
+        ]
+      },
+      "handIn": "The miller came by to tell me his flour's safe, which is the happiest I've ever seen him. You earned this. Let's start with how to take a hit without falling over."
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "sprite": [
+        25,
+        2
+      ],
+      "color": "#c89868",
+      "name": "Tobin",
+      "proper": true,
+      "appears": "warren",
+      "gives": [
+        "workshop",
+        "jobboard"
+      ],
+      "offers": {
+        "workshop": "New in town. Tobin, carpenter. I'd set up shop on that patch by your cottage, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back ten Scrap and I'll build you whatever you like.",
+        "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. That's twenty Timber, and the only decent wood left is out in the Briarwood. Mind the bandits."
+      },
+      "waitings": {
+        "workshop": [
+          "Ten Scrap. Goblins carry it about, and they drop it when you knock them over.",
+          "Don't bring me goblin cutlery. I mean it."
+        ],
+        "jobboard": [
+          "Twenty Timber from the Briarwood. You won't get it all in one trip, so don't try.",
+          "Once that board's up, you'll never be short of work. Or of people telling you what to do."
+        ]
+      },
+      "handIns": {
+        "workshop": "That'll do nicely. Come by the workshop when you want something built. I can do you a chest for your cottage, for a start, so your best gear isn't living on the floor.",
+        "jobboard": "There. One job board, right by the Captain, so he can watch people read it. Folk have already started nailing things to it."
+      },
+      "lines": [
+        "If it's made of wood, I can build it. If it's made of goblin, I'd rather not."
+      ],
+      "after": {
+        "quest": "jobboard",
+        "lines": [
+          "If it's made of wood, I can build it. If it's made of goblin, I'd rather not.",
+          "Come by the workshop if your cottage is getting cluttered. It usually is.",
+          "I build the town's bigger things too. Bring the supplies and pick a spot."
+        ]
+      }
+    },
+    {
+      "x": 13,
+      "y": 11,
+      "sprite": [
+        25,
+        1
+      ],
+      "color": "#c8b898",
+      "name": "Miller",
+      "lines": [
+        "Goblins got into the mill again, up through the floor like they own the place. Third time this month.",
+        "They don't even want the grain, they've been going straight for the flour. Goblins bake, apparently."
+      ],
+      "after": {
+        "quest": "warren",
+        "lines": [
+          "It's been quiet under the mill since you went down there. Well, quieter.",
+          "Found a tiny goblin apron in the flour bin this morning. I'm choosing not to think about it."
+        ]
+      }
+    },
+    {
+      "x": 24,
+      "y": 8,
+      "sprite": [
+        30,
+        3
+      ],
+      "color": "#d0a0b0",
+      "name": "Trader",
+      "lines": [
+        "Nobody takes the forest road alone anymore. Between the wolves and the bandits, I'd take the wolves.",
+        "The bandits on the forest road have started charging a toll. They even give you a receipt."
+      ],
+      "after": {
+        "quest": "captain",
+        "lines": [
+          "With their Captain gone, the carts are rolling on the forest road again. Prices went right back up, of course.",
+          "Kept one of the bandits' receipts and had it framed. Seemed a shame to waste it.",
+          "Read the back of those receipts, though. Half the toll money went up to Greyvein. Who pays bandits to dig a mine that's been dead forty years?"
+        ]
+      }
+    },
+    {
+      "x": 16,
+      "y": 13,
+      "sprite": [
+        26,
+        1
+      ],
+      "color": "#a8c0d0",
+      "name": "Fisher",
+      "lines": [
+        "Fish haven't been biting since the goblins moved in under the mill. Can't say I blame them.",
+        "Caught a boot yesterday, and a good one too, plenty of wear left in it. Not my size."
+      ]
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "sprite": [
+        24,
+        0
+      ],
+      "color": "#e8dca0",
+      "name": "Pilgrim",
+      "appears": "captain",
+      "gives": "pilgrim",
+      "offer": "I was praying at my shrine down in Greyvein, in the old abbey under the mine, when the dead in the catacombs got up and stood around it. Just stood there, staring. I ran, which I'm not proud of. Would you go and check on it, and say a prayer there for me? My knees won't make that trip twice.",
+      "waiting": [
+        "The shrine's on the third or fourth floor of the catacombs. It'll be the only thing down there that's glad to see you.",
+        "I've been praying for you every morning. Mostly that you remember to duck."
+      ],
+      "handIn": "It's quiet down there now, isn't it? I felt it, all the way up here. Like somebody opening a window in a stuffy room.\n\nKneel down a moment. Whatever answered you down there has been waiting a long time for someone to carry it, and I think it's picked you.",
+      "lines": [
+        "Forty years I've walked to that shrine. Never once had to step over a skeleton."
+      ],
+      "after": {
+        "quest": "pilgrim",
+        "lines": [
+          "I'll go back down to the shrine once my knees forgive me. Next spring, maybe.",
+          "I still pray for you every morning. Today's was about your posture."
+        ]
+      }
+    },
+    {
+      "x": 22,
+      "y": 4,
+      "sprite": [
+        24,
+        2
+      ],
+      "color": "#e07a40",
+      "name": "Hooded Pyromancer",
+      "only": "embers",
+      "onlyAt": [
+        "ready",
+        "done"
+      ],
+      "appears": "greyvein",
+      "takes": "embers",
+      "gives": "cinder",
+      "offer": "There's a mine past the river road called Cinderdeep. The miners dug into something hot, then a cult moved in and started feeding it. Their Forgemaster thinks fire is something you worship. It isn't, it's something you use.\n\nGo down there and put him out. Do that, and I'll teach you the rest of what that staff was trying to tell you.",
+      "waiting": [
+        "Cinderdeep's past the Underways. You'll want to be a good deal tougher before you try it.",
+        "The Forgemaster's at the bottom. Everything on the way down will be on fire, so dress for it."
+      ],
+      "after": {
+        "quest": "cinder",
+        "lines": [
+          "The cult's fires went out the night you came back. Shame, really. They were very good fires.",
+          "Keep practicing. Fire listens to people who practice."
+        ]
+      },
+      "handIn": "So that staff found a worthy wielder? Looks like you've taken your first steps on the path of flame... let's see where you go from here.",
+      "handIns": {
+        "cinder": "You smell like a forge. Good, that means it went well.\n\nNow, hold your hand out flat. Don't think about the fire, think about where you want it to go. It'll do the rest."
+      },
+      "lines": [
+        "Where I'm from doesn't matter. Somewhere warmer, let's leave it at that.",
+        "The Abbot and I had some history. Now we don't, thanks to you.",
+        "The Scholar keeps asking to see my notes. I keep setting them on fire. It's turned into a whole thing."
+      ],
+      "needs": "forge"
+    },
+    {
+      "x": 10,
+      "y": 13,
+      "sprite": [
+        25,
+        1
+      ],
+      "color": "#7ec850",
+      "name": "Grove Warden",
+      "appears": "greyvein",
+      "gives": "warden",
+      "offer": "Sit a moment. No? Young ones never do.\n\nThere's a grove north of the Briarwood that's gone bad from the root up. Trees walking about, deer that don't run. Something called the Heartrot is sitting at the bottom of it, eating the roots of everything. I'm too old to go and cut it out.\n\nYou aren't. Kill it, come back and tell me, and I'll show you how to talk to the wild things.",
+      "waiting": [
+        "The Heartrot's at the bottom. Big, slow, smells like a wet cellar. You'll know it.",
+        "I'd come with you, but my knees have opinions about brambles."
+      ],
+      "handIn": "You smell like the bottom of a pond. Good, that means it's dead.\n\nNow. Hold still and listen past the noise. Everything out there is talking. Most of it's saying \"food\". Some of it will come when you call.",
+      "after": {
+        "quest": "warden",
+        "lines": [
+          "The grove's quieter since you went down there. The deer have started running away from people again. Very reassuring.",
+          "Wolves are honest. They want to eat you or they don't. People could learn from that."
+        ]
+      },
+      "lines": [
+        "I lived out by the grove for forty years. Moved into town when the trees started following me home.",
+        "You've got the look of someone who doesn't listen. That's fine. The wild things don't either."
+      ],
+      "needs": "grove"
+    },
+    {
+      "x": 10,
+      "y": 8,
+      "sprite": [
+        24,
+        1
+      ],
+      "color": "#a8a0e0",
+      "name": "Wandering Scholar",
+      "only": "scholar",
+      "takes": "scholar",
+      "waiting": [
+        "No notebook yet? One of the thugs has it. The big one. They're all big.",
+        "I've started rewriting it from memory. So far it's three pages of 'something about fire'."
+      ],
+      "handIn": "My book! Stupendous, I hope you gave that Captain a good thumping.\n\nAh, but I promised you some lessons. Okay, first hold your hands out like this, and focus into your pinky fingers...",
+      "lines": [
+        "After all that business with the bandits I've started a second notebook. This one doesn't leave my coat.",
+        "The bandits drew some caricatures in the margins while they had it. I'm keeping the one of their Captain, it's incredibly unflattering.",
+        "If anything in town explodes in the next few days, I never taught you a thing."
+      ]
+    },
+    {
+      "x": 26,
+      "y": 12,
+      "sprite": [
+        31,
+        1
+      ],
+      "color": "#c06ad8",
+      "name": "Wren",
+      "proper": true,
+      "afterClear": "grove",
+      "gives": "wren",
+      "offer": "Nice purse. Was, anyway.\n\nDon't look at me like that, you'll get it back. I run with a crew down in the Underways, and I'm curious what you're made of. We hold out on the third or fourth floor. Come and take it off me, if you can.",
+      "waiting": [
+        "Still here? Your gold's getting lonely.",
+        "Third or fourth floor of the Underways. Bring something sharp. We will."
+      ],
+      "handIn": "There you are. Here's your purse back, with a bit extra for your trouble. Don't count it in front of me, it's rude.\n\nYou fight like someone who's never been told to stand still. Good. Let me show you where the knife goes.",
+      "after": {
+        "quest": "wren",
+        "lines": [
+          "The Fence never did pay me what he owed. Somebody should've gone through his pockets before you killed him.",
+          "Free tip: if they never see you coming, they never get to hit back."
+        ]
+      },
+      "lines": [
+        "Relax, I only rob people who can afford it. You looked like you could afford it.",
+        "The Guard Captain knows exactly who I am. We have an understanding. Mostly, I understand where she is."
+      ],
+      "needs": "den"
+    },
+    {
+      "x": 15,
+      "y": 5,
+      "sprite": [
+        28,
+        0
+      ],
+      "color": "#e8c050",
+      "name": "Brother Aldric",
+      "proper": true,
+      "afterClear": "cinderdeep",
+      "gives": "aldric",
+      "offer": "I was chaplain to the Watch, back when Commander Venn held the Bastion. When the fire came, he held the gate long enough for the rest of us to get out. He's still holding it. Something keeps him on his feet down there in the ash.\n\nThey call him the Ashen Marshal now. Put him to rest for me, and I'll teach you the oath he kept.",
+      "waiting": [
+        "The Marshal's at the bottom of the Bastion. He won't come to you. He never once left his post.",
+        "Don't hate the knights down there. They're doing what they swore to do. It's just gone on too long."
+      ],
+      "handIn": "I felt him go. Forty years, and it finally let go of him.\n\nKneel. This is the oath Venn took, and I took, and now you take: stand between them and harm, and when you heal, heal enough for two. The rest you'll learn by doing.",
+      "after": {
+        "quest": "aldric",
+        "lines": [
+          "I'll carve his name on the stone by the Bastion gate. Somebody ought to.",
+          "An oath isn't a cage. It's a promise you keep picking back up."
+        ]
+      },
+      "lines": [
+        "The Guard Captain served under Venn when she was young. Ask her about him sometime. Bring a drink.",
+        "I've buried a lot of people. It's the ones who won't stay down that wear on you."
+      ],
+      "needs": "chapterhouse"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "sprite": [
+        24,
+        4
+      ],
+      "color": "#a0e0c0",
+      "name": "Orrin Gale",
+      "proper": true,
+      "afterClear": "bastion",
+      "gives": "orrin",
+      "offer": "Ah, you're the one who kills things for a living. Wonderful. I have a job.\n\nThe witches in Sallow Fen took my Grave Lantern. Their Mother raises the dead the way a toddler paints: everything, everywhere, none of it on purpose. One of her coven carries my Lantern now. Sedge, she calls herself the Lantern-keeper, and her lot hold out on the fourth or fifth floor.\n\nBring it back, and I'll show you how it's meant to be done.",
+      "waiting": [
+        "Fourth or fifth floor. Look for the witch holding a light she doesn't deserve.",
+        "No, I won't come with you. The fen ruins my boots."
+      ],
+      "handIn": "Careful with it. Careful! Thank you.\n\nNow. The first thing to understand is that the dead don't want anything. They're not angry, they're not sad, they're just waiting for somebody to give them something to do. Let me show you how to ask.",
+      "after": {
+        "quest": "orrin",
+        "lines": [
+          "The Mire Mother was very sloppy. You saw the state of that fen.",
+          "If any of your skeletons start talking, let me know. That's not supposed to happen."
+        ]
+      },
+      "lines": [
+        "The house was empty, so I took it. Nobody else was using it. Well, nobody alive.",
+        "The Pilgrim keeps leaving prayers on my doorstep. I think they're for me, not about me. It's hard to tell."
+      ],
+      "needs": "observatory"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "sprite": [
+        30,
+        1
+      ],
+      "color": "#e888c8",
+      "name": "Ilse",
+      "proper": true,
+      "afterClear": "fen",
+      "gives": "ilse",
+      "offer": "My old student tells me you're interesting. He says that about most things, but he's usually right.\n\nI keep a tower called Galecrown. Something unpleasant has moved in and I'd like it out, but that's the easy part. Climb it without using the same ability twice in a row. Every time you lean on what worked a moment ago, you stop paying attention.\n\nDo that, and I'll teach you what I teach.",
+      "waiting": [
+        "Never the same ability twice in a row. A different one in between is enough. It's harder than it sounds.",
+        "If you slip up, the climb still counts as a climb. Just not for me. Try again."
+      ],
+      "handIn": "You noticed, didn't you? Halfway up, it stopped being hard and started being interesting.\n\nThat's the whole lesson. The mind pays you for novelty. Here, let me show you how to collect.",
+      "after": {
+        "quest": "ilse",
+        "lines": [
+          "The Storm Warden kept my books very dry, I'll give it that.",
+          "My student still repeats himself. Don't tell him I said so."
+        ]
+      },
+      "lines": [
+        "I study everything exactly once. It's a rule. At the moment I'm studying this town.",
+        "Ask me something you've already asked someone else, and I'll pretend I didn't hear it."
+      ],
+      "needs": "graveyard"
+    },
+    {
+      "x": 27,
+      "y": 3,
+      "sprite": [
+        26,
+        4
+      ],
+      "color": "#5cc8c0",
+      "name": "Brenna",
+      "proper": true,
+      "afterClear": "spire",
+      "gives": "brenna",
+      "offer": "You've been everywhere, I hear. Good, I need someone who has.\n\nI run hounds up on Frostfang Pass. A week ago something came down on us in the snow and scattered them, all three. The trappers up there talk about a white wolf running with a pale pack, somewhere on the fourth, fifth or sixth stretch of the pass.\n\nFind it and kill it. My hounds will find their own way home after that.",
+      "waiting": [
+        "A white wolf, bigger than the rest. Where it goes, the pack goes.",
+        "Bring a bow if you've got one. You don't want to be close to that pack."
+      ],
+      "handIn": "They came home last night, all three of them, half frozen and very pleased with themselves.\n\nYou did that. So let me teach you what the pass taught me, which is how to hit something before it knows you're there and how to be somewhere else when it finds out.",
+      "after": {
+        "quest": "brenna",
+        "lines": [
+          "The hounds sleep by the fire now. They've earned it.",
+          "If you ever want them along, you know where to find us."
+        ]
+      },
+      "lines": [
+        "My brother's the one they call the Lost Trapper. He isn't lost, he just never tells anyone where he's going.",
+        "Snow tells you everything, if you can read it. Mostly it tells you you're cold."
+      ],
+      "needs": "kennel"
+    }
+  ],
+  "carpenter": {
+    "groups": {
+      "landmark": "In town",
+      "adventure": "Adventuring",
+      "town": "Around town",
+      "cottage": "Your cottage"
+    },
+    "upgrades": {
+      "forge": {
+        "name": "Forge",
+        "cost": {
+          "timber": 10,
+          "scrap": 6
+        },
+        "passive": {
+          "burningPct": 0.1
+        },
+        "desc": "Get the cold forge behind the market going again. The smith comes back to make gear for any slot you pay for, and it draws the Hooded Pyromancer to town.",
+        "group": "landmark"
+      },
+      "grove": {
+        "name": "Old oak",
+        "cost": {
+          "ore": 15,
+          "timber": 10
+        },
+        "passive": {
+          "dodge": 0.02
+        },
+        "desc": "Bring the old oak back to life. The Grove Warden comes to see it, and has a job for you in Thornwick Grove.",
+        "group": "landmark"
+      },
+      "den": {
+        "name": "Card den",
+        "cost": {
+          "heartwood": 20
+        },
+        "passive": {
+          "goldFind": 0.1
+        },
+        "desc": "A back room where nobody asks questions. Wren turns up, with a job in the Underways.",
+        "group": "landmark"
+      },
+      "guildhall": {
+        "name": "Guild Hall",
+        "cost": {
+          "heartwood": 30,
+          "ore": 20,
+          "scrap": 10
+        },
+        "passive": {
+          "magicFind": 0.05
+        },
+        "desc": "Teachers who never go underground set up here, for classes you won't find in any dungeon.",
+        "group": "landmark"
+      },
+      "chapterhouse": {
+        "name": "Chapterhouse",
+        "cost": {
+          "cinderstone": 25
+        },
+        "passive": {
+          "armor": 2
+        },
+        "desc": "A hall for an old order. Brother Aldric comes looking for someone to carry its banner into the Ashen Bastion.",
+        "group": "landmark"
+      },
+      "observatory": {
+        "name": "Observatory",
+        "cost": {
+          "steel": 25
+        },
+        "passive": {
+          "spellPct": 0.05
+        },
+        "desc": "A place to watch the sky. Orrin Gale arrives, with questions about Galecrown Spire.",
+        "group": "landmark"
+      },
+      "graveyard": {
+        "name": "Graveyard",
+        "cost": {
+          "peat": 25
+        },
+        "passive": {
+          "xpFind": 0.05
+        },
+        "desc": "Somewhere quiet for the dead. Ilse comes to tend it, and to talk about Sallow Fen.",
+        "group": "landmark"
+      },
+      "kennel": {
+        "name": "Kennel",
+        "cost": {
+          "stormglass": 25
+        },
+        "passive": {
+          "crit": 0.02
+        },
+        "desc": "Runs and kennels by the trees. Brenna brings her hounds, and news from Frostfang Pass.",
+        "group": "landmark"
+      },
+      "auto": {
+        "group": "adventure",
+        "name": "Trail map",
+        "desc": "Auto: hold F or the Auto button and you explore and fight by yourself until you let go.",
+        "cost": {
+          "scrap": 5
+        }
+      },
+      "autoab": {
+        "group": "adventure",
+        "name": "Practice dummy",
+        "desc": "Auto uses the abilities you pick, in the order you pick them.",
+        "cost": {
+          "scrap": 8,
+          "timber": 4
+        },
+        "requires": "auto"
+      },
+      "potrules": {
+        "group": "adventure",
+        "name": "Potion belt",
+        "desc": "Auto drinks potions and reads Escape Scrolls at the Health and mana you choose. Without it, Auto never touches them.",
+        "cost": {
+          "timber": 8
+        },
+        "requires": "auto"
+      },
+      "autocond": {
+        "group": "adventure",
+        "name": "Tactics board",
+        "desc": "Give each Auto ability conditions, like only under half Health or only with three enemies in sight.",
+        "cost": {
+          "timber": 12
+        },
+        "requires": "autoab"
+      },
+      "idle": {
+        "group": "adventure",
+        "name": "Waymarkers",
+        "desc": "Idle mode: tap Auto once and it plays the whole dungeon by itself, stairs and all, and walks you home at the end.",
+        "cost": {
+          "timber": 15,
+          "ore": 8
+        },
+        "requires": "auto"
+      },
+      "repeat": {
+        "group": "adventure",
+        "name": "Signal bell",
+        "desc": "Repeat: after a clear, Idle heads home and goes straight back into the same dungeon.",
+        "cost": {
+          "ore": 15
+        },
+        "requires": "idle"
+      },
+      "ledger": {
+        "group": "town",
+        "name": "Build ledger",
+        "desc": "Save and load builds (your classes, bar and talents) at the training hall.",
+        "cost": {
+          "timber": 6
+        }
+      },
+      "chest": {
+        "name": "Storage chest",
+        "desc": "Saved items in your cottage, for gear you mean to keep. Nothing in the chest is ever sold.",
+        "holds": 20,
+        "cost": {
+          "scrap": 6
+        },
+        "group": "cottage"
+      },
+      "shelves": {
+        "name": "Sorting shelves",
+        "desc": "Sort your stash and saved items by level, slot or rarity.",
+        "cost": {
+          "scrap": 8
+        },
+        "group": "cottage"
+      },
+      "rack": {
+        "name": "Gear rack",
+        "desc": "Save what you have equipped as a gear set and swap sets in one click. Holds 2 sets.",
+        "sets": 2,
+        "cost": {
+          "timber": 12
+        },
+        "requires": "chest",
+        "group": "cottage"
+      },
+      "lens": {
+        "name": "Appraiser's lens",
+        "desc": "Filter your gear by a stat, like gold found or spell damage.",
+        "cost": {
+          "timber": 10
+        },
+        "requires": "shelves",
+        "group": "cottage"
+      },
+      "chest2": {
+        "name": "Bigger chest",
+        "desc": "Saved items holds 50.",
+        "holds": 50,
+        "cost": {
+          "timber": 15
+        },
+        "requires": "chest",
+        "group": "cottage"
+      },
+      "rack2": {
+        "name": "Bigger rack",
+        "desc": "Holds 5 gear sets.",
+        "sets": 5,
+        "cost": {
+          "ore": 15
+        },
+        "requires": "rack",
+        "group": "cottage"
+      },
+      "chest3": {
+        "name": "Strongroom",
+        "desc": "Saved items holds 120.",
+        "holds": 120,
+        "cost": {
+          "ore": 25
+        },
+        "requires": "chest2",
+        "group": "cottage"
+      },
+      "rack3": {
+        "name": "Armory wall",
+        "desc": "Holds 10 gear sets.",
+        "sets": 10,
+        "cost": {
+          "heartwood": 20
+        },
+        "requires": "rack2",
+        "group": "cottage"
+      }
+    }
+  },
+  "smith": {
+    "base": 20,
+    "perIlvl": 4,
+    "luck": 0.5
+  }
 }

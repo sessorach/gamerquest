@@ -2283,3 +2283,8 @@ The designer's list, all done:
   next class's quest-giver to town, mixing supply-farming quests with the
   usual "kill the boss, bring back the thing". Proposed mapping is in
   `design/TOWN_AND_IDLE.md` for review.
+- **Town proper and fields (designer request).** Class buildings go on fixed
+  lots in the town proper so you can't lock yourself out of one. Your own
+  buildings go in irregular fields east of town. Buildings move freely but
+  can't be taken down. A lot brings its teacher and gives a passive while it
+  stands; later lot upgrades are where capstone quests could come from.

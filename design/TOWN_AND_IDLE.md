@@ -179,22 +179,45 @@ for supplies: Auto and each of its pieces, Idle, Repeat, the smith's forge,
 saved builds, and the cottage's storage, sorting and gear sets. The full
 table is in `DESIGNER_NOTES.md`.
 
-## Proposal: buildings bring the class quests (for review)
+## Town proper and the fields (built)
 
-Each class's quest-giver turns up once you've built something that suits
-them. Some of their quests are supply runs, some are the usual boss kills.
+The map is in two parts.
 
-| class | who | turns up once you've built | their quest |
+- **The town proper** (the old Millbrook, west of the east road) has fixed
+  lots, one for each class building. Lots start as faint outlines and
+  can't be used for anything else, so you can never crowd out a class.
+- **The fields** (east of the road) are where your own buildings go. Trees
+  and a pond break the space up, so you plan around them. About 140 tiles.
+- Buildings can be moved for free but never taken down. Anything left on
+  a town-proper tile by an older save is moved out to the fields.
+
+### Lots: build it, and the teacher moves in
+
+Tobin builds these under "In town". Each one brings its class's
+quest-giver to town and gives a small passive for as long as it stands.
+
+| lot | cost | brings | passive |
 |---|---|---|---|
-| Mage | Wandering Scholar | the job board | as now: the notebook from the Briarwood |
-| Priest | Pilgrim | a Chapel (new: 10 Timber, 10 Ore) | as now: her shrine in Greyvein |
-| Druid | Grove Warden | an Herb Garden | bring 25 Heartwood, then kill the Heartrot |
-| Rogue | Wren | the Counting House | as now: Magpie's crew in the Underways |
-| Pyromancer | Hooded Pyromancer | the smith's forge | bring 30 Cinderstone, then kill the Forgemaster |
-| Paladin | Brother Aldric | a Chapel | as now: clear the Ashen Bastion |
-| Necromancer | Ilse | a Graveyard (new) | as now: the Lantern-keeper's coven |
-| Esotericist | Orrin Gale | an Observatory (new) | bring 30 Stormglass, then clear the Spire |
-| Ranger | Brenna | a Kennel (new) | as now: the Pale Pack in Frostfang |
+| Forge | 10 Timber, 6 Scrap | Hooded Pyromancer (and lights the smith's gambling) | +10% Burning damage |
+| Old oak | 15 Ore, 10 Timber | Grove Warden (Druid) | +2% dodge |
+| Card den | 20 Heartwood | Wren (Rogue) | +10% gold found |
+| Guild Hall | 30 Heartwood, 20 Ore, 10 Scrap | the guild's teachers (Apothecary) | +5% magic find |
+| Chapterhouse | 25 Cinderstone | Brother Aldric (Paladin) | +2 armor |
+| Observatory | 25 Steel | Orrin Gale (Esotericist) | +5% spell damage |
+| Graveyard | 25 Peat | Ilse (Necromancer) | +5% XP |
+| Kennel | 25 Stormglass | Brenna (Ranger) | +2% crit |
+
+The Mage and Priest are untouched: they fill the first slots and come
+from the early story. Older saves get any lot whose quest they'd already
+started.
+
+### Draft: class upgrades through the lots (not built)
+
+Each lot can be upgraded twice more with that dungeon's supplies plus
+gold. Upgrades raise the passive, and the last one opens that class's
+capstone quest: a hard version of its trial, in a dungeon well past where
+the class was found. Finishing it unlocks the class's tier 7 talent, so
+capstones are earned in town and in a dungeon, not just by level.
 
 ## Building ideas for review
 
