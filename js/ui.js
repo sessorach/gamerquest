@@ -149,7 +149,7 @@ function closePlace() { place = null; $('modal').hidden = true; $('modal').class
 function renderPlace() {
   const p = place, body = {
     home: homeHtml,
-    market: () => `<div class="hcols market"><div><h3>Potions and scrolls</h3>${shopHtml()}</div><div>${smithHtml()}</div></div>`, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
+    market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
     hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
@@ -191,6 +191,13 @@ function dungeonsHtml() {
   }).join('');
 }
 
+// The market in two tabs: the potion stall, and the smith out back (once the forge is lit).
+let marketTab = 'shop';
+function marketHtml() {
+  const tabs = [['shop', 'Potions and scrolls'], ['smith', can('forge') ? 'The smith' : 'The forge']];
+  return `<div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${marketTab === id ? 'on' : ''}" data-mktab="${id}">${esc(name)}</button>`).join('')}</div>
+    <div class="tabbody" ${marketTab === 'shop' ? '' : 'hidden'}>${shopHtml()}</div><div class="tabbody" ${marketTab === 'smith' ? '' : 'hidden'}>${smithHtml()}</div>`;
+}
 function shopHtml() {
   const s = G.save, cons = D.items.consumables;
   return `${Object.entries(cons).map(([id, c]) => `
@@ -648,18 +655,30 @@ function landmarkLine(id, s) {
   if (s) for (const lv of [id + '2', id + '3']) if (hasUpgrade(s, lv)) for (const [k, v] of Object.entries(U[lv].passive || {})) pas[k] = (pas[k] || 0) + v;
   return Object.keys(pas).length ? itemLines({ stats: pas, affixes: [] }).join(', ') : '';
 }
+let carpTab = 'landmark';
 function carpenterHtml() {
   const s = G.save, C = D.town.carpenter, U = C.upgrades, have = k => k === 'gold' ? s.gold : s.supplies?.[k] || 0, nm = k => k === 'gold' ? 'gold' : supplyName(k);
   const row = ([id, u]) => {
     const owned = hasUpgrade(s, id), needs = u.requires && !hasUpgrade(s, u.requires);
     const can = !owned && !needs && canPayFor(s, u.cost);
     const cost = Object.entries(u.cost).map(([k, n]) => `<span class="${have(k) >= n ? 'good' : ''}">${n} ${esc(nm(k))}</span>`).join(', ');
-    return `<div class="quest ${owned ? 'done' : ''}"><b>${owned ? '✓ ' : ''}${esc(u.name)}</b><p class="small">${esc(u.desc)}</p>${u.passive ? `<p class="small muted">${u.requires && U[u.requires]?.passive ? 'Adds' : 'While it stands'}: ${esc(landmarkLine(id))}.</p>` : ''}
+    const lvl = u.group === 'landmark' ? (/[23]$/.test(id) ? +id.at(-1) : 1) : 0;
+    const lvlNote = lvl ? ` <span class="muted small">${owned ? `level ${lvl} of 3` : lvl > 1 ? `to level ${lvl}` : ''}</span>` : '';
+    return `<div class="quest ${owned ? 'done' : ''}"><b>${owned ? '✓ ' : ''}${esc(lvl > 1 ? u.name.split(',')[0] : u.name)}</b>${lvlNote}<p class="small">${esc(u.desc)}</p>${u.passive ? `<p class="small muted">${u.requires && U[u.requires]?.passive ? 'Adds' : 'While it stands'}: ${esc(landmarkLine(id))}.</p>` : ''}
       ${owned ? '<p class="muted small">Built.</p>' : needs ? `<p class="muted small">Needs the ${esc(U[u.requires].name.toLowerCase())} first.</p>`
         : `<p class="small">${cost} <span class="muted">(you have ${Object.keys(u.cost).map(k => `${have(k)} ${esc(nm(k))}`).join(', ')})</span></p>
         <button data-upbuy="${esc(id)}" ${can ? '' : 'disabled'}>Build it</button>`}</div>`;
   };
-  const groups = Object.entries(C.groups).map(([g, name]) => `<h3>${esc(name)}</h3><div class="qgrid">${Object.entries(U).filter(([, u]) => u.group === g && !(g === 'landmark' && u.requires && !hasUpgrade(s, u.requires))).map(row).join('')}</div>`).join('');
+  // A lot shows as one card: its next level to build, or its last level once it's all built.
+  const lotCard = id => { const base = id.replace(/[23]$/, ''), lv = [base, base + '2', base + '3'].filter(x => U[x]);
+    return id === (lv.find(x => !hasUpgrade(s, x)) || lv.at(-1)); };
+  const inGroup = g => Object.entries(U).filter(([id, u]) => u.group === g && (g !== 'landmark' || lotCard(id)));
+  // One tab per group; each says how many things in it you could build right now.
+  const ready = g => inGroup(g).filter(([id, u]) => !hasUpgrade(s, id) && !(u.requires && !hasUpgrade(s, u.requires)) && canPayFor(s, u.cost)).length;
+  if (!C.groups[carpTab]) carpTab = Object.keys(C.groups)[0];
+  const tabs = `<div class="chips tabs">${Object.entries(C.groups).map(([g, name]) => `<button class="chip ${carpTab === g ? 'on' : ''}" data-ctab="${esc(g)}">${esc(name)}${ready(g) ? ` <span class="good">${ready(g)}</span>` : ''}</button>`).join('')}</div>`;
+  // Every tab's panel is there; only the picked one shows.
+  const groups = `${tabs}${Object.keys(C.groups).map(g => `<div class="tabbody" ${g === carpTab ? '' : 'hidden'}><div class="qgrid">${inGroup(g).map(row).join('')}</div></div>`).join('')}`;
   return `<p class="muted small">"Bring me the makings and I'll build it. Your cottage could do with some help, I'd say. I've seen it."</p>
     ${groups}
     <p class="muted small">Tobin builds for the town too: press Build${touchy ? '' : ' (<kbd>B</kbd>)'} outside to put up buildings on the grass.</p>`;
@@ -933,7 +952,7 @@ $('modal').addEventListener('click', e => {
     s.gold += g; sellArmed = false;
     writeSave(s); refresh(`Sold ${n} item${n === 1 ? '' : 's'} for ${g}g.`); return;
   }
-  if (b.dataset.gamble) { const m = gamble(s, b.dataset.gamble); writeSave(s); refresh(m ? esc(m) : ''); return; }
+  if (b.dataset.gamble) { marketTab = 'smith'; const m = gamble(s, b.dataset.gamble); writeSave(s); refresh(m ? esc(m) : ''); return; }
   if (b.dataset.tadd || b.dataset.tsub) {
     const [tree, id] = (b.dataset.tadd || b.dataset.tsub).split(':');
     if (b.dataset.tadd && canAdd(s, tree, id, pointsTotal(s, levelFor(s.totalXp)))) addPoint(s, tree, id);
@@ -955,6 +974,8 @@ $('modal').addEventListener('click', e => {
     }
     return; }
   if (b.dataset.htab) { hallTab = b.dataset.htab; renderPlace(); return; }
+  if (b.dataset.ctab) { carpTab = b.dataset.ctab; renderPlace(); return; }
+  if (b.dataset.mktab) { marketTab = b.dataset.mktab; renderPlace(); return; }
   if (b.dataset.hsel) {
     homeSel = homeSel === b.dataset.hsel ? null : b.dataset.hsel; renderPlace();
     if (homeSel && innerWidth <= 700) document.querySelector('.hdetail')?.scrollIntoView({ block: 'start', behavior: 'smooth' });

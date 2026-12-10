@@ -92,6 +92,7 @@ const LINES = {
   spellPct: v => `+${pct(v)} spell damage`,
   manaOnKill: v => `+${v} mana each time you kill something`,
   spellblade: () => 'Your weapon hits count as spells, with your spell damage and spell boosts',
+  healing: v => `Healing is ${pct(v)} stronger`,
   goldFind: v => `+${pct(v)} gold found`, xpFind: v => `+${pct(v)} XP earned`, magicFind: v => `+${pct(v)} chance of magic or better gear`,
 };
 

@@ -246,3 +246,4 @@ Settled the core design, then built a first playable dungeon run.
 - Every class has a lot in town, including new Barracks, Library and Chapel for the Warrior, Mage and Priest. Each lot builds up twice more: level 2 doubles its bonus, level 3 triples it and brings the class's capstone trial.
 - A class's last talent tier needs its capstone trial: clear the Hollow Gate as that class with a condition, such as no potions for the Warrior.
 - Each class tree now has 6 talents that improve one ability and 6 broader ones.
+- Late dungeons drop far fewer supplies (Frostfang: about 36 Rime a clear down to about 10). Tobin's workshop and the market use tabs; each lot is one card.

@@ -210,7 +210,7 @@ export function salvageBag(s, bag, upTo, dungeonId) {
     n += sv[it.rarity];
     return false;
   });
-  n = Math.round(n);
+  n = Math.round(n * (D.dungeons[dungeonId]?.supplyRate ?? 1)); // salvage thins with the dungeon's drops too
   return [kept, n];
 }
 

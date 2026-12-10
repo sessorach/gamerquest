@@ -2328,3 +2328,13 @@ The designer's list, all done:
   tree stays all broad, as the shared utility tree.
 - Orrin Gale (Necromancer) now lives at the graveyard and Ilse (Esotericist) at
   the observatory; their lots were the wrong way round.
+- **Slower supplies in the late dungeons (designer request).** Frostfang
+  paid about 36 Rime a clear, so a few Idle runs bought a whole lot. Each
+  dungeon now has a `supplyRate` that thins its supply drops (and the
+  Salvager's), so every dungeon from Greyvein on pays roughly 6-16 a clear.
+  Rates: mine 0.65, grove 0.6, underways 0.45, cinderdeep 0.6, bastion 0.4,
+  fen 0.32, spire 0.38, frostfang 0.27, deepvault 0.26, gate 0.3.
+- **Tabs instead of long pages (designer request).** Tobin's workshop and the
+  market open on tabs, raised with a small shadow so they read differently
+  from buttons. Each lot shows as one card: the next level to build, or its
+  last level once done.

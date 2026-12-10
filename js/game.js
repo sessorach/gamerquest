@@ -821,7 +821,9 @@ function kill(m) {
   // Supplies: every dungeon drops its own, for building in town. Picked up as it falls.
   const sup = !m.summoned && supplyOf(r.dungeonId), Bd = D.buildings;
   if (sup) {
-    const n = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : chance(Bd.supplyChance) ? 1 : 0;
+    // A dungeon's 'supplyRate' thins its drops, so the late dungeons pay about as much per run as the early ones.
+    const rate = r.dungeon.supplyRate ?? 1, base = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : Bd.supplyChance;
+    const n = Math.floor(base * rate) + (chance(base * rate % 1) ? 1 : 0);
     if (n) { r.supply = (r.supply || 0) + n; emit(m, `+${n} ${supplyName(sup)}`, Bd.supplies[sup].color); }
   }
   const qe = m.questElite && D.quests[m.questElite]?.goal.elite; // a quest's named elite has its own last words
