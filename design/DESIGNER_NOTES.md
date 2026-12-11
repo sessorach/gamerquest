@@ -2484,3 +2484,9 @@ The designer's list, all done:
   Grove, the first dungeon meant to be idled over and over. Expected order:
   Idle tools, then town buildings and the forge, then class unlocks, then
   gear sets and sorting.
+- **Cheap smith (designer request: gambling is most useful early, before Idle
+  makes gear easy to farm).** The forge is now 5 Scrap, 5 Timber and 80 gold,
+  so the smith can be back after a Warren run or two and a trip to the
+  Briarwood. A try costs 10 + 4 per item level (54 gold at the Warren's level,
+  114 after Greyvein). The Emberwood Staff, which waits for the forge, can turn
+  up on your first Greyvein runs again.
