@@ -1367,35 +1367,35 @@
         "group": "adventure",
         "name": "Practice dummy",
         "desc": "Auto uses the abilities you pick, in the order you pick them.",
-        "cost": {"scrap": 8, "gold": 80},
+        "cost": {"scrap": 6, "gold": 60},
         "requires": "auto"
       },
       "potrules": {
         "group": "adventure",
         "name": "Potion belt",
         "desc": "Auto drinks potions and reads Escape Scrolls at the Health and mana you choose. Without it, Auto never touches them.",
-        "cost": {"timber": 8, "gold": 80},
+        "cost": {"timber": 6, "gold": 60},
         "requires": "auto"
       },
       "autocond": {
         "group": "adventure",
         "name": "Tactics board",
         "desc": "Give each Auto ability conditions, like only under half Health or only with three enemies in sight.",
-        "cost": {"timber": 12, "gold": 150},
+        "cost": {"heartwood": 10, "gold": 150},
         "requires": "autoab"
       },
       "idle": {
         "group": "adventure",
         "name": "Waymarkers",
         "desc": "Idle mode: tap Auto once and it plays the whole dungeon by itself, stairs and all, and walks you home at the end.",
-        "cost": {"timber": 15, "ore": 8, "gold": 300},
+        "cost": {"timber": 12, "ore": 6, "gold": 200},
         "requires": "auto"
       },
       "repeat": {
         "group": "adventure",
         "name": "Signal bell",
         "desc": "Repeat: after a clear, Idle heads home and goes straight back into the same dungeon.",
-        "cost": {"ore": 15, "gold": 500},
+        "cost": {"heartwood": 15, "gold": 300},
         "requires": "idle"
       },
       "ledger": {

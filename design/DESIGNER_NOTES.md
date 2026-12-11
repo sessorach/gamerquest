@@ -2474,3 +2474,13 @@ The designer's list, all done:
   south woodlot (8,000), far meadow (20,000), far woodlot (45,000).
 - Fixed: closing the cottage within a fifth of a second of clicking an item
   threw an error (the delayed click opened an item on a page that was gone).
+- **Idle without going back (designer feedback: farming the first three
+  dungeons for Idle left them over-levelled).** The Idle chain is priced to
+  what a normal first pass pays (roughly 3 Warren, 5 Briarwood and 3 Greyvein
+  runs: about 1,900 gold found, 10 Scrap, 55 Timber, 35 Ore). Auto 4 Scrap 40g,
+  Auto abilities 6 Scrap 60g, Potion rules 6 Timber 60g and Idle 12 Timber, 6
+  Ore, 200g all fit inside that. Conditions (10 Heartwood, 150g) and Repeat
+  (15 Heartwood, 300g) need the Grove, so they arrive while you farm the
+  Grove, the first dungeon meant to be idled over and over. Expected order:
+  Idle tools, then town buildings and the forge, then class unlocks, then
+  gear sets and sorting.

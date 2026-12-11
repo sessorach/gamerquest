@@ -262,3 +262,4 @@ Settled the core design, then built a first playable dungeon run.
 - The spell stat is now called spell power.
 - The testing switch for all talent points is gone, and the Auto mode chip says "On" instead of "Hold".
 - Idle upgrades are cheaper (mostly gold); storage, sorting, gear sets, saved builds and the forge use mid-dungeon supplies.
+- Idle is reachable on a normal first pass of the first three dungeons; Conditions and Repeat need Heartwood from the Grove.
