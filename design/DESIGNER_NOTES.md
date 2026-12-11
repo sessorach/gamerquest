@@ -2416,3 +2416,10 @@ The designer's list, all done:
   (20,000), east woodlot (45,000). Old saves move their buildings over: the
   top half of the old east fields becomes the left of the new fields and the
   bottom half the right, so neighbours mostly stay neighbours (`townLayout: 2`).
+- **Drag to equip (designer request).** In the cottage, drag an item from the
+  stash or Saved items onto a slot to equip it; the slots it fits are outlined
+  while you drag. Drag an equipped item onto the stash to take it off.
+  Double-clicking an item equips it too (into an empty slot it fits first, so
+  a second ring goes on the other hand). A single click still opens the item,
+  after a short wait so a double-click doesn't open it first. Drag uses the
+  browser's own drag and drop, so on phones it's still tap, then Equip.

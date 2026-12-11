@@ -203,7 +203,10 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .icon { width: 32px; height: 32px; flex: none; image-rendering: pixelated; display: inline-grid; place-items: center; } .icon.glyph { font-weight: 700; font-size: 20px; }
 .facts2 { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 14px; } .facts2 dt { color: var(--muted); } .facts2 dd { margin: 0; }
 .doll { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "amulet helmet gloves" "weapon you offhand" "ring chest ring2" ". boots ."; gap: 6px; max-width: 360px; }
-.dslot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; min-height: 84px; border-width: 2px; background: #120f0c; min-width: 0; }
+.dslot.dropok, .hstash.dropok { outline: 2px dashed #9fdc8a; outline-offset: 2px; }
+  .dslot.dropping, .hstash.dropping { outline-style: solid; background: rgba(159,220,138,.12); }
+  .sitem[draggable=true], .dslot[draggable=true] { cursor: grab; }
+  .dslot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; min-height: 84px; border-width: 2px; background: #120f0c; min-width: 0; }
 .dslot .icon { width: 36px; height: 36px; } .dslot.empty .icon { border: 1px dashed var(--line); border-radius: 6px; } .dslot.empty { opacity: .7; }
 .dslot .dname { font-size: 12px; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dslot .dlabel { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }

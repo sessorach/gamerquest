@@ -238,7 +238,7 @@ function findItem(key) {
 function dollHtml(sel, attr) {
   const s = G.save, look = iconURL(playerCell(), '#4fe3c1');
   return `<div class="doll">${equipSlots().map(slot => { const it = worn(slot), on = sel === `slot:${slot}` || (it && sel === it.uid);
-    return `<button class="dslot ${on ? 'sel' : ''} ${it ? '' : 'empty'}" style="grid-area:${esc(slot)}${it ? `;border-color:${esc(rarityColor(it))}` : ''}" data-${attr}="slot:${esc(slot)}" title="${esc(it ? it.name : SLOT_NAMES[slot])}">
+    return `<button class="dslot ${on ? 'sel' : ''} ${it ? '' : 'empty'}" ${it && attr === 'hsel' ? 'draggable="true"' : ''} style="grid-area:${esc(slot)}${it ? `;border-color:${esc(rarityColor(it))}` : ''}" data-${attr}="slot:${esc(slot)}" title="${esc(it ? it.name : SLOT_NAMES[slot])}">
       ${it ? icon(it) : '<span class="icon"></span>'}<span class="dname" ${it ? `style="color:${esc(rarityColor(it))}"` : ''}>${esc(it ? it.name : slot === 'weapon' ? D.items.unarmed.name : 'Empty')}</span><span class="dlabel">${esc(SLOT_NAMES[slot])}</span></button>`; }).join('')}
     <div class="dyou">${look ? `<img src="${look}" alt="">` : ''}<b>${esc(s.name || 'You')}</b></div></div>`;
 }
@@ -297,7 +297,7 @@ function homeHtml() {
   if (!stats.includes(homeStat)) homeStat = '';
   // The slot chips, sorting (Tobin's shelves) and the stat filter (his lens) apply to both lists.
   const pick = list => sortGear(list.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (!homeStat || i.stats?.[homeStat])), homeSort);
-  const gridOf = list => list.map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
+  const gridOf = list => list.map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}" draggable="true" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
       ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${setsWith(s, it.uid).length ? '<span class="lock" title="In a gear set">★</span>' : ''}</button>`).join('');
   const grid = gridOf(pick(s.stash)), vgrid = gridOf(pick(vault)), narrowed = homeFilter !== 'all' || homeStat;
   const tools = `${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
@@ -939,6 +939,60 @@ function classCard(id) {
       : `<li><b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${a.mana} mana · ${recharge(a)}</span><br>${esc(desc(a))}${nums(a) ? `<br><span class="nums">${esc(nums(a))}</span>` : ''}</li>`).join('')}</ul></div>`;
 }
 
+// Drag gear in the cottage: from the stash or Saved items onto a slot to equip it
+// (the slots it fits light up), or from a slot back onto the stash to take it off.
+// Double-clicking an item equips it too. Clicking still opens it, as before.
+let dragUid = null;
+function equipFromHome(uid, slot) {
+  const s = G.save, f = findItem(uid), it = f?.it;
+  if (!it || f.slot || !slotsFor(it).includes(slot)) return false;
+  const from = s.stash.includes(it) ? s.stash : s.vault;
+  from.splice(from.indexOf(it), 1);
+  s.stash.push(...wear(s.equip, it, slot)); tidySets(s);
+  homeSel = null; writeSave(s); renderPlace(); return true;
+}
+const clearDrop = () => document.querySelectorAll('.dropok, .dropping').forEach(e => e.classList.remove('dropok', 'dropping'));
+$('modal').addEventListener('dragstart', e => {
+  const b = e.target.closest?.('.sitem[data-hsel], .dslot[data-hsel]');
+  if (!b) return;
+  dragUid = b.dataset.hsel; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragUid);
+  if (dragUid.startsWith('slot:')) { document.querySelector('.hstash')?.classList.add('dropok'); return; }
+  const it = findItem(dragUid)?.it;
+  for (const sl of it ? slotsFor(it) : []) document.querySelector(`.dslot[data-hsel="slot:${sl}"]`)?.classList.add('dropok');
+});
+$('modal').addEventListener('dragend', () => { dragUid = null; clearDrop(); });
+$('modal').addEventListener('dragover', e => {
+  const t = e.target.closest?.('.dropok');
+  if (!t || !dragUid) return;
+  e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+  document.querySelectorAll('.dropping').forEach(x => x !== t && x.classList.remove('dropping')); t.classList.add('dropping');
+});
+$('modal').addEventListener('drop', e => {
+  const t = e.target.closest?.('.dropok'), uid = dragUid;
+  dragUid = null; clearDrop();
+  if (!t || !uid) return;
+  e.preventDefault();
+  const s = G.save;
+  if (uid.startsWith('slot:') && t.classList.contains('hstash')) {
+    const sl = uid.slice(5); if (!s.equip[sl]) return;
+    s.stash.push(s.equip[sl]); delete s.equip[sl]; tidySets(s); homeSel = null; writeSave(s); renderPlace(); return;
+  }
+  if (t.dataset.hsel?.startsWith('slot:')) equipFromHome(uid, t.dataset.hsel.slice(5));
+});
+// A second click on the same stash item, quickly (a double-click), equips it.
+// Opening an item moves the list down, so the first click waits a moment
+// before it opens anything, in case a second one is on its way.
+let pickTimer = null, pickUid = null;
+function stashClick(uid) {
+  if (pickTimer && pickUid === uid) {
+    clearTimeout(pickTimer); pickTimer = pickUid = null;
+    const it = findItem(uid)?.it;
+    if (it && !findItem(uid).slot) equipFromHome(uid, slotsFor(it).find(x => !G.save.equip[x]) || slotsFor(it)[0]); // an empty slot it fits first, say the second ring
+    return;
+  }
+  clearTimeout(pickTimer); pickUid = uid;
+  pickTimer = setTimeout(() => { pickTimer = pickUid = null; homeSel = homeSel === uid ? null : uid; renderPlace(); }, 220);
+}
 $('modal').addEventListener('click', e => {
   if (!place) return;
   const b = e.target.closest('button');
@@ -1012,6 +1066,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.ctab) { carpTab = b.dataset.ctab; renderPlace(); return; }
   if (b.dataset.mktab) { marketTab = b.dataset.mktab; renderPlace(); return; }
   if (b.dataset.hsel) {
+    if (b.classList.contains('sitem')) { stashClick(b.dataset.hsel); return; }
     homeSel = homeSel === b.dataset.hsel ? null : b.dataset.hsel; renderPlace();
     if (homeSel && innerWidth <= 700) document.querySelector('.hdetail')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     return;

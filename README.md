@@ -254,3 +254,4 @@ Settled the core design, then built a first playable dungeon run.
   a price that climbs by half each time.
 - Gear sells for half what it used to.
 - The building fields and deed land moved from east of town to below it, so the town map is closer to square.
+- Cottage: drag gear onto a slot to equip it, or double-click it.
