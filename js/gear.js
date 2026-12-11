@@ -162,7 +162,8 @@ export function fixOldGear(it) {
 }
 
 export const rarityColor = item => D.gear.rarity[item.rarity].color;
-export const sellPrice = item => D.gear.rarity[item.rarity].price + Math.round(0.8 * item.ilvl);
+// Halved from the first prices (designer request): selling was most of the gold income.
+export const sellPrice = item => Math.max(1, Math.round((D.gear.rarity[item.rarity].price + 0.8 * item.ilvl) / 2));
 
 // ---- Saved items, sorting and gear sets: the cottage, as Tobin builds it up ----
 // Saved items (s.vault) are gear you mean to keep: never sold, never salvaged,

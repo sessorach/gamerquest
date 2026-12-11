@@ -252,3 +252,4 @@ Settled the core design, then built a first playable dungeon run.
 - Land deeds: Tobin sells four plots east of town for gold (3,000 to 45,000).
   The enchanter's bench lets the smith rework one bonus on equipped gear, for
   a price that climbs by half each time.
+- Gear sells for half what it used to.

@@ -2405,3 +2405,7 @@ The designer's list, all done:
     that slot can roll. Costs 40 + 6 per item level, and half again each time
     the same item is reworked, so chasing a perfect item never stops costing.
     Numbers are `enchant*` under `smith` in data/town.json.
+- **Sell prices halved (designer decision).** Gear now sells for half what it
+  did (rarity price plus 0.8 per item level, halved, at least 1 gold). Selling
+  was about 60% of income, so total gold income drops to roughly 70% of the
+  table in BALANCE_BASELINE.md, about 5,000–9,000 an hour late on.
