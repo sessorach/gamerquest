@@ -392,7 +392,7 @@
       ],
       "offers": {
         "workshop": "New in town. Tobin, carpenter. I'd set up shop on that empty patch by the market, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back six Scrap and I'll build you whatever you like.",
-        "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. That's fifteen Timber, and the only decent wood left is out in the Briarwood. Mind the bandits."
+        "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. That's ten Timber, and the only decent wood left is out in the Briarwood. Mind the bandits."
       },
       "waitings": {
         "workshop": [
@@ -400,7 +400,7 @@
           "Don't bring me goblin cutlery. I mean it."
         ],
         "jobboard": [
-          "Fifteen Timber from the Briarwood. Might take you a couple of trips.",
+          "Ten Timber from the Briarwood. A trip or two should do it.",
           "Once that board's up, you'll never be short of work. Or of people telling you what to do."
         ]
       },
@@ -1040,7 +1040,7 @@
       },
       "forge": {
         "name": "Forge",
-        "cost": {"scrap": 5, "timber": 5, "gold": 80},
+        "cost": {"timber":8,"gold":120},
         "passive": {
           "burningPct": 0.1
         },
@@ -1354,20 +1354,20 @@
         "group": "adventure",
         "name": "Trail map",
         "desc": "Auto: hold F or the Auto button and you explore and fight by yourself until you let go.",
-        "cost": {"scrap": 4, "gold": 40}
+        "cost": {"scrap":3,"gold":50}
       },
       "journal": {
         "group": "adventure",
         "name": "Travel journal",
         "desc": "Saves your run partway: at every flight of stairs, and when you close the game. Without it, the game only saves when a run ends.",
-        "cost": {"timber": 10, "gold": 100},
+        "cost": {"ore":10,"gold":150},
         "requires": "workshop"
       },
       "autoab": {
         "group": "adventure",
         "name": "Practice dummy",
         "desc": "Auto uses the abilities you pick, in the order you pick them.",
-        "cost": {"scrap": 6, "gold": 60},
+        "cost": {"timber":8,"gold":80},
         "requires": "auto"
       },
       "potrules": {
@@ -1388,7 +1388,7 @@
         "group": "adventure",
         "name": "Waymarkers",
         "desc": "Idle mode: tap Auto once and it plays the whole dungeon by itself, stairs and all, and walks you home at the end.",
-        "cost": {"timber": 12, "ore": 6, "gold": 200},
+        "cost": {"ore":12,"gold":250},
         "requires": "auto"
       },
       "repeat": {

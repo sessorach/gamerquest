@@ -784,3 +784,31 @@ Findings:
   per lot, twelve lots): those are end-game farming.
 - Gold comes to about 70–85% of every fixed gold cost, with gambling and the
   enchanter on top. Spending order barely changes this; supplies decide.
+
+## Early unlock schedule (tools/early.py, 300 simulated fresh saves)
+
+Uses per-clear yields and run times from the bot ledgers, a by-hand win rate of
+70–80% in the first three dungeons, and a player who saves up for the next
+thing on their list. After Idle, they go back on Idle for whatever supply
+they're short of.
+
+| Unlock | Median run | Median minutes |
+|---|---|---|
+| Warrior | 1 | 3 |
+| Workshop | 2 | 6 |
+| Auto | 3 | 9 |
+| Job board | 6 | 20 |
+| Mage | 6 | 22 |
+| Forge (smith) | 7 | 25 |
+| Auto abilities | 8 | 30 |
+| Potion rules | 9 | 33 |
+| Garden | 11 | 43 |
+| Idle | 12 | 44 |
+| Priest | 12 | 44 |
+| Journal | 13 | 46 |
+| Library, Chapel, Herbalist | 19–28 | 54–64 |
+| Conditions, Repeat (Grove) | 30–31 | 81–84 |
+| Old oak (Druid), chest, Saved builds | 37–42 | 98–120 |
+
+Before: the workshop came in 42% of saves before the Grove, and Idle in none
+without going back to the Warren for Scrap.

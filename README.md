@@ -264,3 +264,9 @@ Settled the core design, then built a first playable dungeon run.
 - Idle upgrades are cheaper (mostly gold); storage, sorting, gear sets, saved builds and the forge use mid-dungeon supplies.
 - Idle is reachable on a normal first pass of the first three dungeons; Conditions and Repeat need Heartwood from the Grove.
 - The forge (and the smith's gambling) is cheap: 5 Scrap, 5 Timber, 80 gold; a try costs 10 + 4 per item level.
+- Early unlock pacing: the Warren drops more Scrap (about 4 a clear). Tobin's
+  early upgrades cost the supply of the dungeon you're in: Scrap for the
+  workshop and Auto, Timber for the job board (now 10), forge, Auto abilities
+  and potion rules, Ore and gold for Idle and the journal. Something unlocks
+  every run or two until Idle arrives at the end of Greyvein, about 45 minutes
+  in. `tools/early.py` simulates the schedule.

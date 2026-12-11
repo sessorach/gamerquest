@@ -15,8 +15,8 @@
     "main": true,
     "source": "tobin",
     "after": "workshop",
-    "text": "Bring Tobin 15 Timber from the Briarwood.",
-    "goal": { "type": "supply", "supply": "timber", "count": 15, "dungeon": "briarwood" },
+    "text": "Bring Tobin 10 Timber from the Briarwood.",
+    "goal": { "type": "supply", "supply": "timber", "count": 10, "dungeon": "briarwood" },
     "reward": { "xp": 150, "upgrade": "board" }
   },
   "captain": { "name": "The Bandit Captain", "main": true, "source": "board", "after": "warren",

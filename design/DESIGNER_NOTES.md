@@ -2490,3 +2490,13 @@ The designer's list, all done:
   Briarwood. A try costs 10 + 4 per item level (54 gold at the Warren's level,
   114 after Greyvein). The Emberwood Staff, which waits for the forge, can turn
   up on your first Greyvein runs again.
+- **Early unlock pacing (designer request).** The first hour or so should hand
+  out something every couple of runs: Tobin's jobs, Auto, the forge, then the
+  Idle tools by the end of Greyvein. After Idle, farming a while for bigger
+  things is fine. Each early upgrade now costs the supply of the dungeon you're
+  in when you want it, so nobody has to go back before Idle:
+  Warren (supplyRate 1.6, about 4 Scrap a clear): workshop 6 Scrap, Auto
+  3 Scrap + 50 gold. Briarwood: job board 10 Timber, forge 8 Timber + 120 gold,
+  Auto abilities 8 Timber + 80 gold, potion rules 6 Timber + 60 gold, garden
+  8 Timber. Greyvein: Idle 12 Ore + 250 gold, journal 10 Ore + 150 gold.
+  `tools/early.py` replays a fresh save and prints when each thing arrives.

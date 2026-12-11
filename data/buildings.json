@@ -20,7 +20,7 @@
   "buildings": {
     "garden": {
       "name": "Herb Garden", "sprite": [16, 6], "color": "#7cc46a", "max": null,
-      "cost": {"timber": 12}, "requires": "warren",
+      "cost": {"timber": 8}, "requires": "warren",
       "makes": { "item": "health", "every": 4 },
       "desc": "Grows the makings of a Health Potion every 4 trips home. Plant a few, and give them water."
     },
