@@ -2559,3 +2559,8 @@ The designer's list, all done:
   (Druid quest in the Grove), Grove Heartwood makes the card den (Rogue quest
   in the Underways), Cinderstone makes the chapterhouse (Paladin, Bastion), and
   so on.
+- **Tobin's tabs show the unlock tree (designer request).** Outside "In town",
+  each tab is laid out in rows by prerequisite: things with none first, then
+  "↓ After the trail map" and so on, each item sorted to sit under what it
+  needs. Adventuring reads: Trail map, Travel journal / Practice dummy,
+  Waymarkers, Potion belt / Tactics board, Signal bell.

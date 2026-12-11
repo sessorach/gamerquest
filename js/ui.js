@@ -753,7 +753,23 @@ function carpenterHtml() {
   const isNew = ([id]) => !/[23]$/.test(id) && !hasUpgrade(s, id) && lotBrings(id);
   const body = g => {
     const list = inGroup(g);
-    if (g !== 'landmark') return `<div class="qgrid">${list.map(row).join('')}</div>`;
+    if (g !== 'landmark') {
+      // Laid out by what each needs first: things with no prerequisite here on the first row,
+      // then each row the things that need something above, lined up under what they need.
+      const ids = new Set(list.map(([id]) => id)), byId = Object.fromEntries(list);
+      const parent = id => ids.has(byId[id].requires) ? byId[id].requires : null;
+      const depth = id => parent(id) ? 1 + depth(parent(id)) : 0;
+      const kids = id => list.filter(([k]) => parent(k) === id).length;
+      const rows = [];
+      for (const e of list) (rows[depth(e[0])] ||= []).push(e);
+      let prev = [];
+      return rows.map((r, i) => {
+        r.sort(([a, ua], [b, ub]) => prev.indexOf(parent(a)) - prev.indexOf(parent(b)) || kids(b) - kids(a));
+        prev = r.map(([id]) => id);
+        const after = [...new Set(r.map(([id]) => parent(id)).filter(Boolean))].map(id => byId[id].name.toLowerCase());
+        return `${i ? `<p class="muted small qafter">↓ After the ${esc(after.join(' or the '))}</p>` : ''}<div class="qgrid">${r.map(row).join('')}</div>`;
+      }).join('');
+    }
     const fresh = list.filter(isNew), rest = list.filter(e => !isNew(e));
     return `<div class="carpnote small"><b>New classes come from these.</b> Each one brings a teacher to town with a quest for the next dungeon, and the quest gives you the class. They're in the order you'll reach them, so once you have the supplies, this is the next thing to build.</div>
       ${fresh.length ? `<h3 class="qhead">New classes</h3><div class="qgrid">${fresh.map(row).join('')}</div>` : ''}
