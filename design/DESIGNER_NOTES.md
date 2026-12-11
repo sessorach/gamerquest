@@ -2459,3 +2459,18 @@ The designer's list, all done:
   hidden flag.
 - The Auto row's mode chip that plays while you hold F is now called "On", to
   match the Menu.
+- **Idle first, sorting later (designer feedback: "the first ones I angled
+  for are the idle ones").** The Auto and Idle chain is now mostly gold, with
+  small amounts of the first three dungeons' supplies: Auto 4 Scrap 40g, Auto
+  abilities 8 Scrap 80g, Potion rules 8 Timber 80g, Conditions 12 Timber 150g,
+  Idle 15 Timber 8 Ore 300g, Repeat 15 Ore 500g, Journal 10 Timber 100g.
+  Everything downstream moves to mid-dungeon supplies plus gold: forge 20 Ore,
+  15 Heartwood, 300g; saved builds 15 Heartwood 200g; storage chest and
+  shelves Heartwood (Grove); gear rack and lens Contraband (Underways); chest
+  level 2 Cinderstone, rack level 2 Steel, chest level 3 Peat, rack level 3
+  Stormglass. The Emberwood Staff still waits for the forge, so it now turns up
+  after the Grove.
+- Deed names follow the fields being south of town: south meadow (3,000),
+  south woodlot (8,000), far meadow (20,000), far woodlot (45,000).
+- Fixed: closing the cottage within a fifth of a second of clicking an item
+  threw an error (the delayed click opened an item on a page that was gone).

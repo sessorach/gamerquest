@@ -1040,7 +1040,7 @@
       },
       "forge": {
         "name": "Forge",
-        "cost": {"timber": 15, "scrap": 10, "gold": 100},
+        "cost": {"ore": 20, "heartwood": 15, "gold": 300},
         "passive": {
           "burningPct": 0.1
         },
@@ -1354,94 +1354,81 @@
         "group": "adventure",
         "name": "Trail map",
         "desc": "Auto: hold F or the Auto button and you explore and fight by yourself until you let go.",
-        "cost": {"scrap": 6, "gold": 40}
+        "cost": {"scrap": 4, "gold": 40}
       },
       "journal": {
         "group": "adventure",
         "name": "Travel journal",
         "desc": "Saves your run partway: at every flight of stairs, and when you close the game. Without it, the game only saves when a run ends.",
-        "cost": {
-          "timber": 25,
-          "scrap": 20
-        },
+        "cost": {"timber": 10, "gold": 100},
         "requires": "workshop"
       },
       "autoab": {
         "group": "adventure",
         "name": "Practice dummy",
         "desc": "Auto uses the abilities you pick, in the order you pick them.",
-        "cost": {"scrap": 14, "timber": 6, "gold": 80},
+        "cost": {"scrap": 8, "gold": 80},
         "requires": "auto"
       },
       "potrules": {
         "group": "adventure",
         "name": "Potion belt",
         "desc": "Auto drinks potions and reads Escape Scrolls at the Health and mana you choose. Without it, Auto never touches them.",
-        "cost": {"timber": 14, "gold": 80},
+        "cost": {"timber": 8, "gold": 80},
         "requires": "auto"
       },
       "autocond": {
         "group": "adventure",
         "name": "Tactics board",
         "desc": "Give each Auto ability conditions, like only under half Health or only with three enemies in sight.",
-        "cost": {"timber": 20, "gold": 150},
+        "cost": {"timber": 12, "gold": 150},
         "requires": "autoab"
       },
       "idle": {
         "group": "adventure",
         "name": "Waymarkers",
         "desc": "Idle mode: tap Auto once and it plays the whole dungeon by itself, stairs and all, and walks you home at the end.",
-        "cost": {"timber": 28, "ore": 14, "gold": 250},
+        "cost": {"timber": 15, "ore": 8, "gold": 300},
         "requires": "auto"
       },
       "repeat": {
         "group": "adventure",
         "name": "Signal bell",
         "desc": "Repeat: after a clear, Idle heads home and goes straight back into the same dungeon.",
-        "cost": {"ore": 28, "gold": 400},
+        "cost": {"ore": 15, "gold": 500},
         "requires": "idle"
       },
       "ledger": {
         "group": "town",
         "name": "Build ledger",
         "desc": "Save and load builds (your classes, bar and talents) at the training hall.",
-        "cost": {
-          "timber": 15
-        }
+        "cost": {"heartwood": 15, "gold": 200}
       },
       "chest": {
         "name": "Storage chest",
         "desc": "Saved items in your cottage, for gear you mean to keep. Nothing in the chest is ever sold.",
         "holds": 20,
-        "cost": {
-          "scrap": 15
-        },
+        "cost": {"heartwood": 15, "gold": 150},
         "group": "cottage"
       },
       "shelves": {
         "name": "Sorting shelves",
         "desc": "Sort your stash and saved items by level, slot or rarity.",
-        "cost": {
-          "scrap": 20
-        },
+        "cost": {"heartwood": 20, "gold": 150},
         "group": "cottage"
       },
       "rack": {
         "name": "Gear rack",
         "desc": "Save what you have equipped as a gear set and swap sets in one click. Holds 2 sets.",
         "sets": 2,
-        "cost": {
-          "timber": 30
-        },
+        "cost": {"contraband": 20, "gold": 300},
         "requires": "chest",
         "group": "cottage"
       },
       "lens": {
         "name": "Appraiser's lens",
         "desc": "Filter your gear by a stat, like gold found or spell power.",
-        "cost": {
-          "timber": 25
-        },
+        "cost": {"contraband": 25, "gold": 300},
         "requires": "shelves",
         "group": "cottage"
       },
@@ -1449,9 +1436,7 @@
         "name": "Bigger chest",
         "desc": "Saved items holds 50.",
         "holds": 50,
-        "cost": {
-          "timber": 40
-        },
+        "cost": {"cinderstone": 30, "gold": 500},
         "requires": "chest",
         "group": "cottage"
       },
@@ -1459,9 +1444,7 @@
         "name": "Bigger rack",
         "desc": "Holds 5 gear sets.",
         "sets": 5,
-        "cost": {
-          "ore": 40
-        },
+        "cost": {"steel": 30, "gold": 600},
         "requires": "rack",
         "group": "cottage"
       },
@@ -1469,9 +1452,7 @@
         "name": "Strongroom",
         "desc": "Saved items holds 120.",
         "holds": 120,
-        "cost": {
-          "ore": 65
-        },
+        "cost": {"peat": 40, "gold": 800},
         "requires": "chest2",
         "group": "cottage"
       },
@@ -1479,14 +1460,12 @@
         "name": "Armory wall",
         "desc": "Holds 10 gear sets.",
         "sets": 10,
-        "cost": {
-          "heartwood": 50
-        },
+        "cost": {"stormglass": 40, "gold": 1000},
         "requires": "rack2",
         "group": "cottage"
       },
       "deed1": {
-        "name": "Deed to the west meadow",
+        "name": "Deed to the south meadow",
         "cost": {
           "gold": 3000
         },
@@ -1494,31 +1473,31 @@
         "desc": "Buys the meadow below the fields off the old landholder. Clears it so you can build there."
       },
       "deed2": {
-        "name": "Deed to the west woodlot",
+        "name": "Deed to the south woodlot",
         "cost": {
           "gold": 8000
         },
         "requires": "deed1",
         "group": "town",
-        "desc": "The woodlot below the west meadow. Same landholder, steeper price."
+        "desc": "The woodlot below the south meadow. Same landholder, steeper price."
       },
       "deed3": {
-        "name": "Deed to the east meadow",
+        "name": "Deed to the far meadow",
         "cost": {
           "gold": 20000
         },
         "requires": "deed1",
         "group": "town",
-        "desc": "The meadow beside the first, below the fields, cleared and fenced."
+        "desc": "The meadow beside the south meadow, at the far side of the fields, cleared and fenced."
       },
       "deed4": {
-        "name": "Deed to the east woodlot",
+        "name": "Deed to the far woodlot",
         "cost": {
           "gold": 45000
         },
         "requires": "deed3",
         "group": "town",
-        "desc": "The last of the land south of town. He knows you want it."
+        "desc": "The woodlot below the far meadow, and the last land south of town. He knows you want it."
       },
       "enchanter": {
         "name": "Enchanter's bench",

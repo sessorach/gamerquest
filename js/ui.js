@@ -1005,7 +1005,7 @@ function stashClick(uid) {
     return;
   }
   clearTimeout(pickTimer); pickUid = uid;
-  pickTimer = setTimeout(() => { pickTimer = pickUid = null; homeSel = homeSel === uid ? null : uid; renderPlace(); }, 220);
+  pickTimer = setTimeout(() => { pickTimer = pickUid = null; if (place?.id !== 'home') return; homeSel = homeSel === uid ? null : uid; renderPlace(); }, 220);
 }
 $('modal').addEventListener('click', e => {
   if (!place) return;
