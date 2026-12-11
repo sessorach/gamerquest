@@ -6,8 +6,8 @@
     "name": "Tobin's Workshop",
     "main": true,
     "source": "tobin",
-    "text": "Bring Tobin 12 Scrap from the Goblin Warren.",
-    "goal": { "type": "supply", "supply": "scrap", "count": 12, "dungeon": "warren" },
+    "text": "Bring Tobin 6 Scrap from the Goblin Warren.",
+    "goal": { "type": "supply", "supply": "scrap", "count": 6, "dungeon": "warren" },
     "reward": { "xp": 60, "upgrade": "workshop" }
   },
   "jobboard": {
@@ -15,8 +15,8 @@
     "main": true,
     "source": "tobin",
     "after": "workshop",
-    "text": "Bring Tobin 40 Timber from the Briarwood.",
-    "goal": { "type": "supply", "supply": "timber", "count": 40, "dungeon": "briarwood" },
+    "text": "Bring Tobin 15 Timber from the Briarwood.",
+    "goal": { "type": "supply", "supply": "timber", "count": 15, "dungeon": "briarwood" },
     "reward": { "xp": 150, "upgrade": "board" }
   },
   "captain": { "name": "The Bandit Captain", "main": true, "source": "board", "after": "warren",

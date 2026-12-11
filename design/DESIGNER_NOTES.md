@@ -2434,3 +2434,8 @@ The designer's list, all done:
   - Once you take his job he says he'll see you at his workshop, by the
     market, and walks off there as soon as you step away.
   His offer now says the workshop is by the market, not by your cottage.
+- **Easier first Tobin jobs (designer feedback: 12 Scrap took more than two
+  Warren runs).** His workshop job is now 6 Scrap (one or two Warren runs) and
+  the job board 15 Timber (about two Briarwood runs). Costs ramp up from
+  there through his upgrades. A save already on either job is checked against
+  the new numbers when you get home.

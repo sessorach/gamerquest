@@ -256,3 +256,4 @@ Settled the core design, then built a first playable dungeon run.
 - The building fields and deed land moved from east of town to below it, so the town map is closer to square.
 - Cottage: drag gear onto a slot to equip it, or double-click it.
 - Tobin now waits beside the Guard Captain when you hand in the Warren, so the next step is right in front of you.
+- Tobin's first two jobs are smaller: 6 Scrap for the workshop, 15 Timber for the job board.

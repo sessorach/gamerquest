@@ -57,6 +57,7 @@ function showTown(note = '', spawn = null) {
   s.active = s.active.slice(0, slotCount(s)); // older saves may have more classes out than slots
   tidyTalents(s, pointsTotal(s, levelFor(s.totalXp)));
   delete s.smith; // the old shelf of stock, from before the smith gambled
+  checkSupplyQuests(s); // a supply job can change size (Tobin's first two got smaller), so check what you carry against it
   refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
   G.stats = computeStats(s);
   fixOverlaps(s);

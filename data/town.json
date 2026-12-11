@@ -391,16 +391,16 @@
         "jobboard"
       ],
       "offers": {
-        "workshop": "New in town. Tobin, carpenter. I'd set up shop on that empty patch by the market, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back twelve Scrap and I'll build you whatever you like.",
-        "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. That's forty Timber, and the only decent wood left is out in the Briarwood. Mind the bandits."
+        "workshop": "New in town. Tobin, carpenter. I'd set up shop on that empty patch by the market, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back six Scrap and I'll build you whatever you like.",
+        "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. That's fifteen Timber, and the only decent wood left is out in the Briarwood. Mind the bandits."
       },
       "waitings": {
         "workshop": [
-          "Twelve Scrap. Goblins carry it about, and they drop it when you knock them over.",
+          "Six Scrap. Goblins carry it about, and they drop it when you knock them over.",
           "Don't bring me goblin cutlery. I mean it."
         ],
         "jobboard": [
-          "Forty Timber from the Briarwood. You won't get it all in one trip, so don't try.",
+          "Fifteen Timber from the Briarwood. Might take you a couple of trips.",
           "Once that board's up, you'll never be short of work. Or of people telling you what to do."
         ]
       },
