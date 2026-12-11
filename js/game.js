@@ -388,14 +388,15 @@ function newFloor() {
   if (ec && r.floor > 0 && !f.boss && chance(ec.chance)) { const p = free(); if (p) spawnElite(weighted(f.spawn), p.x, p.y, ec.powers); }
   huntTopUp(free);
   const gp = D.items.goldPile;
-  for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: Math.round((rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor) * (dn.goldRate ?? 1)) }); }
+  const thin = dn.thin ?? 1, depth = Math.floor(r.floor * thin);
+  for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: Math.max(1, Math.round((rint(gp[0], gp[1]) + D.items.goldPerFloor * depth) * (dn.goldRate ?? 1) * thin)) }); }
   // A floor's potions, scrolls and gear are carried by its monsters and drop when
   // they die, rather than lying about. A dungeon's 'potionRate' thins out the
   // potions and scrolls (and the ones monsters drop at random too).
   const stock = [];
-  for (let i = 0; i < f.items; i++) if (chance(dn.potionRate ?? 1)) stock.push({ id: weighted(D.items.drops) });
+  for (let i = 0; i < f.items; i++) if (chance((dn.potionRate ?? 1) * thin)) stock.push({ id: weighted(D.items.drops) });
   if (chance(tal().forager || 0)) stock.push({ id: weighted({ health: 1, mana: 1 }) });
-  for (let i = 0; i < D.gear.floorItems; i++) stock.push({ gear: findGear(floorLvl()) });
+  for (let i = 0; i < D.gear.floorItems; i++) if (chance(thin)) stock.push({ gear: findGear(floorLvl()) });
   const carriers = r.monsters.filter(mo => !mo.ally && !mo.def.boss);
   for (const it of stock) {
     if (carriers.length) (pick(carriers).carry ||= []).push(it);
@@ -847,7 +848,9 @@ function kill(m) {
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
   // Living Flame: a Burning enemy's fire jumps to whatever's next to it when it dies.
   if (m.burn && tal().spreadOnDeath) for (const o of r.monsters) if (!o.burn && Math.max(Math.abs(o.x - m.x), Math.abs(o.y - m.y)) <= 1) { ignite(o, m.burn); wake(o); emit(o, 'burning', '#ff8a3a'); }
-  const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp * (r.dungeon.xp ?? 1))); // a dungeon's 'xp' scales its kills and jobs
+  // A long dungeon's 'thin' scales what ordinary kills pay (see stretchDungeons in scale.js).
+  const thin = m.def.boss || m.def.elite ? 1 : (r.dungeon.thin ?? 1);
+  const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp * (r.dungeon.xp ?? 1) * thin)); // a dungeon's 'xp' scales its kills and jobs
   // Supplies: every dungeon drops its own, for building in town. Picked up as it falls.
   const sup = !m.summoned && supplyOf(r.dungeonId), Bd = D.buildings;
   if (sup) {
@@ -928,11 +931,12 @@ function kill(m) {
     // Never on your own tile: you pick things up by stepping onto them.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.p.x && y === r.p.y));
     const loot = [...Array.from({ length: L.gear }, () => ({ gear: findGear(m.def.lvl + 2, L.minRarity) })),
-      { gold: Math.round(L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * r.floor) * (r.dungeon.goldRate ?? 1)) }];
+      { gold: Math.round(L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * Math.floor(r.floor * (r.dungeon.thin ?? 1))) * (r.dungeon.goldRate ?? 1)) }];
     loot.forEach((it, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], ...it }));
   } else if (!itemAt(m.x, m.y)) {
-    if (chance(D.gear.dropChance)) r.items.push({ x: m.x, y: m.y, gear: findGear(m.def.lvl) });
-    else if (chance(D.tuning.dropChance * (r.dungeon.potionRate ?? 1))) r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
+    const thin = r.dungeon.thin ?? 1;
+    if (chance(D.gear.dropChance * thin)) r.items.push({ x: m.x, y: m.y, gear: findGear(m.def.lvl) });
+    else if (chance(D.tuning.dropChance * (r.dungeon.potionRate ?? 1) * thin)) r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
   }
   // Whatever it was carrying for this floor (see newFloor), spread around where it fell.
   if (m.carry?.length) {

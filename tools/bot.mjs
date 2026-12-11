@@ -14,11 +14,12 @@ const ROOT = new URL('../', import.meta.url).pathname;
 globalThis.localStorage = { getItem: () => null, setItem: () => {} };
 const { D, FILES } = await import(ROOT + 'js/data.js');
 for (const n of FILES) D[n] = JSON.parse(fs.readFileSync(`${ROOT}data/${n}.json`));
+(await import(ROOT + 'js/scale.js')).stretchDungeons();
 // SET='monsters.goblin.hp=12;tuning.manaPerKill=1' overrides data for one run
 for (const kv of (process.env.SET||'').split(';').filter(Boolean)) { const [path, v] = kv.split('='); const ks = path.split('.'); let o = D; for (const k of ks.slice(0,-1)) o = o[k]; o[ks.at(-1)] = JSON.parse(v); }
 const g = await import(ROOT + 'js/game.js');
 const { newSave } = await import(ROOT + 'js/save.js');
-const { slotsFor, wear, makeItem } = await import(ROOT + 'js/gear.js');
+const { slotsFor, wear, makeItem, sellPrice } = await import(ROOT + 'js/gear.js');
 const T = await import(ROOT + 'js/talents.js');
 const Q = await import(ROOT + 'js/quests.js');
 const { G, DIRS } = g;
@@ -230,7 +231,7 @@ let STARVED = 0, TURNS = 0;
 const ADJ = [0, 0, 0, 0, 0]; // turns in melee, by enemies adjacent (4 = 4+)
 const GEAR = { dual: 0, gloves: 0 }, TP = []; // what the bot wears at its first clear
 const FL = {}, POT = []; // Health and mana on arriving at each floor; health potions used per run
-const SUPR = [], XPR = [], GOLDR = [], GEARR = [], MAGICR = [], ELITES = []; // per run: XP, gold (kills, quests, bounties), gear picked up, magic or better, elites killed
+const SUPR = [], XPR = [], GOLDR = [], GEARR = [], MAGICR = [], ELITES = [], SELLR = []; // SELLR: what the run's gear sells for // per run: XP, gold (kills, quests, bounties), gear picked up, magic or better, elites killed
 function run(dungeon) {
   const gold0 = G.save.gold, claims0 = G.save.claims?.length || 0;
   let ended = null; G.onEnd = k => ended = k;
@@ -249,6 +250,7 @@ function run(dungeon) {
   for (const it of G.run.bag) picked.add(it);
   GEARR.push(picked.size); MAGICR.push([...picked].filter(it => it.rarity !== 'normal').length); ELITES.push(elites);
   SUPR.push(ended === 'death' ? 0 : G.run.supply || 0);
+  SELLR.push(ended === 'death' ? 0 : G.run.bag.reduce((t, it) => t + sellPrice(it), 0));
   POT.push(startPots + (G.run.found.health || 0) - G.run.pack.health);
   // Claims are paid at the board later; count this run's here, at their face value.
   const got = (G.save.claims || []).slice(claims0).reduce((t, c) => [t[0] + (c.reward.xp || 0), t[1] + (c.reward.gold || 0)], [0, 0]);
@@ -366,6 +368,11 @@ if (process.env.CAREER) {
   // worked on. Needs IDLE (the Auto list).
   if (process.env.PACE) {
     const FARM = +(process.env.FARM || 2), CAP = +(process.env.CAP || 80), PS = {};
+    const HANDTPS = +(process.env.HANDTPS || 4), IDLETPS = +(process.env.IDLETPS || 12), TOOLKIT_AT = [];
+    // Supplies for the whole Auto/Idle set at Tobin's (workshop and board included).
+    const TOOLKIT = {};
+    for (const u of ['workshop', 'board'].map(id => D.quests[id === 'board' ? 'jobboard' : id]?.goal).filter(gl => gl?.supply)) TOOLKIT[u.supply] = (TOOLKIT[u.supply] || 0) + u.count;
+    for (const u of Object.values(D.town.carpenter.upgrades)) if (u.group === 'adventure') for (const [k, n] of Object.entries(u.cost)) TOOLKIT[k] = (TOOLKIT[k] || 0) + n;
     // PROBE=3: from the same save, try a dungeon on Idle 3 times and count deaths, without
     // the runs counting. Done on arriving at a dungeon (Idle on a new dungeon) and on
     // leaving one (Idle in the two dungeons before it, by then out-levelled).
@@ -382,11 +389,15 @@ if (process.env.CAREER) {
       G.save = newSave(); G.save.quests.warren = 'active';
       for (let i = 0; i < order.length; i++) {
         const d = order[i], next = order[i + 1], prev = order.slice(0, i).filter(x => G.save.clears[x]).at(-1);
-        const ps = (PS[d] ||= { runs: [], hand: [], farmPrev: [], farmHere: [], idleDeaths: 0, idleRuns: 0, arrive: [], leave: [], stuck: 0 });
+        const ps = (PS[d] ||= { runs: [], hand: [], farmPrev: [], farmHere: [], idleDeaths: 0, idleRuns: 0, arrive: [], leave: [], stuck: 0, secs: [], toolkit: 0 });
         ps.arrive.push(g.levelFor(G.save.totalXp || 0));
         probe(d, 'new');
-        let runs = 0, hand = 0, fp = 0, fh = 0;
+        let runs = 0, hand = 0, fp = 0, fh = 0, secs = 0;
+        // Real time: turns at HANDTPS by hand (holding Auto) or IDLETPS on Idle, plus time in town between runs.
         const go = (dun, idle) => { fillSlots(); prep(); PLAYIDLE = idle; const res = run(dun); PLAYIDLE = false; runs++;
+          secs += (G.run?.turn || 0) / (idle ? IDLETPS : HANDTPS) + (idle ? 8 : 45);
+          if (!TOOLKIT_AT[c] && Object.entries(TOOLKIT).every(([k, n]) => (G.save.supplies?.[k] || 0) >= n)) { TOOLKIT_AT[c] = true; ps.toolkit++; }
+          ps.gold = (ps.gold || 0) + GOLDR.at(-1) + SELLR.at(-1);
           if (idle) { ps.idleRuns++; if (res.ended !== 'victory') ps.idleDeaths++; } return res; };
         while (!G.save.clears[d] && runs < CAP) {
           hand++; if (go(d, false).ended === 'victory') break;
@@ -396,17 +407,18 @@ if (process.env.CAREER) {
         const need = next ? D.dungeons[next].levels[0] : 0;
         while (next && g.levelFor(G.save.totalXp || 0) < need && runs < CAP) { fh++; go(d, true); }
         probe(order[i - 1], 'over1'); probe(order[i - 2], 'over2');
-        ps.runs.push(runs); ps.hand.push(hand); ps.farmPrev.push(fp); ps.farmHere.push(fh); ps.leave.push(g.levelFor(G.save.totalXp || 0));
+        ps.secs.push(secs); ps.runs.push(runs); ps.hand.push(hand); ps.farmPrev.push(fp); ps.farmHere.push(fh); ps.leave.push(g.levelFor(G.save.totalXp || 0));
         for (const [id, st] of Object.entries(G.save.quests)) if (st === 'ready') g.handIn(id);
       }
     }
     const avg = a => a.length ? (a.reduce((s, x) => s + x, 0) / a.length).toFixed(1) : '-';
     console.log(`PACE build ${BUILD.join(',')} · Idle list ${IDLE} · XP curve ${D.tuning.xpCurve} · ${CAMPAIGNS} characters`);
-    console.log('dungeon      levels  arrive leave  runs  =hand +farm before +farm here   idle deaths  stuck');
-    let tot = 0;
-    for (const d of order) { const p = PS[d], L = D.dungeons[d].levels; tot += +avg(p.runs);
-      console.log(`${d.padEnd(12)} ${(L[0] + '-' + L[1]).padEnd(7)} ${avg(p.arrive).padEnd(6)} ${avg(p.leave).padEnd(6)} ${avg(p.runs).padEnd(5)} ${avg(p.hand).padEnd(5)} ${avg(p.farmPrev).padEnd(12)} ${avg(p.farmHere).padEnd(11)} ${(p.idleRuns ? Math.round(100 * p.idleDeaths / p.idleRuns) + '%' : '-').padEnd(12)} ${p.stuck}`); }
-    console.log('total runs', tot.toFixed(0));
+    console.log(`Auto/Idle set needs ${JSON.stringify(TOOLKIT)}; time at ${HANDTPS} turns/s by hand, ${IDLETPS} on Idle`);
+    console.log('dungeon      levels  arrive leave  runs  =hand +farm before +farm here   idle deaths  stuck  hours  total  gold/hr (found+sold)');
+    let tot = 0, hrs = 0;
+    for (const d of order) { const p = PS[d], L = D.dungeons[d].levels; tot += +avg(p.runs); const h = +avg(p.secs) / 3600; hrs += h;
+      console.log(`${d.padEnd(12)} ${(L[0] + '-' + L[1]).padEnd(7)} ${avg(p.arrive).padEnd(6)} ${avg(p.leave).padEnd(6)} ${avg(p.runs).padEnd(5)} ${avg(p.hand).padEnd(5)} ${avg(p.farmPrev).padEnd(12)} ${avg(p.farmHere).padEnd(11)} ${(p.idleRuns ? Math.round(100 * p.idleDeaths / p.idleRuns) + '%' : '-').padEnd(12)} ${String(p.stuck).padEnd(6)} ${h.toFixed(2).padEnd(6)} ${hrs.toFixed(1).padEnd(6)} ${Math.round((p.gold || 0) / Math.max(1e-9, p.secs.reduce((a, b) => a + b, 0) / 3600))}`); }
+    console.log('total runs', tot.toFixed(0), '· hours', hrs.toFixed(1));
     if (PROBE) { console.log(`Idle deaths, ${PROBE} tries per character each: on a new dungeon / just cleared / one dungeon later / two later (levels over the dungeon's top level)`);
       const f = p => p ? `${Math.round(100 * p.dead / p.n)}% (${avg(p.over)})`.padEnd(14) : '-'.padEnd(14);
       for (const d of order) { const p = PR[d] || {}; console.log(`  ${d.padEnd(12)} ${f(p.new)} ${f(p.clear)} ${f(p.over1)} ${f(p.over2)}`); } }
@@ -426,7 +438,7 @@ if (process.env.CAREER) {
         sd.killxp += G.run.xp; sd.claimxp += XPR[x0] - G.run.xp;
         if (k === 1) { sd.first[res.ended]++; if (res.ended !== 'victory') sd.deathFloor[res.floor] = (sd.deathFloor[res.floor] || 0) + 1; }
         // Gold and supplies from a run that clears it: what farming this dungeon pays.
-        if (res.ended === 'victory') { sd.gold.push(GOLDR.at(-1)); sd.sup.push(SUPR.at(-1)); break; }
+        if (res.ended === 'victory') { sd.gold.push(GOLDR.at(-1)); sd.sup.push(SUPR.at(-1)); (sd.sell ||= []).push(SELLR.at(-1)); break; }
       }
       if (k > 30) { sd.stuck++; G.save.clears[d] = 1; } else sd.runs.push(k);
       if (process.env.TRIALS) trialsAt(d);
@@ -446,7 +458,7 @@ if (process.env.CAREER) {
   console.log('XP earned in each dungeon up to its first clear, per character: total = kills + bounties and objectives (face value) + quests and other');
   for (const d of order) { const sd = stats[d], n = CAMPAIGNS, tot = (sd.xp1 - sd.xp0) / n;
     console.log(`  ${d.padEnd(12)} ${Math.round(tot)} = ${Math.round(sd.killxp / n)} kills + ${Math.round(sd.claimxp / n)} jobs + ${Math.round(tot - sd.killxp / n - sd.claimxp / n)} other`); }
-  console.log('A clearing run pays (gold / supplies), per dungeon:', order.map(d => `${d} ${Math.round(avg(stats[d].gold))}/${avg(stats[d].sup)}`).join(' · '));
+  console.log('A clearing run pays (gold / supplies), per dungeon:', order.map(d => `${d} ${Math.round(avg(stats[d].gold))}+${Math.round(avg(stats[d].sell || []))} sold/${avg(stats[d].sup)}`).join(' · '));
   console.log('final character level', avg(Object.values(stats).at(-1).lvl), '(on arriving at the last dungeon)');
   console.log('turns an ability was wanted but mana was short:', (100 * STARVED / TURNS).toFixed(1) + '%');
   if (IDLECMP) { console.log(`On arrival, ${IDLECMP} tries each per character: played normally / on Idle (${IDLE}) / the dungeon before on Idle; Idle's losses by floor`);

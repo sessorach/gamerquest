@@ -50,7 +50,7 @@
   "grove": {
     "name": "Thornwick Grove",
     "levels": [26, 37],
-    "xp": 0.2,
+    "length": 12, "xp": 0.1,
     "supplyRate": 0.6,
     "potionRate": 0.3,
     "requires": "mine",
@@ -70,7 +70,7 @@
   "underways": {
     "name": "The Underways",
     "levels": [34, 44],
-    "xp": 0.46,
+    "length": 15, "xp": 0.23,
     "supplyRate": 0.45,
     "goldRate": 2.5,
     "potionRate": 0.3,
@@ -90,7 +90,7 @@
   "cinderdeep": {
     "name": "Cinderdeep",
     "levels": [42, 54],
-    "xp": 0.46,
+    "length": 21, "xp": 0.23,
     "supplyRate": 0.6,
     "potionRate": 0.3,
     "requires": "underways",
@@ -112,7 +112,7 @@
   "bastion": {
     "name": "The Ashen Bastion",
     "levels": [52, 62],
-    "xp": 0.3,
+    "length": 21, "xp": 0.15,
     "supplyRate": 0.4,
     "potionRate": 0.3,
     "requires": "cinderdeep",
@@ -132,7 +132,7 @@
   "fen": {
     "name": "Sallow Fen",
     "levels": [59, 72],
-    "xp": 0.42,
+    "length": 28, "xp": 0.21,
     "supplyRate": 0.32,
     "potionRate": 0.3,
     "requires": "bastion",
@@ -154,7 +154,7 @@
   "spire": {
     "name": "Galecrown Spire",
     "levels": [70, 80],
-    "xp": 0.29,
+    "length": 28, "xp": 0.145,
     "supplyRate": 0.38,
     "potionRate": 0.3,
     "requires": "fen",
@@ -175,7 +175,7 @@
   "frostfang": {
     "name": "Frostfang Pass",
     "levels": [77, 87],
-    "xp": 0.3,
+    "length": 36, "xp": 0.15,
     "supplyRate": 0.27,
     "potionRate": 0.3,
     "requires": "spire",
@@ -199,7 +199,7 @@
   "deepvault": {
     "name": "The Deepvault",
     "levels": [85, 95],
-    "xp": 0.23,
+    "length": 40, "xp": 0.115,
     "supplyRate": 0.26,
     "goldRate": 2,
     "potionRate": 0.3,
@@ -225,7 +225,7 @@
   "gate": {
     "name": "The Hollow Gate",
     "levels": [92, 100],
-    "xp": 0.35,
+    "length": 40, "xp": 0.175,
     "supplyRate": 0.3,
     "potionRate": 0.3,
     "requires": "deepvault",

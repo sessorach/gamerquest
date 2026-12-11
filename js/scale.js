@@ -9,6 +9,24 @@ import { D } from './data.js';
 export const P = L => { const [a, b] = D.tuning.power; return (L + a) / b; };
 export const H = L => (1 + P(L)) / 2;
 
+// Long dungeons (2026-12-11). A dungeon with "length" plays that many floors:
+// its written floors are spread out to fill them, boss floor last. Its 'thin'
+// (written floors / played floors) scales what each ordinary floor and kill pays,
+// so a run pays about what the short version did: kill XP, gold piles, gear,
+// potions, and how often an elite turns up. Elites and bosses pay in full.
+// Supplies aren't thinned: a longer run pays more of them, so farming a lot's
+// upgrades takes about as long as it did. Quest floors are moved to match.
+export function stretchDungeons() {
+  for (const [id, d] of Object.entries(D.dungeons)) {
+    if (!d.length || d.thin) continue;
+    const base = d.floors.filter(f => !f.boss), boss = d.floors.filter(f => f.boss), n = d.length - boss.length;
+    d.thin = base.length / n;
+    d.floors = [...Array.from({ length: n }, (_, i) => base[Math.floor(i * base.length / n)]), ...boss];
+    if (D.elites?.dungeons?.[id]) D.elites.dungeons[id].chance *= d.thin;
+    for (const q of Object.values(D.quests || {})) for (const g of [q, q.goal]) if (g?.dungeon === id && g.floors) g.floors = g.floors.map(f => Math.round(f / d.thin));
+  }
+}
+
 // Round halves down, so 2.5 → 2 and 7.75 → 8.
 const roundDown = x => Math.ceil(x - 0.5);
 

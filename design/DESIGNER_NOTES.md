@@ -2371,3 +2371,23 @@ The designer's list, all done:
   design/todo/IDEAS_BACKLOG.md, numbers included.
 - **The bot plays with a 5-slot bar too.** BAR=a,b,c picks it; otherwise the
   first five of the Idle list, or the game's default fill.
+
+- **Long dungeons (designer request, 2026-12-11).** The first three dungeons stay
+  short (3–5 floors), since you play them by hand before Idle is built. From
+  Thornwick Grove on, a dungeon has a "length" in data/dungeons.json: Grove 12,
+  Underways 15, Cinderdeep and Bastion 21, Fen and Spire 28, Frostfang 36,
+  Deepvault and Hollow Gate 40. The written floors are spread over that many
+  (stretchDungeons in js/scale.js), and each ordinary floor and kill pays
+  proportionally less, so XP, gold, gear, potions and elites per run stay about
+  the same. Supplies aren't thinned, so a longer run pays more of them and lot
+  farming keeps its old pace. Kill XP in those dungeons was also halved, so you
+  farm each one more often. Goal: about 20–30 hours to unlock everything,
+  counting Idle time. The bot's career (story only, to the Hollow Gate) now takes
+  about 16.5–19 hours.
+- **When Idle and Repeat come in.** Auto, Idle and Repeat need 20 Scrap, 40
+  Timber and 60 Ore (workshop included). Ore is the slow one: about 6 a Greyvein
+  clear, so roughly ten Greyvein runs. Most players have it around the end of
+  Greyvein or early in Thornwick Grove, which is where the long dungeons start.
+  The rest of the set (ability lists, conditions, potion rules, the travel
+  journal) brings it to 60 Scrap, 165 Timber and 60 Ore. That's about 20
+  Briarwood clears of Timber, but by then you can farm the Briarwood on Idle.

@@ -11,4 +11,5 @@ export async function loadData() {
     if (!r.ok) throw new Error(`Couldn't load data/${n}.json`);
     D[n] = await r.json();
   }));
+  (await import('./scale.js')).stretchDungeons();
 }
