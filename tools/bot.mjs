@@ -22,6 +22,7 @@ const { newSave } = await import(ROOT + 'js/save.js');
 const { slotsFor, wear, makeItem, sellPrice } = await import(ROOT + 'js/gear.js');
 const T = await import(ROOT + 'js/talents.js');
 const Q = await import(ROOT + 'js/quests.js');
+const { supplyOf } = await import(ROOT + 'js/buildings.js');
 const { G, DIRS } = g;
 
 function bfs(r, from, goal) { // first step toward nearest tile satisfying goal, over seen walkable tiles
@@ -368,7 +369,7 @@ if (process.env.CAREER) {
   // worked on. Needs IDLE (the Auto list).
   if (process.env.PACE) {
     const FARM = +(process.env.FARM || 2), CAP = +(process.env.CAP || 80), PS = {};
-    const HANDTPS = +(process.env.HANDTPS || 4), IDLETPS = +(process.env.IDLETPS || 12), TOOLKIT_AT = [];
+    const HANDTPS = +(process.env.HANDTPS || 4), IDLETPS = +(process.env.IDLETPS || 12), TOOLKIT_AT = [], LEDGERT = [];
     // Supplies for the whole Auto/Idle set at Tobin's (workshop and board included).
     const TOOLKIT = {};
     for (const u of ['workshop', 'board'].map(id => D.quests[id === 'board' ? 'jobboard' : id]?.goal).filter(gl => gl?.supply)) TOOLKIT[u.supply] = (TOOLKIT[u.supply] || 0) + u.count;
@@ -398,6 +399,9 @@ if (process.env.CAREER) {
           secs += (G.run?.turn || 0) / (idle ? IDLETPS : HANDTPS) + (idle ? 8 : 45);
           if (!TOOLKIT_AT[c] && Object.entries(TOOLKIT).every(([k, n]) => (G.save.supplies?.[k] || 0) >= n)) { TOOLKIT_AT[c] = true; ps.toolkit++; }
           ps.gold = (ps.gold || 0) + GOLDR.at(-1) + SELLR.at(-1);
+          // LEDGER=file: one line per run (character, dungeon worked on, dungeon run, hours so far, gold found and sold, supplies) for economy sims.
+          if (process.env.LEDGER) { LEDGERT[c] = (LEDGERT[c] || 0) + (G.run?.turn || 0) / (idle ? IDLETPS : HANDTPS) + (idle ? 8 : 45);
+            fs.appendFileSync(process.env.LEDGER, JSON.stringify({ c, stage: d, dun, idle, won: res.ended === 'victory', h: +(LEDGERT[c] / 3600).toFixed(3), found: GOLDR.at(-1), sold: SELLR.at(-1), sup: SUPR.at(-1), supType: supplyOf(dun), lvl: g.levelFor(G.save.totalXp || 0) }) + '\n'); }
           if (idle) { ps.idleRuns++; if (res.ended !== 'victory') ps.idleDeaths++; } return res; };
         while (!G.save.clears[d] && runs < CAP) {
           hand++; if (go(d, false).ended === 'victory') break;

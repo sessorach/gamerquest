@@ -731,3 +731,56 @@ Careers took 21.9 and 16.9 hours. Gold found per clearing run (no selling):
 Warren 78, Briarwood 168, Greyvein 280, Grove 338, Underways 693, Cinderdeep
 572, Bastion 604, Fen 744, Spire 828, Frostfang 1,161, Deepvault 1,513, Gate
 1,195. Selling is about 60% of income late on.
+
+## Economy: what a new save earns on the main path (Dec 2026)
+
+Four bot careers (Warrior, Mage, Priest), `PACE` with `LEDGER` logging every
+run; `tools/econ.py "ledger_*.jsonl"` replays the income against Tobin's
+upgrades, the field buildings, the lots and the Guild Hall under four spending
+orders (Idle first, town first, gear first, classes first). Careers took 16–18
+hours and 95–110 runs. The bot only farms a dungeon until it reaches the next
+one's level, so this is a player who never goes back.
+
+Supplies and gold per run (all four careers):
+
+| Dungeon | Runs | Supplies/run | Gold found + sold/run |
+|---|---|---|---|
+| Warren | 18 | 1.7 Scrap | 64 + 34 |
+| Briarwood | 12 | 8.2 Timber | 148 + 82 |
+| Greyvein | 18 | 10.2 Ore | 309 + 202 |
+| Grove | 24 | 14.9 Heartwood | 436 + 256 |
+| Underways | 51 | 14.3 Contraband | 779 + 300 |
+| Cinderdeep | 51 | 16.6 Cinderstone | 576 + 292 |
+| Bastion | 56 | 14.3 Steel | 847 + 421 |
+| Fen | 65 | 16.0 Peat | 997 + 544 |
+| Spire | 54 | 11.5 Stormglass | 1,105 + 457 |
+| Frostfang | 29 | 12.6 Rime | 972 + 538 |
+| Deepvault | 25 | 14.4 Relics | 1,857 + 800 |
+| Gate | 12 | 9.8 Void Shards | 752 + 398 |
+
+Earned over a whole career against what everything costs:
+
+| | Earned | Everything costs |
+|---|---|---|
+| Scrap | 4–15 | 407 |
+| Timber | 10–42 | 472 |
+| Ore | 32–78 | 581 |
+| Heartwood | 58–110 | 480 |
+| Contraband, Cinderstone, Steel, Peat, Stormglass | 120–330 each | 325–365 each |
+| Rime | 33–189 | 230 |
+| Relics | 52–189 | 410 |
+| Void Shards | 26–37 | 330 |
+| Gold | 113,000–146,000 | 170,000 (deeds 76,000 of it) |
+
+Findings:
+- The first three dungeons' supplies are the bottleneck by a factor of ten or
+  more. Two of four careers never had the 6 Scrap for Tobin's first job on
+  the main path, because the Warren pays 1.7 Scrap a run (none on a death).
+  Everything Scrap, Timber or Ore buys needs going back.
+- The middle supplies (Contraband to Stormglass) arrive at roughly what they're
+  needed for, mostly in the second half, and pile up mid-game until the
+  second-level lots (80 plus 1,500 gold) come into reach.
+- Void Shards and Relics fall far short of the third-level lots (30 of each
+  per lot, twelve lots): those are end-game farming.
+- Gold comes to about 70–85% of every fixed gold cost, with gambling and the
+  enchanter on top. Spending order barely changes this; supplies decide.
