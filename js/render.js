@@ -408,6 +408,7 @@ export function renderTown(cv, t, now = performance.now()) {
     if ((ch === '.' && hash(x, y) % 3 === 0) || (ch === '_' && hash(x, y) % 7 === 0)) tileSprite(ctx, S.grass, '#466238', px, py, ts);
     if (ch === 'T') tileSprite(ctx, y === 0 || y === t.h - 1 || x === 0 || x === t.w - 1 ? S.thicket : S.tree, '#5a9a44', px, py, ts);
     if (ch === '#') tileSprite(ctx, S.fence, '#a07850', px, py, ts);
+    if (ch === 'w') { ctx.fillStyle = '#26301f'; ctx.fillRect(px, py, ts, ts); tileSprite(ctx, hash(x, y) % 3 ? S.grass : S.thicket, '#4a5e36', px, py, ts); } // land you haven't bought
   }
   const sprite = (cell, color, x, y, n, ch) => {
     const [px, py] = at(x, y);

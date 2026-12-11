@@ -66,6 +66,28 @@ function rollAffixes(item) {
   item.name = nameFor(item);
 }
 
+// Swap the item's i-th bonus for another its slot can roll and it doesn't
+// already have. Returns the new bonus as a line ("+12 Health"), or null.
+export function affixLine(item, i) {
+  const a = D.gear.affixes[item.affixes?.[i]];
+  if (!a) return '';
+  const v = statAt(a.stat, a.value, item.ilvl);
+  return LINES[a.stat] ? LINES[a.stat](v) : a.stat;
+}
+export function rerollAffix(item, i) {
+  const g = D.gear, b = g.bases[item.base], old = g.affixes[item.affixes?.[i]];
+  if (!old || !b) return null;
+  const pool = Object.entries(g.affixes).filter(([id, a]) => !item.affixes.includes(id) && (!a.slots || a.slots.includes(b.slot)) && !(b.unarmedDamage && a.stat === 'damage'));
+  if (!pool.length) return null;
+  const [id, a] = pool[rint(0, pool.length - 1)];
+  item.stats[old.stat] = (item.stats[old.stat] || 0) - statAt(old.stat, old.value, item.ilvl);
+  if (Math.abs(item.stats[old.stat]) < 1e-9) delete item.stats[old.stat];
+  item.affixes[i] = id;
+  const v = statAt(a.stat, a.value, item.ilvl);
+  item.stats[a.stat] = (item.stats[a.stat] || 0) + v;
+  if (item.rarity !== 'rare') item.name = nameFor(item);
+  return LINES[a.stat] ? LINES[a.stat](v) : a.stat;
+}
 
 export function makeUnique(id, ilvl) {
   const u = D.gear.uniques[id], b = D.gear.bases[u.base];

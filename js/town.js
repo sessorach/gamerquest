@@ -2,6 +2,7 @@
 // (buildings, the board, gates) and townsfolk block movement; walking into
 // one is how you use it. No DOM here; ui.js opens what a place offers.
 import { D } from './data.js';
+import { rowsFor } from './buildings.js';
 
 // Who's in town: story characters turn up as soon as you take their quest,
 // and wait there for you.
@@ -62,9 +63,9 @@ export function placeMark(p, s) {
 }
 
 export function makeTown(spawn, s) {
-  const T = D.town, rows = T.map, h = rows.length, w = rows[0].length, folk = present(s);
+  const T = D.town, rows = rowsFor(s), h = rows.length, w = rows[0].length, folk = present(s);
   const block = new Uint8Array(w * h), place = new Array(w * h).fill(null);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ('T#~'.includes(rows[y][x])) block[y * w + x] = 1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ('T#~w'.includes(rows[y][x])) block[y * w + x] = 1;
   for (const p of T.places) for (let dy = 0; dy < p.h; dy++) for (let dx = 0; dx < p.w; dx++) {
     const i = (p.y + dy) * w + p.x + dx;
     place[i] = p; block[i] = 1;

@@ -707,3 +707,27 @@ Runs per dungeon, before the trim (all abilities, 7 on the Idle list) → after:
 
 The trim costs little overall. Cinderdeep, Sallow Fen and now Galecrown Spire
 run over the 6-8 target; the Hollow Gate went from too quick to on target.
+
+## Gold income (bot, full career, Idle after the first clears)
+
+Gold per hour, found plus every item sold, two characters:
+
+| Dungeon | A | B |
+|---|---|---|
+| Warren | 3,860 | 3,402 |
+| Briarwood | 7,643 | 8,670 |
+| Greyvein | 13,367 | 17,775 |
+| Grove | 6,411 | 6,561 |
+| Underways | 8,341 | 8,453 |
+| Cinderdeep | 11,206 | 10,419 |
+| Bastion | 9,831 | 9,821 |
+| Fen | 7,117 | 6,877 |
+| Spire | 10,523 | 9,381 |
+| Frostfang | 12,795 | 12,401 |
+| Deepvault | 11,826 | 11,933 |
+| Gate | 10,756 | 10,070 |
+
+Careers took 21.9 and 16.9 hours. Gold found per clearing run (no selling):
+Warren 78, Briarwood 168, Greyvein 280, Grove 338, Underways 693, Cinderdeep
+572, Bastion 604, Fen 744, Spire 828, Frostfang 1,161, Deepvault 1,513, Gate
+1,195. Selling is about 60% of income late on.

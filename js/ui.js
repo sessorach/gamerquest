@@ -26,8 +26,8 @@ let settingsOpen = false;
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps } from './buildings.js';
-import { smithIlvl, gamblePrice, gamble } from './smith.js';
-import { itemLines, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
+import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
+import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
 import { straightPath } from './path.js';
 import { autoChoice, autoStep, enemyInSight } from './auto.js';
@@ -392,9 +392,20 @@ function smithHtml() {
     <p class="muted small">Pick a slot and pay, and he brings out something for it, sight unseen. The odds of magic and rare are better than a drop's.</p>
     <div class="chips gamble">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${sl}" ${s.gold < price ? 'disabled' : ''}>${sl === "ring" ? "Ring" : SLOT_NAMES[sl]}</button>`).join('')}</div>
     ${smithLastHtml(s, last)}
+    ${enchantHtml(s)}
     <h3>What you have equipped</h3><ul class="wornlist">${D.gear.slots.flatMap(sl => sl === 'ring' ? ['ring', 'ring2'] : [sl]).map(sl => {
       const it = s.equip[sl];
       return `<li><span class="muted">${esc(SLOT_NAMES[sl])}</span> ${it ? `<b style="color:${esc(rarityColor(it))}">${esc(it.name)}</b> <span class="muted small">item level ${it.ilvl || '?'}</span>` : '<span class="muted">nothing</span>'}</li>`; }).join('')}</ul>`;
+}
+// The enchanter's bench: rework one bonus on something you have equipped.
+function enchantHtml(s) {
+  if (!can('enchanter')) return '';
+  const rows = D.gear.slots.flatMap(sl => sl === 'ring' ? ['ring', 'ring2'] : [sl]).map(sl => s.equip[sl]).filter(it => it?.affixes?.length);
+  if (!rows.length) return '<h3>Rework a bonus</h3><p class="muted small">Nothing you have equipped has a bonus he can rework.</p>';
+  return `<h3>Rework a bonus</h3><p class="muted small">Pick a bonus and he swaps it for another that slot can have, sight unseen. Each rework on the same item costs half again as much as the last.</p>
+    <ul class="wornlist enchant">${rows.map(it => { const p = enchantPrice(it), slot = Object.keys(s.equip).find(k => s.equip[k] === it);
+      return `<li><b style="color:${esc(rarityColor(it))}">${esc(it.name)}</b> <span class="muted small">${p}g a rework${it.enchants ? ` · reworked ${it.enchants}×` : ''}</span><div class="chips">${it.affixes.map((_, i) =>
+        `<button class="chip" data-enchant="${esc(slot)}:${i}" ${s.gold < p ? 'disabled' : ''}>${esc(affixLine(it, i))}</button>`).join('')}</div></li>`; }).join('')}</ul>`;
 }
 // What he just brought out, next to what it would replace, with Equip and Sell.
 // Once it's equipped it says so; anything it pushed off goes to the cottage.
@@ -448,7 +459,7 @@ function guideHtml() {
       'Gear comes as normal, magic, rare or unique. The smith at the market (once Tobin has his forge going again) doesn\'t keep a shelf. You pick a slot and pay, and he brings out whatever he\'s got for it, at the same price every time and with better odds than a drop.',
       'Monsters carry the loot. Nothing waits on the floor but gold, so a monster you walk past takes whatever it had with it.',
       'Some magic gear finds you more gold, more XP or better drops. Tobin the carpenter can fit out your cottage to keep track of it all: a chest for Saved items, which are never sold, shelves to sort your gear, a lens to find everything with a given stat, and a rack for gear sets, say one for fighting and one for farming gold, that you swap between in one click.',
-      'Gold buys potions and the smith\'s gambles, and the Guild Hall\'s teachers want a lot of it. If you\'re short, the Underways has more coin lying about than anywhere else.'])
+      'Gold buys potions and the smith\'s gambles, and the Guild Hall\'s teachers want a lot of it. Later on, Tobin sells deeds to more land east of town, and once he\'s built the enchanter\'s bench, the smith reworks bonuses on your gear for a price that climbs each time. If you\'re short, the Underways has more coin lying about than anywhere else.'])
     + sec('Classes', [
       'The Adventurer is always with you and its level is your character level. The other classes come from two places. Each dungeon has one to earn, usually through a quest from someone in town, and a few teachers will take you on for a price once you\'ve put up a building for them. You get a class slot for each of your first three dungeon clears, and you choose what goes in them at the training hall.',
       'XP is split evenly between the classes in your slots, while your character level gets all of it. A class learns new abilities as it levels up, and you choose which ones go on your bar.'])
@@ -974,6 +985,7 @@ $('modal').addEventListener('click', e => {
     s.gold += g; sellArmed = false;
     writeSave(s); refresh(`Sold ${n} item${n === 1 ? '' : 's'} for ${g}g.`); return;
   }
+  if (b.dataset.enchant) { marketTab = 'smith'; const [sl, i] = b.dataset.enchant.split(':'), it = s.equip[sl]; const m = it && enchant(s, it, +i); if (m) writeSave(s); refresh(m ? esc(m) : ''); return; }
   if (b.dataset.gamble) { marketTab = 'smith'; const m = gamble(s, b.dataset.gamble); writeSave(s); refresh(m ? esc(m) : ''); return; }
   if (b.dataset.tadd || b.dataset.tsub) {
     const [tree, id] = (b.dataset.tadd || b.dataset.tsub).split(':');
@@ -992,7 +1004,8 @@ $('modal').addEventListener('click', e => {
     if (u && !hasUpgrade(s, b.dataset.upbuy) && canPayFor(s, u.cost)) {
       for (const [k, n] of Object.entries(u.cost)) if (k === 'gold') s.gold -= n; else s.supplies[k] -= n;
       s.upgrades.push(b.dataset.upbuy); checkSupplyQuests(s); writeSave(s);
-      refresh(`Tobin builds you the ${esc(u.name.toLowerCase())}.${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
+      if (/^deed/.test(b.dataset.upbuy)) { G.town = makeTown(G.town?.p, s); refresh('The land is yours. Tobin\'s lads clear the scrub, and you can build there now.'); return; }
+      refresh(`Tobin builds you the ${esc(u.name.toLowerCase())}.${b.dataset.upbuy === 'enchanter' ? ' The smith can rework bonuses now, at the market.' : ''}${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
     }
     return; }
   if (b.dataset.htab) { hallTab = b.dataset.htab; renderPlace(); return; }

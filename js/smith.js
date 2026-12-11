@@ -3,7 +3,7 @@
 // drop. A fixed price per item level, so it's a steady way to burn gold on the
 // slot you care about. Numbers live in data/town.json under "smith".
 import { D } from './data.js';
-import { makeItem } from './gear.js';
+import { makeItem, rerollAffix, affixLine } from './gear.js';
 
 const S = () => D.town.smith;
 
@@ -28,4 +28,19 @@ export function gamble(s, slot) {
   s.stash.push(it);
   s.smithLast = it.uid;
   return `You pay ${price}g and the smith brings out ${it.name}. It's in your cottage.`;
+}
+
+// The enchanter's bench (a Tobin upgrade): the smith swaps one bonus on an item
+// for another the slot can roll, at a price that climbs by half each time that
+// item is reworked. Meant as the long-run gold sink next to gambling.
+export const enchantPrice = it => Math.round((S().enchantBase + S().enchantPerIlvl * (it.ilvl || 1)) * S().enchantGrowth ** (it.enchants || 0));
+
+export function enchant(s, it, i) {
+  const price = enchantPrice(it), was = affixLine(it, i);
+  if (!was || s.gold < price) return null;
+  const now = rerollAffix(it, i);
+  if (!now) return null;
+  s.gold -= price;
+  it.enchants = (it.enchants || 0) + 1;
+  return `You pay ${price}g. The smith works ${it.name} over. ${was} is gone, and it has ${now} instead.`;
 }

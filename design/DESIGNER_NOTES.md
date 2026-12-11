@@ -2391,3 +2391,17 @@ The designer's list, all done:
   The rest of the set (ability lists, conditions, potion rules, the travel
   journal) brings it to 60 Scrap, 165 Timber and 60 Ore. That's about 20
   Briarwood clears of Timber, but by then you can farm the Briarwood on Idle.
+- **Gold sinks (designer request: "I found my character getting huge amounts
+  of money").** Bot test, full career on Idle: gold found plus selling every
+  item comes to about 7,000–13,000 gold an hour, and selling is roughly 60% of
+  it. Over a 17–22 hour career that's around 200,000 gold, against about
+  90,000 of fixed gold costs (lot upgrades, Guild Hall teachers). Two new sinks:
+  - **Land deeds** from Tobin, gold only: four plots east of the fields at
+    3,000, 8,000, 20,000 and 45,000 (76,000 in all). Bought land turns from
+    scrub into buildable grass. The town map is now 53 wide; digits 1–4 on it
+    mark each deed's plot.
+  - **Enchanter's bench** (Tobin, 60 Ore, 40 Cinderstone, 2,500 gold, after
+    the forge): the smith reworks one bonus on an equipped item into another
+    that slot can roll. Costs 40 + 6 per item level, and half again each time
+    the same item is reworked, so chasing a perfect item never stops costing.
+    Numbers are `enchant*` under `smith` in data/town.json.

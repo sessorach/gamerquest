@@ -27,6 +27,10 @@ export const costText = cost => Object.entries(cost).map(([k, n]) => `${n} ${k =
 
 const town = () => D.town;
 const W = () => town().map[0].length, H = () => town().map.length;
+// The town's map as this save sees it. Digits on the map are land you buy with
+// a deed from Tobin (upgrades deed1..deed4): open fields once bought, wild
+// scrub ('w') until then.
+export const rowsFor = s => town().map.map(r => r.replace(/[1-9]/g, d => s?.upgrades?.includes('deed' + d) || globalThis.GQ_UNLOCK_ALL ? '.' : 'w'));
 const ring = (x, y) => [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]].map(([dx, dy]) => [x + dx, y + dy]);
 const placeTiles = p => { const out = []; for (let dy = 0; dy < p.h; dy++) for (let dx = 0; dx < p.w; dx++) out.push([p.x + dx, p.y + dy]); return out; };
 
@@ -43,9 +47,9 @@ function fixedBlocks() {
 // A building standing where something fixed has since moved in (Tobin and his
 // workshop arrived after the first towns were built) moves to the nearest free grass.
 export function fixOverlaps(s) {
-  const fixed = fixedBlocks(); let moved = 0;
+  const fixed = fixedBlocks(), rows = rowsFor(s); let moved = 0;
   for (const b of built(s)) {
-    if (!fixed.has(`${b.x},${b.y}`) && town().map[b.y]?.[b.x] === '.') continue;
+    if (!fixed.has(`${b.x},${b.y}`) && rows[b.y]?.[b.x] === '.') continue;
     const spots = [];
     for (let y = 0; y < H(); y++) for (let x = 0; x < W(); x++) spots.push([x, y, Math.abs(x - b.x) + Math.abs(y - b.y)]);
     spots.sort((a, c) => a[2] - c[2]);
@@ -58,9 +62,9 @@ export function fixOverlaps(s) {
 // Why (x, y) won't do for a building, or null if it will. 'skip' is a building
 // being moved, which doesn't count as in the way.
 export function whyNot(s, x, y, skip = null) {
-  const T = town();
+  const T = town(), ch = rowsFor(s)[y]?.[x];
   if (x < 0 || y < 0 || x >= W() || y >= H()) return 'Off the edge of town.';
-  if (T.map[y][x] !== '.') return T.map[y][x] === ',' ? 'Keep the path clear.' : T.map[y][x] === '_' ? 'Not in the town proper. Build out in the fields, east of town.' : 'Only on open grass.';
+  if (ch !== '.') return ch === ',' ? 'Keep the path clear.' : ch === '_' ? 'Not in the town proper. Build out in the fields, east of town.' : ch === 'w' ? 'Not your land yet. Tobin sells the deed.' : 'Only on open grass.';
   if (fixedBlocks().has(`${x},${y}`)) return 'Something already stands there.';
   const [sx, sy] = T.start;
   if (x === sx && y === sy) return 'That\'s where you come home to.';
@@ -71,8 +75,8 @@ export function whyNot(s, x, y, skip = null) {
 // With a building at (x, y), can you still walk from where you arrive to
 // every place, every townsperson, the gate and every building?
 function reachable(s, nx, ny, skip) {
-  const T = town(), w = W(), h = H(), block = new Uint8Array(w * h);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ('T#~'.includes(T.map[y][x])) block[y * w + x] = 1;
+  const T = town(), w = W(), h = H(), block = new Uint8Array(w * h), rows = rowsFor(s);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ('T#~w'.includes(rows[y][x])) block[y * w + x] = 1;
   // The gate opens in time, so it counts as a way through; nothing can be built on it all the same.
   const fixed = fixedBlocks();
   for (const [k, v] of fixed) if (v.kind !== 'gate') { const [x, y] = k.split(',').map(Number); block[y * w + x] = 1; }

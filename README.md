@@ -249,3 +249,6 @@ Settled the core design, then built a first playable dungeon run.
 - Late dungeons drop far fewer supplies (Frostfang: about 36 Rime a clear down to about 10). Tobin's workshop and the market use tabs; each lot is one card.
 - Ability bar down to 5 slots; an Auto row with quick toggles above it in runs. Notes float instead of pushing pages down; hand-in cards keep their place. Cottage tabs. Found jobs: 43 of them, with collect, slay, hunt and locked-cache kinds. Maxed classes show a hatched bar. The workshop moved next to the market.
 - Every class kit trimmed to 4 abilities plus its quest ability; the cut ones wait in the ideas backlog. The test bot is limited to a 5-ability bar.
+- Land deeds: Tobin sells four plots east of town for gold (3,000 to 45,000).
+  The enchanter's bench lets the smith rework one bonus on equipped gear, for
+  a price that climbs by half each time.
