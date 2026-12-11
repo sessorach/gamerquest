@@ -17,8 +17,12 @@ export const has = (s, id) => countOf(s, id) > 0;
 // What shows on the build list: its dungeon cleared, and room for another.
 export const available = s => Object.entries(B().buildings).filter(([, d]) => !d.requires || s.clears?.[d.requires] > 0);
 export const atMax = (s, id) => defOf(id).max != null && countOf(s, id) >= defOf(id).max;
+// What the next one of a kind costs. A building with 'growth' costs that much more for
+// every one of its kind already standing: Tobin's run out of the easy materials.
+export const costFor = (s, id) => { const d = defOf(id), k = (d.growth || 1) ** countOf(s, id);
+  return Object.fromEntries(Object.entries(d.cost).map(([r, n]) => [r, Math.ceil(n * k)])); };
 export function canAfford(s, id) {
-  return Object.entries(defOf(id).cost).every(([k, n]) => (k === 'gold' ? s.gold : s.supplies?.[k] || 0) >= n);
+  return Object.entries(costFor(s, id)).every(([k, n]) => (k === 'gold' ? s.gold : s.supplies?.[k] || 0) >= n);
 }
 // "30 gold, 3 Timber"
 export const costText = cost => Object.entries(cost).map(([k, n]) => `${n} ${k === 'gold' ? 'gold' : supplyName(k)}`).join(', ');
@@ -117,6 +121,8 @@ export function workAt(s, id, x, y, skip = null) {
   for (const n of buildings) {
     const nd = defOf(n.id), v = nd.boosts?.[id] ?? (n.id !== id ? nd.boosts?.['*'] : undefined);
     if (v) parts.push([nd.name, v]);
+    // Two of a kind side by side split the trade.
+    else if (n.id === id && d.crowded) parts.push([`another ${d.name}`, -d.crowded]);
   }
   for (const p of places) if (d.near?.[p.id]) parts.push([p.name, d.near[p.id]]);
   return { work: Math.max(0, 1 + parts.reduce((t, [, v]) => t + v, 0)), parts };
@@ -156,8 +162,9 @@ const nextUid = s => Math.max(uids, ...built(s).map(b => b.uid || 0)) + 1;
 export function build(s, id, x, y) {
   const d = defOf(id);
   if (!d || atMax(s, id) || !canAfford(s, id) || whyNot(s, x, y)) return false;
-  for (const [k, n] of Object.entries(d.cost)) { if (k === 'gold') s.gold -= n; else s.supplies[k] -= n; }
-  (s.buildings ||= []).push({ uid: uids = nextUid(s), id, x, y, prog: 0 });
+  const paid = costFor(s, id);
+  for (const [k, n] of Object.entries(paid)) { if (k === 'gold') s.gold -= n; else s.supplies[k] -= n; }
+  (s.buildings ||= []).push({ uid: uids = nextUid(s), id, x, y, prog: 0, ...(d.growth ? { paid } : {}) });
   return true;
 }
 export function moveBuilding(s, uid, x, y) {
@@ -170,7 +177,7 @@ export function moveBuilding(s, uid, x, y) {
 export function takeDown(s, uid) {
   const b = built(s).find(b => b.uid === uid);
   if (!b) return false;
-  for (const [k, n] of Object.entries(defOf(b.id).cost)) { if (k === 'gold') s.gold += n; else s.supplies[k] = (s.supplies[k] || 0) + n; }
+  for (const [k, n] of Object.entries(b.paid || defOf(b.id).cost)) { if (k === 'gold') s.gold += n; else s.supplies[k] = (s.supplies[k] || 0) + n; }
   s.buildings = built(s).filter(x => x !== b);
   return true;
 }

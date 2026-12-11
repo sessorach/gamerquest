@@ -277,3 +277,5 @@ Settled the core design, then built a first playable dungeon run.
 - Run buildings are now about 1% each with no limit, and boost each other
   when placed side by side in the fields. Fixed the guide text that stopped
   the game loading in the last commit.
+- Run buildings: smaller bonuses (0.5–2% each), each copy costs 15% more, and
+  two of a kind side by side work 10% worse.

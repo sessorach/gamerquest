@@ -25,7 +25,7 @@ const opts = () => Object.fromEntries(Object.keys(settings).map(k => [k, opt(k)]
 let settingsOpen = false;
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
-import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText } from './buildings.js';
+import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
@@ -1506,7 +1506,7 @@ $('modal').addEventListener('pointerover', e => {
 function tipFor(b) {
   if (b.dataset.qset) { const st = SETTINGS.find(x => x.key === b.dataset.qset), o = st?.options.find(x => x[0] === b.dataset.value); return o ? `<b>${esc(st.name)}: ${esc(o[1])}</b><div>${esc(o[2])}</div>` : ''; }
   if (b.dataset.qabs) return '<b>Auto abilities</b><div>Pick which abilities Auto uses, in what order, and when.</div>';
-  if (b.dataset.bldsel) { const d = defOf(b.dataset.bldsel); return `<b>${esc(d.name)}</b><div>${esc(d.desc)}</div><div class="muted">${esc(costText(d.cost))}${d.max ? ` · at most ${d.max}` : ' · build as many as you like'}</div>`; }
+  if (b.dataset.bldsel) { const d = defOf(b.dataset.bldsel); return `<b>${esc(d.name)}</b><div>${esc(d.desc)}</div><div class="muted">${esc(costText(costFor(G.save, b.dataset.bldsel)))}${d.max ? ` · at most ${d.max}` : ' · build as many as you like'}</div>`; }
   if (b.dataset.xptip) return classList(G.save).map(id => { const c = D.classes[id], p = xpProg(id);
     return `<div><span class="dot" style="background:${esc(c.color)}"></span> <b>${esc(c.name)} ${p.L}</b> <span class="muted">${p.max ? 'Max level' : `${p.into} of ${p.need} XP to level ${p.L + 1}`}</span></div>`; }).join('');
   if (b.dataset.ab || b.dataset.tipab) {
@@ -1798,7 +1798,7 @@ function buildBarHtml() {
   const kinds = available(s).map(([id, d]) => {
     const n = countOf(s, id), full = atMax(s, id), poor = !canAfford(s, id);
     return `<button class="chip bldchip" data-bldsel="${esc(id)}" ${full || poor ? 'disabled' : ''}><span class="dot" style="background:${esc(d.color)}"></span><b>${esc(d.name)}</b>
-      <span class="muted">${full ? `built${d.max > 1 ? ` ${n}/${d.max}` : ''}` : `${esc(costText(d.cost))}${n && d.max == null ? ` · ${n} up` : ''}`}</span></button>`;
+      <span class="muted">${full ? `built${d.max > 1 ? ` ${n}/${d.max}` : ''}` : `${esc(costText(costFor(s, id)))}${n && d.max == null ? ` · ${n} up` : ''}`}</span></button>`;
   }).join('');
   return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass. What's next to a building changes how well it works. ${tap} one you've built to move it. Buildings go out in the fields south of town, and once up they stay up. The town works each time you come home from a run.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div><div class="bldlist">${kinds}</div>`;
 }

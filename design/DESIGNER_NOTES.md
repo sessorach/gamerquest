@@ -2521,3 +2521,9 @@ The designer's list, all done:
   fields can't touch those: Trophy Wall lifts Dummies, Money Changer and Charm
   Seller lift each other, Bait Pit lifts Sheds, Dummy lifts the Training
   Yard, Money Changer lifts the Counting House, Lanterns lift everything.
+- **Run buildings limit themselves (designer decision).** Trimmed to 0.5% XP,
+  gold or magic find, 1% supplies, 1% monsters, 2% elite packs each. Each copy
+  of a kind costs 15% more than the last (`growth`, refunds what you paid), and
+  two of a kind side by side each work 10% worse (`crowded`). Packed well:
+  10 of a kind ≈ 7%, 20 ≈ 14%, 30 ≈ 21% (the 30th Money Changer costs about
+  490 Timber). No ceiling, just cost and layout.
