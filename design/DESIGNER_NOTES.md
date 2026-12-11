@@ -2547,3 +2547,15 @@ The designer's list, all done:
   settings came out no harder than the old layouts.
 - **Class buildings in the order you'd build them.** Tobin's class-building
   tab sorts by the latest dungeon whose supply the next level needs, then cost.
+- **Build onboarding and Tobin's class buildings (designer request).** When the
+  workshop goes up, a "New: Build" banner says how to build. The Build button
+  glows, and the town repeats the tip, until you open build mode once
+  (`save.seen.build`). The build bar shows a tile with a picture for each
+  building. Tobin's "In town" tab opens with a note that new classes come from
+  these buildings, then splits in two: "New classes" (unbuilt lots that bring
+  a teacher, each naming the class and the dungeon of its quest) and "For the
+  classes you have" (bonus lots and later levels). Cards name the dungeon a
+  missing supply comes from. The chain reads: Greyvein's Ore makes the old oak
+  (Druid quest in the Grove), Grove Heartwood makes the card den (Rogue quest
+  in the Underways), Cinderstone makes the chapterhouse (Paladin, Bastion), and
+  so on.
