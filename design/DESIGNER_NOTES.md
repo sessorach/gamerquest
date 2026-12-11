@@ -2572,3 +2572,13 @@ The designer's list, all done:
   (Run bonuses, Potions, Helpers, One of a kind), each with a count of what you
   can build and a one-line explanation. Buildings that aren't open yet show
   greyed after a dashed divider, saying which dungeon opens them.
+- **Training hall and dungeon list cues (designer request).** Same idea as the
+  build menus. Training hall: tabs show green counts (talent points to spend;
+  how many bar slots you could fill). The class list tags a class with Points
+  when you can spend a point in its tree, and "N for your bar" only while the
+  bar has an empty slot. A class's card lists its abilities, then a dashed
+  "Still to come" line and the locked ones, and tags the ones on your bar.
+  Talents you can add a point to now get the green edge. Dungeon list: the
+  dungeon you've opened but not cleared is tagged Next with the green edge;
+  dungeons with taken jobs say "N jobs here"; locked dungeons sit under a
+  dashed "Later" line.

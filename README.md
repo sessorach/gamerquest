@@ -287,3 +287,4 @@ Settled the core design, then built a first playable dungeon run.
   buildings are listed in the order you'd get to them.
 - Build onboarding: a banner and a glowing Build button until you first build; picture tiles in the build bar; Tobin's "In town" tab split into New classes (naming the class and quest dungeon) and bonuses for the classes you have.
 - Build menus: a "Later" divider for things needing supplies you can't reach yet, green marks on what you can afford, and tabs in the build bar with locked buildings shown greyed.
+- Training hall and dungeon list cues: Points and "for your bar" tags, a "Still to come" divider for abilities, green edges on talents you can take, a Next tag and job counts on dungeons, and a "Later" divider for locked ones.

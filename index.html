@@ -270,7 +270,9 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .qsep { display: flex; align-items: center; gap: 8px; margin: 16px 0 2px; color: var(--muted, #998); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; } .qsep::before, .qsep::after { content: ''; flex: 1; border-top: 1px dashed var(--line); } .qsep::before { flex: 0 0 12px; }
 .quest.ready { box-shadow: inset 3px 0 0 #9fdc8a; padding-left: 8px; }
 .bldtabs { margin: 6px 0 2px; } .bldabout { margin: 2px 0 0; } .bldsep { width: 1px; align-self: stretch; border-left: 1px dashed var(--line); margin: 0 4px; }
-.bldtile.ready { border-color: #9fdc8a88; } .bldtile.later { opacity: .35; } .brings { color: #ffd27a; }
+.bldtile.ready { border-color: #9fdc8a88; } .bldtile.later { opacity: .35; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; color: #e8d9b8; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; } .tag.new { color: #9fdc8a; border-color: #9fdc8a66; }
+.dungeon.ready { box-shadow: inset 3px 0 0 #9fdc8a; padding-left: 8px; } .tal.ready { box-shadow: inset 3px 0 0 #9fdc8a; } .brings { color: #ffd27a; }
 .needs { list-style: none; padding: 0; margin: 4px 0 10px; }
 .gset { padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; margin: 2px 0; } .gset.on { border-color: #e0a83a55; background: #e0a83a14; }
 .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 20px; } .qgrid .quest:first-of-type { border-top: 1px solid var(--line); }

@@ -199,15 +199,22 @@ function levelTag(d) {
   return L >= hi + (D.tuning.idleSafe ?? 5) ? '<span class="good">well under you</span>' : L >= lo ? 'your level' : '<span class="bad">above you</span>';
 }
 function dungeonsHtml() {
-  return Object.entries(D.dungeons).map(([id, d]) => {
-    const open = dungeonOpen(G.save, id), n = G.save.clears[id];
+  const s = G.save, ids = Object.keys(D.dungeons);
+  // Jobs you've taken that send you to a dungeon: quests, and bounties you haven't finished.
+  const jobs = id => Object.entries(s.quests || {}).filter(([q, v]) => v === 'active' && D.quests[q] && questDungeon(D.quests[q]) === id).length
+    + (s.bounties || []).filter(b => b.taken && b.dungeon === id && !(b.progress >= b.count)).length;
+  const card = id => {
+    const d = D.dungeons[id], open = dungeonOpen(s, id), n = s.clears[id], j = open ? jobs(id) : 0, next = open && !n;
     const sup = supplyOf(id), have = G.save.supplies?.[sup] || 0;
     const supLine = sup ? ` · drops <span style="color:${esc(D.buildings.supplies[sup].color)}">${esc(supplyName(sup))}</span>${have ? ` (you have ${have})` : ''}` : '';
     const facts = `Levels ${d.levels[0]}-${d.levels[1]}${open ? `, ${levelTag(d)}` : ''} · ${d.floors.length} floors${n ? ` · cleared ${n}×` : open ? ' · not cleared yet' : ''}${supLine}`;
-    return `<div class="dungeon ${open ? '' : 'locked'}"><div class="row"><b class="grow">${esc(d.name)}</b>
+    const tags = [next && '<span class="tag new">Next</span>', j && `<span class="tag">${j} job${j > 1 ? 's' : ''} here</span>`].filter(Boolean).join('');
+    return `<div class="dungeon ${open ? '' : 'locked'} ${next ? 'ready' : ''}"><div class="row"><b class="grow">${esc(d.name)}${tags}</b>
         ${open ? `<button data-enter="${esc(id)}">Set out</button>` : `<span class="muted small">Clear ${esc(D.dungeons[d.requires].name)} first</span>`}</div>
       <p class="muted small">${facts}</p>${open ? `<p class="small">${esc(d.blurb)}</p>` : ''}</div>`;
-  }).join('');
+  };
+  const open = ids.filter(id => dungeonOpen(s, id)), shut = ids.filter(id => !dungeonOpen(s, id));
+  return open.map(card).join('') + (shut.length ? `<div class="qsep"><span>Later</span></div>${shut.map(card).join('')}` : '');
 }
 
 // The market in two tabs: the potion stall, and the smith out back (once the forge is lit).
@@ -675,15 +682,24 @@ function hallHtml() {
     ? `<div class="hslot shut"><span class="muted small">Slot ${i + 1}</span><span class="muted small">Opens after your ${['first', 'second', 'third'][i]} dungeon clear</span></div>`
     : s.active[i] ? tile(s.active[i], `Slot ${i + 1}`, `<button class="x" data-unslot="${esc(s.active[i])}" title="Take out of the slot" aria-label="Take ${esc(D.classes[s.active[i]].name)} out">✕</button>`)
     : `<div class="hslot empty"><span class="muted small">Slot ${i + 1}</span><span class="muted">Empty. Pick a class from the list to fill it.</span></div>`)];
+  const L0 = levelFor(s.totalXp), total = pointsTotal(s, L0), live = treeIds(s), bar = abilities().map(a => a?.id), mineAb = computeStats(s).abilities;
+  // Cues on a class: a point you could spend in its tree, or abilities of its that aren't on your bar.
+  const canSpend = id => D.talents.trees[id] && live.includes(id) && tiersOf(id).some(t => t.some(x => !x.milestone && canAdd(s, id, x.id, total)));
+  // Only worth a cue while the bar has an empty slot: with three classes there's always more than it holds.
+  const gaps = BAR_SIZE - bar.filter(Boolean).length;
+  const offBar = id => gaps > 0 ? mineAb.filter(a => a.cls === id && !a.locked && !bar.includes(a.id)).length : 0;
   const list = ids.map(id => { const c = D.classes[id], i = s.active.indexOf(id);
     const tag = id === 'adventurer' ? 'always' : i >= 0 ? `slot ${i + 1}` : '';
+    const cues = [canSpend(id) && '<span class="tag new" title="You have talent points you can spend in this tree">Points</span>',
+      offBar(id) && `<span class="tag new" title="Your bar has room, and this class has abilities that aren't on it">${offBar(id)} for your bar</span>`].filter(Boolean).join('');
     return `<button class="hcls ${hallSel === id ? 'sel' : ''}" data-pick="${esc(id)}"><span class="dot" style="background:${esc(c.color)}"></span>
-      <span class="grow">${esc(c.name)} ${lvl(id)}</span>${tag ? `<span class="muted small">${tag}</span>` : ''}</button>`; }).join('');
+      <span class="grow">${esc(c.name)} ${lvl(id)}${cues}</span>${tag ? `<span class="muted small">${tag}</span>` : ''}</button>`; }).join('');
   const more = Object.keys(D.classes).some(id => id !== 'adventurer' && !s.unlocked.includes(id));
   const hint = s.unlocked.length ? `The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level.${more ? ' There are more classes to earn, out in the dungeons and from teachers in town.' : ''}`
     : "For now you're just an Adventurer. Clear the Goblin Warren and you'll get your first proper class.";
   const L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
-  const tabs = [['classes', 'Classes'], ['bar', 'Ability bar'], ['talents', `Talents and builds${left > 0 ? ` (${left})` : ''}`]];
+  const spare = mineAb.filter(a => !a.locked && !bar.includes(a.id)).length, openBar = BAR_SIZE - bar.filter(Boolean).length;
+  const tabs = [['classes', 'Classes'], ['bar', `Ability bar${spare && openBar ? ` <span class="good">${Math.min(spare, openBar)}</span>` : ''}`], ['talents', `Talents and builds${left > 0 ? ` <span class="good">${left}</span>` : ''}`]];
   const body = {
     classes: `<div class="hcols two"><div><h3>Classes</h3><div class="hlist">${list}</div><p class="muted small">${hint}</p></div>
       <div>${hallActions(hallSel)}${classCard(hallSel)}</div></div>`,
@@ -691,7 +707,7 @@ function hallHtml() {
     talents: `<div class="hcols two talentsTab"><div class="talents">${talentsHtml(L, hallSel)}</div><div class="hbuilds">${buildsHtml()}</div></div>`,
   }[hallTab];
   return `<div class="hslots">${slots.join('')}</div>
-    <div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${hallTab === id ? 'on' : ''}" data-htab="${id}">${esc(name)}</button>`).join('')}</div>
+    <div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${hallTab === id ? 'on' : ''}" data-htab="${id}">${name}</button>`).join('')}</div>
     ${body}`;
 }
 
@@ -924,7 +940,7 @@ function talentsHtml(charLvl, pick) {
           if (t.milestone) return `<div class="tal milestone ${open ? 'on' : ''}">
             <div class="row"><b class="grow">${esc(t.name)}</b><span class="rank">${open ? 'Yours' : 'Milestone'}</span></div>
             <p>${esc(t.desc)}</p><p class="muted small">Free once tier ${i + 1} opens.</p></div>`;
-          return `<div class="tal ${r ? 'on' : ''} ${t.highlight ? 'hl' : ''}">
+          return `<div class="tal ${r ? 'on' : ''} ${t.highlight ? 'hl' : ''} ${!idle && canAdd(s, tree, t.id, total) ? 'ready' : ''}">
             <div class="row"><b class="grow">${esc(t.name)}</b><span class="rank">${r} / ${t.ranks}</span></div>
             <p>${esc(t.desc)}${r && t.sum ? ` <span class="muted">(${esc(talentSum(t.sum, r))})</span>` : ''}</p>
             <div class="btns"><button data-tadd="${esc(key)}" ${!idle && canAdd(s, tree, t.id, total) ? '' : 'disabled'} aria-label="Add a point to ${esc(t.name)}">+</button>
@@ -1000,11 +1016,16 @@ function classCard(id) {
     <p class="muted small">${esc(c.role || '')}</p>
     ${c.passiveText ? `<p class="small"><b>Passive:</b> ${esc(c.passiveText)}</p>` : ''}
     <p class="small"><b>Stat growth</b></p><ul class="growth small">${statGrowth(c, L)}</ul>
-    <ul class="abil">${c.abilities.map(a => locked(a)
-      // Abilities still to come: greyed out, details on hover or tap.
-      ? `<li class="locked" title="${esc(desc(a))}"><details><summary><b>${esc(a.name)}</b>${spellTag(a)}
-          <span class="muted">${a.quest ? 'from a quest' : `at ${id === 'adventurer' ? 'character ' : ''}level ${a.level}`}</span></summary>${esc(desc(a))}</details></li>`
-      : `<li><b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${a.mana} mana · ${recharge(a)}</span><br>${esc(desc(a))}${nums(a) ? `<br><span class="nums">${esc(nums(a))}</span>` : ''}</li>`).join('')}</ul></div>`;
+    ${(() => {
+      const have = c.abilities.filter(a => !locked(a)), soon = c.abilities.filter(locked), bar = abilities().map(a => a?.id);
+      // Which of these are on your bar right now.
+      const off = a => mine(a) && bar.includes(a.id) ? ' <span class="tag">On your bar</span>' : '';
+      return `<ul class="abil">${have.map(a => `<li><b>${esc(a.name)}</b>${spellTag(a)}${off(a)} <span class="muted">${a.mana} mana · ${recharge(a)}</span><br>${esc(desc(a))}${nums(a) ? `<br><span class="nums">${esc(nums(a))}</span>` : ''}</li>`).join('')}</ul>
+        ${soon.length ? `<div class="qsep"><span>Still to come</span></div><ul class="abil">${soon.map(a =>
+          // Abilities still to come: greyed out, details on hover or tap.
+          `<li class="locked" title="${esc(desc(a))}"><details><summary><b>${esc(a.name)}</b>${spellTag(a)}
+            <span class="muted">${a.quest ? 'from a quest' : `at ${id === 'adventurer' ? 'character ' : ''}level ${a.level}`}</span></summary>${esc(desc(a))}</details></li>`).join('')}</ul>` : ''}`;
+    })()}</div>`;
 }
 
 // Drag gear in the cottage: from the stash or Saved items onto a slot to equip it
