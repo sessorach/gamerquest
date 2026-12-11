@@ -1040,7 +1040,7 @@
       },
       "forge": {
         "name": "Forge",
-        "cost": {"timber":8,"gold":120},
+        "cost": {"timber":8,"gold":600},
         "passive": {
           "burningPct": 0.1
         },
@@ -1354,67 +1354,67 @@
         "group": "adventure",
         "name": "Trail map",
         "desc": "Auto: hold F or the Auto button and you explore and fight by yourself until you let go.",
-        "cost": {"timber":4,"gold":50}
+        "cost": {"timber":4,"gold":300}
       },
       "journal": {
         "group": "adventure",
         "name": "Travel journal",
         "desc": "Saves your run partway: at every flight of stairs, and when you close the game. Without it, the game only saves when a run ends.",
-        "cost": {"ore":10,"gold":150},
+        "cost": {"ore":10,"gold":900},
         "requires": "workshop"
       },
       "autoab": {
         "group": "adventure",
         "name": "Practice dummy",
         "desc": "Auto uses the abilities you pick, in the order you pick them.",
-        "cost": {"timber":8,"gold":80},
+        "cost": {"timber":8,"gold":400},
         "requires": "auto"
       },
       "potrules": {
         "group": "adventure",
         "name": "Potion belt",
         "desc": "Auto drinks potions and reads Escape Scrolls at the Health and mana you choose. Without it, Auto never touches them.",
-        "cost": {"timber": 6, "gold": 60},
+        "cost": {"timber": 6, "gold": 400},
         "requires": "auto"
       },
       "autocond": {
         "group": "adventure",
         "name": "Tactics board",
         "desc": "Give each Auto ability conditions, like only under half Health or only with three enemies in sight.",
-        "cost": {"heartwood": 10, "gold": 150},
+        "cost": {"heartwood": 10, "gold": 900},
         "requires": "autoab"
       },
       "idle": {
         "group": "adventure",
         "name": "Waymarkers",
         "desc": "Idle mode: tap Auto once and it plays the whole dungeon by itself, stairs and all, and walks you home at the end.",
-        "cost": {"ore":12,"gold":250},
+        "cost": {"ore":12,"gold":900},
         "requires": "auto"
       },
       "repeat": {
         "group": "adventure",
         "name": "Signal bell",
         "desc": "Repeat: after a clear, Idle heads home and goes straight back into the same dungeon.",
-        "cost": {"heartwood": 15, "gold": 300},
+        "cost": {"heartwood": 15, "gold": 1800},
         "requires": "idle"
       },
       "ledger": {
         "group": "town",
         "name": "Build ledger",
         "desc": "Save and load builds (your classes, bar and talents) at the training hall.",
-        "cost": {"heartwood": 15, "gold": 200}
+        "cost": {"heartwood": 15, "gold": 1200}
       },
       "chest": {
         "name": "Storage chest",
         "desc": "Saved items in your cottage, for gear you mean to keep. Nothing in the chest is ever sold.",
         "holds": 20,
-        "cost": {"heartwood": 15, "gold": 150},
+        "cost": {"heartwood": 15, "gold": 900},
         "group": "cottage"
       },
       "shelves": {
         "name": "Sorting shelves",
         "desc": "Sort your stash and saved items by level, slot or rarity.",
-        "cost": {"heartwood": 20, "gold": 150},
+        "cost": {"heartwood": 20, "gold": 900},
         "group": "cottage"
       },
       "rack": {

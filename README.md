@@ -279,3 +279,5 @@ Settled the core design, then built a first playable dungeon run.
   the game loading in the last commit.
 - Run buildings: smaller bonuses (0.5–2% each), each copy costs 15% more, and
   two of a kind side by side work 10% worse.
+- Tobin's early upgrades cost 5–6× more gold; Idle is 900. The Grove drops
+  half as much Heartwood.

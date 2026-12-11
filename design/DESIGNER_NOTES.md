@@ -2527,3 +2527,9 @@ The designer's list, all done:
   two of a kind side by side each work 10% worse (`crowded`). Packed well:
   10 of a kind ≈ 7%, 20 ≈ 14%, 30 ≈ 21% (the 30th Money Changer costs about
   490 Timber). No ceiling, just cost and layout.
+- **Early gold costs ×5–6, less Heartwood (designer request).** Tobin's early
+  upgrades: Auto 300, Auto abilities 400, potion rules 400, forge 600,
+  journal 900, Idle 900, conditions 900, chest 900, shelves 900, Saved builds
+  1,200, Repeat 1,800 gold (plus their materials). Idle stays at 900, not 6×,
+  so it still lands around the hour mark (simulated median 58 minutes).
+  Thornwick Grove's supplyRate halved to 0.3: about 9–12 Heartwood a clear.

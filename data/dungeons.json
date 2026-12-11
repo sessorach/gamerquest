@@ -52,7 +52,7 @@
     "name": "Thornwick Grove",
     "levels": [26, 37],
     "length": 12, "xp": 0.1,
-    "supplyRate": 0.6,
+    "supplyRate": 0.3,
     "potionRate": 0.3,
     "requires": "mine",
     "map": "forest",
