@@ -479,7 +479,7 @@ function guideHtml() {
       'A Burning enemy takes damage every turn until the fire goes out, and a dazed one loses its next turn. Rooted enemies can\'t move, though they\'ll still hit you if you\'re standing next to them. Bleeding takes a little Health every turn for a few turns.',
       'Elites have a name, a couple of special powers and a few followers of their own kind. Short of the boss, they\'re the toughest thing on a floor, and they drop better loot to match.'])
     + sec('Gear', [
-      'You can change gear for free whenever your bag is open. The dungeon waits.',
+      'You can change gear for free whenever your bag is open. Nothing in the dungeon moves until you close it.',
       'You may put a spare one-handed weapon in your off hand. If you do, every basic attack and weapon ability hits twice, the second time with the off hand for 40% of its damage. Each hit rolls its own crit, but armor counts against each one as well, so two small hits do less to a well-armored enemy than one big one.',
       'A two-handed weapon takes both hands. Greataxes and mauls land one much bigger hit, staves are for casters, and a tome in the off hand is a smaller dose of what a staff does. A bow turns your basic attack into a shot at any enemy you can see within range, as long as no wall or bush is in the way.',
       'Gear comes as normal, magic, rare or unique. The smith at the market (once Tobin has his forge going again) doesn\'t keep a shelf. You pick a slot and pay, and he brings out whatever he\'s got for it, at the same price every time and with better odds than a drop.',
@@ -508,7 +508,7 @@ function guideHtml() {
       'Your own buildings go out in the fields south of town, where trees and a pond get in the way. You can pick one up and move it for free whenever you like, but you can\'t take it down, so think before you build a fifth garden.',
       'The town proper has its own lots, one for each class: the barracks, the library, the chapel, the forge, the old oak, the Guild Hall and the rest. Tobin builds those at his workshop. Each one brings that class\'s teacher if they\'re not in town already, and gives you a small bonus for as long as it stands.',
       'Every lot can be built up twice more. The second level costs a stack of that class\'s own dungeon supply and some gold, and doubles the bonus. The third costs more, plus Relics from the Deepvault and Void Shards from the Hollow Gate, triples the bonus, and gets the teacher to offer the class\'s capstone trial: a clear of the Hollow Gate with a condition attached.',
-      'The town gets on with things each time you come home from a run, however the run ended. Gardens grow potions and the Counting House pays interest. Some change your runs a little each: Training Dummies add 1% XP, Money Changers 1% gold, Scavenger\'s Sheds 2% supplies and Charm Sellers 1% magic find. Bait Pits crowd every floor and Trophy Walls bring more elite packs. Each helps one of the others when they stand side by side, so a good field is a puzzle. Others change how you play. The Training Yard teaches your benched classes, the Watchtower keeps an Idle Repeat chain going past a fall, and the Guild Hall has teachers for classes you won\'t find in any dungeon.'])
+      'Each time you come home from a run, however it ended, the town does its work. Gardens grow potions, and the Counting House pays interest. Some buildings change your runs a little: each Training Dummy adds 0.5% XP, each Money Changer 0.5% gold, each Scavenger\'s Shed 1% supplies and each Charm Seller 0.5% magic find. With Bait Pits you meet more monsters on every floor, and with Trophy Walls more elite packs. Each of these helps one of the others when they stand side by side, so laying out a field is a small puzzle. Every copy costs more than the last, and two the same side by side work a little worse. A few change how you play: with a Training Yard your benched classes earn XP, with a Watchtower an Idle Repeat chain carries on past a fall, and the Guild Hall has teachers for classes you won\'t find in any dungeon.'])
     + sec('Saving', [
       'The game saves in town and whenever a run ends. Close it partway through a dungeon and that run is gone, along with anything you found in it. Tobin\'s travel journal changes that: with it, the run is saved at every flight of stairs and whenever you close the game, and you pick up where you left off. To switch characters or delete one, use Save slots in town.']) + `</div>`;
 }
@@ -1592,7 +1592,7 @@ function tipFor(b) {
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found, as long as no enemies are in sight.';
     return `<b>${esc(c.name)}</b><div>${esc(what)}</div>`; }
-  if (b.dataset.bag) return '<b>Bag</b><div>What you have equipped and what you\'ve found. Swap gear freely; the dungeon waits while it\'s open.</div>';
+  if (b.dataset.bag) return '<b>Bag</b><div>What you have equipped and what you\'ve found. Swap gear freely; nothing in the dungeon moves while it\'s open.</div>';
   if (b.dataset.auto) return `<b>Auto</b><div>${idling() ? 'Tap it' : 'Hold it down'} to play on autopilot: walk to the nearest enemy in sight and fight it, or with none in sight, explore the nearest place you haven\'t been. Once the floor is explored and picked clean, it walks you to the stairs. ${idling() ? ' Idle mode: tap once to start and again to stop. It takes the stairs and the way home by itself, and any other key stops it.' : 'Let go to stop.'}${opt('auto') === 'careful' ? ' With an enemy in sight it takes one turn per press (Careful, in the Menu).' : ''}${opt('autoAb') === 'on' ? ' It uses the abilities on your Auto abilities list first.' : ''}</div>`;
   if (b.dataset.wait) return '<b>Wait</b><div>Let a turn go by. Waiting doesn\'t bring back Health or mana, so it\'s mostly for letting enemies come to you.</div>';
   return '';
@@ -1990,7 +1990,7 @@ $('modal').addEventListener('click', e => {
 });
 
 // ---- the bag: what you're wearing and what you've found, mid-run ----
-// A full page. The dungeon waits while it's open, and swapping gear is free.
+// A full page. Nothing in the dungeon moves while it's open, and swapping gear is free.
 
 let bagSel = null;
 function openBag() {

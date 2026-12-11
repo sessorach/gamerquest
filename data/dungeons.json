@@ -236,7 +236,7 @@
     "map": "void",
     "size": [50, 34],
     "rooms": 11,
-    "blurb": "Whatever the seals held shut, on the far side of the abbey. The Patron got here first.",
+    "blurb": "Whatever the seals held shut is here, on the far side of the abbey. The Patron got here first.",
     "floors": [
       { "monsters": 8, "spawn": { "voidling": 3, "wraith": 2 }, "gold": 3, "items": 2, "style": "hollow" },
       { "monsters": 8, "spawn": { "voidling": 3, "wraith": 2 }, "gold": 3, "items": 2, "style": "hollow" },

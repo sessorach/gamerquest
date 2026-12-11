@@ -25,7 +25,7 @@
       "objectives": [
         {"kind": "return", "npc": {"name": "Shaken Peddler", "glyph": "p", "color": "#d0b080"}, "item": "Wares Bundle", "count": 3, "offer": "\"Bandits jumped me and kicked my wares into the brush. Three bundles, all over this stretch of wood.\"", "thanks": "\"That's my whole stock back. Take something for the trouble.\""},
         {"kind": "slay", "npc": {"name": "Woodcutter", "glyph": "w", "color": "#b09070"}, "elite": "Greymuzzle", "powers": 1, "pay": 1.6, "offer": "\"An old wolf's been taking my goats. Grey round the muzzle and smarter than the rest. It's out here somewhere.\"", "thanks": "\"Greymuzzle's gone? Then my goats can sleep tonight. So can I.\""},
-        {"kind": "cache", "item": "Bandit Stash", "key": "Stash Key", "text": "A buried strongbox, half dug up, with bandit marks scratched on the lid."}
+        {"kind": "cache", "item": "Bandit Stash", "key": "Stash Key", "text": "Someone half dug up this buried strongbox. There are bandit marks scratched on the lid."}
       ]
     },
     "mine": {
@@ -38,7 +38,7 @@
       "rewards": { "hunt": { "xp": 130, "gold": 50 }, "clear": { "xp": 250, "gold": 90 }, "objective": { "xp": 100, "gold": 40 } },
       "objectives": [
         {"kind": "return", "npc": {"name": "Trapped Miner", "glyph": "m", "color": "#c0a080"}, "item": "Lost Pickaxe", "offer": "\"Dropped my pick when the ground started moving. Can't dig out without it.\"", "thanks": "\"That's mine, sure enough. Now I can get out. Here.\""},
-        {"kind": "home", "item": "Ore Sample", "count": 4, "text": "A labelled ore sample, part of someone's survey. The assay office will want the full set."},
+        {"kind": "home", "item": "Ore Sample", "count": 4, "text": "It's a labelled ore sample from someone's survey. The assay office will want the full set."},
         {"kind": "slay", "elite": "the Foreman", "powers": 2, "pay": 1.8, "text": "A kobold in a stolen hard hat has been giving orders down here."}
       ]
     },
@@ -62,7 +62,7 @@
       "clear": { "name": "Shut the Market", "why": "The Fence has a new face and the same business. Close it down again." },
       "rewards": { "hunt": { "xp": 310, "gold": 120 }, "clear": { "xp": 595, "gold": 215 }, "objective": { "xp": 235, "gold": 95 } },
       "objectives": [
-        {"kind": "cache", "item": "Thieves' Lockbox", "key": "Lockpick Ring", "text": "A thieves' lockbox, stuffed into a gap in the brick."},
+        {"kind": "cache", "item": "Thieves' Lockbox", "key": "Lockpick Ring", "text": "Someone stuffed a thieves' lockbox into a gap in the brick."},
         {"kind": "return", "npc": {"name": "Robbed Merchant", "glyph": "m", "color": "#d0b090"}, "item": "Stolen Ledger", "offer": "\"They took my ledger. Everything I'm owed is in it. It's down here with them, somewhere on this level.\"", "thanks": "\"My ledger. I could kiss you. I won't. Here's your fee.\""},
         {"kind": "slay", "elite": "Slick Wendel", "powers": 2, "pay": 1.8, "text": "Wanted posters for Slick Wendel are tacked to every pipe."}
       ]
@@ -88,7 +88,7 @@
       "rewards": { "hunt": { "xp": 530, "gold": 205 }, "clear": { "xp": 1020, "gold": 370 }, "objective": { "xp": 410, "gold": 165 } },
       "objectives": [
         {"kind": "return", "npc": {"name": "Deserter", "glyph": "d", "color": "#b0a090"}, "item": "Regimental Badge", "count": 3, "offer": "\"I left my unit's badges behind when I ran. Three of them. I want to give them to the families.\"", "thanks": "\"All three. Thank you. I'll take them home myself.\""},
-        {"kind": "cache", "item": "Paymaster's Chest", "key": "Paymaster's Key", "text": "The garrison's pay chest, still locked."}
+        {"kind": "cache", "item": "Paymaster's Chest", "key": "Paymaster's Key", "text": "It's the garrison's pay chest, and it's still locked."}
       ]
     },
     "fen": {
@@ -100,7 +100,7 @@
       "rewards": { "hunt": { "xp": 655, "gold": 255 }, "clear": { "xp": 1265, "gold": 455 }, "objective": { "xp": 505, "gold": 200 } },
       "objectives": [
         {"kind": "hunt", "npc": {"name": "Eel Fisher", "glyph": "f", "color": "#90b0a0"}, "pay": 1.3, "offer": "\"Can't fish with the {monsters} about. Get rid of {count} and I'll pay what I can.\"", "thanks": "\"That's quieter. Here, and take an eel if you like. No? Your loss.\""},
-        {"kind": "home", "item": "Drowned Bell", "count": 3, "text": "A small church bell, green with fen water. The chapel lost three of them in the flood."}
+        {"kind": "home", "item": "Drowned Bell", "count": 3, "text": "A small church bell gone green from the fen water. The chapel lost three of them in the flood."}
       ]
     },
     "spire": {
@@ -124,7 +124,7 @@
       "rewards": { "hunt": { "xp": 915, "gold": 350 }, "clear": { "xp": 1755, "gold": 630 }, "objective": { "xp": 700, "gold": 280 } },
       "objectives": [
         {"kind": "return", "npc": {"name": "Snowbound Courier", "glyph": "c", "color": "#c0d8f0"}, "item": "Mail Satchel", "offer": "\"Lost the mail in a drift. People are waiting on those letters.\"", "thanks": "\"Every letter dry, somehow. The pass owes you one.\""},
-        {"kind": "cache", "item": "Frozen Cache", "key": "Ice-Rimed Key", "text": "A traveller's cache, frozen shut and locked."}
+        {"kind": "cache", "item": "Frozen Cache", "key": "Ice-Rimed Key", "text": "A traveller left this cache here. It's frozen shut, and locked."}
       ]
     },
     "deepvault": {
@@ -134,8 +134,8 @@
       "clear": { "name": "Empty the Vault", "why": "The Patron's Keeper has been rebuilt, somehow." },
       "rewards": { "hunt": { "xp": 1040, "gold": 400 }, "clear": { "xp": 2000, "gold": 720 }, "objective": { "xp": 800, "gold": 320 } },
       "objectives": [
-        {"kind": "cache", "item": "Vault Coffer", "key": "Coffer Key", "pay": 1.2, "text": "A coffer from the vault's own collection, sealed with a lock and a warning."},
-        {"kind": "home", "item": "Vault Ledger Leaf", "count": 4, "text": "A leaf from the vault's ledger, naming someone called the Patron. The Scholar will want all of them."}
+        {"kind": "cache", "item": "Vault Coffer", "key": "Coffer Key", "pay": 1.2, "text": "This coffer is from the vault's own collection. It's sealed with a lock and a warning."},
+        {"kind": "home", "item": "Vault Ledger Leaf", "count": 4, "text": "This leaf from the vault's ledger names someone called the Patron. The Scholar will want all of them."}
       ]
     },
     "gate": {
@@ -157,15 +157,15 @@
     {"kind": "home", "item": "Sealed Letter", "text": "A sealed letter addressed to the mill. It's made it this far, so you might as well get it home."},
     {"kind": "return", "npc": {"name": "Fretful Herbalist", "glyph": "h", "color": "#9ad07a"}, "item": "Dried Bundle", "count": 4, "offer": "\"My satchel tore on the way in and I've left a trail of herbs across this whole floor. Four bundles. I'd get them myself, but, well. Look at me.\"", "thanks": "\"All four! You're a saint. Take this, and maybe keep a sprig for yourself.\""},
     {"kind": "return", "npc": {"name": "Hired Porter", "glyph": "p", "color": "#c0a070"}, "item": "Dropped Crate", "count": 3, "offer": "\"Three crates, and I've lost every one of them. The boss is going to have my head. They're on this floor, I know that much.\"", "thanks": "\"That's all three. You've saved my job, and maybe my neck. Here.\""},
-    {"kind": "home", "item": "Torn Journal Page", "count": 5, "pay": 1.5, "text": "A page from someone's journal, the handwriting going shakier near the bottom. There are more scattered around. Somebody in town will want the whole thing."},
-    {"kind": "home", "item": "Scattered Coin Purse", "count": 3, "text": "A coin purse, split open, with Millbrook's mint mark on the coins. There are others lying about. The bank will pay to have them back."},
+    {"kind": "home", "item": "Torn Journal Page", "count": 5, "pay": 1.5, "text": "It's a page from someone's journal, and the handwriting gets shakier near the bottom. There are more scattered around. Somebody in town will want the whole thing."},
+    {"kind": "home", "item": "Scattered Coin Purse", "count": 3, "text": "Someone split this coin purse open, and the coins in it have Millbrook's mint mark. There are others lying about. The bank will pay to have them back."},
     {"kind": "slay", "npc": {"name": "Limping Sellsword", "glyph": "s", "color": "#d0a090"}, "elite": "Old Scar", "powers": 1, "pay": 1.6, "offer": "\"There's a {monster} down here bigger than the rest. Old Scar, I call it, on account of what it gave me. Put it down and I'll split my pay with you.\"", "thanks": "\"Old Scar's dead? Then I can walk out of here. Half's yours, like I said.\""},
     {"kind": "slay", "npc": {"name": "Grieving Brother", "glyph": "b", "color": "#b0b0c8"}, "elite": "the One-Eyed {monster}", "powers": 2, "pay": 2, "offer": "\"It took my sister's sword when it took her. I can't fight it. You can. The One-Eyed {monster}, on this floor. Please.\"", "thanks": "\"Then it's done. Thank you. I'll take her sword home to our mother.\""},
-    {"kind": "slay", "elite": "the Packleader", "powers": 1, "pay": 1.4, "text": "Claw marks on every wall, all the same size."},
+    {"kind": "slay", "elite": "the Packleader", "powers": 1, "pay": 1.4, "text": "There are claw marks on every wall, all the same size."},
     {"kind": "hunt", "npc": {"name": "Twitchy Scout", "glyph": "s", "color": "#a0c0a0"}, "pay": 1.2, "offer": "\"I need to get through this floor and the {monsters} keep finding me. Thin them out, {count} of them, and I'll pay you for it.\"", "thanks": "\"That should do it. I'll be gone before the rest notice. Here's your pay.\""},
     {"kind": "hunt", "npc": {"name": "Bored Naturalist", "glyph": "n", "color": "#c8c8a0"}, "pay": 1.2, "offer": "\"I'm cataloguing the {monsters} on this floor, but they won't hold still. Bring down {count} and I'll take my notes off what's left.\"", "thanks": "\"Fascinating. Horrible, but fascinating. You've earned this.\""},
-    {"kind": "cache", "item": "Smuggler's Strongbox", "key": "Smuggler's Key", "pay": 1, "text": "A heavy strongbox, padlocked and bolted to the floor."},
-    {"kind": "cache", "item": "Iron-Bound Chest", "key": "Iron Key", "pay": 1, "text": "A chest bound in iron, with a keyhole the size of your thumb."},
-    {"kind": "cache", "item": "Forgotten Footlocker", "key": "Brass Key", "pay": 1, "text": "An old soldier's footlocker, still locked after all this time."}
+    {"kind": "cache", "item": "Smuggler's Strongbox", "key": "Smuggler's Key", "pay": 1, "text": "Someone padlocked this heavy strongbox and bolted it to the floor."},
+    {"kind": "cache", "item": "Iron-Bound Chest", "key": "Iron Key", "pay": 1, "text": "This chest is bound in iron, and its keyhole is the size of your thumb."},
+    {"kind": "cache", "item": "Forgotten Footlocker", "key": "Brass Key", "pay": 1, "text": "This old soldier's footlocker is still locked after all this time."}
   ]
 }

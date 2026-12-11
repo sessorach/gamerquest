@@ -276,7 +276,7 @@
         "burningPct": 0.1,
         "crit": 0.03
       },
-      "desc": "Warm to the touch, and warmer the closer you get to something on fire."
+      "desc": "It's warm to the touch, and warmer the closer you get to something on fire."
     },
     "cleaver": {
       "name": "Chief's Cleaver",
@@ -293,7 +293,7 @@
           "p": 4
         }
       },
-      "desc": "The Goblin Chief's own axe. Still a bit sticky."
+      "desc": "This is the Goblin Chief's own axe. It's still a bit sticky."
     },
     "martyr": {
       "name": "Martyr's Shroud",
@@ -319,7 +319,7 @@
           "h": 6
         }
       },
-      "desc": "Still smoking, faintly. Better not to ask what's burning in there."
+      "desc": "It's still smoking, faintly. Better not to ask what's burning in there."
     },
     "emberstaff": {
       "name": "Emberwood Staff",
@@ -332,7 +332,7 @@
         },
         "spellblade": 1
       },
-      "desc": "Charred black and still warm all the way through. Whoever carried it last didn't make it out of the catacombs."
+      "desc": "It's charred black and still warm all the way through. Whoever carried it last didn't make it out of the catacombs."
     }
   },
   "dropChance": 0.087,

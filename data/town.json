@@ -54,7 +54,7 @@
         21
       ],
       "color": "#d8c8a8",
-      "blurb": "Home. Your equipped gear, and everything you've dragged back from the dungeons."
+      "blurb": "Your home. Your equipped gear is here, with everything you've dragged back from the dungeons."
     },
     {
       "id": "hall",
@@ -96,7 +96,7 @@
         7
       ],
       "color": "#d8a060",
-      "blurb": "Work for adventurers. Most of it pays.",
+      "blurb": "There's work here for adventurers, and most of it pays.",
       "needs": "board",
       "unbuilt": "An empty post where a job board ought to be. Tobin the carpenter could put one up, given the nails."
     },
@@ -128,7 +128,7 @@
         7
       ],
       "color": "#c8a070",
-      "blurb": "How to play, for anyone who skipped straight to the dungeons."
+      "blurb": "Read it if you skipped straight to the dungeons and want to know how things work."
     },
     {
       "id": "dungeons",
@@ -156,7 +156,7 @@
         19
       ],
       "color": "#e07a3a",
-      "blurb": "The smith's forge, lit again. The smith takes orders at the market, and the Hooded Pyromancer likes the heat.",
+      "blurb": "The smith's forge is lit again. The smith takes orders at the market, and the Hooded Pyromancer likes the heat.",
       "needs": "forge",
       "unbuilt": "A cold forge behind the market. Tobin could get it going again.",
       "landmark": true
@@ -207,9 +207,9 @@
         20
       ],
       "color": "#c8a0e8",
-      "blurb": "Teachers who don't go down dungeons. Walk in to see who'll take you on, and what they want first.",
+      "blurb": "Teachers who don't go down dungeons work here. Walk in to see who'll take you on, and what they want first.",
       "needs": "guildhall",
-      "unbuilt": "An empty plot with a sign: Guild Hall, coming soon. It says that on most plots in Millbrook.",
+      "unbuilt": "There's a sign on this empty plot saying the Guild Hall is coming soon. Most plots in Millbrook have one like it.",
       "landmark": true
     },
     {
@@ -241,7 +241,7 @@
         20
       ],
       "color": "#80c8e8",
-      "blurb": "A tower of a shed with a hole in the roof, on purpose. Ilse watches the sky from it.",
+      "blurb": "It's a shed built like a tower, with a hole in the roof on purpose. Ilse watches the sky from it.",
       "needs": "observatory",
       "unbuilt": "A flat patch with a good view of the sky. Tobin has plans.",
       "landmark": true
@@ -291,7 +291,7 @@
       ],
       "needs": "barracks",
       "landmark": true,
-      "blurb": "The town watch's barracks. The Guard Captain drills anyone who'll stand still for it.",
+      "blurb": "The town watch lives here. The Guard Captain drills anyone who'll stand still for it.",
       "unbuilt": "A trampled yard by the Guard Captain's post. Tobin could put up barracks.",
       "w": 1,
       "h": 1
@@ -307,7 +307,7 @@
       ],
       "needs": "library",
       "landmark": true,
-      "blurb": "Shelves, a reading lamp and a Scholar who keeps his notebook chained to the desk.",
+      "blurb": "There are shelves, a reading lamp and a Scholar who keeps his notebook chained to the desk.",
       "unbuilt": "An empty plot. The Wandering Scholar has opinions about what should go on it.",
       "w": 1,
       "h": 1
@@ -400,7 +400,7 @@
           "Don't bring me goblin cutlery. I mean it."
         ],
         "jobboard": [
-          "Four more Scrap. Same goblins, same Warren.",
+          "Four more Scrap, from the same goblins in the same Warren.",
           "Once that board's up, you'll never be short of work. Or of people telling you what to do."
         ]
       },
@@ -1406,7 +1406,7 @@
       },
       "chest": {
         "name": "Storage chest",
-        "desc": "Saved items in your cottage, for gear you mean to keep. Nothing in the chest is ever sold.",
+        "desc": "Adds Saved items to your cottage, for gear you mean to keep. Nothing in the chest is ever sold.",
         "holds": 20,
         "cost": {"heartwood": 15, "gold": 900},
         "group": "cottage"
@@ -1479,7 +1479,7 @@
         },
         "requires": "deed1",
         "group": "town",
-        "desc": "The woodlot below the south meadow. Same landholder, steeper price."
+        "desc": "Buys the woodlot below the south meadow. It's the same landholder, and he's charging more."
       },
       "deed3": {
         "name": "Deed to the far meadow",
@@ -1488,7 +1488,7 @@
         },
         "requires": "deed1",
         "group": "town",
-        "desc": "The meadow beside the south meadow, at the far side of the fields, cleared and fenced."
+        "desc": "Buys the meadow beside the south meadow, at the far side of the fields, and has it cleared and fenced."
       },
       "deed4": {
         "name": "Deed to the far woodlot",
@@ -1497,7 +1497,7 @@
         },
         "requires": "deed3",
         "group": "town",
-        "desc": "The woodlot below the far meadow, and the last land south of town. He knows you want it."
+        "desc": "Buys the woodlot below the far meadow, the last land south of town. He knows you want it."
       },
       "enchanter": {
         "name": "Enchanter's bench",
