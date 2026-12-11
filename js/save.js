@@ -34,6 +34,7 @@ export function newSave() {
     name: '', // picked at your cottage, which has a ! until you have one
     look: 0, // which of the sprites in sprites.looks is you
     gold: 0,
+    townLayout: 2, // 2: the fields are south of town, not east
     potions: { health: 4, mana: 1, escape: 0 }, // no gold to start, so the potions the old 30 gold bought come with you
     xp: { adventurer: 0 },
     totalXp: 0,
@@ -110,6 +111,17 @@ export function loadSave(n = slot) {
       m.upgrades ||= [];
       for (const [u, qs] of Object.entries(lots)) if (!m.upgrades.includes(u) && qs.some(q => m.quests?.[q])) m.upgrades.push(u);
       if (m.buildings?.some(b => b.id === 'guildhall')) { m.buildings = m.buildings.filter(b => b.id !== 'guildhall'); if (!m.upgrades.includes('guildhall')) m.upgrades.push('guildhall'); }
+      // The fields moved from east of town to below it. Old fields were 11 wide (x 30-40):
+      // their top half (rows 1-7) goes to the left of the new fields, the bottom half
+      // (rows 8-15) to the right, so neighbours mostly stay neighbours. Anything that
+      // lands somewhere it can't stand is moved by fixOverlaps when the town loads.
+      if ((s.townLayout || 1) < 2) {
+        for (const b of m.buildings || []) {
+          if (b.x >= 30 && b.x <= 40) { if (b.y <= 7) { b.x -= 29; b.y += 16; } else { b.x -= 16; b.y += 9; } }
+          else if (b.x > 40) { b.x = 1; b.y = 24; }
+        }
+        m.townLayout = 2;
+      }
       // Quest items used to be kept in the save; one brought home means its quest is finished.
       if (s.qitems?.notebook && m.quests.scholar === 'active') m.quests = { ...m.quests, scholar: 'ready' };
       delete m.qitems;

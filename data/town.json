@@ -6,23 +6,40 @@
     13
   ],
   "map": [
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "TTT_____TT______T_______#,#TTT...........11111133333T",
-    "TT_________TT____________,__TT......T....111T1133333T",
-    "T______T___T____________,,___T...TT......11111133T33T",
-    "T_______________________,____TT..T.......111111T3333T",
-    "T___TT_______T_________,,___TT...........1T111133333T",
-    "T____T_________________,___T_T........TT.111111333T3T",
-    "TT_______________,,,,,,,_____T........T..11111133333T",
-    "TT_____________,,,_____,____TT...........22222244444T",
-    "T______________,______,,_____T.T.........22222T44444T",
-    "T###_##__,,,,,,,___TT_,___TT_T.TT...~~..T22T22244444T",
-    "T_____#,,,_____,______,____T_T......~~...222222444T4T",
-    "T_____#,_______,,,,___,______T.......~...2222224T444T",
-    "T___,,,,_________~~~__,,,,,,,,,,,......T.2222224444TT",
-    "TT________TT____~~~~~_,_____TT....TT.....222T2244444T",
-    "TTT_________TT________,____TTT...........22222244444T",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTT_____TT______T_______#,#TTT",
+    "TT_________TT____________,__TT",
+    "T______T___T____________,,___T",
+    "T_______________________,____T",
+    "T___TT_______T_________,,___TT",
+    "T____T_________________,___T_T",
+    "TT_______________,,,,,,,_____T",
+    "TT_____________,,,_____,____TT",
+    "T______________,______,,_____T",
+    "T###_##__,,,,,,,___TT_,___TT_T",
+    "T_____#,,,_____,______,____T_T",
+    "T_____#,_______,,,,___,______T",
+    "T___,,,,_________~~~__,,,,,,,T",
+    "TT________TT____~~~~~_,_____TT",
+    "TTT_________TT________,____TTT",
+    "TTTTTTTT..TTTTT.TTTTTT,TTT.TTT",
+    "T.....................,......T",
+    "T......T.......T.............T",
+    "T...TT.........TT...~~..T....T",
+    "TT..T...............~~.......T",
+    "T....................~.......T",
+    "T........TT............T.....T",
+    "T........T........TT.........T",
+    "T............................T",
+    "T1111111111111133333T33333333T",
+    "T1111T1111111T133333333333333T",
+    "T1111111111T11133333333333333T",
+    "T11111111111111333333333T3333T",
+    "T2222222222222244444444444T44T",
+    "T22T2222222222244444444444444T",
+    "T2T22222222222244T44444444444T",
+    "T22222222T2222244444444444444T",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "places": [
     {
@@ -1481,39 +1498,39 @@
         "group": "cottage"
       },
       "deed1": {
-        "name": "Deed to the north meadow",
+        "name": "Deed to the west meadow",
         "cost": {
           "gold": 3000
         },
         "group": "town",
-        "desc": "Buys the meadow past the east fields off the old landholder. Clears it so you can build there."
+        "desc": "Buys the meadow below the fields off the old landholder. Clears it so you can build there."
       },
       "deed2": {
-        "name": "Deed to the south meadow",
+        "name": "Deed to the west woodlot",
         "cost": {
           "gold": 8000
         },
         "requires": "deed1",
         "group": "town",
-        "desc": "The meadow below the first. Same landholder, steeper price."
+        "desc": "The woodlot below the west meadow. Same landholder, steeper price."
       },
       "deed3": {
-        "name": "Deed to the north woodlot",
+        "name": "Deed to the east meadow",
         "cost": {
           "gold": 20000
         },
         "requires": "deed1",
         "group": "town",
-        "desc": "The woodlot at the far edge of town, cleared and fenced."
+        "desc": "The meadow beside the first, below the fields, cleared and fenced."
       },
       "deed4": {
-        "name": "Deed to the south woodlot",
+        "name": "Deed to the east woodlot",
         "cost": {
           "gold": 45000
         },
         "requires": "deed3",
         "group": "town",
-        "desc": "The last of the land east of town. He knows you want it."
+        "desc": "The last of the land south of town. He knows you want it."
       },
       "enchanter": {
         "name": "Enchanter's bench",

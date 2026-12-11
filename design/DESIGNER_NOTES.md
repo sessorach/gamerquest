@@ -2409,3 +2409,10 @@ The designer's list, all done:
   did (rarity price plus 0.8 per item level, halved, at least 1 gold). Selling
   was about 60% of income, so total gold income drops to roughly 70% of the
   table in BALANCE_BASELINE.md, about 5,000–9,000 an hour late on.
+- **Fields below town (designer request: keep the map more square).** The
+  building fields and the four deed plots now sit south of the town proper,
+  through gaps in the tree line, so the town map is 30 by 34 instead of 53
+  by 17. Deeds: west meadow (3,000), west woodlot (8,000), east meadow
+  (20,000), east woodlot (45,000). Old saves move their buildings over: the
+  top half of the old east fields becomes the left of the new fields and the
+  bottom half the right, so neighbours mostly stay neighbours (`townLayout: 2`).

@@ -64,7 +64,7 @@ export function fixOverlaps(s) {
 export function whyNot(s, x, y, skip = null) {
   const T = town(), ch = rowsFor(s)[y]?.[x];
   if (x < 0 || y < 0 || x >= W() || y >= H()) return 'Off the edge of town.';
-  if (ch !== '.') return ch === ',' ? 'Keep the path clear.' : ch === '_' ? 'Not in the town proper. Build out in the fields, east of town.' : ch === 'w' ? 'Not your land yet. Tobin sells the deed.' : 'Only on open grass.';
+  if (ch !== '.') return ch === ',' ? 'Keep the path clear.' : ch === '_' ? 'Not in the town proper. Build out in the fields, south of town.' : ch === 'w' ? 'Not your land yet. Tobin sells the deed.' : 'Only on open grass.';
   if (fixedBlocks().has(`${x},${y}`)) return 'Something already stands there.';
   const [sx, sy] = T.start;
   if (x === sx && y === sy) return 'That\'s where you come home to.';

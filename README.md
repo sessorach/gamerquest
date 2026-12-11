@@ -253,3 +253,4 @@ Settled the core design, then built a first playable dungeon run.
   The enchanter's bench lets the smith rework one bonus on equipped gear, for
   a price that climbs by half each time.
 - Gear sells for half what it used to.
+- The building fields and deed land moved from east of town to below it, so the town map is closer to square.
