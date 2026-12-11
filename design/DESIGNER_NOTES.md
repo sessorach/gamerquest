@@ -2512,3 +2512,12 @@ The designer's list, all done:
   (25 Ore + 10 Scrap, one only, +20% monsters per floor) and Trophy Wall
   (20 Ore + 10 Timber, one only, elite packs 30% more often). Lanterns lift
   them all. They're summed in townEffects().run and folded into computeStats.
+- **Run buildings are small and many (designer request).** About 1% each
+  (Dummy +1% XP, Money Changer +1% gold, Charm Seller +1% magic find,
+  Scavenger's Shed +2% supplies, Bait Pit +3% monsters, Trophy Wall elite
+  packs 5% more often), no limit on how many. Room in the fields and the deed
+  plots is the limit, which is what makes buying land worth it. Bonuses come
+  from neighbours in the fields, not from town-proper places, since the
+  fields can't touch those: Trophy Wall lifts Dummies, Money Changer and Charm
+  Seller lift each other, Bait Pit lifts Sheds, Dummy lifts the Training
+  Yard, Money Changer lifts the Counting House, Lanterns lift everything.

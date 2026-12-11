@@ -74,10 +74,10 @@ def trial(rng, verbose=False):
             won = idle or rng.random() < b['win']
             if won:
                 clears[d] += 1
-                crowd = 1 + 0.2 * ('bait' in got)
-                s = max(0, round(rng.gauss(b['sup'] * rate, b['sup'] * rate * 0.35) * (1 + 0.08 * ('shed' in got)) * crowd))
+                crowd = 1 + 0.03 * ('bait' in got)
+                s = max(0, round(rng.gauss(b['sup'] * rate, b['sup'] * rate * 0.35) * (1 + 0.02 * ('shed' in got)) * crowd))
                 have[SUP[d]] = have.get(SUP[d], 0) + s
-                have['gold'] += round(b['gold'] * rng.uniform(0.8, 1.2) * (1 + 0.04 * ('changer' in got)) * crowd)
+                have['gold'] += round(b['gold'] * rng.uniform(0.8, 1.2) * (1 + 0.01 * ('changer' in got)) * crowd)
             else:
                 have['gold'] += round(b['gold'] * 0.3)
             new = buy()

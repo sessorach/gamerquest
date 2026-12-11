@@ -36,12 +36,12 @@
       "boosts": { "*": 0.1 },
       "desc": "Lights up its corner. Every other kind of building next to it works 10% better."
     },
-    "dummy": {"name": "Training Dummy", "sprite": [2, 19], "color": "#d8b078", "max": 4, "cost": {"scrap": 5}, "requires": "warren", "run": {"xpFind": 0.03}, "near": {"hall": 0.25}, "desc": "Something to hit between runs. +3% XP from everything. Works 25% better next to the Training hall."},
-    "changer": {"name": "Money Changer", "sprite": [14, 11], "color": "#e8c860", "max": 4, "cost": {"timber": 8, "scrap": 3}, "requires": "briarwood", "run": {"goldFind": 0.04}, "near": {"market": 0.25}, "desc": "Weighs your coin and takes a cut, but knows where the rest is. +4% gold found. Works 25% better next to the Market."},
-    "shed": {"name": "Scavenger's Shed", "sprite": [3, 20], "color": "#b89870", "max": 4, "cost": {"timber": 10}, "requires": "briarwood", "run": {"supplyFind": 0.08}, "near": {"carpenter": 0.25}, "desc": "A scavenger who teaches you what's worth carrying home. +8% supplies from every dungeon. Works 25% better next to Tobin's workshop."},
-    "charms": {"name": "Charm Seller", "sprite": [18, 10], "color": "#c890e0", "max": 4, "cost": {"ore": 12, "timber": 6}, "requires": "mine", "run": {"magicFind": 0.05}, "desc": "Lucky charms, some of them real. +5% chance of magic or better gear."},
-    "bait": {"name": "Bait Pit", "sprite": [14, 10], "color": "#e07050", "max": 1, "cost": {"ore": 25, "scrap": 10}, "requires": "mine", "run": {"crowd": 0.2}, "desc": "Rotten meat, burned at the dungeon mouths. Every floor has 20% more monsters: more XP, gold and supplies, and more danger. Take it down if it's too much."},
-    "trophies": {"name": "Trophy Wall", "sprite": [18, 8], "color": "#d0d0c0", "max": 1, "cost": {"ore": 20, "timber": 10}, "requires": "mine", "run": {"elite": 0.3}, "desc": "Heads of the worst things you've killed, on show. Word gets around, and elite packs turn up 30% more often."},
+    "dummy": {"name": "Training Dummy", "sprite": [2, 19], "color": "#d8b078", "max": null, "cost": {"scrap": 5}, "requires": "warren", "run": {"xpFind": 0.01}, "boosts": {"yard": 0.25}, "desc": "Something to hit between runs. +1% XP from everything. A Training Yard next to it works 25% better."},
+    "changer": {"name": "Money Changer", "sprite": [14, 11], "color": "#e8c860", "max": null, "cost": {"timber": 8, "scrap": 3}, "requires": "briarwood", "run": {"goldFind": 0.01}, "boosts": {"charms": 0.25, "counting": 0.25}, "desc": "Weighs your coin and takes a cut, but knows where the rest is. +1% gold found. Charm Sellers and the Counting House next to it work 25% better."},
+    "shed": {"name": "Scavenger's Shed", "sprite": [3, 20], "color": "#b89870", "max": null, "cost": {"timber": 10}, "requires": "briarwood", "run": {"supplyFind": 0.02}, "desc": "A scavenger who teaches you what's worth carrying home. +2% supplies from every dungeon."},
+    "charms": {"name": "Charm Seller", "sprite": [18, 10], "color": "#c890e0", "max": null, "cost": {"ore": 12, "timber": 6}, "requires": "mine", "run": {"magicFind": 0.01}, "boosts": {"changer": 0.25}, "desc": "Lucky charms, some of them real. +1% chance of magic or better gear. Money Changers next to it work 25% better."},
+    "bait": {"name": "Bait Pit", "sprite": [14, 10], "color": "#e07050", "max": null, "cost": {"ore": 25, "scrap": 10}, "requires": "mine", "run": {"crowd": 0.03}, "boosts": {"shed": 0.25}, "desc": "Rotten meat, burned at the dungeon mouths. +3% monsters on every floor: more XP, gold and supplies, and more danger. Scavenger's Sheds next to it work 25% better. Take it down if it's too much."},
+    "trophies": {"name": "Trophy Wall", "sprite": [18, 8], "color": "#d0d0c0", "max": null, "cost": {"ore": 20, "timber": 10}, "requires": "mine", "run": {"elite": 0.05}, "boosts": {"dummy": 0.25}, "desc": "Heads of the worst things you've killed, on show. Elite packs turn up 5% more often. Training Dummies next to it work 25% better."},
     "herbalist": {
       "name": "Herbalist", "sprite": [8, 20], "color": "#a8d890", "max": 1,
       "cost": {"timber": 30, "ore": 15}, "requires": "briarwood",
@@ -58,8 +58,8 @@
     "yard": {
       "name": "Training Yard", "sprite": [5, 19], "color": "#d8b078", "max": 1,
       "cost": {"ore": 50, "timber": 25}, "requires": "mine",
-      "benchXp": 0.15, "near": { "hall": 0.25 },
-      "desc": "Your benched classes earn 15% of the XP the ones in your slots do. Works 25% better next to the Training hall."
+      "benchXp": 0.15,
+      "desc": "Your benched classes earn 15% of the XP the ones in your slots do. Works 25% better next to a Training Dummy."
     },
     "salvager": {
       "name": "Salvager", "sprite": [11, 20], "color": "#d89058", "max": 1,
@@ -71,8 +71,8 @@
     "counting": {
       "name": "Counting House", "sprite": [5, 20], "color": "#e0b060", "max": 1,
       "cost": {"heartwood": 50, "ore": 40}, "requires": "grove",
-      "interest": { "rate": 0.02, "cap": 200 }, "near": { "market": 0.25 },
-      "desc": "Pays 2% of your gold each trip home, up to 200. Works 25% better next to the Market."
+      "interest": { "rate": 0.02, "cap": 200 },
+      "desc": "Pays 2% of your gold each trip home, up to 200. Works 25% better next to a Money Changer."
     }
   },
   "townClasses": {

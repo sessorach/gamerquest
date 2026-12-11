@@ -274,3 +274,6 @@ Settled the core design, then built a first playable dungeon run.
   New run buildings for the fields, from the first three dungeons: Training
   Dummy (XP), Money Changer (gold), Scavenger's Shed (supplies), Charm Seller
   (magic find), Bait Pit (denser floors) and Trophy Wall (more elite packs).
+- Run buildings are now about 1% each with no limit, and boost each other
+  when placed side by side in the fields. Fixed the guide text that stopped
+  the game loading in the last commit.
