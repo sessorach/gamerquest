@@ -727,10 +727,10 @@ function carpenterHtml() {
     const lvl = u.group === 'landmark' ? (/[23]$/.test(id) ? +id.at(-1) : 1) : 0;
     const lvlNote = lvl ? ` <span class="muted small">${owned ? `level ${lvl} of 3` : lvl > 1 ? `to level ${lvl}` : ''}</span>` : '';
     const br = lvl === 1 && lotBrings(id), brings = !br ? '' : br.guild ? '<p class="small brings">Brings the town classes. You pay their teachers instead of doing a quest.</p>'
-      : `<p class="small brings">Brings ${esc(br.teacher)}, who teaches the <b>${esc(D.classes[br.cls].name)}</b>${br.dungeon ? `. The quest is in ${esc(br.dungeon)}` : ''}.</p>`;
+      : `<p class="small brings">Brings ${/(Warden|Pyromancer|Captain|Scholar|Pilgrim)$/.test(br.teacher) ? 'the ' : ''}${esc(br.teacher)}, who teaches the <b>${esc(D.classes[br.cls].name)}</b>${br.dungeon ? `. The quest is in ${esc(br.dungeon)}` : ''}.</p>`;
     // Where a supply you've none of comes from.
     const from = Object.keys(u.cost).filter(k => k !== 'gold' && !have(k)).map(k => `${supplyName(k)} comes from ${D.dungeons[D.buildings.supplies[k]?.dungeon]?.name || 'a dungeon'}`);
-    return `<div class="quest ${owned ? 'done' : ''}"><b>${owned ? '✓ ' : ''}${esc(lvl > 1 ? u.name.split(',')[0] : u.name)}</b>${lvlNote}${brings}<p class="small">${esc(u.desc)}</p>${u.passive ? `<p class="small muted">${u.requires && U[u.requires]?.passive ? 'Adds' : 'While it stands'}: ${esc(landmarkLine(id))}.</p>` : ''}
+    return `<div class="quest ${owned ? 'done' : can ? 'ready' : ''}"><b>${owned ? '✓ ' : ''}${esc(lvl > 1 ? u.name.split(',')[0] : u.name)}</b>${lvlNote}${brings}<p class="small">${esc(u.desc)}</p>${u.passive ? `<p class="small muted">${u.requires && U[u.requires]?.passive ? 'Adds' : 'While it stands'}: ${esc(landmarkLine(id))}.</p>` : ''}
       ${owned ? '<p class="muted small">Built.</p>' : needs ? `<p class="muted small">Needs the ${esc(U[u.requires].name.toLowerCase())} first.</p>`
         : `<p class="small">${cost} <span class="muted">(you have ${Object.keys(u.cost).map(k => `${have(k)} ${esc(nm(k))}`).join(', ')})</span></p>${from.length ? `<p class="small muted">${esc(from.join('. '))}.</p>` : ''}
         <button data-upbuy="${esc(id)}" ${can ? '' : 'disabled'}>Build it</button>`}</div>`;
@@ -751,9 +751,20 @@ function carpenterHtml() {
   // Every tab's panel is there; only the picked one shows.
   // In town splits in two: lots that bring a new class (not built yet), then bonuses for the classes you have.
   const isNew = ([id]) => !/[23]$/.test(id) && !hasUpgrade(s, id) && lotBrings(id);
+  // Anything that needs a supply from a dungeon you can't get into yet goes below a line, at the end.
+  const reach = ([id, u]) => hasUpgrade(s, id) || Object.keys(u.cost).every(k => k === 'gold' || dungeonOpen(s, D.buildings.supplies[k]?.dungeon));
+  const laterNote = list => { const dn = [...new Set(list.flatMap(([, u]) => Object.keys(u.cost).filter(k => k !== 'gold').map(k => D.buildings.supplies[k]?.dungeon)).filter(d => d && !dungeonOpen(s, d)))];
+    return `<div class="qsep"><span>Later</span></div><p class="muted small">These need supplies from dungeons you can't get into yet: ${esc(dn.map(d => D.dungeons[d].name).join(', '))}.</p>`; };
   const body = g => {
-    const list = inGroup(g);
-    if (g !== 'landmark') {
+    const all = inGroup(g), list = all.filter(reach), later = all.filter(e => !reach(e));
+    const tail = later.length ? laterNote(later) + (g === 'landmark' ? `<div class="qgrid">${later.map(row).join('')}</div>` : tree(later)) : '';
+    if (g !== 'landmark') return tree(list) + tail;
+    const fresh = list.filter(isNew), rest = list.filter(e => !isNew(e));
+    return `<div class="carpnote small"><b>New classes come from these.</b> Each one brings a teacher to town with a quest for the next dungeon, and the quest gives you the class. They're in the order you'll reach them, so once you have the supplies, this is the next thing to build.</div>
+      ${fresh.length ? `<h3 class="qhead">New classes</h3><div class="qgrid">${fresh.map(row).join('')}</div>` : ''}
+      ${rest.length ? `<h3 class="qhead">For the classes you have</h3><p class="muted small">Each gives a small bonus while it stands. Building them up gives more, and their third level leads to a class's capstone.</p><div class="qgrid">${rest.map(row).join('')}</div>` : ''}${tail}`;
+  };
+  const tree = list => {
       // Laid out by what each needs first: things with no prerequisite here on the first row,
       // then each row the things that need something above, lined up under what they need.
       const ids = new Set(list.map(([id]) => id)), byId = Object.fromEntries(list);
@@ -769,11 +780,6 @@ function carpenterHtml() {
         const after = [...new Set(r.map(([id]) => parent(id)).filter(Boolean))].map(id => byId[id].name.toLowerCase());
         return `${i ? `<p class="muted small qafter">↓ After the ${esc(after.join(' or the '))}</p>` : ''}<div class="qgrid">${r.map(row).join('')}</div>`;
       }).join('');
-    }
-    const fresh = list.filter(isNew), rest = list.filter(e => !isNew(e));
-    return `<div class="carpnote small"><b>New classes come from these.</b> Each one brings a teacher to town with a quest for the next dungeon, and the quest gives you the class. They're in the order you'll reach them, so once you have the supplies, this is the next thing to build.</div>
-      ${fresh.length ? `<h3 class="qhead">New classes</h3><div class="qgrid">${fresh.map(row).join('')}</div>` : ''}
-      ${rest.length ? `<h3 class="qhead">For the classes you have</h3><p class="muted small">Each gives a small bonus while it stands. Building them up gives more, and their third level leads to a class's capstone.</p><div class="qgrid">${rest.map(row).join('')}</div>` : ''}`;
   };
   const groups = `${tabs}${Object.keys(C.groups).map(g => `<div class="tabbody" ${g === carpTab ? '' : 'hidden'}>${body(g)}</div>`).join('')}`;
   return `<p class="muted small">"Bring me the makings and I'll build it. Your cottage could do with some help, I'd say. I've seen it."</p>
@@ -1824,6 +1830,13 @@ function buildingStatus(b) {
   return out.join(' ');
 }
 
+// The build bar's tabs, by what a building does.
+const BLD_GROUPS = { run: 'Run bonuses', make: 'Potions', help: 'Helpers', special: 'One of a kind' };
+const BLD_ABOUT = { run: 'Small bonuses to every run. Each one costs more than the last, and two the same side by side work a little worse.',
+  make: 'Brew potions for your runs, one every few trips home.', help: 'They make whatever is next to them work better.',
+  special: 'You can only have one of each. They change how the town works.' };
+const bldGroup = d => d.makes ? 'make' : d.run ? 'run' : d.benchXp || d.interest || d.forgive || d.salvage ? 'special' : 'help';
+let bldTab = 'run';
 function buildBarHtml() {
   const s = G.save, bm = G.town.build, tap = touchy ? 'Tap' : 'Click';
   const sup = Object.entries(D.buildings.supplies).filter(([id]) => (s.supplies?.[id] || 0) > 0)
@@ -1845,13 +1858,21 @@ function buildBarHtml() {
     return `${head}<div class="bldline"><span class="grow"><b>${esc(d.name)}.</b> ${esc(buildingStatus(b))}<br><span class="muted small">${esc(d.desc)}</span></span>
       <button class="chip" data-bldmove="${b.uid}">Move</button><button class="chip" data-bldcancel="1">Close</button></div>`;
   }
-  const kinds = available(s).map(([id, d]) => {
+  // Tabs by what a building does. Ones you can't build yet still show, greyed, with when they come.
+  const open = new Set(available(s).map(([id]) => id)), all = Object.entries(D.buildings.buildings);
+  const counts = Object.fromEntries(Object.keys(BLD_GROUPS).map(g => [g, all.filter(([id, d]) => bldGroup(d) === g && open.has(id) && !atMax(s, id) && canAfford(s, id)).length]));
+  if (!BLD_GROUPS[bldTab]) bldTab = 'run';
+  const tabs = `<div class="chips tabs bldtabs">${Object.entries(BLD_GROUPS).map(([g, name]) => `<button class="chip ${bldTab === g ? 'on' : ''}" data-bldtab="${g}">${name}${counts[g] ? ` <span class="good">${counts[g]}</span>` : ''}</button>`).join('')}</div>`;
+  const tile = ([id, d]) => {
+    const pic = iconURL(d.sprite, d.color), img = pic ? `<img src="${pic}" alt="">` : `<span class="dot" style="background:${esc(d.color)}"></span>`;
+    if (!open.has(id)) return `<button class="bldtile later" disabled>${img}<b>${esc(d.name)}</b><span class="muted">After ${esc(D.dungeons[d.requires]?.name || 'a later dungeon')}</span></button>`;
     const n = countOf(s, id), full = atMax(s, id), poor = !canAfford(s, id);
-    const pic = iconURL(d.sprite, d.color);
-    return `<button class="bldtile" data-bldsel="${esc(id)}" ${full || poor ? 'disabled' : ''}>${pic ? `<img src="${pic}" alt="">` : `<span class="dot" style="background:${esc(d.color)}"></span>`}<b>${esc(d.name)}</b>
+    return `<button class="bldtile ${full || poor ? '' : 'ready'}" data-bldsel="${esc(id)}" ${full || poor ? 'disabled' : ''}>${img}<b>${esc(d.name)}</b>
       <span class="muted">${full ? `built${d.max > 1 ? ` ${n}/${d.max}` : ''}` : `${esc(costText(costFor(s, id)))}${n && d.max == null ? ` · ${n} up` : ''}`}</span></button>`;
-  }).join('');
-  return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass. What's next to a building changes how well it works. ${tap} one you've built to move it. Buildings go out in the fields south of town, and once up they stay up. The town works each time you come home from a run.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div><div class="bldlist">${kinds}</div>`;
+  };
+  const mine = all.filter(([, d]) => bldGroup(d) === bldTab), now = mine.filter(([id]) => open.has(id)), later = mine.filter(([id]) => !open.has(id));
+  return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. ${tap} one you've built to move it. The town works each time you come home from a run.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div>
+    ${tabs}<p class="muted small bldabout">${BLD_ABOUT[bldTab]}</p><div class="bldlist">${now.map(tile).join('')}${later.length ? `<span class="bldsep"></span>${later.map(tile).join('')}` : ''}</div>`;
 }
 
 // What the map draws in build mode: where it can go, the one in your hand, and
@@ -2072,6 +2093,7 @@ $('bar').addEventListener('click', e => {
   if (b.dataset.bldexit) toggleBuild();
   else if (b.dataset.bldcancel) buildBack();
   else if (b.dataset.bldok) buildConfirm();
+  else if (b.dataset.bldtab) { bldTab = b.dataset.bldtab; drawTown(); }
   else if (b.dataset.bldsel) { bm.sel = b.dataset.bldsel; bm.pick = null; bm.at = null; drawTown(); }
   else if (b.dataset.bldmove) { bm.moving = +b.dataset.bldmove; bm.pick = null; const o = builtOne(bm.moving); bm.at = { x: o.x, y: o.y }; drawTown(); }
 });

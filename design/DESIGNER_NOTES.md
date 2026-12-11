@@ -2564,3 +2564,11 @@ The designer's list, all done:
   "↓ After the trail map" and so on, each item sorted to sit under what it
   needs. Adventuring reads: Trail map, Travel journal / Practice dummy,
   Waymarkers, Potion belt / Tactics board, Signal bell.
+- **Build menus: clear cues for what's next (designer request).** Goal: with
+  lots to build, players shouldn't miss something useful. Tobin's tabs push
+  anything needing a supply from a dungeon you can't enter yet below a dashed
+  "Later" line, which names those dungeons; the rest keep their tree layout.
+  Cards you can afford now get a green bar on the left. The build bar has tabs
+  (Run bonuses, Potions, Helpers, One of a kind), each with a count of what you
+  can build and a one-line explanation. Buildings that aren't open yet show
+  greyed after a dashed divider, saying which dungeon opens them.
