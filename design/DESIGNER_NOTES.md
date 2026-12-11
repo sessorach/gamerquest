@@ -2423,3 +2423,14 @@ The designer's list, all done:
   a second ring goes on the other hand). A single click still opens the item,
   after a short wait so a double-click doesn't open it first. Drag uses the
   browser's own drag and drop, so on phones it's still tap, then Equip.
+- **Meeting Tobin (designer feedback: after the Warren it wasn't obvious how
+  to reach the carpenter).** Two causes: Tobin only turned up after the town
+  reloaded, so handing in the Warren didn't bring him, and he stood at his
+  workshop on the far side of town. Now:
+  - He appears the moment you hand in the Warren, standing right beside the
+    Guard Captain with a `!` (folk `greet` in data/town.json).
+  - The hand-in message ends "Tobin is waiting next to the Guard Captain,
+    with a job for you", and coming home says it again until you talk to him.
+  - Once you take his job he says he'll see you at his workshop, by the
+    market, and walks off there as soon as you step away.
+  His offer now says the workshop is by the market, not by your cottage.

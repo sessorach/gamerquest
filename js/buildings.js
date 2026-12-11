@@ -39,7 +39,7 @@ const placeTiles = p => { const out = []; for (let dy = 0; dy < p.h; dy++) for (
 function fixedBlocks() {
   const T = town(), out = new Map();
   for (const p of T.places) for (const [x, y] of placeTiles(p)) out.set(`${x},${y}`, { kind: 'place', p });
-  for (const f of T.folk) out.set(`${f.x},${f.y}`, { kind: 'folk', f });
+  for (const f of T.folk) for (const at of [f, f.greet].filter(Boolean)) out.set(`${at.x},${at.y}`, { kind: 'folk', f });
   if (T.gate) out.set(`${T.gate.x},${T.gate.y}`, { kind: 'gate' });
   return out;
 }
@@ -95,7 +95,7 @@ function reachable(s, nx, ny, skip) {
   }
   // Something is reachable when you can stand next to it (side by side, not on a corner).
   const touch = tiles => tiles.some(([x, y]) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].some(([ax, ay]) => ax >= 0 && ay >= 0 && ax < w && ay < h && seen[ay * w + ax]));
-  const wants = [...T.places.map(placeTiles), ...T.folk.map(f => [[f.x, f.y]]), ...(T.gate ? [[[T.gate.x, T.gate.y]]] : []),
+  const wants = [...T.places.map(placeTiles), ...T.folk.flatMap(f => [[[f.x, f.y]], ...(f.greet ? [[[f.greet.x, f.greet.y]]] : [])]), ...(T.gate ? [[[T.gate.x, T.gate.y]]] : []),
     ...others.map(b => [[b.x, b.y]]), [[nx, ny]]];
   return wants.every(touch);
 }

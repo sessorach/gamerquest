@@ -62,6 +62,9 @@ function showTown(note = '', spawn = null) {
   fixOverlaps(s);
   G.town = makeTown(spawn || G.town?.p, s);
   G.town.msg = note;
+  // Someone waiting to meet you (Tobin, after the Warren) says so every time you're home until you go and see them.
+  const greeter = G.town.folk.find(f => f.greet && folkMark(f, s) === '!'), by = greeter && G.town.folk.find(f => f !== greeter && Math.abs(f.x - greeter.x) + Math.abs(f.y - greeter.y) === 1);
+  if (greeter) G.town.msg = `${note ? note + ' ' : ''}${greeter.name} is waiting${by ? ` next to the ${by.name}` : ''}, with a job for you.`;
   // Fade in (see fadeIn in render.js), unless the device asks for less motion.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) G.town.fading = true;
   $('title').hidden = true;
@@ -94,10 +97,18 @@ function drawTown() {
   paint();
 }
 
+// Who's in town changes when you hand in or take a quest (Tobin turns up after
+// the Warren, and moves to his workshop once you take his job): redo the
+// townsfolk without touching anything else.
+function refolk(t) {
+  const n = makeTown(t.p, G.save);
+  Object.assign(t, { folk: n.folk, block: n.block });
+}
 // Walking around town. Bumping a place opens it; bumping a person, they talk.
 function townMove(dx, dy) {
   const t = G.town, x = t.p.x + dx, y = t.p.y + dy;
   if (t.build) { buildNudge(dx, dy); return; }
+  if (t.refolk) { t.refolk = false; refolk(t); }
   const p = placeAt(t, x, y), f = folkAt(t, x, y), b = buildingAt(t, x, y);
   t.msg = ''; t.say = null;
   if (p && !placeBuilt(p, G.save)) { t.say = { x, y, text: p.unbuilt }; drawTown(); return; }
@@ -112,6 +123,9 @@ function townMove(dx, dy) {
     const id = takesNow(f, G.save);
     t.say = { x: f.x, y: f.y, name: f.name, text: f.handIns?.[id] || f.handIn || 'Good work.' };
     t.msg = handIn(id);
+    refolk(t);
+    const greeter = t.folk.find(g => g !== f && g.greet && folkMark(g, G.save) === '!');
+    if (greeter) t.msg += ` ${greeter.name} is waiting next to the ${f.name}, with a job for you.`;
     for (const c of D.quests[id].reward.classes || []) banner(`New class: ${D.classes[c].name}`, 'Set up your classes at the training hall.', D.classes[c].color);
   }
   else if (f && givesNow(f, G.save) && !G.save.quests[givesNow(f, G.save)]) {
@@ -121,6 +135,7 @@ function townMove(dx, dy) {
     t.msg = `New quest: ${D.quests[gid].name}.${took ? ` You're ${took} gold lighter.` : ''}${t.gate && !gateShut(s) ? ' The gate on the north road is open.' : ''}`;
     if (t.gate && !gateShut(s)) { t.block[t.gate.y * t.w + t.gate.x] = 0; t.gate = null; }
     refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
+    if (f.greet) { t.refolk = true; t.msg += ` ${f.name} will see you at his workshop, by the market.`; } // he goes once you step away
   }
   else if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
   else if (townWalkable(t, x, y)) t.p = { x, y };
@@ -2162,7 +2177,7 @@ $('modal').addEventListener('change', e => {
 })();
 
 // For the test bot and debugging in the console.
-window.GQ = { G, log, openPlace, enterDungeon: enterNow, view, drawTown };
+window.GQ = { G, log, openPlace, enterDungeon: enterNow, view, drawTown, showTown };
 
 // With the travel journal, closing or hiding the tab saves the run where it stands.
 addEventListener('pagehide', () => saveRun());

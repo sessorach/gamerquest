@@ -391,7 +391,7 @@
         "jobboard"
       ],
       "offers": {
-        "workshop": "New in town. Tobin, carpenter. I'd set up shop on that patch by your cottage, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back twelve Scrap and I'll build you whatever you like.",
+        "workshop": "New in town. Tobin, carpenter. I'd set up shop on that empty patch by the market, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back twelve Scrap and I'll build you whatever you like.",
         "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. That's forty Timber, and the only decent wood left is out in the Briarwood. Mind the bandits."
       },
       "waitings": {
@@ -418,6 +418,11 @@
           "Come by the workshop if your cottage is getting cluttered. It usually is.",
           "I build the town's bigger things too. Bring the supplies and pick a spot."
         ]
+      },
+      "greet": {
+        "x": 16,
+        "y": 6,
+        "until": "workshop"
       }
     },
     {
