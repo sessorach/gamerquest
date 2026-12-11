@@ -2533,3 +2533,17 @@ The designer's list, all done:
   1,200, Repeat 1,800 gold (plus their materials). Idle stays at 900, not 6×,
   so it still lands around the hour mark (simulated median 58 minutes).
   Thornwick Grove's supplyRate halved to 0.3: about 9–12 Heartwood a clear.
+- **Each zone has its own shape (designer request).** New generators in
+  js/map.js, picked by a dungeon's `map`: Thornwick Grove `glades` (round
+  clearings in old forest, narrow trails, the odd ancient trunk or pool), the
+  Underways `sewers` (a grid of long tunnels, some with a channel you cross on
+  bridges, side cellars), the Ashen Bastion `fortress` (outer yard, walled
+  inner yard, the keep in the middle with the stairs), Sallow Fen `marsh`
+  (islands in black water, causeways, reeds), Galecrown Spire `tower` (round
+  floors: outer ring, inner ring, spokes, stairs in the middle), the Hollow
+  Gate `void` (platforms over nothing, joined by bridges). A new WATER tile
+  blocks walking but not sight or shots. Outdoor zones get their own colours
+  (the Grove's blue-green moss, the Fen's dead olive). Bot runs at the same
+  settings came out no harder than the old layouts.
+- **Class buildings in the order you'd build them.** Tobin's class-building
+  tab sorts by the latest dungeon whose supply the next level needs, then cost.

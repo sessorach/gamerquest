@@ -4,7 +4,7 @@
 // lettered discs and plain coloured tiles.
 import { D, STAMP } from './data.js';
 import { G, DIRS, abilityPath, monAt, aimed, targetsFor, shotLine } from './game.js';
-import { WALL, BUSH } from './map.js';
+import { WALL, BUSH, WATER } from './map.js';
 
 export const view = { ts: 32, ox: 0, oy: 0 };
 
@@ -60,23 +60,40 @@ function tileSprite(ctx, cell, color, px, py, ts) {
 const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 97;
 
 // Forest: grass, tree clumps, and a dense dark thicket as the outer wall.
+// Each outdoor zone's colours, [lit, unlit]: the Briarwood's green, the Grove's old
+// blue-green moss, the Fen's dead olive and grey.
+const WOODS = {
+  briar: { ground: ['#2c3a22', '#141b10'], grass: ['#3e5530', '#1c2616'], bush: ['#4f8a3a', '#22381a'], tree: ['#5a9a44', '#26401d'], edge: ['#15240f', '#0b1208'], thicket: ['#2b4a22', '#16240f'], canopy: ['#3f6e32', '#1c2e17'] },
+  grove: { ground: ['#1f3a30', '#0e1b16'], grass: ['#2f5a48', '#15281f'], bush: ['#6a8a3a', '#2c3a1a'], tree: ['#3c8a6a', '#1a3a2e'], edge: ['#0c1c16', '#060e0b'], thicket: ['#1f4034', '#0f2019'], canopy: ['#2c6a50', '#143026'] },
+  fen: { ground: ['#33362a', '#171812'], grass: ['#4a4e34', '#202218'], bush: ['#7a7a44', '#34341e'], tree: ['#7a7260', '#34302a'], edge: ['#1a1c14', '#0c0d09'], thicket: ['#3a3a2a', '#1a1a12'], canopy: ['#5a5a44', '#28281e'] },
+};
+// Water: a forest pool, the Fen's black water, a sewer channel, the void under the Hollow Gate.
+const WATERS = { grove: ['#24566a', '#10262e'], fen: ['#1e2c26', '#0d1410'], sewer: ['#38482c', '#181f13'], void: ['#0e0a18', '#07050c'] };
+function waterTile(ctx, m, x, y, px, py, ts, lit) {
+  const c = WATERS[m.look] || WATERS.sewer, k = lit ? 0 : 1;
+  ctx.fillStyle = c[k]; ctx.fillRect(px, py, ts, ts);
+  // A glint here and there: ripples on water, faint stars in the void.
+  if (hash(x, y) % 5 === 0) { ctx.fillStyle = m.look === 'void' ? (lit ? 'rgba(180,150,255,.35)' : 'rgba(120,100,180,.15)') : (lit ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.05)');
+    if (m.look === 'void') ctx.fillRect(px + (hash(y, x) % 12) * ts / 16, py + (hash(x + 3, y) % 12) * ts / 16, Math.max(1, ts / 16), Math.max(1, ts / 16));
+    else ctx.fillRect(px + ts * 0.2, py + ts * (0.3 + (hash(x, y + 1) % 4) * 0.12), ts * 0.45, Math.max(1, ts / 16)); }
+}
 function forestTile(ctx, m, x, y, px, py, ts, lit, wall) {
-  const S = D.sprites;
-  ctx.fillStyle = lit ? '#2c3a22' : '#141b10';
+  const S = D.sprites, c = WOODS[m.look] || WOODS.briar, k = lit ? 0 : 1;
+  ctx.fillStyle = c.ground[k];
   ctx.fillRect(px, py, ts, ts);
   if (!wall) {
-    if (m.t[y * m.w + x] === BUSH) tileSprite(ctx, S.bush, lit ? '#4f8a3a' : '#22381a', px, py, ts);
-    else if (hash(x, y) % 4 === 0) tileSprite(ctx, S.grass, lit ? '#3e5530' : '#1c2616', px, py, ts);
+    if (m.t[y * m.w + x] === BUSH) tileSprite(ctx, S.bush, c.bush[k], px, py, ts);
+    else if (hash(x, y) % 4 === 0) tileSprite(ctx, S.grass, c.grass[k], px, py, ts);
     return;
   }
   const edge = x < 2 || y < 2 || x >= m.w - 2 || y >= m.h - 2;
   if (!sheet.img) { // plain fallback: round canopies
-    ctx.fillStyle = edge ? (lit ? '#15240f' : '#0b1208') : (lit ? '#3f6e32' : '#1c2e17');
+    ctx.fillStyle = edge ? c.edge[k] : c.canopy[k];
     if (edge) ctx.fillRect(px, py, ts, ts); else { ctx.beginPath(); ctx.arc(px + ts / 2, py + ts / 2, ts * 0.52, 0, 7); ctx.fill(); }
     return;
   }
-  if (edge) { ctx.fillStyle = lit ? '#15240f' : '#0b1208'; ctx.fillRect(px, py, ts, ts); }
-  tileSprite(ctx, edge ? S.thicket : S.trees ? S.trees[hash(x, y) % S.trees.length] : S.tree, edge ? (lit ? '#2b4a22' : '#16240f') : (lit ? '#5a9a44' : '#26401d'), px, py, ts);
+  if (edge) { ctx.fillStyle = c.edge[k]; ctx.fillRect(px, py, ts, ts); }
+  tileSprite(ctx, edge ? S.thicket : S.trees ? S.trees[hash(x, y) % S.trees.length] : S.tree, edge ? c.thicket[k] : c.tree[k], px, py, ts);
 }
 
 // Rooms and corridors: brick walls, stone floor with the odd bit of rubble.
@@ -195,7 +212,8 @@ export function render(cv, aim, now = performance.now()) {
     const i = y * m.w + x;
     if (!r.seen[i]) continue;
     const lit = r.vis[i], wall = m.t[i] === WALL, px = x * ts - ox, py = y * ts - oy;
-    if (m.forest) forestTile(ctx, m, x, y, px, py, ts, lit, wall);
+    if (m.t[i] === WATER || (wall && m.look === 'void')) waterTile(ctx, m, x, y, px, py, ts, lit); // the void has no walls, just more nothing
+    else if (m.forest) forestTile(ctx, m, x, y, px, py, ts, lit, wall);
     else if (m.cave) caveTile(ctx, m, i, x, y, px, py, ts, lit, wall);
     else stoneTile(ctx, x, y, px, py, ts, lit, wall, m.style);
   }
@@ -552,7 +570,7 @@ export function drawMinimap(cv, r) {
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
     const i = y * m.w + x;
     if (!r.seen[i]) continue;
-    ctx.fillStyle = m.t[i] === WALL ? wall : m.t[i] === BUSH ? '#2f4a26' : floor;
+    ctx.fillStyle = m.t[i] === WALL ? wall : m.t[i] === BUSH ? '#2f4a26' : m.t[i] === WATER ? (WATERS[m.look] || WATERS.sewer)[0] : floor;
     ctx.fillRect(x * c, y * c, c, c);
   }
   // Landmarks get a slightly bigger dot than one tile so they stand out.

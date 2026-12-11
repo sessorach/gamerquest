@@ -721,7 +721,12 @@ function carpenterHtml() {
   // A lot shows as one card: its next level to build, or its last level once it's all built.
   const lotCard = id => { const base = id.replace(/[23]$/, ''), lv = [base, base + '2', base + '3'].filter(x => U[x]);
     return id === (lv.find(x => !hasUpgrade(s, x)) || lv.at(-1)); };
-  const inGroup = g => Object.entries(U).filter(([id, u]) => u.group === g && (g !== 'landmark' || lotCard(id)));
+  // Class buildings in the order you'd get to them: by the latest dungeon whose supply they need
+  // (the next level's, once a lot's built), then by how much they cost.
+  const order = Object.keys(D.dungeons), tier = u => Math.max(-1, ...Object.keys(u.cost).filter(k => k !== 'gold').map(k => order.indexOf(D.buildings.supplies[k]?.dungeon)));
+  const size = u => Object.entries(u.cost).reduce((t, [k, n]) => t + (k === 'gold' ? n / 100 : n), 0);
+  const inGroup = g => { const list = Object.entries(U).filter(([id, u]) => u.group === g && (g !== 'landmark' || lotCard(id)));
+    return g === 'landmark' ? list.sort(([, a], [, b]) => tier(a) - tier(b) || size(a) - size(b)) : list; };
   // One tab per group; each says how many things in it you could build right now.
   const ready = g => inGroup(g).filter(([id, u]) => !hasUpgrade(s, id) && !(u.requires && !hasUpgrade(s, u.requires)) && canPayFor(s, u.cost)).length;
   if (!C.groups[carpTab]) carpTab = Object.keys(C.groups)[0];

@@ -2,7 +2,7 @@
 // code can be driven by a test bot.
 import { D } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
-import { makeFloor, makeForest, makeCaves, fov, WALL, BUSH, FLOOR } from './map.js';
+import { makeFloor, makeForest, makeCaves, makeGlades, makeMarsh, makeSewers, makeFortress, makeTower, makeVoid, fov, WALL, BUSH, FLOOR, WATER } from './map.js';
 import { writeSave } from './save.js';
 import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade } from './gear.js';
 import { complete, bountyReward, pickObjective, foundText } from './quests.js';
@@ -187,7 +187,7 @@ const R = () => G.run;
 export const log = (msg, cls = '') => { const l = R().log; l.push({ msg, cls }); if (l.length > 80) l.shift(); };
 const at = (x, y) => y * R().map.w + x;
 // A quest character stands on a tile like a wall: you bump into it to talk.
-export const walkable = (x, y) => { const r = R(), m = r.map; return x >= 0 && y >= 0 && x < m.w && y < m.h && m.t[y * m.w + x] !== WALL && !(r.npc && r.npc.x === x && r.npc.y === y) && !(r.onpc && r.onpc.x === x && r.onpc.y === y); };
+export const walkable = (x, y) => { const r = R(), m = r.map; return x >= 0 && y >= 0 && x < m.w && y < m.h && m.t[y * m.w + x] !== WALL && m.t[y * m.w + x] !== WATER && !(r.npc && r.npc.x === x && r.npc.y === y) && !(r.onpc && r.onpc.x === x && r.onpc.y === y); };
 export const monAt = (x, y) => R().monsters.find(m => m.x === x && m.y === y);
 // Your summons (the Druid's wolf): plain data in r.allies, with their own turn.
 export const allyAt = (x, y) => (R().allies || []).find(a => a.x === x && a.y === y);
@@ -364,7 +364,8 @@ function newFloor() {
   const r = R(), dn = r.dungeon, f = dn.floors[r.floor], [w, h] = dn.size;
   // The map can change floor by floor (Greyvein's mine tunnels give way to its catacombs).
   const kind = f.map || dn.map;
-  const m = kind === 'forest' ? makeForest(w, h, dn.forest) : kind === 'caves' ? makeCaves(w, h, dn.caves) : makeFloor(w, h, dn.rooms);
+  const SHAPES = { glades: makeGlades, marsh: makeMarsh, sewers: makeSewers, fortress: makeFortress, tower: makeTower, void: makeVoid };
+  const m = kind === 'forest' ? makeForest(w, h, dn.forest) : kind === 'caves' ? makeCaves(w, h, dn.caves) : SHAPES[kind] ? SHAPES[kind](w, h) : makeFloor(w, h, dn.rooms);
   if (f.style) m.style = f.style; // how the floor is drawn: 'crypt' is cold grey stone
   Object.assign(r, { map: m, seen: new Uint8Array(w * h), vis: new Uint8Array(w * h),
     monsters: [], items: [], stairs: null, portal: null, npc: null, shrine: null });

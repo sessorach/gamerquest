@@ -281,3 +281,7 @@ Settled the core design, then built a first playable dungeon run.
   two of a kind side by side work 10% worse.
 - Tobin's early upgrades cost 5–6× more gold; Idle is 900. The Grove drops
   half as much Heartwood.
+- Every zone has its own layout: Grove glades, Underways sewers with
+  channels, the Bastion's walled rings and keep, Fen islands, the Spire's
+  round tower floors, the Hollow Gate's platforms over the void. Tobin's class
+  buildings are listed in the order you'd get to them.
