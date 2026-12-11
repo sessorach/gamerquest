@@ -39,8 +39,17 @@ function bfs(r, from, goal) { // first step toward nearest tile satisfying goal,
 // explore, then the stairs. It spends mana whenever it can, so a build that
 // runs dry shows up as "starved" turns.
 const SKIP = (process.env.SKIP || '').split(',').filter(Boolean); // SKIP=entangle,thornskin: abilities the bot never uses
+// The bar holds 5 abilities, and a player can only use those. BAR=iron,mend,...
+// picks them; otherwise the Idle list's first five learned, or the game's own default fill.
+const BARSIZE = 5;
+function barIds(st) {
+  const known = id => st.abilities.some(a => a.id === id && !a.locked);
+  const want = process.env.BAR || (IDLE && IDLE !== 'none' ? IDLE : '');
+  if (want) return want.split(',').filter(known).slice(0, BARSIZE);
+  return g.barAbilities(G.save, st).filter(Boolean).map(a => a.id);
+}
 function turn() {
-  const r = G.run, st = G.stats, p = r.p, abs = st.abilities.filter(a => !a.locked && !SKIP.includes(a.id));
+  const r = G.run, st = G.stats, p = r.p, bar = barIds(st), abs = st.abilities.filter(a => !a.locked && !SKIP.includes(a.id) && bar.includes(a.id));
   const ready = a => !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && (r.mana >= g.costOf(a) || (g.affordable(a) && r.hp > st.maxHp * 0.6)); // Blood Price only while healthy
   const want = a => { if (!ready(a)) { if (!(r.cds[a.id] > 0)) STARVED++; return false; } return true; };
   const self = (pred) => abs.find(a => a.shape === 'self' && pred(a) && ready(a));
@@ -207,7 +216,7 @@ function idleCompare(d, prev) {
 }
 function idleTurn() {
   const ids = IDLE === 'none' ? [] : IDLE.split(','), st = G.stats;
-  const c = A.autoChoice(IDLESET, ids.filter(id => st.abilities.some(a => a.id === id && !a.locked)), IDLECONDS, true);
+  const bar = barIds(st), c = A.autoChoice(IDLESET, ids.filter(id => bar.includes(id)), IDLECONDS, true);
   if (c.stop) { IDLESTOPS++; STOPWHY[c.stop] = (STOPWHY[c.stop] || 0) + 1; return turn(); }
   TURNS++;
   const ok = c.potion ? g.usePotion(c.potion) : c.ability ? g.useAbility(c.ability, c.dir) : c.shot ? g.shootAt(c.shot) : c.step === 'enter' ? g.interact() : g.move(...c.step);

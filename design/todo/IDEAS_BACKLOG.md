@@ -83,3 +83,57 @@ Threads to pull on when it is:
 - Ties to the existing loop: town upgrades that change runs (a shrine that
   gives a blessing for the next run, a training dummy that grants class XP
   while you're away).
+
+## Recycling queue: abilities and talents cut in the 5-slot trim (2026-12-11)
+
+The bar went to 5 slots, so each class kept 4 abilities plus its quest ability. These were cut for overlapping another ability. Their numbers are here so they can come back as talents, quest abilities, item powers or a new class.
+
+### Abilities
+
+- **Wild Swing** (adventurer, was level 30): Hit every enemy next to you for {pct}% weapon damage.
+  `{"id": "swing", "name": "Wild Swing", "level": 30, "mana": 3, "cooldown": 2, "shape": "around", "power": 0.5, "desc": "Hit every enemy next to you for {pct}% weapon damage."}`
+- **Scramble** (adventurer, was level 45): Move up to {range} tiles in a straight line, past anything in the way.
+  `{"id": "scramble", "name": "Scramble", "level": 45, "mana": 3, "cooldown": 8, "shape": "blink", "range": 2, "desc": "Move up to {range} tiles in a straight line, past anything in the way."}`
+- **Brace** (warrior, was level 20): For {brace.turns} turns, take half damage from every hit, and get 1 mana back each time something lands one.
+  `{"id": "brace", "name": "Brace", "level": 20, "mana": 4, "cooldown": 10, "shape": "self", "brace": {"mult": 0.5, "turns": 3, "mana": 1}, "desc": "For {brace.turns} turns, take half damage from every hit, and get 1 mana back each time something lands one."}`
+- **Arcane Lance** (mage, was level 35): A beam that goes through every enemy in a line, up to {range} tiles.
+  `{"id": "lance", "name": "Arcane Lance", "level": 35, "mana": 10, "cooldown": 3, "shape": "pierce", "range": 6, "damage": [6, 9], "desc": "A beam that goes through every enemy in a line, up to {range} tiles."}`
+- **Immolate** (pyromancer, was level 20): Set an enemy up to {range} tiles away on fire without hitting it. It Burns for {burn.dmg} a turn for {burn.turns} turns.
+  `{"id": "immolate", "anim": "fire", "name": "Immolate", "level": 20, "mana": 4, "cooldown": 0, "shape": "line", "range": 6, "burn": {"dmg": 3, "turns": 6}, "desc": "Set an enemy up to {range} tiles away on fire without hitting it. It Burns for {burn.dmg} a turn for {burn.turns} turns."}`
+- **Renew** (priest, was level 20): Heal {regen.amount} Health a turn for {regen.turns} turns. Your spell damage adds to the total, spread over those turns.
+  `{"id": "renew", "name": "Renew", "level": 20, "mana": 6, "cooldown": 6, "shape": "self", "regen": {"amount": 2, "turns": 6}, "desc": "Heal {regen.amount} Health a turn for {regen.turns} turns. Your spell damage adds to the total, spread over those turns."}`
+- **Wild Growth** (druid, was level 50): Root every enemy within {radius} tiles of you for {root} turns.
+  `{"id": "wildgrowth", "anim": "vine", "name": "Wild Growth", "level": 50, "mana": 7, "cooldown": 10, "shape": "nova", "radius": 2, "root": 2, "desc": "Root every enemy within {radius} tiles of you for {root} turns."}`
+- **Fan of Knives** (rogue, was level 35): Throw knives at every enemy you can see within {radius} tiles, for {pct}% weapon damage each.
+  `{"id": "fan", "anim": "knife", "name": "Fan of Knives", "level": 35, "mana": 5, "cooldown": 4, "shape": "nova", "radius": 2, "power": 0.8, "desc": "Throw knives at every enemy you can see within {radius} tiles, for {pct}% weapon damage each."}`
+- **Aura of Devotion** (paladin, was level 20): For {aura.turns} turns, every hit you land or take heals you {aura.heal} Health.
+  `{"id": "aura", "name": "Aura of Devotion", "level": 20, "mana": 5, "cooldown": 20, "shape": "self", "aura": {"turns": 15, "heal": 2}, "desc": "For {aura.turns} turns, every hit you land or take heals you {aura.heal} Health."}`
+- **Bone Armor** (necromancer, was level 35): Gain {ward} Guard, plus {wardPer} for each of your summons, plus your spell damage.
+  `{"id": "bonearmor", "name": "Bone Armor", "level": 35, "mana": 5, "cooldown": 15, "shape": "self", "ward": 4, "wardPer": 3, "desc": "Gain {ward} Guard, plus {wardPer} for each of your summons, plus your spell damage."}`
+- **Clean Slate** (esotericist, was level 10): Forget the abilities you've used lately, so the next ones all count as fresh. Clean Slate itself gives no Fresh Mind mana.
+  `{"id": "cleanslate", "name": "Clean Slate", "level": 10, "mana": 1, "cooldown": 10, "shape": "self", "forget": true, "desc": "Forget the abilities you've used lately, so the next ones all count as fresh. Clean Slate itself gives no Fresh Mind mana."}`
+- **Piercing Shot** (ranger, was level 50): An arrow that goes through every enemy in a line, up to {range} tiles, for {pct}% weapon damage each.
+  `{"id": "piercingshot", "anim": "arrow", "name": "Piercing Shot", "level": 50, "mana": 6, "cooldown": 6, "shape": "pierce", "range": 7, "power": 1.3, "desc": "An arrow that goes through every enemy in a line, up to {range} tiles, for {pct}% weapon damage each."}`
+- **Quick Draught** (apothecary, was level 35): Once a floor, drink a Health Potion without spending a turn.
+  `{"id": "quickdraught", "name": "Quick Draught", "level": 35, "mana": 0, "cooldown": 0, "floorOnce": true, "shape": "self", "quaff": "health", "desc": "Once a floor, drink a Health Potion without spending a turn."}`
+
+### Talents replaced because their ability was cut
+
+- **Hold the Line** (warrior): Brace lasts 1 turn longer per rank.
+- **Last Stand** (warrior): While Brace is up, nothing can take you below 1 Health.
+- **Piercing Lance** (mage): Per rank, Arcane Lance reaches 1 tile farther and does 1 more damage.
+- **Thrift** (mage): Arcane Lance costs 2 less mana per rank.
+- **Lasting Renew** (priest): Renew lasts 2 turns longer per rank.
+- **Quick Prayers** (priest): Renew and Radiance come back 1 turn sooner per rank.
+- **Slow Burn** (pyromancer): Immolate Burns 2 turns longer per rank.
+- **Creeping Roots** (druid): Wild Growth's roots hold 1 turn longer per rank.
+- **Deep Cuts** (rogue): Fan of Knives hits 15% harder per rank.
+- **Devotion** (paladin): Aura of Devotion heals 1 more per rank.
+- **Retribution** (paladin): While Aura of Devotion is up, anything that hits you up close takes 3 damage, plus your spell damage.
+- **Ever Devoted** (paladin): Aura of Devotion comes back 3 turns sooner per rank.
+- **Bone Wall** (necromancer): Bone Armor gives 1 more Guard for each summon, per rank.
+- **Palimpsest** (esotericist): Clean Slate comes back 2 turns sooner per rank.
+- **Bodkin Points** (ranger): Piercing Shot hits 15% harder per rank.
+- **Steady Pour** (apothecary): Quick Draught works twice a floor.
+- **Tabula Rasa** (esotericist) now works off Reprise; it used to work off Clean Slate. The Rogue's Bleed talent no longer mentions Fan of Knives.
+- **Last Stand** (warrior) was "while Brace is up, nothing can take you below 1 Health"; it's now once a floor. **Retribution** (paladin) was "while Aura of Devotion is up"; it's now "while you have Guard".

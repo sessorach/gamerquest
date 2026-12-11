@@ -279,14 +279,14 @@
         ],
         [
           {
-            "id": "holdtheline",
-            "name": "Hold the Line",
+            "id": "widecleave",
+            "name": "Wide Cleave",
             "ranks": 3,
             "per": {
-              "brace.brace.turns": 1
+              "cleave.power": 0.1
             },
-            "desc": "Brace lasts 1 turn longer per rank.",
-            "sum": "{1 turn} longer total"
+            "desc": "Cleave hits 10% harder per rank.",
+            "sum": "{10}% harder total"
           },
           {
             "id": "ironskin",
@@ -404,7 +404,7 @@
             "per": {
               "braceStand": 1
             },
-            "desc": "While Brace is up, nothing can take you below 1 Health."
+            "desc": "Once a floor, a hit that would kill you leaves you on 1 Health instead."
           }
         ],
         [
@@ -522,15 +522,14 @@
         ],
         [
           {
-            "id": "piercinglance",
-            "name": "Piercing Lance",
+            "id": "farblink",
+            "name": "Far Blink",
             "ranks": 3,
             "per": {
-              "lance.range": 1,
-              "lance.damage": 1
+              "blink.range": 1
             },
-            "desc": "Per rank, Arcane Lance reaches 1 tile farther and does 1 more damage.",
-            "sum": "{1 tile} farther and +{1} damage total"
+            "desc": "Blink goes 1 tile farther per rank.",
+            "sum": "{1 tile} farther total"
           },
           {
             "id": "wellspring",
@@ -569,10 +568,10 @@
             "name": "Thrift",
             "ranks": 3,
             "per": {
-              "lance.mana": -2
+              "arcaneblast.mana": -1
             },
-            "desc": "Arcane Lance costs 2 less mana per rank.",
-            "sum": "{2} less mana total"
+            "desc": "Arcane Blast costs 1 less mana per rank.",
+            "sum": "{1} less mana total"
           },
           {
             "id": "spellblade",
@@ -699,14 +698,14 @@
         ],
         [
           {
-            "id": "lastingrenew",
-            "name": "Lasting Renew",
+            "id": "deepmend",
+            "name": "Deep Mend",
             "ranks": 3,
             "per": {
-              "renew.regen.turns": 2
+              "mend.heal": 2
             },
-            "desc": "Renew lasts 2 turns longer per rank.",
-            "sum": "{2 turn} longer total"
+            "desc": "Mend heals 2 more per rank.",
+            "sum": "+{2} total"
           },
           {
             "id": "martyr",
@@ -779,10 +778,9 @@
             "name": "Quick Prayers",
             "ranks": 3,
             "per": {
-              "renew.cooldown": -1,
               "radiance.cooldown": -1
             },
-            "desc": "Renew and Radiance come back 1 turn sooner per rank.",
+            "desc": "Radiance comes back 1 turn sooner per rank.",
             "sum": "{1 turn} sooner total"
           },
           {
@@ -891,10 +889,10 @@
             "name": "Slow Burn",
             "ranks": 3,
             "per": {
-              "immolate.burn.turns": 2
+              "firebolt.burn.turns": 1
             },
-            "desc": "Immolate Burns 2 turns longer per rank.",
-            "sum": "{2 turn} longer total"
+            "desc": "Firebolt Burns 1 turn longer per rank.",
+            "sum": "{1 turn} longer total"
           },
           {
             "id": "biggerboom",
@@ -1217,9 +1215,9 @@
             "name": "Creeping Roots",
             "ranks": 3,
             "per": {
-              "wildgrowth.root": 1
+              "entangle.root": 1
             },
-            "desc": "Wild Growth's roots hold 1 turn longer per rank.",
+            "desc": "Entangle's roots hold 1 turn longer per rank.",
             "sum": "{1 turn} longer total"
           },
           {
@@ -1342,7 +1340,7 @@
             "per": {
               "bleed": 1
             },
-            "desc": "Backstab and Fan of Knives make what they hit Bleed for 1 damage a turn per rank, for 4 turns.",
+            "desc": "Backstab makes what it hits Bleed for 1 damage a turn per rank, for 4 turns.",
             "sum": "{1} damage a turn total"
           },
           {
@@ -1394,10 +1392,10 @@
             "name": "Deep Cuts",
             "ranks": 3,
             "per": {
-              "fan.power": 0.15
+              "backstab.power": 0.1
             },
-            "desc": "Fan of Knives hits 15% harder per rank.",
-            "sum": "{15}% harder total"
+            "desc": "Backstab hits 10% harder per rank.",
+            "sum": "{10}% harder total"
           },
           {
             "id": "swiftdeath",
@@ -1538,10 +1536,10 @@
             "name": "Devotion",
             "ranks": 3,
             "per": {
-              "aura.aura.heal": 1
+              "layonhands.heal": 2
             },
-            "desc": "Aura of Devotion heals 1 more per rank.",
-            "sum": "+{1} total"
+            "desc": "Lay on Hands heals 2 more per rank.",
+            "sum": "+{2} total"
           },
           {
             "id": "benevolence",
@@ -1560,7 +1558,7 @@
             "per": {
               "retribution": 3
             },
-            "desc": "While Aura of Devotion is up, anything that hits you up close takes 3 damage, plus your spell damage.",
+            "desc": "While you have Guard, anything that hits you up close takes 3 damage, plus your spell damage.",
             "milestone": true
           }
         ],
@@ -1641,13 +1639,13 @@
           },
           {
             "id": "everdevoted",
-            "name": "Ever Devoted",
+            "name": "Heavy Shield",
             "ranks": 3,
             "per": {
-              "aura.cooldown": -3
+              "shieldslam.power": 0.15
             },
-            "desc": "Aura of Devotion comes back 3 turns sooner per rank.",
-            "sum": "{3 turn} sooner total"
+            "desc": "Shield Slam hits 15% harder per rank.",
+            "sum": "{15}% harder total"
           },
           {
             "id": "hallowed",
@@ -1806,13 +1804,13 @@
         [
           {
             "id": "bonewall",
-            "name": "Bone Wall",
+            "name": "Sharpened Bone",
             "ranks": 3,
             "per": {
-              "bonearmor.wardPer": 1
+              "bonespear.damage": 1
             },
-            "desc": "Bone Armor gives 1 more Guard for each summon, per rank.",
-            "sum": "+{1} total"
+            "desc": "Bone Spear does 1 more damage per rank.",
+            "sum": "+{1} damage total"
           },
           {
             "id": "rabble",
@@ -1954,9 +1952,9 @@
             "name": "Palimpsest",
             "ranks": 3,
             "per": {
-              "cleanslate.cooldown": -2
+              "reprise.cooldown": -2
             },
-            "desc": "Clean Slate comes back 2 turns sooner per rank.",
+            "desc": "Reprise comes back 2 turns sooner per rank.",
             "sum": "{2 turn} sooner total"
           },
           {
@@ -2040,7 +2038,7 @@
             "per": {
               "slateCd": 3
             },
-            "desc": "Clean Slate also brings every recharging ability 3 turns closer.",
+            "desc": "Reprise also brings every recharging ability 3 turns closer.",
             "milestone": true
           }
         ],
@@ -2226,9 +2224,9 @@
             "name": "Bodkin Points",
             "ranks": 3,
             "per": {
-              "piercingshot.power": 0.15
+              "aimed.power": 0.15
             },
-            "desc": "Piercing Shot hits 15% harder per rank.",
+            "desc": "Aimed Shot hits 15% harder per rank.",
             "sum": "{15}% harder total"
           },
           {
@@ -2487,9 +2485,9 @@
             "name": "Steady Pour",
             "ranks": 1,
             "per": {
-              "quickdraught.twice": 1
+              "fieldbrew.twice": 1
             },
-            "desc": "Quick Draught works twice a floor.",
+            "desc": "Field Brew works twice a floor.",
             "milestone": true
           }
         ],

@@ -153,7 +153,7 @@ function talentAbility(a, tal) {
   if (a.id === 'power' && tal.powerStrike) a.power = Math.round(a.power * (1 + tal.powerStrike) * 100) / 100;
   if (a.id === 'breath' && tal.breath) a.manaGain += tal.breath;
   if (a.id === 'acid' && a.burn) a.desc = a.desc.replace(' gets hit.', ' gets hit and starts Burning.');
-  if (a.id === 'quickdraught' && a.twice) a.desc = a.desc.replace('Once a floor', 'Twice a floor');
+  if (a.floorOnce && a.twice) a.desc = a.desc.replace('Once a floor', 'Twice a floor');
   if (a.id === 'fieldbrew' && tal.bottledMana) a.desc = a.desc.replace(' It goes', ', and a Mana Potion. They go');
   // The Druid's Pack Bond: the wolf stays until it dies.
   if (a.summon && a.summon.turns > 500) { a.summon = { ...a.summon, forever: true }; a.desc = a.desc.replace(' for {summon.turns} turns, or until it dies', ' until it dies, even down the stairs'); }
@@ -1231,7 +1231,7 @@ export function useAbility(a, dir) {
     if (a.divine) { r.divine = { turns: a.divine.turns + 1 }; emit(null, 'divine shield', '#ffe680'); }
     if (a.spree) { r.spree = { pct: a.spree.pct, turns: a.spree.turns + 1 }; r.cds.shadowstep = 0; emit(null, 'killing spree', '#c06ad8'); }
     if (a.perfect) { r.perfect = { turns: a.perfect.turns + 1 }; emit(null, 'perfect recall', '#e888c8'); }
-    if (a.reprise) { r.reprise = a.reprise; emit(null, 'reprise', '#e888c8'); }
+    if (a.reprise) { r.reprise = a.reprise; emit(null, 'reprise', '#e888c8'); if (tal().slateCd) for (const k in r.cds) if (k !== a.id) r.cds[k] = Math.max(0, r.cds[k] - tal().slateCd); } // Tabula Rasa
     if (a.forget) {
       r.recent = [];
       if (tal().slateCd) for (const k in r.cds) r.cds[k] = Math.max(0, r.cds[k] - tal().slateCd); // Tabula Rasa
@@ -1763,7 +1763,7 @@ function monsterAttack(m, shot = false) {
   // The Paladin's Divine Shield: nothing gets through.
   if (r.divine) { emit(null, 'shielded', '#ffe680'); log(`${The(m)}'s ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][0] : 'attack'} can't touch you.`, 'good'); return; }
   // The Paladin's Retribution: while the Aura's up, a hit up close costs the attacker.
-  if (!shot && r.aura && tal().retribution) { hurt(m, tal().retribution + G.stats.spellAll, '#ffe680'); if (m.hp <= 0) return; }
+  if (!shot && r.ward > 0 && tal().retribution) { hurt(m, tal().retribution + G.stats.spellAll, '#ffe680'); if (m.hp <= 0) return; }
   // Aura of Devotion heals on every hit you take, Guard-soaked or not.
   const aura = () => { if (r.aura && r.hp > 0) healAbility(r.aura.heal); };
   // The Druid's Thornskin: a hit up close costs the attacker first.
@@ -1789,7 +1789,8 @@ function monsterAttack(m, shot = false) {
     if (!dmg) { log(`Your Mana Shield soaks up ${the(m)}'s hit.`, 'good'); return; }
   }
   r.hp -= dmg;
-  if (r.brace && tal().braceStand && r.hp < 1) r.hp = 1; // the Warrior's Last Stand talent
+  // The Warrior's Last Stand: once a floor, a killing hit leaves you on 1 Health.
+  if (tal().braceStand && r.hp < 1 && !r.once?.laststand) { r.hp = 1; (r.once ||= {}).laststand = 1; log('Last Stand: you stay on your feet with 1 Health.', 'big'); emit(null, 'Last Stand', '#e0a83a'); }
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true;
   // Elite powers that act on a hit.
   if (m.def.lifesteal) { const h = Math.min(m.def.hp - m.hp, Math.ceil(dmg * m.def.lifesteal)); if (h > 0) { m.hp += h; emit(m, `+${h}`, '#7ee07a'); } }

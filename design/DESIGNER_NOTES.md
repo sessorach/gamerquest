@@ -2361,3 +2361,13 @@ The designer's list, all done:
   full and hatched in its colour, with "Max level" instead of an XP count.
 - **Workshop by the market (designer request).** Moved from the west edge to
   just off the path across from the market, with Tobin beside it.
+- **Kits trimmed to 4 (designer request).** With a 5-slot bar, each class keeps
+  4 abilities plus its quest ability, unlocking at class levels 1, 10, 25 and 40.
+  The Adventurer keeps Throw Rock, Bandage, Catch Breath and Power Strike.
+  Cut for overlap: Wild Swing, Scramble, Brace, Arcane Lance, Immolate, Renew,
+  Wild Growth, Fan of Knives, Aura of Devotion, Bone Armor, Clean Slate,
+  Piercing Shot, Quick Draught. Their talents were retargeted to kept
+  abilities. Everything cut is in the recycling queue in
+  design/todo/IDEAS_BACKLOG.md, numbers included.
+- **The bot plays with a 5-slot bar too.** BAR=a,b,c picks it; otherwise the
+  first five of the Idle list, or the game's default fill.
