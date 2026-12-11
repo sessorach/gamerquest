@@ -247,3 +247,4 @@ Settled the core design, then built a first playable dungeon run.
 - A class's last talent tier needs its capstone trial: clear the Hollow Gate as that class with a condition, such as no potions for the Warrior.
 - Each class tree now has 6 talents that improve one ability and 6 broader ones.
 - Late dungeons drop far fewer supplies (Frostfang: about 36 Rime a clear down to about 10). Tobin's workshop and the market use tabs; each lot is one card.
+- Ability bar down to 5 slots; an Auto row with quick toggles above it in runs. Notes float instead of pushing pages down; hand-in cards keep their place. Cottage tabs. Found jobs: 43 of them, with collect, slay, hunt and locked-cache kinds. Maxed classes show a hatched bar. The workshop moved next to the market.

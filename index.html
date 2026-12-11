@@ -267,6 +267,17 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .settings h2.sub { font-size: 1.05em; margin: 12px 0 4px; }
 #modal .card.place.settings.guide { max-width: 760px; }
 .settings.guide h3 { margin: 14px 0 4px; } .guidetext p { margin: 0 0 8px; line-height: 1.5; }
+/* A note after something you did floats at the bottom of the page and fades, so nothing moves. */
+.card.place { position: relative; }
+.note.toast { position: sticky; bottom: 12px; margin: 12px auto 0; max-width: 640px; z-index: 5; box-shadow: 0 6px 24px #000c; animation: toast 7s ease-out forwards; pointer-events: none; }
+@keyframes toast { 0% { opacity: 0; transform: translateY(8px); } 6% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; } }
+.quest.gone { opacity: .45; }
+/* The run's Auto row: the Auto button and its quick toggles, above the ability bar. */
+#bar .autorow { flex-basis: 100%; display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 2px; }
+#bar .autorow .chip { font-size: 12px; }
+#bar .autorow .lbl { color: var(--muted); font-size: 12px; }
+/* A maxed class: its XP bar stays full and hatched. */
+.maxed i { width: 100% !important; background: repeating-linear-gradient(135deg, var(--tint, var(--amber)) 0 4px, #0000008c 4px 7px) !important; opacity: .8; }
 </style>
 </head>
 <body>

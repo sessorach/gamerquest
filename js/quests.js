@@ -109,7 +109,7 @@ export function questDungeon(q) {
 
 // The task alone, without the board's reason line: for the tracker in dungeons.
 // A monster's name for a count of them: 'Goblins', or its own 'plural' (Wolves).
-const many = (id, n) => { const m = D.monsters[id]; return n === 1 ? m.name : m.plural || `${m.name}s`; };
+export const many = (id, n) => { const m = D.monsters[id]; return n === 1 ? m.name : m.plural || `${m.name}s`; };
 
 export function bountyTask(b) {
   return `Bounty: ${b.kind === 'hunt' ? `kill ${b.count} ${many(b.monster, b.count)}` : `clear ${D.dungeons[b.dungeon].name.replace(/^The /, 'the ')} again`}`;
@@ -130,12 +130,28 @@ export function pickObjective(dungeonId, s) {
   const d = D.dungeons[dungeonId], all = B().objectives;
   if (!B().dungeons[dungeonId] || d.floors.length < 2) return null;
   const kept = s?.found?.[dungeonId];
-  const o = kept || { ...all[Math.floor(Math.random() * all.length)], floor: Math.floor((d.floors.length - 1) / 2) };
-  return { ...o, got: false, done: false, reward: scaled(B().dungeons[dungeonId].rewards.objective, dungeonId) };
+  // The pool: the shared jobs plus this dungeon's own, which turn up twice as often.
+  const own = B().dungeons[dungeonId].objectives || [], pool = [...all, ...own, ...own];
+  const floor = Math.floor((d.floors.length - 1) / 2), spawn = Object.keys(d.floors[floor].spawn || {}).filter(id => !D.monsters[id]?.boss);
+  let o = kept;
+  if (!o) {
+    o = { ...pool[Math.floor(Math.random() * pool.length)], floor };
+    const fill = t => t?.replace(/\{monster\}/g, D.monsters[o.monster]?.name || '').replace(/\{monsters\}/g, o.monster ? many(o.monster, 2) : "").replace(/\{count\}/g, o.count);
+    if ((o.kind === 'slay' || o.kind === 'hunt') && !o.monster) o.monster = spawn[Math.floor(Math.random() * spawn.length)] || Object.keys(d.floors[0].spawn)[0];
+    if (o.kind === 'hunt') o.count = o.count || 4 + Math.floor(Math.random() * 4);
+    if (o.kind === 'slay') o.elite = fill(o.elite) || `${o.monster}`;
+    for (const k of ['offer', 'thanks', 'text', 'item']) if (o[k]) o[k] = fill(o[k]);
+  }
+  const base = scaled(B().dungeons[dungeonId].rewards.objective, dungeonId), mul = o.pay || 1;
+  return { ...o, got: false, done: false, have: 0, key: false, met: kept ? o.met : false, reward: { xp: Math.round(base.xp * mul), gold: Math.round(base.gold * mul) } };
 }
 
 // A found job in words, for the board and the objectives list.
 export function foundText(o) {
-  return o.kind === 'return' ? `Find the ${o.npc.name}'s ${o.item} on floor ${o.floor + 1} and give it back.`
-    : `Find the ${o.item} on floor ${o.floor + 1} again and bring it back to town.`;
+  const fl = `floor ${o.floor + 1}`, n = o.count > 1 ? `all ${o.count} ${o.item}s` : `the ${o.item}`;
+  return o.kind === 'return' ? `Find ${o.count > 1 ? n : `the ${o.npc.name}'s ${o.item}`} on ${fl} and give ${o.count > 1 ? 'them' : 'it'} back to the ${o.npc.name}.`
+    : o.kind === 'slay' ? `Kill ${o.elite} on ${fl}${o.npc ? ` for the ${o.npc.name}` : ''}.`
+    : o.kind === 'hunt' ? `Kill ${o.count} ${many(o.monster, o.count)} for the ${o.npc.name} on ${fl}.`
+    : o.kind === 'cache' ? `Find the key to the ${o.item} on ${fl} and open it.`
+    : `Find ${n} on ${fl} and bring ${o.count > 1 ? 'them' : 'it'} back to town.`;
 }

@@ -45,7 +45,7 @@ export function newSave() {
     // You start as only an Adventurer; dungeon clears unlock classes.
     unlocked: [],
     active: [],
-    bar: null, // ability ids in bar order; null means "first eight"
+    bar: null, // ability ids in bar order; null means "first five"
     equip: {}, // slot -> item; no weapon means bare hands
     stash: [], // gear brought home, not equipped
     clears: {},

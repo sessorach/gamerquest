@@ -1,6 +1,6 @@
 // Screens, HUD, ability bar and input.
 import { D, loadData } from './data.js';
-import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests } from './quests.js';
+import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
   interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
@@ -48,7 +48,7 @@ const KEYS = {
 
 // The town is a little map you walk around; each building, sign, person and
 // the road out opens what it offers in a pop-up (a "place").
-let place = null, placeNote = '';
+let place = null, placeNote = '', placeNoteAt = 0;
 
 function showTown(note = '', spawn = null) {
   G.run = null;
@@ -139,7 +139,7 @@ function banner(title, sub, color) {
 }
 
 function openPlace(p) {
-  place = p; placeNote = ''; sellArmed = false;
+  place = p; placeNote = ''; sellArmed = false; boardSlots = null;
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
 }
@@ -157,15 +157,15 @@ function renderPlace() {
   $('modal').innerHTML = `<div class="card place ${p.id}">
     <div class="place-head"><h2>${esc(p.name)}</h2>${p.id === 'hall' ? hallFacts() : ''}<span class="purse"><b>${G.save.gold}</b> gold</span><button id="closeplace">Leave <kbd>Esc</kbd></button></div>
     ${p.blurb ? `<p class="muted">${esc(p.blurb)}</p>` : ''}
-    ${placeNote ? `<div class="note">${placeNote}</div>` : ''}
-    ${body()}</div>`;
+    ${body()}
+    ${placeNote && Date.now() - placeNoteAt < 7000 ? `<div class="note toast" style="animation-delay:-${Date.now() - placeNoteAt}ms">${placeNote}</div>` : ''}</div>`;
   $('modal').hidden = false;
   if (scroll) $('modal').firstElementChild.scrollTop = scroll; // a click inside the page doesn't jump it back to the top
 }
 
 // After something changes in a place: redraw it, and the town's gold behind it.
 function refresh(note) {
-  if (note !== undefined) placeNote = note;
+  if (note !== undefined) { placeNote = note; placeNoteAt = Date.now(); }
   showTip(null); // the button it pointed at is about to be redrawn
   G.stats = computeStats(G.save);
   if (place) renderPlace();
@@ -210,7 +210,10 @@ function shopHtml() {
 // ---- your cottage: a full-screen page ----
 // What you're wearing and your stats on the left, the stash as a grid in the
 // middle, and the item you picked on the right, next to what it would replace.
-let homeSel = null, homeFilter = 'all', homeSort = 'new', homeStat = '';
+let homeSel = null, homeFilter = 'all', homeSort = 'new', homeStat = '', homeLeft = 'you', homeRight = 'stash';
+// A row of tabs over panels that are all drawn, the inactive ones hidden.
+const tabsHtml = (list, now, attr) => `<div class="chips tabs">${list.map(([id, name]) => `<button class="chip ${now === id ? 'on' : ''}" data-${attr}="${id}">${name}</button>`).join('')}</div>`;
+const tabPanel = (on, html) => `<div class="tabbody" ${on ? '' : 'hidden'}>${html}</div>`;
 
 const icon = (it, cls = 'icon') => { const u = iconURL(D.sprites.gear[it.base], rarityColor(it));
   return u ? `<img class="${cls}" src="${u}" alt="">` : `<span class="${cls} glyph" style="color:${esc(rarityColor(it))}">${esc(D.gear.bases[it.base]?.glyph || '?')}</span>`; };
@@ -243,13 +246,16 @@ function dollHtml(sel, attr) {
 // How far each class is into its current level.
 function xpProg(id) {
   const xp = classXp(G.save, id), L = classLevel(G.save, id), lo = classXpFor(id, L), hi = classXpFor(id, L + 1);
+  // At the top level there's nothing left to fill: the bar shows full and hatched, with no XP count.
+  if (L >= D.tuning.maxLevel) return { L, max: true, frac: 1 };
   return { L, into: xp - lo, need: hi - lo, frac: (xp - lo) / (hi - lo) };
 }
+const maxCls = p => p.max ? ' maxed' : '';
 // Each class you have out, with its XP into the level: "35 of 80 XP".
 function xpFacts() {
   return `<div class="xprows">${classList(G.save).map(id => { const c = D.classes[id], p = xpProg(id);
     return `<div class="xprow" style="--tint:${esc(c.color)}"><span><span class="dot" style="background:${esc(c.color)}"></span> ${esc(c.name)} ${p.L}</span>
-      <span class="xpline"><i style="width:${100 * p.frac}%"></i></span><span class="muted">${p.into} of ${p.need} XP</span></div>`; }).join('')}</div>`;
+      <span class="xpline${maxCls(p)}"><i style="width:${100 * p.frac}%"></i></span><span class="muted">${p.max ? 'Max level' : `${p.into} of ${p.need} XP`}</span></div>`; }).join('')}</div>`;
 }
 
 // Your numbers with what you're wearing. In a run, Health and mana show what's left.
@@ -301,15 +307,25 @@ function homeHtml() {
       ${vault.length ? (vgrid ? `<div class="sgrid">${vgrid}</div>` : '<p class="muted small">Nothing saved matches.</p>') : '<p class="muted small">Empty. Pick something in your stash and Save it to keep it here for good. Nothing in here is ever sold.</p>'}`
     : s.upgrades?.includes('workshop') ? '<p class="muted small">Tobin can build you a storage chest at his workshop, for gear you want to keep.</p>' : '';
   const looks = D.sprites.looks || [D.sprites.player];
+  // Two sets of tabs: you (equipped, gear sets, name and look) on the left, and what you own on the right.
+  const left = [['you', 'Equipped'], ...(setLimit(s) ? [['sets', 'Gear sets']] : []), ['look', 'Name and look']];
+  if (!left.some(t => t[0] === homeLeft)) homeLeft = 'you';
+  const right = [['stash', `Stash · ${s.stash.length}`], ...(vaultSize(s) ? [['saved', `Saved items · ${vault.length}`]] : []), ['shelf', 'Potions and supplies']];
+  if (!right.some(t => t[0] === homeRight)) homeRight = 'stash';
+  const stashBody = `${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
+      ${narrowed ? '' : sellAllHtml()}${vaultSize(s) ? '' : chest}`;
   return `<div class="hcols home">
-    <div class="hworn"><h3>Name and look</h3>
+    <div class="hworn">${tabsHtml(left, homeLeft, 'hleft')}
+      ${tabPanel(homeLeft === 'you', `${dollHtml(homeSel, 'hsel')}<h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}`)}
+      ${setLimit(s) ? tabPanel(homeLeft === 'sets', gearSetsHtml()) : ''}
+      ${tabPanel(homeLeft === 'look', `<h3>Name and look</h3>
       <form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
-      <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>
-      <h3>Equipped</h3>${dollHtml(homeSel, 'hsel')}${setLimit(s) ? gearSetsHtml() : ''}
-      <h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}</div>
-    <div class="hstash">${detailBox(homeDetail())}${tools}<h3>Stash <span class="muted">· ${s.stash.length} item${s.stash.length === 1 ? '' : 's'}</span></h3>
-      ${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
-      ${narrowed ? '' : sellAllHtml()}${chest}${potionShelf()}</div>
+      <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>`)}</div>
+    <div class="hstash">${detailBox(homeDetail())}${tabsHtml(right, homeRight, 'hright')}
+      ${homeRight === 'shelf' ? '' : tools}
+      ${tabPanel(homeRight === 'stash', stashBody)}
+      ${vaultSize(s) ? tabPanel(homeRight === 'saved', chest) : ''}
+      ${tabPanel(homeRight === 'shelf', potionShelf())}</div>
   </div>`;
 }
 
@@ -524,18 +540,24 @@ const boardHandIn = what => what.startsWith('q:') ? handIn(what.slice(2)) : cash
 
 function handInHtml() {
   const s = G.save, qs = boardReady(s), cs = s.claims || [];
-  if (!qs.length && !cs.length) return '';
   const rw = r => [r.xp ? `${r.xp} XP` : '', r.gold ? `${r.gold} gold` : ''].filter(Boolean).join(', ');
-  const row = (name, reward, key) => `<div class="quest done"><b>✓ ${esc(name)}</b><p class="muted small">Reward: ${esc(reward)}</p><button data-handin="${esc(key)}">Hand in</button></div>`;
+  // Every card keeps its spot for the rest of the visit: one you hand in turns grey
+  // instead of vanishing, so the next Hand in button stays under your mouse.
+  const ready = [...qs.map(id => ({ id: `q:${id}`, name: D.quests[id].name, reward: rewardText(D.quests[id]), key: `q:${id}` })),
+    ...cs.map((c, i) => ({ id: `c:${c.uid || c.name}`, name: c.name, reward: rw(c.reward), key: `c:${i}` }))];
+  boardSlots ||= [];
+  for (const r of ready) if (!boardSlots.some(b => b.id === r.id)) boardSlots.push({ id: r.id, name: r.name, reward: r.reward });
+  if (!boardSlots.length) return '';
   return `<div class="handins"><h3>Ready to hand in</h3><div class="hgrid">
-    ${qs.map(id => row(D.quests[id].name, rewardText(D.quests[id]), `q:${id}`)).join('')}
-    ${cs.map((c, i) => row(c.name, rw(c.reward), `c:${i}`)).join('')}</div></div>`;
+    ${boardSlots.map(b => { const r = ready.find(x => x.id === b.id);
+      return r ? `<div class="quest done"><b>✓ ${esc(r.name)}</b><p class="muted small">Reward: ${esc(r.reward)}</p><button data-handin="${esc(r.key)}">Hand in</button></div>`
+        : `<div class="quest gone"><b>${esc(b.name)}</b><p class="muted small">Handed in</p></div>`; }).join('')}</div></div>`;
 }
 
 // The board, a full-screen page: what's ready to hand in across the top (only
 // when there is some), then story and unlock quests ('Special') beside each
 // open dungeon's jobs in tabs.
-let boardTab = null;
+let boardTab = null, boardSlots = null;
 function questsHtml() {
   const s = G.save;
   if (gateShut(s)) return '<p class="muted">Nothing posted yet. The Guard Captain is standing right there, though, and looks like he wants a word.</p>';
@@ -615,10 +637,10 @@ function hallHtml() {
   const s = G.save, ids = hallClasses(), open = slotCount(s);
   if (!ids.includes(hallSel)) hallSel = s.active[0] || 'adventurer';
   const lvl = id => classLevel(s, id);
-  const tile = (id, label, x = '') => { const c = D.classes[id], xp = classXp(s, id), L = classLevel(s, id), lo = classXpFor(id, L), hi = classXpFor(id, L + 1);
+  const tile = (id, label, x = '') => { const c = D.classes[id], L = classLevel(s, id), p = xpProg(id);
     return `<div class="hslot ${hallSel === id ? 'sel' : ''}"><button class="hpick" data-pick="${esc(id)}">
       <span class="muted small">${label}</span><span><span class="dot" style="background:${esc(c.color)}"></span> <b>${esc(c.name)} ${L}</b></span>
-      <span class="xpbar"><i style="width:${Math.round(100 * (xp - lo) / (hi - lo))}%"></i></span></button>${x}</div>`; };
+      <span class="xpbar${maxCls(p)}" style="--tint:${esc(c.color)}"><i style="width:${Math.round(100 * p.frac)}%"></i></span></button>${x}</div>`; };
   const slots = [tile('adventurer', 'Always with you'), ...[0, 1, 2].map(i => i >= open
     ? `<div class="hslot shut"><span class="muted small">Slot ${i + 1}</span><span class="muted small">Opens after your ${['first', 'second', 'third'][i]} dungeon clear</span></div>`
     : s.active[i] ? tile(s.active[i], `Slot ${i + 1}`, `<button class="x" data-unslot="${esc(s.active[i])}" title="Take out of the slot" aria-label="Take ${esc(D.classes[s.active[i]].name)} out">✕</button>`)
@@ -761,7 +783,7 @@ function loadBuild(b) {
   return `Loaded ${b.name}.${missing.length ? ` ${missing.map(id => D.classes[id].name).join(' and ')} isn't yours, so that slot is empty.` : ''}${had > total ? " It spends more talent points than you have, so they're all back in the pool." : ''}`;
 }
 
-// The hall's copy of the ability bar: eight numbered slots, tinted by class,
+// The hall's copy of the ability bar: five numbered slots, tinted by class,
 // with gaps wherever you leave them. Drag a tile onto another slot to swap
 // them (an empty one included), or off the bar to take it off. Under it, one
 // row per class you have out with all of that class's abilities: drag one
@@ -886,7 +908,7 @@ const recharge = a => a.killRecharge ? `recharges after ${a.killRecharge} kills`
 function classCard(id) {
   const c = D.classes[id], xp = classXp(G.save, id), L = classLevel(G.save, id);
   const gateL = id === 'adventurer' ? levelFor(G.save.totalXp) : L, locked = a => a.quest ? !G.save.qabilities.includes(a.id) : gateL < a.level;
-  const lo = xpFor(L), hi = xpFor(L + 1), pct = Math.round(100 * (xp - lo) / (hi - lo));
+  const p = xpProg(id), pct = Math.round(100 * p.frac);
   // Ability text with your numbers (Bandage's heal, talents), where the class is active.
   const st = computeStats(G.save), live = st.abilities, mine = a => live.find(x => x.id === a.id);
   const desc = a => (mine(a) || { desc: abilityDesc(a) }).desc;
@@ -894,8 +916,8 @@ function classCard(id) {
   const nums = a => mine(a) ? abilityNumbers(mine(a), st) : abilityNumbers(a, null);
   return `<div class="cls">
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}</b>
-      <span class="muted small">${Math.floor(xp)} / ${hi} XP</span></div>
-    <div class="xpbar"><i style="width:${pct}%"></i></div>
+      <span class="muted small">${p.max ? 'Max level' : `${p.into} of ${p.need} XP`}</span></div>
+    <div class="xpbar${maxCls(p)}" style="--tint:${esc(c.color)}"><i style="width:${pct}%"></i></div>
     <p class="muted small">${esc(c.role || '')}</p>
     ${c.passiveText ? `<p class="small"><b>Passive:</b> ${esc(c.passiveText)}</p>` : ''}
     <p class="small"><b>Stat growth</b></p><ul class="growth small">${statGrowth(c, L)}</ul>
@@ -981,6 +1003,8 @@ $('modal').addEventListener('click', e => {
     if (homeSel && innerWidth <= 700) document.querySelector('.hdetail')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     return;
   }
+  if (b.dataset.hleft) { homeLeft = b.dataset.hleft; renderPlace(); return; }
+  if (b.dataset.hright) { homeRight = b.dataset.hright; renderPlace(); return; }
   if (b.dataset.hfilter) { homeFilter = b.dataset.hfilter; renderPlace(); return; }
   if (b.dataset.slotin) { setSlots([...s.active, b.dataset.slotin], b.dataset.slotin); writeSave(s); refresh(''); return; }
   if (b.dataset.swap) { const [id, i] = b.dataset.swap.split(':'), a = [...s.active]; a[+i] = id; setSlots(a, id); writeSave(s); refresh(''); return; }
@@ -1061,6 +1085,17 @@ function statusMore(r) {
     G.stats.freshMind && r.recent?.length && `<span class="status mind" title="Using any of these again gives no Fresh Mind mana">Recent: ${r.recent.map(id => esc(named(id))).join(', ')}</span>`,
   ].filter(Boolean).join('');
 }
+// The Auto row over the ability bar: the Auto button, then quick toggles for
+// whatever Auto settings Tobin has built (mode, Repeat, abilities).
+function autoRow() {
+  if (!can('auto') || settings.auto === 'off') return '';
+  const chips = (key, list) => list.map(([v, label]) => `<button class="chip ${opt(key) === v ? 'on' : ''}" data-qset="${key}" data-value="${v}">${label}</button>`).join('');
+  const modes = [['on', 'Hold'], ['careful', 'Careful'], ...(can('idle') ? [['idle', 'Idle']] : [])];
+  return `<div class="autorow"><button class="ab item${autoOn ? ' on' : ''}" data-auto="1"><kbd>F</kbd><b>${idling() ? 'Idle' : 'Auto'}</b></button>
+    <span class="lbl">Mode</span>${chips('auto', modes)}
+    ${can('repeat') ? `<span class="lbl">Repeat</span>${chips('repeat', [['off', 'Off'], ['on', 'On']])}` : ''}
+    ${can('autoab') ? `<span class="lbl">Abilities</span>${chips('autoAb', [['off', 'Off'], ['on', 'On']])}<button class="chip" data-qabs="1">Choose…</button>` : ''}</div>`;
+}
 // In a run, the bar shows what an ability costs right now (free under Reprise).
 const runSub = a => a.locked ? abSub(a) : costOf(a) !== a.mana ? 'free' : `${a.mana} mp`;
 
@@ -1072,7 +1107,7 @@ function draw() {
     <span class="gslot">${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}</span>
     <div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
-    <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => `<span style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * xpProg(id).frac}%"></i></span>`).join('')}</div>
+    <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => { const p = xpProg(id); return `<span class="${maxCls(p).trim()}" style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * p.frac}%"></i></span>`; }).join('')}</div>
     ${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${statusMore(r)}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}
     <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button></div>`;
@@ -1081,7 +1116,7 @@ function draw() {
   const here = o => o && r.p.x === o.x && r.p.y === o.y;
   const use = here(r.portal) ? 'Go home' : here(r.stairs) ? 'Descend' : here(r.shrine) ? 'Pray' : '';
   const bar = abilities(), last = bar.findLastIndex(Boolean);
-  $('bar').innerHTML = bar.slice(0, last + 1).map((a, i) => {
+  $('bar').innerHTML = autoRow() + bar.slice(0, last + 1).map((a, i) => {
     if (!a) return `<span class="ab gap"><kbd>${i + 1}</kbd></span>`;
     const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = !affordable(a);
     // The Esotericist: an ability used lately gives no Fresh Mind mana, so it's marked stale.
@@ -1093,7 +1128,6 @@ function draw() {
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found, as long as no enemies are in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
-    (opt('auto') === 'off' ? '' : `<button class="ab item${autoOn ? ' on' : ''}" data-auto="1"><kbd>F</kbd><b>${idling() ? 'Idle' : 'Auto'}</b></button>`) +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
     `<button class="ab ${use ? 'go' : 'item idle'}" data-go="1" ${use ? '' : 'disabled title="Nothing here to use. Stand on the stairs, the way home or a shrine."'}><kbd>Enter</kbd><b>${use || 'Use'}</b></button>`;
   const key = targeting && abilities().indexOf(targeting) + 1;
@@ -1144,14 +1178,17 @@ function trackHtml() {
       : `<li>${esc(bountyTask(b))}${b.kind === 'hunt' ? ` <span class="n">${n} / ${b.count}</span>` : ''}</li>`);
   }
   const o = r.objective;
-  if (o && o.done) rows.push(ready(`Helped the ${o.npc.name}`));
+  if (o && o.done) rows.push(ready(o.npc ? `Helped the ${o.npc.name}` : o.kind === 'cache' ? `Opened the ${o.item}` : `Put down ${o.elite}`));
   else if (o) {
-    const fl = `Floor ${o.floor + 1}`;
+    const fl = `floor ${o.floor + 1}`, n = o.count > 1 ? ` <span class="n">${o.have || 0} / ${o.count}</span>` : '';
     const line = o.kind === 'return'
-      ? o.got ? `Take the ${o.item} back to the ${o.npc.name}.` : o.met ? `Find the ${o.item} for the ${o.npc.name} (${fl.toLowerCase()}).` : null
-      : o.got ? `Bring the ${o.item} back to town.` : G.save.found?.[here] ? `Find the ${o.item} again (${fl.toLowerCase()}) and bring it back to town.` : null;
+      ? o.got ? `Take the ${o.item}${o.count > 1 ? 's' : ''} back to the ${o.npc.name}.` : o.met ? `Find the ${o.item}${o.count > 1 ? 's' : ''} for the ${o.npc.name} (${fl}).${n}` : null
+      : o.kind === 'slay' ? o.got ? `Tell the ${o.npc.name} ${o.elite} is dead.` : o.met ? `Kill ${o.elite} (${fl}).` : null
+      : o.kind === 'hunt' ? o.got ? `Back to the ${o.npc.name}.` : o.met ? `Kill ${many(o.monster, o.count)} for the ${o.npc.name}. <span class="n">${o.have || 0} / ${o.count}</span>` : null
+      : o.kind === 'cache' ? o.key ? `Open the ${o.item} (${fl}).` : o.seenChest ? `Find the key to the ${o.item} (${fl}).` : null
+      : o.got ? `Bring the ${o.item}${o.count > 1 ? 's' : ''} back to town.` : G.save.found?.[here] || o.have ? `Find the ${o.item}${o.count > 1 ? 's' : ''} (${fl}) and bring ${o.count > 1 ? 'them' : 'it'} back to town.${n}` : null;
     // Not met or found yet: just a placeholder, so the list stays short.
-    rows.push(line ? `<li class="obj">${esc(line)}</li>` : '<li class="obj"><i>Undiscovered</i></li>');
+    rows.push(line ? `<li class="obj">${line.replace(/<span.*$/, m => '\u0000' + m).split('\u0000').map((t, i) => i ? t : esc(t)).join('')}</li>` : '<li class="obj"><i>Undiscovered</i></li>');
   }
   return rows.length ? `<h4>Objectives ▾${touchy ? '' : ' <kbd>J</kbd>'}</h4><ul>${rows.join('')}</ul>` : '';
 }
@@ -1244,7 +1281,7 @@ document.addEventListener('keydown', e => {
   walking = null;
   const d = KEYS[e.code];
   if (d) { e.preventDefault(); direction(d); return; }
-  if (/^Digit[1-8]$/.test(e.code)) { e.preventDefault(); pickAbility(+e.code.slice(5) - 1); return; }
+  if (/^Digit[1-5]$/.test(e.code)) { e.preventDefault(); pickAbility(+e.code.slice(5) - 1); return; }
   if (e.code === 'Escape') { targeting = null; aimAt = null; draw(); return; }
   if (targeting && aimed(targeting)) {
     if (e.code === 'Tab') { e.preventDefault(); nextTarget(e.shiftKey ? -1 : 1); return; }
@@ -1386,9 +1423,11 @@ $('modal').addEventListener('pointerover', e => {
 
 // Tooltips on the bar: what a button does, before you press it.
 function tipFor(b) {
+  if (b.dataset.qset) { const st = SETTINGS.find(x => x.key === b.dataset.qset), o = st?.options.find(x => x[0] === b.dataset.value); return o ? `<b>${esc(st.name)}: ${esc(o[1])}</b><div>${esc(o[2])}</div>` : ''; }
+  if (b.dataset.qabs) return '<b>Auto abilities</b><div>Pick which abilities Auto uses, in what order, and when.</div>';
   if (b.dataset.bldsel) { const d = defOf(b.dataset.bldsel); return `<b>${esc(d.name)}</b><div>${esc(d.desc)}</div><div class="muted">${esc(costText(d.cost))}${d.max ? ` · at most ${d.max}` : ' · build as many as you like'}</div>`; }
   if (b.dataset.xptip) return classList(G.save).map(id => { const c = D.classes[id], p = xpProg(id);
-    return `<div><span class="dot" style="background:${esc(c.color)}"></span> <b>${esc(c.name)} ${p.L}</b> <span class="muted">${p.into} of ${p.need} XP to level ${p.L + 1}</span></div>`; }).join('');
+    return `<div><span class="dot" style="background:${esc(c.color)}"></span> <b>${esc(c.name)} ${p.L}</b> <span class="muted">${p.max ? 'Max level' : `${p.into} of ${p.need} XP to level ${p.L + 1}`}</span></div>`; }).join('');
   if (b.dataset.ab || b.dataset.tipab) {
     const a = b.dataset.tipab ? G.stats.abilities.find(x => x.id === b.dataset.tipab) : abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
     const cost = a.locked ? a.gate : [`${a.mana} mana`, recharge(a)].join(' · ');
@@ -1447,6 +1486,13 @@ for (const ev of ['pointerup', 'pointercancel']) $('bar').addEventListener(ev, e
 // After a hold, the click that follows only closes the tooltip.
 $('bar').addEventListener('click', e => { if (held) { held = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 $('bar').addEventListener('contextmenu', e => e.preventDefault());
+// The Auto row's toggles change the same settings as the Menu.
+$('bar').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!G.run || !b) return;
+  if (b.dataset.qset) { if (b.dataset.qset === 'auto') autoStop(); settings[b.dataset.qset] = b.dataset.value; writeSettings(settings); showTip(null); draw(); }
+  else if (b.dataset.qabs) { openSettings(); abOpen = true; renderSettings(); }
+});
 
 
 function walkStep() {

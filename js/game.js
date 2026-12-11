@@ -5,7 +5,7 @@ import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, makeCaves, fov, WALL, BUSH, FLOOR } from './map.js';
 import { writeSave } from './save.js';
 import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade } from './gear.js';
-import { complete, bountyReward, pickObjective } from './quests.js';
+import { complete, bountyReward, pickObjective, foundText } from './quests.js';
 import { talentEffects } from './talents.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
 import { supplyOf, supplyName, townTrip, townEffects, salvageBag } from './buildings.js';
@@ -31,7 +31,7 @@ export const classXpFor = (id, L) => Math.round(xpFor(L) * cScale(id));
 export const slotCount = s => Math.min(3, Object.values(s.clears).filter(n => n > 0).length);
 // A dungeon opens once the one it requires has been cleared.
 export const dungeonOpen = (s, id) => !D.dungeons[id].requires || s.clears[D.dungeons[id].requires] > 0;
-export const BAR_SIZE = 8;
+export const BAR_SIZE = 5;
 
 // The ability bar: BAR_SIZE slots, kept in the save as a list of ability ids
 // with null for an empty slot, so you can leave gaps on purpose. Its order is
@@ -405,9 +405,17 @@ function newFloor() {
   // 'return' one, the character who wants it back.
   const o = r.objective;
   if (o && o.floor === r.floor && !o.done) {
-    const pi = free(), pn = o.kind === 'return' && free();
-    if (pi) r.items.push({ ...pi, objective: true, name: o.item });
-    if (pn) r.onpc = { ...pn, ...o.npc };
+    // Whoever asks: a 'return', 'slay' or 'hunt' job has someone waiting on this floor.
+    if (o.npc) { const pn = free(); if (pn) r.onpc = { ...pn, ...o.npc }; }
+    if (o.kind === 'return' || o.kind === 'home') { // one thing to find, or several pieces ('count')
+      for (let i = (o.have || 0); i < (o.count || 1); i++) { const pi = free(); if (pi) r.items.push({ ...pi, objective: true, name: o.item }); }
+    } else if (o.kind === 'slay' && !o.got) { // a named elite and its pack
+      const pe = free(); if (pe) spawnElite(o.monster, pe.x, pe.y, o.powers || 1, o.elite).objElite = true;
+    } else if (o.kind === 'cache' && !o.got) { // a locked chest, and a monster on the floor carrying its key
+      const pc = free(), holders = r.monsters.filter(mo => !mo.ally && !mo.def.boss);
+      if (pc) r.chest = { ...pc, name: o.item };
+      if (holders.length) (pick(holders).carry ||= []).push({ objective: true, name: o.key });
+    }
   }
   // Quest things: a character to meet (until their quest is done), or a shrine for an accepted quest.
   const qs = G.save.quests;
@@ -587,9 +595,21 @@ function stepTo(x, y) {
   // Magpie: gold and potions you can see nearby come to you.
   const reach = tal().magpie;
   if (reach) for (const o of r.items.filter(o => (o.gold || o.id) && r.vis[at(o.x, o.y)] && Math.max(Math.abs(o.x - x), Math.abs(o.y - y)) <= reach)) pickUp(o);
+  if (r.chest && r.chest.x === x && r.chest.y === y) openChest();
   if (r.stairs && r.stairs.x === x && r.stairs.y === y) log('Stairs down. Press Enter to take them.', 'big');
   if (r.shrine && r.shrine.x === x && r.shrine.y === y) log("The Pilgrim's shrine. Press Enter to pray.", 'big');
   if (r.portal && r.portal.x === x && r.portal.y === y) log('The way home. Press Enter to leave with your loot.', 'big');
+}
+
+// A found job's locked cache: with its key, stepping on it opens it for gold and a piece of gear.
+function openChest() {
+  const r = R(), o = r.objective, c = r.chest;
+  if (!o?.key) { if (!o.seenChest) { o.seenChest = true; log(`${o.text} It's locked. Something on this floor must have the key.`, 'big'); } else log(`The ${c.name} is locked.`); return; }
+  r.chest = null; o.got = o.done = true;
+  const g = Math.round(o.reward.gold * 2 * (1 + (tal().gold || 0) + (G.stats.goldFind || 0))), gear = findGear(floorLvl(), 'magic');
+  r.gold += g; r.bag.push(gear);
+  log(`You open the ${c.name}: ${g} gold and ${gear.name} (${gear.rarity}).`, 'loot'); emit(null, c.name, '#e0a83a');
+  claim({ xp: o.reward.xp, gold: 0 }, `Opened the ${c.name}`);
 }
 
 function pickUp(it) {
@@ -603,6 +623,15 @@ function pickUp(it) {
       log(`You pick up the ${it.name}. It belongs to ${folkName(who)}, who's waiting in Millbrook.`, 'loot');
       log(`New quest: ${D.quests[id].name}.`, 'loot');
     } else log(`You pick up the ${it.name}. Bring it back to ${who ? folkName(who) : 'the job board'}.`, 'loot');
+  }
+  else if (it.objective && r.objective.kind === 'cache') {
+    r.objective.key = true; emit(null, it.name, '#ff9a4a');
+    log(`You pick up the ${it.name}. ${r.chest ? `It'll open the ${r.chest.name}.` : 'It must open something on this floor.'}`, 'loot');
+  }
+  else if (it.objective && (r.objective.count || 1) > 1 && (r.objective.have = (r.objective.have || 0) + 1) < r.objective.count) {
+    const o = r.objective; emit(null, `${it.name} ${o.have}/${o.count}`, '#ff9a4a');
+    log(`You pick up a ${it.name}: ${o.have} of ${o.count}.`, 'loot');
+    if (o.kind === 'home' && o.have === 1 && !G.save.found?.[r.dungeonId]) { log(o.text, 'loot'); takeJob(o); }
   }
   else if (it.objective) {
     const o = r.objective, first = !G.save.found?.[r.dungeonId];
@@ -647,7 +676,7 @@ function claim(rw, label, objective = false) {
 function takeJob(o) {
   const r = R(), s = G.save, { got, done, reward, ...job } = o;
   (s.found ||= {})[r.dungeonId] = { ...job, met: true };
-  log(`New job: ${o.kind === 'return' ? `find the ${o.npc.name}'s ${o.item}` : `bring the ${o.item} back to town`}.`, 'loot');
+  log(`New job: ${foundText(o).replace(/^./, c => c.toLowerCase()).replace(/\.$/, '')}.`, 'loot');
   saveRun();
 }
 
@@ -657,14 +686,15 @@ function say(npc, text) { R().say = { who: npc, name: npc.name, text: text.repla
 function talkObjective() {
   const r = R(), o = r.objective, npc = r.onpc;
   if (o.got) {
-    log(`You hand over the ${o.item}. ${npc.name}: ${o.thanks}`, 'good'); say(npc, o.thanks);
+    log(`${o.kind === 'return' ? `You hand over the ${o.item}. ` : ''}${npc.name}: ${o.thanks}`, 'good'); say(npc, o.thanks);
     o.done = true; r.onpc = null;
     // Handed over in person, so it's done even if you fall on the way out.
     claim(o.reward, `Helped the ${npc.name}`);
     return endTurn();
   }
   if (!o.met) { o.met = true; log(`${npc.name}: ${o.offer}`, 'big'); say(npc, o.offer); takeJob(o); return true; }
-  log(`${npc.name}: "Any luck with my ${o.item}?"`); say(npc, `Any luck with my ${o.item}?`);
+  const ask = o.kind === 'slay' ? `${o.elite} is still out there.` : o.kind === 'hunt' ? `${o.have || 0} of ${o.count} so far. Keep going.` : `Any luck with my ${o.item}?`;
+  log(`${npc.name}: "${ask}"`); say(npc, ask);
   const { x, y } = npc;
   [npc.x, npc.y] = [r.p.x, r.p.y];
   stepTo(x, y);
@@ -825,6 +855,16 @@ function kill(m) {
     const rate = r.dungeon.supplyRate ?? 1, base = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : Bd.supplyChance;
     const n = Math.floor(base * rate) + (chance(base * rate % 1) ? 1 : 0);
     if (n) { r.supply = (r.supply || 0) + n; emit(m, `+${n} ${supplyName(sup)}`, Bd.supplies[sup].color); }
+  }
+  // A found job: its named elite down, or one more of the kind you were asked to hunt.
+  const ob = r.objective;
+  if (ob && !ob.got && !ob.done) {
+    if (ob.kind === 'slay' && m.objElite) {
+      ob.got = true; const who = ob.elite.replace(/^./, c => c.toUpperCase());
+      log(ob.npc ? `${who} is dead. Tell the ${ob.npc.name}.` : `${ob.text} ${who} won't be any more trouble.`, 'big');
+      if (!ob.npc) { ob.done = true; claim(ob.reward, `Put down ${ob.elite}`); }
+    }
+    if (ob.kind === 'hunt' && m.id === ob.monster && (ob.have = (ob.have || 0) + 1) >= ob.count) { ob.got = true; log(`That's ${ob.count}. Back to the ${ob.npc.name}.`, 'big'); }
   }
   const qe = m.questElite && D.quests[m.questElite]?.goal.elite; // a quest's named elite has its own last words
   log(qe?.doneLog ? `${qe.doneLog} (+${xp} XP)` : `${The(m)} dies. (+${xp} XP)`, qe ? 'big' : 'good');

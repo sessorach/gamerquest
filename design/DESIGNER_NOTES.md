@@ -2338,3 +2338,26 @@ The designer's list, all done:
   market open on tabs, raised with a small shadow so they read differently
   from buttons. Each lot shows as one card: the next level to build, or its
   last level once done.
+- **Five ability slots (designer request).** The bar holds 5 abilities, down
+  from 8, so choosing what goes on it matters. Class kits are unchanged for
+  now; trimming redundant abilities is open.
+- **Auto row in runs (designer request).** Above the ability bar: the Auto
+  button, then quick toggles for whatever Tobin has built (mode, Repeat,
+  abilities on/off, Choose abilities). They change the same settings as the Menu.
+- **Nothing moves when something happens (designer request).** A note after an
+  action (handing in, buying, building) floats at the bottom of the page and
+  fades instead of pushing the page down. A handed-in job stays as a grey card
+  until you leave the board, so the next Hand in button doesn't jump.
+- **Tabs by default.** The cottage now has tabs: Equipped / Gear sets / Name and
+  look on the left, Stash / Saved items / Potions and supplies on the right.
+- **More found jobs (designer request).** The pool went from 4 to 43: 16 shared
+  plus 2-3 per dungeon, which turn up twice as often there. New kinds: several
+  pieces to collect, a named elite to kill (for someone, or on sight), a hunt of
+  N of one monster (kills anywhere in the run count), and a locked cache whose
+  key a monster on the floor carries (gold and a magic-or-better item).
+  Auto meets whoever's asking, hands things back and opens a cache once it
+  has the key.
+- **Maxed classes (designer request).** At level 100 a class's XP bar shows
+  full and hatched in its colour, with "Max level" instead of an XP count.
+- **Workshop by the market (designer request).** Moved from the west edge to
+  just off the path across from the market, with Tobin beside it.

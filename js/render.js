@@ -240,6 +240,7 @@ export function render(cv, aim, now = performance.now()) {
   if (r.shrine && seenAt(r.shrine.x, r.shrine.y)) thing(r.shrine.x, r.shrine.y, S.shrine, '#f0e6a0', '+', 0.8, '#3a3010');
   if (r.npc && seenAt(r.npc.x, r.npc.y)) thing(r.npc.x, r.npc.y, S.npcs[r.npc.id], r.npc.color, r.npc.glyph, 0.85);
   if (r.onpc && seenAt(r.onpc.x, r.onpc.y)) thing(r.onpc.x, r.onpc.y, S.npcs.traveller, r.onpc.color, r.onpc.glyph, 0.85);
+  if (r.chest && seenAt(r.chest.x, r.chest.y)) thing(r.chest.x, r.chest.y, S.questItem, '#e0a83a', '■', 0.85, '#3a2a00');
   if (r.portal) thing(r.portal.x, r.portal.y, S.portal, '#b48cff', 'O', 0.95, '#fff');
   for (const it of r.items) {
     if (!visAt(it.x, it.y)) continue;
@@ -561,6 +562,7 @@ export function drawMinimap(cv, r) {
   if (seen(r.shrine)) dot(r.shrine.x, r.shrine.y, '#f0e6a0');
   if (seen(r.npc)) dot(r.npc.x, r.npc.y, r.npc.color);
   if (seen(r.onpc)) dot(r.onpc.x, r.onpc.y, r.onpc.color);
+  if (seen(r.chest)) dot(r.chest.x, r.chest.y, '#e0a83a');
   for (const mo of r.monsters) if (r.vis[mo.y * m.w + mo.x]) dot(mo.x, mo.y, mo.elite ? '#ffcf4a' : '#ff5a4a', mo.def.boss || mo.elite ? 2.2 : 1.4);
   for (const al of r.allies || []) dot(al.x, al.y, '#7ec850', 1.4);
   dot(r.p.x, r.p.y, '#4fe3c1', 2);

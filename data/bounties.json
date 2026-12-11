@@ -8,7 +8,11 @@
         { "monster": "goblin", "count": [4, 7], "name": "Goblin Bounty", "why": "The mill pays per goblin. Don't ask how they count." }
       ],
       "clear": { "name": "Back to the Warren", "why": "Somehow the goblins are back under the mill. They're always back." },
-      "rewards": { "hunt": { "xp": 18, "gold": 12 }, "clear": { "xp": 35, "gold": 20 }, "objective": { "xp": 15, "gold": 10 } }
+      "rewards": { "hunt": { "xp": 18, "gold": 12 }, "clear": { "xp": 35, "gold": 20 }, "objective": { "xp": 15, "gold": 10 } },
+      "objectives": [
+        {"kind": "return", "npc": {"name": "Miller's Apprentice", "glyph": "a", "color": "#e0d0a0"}, "item": "Flour Sack", "count": 3, "offer": "\"The goblins pinched three sacks of flour and dropped them all over this floor. The miller'll skin me if I come back without them.\"", "thanks": "\"Three sacks, a bit nibbled. He'll never notice. Thanks!\""},
+        {"kind": "slay", "elite": "Big Grub", "powers": 1, "pay": 1.4, "text": "The goblins have been bragging about Big Grub, the fattest of them."}
+      ]
     },
     "briarwood": {
       "hunts": [
@@ -17,7 +21,12 @@
         { "monster": "archer", "count": [5, 8], "name": "Wanted: Archers", "why": "Somebody has to stop them shooting at the mail cart, and the postmaster has decided it's you." }
       ],
       "clear": { "name": "Clear the Road", "why": "The merchants want the road open by market day." },
-      "rewards": { "hunt": { "xp": 70, "gold": 30 }, "clear": { "xp": 130, "gold": 50 }, "objective": { "xp": 55, "gold": 20 } }
+      "rewards": { "hunt": { "xp": 70, "gold": 30 }, "clear": { "xp": 130, "gold": 50 }, "objective": { "xp": 55, "gold": 20 } },
+      "objectives": [
+        {"kind": "return", "npc": {"name": "Shaken Peddler", "glyph": "p", "color": "#d0b080"}, "item": "Wares Bundle", "count": 3, "offer": "\"Bandits jumped me and kicked my wares into the brush. Three bundles, all over this stretch of wood.\"", "thanks": "\"That's my whole stock back. Take something for the trouble.\""},
+        {"kind": "slay", "npc": {"name": "Woodcutter", "glyph": "w", "color": "#b09070"}, "elite": "Greymuzzle", "powers": 1, "pay": 1.6, "offer": "\"An old wolf's been taking my goats. Grey round the muzzle and smarter than the rest. It's out here somewhere.\"", "thanks": "\"Greymuzzle's gone? Then my goats can sleep tonight. So can I.\""},
+        {"kind": "cache", "item": "Bandit Stash", "key": "Stash Key", "text": "A buried strongbox, half dug up, with bandit marks scratched on the lid."}
+      ]
     },
     "mine": {
       "hunts": [
@@ -26,7 +35,12 @@
         { "monster": "skeleton", "count": [6, 10], "name": "Lay Them to Rest", "why": "The shrinekeeper would like the abbey's dead back where they belong, preferably in fewer pieces." }
       ],
       "clear": { "name": "Close the Dig", "why": "Something keeps getting the kobolds digging again. Go down and make it stop, again." },
-      "rewards": { "hunt": { "xp": 130, "gold": 50 }, "clear": { "xp": 250, "gold": 90 }, "objective": { "xp": 100, "gold": 40 } }
+      "rewards": { "hunt": { "xp": 130, "gold": 50 }, "clear": { "xp": 250, "gold": 90 }, "objective": { "xp": 100, "gold": 40 } },
+      "objectives": [
+        {"kind": "return", "npc": {"name": "Trapped Miner", "glyph": "m", "color": "#c0a080"}, "item": "Lost Pickaxe", "offer": "\"Dropped my pick when the ground started moving. Can't dig out without it.\"", "thanks": "\"That's mine, sure enough. Now I can get out. Here.\""},
+        {"kind": "home", "item": "Ore Sample", "count": 4, "text": "A labelled ore sample, part of someone's survey. The assay office will want the full set."},
+        {"kind": "slay", "elite": "the Foreman", "powers": 2, "pay": 1.8, "text": "A kobold in a stolen hard hat has been giving orders down here."}
+      ]
     },
     "grove": {
       "hunts": [
@@ -34,7 +48,11 @@
         { "monster": "stag", "count": [6, 10], "name": "Antlers Down", "why": "Something with antlers flattened the trapper's fence, then came back to flatten the new one." }
       ],
       "clear": { "name": "Weed the Grove", "why": "The rot at the grove's heart grows back if you let it. Go cut it out again." },
-      "rewards": { "hunt": { "xp": 225, "gold": 85 }, "clear": { "xp": 435, "gold": 155 }, "objective": { "xp": 175, "gold": 70 } }
+      "rewards": { "hunt": { "xp": 225, "gold": 85 }, "clear": { "xp": 435, "gold": 155 }, "objective": { "xp": 175, "gold": 70 } },
+      "objectives": [
+        {"kind": "return", "npc": {"name": "Lost Child", "glyph": "k", "color": "#f0c0a0"}, "item": "Wooden Toy", "offer": "\"I followed a light in and now I can't find my horse. My wooden horse. It's somewhere here.\"", "thanks": "\"That's him! Can you walk me back to the path? No? I'll find it. Bye!\""},
+        {"kind": "hunt", "npc": {"name": "Grove Tender", "glyph": "g", "color": "#80c080"}, "pay": 1.3, "offer": "\"The {monsters} have gone sick and spiteful. Cull {count} before it spreads, and the grove will thank you. So will I.\"", "thanks": "\"The air already feels cleaner. Here, for your hard work.\""}
+      ]
     },
     "underways": {
       "hunts": [
@@ -42,7 +60,12 @@
         { "monster": "sewerrat", "count": [16, 24], "name": "Rat Catcher", "why": "The rats under the river road have gotten big enough that the cats have stopped going down there." }
       ],
       "clear": { "name": "Shut the Market", "why": "The Fence has a new face and the same business. Close it down again." },
-      "rewards": { "hunt": { "xp": 310, "gold": 120 }, "clear": { "xp": 595, "gold": 215 }, "objective": { "xp": 235, "gold": 95 } }
+      "rewards": { "hunt": { "xp": 310, "gold": 120 }, "clear": { "xp": 595, "gold": 215 }, "objective": { "xp": 235, "gold": 95 } },
+      "objectives": [
+        {"kind": "cache", "item": "Thieves' Lockbox", "key": "Lockpick Ring", "text": "A thieves' lockbox, stuffed into a gap in the brick."},
+        {"kind": "return", "npc": {"name": "Robbed Merchant", "glyph": "m", "color": "#d0b090"}, "item": "Stolen Ledger", "offer": "\"They took my ledger. Everything I'm owed is in it. It's down here with them, somewhere on this level.\"", "thanks": "\"My ledger. I could kiss you. I won't. Here's your fee.\""},
+        {"kind": "slay", "elite": "Slick Wendel", "powers": 2, "pay": 1.8, "text": "Wanted posters for Slick Wendel are tacked to every pipe."}
+      ]
     },
     "cinderdeep": {
       "hunts": [
@@ -50,7 +73,11 @@
         { "monster": "cultist", "count": [8, 12], "name": "Ash and Ashes", "why": "The Ash Cult's been leaving pamphlets on doorsteps. On fire." }
       ],
       "clear": { "name": "Bank the Fires", "why": "The Ash Cult has relit the forge. Put it out again." },
-      "rewards": { "hunt": { "xp": 415, "gold": 160 }, "clear": { "xp": 795, "gold": 285 }, "objective": { "xp": 320, "gold": 130 } }
+      "rewards": { "hunt": { "xp": 415, "gold": 160 }, "clear": { "xp": 795, "gold": 285 }, "objective": { "xp": 320, "gold": 130 } },
+      "objectives": [
+        {"kind": "home", "item": "Cooling Ingot", "count": 3, "text": "A cooling ingot stamped with an old forge mark. The smith will want every one."},
+        {"kind": "slay", "npc": {"name": "Scorched Smith", "glyph": "s", "color": "#e09060"}, "elite": "the Ember Tyrant", "powers": 2, "pay": 1.8, "offer": "\"One of the {monsters} here burns hotter than the rest. It took my forge. Put it out.\"", "thanks": "\"Feel that? The heat's dropping. You did it.\""}
+      ]
     },
     "bastion": {
       "hunts": [
@@ -58,7 +85,11 @@
         { "monster": "hound", "count": [12, 18], "name": "Call Off the Dogs", "why": "The bastion's war hounds have started hunting the farms below the wall." }
       ],
       "clear": { "name": "Hold the Wall", "why": "The Ashen Marshal has called his knights back to the walls." },
-      "rewards": { "hunt": { "xp": 530, "gold": 205 }, "clear": { "xp": 1020, "gold": 370 }, "objective": { "xp": 410, "gold": 165 } }
+      "rewards": { "hunt": { "xp": 530, "gold": 205 }, "clear": { "xp": 1020, "gold": 370 }, "objective": { "xp": 410, "gold": 165 } },
+      "objectives": [
+        {"kind": "return", "npc": {"name": "Deserter", "glyph": "d", "color": "#b0a090"}, "item": "Regimental Badge", "count": 3, "offer": "\"I left my unit's badges behind when I ran. Three of them. I want to give them to the families.\"", "thanks": "\"All three. Thank you. I'll take them home myself.\""},
+        {"kind": "cache", "item": "Paymaster's Chest", "key": "Paymaster's Key", "text": "The garrison's pay chest, still locked."}
+      ]
     },
     "fen": {
       "hunts": [
@@ -66,7 +97,11 @@
         { "monster": "crow", "count": [15, 20], "name": "Murder of Crows", "why": "The scarecrows quit. Somebody has to do their job now." }
       ],
       "clear": { "name": "Drain the Fen", "why": "The Mire Mother has risen again, and so has everyone she drowned." },
-      "rewards": { "hunt": { "xp": 655, "gold": 255 }, "clear": { "xp": 1265, "gold": 455 }, "objective": { "xp": 505, "gold": 200 } }
+      "rewards": { "hunt": { "xp": 655, "gold": 255 }, "clear": { "xp": 1265, "gold": 455 }, "objective": { "xp": 505, "gold": 200 } },
+      "objectives": [
+        {"kind": "hunt", "npc": {"name": "Eel Fisher", "glyph": "f", "color": "#90b0a0"}, "pay": 1.3, "offer": "\"Can't fish with the {monsters} about. Get rid of {count} and I'll pay what I can.\"", "thanks": "\"That's quieter. Here, and take an eel if you like. No? Your loss.\""},
+        {"kind": "home", "item": "Drowned Bell", "count": 3, "text": "A small church bell, green with fen water. The chapel lost three of them in the flood."}
+      ]
     },
     "spire": {
       "hunts": [
@@ -74,7 +109,11 @@
         { "monster": "gargoyle", "count": [6, 10], "name": "Stone Cold", "why": "A gargoyle flew off the spire and sat on the Fisher's roof for three days. He'd like the others dealt with first." }
       ],
       "clear": { "name": "Climb Again", "why": "The Storm Warden's back at the top of the spire, and so is the weather." },
-      "rewards": { "hunt": { "xp": 790, "gold": 305 }, "clear": { "xp": 1520, "gold": 550 }, "objective": { "xp": 610, "gold": 245 } }
+      "rewards": { "hunt": { "xp": 790, "gold": 305 }, "clear": { "xp": 1520, "gold": 550 }, "objective": { "xp": 610, "gold": 245 } },
+      "objectives": [
+        {"kind": "return", "npc": {"name": "Dizzy Apprentice", "glyph": "a", "color": "#b0a0e0"}, "item": "Spell Page", "count": 5, "pay": 1.4, "offer": "\"The wind took my spellbook apart. Five pages, all on this floor. I'll fail without them.\"", "thanks": "\"All five, and in order! You've saved my whole year.\""},
+        {"kind": "slay", "elite": "the Lightning Rod", "powers": 2, "pay": 1.8, "text": "Something up here keeps drawing the lightning, and it likes it."}
+      ]
     },
     "frostfang": {
       "hunts": [
@@ -82,31 +121,51 @@
         { "monster": "troll", "count": [4, 7], "name": "Troll Toll", "why": "A snow troll is charging tolls on the high road. Unlike the bandits, it doesn't give receipts." }
       ],
       "clear": { "name": "Clear the Pass", "why": "The White Stag is hunting the pass again." },
-      "rewards": { "hunt": { "xp": 915, "gold": 350 }, "clear": { "xp": 1755, "gold": 630 }, "objective": { "xp": 700, "gold": 280 } }
+      "rewards": { "hunt": { "xp": 915, "gold": 350 }, "clear": { "xp": 1755, "gold": 630 }, "objective": { "xp": 700, "gold": 280 } },
+      "objectives": [
+        {"kind": "return", "npc": {"name": "Snowbound Courier", "glyph": "c", "color": "#c0d8f0"}, "item": "Mail Satchel", "offer": "\"Lost the mail in a drift. People are waiting on those letters.\"", "thanks": "\"Every letter dry, somehow. The pass owes you one.\""},
+        {"kind": "cache", "item": "Frozen Cache", "key": "Ice-Rimed Key", "text": "A traveller's cache, frozen shut and locked."}
+      ]
     },
     "deepvault": {
       "hunts": [
         { "monster": "vaultguard", "count": [8, 12], "name": "Break the Guard", "why": "The Patron's guardians are the only thing keeping the deeper vaults shut." }
       ],
       "clear": { "name": "Empty the Vault", "why": "The Patron's Keeper has been rebuilt, somehow." },
-      "rewards": { "hunt": { "xp": 1040, "gold": 400 }, "clear": { "xp": 2000, "gold": 720 }, "objective": { "xp": 800, "gold": 320 } }
+      "rewards": { "hunt": { "xp": 1040, "gold": 400 }, "clear": { "xp": 2000, "gold": 720 }, "objective": { "xp": 800, "gold": 320 } },
+      "objectives": [
+        {"kind": "cache", "item": "Vault Coffer", "key": "Coffer Key", "pay": 1.2, "text": "A coffer from the vault's own collection, sealed with a lock and a warning."},
+        {"kind": "home", "item": "Vault Ledger Leaf", "count": 4, "text": "A leaf from the vault's ledger, naming someone called the Patron. The Scholar will want all of them."}
+      ]
     },
     "gate": {
       "hunts": [
         { "monster": "voidling", "count": [16, 24], "name": "Plug the Leaks", "why": "Little hollow things keep crawling up out of the abbey. The Pilgrim keeps sweeping them out of the shrine." }
       ],
       "clear": { "name": "Close the Gate", "why": "The Hollow Gate is open again. Somebody has to go close it." },
-      "rewards": { "hunt": { "xp": 1150, "gold": 440 }, "clear": { "xp": 2210, "gold": 795 }, "objective": { "xp": 885, "gold": 355 } }
+      "rewards": { "hunt": { "xp": 1150, "gold": 440 }, "clear": { "xp": 2210, "gold": 795 }, "objective": { "xp": 885, "gold": 355 } },
+      "objectives": [
+        {"kind": "slay", "elite": "the Hollow Herald", "powers": 3, "pay": 2, "text": "Something at the Gate announces every visitor, loudly."},
+        {"kind": "return", "npc": {"name": "Lost Pilgrim's Echo", "glyph": "e", "color": "#d0c0f0"}, "item": "Prayer Bead", "count": 4, "offer": "\"I came to pray and the Gate took my beads. Four of them. I can't leave without them.\"", "thanks": "\"I can go now. Thank you. Go carefully.\""}
+      ]
     }
   },
   "objectives": [
-    { "kind": "return", "npc": { "name": "Lost Trapper", "glyph": "t", "color": "#c8a878" }, "item": "Trap Kit",
-      "offer": "\"Something came at me out of the dark and I dropped my kit running from it. It's on this floor somewhere, so if you find it, bring it back and I'll make it worth your while.\"",
-      "thanks": "\"That's the one, and nothing's even broken. Here, for your trouble.\"" },
-    { "kind": "return", "npc": { "name": "Nervous Cartographer", "glyph": "c", "color": "#a8c8e0" }, "item": "Half-Finished Map",
-      "offer": "\"When those things came at me I dropped my map and ran. That's three weeks of work lying somewhere on this floor, so please, if you see it, bring it back.\"",
-      "thanks": "\"Oh, thank goodness. Most of it's even still readable. Take this, you've earned it.\"" },
-    { "kind": "home", "item": "Old Locket", "text": "An old locket stamped with the Millbrook crest. However it ended up down here, somebody in town is going to want it back." },
-    { "kind": "home", "item": "Sealed Letter", "text": "A sealed letter addressed to the mill. It's made it this far, so you might as well get it home." }
+    {"kind": "return", "npc": {"name": "Lost Trapper", "glyph": "t", "color": "#c8a878"}, "item": "Trap Kit", "offer": "\"Something came at me out of the dark and I dropped my kit running from it. It's on this floor somewhere, so if you find it, bring it back and I'll make it worth your while.\"", "thanks": "\"That's the one, and nothing's even broken. Here, for your trouble.\""},
+    {"kind": "return", "npc": {"name": "Nervous Cartographer", "glyph": "c", "color": "#a8c8e0"}, "item": "Half-Finished Map", "offer": "\"When those things came at me I dropped my map and ran. That's three weeks of work lying somewhere on this floor, so please, if you see it, bring it back.\"", "thanks": "\"Oh, thank goodness. Most of it's even still readable. Take this, you've earned it.\""},
+    {"kind": "home", "item": "Old Locket", "text": "An old locket stamped with the Millbrook crest. However it ended up down here, somebody in town is going to want it back."},
+    {"kind": "home", "item": "Sealed Letter", "text": "A sealed letter addressed to the mill. It's made it this far, so you might as well get it home."},
+    {"kind": "return", "npc": {"name": "Fretful Herbalist", "glyph": "h", "color": "#9ad07a"}, "item": "Dried Bundle", "count": 4, "offer": "\"My satchel tore on the way in and I've left a trail of herbs across this whole floor. Four bundles. I'd get them myself, but, well. Look at me.\"", "thanks": "\"All four! You're a saint. Take this, and maybe keep a sprig for yourself.\""},
+    {"kind": "return", "npc": {"name": "Hired Porter", "glyph": "p", "color": "#c0a070"}, "item": "Dropped Crate", "count": 3, "offer": "\"Three crates, and I've lost every one of them. The boss is going to have my head. They're on this floor, I know that much.\"", "thanks": "\"That's all three. You've saved my job, and maybe my neck. Here.\""},
+    {"kind": "home", "item": "Torn Journal Page", "count": 5, "pay": 1.5, "text": "A page from someone's journal, the handwriting going shakier near the bottom. There are more scattered around. Somebody in town will want the whole thing."},
+    {"kind": "home", "item": "Scattered Coin Purse", "count": 3, "text": "A coin purse, split open, with Millbrook's mint mark on the coins. There are others lying about. The bank will pay to have them back."},
+    {"kind": "slay", "npc": {"name": "Limping Sellsword", "glyph": "s", "color": "#d0a090"}, "elite": "Old Scar", "powers": 1, "pay": 1.6, "offer": "\"There's a {monster} down here bigger than the rest. Old Scar, I call it, on account of what it gave me. Put it down and I'll split my pay with you.\"", "thanks": "\"Old Scar's dead? Then I can walk out of here. Half's yours, like I said.\""},
+    {"kind": "slay", "npc": {"name": "Grieving Brother", "glyph": "b", "color": "#b0b0c8"}, "elite": "the One-Eyed {monster}", "powers": 2, "pay": 2, "offer": "\"It took my sister's sword when it took her. I can't fight it. You can. The One-Eyed {monster}, on this floor. Please.\"", "thanks": "\"Then it's done. Thank you. I'll take her sword home to our mother.\""},
+    {"kind": "slay", "elite": "the Packleader", "powers": 1, "pay": 1.4, "text": "Claw marks on every wall, all the same size."},
+    {"kind": "hunt", "npc": {"name": "Twitchy Scout", "glyph": "s", "color": "#a0c0a0"}, "pay": 1.2, "offer": "\"I need to get through this floor and the {monsters} keep finding me. Thin them out, {count} of them, and I'll pay you for it.\"", "thanks": "\"That should do it. I'll be gone before the rest notice. Here's your pay.\""},
+    {"kind": "hunt", "npc": {"name": "Bored Naturalist", "glyph": "n", "color": "#c8c8a0"}, "pay": 1.2, "offer": "\"I'm cataloguing the {monsters} on this floor, but they won't hold still. Bring down {count} and I'll take my notes off what's left.\"", "thanks": "\"Fascinating. Horrible, but fascinating. You've earned this.\""},
+    {"kind": "cache", "item": "Smuggler's Strongbox", "key": "Smuggler's Key", "pay": 1, "text": "A heavy strongbox, padlocked and bolted to the floor."},
+    {"kind": "cache", "item": "Iron-Bound Chest", "key": "Iron Key", "pay": 1, "text": "A chest bound in iron, with a keyhole the size of your thumb."},
+    {"kind": "cache", "item": "Forgotten Footlocker", "key": "Brass Key", "pay": 1, "text": "An old soldier's footlocker, still locked after all this time."}
   ]
 }

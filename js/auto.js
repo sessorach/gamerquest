@@ -43,13 +43,19 @@ export function autoStep(idle) {
     // hand what you've found to whoever's waiting on it (their '?'), pray at the
     // Pilgrim's shrine, and meet anyone with a quest to give. Walking into someone
     // talks to them; standing on the shrine, Enter prays.
-    const errand = r.onpc && r.objective?.got && seen(r.onpc.x, r.onpc.y) ? { at: r.onpc, talk: true }
+    // A found job: meet whoever's asking (their '!'), take back what they wanted
+    // (their '?'), and open a cache once you hold its key.
+    const o = r.objective;
+    const errand = r.onpc && (o?.got || !o?.met) && seen(r.onpc.x, r.onpc.y) ? { at: r.onpc, talk: true }
+      : r.chest && o?.key && seen(r.chest.x, r.chest.y) ? { at: r.chest, step: true }
       : r.shrine && seen(r.shrine.x, r.shrine.y) ? { at: r.shrine }
       : r.npc && seen(r.npc.x, r.npc.y) ? { at: r.npc, talk: true } : null;
     const n = errand?.at;
     if (errand?.talk) {
       if (cheb(n, r.p) === 1) return [n.x - r.p.x, n.y - r.p.y];
       path = straightPath(m.w, m.h, open, from, DIRS.map(([dx, dy]) => [n.x + dx, n.y + dy]).filter(([x, y]) => open(x, y)));
+    } else if (errand?.step) {
+      path = straightPath(m.w, m.h, open, from, [[n.x, n.y]]);
     } else if (errand) {
       if (r.p.x === n.x && r.p.y === n.y) return 'enter';
       path = straightPath(m.w, m.h, open, from, [[n.x, n.y]]);
