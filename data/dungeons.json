@@ -2,7 +2,7 @@
   "warren": {
     "name": "The Goblin Warren",
     "xp": 1.8,
-    "supplyRate": 1.6,
+    "supplyRate": 1.8,
     "levels": [1, 6],
     "blurb": "Three floors of tunnels under the old mill. The Goblin Chief lives at the bottom and keeps sending goblins up for the flour. Start here.",
     "size": [48, 34],

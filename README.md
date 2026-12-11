@@ -270,3 +270,7 @@ Settled the core design, then built a first playable dungeon run.
   and potion rules, Ore and gold for Idle and the journal. Something unlocks
   every run or two until Idle arrives at the end of Greyvein, about 45 minutes
   in. `tools/early.py` simulates the schedule.
+- Job board moved first: Tobin's second job is 4 more Scrap from the Warren.
+  New run buildings for the fields, from the first three dungeons: Training
+  Dummy (XP), Money Changer (gold), Scavenger's Shed (supplies), Charm Seller
+  (magic find), Bait Pit (denser floors) and Trophy Wall (more elite packs).

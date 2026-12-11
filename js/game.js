@@ -134,6 +134,10 @@ export function computeStats(s) {
   st.spellAll += Math.floor(spell);
   st.crit = Math.min(t.critCap, st.crit);
   st.dodge = Math.min(t.dodgeCap, st.dodge);
+  // Town buildings that change your runs.
+  const tfx = townEffects(s).run;
+  for (const k of ['goldFind', 'xpFind', 'magicFind']) if (tfx[k]) st[k] = (st[k] || 0) + tfx[k];
+  st.supplyFind = tfx.supplyFind || 0; st.crowd = tfx.crowd || 0; st.eliteMore = tfx.elite || 0;
   return st;
 }
 
@@ -384,10 +388,12 @@ function newFloor() {
       if (walkable(x, y) && !monAt(x, y) && !itemAt(x, y) && !(r.stairs && r.stairs.x === x && r.stairs.y === y)) return { x, y };
     }
   };
-  for (let i = 0; i < f.monsters; i++) { const p = free(); if (p) spawnGroup(weighted(f.spawn), p.x, p.y); }
+  // A Bait Pit in town crowds every floor.
+  const crowd = f.monsters * (G.stats.crowd || 0), mons = f.monsters + Math.floor(crowd) + (chance(crowd % 1) ? 1 : 0);
+  for (let i = 0; i < mons; i++) { const p = free(); if (p) spawnGroup(weighted(f.spawn), p.x, p.y); }
   // Maybe an elite and its escort (never on the first floor or a boss floor).
   const ec = D.elites.dungeons[r.dungeonId];
-  if (ec && r.floor > 0 && !f.boss && chance(ec.chance)) { const p = free(); if (p) spawnElite(weighted(f.spawn), p.x, p.y, ec.powers); }
+  if (ec && r.floor > 0 && !f.boss && chance(Math.min(1, ec.chance * (1 + (G.stats.eliteMore || 0))))) { const p = free(); if (p) spawnElite(weighted(f.spawn), p.x, p.y, ec.powers); }
   huntTopUp(free);
   const gp = D.items.goldPile;
   const thin = dn.thin ?? 1, depth = Math.floor(r.floor * thin);
@@ -857,7 +863,7 @@ function kill(m) {
   const sup = !m.summoned && supplyOf(r.dungeonId), Bd = D.buildings;
   if (sup) {
     // A dungeon's 'supplyRate' thins its drops, so the late dungeons pay about as much per run as the early ones.
-    const rate = r.dungeon.supplyRate ?? 1, base = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : Bd.supplyChance;
+    const rate = (r.dungeon.supplyRate ?? 1) * (1 + (G.stats.supplyFind || 0)), base = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : Bd.supplyChance;
     const n = Math.floor(base * rate) + (chance(base * rate % 1) ? 1 : 0);
     if (n) { r.supply = (r.supply || 0) + n; emit(m, `+${n} ${supplyName(sup)}`, Bd.supplies[sup].color); }
   }

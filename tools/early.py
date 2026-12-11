@@ -30,10 +30,10 @@ def cost_of(k):
     return dict(Q[k])
 Q = {'workshop': {'scrap': 6}, 'jobboard': {'timber': 15}}
 q0 = J('quests.json')
-Q['workshop'] = {'scrap': q0['workshop']['goal']['count']}
-Q['jobboard'] = {'timber': q0['jobboard']['goal']['count']}
+Q['workshop'] = {q0['workshop']['goal']['supply']: q0['workshop']['goal']['count']}
+Q['jobboard'] = {q0['jobboard']['goal']['supply']: q0['jobboard']['goal']['count']}
 # What a player goes for, in order. 'garden' etc are field buildings (first one of each).
-WANT = ['workshop', 'auto', 'jobboard', 'forge', 'autoab', 'potrules', 'garden', 'lantern', 'idle',
+WANT = ['workshop', 'jobboard', 'auto', 'dummy', 'forge', 'shed', 'autoab', 'changer', 'potrules', 'garden', 'idle', 'charms', 'bait', 'trophies', 'lantern',
         'journal', 'library', 'chapel', 'herbalist', 'repeat', 'autocond', 'grove', 'well', 'chest', 'ledger']
 NEEDS = {'jobboard': 'workshop', 'journal': 'workshop', 'autoab': 'auto', 'potrules': 'auto', 'idle': 'auto',
          'repeat': 'idle', 'autocond': 'autoab'}
@@ -74,9 +74,10 @@ def trial(rng, verbose=False):
             won = idle or rng.random() < b['win']
             if won:
                 clears[d] += 1
-                s = max(0, round(rng.gauss(b['sup'] * rate, b['sup'] * rate * 0.35)))
+                crowd = 1 + 0.2 * ('bait' in got)
+                s = max(0, round(rng.gauss(b['sup'] * rate, b['sup'] * rate * 0.35) * (1 + 0.08 * ('shed' in got)) * crowd))
                 have[SUP[d]] = have.get(SUP[d], 0) + s
-                have['gold'] += round(b['gold'] * rng.uniform(0.8, 1.2))
+                have['gold'] += round(b['gold'] * rng.uniform(0.8, 1.2) * (1 + 0.04 * ('changer' in got)) * crowd)
             else:
                 have['gold'] += round(b['gold'] * 0.3)
             new = buy()

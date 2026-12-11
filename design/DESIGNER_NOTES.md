@@ -2500,3 +2500,15 @@ The designer's list, all done:
   Auto abilities 8 Timber + 80 gold, potion rules 6 Timber + 60 gold, garden
   8 Timber. Greyvein: Idle 12 Ore + 250 gold, journal 10 Ore + 150 gold.
   `tools/early.py` replays a fresh save and prints when each thing arrives.
+- **Job board first (designer request).** It's the first thing after the
+  workshop: 4 more Scrap from the Warren (Warren supplyRate 1.8, about 4.7 a
+  clear). Auto moved to Timber (4 Timber + 50 gold).
+- **Run buildings (designer request).** Early field buildings that change the
+  dungeon game itself, stacking a few percent each, boosted by neighbours:
+  Training Dummy (5 Scrap, +3% XP, better by the Training hall), Money Changer
+  (8 Timber + 3 Scrap, +4% gold, better by the Market), Scavenger's Shed
+  (10 Timber, +8% supplies, better by Tobin's workshop), Charm Seller
+  (12 Ore + 6 Timber, +5% magic find), all up to four each; Bait Pit
+  (25 Ore + 10 Scrap, one only, +20% monsters per floor) and Trophy Wall
+  (20 Ore + 10 Timber, one only, elite packs 30% more often). Lanterns lift
+  them all. They're summed in townEffects().run and folded into computeStats.

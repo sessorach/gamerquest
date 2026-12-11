@@ -25,7 +25,7 @@ const opts = () => Object.fromEntries(Object.keys(settings).map(k => [k, opt(k)]
 let settingsOpen = false;
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
-import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps } from './buildings.js';
+import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
@@ -493,12 +493,12 @@ function guideHtml() {
       'The training hall is where you set up your classes, your ability bar and your talents. The market has potions, and the smith once his forge is lit. Once Tobin the carpenter has put one up, the job board next to it has hunts and clearing jobs that pay gold and XP. Anyone with a ! over their head wants something from you.'])
     + sec('Building', [
       'Every dungeon drops a supply of its own, Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out lists which. Now and then an ordinary monster drops some, but elites and bosses carry a bundle each, so they\'re worth hunting. Supplies come home with you like gold does, which means a fall loses them too.',
-      `Once Tobin the carpenter has set up shop, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. They cost supplies, not gold. You can have as many gardens, Wells and Lanterns as you like, but most buildings are one of a kind.`,
+      `Once Tobin the carpenter has set up shop, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. They cost supplies, not gold. You can have as many gardens, Wells and Lanterns as you like, and up to four of the small shops and sheds. The bigger buildings are one of a kind.`,
       'What stands on the eight tiles around a building changes how well it works. A Well speeds up the gardens beside it, a Lantern helps anything, and a noisy Salvager slows gardens down. While you\'re placing one, the map shows where it fits and how well it would work there.',
       'Your own buildings go out in the fields south of town, where trees and a pond get in the way. You can pick one up and move it for free whenever you like, but you can\'t take it down, so think before you build a fifth garden.',
       'The town proper has its own lots, one for each class: the barracks, the library, the chapel, the forge, the old oak, the Guild Hall and the rest. Tobin builds those at his workshop. Each one brings that class\'s teacher if they\'re not in town already, and gives you a small bonus for as long as it stands.',
       'Every lot can be built up twice more. The second level costs a stack of that class\'s own dungeon supply and some gold, and doubles the bonus. The third costs more, plus Relics from the Deepvault and Void Shards from the Hollow Gate, triples the bonus, and gets the teacher to offer the class\'s capstone trial: a clear of the Hollow Gate with a condition attached.',
-      'The town gets on with things each time you come home from a run, however the run ended. Gardens grow potions and the Counting House pays interest. Other buildings change how you play instead. The Training Yard teaches your benched classes, the Watchtower keeps an Idle Repeat chain going past a fall, and the Guild Hall has teachers for classes you won\'t find in any dungeon.'])
+      'The town gets on with things each time you come home from a run, however the run ended. Gardens grow potions and the Counting House pays interest. Some change your runs: Training Dummies add XP, Money Changers gold, Scavenger's Sheds supplies and Charm Sellers better gear. A Bait Pit crowds every floor, and a Trophy Wall brings more elite packs. Others change how you play. The Training Yard teaches your benched classes, the Watchtower keeps an Idle Repeat chain going past a fall, and the Guild Hall has teachers for classes you won\'t find in any dungeon.'])
     + sec('Saving', [
       'The game saves in town and whenever a run ends. Close it partway through a dungeon and that run is gone, along with anything you found in it. Tobin\'s travel journal changes that: with it, the run is saved at every flight of stairs and whenever you close the game, and you pick up where you left off. To switch characters or delete one, use Save slots in town.']) + `</div>`;
 }
@@ -1768,8 +1768,9 @@ function buildingStatus(b) {
   if (d.benchXp) out.push(`Classes on the bench earn ${Math.round(d.benchXp * work * 100)}% of your XP.`);
   if (d.interest) out.push(`Pays ${Math.round(d.interest.rate * work * 1000) / 10}% of your gold a trip, up to ${Math.round(d.interest.cap * work)}.`);
   if (d.forgive) out.push('An Idle Repeat chain carries on past one fall.');
+  if (d.run) out.push(Object.entries(d.run).map(([k, v]) => runText(k, v * work)).join(', ') + '.');
   if (d.salvage) out.push(`Salvage on Idle gives ${Object.entries(d.salvage).map(([k, v]) => `${Math.round(v * work * 10) / 10} a ${k} item`).join(', ')}.`);
-  if (!d.makes && !d.benchXp && !d.interest && !d.forgive && !d.salvage && d.boosts) out.push('It helps whatever\'s next to it.');
+  if (!d.makes && !d.benchXp && !d.interest && !d.forgive && !d.salvage && !d.run && d.boosts) out.push('It helps whatever\'s next to it.');
   return out.join(' ');
 }
 

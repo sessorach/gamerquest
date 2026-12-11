@@ -128,13 +128,19 @@ export function givesAt(s, id, x, y, skip = null) {
   return neighboursAt(s, x, y, skip).buildings.map(n => [defOf(n.id).name, d.boosts?.[n.id] ?? (n.id !== id ? d.boosts?.['*'] : undefined)]).filter(([, v]) => v);
 }
 // Whether a building does something itself, or only helps (or hinders) its neighbours.
-export const worksItself = id => { const d = defOf(id); return !!(d.makes || d.benchXp || d.interest || d.salvage || d.forgive); };
+export const worksItself = id => { const d = defOf(id); return !!(d.makes || d.benchXp || d.interest || d.salvage || d.forgive || d.run); };
+
+// What a run-changing building gives, as text: '+3.8% XP earned'.
+export const RUN_TEXT = { xpFind: 'XP earned', goldFind: 'gold found', magicFind: 'chance of magic or better gear', supplyFind: 'supplies', crowd: 'monsters on every floor', elite: 'more often for elite packs' };
+export const runText = (k, v) => k === 'elite' ? `${Math.round(v * 1000) / 10}% more often for elite packs` : `+${Math.round(v * 1000) / 10}% ${RUN_TEXT[k]}`;
 
 // What every building adds up to: read where each one acts.
 export function townEffects(s) {
-  const e = { benchXp: 0, forgive: 0, salvage: null };
+  const e = { benchXp: 0, forgive: 0, salvage: null, run: {} };
   for (const b of built(s)) {
     const d = defOf(b.id), w = workOf(s, b);
+    // Buildings that change your runs: gold, XP, magic find, supplies, how crowded floors are, how often elites come.
+    if (d.run) for (const [k, v] of Object.entries(d.run)) e.run[k] = (e.run[k] || 0) + v * w;
     if (d.benchXp) e.benchXp += d.benchXp * w;
     if (d.forgive) e.forgive += d.forgive;
     if (d.salvage) e.salvage = Object.fromEntries(Object.entries(d.salvage).map(([k, v]) => [k, v * w]));

@@ -98,7 +98,7 @@
       "color": "#d8a060",
       "blurb": "Work for adventurers. Most of it pays.",
       "needs": "board",
-      "unbuilt": "An empty post where a job board ought to be. Tobin the carpenter could put one up, given the wood."
+      "unbuilt": "An empty post where a job board ought to be. Tobin the carpenter could put one up, given the nails."
     },
     {
       "id": "carpenter",
@@ -392,7 +392,7 @@
       ],
       "offers": {
         "workshop": "New in town. Tobin, carpenter. I'd set up shop on that empty patch by the market, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back six Scrap and I'll build you whatever you like.",
-        "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. That's ten Timber, and the only decent wood left is out in the Briarwood. Mind the bandits."
+        "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. I've got the planks, but no nails or brackets. Another four Scrap from the Warren and it's yours."
       },
       "waitings": {
         "workshop": [
@@ -400,7 +400,7 @@
           "Don't bring me goblin cutlery. I mean it."
         ],
         "jobboard": [
-          "Ten Timber from the Briarwood. A trip or two should do it.",
+          "Four more Scrap. Same goblins, same Warren.",
           "Once that board's up, you'll never be short of work. Or of people telling you what to do."
         ]
       },
@@ -1354,7 +1354,7 @@
         "group": "adventure",
         "name": "Trail map",
         "desc": "Auto: hold F or the Auto button and you explore and fight by yourself until you let go.",
-        "cost": {"scrap":3,"gold":50}
+        "cost": {"timber":4,"gold":50}
       },
       "journal": {
         "group": "adventure",
