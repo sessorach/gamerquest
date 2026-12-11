@@ -45,8 +45,11 @@ const BARSIZE = 5;
 function barIds(st) {
   const known = id => st.abilities.some(a => a.id === id && !a.locked);
   const want = process.env.BAR || (IDLE && IDLE !== 'none' ? IDLE : '');
-  if (want) return want.split(',').filter(known).slice(0, BARSIZE);
-  return g.barAbilities(G.save, st).filter(Boolean).map(a => a.id);
+  const dflt = g.barAbilities(G.save, st).filter(Boolean).map(a => a.id);
+  if (!want) return dflt;
+  const pick = want.split(',').filter(known).slice(0, BARSIZE); // the chosen ones, topped up from the default fill
+  for (const id of dflt) if (pick.length < BARSIZE && !pick.includes(id)) pick.push(id);
+  return pick;
 }
 function turn() {
   const r = G.run, st = G.stats, p = r.p, bar = barIds(st), abs = st.abilities.filter(a => !a.locked && !SKIP.includes(a.id) && bar.includes(a.id));

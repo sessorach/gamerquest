@@ -682,3 +682,28 @@ A class kept in a slot the whole way reaches about class 16 at character 20,
 Total 76 runs (66 before). Abilities and tiers now open later in character
 levels, so the mid-game is harder and farming the dungeon you just cleared
 is risky; farming the one before it stays safe.
+
+## After the 4-ability trim, with a 5-slot bar (2026-12-11)
+
+Career pacing, Warrior/Mage/Priest, 8 characters, bar = Iron Strike, Arcane Blast,
+Mend, Cleave, Guardian Spirit (topped up from the default fill early on).
+Runs per dungeon, before the trim (all abilities, 7 on the Idle list) → after:
+
+| Dungeon | Before | After |
+|---|---|---|
+| Warren | 2.8 | 2.3-3.0 |
+| Briarwood | 5.0 | 3.3-4.5 |
+| Greyvein | 3.3 | 2.5-3.0 |
+| Grove | 5.0 | 4.0-5.3 |
+| Underways | 6.5 | 5.8-8.3 |
+| Cinderdeep | 9.8 | 9.5 |
+| Bastion | 6.0 | 5.8-7.0 |
+| Fen | 11.0 | 10.5-14.5 |
+| Spire | 6.5 | 8.5-10.8 |
+| Frostfang | 7.8 | 3.3-7.8 |
+| Deepvault | 7.5 | 7.0-7.8 |
+| Gate | 2.5 | 6.3-8.5 |
+| Total | 74 | 77-82 |
+
+The trim costs little overall. Cinderdeep, Sallow Fen and now Galecrown Spire
+run over the 6-8 target; the Hollow Gate went from too quick to on target.
