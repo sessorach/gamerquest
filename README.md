@@ -257,3 +257,7 @@ Settled the core design, then built a first playable dungeon run.
 - Cottage: drag gear onto a slot to equip it, or double-click it.
 - Tobin now waits beside the Guard Captain when you hand in the Warren, so the next step is right in front of you.
 - Tobin's first two jobs are smaller: 6 Scrap for the workshop, 15 Timber for the job board.
+- Tobin's Auto upgrades and the forge cost a little gold, with lighter material costs.
+- The Emberwood Staff only turns up once the forge is built.
+- The spell stat is now called spell power.
+- The testing switch for all talent points is gone, and the Auto mode chip says "On" instead of "Hold".

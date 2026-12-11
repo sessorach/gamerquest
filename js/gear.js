@@ -108,12 +108,12 @@ const pct = v => `${Math.round(v * 100)}%`;
 const LINES = {
   maxHp: v => `+${v} Health`, maxMana: v => `+${v} mana`, armor: v => `+${v} armor`,
   crit: v => `+${pct(v)} crit chance`, dodge: v => `+${pct(v)} dodge`, damage: v => `+${v} weapon damage`,
-  spell: v => `+${v} spell damage`, burningPct: v => `Your hits do ${pct(v)} more damage to Burning enemies`,
+  spell: v => `+${v} spell power`, burningPct: v => `Your hits do ${pct(v)} more damage to Burning enemies`,
   wardOnHurt: v => `When hit without Guard, gain ${v} Guard`,
   fireHit: v => `Your weapon hits set enemies Burning for ${v} damage a turn`,
   spellPct: v => `+${pct(v)} spell damage`,
   manaOnKill: v => `+${v} mana each time you kill something`,
-  spellblade: () => 'Your weapon hits count as spells, with your spell damage and spell boosts',
+  spellblade: () => 'Your weapon hits count as spells, with your spell power and spell boosts',
   healing: v => `Healing is ${pct(v)} stronger`,
   goldFind: v => `+${pct(v)} gold found`, xpFind: v => `+${pct(v)} XP earned`, magicFind: v => `+${pct(v)} chance of magic or better gear`,
 };
@@ -200,7 +200,7 @@ export function sortGear(list, how) {
   return by ? [...list].sort(by) : [...list].reverse(); // 'new': most recent first
 }
 export const STAT_NAMES = { maxHp: 'Health', maxMana: 'Mana', armor: 'Armor', damage: 'Weapon damage', crit: 'Crit chance', dodge: 'Dodge',
-  spell: 'Spell damage', spellPct: 'Spell damage %', burningPct: 'Damage to Burning', wardOnHurt: 'Guard when hit', fireHit: 'Burning hits',
+  spell: 'Spell power', spellPct: 'Spell damage %', burningPct: 'Damage to Burning', wardOnHurt: 'Guard when hit', fireHit: 'Burning hits',
   manaOnKill: 'Mana per kill', goldFind: 'Gold found', xpFind: 'XP earned', magicFind: 'Magic find' };
 export const statsOn = list => [...new Set(list.flatMap(it => Object.keys(it.stats || {}).filter(k => STAT_NAMES[k])))];
 

@@ -2439,3 +2439,23 @@ The designer's list, all done:
   the job board 15 Timber (about two Briarwood runs). Costs ramp up from
   there through his upgrades. A save already on either job is checked against
   the new numbers when you get home.
+- **Early gold costs (designer decision).** Tobin's Auto upgrades and the forge
+  now cost gold on top of materials, and the materials are lighter:
+  forge 15 Timber, 10 Scrap, 100 gold; Auto 6 Scrap, 40 gold; Auto abilities
+  14 Scrap, 6 Timber, 80 gold; Potion rules 14 Timber, 80 gold; Conditions 20
+  Timber, 150 gold; Idle 28 Timber, 14 Ore, 250 gold; Repeat 28 Ore, 400 gold.
+- **Emberwood Staff and the forge.** The staff only turns up in Greyvein once
+  the forge is built (`findNeeds` on the quest), since the Hooded Pyromancer
+  it sends you to needs the forge to come to town. A save that already has the
+  staff job done without a forge is told: "The Hooded Pyromancer won't come to
+  Millbrook until there's a forge to work at. Tobin can build one."
+- **Spell power (designer request).** The flat spell stat is now called spell
+  power everywhere, since it adds to heals and Guard as well as damage. The
+  percentage boost from gear and talents is still "spell damage", because it
+  only touches damage.
+- The testing checkbox for a full pool of talent points is gone from the
+  training hall. Saves that had it on lose it, and any extra points spent are
+  trimmed when the town loads. The test scripts and the bot still use the
+  hidden flag.
+- The Auto row's mode chip that plays while you hold F is now called "On", to
+  match the Menu.

@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
-  interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
+  interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, handInLine, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 // Your settings (save.js), shared by every save slot.
@@ -280,7 +280,7 @@ function statFacts() {
   const pct = v => `${Math.round(v * 1000) / 10}%`;
   const facts = [['Health', r ? `${r.hp} / ${st.maxHp}` : st.maxHp], ['Mana', r ? `${r.mana} / ${st.maxMana}` : st.maxMana], ['Weapon damage', dmgText(st)],
     ['Armor', `${st.armor} (${Math.round(100 * armorCut(st.armor, L))}% off hits from level ${L} foes)`], ['Crit', pct(st.crit)], ['Dodge', pct(st.dodge)],
-    (st.spellAll || st.spellPct) && ['Spell damage', [st.spellAll && `+${st.spellAll}`, st.spellPct && `+${pct(st.spellPct)}`].filter(Boolean).join(', ')], st.burningPct && ['Against Burning enemies', `+${pct(st.burningPct)} damage`],
+    st.spellAll && ['Spell power', `+${st.spellAll}`], st.spellPct && ['Spell damage', `+${pct(st.spellPct)}`], st.burningPct && ['Against Burning enemies', `+${pct(st.burningPct)} damage`],
     st.goldFind && ['Gold found', `+${pct(st.goldFind)}`], st.xpFind && ['XP earned', `+${pct(st.xpFind)}`], st.magicFind && ['Magic find', `+${pct(st.magicFind)}`]].filter(Boolean);
   return `<dl class="facts2">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 }
@@ -465,7 +465,7 @@ function guideHtml() {
       'Guard takes hits before your Health does.'])
     + sec('Fighting', [
       'Armor knocks a share off every hit you take, up to 60%. It does less against monsters above your level. Whatever your armor, every hit does at least 1.',
-      `Anything that does its own damage instead of swinging your weapon is a Spell, and its tooltip says so. Boosts to spells apply to those. Spell damage is a stat of its own that you get from gear and from levels in ${andList(Object.values(D.classes).filter(c => c.perLevel?.spell).map(c => `the ${c.name}`))}, and it adds to Spells as well as to any heal, Guard or Burning an ability gives.`,
+      `Anything that does its own damage instead of swinging your weapon is a Spell, and its tooltip says so. Boosts to spells apply to those. Spell power is a stat of its own that you get from gear and from levels in ${andList(Object.values(D.classes).filter(c => c.perLevel?.spell).map(c => `the ${c.name}`))}, and it adds to Spells as well as to any heal, Guard or Burning an ability gives.`,
       'A Burning enemy takes damage every turn until the fire goes out, and a dazed one loses its next turn. Rooted enemies can\'t move, though they\'ll still hit you if you\'re standing next to them. Bleeding takes a little Health every turn for a few turns.',
       'Elites have a name, a couple of special powers and a few followers of their own kind. Short of the boss, they\'re the toughest thing on a floor, and they drop better loot to match.'])
     + sec('Gear', [
@@ -536,7 +536,7 @@ function compare(it, slot = it.slot, where = '') {
   const after = computeStats({ ...s, equip: eq });
   const diffs = [['maxHp', 'Health'], ['maxMana', 'mana'], ['armor', 'armor']].map(([k, l]) => [after[k] - before[k], l])
     .concat([[Math.round(100 * (after.crit - before.crit)), '% crit'], [Math.round(100 * (after.dodge - before.dodge)), '% dodge'],
-      [after.spellAll - before.spellAll, ' spell damage'],
+      [after.spellAll - before.spellAll, ' spell power'],
       [Math.round(100 * (after.spellPct - before.spellPct)), '% spell damage'],
       [Math.round(100 * (after.burningPct - before.burningPct)), '% damage to Burning enemies'],
       [Math.round(100 * ((after.goldFind || 0) - (before.goldFind || 0))), '% gold found'],
@@ -610,7 +610,7 @@ function specialHtml() {
   const board = boardQuests(s, levelFor).filter(b => b.ready);
   const tag = q => q.main ? '<span class="tag main">main</span>' : '';
   return `${active.length ? `<h4>Underway</h4>${active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
-      <p>${esc(s.quests[id] === 'ready' ? `Done. Report back to ${folkName(handInTo(id))} for your reward.` : Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('')}` : ''}
+      <p>${esc(s.quests[id] === 'ready' ? `Done. ${(l => l[0].toUpperCase() + l.slice(1))(handInLine(handInTo(id)))}` : Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('')}` : ''}
     ${board.length ? `<h4>New</h4>${board.map(({ id, q }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
       <p>${esc(q.text)}</p><p class="muted small">Reward: ${esc(rewardText(q))}</p>
       <button data-accept="${esc(id)}">Take it</button></div>`).join('')}` : ''}
@@ -880,18 +880,16 @@ function talentsHtml(charLvl, pick) {
     return `<h3>${esc(D.classes[tree].name)} tree <span class="muted">· ${n} point${n === 1 ? '' : 's'}</span>
       ${n ? `<button class="link" data-treset="${esc(tree)}">Reset</button>` : ''}</h3><div class="tree">${rows}</div>`;
   }).join('');
-  const why = s.testTalents ? 'Testing: the full pool is on.'
-    : charLvl < D.talents.firstLevel ? `Your first point comes at character level ${D.talents.firstLevel}.` : `Points come steadily from character level ${D.talents.firstLevel}, up to ${D.talents.maxPoints} at level ${D.tuning.maxLevel}.`;
+  const why = charLvl < D.talents.firstLevel ? `Your first point comes at character level ${D.talents.firstLevel}.` : `Points come steadily from character level ${D.talents.firstLevel}, up to ${D.talents.maxPoints} at level ${D.tuning.maxLevel}.`;
   return `<h3>Talents <span class="muted">· ${left} of ${total} points left</span>${spentAll(s) ? ' <button class="link" data-tresetall="1">Reset all</button>' : ''}</h3>
     <p class="muted small">${why} Every tree draws on the same points. A tier opens once you've spent 3 points per tier above it in that tree, 3 for tier 2 and up to 18 for tier 7, and the class has reached the level it shows. The talent marked Milestone in each tier is free as soon as the tier opens. That's enough to take one tree to its capstone and another five tiers deep, but never two capstones. Changing your mind is free while you're in town.</p>
-    <label class="row small"><input type="checkbox" id="testtalents" ${s.testTalents ? 'checked' : ''}> Testing: give me all ${D.talents.maxPoints} points</label>
     ${later}${idle ? `<p class="note small">Put ${esc(D.classes[shown].name)} in a slot to spend points here.</p>` : ''}${trees}`;
 }
 
 // A class's stat growth as whole numbers: what it gives you now, and the level
 // the next point comes at ("+2 Health, next at level 12"). Crit and dodge are
 // percentages and keep their decimals.
-const STAT_WORDS = { hp: 'Health', mana: 'mana', armor: 'armor', damage: 'weapon damage', spell: 'spell damage', crit: 'crit', dodge: 'dodge' };
+const STAT_WORDS = { hp: 'Health', mana: 'mana', armor: 'armor', damage: 'weapon damage', spell: 'spell power', crit: 'crit', dodge: 'dodge' };
 function statGrowth(c, L) {
   return Object.entries(c.perLevel || {}).map(([k, per]) => {
     if (k === 'crit' || k === 'dodge') return `<li>+${Math.round(per * 1000) / 10}% ${STAT_WORDS[k]} per level <span class="muted">(+${Math.round(per * L * 1000) / 10}% for you)</span></li>`;
@@ -909,24 +907,24 @@ function statGrowth(c, L) {
 const SPELL_TIP = 'A spell does its own damage instead of hitting with your weapon. Anything that boosts spells boosts this.';
 const spellTag = a => a.damage ? ` <span class="spelltag" title="${esc(SPELL_TIP)}">Spell</span>` : '';
 // What an ability does in numbers, with your stats when it's yours to use
-// (st), or its base numbers otherwise: "Damage 7–9 (4–6 base, +3 spell damage, +15% spell damage)".
+// (st), or its base numbers otherwise: "Damage 7–9 (4–6 base, +3 spell power, +15% spell damage)".
 const range = ([a, b]) => a === b ? `${a}` : `${a}–${b}`;
 function abilityNumbers(a, st) {
   const bonus = st?.spellAll || 0, out = [];
   if (a.damage) {
     const k = 1 + (st?.spellPct || 0), now = a.damage.map(d => Math.round((d + bonus) * k));
-    const parts = [`${range(a.damage)} base`, bonus && `+${bonus} spell damage`, k > 1 && `+${Math.round((k - 1) * 100)}% spell damage`].filter(Boolean);
-    out.push(st ? `Damage ${range(now)}${parts.length > 1 ? ` (${parts.join(', ')})` : ''}` : `Damage ${range(a.damage)}, plus your spell damage`);
+    const parts = [`${range(a.damage)} base`, bonus && `+${bonus} spell power`, k > 1 && `+${Math.round((k - 1) * 100)}% spell damage`].filter(Boolean);
+    out.push(st ? `Damage ${range(now)}${parts.length > 1 ? ` (${parts.join(', ')})` : ''}` : `Damage ${range(a.damage)}, plus your spell power`);
   }
   if (a.power && st) out.push(`Damage ${range(st.dmg.map(d => Math.round(d * a.power)))} (${Math.round(a.power * 100)}% of your weapon's ${range(st.dmg)})`);
-  if (a.burn) out.push(`Burning ${a.burn.dmg + Math.round(bonus / 3)} a turn for ${a.burn.turns} turns${bonus >= 2 ? ` (${a.burn.dmg} base, +a third of your spell damage)` : ''}`);
-  if (a.heal) { const h = Math.round((a.heal + bonus) * (1 + (st?.healing || 0))); out.push(st && h !== a.heal ? `Heals ${h} (${a.heal} base${bonus ? `, +${bonus} spell damage` : ''}${st.healing ? `, +${Math.round(st.healing * 100)}% healing` : ''})` : `Heals ${a.heal}`); }
+  if (a.burn) out.push(`Burning ${a.burn.dmg + Math.round(bonus / 3)} a turn for ${a.burn.turns} turns${bonus >= 2 ? ` (${a.burn.dmg} base, +a third of your spell power)` : ''}`);
+  if (a.heal) { const h = Math.round((a.heal + bonus) * (1 + (st?.healing || 0))); out.push(st && h !== a.heal ? `Heals ${h} (${a.heal} base${bonus ? `, +${bonus} spell power` : ''}${st.healing ? `, +${Math.round(st.healing * 100)}% healing` : ''})` : `Heals ${a.heal}`); }
   if (a.summon && st) {
     const L = summonLevel(a), m = monsterAt(a.summon.id, L), add = st.tal?.summonSpell ? bonus : 0;
     out.push(`${a.summon.name}: ${Math.round(m.hp * a.summon.hp)} Health, bites for ${range(m.damage.map(d => Math.max(1, Math.round(d * a.summon.dmg)) + add))}`);
   }
-  if (a.thorns) out.push(`Thorns ${a.thorns.dmg + bonus}${bonus ? ` (${a.thorns.dmg} base, +${bonus} spell damage)` : ''}`);
-  if (a.ward) { const w = Math.round((a.ward + bonus) * (1 + (st?.tal?.guardPct || 0))); out.push((st && w !== a.ward ? `Guard ${w} (${a.ward} base${bonus ? `, +${bonus} spell damage` : ''}${st.tal?.guardPct ? `, +${Math.round(st.tal.guardPct * 100)}% Guard` : ''})` : `Guard ${a.ward}`) + (a.wardPer ? `, +${a.wardPer} per summon` : '')); }
+  if (a.thorns) out.push(`Thorns ${a.thorns.dmg + bonus}${bonus ? ` (${a.thorns.dmg} base, +${bonus} spell power)` : ''}`);
+  if (a.ward) { const w = Math.round((a.ward + bonus) * (1 + (st?.tal?.guardPct || 0))); out.push((st && w !== a.ward ? `Guard ${w} (${a.ward} base${bonus ? `, +${bonus} spell power` : ''}${st.tal?.guardPct ? `, +${Math.round(st.tal.guardPct * 100)}% Guard` : ''})` : `Guard ${a.ward}`) + (a.wardPer ? `, +${a.wardPer} per summon` : '')); }
   return out.join(' · ');
 }
 
@@ -1102,7 +1100,6 @@ $('modal').addEventListener('click', e => {
 
 $('modal').addEventListener('change', e => {
   if (!place) return;
-  if (e.target.id === 'testtalents') { G.save.testTalents = e.target.checked; writeSave(G.save); refresh(); return; }
   if (e.target.id === 'hstat') { homeStat = e.target.value; renderPlace(); return; }
 });
 
@@ -1174,7 +1171,7 @@ function statusMore(r) {
 function autoRow() {
   if (!can('auto') || settings.auto === 'off') return '';
   const chips = (key, list) => list.map(([v, label]) => `<button class="chip ${opt(key) === v ? 'on' : ''}" data-qset="${key}" data-value="${v}">${label}</button>`).join('');
-  const modes = [['on', 'Hold'], ['careful', 'Careful'], ...(can('idle') ? [['idle', 'Idle']] : [])];
+  const modes = [['on', 'On'], ['careful', 'Careful'], ...(can('idle') ? [['idle', 'Idle']] : [])];
   return `<div class="autorow"><button class="ab item${autoOn ? ' on' : ''}" data-auto="1"><kbd>F</kbd><b>${idling() ? 'Idle' : 'Auto'}</b></button>
     <span class="lbl">Mode</span>${chips('auto', modes)}
     ${can('repeat') ? `<span class="lbl">Repeat</span>${chips('repeat', [['off', 'Off'], ['on', 'On']])}` : ''}

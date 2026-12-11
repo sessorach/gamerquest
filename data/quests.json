@@ -30,6 +30,7 @@
     "goal": { "type": "shrine", "dungeon": "mine", "floors": [2, 3], "guards": { "id": "skeleton", "count": 3 },
       "orKill": "abbot", "orKillLog": "With the Abbot gone, the dead in the catacombs lie still. The Pilgrim's shrine is safe, and she'll want to hear it." }, "reward": { "classes": ["priest"] } },
   "embers": { "name": "The Emberwood Staff", "source": "dungeon", "dungeon": "mine", "floors": [2, 3], "find": "emberstaff",
+    "findNeeds": "forge",
     "offer": "The staff is charred black and still warm, and when you hold it the dark in the catacombs pulls back a little. Somebody left it here meaning to finish a job with it.",
     "text": "Kill the Hollow Abbot with the Emberwood Staff in your hands.",
     "goal": { "type": "kill", "monster": "abbot", "wielding": "emberstaff" }, "reward": { "gold": 120, "xp": 200 } },

@@ -495,8 +495,8 @@
             "per": {
               "spellAll": 1
             },
-            "desc": "+1 spell damage per rank. Spell damage powers every class's spells and heals.",
-            "sum": "+{1} spell damage total"
+            "desc": "+1 spell power per rank. Spell power powers every class's spells and heals.",
+            "sum": "+{1} spell power total"
           },
           {
             "id": "longblink",
@@ -579,7 +579,7 @@
             "per": {
               "spellblade": 1
             },
-            "desc": "Your weapon hits count as spells. They get your spell damage and spell boosts.",
+            "desc": "Your weapon hits count as spells. They get your spell power and spell boosts.",
             "ranks": 1,
             "milestone": true
           }
@@ -626,7 +626,7 @@
               "spellAll": 3,
               "spellPct": 0.2
             },
-            "desc": "Capstone. +3 spell damage, and spells from any class do 20% more damage."
+            "desc": "Capstone. +3 spell power, and spells from any class do 20% more damage."
           }
         ]
       ]
@@ -770,8 +770,8 @@
             "per": {
               "spellAll": 1
             },
-            "desc": "+1 spell damage per rank, which makes every heal bigger.",
-            "sum": "+{1} spell damage total"
+            "desc": "+1 spell power per rank, which makes every heal bigger.",
+            "sum": "+{1} spell power total"
           },
           {
             "id": "quickprayers",
@@ -987,8 +987,8 @@
             "per": {
               "spellAll": 1
             },
-            "desc": "+1 spell damage per rank.",
-            "sum": "+{1} spell damage total"
+            "desc": "+1 spell power per rank.",
+            "sum": "+{1} spell power total"
           },
           {
             "id": "firebrand",
@@ -1077,8 +1077,8 @@
             "per": {
               "spellAll": 1
             },
-            "desc": "+1 spell damage per rank.",
-            "sum": "+{1} spell damage total"
+            "desc": "+1 spell power per rank.",
+            "sum": "+{1} spell power total"
           }
         ],
         [
@@ -1251,7 +1251,7 @@
               "summonSpell": 1,
               "callwolf.cooldown": -8
             },
-            "desc": "Capstone. Your summons add your spell damage to every hit, and Call Wolf comes back 8 turns sooner.",
+            "desc": "Capstone. Your summons add your spell power to every hit, and Call Wolf comes back 8 turns sooner.",
             "milestone": true
           }
         ]
@@ -1558,7 +1558,7 @@
             "per": {
               "retribution": 3
             },
-            "desc": "While you have Guard, anything that hits you up close takes 3 damage, plus your spell damage.",
+            "desc": "While you have Guard, anything that hits you up close takes 3 damage, plus your spell power.",
             "milestone": true
           }
         ],
@@ -1612,8 +1612,8 @@
             "per": {
               "spellAll": 1
             },
-            "desc": "+1 spell damage per rank.",
-            "sum": "+{1} spell damage total"
+            "desc": "+1 spell power per rank.",
+            "sum": "+{1} spell power total"
           },
           {
             "id": "beacon",
@@ -1691,8 +1691,8 @@
             "per": {
               "spellAll": 1
             },
-            "desc": "+1 spell damage per rank.",
-            "sum": "+{1} spell damage total"
+            "desc": "+1 spell power per rank.",
+            "sum": "+{1} spell power total"
           },
           {
             "id": "gravedust",
@@ -1765,7 +1765,7 @@
             "per": {
               "finalGift": 4
             },
-            "desc": "When one of your Skeletons falls apart, it bursts for 4 damage, plus your spell damage, on every enemy next to it.",
+            "desc": "When one of your Skeletons falls apart, it bursts for 4 damage, plus your spell power, on every enemy next to it.",
             "milestone": true
           }
         ],
@@ -1875,7 +1875,7 @@
               "summonSpell": 1,
               "raise.summon.turns": 1000
             },
-            "desc": "Capstone. Your summons add your spell damage to every hit, and Skeletons from Raise Dead stay until they die.",
+            "desc": "Capstone. Your summons add your spell power to every hit, and Skeletons from Raise Dead stay until they die.",
             "milestone": true
           }
         ]
@@ -1910,8 +1910,8 @@
             "per": {
               "spellAll": 1
             },
-            "desc": "+1 spell damage per rank.",
-            "sum": "+{1} spell damage total"
+            "desc": "+1 spell power per rank.",
+            "sum": "+{1} spell power total"
           }
         ],
         [
@@ -2380,8 +2380,8 @@
             "per": {
               "spellAll": 1
             },
-            "desc": "+1 spell damage per rank.",
-            "sum": "+{1} spell damage total"
+            "desc": "+1 spell power per rank.",
+            "sum": "+{1} spell power total"
           },
           {
             "id": "caustic",

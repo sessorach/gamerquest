@@ -58,7 +58,6 @@ export function newSave() {
     talents: {}, // tree id -> { talent id: rank }
     smithLast: null, // uid of the last thing the smith brought out, shown at the market
     minimap: true, // shown in dungeons; N toggles it
-    testTalents: false, // testing switch: the full pool of talent points
     builds: [], // saved builds: { name, active, talents, bar }
     readHelp: false, // the signpost keeps its ! until you've read it
     showTracker: null, // the objectives list in dungeons; J toggles it. null: shown on wide screens, hidden on phones
@@ -122,6 +121,7 @@ export function loadSave(n = slot) {
         }
         m.townLayout = 2;
       }
+      delete m.testTalents; // the old testing switch for a full pool of talent points; extra points spent are trimmed when the town loads
       // Quest items used to be kept in the save; one brought home means its quest is finished.
       if (s.qitems?.notebook && m.quests.scholar === 'active') m.quests = { ...m.quests, scholar: 'ready' };
       delete m.qitems;

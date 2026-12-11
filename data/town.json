@@ -1040,10 +1040,7 @@
       },
       "forge": {
         "name": "Forge",
-        "cost": {
-          "timber": 25,
-          "scrap": 15
-        },
+        "cost": {"timber": 15, "scrap": 10, "gold": 100},
         "passive": {
           "burningPct": 0.1
         },
@@ -1357,9 +1354,7 @@
         "group": "adventure",
         "name": "Trail map",
         "desc": "Auto: hold F or the Auto button and you explore and fight by yourself until you let go.",
-        "cost": {
-          "scrap": 8
-        }
+        "cost": {"scrap": 6, "gold": 40}
       },
       "journal": {
         "group": "adventure",
@@ -1375,47 +1370,35 @@
         "group": "adventure",
         "name": "Practice dummy",
         "desc": "Auto uses the abilities you pick, in the order you pick them.",
-        "cost": {
-          "scrap": 20,
-          "timber": 10
-        },
+        "cost": {"scrap": 14, "timber": 6, "gold": 80},
         "requires": "auto"
       },
       "potrules": {
         "group": "adventure",
         "name": "Potion belt",
         "desc": "Auto drinks potions and reads Escape Scrolls at the Health and mana you choose. Without it, Auto never touches them.",
-        "cost": {
-          "timber": 20
-        },
+        "cost": {"timber": 14, "gold": 80},
         "requires": "auto"
       },
       "autocond": {
         "group": "adventure",
         "name": "Tactics board",
         "desc": "Give each Auto ability conditions, like only under half Health or only with three enemies in sight.",
-        "cost": {
-          "timber": 30
-        },
+        "cost": {"timber": 20, "gold": 150},
         "requires": "autoab"
       },
       "idle": {
         "group": "adventure",
         "name": "Waymarkers",
         "desc": "Idle mode: tap Auto once and it plays the whole dungeon by itself, stairs and all, and walks you home at the end.",
-        "cost": {
-          "timber": 40,
-          "ore": 20
-        },
+        "cost": {"timber": 28, "ore": 14, "gold": 250},
         "requires": "auto"
       },
       "repeat": {
         "group": "adventure",
         "name": "Signal bell",
         "desc": "Repeat: after a clear, Idle heads home and goes straight back into the same dungeon.",
-        "cost": {
-          "ore": 40
-        },
+        "cost": {"ore": 28, "gold": 400},
         "requires": "idle"
       },
       "ledger": {
@@ -1455,7 +1438,7 @@
       },
       "lens": {
         "name": "Appraiser's lens",
-        "desc": "Filter your gear by a stat, like gold found or spell damage.",
+        "desc": "Filter your gear by a stat, like gold found or spell power.",
         "cost": {
           "timber": 25
         },

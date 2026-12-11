@@ -104,7 +104,7 @@ export function computeStats(s) {
     st.crit += (p.crit || 0) * L;
     st.dodge += (p.dodge || 0) * L;
     armor += (p.armor || 0) * L;
-    // Spell damage from any class powers every spell, so casters can stack classes.
+    // Spell power from any class powers every spell, so casters can stack classes.
     spell += (p.spell || 0) * L;
     // A class's passive adds straight onto the stat of the same name (manaOnHurt, healing, cutthroat ...).
     for (const [k, v] of Object.entries(c.passive || {})) st[k] = (st[k] || 0) + v;
@@ -340,7 +340,9 @@ export function cashIn(i) {
 // Where a finished job goes, and, for the run's objective, that you have to get home first.
 // How a line names someone in town: "the Guard Captain", but just "Wren".
 export const folkName = f => f.proper ? f.name : `the ${f.name}`;
-const handInLine = (who, getHome) => `${getHome ? 'Get home, then ' : ''}${who ? `report back to ${folkName(who)} in Millbrook` : 'hand it in at the job board'}.`
+export const handInLine = (who, getHome) => who?.needs && !globalThis.GQ_UNLOCK_ALL && !G.save.upgrades?.includes(who.needs)
+  ? `${folkName(who)[0].toUpperCase() + folkName(who).slice(1)} won't come to Millbrook until there's a ${D.town.carpenter.upgrades[who.needs]?.name.toLowerCase() || who.needs} to work at. Tobin can build one.`
+  : `${getHome ? 'Get home, then ' : ''}${who ? `report back to ${folkName(who)} in Millbrook` : 'hand it in at the job board'}.`
   .replace(/^./, c => c.toUpperCase());
 
 // A quest finished on a run. It turns 'ready' (to hand in) once you're home.
@@ -433,7 +435,7 @@ function newFloor() {
     }
     // Something to find that starts a quest (the Emberwood Staff). It turns up
     // again if you lose it before the quest's done.
-    if (q.find && qs[id] !== 'ready' && qs[id] !== 'done' && !ownsUnique(q.find)) r.items.push({ ...p, gear: makeUnique(q.find, floorLvl()), starts: id });
+    if (q.find && (!q.findNeeds || globalThis.GQ_UNLOCK_ALL || G.save.upgrades?.includes(q.findNeeds)) && qs[id] !== 'ready' && qs[id] !== 'done' && !ownsUnique(q.find)) r.items.push({ ...p, gear: makeUnique(q.find, floorLvl()), starts: id });
     // A named elite and its pack, while its quest is on (Wren and her crew): beat it, or take what it carries home.
     const e = q.goal.elite;
     if (e && qs[id] === 'active' && !r.readied.includes(id) && !(q.goal.item && r.qitems[q.goal.item]))

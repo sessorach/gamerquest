@@ -24,6 +24,7 @@ const spentAbove = (rk, tree, i) => tiersOf(tree).slice(0, i).flat().reduce((n, 
 // The testing switch opens every tier as well as handing out the full pool.
 // A class's last tier also needs its capstone trial, from the teacher at that class's lot.
 const capShut = (s, tree, i) => tree !== 'adventurer' && i === tiersOf(tree).length - 1 && !globalThis.GQ_UNLOCK_ALL && !s.capstones?.includes(tree);
+// s.testTalents is for the test scripts and the balance bot only: the full pool, every tier open. Nothing in the game sets it.
 export const tierOpen = (s, tree, i) => !!s.testTalents
   || (treeLevel(s, tree) >= tierLevel(tree, i) && spentAbove(ranksIn(s, tree), tree, i) >= tierNeed(i) && !capShut(s, tree, i));
 // Why a shut tier is shut: the points still to spend above it, and the level, whichever apply.
