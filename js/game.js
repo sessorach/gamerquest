@@ -188,7 +188,7 @@ export function abilityDesc(a) {
 // ---- helpers ----
 
 const R = () => G.run;
-export const log = (msg, cls = '') => { const l = R().log; l.push({ msg, cls }); if (l.length > 80) l.shift(); };
+export const log = (msg, cls = '') => { const l = R().log; l.push({ msg, cls }); if (l.length > 80) l.shift(); if (cls === 'loot') globalThis.GQ_SFX?.('loot'); };
 const at = (x, y) => y * R().map.w + x;
 // A quest character stands on a tile like a wall: you bump into it to talk.
 export const walkable = (x, y) => { const r = R(), m = r.map; return x >= 0 && y >= 0 && x < m.w && y < m.h && m.t[y * m.w + x] !== WALL && m.t[y * m.w + x] !== WATER && !(r.npc && r.npc.x === x && r.npc.y === y) && !(r.onpc && r.onpc.x === x && r.onpc.y === y); };
@@ -1028,7 +1028,9 @@ function addXp(s, xp) {
 function gainXp(xp) {
   const s = G.save, r = R(), before = G.stats;
   r.xp += boosted(xp);
-  for (const [line, float] of addXp(s, xp)) { log(line, 'big'); if (float) emit(null, float, '#e0a83a'); }
+  const ups = addXp(s, xp);
+  for (const [line, float] of ups) { log(line, 'big'); if (float) emit(null, float, '#e0a83a'); }
+  if (ups.length) globalThis.GQ_SFX?.('level', 250);
   G.stats = computeStats(s);
   r.hp += G.stats.maxHp - before.maxHp;
   r.mana += G.stats.maxMana - before.maxMana;
@@ -1527,7 +1529,7 @@ function drink(id) {
 export function interact() {
   const r = R();
   if (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) {
-    r.floor++; r.miracle = false; // Miracle comes back each floor
+    r.floor++; r.miracle = false; globalThis.GQ_SFX?.('stairs'); // Miracle comes back each floor
     const hp = r.hp, mana = r.mana;
     const extra = tal().stairs || 0;
     heal(Math.round(G.stats.maxHp * (D.tuning.stairsHeal + extra)));
@@ -1861,6 +1863,7 @@ function monsterAttack(m, shot = false) {
 export function endRun(kind) {
   const r = R(), s = G.save;
   r.over = true;
+  globalThis.GQ_SFX?.(kind === 'death' ? 'fall' : 'good');
   r.pack.health = Math.max(0, (r.pack.health || 0) - r.freePots); // Deep Pockets' potions stay behind
   if (kind === 'death') {
     // For now a death also undoes gear swaps made on the run (the real penalty is still open).

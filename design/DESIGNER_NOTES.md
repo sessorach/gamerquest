@@ -2746,4 +2746,20 @@ The designer's list, all done:
   Sounds, RPG Audio, Impact Sounds, Music Jingles) don't have that problem and
   are the real gain. Still worth drawing ourselves: townsfolk who share a
   sprite, field buildings, room tiles (floors, rugs, windows).
+- **The Kenney packs, compared (2026-12-12).** Downloaded and checked: Micro
+  Roguelike, Tiny Dungeon, Tiny Town, Roguelike Indoors, Roguelike RPG, Fish
+  Pack, Interface Sounds, RPG Audio, Impact Sounds, Music Jingles (all CC0).
+  Graphics: Tiny Dungeon and Tiny Town are full colour with a fixed palette,
+  about 130 tiles each; lovely, but they'd clash with the tinted 1-bit look and
+  have far fewer monsters and items than the 1-Bit Pack. Micro Roguelike has a
+  one-colour version, but at 8x8 it's half our resolution. Roguelike Indoors
+  and RPG are colour too, and the Fish Pack is smooth vector art. So graphics
+  stay 1-bit plus our own sprites. Tiny Town is still a good reference for
+  field buildings we'd draw (beehive, target dummy, signpost, well).
+  Sound: 47 clips from the three effects packs, converted to small MP3s, in
+  `assets/kenney-audio` (`js/sound.js`). Game code calls `GQ_SFX(name)`, so the
+  rules files still run in Node. Visual effects play their sound when they
+  show on screen. Volume is a setting (Off, Quiet, Normal, Loud), Quiet by
+  default so it isn't a shock for anyone used to a silent game. Music Jingles
+  aren't used yet: they need picking by ear for level-ups and clears.
 

@@ -7,7 +7,7 @@ Mystery Dungeon-style runs from town.
 **Play it:** https://sessorach.github.io/gamerquest/ (GitHub Pages, built from the
 `claude/first-playable` branch).
 
-Art: [1-Bit Pack](https://kenney.nl/assets/1-bit-pack) by Kenney (CC0). Our own sprites for fish, junk, supplies and a few monsters are drawn in the same style, in `data/pixels.json`.
+Art: [1-Bit Pack](https://kenney.nl/assets/1-bit-pack) by Kenney (CC0). Our own sprites for fish, junk, supplies and a few monsters are drawn in the same style, in `data/pixels.json`. Sound effects come from Kenney's [Interface Sounds](https://kenney.nl/assets/interface-sounds), [RPG Audio](https://kenney.nl/assets/rpg-audio) and [Impact Sounds](https://kenney.nl/assets/impact-sounds) (CC0), in `assets/kenney-audio`.
 
 To run it locally, serve the folder (`python3 -m http.server`) and open `index.html`. Design notes are in
 `design/DESIGNER_NOTES.md`.
@@ -301,3 +301,4 @@ Settled the core design, then built a first playable dungeon run.
 - Walk-in rooms: the cottage and the museum are rooms you walk around. Cottage furniture (loot bucket, gear stand, mirror, rack, chest, shelf, creel) opens its part of the cottage page, and the museum's glass cases fill up with what you donate.
 - The market is a walk-in room: walk into Peg's shelves to buy potions and scrolls, and the smith works the forge out back.
 - **Our own sprites.** Every fish, piece of junk and supply now has its own 16×16 picture in the 1-Bit Pack's style, and twelve monsters that shared a sprite with another now have their own. They're in `data/pixels.json` as text grids and join the sheet when it loads. Supplies show their picture in lists, and the museum's cases show the real thing.
+- **Sound.** Hits, crits, getting hurt, kills, spells, pickups, the stairs, level-ups and the end of a run all have a sound, and so do doors, shops, building, the museum and fishing in town. The Menu's Display and sound tab sets it to Off, Quiet (the default), Normal or Loud.

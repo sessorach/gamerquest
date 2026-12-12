@@ -6,8 +6,11 @@ import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait
   interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, handInLine, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
+import { sfx, setVolume, unlockOnInput } from './sound.js';
+
 // Your settings (save.js), shared by every save slot.
 const settings = loadSettings();
+globalThis.GQ_SFX = sfx; setVolume(settings.sound); unlockOnInput();
 if (new URLSearchParams(location.search).has('unlockall')) globalThis.GQ_UNLOCK_ALL = true; // testing: everything Tobin builds counts as built
 // Features Tobin builds (data/town.json, carpenter). The Menu's settings are
 // shared by every save slot, so one this character hasn't got reads as off.
@@ -114,13 +117,13 @@ const ROOM_HELLO = { home: 'Home. Your loot goes in the bucket.', museum: 'The m
 function enterRoom(id) {
   const out = G.town; out.msg = ''; out.say = null; townWalking = null;
   G.town = makeRoom(id, G.save, out);
-  G.town.msg = ROOM_HELLO[id];
+  G.town.msg = ROOM_HELLO[id]; sfx('doorIn');
   drawTown();
 }
 function leaveRoom() {
   const out = G.town.outside;
   if (!out) return;
-  townWalking = null; G.town = out; out.msg = ''; out.say = null;
+  townWalking = null; G.town = out; out.msg = ''; out.say = null; sfx('doorOut');
   drawTown();
 }
 // What's in a room changes as you use it (the bucket fills, cases fill up): rebuild its contents, not where you stand.
@@ -167,8 +170,8 @@ function roomCase(t, c, confirm) {
 // Peg's shelves: walking into one buys one.
 function buyOne(id) {
   const s = G.save, c = D.items.consumables[id], have = s.potions[id] || 0;
-  if (s.gold < c.price) return `${c.price} gold each, and you've got ${s.gold}. You have ${have}.`;
-  s.gold -= c.price; s.potions[id] = have + 1; writeSave(s);
+  if (s.gold < c.price) { sfx('error'); return `${c.price} gold each, and you've got ${s.gold}. You have ${have}.`; }
+  s.gold -= c.price; s.potions[id] = have + 1; writeSave(s); sfx('coins');
   return `Bought one for ${c.price} gold. You have ${have + 1}, and you carry ${potionCap(id)} into a dungeon.`;
 }
 
@@ -177,6 +180,7 @@ function donated(res) {
   const s = G.save, W = D.museum.wings, half = res.find(x => x.half), full = res.find(x => x.full), item = res.find(x => x.item);
   if (full) banner(`The ${W[full.full].name} wing is full`, 'Ottilie is beside herself. Every run gets a little better.', '#c0b090');
   else if (half) banner(`The ${W[half.half].name} wing is half full`, 'A small bonus to every run, and more when it\'s done.', '#c0b090');
+  sfx('donate');
   if (item) banner('The museum is complete', `Ottilie gives you ${item.name}. It's in your stash.`, '#e0c060');
   G.stats = computeStats(s); writeSave(s);
 }
@@ -249,7 +253,7 @@ function fishWait(t) {
   f.bite = 0;
   f.timer = setTimeout(() => {
     if (G.run || G.town !== t || t.fishing !== f) return;
-    f.bite = performance.now(); paint(); // the float dips: strike now for a better fish, or it comes in by itself
+    f.bite = performance.now(); sfx('bite'); paint(); // the float dips: strike now for a better fish, or it comes in by itself
     f.timer = setTimeout(() => fishLand(t, f), D.fishing.strike.window * 1000);
   }, waitFor(G.save));
 }
@@ -259,6 +263,7 @@ const withArticle = c => c.proper || /^The /.test(c.name) ? c.name : `${/^[AEIOU
 function fishLand(t, f, struck = false) {
   if (G.run || G.town !== t || t.fishing !== f) return;
   const s = G.save, r = catchOne(s, Math.max(1, levelFor(s.totalXp)), Math.random, struck), c = r.c;
+  sfx('catch');
   if (c.kind === 'junk') {
     const sup = Object.entries(c.supply || {}).map(([k, n]) => `+${n} ${supplyName(k)}`).join(', ');
     t.msg = `You pull up ${withArticle(c)}. ${c.desc}${sup ? ` (${sup})` : ''}`;
@@ -298,12 +303,13 @@ function banner(title, sub, color) {
 }
 
 function openPlace(p) {
+  if (!place) sfx('open');
   place = p; placeNote = ''; sellArmed = false; boardSlots = null;
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
 }
 
-function closePlace() { place = null; $('modal').hidden = true; $('modal').className = ''; drawTown(); $('cv').focus(); }
+function closePlace() { if (place) sfx('close'); place = null; $('modal').hidden = true; $('modal').className = ''; drawTown(); $('cv').focus(); }
 
 function renderPlace() {
   const p = place, body = {
@@ -2142,6 +2148,7 @@ function buildConfirm() {
   }
   const id = bm.sel;
   if (!putUp(s, id, x, y)) return;
+  sfx('build');
   // Keep the same kind in hand while you can afford another, for laying out rows of gardens.
   if (atMax(s, id) || !canAfford(s, id)) { bm.sel = null; bm.at = null; }
   refreshTown(`Built a ${defOf(id).name}.`);
@@ -2427,7 +2434,7 @@ $('bar').addEventListener('click', e => {
   else if (b.dataset.bldtab) { bldTab = b.dataset.bldtab; drawTown(); }
   else if (b.dataset.bldsel) { bm.sel = b.dataset.bldsel; bm.pick = null; bm.at = null; drawTown(); }
   else if (b.dataset.blddown) { const uid = +b.dataset.blddown, d = defOf(builtOne(uid).id), back = costText(refundOf(G.save, uid));
-    if (takeDown(G.save, uid)) { bm.pick = null; refreshTown(`Took down the ${d.name}. You get back ${back}.`); } }
+    if (takeDown(G.save, uid)) { bm.pick = null; sfx('takeDown'); refreshTown(`Took down the ${d.name}. You get back ${back}.`); } }
   else if (b.dataset.bldmove) { bm.moving = +b.dataset.bldmove; bm.pick = null; const o = builtOne(bm.moving); bm.at = { x: o.x, y: o.y }; drawTown(); }
 });
 
@@ -2446,6 +2453,11 @@ const SETTINGS = [
   { key: 'potHp', name: 'Health Potion', needs: 'potrules', options: under([25, 40, 60], 'Auto never drinks one.', 'Auto drinks a Health Potion once your Health drops under this.') },
   { key: 'potMp', name: 'Mana Potion', needs: 'potrules', options: under([10, 25, 50], 'Auto never drinks one.', 'In a fight, Auto drinks a Mana Potion once your mana drops under this.') },
   { key: 'escapeAt', name: 'Escape Scroll', needs: 'potrules', options: under([15, 25], 'Auto never reads one.', 'Once your Health drops under this, Auto reads an Escape Scroll the first moment nothing can see you, drinking Health Potions until then.') },
+  { key: 'sound', name: 'Sound', tab: 'display', options: [
+    ['off', 'Off', 'No sound at all.'],
+    ['quiet', 'Quiet', 'Soft sound effects for hits, pickups, the stairs and the town.'],
+    ['normal', 'Normal', 'The same sounds, louder.'],
+    ['loud', 'Loud', 'The same sounds, at full volume.']] },
   { key: 'arrow', name: 'Target arrow', needs: 'auto', tab: 'display', options: [
     ['off', 'Off', 'No arrow.'],
     ['on', 'On', 'A small arrow over whichever enemy Auto would go for next. With a bow that\'s the nearest one you can shoot, and otherwise it\'s one next to you or the nearest one it would walk up to.']] },
@@ -2506,7 +2518,7 @@ function renderSettings() {
   }
   if (guideOpen) menuTab = 'guide';
   menuTab ||= can('auto') ? 'auto' : 'guide';
-  const tabs = [['guide', 'How the game works', 'openguide'], ['auto', 'Auto and Idle', 'tabauto'], ['display', 'Display', 'tabdisplay']];
+  const tabs = [['guide', 'How the game works', 'openguide'], ['auto', 'Auto and Idle', 'tabauto'], ['display', 'Display and sound', 'tabdisplay']];
   const shownSettings = tab => SETTINGS.filter(st => (st.tab || 'auto') === tab && (!st.show || st.show(G.save)) && (!st.needs || can(st.needs)));
   const body = menuTab === 'guide' ? guideHtml()
     : menuTab === 'display' ? `<div class="menubox">${shownSettings('display').length ? settingRows(shownSettings('display'))
@@ -2556,7 +2568,7 @@ $('modal').addEventListener('click', e => {
     }
     writeSave(G.save); renderSettings(); return;
   }
-  if (b?.dataset.setting) { settings[b.dataset.setting] = b.dataset.value; writeSettings(settings); renderSettings(); }
+  if (b?.dataset.setting) { settings[b.dataset.setting] = b.dataset.value; writeSettings(settings); if (b.dataset.setting === 'sound') { setVolume(b.dataset.value); sfx('good'); } renderSettings(); }
 });
 // An Auto condition picked: stored per ability, any (0) clears it.
 $('modal').addEventListener('change', e => {

@@ -42,6 +42,16 @@ function withPixels(img) {
 }
 const cellOf = cell => typeof cell === 'string' ? pxAt.get(cell) : cell;
 
+// The sound for an effect, timed to when it shows (sound.js, through GQ_SFX).
+const MAGIC_SHOTS = new Set(['fire', 'magic', 'holy', 'vine', 'poison']);
+function fxSound(f, now) {
+  const sfx = globalThis.GQ_SFX; if (!sfx) return;
+  const name = f.flash === 'hit' ? (/!$/.test(f.text || '') ? 'crit' : 'hit') : f.flash === 'hurt' ? 'hurt'
+    : f.shot ? (MAGIC_SHOTS.has(f.shot) ? 'spell' : 'throw') : f.beam ? 'spell' : f.ring != null ? 'burst' : f.dying ? 'kill'
+    : f.text && f.color === '#7ee07a' ? 'heal' : null;
+  if (name) sfx(name, Math.max(0, (f.t0 || now) - now));
+}
+
 // A sprite as an image URL, for the HTML pages in town (the stash grid).
 const urls = new Map();
 // The sprite you picked at your cottage.
@@ -189,10 +199,11 @@ function schedule(fx, now) {
     const fly = Math.max(0, ...inBeat.filter(f => f.shot).map(flyMs), ...inBeat.filter(f => f.lunge).map(() => LUNGE_HIT));
     const queued = new Map();
     for (const f of inBeat) {
-      if (f.shot || f.lunge || f.beam) { f.t0 = t; continue; }
+      if (f.shot || f.lunge || f.beam) { f.t0 = t; fxSound(f, now); continue; }
       // Texts on the same tile start a little apart, so they stack instead of overlapping.
       const n = (queued.get(f.who) ?? -1) + 1; queued.set(f.who, n);
       f.t0 = t + fly + (f.text ? 140 * n : 0);
+      fxSound(f, now);
     }
     const busy = inBeat.some(f => f.shot || f.lunge || f.beam || f.ring != null || f.flash);
     if (busy) t += fly + BEAT_GAP;

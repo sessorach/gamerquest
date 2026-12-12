@@ -23,7 +23,7 @@ export const useSlot = n => { slot = n; };
 // escapeAt: the Health or mana % under which Auto drinks or reads ('off': never). arrow:
 // 'on' marks the enemy Auto would go for next. repeat: 'on' sends Idle back into the
 // same dungeon after a clear or an Escape Scroll, until you stop it or fall.
-const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', autoAb: 'off', potHp: '40', potMp: 'off', escapeAt: 'off', repeat: 'off', salvage: 'off' };
+const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', autoAb: 'off', potHp: '40', potMp: 'off', escapeAt: 'off', repeat: 'off', salvage: 'off', sound: 'quiet' };
 export function loadSettings() {
   try { return { ...SETTINGS_DEFAULT, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return { ...SETTINGS_DEFAULT }; }
 }
