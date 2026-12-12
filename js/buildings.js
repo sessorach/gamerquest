@@ -9,7 +9,9 @@ import { mealEffects, mealTrip } from './cooking.js';
 
 const B = () => D.buildings;
 export const defOf = id => B().buildings[id];
-export const supplyOf = dungeonId => Object.entries(B().supplies).find(([, v]) => v.dungeon === dungeonId)?.[0] || null;
+export const supplyOf = dungeonId => Object.entries(B().supplies).find(([, v]) => v.dungeon === dungeonId && !v.ingredient)?.[0] || null;
+// A dungeon's cooking ingredient, for the tavern: it only drops once the tavern is open.
+export const ingredientOf = dungeonId => Object.entries(B().supplies).find(([, v]) => v.dungeon === dungeonId && v.ingredient)?.[0] || null;
 export const supplyName = id => B().supplies[id]?.name || id;
 const built = s => s.buildings || [];
 export const countOf = (s, id) => built(s).filter(b => b.id === id).length;
@@ -138,7 +140,7 @@ export function givesAt(s, id, x, y, skip = null) {
 export const worksItself = id => { const d = defOf(id); return !!(d.makes || d.mealRuns || d.benchXp || d.interest || d.salvage || d.forgive || d.run); };
 
 // What a run-changing building gives, as text: '+3.8% XP earned'.
-export const RUN_TEXT = { xpFind: 'XP earned', goldFind: 'gold found', magicFind: 'chance of magic or better gear', supplyFind: 'supplies', crowd: 'monsters on every floor', elite: 'more often for elite packs', hpPct: 'Health' };
+export const RUN_TEXT = { xpFind: 'XP earned', goldFind: 'gold found', magicFind: 'chance of magic or better gear', supplyFind: 'supplies', crowd: 'monsters on every floor', elite: 'more often for elite packs', hpPct: 'Health', crit: 'crit chance', dodge: 'dodge' };
 export const runText = (k, v) => k === 'elite' ? `${Math.round(v * 1000) / 10}% more often for elite packs` : `+${Math.round(v * 1000) / 10}% ${RUN_TEXT[k]}`;
 
 // What every building adds up to: read where each one acts.

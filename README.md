@@ -293,3 +293,4 @@ Settled the core design, then built a first playable dungeon run.
 - Field buildings can be taken down for a full refund: click one in build mode and pick Take down.
 - Fishing: buy a rod from Tobin, walk into the town pond, and catches come in by themselves. Junk, six fish plus a legend, personal bests, the Fisher's milestones (auto-casting stool, better bait, a trophy wall, a hat), and a fish log in the cottage.
 - Fish are now a supply for cooking, rare fish go to a creel to sell or mount for small run bonuses, and a rebuilt tavern cooks meals that buff your next few runs, fed by new Vegetable Patches, Chicken Coops, Beehives and a Smokehouse.
+- Dungeon ingredients: once the tavern is open, the first six dungeons drop a cooking ingredient each (Goblin Peppers, Briar Mushrooms, Cave Crabs, Thornberries, Sewer Snails, Fire Salt), used by five new meals and the Cinder Chili.

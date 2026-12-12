@@ -8,7 +8,7 @@ import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade } from 
 import { complete, bountyReward, pickObjective, foundText } from './quests.js';
 import { talentEffects } from './talents.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
-import { supplyOf, supplyName, townTrip, townEffects, salvageBag } from './buildings.js';
+import { supplyOf, ingredientOf, supplyName, townTrip, townEffects, salvageBag } from './buildings.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
 export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
@@ -139,6 +139,8 @@ export function computeStats(s) {
   for (const k of ['goldFind', 'xpFind', 'magicFind']) if (tfx[k]) st[k] = (st[k] || 0) + tfx[k];
   st.supplyFind = tfx.supplyFind || 0; st.crowd = tfx.crowd || 0; st.eliteMore = tfx.elite || 0;
   if (tfx.hpPct) st.maxHp = Math.round(st.maxHp * (1 + tfx.hpPct));
+  if (tfx.crit) st.crit = Math.min(t.critCap, st.crit + tfx.crit);
+  if (tfx.dodge) st.dodge = Math.min(t.dodgeCap, st.dodge + tfx.dodge);
   return st;
 }
 
@@ -868,6 +870,13 @@ function kill(m) {
     const rate = (r.dungeon.supplyRate ?? 1) * (1 + (G.stats.supplyFind || 0)), base = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : Bd.supplyChance;
     const n = Math.floor(base * rate) + (chance(base * rate % 1) ? 1 : 0);
     if (n) { r.supply = (r.supply || 0) + n; emit(m, `+${n} ${supplyName(sup)}`, Bd.supplies[sup].color); }
+  }
+  // Cooking ingredients, once the tavern's open: the dungeon's own, thinned like supplies.
+  const ing = !m.summoned && G.save.upgrades?.includes('tavern') && ingredientOf(r.dungeonId);
+  if (ing) {
+    const rate = (r.dungeon.supplyRate ?? 1) * (1 + (G.stats.supplyFind || 0)), base = m.def.boss ? Bd.ingredientBoss : m.def.elite ? Bd.ingredientElite : Bd.ingredientChance;
+    const n = Math.floor(base * rate) + (chance(base * rate % 1) ? 1 : 0);
+    if (n) { r.ingred = (r.ingred || 0) + n; emit(m, `+${n} ${supplyName(ing)}`, Bd.supplies[ing].color); }
   }
   // A found job: its named elite down, or one more of the kind you were asked to hunt.
   const ob = r.objective;
@@ -1847,6 +1856,8 @@ export function endRun(kind) {
     if (r.salvage) { const [kept, n] = salvageBag(s, r.bag, r.salvage, r.dungeonId); r.salvaged = r.bag.length - kept.length; r.bag = kept; r.supply = (r.supply || 0) + n; }
     const sup = supplyOf(r.dungeonId);
     if (sup && r.supply) (s.supplies ||= {})[sup] = (s.supplies[sup] || 0) + r.supply;
+    const ing = ingredientOf(r.dungeonId);
+    if (ing && r.ingred) (s.supplies ||= {})[ing] = (s.supplies[ing] || 0) + r.ingred;
     s.stash.push(...r.bag);
     // Quest items brought home finish their quest.
     for (const [id, q] of Object.entries(D.quests)) if (q.goal.type === 'bring' && r.qitems[q.goal.item] && s.quests[id] === 'active') questDone(id);

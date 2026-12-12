@@ -83,6 +83,42 @@
       "name": "Honey",
       "from": "Beehives",
       "color": "#f0c040"
+    },
+    "pepper": {
+      "name": "Goblin Peppers",
+      "dungeon": "warren",
+      "color": "#e05040",
+      "ingredient": true
+    },
+    "mushroom": {
+      "name": "Briar Mushrooms",
+      "dungeon": "briarwood",
+      "color": "#c8a080",
+      "ingredient": true
+    },
+    "crab": {
+      "name": "Cave Crabs",
+      "dungeon": "mine",
+      "color": "#e08060",
+      "ingredient": true
+    },
+    "thornberry": {
+      "name": "Thornberries",
+      "dungeon": "grove",
+      "color": "#a050a0",
+      "ingredient": true
+    },
+    "snail": {
+      "name": "Sewer Snails",
+      "dungeon": "underways",
+      "color": "#a0a070",
+      "ingredient": true
+    },
+    "firesalt": {
+      "name": "Fire Salt",
+      "dungeon": "cinderdeep",
+      "color": "#f08040",
+      "ingredient": true
     }
   },
   "buildings": {
@@ -468,5 +504,8 @@
       },
       "pitch": "\"You drink them like water and couldn't brew one if your life hung on it. Which it does. Bring me what the Underways smugglers keep in their crates and I'll show you.\""
     }
-  }
+  },
+  "ingredientChance": 0.1,
+  "ingredientElite": 2,
+  "ingredientBoss": 3
 }

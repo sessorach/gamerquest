@@ -2634,3 +2634,14 @@ The designer's list, all done:
     Smokehouse (one only, every meal lasts one more run). Wells speed up patches.
     The build bar's Potions tab is now Food and potions.
   - All in data/fishing.json, data/cooking.json and data/buildings.json.
+- **Dungeon ingredients for the tavern (designer decision).** Once the tavern
+  is rebuilt, monsters in the first six dungeons drop a cooking ingredient as
+  well as the dungeon's supply: Goblin Peppers (Warren), Briar Mushrooms
+  (Briarwood), Cave Crabs (Greyvein), Thornberries (Grove), Sewer Snails
+  (Underways) and Fire Salt (Cinderdeep). 10% a kill, 2 from an elite, 3 from a
+  boss, thinned by the dungeon's supplyRate and lost on a fall like supplies.
+  New meals: Goblin Pepper Skewers (+3% crit), Mushroom Omelette (+3% dodge),
+  Crab Boil (+15% Health); with the kitchen, Thornberry Tart (+7% XP) and
+  Underways Escargot (+10% supplies, +3% gold). Cinder Chili now uses Fire Salt
+  instead of Cinderstone. The dungeon list shows each ingredient once the tavern
+  is open. Meals can now give crit and dodge.
