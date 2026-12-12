@@ -25,7 +25,7 @@ const opts = () => Object.fromEntries(Object.keys(settings).map(k => [k, opt(k)]
 let settingsOpen = false;
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
-import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
+import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
@@ -513,7 +513,7 @@ function guideHtml() {
       `For everything else, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town. Your buildings go in the fields south of town, where trees and a pond get in the way. Tobin sells deeds to more land further south.`,
       `Most field buildings give every run a small bonus. Each Training Dummy adds 0.5% XP, each Money Changer 0.5% gold, each Scavenger's Shed 1% supplies and each Charm Seller 0.5% magic find. With Bait Pits you meet more monsters on every floor, and with Trophy Walls more elite packs. Gardens and the Herbalist brew potions every few trips home. A few one-of-a-kind buildings change how you play, like the Training Yard, which gives your benched classes some XP.`,
       `Where you put a building matters. What stands on the eight tiles around it changes how well it works: a Lantern helps anything, a Well speeds up gardens, and most bonus buildings help one other kind. Two of the same side by side work a little worse, and each copy costs more than the last, so a good field mixes things up. While you're placing one, the map shows how well it would work there.`,
-      `You can pick up and move a building for free whenever you like, but you can't take it down, so think before you build a fifth garden.`,
+      `${touchy ? 'Tap' : 'Click'} a building in build mode to move it or take it down. Moving is free, and taking one down gives back everything it cost, so you can try a layout and change your mind.`,
       `Class buildings can be built up twice more. The second level costs a stack of the class's dungeon supply and some gold, and doubles the building's bonus. The third costs more, plus Relics from the Deepvault and Void Shards from the Hollow Gate. It triples the bonus, and the teacher offers the class's capstone trial.`])
     + sec('Saving', [
       `The game saves in town and when a run ends. If you close it partway through a dungeon, that run is gone, along with anything you found in it. With Tobin's travel journal, the run is saved at every flight of stairs and when you close the game, and you pick up where you left off. To switch characters or delete one, use Save slots in town.`]);
@@ -1885,7 +1885,7 @@ function buildBarHtml() {
   if (bm.pick) {
     const b = builtOne(bm.pick), d = defOf(b.id);
     return `${head}<div class="bldline"><span class="grow"><b>${esc(d.name)}.</b> ${esc(buildingStatus(b))}<br><span class="muted small">${esc(d.desc)}</span></span>
-      <button class="chip" data-bldmove="${b.uid}">Move</button><button class="chip" data-bldcancel="1">Close</button></div>`;
+      <button class="chip" data-bldmove="${b.uid}">Move</button><button class="chip" data-blddown="${b.uid}">Take down <span class="muted">(get back ${esc(costText(refundOf(s, b.uid)))})</span></button><button class="chip" data-bldcancel="1">Close</button></div>`;
   }
   // Tabs by what a building does. Ones you can't build yet still show, greyed, with when they come.
   const open = new Set(available(s).map(([id]) => id)), all = Object.entries(D.buildings.buildings);
@@ -1900,7 +1900,7 @@ function buildBarHtml() {
       <span class="muted">${full ? `built${d.max > 1 ? ` ${n}/${d.max}` : ''}` : `${esc(costText(costFor(s, id)))}${n && d.max == null ? ` · ${n} up` : ''}`}</span></button>`;
   };
   const mine = all.filter(([, d]) => bldGroup(d) === bldTab), now = mine.filter(([id]) => open.has(id)), later = mine.filter(([id]) => !open.has(id));
-  return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. ${tap} one you've built to move it. The town works each time you come home from a run.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div>
+  return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. ${tap} one you've built to move it or take it down. The town works each time you come home from a run.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div>
     ${tabs}<p class="muted small bldabout">${BLD_ABOUT[bldTab]}</p><div class="bldlist">${now.map(tile).join('')}${later.length ? `<span class="bldsep"></span>${later.map(tile).join('')}` : ''}</div>`;
 }
 
@@ -2124,6 +2124,8 @@ $('bar').addEventListener('click', e => {
   else if (b.dataset.bldok) buildConfirm();
   else if (b.dataset.bldtab) { bldTab = b.dataset.bldtab; drawTown(); }
   else if (b.dataset.bldsel) { bm.sel = b.dataset.bldsel; bm.pick = null; bm.at = null; drawTown(); }
+  else if (b.dataset.blddown) { const uid = +b.dataset.blddown, d = defOf(builtOne(uid).id), back = costText(refundOf(G.save, uid));
+    if (takeDown(G.save, uid)) { bm.pick = null; refreshTown(`Took down the ${d.name}. You get back ${back}.`); } }
   else if (b.dataset.bldmove) { bm.moving = +b.dataset.bldmove; bm.pick = null; const o = builtOne(bm.moving); bm.at = { x: o.x, y: o.y }; drawTown(); }
 });
 

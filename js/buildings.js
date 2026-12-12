@@ -173,10 +173,23 @@ export function moveBuilding(s, uid, x, y) {
   b.x = x; b.y = y;
   return true;
 }
+// What taking a building down gives back: the dearest price paid for one of its kind.
+export function refundOf(s, uid) {
+  const b = built(s).find(b => b.uid === uid);
+  if (!b) return null;
+  const total = x => Object.values(x.paid || defOf(x.id).cost).reduce((t, n) => t + n, 0);
+  const top = built(s).filter(x => x.id === b.id).sort((x, y) => total(y) - total(x))[0];
+  return { ...(top?.paid || b.paid || defOf(b.id).cost) };
+}
 // Everything it cost comes back, so nothing you build is a mistake for good.
 export function takeDown(s, uid) {
   const b = built(s).find(b => b.uid === uid);
   if (!b) return false;
+  // Copies get dearer, so taking one down refunds the dearest price paid for that kind
+  // (the copy that paid it takes this one's price instead). Building it again costs exactly that.
+  const total = x => Object.values(x.paid || defOf(x.id).cost).reduce((t, n) => t + n, 0);
+  const top = built(s).filter(x => x.id === b.id && x.paid).sort((x, y) => total(y) - total(x))[0];
+  if (top && top !== b && b.paid) [top.paid, b.paid] = [b.paid, top.paid];
   for (const [k, n] of Object.entries(b.paid || defOf(b.id).cost)) { if (k === 'gold') s.gold += n; else s.supplies[k] = (s.supplies[k] || 0) + n; }
   s.buildings = built(s).filter(x => x !== b);
   return true;

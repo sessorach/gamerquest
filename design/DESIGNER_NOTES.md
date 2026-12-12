@@ -2590,3 +2590,10 @@ The designer's list, all done:
   rewritten "Building" (supplies, Tobin's four tabs, the build bar, placement,
   moving but not taking down, lot levels). The Bait Pit no longer says to take
   it down: buildings can be moved, not removed.
+- **Buildings can be taken down for a full refund (designer decision,
+  reversing "rearrange but can't tear down").** Click a building in build mode:
+  Move, or Take down, which shows what you'll get back. Since copies get dearer,
+  taking one down refunds the dearest price paid for that kind (the copy that
+  paid it takes on the cheaper price), so building it again costs exactly what
+  you got back. Class buildings in town are Tobin's upgrades and still can't be
+  removed.
