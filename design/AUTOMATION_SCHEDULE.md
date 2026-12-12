@@ -88,10 +88,12 @@ spoke that does it for you.
 | D | Underways | The farm runs itself | Wheel: crab pots, replant | yes |
 | E | Cinderdeep | Sorting | Wheel: sell plain gear | yes |
 | F | Bastion, Fen | Better sorting | Wheel: sell magic, sell old gear | yes |
-| G | Spire | Kitchen | Wheel: cook (move Hilde's "Keep it coming" here) | proposed |
-| H | Frostfang | Curator | Wheel: donate to the museum | proposed |
-| I | Deepvault | Rotation | Route board: Repeat cycles through a list of dungeons, so supplies come in evenly | proposed |
-| J | Hollow Gate | Shopping | Wheel: gamble at the smith down to a gold floor you set, keeping upgrades | proposed |
+| G | Spire | Kitchen | Wheel: cook (Hilde's "Keep it coming" now needs this spoke) | yes, ~10 h |
+| H | Frostfang | Curator | Wheel: donate fish, junk and beast trophies to the museum | yes, ~12 h |
+| I | Deepvault | Rotation | Route board: Repeat works through a list of cleared dungeons in turn | yes, ~15.5 h |
+| J | Hollow Gate | Shopping | Wheel: gamble at the smith above a gold floor, on chosen slots, keeping upgrades and selling the rest (up to 10 tries a trip) | yes, ~18 h |
 
-Tiers G to J would give the second half of the game its own automation goals,
-since right now everything is bought by about hour 8.
+Tiers G to J give the second half of the game its own automation goals. Costs:
+60 Stormglass and 10,000 gold, 60 Rime and 15,000, 60 Relics and 25,000, and
+60 Void Shards and 40,000. In the simulator each is bought within an hour of
+its dungeon's first clear.

@@ -62,7 +62,7 @@ def run_xp(d, lvl):
 # ---- what the player buys, in order (an automation-first player) ----
 WANT = ['workshop', 'jobboard', 'auto', 'forge', 'idle', 'autoab', 'potrules', 'repeat', 'barracks', 'library', 'chapel', 'hoe', 'chorewheel', 'autocond',
         'chest', 'shelves', 'journal', 'grove', 'choreharvest', 'chorepots', 'sellnormal', 'den', 'museum', 'tavern', 'rod', 'chorereplant', 'sellmagic',
-        'selllevel', 'rack', 'lens', 'ledger', 'chapterhouse', 'observatory', 'graveyard', 'kennel', 'guildhall', 'enchanter']
+        'selllevel', 'chorecook', 'choredonate', 'route', 'choregamble', 'rack', 'lens', 'ledger', 'chapterhouse', 'observatory', 'graveyard', 'kennel', 'guildhall', 'enchanter']
 COST = {k: dict(v['cost']) for k, v in U.items()}
 COST['workshop'] = {Q['workshop']['goal']['supply']: Q['workshop']['goal']['count']}
 COST['jobboard'] = {Q['jobboard']['goal']['supply']: Q['jobboard']['goal']['count']}
@@ -142,7 +142,7 @@ def when(s, msg):
     return None
 print(f"curve={A['curve']} g={A['g']} m={A['m']} gap={A['gap']} grace={A['grace']} flat={A['flat']} · {int(A['trials'])} players · median")
 print(f"{'event':26} {'hour':>5} {'level':>5} {'runs':>5} {'by hand':>7}")
-for ev in ['bought workshop', 'bought jobboard', 'bought auto', 'bought forge', 'bought idle', 'bought autoab', 'bought repeat', 'bought autocond', 'bought hoe', 'bought chorewheel', 'bought choreharvest', 'bought chorepots', 'bought chorereplant', 'bought sellnormal', 'bought sellmagic', 'bought selllevel', 'bought museum', 'bought tavern', 'bought guildhall'] + [f'first clear: {d}' for d in ORDER]:
+for ev in ['bought workshop', 'bought jobboard', 'bought auto', 'bought forge', 'bought idle', 'bought autoab', 'bought repeat', 'bought autocond', 'bought hoe', 'bought chorewheel', 'bought choreharvest', 'bought chorepots', 'bought chorereplant', 'bought sellnormal', 'bought sellmagic', 'bought selllevel', 'bought chorecook', 'bought choredonate', 'bought route', 'bought choregamble', 'bought museum', 'bought tavern', 'bought guildhall'] + [f'first clear: {d}' for d in ORDER]:
     xs = [w for w in (when(s, ev) for s in runs) if w]
     if not xs: print(f'{ev:26}  never'); continue
     print(f"{ev:26} {med([x[0] for x in xs]):5.1f} {med([x[1] for x in xs]):5} {med([x[2] for x in xs]):5} {med([x[3] for x in xs]):7}" + ('' if len(xs) == len(runs) else f'  ({len(xs)}/{len(runs)})'))

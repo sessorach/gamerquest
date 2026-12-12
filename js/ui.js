@@ -7,7 +7,7 @@ import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
-import { crops, cropOf, ripe, ticksLeft, canSow, sow, harvest, emptyPot, potCount, givesText, choreOn } from './farm.js';
+import { crops, cropOf, ripe, ticksLeft, canSow, sow, harvest, emptyPot, potCount, givesText, choreOn, routeNext } from './farm.js';
 
 // Your settings (save.js), shared by every save slot.
 const settings = loadSettings();
@@ -34,7 +34,7 @@ let settingsOpen = false;
 import { ROOMS, makeRoom, objAt, caseAt } from './rooms.js';
 import { museumOpen, entries as museumEntries, progress as museumProgress, anyToDonate, donate, donateAll } from './museum.js';
 import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare, rodMods, baitOf, setBait, challenge, challengeLeft, challengeText, claimChallenge, whyNotToken, buyToken } from './fishing.js';
-import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial } from './cooking.js';
+import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial, keeps } from './cooking.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, tripsLeft, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
@@ -562,14 +562,25 @@ function plotHtml() {
 }
 
 // The chore wheel: jobs done for you whenever you come home. Each spoke is one of Tobin's upgrades.
+let choreTab = 'spokes';
 function choresHtml() {
   const s = G.save, C = D.farm.chores, U = D.town.carpenter.upgrades;
   if (!hasUpgrade(s, 'chorewheel')) return '<p class="muted">Tobin can build you a chore wheel. Each spoke on it is a job done for you whenever you come home.</p>';
   const rows = Object.entries(C).map(([id, c]) => hasUpgrade(s, id)
     ? `<div class="setrow"><b>${esc(c.name)}</b> <span class="chips"><button class="chip ${choreOn(s, id) ? 'on' : ''}" data-chore="${id}" data-v="1">On</button><button class="chip ${choreOn(s, id) ? '' : 'on'}" data-chore="${id}" data-v="0">Off</button></span><p class="muted small">${esc(c.desc)}</p></div>`
     : `<div class="setrow locked"><b class="muted">${esc(c.name)}</b> <span class="muted small">· a spoke from Tobin${U[id]?.requires && !hasUpgrade(s, U[id].requires) ? `, after the ${esc(U[U[id].requires].name.toLowerCase())}` : ''}</span><p class="muted small">${esc(c.desc)}</p></div>`).join('');
-  return `<p class="small">The wheel turns each time you get home, before you see what you brought back.</p>${rows}
-    <p class="muted small">Hilde's "Keep it coming" at the tavern already keeps your meals going by itself.</p>`;
+  // The route board: which cleared dungeons Repeat works through.
+  const route = hasUpgrade(s, 'route') ? `<p class="small">Repeat goes on to the next ticked dungeon after each run, in the road's order, and starts again from the top. Tick none to keep running the same one.</p>
+    <div class="chips">${Object.entries(D.dungeons).filter(([id]) => s.clears?.[id]).map(([id, d]) => `<button class="chip ${s.route?.includes(id) ? 'on' : ''}" data-route="${id}">${esc(d.name)}</button>`).join('')}</div>` : '';
+  // Gambling: the gold floor and the slots.
+  const g = s.gambling || {}, floor = g.floor ?? D.farm.gamble.floor;
+  const gamble = hasUpgrade(s, 'choregamble') ? `<p class="small">Keeps at least <b>${floor.toLocaleString('en')}</b> gold. <span class="chips">${[5000, 20000, 50000, 100000, 250000].map(v => `<button class="chip ${v === floor ? 'on' : ''}" data-gfloor="${v}">${v.toLocaleString('en')}</button>`).join('')}</span></p>
+    <p class="small">Slots to gamble on (none ticked means all of them):</p><div class="chips">${D.gear.slots.map(sl => `<button class="chip ${g.slots?.includes(sl) ? 'on' : ''}" data-gslot="${sl}">${esc(sl[0].toUpperCase() + sl.slice(1))}</button>`).join('')}</div>
+    <p class="muted small">Up to ${D.farm.gamble.maxPerTrip} tries each time you get home, and only once the smith's forge is lit.</p>` : '';
+  const tabs = [['spokes', 'Spokes'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
+  if (!tabs.some(([id]) => id === choreTab)) choreTab = 'spokes';
+  return `${tabs.length > 1 ? `<div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${choreTab === id ? 'on' : ''}" data-choretab="${id}">${name}</button>`).join('')}</div>` : ''}
+    ${choreTab === 'route' ? route : choreTab === 'gamble' ? gamble : `<p class="small">The wheel turns each time you get home, before you see what you brought back.</p>${rows}`}`;
 }
 
 // The tavern: order a meal from what you've got, and keep it coming.
@@ -580,7 +591,8 @@ function tavernHtml() {
   const fx = m => Object.entries(m.run).map(([k, v]) => runText(k, v)).join(', ');
   const table = `<h3>Your table <span class="muted">· ${on.length} of ${slots}</span></h3>
     ${on.length ? `<ul class="flog">${on.map(x => { const m = x.run ? x : mealOf(x.id); return `<li><b>${esc(m.name)}</b> <span class="good small">${esc(fx(m))}</span> <span class="muted small">· ${x.runs} more run${x.runs === 1 ? '' : 's'}</span>
-      ${x.run ? '' : `<br><label class="small"><input type="checkbox" data-mkeep="${esc(x.id)}" ${s.mealKeep?.[x.id] ? 'checked' : ''}> Keep it coming (Hilde cooks another when it runs out, if you have the ingredients)</label>`}</li>`; }).join('')}</ul>`
+      ${x.run ? '' : keeps(s) ? `<br><label class="small"><input type="checkbox" data-mkeep="${esc(x.id)}" ${s.mealKeep?.[x.id] ? 'checked' : ''}> Keep it coming (the chore wheel has Hilde cook another when it runs out, if you have the ingredients)</label>` : ''}</li>`; }).join('')}</ul>
+      ${keeps(s) ? '' : '<p class="muted small">With the chore wheel\'s cooking spoke from Tobin, Hilde can keep a meal coming without you asking each time.</p>'}`
       : '<p class="muted small">Nothing on the table. Order a meal below, and it lasts your next few runs.</p>'}`;
   const card = ([id, m]) => { const why = whyNotCook(s, id), going = on.some(x => x.id === id);
     return `<div class="quest ${why ? '' : 'ready'}"><b>${esc(m.name)}</b> <span class="good small">${esc(fx(m))}</span> <span class="muted small">for ${m.runs + more} runs</span>
@@ -825,9 +837,9 @@ function guideHtml() {
       `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done. Tobin can improve your rod, and in your cottage's Fish tab you can pick a dungeon ingredient as bait. When the float dips in the town pond, walk into it or press Space to strike for a heavier fish and a better shot at a rare one.`,
       `Once you have a rod, walking into the Fisher opens his page. He always has one challenge going, like five Bronze Bream, a Pike over a certain weight or a few catches at a dungeon spot. A finished challenge shows a ? over his head: hand it in for Fisher's Tokens, a little gold and some Fish, and he sets the next one straight away. If you leave a challenge, he swaps it for another after a few trips home. He spends tokens on crates of Fish, boxes of dungeon bait, a lucky float that doubles your rare odds for a while, extra trophy plaques and one ring he's very fond of.`,
       `Tobin can also build a museum north of the market. Curator Ottilie wants one of everything: every fish and piece of junk you've caught, a trophy for every monster (25 kills, or 3 of a boss), the named items from the dungeons, and a big heap of every supply. Walk in and the wings are rows of glass cases, which fill with what you've given her. Walk into an empty case to see what goes there, or to donate it if you can; anything that costs you something asks twice. Ottilie, at the back, has the full list and a Donate all button. Each of her five wings gives every run a small bonus when it's half full, and more when it's done. A ? over the museum means something's ready to donate.`,
-      `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey. Monsters in the first six dungeons also start dropping ingredients for her, like Goblin Peppers in the Warren and Cave Crabs in Greyvein. A meal gives your next few runs a bonus, like more XP or more Health. Tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Every few trips she also has a special: a meal made with one particular rare fish, at twice the bonus. Bring her the fish, or sell it to her for twice what the Fisher pays. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer. Once the tavern's up you can walk inside: Hilde's behind the bar, and the menu board, the stove and the bar all open her cooking page.`,
+      `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey. Monsters in the first six dungeons also start dropping ingredients for her, like Goblin Peppers in the Warren and Cave Crabs in Greyvein. A meal gives your next few runs a bonus, like more XP or more Health. Once the chore wheel has its cooking spoke, tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Every few trips she also has a special: a meal made with one particular rare fish, at twice the bonus. Bring her the fish, or sell it to her for twice what the Fisher pays. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer. Once the tavern's up you can walk inside: Hilde's behind the bar, and the menu board, the stove and the bar all open her cooking page.`,
       `Tobin's hoe lets you build Crop Plots in the fields. Walk into an empty plot to plant something, and it grows a little for every dungeon floor you clear, so a long run brings in more. Walk in again when it's ripe to pick it. Turnips are the first crop, and clearing dungeons opens more, from Briar Mushrooms to Healroot, which grows a Health Potion. Wells, Beehives and Scarecrows next to a plot make it grow faster. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
-      `Tobin can also build a chore wheel for your cottage. Each spoke is its own job that runs when you get home: picking ripe crops, replanting them, emptying the crab pots, and selling plain or magic gear you've brought home that's no better than what you have equipped. Walk into the wheel to switch spokes on or off.`])
+      `Tobin can also build a chore wheel for your cottage. Each spoke is its own job that runs when you get home: picking ripe crops, replanting them, emptying the crab pots, selling plain or magic gear you've brought home that's no better than what you have equipped, cooking your meals again, and taking the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a gambling spoke spends your gold above a floor you set at the smith. Walk into the wheel to switch spokes on or off.`])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
       `Tobin's workshop has four tabs. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has deeds and the like, and Your cottage has storage, sorting and gear sets. Whatever needs a supply from a dungeon you can't reach yet is listed under Later, and a green edge marks anything you can afford right now.`,
@@ -1491,6 +1503,10 @@ $('modal').addEventListener('click', e => {
   }
   if (b.dataset.sow) { const bb = (G.save.buildings || []).find(x => x.uid === place.uid); if (bb && sow(G.save, bb, b.dataset.sow)) { writeSave(G.save); sfx('build'); closePlace(); G.town.msg = `You plant the ${cropOf(b.dataset.sow).name.toLowerCase()}. Clear some dungeon floors and it'll be ready.`; drawTown(); } return; }
   if (b.dataset.chore) { (G.save.chores ||= {})[b.dataset.chore] = b.dataset.v === '1'; writeSave(G.save); renderPlace(); return; }
+  if (b.dataset.choretab) { choreTab = b.dataset.choretab; renderPlace(); return; }
+  if (b.dataset.route) { const r = (G.save.route ||= []), k = r.indexOf(b.dataset.route); if (k >= 0) r.splice(k, 1); else r.push(b.dataset.route); writeSave(G.save); renderPlace(); return; }
+  if (b.dataset.gfloor) { (G.save.gambling ||= {}).floor = +b.dataset.gfloor; writeSave(G.save); renderPlace(); return; }
+  if (b.dataset.gslot) { const g = (G.save.gambling ||= {}), sl = (g.slots ||= []), k = sl.indexOf(b.dataset.gslot); if (k >= 0) sl.splice(k, 1); else sl.push(b.dataset.gslot); writeSave(G.save); renderPlace(); return; }
   if (b.dataset.hfull) { place = { ...D.town.places.find(p => p.id === 'home') }; renderPlace(); return; }
   if (b.dataset.hleft) { homeLeft = b.dataset.hleft; renderPlace(); return; }
   if (b.dataset.hright) { homeRight = b.dataset.hright; renderPlace(); return; }
@@ -2316,6 +2332,7 @@ function showEnd(kind) {
   const forgiven = lost && repeatNext && repeatFalls < townEffects(G.save).forgive;
   if (forgiven) repeatFalls++;
   const go = repeatNext && (!lost || forgiven);
+  const nextId = go ? routeNext(G.save, r.dungeonId) : r.dungeonId;
   const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water` : ''].filter(Boolean).join(', ');
   $('modal').innerHTML = `<div class="card">
     <h2>${title}</h2>
@@ -2328,12 +2345,12 @@ function showEnd(kind) {
     ${r.bag.length ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     ${repeatNext && !go ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
-    ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. Back into ${esc(r.dungeon.name)} in <b id="rptn">3</b>.</p>` : ''}
+    ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}
     <div class="row"><button class="big" id="home">Back to town</button>${go ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}</div></div>`;
   $('modal').hidden = false;
   $('home').focus();
   if (!go) { repeatStop(); return; }
-  const id = r.dungeonId;
+  const id = nextId;
   let n = 3;
   const tick = () => {
     if (--n > 0) { const el = $('rptn'); if (el) el.textContent = n; repeatTimer = setTimeout(tick, 1000); return; }

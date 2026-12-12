@@ -1922,7 +1922,8 @@ export function endRun(kind) {
   r.townLines = townTrip(s);
   // Time in town is counted in floors: every floor you cleared, even on a run that ended badly.
   r.townLines.push(...farmTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
-  const better = it => slotsFor(it).some(sl => !s.equip[sl] || (s.equip[sl].ilvl || 0) < it.ilvl);
+  // Better than what's equipped: rarer, or as rare with a higher item level. (A rough rule for the chore wheel.)
+  const RK = { normal: 0, magic: 1, rare: 2, unique: 3 }, better = it => slotsFor(it).some(sl => { const e = s.equip[sl]; return !e || RK[it.rarity] > RK[e.rarity] || (RK[it.rarity] === RK[e.rarity] && it.ilvl > (e.ilvl || 0)); });
   r.townLines.push(...runChores(s, { bag: kind === 'death' ? [] : r.bag, charLevel: levelFor(s.totalXp), price: sellPrice, better }));
   // This run's work is saved; finished bounties come off the board.
   for (const id of r.readied) s.quests[id] = 'ready';

@@ -2791,3 +2791,10 @@ The designer's list, all done:
 - **Automation costs tiered by dungeon.** Repeat and conditions cost Heartwood;
   the chore wheel and harvest Heartwood and Ore; pots and replant Contraband;
   sell plain gear Cinderstone; sell magic Steel; sell old gear Peat.
+- **Late chore-wheel spokes (designer decision).** Cooking (Spire supplies):
+  Hilde's Keep it coming now needs this spoke. Donations (Frostfang): fish,
+  junk and beast trophies go to the museum on each trip home. Route board
+  (Deepvault): Repeat works through the cleared dungeons you tick, in road
+  order. Gambling (Hollow Gate): spends gold above a floor (default 20,000) at
+  the smith on the slots you pick, up to 10 tries a trip; keeps items rarer, or
+  as rare with a higher item level, than what's equipped, and sells the rest.

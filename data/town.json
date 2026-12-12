@@ -1813,6 +1813,34 @@
         "name": "Old gear spoke",
         "desc": "The chore wheel sells any gear you bring home that's 10 or more item levels below your character level, rares included. Never uniques.",
         "cost": { "peat":  60, "gold":  8000 }
+      },
+      "chorecook": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Cooking spoke",
+        "desc": "The chore wheel keeps your meals going: whatever you've ticked Keep it coming on at the tavern, Hilde cooks again when it runs out.",
+        "cost": { "stormglass": 60, "gold": 10000 }
+      },
+      "choredonate": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Donation spoke",
+        "desc": "The chore wheel takes Ottilie any fish, junk or beast trophy she's missing, each time you get home.",
+        "cost": { "rime": 60, "gold": 15000 }
+      },
+      "route": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Route board",
+        "desc": "Pin a route of dungeons by the wheel, and Repeat works its way through them instead of running the same one, so supplies come in evenly.",
+        "cost": { "relics": 60, "gold": 25000 }
+      },
+      "choregamble": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Gambling spoke",
+        "desc": "The chore wheel gambles at the smith with whatever gold you have above a floor you set, keeping upgrades and selling the rest.",
+        "cost": { "voidshards": 60, "gold": 40000 }
       }
     }
   },

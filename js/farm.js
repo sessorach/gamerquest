@@ -4,6 +4,8 @@
 // b.crop = { id, grown } and a pot keeps b.held = { fish, crab }.
 import { D } from './data.js';
 import { defOf, workOf, supplyName } from './buildings.js';
+import { donateAll, museumOpen } from './museum.js';
+import { gamble, gamblePrice } from './smith.js';
 
 const F = () => D.farm;
 const built = s => s.buildings || [];
@@ -73,6 +75,15 @@ export function farmTick(s, n, rnd = Math.random) {
 // ---- the chore wheel ----
 // Each spoke is a Tobin upgrade, and switched on or off at the wheel (s.chores[id] === false is off).
 export const choreOn = (s, id) => has(s, id) && s.chores?.[id] !== false;
+// The route board: where Repeat goes after a run in 'from'. The next dungeon on your
+// route after it, in the road's order, wrapping round; the same one without a route.
+export function routeNext(s, from) {
+  if (!choreOn(s, 'route')) return from;
+  const order = Object.keys(D.dungeons), on = order.filter(d => s.route?.includes(d) && s.clears?.[d]);
+  if (!on.length) return from;
+  const i = order.indexOf(from);
+  return on.find(d => order.indexOf(d) > i) || on[0];
+}
 const RANK = { normal: 0, magic: 1, rare: 2, unique: 3 };
 // Would auto-sell take this item? Never uniques, quest or locked items, or anything better than what's equipped there.
 export function sellsItem(s, it, charLevel, better) {
@@ -106,6 +117,26 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
     for (const it of sell) gold += price(it);
     s.stash = s.stash.filter(it => !ids.has(it.uid)); s.gold += gold;
     out.push(`The chore wheel: sold ${sell.length} item${sell.length > 1 ? 's' : ''} you brought home, for ${gold} gold.`);
+  }
+  // Donations: what Ottilie will take without costing you an item or a heap.
+  if (choreOn(s, 'choredonate') && museumOpen(s)) {
+    const got = ['fish', 'junk', 'beasts'].flatMap(w => donateAll(s, w, charLevel)).filter(Boolean);
+    if (got.length) out.push(`The chore wheel: gave the museum ${got.length === 1 ? got[0].name : `${got.length} new pieces`}.${got.some(x => x.full) ? ' A wing is full!' : got.some(x => x.half) ? ' A wing is half full.' : ''}${got.some(x => x.item) ? ` Ottilie left ${got.find(x => x.item).item.name} in your stash.` : ''}`);
+  }
+  // Gambling: gold above the floor goes to the smith, on the slots you picked.
+  if (choreOn(s, 'choregamble') && has(s, 'forge')) {
+    const g = s.gambling || {}, floor = g.floor ?? F().gamble.floor, slots = (g.slots?.length ? g.slots : D.gear.slots).filter(sl => D.gear.slots.includes(sl));
+    let n = 0, spent = 0, kept = 0, sold = 0;
+    while (n < F().gamble.maxPerTrip && slots.length && s.gold - gamblePrice(s) >= floor) {
+      const p = gamblePrice(s);
+      if (!gamble(s, slots[(g.next || 0) % slots.length])) break;
+      g.next = ((g.next || 0) + 1) % slots.length; n++; spent += p;
+      const it = s.stash.at(-1);
+      if (better?.(it)) kept++;
+      else { s.stash.pop(); const v = price(it); s.gold += v; sold += v; }
+    }
+    s.gambling = g;
+    if (n) out.push(`The chore wheel: gambled ${n} time${n > 1 ? 's' : ''} at the smith for ${spent.toLocaleString('en')} gold. ${kept ? `Kept ${kept} upgrade${kept > 1 ? 's' : ''}` : 'No upgrades'}${sold ? `, and sold the rest for ${sold.toLocaleString('en')} gold` : ''}.`);
   }
   return out;
 }
