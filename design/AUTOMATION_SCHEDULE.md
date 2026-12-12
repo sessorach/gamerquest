@@ -97,3 +97,39 @@ Tiers G to J give the second half of the game its own automation goals. Costs:
 60 Stormglass and 10,000 gold, 60 Rime and 15,000, 60 Relics and 25,000, and
 60 Void Shards and 40,000. In the simulator each is bought within an hour of
 its dungeon's first clear.
+
+### More spokes (built)
+
+Three spokes that fill in the early and middle tiers. Each one automates a chore
+you already do by hand every trip home.
+
+| Spoke | Tier | Cost | What it does | Bought (sim) |
+|---|---|---|---|---|
+| Restock | C | 25 Ore, 600 gold | Peg tops your potions and scrolls back up to your carry caps, out of your gold. Never buys past the cap | ~2.8 h |
+| Job clerk | D | 30 Contraband, 2,000 gold | Takes every job on the board and cashes in finished ones as you get home, in one summary line plus any level-ups | ~4.0 h |
+| Pond line | D | 40 Fish, 20 Timber, 1,200 gold | Three casts in the town pond per trip, always on worms so it never eats your bait, and hands in the Fisher's challenge when it's done. Needs the rod | ~4.6 h |
+
+### Drafts (not built)
+
+Ideas that fit the wheel, roughly in the order I'd build them:
+
+- **Valet (tier F).** Equips anything you bring home that beats what you have on,
+  by the same "better" rule the selling spokes use. Off by default, since it
+  could undo a careful gear set. A safer version only fills empty slots.
+- **Wardrobe (with the route board).** Each stop on the route can name a gear
+  set, so Repeat swaps into your gold-find set for the dungeon you farm for gold
+  and back into your fighting set for the next one.
+- **Hilde's special (with cooking).** Orders her rotating special whenever you
+  have its rare ingredient, instead of you having to catch it while it's on.
+- **Bait keeper (with the pond line).** Sets your bait to whichever dungeon
+  ingredient you have most of before you head out, and back to worms when it
+  runs low.
+- **Token spender (late).** Spends the Fisher's tokens on bait crates and
+  Fish crates once the one-off items are bought.
+- **Supply broker (late).** Trades surplus early supplies (Scrap, Timber, Ore)
+  for a trickle of the current dungeon's, at a poor rate such as 10 to 1. It
+  gives old dungeons a use late on without replacing farming the new one.
+- **Night watch (late).** If a Repeat chain falls, starts it again once instead
+  of stopping, at the cost of the run's finds as usual.
+- **Seed shed (with replant).** Replant picks the crop you're shortest of for
+  your meals, not just the same crop again.

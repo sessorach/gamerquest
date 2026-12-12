@@ -60,8 +60,8 @@ def run_xp(d, lvl):
     return units * A['mbase'] * A['m'] ** (Lm - 1) * T['killXp'] * pen * (1 + A['jobs'])
 
 # ---- what the player buys, in order (an automation-first player) ----
-WANT = ['workshop', 'jobboard', 'auto', 'forge', 'idle', 'autoab', 'potrules', 'repeat', 'barracks', 'library', 'chapel', 'hoe', 'chorewheel', 'autocond',
-        'chest', 'shelves', 'journal', 'grove', 'choreharvest', 'chorepots', 'sellnormal', 'den', 'museum', 'tavern', 'rod', 'chorereplant', 'sellmagic',
+WANT = ['workshop', 'jobboard', 'auto', 'forge', 'idle', 'autoab', 'potrules', 'repeat', 'barracks', 'library', 'chapel', 'hoe', 'chorewheel', 'chorerestock', 'autocond',
+        'chest', 'shelves', 'journal', 'grove', 'choreharvest', 'chorepots', 'choreclerk', 'chorepond', 'sellnormal', 'den', 'museum', 'tavern', 'rod', 'chorereplant', 'sellmagic',
         'selllevel', 'chorecook', 'choredonate', 'route', 'choregamble', 'rack', 'lens', 'ledger', 'chapterhouse', 'observatory', 'graveyard', 'kennel', 'guildhall', 'enchanter']
 COST = {k: dict(v['cost']) for k, v in U.items()}
 COST['workshop'] = {Q['workshop']['goal']['supply']: Q['workshop']['goal']['count']}
@@ -79,17 +79,19 @@ for kv in sys.argv[1:]:
 def sim(rnd, show=False):
     s = dict(lvl=1, xp=0, gold=0, sup={}, got=set(), clears={}, t=0.0, hand=0, idle=0, log=[])
     def note(msg): s['log'].append((s['t'] / 60, s['lvl'], s['hand'] + s['idle'], s['hand'], msg))
+    # Pond Fish aren't modelled: once you have the rod, assume you have enough of them.
+    def have(r, n): return s['gold'] >= n if r == 'gold' else 'rod' in s['got'] if r == 'fish' else s['sup'].get(r, 0) >= n
     def can(k):
-        return (not REQ.get(k) or REQ[k] in s['got']) and all((s['gold'] if r == 'gold' else s['sup'].get(r, 0)) >= n for r, n in COST[k].items())
+        return (not REQ.get(k) or REQ[k] in s['got']) and all(have(r, n) for r, n in COST[k].items())
     def buy():
         for k in WANT:
             if k in s['got'] or k not in COST: continue
             if can(k):
                 for r, n in COST[k].items():
                     if r == 'gold': s['gold'] -= n
-                    else: s['sup'][r] -= n
+                    elif r != 'fish': s['sup'][r] -= n
                 s['got'].add(k); note('bought ' + k)
-            elif all(r == 'gold' or any(SUP[d] == r and s['clears'].get(d) for d in ORDER) for r in COST[k]) and not (REQ.get(k) and REQ[k] not in s['got']):
+            elif all(r == 'gold' or (r == 'fish' and 'rod' in s['got']) or any(SUP[d] == r and s['clears'].get(d) for d in ORDER) for r in COST[k]) and not (REQ.get(k) and REQ[k] not in s['got']):
                 return k  # the first thing still wanted that's reachable: save up for it
         return None
     def one_run(d, idle):
@@ -123,7 +125,7 @@ def sim(rnd, show=False):
         # Otherwise farm: for the supply you're saving for if it's short, else for XP per minute.
         target = None
         if saving:
-            short = [r for r, n in COST[saving].items() if r != 'gold' and s['sup'].get(r, 0) < n]
+            short = [r for r, n in COST[saving].items() if not have(r, n)]
             if short: target = max((d for d in cleared if SUP[d] == short[0]), key=lambda d: ORDER.index(d), default=None)
         if not target:
             def rate(d):
@@ -142,7 +144,7 @@ def when(s, msg):
     return None
 print(f"curve={A['curve']} g={A['g']} m={A['m']} gap={A['gap']} grace={A['grace']} flat={A['flat']} · {int(A['trials'])} players · median")
 print(f"{'event':26} {'hour':>5} {'level':>5} {'runs':>5} {'by hand':>7}")
-for ev in ['bought workshop', 'bought jobboard', 'bought auto', 'bought forge', 'bought idle', 'bought autoab', 'bought repeat', 'bought autocond', 'bought hoe', 'bought chorewheel', 'bought choreharvest', 'bought chorepots', 'bought chorereplant', 'bought sellnormal', 'bought sellmagic', 'bought selllevel', 'bought chorecook', 'bought choredonate', 'bought route', 'bought choregamble', 'bought museum', 'bought tavern', 'bought guildhall'] + [f'first clear: {d}' for d in ORDER]:
+for ev in ['bought workshop', 'bought jobboard', 'bought auto', 'bought forge', 'bought idle', 'bought autoab', 'bought repeat', 'bought autocond', 'bought hoe', 'bought chorewheel', 'bought chorerestock', 'bought choreharvest', 'bought chorepots', 'bought choreclerk', 'bought chorepond', 'bought chorereplant', 'bought sellnormal', 'bought sellmagic', 'bought selllevel', 'bought chorecook', 'bought choredonate', 'bought route', 'bought choregamble', 'bought museum', 'bought tavern', 'bought guildhall'] + [f'first clear: {d}' for d in ORDER]:
     xs = [w for w in (when(s, ev) for s in runs) if w]
     if not xs: print(f'{ev:26}  never'); continue
     print(f"{ev:26} {med([x[0] for x in xs]):5.1f} {med([x[1] for x in xs]):5} {med([x[2] for x in xs]):5} {med([x[3] for x in xs]):7}" + ('' if len(xs) == len(runs) else f'  ({len(xs)}/{len(runs)})'))

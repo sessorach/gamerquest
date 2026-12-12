@@ -6,6 +6,7 @@ import { D } from './data.js';
 import { defOf, workOf, supplyName } from './buildings.js';
 import { donateAll, museumOpen } from './museum.js';
 import { gamble, gamblePrice } from './smith.js';
+import { hasRod, fishOf, catchOne, claimChallenge } from './fishing.js';
 
 const F = () => D.farm;
 const built = s => s.buildings || [];
@@ -111,6 +112,28 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
     let n = 0; for (const b of built(s)) if (defOf(b.id).pot && emptyPot(s, b)) n++;
     if (n) out.push(`The chore wheel: emptied ${n} crab pot${n > 1 ? 's' : ''}.`);
   }
+  // Peg's standing order: top your potions back up to what you carry, out of your gold.
+  if (choreOn(s, 'chorerestock')) {
+    let n = 0, spent = 0;
+    for (const [id, c] of Object.entries(D.items.consumables)) {
+      const cap = D.tuning.potionCap?.[id] ?? 0;
+      while ((s.potions[id] || 0) < cap && s.gold >= c.price) { s.potions[id] = (s.potions[id] || 0) + 1; s.gold -= c.price; n++; spent += c.price; }
+    }
+    if (n) out.push(`The chore wheel: Peg restocked ${n} of your potions and scrolls for ${spent} gold.`);
+  }
+  // The pond line: a few casts on worms while you're away, and the Fisher's challenge handed in when it's done.
+  if (choreOn(s, 'chorepond') && hasRod(s)) {
+    const f = fishOf(s), bait = f.bait; f.bait = 'worms';
+    let fish = 0, rare = 0, junk = 0;
+    for (let i = 0; i < F().pond.casts; i++) {
+      const o = catchOne(s, charLevel), k = o.c.kind;
+      if (k === 'junk') junk++; else if (k === 'rare') rare++; else fish += o.fish || 0;
+    }
+    f.bait = bait;
+    const c = claimChallenge(s);
+    const got = [fish && `${fish} Fish`, rare && `${rare} rare fish for your creel`, junk && `${junk} piece${junk > 1 ? 's' : ''} of junk`].filter(Boolean);
+    out.push(`The chore wheel: the pond line brought in ${got.length > 1 ? `${got.slice(0, -1).join(', ')} and ${got.at(-1)}` : got[0] || 'nothing'}.${c ? ` It handed in the Fisher's challenge for ${c.tokens} token${c.tokens > 1 ? 's' : ''}.` : ''}`);
+  }
   const sell = bag.filter(it => sellsItem(s, it, charLevel, better));
   if (sell.length) {
     const ids = new Set(sell.map(it => it.uid)); let gold = 0;
@@ -139,4 +162,20 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
     if (n) out.push(`The chore wheel: gambled ${n} time${n > 1 ? 's' : ''} at the smith for ${spent.toLocaleString('en')} gold. ${kept ? `Kept ${kept} upgrade${kept > 1 ? 's' : ''}` : 'No upgrades'}${sold ? `, and sold the rest for ${sold.toLocaleString('en')} gold` : ''}.`);
   }
   return out;
+}
+
+// The job clerk: takes every job on the board and cashes in what you've finished.
+// Runs after the run's claims are banked, so it's called from endRun, not runChores.
+export function clerk(s, { isOpen, cash, refresh }) {
+  if (!choreOn(s, 'choreclerk') || !s.upgrades?.includes('board')) return [];
+  refresh(s, isOpen);
+  const took = (s.bounties || []).filter(b => !b.taken);
+  for (const b of took) b.taken = true;
+  const n = s.claims?.length || 0, gold = (s.claims || []).reduce((a, c) => a + (c.reward.gold || 0), 0), xp = (s.claims || []).reduce((a, c) => a + (c.reward.xp || 0), 0);
+  // Keep the level-up lines; the jobs themselves are summed up in one line.
+  const ups = [];
+  while (s.claims?.length) { const name = s.claims[0].name, line = cash(0), i = line.indexOf('. ', name.length); if (i >= 0) ups.push(line.slice(i + 2)); }
+  if (!took.length && !n) return [];
+  const paid = [gold && `${gold.toLocaleString('en')} gold`, xp && `${xp.toLocaleString('en')} XP`].filter(Boolean).join(' and ');
+  return [`The chore wheel: the job clerk ${[n && `cashed in ${n} finished job${n > 1 ? 's' : ''}${paid ? ` for ${paid}` : ''}`, took.length && `took ${took.length} new one${took.length > 1 ? 's' : ''}`].filter(Boolean).join(', and ')}.`, ...ups];
 }

@@ -5,8 +5,8 @@ import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, makeCaves, makeGlades, makeMarsh, makeSewers, makeFortress, makeTower, makeVoid, fov, WALL, BUSH, FLOOR, WATER } from './map.js';
 import { writeSave } from './save.js';
 import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade, sellPrice } from './gear.js';
-import { farmTick, runChores } from './farm.js';
-import { complete, bountyReward, pickObjective, foundText } from './quests.js';
+import { farmTick, runChores, clerk } from './farm.js';
+import { complete, bountyReward, pickObjective, foundText, refreshBounties } from './quests.js';
 import { talentEffects } from './talents.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
 import { roll as fishRoll, record as fishRecord, rodMods } from './fishing.js';
@@ -1930,6 +1930,7 @@ export function endRun(kind) {
   (s.claims ||= []).push(...r.claims);
   for (const b of s.bounties || []) b.progress += r.hunt[b.uid] || 0;
   s.bounties = (s.bounties || []).filter(b => !(b.progress >= b.count || (b.taken && b.kind === 'clear' && kind === 'victory' && b.dungeon === r.dungeonId)));
+  r.townLines.push(...clerk(s, { isOpen: dungeonOpen, cash: cashIn, refresh: refreshBounties }));
   writeSave(s);
   G.onEnd(kind);
 }

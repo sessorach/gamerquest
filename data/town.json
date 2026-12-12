@@ -1772,6 +1772,13 @@
         "desc": "A wheel by your cottage door. Each spoke is a job done for you whenever you come home, and Tobin makes the spokes one at a time.",
         "cost": { "heartwood":  20, "ore":  20, "gold":  800 }
       },
+      "chorerestock": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Restock spoke",
+        "desc": "The chore wheel has Peg top your potions and scrolls back up to what you carry, out of your gold.",
+        "cost": { "ore":  25, "gold":  600 }
+      },
       "choreharvest": {
         "group": "cottage",
         "requires": "chorewheel",
@@ -1792,6 +1799,20 @@
         "name": "Crab pot spoke",
         "desc": "The chore wheel empties your crab pots when you get home.",
         "cost": { "contraband":  40, "gold":  1500 }
+      },
+      "chorepond": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Pond line spoke",
+        "desc": "The chore wheel casts a line in the pond while you're away and hands in the Fisher's challenge when it's done.",
+        "cost": { "fish":  40, "timber":  20, "gold":  1200 }
+      },
+      "choreclerk": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Job clerk spoke",
+        "desc": "The chore wheel takes every job on the board and cashes in the finished ones as you get home.",
+        "cost": { "contraband":  30, "gold":  2000 }
       },
       "sellnormal": {
         "group": "cottage",

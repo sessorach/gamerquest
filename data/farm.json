@@ -106,6 +106,10 @@
     "crabChance": 0.3
   },
   "chores": {
+    "chorerestock": {
+      "name": "Restock potions",
+      "desc": "Peg tops your potions and scrolls back up to what you carry into a dungeon, out of your gold."
+    },
     "choreharvest": {
       "name": "Harvest",
       "desc": "Picks every ripe crop when you get home."
@@ -117,6 +121,14 @@
     "chorepots": {
       "name": "Empty the crab pots",
       "desc": "Brings in whatever the crab pots have caught when you get home."
+    },
+    "chorepond": {
+      "name": "Pond line",
+      "desc": "Casts a line in the town pond a few times while you're away, on worms, and hands in the Fisher's challenge when it's done. Needs your rod."
+    },
+    "choreclerk": {
+      "name": "Job clerk",
+      "desc": "Takes every job on the board and cashes in the ones you've finished, so their gold and XP land as you get home."
     },
     "sellnormal": {
       "name": "Sell plain gear",
@@ -151,5 +163,8 @@
     "floor": 20000,
     "maxPerTrip": 10,
     "note": "Auto-gamble: the default gold floor and the most tries per trip home."
+  },
+  "pond": {
+    "casts": 3
   }
 }

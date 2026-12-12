@@ -2798,3 +2798,10 @@ The designer's list, all done:
   order. Gambling (Hollow Gate): spends gold above a floor (default 20,000) at
   the smith on the slots you pick, up to 10 tries a trip; keeps items rarer, or
   as rare with a higher item level, than what's equipped, and sells the rest.
+- **Three more spokes (built).** Restock (25 Ore, 600 gold): Peg tops potions
+  and scrolls up to the carry caps from gold. Job clerk (30 Contraband, 2,000
+  gold): takes every job on the board and cashes in finished ones at the end of
+  a run, summed into one line. Pond line (40 Fish, 20 Timber, 1,200 gold, needs
+  the rod): three casts on worms per trip, and hands in the Fisher's challenge.
+  More drafts (valet, wardrobe per route stop, bait keeper, supply broker and
+  others) are in design/AUTOMATION_SCHEDULE.md.
