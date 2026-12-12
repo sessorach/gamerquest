@@ -1500,10 +1500,7 @@
         "group": "adventure",
         "name": "Tactics board",
         "desc": "Give each Auto ability conditions, like only under half Health or only with three enemies in sight.",
-        "cost": {
-          "heartwood": 10,
-          "gold": 900
-        },
+        "cost": { "heartwood":  25, "gold":  1200 },
         "requires": "autoab"
       },
       "idle": {
@@ -1520,10 +1517,7 @@
         "group": "adventure",
         "name": "Signal bell",
         "desc": "Repeat: after a clear, Idle heads home and goes straight back into the same dungeon.",
-        "cost": {
-          "heartwood": 15,
-          "gold": 1800
-        },
+        "cost": { "heartwood":  30, "gold":  1800 },
         "requires": "idle"
       },
       "ledger": {
@@ -1776,75 +1770,49 @@
         "group": "cottage",
         "name": "Chore wheel",
         "desc": "A wheel by your cottage door. Each spoke is a job done for you whenever you come home, and Tobin makes the spokes one at a time.",
-        "cost": {
-          "timber": 20,
-          "ore": 10,
-          "gold": 400
-        }
+        "cost": { "heartwood":  20, "ore":  20, "gold":  800 }
       },
       "choreharvest": {
         "group": "cottage",
         "requires": "chorewheel",
         "name": "Harvest spoke",
         "desc": "The chore wheel picks every ripe crop when you get home.",
-        "cost": {
-          "timber": 25,
-          "heartwood": 5,
-          "gold": 600
-        }
+        "cost": { "heartwood":  30, "gold":  1200 }
       },
       "chorereplant": {
         "group": "cottage",
         "requires": "choreharvest",
         "name": "Replant spoke",
         "desc": "After a harvest, the chore wheel plants the same crop again, if you can pay for the seed.",
-        "cost": {
-          "heartwood": 15,
-          "gold": 900
-        }
+        "cost": { "contraband":  60, "gold":  2000 }
       },
       "chorepots": {
         "group": "cottage",
         "requires": "chorewheel",
         "name": "Crab pot spoke",
         "desc": "The chore wheel empties your crab pots when you get home.",
-        "cost": {
-          "timber": 15,
-          "ore": 15,
-          "gold": 500
-        }
+        "cost": { "contraband":  40, "gold":  1500 }
       },
       "sellnormal": {
         "group": "cottage",
         "requires": "chorewheel",
         "name": "Selling spoke",
         "desc": "The chore wheel sells plain gear you bring home, unless it's better than what you have equipped.",
-        "cost": {
-          "scrap": 20,
-          "ore": 10,
-          "gold": 500
-        }
+        "cost": { "cinderstone":  60, "gold":  2500 }
       },
       "sellmagic": {
         "group": "cottage",
         "requires": "sellnormal",
         "name": "Magic selling spoke",
         "desc": "The chore wheel can sell magic gear you bring home too, unless it's better than what you have equipped.",
-        "cost": {
-          "contraband": 10,
-          "gold": 1200
-        }
+        "cost": { "steel":  60, "gold":  5000 }
       },
       "selllevel": {
         "group": "cottage",
         "requires": "sellnormal",
         "name": "Old gear spoke",
         "desc": "The chore wheel sells any gear you bring home that's 10 or more item levels below your character level, rares included. Never uniques.",
-        "cost": {
-          "heartwood": 10,
-          "contraband": 10,
-          "gold": 1500
-        }
+        "cost": { "peat":  60, "gold":  8000 }
       }
     }
   },

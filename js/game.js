@@ -17,7 +17,12 @@ export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0],
 
 // ---- levels and stats ----
 
-export const xpFor = L => { const n = L - 1, [a, b] = D.tuning.xpCurve; return Math.round(a * n * n + b * n); };
+// Each level needs 'need' times the XP of the one before (tuning.xpGrowth), so the
+// numbers climb fast: early levels come in a run or two, the last ones take hours.
+export const xpFor = L => { const { base, need } = D.tuning.xpGrowth; return Math.round(base * (need ** (L - 1) - 1) / (need - 1)); };
+// What killing a monster pays once you've out-levelled it: full XP up to 'grace' levels
+// below you, then 'gap' less for each level past that.
+export const xpFalloff = (mlvl, plvl) => { const { gap, grace } = D.tuning.xpGrowth; return gap ** Math.max(0, plvl - mlvl - grace); };
 export function levelFor(xp) { let L = 1; while (L < D.tuning.maxLevel && xp >= xpFor(L + 1)) L++; return L; }
 // The Adventurer is always first and never counted twice.
 export const classList = s => ['adventurer', ...s.active.filter(id => id !== 'adventurer')];
@@ -477,7 +482,7 @@ export function monsterAt(id, lvl) {
   // [from level, extra per level]), to keep pace with talents and class abilities.
   const b = D.monsters[id], k = P(lvl), t = D.tuning, [r0, rk] = t.monsterRamp || [0, 0], ramp = 1 + Math.max(0, lvl - r0) * rk;
   return { ...b, lvl, hp: Math.max(1, Math.round(b.hp * k * ramp * (t.monsterHp ?? 1))), damage: damageAt(b.damage, lvl).map(d => Math.max(1, Math.round(d * ramp * (t.monsterDamage ?? 1)))),
-    armor: Math.round((b.armor || 0) * k), xp: Math.max(1, Math.round(b.xp * k)) };
+    armor: Math.round((b.armor || 0) * k), xp: Math.max(1, Math.round(b.xp * D.tuning.xpGrowth.monster ** (lvl - 1))) };
 }
 
 // A monster above your character level hits harder and takes longer to kill; one
@@ -887,7 +892,7 @@ function kill(m) {
   if (m.burn && tal().spreadOnDeath) for (const o of r.monsters) if (!o.burn && Math.max(Math.abs(o.x - m.x), Math.abs(o.y - m.y)) <= 1) { ignite(o, m.burn); wake(o); emit(o, 'burning', '#ff8a3a'); }
   // A long dungeon's 'thin' scales what ordinary kills pay (see stretchDungeons in scale.js).
   const thin = m.def.boss || m.def.elite ? 1 : (r.dungeon.thin ?? 1);
-  const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp * (r.dungeon.xp ?? 1) * thin)); // a dungeon's 'xp' scales its kills and jobs
+  const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp * (r.dungeon.xp ?? 1) * thin * xpFalloff(m.def.lvl, levelFor(G.save.totalXp || 0)))); // a dungeon's 'xp' evens out its kills (tools/xpcal.py)
   // Supplies: every dungeon drops its own, for building in town. Picked up as it falls.
   const sup = !m.summoned && supplyOf(r.dungeonId), Bd = D.buildings;
   if (sup) {

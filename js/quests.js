@@ -98,8 +98,9 @@ export function refreshBounties(s, isOpen) {
   }
 }
 
-// A dungeon's 'xp' (dungeons.json) scales the XP its jobs pay, like its kills.
-const scaled = (rw, id) => rw && { ...rw, xp: Math.max(5, Math.round(rw.xp * (D.dungeons[id]?.xp ?? 1) / 5) * 5) };
+// A dungeon's 'jobXp' (dungeons.json, set by tools/xpcal.py) scales the XP its jobs pay.
+const round5 = x => x < 1000 ? Math.max(5, Math.round(x / 5) * 5) : Math.round(x / 50) * 50;
+const scaled = (rw, id) => rw && { ...rw, xp: round5(rw.xp * (D.dungeons[id]?.jobXp ?? 1)) };
 export const bountyReward = b => scaled(B().dungeons[b.dungeon].rewards[b.kind], b.dungeon);
 // Where a quest is done: its goal's dungeon, its own, or wherever its target is the boss.
 export function questDungeon(q) {

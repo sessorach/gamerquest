@@ -25,6 +25,14 @@ export function stretchDungeons() {
     if (D.elites?.dungeons?.[id]) D.elites.dungeons[id].chance *= d.thin;
     for (const q of Object.values(D.quests || {})) for (const g of [q, q.goal]) if (g?.dungeon === id && g.floors) g.floors = g.floors.map(f => Math.round(f / d.thin));
   }
+  // Story quests pay XP to match the curve: written as what a quest paid when a run in its
+  // dungeon was worth the old amount, scaled by the dungeon's 'questXp' (tools/xpcal.py).
+  for (const q of Object.values(D.quests || {})) {
+    if (!q.reward?.xp || q.xpScaled) continue;
+    const g = q.goal || {}, id = g.dungeon || q.dungeon || Object.keys(D.dungeons).find(k => D.dungeons[k].floors.some(f => f.boss === g.monster));
+    const x = q.reward.xp * (D.dungeons[id]?.questXp ?? 1);
+    q.reward = { ...q.reward, xp: x < 1000 ? Math.max(5, Math.round(x / 5) * 5) : Math.round(x / 50) * 50 }; q.xpScaled = true;
+  }
 }
 
 // Round halves down, so 2.5 → 2 and 7.75 → 8.

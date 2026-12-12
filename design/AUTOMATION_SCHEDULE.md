@@ -1,0 +1,97 @@
+# Progression and automation schedule (2026-12-12)
+
+How a fresh save is meant to unfold: when each automation tool arrives, how
+deep you are, how many runs you've played by hand, and how XP holds it together.
+Numbers come from `tools/career.py`, a career simulator fed by bot measurements
+(`tools/calib.json`), and were checked against full bot careers (`tools/bot.mjs`
+with CAREER=1 PACE=1).
+
+## The XP curve
+
+Each level needs 10% more XP than the one before (`tuning.xpGrowth.need`), and a
+monster's XP grows 5% per level (`monster`). So the deepest dungeon you can handle
+is always the fastest way to level, and every level takes a little longer than
+the last: early levels come in a run or two, and the last few take an evening.
+
+Kills of monsters more than 4 levels below you (`grace`) pay 15% less for each
+extra level (`gap`). That's what stops back-farming: idling the Briarwood past
+its top level gets you a few more levels and then almost nothing. The road out
+of town shows the cut as "kills pay N% XP".
+
+Every dungeon pays the same number of kill units per Idle minute
+(`perMinute`), so a long dungeon doesn't pay more just for being long.
+`tools/xpcal.py` sets each dungeon's `xp`, `questXp` and `jobXp` from that.
+
+| Level | Total XP |
+|---|---|
+| 10 | 680 |
+| 26 | 4,900 |
+| 50 | 53,000 |
+| 70 | 360,000 |
+| 100 | 6,260,000 |
+
+Back-farming, idling a dungeon from its top level (simulated):
+
+| Dungeon | 10 runs | 25 runs | 50 runs | 100 runs |
+|---|---|---|---|---|
+| Briarwood (from 16) | 23 | 26 | 29 | 31 |
+| Greyvein Mine (from 26) | 31 | 34 | 37 | 39 |
+| Thornwick Grove (from 37) | 42 | 45 | 47 | 50 |
+| Cinderdeep (from 54) | 58 | 61 | 63 | 66 |
+
+On the old quadratic curve, 100 Briarwood runs (about 2.4 hours on Idle) reached
+level 94.
+
+## The schedule (median of 30 simulated players)
+
+The simulated player chases automation first: anything Tobin can build gets bought
+as soon as it's affordable, in this order: Auto tools, then Idle, Repeat, the chore
+wheel and its spokes, then town and class buildings.
+
+| Hour | Level | Runs (by hand) | What arrives | Paid with |
+|---|---|---|---|---|
+| 0.3 | 7 | 2 (2) | Warren cleared; Tobin's workshop | Scrap |
+| 0.7 | 13 | 5 (5) | Job board, **Auto** | Scrap, Timber |
+| 0.9 | 17 | 7 (7) | Forge (the smith comes back) | Timber, gold |
+| 1.2 | 23 | 10 (10) | **Idle**, Auto ability list | Ore |
+| 1.7 | 31 | 21 (12) | Thornwick Grove cleared | |
+| 2.3 | 39 | 26 (13) | **Repeat** | Heartwood |
+| 2.5–2.9 | 39–42 | 31–40 | Hoe (crop plots), **chore wheel**, Auto conditions | Heartwood, Ore |
+| 4.0–4.9 | 47–51 | 56–78 (16) | Wheel: harvest, crab pots, replant | Heartwood, Contraband |
+| 4.2 | 50 | 59 | Wheel: sell plain gear | Cinderstone |
+| 4.5 | 50 | 71 | Museum, tavern | |
+| 6.8 | 63 | 87 (21) | Wheel: sell magic gear | Steel |
+| 7.7 | 66 | 89 (21) | Wheel: sell old gear | Peat |
+| 14.8 | 87 | 152 (29) | Deepvault cleared | |
+| 17.5 | 95 | 162 (32) | Hollow Gate cleared | |
+| 19.6 | 100 | 168 (32) | Level 100 | |
+
+About 32 runs are played by hand over a whole career: all of the first hour,
+then one to three tries at each new dungeon. Everything else is Idle.
+
+The bot plays the same curve slower (it loses most late dungeons by hand and
+farms between tries): Deepvault cleared at 16–25 hours. It rarely beats the
+Hollow Gate by hand at all, which is a bot or Gate-difficulty problem to look at
+separately.
+
+## Proposal: an automation tier per dungeon
+
+Every automation tool is its own unlock, paid for in the supply of the dungeon
+you're working on when it's due. You do each job by hand first, then buy the
+spoke that does it for you.
+
+| Tier | Dungeon | Theme | Unlocks | Built? |
+|---|---|---|---|---|
+| A | Warren, Briarwood | Hold the button | Auto, ability list, potion rules | yes |
+| B | Greyvein Mine | Walk away | Idle | yes |
+| C | Thornwick Grove | Leave it running | Repeat, conditions, chore wheel + harvest | yes |
+| D | Underways | The farm runs itself | Wheel: crab pots, replant | yes |
+| E | Cinderdeep | Sorting | Wheel: sell plain gear | yes |
+| F | Bastion, Fen | Better sorting | Wheel: sell magic, sell old gear | yes |
+| G | Spire | Kitchen | Wheel: cook (move Hilde's "Keep it coming" here) | proposed |
+| H | Frostfang | Curator | Wheel: donate to the museum | proposed |
+| I | Deepvault | Rotation | Route board: Repeat cycles through a list of dungeons, so supplies come in evenly | proposed |
+| J | Hollow Gate | Shopping | Wheel: gamble at the smith down to a gold floor you set, keeping upgrades | proposed |
+
+Tiers G to J would give the second half of the game its own automation goals,
+since right now everything is bought by about hour 8.

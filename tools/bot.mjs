@@ -401,7 +401,7 @@ if (process.env.CAREER) {
           ps.gold = (ps.gold || 0) + GOLDR.at(-1) + SELLR.at(-1);
           // LEDGER=file: one line per run (character, dungeon worked on, dungeon run, hours so far, gold found and sold, supplies) for economy sims.
           if (process.env.LEDGER) { LEDGERT[c] = (LEDGERT[c] || 0) + (G.run?.turn || 0) / (idle ? IDLETPS : HANDTPS) + (idle ? 8 : 45);
-            fs.appendFileSync(process.env.LEDGER, JSON.stringify({ c, stage: d, dun, idle, won: res.ended === 'victory', h: +(LEDGERT[c] / 3600).toFixed(3), found: GOLDR.at(-1), sold: SELLR.at(-1), sup: SUPR.at(-1), supType: supplyOf(dun), lvl: g.levelFor(G.save.totalXp || 0), xp: G.save.totalXp || 0, turns: G.run?.turn || 0, floors: G.run?.floor || 0 }) + '\n'); }
+            fs.appendFileSync(process.env.LEDGER, JSON.stringify({ c, stage: d, dun, idle, won: res.ended === 'victory', h: +(LEDGERT[c] / 3600).toFixed(3), found: GOLDR.at(-1), sold: SELLR.at(-1), sup: SUPR.at(-1), supType: supplyOf(dun), lvl: g.levelFor(G.save.totalXp || 0), xp: G.save.totalXp || 0, kxp: G.run?.xp || 0, turns: G.run?.turn || 0, floors: G.run?.floor || 0 }) + '\n'); }
           if (idle) { ps.idleRuns++; if (res.ended !== 'victory') ps.idleDeaths++; } return res; };
         while (!G.save.clears[d] && runs < CAP) {
           hand++; if (go(d, false).ended === 'victory') break;

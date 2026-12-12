@@ -8,6 +8,7 @@
   "stairsHeal": 0.25,
   "stairsMana": 0.15,
   "xpCurve": [6.83, 26],
+  "xpGrowth": { "base": 50, "need": 1.10, "monster": 1.05, "gap": 0.85, "grace": 4, "perMinute": 350, "note": "Level L+1 needs base*need^(L-1) more XP than L. A monster at level L is worth its xp * monster^(L-1). Kills of monsters more than grace levels below you pay gap^(levels past grace). perMinute: kill units an Idle minute pays in every dungeon (tools/xpcal.py sets each dungeon xp, jobXp and questXp from it)." },
   "viewRadius": 8,
   "dropChance": 0.063,
   "power": [19.3, 30.5],

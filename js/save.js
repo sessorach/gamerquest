@@ -1,6 +1,7 @@
 // Three save slots in localStorage. The game reads and writes whichever slot
 // you picked on the title screen.
 import { fixOldGear } from './gear.js';
+import { D } from './data.js';
 
 const LEGACY = 'gamerquest-save-v1', key = n => `gamerquest-slot-${n}`;
 export const SLOTS = 3;
@@ -13,6 +14,19 @@ const XP_SCALE = 5.5;
 // the XP curve and the power curve stretched to match, so XP needs no change, but
 // item levels (and the monster levels in a run in progress) are stretched too.
 const LEVEL_CAP = 100, stretchLevel = L => Math.round(1 + (L - 1) * 99 / 39);
+// The XP curve went exponential on 2026-12-12 (tuning.xpGrowth). A save from before
+// keeps each level and how far it was towards the next; xpCurve 2 marks the new one.
+// Classes level on half the character's XP (tuning.classXpScale), so their XP is
+// converted through that.
+const XP_CURVE = 2;
+const oldXpFor = L => { const n = L - 1; return Math.round(6.83 * n * n + 26 * n); };
+const newXpFor = L => { const { base = 50, need = 1.10 } = D.tuning?.xpGrowth || {}; return Math.round(base * (need ** (L - 1) - 1) / (need - 1)); };
+function recurve(xp, scale = 1) {
+  const x = xp / scale; let L = 1;
+  while (L < LEVEL_CAP && x >= oldXpFor(L + 1)) L++;
+  const frac = L >= LEVEL_CAP ? 0 : (x - oldXpFor(L)) / (oldXpFor(L + 1) - oldXpFor(L));
+  return Math.round((newXpFor(L) + frac * (L >= LEVEL_CAP ? 0 : newXpFor(L + 1) - newXpFor(L))) * scale);
+}
 let slot = 1;
 export const useSlot = n => { slot = n; };
 
@@ -39,6 +53,7 @@ export function newSave() {
     xp: { adventurer: 0 },
     totalXp: 0,
     xpScale: XP_SCALE, // see XP_SCALE
+    xpCurve: XP_CURVE, // see XP_CURVE
     supplies: {}, // building supplies by id (data/buildings.json)
     buildings: [], lifetime: {}, gearSets: [], vault: [], upgrades: [], // vault: Saved items (Tobin's chest); upgrades: what Tobin has built you // what you've put up in town: { uid, id, x, y, prog } (js/buildings.js)
     trips: 0, // runs come home from, however they ended: the town works once a trip
@@ -131,6 +146,11 @@ export function loadSave(n = slot) {
       m.xpScale = XP_SCALE;
       m.totalXp = Math.round((m.totalXp || 0) * k);
       for (const id in m.xp) m.xp[id] = Math.round(m.xp[id] * k);
+      if ((s.xpCurve || 1) < XP_CURVE) {
+        m.totalXp = recurve(m.totalXp);
+        for (const id in m.xp) m.xp[id] = recurve(m.xp[id], id === 'adventurer' ? 1 : (D.tuning?.classXpScale || 0.5));
+        m.xpCurve = XP_CURVE;
+      }
       // Gear that regenerated mana becomes max-mana gear (see fixOldGear).
       const r = m.run;
       const gear = [...Object.values(m.equip || {}), ...(m.stash || []), ...(m.smith?.stock || []), m.smithLast,

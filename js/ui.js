@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
-  interact, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, handInLine, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
+  interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, handInLine, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
@@ -350,7 +350,9 @@ function refresh(note) {
 // ones below you are softer, and a few levels past a dungeon's top ('idleSafe') it's safe to idle.
 function levelTag(d) {
   const L = levelFor(G.save.totalXp || 0), [lo, hi] = d.levels;
-  return L >= hi + (D.tuning.idleSafe ?? 5) ? '<span class="good">well under you</span>' : L >= lo ? 'your level' : '<span class="bad">above you</span>';
+  // Out-levelled: kills pay less (tuning.xpGrowth), worked out at the deepest floor.
+  const cut = xpFalloff(hi, L), xpNote = cut < 0.95 ? `, kills pay ${cut < 0.1 ? 'under 10' : Math.round(cut * 100)}% XP` : '';
+  return (L >= hi + (D.tuning.idleSafe ?? 5) ? '<span class="good">well under you</span>' : L >= lo ? 'your level' : '<span class="bad">above you</span>') + xpNote;
 }
 function dungeonsHtml() {
   const s = G.save, ids = Object.keys(D.dungeons);
@@ -437,7 +439,7 @@ const maxCls = p => p.max ? ' maxed' : '';
 function xpFacts() {
   return `<div class="xprows">${classList(G.save).map(id => { const c = D.classes[id], p = xpProg(id);
     return `<div class="xprow" style="--tint:${esc(c.color)}"><span><span class="dot" style="background:${esc(c.color)}"></span> ${esc(c.name)} ${p.L}</span>
-      <span class="xpline${maxCls(p)}"><i style="width:${100 * p.frac}%"></i></span><span class="muted">${p.max ? 'Max level' : `${p.into} of ${p.need} XP`}</span></div>`; }).join('')}</div>`;
+      <span class="xpline${maxCls(p)}"><i style="width:${100 * p.frac}%"></i></span><span class="muted">${p.max ? 'Max level' : `${p.into.toLocaleString('en')} of ${p.need.toLocaleString('en')} XP`}</span></div>`; }).join('')}</div>`;
 }
 
 // Your numbers with what you're wearing. In a run, Health and mana show what's left.
@@ -815,7 +817,8 @@ function guideHtml() {
     + sec('Dungeons', [
       `The first three dungeons are a few floors each. After that they get much longer, which is where Idle earns its keep. There's a boss at the bottom of each one, and beating it clears the dungeon and opens the next.`,
       `When a run's going badly, read an Escape Scroll and go home with what you've found. It works as long as no enemy can see you. If it keeps going badly, run an earlier dungeon a few times for levels and gear.`,
-      `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`])
+      `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`,
+      `Each level takes about ${Math.round((D.tuning.xpGrowth.need - 1) * 100)}% more XP than the last, and stronger monsters pay more, so the fastest way to level is the deepest dungeon you can handle. Once you're more than ${D.tuning.xpGrowth.grace} levels above a monster, it pays ${Math.round((1 - D.tuning.xpGrowth.gap) * 100)}% less XP for each extra level, and the road out of town shows when a dungeon's kills are paying less. Old dungeons are still worth farming for supplies and gold.`])
     + sec('Town', [
       `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home. Walk into your cottage to go inside: the loot bucket holds your stash, the gear stand and mirror are you, and the shelf, chest, gear rack and creel each open their part. Press Esc or walk out of the door to leave.`,
       `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
@@ -1337,7 +1340,7 @@ function classCard(id) {
   const nums = a => mine(a) ? abilityNumbers(mine(a), st) : abilityNumbers(a, null);
   return `<div class="cls">
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}</b>
-      <span class="muted small">${p.max ? 'Max level' : `${p.into} of ${p.need} XP`}</span></div>
+      <span class="muted small">${p.max ? 'Max level' : `${p.into.toLocaleString('en')} of ${p.need.toLocaleString('en')} XP`}</span></div>
     <div class="xpbar${maxCls(p)}" style="--tint:${esc(c.color)}"><i style="width:${pct}%"></i></div>
     <p class="muted small">${esc(c.role || '')}</p>
     ${c.passiveText ? `<p class="small"><b>Passive:</b> ${esc(c.passiveText)}</p>` : ''}
@@ -1937,7 +1940,7 @@ function tipFor(b) {
   if (b.dataset.qabs) return '<b>Auto abilities</b><div>Pick which abilities Auto uses, in what order, and when.</div>';
   if (b.dataset.bldsel) { const d = defOf(b.dataset.bldsel); return `<b>${esc(d.name)}</b><div>${esc(d.desc)}</div><div class="muted">${esc(costText(costFor(G.save, b.dataset.bldsel)))}${d.max ? ` · at most ${d.max}` : ' · build as many as you like'}</div>`; }
   if (b.dataset.xptip) return classList(G.save).map(id => { const c = D.classes[id], p = xpProg(id);
-    return `<div><span class="dot" style="background:${esc(c.color)}"></span> <b>${esc(c.name)} ${p.L}</b> <span class="muted">${p.max ? 'Max level' : `${p.into} of ${p.need} XP to level ${p.L + 1}`}</span></div>`; }).join('');
+    return `<div><span class="dot" style="background:${esc(c.color)}"></span> <b>${esc(c.name)} ${p.L}</b> <span class="muted">${p.max ? 'Max level' : `${p.into.toLocaleString('en')} of ${p.need.toLocaleString('en')} XP to level ${p.L + 1}`}</span></div>`; }).join('');
   if (b.dataset.ab || b.dataset.tipab) {
     const a = b.dataset.tipab ? G.stats.abilities.find(x => x.id === b.dataset.tipab) : abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
     const cost = a.locked ? a.gate : [`${a.mana} mana`, recharge(a)].join(' · ');
