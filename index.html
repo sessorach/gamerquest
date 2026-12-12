@@ -222,6 +222,13 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .fwall { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
 .fbar { height: 6px; background: #1a2630; border-radius: 3px; margin: 6px 0 2px; overflow: hidden; }
 .fbar i { display: block; height: 100%; background: #6cc4e0; }
+.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 8px 0 12px; }
+.mgrid .qsep { grid-column: 1 / -1; }
+.mcase { border: 1px solid rgba(234,223,204,.14); border-radius: 6px; padding: 8px 10px; background: rgba(0,0,0,.15); }
+.mcase p { margin: 4px 0 6px; }
+.mcase.ready { border-left: 3px solid #7cc47a; }
+.mcase.done { border-color: #6a5a40; background: #2a2118; }
+.mcase.done b::after { content: " \2713"; color: #c0b090; }
 .trophy { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 10px; border: 1px solid #6a5a40; border-radius: 6px; background: #2a2118; min-width: 96px; }
 .trophy .ficon, .ficon.big { width: 36px; height: 36px; }
 .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px; margin: 8px 0; }

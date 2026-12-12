@@ -2689,3 +2689,14 @@ The designer's list, all done:
   crafting in the spirit of cozy farming and life sims, and as many
   subsystems as possible. Ideas are in design/todo/IDEAS_BACKLOG.md under
   "Crafting and more town subsystems".
+- **The museum (designer: "collectionslop sounds good, and gives the game a
+  long tail of stuff to do").** Tobin builds it (25 Timber, 20 Ore, 10 Scrap,
+  600 gold); Curator Ottilie stands outside. Five wings, 112 cases in all:
+  Fish (20, rare ones cost one from your creel), Junk (9), Beasts (57: 25
+  kills of an ordinary monster, 3 of a boss; kills are now counted in
+  s.slain), Relics (the 4 droppable uniques, given up for good) and Curios (a
+  heap of each of 22 supplies: 60 of a dungeon supply, 30 of a field one, 15
+  of an ingredient). Each wing pays +2% of something at half full and more
+  when done; every wing done gives The Curator's Monocle (+5% XP, gold and
+  magic find). Things you haven't met show as ??? with a hint. Numbers in
+  data/museum.json.

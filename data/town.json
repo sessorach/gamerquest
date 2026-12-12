@@ -343,6 +343,22 @@
       "blurb": "The Leaky Kettle, back on its feet. Hilde cooks whatever you bring her, and a good meal carries you through the next few runs.",
       "needs": "tavern",
       "unbuilt": "The old tavern, with its roof caved in. Tobin could put it right."
+    },
+    {
+      "id": "museum",
+      "name": "Museum",
+      "x": 17,
+      "y": 2,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        3,
+        21
+      ],
+      "color": "#c0b090",
+      "blurb": "Millbrook's museum, which is one room and a lot of glass cases. Curator Ottilie keeps the list.",
+      "needs": "museum",
+      "unbuilt": "An empty lot with a sign saying MUSEUM (COMING SOON). The sign is older than you."
     }
   ],
   "gate": {
@@ -945,6 +961,23 @@
         "Bring me fish, Vegetables and Eggs, and I'll feed you properly. You look like you've been eating goblin.",
         "Tobin says the roof will hold. Tobin also said that last time.",
         "The Fisher eats here for free. Don't tell anyone, or they'll all start fishing."
+      ]
+    },
+    {
+      "x": 18,
+      "y": 3,
+      "sprite": [
+        24,
+        1
+      ],
+      "color": "#b0a0d0",
+      "name": "Curator Ottilie",
+      "curator": true,
+      "needs": "museum",
+      "lines": [
+        "Every collection starts with one thing. Mine started with a boot.",
+        "If you kill something interesting, do try to remember what it looked like.",
+        "The Fisher thinks this is a waste of good fish. The Fisher is wrong."
       ]
     }
   ],
@@ -1682,6 +1715,17 @@
         "requires": "forge",
         "group": "town",
         "desc": "A bench beside the forge. The smith can rework one bonus on an item you've equipped, for a price that climbs each time."
+      },
+      "museum": {
+        "group": "town",
+        "name": "Build the museum",
+        "desc": "Puts up a small museum north of the market and brings a curator to fill it. Donate fish, junk, monster trophies, relics and heaps of supplies, and each wing you fill gives every run a small bonus.",
+        "cost": {
+          "timber": 25,
+          "ore": 20,
+          "scrap": 10,
+          "gold": 600
+        }
       }
     }
   },

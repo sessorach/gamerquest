@@ -23,6 +23,7 @@ function opt(key) {
 }
 const opts = () => Object.fromEntries(Object.keys(settings).map(k => [k, opt(k)]));
 let settingsOpen = false;
+import { museumOpen, entries as museumEntries, progress as museumProgress, anyToDonate, donate, donateAll } from './museum.js';
 import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare, rodMods, baitOf, setBait, challenge, challengeLeft, challengeText, claimChallenge, whyNotToken, buyToken } from './fishing.js';
 import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial } from './cooking.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
@@ -94,7 +95,7 @@ function drawTown() {
   t.trophies = (s.fish?.wall || []).map(x => D.fishing.catches[x.id]?.color).filter(Boolean);
   // Quest markers: a ! over whoever or whatever has something for you.
   t.marks = [];
-  for (const f of t.folk) { const m = folkMark(f, s) || (f.fisher && fishOf(s).challenge?.done ? '?' : ''); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
+  for (const f of t.folk) { const m = folkMark(f, s) || (f.fisher && fishOf(s).challenge?.done ? '?' : '') || (f.curator && anyToDonate(s) ? '?' : ''); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
   for (const p of D.town.places) {
     if (!placeBuilt(p, s)) continue;
     const m = placeMark(p, s) || (p.id === 'board' ? boardMark(s) : '');
@@ -147,6 +148,7 @@ function townMove(dx, dy) {
     refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
     if (f.greet) { t.refolk = true; t.msg += ` ${f.name} will see you at his workshop, by the market.`; } // he goes once you step away
   }
+  else if (f?.curator) { const p = D.town.places.find(x => x.id === 'museum'); t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) }; openPlace(p); }
   else if (f?.fisher && hasRod(G.save)) { challenge(G.save); t.say = { x: f.x, y: f.y, name: f.name, text: fisherLine(t, f) }; openPlace({ id: 'fisher', name: 'The Fisher', blurb: 'An old man on an upturned bucket, who has been fishing this pond since before the town had a name.' }); }
   else if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
   else if (t.rows[y]?.[x] === '~') castAt(t, x, y);
@@ -228,7 +230,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) ? 'page' : '';
@@ -389,6 +391,30 @@ function fishLogHtml() {
 }
 
 // Hilde's special: a menu meal made with one rare fish, at twice the bonus. Or she buys the fish.
+// The museum: a tab per wing, each a grid of cases. Unknown things show as ???.
+let museumTab = 'fish';
+function museumHtml() {
+  const s = G.save, W = D.museum.wings;
+  const fx = o => Object.entries(o || {}).map(([k, v]) => runText(k, v)).join(', ');
+  const tabs = `<div class="chips tabs">${Object.entries(W).map(([w, d]) => { const p = museumProgress(s, w);
+    return `<button class="chip ${museumTab === w ? 'on' : ''}" data-mtab="${w}">${esc(d.name)} <span class="muted">${p.done}/${p.of}</span>${p.can ? ` <span class="good">${p.can}</span>` : ''}</button>`; }).join('')}</div>`;
+  const w = museumTab, d = W[w], p = museumProgress(s, w), list = museumEntries(s, w);
+  const half = p.done * 2 >= p.of, full = p.done === p.of;
+  const reward = `<p class="small">Half full: <span class="${half ? 'good' : 'muted'}">${esc(fx(d.half))}</span> · All of it: <span class="${full ? 'good' : 'muted'}">${esc(fx(d.full))} more</span></p>`;
+  const sorted = [...list.filter(e => e.can), ...list.filter(e => !e.can && !e.done), ...list.filter(e => e.done)];
+  const tick = sorted.findIndex(e => e.done);
+  const card = (e, i) => `${i === tick && i > 0 ? '<div class="qsep muted small">In the cases</div>' : ''}<div class="mcase ${e.done ? 'done' : e.can ? 'ready' : ''}">
+    <b>${e.known || e.done ? esc(e.name) : '???'}</b>${e.boss ? ' <span class="muted small">boss</span>' : ''}${e.rare ? ' <span class="muted small">rare</span>' : ''}
+    <p class="muted small">${e.done ? 'On display.' : esc(e.why || 'Ready to donate.')} ${esc(e.hint)}</p>
+    ${e.can ? `<button data-donate="${w}:${esc(e.id)}">${w === 'relics' ? 'Give it up' : w === 'curios' ? `Donate ${e.need}` : 'Donate'}</button>` : ''}</div>`;
+  const all = p.can > 1 && w !== 'relics' && w !== 'curios' ? `<button data-donateall="${w}">Donate all ${p.can}</button>` : '';
+  const done = s.museumDone ? '<p class="good small">Every wing is full. Ottilie gave you her monocle, and she\'s started a second catalogue "for completeness".</p>'
+    : '<p class="muted small">Fill every wing and Ottilie has one last thing for you.</p>';
+  return `${tabs}<h3>${esc(d.name)} <span class="muted">· ${p.done} of ${p.of}</span></h3><p class="muted small">${esc(d.blurb)}</p>
+    <div class="fbar"><i style="width:${Math.round(100 * p.done / Math.max(1, p.of))}%"></i></div>${reward}${all}
+    <div class="mgrid">${sorted.map(card).join('')}</div>${done}`;
+}
+
 // The Fisher's page: his milestones, this week's challenge and his token shop.
 function fisherHtml() {
   const s = G.save, f = fishOf(s), c = challenge(s), m = nextMilestone(s), left = challengeLeft(s);
@@ -661,6 +687,7 @@ function guideHtml() {
       `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
       `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done. Tobin can improve your rod, and in your cottage's Fish tab you can pick a dungeon ingredient as bait. When the float dips in the town pond, walk into it or press Space to strike for a heavier fish and a better shot at a rare one.`,
       `Once you have a rod, walking into the Fisher opens his page. He always has one challenge going, like five Bronze Bream, a Pike over a certain weight or a few catches at a dungeon spot. A finished challenge shows a ? over his head: hand it in for Fisher's Tokens, a little gold and some Fish, and he sets the next one straight away. If you leave a challenge, he swaps it for another after a few trips home. He spends tokens on crates of Fish, boxes of dungeon bait, a lucky float that doubles your rare odds for a while, extra trophy plaques and one ring he's very fond of.`,
+      `Tobin can also build a museum north of the market. Curator Ottilie wants one of everything: every fish and piece of junk you've caught, a trophy for every monster (25 kills, or 3 of a boss), the named items from the dungeons, and a big heap of every supply. Each of her five wings gives every run a small bonus when it's half full, and more when it's done. A ? over her means something's ready to donate. Things you haven't met yet show as ???, with a hint about where to look.`,
       `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey. Monsters in the first six dungeons also start dropping ingredients for her, like Goblin Peppers in the Warren and Cave Crabs in Greyvein. A meal gives your next few runs a bonus, like more XP or more Health. Tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Every few trips she also has a special: a meal made with one particular rare fish, at twice the bonus. Bring her the fish, or sell it to her for twice what the Fisher pays. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer.`])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
@@ -812,7 +839,7 @@ function jobsHtml(d) {
 // Your build along the top (Adventurer plus three slots), then three tabs:
 // Classes (the ones you have, and the picked one's card), Ability bar, and
 // Talents and builds (the picked class's tree and your saved builds).
-const PAGES = new Set(['hall', 'home', 'board', 'market', 'guild', 'carpenter']);
+const PAGES = new Set(['hall', 'home', 'board', 'market', 'guild', 'carpenter', 'museum']);
 let hallSel = null, hallTab = 'classes';
 
 // The quest that gives a class, if any: how a locked class says where it comes from.
@@ -1326,6 +1353,18 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.hleft) { homeLeft = b.dataset.hleft; renderPlace(); return; }
   if (b.dataset.hright) { homeRight = b.dataset.hright; renderPlace(); return; }
   if (b.dataset.fmount) { mount(G.save, b.dataset.fmount); writeSave(G.save); refresh(); return; }
+  if (b.dataset.mtab) { museumTab = b.dataset.mtab; renderPlace(); return; }
+  if (b.dataset.donate || b.dataset.donateall) {
+    const s = G.save, ilvl = Math.max(1, levelFor(s.totalXp));
+    const res = b.dataset.donate ? [donate(s, ...b.dataset.donate.split(':'), ilvl)].filter(Boolean) : donateAll(s, b.dataset.donateall, ilvl);
+    if (!res.length) return;
+    const W = D.museum.wings, last = res[res.length - 1], half = res.find(x => x.half), full = res.find(x => x.full), item = res.find(x => x.item);
+    if (full) banner(`The ${W[full.full].name} wing is full`, 'Ottilie is beside herself. Every run gets a little better.', '#c0b090');
+    else if (half) banner(`The ${W[half.half].name} wing is half full`, 'A small bonus to every run, and more when it\'s done.', '#c0b090');
+    if (item) banner('The museum is complete', `Ottilie gives you ${item.name}. It's in your stash.`, '#e0c060');
+    writeSave(s); refresh(res.length > 1 ? `Ottilie labels ${res.length} new cases and looks very pleased.` : `Ottilie puts ${last.name} on display.`);
+    return;
+  }
   if (b.dataset.fclaim) { const c = claimChallenge(G.save); if (c) { writeSave(G.save); refresh(`"Not bad." He hands over ${c.tokens} token${c.tokens > 1 ? 's' : ''} and ${c.gold} gold${c.fish ? `, and ${c.fish} Fish from his keepnet` : ''}, then thinks up the next one.`); } return; }
   if (b.dataset.ftoken) {
     const o = buyToken(G.save, b.dataset.ftoken, Math.max(1, levelFor(G.save.totalXp)));

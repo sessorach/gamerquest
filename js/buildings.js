@@ -6,6 +6,7 @@
 // how far a maker has got towards its next thing. Supplies are in s.supplies.
 import { D } from './data.js';
 import { mealEffects, mealTrip } from './cooking.js';
+import { museumEffects } from './museum.js';
 
 const B = () => D.buildings;
 export const defOf = id => B().buildings[id];
@@ -154,10 +155,11 @@ export function townEffects(s) {
     if (d.forgive) e.forgive += d.forgive;
     if (d.salvage) e.salvage = Object.fromEntries(Object.entries(d.salvage).map(([k, v]) => [k, v * w]));
   }
-  // Meals at the tavern, and rare fish on your cottage wall.
+  // Meals at the tavern, rare fish on your cottage wall, and the museum.
   const add = run => { for (const [k, v] of Object.entries(run || {})) e.run[k] = (e.run[k] || 0) + v; };
   add(mealEffects(s));
   for (const f of s.fish?.wall || []) add(D.fishing?.catches[f.id]?.run);
+  add(museumEffects(s)); // filled wings at the museum
   return e;
 }
 

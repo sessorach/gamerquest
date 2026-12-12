@@ -297,3 +297,4 @@ Settled the core design, then built a first playable dungeon run.
 - Fishing spots in the Grove, the Underways and the Fen, each with its own fish, junk and rare fish. Auto fishes them once the fighting is done.
 - Hilde's rotating special (a meal made with a rare fish, at twice the bonus, or she buys the fish), five rod upgrades from Tobin, dungeon ingredients as bait, and an optional strike when the float dips.
 - The Fisher's challenge: a rotating fishing goal that pays Fisher's Tokens, spent in his tackle box on Fish, bait, a lucky float, trophy plaques and a one-off ring.
+- The museum: Curator Ottilie's five wings of fish, junk, monster trophies, relics and supply heaps, 112 cases in all, with a run bonus for each wing half full and full, and a unique for finishing it.
