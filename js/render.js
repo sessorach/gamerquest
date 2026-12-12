@@ -15,11 +15,32 @@ const sheet = { img: null, cache: new Map() };
 export function loadSprites() {
   return new Promise(done => {
     const img = new Image();
-    img.onload = () => { sheet.img = img; done(true); };
+    img.onload = () => { sheet.img = withPixels(img); done(true); };
     img.onerror = () => done(false);
     img.src = D.sprites.sheet + STAMP;
   });
 }
+
+// Our own sprites (data/pixels.json), drawn into new rows under the sheet so
+// they tint and scale like the rest. Data names one as "px:name".
+const pxAt = new Map();
+function withPixels(img) {
+  const P = D.pixels, n = D.sprites.size, per = Math.floor(img.width / n), names = Object.keys(P?.sprites || {});
+  if (!names.length) return img;
+  const c = document.createElement('canvas');
+  c.width = img.width; c.height = (P.row + Math.ceil(names.length / per)) * n;
+  const g = c.getContext('2d');
+  g.drawImage(img, 0, 0);
+  g.fillStyle = '#fff';
+  names.forEach((name, i) => {
+    const cx = i % per, cy = P.row + Math.floor(i / per), rows = P.sprites[name];
+    const w = Math.max(...rows.map(r => r.length)), ox = Math.floor((n - w) / 2), oy = Math.floor((n - rows.length) / 2);
+    rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === '#') g.fillRect(cx * n + ox + x, cy * n + oy + y, 1, 1); }));
+    pxAt.set('px:' + name, [cx, cy]);
+  });
+  return c;
+}
+const cellOf = cell => typeof cell === 'string' ? pxAt.get(cell) : cell;
 
 // A sprite as an image URL, for the HTML pages in town (the stash grid).
 const urls = new Map();
@@ -27,6 +48,7 @@ const urls = new Map();
 export const playerCell = (look = G.save?.look) => D.sprites.looks?.[look] || D.sprites.player;
 
 export function iconURL(cell, color) {
+  cell = cellOf(cell);
   if (!sheet.img || !cell) return '';
   const key = `${cell}|${color}`;
   if (!urls.has(key)) urls.set(key, tinted(cell, color).toDataURL());
@@ -35,6 +57,7 @@ export function iconURL(cell, color) {
 
 // One sprite in one colour, cut from the sheet the first time it's needed.
 function tinted(cell, color) {
+  cell = cellOf(cell) || [0, 0];
   const key = `${cell}|${color}`;
   let c = sheet.cache.get(key);
   if (!c) {
@@ -486,7 +509,7 @@ export function renderTown(cv, t, now = performance.now()) {
   }
   // Fish you've mounted hang over your cottage door.
   const home = D.town.places.find(p => p.id === 'home');
-  (t.trophies || []).forEach((c, i) => sprite(D.fishing.fishIcon, c, home.x + (i % 3) * 0.68, home.y - 0.5 - Math.floor(i / 3) * 0.5, ts * 0.55, '>'));
+  (t.trophies || []).forEach((c, i) => sprite(c.icon || D.fishing.fishIcon, c.color, home.x + (i % 3) * 0.68, home.y - 0.5 - Math.floor(i / 3) * 0.5, ts * 0.55, '>'));
   if (t.fishing) {
     const f = t.fishing, [bx, by] = at(f.x, f.y), dip = f.bite ? Math.min(1, (now - f.bite) / 150) : 0;
     const cx = bx + ts / 2, cy = by + ts / 2 + Math.sin(now / 450) * ts * 0.05 + dip * ts * 0.12, r = Math.max(2, ts * 0.11);
@@ -587,7 +610,7 @@ function renderRoom(cv, t, now) {
     text(o.name, cx, top ? by - 1 : by + 1, o.ghost ? '#8a7c68' : '#eadfcc', 0.24, top ? 'bottom' : 'top');
   }
   // Fish on your trophy wall hang on the cottage's right-hand wall.
-  if (t.room === 'home') (G.save?.fish?.wall || []).forEach((f, i) => { const c = D.fishing.catches[f.id]; if (c) sprite(D.fishing.fishIcon, c.color, t.w - 0.85, 1.9 + i * 0.75, ts * 0.65); });
+  if (t.room === 'home') (G.save?.fish?.wall || []).forEach((f, i) => { const c = D.fishing.catches[f.id]; if (c) sprite(c.icon || D.fishing.fishIcon, c.color, t.w - 0.85, 1.9 + i * 0.75, ts * 0.65); });
   for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
   for (const k of t.marks || []) marker(ctx, k.m, k.x * ts - ox, k.y * ts - oy, ts);
   sprite(playerCell(), '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');

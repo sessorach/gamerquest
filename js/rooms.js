@@ -51,10 +51,11 @@ function cottage(s, outside) {
 const WINGS = ['fish', 'junk', 'relics', 'curios', 'beasts'];
 const RUN = 22; // cases in a row
 export function caseSprite(wing, id) {
-  if (wing === 'fish' || wing === 'junk') { const c = D.fishing.catches[id]; return [c.kind === 'junk' ? D.fishing.junkIcon : D.fishing.fishIcon, c.color || '#c8b8a0']; }
+  if (wing === 'fish' || wing === 'junk') { const c = D.fishing.catches[id]; return [c.icon || (c.kind === 'junk' ? D.fishing.junkIcon : D.fishing.fishIcon), c.color || '#c8b8a0']; }
   if (wing === 'beasts') { const m = D.monsters[id]; return [D.sprites.monsters[id], m.color, m.glyph]; }
   if (wing === 'relics') { const u = D.gear.uniques[id]; return [D.sprites.gear[u.base], D.gear.rarity.unique.color]; }
-  return [[1, 11], D.buildings.supplies[id].color || '#c0b090']; // a heap of a supply
+  const sp = D.buildings.supplies[id];
+  return [sp.icon || [1, 11], sp.color || '#c0b090']; // the supply's own icon
 }
 function museum(s, outside) {
   // Pairs of case rows back to back, each pair between two walkways.

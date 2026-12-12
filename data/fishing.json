@@ -23,19 +23,25 @@
       "kind": "junk",
       "name": "Old Boot",
       "desc": "Someone wore it a long way before they lost it.",
-      "chance": 3
+      "chance": 3,
+      "icon": "px:boot",
+      "color": "#8a6a48"
     },
     "sandal": {
       "kind": "junk",
       "name": "The Goblin Chief's Other Sandal",
       "desc": "You've seen the first one. It's no better.",
-      "chance": 1
+      "chance": 1,
+      "icon": "px:sandal",
+      "color": "#b08858"
     },
     "notice": {
       "kind": "junk",
       "name": "Soggy Bounty Notice",
       "desc": "The ink has run, but you can still make out the word REWARD.",
-      "chance": 2
+      "chance": 2,
+      "icon": "px:notice",
+      "color": "#d8d0b0"
     },
     "plank": {
       "kind": "junk",
@@ -44,7 +50,9 @@
       "chance": 2,
       "supply": {
         "timber": 1
-      }
+      },
+      "icon": "px:plank",
+      "color": "#a07850"
     },
     "nails": {
       "kind": "junk",
@@ -53,13 +61,17 @@
       "chance": 2,
       "supply": {
         "scrap": 1
-      }
+      },
+      "icon": "px:nails",
+      "color": "#a8a8a0"
     },
     "kettle": {
       "kind": "junk",
       "name": "Kettle with a Frog in It",
       "desc": "The frog was there first, and it lets you know.",
-      "chance": 1
+      "chance": 1,
+      "icon": "px:kettle",
+      "color": "#9aa8a0"
     },
     "perch": {
       "kind": "fish",
@@ -70,7 +82,8 @@
         0.3,
         1.5
       ],
-      "color": "#c8b060"
+      "color": "#c8b060",
+      "icon": "px:perch"
     },
     "roach": {
       "kind": "fish",
@@ -81,7 +94,8 @@
         0.2,
         1.2
       ],
-      "color": "#b0b8c0"
+      "color": "#b0b8c0",
+      "icon": "px:roach"
     },
     "bream": {
       "kind": "fish",
@@ -92,7 +106,8 @@
         1,
         4
       ],
-      "color": "#c09050"
+      "color": "#c09050",
+      "icon": "px:bream"
     },
     "carp": {
       "kind": "fish",
@@ -103,7 +118,8 @@
         3,
         12
       ],
-      "color": "#d0a040"
+      "color": "#d0a040",
+      "icon": "px:carp"
     },
     "eel": {
       "kind": "fish",
@@ -114,7 +130,8 @@
         1,
         5
       ],
-      "color": "#a0c8c0"
+      "color": "#a0c8c0",
+      "icon": "px:eel"
     },
     "pike": {
       "kind": "fish",
@@ -125,7 +142,8 @@
         4,
         20
       ],
-      "color": "#80a860"
+      "color": "#80a860",
+      "icon": "px:pike"
     },
     "goldcarp": {
       "kind": "rare",
@@ -140,7 +158,8 @@
       "run": {
         "goldFind": 0.01
       },
-      "color": "#f0c040"
+      "color": "#f0c040",
+      "icon": "px:goldcarp"
     },
     "ghostperch": {
       "kind": "rare",
@@ -155,7 +174,8 @@
       "run": {
         "magicFind": 0.01
       },
-      "color": "#d8e8f0"
+      "color": "#d8e8f0",
+      "icon": "px:ghostperch"
     },
     "armoured": {
       "kind": "rare",
@@ -170,7 +190,8 @@
       "run": {
         "elite": 0.02
       },
-      "color": "#a8b4c4"
+      "color": "#a8b4c4",
+      "icon": "px:armoured"
     },
     "glasseel": {
       "kind": "rare",
@@ -185,7 +206,8 @@
       "run": {
         "supplyFind": 0.02
       },
-      "color": "#90e0e0"
+      "color": "#90e0e0",
+      "icon": "px:glasseel"
     },
     "mayor": {
       "kind": "rare",
@@ -201,7 +223,8 @@
         "xpFind": 0.01
       },
       "color": "#e0a060",
-      "proper": true
+      "proper": true,
+      "icon": "px:mayor"
     },
     "crownpike": {
       "kind": "rare",
@@ -217,7 +240,8 @@
         "xpFind": 0.01,
         "goldFind": 0.01
       },
-      "color": "#c0a0e0"
+      "color": "#c0a0e0",
+      "icon": "px:crownpike"
     },
     "gnasher": {
       "kind": "rare",
@@ -236,7 +260,8 @@
       },
       "color": "#e07050",
       "after": "gnasher",
-      "proper": true
+      "proper": true,
+      "icon": "px:gnasher"
     },
     "mossback": {
       "kind": "fish",
@@ -248,7 +273,8 @@
         5
       ],
       "color": "#7ab060",
-      "spot": "grove"
+      "spot": "grove",
+      "icon": "px:mossback"
     },
     "acorns": {
       "kind": "junk",
@@ -258,7 +284,9 @@
       "spot": "grove",
       "supply": {
         "heartwood": 1
-      }
+      },
+      "icon": "px:acorns",
+      "color": "#b08040"
     },
     "dryadkoi": {
       "kind": "rare",
@@ -274,7 +302,8 @@
         "xpFind": 0.015
       },
       "color": "#c0e080",
-      "spot": "grove"
+      "spot": "grove",
+      "icon": "px:dryadkoi"
     },
     "gutterpike": {
       "kind": "fish",
@@ -286,7 +315,8 @@
         10
       ],
       "color": "#8a9070",
-      "spot": "sewer"
+      "spot": "sewer",
+      "icon": "px:gutterpike"
     },
     "letter": {
       "kind": "junk",
@@ -296,7 +326,9 @@
       "spot": "sewer",
       "supply": {
         "contraband": 1
-      }
+      },
+      "icon": "px:letter",
+      "color": "#f0a0b8"
     },
     "lanternfish": {
       "kind": "rare",
@@ -312,7 +344,8 @@
         "supplyFind": 0.025
       },
       "color": "#f0e080",
-      "spot": "sewer"
+      "spot": "sewer",
+      "icon": "px:lanternfish"
     },
     "boggar": {
       "kind": "fish",
@@ -324,7 +357,8 @@
         15
       ],
       "color": "#6a7a50",
-      "spot": "fen"
+      "spot": "fen",
+      "icon": "px:boggar"
     },
     "wellington": {
       "kind": "junk",
@@ -334,7 +368,9 @@
       "spot": "fen",
       "supply": {
         "peat": 1
-      }
+      },
+      "icon": "px:wellington",
+      "color": "#6a9a50"
     },
     "wisppike": {
       "kind": "rare",
@@ -351,7 +387,8 @@
         "elite": 0.02
       },
       "color": "#a0f0e0",
-      "spot": "fen"
+      "spot": "fen",
+      "icon": "px:wisppike"
     },
     "drownedcarp": {
       "kind": "rare",
@@ -369,7 +406,8 @@
       },
       "color": "#b0b8c8",
       "spot": "fen",
-      "proper": false
+      "proper": false,
+      "icon": "px:drownedcarp"
     }
   },
   "milestones": [

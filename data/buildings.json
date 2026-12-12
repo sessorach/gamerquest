@@ -7,118 +7,140 @@
     "scrap": {
       "name": "Scrap",
       "dungeon": "warren",
-      "color": "#b8a888"
+      "color": "#b8a888",
+      "icon": "px:scrap"
     },
     "timber": {
       "name": "Timber",
       "dungeon": "briarwood",
-      "color": "#b08050"
+      "color": "#b08050",
+      "icon": "px:timber"
     },
     "ore": {
       "name": "Ore",
       "dungeon": "mine",
-      "color": "#c07850"
+      "color": "#c07850",
+      "icon": "px:ore"
     },
     "heartwood": {
       "name": "Heartwood",
       "dungeon": "grove",
-      "color": "#8ab060"
+      "color": "#8ab060",
+      "icon": "px:heartwood"
     },
     "contraband": {
       "name": "Contraband",
       "dungeon": "underways",
-      "color": "#a890c0"
+      "color": "#a890c0",
+      "icon": "px:contraband"
     },
     "cinderstone": {
       "name": "Cinderstone",
       "dungeon": "cinderdeep",
-      "color": "#e07040"
+      "color": "#e07040",
+      "icon": "px:cinderstone"
     },
     "steel": {
       "name": "Steel",
       "dungeon": "bastion",
-      "color": "#a8b4c4"
+      "color": "#a8b4c4",
+      "icon": "px:steel"
     },
     "peat": {
       "name": "Peat",
       "dungeon": "fen",
-      "color": "#7a8a58"
+      "color": "#7a8a58",
+      "icon": "px:peat"
     },
     "stormglass": {
       "name": "Stormglass",
       "dungeon": "spire",
-      "color": "#80c8e8"
+      "color": "#80c8e8",
+      "icon": "px:stormglass"
     },
     "rime": {
       "name": "Rime",
       "dungeon": "frostfang",
-      "color": "#d0e8f4"
+      "color": "#d0e8f4",
+      "icon": "px:rime"
     },
     "relics": {
       "name": "Relics",
       "dungeon": "deepvault",
-      "color": "#e0c070"
+      "color": "#e0c070",
+      "icon": "px:relics"
     },
     "voidshards": {
       "name": "Void Shards",
       "dungeon": "gate",
-      "color": "#b070e0"
+      "color": "#b070e0",
+      "icon": "px:voidshards"
     },
     "fish": {
       "name": "Fish",
       "from": "the town pond",
-      "color": "#8ab8d0"
+      "color": "#8ab8d0",
+      "icon": "px:fishsup"
     },
     "veg": {
       "name": "Vegetables",
       "from": "Vegetable Patches",
-      "color": "#9cc060"
+      "color": "#9cc060",
+      "icon": "px:veg"
     },
     "eggs": {
       "name": "Eggs",
       "from": "Chicken Coops",
-      "color": "#f0e0b0"
+      "color": "#f0e0b0",
+      "icon": "px:eggs"
     },
     "honey": {
       "name": "Honey",
       "from": "Beehives",
-      "color": "#f0c040"
+      "color": "#f0c040",
+      "icon": "px:honey"
     },
     "pepper": {
       "name": "Goblin Peppers",
       "dungeon": "warren",
       "color": "#e05040",
-      "ingredient": true
+      "ingredient": true,
+      "icon": "px:pepper"
     },
     "mushroom": {
       "name": "Briar Mushrooms",
       "dungeon": "briarwood",
       "color": "#c8a080",
-      "ingredient": true
+      "ingredient": true,
+      "icon": "px:mushroom"
     },
     "crab": {
       "name": "Cave Crabs",
       "dungeon": "mine",
       "color": "#e08060",
-      "ingredient": true
+      "ingredient": true,
+      "icon": "px:crab"
     },
     "thornberry": {
       "name": "Thornberries",
       "dungeon": "grove",
       "color": "#a050a0",
-      "ingredient": true
+      "ingredient": true,
+      "icon": "px:thornberry"
     },
     "snail": {
       "name": "Sewer Snails",
       "dungeon": "underways",
       "color": "#a0a070",
-      "ingredient": true
+      "ingredient": true,
+      "icon": "px:snail"
     },
     "firesalt": {
       "name": "Fire Salt",
       "dungeon": "cinderdeep",
       "color": "#f08040",
-      "ingredient": true
+      "ingredient": true,
+      "icon": "px:firesalt"
     }
   },
   "buildings": {

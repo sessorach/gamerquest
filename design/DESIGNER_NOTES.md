@@ -2731,3 +2731,19 @@ The designer's list, all done:
 - **Focused panels are on (designer: "we can iterate on that if it's still a
   bit unwieldy").** The mirror, gear rack, storage chest, shelf and creel
   each open just their part; the bucket and gear stand open the whole page.
+- **Art: our own sprites, and the other Kenney packs (designer request, 2026-12-12).**
+  60 sprites drawn in the 1-Bit Pack's style live in `data/pixels.json` as text
+  grids ('#' lit). `loadSprites` draws them into new rows under the sheet, so a
+  data file names one as `"px:name"` and it tints like any other cell. Drawn:
+  all 29 catches (fish, rare fish, junk), all 22 supplies and ingredients, and
+  sewer rat, ember bat, frost wolf, wraith, bone golem and white stag. Six more
+  monsters that shared a sprite moved to unused sheet cells (kobold, drowned,
+  hollow seer, voidling, keeper, vault guard). Junk got its own colours.
+  The other Kenney packs couldn't be fetched (kenney.nl refuses automated
+  downloads). From what they hold: Tiny Dungeon, Tiny Town, Roguelike Indoors
+  and Micro Roguelike are full-colour, so they'd clash with the tinted 1-bit
+  look unless the whole game switched style. The audio packs (Interface
+  Sounds, RPG Audio, Impact Sounds, Music Jingles) don't have that problem and
+  are the real gain. Still worth drawing ourselves: townsfolk who share a
+  sprite, field buildings, room tiles (floors, rugs, windows).
+

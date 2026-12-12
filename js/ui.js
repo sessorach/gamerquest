@@ -95,7 +95,7 @@ function drawTown() {
   // Until you've opened build mode once, the town reminds you it's there.
   const buildTip = canBuild() && !s.seen?.build && !t.build && !t.room ? `Tobin's workshop is open. Press Build${touchy ? '' : ' (B)'} at the top to put up buildings in the fields south of town, or walk into his workshop for class buildings.` : '';
   $('log').innerHTML = t.msg || buildTip ? `<div class="big">${esc(t.msg || buildTip)}</div>` : '';
-  t.trophies = (s.fish?.wall || []).map(x => D.fishing.catches[x.id]?.color).filter(Boolean);
+  t.trophies = (s.fish?.wall || []).map(x => D.fishing.catches[x.id]).filter(Boolean);
   // Quest markers: a ! over whoever or whatever has something for you.
   t.marks = [];
   for (const f of t.folk) { const m = folkMark(f, s) || (f.fisher && fishOf(s).challenge?.done ? '?' : '') || (f.curator && anyToDonate(s) ? '?' : ''); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
@@ -442,7 +442,7 @@ function statFacts() {
 // your creel of rare fish to sell or mount, and the trophy wall.
 function fishLogHtml() {
   const s = G.save, f = fishOf(s), F = D.fishing, slots = wallSlots(s), m = nextMilestone(s);
-  const ic = (c, big) => `<img class="ficon${big ? ' big' : ''}" src="${iconURL(c.kind === 'junk' ? F.junkIcon : F.fishIcon, c.color || '#9c8e78')}" alt="">`;
+  const ic = (c, big) => `<img class="ficon${big ? ' big' : ''}" src="${iconURL(c.icon || (c.kind === 'junk' ? F.junkIcon : F.fishIcon), c.color || '#9c8e78')}" alt="">`;
   const bonus = c => Object.entries(c.run || {}).map(([k, v]) => runText(k, v)).join(', ');
   const wall = slots ? `<h3>Trophy wall <span class="muted">· ${f.wall.length} of ${slots}</span></h3>
     ${f.wall.length ? `<div class="fwall">${f.wall.map(x => { const c = F.catches[x.id]; return `<div class="trophy">${ic(c, 1)}<b>${esc(c.name)}</b><span class="muted small">${x.lb} lb</span><span class="good small">${esc(bonus(c))}</span><button class="chip" data-funmount="${esc(x.uid)}">Take down</button></div>`; }).join('')}</div>`
@@ -455,7 +455,7 @@ function fishLogHtml() {
     const n = f.counts[id] || 0;
     const where = c.spot ? ` · bites in ${esc(D.dungeons[{ grove: 'grove', sewer: 'underways', fen: 'fen' }[c.spot]]?.name || 'a dungeon')}` : '';
     if (!n) return `<li class="fnone">${ic({ kind: c.kind, color: '#4a443a' })} <span class="muted">${c.kind === 'rare' ? 'A rare fish you haven\'t caught' : 'Not caught yet'}${where}</span></li>`;
-    return `<li>${ic(c)} <b>${esc(c.name)}</b> <span class="muted small">× ${n}${c.lb ? ` · best ${f.best[id]} lb` : ''}</span><br><span class="muted small">${esc(c.desc)}</span></li>`;
+    return `<li>${ic(c)} <b>${esc(c.name)}</b> <span class="muted small">× ${n}${c.lb && f.best?.[id] ? ` · best ${f.best[id]} lb` : ''}</span><br><span class="muted small">${esc(c.desc)}</span></li>`;
   };
   const list = kind => Object.entries(F.catches).filter(([id, c]) => c.kind === kind && (!c.after || reached(s, c.after) || f.counts[id])).map(row).join('');
   const mods = rodMods(s), [baitNow] = baitOf(s);
@@ -465,7 +465,7 @@ function fishLogHtml() {
   const baitRow = `<h3>Bait</h3><div class="chips">${baits.map(([id, b]) => `<button class="chip ${baitNow === id ? 'on' : ''}" data-bait="${id}" title="${esc(b.desc)}">${esc(b.name)}${b.supply ? ` · ${s.supplies?.[b.supply] || 0}` : ''}</button>`).join('')}</div>
     <p class="muted small">${esc(F.baits?.[baitNow]?.desc || '')}${baitNow !== 'worms' ? ' Each cast uses one, and you go back to worms when they run out.' : ' Dungeon ingredients make better bait, once you have some.'}</p>`;
   return `<h3>Fish log</h3><p class="small">${f.total} fish and ${f.junk} ${f.junk === 1 ? 'piece' : 'pieces'} of junk so far, and ${s.supplies?.fish || 0} Fish in your supplies for the tavern.${m ? ` The Fisher has something for you at ${m.fish} fish.` : ''}</p>
-    <p class="muted small">Your rod: ${rod.length ? esc(rod.join(', ')) : 'plain, for now. Tobin can improve it.'}. When the float dips in the town pond, walk into it (or press Space) to strike for a bigger fish.</p>
+    <p class="muted small">Your rod: ${rod.length ? esc(rod.join(', ')) : 'plain, for now. Tobin can improve it'}. When the float dips in the town pond, walk into it (or press Space) to strike for a bigger fish.</p>
     ${baitRow}${creel}${wall}<h3>Fish</h3><ul class="flog">${list('fish')}</ul><h3>Rare fish</h3><ul class="flog">${list('rare')}</ul><h3>Junk</h3><ul class="flog">${list('junk')}</ul>`;
 }
 
@@ -560,10 +560,16 @@ function potionShelf() {
     <p class="muted small">You carry up to ${Object.keys(cons).map(id => `${potionCap(id)} ${cons[id].name}${potionCap(id) === 1 ? '' : 's'}`).join(', ')} into a dungeon, and top up from this shelf each time you set out.</p>
     ${supplyBox()}`;
 }
+// A supply's little picture, or a dot of its colour if the art hasn't loaded.
+function supIcon(id) {
+  const v = D.buildings.supplies[id], u = v && iconURL(v.icon, v.color);
+  return u ? `<img class="sicon" src="${u}" alt="">` : `<span class="dot" style="background:${esc(v?.color || '#888')}"></span>`;
+}
+
 // Building supplies, one kind from each dungeon.
 function supplyBox() {
   const s = G.save, rows = Object.entries(D.buildings.supplies).filter(([id]) => (s.supplies?.[id] || 0) > 0)
-    .map(([id, v]) => `<li><span class="dot" style="background:${esc(v.color)}"></span> ${esc(v.name)}: ${s.supplies[id]} <span class="muted">from ${esc(v.from || D.dungeons[v.dungeon]?.name)}</span></li>`);
+    .map(([id, v]) => `<li>${supIcon(id)} ${esc(v.name)}: ${s.supplies[id]} <span class="muted">from ${esc(v.from || D.dungeons[v.dungeon]?.name)}</span></li>`);
   return `<h3>Supplies</h3>${rows.length ? `<ul class="small">${rows.join('')}</ul>` : '<p class="muted small">None yet. Every dungeon drops its own.</p>'}
     <p class="muted small">For putting up buildings in town${canBuild() ? `: press Build${touchy ? '' : ' (<kbd>B</kbd>)'} outside` : ', once Tobin the carpenter has set up shop'}.</p>`;
 }
@@ -2165,7 +2171,7 @@ let bldTab = 'run';
 function buildBarHtml() {
   const s = G.save, bm = G.town.build, tap = touchy ? 'Tap' : 'Click';
   const sup = Object.entries(D.buildings.supplies).filter(([id]) => (s.supplies?.[id] || 0) > 0)
-    .map(([id, v]) => `<span class="sup"><span class="dot" style="background:${esc(v.color)}"></span>${esc(v.name)} <b>${s.supplies[id]}</b></span>`).join('');
+    .map(([id, v]) => `<span class="sup">${supIcon(id)}${esc(v.name)} <b>${s.supplies[id]}</b></span>`).join('');
   const head = `<div class="bldhead"><span><b class="gold">${s.gold}</b> gold</span>${sup || '<span class="muted">No supplies yet. Every dungeon drops its own.</span>'}</div>`;
   if (bm.sel || bm.moving) {
     const b = bm.moving && builtOne(bm.moving), id = bm.sel || b.id, d = defOf(id);
