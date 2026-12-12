@@ -2716,3 +2716,15 @@ The designer's list, all done:
   desk inside open the full list. The ? for the museum now sits over the
   building. The lower right of the cottage is left empty for later furniture
   (a crafting bench, say).
+- **The market is a room too.** Peg's three shelves (walking into one buys a
+  Health Potion, Mana Potion or Escape Scroll), her counter (the potions page),
+  and out back the forge, the smith (both open the smith's tab) and a display
+  stand with whatever he last made you. Without the forge, it stands cold and
+  faint, and the smith isn't there. Object names against the back wall now
+  sit on the wall above them, and mounted fish moved to the cottage's
+  right-hand wall.
+- **Focused furniture panels: on trial, off by default.** With
+  globalThis.GQ_FOCUS_PANELS set, the mirror, gear rack, storage chest, shelf
+  and creel open a small panel with just their part and an "Open the whole
+  cottage page" link; the bucket and gear stand keep the full page for
+  drag-to-equip. Waiting on the designer to decide if it's too cluttered.

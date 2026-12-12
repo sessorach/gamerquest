@@ -578,17 +578,21 @@ function renderRoom(cv, t, now) {
     }
     if (o.potions) { const p = G.save?.potions || {}; let i = 0;
       for (const [id, n] of Object.entries(p)) for (let k = 0; k < Math.min(n, 4); k++, i++) sprite(S.consumables[id], id === 'mana' ? '#6a9ae0' : id === 'escape' ? '#d8c8a0' : '#e05050', o.x + 0.05 + (i % 6) * 0.15, o.y - 0.3 - Math.floor(i / 6) * 0.2, ts * 0.3); }
+    if (o.stock) for (let i = 0; i < 3; i++) sprite(o.stock, o.stockColor, o.x + 0.08 + i * 0.28, o.y + 0.08, ts * 0.32);
+    if (o.show) { const c = D.sprites.gear[o.show.base]; sprite(c, D.gear.rarity[o.show.rarity]?.color || '#eadfcc', o.x + 0.2, o.y + 0.15, ts * 0.6); }
+    if (o.fire) { ctx.fillStyle = `rgba(255,140,40,${0.18 + 0.08 * Math.sin(now / 180)})`; const [fx, fy] = at(o.x, o.y); ctx.fillRect(fx - ts * 0.25, fy - ts * 0.25, ts * 1.5, ts * 1.5); }
     if (o.creel) for (let i = 0; i < Math.min(o.creel, 4); i++) sprite(D.fishing.fishIcon, '#f0c040', o.x - 0.1 + i * 0.25, o.y + 0.55, ts * 0.32);
-    const [cx] = at(o.x + 0.5, 0), [, by] = at(0, o.y + 1);
-    text(o.name, cx, by + 1, o.ghost ? '#8a7c68' : '#eadfcc', 0.24);
+    // Against the back wall, the name goes on the wall above; anywhere else, underneath.
+    const [cx] = at(o.x + 0.5, 0), top = o.y === 1, [, by] = at(0, top ? o.y : o.y + 1);
+    text(o.name, cx, top ? by - 1 : by + 1, o.ghost ? '#8a7c68' : '#eadfcc', 0.24, top ? 'bottom' : 'top');
   }
-  // Fish on your trophy wall hang on the cottage's back wall.
-  if (t.room === 'home') (G.save?.fish?.wall || []).forEach((f, i) => { const c = D.fishing.catches[f.id]; if (c) sprite(D.fishing.fishIcon, c.color, 8.2 + i * 0.7, 0.15, ts * 0.65); });
+  // Fish on your trophy wall hang on the cottage's right-hand wall.
+  if (t.room === 'home') (G.save?.fish?.wall || []).forEach((f, i) => { const c = D.fishing.catches[f.id]; if (c) sprite(D.fishing.fishIcon, c.color, t.w - 0.85, 1.9 + i * 0.75, ts * 0.65); });
   for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
   for (const k of t.marks || []) marker(ctx, k.m, k.x * ts - ox, k.y * ts - oy, ts);
   sprite(playerCell(), '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');
   if (t.say) bubble(ctx, t.say, (t.say.x + 0.5) * ts - ox, t.say.y * ts - oy, W);
-  return drawWipe(ctx, W, H, ts, t.p.x * ts - ox + ts / 2, t.p.y * ts - oy + ts / 2, now);
+  return drawWipe(ctx, W, H, ts, t.p.x * ts - ox + ts / 2, t.p.y * ts - oy + ts / 2, now) || (t.objs || []).some(o => o.fire);
 }
 
 // Screen wipes between town and dungeons, drawn over everything in screen

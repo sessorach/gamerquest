@@ -299,3 +299,4 @@ Settled the core design, then built a first playable dungeon run.
 - The Fisher's challenge: a rotating fishing goal that pays Fisher's Tokens, spent in his tackle box on Fish, bait, a lucky float, trophy plaques and a one-off ring.
 - The museum: Curator Ottilie's five wings of fish, junk, monster trophies, relics and supply heaps, 112 cases in all, with a run bonus for each wing half full and full, and a unique for finishing it.
 - Walk-in rooms: the cottage and the museum are rooms you walk around. Cottage furniture (loot bucket, gear stand, mirror, rack, chest, shelf, creel) opens its part of the cottage page, and the museum's glass cases fill up with what you donate.
+- The market is a walk-in room: walk into Peg's shelves to buy potions and scrolls, and the smith works the forge out back.

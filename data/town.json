@@ -82,7 +82,7 @@
         20
       ],
       "color": "#e0b060",
-      "blurb": "Where your gold goes. Potions and scrolls are up front. Out back, the smith will make you something for any slot you like, though what comes out is up to him."
+      "blurb": "Where your gold goes. Peg sells potions and scrolls at the front. Out back, the smith will make you something for any slot you like, though what comes out is up to him."
     },
     {
       "id": "board",
@@ -980,6 +980,39 @@
         "The Fisher thinks this is a waste of good fish. The Fisher is wrong."
       ],
       "room": "museum"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "sprite": [
+        30,
+        3
+      ],
+      "color": "#e0b060",
+      "name": "Peg",
+      "room": "market",
+      "lines": [
+        "Fifteen gold a potion, forty for a scroll. I don't haggle, and I don't do refunds on things you've drunk.",
+        "Walk into a shelf and I'll put one on your tab. Well, not a tab. Gold, now.",
+        "The smith out back makes things to order, except you don't get to choose the order."
+      ]
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "sprite": [
+        28,
+        1
+      ],
+      "color": "#e07a3a",
+      "name": "The smith",
+      "room": "market",
+      "needs": "forge",
+      "lines": [
+        "Name a slot and pay up. What comes out of the fire is between me and the fire.",
+        "I made a helmet once that was all brim. Sold it anyway.",
+        "Tobin fixed the forge, so I'm back. I'd thank him, but he'd only send a bill."
+      ]
     }
   ],
   "carpenter": {

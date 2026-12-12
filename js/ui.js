@@ -108,8 +108,9 @@ function drawTown() {
 }
 
 // ---- rooms you walk into (js/rooms.js): your cottage and the museum ----
+const FOCUS = new Set(['look', 'sets', 'saved', 'shelf', 'fish']);
 globalThis.GQ_MUSEUM_READY = anyToDonate; // the ? over the museum, from town.js
-const ROOM_HELLO = { home: 'Home. Your loot goes in the bucket.', museum: 'The museum. It smells of polish and pond water.' };
+const ROOM_HELLO = { home: 'Home. Your loot goes in the bucket.', museum: 'The museum. It smells of polish and pond water.', market: 'The market. Walk into a shelf to buy one.' };
 function enterRoom(id) {
   const out = G.town; out.msg = ''; out.say = null; townWalking = null;
   G.town = makeRoom(id, G.save, out);
@@ -131,16 +132,22 @@ function roomMove(t, x, y) {
   const o = objAt(t, x, y), c = caseAt(t, x, y), f = folkAt(t, x, y), confirm = t.confirm;
   t.msg = ''; t.say = null; t.confirm = null;
   if (t.rows[y]?.[x] === 'D') { leaveRoom(); return; }
+  const market = tab => { marketTab = tab; openPlace(D.town.places.find(p => p.id === 'market')); };
   if (f) {
     t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
     if (f.curator) openPlace(D.town.places.find(p => p.id === 'museum'));
+    if (t.room === 'market' && f.needs === 'forge') market('smith');
   } else if (o) {
     if (o.ghost) t.say = { x, y, name: o.name, text: o.ghost };
+    else if (o.buy) t.say = { x, y, name: o.name, text: buyOne(o.buy) };
+    else if (o.mtab) market(o.mtab);
     else if (o.says) t.say = { x, y, name: o.name, text: o.says };
     else if (o.page) openPlace(D.town.places.find(p => p.id === 'museum'));
     else if (o.tab) {
       if (['you', 'sets', 'look'].includes(o.tab)) homeLeft = o.tab; else homeRight = o.tab;
-      openPlace(D.town.places.find(p => p.id === 'home'));
+      const home = D.town.places.find(p => p.id === 'home');
+      // Focused panels (trial): small furniture opens just its own part, with no tabs.
+      openPlace(globalThis.GQ_FOCUS_PANELS && FOCUS.has(o.tab) ? { ...home, name: o.name, blurb: '', only: o.tab } : home);
     }
   } else if (c) roomCase(t, c, confirm);
   else if (!t.block[y * t.w + x] && x >= 0 && y >= 0 && x < t.w && y < t.h) t.p = { x, y };
@@ -157,6 +164,14 @@ function roomCase(t, c, confirm) {
   const s = G.save, res = donate(s, c.wing, c.id, Math.max(1, levelFor(s.totalXp)));
   if (res) { donated([res]); t.say = { x: c.x, y: c.y, name: c.name, text: 'Ottilie hurries over with a label.' }; }
 }
+// Peg's shelves: walking into one buys one.
+function buyOne(id) {
+  const s = G.save, c = D.items.consumables[id], have = s.potions[id] || 0;
+  if (s.gold < c.price) return `${c.price} gold each, and you've got ${s.gold}. You have ${have}.`;
+  s.gold -= c.price; s.potions[id] = have + 1; writeSave(s);
+  return `Bought one for ${c.price} gold. You have ${have + 1}, and you carry ${potionCap(id)} into a dungeon.`;
+}
+
 // Banners and a save after donating, from the museum page or a case.
 function donated(res) {
   const s = G.save, W = D.museum.wings, half = res.find(x => x.half), full = res.find(x => x.full), item = res.find(x => x.item);
@@ -297,7 +312,7 @@ function renderPlace() {
     hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
-  $('modal').className = PAGES.has(p.id) ? 'page' : '';
+  $('modal').className = PAGES.has(p.id) && !p.only ? 'page' : '';
   $('modal').innerHTML = `<div class="card place ${p.id}">
     <div class="place-head"><h2>${esc(p.name)}</h2>${p.id === 'hall' ? hallFacts() : ''}<span class="purse"><b>${G.save.gold}</b> gold</span><button id="closeplace">Leave <kbd>Esc</kbd></button></div>
     ${p.blurb ? `<p class="muted">${esc(p.blurb)}</p>` : ''}
@@ -579,6 +594,15 @@ function homeHtml() {
   if (!left.some(t => t[0] === homeLeft)) homeLeft = 'you';
   const right = [['stash', `Stash · ${s.stash.length}`], ...(vaultSize(s) ? [['saved', `Saved items · ${vault.length}`]] : []), ['shelf', 'Potions and supplies'], ...(hasRod(s) ? [['fish', `Fish · ${fishOf(s).total}`]] : [])];
   if (!right.some(t => t[0] === homeRight)) homeRight = 'stash';
+  const solo = place?.only;
+  if (solo) return `<div class="solo">${{
+    look: () => `<form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
+      <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>`,
+    sets: () => gearSetsHtml(),
+    saved: () => `${detailBox(homeDetail())}${tools}${chest}`,
+    shelf: () => potionShelf(),
+    fish: () => fishLogHtml(),
+  }[solo]()}<p class="muted small"><button class="link" data-hfull="1">Open the whole cottage page</button></p></div>`;
   const stashBody = `${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
       ${narrowed ? '' : sellAllHtml()}${vaultSize(s) ? '' : chest}`;
   return `<div class="hcols home">
@@ -1414,6 +1438,7 @@ $('modal').addEventListener('click', e => {
     if (homeSel && innerWidth <= 700) document.querySelector('.hdetail')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     return;
   }
+  if (b.dataset.hfull) { place = { ...D.town.places.find(p => p.id === 'home') }; renderPlace(); return; }
   if (b.dataset.hleft) { homeLeft = b.dataset.hleft; renderPlace(); return; }
   if (b.dataset.hright) { homeRight = b.dataset.hright; renderPlace(); return; }
   if (b.dataset.fmount) { mount(G.save, b.dataset.fmount); writeSave(G.save); refresh(); return; }

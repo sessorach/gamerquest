@@ -8,7 +8,7 @@ import { entries as museumEntries } from './museum.js';
 import { vaultSize, setLimit } from './gear.js';
 import { hasRod, fishOf } from './fishing.js';
 
-export const ROOMS = new Set(['home', 'museum']);
+export const ROOMS = new Set(['home', 'museum', 'market']);
 
 function shell(w, h, door) {
   const rows = [];
@@ -78,6 +78,24 @@ function museum(s, outside) {
   return finish('museum', rows, objs, cases, folk, outside, labels);
 }
 
-export function makeRoom(id, s, outside) { return id === 'home' ? cottage(s, outside) : museum(s, outside); }
+// The market: Peg's potion shelves and counter at the front, the smith's
+// forge out back. Walking into a shelf buys one; the counter and the smith
+// open the market page. The stand shows whatever the smith last made you.
+function market(s, outside) {
+  const rows = shell(13, 8, 6), C = D.sprites.consumables, forge = !!s.upgrades?.includes('forge');
+  const objs = [
+    { x: 2, y: 1, cell: [3, 7], color: '#a07850', name: 'Health Potions', buy: 'health', stock: C.health, stockColor: D.items.consumables.health.color },
+    { x: 4, y: 1, cell: [3, 7], color: '#a07850', name: 'Mana Potions', buy: 'mana', stock: C.mana, stockColor: D.items.consumables.mana.color },
+    { x: 6, y: 1, cell: [3, 7], color: '#a07850', name: 'Escape Scrolls', buy: 'escape', stock: C.escape, stockColor: D.items.consumables.escape.color },
+    { x: 4, y: 3, cell: [2, 7], color: '#8a6a48', name: 'Counter', mtab: 'shop' },
+    { x: 11, y: 1, cell: [6, 19], color: forge ? '#e07a3a' : '#6a5a50', name: 'Forge', mtab: 'smith', ...(forge ? { fire: true } : { ghost: 'A cold forge. Tobin could get it going again, and the smith would come back.' }) },
+  ];
+  const last = forge && [...(s.stash || []), ...Object.values(s.equip || {})].find(it => it?.uid === s.smithLast);
+  if (forge) objs.push({ x: 9, y: 4, cell: [2, 10], color: '#6a5a40', name: 'Display stand', mtab: 'smith', show: last || null });
+  const folk = D.town.folk.filter(f => f.room === 'market' && (!f.needs || s.upgrades?.includes(f.needs))).map(f => ({ ...f }));
+  return finish('market', rows, objs, [], folk, outside);
+}
+
+export function makeRoom(id, s, outside) { return id === 'home' ? cottage(s, outside) : id === 'market' ? market(s, outside) : museum(s, outside); }
 export const objAt = (t, x, y) => t.objs?.find(o => o.x === x && o.y === y);
 export const caseAt = (t, x, y) => t.cases?.find(c => c.x === x && c.y === y);
