@@ -445,72 +445,80 @@ function smithLastHtml(s, last) {
 
 function helpHtml() {
   return `<ul class="help">
-      <li><kbd>WASD</kbd> or the arrow keys move you, with <kbd>Q E Z C</kbd> for diagonals, or click (or tap) where you want to go.</li>
-      <li>Walk into an enemy to hit it. <kbd>1</kbd>–<kbd>8</kbd> use your abilities. <kbd>Space</kbd> waits a turn.</li>
-      <li><kbd>Enter</kbd> takes the stairs or prays at a shrine. To talk to someone, walk into them.</li>
+      <li><kbd>WASD</kbd> or the arrow keys move you, with <kbd>Q E Z C</kbd> for diagonals. You can also click or tap where you want to go.</li>
+      <li>Walk into an enemy to hit it, or into a person to talk to them. <kbd>1</kbd>–<kbd>${BAR_SIZE}</kbd> use the abilities on your bar, and <kbd>Space</kbd> waits a turn.</li>
+      <li><kbd>Enter</kbd> takes the stairs, the way home or a shrine when you're standing on one.</li>
       <li><kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll home.</li>
-      <li><kbd>B</kbd> opens your bag. Hold <kbd>F</kbd> to play on Auto.</li>
+      <li>In a dungeon, <kbd>B</kbd> opens your bag. In town it opens build mode, once Tobin the carpenter is set up.</li>
     </ul>
-    <p>Everything else is in the guide, under Menu${touchy ? '' : ' (<kbd>O</kbd>)'}.</p>`;
+    <p>New here? Clear the Goblin Warren, then talk to the Guard Captain by the market. Anyone with a ! over their head has something for you.</p>
+    <p>The guide in the Menu${touchy ? '' : ' (<kbd>O</kbd>)'} covers the rest, from Auto and Idle to building up the town.</p>`;
 }
 
 // The full guide, opened from the Menu.
 const andList = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`;
 function guideHtml() {
-  const cap = D.tuning.potionCap || {}, tl = D.talents, per = tl.perTier ?? 3;
-  const sec = (h, ps) => `<h3>${h}</h3>${ps.map(x => `<p>${x}</p>`).join('')}`;
-  return `<div class="guidetext">` + sec('Controls', [
-      'Move with <kbd>WASD</kbd> or the arrow keys, using <kbd>Q</kbd> <kbd>E</kbd> <kbd>Z</kbd> <kbd>C</kbd> for the diagonals, or click or tap where you want to go. Walking into an enemy attacks it and walking into a person talks to them. <kbd>1</kbd>–<kbd>8</kbd> use your abilities, and <kbd>Space</kbd> waits a turn.',
-      '<kbd>Enter</kbd> uses whatever you\'re standing on, whether that\'s the stairs down, the way home or a shrine. <kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll. <kbd>B</kbd> opens your bag. If the minimap, your objectives or the log are in the way, <kbd>N</kbd>, <kbd>J</kbd> and <kbd>L</kbd> fold them up, and <kbd>O</kbd> opens this menu.',
-      'On a phone, press and hold any button on the bar to see what it does.'])
+  const cap = D.tuning.potionCap || {}, tl = D.talents, per = tl.perTier ?? 3, T = D.tuning;
+  const pct = v => `${Math.round(v * 100)}%`;
+  const heads = [], sec = (h, ps) => { heads.push(h); return `<h3 id="g-${heads.length}">${h}</h3>${ps.map(x => `<p>${x}</p>`).join('')}`; };
+  const spellClasses = andList(Object.values(D.classes).filter(c => c.perLevel?.spell).map(c => `the ${c.name}`));
+  const body = sec('How it goes', [
+      `You go down a dungeon, come home with gold, gear and supplies, and spend them in town. Each dungeon drops its own supply. Tobin the carpenter turns supplies into buildings. Some of them open new classes, some make Auto and Idle better, and some sit in the fields and give every run a small bonus.`,
+      `A new dungeon usually takes a few tries by hand. Once you've outgrown it, Idle can farm it for you while you sort out your build. The next class is waiting in the next dungeon.`])
+    + sec('Controls', [
+      `Move with <kbd>WASD</kbd> or the arrow keys, or click or tap where you want to go. <kbd>Q</kbd> <kbd>E</kbd> <kbd>Z</kbd> <kbd>C</kbd> move diagonally. Walk into an enemy to attack it and into a person to talk to them. <kbd>1</kbd>–<kbd>${BAR_SIZE}</kbd> use the abilities on your bar, and <kbd>Space</kbd> waits a turn.`,
+      `<kbd>Enter</kbd> takes the stairs down, the way home or a shrine when you're standing on it. <kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll. In a dungeon <kbd>B</kbd> opens your bag; in town it opens build mode. <kbd>N</kbd>, <kbd>J</kbd> and <kbd>L</kbd> fold up the minimap, your objectives and the log. <kbd>O</kbd> opens this menu.`,
+      `On a phone, press and hold any button on the bar to see what it does.`])
     + sec('Auto and Idle', [
-      'None of this is there at the start. Tobin the carpenter builds each piece at his workshop, for supplies: a trail map for Auto, then a practice dummy for abilities, a potion belt, a tactics board for conditions, waymarkers for Idle and a signal bell for Repeat.',
-      'Hold <kbd>F</kbd>, or the Auto button, and the game plays for you. It fights whatever\'s in sight, explores, picks things up and heads for the stairs once the floor is done, and it stops the moment you let go.',
-      'Idle goes further. With Mode set to Idle in this menu, one tap plays the whole dungeon, stairs and the way home included, and it keeps going until you fall or press a key. Turn Repeat on as well and it goes straight back in for another run when it\'s done, which is how you farm a dungeon you\'ve outgrown.',
-      'Left alone, Auto only swings your weapon. Under Abilities in the menu you can give it a list to work down instead, and the settings next to it decide when it drinks a potion and when it gives up and reads an Escape Scroll.',
-      'How safe any of this is comes down to levels. Monsters above your level hit harder and take longer to kill, while ones below you go down easier, so idling a dungeon you\'ve only just cleared is a gamble. Five levels past its top, it\'s safe.'])
+      `None of this is there at the start. Tobin builds each piece at his workshop, under Adventuring, and each one needs the one before it: the trail map gives you Auto, then the practice dummy, potion belt and waymarkers build on it, and the tactics board and signal bell come last.`,
+      `Hold <kbd>F</kbd>, or the Auto button, and the game plays for you until you let go. It fights whatever it can see, explores, picks things up and heads for the stairs once the floor is done.`,
+      `With the waymarkers built, switch Mode to Idle on the Auto row above your bar. Then one tap plays the whole dungeon, stairs and the way home included, until you fall or press a key. With the signal bell you can turn Repeat on too, and Idle goes straight back in after every clear.`,
+      `Left alone, Auto only swings your weapon. The practice dummy lets you give it a list of abilities to work through, and the tactics board adds conditions to each one, like only under half Health. With the potion belt, you choose when it drinks and when it reads an Escape Scroll. All of these settings are in the Menu, and the Auto row has the quick ones.`,
+      `How safe Idle is depends on your level. Monsters above you hit harder and take longer to kill, so idling a dungeon you've only just cleared is a gamble. Once you're ${T.idleSafe ?? 5} levels past its top, you're safe there.`])
     + sec('Health and mana', [
-      'Health doesn\'t come back on its own. Everything you get back comes from potions, heals and a handful of talents.',
-      'Mana comes back a little each time you go down the stairs or level up, and the rest is what engine classes are for. A Warrior gets mana from being hit, a Rogue from killing things up close, and an Esotericist from using abilities it hasn\'t used lately. Staves and a few abilities give a little too. Waiting never does.',
-      'Guard takes hits before your Health does.'])
+      `Health doesn't come back while you stand around. Each flight of stairs gives back ${pct(T.stairsHeal)} of your Health and ${pct(T.stairsMana)} of your mana, a shrine fills both, and the rest comes from potions, heals and a few talents.`,
+      `Engine classes make mana. A Warrior gets it from being hit, a Rogue from killing things up close, and an Esotericist from using abilities it hasn't used lately. Staves and a few abilities give a little too. Waiting never does.`,
+      `Guard takes hits before your Health does.`])
     + sec('Fighting', [
-      'Armor knocks a share off every hit you take, up to 60%. It does less against monsters above your level. Whatever your armor, every hit does at least 1.',
-      `Anything that does its own damage instead of swinging your weapon is a Spell, and its tooltip says so. Boosts to spells apply to those. Spell power is a stat of its own that you get from gear and from levels in ${andList(Object.values(D.classes).filter(c => c.perLevel?.spell).map(c => `the ${c.name}`))}, and it adds to Spells as well as to any heal, Guard or Burning an ability gives.`,
-      'A Burning enemy takes damage every turn until the fire goes out, and a dazed one loses its next turn. Rooted enemies can\'t move, though they\'ll still hit you if you\'re standing next to them. Bleeding takes a little Health every turn for a few turns.',
-      'Elites have a name, a couple of special powers and a few followers of their own kind. Short of the boss, they\'re the toughest thing on a floor, and they drop better loot to match.'])
+      `Armor knocks a share off every hit you take, up to ${pct(T.armorCap)}, and less against monsters above your level. Every hit does at least 1.`,
+      `An ability that does its own damage instead of swinging your weapon is a Spell, and its tooltip says so. Spell power comes from gear and from levels in ${spellClasses}. It adds to every Spell and to any heal, Guard or Burning an ability gives. Spell damage from gear and talents makes Spells hit harder, but doesn't touch heals.`,
+      `A Burning enemy takes damage every turn until the fire goes out. A dazed one loses its next turn. A Rooted enemy can't move, but it'll still hit you if you're next to it. Bleeding takes a little Health every turn for a few turns.`,
+      `Elites have a name, a couple of special powers and a few followers of their own kind. Short of the boss, they're the toughest thing on a floor, and they drop better loot and a bundle of supplies.`])
     + sec('Gear', [
-      'You can change gear for free whenever your bag is open. Nothing in the dungeon moves until you close it.',
-      'You may put a spare one-handed weapon in your off hand. If you do, every basic attack and weapon ability hits twice, the second time with the off hand for 40% of its damage. Each hit rolls its own crit, but armor counts against each one as well, so two small hits do less to a well-armored enemy than one big one.',
-      'A two-handed weapon takes both hands. Greataxes and mauls land one much bigger hit, staves are for casters, and a tome in the off hand is a smaller dose of what a staff does. A bow turns your basic attack into a shot at any enemy you can see within range, as long as no wall or bush is in the way.',
-      'Gear comes as normal, magic, rare or unique. The smith at the market (once Tobin has his forge going again) doesn\'t keep a shelf. You pick a slot and pay, and he brings out whatever he\'s got for it, at the same price every time and with better odds than a drop.',
-      'Monsters carry the loot. Nothing waits on the floor but gold, so a monster you walk past takes whatever it had with it.',
-      'Some magic gear finds you more gold, more XP or better drops. Tobin the carpenter can fit out your cottage to keep track of it all: a chest for Saved items, which are never sold, shelves to sort your gear, a lens to find everything with a given stat, and a rack for gear sets, say one for fighting and one for farming gold, that you swap between in one click.',
-      'Gold buys potions and the smith\'s gambles, and the Guild Hall\'s teachers want a lot of it. Later on, Tobin sells deeds to more land south of town, and once he\'s built the enchanter\'s bench, the smith reworks bonuses on your gear for a price that climbs each time. If you\'re short, the Underways has more coin lying about than anywhere else.'])
+      `You can change gear for free whenever your bag is open. Nothing in the dungeon moves until you close it.`,
+      `Monsters carry the loot, and they drop it when they die. Only gold lies on the floor, so a monster you walk past keeps whatever it had.`,
+      `Gear comes as normal, magic, rare or unique. Some magic gear finds you more gold, XP or better drops, which is worth a gear set of its own for farming.`,
+      `A spare one-handed weapon can go in your off hand. Then every basic attack and weapon ability hits twice, the second time for ${pct(D.gear.offhandWeaponShare)} of the off hand's damage. Armor counts against each hit, so two small hits do less to a well-armored enemy than one big one.`,
+      `A two-handed weapon takes both hands. Greataxes and mauls hit much harder, staves suit casters, and a tome in the off hand is a smaller dose of what a staff does. A bow shoots any enemy you can see within range, as long as no wall or bush is in the way.`,
+      `Once Tobin has the forge going, the smith at the market will make you something for any slot. You pick the slot and pay, and he brings out whatever he's got, with better odds than a drop. Later on he can rework one bonus on an item you've equipped, for a price that goes up each time.`])
     + sec('Classes', [
-      'The Adventurer is always with you and its level is your character level. The other classes come from two places. Each dungeon has one to earn, usually through a quest from someone in town, and a few teachers will take you on for a price once you\'ve put up a building for them. You get a class slot for each of your first three dungeon clears, and you choose what goes in them at the training hall.',
-      'XP is split evenly between the classes in your slots, while your character level gets all of it. A class learns new abilities as it levels up, and you choose which ones go on your bar.'])
+      `The Adventurer is always with you, and its level is your character level. On top of it you get a class slot for each of your first three dungeon clears, and you choose what goes in them at the training hall.`,
+      `New classes come from Tobin's buildings. Most of the class buildings bring a teacher to town, and the teacher's quest sends you to the next dungeon. Do it and the class is yours. Tobin lists them in the order you'll reach them, under In town. A few classes come from the Guild Hall instead, and those teachers want gold.`,
+      `XP is split evenly between the classes in your slots, and your character level gets all of it. A class learns new abilities over its first 40 levels or so. You can fit ${BAR_SIZE} on your bar.`])
     + sec('Talents', [
-      `Talent points start at character level ${tl.firstLevel} and keep coming until you have ${tl.maxPoints} at level ${D.tuning.maxLevel}. They all come out of one pool, which you spend in the Adventurer's tree and in the trees of whatever classes are in your slots.`,
-      `Each tree has 7 tiers. To open a tier you need ${per} points spent per tier above it in that tree, so ${per} for tier 2 and ${6 * per} for tier 7, and the class has to be at the level the tier shows. Every tier past the first comes with a milestone talent that's free the moment it opens. Tier 7's is the capstone, and a class's capstone tier also needs its capstone trial, which its teacher offers once that class's lot in town is at its third level.`,
-      'The milestones in tiers 4 and 5 are the ones that change how you play. Most of them work with every class you have, so a Warrior\'s Blood Price will pay for a Mage\'s spells.',
-      `${tl.maxPoints} points take one tree to its capstone with plenty left over, but never two. ${per} points in a class gets you its first milestone, and that alone is often reason enough to bring it along. Changing talents is free in town.`])
+      `Talent points start at character level ${tl.firstLevel}, and you have ${tl.maxPoints} by level ${T.maxLevel}. They come from one pool, which you spend in the Adventurer's tree and in the trees of the classes in your slots.`,
+      `Each tree has 7 tiers. A tier opens once you've spent ${per} points per tier above it in that tree, so ${per} for tier 2 and ${6 * per} for tier 7, and the class is at the level the tier shows. Every tier past the first has a milestone talent that's free as soon as it opens. Tier 7's is the capstone, which also needs the class's capstone trial. Its teacher offers that once the class's building in town is at its third level.`,
+      `The milestones in tiers 4 and 5 are the ones that change how you play. Most of them work for every class you have, so a Warrior's Blood Price will pay for a Mage's spells.`,
+      `${tl.maxPoints} points take one tree to its capstone with plenty left over, but never two. Even ${per} points in a class gets you its first milestone. That can be reason enough to bring it along. Changing talents is free in town.`])
     + sec('Dungeons', [
-      'Each dungeon is a few floors deep with a boss at the bottom. Beat the boss and the dungeon is cleared, and the next one opens up.',
-      'Expect a new dungeon to take a couple of tries. When a run is going badly, read an Escape Scroll and go home with what you\'ve found, which works as long as no enemies are in sight. When it keeps going badly, a few runs in an earlier dungeon will level you up and find you better gear.',
-      'If you fall, the gold, gear, supplies and quest items from that run are lost. You keep your XP. Quests and jobs keep their progress too.'])
+      `The first three dungeons are a few floors each. After that they get much longer, which is where Idle earns its keep. There's a boss at the bottom of each one, and beating it clears the dungeon and opens the next.`,
+      `When a run's going badly, read an Escape Scroll and go home with what you've found. It works as long as no enemy can see you. If it keeps going badly, run an earlier dungeon a few times for levels and gear.`,
+      `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`])
     + sec('Town', [
-      `Your cottage holds your gear and your spare potions. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest wait on the shelf to top you up the next time you head out. Anything you find on a run, you keep.`,
-      'The training hall is where you set up your classes, your ability bar and your talents. The market has potions, and the smith once his forge is lit. Once Tobin the carpenter has put one up, the job board next to it has hunts and clearing jobs that pay gold and XP. Anyone with a ! over their head wants something from you.'])
+      `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home.`,
+      `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`])
     + sec('Building', [
-      'Every dungeon drops a supply of its own, Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out lists which. Now and then an ordinary monster drops some, but elites and bosses carry a bundle each, so they\'re worth hunting. Supplies come home with you like gold does, which means a fall loses them too.',
-      `Once Tobin the carpenter has set up shop, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town to put up buildings on the grass. They cost supplies, not gold. You can have as many gardens, Wells, Lanterns, shops and sheds as you like; room in the fields is the limit, and Tobin sells more land. The bigger buildings are one of a kind.`,
-      'What stands on the eight tiles around a building changes how well it works. A Well speeds up the gardens beside it, a Lantern helps anything, and a noisy Salvager slows gardens down. While you\'re placing one, the map shows where it fits and how well it would work there.',
-      'Your own buildings go out in the fields south of town, where trees and a pond get in the way. You can pick one up and move it for free whenever you like, but you can\'t take it down, so think before you build a fifth garden.',
-      'The town proper has its own lots, one for each class: the barracks, the library, the chapel, the forge, the old oak, the Guild Hall and the rest. Tobin builds those at his workshop. Each one brings that class\'s teacher if they\'re not in town already, and gives you a small bonus for as long as it stands.',
-      'Every lot can be built up twice more. The second level costs a stack of that class\'s own dungeon supply and some gold, and doubles the bonus. The third costs more, plus Relics from the Deepvault and Void Shards from the Hollow Gate, triples the bonus, and gets the teacher to offer the class\'s capstone trial: a clear of the Hollow Gate with a condition attached.',
-      'Each time you come home from a run, however it ended, the town does its work. Gardens grow potions, and the Counting House pays interest. Some buildings change your runs a little: each Training Dummy adds 0.5% XP, each Money Changer 0.5% gold, each Scavenger\'s Shed 1% supplies and each Charm Seller 0.5% magic find. With Bait Pits you meet more monsters on every floor, and with Trophy Walls more elite packs. Each of these helps one of the others when they stand side by side, so laying out a field is a small puzzle. Every copy costs more than the last, and two the same side by side work a little worse. A few change how you play: with a Training Yard your benched classes earn XP, with a Watchtower an Idle Repeat chain carries on past a fall, and the Guild Hall has teachers for classes you won\'t find in any dungeon.'])
+      `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
+      `Tobin's workshop has four tabs. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has deeds and the like, and Your cottage has storage, sorting and gear sets. Whatever needs a supply from a dungeon you can't reach yet is listed under Later, and a green edge marks anything you can afford right now.`,
+      `For everything else, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town. Your buildings go in the fields south of town, where trees and a pond get in the way. Tobin sells deeds to more land further south.`,
+      `Most field buildings give every run a small bonus. Each Training Dummy adds 0.5% XP, each Money Changer 0.5% gold, each Scavenger's Shed 1% supplies and each Charm Seller 0.5% magic find. With Bait Pits you meet more monsters on every floor, and with Trophy Walls more elite packs. Gardens and the Herbalist brew potions every few trips home. A few one-of-a-kind buildings change how you play, like the Training Yard, which gives your benched classes some XP.`,
+      `Where you put a building matters. What stands on the eight tiles around it changes how well it works: a Lantern helps anything, a Well speeds up gardens, and most bonus buildings help one other kind. Two of the same side by side work a little worse, and each copy costs more than the last, so a good field mixes things up. While you're placing one, the map shows how well it would work there.`,
+      `You can pick up and move a building for free whenever you like, but you can't take it down, so think before you build a fifth garden.`,
+      `Class buildings can be built up twice more. The second level costs a stack of the class's dungeon supply and some gold, and doubles the building's bonus. The third costs more, plus Relics from the Deepvault and Void Shards from the Hollow Gate. It triples the bonus, and the teacher offers the class's capstone trial.`])
     + sec('Saving', [
-      'The game saves in town and whenever a run ends. Close it partway through a dungeon and that run is gone, along with anything you found in it. Tobin\'s travel journal changes that: with it, the run is saved at every flight of stairs and whenever you close the game, and you pick up where you left off. To switch characters or delete one, use Save slots in town.']) + `</div>`;
+      `The game saves in town and when a run ends. If you close it partway through a dungeon, that run is gone, along with anything you found in it. With Tobin's travel journal, the run is saved at every flight of stairs and when you close the game, and you pick up where you left off. To switch characters or delete one, use Save slots in town.`]);
+  // A row of links to each section, since the guide is long.
+  return `<div class="chips gjump">${heads.map((h, i) => `<button class="chip" data-gjump="g-${i + 1}">${h}</button>`).join('')}</div><div class="guidetext">${body}</div>`;
 }
 
 function itemHtml(it, buttons = '', note = '') {
@@ -2226,6 +2234,7 @@ $('modal').addEventListener('click', e => {
   if (!settingsOpen) return;
   const b = e.target.closest('button');
   if (b?.id === 'closesettings' || e.target.id === 'modal') { closeSettings(); return; }
+  if (b?.dataset.gjump) { document.getElementById(b.dataset.gjump)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
   if (b?.dataset.mtab) { menuTab = b.dataset.mtab; guideOpen = false; renderSettings(); $('modal').scrollTop = 0; return; }
   if (b?.id === 'backmenu') { guideOpen = false; abOpen = false; menuTab = 'auto'; renderSettings(); return; }
   if (b?.id === 'openautoabs') { abOpen = true; renderSettings(); return; }

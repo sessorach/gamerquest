@@ -2582,3 +2582,11 @@ The designer's list, all done:
   dungeon you've opened but not cleared is tagged Next with the green edge;
   dungeons with taken jobs say "N jobs here"; locked dungeons sit under a
   dashed "Later" line.
+- **Signpost and guide rewrite (designer request).** Both are now checked
+  against the code rather than written from memory. The guide's numbers that can
+  drift (bar size, stairs heal and mana, armor cap, off-hand share, potion caps,
+  idle-safe gap, talent points) are read from the data, so they stay true when
+  tuning changes. New sections: "How it goes" (the loop in two paragraphs) and a
+  rewritten "Building" (supplies, Tobin's four tabs, the build bar, placement,
+  moving but not taking down, lot levels). The Bait Pit no longer says to take
+  it down: buildings can be moved, not removed.
