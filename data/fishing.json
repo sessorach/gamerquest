@@ -491,5 +491,122 @@
       "wait": 0.6,
       "desc": "They wriggle, so the fish come quickly."
     }
+  },
+  "challenge": {
+    "every": 3,
+    "note": "The Fisher's challenge: one at a time. It changes every 'every' trips home if you haven't done it; hand in a finished one and he sets the next straight away. Types: count (n of one pond fish), heavy (one pond fish over a weight: 'over' is the share of its weight range), rare (any rare fish), junk (n pieces of junk), spot (n catches at one dungeon's spot, once that dungeon is open), bait (n fish caught on dungeon bait), strike (n strikes in the pond). Rewards: tokens, gold and Fish.",
+    "types": [
+      {
+        "type": "count",
+        "weight": 3,
+        "n": [
+          4,
+          8
+        ],
+        "tokens": 1,
+        "gold": 60,
+        "fish": 5
+      },
+      {
+        "type": "heavy",
+        "weight": 2,
+        "over": 0.75,
+        "tokens": 2,
+        "gold": 100,
+        "fish": 5
+      },
+      {
+        "type": "rare",
+        "weight": 1,
+        "n": [
+          1,
+          1
+        ],
+        "tokens": 3,
+        "gold": 150,
+        "fish": 0
+      },
+      {
+        "type": "junk",
+        "weight": 2,
+        "n": [
+          3,
+          6
+        ],
+        "tokens": 1,
+        "gold": 80,
+        "fish": 0
+      },
+      {
+        "type": "spot",
+        "weight": 2,
+        "n": [
+          2,
+          4
+        ],
+        "tokens": 2,
+        "gold": 200,
+        "fish": 8
+      },
+      {
+        "type": "bait",
+        "weight": 1,
+        "n": [
+          3,
+          6
+        ],
+        "tokens": 2,
+        "gold": 100,
+        "fish": 5
+      },
+      {
+        "type": "strike",
+        "weight": 2,
+        "n": [
+          3,
+          6
+        ],
+        "tokens": 1,
+        "gold": 60,
+        "fish": 5
+      }
+    ]
+  },
+  "tokenShop": {
+    "crate": {
+      "name": "Crate of fish",
+      "cost": 1,
+      "desc": "25 Fish for the tavern, from the Fisher's own keepnet.",
+      "give": {
+        "fish": 25
+      }
+    },
+    "baitbox": {
+      "name": "Box of odd bait",
+      "cost": 2,
+      "desc": "6 of a random dungeon ingredient. Don't ask where he got them.",
+      "bait": 6
+    },
+    "float": {
+      "name": "Lucky float",
+      "cost": 3,
+      "desc": "Rare fish bite twice as often for your next 15 casts, wherever you fish.",
+      "luck": 15
+    },
+    "plaque": {
+      "name": "Trophy plaque",
+      "cost": 8,
+      "desc": "Room for one more fish on your trophy wall. He'll sell you three, at most.",
+      "plaque": 1,
+      "max": 3,
+      "needs": "wall"
+    },
+    "lure": {
+      "name": "The Fisher's Lucky Lure",
+      "cost": 15,
+      "desc": "A ring he's worn for forty years. He says it's lucky. He's never said for whom.",
+      "unique": "luckylure",
+      "once": true
+    }
   }
 }

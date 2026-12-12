@@ -23,7 +23,7 @@ function opt(key) {
 }
 const opts = () => Object.fromEntries(Object.keys(settings).map(k => [k, opt(k)]));
 let settingsOpen = false;
-import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare, rodMods, baitOf, setBait } from './fishing.js';
+import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare, rodMods, baitOf, setBait, challenge, challengeLeft, challengeText, claimChallenge, whyNotToken, buyToken } from './fishing.js';
 import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial } from './cooking.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
@@ -94,7 +94,7 @@ function drawTown() {
   t.trophies = (s.fish?.wall || []).map(x => D.fishing.catches[x.id]?.color).filter(Boolean);
   // Quest markers: a ! over whoever or whatever has something for you.
   t.marks = [];
-  for (const f of t.folk) { const m = folkMark(f, s); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
+  for (const f of t.folk) { const m = folkMark(f, s) || (f.fisher && fishOf(s).challenge?.done ? '?' : ''); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
   for (const p of D.town.places) {
     if (!placeBuilt(p, s)) continue;
     const m = placeMark(p, s) || (p.id === 'board' ? boardMark(s) : '');
@@ -147,7 +147,7 @@ function townMove(dx, dy) {
     refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
     if (f.greet) { t.refolk = true; t.msg += ` ${f.name} will see you at his workshop, by the market.`; } // he goes once you step away
   }
-  else if (f?.fisher && hasRod(G.save)) t.say = { x: f.x, y: f.y, name: f.name, text: fisherLine(t, f) };
+  else if (f?.fisher && hasRod(G.save)) { challenge(G.save); t.say = { x: f.x, y: f.y, name: f.name, text: fisherLine(t, f) }; openPlace({ id: 'fisher', name: 'The Fisher', blurb: 'An old man on an upturned bucket, who has been fishing this pond since before the town had a name.' }); }
   else if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
   else if (t.rows[y]?.[x] === '~') castAt(t, x, y);
   else if (townWalkable(t, x, y)) t.p = { x, y };
@@ -186,6 +186,7 @@ function fishLand(t, f, struck = false) {
     banner(`Rare catch: ${c.name}`, `Sell it to the Fisher for ${c.sell} gold, or hang it on your wall.`, c.color);
   } else t.msg = `${struck ? 'You strike! ' : ''}${r.double ? `Two on one line! You catch a pair of ${c.name}, the bigger one ${r.lb} lb` : `You catch a ${r.lb} lb ${c.name}`}${r.best && fishOf(s).counts[r.id] > 1 ? ', your biggest yet' : ''}. (+${r.fish} Fish)`;
   if (r.bait !== 'worms' && !baitOf(s)[1].supply && fishOf(s).bait !== 'worms') t.msg += ` That was the last of your ${D.fishing.baits[r.bait].name}, so it's worms again.`;
+  if (r.challenge) { t.msg += " That's the Fisher's challenge done. Go and tell him."; banner("Fisher's challenge done", `Walk into the Fisher for ${r.challenge.tokens} token${r.challenge.tokens > 1 ? 's' : ''} and your reward.`, '#a8c0d0'); }
   if (r.milestone) {
     const fisher = t.folk.find(x => x.fisher);
     if (fisher) t.say = { x: fisher.x, y: fisher.y, name: fisher.name, text: r.milestone.says };
@@ -227,7 +228,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) ? 'page' : '';
@@ -388,6 +389,27 @@ function fishLogHtml() {
 }
 
 // Hilde's special: a menu meal made with one rare fish, at twice the bonus. Or she buys the fish.
+// The Fisher's page: his milestones, this week's challenge and his token shop.
+function fisherHtml() {
+  const s = G.save, f = fishOf(s), c = challenge(s), m = nextMilestone(s), left = challengeLeft(s);
+  const reward = [`${c.tokens} token${c.tokens > 1 ? 's' : ''}`, `${c.gold} gold`].concat(c.fish ? `${c.fish} Fish` : []).join(', ');
+  const ch = `<h3>His challenge <span class="muted">· ${c.done ? 'done' : `changes in ${left} trip${left === 1 ? '' : 's'} home`}</span></h3>
+    <div class="quest ${c.done ? 'ready' : ''}"><b>${esc(challengeText(c))}</b>
+      <div class="fbar"><i style="width:${Math.round(100 * c.have / c.need)}%"></i></div>
+      <p class="small">${c.have} of ${c.need} · Reward: ${esc(reward)}</p>
+      ${c.done ? '<button data-fclaim="1">Hand it in</button>' : '<p class="muted small">"Do that and I\'ll make it worth your while. Leave it and I\'ll think of something else."</p>'}</div>`;
+  const shop = Object.entries(D.fishing.tokenShop).map(([id, it]) => {
+    const why = whyNotToken(s, id), gone = it.once && f.bought?.includes(id);
+    if (gone) return '';
+    return `<div class="quest ${why ? '' : 'ready'}"><b>${esc(it.name)}</b> <span class="muted small">· ${it.cost} token${it.cost > 1 ? 's' : ''}${it.max ? ` · ${f.plaques || 0} of ${it.max} bought` : ''}</span>
+      <p class="muted small">${esc(it.desc)}</p><button data-ftoken="${esc(id)}" ${why ? `disabled title="${esc(why)}"` : ''}>Buy</button></div>`;
+  }).join('');
+  const luck = f.luck > 0 ? ` Your lucky float has ${f.luck} cast${f.luck === 1 ? '' : 's'} left.` : '';
+  return `<p class="small">${f.total} fish caught${f.challenges ? `, ${f.challenges} challenge${f.challenges === 1 ? '' : 's'} done` : ''}. ${m ? `Next gift at ${m.fish} fish: ${esc(m.name)}.` : 'You\'ve had every gift he has.'}${luck}</p>
+    ${ch}<h3>His tackle box <span class="muted">· you have ${f.tokens || 0} Fisher's Token${f.tokens === 1 ? '' : 's'}</span></h3>
+    <div class="quests">${shop}</div>`;
+}
+
 function hildeSpecialHtml() {
   const s = G.save, sp = special(s);
   if (!sp) return '';
@@ -638,6 +660,7 @@ function guideHtml() {
       `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home.`,
       `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
       `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done. Tobin can improve your rod, and in your cottage's Fish tab you can pick a dungeon ingredient as bait. When the float dips in the town pond, walk into it or press Space to strike for a heavier fish and a better shot at a rare one.`,
+      `Once you have a rod, walking into the Fisher opens his page. He always has one challenge going, like five Bronze Bream, a Pike over a certain weight or a few catches at a dungeon spot. A finished challenge shows a ? over his head: hand it in for Fisher's Tokens, a little gold and some Fish, and he sets the next one straight away. If you leave a challenge, he swaps it for another after a few trips home. He spends tokens on crates of Fish, boxes of dungeon bait, a lucky float that doubles your rare odds for a while, extra trophy plaques and one ring he's very fond of.`,
       `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey. Monsters in the first six dungeons also start dropping ingredients for her, like Goblin Peppers in the Warren and Cave Crabs in Greyvein. A meal gives your next few runs a bonus, like more XP or more Health. Tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Every few trips she also has a special: a meal made with one particular rare fish, at twice the bonus. Bring her the fish, or sell it to her for twice what the Fisher pays. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer.`])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
@@ -1303,6 +1326,12 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.hleft) { homeLeft = b.dataset.hleft; renderPlace(); return; }
   if (b.dataset.hright) { homeRight = b.dataset.hright; renderPlace(); return; }
   if (b.dataset.fmount) { mount(G.save, b.dataset.fmount); writeSave(G.save); refresh(); return; }
+  if (b.dataset.fclaim) { const c = claimChallenge(G.save); if (c) { writeSave(G.save); refresh(`"Not bad." He hands over ${c.tokens} token${c.tokens > 1 ? 's' : ''} and ${c.gold} gold${c.fish ? `, and ${c.fish} Fish from his keepnet` : ''}, then thinks up the next one.`); } return; }
+  if (b.dataset.ftoken) {
+    const o = buyToken(G.save, b.dataset.ftoken, Math.max(1, levelFor(G.save.totalXp)));
+    if (o) { writeSave(G.save); refresh({ crate: 'He drags a crate of fish out from under his bucket.', baitbox: `A box of ${o.supply ? supplyName(o.supply) : 'bait'}. You don't ask.`, float: 'A float painted with a tiny eye. It seems to be watching the water.', plaque: 'A trophy plaque. There\'s room for one more fish on your wall.', lure: 'He twists the ring off his finger and drops it in your hand. "Don\'t lose it."' }[o.id]); }
+    return;
+  }
   if (b.dataset.fsell) { const g = sellRare(G.save, b.dataset.fsell); writeSave(G.save); refresh(`The Fisher gives you ${g} gold for it.`); return; }
   if (b.dataset.special) { if (cookSpecial(G.save)) { writeSave(G.save); refresh('Hilde brings out her special, and looks very pleased with herself.'); } return; }
   if (b.dataset.sellspecial) { const g = sellSpecial(G.save); if (g) { writeSave(G.save); refresh(`Hilde pays you ${g} gold for it, and hides it in the cold room.`); } return; }

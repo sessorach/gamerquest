@@ -146,3 +146,71 @@ Built (see DESIGNER_NOTES). Ideas left over:
   fish.
 - Hilde's requests: a rotating "special" that pays double if you bring a rare
   ingredient.
+
+## Crafting and more town subsystems (designer, 2026-12-12)
+
+The designer wants crafting in the spirit of cozy farming and life sims, and
+"as many subsystems as possible" layered on the base building. These are
+drafts, not built. They take the genre's ideas, not any one game's look,
+names or systems wholesale.
+
+### Crafting
+
+- **Workbench and recipes.** Tobin builds a workbench. You learn recipes by
+  finding them (dungeon chests, found jobs, the Fisher's and Hilde's rewards,
+  townsfolk you've helped) and keep them in a recipe book in the cottage.
+- **What you make.** Things for the town and the cottage, not gear that beats
+  drops: fences, paths, lamps, benches and flower beds for the fields; rugs,
+  shelves and trophy cases for the cottage; bait, potions and bombs for runs.
+- **Decor that does something.** Each piece has a small "comfort" or "charm"
+  value. Town charm totals unlock things (a festival, a visiting merchant, a new
+  townsperson) and adds a tiny bonus, so decorating isn't only cosmetic.
+- **Processing chains.** Raw supplies become refined ones over trips home:
+  Timber into Planks at a sawpit, Ore into Ingots at a smelter, Fish into
+  Smoked Fish. Higher Tobin upgrades and late recipes want the refined kind.
+- **Tool upgrades.** A rod, a pickaxe for ore nodes in caves, an axe for trees
+  in the fields, a net for insects in the Grove. Each tool has levels, like the
+  rod has now.
+
+### Town life
+
+- **Townsfolk friendship.** Gifts and finished favours raise a heart meter
+  with each named townsperson. Hearts unlock their recipes, discounts, a
+  personal quest line and, at the top, a small permanent perk.
+- **Collections and a museum.** A curator who wants one of every fish, rare
+  item, junk, monster trophy and unique. Donations fill the wings, and a full
+  wing pays a reward.
+- **Bestiary.** Kill counts per monster unlock its entry, then a small damage
+  bonus against it, then a cosmetic trophy.
+- **Seasons and weather.** A season changes every N trips. Each season has its
+  own fish, crops, festival and a dungeon modifier (frost in winter: slower
+  monsters, slippery floors).
+- **Festivals.** A short event every season: a fishing derby (biggest catch
+  wins), a harvest fair (best crop), a monster-hunt night (an elite rush in a
+  chosen dungeon). They pay festival tokens for cosmetics.
+- **Farm plots.** Crops on a growth timer counted in trips home: plant, water
+  (a Well nearby), harvest. Crops feed the tavern and festival contests.
+- **A pet.** A dog or cat that lives at the cottage, levels up from walks
+  (runs), and fetches a small daily gift.
+- **Mail.** Townsfolk send letters between runs: thank-you notes with gifts,
+  requests that become small quests, and Tobin's bills.
+
+### From idle games
+
+- **Prestige ("Retire and pass the torch").** Late on, retire your character
+  for a permanent currency that buys global bonuses, and start a new
+  adventurer in the same town. The town and collections stay.
+- **Expeditions.** Send benched classes or townsfolk on timed errands to
+  cleared dungeons; they come back after a few of your own runs with supplies.
+- **Achievements board.** Hundreds of small goals ("catch 500 junk") with a
+  tiny bonus each, shown in the town hall.
+- **Daily and weekly goals.** A board of three small goals that refresh every
+  N trips, like the Fisher's challenge, for a shared currency.
+- **Mystery crates.** Bought with gold or tokens, opened for a random
+  cosmetic, recipe or supply bundle. No real money, ever.
+- **Automation buildings.** A fishing hut that fishes while you run, a
+  sawmill that turns Timber into Planks on its own, unlocked late so the early
+  game stays hands-on.
+- **Offline progress.** Still on the back burner, as decided.
+- **Wheel of fortune.** One free spin per trip home at the tavern for a small
+  prize. Pure padding, which the designer has asked for.

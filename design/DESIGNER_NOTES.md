@@ -2675,3 +2675,17 @@ The designer's list, all done:
   - Striking: in the town pond the float dips for about a second before the fish
     comes in by itself. Walk into it, or press Space or Enter, to strike: 25%
     heavier and rare fish x1.5. Still optional; the stool keeps it automatic.
+- **The Fisher's challenge (designer request: "really slop this up with some
+  repeating content").** With a rod, walking into the Fisher opens his page.
+  He always has one challenge: n of a pond fish, one over a weight, any rare,
+  n junk, n catches at a dungeon spot you've cleared, n fish on dungeon bait,
+  or n strikes. It swaps after 3 trips home if left; hand in a done one (a ?
+  shows over him) for tokens, a little gold and Fish, and the next starts at
+  once. Tokens buy: a crate of 25 Fish (1), 6 random dungeon bait (2), a lucky
+  float (rare x2 for 15 casts, 3), trophy plaques (+1 wall slot, up to 3, 8
+  each) and The Fisher's Lucky Lure, a one-off unique ring (15). All in
+  data/fishing.json under challenge and tokenShop.
+- **Crafting and more subsystems: drafted, not built.** The designer wants
+  crafting in the spirit of cozy farming and life sims, and as many
+  subsystems as possible. Ideas are in design/todo/IDEAS_BACKLOG.md under
+  "Crafting and more town subsystems".

@@ -629,7 +629,7 @@ function castSpot() {
   const r = R(), sp = r.fishSpot, s = G.save;
   if (!s.upgrades?.includes('rod')) { log('Fish are rising in the water here. With a rod from Tobin, you could fish.'); return false; }
   const c = fishRoll(s, sp.key), k = c.c.kind;
-  (r.catches ||= []).push({ id: c.id, lb: c.lb, double: c.double });
+  (r.catches ||= []).push({ id: c.id, lb: c.lb, double: c.double, spot: sp.key, bait: c.bait });
   const name = c.c.proper || /^(The|A|An|Somebody's) /.test(c.c.name) ? c.c.name.replace(/^(A|An) /, w => w.toLowerCase()) : `${/^[AEIOU]/.test(c.c.name) ? 'an' : 'a'} ${c.c.name}`;
   if (k === 'rare') { log(`Something odd on the line! You land ${name}, ${c.lb} lb. It comes home with you.`, 'big'); emit(null, c.c.name, c.c.color); }
   else log(k === 'junk' ? `You pull up ${name}. ${c.c.desc}` : c.double ? `Two on one line! You catch a pair of ${c.c.name}, the bigger one ${c.lb} lb.` : `You catch a ${c.lb} lb ${c.c.name}.`, 'loot');
@@ -1883,8 +1883,9 @@ export function endRun(kind) {
     if (ing && r.ingred) (s.supplies ||= {})[ing] = (s.supplies[ing] || 0) + r.ingred;
     // What you caught at a fishing spot: Fish, rare fish for the creel, and maybe a gift from the Fisher.
     for (const c of r.catches || []) {
-      const out = fishRecord(s, { id: c.id, c: D.fishing.catches[c.id], lb: c.lb, double: c.double }, floorLvl());
+      const out = fishRecord(s, { id: c.id, c: D.fishing.catches[c.id], lb: c.lb, double: c.double, spot: c.spot, bait: c.bait }, floorLvl());
       if (out.milestone) r.questLog.push(`The Fisher has heard about your catch: ${out.milestone.name}. ${out.milestone.gives}`);
+      if (out.challenge) r.questLog.push("That's the Fisher's challenge done. He'll want to hear about it.");
     }
     s.stash.push(...r.bag);
     // Quest items brought home finish their quest.
