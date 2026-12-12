@@ -146,8 +146,8 @@ function roomMove(t, x, y) {
     else if (o.tab) {
       if (['you', 'sets', 'look'].includes(o.tab)) homeLeft = o.tab; else homeRight = o.tab;
       const home = D.town.places.find(p => p.id === 'home');
-      // Focused panels (trial): small furniture opens just its own part, with no tabs.
-      openPlace(globalThis.GQ_FOCUS_PANELS && FOCUS.has(o.tab) ? { ...home, name: o.name, blurb: '', only: o.tab } : home);
+      // Small furniture opens just its own part, with no tabs; the bucket and gear stand open the whole page.
+      openPlace(FOCUS.has(o.tab) ? { ...home, name: o.name, blurb: '', only: o.tab } : home);
     }
   } else if (c) roomCase(t, c, confirm);
   else if (!t.block[y * t.w + x] && x >= 0 && y >= 0 && x < t.w && y < t.h) t.p = { x, y };

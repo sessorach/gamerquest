@@ -2728,3 +2728,6 @@ The designer's list, all done:
   and creel open a small panel with just their part and an "Open the whole
   cottage page" link; the bucket and gear stand keep the full page for
   drag-to-equip. Waiting on the designer to decide if it's too cluttered.
+- **Focused panels are on (designer: "we can iterate on that if it's still a
+  bit unwieldy").** The mirror, gear rack, storage chest, shelf and creel
+  each open just their part; the bucket and gear stand open the whole page.
