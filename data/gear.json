@@ -321,6 +321,7 @@
       },
       "desc": "It's still smoking, faintly. Better not to ask what's burning in there."
     },
+    "fishhat": { "name": "The Fisher's Hat", "base": "cap", "stats": { "goldFind": 0.05, "magicFind": 0.05 }, "noDrop": true, "desc": "It smells of the pond, and it always will." },
     "emberstaff": {
       "name": "Emberwood Staff",
       "base": "staff",

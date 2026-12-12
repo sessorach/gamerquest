@@ -482,12 +482,25 @@ export function renderTown(cv, t, now = performance.now()) {
       if (g.label) label(g.label, (g.x + 0.5) * ts - ox, (g.y - 0.45) * ts - oy, false);
     }
   }
+  // Fish you've mounted hang over your cottage door.
+  const home = D.town.places.find(p => p.id === 'home');
+  (t.trophies || []).forEach((c, i) => sprite(D.fishing.fishIcon, c, home.x + (i % 3) * 0.68, home.y - 0.5 - Math.floor(i / 3) * 0.5, ts * 0.55, '>'));
+  if (t.fishing) {
+    const f = t.fishing, [bx, by] = at(f.x, f.y), dip = f.bite ? Math.min(1, (now - f.bite) / 150) : 0;
+    const cx = bx + ts / 2, cy = by + ts / 2 + Math.sin(now / 450) * ts * 0.05 + dip * ts * 0.12, r = Math.max(2, ts * 0.11);
+    const [px, py] = at(t.p.x, t.p.y);
+    ctx.strokeStyle = 'rgba(234,223,204,.55)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(px + ts * 0.7, py + ts * 0.25); ctx.quadraticCurveTo((px + cx) / 2, Math.min(py, cy) - ts * 0.4, cx, cy); ctx.stroke();
+    if (dip) { ctx.strokeStyle = 'rgba(190,225,255,.6)'; ctx.beginPath(); ctx.arc(cx, cy, r * (1.6 + dip), 0, 7); ctx.stroke(); }
+    ctx.fillStyle = '#eadfcc'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+    ctx.fillStyle = '#d04a3a'; ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI, 2 * Math.PI); ctx.fill();
+  }
   for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
   for (const k of t.marks || []) marker(ctx, k.m, k.x * ts - ox, k.y * ts - oy, ts);
   sprite(playerCell(), '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');
   if (t.say) bubble(ctx, t.say, (t.say.x + 0.5) * ts - ox, t.say.y * ts - oy, W);
   const fading = !!t.fading && fadeIn(ctx, t, ts, ox, oy, now);
-  return drawWipe(ctx, W, H, ts, t.p.x * ts - ox + ts / 2, t.p.y * ts - oy + ts / 2, now) || fading;
+  return drawWipe(ctx, W, H, ts, t.p.x * ts - ox + ts / 2, t.p.y * ts - oy + ts / 2, now) || fading || !!t.fishing;
 }
 
 // Screen wipes between town and dungeons, drawn over everything in screen

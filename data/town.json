@@ -479,8 +479,10 @@
       "name": "Fisher",
       "lines": [
         "Fish haven't been biting since the goblins moved in under the mill. Can't say I blame them.",
-        "Caught a boot yesterday, and a good one too, plenty of wear left in it. Not my size."
-      ]
+        "Caught a boot yesterday, and a good one too, plenty of wear left in it. Not my size.",
+        "If you want to fish, Tobin can make you a rod. Then walk into the pond and wait. That's the whole trick."
+      ],
+      "fisher": true
     },
     {
       "x": 4,
@@ -1040,7 +1042,10 @@
       },
       "forge": {
         "name": "Forge",
-        "cost": {"timber":8,"gold":600},
+        "cost": {
+          "timber": 8,
+          "gold": 600
+        },
         "passive": {
           "burningPct": 0.1
         },
@@ -1354,81 +1359,117 @@
         "group": "adventure",
         "name": "Trail map",
         "desc": "Auto: hold F or the Auto button and you explore and fight by yourself until you let go.",
-        "cost": {"timber":4,"gold":300}
+        "cost": {
+          "timber": 4,
+          "gold": 300
+        }
       },
       "journal": {
         "group": "adventure",
         "name": "Travel journal",
         "desc": "Saves your run partway: at every flight of stairs, and when you close the game. Without it, the game only saves when a run ends.",
-        "cost": {"ore":10,"gold":900},
+        "cost": {
+          "ore": 10,
+          "gold": 900
+        },
         "requires": "workshop"
       },
       "autoab": {
         "group": "adventure",
         "name": "Practice dummy",
         "desc": "Auto uses the abilities you pick, in the order you pick them.",
-        "cost": {"timber":8,"gold":400},
+        "cost": {
+          "timber": 8,
+          "gold": 400
+        },
         "requires": "auto"
       },
       "potrules": {
         "group": "adventure",
         "name": "Potion belt",
         "desc": "Auto drinks potions and reads Escape Scrolls at the Health and mana you choose. Without it, Auto never touches them.",
-        "cost": {"timber": 6, "gold": 400},
+        "cost": {
+          "timber": 6,
+          "gold": 400
+        },
         "requires": "auto"
       },
       "autocond": {
         "group": "adventure",
         "name": "Tactics board",
         "desc": "Give each Auto ability conditions, like only under half Health or only with three enemies in sight.",
-        "cost": {"heartwood": 10, "gold": 900},
+        "cost": {
+          "heartwood": 10,
+          "gold": 900
+        },
         "requires": "autoab"
       },
       "idle": {
         "group": "adventure",
         "name": "Waymarkers",
         "desc": "Idle mode: tap Auto once and it plays the whole dungeon by itself, stairs and all, and walks you home at the end.",
-        "cost": {"ore":12,"gold":900},
+        "cost": {
+          "ore": 12,
+          "gold": 900
+        },
         "requires": "auto"
       },
       "repeat": {
         "group": "adventure",
         "name": "Signal bell",
         "desc": "Repeat: after a clear, Idle heads home and goes straight back into the same dungeon.",
-        "cost": {"heartwood": 15, "gold": 1800},
+        "cost": {
+          "heartwood": 15,
+          "gold": 1800
+        },
         "requires": "idle"
       },
       "ledger": {
         "group": "town",
         "name": "Build ledger",
         "desc": "Save and load builds (your classes, bar and talents) at the training hall.",
-        "cost": {"heartwood": 15, "gold": 1200}
+        "cost": {
+          "heartwood": 15,
+          "gold": 1200
+        }
       },
       "chest": {
         "name": "Storage chest",
         "desc": "Adds Saved items to your cottage, for gear you mean to keep. Nothing in the chest is ever sold.",
         "holds": 20,
-        "cost": {"heartwood": 15, "gold": 900},
+        "cost": {
+          "heartwood": 15,
+          "gold": 900
+        },
         "group": "cottage"
       },
       "shelves": {
         "name": "Sorting shelves",
         "desc": "Sort your stash and saved items by level, slot or rarity.",
-        "cost": {"heartwood": 20, "gold": 900},
+        "cost": {
+          "heartwood": 20,
+          "gold": 900
+        },
         "group": "cottage"
       },
       "rack": {
         "name": "Gear rack",
         "desc": "Save what you have equipped as a gear set and swap sets in one click. Holds 2 sets.",
         "sets": 2,
-        "cost": {"contraband": 20, "gold": 300},
+        "cost": {
+          "contraband": 20,
+          "gold": 300
+        },
         "requires": "chest",
         "group": "cottage"
       },
       "lens": {
         "name": "Appraiser's lens",
         "desc": "Filter your gear by a stat, like gold found or spell power.",
-        "cost": {"contraband": 25, "gold": 300},
+        "cost": {
+          "contraband": 25,
+          "gold": 300
+        },
         "requires": "shelves",
         "group": "cottage"
       },
@@ -1436,7 +1477,10 @@
         "name": "Bigger chest",
         "desc": "Saved items holds 50.",
         "holds": 50,
-        "cost": {"cinderstone": 30, "gold": 500},
+        "cost": {
+          "cinderstone": 30,
+          "gold": 500
+        },
         "requires": "chest",
         "group": "cottage"
       },
@@ -1444,7 +1488,10 @@
         "name": "Bigger rack",
         "desc": "Holds 5 gear sets.",
         "sets": 5,
-        "cost": {"steel": 30, "gold": 600},
+        "cost": {
+          "steel": 30,
+          "gold": 600
+        },
         "requires": "rack",
         "group": "cottage"
       },
@@ -1452,7 +1499,10 @@
         "name": "Strongroom",
         "desc": "Saved items holds 120.",
         "holds": 120,
-        "cost": {"peat": 40, "gold": 800},
+        "cost": {
+          "peat": 40,
+          "gold": 800
+        },
         "requires": "chest2",
         "group": "cottage"
       },
@@ -1460,9 +1510,21 @@
         "name": "Armory wall",
         "desc": "Holds 10 gear sets.",
         "sets": 10,
-        "cost": {"stormglass": 40, "gold": 1000},
+        "cost": {
+          "stormglass": 40,
+          "gold": 1000
+        },
         "requires": "rack2",
         "group": "cottage"
+      },
+      "rod": {
+        "group": "town",
+        "name": "Fishing rod",
+        "desc": "A rod, a line and a jar of worms. Walk into the pond in town to cast, and the catch comes in by itself. The Fisher by the pond keeps count.",
+        "cost": {
+          "timber": 4,
+          "gold": 100
+        }
       },
       "deed1": {
         "name": "Deed to the south meadow",

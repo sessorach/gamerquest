@@ -23,6 +23,7 @@ function opt(key) {
 }
 const opts = () => Object.fromEntries(Object.keys(settings).map(k => [k, opt(k)]));
 let settingsOpen = false;
+import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount } from './fishing.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
@@ -89,6 +90,7 @@ function drawTown() {
   // Until you've opened build mode once, the town reminds you it's there.
   const buildTip = canBuild() && !s.seen?.build && !t.build ? `Tobin's workshop is open. Press Build${touchy ? '' : ' (B)'} at the top to put up buildings in the fields south of town, or walk into his workshop for class buildings.` : '';
   $('log').innerHTML = t.msg || buildTip ? `<div class="big">${esc(t.msg || buildTip)}</div>` : '';
+  t.trophies = (s.fish?.wall || []).map(id => D.fishing.catches[id]?.color).filter(Boolean);
   // Quest markers: a ! over whoever or whatever has something for you.
   t.marks = [];
   for (const f of t.folk) { const m = folkMark(f, s); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
@@ -111,6 +113,8 @@ function refolk(t) {
 function townMove(dx, dy) {
   const t = G.town, x = t.p.x + dx, y = t.p.y + dy;
   if (t.build) { buildNudge(dx, dy); return; }
+  // Any step while fishing packs up the rod. Walking into the bobber's tile just stops.
+  if (t.fishing) { const was = t.fishing; stopFishing(t); if (was.x === x && was.y === y) { t.msg = 'You reel in and pack up the rod.'; t.say = null; drawTown(); return; } }
   if (t.refolk) { t.refolk = false; refolk(t); }
   const p = placeAt(t, x, y), f = folkAt(t, x, y), b = buildingAt(t, x, y);
   t.msg = ''; t.say = null;
@@ -141,9 +145,56 @@ function townMove(dx, dy) {
     refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
     if (f.greet) { t.refolk = true; t.msg += ` ${f.name} will see you at his workshop, by the market.`; } // he goes once you step away
   }
+  else if (f?.fisher && hasRod(G.save)) t.say = { x: f.x, y: f.y, name: f.name, text: fisherLine(t, f) };
   else if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
+  else if (t.rows[y]?.[x] === '~') castAt(t, x, y);
   else if (townWalkable(t, x, y)) t.p = { x, y };
   drawTown();
+}
+
+// Fishing: walk into the pond to cast. The bite and the catch come by
+// themselves; with the Fisher's stool you keep casting until you move.
+function castAt(t, x, y) {
+  const s = G.save;
+  if (!hasRod(s)) { t.msg = s.upgrades?.includes('workshop') ? "You'd need a rod to fish here. Tobin can make you one." : 'The pond looks deep and cold. The Fisher by the water seems to like it.'; return; }
+  t.fishing = { x, y, bite: 0 };
+  t.msg = autoCast(s) ? 'You settle onto the stool and cast. Move to stop.' : 'You cast, and now you wait.';
+  fishWait(t);
+}
+function fishWait(t) {
+  const f = t.fishing;
+  f.bite = 0;
+  f.timer = setTimeout(() => {
+    if (G.run || G.town !== t || t.fishing !== f) return;
+    f.bite = performance.now(); paint(); // the bobber dips
+    f.timer = setTimeout(() => fishLand(t, f), 700);
+  }, waitFor(G.save));
+}
+function stopFishing(t) { clearTimeout(t.fishing?.timer); t.fishing = null; }
+const withArticle = c => c.proper || /^The /.test(c.name) ? c.name : `${/^[AEIOU]/.test(c.name) ? 'an' : 'a'} ${c.name}`;
+function fishLand(t, f) {
+  if (G.run || G.town !== t || t.fishing !== f) return;
+  const s = G.save, r = catchOne(s, Math.max(1, levelFor(s.totalXp))), c = r.c;
+  if (c.kind === 'junk') {
+    const sup = Object.entries(c.supply || {}).map(([k, n]) => `+${n} ${supplyName(k)}`).join(', ');
+    t.msg = `You pull up ${withArticle(c)}. ${c.desc}${sup ? ` (${sup})` : ''}`;
+  } else t.msg = `You catch ${c.proper ? `${c.name}, all ${r.lb} lb of it` : `a ${r.lb} lb ${c.name}`}${r.best && fishOf(s).counts[r.id] > 1 ? ', your biggest yet' : ''}. The Fisher gives you ${r.gold} gold for it.`;
+  if (r.milestone) {
+    const fisher = t.folk.find(x => x.fisher);
+    if (fisher) t.say = { x: fisher.x, y: fisher.y, name: fisher.name, text: r.milestone.says };
+    banner(r.milestone.name, r.milestone.gives, '#a8c0d0');
+  }
+  writeSave(s);
+  if (autoCast(s)) { f.bite = 0; f.timer = setTimeout(() => { if (t.fishing === f && !G.run && G.town === t) fishWait(t); }, 1200); }
+  else t.fishing = null;
+  drawTown();
+}
+// The Fisher takes turns between his own lines and how far you are from his next gift.
+function fisherLine(t, f) {
+  const s = G.save, fs = fishOf(s), m = nextMilestone(s), i = t.said.fisher = (t.said.fisher || 0) + 1;
+  if (i % 2 === 0) return nextLine(t, f, s);
+  if (!fs.total) return 'Walk into the pond to cast. The fish come to you, eventually.';
+  return m ? `That's ${fs.total} fish. Bring in ${m.fish - fs.total} more and I've got something for you.` : `${fs.total} fish. I stopped being impressed at fifty, and then you went and caught Old Gnasher's cousins.`;
 }
 
 
@@ -296,6 +347,25 @@ function statFacts() {
 }
 
 // Spare potions on the cottage shelf: whatever you own past what you can carry.
+// The fish log: everything you've pulled out of the pond, your best of each
+// fish, and the trophy wall once the Fisher thinks you've earned one.
+function fishLogHtml() {
+  const s = G.save, f = fishOf(s), F = D.fishing, slots = wallSlots(s), m = nextMilestone(s);
+  const ic = c => `<img class="ficon" src="${iconURL(c.kind === 'fish' ? F.fishIcon : F.junkIcon, c.color || '#9c8e78')}" alt="">`;
+  const wall = slots ? `<h3>Trophy wall <span class="muted">· ${f.wall.length} of ${slots}</span></h3>
+    ${f.wall.length ? `<div class="fwall">${f.wall.map(id => { const c = F.catches[id]; return `<div class="trophy">${ic(c)}<b>${esc(c.name)}</b><span class="muted small">${f.best[id]} lb</span><button class="chip" data-funmount="${id}">Take down</button></div>`; }).join('')}</div>`
+      : '<p class="muted small">Nothing mounted yet. Pick a fish below to hang your best one.</p>'}` : '';
+  const row = ([id, c]) => {
+    const n = f.counts[id] || 0;
+    if (!n) return `<li class="fnone">${ic({ kind: c.kind, color: '#4a443a' })} <span class="muted">Not caught yet</span></li>`;
+    const can = c.kind === 'fish' && slots && !f.wall.includes(id) && f.wall.length < slots;
+    return `<li>${ic(c)} <b>${esc(c.name)}</b> <span class="muted small">× ${n}${c.kind === 'fish' ? ` · best ${f.best[id]} lb` : ''}${f.wall.includes(id) ? ' · on the wall' : ''}</span>${can ? ` <button class="chip" data-fmount="${id}">Mount</button>` : ''}<br><span class="muted small">${esc(c.desc)}</span></li>`;
+  };
+  const list = kind => Object.entries(F.catches).filter(([id, c]) => c.kind === kind && (!c.after || reached(s, c.after) || f.counts[id])).map(row).join('');
+  return `<h3>Fish log</h3><p class="small">${f.total} fish and ${f.junk} ${f.junk === 1 ? 'piece' : 'pieces'} of junk so far.${m ? ` The Fisher has something for you at ${m.fish} fish.` : ''}</p>
+    ${wall}<h3>Fish</h3><ul class="flog">${list('fish')}</ul><h3>Junk</h3><ul class="flog">${list('junk')}</ul>`;
+}
+
 function potionShelf() {
   const s = G.save, cons = D.items.consumables;
   const rows = Object.keys(cons).filter(id => (s.potions[id] || 0) > 0)
@@ -336,7 +406,7 @@ function homeHtml() {
   // Two sets of tabs: you (equipped, gear sets, name and look) on the left, and what you own on the right.
   const left = [['you', 'Equipped'], ...(setLimit(s) ? [['sets', 'Gear sets']] : []), ['look', 'Name and look']];
   if (!left.some(t => t[0] === homeLeft)) homeLeft = 'you';
-  const right = [['stash', `Stash · ${s.stash.length}`], ...(vaultSize(s) ? [['saved', `Saved items · ${vault.length}`]] : []), ['shelf', 'Potions and supplies']];
+  const right = [['stash', `Stash · ${s.stash.length}`], ...(vaultSize(s) ? [['saved', `Saved items · ${vault.length}`]] : []), ['shelf', 'Potions and supplies'], ...(hasRod(s) ? [['fish', `Fish · ${fishOf(s).total}`]] : [])];
   if (!right.some(t => t[0] === homeRight)) homeRight = 'stash';
   const stashBody = `${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
       ${narrowed ? '' : sellAllHtml()}${vaultSize(s) ? '' : chest}`;
@@ -348,10 +418,11 @@ function homeHtml() {
       <form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
       <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>`)}</div>
     <div class="hstash">${detailBox(homeDetail())}${tabsHtml(right, homeRight, 'hright')}
-      ${homeRight === 'shelf' ? '' : tools}
+      ${homeRight === 'shelf' || homeRight === 'fish' ? '' : tools}
       ${tabPanel(homeRight === 'stash', stashBody)}
       ${vaultSize(s) ? tabPanel(homeRight === 'saved', chest) : ''}
-      ${tabPanel(homeRight === 'shelf', potionShelf())}</div>
+      ${tabPanel(homeRight === 'shelf', potionShelf())}
+      ${hasRod(s) ? tabPanel(homeRight === 'fish', fishLogHtml()) : ''}</div>
   </div>`;
 }
 
@@ -506,7 +577,8 @@ function guideHtml() {
       `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`])
     + sec('Town', [
       `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home.`,
-      `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`])
+      `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
+      `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. The Fisher by the pond buys your fish for pocket change, and every few dozen he gives you something, starting with a stool that keeps you casting until you move. Your fish log and trophy wall are in your cottage.`])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
       `Tobin's workshop has four tabs. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has deeds and the like, and Your cottage has storage, sorting and gear sets. Whatever needs a supply from a dungeon you can't reach yet is listed under Later, and a green edge marks anything you can afford right now.`,
@@ -1170,6 +1242,8 @@ $('modal').addEventListener('click', e => {
   }
   if (b.dataset.hleft) { homeLeft = b.dataset.hleft; renderPlace(); return; }
   if (b.dataset.hright) { homeRight = b.dataset.hright; renderPlace(); return; }
+  if (b.dataset.fmount) { mount(G.save, b.dataset.fmount); writeSave(G.save); renderPlace(); return; }
+  if (b.dataset.funmount) { unmount(G.save, b.dataset.funmount); writeSave(G.save); renderPlace(); return; }
   if (b.dataset.hfilter) { homeFilter = b.dataset.hfilter; renderPlace(); return; }
   if (b.dataset.slotin) { setSlots([...s.active, b.dataset.slotin], b.dataset.slotin); writeSave(s); refresh(''); return; }
   if (b.dataset.swap) { const [id, i] = b.dataset.swap.split(':'), a = [...s.active]; a[+i] = id; setSlots(a, id); writeSave(s); refresh(''); return; }

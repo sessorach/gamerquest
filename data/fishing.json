@@ -1,0 +1,198 @@
+{
+  "note": "Fishing in the town pond. Tobin's 'rod' upgrade lets you cast; catches are automatic, and milestones (counted in fish, not junk) bring the stool, better bait, trophy space, a hat and the pond's legend. Waits are in seconds. Fish weights are in pounds; a fish sells for gold + perLb x weight, rounded.",
+  "wait": [
+    4,
+    9
+  ],
+  "baitWait": [
+    2,
+    5
+  ],
+  "junk": 0.4,
+  "baitJunk": 0.2,
+  "fishIcon": [
+    33,
+    16
+  ],
+  "junkIcon": [
+    34,
+    10
+  ],
+  "catches": {
+    "boot": {
+      "kind": "junk",
+      "name": "Old Boot",
+      "desc": "Someone wore it a long way before they lost it.",
+      "chance": 3
+    },
+    "sandal": {
+      "kind": "junk",
+      "name": "The Goblin Chief's Other Sandal",
+      "desc": "You've seen the first one. It's no better.",
+      "chance": 1
+    },
+    "notice": {
+      "kind": "junk",
+      "name": "Soggy Bounty Notice",
+      "desc": "The ink has run, but you can still make out the word REWARD.",
+      "chance": 2
+    },
+    "plank": {
+      "kind": "junk",
+      "name": "Waterlogged Plank",
+      "desc": "Tobin would probably take it.",
+      "chance": 2,
+      "supply": {
+        "timber": 1
+      }
+    },
+    "nails": {
+      "kind": "junk",
+      "name": "Tin of Rusty Nails",
+      "desc": "Most of them are still nails.",
+      "chance": 2,
+      "supply": {
+        "scrap": 1
+      }
+    },
+    "kettle": {
+      "kind": "junk",
+      "name": "Kettle with a Frog in It",
+      "desc": "The frog was there first, and it lets you know.",
+      "chance": 1
+    },
+    "perch": {
+      "kind": "fish",
+      "name": "Pond Perch",
+      "desc": "Small, striped and everywhere.",
+      "chance": 5,
+      "lb": [
+        0.3,
+        1.5
+      ],
+      "gold": 1,
+      "perLb": 1,
+      "color": "#c8b060"
+    },
+    "roach": {
+      "kind": "fish",
+      "name": "Mill Roach",
+      "desc": "It lives under the mill wheel and has opinions about it.",
+      "chance": 4,
+      "lb": [
+        0.2,
+        1.2
+      ],
+      "gold": 1,
+      "perLb": 1,
+      "color": "#b0b8c0"
+    },
+    "bream": {
+      "kind": "fish",
+      "name": "Bronze Bream",
+      "desc": "Flat, slimy and heavier than it looks.",
+      "chance": 3,
+      "lb": [
+        1,
+        4
+      ],
+      "gold": 2,
+      "perLb": 1,
+      "color": "#c09050"
+    },
+    "carp": {
+      "kind": "fish",
+      "name": "Fat Carp",
+      "desc": "The Fisher swears he's caught this one before.",
+      "chance": 2,
+      "lb": [
+        3,
+        12
+      ],
+      "gold": 3,
+      "perLb": 0.5,
+      "color": "#d0a040"
+    },
+    "eel": {
+      "kind": "fish",
+      "name": "Silver Eel",
+      "desc": "You catch it, and then you spend a while catching it again.",
+      "chance": 1.5,
+      "lb": [
+        1,
+        5
+      ],
+      "gold": 4,
+      "perLb": 1,
+      "color": "#a0c8c0"
+    },
+    "pike": {
+      "kind": "fish",
+      "name": "Pike",
+      "desc": "It has more teeth than a goblin, and better manners.",
+      "chance": 1,
+      "lb": [
+        4,
+        20
+      ],
+      "gold": 5,
+      "perLb": 0.5,
+      "color": "#80a860"
+    },
+    "gnasher": {
+      "kind": "fish",
+      "name": "Old Gnasher",
+      "desc": "The pond's legend. Half the town says it ate a dog, and the other half has a dog that went missing.",
+      "chance": 0.15,
+      "lb": [
+        30,
+        60
+      ],
+      "gold": 50,
+      "perLb": 1,
+      "color": "#e07050",
+      "after": "gnasher",
+      "proper": true
+    }
+  },
+  "milestones": [
+    {
+      "id": "stool",
+      "fish": 5,
+      "name": "The Fisher's old stool",
+      "says": "Five fish and you're still here. Take my old stool. Sit on it, and you'll keep casting until you get up.",
+      "gives": "Sit by the pond and you keep casting until you move."
+    },
+    {
+      "id": "bait",
+      "fish": 15,
+      "name": "Better bait",
+      "says": "Fifteen. Fine. Here's what I actually use for bait. Don't tell anyone it's mostly cheese.",
+      "gives": "Fish bite about twice as fast, and you pull up less junk."
+    },
+    {
+      "id": "wall",
+      "fish": 30,
+      "name": "A trophy wall",
+      "says": "Thirty fish. That's enough to start a wall. Mount your best ones in your cottage, so people know.",
+      "slots": 3,
+      "gives": "Mount your best fish on the wall in your cottage."
+    },
+    {
+      "id": "hat",
+      "fish": 60,
+      "name": "The Fisher's Hat",
+      "says": "Sixty. You've earned this. It's my second-best hat, and it's yours now.",
+      "unique": "fishhat",
+      "gives": "The hat is in your cottage stash."
+    },
+    {
+      "id": "gnasher",
+      "fish": 100,
+      "name": "Old Gnasher wakes up",
+      "says": "A hundred fish. I think you've annoyed something at the bottom of the pond. Keep casting.",
+      "slots": 6,
+      "gives": "Something big is in the pond now, and your wall has room for six."
+    }
+  ]
+}

@@ -291,3 +291,4 @@ Settled the core design, then built a first playable dungeon run.
 - Text pass: rewrote item, place, class, building and help text that read like ad copy ("Same landholder, steeper price.") or made things the actors ("The dungeon waits."). The guide's building numbers now match the trimmed bonuses.
 - Signpost and guide rewritten to match the game as it is now: keys 1–5, B for build mode in town, how stairs restore Health and mana, how classes come from Tobin's buildings, a new "How it goes" overview and a full Building section. The guide has a row of section links at the top.
 - Field buildings can be taken down for a full refund: click one in build mode and pick Take down.
+- Fishing: buy a rod from Tobin, walk into the town pond, and catches come in by themselves. Junk, six fish plus a legend, personal bests, the Fisher's milestones (auto-casting stool, better bait, a trophy wall, a hat), and a fish log in the cottage.

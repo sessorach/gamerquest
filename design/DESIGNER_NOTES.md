@@ -2597,3 +2597,15 @@ The designer's list, all done:
   paid it takes on the cheaper price), so building it again costs exactly what
   you got back. Class buildings in town are Tobin's upgrades and still can't be
   removed.
+- **Fishing (designer request).** Mostly a joke, mostly automatic. Tobin sells a
+  fishing rod (4 Timber, 100 gold, Around town tab). Walk into the town pond to
+  cast; the bite and the catch come by themselves after a few seconds. About 40%
+  of casts pull up junk (a boot, the Goblin Chief's other sandal, a kettle with a
+  frog in it; a plank or a tin of nails gives 1 Timber or Scrap). Fish have random
+  weights, personal bests, and sell to the Fisher for pocket change (1-20 gold).
+  The Fisher counts your fish and hands out milestones: 5 fish, his stool (keep
+  casting until you move); 15, better bait (faster bites, less junk); 30, a trophy
+  wall (mount 3 best fish in the cottage, shown over your cottage in town); 60,
+  The Fisher's Hat (unique cap, +5% gold and magic find); 100, Old Gnasher joins
+  the pond and the wall holds 6. Fish log and wall: cottage, Fish tab. All numbers
+  in data/fishing.json. Roughly 15 minutes of sitting gets you to 100 fish.
