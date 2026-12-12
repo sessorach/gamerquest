@@ -1,5 +1,5 @@
 {
-  "note": "Fishing in the town pond. Tobin's 'rod' upgrade lets you cast; catches are automatic. Junk is junk (a few give a supply). Fish give the Fish supply (1 per 3 lb, at least 1). Rare fish go to your creel at home: sell them for 'sell' gold, or mount them on the trophy wall for their small 'run' bonus. Milestones count fish and rare fish, not junk. Waits are in seconds.",
+  "note": "Fishing in the town pond. Tobin's 'rod' upgrade lets you cast; catches are automatic. Junk is junk (a few give a supply). Fish give the Fish supply (1 per 3 lb, at least 1). Rare fish go to your creel at home: sell them for 'sell' gold, or mount them on the trophy wall for their small 'run' bonus. Milestones count fish and rare fish, not junk. Waits are in seconds. Dungeon spots ('spots', keyed by a floor's look: grove, sewer, fen): a floor with water may get one rippling spot with 'casts' catches. Walk into it with a rod to cast (one turn). Catches marked 'spot' only bite there. What you catch in a dungeon comes home with you at the end of the run and is lost if you fall.",
   "wait": [
     4,
     9
@@ -237,6 +237,139 @@
       "color": "#e07050",
       "after": "gnasher",
       "proper": true
+    },
+    "mossback": {
+      "kind": "fish",
+      "name": "Mossback Trout",
+      "desc": "Moss grows on its back, so it's either very old or very lazy.",
+      "chance": 5,
+      "lb": [
+        1,
+        5
+      ],
+      "color": "#7ab060",
+      "spot": "grove"
+    },
+    "acorns": {
+      "kind": "junk",
+      "name": "A Squirrel's Acorn Hoard",
+      "desc": "Someone's going to be furious about this.",
+      "chance": 3,
+      "spot": "grove",
+      "supply": {
+        "heartwood": 1
+      }
+    },
+    "dryadkoi": {
+      "kind": "rare",
+      "name": "Dryad's Koi",
+      "desc": "Its scales are bark. It blinks at you, slowly, like it knows something.",
+      "chance": 0.8,
+      "lb": [
+        2,
+        6
+      ],
+      "sell": 300,
+      "run": {
+        "xpFind": 0.015
+      },
+      "color": "#c0e080",
+      "spot": "grove"
+    },
+    "gutterpike": {
+      "kind": "fish",
+      "name": "Gutter Pike",
+      "desc": "It eats what falls through the grates. You don't ask what that is.",
+      "chance": 5,
+      "lb": [
+        2,
+        10
+      ],
+      "color": "#8a9070",
+      "spot": "sewer"
+    },
+    "letter": {
+      "kind": "junk",
+      "name": "A Goblin's Love Letter",
+      "desc": "It's addressed to 'Grk'. It's very moving, and very badly spelt.",
+      "chance": 3,
+      "spot": "sewer",
+      "supply": {
+        "contraband": 1
+      }
+    },
+    "lanternfish": {
+      "kind": "rare",
+      "name": "Lantern Fish",
+      "desc": "It glows in the dark, so the smugglers use it to read their ledgers.",
+      "chance": 0.8,
+      "lb": [
+        0.5,
+        2
+      ],
+      "sell": 350,
+      "run": {
+        "supplyFind": 0.025
+      },
+      "color": "#f0e080",
+      "spot": "sewer"
+    },
+    "boggar": {
+      "kind": "fish",
+      "name": "Bog Gar",
+      "desc": "Long, bony and grumpy, like the Fen itself.",
+      "chance": 5,
+      "lb": [
+        3,
+        15
+      ],
+      "color": "#6a7a50",
+      "spot": "fen"
+    },
+    "wellington": {
+      "kind": "junk",
+      "name": "Somebody's Wellington",
+      "desc": "A boot that went into the bog with its owner still in it. Only the boot came back.",
+      "chance": 3,
+      "spot": "fen",
+      "supply": {
+        "peat": 1
+      }
+    },
+    "wisppike": {
+      "kind": "rare",
+      "name": "Will-o'-Wisp Pike",
+      "desc": "It leads you halfway across the marsh before you remember you caught it.",
+      "chance": 0.6,
+      "lb": [
+        5,
+        18
+      ],
+      "sell": 450,
+      "run": {
+        "magicFind": 0.015,
+        "elite": 0.02
+      },
+      "color": "#a0f0e0",
+      "spot": "fen"
+    },
+    "drownedcarp": {
+      "kind": "rare",
+      "name": "Drowned Knight's Carp",
+      "desc": "It's wearing a visor. Hilde won't cook it, out of respect.",
+      "chance": 0.4,
+      "lb": [
+        20,
+        40
+      ],
+      "sell": 600,
+      "run": {
+        "hpPct": 0.02,
+        "goldFind": 0.015
+      },
+      "color": "#b0b8c8",
+      "spot": "fen",
+      "proper": false
     }
   },
   "milestones": [
@@ -278,5 +411,25 @@
       "slots": 6,
       "gives": "Something big is in the pond now, and your wall has room for six."
     }
-  ]
+  ],
+  "spots": {
+    "grove": {
+      "name": "a pool in the glades",
+      "junk": 0.25,
+      "chance": 0.7,
+      "casts": 3
+    },
+    "sewer": {
+      "name": "a slow channel",
+      "junk": 0.3,
+      "chance": 0.7,
+      "casts": 3
+    },
+    "fen": {
+      "name": "a black pool",
+      "junk": 0.25,
+      "chance": 0.8,
+      "casts": 4
+    }
+  }
 }

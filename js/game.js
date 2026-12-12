@@ -8,6 +8,7 @@ import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade } from 
 import { complete, bountyReward, pickObjective, foundText } from './quests.js';
 import { talentEffects } from './talents.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
+import { roll as fishRoll, record as fishRecord } from './fishing.js';
 import { supplyOf, ingredientOf, supplyName, townTrip, townEffects, salvageBag } from './buildings.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
@@ -371,7 +372,7 @@ function newFloor() {
   const m = kind === 'forest' ? makeForest(w, h, dn.forest) : kind === 'caves' ? makeCaves(w, h, dn.caves) : SHAPES[kind] ? SHAPES[kind](w, h) : makeFloor(w, h, dn.rooms);
   if (f.style) m.style = f.style; // how the floor is drawn: 'crypt' is cold grey stone
   Object.assign(r, { map: m, seen: new Uint8Array(w * h), vis: new Uint8Array(w * h),
-    monsters: [], items: [], stairs: null, portal: null, npc: null, shrine: null });
+    monsters: [], items: [], stairs: null, portal: null, npc: null, shrine: null, fishSpot: null });
   r.p = { ...m.start };
   r.growth = null; r.thorns = null;
   r.corpses = []; r.traps = []; r.floorUsed = []; r.once = {};
@@ -429,6 +430,13 @@ function newFloor() {
       if (pc) r.chest = { ...pc, name: o.item };
       if (holders.length) (pick(holders).carry ||= []).push({ objective: true, name: o.key });
     }
+  }
+  // A fishing spot: on a floor with water, now and then a rippling patch by the shore.
+  const spotKey = { glades: 'grove', sewers: 'sewer', marsh: 'fen' }[kind], sp = spotKey && D.fishing?.spots[spotKey];
+  if (sp && chance(sp.chance)) {
+    const shore = [];
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) if (m.t[y * w + x] === WATER && DIRS.some(([dx, dy]) => walkable(x + dx, y + dy))) shore.push({ x, y });
+    if (shore.length) r.fishSpot = { ...pick(shore), key: spotKey, left: sp.casts };
   }
   // Quest things: a character to meet (until their quest is done), or a shrine for an accepted quest.
   const qs = G.save.quests;
@@ -595,6 +603,7 @@ export function move(dx, dy) {
   if (al) { [al.x, al.y] = [r.p.x, r.p.y]; stepTo(nx, ny); return endTurn(); } // trade places with your summon
   if (r.npc && r.npc.x === nx && r.npc.y === ny) return talk(r.npc);
   if (r.onpc && r.onpc.x === nx && r.onpc.y === ny) return talkObjective();
+  if (r.fishSpot && r.fishSpot.x === nx && r.fishSpot.y === ny) return castSpot();
   if (!walkable(nx, ny)) return false;
   stepTo(nx, ny);
   return endTurn();
@@ -612,6 +621,20 @@ function stepTo(x, y) {
   if (r.stairs && r.stairs.x === x && r.stairs.y === y) log('Stairs down. Press Enter to take them.', 'big');
   if (r.shrine && r.shrine.x === x && r.shrine.y === y) log("The Pilgrim's shrine. Press Enter to pray.", 'big');
   if (r.portal && r.portal.x === x && r.portal.y === y) log('The way home. Press Enter to leave with your loot.', 'big');
+}
+
+// A fishing spot in a dungeon: walk into it with a rod to cast. Each cast is a
+// turn, so mind what's around. The catch comes home with you, or not at all.
+function castSpot() {
+  const r = R(), sp = r.fishSpot, s = G.save;
+  if (!s.upgrades?.includes('rod')) { log('Fish are rising in the water here. With a rod from Tobin, you could fish.'); return false; }
+  const c = fishRoll(s, sp.key), k = c.c.kind;
+  (r.catches ||= []).push({ id: c.id, lb: c.lb });
+  const name = c.c.proper || /^(The|A|An|Somebody's) /.test(c.c.name) ? c.c.name.replace(/^(A|An) /, w => w.toLowerCase()) : `${/^[AEIOU]/.test(c.c.name) ? 'an' : 'a'} ${c.c.name}`;
+  if (k === 'rare') { log(`Something odd on the line! You land ${name}, ${c.lb} lb. It comes home with you.`, 'big'); emit(null, c.c.name, c.c.color); }
+  else log(k === 'junk' ? `You pull up ${name}. ${c.c.desc}` : `You catch a ${c.lb} lb ${c.c.name}.`, 'loot');
+  if (--sp.left <= 0) { r.fishSpot = null; log('The fish here have scattered.'); }
+  return endTurn();
 }
 
 // A found job's locked cache: with its key, stepping on it opens it for gold and a piece of gear.
@@ -1858,6 +1881,11 @@ export function endRun(kind) {
     if (sup && r.supply) (s.supplies ||= {})[sup] = (s.supplies[sup] || 0) + r.supply;
     const ing = ingredientOf(r.dungeonId);
     if (ing && r.ingred) (s.supplies ||= {})[ing] = (s.supplies[ing] || 0) + r.ingred;
+    // What you caught at a fishing spot: Fish, rare fish for the creel, and maybe a gift from the Fisher.
+    for (const c of r.catches || []) {
+      const out = fishRecord(s, { id: c.id, c: D.fishing.catches[c.id], lb: c.lb }, floorLvl());
+      if (out.milestone) r.questLog.push(`The Fisher has heard about your catch: ${out.milestone.name}. ${out.milestone.gives}`);
+    }
     s.stash.push(...r.bag);
     // Quest items brought home finish their quest.
     for (const [id, q] of Object.entries(D.quests)) if (q.goal.type === 'bring' && r.qitems[q.goal.item] && s.quests[id] === 'active') questDone(id);

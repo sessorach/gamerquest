@@ -256,6 +256,7 @@ export function render(cv, aim, now = performance.now()) {
   for (const c of r.corpses || []) if (visAt(c.x, c.y)) { ctx.globalAlpha = Math.min(1, 0.35 + c.turns / 10); thing(c.x, c.y, S.corpse, '#b8b4a0', '%', 0.6); ctx.globalAlpha = 1; }
   for (const t of r.traps || []) if (seenAt(t.x, t.y)) thing(t.x, t.y, S.trap, '#5cc8c0', '^', 0.55);
   if (r.shrine && seenAt(r.shrine.x, r.shrine.y)) thing(r.shrine.x, r.shrine.y, S.shrine, '#f0e6a0', '+', 0.8, '#3a3010');
+  if (r.fishSpot && seenAt(r.fishSpot.x, r.fishSpot.y)) thing(r.fishSpot.x, r.fishSpot.y, D.fishing.fishIcon, '#a8e0f0', '~', 0.6, '#0a2030');
   if (r.npc && seenAt(r.npc.x, r.npc.y)) thing(r.npc.x, r.npc.y, S.npcs[r.npc.id], r.npc.color, r.npc.glyph, 0.85);
   if (r.onpc && seenAt(r.onpc.x, r.onpc.y)) thing(r.onpc.x, r.onpc.y, S.npcs.traveller, r.onpc.color, r.onpc.glyph, 0.85);
   if (r.chest && seenAt(r.chest.x, r.chest.y)) thing(r.chest.x, r.chest.y, S.questItem, '#e0a83a', '■', 0.85, '#3a2a00');
@@ -592,6 +593,7 @@ export function drawMinimap(cv, r) {
   if (seen(r.stairs)) dot(r.stairs.x, r.stairs.y, '#e8c050', 2);
   if (r.portal) dot(r.portal.x, r.portal.y, '#b48cff', 2);
   if (seen(r.shrine)) dot(r.shrine.x, r.shrine.y, '#f0e6a0');
+  if (seen(r.fishSpot)) dot(r.fishSpot.x, r.fishSpot.y, '#a8e0f0');
   if (seen(r.npc)) dot(r.npc.x, r.npc.y, r.npc.color);
   if (seen(r.onpc)) dot(r.onpc.x, r.onpc.y, r.onpc.color);
   if (seen(r.chest)) dot(r.chest.x, r.chest.y, '#e0a83a');

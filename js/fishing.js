@@ -20,7 +20,7 @@ export const reached = (s, id) => fishOf(s).got.includes(id);
 export const wallSlots = s => Math.max(0, ...F().milestones.filter(m => m.slots && reached(s, m.id)).map(m => m.slots));
 export const nextMilestone = s => F().milestones.find(m => !reached(s, m.id));
 export const autoCast = s => reached(s, 'stool');
-export const catchable = s => Object.entries(F().catches).filter(([, c]) => !c.after || reached(s, c.after));
+export const catchable = (s, spot = null) => Object.entries(F().catches).filter(([, c]) => (!c.after || reached(s, c.after)) && (c.spot || null) === spot);
 
 // How long until the next bite, in milliseconds.
 export function waitFor(s, rnd = Math.random) {
@@ -28,20 +28,27 @@ export function waitFor(s, rnd = Math.random) {
   return Math.round((a + rnd() * (b - a)) * 1000);
 }
 
-// One catch: what it is, how heavy, what it sold for, and any milestone it reached.
-export function catchOne(s, ilvl = 1, rnd = Math.random) {
-  const f = fishOf(s), junk = rnd() < (reached(s, 'bait') ? F().baitJunk : F().junk);
-  const pool = catchable(s).filter(([, c]) => (c.kind === 'junk') === junk);  // fish and rare fish share a pool
-  let roll = rnd() * pool.reduce((n, [, c]) => n + c.chance, 0), id = pool[pool.length - 1][0];
-  for (const [k, c] of pool) { roll -= c.chance; if (roll <= 0) { id = k; break; } }
-  const c = F().catches[id], out = { id, c };
+// What bites: junk or not, then one of the pool by its chance, and how heavy.
+// spot: a dungeon spot's key (grove, sewer, fen), or null for the town pond.
+export function roll(s, spot = null, rnd = Math.random) {
+  const jc = spot ? F().spots[spot].junk : reached(s, 'bait') ? F().baitJunk : F().junk, junk = rnd() < jc;
+  const pool = catchable(s, spot).filter(([, c]) => (c.kind === 'junk') === junk); // fish and rare fish share a pool
+  let r = rnd() * pool.reduce((n, [, c]) => n + c.chance, 0), id = pool[pool.length - 1][0];
+  for (const [k, c] of pool) { r -= c.chance; if (r <= 0) { id = k; break; } }
+  const c = F().catches[id];
+  return { id, c, lb: c.lb ? Math.round((c.lb[0] + rnd() * (c.lb[1] - c.lb[0])) * 10) / 10 : 0 };
+}
+
+// Put a catch in your save: junk's supply, Fish, a rare fish in the creel, your
+// best, and the Fisher's next milestone if this reaches it.
+export function record(s, out, ilvl = 1) {
+  const f = fishOf(s), { id, c } = out;
   f.counts[id] = (f.counts[id] || 0) + 1;
   if (c.kind === 'junk') {
     f.junk++;
     for (const [k, n] of Object.entries(c.supply || {})) (s.supplies ||= {})[k] = (s.supplies[k] || 0) + n;
     return out;
   }
-  out.lb = Math.round((c.lb[0] + rnd() * (c.lb[1] - c.lb[0])) * 10) / 10;
   if (c.kind === 'rare') f.creel.push({ id, lb: out.lb, uid: `${Date.now().toString(36)}-${uids++}` });
   else { out.fish = Math.max(1, Math.round(out.lb / 3)); (s.supplies ||= {}).fish = (s.supplies.fish || 0) + out.fish; }
   out.best = out.lb > (f.best[id] || 0);
@@ -54,6 +61,9 @@ export function catchOne(s, ilvl = 1, rnd = Math.random) {
   }
   return out;
 }
+
+// One catch at the town pond.
+export const catchOne = (s, ilvl = 1, rnd = Math.random) => record(s, roll(s, null, rnd), ilvl);
 
 // Rare fish in your creel: hang one on the wall (from the creel), take it down
 // (back to the creel), or sell it to the Fisher.

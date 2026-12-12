@@ -2645,3 +2645,16 @@ The designer's list, all done:
   Underways Escargot (+10% supplies, +3% gold). Cinder Chili now uses Fire Salt
   instead of Cinderstone. The dungeon list shows each ingredient once the tavern
   is open. Meals can now give crit and dodge.
+- **Fishing spots in dungeons (designer request).** Floors drawn as glades
+  (Thornwick Grove), sewers (the Underways) or marsh (Sallow Fen) can have one
+  fishing spot, a fish marker on a shore tile (70-80% of floors with water,
+  Deepvault floors in those styles too). Walk into it with a rod to cast; each
+  cast takes a turn and the spot gives 3 catches (4 in the Fen). Each spot has
+  its own pool: Mossback Trout, a squirrel's acorn hoard (+1 Heartwood) and the
+  rare Dryad's Koi in the Grove; Gutter Pike, a goblin's love letter (+1
+  Contraband) and the rare Lantern Fish in the Underways; Bog Gar, somebody's
+  Wellington (+1 Peat) and the rare Will-o'-Wisp Pike and Drowned Knight's Carp
+  in the Fen. Rare fish are likelier than at the pond and their wall bonuses are
+  a bit bigger. Catches come home at the end of the run (lost on a fall) and
+  count towards the Fisher's milestones. Auto fishes a spot it can see once
+  there's nothing to fight. The fish log says where uncaught dungeon fish bite.

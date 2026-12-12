@@ -368,7 +368,8 @@ function fishLogHtml() {
       : '<p class="muted small">Empty. Now and then something odd bites, and it comes home in here.</p>'}`;
   const row = ([id, c]) => {
     const n = f.counts[id] || 0;
-    if (!n) return `<li class="fnone">${ic({ kind: c.kind, color: '#4a443a' })} <span class="muted">${c.kind === 'rare' ? 'A rare fish you haven\'t caught' : 'Not caught yet'}</span></li>`;
+    const where = c.spot ? ` · bites in ${esc(D.dungeons[{ grove: 'grove', sewer: 'underways', fen: 'fen' }[c.spot]]?.name || 'a dungeon')}` : '';
+    if (!n) return `<li class="fnone">${ic({ kind: c.kind, color: '#4a443a' })} <span class="muted">${c.kind === 'rare' ? 'A rare fish you haven\'t caught' : 'Not caught yet'}${where}</span></li>`;
     return `<li>${ic(c)} <b>${esc(c.name)}</b> <span class="muted small">× ${n}${c.lb ? ` · best ${f.best[id]} lb` : ''}</span><br><span class="muted small">${esc(c.desc)}</span></li>`;
   };
   const list = kind => Object.entries(F.catches).filter(([id, c]) => c.kind === kind && (!c.after || reached(s, c.after) || f.counts[id])).map(row).join('');
@@ -610,7 +611,7 @@ function guideHtml() {
     + sec('Town', [
       `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home.`,
       `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
-      `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move.`,
+      `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done.`,
       `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey. Monsters in the first six dungeons also start dropping ingredients for her, like Goblin Peppers in the Warren and Cave Crabs in Greyvein. A meal gives your next few runs a bonus, like more XP or more Health. Tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer.`])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
@@ -2071,7 +2072,7 @@ function showEnd(kind) {
   const forgiven = lost && repeatNext && repeatFalls < townEffects(G.save).forgive;
   if (forgiven) repeatFalls++;
   const go = repeatNext && (!lost || forgiven);
-  const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : ''].filter(Boolean).join(', ');
+  const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water` : ''].filter(Boolean).join(', ');
   $('modal').innerHTML = `<div class="card">
     <h2>${title}</h2>
     <p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>

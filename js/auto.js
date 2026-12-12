@@ -49,7 +49,9 @@ export function autoStep(idle) {
     const errand = r.onpc && (o?.got || !o?.met) && seen(r.onpc.x, r.onpc.y) ? { at: r.onpc, talk: true }
       : r.chest && o?.key && seen(r.chest.x, r.chest.y) ? { at: r.chest, step: true }
       : r.shrine && seen(r.shrine.x, r.shrine.y) ? { at: r.shrine }
-      : r.npc && seen(r.npc.x, r.npc.y) ? { at: r.npc, talk: true } : null;
+      : r.npc && seen(r.npc.x, r.npc.y) ? { at: r.npc, talk: true }
+      // A fishing spot, if you've got a rod: walking into the water casts.
+      : r.fishSpot && G.save.upgrades?.includes('rod') && seen(r.fishSpot.x, r.fishSpot.y) ? { at: r.fishSpot, talk: true } : null;
     const n = errand?.at;
     if (errand?.talk) {
       if (cheb(n, r.p) === 1) return [n.x - r.p.x, n.y - r.p.y];
