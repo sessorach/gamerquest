@@ -356,7 +356,7 @@
         21
       ],
       "color": "#c0b090",
-      "blurb": "Millbrook's museum, which is one room and a lot of glass cases. Curator Ottilie keeps the list.",
+      "blurb": "Millbrook's museum: one long room and a lot of glass cases. Curator Ottilie keeps the list.",
       "needs": "museum",
       "unbuilt": "An empty lot with a sign saying MUSEUM (COMING SOON). The sign is older than you."
     }
@@ -964,8 +964,8 @@
       ]
     },
     {
-      "x": 18,
-      "y": 3,
+      "x": 12,
+      "y": 1,
       "sprite": [
         24,
         1
@@ -978,7 +978,8 @@
         "Every collection starts with one thing. Mine started with a boot.",
         "If you kill something interesting, do try to remember what it looked like.",
         "The Fisher thinks this is a waste of good fish. The Fisher is wrong."
-      ]
+      ],
+      "room": "museum"
     }
   ],
   "carpenter": {

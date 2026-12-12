@@ -23,6 +23,7 @@ function opt(key) {
 }
 const opts = () => Object.fromEntries(Object.keys(settings).map(k => [k, opt(k)]));
 let settingsOpen = false;
+import { ROOMS, makeRoom, objAt, caseAt } from './rooms.js';
 import { museumOpen, entries as museumEntries, progress as museumProgress, anyToDonate, donate, donateAll } from './museum.js';
 import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare, rodMods, baitOf, setBait, challenge, challengeLeft, challengeText, claimChallenge, whyNotToken, buyToken } from './fishing.js';
 import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial } from './cooking.js';
@@ -79,29 +80,90 @@ function showTown(note = '', spawn = null) {
 
 function drawTown() {
   $('game').classList.remove('run');
+  if (G.town?.room) refreshRoom(G.town);
   const s = G.save, t = G.town, L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
   checkSupplyQuests(s);
   $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>${s.name ? `<span>${esc(s.name)}</span>` : ''}
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
-    <span class="hlinks">${canBuild() ? `<button class="menubtn ${t.build ? 'on' : ''} ${s.seen?.build ? '' : 'nudge'}" id="tobuild">${t.build ? 'Done building' : 'Build'}${touchy ? '' : ' <kbd>B</kbd>'}</button>` : ''}<button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
-  $('bar').innerHTML = t.build ? buildBarHtml() : '<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road at the top of town.</p>';
+    <span class="hlinks">${canBuild() && !t.room ? `<button class="menubtn ${t.build ? 'on' : ''} ${s.seen?.build ? '' : 'nudge'}" id="tobuild">${t.build ? 'Done building' : 'Build'}${touchy ? '' : ' <kbd>B</kbd>'}</button>` : ''}<button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
+  $('bar').innerHTML = t.build ? buildBarHtml() : t.room ? `<p class="hint">${t.room === 'museum' ? 'Walk into a case to see what goes there, or to donate. Ottilie has the full list.' : 'Walk into something to use it.'} The door's at the bottom${touchy ? '' : ', or press Esc to go out'}.</p>`
+    : '<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road at the top of town.</p>';
   $('bar').classList.toggle('building', !!t.build);
   t.buildView = t.build ? buildView() : null;
   $('prompt').hidden = true; $('track').hidden = true;
   // Until you've opened build mode once, the town reminds you it's there.
-  const buildTip = canBuild() && !s.seen?.build && !t.build ? `Tobin's workshop is open. Press Build${touchy ? '' : ' (B)'} at the top to put up buildings in the fields south of town, or walk into his workshop for class buildings.` : '';
+  const buildTip = canBuild() && !s.seen?.build && !t.build && !t.room ? `Tobin's workshop is open. Press Build${touchy ? '' : ' (B)'} at the top to put up buildings in the fields south of town, or walk into his workshop for class buildings.` : '';
   $('log').innerHTML = t.msg || buildTip ? `<div class="big">${esc(t.msg || buildTip)}</div>` : '';
   t.trophies = (s.fish?.wall || []).map(x => D.fishing.catches[x.id]?.color).filter(Boolean);
   // Quest markers: a ! over whoever or whatever has something for you.
   t.marks = [];
   for (const f of t.folk) { const m = folkMark(f, s) || (f.fisher && fishOf(s).challenge?.done ? '?' : '') || (f.curator && anyToDonate(s) ? '?' : ''); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
-  for (const p of D.town.places) {
+  for (const p of t.room ? [] : D.town.places) {
     if (!placeBuilt(p, s)) continue;
     const m = placeMark(p, s) || (p.id === 'board' ? boardMark(s) : '');
     if (m) t.marks.push({ x: p.x + p.w / 2, y: p.y, m });
   }
   paint();
+}
+
+// ---- rooms you walk into (js/rooms.js): your cottage and the museum ----
+globalThis.GQ_MUSEUM_READY = anyToDonate; // the ? over the museum, from town.js
+const ROOM_HELLO = { home: 'Home. Your loot goes in the bucket.', museum: 'The museum. It smells of polish and pond water.' };
+function enterRoom(id) {
+  const out = G.town; out.msg = ''; out.say = null; townWalking = null;
+  G.town = makeRoom(id, G.save, out);
+  G.town.msg = ROOM_HELLO[id];
+  drawTown();
+}
+function leaveRoom() {
+  const out = G.town.outside;
+  if (!out) return;
+  townWalking = null; G.town = out; out.msg = ''; out.say = null;
+  drawTown();
+}
+// What's in a room changes as you use it (the bucket fills, cases fill up): rebuild its contents, not where you stand.
+function refreshRoom(t) {
+  const n = makeRoom(t.room, G.save, t.outside);
+  Object.assign(t, { objs: n.objs, cases: n.cases, labels: n.labels, block: n.block, folk: n.folk });
+}
+function roomMove(t, x, y) {
+  const o = objAt(t, x, y), c = caseAt(t, x, y), f = folkAt(t, x, y), confirm = t.confirm;
+  t.msg = ''; t.say = null; t.confirm = null;
+  if (t.rows[y]?.[x] === 'D') { leaveRoom(); return; }
+  if (f) {
+    t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
+    if (f.curator) openPlace(D.town.places.find(p => p.id === 'museum'));
+  } else if (o) {
+    if (o.ghost) t.say = { x, y, name: o.name, text: o.ghost };
+    else if (o.says) t.say = { x, y, name: o.name, text: o.says };
+    else if (o.page) openPlace(D.town.places.find(p => p.id === 'museum'));
+    else if (o.tab) {
+      if (['you', 'sets', 'look'].includes(o.tab)) homeLeft = o.tab; else homeRight = o.tab;
+      openPlace(D.town.places.find(p => p.id === 'home'));
+    }
+  } else if (c) roomCase(t, c, confirm);
+  else if (!t.block[y * t.w + x] && x >= 0 && y >= 0 && x < t.w && y < t.h) t.p = { x, y };
+  drawTown();
+}
+// A museum case: what goes there, or donate it. Anything that costs you
+// something (a rare fish, a relic, a heap of supplies) asks twice.
+function roomCase(t, c, confirm) {
+  const key = `${c.wing}:${c.id}`, name = c.known || c.done ? c.name : '???';
+  if (c.done) { t.say = { x: c.x, y: c.y, name, text: `On display. ${c.hint}` }; return; }
+  if (!c.can) { t.say = { x: c.x, y: c.y, name, text: `${c.why} ${c.hint}` }; return; }
+  const costs = c.rare ? 'one from your creel' : c.wing === 'relics' ? 'the item itself, for good' : c.wing === 'curios' ? `${c.need} ${supplyName(c.id)}` : '';
+  if (costs && confirm !== key) { t.confirm = key; t.say = { x: c.x, y: c.y, name, text: `This one costs ${costs}. Walk into the case again to donate it.` }; return; }
+  const s = G.save, res = donate(s, c.wing, c.id, Math.max(1, levelFor(s.totalXp)));
+  if (res) { donated([res]); t.say = { x: c.x, y: c.y, name: c.name, text: 'Ottilie hurries over with a label.' }; }
+}
+// Banners and a save after donating, from the museum page or a case.
+function donated(res) {
+  const s = G.save, W = D.museum.wings, half = res.find(x => x.half), full = res.find(x => x.full), item = res.find(x => x.item);
+  if (full) banner(`The ${W[full.full].name} wing is full`, 'Ottilie is beside herself. Every run gets a little better.', '#c0b090');
+  else if (half) banner(`The ${W[half.half].name} wing is half full`, 'A small bonus to every run, and more when it\'s done.', '#c0b090');
+  if (item) banner('The museum is complete', `Ottilie gives you ${item.name}. It's in your stash.`, '#e0c060');
+  G.stats = computeStats(s); writeSave(s);
 }
 
 // Who's in town changes when you hand in or take a quest (Tobin turns up after
@@ -114,6 +176,7 @@ function refolk(t) {
 // Walking around town. Bumping a place opens it; bumping a person, they talk.
 function townMove(dx, dy) {
   const t = G.town, x = t.p.x + dx, y = t.p.y + dy;
+  if (t.room) { roomMove(t, x, y); return; }
   if (t.build) { buildNudge(dx, dy); return; }
   // Any step while fishing packs up the rod. Walking into the bobber's tile just stops.
   if (t.fishing?.bite && t.fishing.x === x && t.fishing.y === y) { strike(t); return; } // the float's down: strike
@@ -124,6 +187,7 @@ function townMove(dx, dy) {
   if (p && !placeBuilt(p, G.save)) { t.say = { x, y, text: p.unbuilt }; drawTown(); return; }
   if (p?.id === 'guildhall') { openPlace({ ...p, id: 'guild' }); return; }
   if (p?.landmark) { const pas = landmarkLine(p.id, G.save); t.say = { x, y, name: p.name, text: p.blurb + (pas ? ` (${pas}.)` : '') }; drawTown(); return; }
+  if (p && ROOMS.has(p.id)) { enterRoom(p.id); return; }
   if (p) { openPlace(p); return; }
   if (b) { t.say = { x, y, name: defOf(b.id).name, text: buildingStatus(b) }; drawTown(); return; }
   if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the market has the key." }; drawTown(); return; }
@@ -683,11 +747,11 @@ function guideHtml() {
       `When a run's going badly, read an Escape Scroll and go home with what you've found. It works as long as no enemy can see you. If it keeps going badly, run an earlier dungeon a few times for levels and gear.`,
       `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`])
     + sec('Town', [
-      `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home.`,
+      `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home. Walk into your cottage to go inside: the loot bucket holds your stash, the gear stand and mirror are you, and the shelf, chest, gear rack and creel each open their part. Press Esc or walk out of the door to leave.`,
       `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
       `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done. Tobin can improve your rod, and in your cottage's Fish tab you can pick a dungeon ingredient as bait. When the float dips in the town pond, walk into it or press Space to strike for a heavier fish and a better shot at a rare one.`,
       `Once you have a rod, walking into the Fisher opens his page. He always has one challenge going, like five Bronze Bream, a Pike over a certain weight or a few catches at a dungeon spot. A finished challenge shows a ? over his head: hand it in for Fisher's Tokens, a little gold and some Fish, and he sets the next one straight away. If you leave a challenge, he swaps it for another after a few trips home. He spends tokens on crates of Fish, boxes of dungeon bait, a lucky float that doubles your rare odds for a while, extra trophy plaques and one ring he's very fond of.`,
-      `Tobin can also build a museum north of the market. Curator Ottilie wants one of everything: every fish and piece of junk you've caught, a trophy for every monster (25 kills, or 3 of a boss), the named items from the dungeons, and a big heap of every supply. Each of her five wings gives every run a small bonus when it's half full, and more when it's done. A ? over her means something's ready to donate. Things you haven't met yet show as ???, with a hint about where to look.`,
+      `Tobin can also build a museum north of the market. Curator Ottilie wants one of everything: every fish and piece of junk you've caught, a trophy for every monster (25 kills, or 3 of a boss), the named items from the dungeons, and a big heap of every supply. Walk in and the wings are rows of glass cases, which fill with what you've given her. Walk into an empty case to see what goes there, or to donate it if you can; anything that costs you something asks twice. Ottilie, at the back, has the full list and a Donate all button. Each of her five wings gives every run a small bonus when it's half full, and more when it's done. A ? over the museum means something's ready to donate.`,
       `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey. Monsters in the first six dungeons also start dropping ingredients for her, like Goblin Peppers in the Warren and Cave Crabs in Greyvein. A meal gives your next few runs a bonus, like more XP or more Health. Tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Every few trips she also has a special: a meal made with one particular rare fish, at twice the bonus. Bring her the fish, or sell it to her for twice what the Fisher pays. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer.`])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
@@ -1358,11 +1422,8 @@ $('modal').addEventListener('click', e => {
     const s = G.save, ilvl = Math.max(1, levelFor(s.totalXp));
     const res = b.dataset.donate ? [donate(s, ...b.dataset.donate.split(':'), ilvl)].filter(Boolean) : donateAll(s, b.dataset.donateall, ilvl);
     if (!res.length) return;
-    const W = D.museum.wings, last = res[res.length - 1], half = res.find(x => x.half), full = res.find(x => x.full), item = res.find(x => x.item);
-    if (full) banner(`The ${W[full.full].name} wing is full`, 'Ottilie is beside herself. Every run gets a little better.', '#c0b090');
-    else if (half) banner(`The ${W[half.half].name} wing is half full`, 'A small bonus to every run, and more when it\'s done.', '#c0b090');
-    if (item) banner('The museum is complete', `Ottilie gives you ${item.name}. It's in your stash.`, '#e0c060');
-    writeSave(s); refresh(res.length > 1 ? `Ottilie labels ${res.length} new cases and looks very pleased.` : `Ottilie puts ${last.name} on display.`);
+    const last = res[res.length - 1];
+    donated(res); refresh(res.length > 1 ? `Ottilie labels ${res.length} new cases and looks very pleased.` : `Ottilie puts ${last.name} on display.`);
     return;
   }
   if (b.dataset.fclaim) { const c = claimChallenge(G.save); if (c) { writeSave(G.save); refresh(`"Not bad." He hands over ${c.tokens} token${c.tokens > 1 ? 's' : ''} and ${c.gold} gold${c.fish ? `, and ${c.fish} Fish from his keepnet` : ''}, then thinks up the next one.`); } return; }
@@ -1637,7 +1698,8 @@ document.addEventListener('keydown', e => {
       if (place?.id === 'hall' && !typing && /^Arrow(Up|Down|Left|Right)$/.test(e.code)) { e.preventDefault(); hallPick(/Up|Left/.test(e.code) ? -1 : 1); }
       return;
     }
-    if (e.code === 'KeyB' && canBuild()) { e.preventDefault(); toggleBuild(); return; }
+    if (G.town.room && e.code === 'Escape') { e.preventDefault(); leaveRoom(); return; }
+    if (e.code === 'KeyB' && canBuild() && !G.town.room) { e.preventDefault(); toggleBuild(); return; }
     if ((e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') && G.town.fishing?.bite) { e.preventDefault(); strike(G.town); return; }
     if (G.town.build) {
       if (e.code === 'Escape') { e.preventDefault(); buildBack(); return; }

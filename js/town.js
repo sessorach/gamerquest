@@ -16,7 +16,7 @@ const onlyMet = (f, s) => f.onlyAt ? f.onlyAt.includes(s?.quests?.[f.only]) : !!
 // Tobin waits beside the Guard Captain, where you hand in the Warren, then
 // goes to his workshop.
 const placed = (f, s) => f.greet && !s?.quests?.[f.greet.until] ? { ...f, x: f.greet.x, y: f.greet.y } : f;
-const present = s => D.town.folk.map(f => placed(f, s)).filter(f => (!f.needs || !!globalThis.GQ_UNLOCK_ALL || !!s?.upgrades?.includes(f.needs)) && (!f.afterClear || s?.clears?.[f.afterClear] > 0) && (f.appears && f.only ? done(s, f.appears) || onlyMet(f, s)
+const present = s => D.town.folk.map(f => placed(f, s)).filter(f => !f.room && (!f.needs || !!globalThis.GQ_UNLOCK_ALL || !!s?.upgrades?.includes(f.needs)) && (!f.afterClear || s?.clears?.[f.afterClear] > 0) && (f.appears && f.only ? done(s, f.appears) || onlyMet(f, s)
   : (!f.appears || done(s, f.appears)) && (!f.only || onlyMet(f, s))));
 
 // What someone says next. They take turns through their lines, use their
@@ -63,6 +63,7 @@ export const placeBuilt = (p, s) => !p.needs || !!globalThis.GQ_UNLOCK_ALL || !!
 export function placeMark(p, s) {
   if (p.id === 'help' && !s?.readHelp) return '!';
   if (p.id === 'home' && !s?.name) return '!'; // until you've told the town your name
+  if (p.id === 'museum' && globalThis.GQ_MUSEUM_READY?.(s)) return '?'; // something's ready to donate (set by ui.js)
   return '';
 }
 

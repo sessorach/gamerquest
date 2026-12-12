@@ -2700,3 +2700,19 @@ The designer's list, all done:
   when done; every wing done gives The Curator's Monocle (+5% XP, gold and
   magic find). Things you haven't met show as ??? with a hint. Numbers in
   data/museum.json.
+- **Walk-in rooms (designer: buildings you can clearly walk into, "a more
+  visual sense of progress").** The cottage and the museum are now rooms
+  (js/rooms.js, drawn by renderRoom in js/render.js). A room is a small
+  town-shaped object, so walking, clicking and talking reuse the town code;
+  Esc or the door takes you back out. Cottage: bed, mirror (name and look),
+  gear stand (equipped), gear rack (gear sets), table, loot bucket (stash,
+  heaps up with what's in it), storage chest (saved items), shelf (potions
+  on top) and creel (fish tab, once you have a rod); mounted fish hang on the
+  back wall, and anything Tobin hasn't built stands faint with a note. Each
+  piece opens the cottage page on its own tab, which keeps drag-to-equip.
+  Museum: every wing is a run of glass cases showing the fish, junk, monster,
+  relic or supply heap once donated, faint if you've met it, ? if not; walk
+  into a case to read it or donate (costly ones ask twice). Ottilie and her
+  desk inside open the full list. The ? for the museum now sits over the
+  building. The lower right of the cottage is left empty for later furniture
+  (a crafting bench, say).

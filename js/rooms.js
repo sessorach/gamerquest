@@ -1,0 +1,83 @@
+// Rooms you can walk into: your cottage and the museum. A room looks like a
+// small town to the rest of the code (rows, block, folk, p), so walking,
+// clicking and talking work the same. Furniture (objs) opens a part of the
+// cottage page; museum cases (cases) show what you've donated, and walking
+// into one donates. The room keeps the town you came from in 'outside'.
+import { D } from './data.js';
+import { entries as museumEntries } from './museum.js';
+import { vaultSize, setLimit } from './gear.js';
+import { hasRod, fishOf } from './fishing.js';
+
+export const ROOMS = new Set(['home', 'museum']);
+
+function shell(w, h, door) {
+  const rows = [];
+  for (let y = 0; y < h; y++) {
+    let r = '';
+    for (let x = 0; x < w; x++) r += y === 0 || x === 0 || x === w - 1 || y === h - 1 ? (y === h - 1 && x === door ? 'D' : '#') : '.';
+    rows.push(r);
+  }
+  return rows;
+}
+function finish(id, rows, objs, cases, folk, outside, labels = []) {
+  const h = rows.length, w = rows[0].length, block = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (rows[y][x] === '#') block[y * w + x] = 1;
+  for (const o of [...objs, ...cases, ...folk]) block[o.y * w + o.x] = 1;
+  const door = rows[h - 1].indexOf('D');
+  return { room: id, w, h, rows, block, place: new Array(w * h).fill(null), bld: new Array(w * h).fill(null), buildings: [],
+    objs, cases, folk, labels, outside, p: { x: door, y: h - 2 }, msg: '', say: null, said: {}, marks: [] };
+}
+
+// Your cottage. Each piece of furniture opens its part of the cottage page;
+// the ones Tobin hasn't built yet stand faint, with a note.
+function cottage(s, outside) {
+  const rows = shell(13, 8, 6), F = (x, y, cell, color, name, tab, extra = {}) => ({ x, y, cell, color, name, tab, ...extra });
+  const objs = [
+    F(1, 1, [6, 8], '#b08a60', 'Bed', null, { says: "You could sleep, but the dungeons won't clear themselves." }),
+    F(3, 1, [10, 9], '#c8d8e0', 'Mirror', 'look'),
+    F(5, 1, null, '#4fe3c1', 'Gear stand', 'you', { you: true }),
+    F(7, 1, [8, 9], '#a07850', 'Gear rack', 'sets', setLimit(s) ? {} : { ghost: "Tobin can build you a gear rack, to keep whole gear sets ready." }),
+    F(6, 3, [2, 8], '#8a6a48', 'Table', null, { says: "Tobin's latest bill is pinned under a mug. It's itemised." }),
+    F(2, 5, [10, 8], '#b0a090', 'Loot bucket', 'stash', { heap: (s.stash || []).length }),
+    F(4, 5, [9, 6], '#c0a060', 'Storage chest', 'saved', vaultSize(s) ? { heap: (s.vault || []).length } : { ghost: 'Tobin can build you a storage chest, for gear you want to keep for good.' }),
+    F(11, 3, [3, 7], '#a07850', 'Shelf', 'shelf', { potions: true }),
+  ];
+  if (hasRod(s)) objs.push(F(11, 1, D.fishing.fishIcon, '#a8e0f0', 'Creel and trophies', 'fish', { creel: fishOf(s).creel.length }));
+  return finish('home', rows, objs, [], [], outside);
+}
+
+// The museum: one long room, the wings in rows of glass cases with walkways
+// between, and Ottilie at her desk by the far wall.
+const WINGS = ['fish', 'junk', 'relics', 'curios', 'beasts'];
+const RUN = 22; // cases in a row
+export function caseSprite(wing, id) {
+  if (wing === 'fish' || wing === 'junk') { const c = D.fishing.catches[id]; return [c.kind === 'junk' ? D.fishing.junkIcon : D.fishing.fishIcon, c.color || '#c8b8a0']; }
+  if (wing === 'beasts') { const m = D.monsters[id]; return [D.sprites.monsters[id], m.color, m.glyph]; }
+  if (wing === 'relics') { const u = D.gear.uniques[id]; return [D.sprites.gear[u.base], D.gear.rarity.unique.color]; }
+  return [[1, 11], D.buildings.supplies[id].color || '#c0b090']; // a heap of a supply
+}
+function museum(s, outside) {
+  // Pairs of case rows back to back, each pair between two walkways.
+  const caseRows = [2, 3, 5, 6, 8, 9], w = RUN + 4, h = 13, rows = shell(w, h, Math.floor(w / 2));
+  const cases = [], labels = [];
+  let row = 0, col = 0;
+  for (const wing of WINGS) {
+    const list = museumEntries(s, wing);
+    if (col && col + 1 + list.length > RUN) { row++; col = 0; }
+    else if (col) col++;
+    list.forEach((e, i) => {
+      if (col >= RUN) { row++; col = 0; }
+      const y = caseRows[row], x = 2 + col;
+      if (i === 0) labels.push({ x, y: y + (row % 2 ? 1 : -1), text: D.museum.wings[wing].name, below: row % 2 === 1 });
+      cases.push({ x, y, wing, ...e, sprite: caseSprite(wing, e.id) });
+      col++;
+    });
+  }
+  const objs = [{ x: 14, y: 1, cell: [2, 7], color: '#a07850', name: "Ottilie's desk", page: true }];
+  const folk = D.town.folk.filter(f => f.room === 'museum').map(f => ({ ...f }));
+  return finish('museum', rows, objs, cases, folk, outside, labels);
+}
+
+export function makeRoom(id, s, outside) { return id === 'home' ? cottage(s, outside) : museum(s, outside); }
+export const objAt = (t, x, y) => t.objs?.find(o => o.x === x && o.y === y);
+export const caseAt = (t, x, y) => t.cases?.find(c => c.x === x && c.y === y);

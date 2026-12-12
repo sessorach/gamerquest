@@ -403,6 +403,7 @@ export function bubble(ctx, say, cx, top, W) {
 // The town: grass, dirt paths, trees, fences and a pond, then the places
 // (drawn across all their tiles, with a name under them), townsfolk and you.
 export function renderTown(cv, t, now = performance.now()) {
+  if (t.room) return renderRoom(cv, t, now);
   const ctx = cv.getContext('2d'), S = D.sprites;
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
@@ -502,6 +503,92 @@ export function renderTown(cv, t, now = performance.now()) {
   if (t.say) bubble(ctx, t.say, (t.say.x + 0.5) * ts - ox, t.say.y * ts - oy, W);
   const fading = !!t.fading && fadeIn(ctx, t, ts, ox, oy, now);
   return drawWipe(ctx, W, H, ts, t.p.x * ts - ox + ts / 2, t.p.y * ts - oy + ts / 2, now) || fading || !!t.fishing;
+}
+
+// A room you've walked into (js/rooms.js): plank floor, walls, the door,
+// furniture, museum cases with what's in them, folk and you. Furniture Tobin
+// hasn't built yet is drawn faint.
+function renderRoom(cv, t, now) {
+  const ctx = cv.getContext('2d'), S = D.sprites;
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  const ts = Math.max(16, Math.min(64, Math.floor(Math.min(W / t.w, H / t.h))));
+  const fitX = t.w * ts <= W, fitY = t.h * ts <= H;
+  const ox = fitX ? (t.w * ts - W) / 2 : Math.max(0, Math.min(t.w * ts - W, t.p.x * ts + ts / 2 - W / 2));
+  const oy = fitY ? (t.h * ts - H) / 2 : Math.max(0, Math.min(t.h * ts - H, t.p.y * ts + ts / 2 - H / 2));
+  Object.assign(view, { ts, ox, oy });
+  ctx.fillStyle = '#0b0908'; ctx.fillRect(0, 0, W, H);
+  const at = (x, y) => [x * ts - ox, y * ts - oy];
+  for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) {
+    const ch = t.rows[y][x], [px, py] = at(x, y);
+    if (ch === '.') {
+      ctx.fillStyle = (y + (x >> 2)) % 2 ? '#3d2c1f' : '#402f21'; ctx.fillRect(px, py, ts, ts);
+      ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(px, py + ts - 1, ts, 1); // the gaps between planks
+      if ((x + y * 3) % 5 === 0) ctx.fillRect(px, py, 1, ts);
+    } else if (ch === 'D') {
+      ctx.fillStyle = '#2a1f16'; ctx.fillRect(px, py, ts, ts);
+      tileSprite(ctx, [3, 9], '#a07850', px, py, ts);
+    } else {
+      ctx.fillStyle = '#1c1510'; ctx.fillRect(px, py, ts, ts);
+      tileSprite(ctx, S.wall, '#4a3a2c', px, py, ts);
+    }
+  }
+  const sprite = (cell, color, x, y, n, ch = '?') => {
+    const [px, py] = at(x, y);
+    if (!sheet.img || !cell) { ctx.fillStyle = color; ctx.font = `bold ${Math.round(n * 0.6)}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch, px + n / 2, py + n / 2 + 1); return; }
+    const dark = tinted(cell, '#0b0908'), o = Math.max(1, Math.round(n / 24));
+    for (const [dx, dy] of [[-o, 0], [o, 0], [0, -o], [0, o]]) ctx.drawImage(dark, px + dx, py + dy, n, n);
+    ctx.drawImage(tinted(cell, color), px, py, n, n);
+  };
+  const text = (str, cx, y, color = '#eadfcc', size = 0.28, base = 'top') => {
+    ctx.font = `600 ${Math.max(10, Math.round(ts * size))}px system-ui, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = base;
+    const w = ctx.measureText(str).width + 6, hgt = Math.max(12, ts * (size + 0.08));
+    ctx.fillStyle = 'rgba(11,9,8,.7)'; ctx.fillRect(cx - w / 2, base === 'top' ? y : y - hgt, w, hgt);
+    ctx.fillStyle = color; ctx.fillText(str, cx, base === 'top' ? y + 1 : y - 1);
+  };
+  // Museum cases: a glass frame, and what's in it.
+  for (const c of t.cases || []) {
+    const [px, py] = at(c.x, c.y), [cell, color, glyph] = c.sprite;
+    ctx.fillStyle = c.done ? '#2a2118' : 'rgba(0,0,0,.3)'; ctx.fillRect(px + 1, py + 1, ts - 2, ts - 2);
+    ctx.strokeStyle = c.done ? '#8a7450' : c.can ? '#7cc47a' : '#4a3c2c'; ctx.lineWidth = c.can ? 2 : 1;
+    ctx.strokeRect(px + 1.5, py + 1.5, ts - 3, ts - 3);
+    const k = 0.7, n = ts * k, off = (1 - k) / 2;
+    if (c.done) sprite(cell, color, c.x + off, c.y + off, n, glyph || '?');
+    else if (c.known) { ctx.globalAlpha = 0.28; sprite(cell, color, c.x + off, c.y + off, n, glyph || '?'); ctx.globalAlpha = 1; }
+    else { ctx.fillStyle = '#5a4a38'; ctx.font = `700 ${Math.round(ts * 0.4)}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', px + ts / 2, py + ts / 2 + 1); }
+    if (c.done) { ctx.fillStyle = 'rgba(200,230,255,.10)'; ctx.fillRect(px + 2, py + 2, ts * 0.35, ts * 0.2); } // a glint on the glass
+  }
+  for (const l of t.labels || []) {
+    ctx.font = `600 ${Math.max(10, Math.round(ts * 0.26))}px system-ui, sans-serif`;
+    text(l.text, at(l.x, 0)[0] + ctx.measureText(l.text).width / 2 + 3, l.below ? at(0, l.y)[1] + 1 : at(0, l.y + 1)[1] - 1, '#e0c080', 0.26, l.below ? 'top' : 'bottom');
+  }
+  // Furniture, and what's on it.
+  for (const o of t.objs || []) {
+    if (o.ghost) ctx.globalAlpha = 0.3;
+    if (o.you) sprite(playerCell(), o.color, o.x + 0.1, o.y + 0.1, ts * 0.8, '@');
+    else sprite(o.cell, o.color, o.x, o.y, ts, o.name[0]);
+    ctx.globalAlpha = 1;
+    // The loot bucket (and chest) heap up with what's in them.
+    if (o.heap) for (let i = 0; i < Math.min(o.heap, 8); i++) {
+      const g = D.sprites.gear, cells = Object.values(g), c = cells[(i * 7 + o.x) % cells.length];
+      sprite(c, ['#c8c0b0', '#6a9ae0', '#f0d060', '#e0883a'][i % 4], o.x + 0.1 + (i % 4) * 0.2, o.y - 0.28 - Math.floor(i / 4) * 0.16, ts * 0.36);
+    }
+    if (o.potions) { const p = G.save?.potions || {}; let i = 0;
+      for (const [id, n] of Object.entries(p)) for (let k = 0; k < Math.min(n, 4); k++, i++) sprite(S.consumables[id], id === 'mana' ? '#6a9ae0' : id === 'escape' ? '#d8c8a0' : '#e05050', o.x + 0.05 + (i % 6) * 0.15, o.y - 0.3 - Math.floor(i / 6) * 0.2, ts * 0.3); }
+    if (o.creel) for (let i = 0; i < Math.min(o.creel, 4); i++) sprite(D.fishing.fishIcon, '#f0c040', o.x - 0.1 + i * 0.25, o.y + 0.55, ts * 0.32);
+    const [cx] = at(o.x + 0.5, 0), [, by] = at(0, o.y + 1);
+    text(o.name, cx, by + 1, o.ghost ? '#8a7c68' : '#eadfcc', 0.24);
+  }
+  // Fish on your trophy wall hang on the cottage's back wall.
+  if (t.room === 'home') (G.save?.fish?.wall || []).forEach((f, i) => { const c = D.fishing.catches[f.id]; if (c) sprite(D.fishing.fishIcon, c.color, 8.2 + i * 0.7, 0.15, ts * 0.65); });
+  for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
+  for (const k of t.marks || []) marker(ctx, k.m, k.x * ts - ox, k.y * ts - oy, ts);
+  sprite(playerCell(), '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');
+  if (t.say) bubble(ctx, t.say, (t.say.x + 0.5) * ts - ox, t.say.y * ts - oy, W);
+  return drawWipe(ctx, W, H, ts, t.p.x * ts - ox + ts / 2, t.p.y * ts - oy + ts / 2, now);
 }
 
 // Screen wipes between town and dungeons, drawn over everything in screen
