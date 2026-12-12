@@ -177,9 +177,10 @@
       "boosts": {
         "garden": 0.25,
         "herbalist": 0.25,
-        "patch": 0.25
+        "patch": 0.25,
+        "plot": 0.25
       },
-      "desc": "Does nothing on its own. Gardens and the Herbalist next to it work 25% faster."
+      "desc": "Does nothing on its own. Gardens, the Herbalist and Crop Plots next to it work 25% faster."
     },
     "lantern": {
       "name": "Lantern",
@@ -487,7 +488,8 @@
       },
       "boosts": {
         "patch": 0.25,
-        "garden": 0.25
+        "garden": 0.25,
+        "plot": 0.25
       },
       "desc": "Makes Honey every 4 trips home, and the bees speed up any Vegetable Patch or Herb Garden next to it by 25%."
     },
@@ -506,6 +508,81 @@
       "needs": "tavern",
       "mealRuns": 1,
       "desc": "Hilde cures what she can in here, so every meal you order lasts one more run."
+    },
+    "plot": {
+      "name": "Crop Plot",
+      "sprite": "px:plot",
+      "color": "#a07848",
+      "max": null,
+      "cost": {
+        "timber": 3
+      },
+      "needs": "hoe",
+      "growth": 1.08,
+      "plot": true,
+      "desc": "Tilled ground. Walk into it to plant seeds, which grow a little for every dungeon floor you clear and are picked by walking in again. Wells, Beehives, Scarecrows, Compost Heaps and Greenhouses next to it make things grow faster."
+    },
+    "scarecrow": {
+      "name": "Scarecrow",
+      "sprite": "px:scarecrow",
+      "color": "#c8a868",
+      "max": null,
+      "cost": {
+        "timber": 4,
+        "scrap": 2
+      },
+      "needs": "hoe",
+      "boosts": {
+        "plot": 0.15
+      },
+      "desc": "Keeps the crows off. Crop Plots next to it grow 15% faster."
+    },
+    "compost": {
+      "name": "Compost Heap",
+      "sprite": "px:compost",
+      "color": "#7a6a48",
+      "max": null,
+      "cost": {
+        "peat": 8,
+        "timber": 4
+      },
+      "needs": "hoe",
+      "requires": "fen",
+      "boosts": {
+        "plot": 0.35
+      },
+      "desc": "Bog peat and kitchen scraps. Crop Plots next to it grow 35% faster."
+    },
+    "greenhouse": {
+      "name": "Greenhouse",
+      "sprite": "px:greenhouse",
+      "color": "#a0d8d0",
+      "max": null,
+      "cost": {
+        "steel": 10,
+        "stormglass": 6
+      },
+      "needs": "hoe",
+      "requires": "spire",
+      "boosts": {
+        "plot": 0.6
+      },
+      "desc": "Steel ribs and Stormglass panes. Crop Plots next to it grow 60% faster."
+    },
+    "crabpot": {
+      "name": "Crab Pot",
+      "sprite": "px:crabpot",
+      "color": "#b09870",
+      "max": null,
+      "cost": {
+        "timber": 6,
+        "scrap": 4
+      },
+      "needs": "rod",
+      "growth": 1.1,
+      "pot": true,
+      "nearWater": true,
+      "desc": "A wicker trap on a rope. It has to touch the pond. It catches Fish, and now and then a crab, a little for every floor you clear, and holds six catches until you walk into it to empty it."
     }
   },
   "townClasses": {

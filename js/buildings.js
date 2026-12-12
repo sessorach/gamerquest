@@ -69,8 +69,9 @@ export function fixOverlaps(s) {
 
 // Why (x, y) won't do for a building, or null if it will. 'skip' is a building
 // being moved, which doesn't count as in the way.
-export function whyNot(s, x, y, skip = null) {
+export function whyNot(s, x, y, skip = null, id = skip?.id) {
   const T = town(), ch = rowsFor(s)[y]?.[x];
+  if (id && defOf(id)?.nearWater && ch === '.' && !ring(x, y).some(([nx, ny]) => rowsFor(s)[ny]?.[nx] === '~')) return 'Crab pots have to touch the pond.';
   if (x < 0 || y < 0 || x >= W() || y >= H()) return 'Off the edge of town.';
   if (ch !== '.') return ch === ',' ? 'Keep the path clear.' : ch === '_' ? 'Not in the town proper. Build out in the fields, south of town.' : ch === 'w' ? 'Not your land yet. Tobin sells the deed.' : 'Only on open grass.';
   if (fixedBlocks().has(`${x},${y}`)) return 'Something already stands there.';
@@ -138,7 +139,7 @@ export function givesAt(s, id, x, y, skip = null) {
   return neighboursAt(s, x, y, skip).buildings.map(n => [defOf(n.id).name, d.boosts?.[n.id] ?? (n.id !== id ? d.boosts?.['*'] : undefined)]).filter(([, v]) => v);
 }
 // Whether a building does something itself, or only helps (or hinders) its neighbours.
-export const worksItself = id => { const d = defOf(id); return !!(d.makes || d.mealRuns || d.benchXp || d.interest || d.salvage || d.forgive || d.run); };
+export const worksItself = id => { const d = defOf(id); return !!(d.makes || d.plot || d.pot || d.mealRuns || d.benchXp || d.interest || d.salvage || d.forgive || d.run); };
 
 // What a run-changing building gives, as text: '+3.8% XP earned'.
 export const RUN_TEXT = { xpFind: 'XP earned', goldFind: 'gold found', magicFind: 'chance of magic or better gear', supplyFind: 'supplies', crowd: 'monsters on every floor', elite: 'more often for elite packs', hpPct: 'Health', crit: 'crit chance', dodge: 'dodge' };
@@ -170,7 +171,7 @@ const nextUid = s => Math.max(uids, ...built(s).map(b => b.uid || 0)) + 1;
 
 export function build(s, id, x, y) {
   const d = defOf(id);
-  if (!d || atMax(s, id) || !canAfford(s, id) || whyNot(s, x, y)) return false;
+  if (!d || atMax(s, id) || !canAfford(s, id) || whyNot(s, x, y, null, id)) return false;
   const paid = costFor(s, id);
   for (const [k, n] of Object.entries(paid)) { if (k === 'gold') s.gold -= n; else s.supplies[k] -= n; }
   (s.buildings ||= []).push({ uid: uids = nextUid(s), id, x, y, prog: 0, ...(d.growth ? { paid } : {}) });

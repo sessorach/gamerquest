@@ -214,3 +214,23 @@ names or systems wholesale.
 - **Offline progress.** Still on the back burner, as decided.
 - **Wheel of fortune.** One free spin per trip home at the tavern for a small
   prize. Pure padding, which the designer has asked for.
+
+## The arena (pinned, designer request)
+
+Once the farm, pots and chore wheel can run a dungeon loop by themselves, the
+dungeons become the idle farming zone. Active play then needs a home of its
+own: an arena with hand-built boss fights and challenges meant to be played
+manually. Each fight would gate progression (a capstone, a building level, a
+class), so the build you farm for on Idle gets tested by hand. Nothing built
+yet; revisit after the automation schedule settles.
+
+## Farm and automation MVP: follow-ups
+
+- More crops per dungeon, and seeds that only drop in dungeons.
+- A cook spoke on the chore wheel is redundant with Hilde's "Keep it coming";
+  fold that toggle into the wheel later so all automation lives in one place.
+- Auto-sell filters by slot and by stat, a "keep anything with magic find"
+  rule, and a log of what the wheel sold.
+- A sawmill and smelter that turn Timber and Ore into Planks and Ingots for
+  higher-tier buildings.
+- Crop and pot sprites are placeholders.

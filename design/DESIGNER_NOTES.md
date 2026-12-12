@@ -2769,3 +2769,14 @@ The designer's list, all done:
   is held back; the "While Idle" setting (shown once Idle is built) picks
   Chime (default), Everything or Silent.
 
+- **Farm, crab pots, chore wheel and the tavern room (designer request, MVP).**
+  Town time is counted in dungeon floors cleared. Tobin's hoe (6 Timber,
+  4 Scrap, 200 gold) opens Crop Plots: plant a seed, it grows per floor, walk
+  in to pick it. Seven crops open as dungeons are cleared (data/farm.json).
+  Wells, Beehives, Scarecrows, Compost Heaps and Greenhouses speed up plots.
+  Crab pots must touch the pond and catch fish and crabs every ~4 floors.
+  The chore wheel (cottage) has separate spokes, each a Tobin upgrade:
+  harvest, replant, empty pots, sell plain gear, sell magic gear, sell gear
+  10+ levels below you. Auto-sell never sells uniques, quest items, or gear
+  better than what's equipped. The tavern is a walk-in room with Hilde inside.
+  The arena idea is pinned in the backlog.

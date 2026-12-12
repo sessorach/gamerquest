@@ -1,0 +1,21 @@
+{
+  "note": "Crops, crab pots and the chore wheel. Time in town is counted in floors: every floor you clear in a dungeon, wherever it is, is one tick, so a long run grows things further. Crops grow faster next to Wells, Beehives, Compost Heaps and Greenhouses. Seed costs are paid when you plant.",
+  "crops": {
+    "turnip": { "name": "Turnips", "seed": { "gold": 25 }, "ticks": 6, "gives": { "veg": 3 }, "color": "#d8c070", "desc": "Quick and forgiving. Vegetables for the tavern." },
+    "mushroom": { "name": "Briar Mushrooms", "seed": { "gold": 30, "timber": 1 }, "ticks": 8, "gives": { "mushroom": 3 }, "requires": "briarwood", "color": "#c8a080", "desc": "A log of spores from the Briarwood. Mushrooms for the tavern, or bait." },
+    "healroot": { "name": "Healroot", "seed": { "gold": 60, "ore": 2 }, "ticks": 10, "gives": { "health": 1 }, "requires": "mine", "color": "#e05050", "desc": "A red root that brews itself into a Health Potion if you leave it long enough." },
+    "berry": { "name": "Thornberry Bush", "seed": { "gold": 50, "heartwood": 2 }, "ticks": 12, "gives": { "thornberry": 3 }, "requires": "grove", "color": "#a050a0", "desc": "A cutting from Thornwick Grove. It bites, but the berries are worth it." },
+    "manabloom": { "name": "Manabloom", "seed": { "gold": 90, "heartwood": 3 }, "ticks": 14, "gives": { "mana": 1 }, "requires": "grove", "color": "#6080e0", "desc": "A blue flower that hums at night. It ripens into a Mana Potion." },
+    "pepper": { "name": "Fire Peppers", "seed": { "gold": 70, "cinderstone": 2 }, "ticks": 10, "gives": { "pepper": 3, "firesalt": 1 }, "requires": "cinderdeep", "color": "#e05040", "desc": "Planted in a pinch of Cinderstone. Peppers, and the salt that crusts on them." },
+    "goldwheat": { "name": "Golden Wheat", "seed": { "gold": 150, "stormglass": 2 }, "ticks": 20, "gives": { "gold": 600 }, "requires": "spire", "color": "#f0d050", "desc": "It grows best in a lightning storm. The miller pays in gold." }
+  },
+  "pot": { "every": 4, "cap": 6, "fish": 2, "crabChance": 0.3 },
+  "chores": {
+    "choreharvest": { "name": "Harvest", "desc": "Picks every ripe crop when you get home." },
+    "chorereplant": { "name": "Replant", "desc": "Plants the same crop again after a harvest, if you can pay for the seed." },
+    "chorepots": { "name": "Empty the crab pots", "desc": "Brings in whatever the crab pots have caught when you get home." },
+    "sellnormal": { "name": "Sell plain gear", "desc": "Sells plain (white) gear you bring home, unless it's better than what you have equipped." },
+    "sellmagic": { "name": "Sell magic gear", "desc": "Sells magic (blue) gear you bring home, unless it's better than what you have equipped." },
+    "selllevel": { "name": "Sell old gear", "desc": "Sells any non-unique gear you bring home that's at least 10 item levels below your character level." }
+  }
+}

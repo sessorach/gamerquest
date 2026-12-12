@@ -4,7 +4,8 @@ import { D } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, makeCaves, makeGlades, makeMarsh, makeSewers, makeFortress, makeTower, makeVoid, fov, WALL, BUSH, FLOOR, WATER } from './map.js';
 import { writeSave } from './save.js';
-import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade } from './gear.js';
+import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade, sellPrice } from './gear.js';
+import { farmTick, runChores } from './farm.js';
 import { complete, bountyReward, pickObjective, foundText } from './quests.js';
 import { talentEffects } from './talents.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
@@ -1914,6 +1915,10 @@ export function endRun(kind) {
   // The town gets on with things while you're away: one 'trip' a run, however it ended.
   (s.lifetime ||= {}).potions = (s.lifetime.potions || 0) + r.potionsUsed; // the Apothecary's teacher counts these
   r.townLines = townTrip(s);
+  // Time in town is counted in floors: every floor you cleared, even on a run that ended badly.
+  r.townLines.push(...farmTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
+  const better = it => slotsFor(it).some(sl => !s.equip[sl] || (s.equip[sl].ilvl || 0) < it.ilvl);
+  r.townLines.push(...runChores(s, { bag: kind === 'death' ? [] : r.bag, charLevel: levelFor(s.totalXp), price: sellPrice, better }));
   // This run's work is saved; finished bounties come off the board.
   for (const id of r.readied) s.quests[id] = 'ready';
   (s.claims ||= []).push(...r.claims);

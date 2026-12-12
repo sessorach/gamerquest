@@ -7,8 +7,9 @@ import { D } from './data.js';
 import { entries as museumEntries } from './museum.js';
 import { vaultSize, setLimit } from './gear.js';
 import { hasRod, fishOf } from './fishing.js';
+import { special } from './cooking.js';
 
-export const ROOMS = new Set(['home', 'museum', 'market']);
+export const ROOMS = new Set(['home', 'museum', 'market', 'tavern']);
 
 function shell(w, h, door) {
   const rows = [];
@@ -43,6 +44,8 @@ function cottage(s, outside) {
     F(11, 3, [3, 7], '#a07850', 'Shelf', 'shelf', { potions: true }),
   ];
   if (hasRod(s)) objs.push(F(11, 1, D.fishing.fishIcon, '#a8e0f0', 'Creel and trophies', 'fish', { creel: fishOf(s).creel.length }));
+  const wheel = !!s.upgrades?.includes('chorewheel') || globalThis.GQ_UNLOCK_ALL;
+  objs.push(F(9, 5, 'px:chorewheel', '#d0b070', 'Chore wheel', null, wheel ? { page: 'chores' } : { ghost: 'Tobin can build you a chore wheel, to do jobs for you whenever you come home.' }));
   return finish('home', rows, objs, [], [], outside);
 }
 
@@ -97,6 +100,26 @@ function market(s, outside) {
   return finish('market', rows, objs, [], folk, outside);
 }
 
-export function makeRoom(id, s, outside) { return id === 'home' ? cottage(s, outside) : id === 'market' ? market(s, outside) : museum(s, outside); }
+// The Leaky Kettle: Hilde behind the bar, the stove and the menu board open her
+// cooking page, and the pantry shows what you've brought her.
+function tavern(s, outside) {
+  const rows = shell(13, 8, 6), sp = s.upgrades?.includes('tavern') ? special(s) : null;
+  const pantry = Object.entries(D.buildings.supplies).filter(([k, v]) => (v.ingredient || ['fish', 'veg', 'eggs', 'honey'].includes(k)) && s.supplies?.[k])
+    .map(([k, v]) => `${s.supplies[k]} ${v.name}`).join(', ');
+  const objs = [
+    { x: 2, y: 1, cell: [2, 10], color: '#c8a060', name: 'Menu board', page: 'tavern', note: sp ? 'special' : '' },
+    { x: 11, y: 1, cell: [6, 19], color: '#e07a3a', name: 'Stove', page: 'tavern', fire: true },
+    { x: 8, y: 1, cell: [3, 7], color: '#a07850', name: 'Pantry', says: pantry ? `Hilde's pantry: ${pantry}.` : 'Empty shelves. Hilde cooks with Fish, Vegetables, Eggs, Honey and what the dungeons drop.' },
+    { x: 4, y: 3, cell: [2, 7], color: '#8a6a48', name: 'Bar', page: 'tavern' },
+    { x: 5, y: 3, cell: [2, 7], color: '#8a6a48', name: 'Bar', page: 'tavern' },
+    { x: 6, y: 3, cell: [2, 7], color: '#8a6a48', name: 'Bar', page: 'tavern' },
+    { x: 2, y: 5, cell: [2, 8], color: '#8a6a48', name: 'Table', says: 'Someone has carved "GRK WOZ ERE" into it. The Warren is closer than you\'d like.' },
+    { x: 10, y: 5, cell: [2, 8], color: '#8a6a48', name: 'Table', says: 'A half-finished game of dice. Nobody wants to admit they were losing.' },
+  ];
+  const folk = D.town.folk.filter(f => f.room === 'tavern').map(f => ({ ...f }));
+  return finish('tavern', rows, objs, [], folk, outside);
+}
+
+export function makeRoom(id, s, outside) { return id === 'home' ? cottage(s, outside) : id === 'market' ? market(s, outside) : id === 'tavern' ? tavern(s, outside) : museum(s, outside); }
 export const objAt = (t, x, y) => t.objs?.find(o => o.x === x && o.y === y);
 export const caseAt = (t, x, y) => t.cases?.find(c => c.x === x && c.y === y);

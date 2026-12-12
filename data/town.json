@@ -948,8 +948,8 @@
       ]
     },
     {
-      "x": 20,
-      "y": 12,
+      "x": 5,
+      "y": 2,
       "sprite": [
         26,
         3
@@ -961,7 +961,8 @@
         "Bring me fish, Vegetables and Eggs, and I'll feed you properly. You look like you've been eating goblin.",
         "Tobin says the roof will hold. Tobin also said that last time.",
         "The Fisher eats here for free. Don't tell anyone, or they'll all start fishing."
-      ]
+      ],
+      "room": "tavern"
     },
     {
       "x": 12,
@@ -1759,6 +1760,90 @@
           "ore": 20,
           "scrap": 10,
           "gold": 600
+        }
+      },
+      "hoe": {
+        "group": "town",
+        "name": "Hoe and seed tray",
+        "desc": "Lets you build Crop Plots out in the fields. Plant seeds in them and they grow a little for every dungeon floor you clear. Later dungeons bring better seeds.",
+        "cost": {
+          "timber": 6,
+          "scrap": 4,
+          "gold": 200
+        }
+      },
+      "chorewheel": {
+        "group": "cottage",
+        "name": "Chore wheel",
+        "desc": "A wheel by your cottage door. Each spoke is a job done for you whenever you come home, and Tobin makes the spokes one at a time.",
+        "cost": {
+          "timber": 20,
+          "ore": 10,
+          "gold": 400
+        }
+      },
+      "choreharvest": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Harvest spoke",
+        "desc": "The chore wheel picks every ripe crop when you get home.",
+        "cost": {
+          "timber": 25,
+          "heartwood": 5,
+          "gold": 600
+        }
+      },
+      "chorereplant": {
+        "group": "cottage",
+        "requires": "choreharvest",
+        "name": "Replant spoke",
+        "desc": "After a harvest, the chore wheel plants the same crop again, if you can pay for the seed.",
+        "cost": {
+          "heartwood": 15,
+          "gold": 900
+        }
+      },
+      "chorepots": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Crab pot spoke",
+        "desc": "The chore wheel empties your crab pots when you get home.",
+        "cost": {
+          "timber": 15,
+          "ore": 15,
+          "gold": 500
+        }
+      },
+      "sellnormal": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Selling spoke",
+        "desc": "The chore wheel sells plain gear you bring home, unless it's better than what you have equipped.",
+        "cost": {
+          "scrap": 20,
+          "ore": 10,
+          "gold": 500
+        }
+      },
+      "sellmagic": {
+        "group": "cottage",
+        "requires": "sellnormal",
+        "name": "Magic selling spoke",
+        "desc": "The chore wheel can sell magic gear you bring home too, unless it's better than what you have equipped.",
+        "cost": {
+          "contraband": 10,
+          "gold": 1200
+        }
+      },
+      "selllevel": {
+        "group": "cottage",
+        "requires": "sellnormal",
+        "name": "Old gear spoke",
+        "desc": "The chore wheel sells any gear you bring home that's 10 or more item levels below your character level, rares included. Never uniques.",
+        "cost": {
+          "heartwood": 10,
+          "contraband": 10,
+          "gold": 1500
         }
       }
     }

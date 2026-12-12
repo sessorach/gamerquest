@@ -5,6 +5,7 @@
 import { D, STAMP } from './data.js';
 import { G, DIRS, abilityPath, monAt, aimed, targetsFor, shotLine } from './game.js';
 import { WALL, BUSH, WATER } from './map.js';
+import { ripe, potCount, cropOf } from './farm.js';
 
 export const view = { ts: 32, ox: 0, oy: 0 };
 
@@ -504,6 +505,13 @@ export function renderTown(cv, t, now = performance.now()) {
     if (bv?.ghost && t.build?.moving === b.uid) ctx.globalAlpha = 0.3; // the one being moved, where it was
     sprite(d.sprite, d.color, b.x, b.y, ts, d.name[0]);
     ctx.globalAlpha = 1;
+    // What's growing on a plot, and what's waiting in a crab pot.
+    if (b.crop) {
+      const c = cropOf(b.crop.id), done = ripe(b), [k] = Object.keys(c?.gives || {});
+      const icon = !done ? 'px:sprout' : D.buildings.supplies[k]?.icon || (k === 'gold' ? D.sprites.gold : D.sprites.consumables?.[k]) || 'px:sprout';
+      sprite(icon, done ? '#f0d070' : '#7ac060', b.x + 0.3, b.y + 0.25, ts * (done ? 0.6 : 0.45), '*');
+    }
+    if (d.pot && potCount(b) > 0) sprite(D.fishing.fishIcon, '#a8e0f0', b.x + 0.4, b.y - 0.15, ts * 0.5, '>');
   }
   if (bv) {
     const box = (x, y, color, w = 2) => { const [px, py] = at(x, y); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.strokeRect(px + 1.5, py + 1.5, ts - 3, ts - 3); };
