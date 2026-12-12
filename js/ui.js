@@ -10,7 +10,11 @@ import { sfx, setVolume, unlockOnInput } from './sound.js';
 
 // Your settings (save.js), shared by every save slot.
 const settings = loadSettings();
-globalThis.GQ_SFX = sfx; setVolume(settings.sound); unlockOnInput();
+if (settings.sound !== 'off') settings.sound = 'on'; // it used to have volume levels
+setVolume(settings.sound); unlockOnInput();
+// While Idle plays by itself, its fights stay quiet unless you ask for them (the "While Idle" setting).
+const idleQuiet = () => idling() && (autoOn || repeatNext || repeatRuns > 0) && settings.idleSound !== 'all';
+globalThis.GQ_SFX = (name, delay) => { if (!idleQuiet()) sfx(name, delay); };
 if (new URLSearchParams(location.search).has('unlockall')) globalThis.GQ_UNLOCK_ALL = true; // testing: everything Tobin builds counts as built
 // Features Tobin builds (data/town.json, carpenter). The Menu's settings are
 // shared by every save slot, so one this character hasn't got reads as off.
@@ -303,13 +307,12 @@ function banner(title, sub, color) {
 }
 
 function openPlace(p) {
-  if (!place) sfx('open');
   place = p; placeNote = ''; sellArmed = false; boardSlots = null;
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
 }
 
-function closePlace() { if (place) sfx('close'); place = null; $('modal').hidden = true; $('modal').className = ''; drawTown(); $('cv').focus(); }
+function closePlace() { place = null; $('modal').hidden = true; $('modal').className = ''; drawTown(); $('cv').focus(); }
 
 function renderPlace() {
   const p = place, body = {
@@ -2252,6 +2255,9 @@ let homeSpawn = null;
 let repeatNext = false, repeatRuns = 0, repeatTimer = 0, repeatStart = false, repeatFalls = 0;
 function repeatStop() { clearTimeout(repeatTimer); repeatNext = false; repeatRuns = 0; repeatFalls = 0; }
 G.onEnd = kind => {
+  const idleRun = autoOn && idling();
+  // A chime when a run ends; on Idle it's the one sound, unless you've asked for all or none.
+  if (!idleRun || settings.idleSound !== 'none') sfx(kind === 'death' ? 'fall' : 'chime');
   repeatNext = autoOn && idling() && opt('repeat') === 'on';
   if (repeatNext) repeatRuns++;
   draw(); // plays the last turn back before the summary shows
@@ -2454,10 +2460,12 @@ const SETTINGS = [
   { key: 'potMp', name: 'Mana Potion', needs: 'potrules', options: under([10, 25, 50], 'Auto never drinks one.', 'In a fight, Auto drinks a Mana Potion once your mana drops under this.') },
   { key: 'escapeAt', name: 'Escape Scroll', needs: 'potrules', options: under([15, 25], 'Auto never reads one.', 'Once your Health drops under this, Auto reads an Escape Scroll the first moment nothing can see you, drinking Health Potions until then.') },
   { key: 'sound', name: 'Sound', tab: 'display', options: [
-    ['off', 'Off', 'No sound at all.'],
-    ['quiet', 'Quiet', 'Soft sound effects for hits, pickups, the stairs and the town.'],
-    ['normal', 'Normal', 'The same sounds, louder.'],
-    ['loud', 'Loud', 'The same sounds, at full volume.']] },
+    ['on', 'On', 'Quiet sound effects for fights, pickups, the stairs and the town, and a chime when a run ends.'],
+    ['off', 'Off', 'No sound at all.']] },
+  { key: 'idleSound', name: 'While Idle', needs: 'idle', tab: 'display', show: () => settings.sound !== 'off', options: [
+    ['chime', 'Chime', 'Idle plays quietly, with a chime when each run ends, so you can tell from across the room.'],
+    ['all', 'Everything', 'Every hit and pickup, the same as when you play.'],
+    ['none', 'Silent', 'Nothing at all while Idle plays.']] },
   { key: 'arrow', name: 'Target arrow', needs: 'auto', tab: 'display', options: [
     ['off', 'Off', 'No arrow.'],
     ['on', 'On', 'A small arrow over whichever enemy Auto would go for next. With a bow that\'s the nearest one you can shoot, and otherwise it\'s one next to you or the nearest one it would walk up to.']] },

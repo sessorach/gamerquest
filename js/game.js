@@ -1863,7 +1863,6 @@ function monsterAttack(m, shot = false) {
 export function endRun(kind) {
   const r = R(), s = G.save;
   r.over = true;
-  globalThis.GQ_SFX?.(kind === 'death' ? 'fall' : 'good');
   r.pack.health = Math.max(0, (r.pack.health || 0) - r.freePots); // Deep Pockets' potions stay behind
   if (kind === 'death') {
     // For now a death also undoes gear swaps made on the run (the real penalty is still open).

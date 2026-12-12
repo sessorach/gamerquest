@@ -2762,4 +2762,10 @@ The designer's list, all done:
   show on screen. Volume is a setting (Off, Quiet, Normal, Loud), Quiet by
   default so it isn't a shock for anyone used to a silent game. Music Jingles
   aren't used yet: they need picking by ear for level-ups and clears.
+- **Sound kept minimal (designer decision, 2026-12-12).** Sound is a plain On/Off
+  setting at one quiet level, no volume steps. Page open/close clicks are gone.
+  A chime plays when any run ends (a bell on a fall). While Idle plays by
+  itself (Auto in Idle mode, or a Repeat chain between runs), every other sound
+  is held back; the "While Idle" setting (shown once Idle is built) picks
+  Chime (default), Everything or Silent.
 

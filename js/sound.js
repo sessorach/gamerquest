@@ -18,11 +18,10 @@ const CLIPS = {
   stairs: n('footstep_concrete_00', [0, 1, 2]),
   level: ['confirmation_004'],
   good: n('confirmation_00', [1, 2, 3]),
+  chime: ['confirmation_004'],
   fall: ['impactBell_heavy_000'],
   doorIn: ['doorOpen_1'],
   doorOut: ['doorClose_1'],
-  open: ['open_001'],
-  close: ['close_001'],
   donate: ['bookPlace1'],
   build: n('impactWood_medium_00', [0, 1]),
   takeDown: ['impactWood_light_000'],
@@ -32,10 +31,10 @@ const CLIPS = {
 };
 // How loud each one sits next to the others, before the volume setting.
 const MIX = { hit: 0.5, crit: 0.7, hurt: 0.55, kill: 0.45, throw: 0.4, spell: 0.35, burst: 0.4, heal: 0.4, loot: 0.6, coins: 0.6, stairs: 0.5,
-  level: 0.7, good: 0.5, fall: 0.6, doorIn: 0.5, doorOut: 0.5, open: 0.35, close: 0.3, donate: 0.6, build: 0.6, takeDown: 0.5, bite: 0.5, catch: 0.55, error: 0.4 };
-export const VOLUMES = { off: 0, quiet: 0.3, normal: 0.6, loud: 1 };
+  level: 0.7, good: 0.5, chime: 0.7, fall: 0.6, doorIn: 0.5, doorOut: 0.5, donate: 0.6, build: 0.6, takeDown: 0.5, bite: 0.5, catch: 0.55, error: 0.4 };
+const ON = 0.4; // one comfortable level: the setting is just on or off
 
-let ctx = null, gain = null, volume = VOLUMES.quiet;
+let ctx = null, gain = null, volume = ON;
 const buffers = new Map(), loading = new Map(), last = new Map();
 
 function audio() {
@@ -55,7 +54,7 @@ function load(file) {
 }
 
 export function setVolume(key) {
-  volume = VOLUMES[key] ?? VOLUMES.quiet;
+  volume = key === 'off' ? 0 : ON;
   if (gain) gain.gain.value = volume;
 }
 
