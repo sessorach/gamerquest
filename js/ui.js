@@ -23,7 +23,8 @@ function opt(key) {
 }
 const opts = () => Object.fromEntries(Object.keys(settings).map(k => [k, opt(k)]));
 let settingsOpen = false;
-import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount } from './fishing.js';
+import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare } from './fishing.js';
+import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns } from './cooking.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, tripsLeft, townEffects, supplyOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
@@ -90,7 +91,7 @@ function drawTown() {
   // Until you've opened build mode once, the town reminds you it's there.
   const buildTip = canBuild() && !s.seen?.build && !t.build ? `Tobin's workshop is open. Press Build${touchy ? '' : ' (B)'} at the top to put up buildings in the fields south of town, or walk into his workshop for class buildings.` : '';
   $('log').innerHTML = t.msg || buildTip ? `<div class="big">${esc(t.msg || buildTip)}</div>` : '';
-  t.trophies = (s.fish?.wall || []).map(id => D.fishing.catches[id]?.color).filter(Boolean);
+  t.trophies = (s.fish?.wall || []).map(x => D.fishing.catches[x.id]?.color).filter(Boolean);
   // Quest markers: a ! over whoever or whatever has something for you.
   t.marks = [];
   for (const f of t.folk) { const m = folkMark(f, s); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
@@ -178,7 +179,10 @@ function fishLand(t, f) {
   if (c.kind === 'junk') {
     const sup = Object.entries(c.supply || {}).map(([k, n]) => `+${n} ${supplyName(k)}`).join(', ');
     t.msg = `You pull up ${withArticle(c)}. ${c.desc}${sup ? ` (${sup})` : ''}`;
-  } else t.msg = `You catch ${c.proper ? `${c.name}, all ${r.lb} lb of it` : `a ${r.lb} lb ${c.name}`}${r.best && fishOf(s).counts[r.id] > 1 ? ', your biggest yet' : ''}. The Fisher gives you ${r.gold} gold for it.`;
+  } else if (c.kind === 'rare') {
+    t.msg = `Something odd on the line! You land ${c.proper ? c.name : `a ${c.name}`}, ${r.lb} lb. ${c.desc} It's waiting in your creel at home.`;
+    banner(`Rare catch: ${c.name}`, `Sell it to the Fisher for ${c.sell} gold, or hang it on your wall.`, c.color);
+  } else t.msg = `You catch a ${r.lb} lb ${c.name}${r.best && fishOf(s).counts[r.id] > 1 ? ', your biggest yet' : ''}. (+${r.fish} Fish)`;
   if (r.milestone) {
     const fisher = t.folk.find(x => x.fisher);
     if (fisher) t.say = { x: fisher.x, y: fisher.y, name: fisher.name, text: r.milestone.says };
@@ -220,7 +224,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) ? 'page' : '';
@@ -347,23 +351,48 @@ function statFacts() {
 }
 
 // Spare potions on the cottage shelf: whatever you own past what you can carry.
-// The fish log: everything you've pulled out of the pond, your best of each
-// fish, and the trophy wall once the Fisher thinks you've earned one.
+// The fish log: everything you've pulled out of the pond and your best of each,
+// your creel of rare fish to sell or mount, and the trophy wall.
 function fishLogHtml() {
   const s = G.save, f = fishOf(s), F = D.fishing, slots = wallSlots(s), m = nextMilestone(s);
-  const ic = c => `<img class="ficon" src="${iconURL(c.kind === 'fish' ? F.fishIcon : F.junkIcon, c.color || '#9c8e78')}" alt="">`;
+  const ic = (c, big) => `<img class="ficon${big ? ' big' : ''}" src="${iconURL(c.kind === 'junk' ? F.junkIcon : F.fishIcon, c.color || '#9c8e78')}" alt="">`;
+  const bonus = c => Object.entries(c.run || {}).map(([k, v]) => runText(k, v)).join(', ');
   const wall = slots ? `<h3>Trophy wall <span class="muted">· ${f.wall.length} of ${slots}</span></h3>
-    ${f.wall.length ? `<div class="fwall">${f.wall.map(id => { const c = F.catches[id]; return `<div class="trophy">${ic(c)}<b>${esc(c.name)}</b><span class="muted small">${f.best[id]} lb</span><button class="chip" data-funmount="${id}">Take down</button></div>`; }).join('')}</div>`
-      : '<p class="muted small">Nothing mounted yet. Pick a fish below to hang your best one.</p>'}` : '';
+    ${f.wall.length ? `<div class="fwall">${f.wall.map(x => { const c = F.catches[x.id]; return `<div class="trophy">${ic(c, 1)}<b>${esc(c.name)}</b><span class="muted small">${x.lb} lb</span><span class="good small">${esc(bonus(c))}</span><button class="chip" data-funmount="${esc(x.uid)}">Take down</button></div>`; }).join('')}</div>`
+      : '<p class="muted small">Nothing hanging yet. Rare fish from your creel go up here, and each one gives your runs a small bonus.</p>'}` : '';
+  const creel = `<h3>Creel <span class="muted">· ${f.creel.length} rare fish</span></h3>
+    ${f.creel.length ? `<ul class="flog">${f.creel.map(x => { const c = F.catches[x.id]; return `<li>${ic(c)} <b>${esc(c.name)}</b> <span class="muted small">${x.lb} lb · on the wall: ${esc(bonus(c))}</span><br>
+      <button class="chip" data-fsell="${esc(x.uid)}">Sell for ${c.sell} gold</button>${slots ? ` <button class="chip" data-fmount="${esc(x.uid)}" ${f.wall.length < slots ? '' : 'disabled title="Your wall is full"'}>Mount</button>` : ''}</li>`; }).join('')}</ul>`
+      : '<p class="muted small">Empty. Now and then something odd bites, and it comes home in here.</p>'}`;
   const row = ([id, c]) => {
     const n = f.counts[id] || 0;
-    if (!n) return `<li class="fnone">${ic({ kind: c.kind, color: '#4a443a' })} <span class="muted">Not caught yet</span></li>`;
-    const can = c.kind === 'fish' && slots && !f.wall.includes(id) && f.wall.length < slots;
-    return `<li>${ic(c)} <b>${esc(c.name)}</b> <span class="muted small">× ${n}${c.kind === 'fish' ? ` · best ${f.best[id]} lb` : ''}${f.wall.includes(id) ? ' · on the wall' : ''}</span>${can ? ` <button class="chip" data-fmount="${id}">Mount</button>` : ''}<br><span class="muted small">${esc(c.desc)}</span></li>`;
+    if (!n) return `<li class="fnone">${ic({ kind: c.kind, color: '#4a443a' })} <span class="muted">${c.kind === 'rare' ? 'A rare fish you haven\'t caught' : 'Not caught yet'}</span></li>`;
+    return `<li>${ic(c)} <b>${esc(c.name)}</b> <span class="muted small">× ${n}${c.lb ? ` · best ${f.best[id]} lb` : ''}</span><br><span class="muted small">${esc(c.desc)}</span></li>`;
   };
   const list = kind => Object.entries(F.catches).filter(([id, c]) => c.kind === kind && (!c.after || reached(s, c.after) || f.counts[id])).map(row).join('');
-  return `<h3>Fish log</h3><p class="small">${f.total} fish and ${f.junk} ${f.junk === 1 ? 'piece' : 'pieces'} of junk so far.${m ? ` The Fisher has something for you at ${m.fish} fish.` : ''}</p>
-    ${wall}<h3>Fish</h3><ul class="flog">${list('fish')}</ul><h3>Junk</h3><ul class="flog">${list('junk')}</ul>`;
+  return `<h3>Fish log</h3><p class="small">${f.total} fish and ${f.junk} ${f.junk === 1 ? 'piece' : 'pieces'} of junk so far, and ${s.supplies?.fish || 0} Fish in your supplies for the tavern.${m ? ` The Fisher has something for you at ${m.fish} fish.` : ''}</p>
+    ${creel}${wall}<h3>Fish</h3><ul class="flog">${list('fish')}</ul><h3>Rare fish</h3><ul class="flog">${list('rare')}</ul><h3>Junk</h3><ul class="flog">${list('junk')}</ul>`;
+}
+
+// The tavern: order a meal from what you've got, and keep it coming.
+function tavernHtml() {
+  const s = G.save, on = activeMeals(s), slots = mealSlots(s), more = extraRuns(s);
+  const costLine = cost => Object.entries(cost).map(([k, n]) => { const have = k === 'gold' ? s.gold : s.supplies?.[k] || 0;
+    return `<span class="${have >= n ? '' : 'warn'}">${n} ${esc(k === 'gold' ? 'gold' : supplyName(k))} <span class="muted">(${have})</span></span>`; }).join(', ');
+  const fx = m => Object.entries(m.run).map(([k, v]) => runText(k, v)).join(', ');
+  const table = `<h3>Your table <span class="muted">· ${on.length} of ${slots}</span></h3>
+    ${on.length ? `<ul class="flog">${on.map(x => { const m = mealOf(x.id); return `<li><b>${esc(m.name)}</b> <span class="good small">${esc(fx(m))}</span> <span class="muted small">· ${x.runs} more run${x.runs === 1 ? '' : 's'}</span><br>
+      <label class="small"><input type="checkbox" data-mkeep="${esc(x.id)}" ${s.mealKeep?.[x.id] ? 'checked' : ''}> Keep it coming (Hilde cooks another when it runs out, if you have the ingredients)</label></li>`; }).join('')}</ul>`
+      : '<p class="muted small">Nothing on the table. Order a meal below, and it lasts your next few runs.</p>'}`;
+  const card = ([id, m]) => { const why = whyNotCook(s, id), going = on.some(x => x.id === id);
+    return `<div class="quest ${why ? '' : 'ready'}"><b>${esc(m.name)}</b> <span class="good small">${esc(fx(m))}</span> <span class="muted small">for ${m.runs + more} runs</span>
+      <p class="muted small">${esc(m.desc)}</p><p class="small">${costLine(m.cost)}</p>
+      <button data-cook="${esc(id)}" ${why ? `disabled title="${esc(why)}"` : ''}>${going ? 'Order another (adds runs)' : 'Order'}</button></div>`; };
+  const later = Object.entries(D.cooking.meals).filter(([, m]) => m.needs && !s.upgrades?.includes(m.needs));
+  const supplies = ['fish', 'veg', 'eggs', 'honey'].map(k => `${supplyName(k)} ${s.supplies?.[k] || 0}`).join(' · ');
+  return `<p class="small">In your supplies: ${supplies}. Fish come from the pond, and the rest from Vegetable Patches, Chicken Coops and Beehives in your fields.${more ? ` Your Smokehouse makes every meal last ${more} more run${more > 1 ? 's' : ''}.` : ''}</p>
+    ${table}<h3>Menu</h3><div class="quests">${menu(s).map(card).join('')}</div>
+    ${later.length ? `<p class="qsep muted small">Later: with Tobin's tavern kitchen, Hilde can also make ${later.map(([, m]) => esc(m.name)).join(', ')}.</p>` : ''}`;
 }
 
 function potionShelf() {
@@ -377,7 +406,7 @@ function potionShelf() {
 // Building supplies, one kind from each dungeon.
 function supplyBox() {
   const s = G.save, rows = Object.entries(D.buildings.supplies).filter(([id]) => (s.supplies?.[id] || 0) > 0)
-    .map(([id, v]) => `<li><span class="dot" style="background:${esc(v.color)}"></span> ${esc(v.name)}: ${s.supplies[id]} <span class="muted">from ${esc(D.dungeons[v.dungeon].name)}</span></li>`);
+    .map(([id, v]) => `<li><span class="dot" style="background:${esc(v.color)}"></span> ${esc(v.name)}: ${s.supplies[id]} <span class="muted">from ${esc(v.from || D.dungeons[v.dungeon]?.name)}</span></li>`);
   return `<h3>Supplies</h3>${rows.length ? `<ul class="small">${rows.join('')}</ul>` : '<p class="muted small">None yet. Every dungeon drops its own.</p>'}
     <p class="muted small">For putting up buildings in town${canBuild() ? `: press Build${touchy ? '' : ' (<kbd>B</kbd>)'} outside` : ', once Tobin the carpenter has set up shop'}.</p>`;
 }
@@ -578,7 +607,8 @@ function guideHtml() {
     + sec('Town', [
       `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home.`,
       `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
-      `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. The Fisher by the pond buys your fish for pocket change, and every few dozen he gives you something, starting with a stool that keeps you casting until you move. Your fish log and trophy wall are in your cottage.`])
+      `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move.`,
+      `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey, plus the odd dungeon supply. A meal gives your next few runs a bonus, like more XP or more Health. Tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer.`])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
       `Tobin's workshop has four tabs. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has deeds and the like, and Your cottage has storage, sorting and gear sets. Whatever needs a supply from a dungeon you can't reach yet is listed under Later, and a green edge marks anything you can afford right now.`,
@@ -825,7 +855,7 @@ function carpenterHtml() {
     const br = lvl === 1 && lotBrings(id), brings = !br ? '' : br.guild ? '<p class="small brings">Brings the town classes. You pay their teachers instead of doing a quest.</p>'
       : `<p class="small brings">Brings ${/(Warden|Pyromancer|Captain|Scholar|Pilgrim)$/.test(br.teacher) ? 'the ' : ''}${esc(br.teacher)}, who teaches the <b>${esc(D.classes[br.cls].name)}</b>${br.dungeon ? `. The quest is in ${esc(br.dungeon)}` : ''}.</p>`;
     // Where a supply you've none of comes from.
-    const from = Object.keys(u.cost).filter(k => k !== 'gold' && !have(k)).map(k => `${supplyName(k)} comes from ${D.dungeons[D.buildings.supplies[k]?.dungeon]?.name || 'a dungeon'}`);
+    const from = Object.keys(u.cost).filter(k => k !== 'gold' && !have(k)).map(k => `${supplyName(k)} comes from ${D.buildings.supplies[k]?.from || D.dungeons[D.buildings.supplies[k]?.dungeon]?.name || 'a dungeon'}`);
     return `<div class="quest ${owned ? 'done' : can ? 'ready' : ''}"><b>${owned ? '✓ ' : ''}${esc(lvl > 1 ? u.name.split(',')[0] : u.name)}</b>${lvlNote}${brings}<p class="small">${esc(u.desc)}</p>${u.passive ? `<p class="small muted">${u.requires && U[u.requires]?.passive ? 'Adds' : 'While it stands'}: ${esc(landmarkLine(id))}.</p>` : ''}
       ${owned ? '<p class="muted small">Built.</p>' : needs ? `<p class="muted small">Needs the ${esc(U[u.requires].name.toLowerCase())} first.</p>`
         : `<p class="small">${cost} <span class="muted">(you have ${Object.keys(u.cost).map(k => `${have(k)} ${esc(nm(k))}`).join(', ')})</span></p>${from.length ? `<p class="small muted">${esc(from.join('. '))}.</p>` : ''}
@@ -848,7 +878,7 @@ function carpenterHtml() {
   // In town splits in two: lots that bring a new class (not built yet), then bonuses for the classes you have.
   const isNew = ([id]) => !/[23]$/.test(id) && !hasUpgrade(s, id) && lotBrings(id);
   // Anything that needs a supply from a dungeon you can't get into yet goes below a line, at the end.
-  const reach = ([id, u]) => hasUpgrade(s, id) || Object.keys(u.cost).every(k => k === 'gold' || dungeonOpen(s, D.buildings.supplies[k]?.dungeon));
+  const reach = ([id, u]) => hasUpgrade(s, id) || Object.keys(u.cost).every(k => k === 'gold' || !D.buildings.supplies[k]?.dungeon || dungeonOpen(s, D.buildings.supplies[k]?.dungeon));
   const laterNote = list => { const dn = [...new Set(list.flatMap(([, u]) => Object.keys(u.cost).filter(k => k !== 'gold').map(k => D.buildings.supplies[k]?.dungeon)).filter(d => d && !dungeonOpen(s, d)))];
     return `<div class="qsep"><span>Later</span></div><p class="muted small">These need supplies from dungeons you can't get into yet: ${esc(dn.map(d => D.dungeons[d].name).join(', '))}.</p>`; };
   const body = g => {
@@ -1242,8 +1272,10 @@ $('modal').addEventListener('click', e => {
   }
   if (b.dataset.hleft) { homeLeft = b.dataset.hleft; renderPlace(); return; }
   if (b.dataset.hright) { homeRight = b.dataset.hright; renderPlace(); return; }
-  if (b.dataset.fmount) { mount(G.save, b.dataset.fmount); writeSave(G.save); renderPlace(); return; }
-  if (b.dataset.funmount) { unmount(G.save, b.dataset.funmount); writeSave(G.save); renderPlace(); return; }
+  if (b.dataset.fmount) { mount(G.save, b.dataset.fmount); writeSave(G.save); refresh(); return; }
+  if (b.dataset.fsell) { const g = sellRare(G.save, b.dataset.fsell); writeSave(G.save); refresh(`The Fisher gives you ${g} gold for it.`); return; }
+  if (b.dataset.cook) { const id = b.dataset.cook; if (cook(G.save, id)) { writeSave(G.save); refresh(`Hilde brings out the ${mealOf(id).name}.`); } return; }
+  if (b.dataset.funmount) { unmount(G.save, b.dataset.funmount); writeSave(G.save); refresh(); return; }
   if (b.dataset.hfilter) { homeFilter = b.dataset.hfilter; renderPlace(); return; }
   if (b.dataset.slotin) { setSlots([...s.active, b.dataset.slotin], b.dataset.slotin); writeSave(s); refresh(''); return; }
   if (b.dataset.swap) { const [id, i] = b.dataset.swap.split(':'), a = [...s.active]; a[+i] = id; setSlots(a, id); writeSave(s); refresh(''); return; }
@@ -1258,6 +1290,7 @@ $('modal').addEventListener('click', e => {
 $('modal').addEventListener('change', e => {
   if (!place) return;
   if (e.target.id === 'hstat') { homeStat = e.target.value; renderPlace(); return; }
+  if (e.target.dataset.mkeep) { const k = (G.save.mealKeep ||= {}); if (e.target.checked) k[e.target.dataset.mkeep] = true; else delete k[e.target.dataset.mkeep]; writeSave(G.save); return; }
 });
 
 $('modal').addEventListener('submit', e => {
@@ -1934,11 +1967,11 @@ function buildingStatus(b) {
 }
 
 // The build bar's tabs, by what a building does.
-const BLD_GROUPS = { run: 'Run bonuses', make: 'Potions', help: 'Helpers', special: 'One of a kind' };
+const BLD_GROUPS = { run: 'Run bonuses', make: 'Food and potions', help: 'Helpers', special: 'One of a kind' };
 const BLD_ABOUT = { run: 'Small bonuses to every run. Each one costs more than the last, and two the same side by side work a little worse.',
-  make: 'Brew potions for your runs, one every few trips home.', help: 'They make whatever is next to them work better.',
+  make: 'Potions for your runs and food for the tavern, a little every few trips home.', help: 'They make whatever is next to them work better.',
   special: 'You can only have one of each. They change how the town works.' };
-const bldGroup = d => d.makes ? 'make' : d.run ? 'run' : d.benchXp || d.interest || d.forgive || d.salvage ? 'special' : 'help';
+const bldGroup = d => d.makes ? 'make' : d.run ? 'run' : d.benchXp || d.interest || d.forgive || d.salvage || d.mealRuns ? 'special' : 'help';
 let bldTab = 'run';
 function buildBarHtml() {
   const s = G.save, bm = G.town.build, tap = touchy ? 'Tap' : 'Click';
@@ -1968,7 +2001,7 @@ function buildBarHtml() {
   const tabs = `<div class="chips tabs bldtabs">${Object.entries(BLD_GROUPS).map(([g, name]) => `<button class="chip ${bldTab === g ? 'on' : ''}" data-bldtab="${g}">${name}${counts[g] ? ` <span class="good">${counts[g]}</span>` : ''}</button>`).join('')}</div>`;
   const tile = ([id, d]) => {
     const pic = iconURL(d.sprite, d.color), img = pic ? `<img src="${pic}" alt="">` : `<span class="dot" style="background:${esc(d.color)}"></span>`;
-    if (!open.has(id)) return `<button class="bldtile later" disabled>${img}<b>${esc(d.name)}</b><span class="muted">After ${esc(D.dungeons[d.requires]?.name || 'a later dungeon')}</span></button>`;
+    if (!open.has(id)) return `<button class="bldtile later" disabled>${img}<b>${esc(d.name)}</b><span class="muted">${d.needs && !G.save.upgrades?.includes(d.needs) ? `Needs Tobin's ${esc(D.town.carpenter.upgrades[d.needs]?.name.toLowerCase() || d.needs)}` : `After ${esc(D.dungeons[d.requires]?.name || 'a later dungeon')}`}</span></button>`;
     const n = countOf(s, id), full = atMax(s, id), poor = !canAfford(s, id);
     return `<button class="bldtile ${full || poor ? '' : 'ready'}" data-bldsel="${esc(id)}" ${full || poor ? 'disabled' : ''}>${img}<b>${esc(d.name)}</b>
       <span class="muted">${full ? `built${d.max > 1 ? ` ${n}/${d.max}` : ''}` : `${esc(costText(costFor(s, id)))}${n && d.max == null ? ` · ${n} up` : ''}`}</span></button>`;

@@ -1,11 +1,20 @@
 // Fishing in the town pond. Tobin's rod lets you cast; the catch is automatic.
-// Fish (not junk) count towards the Fisher's milestones: a stool that keeps you
-// casting, better bait, room on a trophy wall, a hat and the pond's legend.
+// Fish go into your supplies as Fish, for the tavern. Rare fish go into your
+// creel at home, to sell or to mount on the trophy wall for a small bonus.
+// Fish and rare fish (not junk) count towards the Fisher's milestones: a stool
+// that keeps you casting, better bait, the wall, a hat and the pond's legend.
+// Saves keep s.fish: { total, junk, counts, best, got, creel: [{ id, lb, uid }], wall: [same] }.
 import { D } from './data.js';
 import { makeUnique } from './gear.js';
 
 const F = () => D.fishing;
-export const fishOf = s => (s.fish ||= { total: 0, junk: 0, counts: {}, best: {}, wall: [], got: [] });
+export function fishOf(s) {
+  const f = (s.fish ||= { total: 0, junk: 0, counts: {}, best: {}, wall: [], got: [] });
+  f.creel ||= [];
+  f.wall = (f.wall || []).filter(x => typeof x === 'object'); // the first version hung common fish by name
+  return f;
+}
+let uids = 0;
 export const hasRod = s => !!s.upgrades?.includes('rod');
 export const reached = (s, id) => fishOf(s).got.includes(id);
 export const wallSlots = s => Math.max(0, ...F().milestones.filter(m => m.slots && reached(s, m.id)).map(m => m.slots));
@@ -22,7 +31,7 @@ export function waitFor(s, rnd = Math.random) {
 // One catch: what it is, how heavy, what it sold for, and any milestone it reached.
 export function catchOne(s, ilvl = 1, rnd = Math.random) {
   const f = fishOf(s), junk = rnd() < (reached(s, 'bait') ? F().baitJunk : F().junk);
-  const pool = catchable(s).filter(([, c]) => (c.kind === 'junk') === junk);
+  const pool = catchable(s).filter(([, c]) => (c.kind === 'junk') === junk);  // fish and rare fish share a pool
   let roll = rnd() * pool.reduce((n, [, c]) => n + c.chance, 0), id = pool[pool.length - 1][0];
   for (const [k, c] of pool) { roll -= c.chance; if (roll <= 0) { id = k; break; } }
   const c = F().catches[id], out = { id, c };
@@ -33,8 +42,8 @@ export function catchOne(s, ilvl = 1, rnd = Math.random) {
     return out;
   }
   out.lb = Math.round((c.lb[0] + rnd() * (c.lb[1] - c.lb[0])) * 10) / 10;
-  out.gold = Math.round(c.gold + c.perLb * out.lb);
-  s.gold += out.gold;
+  if (c.kind === 'rare') f.creel.push({ id, lb: out.lb, uid: `${Date.now().toString(36)}-${uids++}` });
+  else { out.fish = Math.max(1, Math.round(out.lb / 3)); (s.supplies ||= {}).fish = (s.supplies.fish || 0) + out.fish; }
   out.best = out.lb > (f.best[id] || 0);
   if (out.best) f.best[id] = out.lb;
   f.total++;
@@ -46,10 +55,20 @@ export function catchOne(s, ilvl = 1, rnd = Math.random) {
   return out;
 }
 
-// Mount a fish's best catch on the cottage wall, or take it down.
-export function mount(s, id) {
-  const f = fishOf(s);
-  if (!f.best[id] || f.wall.includes(id) || f.wall.length >= wallSlots(s)) return false;
-  f.wall.push(id); return true;
+// Rare fish in your creel: hang one on the wall (from the creel), take it down
+// (back to the creel), or sell it to the Fisher.
+export function mount(s, uid) {
+  const f = fishOf(s), k = f.creel.findIndex(x => x.uid === uid);
+  if (k < 0 || f.wall.length >= wallSlots(s)) return false;
+  f.wall.push(...f.creel.splice(k, 1)); return true;
 }
-export function unmount(s, id) { const f = fishOf(s); f.wall = f.wall.filter(x => x !== id); }
+export function unmount(s, uid) {
+  const f = fishOf(s), k = f.wall.findIndex(x => x.uid === uid);
+  if (k >= 0) f.creel.push(...f.wall.splice(k, 1));
+}
+export function sellRare(s, uid) {
+  const f = fishOf(s), k = f.creel.findIndex(x => x.uid === uid);
+  if (k < 0) return 0;
+  const [x] = f.creel.splice(k, 1), gold = F().catches[x.id].sell;
+  s.gold += gold; return gold;
+}

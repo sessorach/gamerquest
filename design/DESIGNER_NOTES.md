@@ -2609,3 +2609,28 @@ The designer's list, all done:
   The Fisher's Hat (unique cap, +5% gold and magic find); 100, Old Gnasher joins
   the pond and the wall holds 6. Fish log and wall: cottage, Fish tab. All numbers
   in data/fishing.json. Roughly 15 minutes of sitting gets you to 100 fish.
+- **Fish as a supply, rare fish, and the tavern (designer request).**
+  - Common fish no longer sell. Each one adds Fish to your supplies (1 per 3 lb,
+    at least 1), for cooking.
+  - Rare fish (about 6% of fish bites): Golden Carp, Ghost Perch, Armoured Bream,
+    Glass Eel, The Mayor, Crowned Pike, and Old Gnasher after 100 fish. They go
+    to a creel in the cottage's Fish tab: sell one to the Fisher for 150-1,000
+    gold, or mount it on the trophy wall (3 slots at 30 fish, 6 at 100) for a
+    small run bonus (+1% gold, magic find, XP or supplies, +2% elites; Gnasher
+    +2% of three). The first version's wall of common fish is cleared on load.
+  - Tavern: Tobin rebuilds it (Around town; 20 Timber, 10 Scrap, 400 gold) and
+    Hilde cooks. A meal costs ingredients and gives a run bonus for 3 trips home
+    (5 for the Feast). One meal at a time; Tobin's tavern kitchen (40 Timber,
+    20 Ore, 10 Heartwood, 1,500 gold) allows two and three more recipes.
+    "Keep it coming" re-cooks a meal when it runs out if you have the ingredients:
+    feeding the tavern keeps the buff going.
+  - Meals: Pond Stew +5% XP, Big Breakfast +5% gold, Fisherman's Pie +10% Health,
+    Honey Cake +5% magic find; kitchen: Smoked Eel +8% supplies, Cinder Chili
+    +10% monsters and +5% XP, Adventurer's Feast (+4% XP, gold, magic find, +5%
+    Health for 5 runs).
+  - New supplies Fish, Vegetables, Eggs, Honey. New field buildings after the
+    tavern: Vegetable Patch (Vegetables every 2 trips), Chicken Coop (Eggs every
+    3), Beehive (Honey every 4, speeds up neighbouring patches and gardens),
+    Smokehouse (one only, every meal lasts one more run). Wells speed up patches.
+    The build bar's Potions tab is now Food and potions.
+  - All in data/fishing.json, data/cooking.json and data/buildings.json.

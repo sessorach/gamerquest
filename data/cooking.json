@@ -1,0 +1,14 @@
+{
+  "note": "Meals at the tavern. Cooking one costs its ingredients and gives its 'run' bonus for 'runs' trips (a trip ends however a run ends). With 'Keep it coming' on, the cook makes it again when it runs out, if you have the ingredients. One meal at a time; two with the kitchen. 'needs' is a Tobin upgrade.",
+  "slots": 1,
+  "kitchenSlots": 2,
+  "meals": {
+    "stew": { "name": "Pond Stew", "cost": { "fish": 6, "veg": 2 }, "runs": 3, "run": { "xpFind": 0.05 }, "desc": "Whatever the Fisher brought in, boiled until it gives up." },
+    "breakfast": { "name": "Big Breakfast", "cost": { "eggs": 3, "veg": 2, "timber": 1 }, "runs": 3, "run": { "goldFind": 0.05 }, "desc": "The Timber is for the fire. Hilde says so, anyway." },
+    "pie": { "name": "Fisherman's Pie", "cost": { "fish": 8, "eggs": 2 }, "runs": 3, "run": { "hpPct": 0.1 }, "desc": "There's a fish head poking out of the crust, so you know it's honest." },
+    "honeycake": { "name": "Honey Cake", "cost": { "honey": 2, "eggs": 2, "veg": 1 }, "runs": 3, "run": { "magicFind": 0.05 }, "desc": "Sticky enough to keep a lucky charm in your pocket." },
+    "smoked": { "name": "Smoked Eel", "cost": { "fish": 10, "heartwood": 2 }, "runs": 3, "run": { "supplyFind": 0.08 }, "needs": "tavern2", "desc": "Hilde smokes it over Heartwood, and it smells like the Grove for a week." },
+    "chili": { "name": "Cinder Chili", "cost": { "veg": 6, "cinderstone": 2, "eggs": 1 }, "runs": 3, "run": { "crowd": 0.1, "xpFind": 0.05 }, "needs": "tavern2", "desc": "Monsters can smell it on you, so more of them come to find out." },
+    "feast": { "name": "Adventurer's Feast", "cost": { "fish": 12, "veg": 4, "eggs": 4, "honey": 3 }, "runs": 5, "run": { "xpFind": 0.04, "goldFind": 0.04, "magicFind": 0.04, "hpPct": 0.05 }, "needs": "tavern2", "desc": "A bit of everything. You'll need a lie down afterwards." }
+  }
+}

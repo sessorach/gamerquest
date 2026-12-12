@@ -138,12 +138,11 @@ The bar went to 5 slots, so each class kept 4 abilities plus its quest ability. 
 - **Tabula Rasa** (esotericist) now works off Reprise; it used to work off Clean Slate. The Rogue's Bleed talent no longer mentions Fan of Knives.
 - **Last Stand** (warrior) was "while Brace is up, nothing can take you below 1 Health"; it's now once a floor. **Retribution** (paladin) was "while Aura of Devotion is up"; it's now "while you have Guard".
 
-## Cooking and the tavern (designer idea, after fishing)
-- A ruined tavern in town that you help rebuild (a Tobin "In town" building in
-  stages), with a cook who turns fish, garden herbs and dungeon odds and ends into
-  meals.
-- A meal is a buff for your next run or few runs (small XP, gold, Health or
-  supply bonuses), so fishing and the garden feed into dungeon runs.
-- Field buildings could tie in: a smokehouse or fish pond next to the tavern,
-  gardens that grow ingredients, with neighbour boosts like the run buildings.
-- Fish would need to be kept rather than sold on the spot once cooking exists.
+## Cooking and the tavern
+Built (see DESIGNER_NOTES). Ideas left over:
+- Dungeon ingredients (mushrooms from the Briarwood, cave crabs from Greyvein)
+  for later recipes.
+- Fishing spots in dungeons with water (Grove, Underways, Fen) and their own rare
+  fish.
+- Hilde's requests: a rotating "special" that pays double if you bring a rare
+  ingredient.

@@ -1,5 +1,5 @@
 {
-  "note": "Fishing in the town pond. Tobin's 'rod' upgrade lets you cast; catches are automatic, and milestones (counted in fish, not junk) bring the stool, better bait, trophy space, a hat and the pond's legend. Waits are in seconds. Fish weights are in pounds; a fish sells for gold + perLb x weight, rounded.",
+  "note": "Fishing in the town pond. Tobin's 'rod' upgrade lets you cast; catches are automatic. Junk is junk (a few give a supply). Fish give the Fish supply (1 per 3 lb, at least 1). Rare fish go to your creel at home: sell them for 'sell' gold, or mount them on the trophy wall for their small 'run' bonus. Milestones count fish and rare fish, not junk. Waits are in seconds.",
   "wait": [
     4,
     9
@@ -70,8 +70,6 @@
         0.3,
         1.5
       ],
-      "gold": 1,
-      "perLb": 1,
       "color": "#c8b060"
     },
     "roach": {
@@ -83,8 +81,6 @@
         0.2,
         1.2
       ],
-      "gold": 1,
-      "perLb": 1,
       "color": "#b0b8c0"
     },
     "bream": {
@@ -96,8 +92,6 @@
         1,
         4
       ],
-      "gold": 2,
-      "perLb": 1,
       "color": "#c09050"
     },
     "carp": {
@@ -109,8 +103,6 @@
         3,
         12
       ],
-      "gold": 3,
-      "perLb": 0.5,
       "color": "#d0a040"
     },
     "eel": {
@@ -122,8 +114,6 @@
         1,
         5
       ],
-      "gold": 4,
-      "perLb": 1,
       "color": "#a0c8c0"
     },
     "pike": {
@@ -135,21 +125,115 @@
         4,
         20
       ],
-      "gold": 5,
-      "perLb": 0.5,
       "color": "#80a860"
     },
+    "goldcarp": {
+      "kind": "rare",
+      "name": "Golden Carp",
+      "desc": "It isn't real gold. The Fisher checked with his teeth.",
+      "chance": 0.18,
+      "lb": [
+        4,
+        9
+      ],
+      "sell": 150,
+      "run": {
+        "goldFind": 0.01
+      },
+      "color": "#f0c040"
+    },
+    "ghostperch": {
+      "kind": "rare",
+      "name": "Ghost Perch",
+      "desc": "You can see straight through it, and it doesn't like that.",
+      "chance": 0.18,
+      "lb": [
+        0.5,
+        2
+      ],
+      "sell": 150,
+      "run": {
+        "magicFind": 0.01
+      },
+      "color": "#d8e8f0"
+    },
+    "armoured": {
+      "kind": "rare",
+      "name": "Armoured Bream",
+      "desc": "It's wearing a goblin helmet, and nobody knows how it got it on.",
+      "chance": 0.18,
+      "lb": [
+        2,
+        6
+      ],
+      "sell": 200,
+      "run": {
+        "elite": 0.02
+      },
+      "color": "#a8b4c4"
+    },
+    "glasseel": {
+      "kind": "rare",
+      "name": "Glass Eel",
+      "desc": "Mind your fingers. It's sharper than it looks.",
+      "chance": 0.18,
+      "lb": [
+        1,
+        3
+      ],
+      "sell": 200,
+      "run": {
+        "supplyFind": 0.02
+      },
+      "color": "#90e0e0"
+    },
+    "mayor": {
+      "kind": "rare",
+      "name": "The Mayor",
+      "desc": "A carp so old the town gave it a name and a vote.",
+      "chance": 0.18,
+      "lb": [
+        15,
+        25
+      ],
+      "sell": 250,
+      "run": {
+        "xpFind": 0.01
+      },
+      "color": "#e0a060",
+      "proper": true
+    },
+    "crownpike": {
+      "kind": "rare",
+      "name": "Crowned Pike",
+      "desc": "There's a tiny crown stuck on its head. The Fisher says it's his, and he'd like it back.",
+      "chance": 0.18,
+      "lb": [
+        10,
+        22
+      ],
+      "sell": 300,
+      "run": {
+        "xpFind": 0.01,
+        "goldFind": 0.01
+      },
+      "color": "#c0a0e0"
+    },
     "gnasher": {
-      "kind": "fish",
+      "kind": "rare",
       "name": "Old Gnasher",
       "desc": "The pond's legend. Half the town says it ate a dog, and the other half has a dog that went missing.",
-      "chance": 0.15,
+      "chance": 0.1,
       "lb": [
         30,
         60
       ],
-      "gold": 50,
-      "perLb": 1,
+      "sell": 1000,
+      "run": {
+        "xpFind": 0.02,
+        "goldFind": 0.02,
+        "magicFind": 0.02
+      },
       "color": "#e07050",
       "after": "gnasher",
       "proper": true
@@ -174,9 +258,9 @@
       "id": "wall",
       "fish": 30,
       "name": "A trophy wall",
-      "says": "Thirty fish. That's enough to start a wall. Mount your best ones in your cottage, so people know.",
+      "says": "Thirty fish. Time you had a wall. Hang the odd ones up in your cottage, and they'll bring you luck. Mostly.",
       "slots": 3,
-      "gives": "Mount your best fish on the wall in your cottage."
+      "gives": "Mount rare fish on the wall in your cottage. Each one gives your runs a small bonus."
     },
     {
       "id": "hat",

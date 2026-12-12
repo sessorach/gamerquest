@@ -327,6 +327,22 @@
       "unbuilt": "A patch of wildflowers. The Pilgrim prays here anyway.",
       "w": 1,
       "h": 1
+    },
+    {
+      "id": "tavern",
+      "name": "Tavern",
+      "x": 21,
+      "y": 11,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        2,
+        19
+      ],
+      "color": "#d0a060",
+      "blurb": "The Leaky Kettle, back on its feet. Hilde cooks whatever you bring her, and a good meal carries you through the next few runs.",
+      "needs": "tavern",
+      "unbuilt": "The old tavern, with its roof caved in. Tobin could put it right."
     }
   ],
   "gate": {
@@ -911,6 +927,22 @@
       "lines": [
         "The Guild Hall's got a proper roof now. Leaks less than my last one.",
         "Drink your potions. Not all at once."
+      ]
+    },
+    {
+      "x": 20,
+      "y": 12,
+      "sprite": [
+        26,
+        3
+      ],
+      "color": "#e8b080",
+      "name": "Hilde",
+      "needs": "tavern",
+      "lines": [
+        "Bring me fish, Vegetables and Eggs, and I'll feed you properly. You look like you've been eating goblin.",
+        "Tobin says the roof will hold. Tobin also said that last time.",
+        "The Fisher eats here for free. Don't tell anyone, or they'll all start fishing."
       ]
     }
   ],
@@ -1524,6 +1556,28 @@
         "cost": {
           "timber": 4,
           "gold": 100
+        }
+      },
+      "tavern": {
+        "group": "town",
+        "name": "Rebuild the tavern",
+        "desc": "Fixes the roof on the Leaky Kettle and brings Hilde back to cook. Meals there give your next few runs a bonus, and you can build Vegetable Patches, Chicken Coops and Beehives to feed it.",
+        "cost": {
+          "timber": 20,
+          "scrap": 10,
+          "gold": 400
+        }
+      },
+      "tavern2": {
+        "group": "town",
+        "name": "Tavern kitchen",
+        "requires": "tavern",
+        "desc": "A proper kitchen, so Hilde can keep two meals going at once and cook Smoked Eel, Cinder Chili and the Adventurer's Feast.",
+        "cost": {
+          "timber": 40,
+          "ore": 20,
+          "heartwood": 10,
+          "gold": 1500
         }
       },
       "deed1": {

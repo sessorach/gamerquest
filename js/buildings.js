@@ -5,6 +5,7 @@
 // A save keeps them in s.buildings: [{ uid, id, x, y, prog }], where prog is
 // how far a maker has got towards its next thing. Supplies are in s.supplies.
 import { D } from './data.js';
+import { mealEffects, mealTrip } from './cooking.js';
 
 const B = () => D.buildings;
 export const defOf = id => B().buildings[id];
@@ -15,7 +16,7 @@ export const countOf = (s, id) => built(s).filter(b => b.id === id).length;
 export const has = (s, id) => countOf(s, id) > 0;
 
 // What shows on the build list: its dungeon cleared, and room for another.
-export const available = s => Object.entries(B().buildings).filter(([, d]) => !d.requires || s.clears?.[d.requires] > 0);
+export const available = s => Object.entries(B().buildings).filter(([, d]) => (!d.requires || s.clears?.[d.requires] > 0) && (!d.needs || s.upgrades?.includes(d.needs)));
 export const atMax = (s, id) => defOf(id).max != null && countOf(s, id) >= defOf(id).max;
 // What the next one of a kind costs. A building with 'growth' costs that much more for
 // every one of its kind already standing: Tobin's run out of the easy materials.
@@ -134,10 +135,10 @@ export function givesAt(s, id, x, y, skip = null) {
   return neighboursAt(s, x, y, skip).buildings.map(n => [defOf(n.id).name, d.boosts?.[n.id] ?? (n.id !== id ? d.boosts?.['*'] : undefined)]).filter(([, v]) => v);
 }
 // Whether a building does something itself, or only helps (or hinders) its neighbours.
-export const worksItself = id => { const d = defOf(id); return !!(d.makes || d.benchXp || d.interest || d.salvage || d.forgive || d.run); };
+export const worksItself = id => { const d = defOf(id); return !!(d.makes || d.mealRuns || d.benchXp || d.interest || d.salvage || d.forgive || d.run); };
 
 // What a run-changing building gives, as text: '+3.8% XP earned'.
-export const RUN_TEXT = { xpFind: 'XP earned', goldFind: 'gold found', magicFind: 'chance of magic or better gear', supplyFind: 'supplies', crowd: 'monsters on every floor', elite: 'more often for elite packs' };
+export const RUN_TEXT = { xpFind: 'XP earned', goldFind: 'gold found', magicFind: 'chance of magic or better gear', supplyFind: 'supplies', crowd: 'monsters on every floor', elite: 'more often for elite packs', hpPct: 'Health' };
 export const runText = (k, v) => k === 'elite' ? `${Math.round(v * 1000) / 10}% more often for elite packs` : `+${Math.round(v * 1000) / 10}% ${RUN_TEXT[k]}`;
 
 // What every building adds up to: read where each one acts.
@@ -151,6 +152,10 @@ export function townEffects(s) {
     if (d.forgive) e.forgive += d.forgive;
     if (d.salvage) e.salvage = Object.fromEntries(Object.entries(d.salvage).map(([k, v]) => [k, v * w]));
   }
+  // Meals at the tavern, and rare fish on your cottage wall.
+  const add = run => { for (const [k, v] of Object.entries(run || {})) e.run[k] = (e.run[k] || 0) + v; };
+  add(mealEffects(s));
+  for (const f of s.fish?.wall || []) add(D.fishing?.catches[f.id]?.run);
   return e;
 }
 
@@ -214,10 +219,12 @@ export function townTrip(s) {
     }
   }
   for (const [item, n] of Object.entries(made)) {
+    if (B().supplies[item]) { (s.supplies ||= {})[item] = (s.supplies[item] || 0) + n; lines.push(`Your town made ${n} ${supplyName(item)}.`); continue; }
     s.potions[item] = (s.potions[item] || 0) + n;
     const name = D.items.consumables[item]?.name || item;
     lines.push(`Your town made ${n} ${name}${n > 1 ? 's' : ''}. They're on your cottage shelf.`);
   }
+  lines.push(...mealTrip(s));
   return lines;
 }
 

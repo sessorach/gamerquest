@@ -138,6 +138,7 @@ export function computeStats(s) {
   const tfx = townEffects(s).run;
   for (const k of ['goldFind', 'xpFind', 'magicFind']) if (tfx[k]) st[k] = (st[k] || 0) + tfx[k];
   st.supplyFind = tfx.supplyFind || 0; st.crowd = tfx.crowd || 0; st.eliteMore = tfx.elite || 0;
+  if (tfx.hpPct) st.maxHp = Math.round(st.maxHp * (1 + tfx.hpPct));
   return st;
 }
 
