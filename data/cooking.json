@@ -164,5 +164,12 @@
       "needs": "tavern2",
       "desc": "A bit of everything. You'll need a lie down afterwards."
     }
+  },
+  "special": {
+    "every": 3,
+    "bonus": 2,
+    "extraRuns": 2,
+    "buyMult": 2,
+    "note": "Hilde's special changes every 'every' trips home: one meal from the menu, made with a rare fish from your creel, at 'bonus' times the bonus and 'extraRuns' more runs. Or she buys that rare fish for 'buyMult' times the Fisher's price, once per special."
   }
 }

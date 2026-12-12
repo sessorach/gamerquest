@@ -1,5 +1,5 @@
 {
-  "note": "Fishing in the town pond. Tobin's 'rod' upgrade lets you cast; catches are automatic. Junk is junk (a few give a supply). Fish give the Fish supply (1 per 3 lb, at least 1). Rare fish go to your creel at home: sell them for 'sell' gold, or mount them on the trophy wall for their small 'run' bonus. Milestones count fish and rare fish, not junk. Waits are in seconds. Dungeon spots ('spots', keyed by a floor's look: grove, sewer, fen): a floor with water may get one rippling spot with 'casts' catches. Walk into it with a rod to cast (one turn). Catches marked 'spot' only bite there. What you catch in a dungeon comes home with you at the end of the run and is lost if you fall.",
+  "note": "Fishing in the town pond. Tobin's 'rod' upgrade lets you cast; catches are automatic. Junk is junk (a few give a supply). Fish give the Fish supply (1 per 3 lb, at least 1). Rare fish go to your creel at home: sell them for 'sell' gold, or mount them on the trophy wall for their small 'run' bonus. Milestones count fish and rare fish, not junk. Waits are in seconds. Dungeon spots ('spots', keyed by a floor's look: grove, sewer, fen): a floor with water may get one rippling spot with 'casts' catches. Walk into it with a rod to cast (one turn). Catches marked 'spot' only bite there. What you catch in a dungeon comes home with you at the end of the run and is lost if you fall. Rod upgrades (Tobin's, keyed by upgrade id) multiply the wait, add a chance of two fish on one line, cut junk, raise rare odds and weights, and add casts at dungeon spots. Bait (chosen in the cottage's Fish tab) uses one dungeon ingredient a cast. Striking (walking into the float while it dips, or Space/Enter) makes the fish heavier and a rare likelier; otherwise the catch comes in by itself.",
   "wait": [
     4,
     9
@@ -430,6 +430,66 @@
       "junk": 0.25,
       "chance": 0.8,
       "casts": 4
+    }
+  },
+  "rodUpgrades": {
+    "reel": {
+      "wait": 0.7
+    },
+    "tackle": {
+      "double": 0.2
+    },
+    "lure": {
+      "junk": -0.1,
+      "rare": 1.5
+    },
+    "keepnet": {
+      "casts": 1
+    },
+    "goldhook": {
+      "rare": 2,
+      "lb": 1.1
+    }
+  },
+  "strike": {
+    "window": 1.1,
+    "lb": 1.25,
+    "rare": 1.5
+  },
+  "baits": {
+    "worms": {
+      "name": "Worms",
+      "desc": "Free, and the fish expect them."
+    },
+    "pepper": {
+      "name": "Goblin Peppers",
+      "supply": "pepper",
+      "rare": 1.5,
+      "desc": "The odd fish can't resist something spicy."
+    },
+    "mushroom": {
+      "name": "Briar Mushrooms",
+      "supply": "mushroom",
+      "junk": -0.15,
+      "desc": "Fish come for them, and junk doesn't."
+    },
+    "crab": {
+      "name": "Cave Crabs",
+      "supply": "crab",
+      "lb": 1.3,
+      "desc": "Big bait for big fish."
+    },
+    "thornberry": {
+      "name": "Thornberries",
+      "supply": "thornberry",
+      "rare": 2.2,
+      "desc": "Rare fish go mad for them. Nobody knows why."
+    },
+    "snail": {
+      "name": "Sewer Snails",
+      "supply": "snail",
+      "wait": 0.6,
+      "desc": "They wriggle, so the fish come quickly."
     }
   }
 }

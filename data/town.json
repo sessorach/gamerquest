@@ -496,7 +496,9 @@
       "lines": [
         "Fish haven't been biting since the goblins moved in under the mill. Can't say I blame them.",
         "Caught a boot yesterday, and a good one too, plenty of wear left in it. Not my size.",
-        "If you want to fish, Tobin can make you a rod. Then walk into the pond and wait. That's the whole trick."
+        "If you want to fish, Tobin can make you a rod. Then walk into the pond and wait. That's the whole trick.",
+        "When the float dips, walk into it and strike. You'll land a bigger fish, and the odd ones bite harder.",
+        "Try some dungeon bait. Thornberries drive the strange ones wild."
       ],
       "fisher": true
     },
@@ -1556,6 +1558,61 @@
         "cost": {
           "timber": 4,
           "gold": 100
+        }
+      },
+      "reel": {
+        "group": "town",
+        "name": "Better reel",
+        "requires": "rod",
+        "desc": "Bites come about a third faster.",
+        "cost": {
+          "timber": 15,
+          "ore": 10,
+          "gold": 400
+        }
+      },
+      "tackle": {
+        "group": "town",
+        "name": "Tackle box",
+        "requires": "reel",
+        "desc": "A second hook on the line. One fish in five comes in with a friend.",
+        "cost": {
+          "ore": 20,
+          "heartwood": 8,
+          "gold": 900
+        }
+      },
+      "lure": {
+        "group": "town",
+        "name": "Spinning lure",
+        "requires": "reel",
+        "desc": "Less junk on the hook, and rare fish bite half again as often.",
+        "cost": {
+          "heartwood": 12,
+          "contraband": 6,
+          "gold": 1500
+        }
+      },
+      "keepnet": {
+        "group": "town",
+        "name": "Keepnet",
+        "requires": "tackle",
+        "desc": "Every fishing spot in a dungeon gives you one more cast before the fish scatter.",
+        "cost": {
+          "contraband": 12,
+          "steel": 6,
+          "gold": 2500
+        }
+      },
+      "goldhook": {
+        "group": "town",
+        "name": "Golden hook",
+        "requires": "lure",
+        "desc": "Rare fish bite twice as often, and everything comes in a little heavier. The Fisher is jealous.",
+        "cost": {
+          "peat": 15,
+          "stormglass": 6,
+          "gold": 6000
         }
       },
       "tavern": {

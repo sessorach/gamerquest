@@ -23,8 +23,8 @@ function opt(key) {
 }
 const opts = () => Object.fromEntries(Object.keys(settings).map(k => [k, opt(k)]));
 let settingsOpen = false;
-import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare } from './fishing.js';
-import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns } from './cooking.js';
+import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare, rodMods, baitOf, setBait } from './fishing.js';
+import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial } from './cooking.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, tripsLeft, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
@@ -115,6 +115,7 @@ function townMove(dx, dy) {
   const t = G.town, x = t.p.x + dx, y = t.p.y + dy;
   if (t.build) { buildNudge(dx, dy); return; }
   // Any step while fishing packs up the rod. Walking into the bobber's tile just stops.
+  if (t.fishing?.bite && t.fishing.x === x && t.fishing.y === y) { strike(t); return; } // the float's down: strike
   if (t.fishing) { const was = t.fishing; stopFishing(t); if (was.x === x && was.y === y) { t.msg = 'You reel in and pack up the rod.'; t.say = null; drawTown(); return; } }
   if (t.refolk) { t.refolk = false; refolk(t); }
   const p = placeAt(t, x, y), f = folkAt(t, x, y), b = buildingAt(t, x, y);
@@ -167,22 +168,24 @@ function fishWait(t) {
   f.bite = 0;
   f.timer = setTimeout(() => {
     if (G.run || G.town !== t || t.fishing !== f) return;
-    f.bite = performance.now(); paint(); // the bobber dips
-    f.timer = setTimeout(() => fishLand(t, f), 700);
+    f.bite = performance.now(); paint(); // the float dips: strike now for a better fish, or it comes in by itself
+    f.timer = setTimeout(() => fishLand(t, f), D.fishing.strike.window * 1000);
   }, waitFor(G.save));
 }
+function strike(t) { const f = t.fishing; clearTimeout(f.timer); fishLand(t, f, true); }
 function stopFishing(t) { clearTimeout(t.fishing?.timer); t.fishing = null; }
 const withArticle = c => c.proper || /^The /.test(c.name) ? c.name : `${/^[AEIOU]/.test(c.name) ? 'an' : 'a'} ${c.name}`;
-function fishLand(t, f) {
+function fishLand(t, f, struck = false) {
   if (G.run || G.town !== t || t.fishing !== f) return;
-  const s = G.save, r = catchOne(s, Math.max(1, levelFor(s.totalXp))), c = r.c;
+  const s = G.save, r = catchOne(s, Math.max(1, levelFor(s.totalXp)), Math.random, struck), c = r.c;
   if (c.kind === 'junk') {
     const sup = Object.entries(c.supply || {}).map(([k, n]) => `+${n} ${supplyName(k)}`).join(', ');
     t.msg = `You pull up ${withArticle(c)}. ${c.desc}${sup ? ` (${sup})` : ''}`;
   } else if (c.kind === 'rare') {
-    t.msg = `Something odd on the line! You land ${c.proper ? c.name : `a ${c.name}`}, ${r.lb} lb. ${c.desc} It's waiting in your creel at home.`;
+    t.msg = `${struck ? 'You strike! ' : ''}Something odd on the line! You land ${c.proper ? c.name : `a ${c.name}`}, ${r.lb} lb. ${c.desc} It's waiting in your creel at home.`;
     banner(`Rare catch: ${c.name}`, `Sell it to the Fisher for ${c.sell} gold, or hang it on your wall.`, c.color);
-  } else t.msg = `You catch a ${r.lb} lb ${c.name}${r.best && fishOf(s).counts[r.id] > 1 ? ', your biggest yet' : ''}. (+${r.fish} Fish)`;
+  } else t.msg = `${struck ? 'You strike! ' : ''}${r.double ? `Two on one line! You catch a pair of ${c.name}, the bigger one ${r.lb} lb` : `You catch a ${r.lb} lb ${c.name}`}${r.best && fishOf(s).counts[r.id] > 1 ? ', your biggest yet' : ''}. (+${r.fish} Fish)`;
+  if (r.bait !== 'worms' && !baitOf(s)[1].supply && fishOf(s).bait !== 'worms') t.msg += ` That was the last of your ${D.fishing.baits[r.bait].name}, so it's worms again.`;
   if (r.milestone) {
     const fisher = t.folk.find(x => x.fisher);
     if (fisher) t.say = { x: fisher.x, y: fisher.y, name: fisher.name, text: r.milestone.says };
@@ -373,8 +376,31 @@ function fishLogHtml() {
     return `<li>${ic(c)} <b>${esc(c.name)}</b> <span class="muted small">× ${n}${c.lb ? ` · best ${f.best[id]} lb` : ''}</span><br><span class="muted small">${esc(c.desc)}</span></li>`;
   };
   const list = kind => Object.entries(F.catches).filter(([id, c]) => c.kind === kind && (!c.after || reached(s, c.after) || f.counts[id])).map(row).join('');
+  const mods = rodMods(s), [baitNow] = baitOf(s);
+  const rod = [mods.wait < 1 && `bites ${Math.round((1 - mods.wait) * 100)}% faster`, mods.double && `${Math.round(mods.double * 100)}% two on one line`, mods.junk && `${Math.round(-mods.junk * 100)}% less junk`,
+    mods.rare > 1 && `rare fish ×${Math.round(mods.rare * 10) / 10}`, mods.lb > 1 && `${Math.round((mods.lb - 1) * 100)}% heavier`, mods.casts && `+${mods.casts} cast at dungeon spots`].filter(Boolean);
+  const baits = Object.entries(F.baits || {}).filter(([id, b]) => !b.supply || s.supplies?.[b.supply] || f.bait === id);
+  const baitRow = `<h3>Bait</h3><div class="chips">${baits.map(([id, b]) => `<button class="chip ${baitNow === id ? 'on' : ''}" data-bait="${id}" title="${esc(b.desc)}">${esc(b.name)}${b.supply ? ` · ${s.supplies?.[b.supply] || 0}` : ''}</button>`).join('')}</div>
+    <p class="muted small">${esc(F.baits?.[baitNow]?.desc || '')}${baitNow !== 'worms' ? ' Each cast uses one, and you go back to worms when they run out.' : ' Dungeon ingredients make better bait, once you have some.'}</p>`;
   return `<h3>Fish log</h3><p class="small">${f.total} fish and ${f.junk} ${f.junk === 1 ? 'piece' : 'pieces'} of junk so far, and ${s.supplies?.fish || 0} Fish in your supplies for the tavern.${m ? ` The Fisher has something for you at ${m.fish} fish.` : ''}</p>
-    ${creel}${wall}<h3>Fish</h3><ul class="flog">${list('fish')}</ul><h3>Rare fish</h3><ul class="flog">${list('rare')}</ul><h3>Junk</h3><ul class="flog">${list('junk')}</ul>`;
+    <p class="muted small">Your rod: ${rod.length ? esc(rod.join(', ')) : 'plain, for now. Tobin can improve it.'}. When the float dips in the town pond, walk into it (or press Space) to strike for a bigger fish.</p>
+    ${baitRow}${creel}${wall}<h3>Fish</h3><ul class="flog">${list('fish')}</ul><h3>Rare fish</h3><ul class="flog">${list('rare')}</ul><h3>Junk</h3><ul class="flog">${list('junk')}</ul>`;
+}
+
+// Hilde's special: a menu meal made with one rare fish, at twice the bonus. Or she buys the fish.
+function hildeSpecialHtml() {
+  const s = G.save, sp = special(s);
+  if (!sp) return '';
+  const m = specialMeal(s), rare = D.fishing.catches[sp.rare], why = whyNotSpecial(s), left = specialLeft(s), have = (s.fish?.creel || []).some(x => x.id === sp.rare);
+  const fx = Object.entries(m.run).map(([k, v]) => runText(k, v)).join(', ');
+  const aFish = rare.proper ? rare.name : `a ${rare.name}`, theFish = rare.proper ? rare.name : `the ${rare.name}`;
+  const cost = Object.entries(m.cost).map(([k, n]) => `${n} ${supplyName(k)}`).concat(`1 ${rare.name} from your creel`).join(', ');
+  return `<h3>Hilde's special <span class="muted">· changes in ${left} trip${left === 1 ? '' : 's'} home</span></h3>
+    <div class="quest special ${why ? '' : 'ready'}"><b>${esc(m.name)}</b> <span class="good small">${esc(fx)}</span> <span class="muted small">for ${m.runs + extraRuns(s)} runs</span>
+      <p class="muted small">${sp.done ? 'You\'ve had this one. She\'ll have something new after a few more trips.' : `"Bring me ${esc(aFish)} and I'll do you something special. Twice the usual, and it lasts longer. Or I'll buy the fish off you, if you'd rather."`}</p>
+      <p class="small">${esc(cost)}</p>
+      ${sp.done ? '' : `<button data-special="1" ${why ? `disabled title="${esc(why)}"` : ''}>Order the special</button> <button data-sellspecial="1" ${have ? '' : `disabled title="You need ${esc(aFish)} in your creel"`}>Sell her ${esc(theFish)} for ${rare.sell * D.cooking.special.buyMult} gold</button>`}
+      ${have || sp.done ? '' : `<p class="muted small">${esc(rare.name)}: ${esc(rare.desc)}${rare.spot ? ` It bites in ${esc(D.dungeons[{ grove: 'grove', sewer: 'underways', fen: 'fen' }[rare.spot]]?.name || 'a dungeon')}.` : ' It bites in the town pond.'}</p>`}</div>`;
 }
 
 // The tavern: order a meal from what you've got, and keep it coming.
@@ -384,8 +410,8 @@ function tavernHtml() {
     return `<span class="${have >= n ? '' : 'warn'}">${n} ${esc(k === 'gold' ? 'gold' : supplyName(k))} <span class="muted">(${have})</span></span>`; }).join(', ');
   const fx = m => Object.entries(m.run).map(([k, v]) => runText(k, v)).join(', ');
   const table = `<h3>Your table <span class="muted">· ${on.length} of ${slots}</span></h3>
-    ${on.length ? `<ul class="flog">${on.map(x => { const m = mealOf(x.id); return `<li><b>${esc(m.name)}</b> <span class="good small">${esc(fx(m))}</span> <span class="muted small">· ${x.runs} more run${x.runs === 1 ? '' : 's'}</span><br>
-      <label class="small"><input type="checkbox" data-mkeep="${esc(x.id)}" ${s.mealKeep?.[x.id] ? 'checked' : ''}> Keep it coming (Hilde cooks another when it runs out, if you have the ingredients)</label></li>`; }).join('')}</ul>`
+    ${on.length ? `<ul class="flog">${on.map(x => { const m = x.run ? x : mealOf(x.id); return `<li><b>${esc(m.name)}</b> <span class="good small">${esc(fx(m))}</span> <span class="muted small">· ${x.runs} more run${x.runs === 1 ? '' : 's'}</span>
+      ${x.run ? '' : `<br><label class="small"><input type="checkbox" data-mkeep="${esc(x.id)}" ${s.mealKeep?.[x.id] ? 'checked' : ''}> Keep it coming (Hilde cooks another when it runs out, if you have the ingredients)</label>`}</li>`; }).join('')}</ul>`
       : '<p class="muted small">Nothing on the table. Order a meal below, and it lasts your next few runs.</p>'}`;
   const card = ([id, m]) => { const why = whyNotCook(s, id), going = on.some(x => x.id === id);
     return `<div class="quest ${why ? '' : 'ready'}"><b>${esc(m.name)}</b> <span class="good small">${esc(fx(m))}</span> <span class="muted small">for ${m.runs + more} runs</span>
@@ -395,7 +421,7 @@ function tavernHtml() {
   const ings = Object.entries(D.buildings.supplies).filter(([k, v]) => v.ingredient && s.supplies?.[k]).map(([k]) => k);
   const supplies = ['fish', 'veg', 'eggs', 'honey', ...ings].map(k => `${supplyName(k)} ${s.supplies?.[k] || 0}`).join(' · ');
   return `<p class="small">In your supplies: ${supplies}. Fish come from the pond, and Vegetables, Eggs and Honey from patches, coops and hives in your fields. Monsters in the dungeons drop the rest, like Goblin Peppers in the Warren and Briar Mushrooms in the Briarwood.${more ? ` Your Smokehouse makes every meal last ${more} more run${more > 1 ? 's' : ''}.` : ''}</p>
-    ${table}<h3>Menu</h3><div class="quests">${menu(s).map(card).join('')}</div>
+    ${table}${hildeSpecialHtml()}<h3>Menu</h3><div class="quests">${menu(s).map(card).join('')}</div>
     ${later.length ? `<p class="qsep muted small">Later: with Tobin's tavern kitchen, Hilde can also make ${later.map(([, m]) => esc(m.name)).join(', ')}.</p>` : ''}`;
 }
 
@@ -611,8 +637,8 @@ function guideHtml() {
     + sec('Town', [
       `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home.`,
       `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
-      `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done.`,
-      `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey. Monsters in the first six dungeons also start dropping ingredients for her, like Goblin Peppers in the Warren and Cave Crabs in Greyvein. A meal gives your next few runs a bonus, like more XP or more Health. Tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer.`])
+      `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done. Tobin can improve your rod, and in your cottage's Fish tab you can pick a dungeon ingredient as bait. When the float dips in the town pond, walk into it or press Space to strike for a heavier fish and a better shot at a rare one.`,
+      `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey. Monsters in the first six dungeons also start dropping ingredients for her, like Goblin Peppers in the Warren and Cave Crabs in Greyvein. A meal gives your next few runs a bonus, like more XP or more Health. Tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Every few trips she also has a special: a meal made with one particular rare fish, at twice the bonus. Bring her the fish, or sell it to her for twice what the Fisher pays. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer.`])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
       `Tobin's workshop has four tabs. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has deeds and the like, and Your cottage has storage, sorting and gear sets. Whatever needs a supply from a dungeon you can't reach yet is listed under Later, and a green edge marks anything you can afford right now.`,
@@ -1278,6 +1304,9 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.hright) { homeRight = b.dataset.hright; renderPlace(); return; }
   if (b.dataset.fmount) { mount(G.save, b.dataset.fmount); writeSave(G.save); refresh(); return; }
   if (b.dataset.fsell) { const g = sellRare(G.save, b.dataset.fsell); writeSave(G.save); refresh(`The Fisher gives you ${g} gold for it.`); return; }
+  if (b.dataset.special) { if (cookSpecial(G.save)) { writeSave(G.save); refresh('Hilde brings out her special, and looks very pleased with herself.'); } return; }
+  if (b.dataset.sellspecial) { const g = sellSpecial(G.save); if (g) { writeSave(G.save); refresh(`Hilde pays you ${g} gold for it, and hides it in the cold room.`); } return; }
+  if (b.dataset.bait) { setBait(G.save, b.dataset.bait); writeSave(G.save); renderPlace(); return; }
   if (b.dataset.cook) { const id = b.dataset.cook; if (cook(G.save, id)) { writeSave(G.save); refresh(`Hilde brings out the ${mealOf(id).name}.`); } return; }
   if (b.dataset.funmount) { unmount(G.save, b.dataset.funmount); writeSave(G.save); refresh(); return; }
   if (b.dataset.hfilter) { homeFilter = b.dataset.hfilter; renderPlace(); return; }
@@ -1541,6 +1570,7 @@ document.addEventListener('keydown', e => {
       return;
     }
     if (e.code === 'KeyB' && canBuild()) { e.preventDefault(); toggleBuild(); return; }
+    if ((e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') && G.town.fishing?.bite) { e.preventDefault(); strike(G.town); return; }
     if (G.town.build) {
       if (e.code === 'Escape') { e.preventDefault(); buildBack(); return; }
       if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); buildConfirm(); return; }

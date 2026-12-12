@@ -8,7 +8,7 @@ import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade } from 
 import { complete, bountyReward, pickObjective, foundText } from './quests.js';
 import { talentEffects } from './talents.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
-import { roll as fishRoll, record as fishRecord } from './fishing.js';
+import { roll as fishRoll, record as fishRecord, rodMods } from './fishing.js';
 import { supplyOf, ingredientOf, supplyName, townTrip, townEffects, salvageBag } from './buildings.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
@@ -436,7 +436,7 @@ function newFloor() {
   if (sp && chance(sp.chance)) {
     const shore = [];
     for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) if (m.t[y * w + x] === WATER && DIRS.some(([dx, dy]) => walkable(x + dx, y + dy))) shore.push({ x, y });
-    if (shore.length) r.fishSpot = { ...pick(shore), key: spotKey, left: sp.casts };
+    if (shore.length) r.fishSpot = { ...pick(shore), key: spotKey, left: sp.casts + rodMods(G.save).casts };
   }
   // Quest things: a character to meet (until their quest is done), or a shrine for an accepted quest.
   const qs = G.save.quests;
@@ -629,10 +629,10 @@ function castSpot() {
   const r = R(), sp = r.fishSpot, s = G.save;
   if (!s.upgrades?.includes('rod')) { log('Fish are rising in the water here. With a rod from Tobin, you could fish.'); return false; }
   const c = fishRoll(s, sp.key), k = c.c.kind;
-  (r.catches ||= []).push({ id: c.id, lb: c.lb });
+  (r.catches ||= []).push({ id: c.id, lb: c.lb, double: c.double });
   const name = c.c.proper || /^(The|A|An|Somebody's) /.test(c.c.name) ? c.c.name.replace(/^(A|An) /, w => w.toLowerCase()) : `${/^[AEIOU]/.test(c.c.name) ? 'an' : 'a'} ${c.c.name}`;
   if (k === 'rare') { log(`Something odd on the line! You land ${name}, ${c.lb} lb. It comes home with you.`, 'big'); emit(null, c.c.name, c.c.color); }
-  else log(k === 'junk' ? `You pull up ${name}. ${c.c.desc}` : `You catch a ${c.lb} lb ${c.c.name}.`, 'loot');
+  else log(k === 'junk' ? `You pull up ${name}. ${c.c.desc}` : c.double ? `Two on one line! You catch a pair of ${c.c.name}, the bigger one ${c.lb} lb.` : `You catch a ${c.lb} lb ${c.c.name}.`, 'loot');
   if (--sp.left <= 0) { r.fishSpot = null; log('The fish here have scattered.'); }
   return endTurn();
 }
@@ -1883,7 +1883,7 @@ export function endRun(kind) {
     if (ing && r.ingred) (s.supplies ||= {})[ing] = (s.supplies[ing] || 0) + r.ingred;
     // What you caught at a fishing spot: Fish, rare fish for the creel, and maybe a gift from the Fisher.
     for (const c of r.catches || []) {
-      const out = fishRecord(s, { id: c.id, c: D.fishing.catches[c.id], lb: c.lb }, floorLvl());
+      const out = fishRecord(s, { id: c.id, c: D.fishing.catches[c.id], lb: c.lb, double: c.double }, floorLvl());
       if (out.milestone) r.questLog.push(`The Fisher has heard about your catch: ${out.milestone.name}. ${out.milestone.gives}`);
     }
     s.stash.push(...r.bag);

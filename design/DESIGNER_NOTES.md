@@ -2658,3 +2658,20 @@ The designer's list, all done:
   a bit bigger. Catches come home at the end of the run (lost on a fall) and
   count towards the Fisher's milestones. Auto fishes a spot it can see once
   there's nothing to fight. The fish log says where uncaught dungeon fish bite.
+- **Hilde's special, rod upgrades, bait and striking (designer request).**
+  - Hilde's special changes every 3 trips home: one menu meal (not the Feast)
+    made with one rare fish (70% one you've caught before). Bring her that fish
+    from your creel and the meal comes at twice the bonus for 2 more runs; or
+    sell her the fish at twice the Fisher's price. Once per special. It takes a
+    table slot and isn't re-cooked by Keep it coming.
+  - Rod upgrades from Tobin (Around town, after the rod): Better reel (bites 30%
+    faster), Tackle box (20% two fish on one line), Spinning lure (10% less junk,
+    rare fish x1.5), Keepnet (+1 cast at dungeon spots), Golden hook (rare fish
+    x2, 10% heavier). Costs climb from Timber/Ore to Peat/Stormglass and 6,000 gold.
+  - Bait, picked in the cottage's Fish tab: worms (free) or a dungeon ingredient,
+    one per cast: Goblin Peppers (rare x1.5), Briar Mushrooms (15% less junk),
+    Cave Crabs (30% heavier), Thornberries (rare x2.2), Sewer Snails (bites 40%
+    faster). Back to worms when they run out. Applies at dungeon spots too.
+  - Striking: in the town pond the float dips for about a second before the fish
+    comes in by itself. Walk into it, or press Space or Enter, to strike: 25%
+    heavier and rare fish x1.5. Still optional; the stool keeps it automatic.
