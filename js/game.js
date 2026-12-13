@@ -217,10 +217,16 @@ const the = m => m.def.elite ? m.def.name : `the ${m.def.name}`;
 const The = m => m.def.elite ? m.def.name : `The ${m.def.name}`;
 const tal = () => G.stats.tal;
 // Gear found on a run, with the Treasure Hunter and Keen Eye talents applied.
-// Hard (the war drum): the whole dungeon shifts up so its first floor is a level above you.
+export const floorLvl = () => floorLevel(R().dungeon, R().floor);
+// Hard (the war drum): monsters keep their level (and their XP and loot), but get the
+// Health, damage and armor of a monster as far above them as the dungeon's first floor is
+// below a level above you. r.hard is that level, set when the run starts.
 export const hardOK = (s, id) => !!(D.dungeons[id]?.way && s.upgrades?.includes('wardrum'));
-export const floorLvl = () => { const r = R(), base = floorLevel(r.dungeon, r.floor);
-  return r.hard ? Math.min(D.tuning.hard.cap, base + Math.max(0, r.hard - r.dungeon.levels[0])) : base; };
+const statLvl = (r, lvl) => r?.hard ? Math.min(D.tuning.hard.cap, lvl + Math.max(0, r.hard - r.dungeon.levels[0])) : lvl;
+export function foeFor(id, lvl, r = G.run) {
+  const sl = statLvl(r, lvl);
+  return sl === lvl ? foeAt(id, lvl) : { ...foeAt(id, sl), lvl, xp: monsterAt(id, lvl).xp };
+}
 const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, (tal().luck || 0) + (G.stats.magicFind || 0));
 export const needsDir = a => ['melee', 'line', 'charge', 'ball', 'blink', 'pierce', 'step'].includes(a.shape);
 
@@ -323,7 +329,7 @@ export function resumeRun(snap) {
   G.stats = computeStats(G.save);
   G.run = { ...rest, dungeon: D.dungeons[snap.dungeonId], fx: [], say: null,
     map: { ...map, t: unpack(map.t) }, seen: unpack(seen), vis: new Uint8Array(map.w * map.h),
-    monsters: monsters.map(({ lvl, ...m }) => ({ ...m, def: m.elite ? eliteDef(foeAt(m.id, lvl), m.elite) : foeAt(m.id, lvl) })) };
+    monsters: monsters.map(({ lvl, ...m }) => { const f = foeFor(m.id, lvl, { hard: rest.hard, dungeon: D.dungeons[snap.dungeonId] }); return { ...m, def: m.elite ? eliteDef(f, m.elite) : f }; }) };
   packIds = Math.max(packIds, ...G.run.monsters.map(m => m.pack || 0));
   allyIds = Math.max(allyIds, ...(G.run.allies || []).map(a => a.uid));
   updateFov();
@@ -511,7 +517,7 @@ export function foeAt(id, lvl) {
 }
 
 function spawnMonster(id, x, y, pack = 0) {
-  const def = foeAt(id, floorLvl()), m = { id, def, x, y, hp: def.hp, awake: false, stun: 0, summoned: false, pack };
+  const def = foeFor(id, floorLvl()), m = { id, def, x, y, hp: def.hp, awake: false, stun: 0, summoned: false, pack };
   R().monsters.push(m);
   return m;
 }

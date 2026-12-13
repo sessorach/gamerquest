@@ -158,7 +158,8 @@ XP, so players arrive near the top of each late dungeon's level range.
 
 Tobin's war drum (120 Steel, 20 Fittings, 40 Planks, 15,000 gold; after the siege
 ladders) puts a Hard switch on each dungeon past the Bastion in the dungeon list.
-On Hard the whole dungeon shifts up so its first floor is one level above you
-(capped at 105), deeper floors climb from there, and monsters carry 1.5x supplies
-and 1.25x gold. Loot comes at the higher level too. It's saved per dungeon, so
+On Hard, monsters keep their level, XP and loot level, but get the Health, damage
+and armor of monsters further up: the first floor is as tough as one a level above
+you (capped at 105), and deeper floors climb from there. They carry 1.5x supplies
+and 1.25x gold. (Designer decision: stats only, no higher levels or gear.) It's saved per dungeon, so
 Repeat keeps it. Numbers are in `data/tuning.json` under `hard`.

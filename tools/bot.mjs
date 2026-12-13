@@ -378,12 +378,18 @@ if (process.env.CAREER) {
     // the runs counting. Done on arriving at a dungeon (Idle on a new dungeon) and on
     // leaving one (Idle in the two dungeons before it, by then out-levelled).
     const PROBE = +process.env.PROBE || 0, PR = {};
-    const probe = (dun, label) => {
+    // HARD=1: each probe of a dungeon past the Bastion is also tried with the Hard switch on
+    // (labels end in H), with gold, supplies and kills per run kept for both.
+    const probe = (dun, label, hard) => {
       if (!PROBE || !dun) return;
+      if (process.env.HARD && !hard && D.dungeons[dun].way) probe(dun, label + 'H', true);
       const snap = JSON.stringify(G.save), lens = [POT, XPR, GOLDR, GEARR, MAGICR, ELITES].map(a => a.length);
       const pr = ((PR[dun] ||= {})[label] ||= { n: 0, dead: 0, over: [] });
       pr.over.push(g.levelFor(G.save.totalXp || 0) - D.dungeons[dun].levels[1]);
-      for (let k = 0; k < PROBE; k++) { G.save = JSON.parse(snap); fillSlots(); prep(); PLAYIDLE = true; const res = run(dun); PLAYIDLE = false; pr.n++; if (res.ended !== 'victory') pr.dead++; }
+      for (let k = 0; k < PROBE; k++) { G.save = JSON.parse(snap); fillSlots(); prep();
+        if (hard) { G.save.upgrades = [...new Set([...(G.save.upgrades || []), 'wardrum'])]; G.save.hard = { [dun]: true }; } else delete G.save.hard;
+        PLAYIDLE = true; const res = run(dun); PLAYIDLE = false; pr.n++; if (res.ended !== 'victory') pr.dead++;
+        pr.gold = (pr.gold || 0) + (G.run?.gold || 0); pr.sup = (pr.sup || 0) + (G.run?.supply || 0); pr.floor = (pr.floor || 0) + (G.run?.floor || 0) + 1; }
       G.save = JSON.parse(snap); [POT, XPR, GOLDR, GEARR, MAGICR, ELITES].forEach((a, j) => { a.length = lens[j]; });
     };
     for (let c = 0; c < CAMPAIGNS; c++) {
@@ -425,7 +431,10 @@ if (process.env.CAREER) {
     console.log('total runs', tot.toFixed(0), '· hours', hrs.toFixed(1));
     if (PROBE) { console.log(`Idle deaths, ${PROBE} tries per character each: on a new dungeon / just cleared / one dungeon later / two later (levels over the dungeon's top level)`);
       const f = p => p ? `${Math.round(100 * p.dead / p.n)}% (${avg(p.over)})`.padEnd(14) : '-'.padEnd(14);
-      for (const d of order) { const p = PR[d] || {}; console.log(`  ${d.padEnd(12)} ${f(p.new)} ${f(p.clear)} ${f(p.over1)} ${f(p.over2)}`); } }
+      for (const d of order) { const p = PR[d] || {}; console.log(`  ${d.padEnd(12)} ${f(p.new)} ${f(p.clear)} ${f(p.over1)} ${f(p.over2)}`); }
+      if (process.env.HARD) { console.log('Hard vs normal on Idle (deaths, floors reached, gold and supplies per run):');
+        const h = p => p ? `${(100 * p.dead / p.n).toFixed(0).padStart(3)}% dead, floor ${(p.floor / p.n).toFixed(1)}, ${(p.gold / p.n).toFixed(0)}g ${(p.sup / p.n).toFixed(1)}s` : '-';
+        for (const d of order) for (const lb of ['clear', 'over1', 'over2']) { const p = PR[d] || {}; if (p[lb + 'H']) console.log(`  ${d.padEnd(12)} ${lb.padEnd(6)} normal ${h(p[lb])} | hard ${h(p[lb + 'H'])}`); } } }
     process.exit(0);
   }
   for (let c = 0; c < CAMPAIGNS; c++) {
