@@ -2908,3 +2908,19 @@ The designer's list, all done:
   chains somewhere to go. Early on, the hoe is cheap (4 Timber, 3 Scrap, 60
   gold), the town nudges you to buy it, build a plot and plant it, and plots
   show a green + when empty and a ! when ripe.
+- **The farm factory (designer request).** Every field timer runs on dungeon
+  floors now, so buildings share one schedule. Makers and workshops keep what
+  they make in their own store (up to 12) until you walk in and take it; a !
+  shows over them when there's something to take. Workshops only work on what's
+  loaded into their hopper (up to 3 batches of each input): walk in with the
+  goods to load them (a ? means empty). Movers do the carrying instead: a
+  Thresher picks ripe crops from the plots around it, replants them if you can
+  pay for the seed, and puts the crop into a workshop, crate or bin next to it;
+  a Hopper carries up to 6 things a floor from the buildings next to it to
+  anything next to it that takes them. Chains end in a Storage Crate (walk in to
+  empty it) or a Shipping Bin, which sells what's in it at the end of each
+  floor; you can also ship by hand from the bin's page. A Bakery (Flour to
+  Bread) and a Ploughman's Lunch give a two-step chain somewhere to go. Movers
+  and helpers (Wells, Lanterns) don't need to be reachable, and other field
+  buildings can be reached on a corner, so chains can be packed tight. The
+  Clockwork harvester gadget still picks every ripe plot into your supplies.

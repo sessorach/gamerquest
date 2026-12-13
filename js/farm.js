@@ -1,9 +1,11 @@
 // Crops, crab pots and Tobin's gadgets (data/farm.json). No DOM here.
-// Time in town is counted in floors cleared: farmTick(s, n) moves it on n.
+// Time in town is counted in floors cleared: farmTick(s, n) moves it on n,
+// one floor at a time. The workshops and movers are in factory.js.
 // Plots and pots are buildings (data/buildings.json): a plot keeps
 // b.crop = { id, grown } and a pot keeps b.held = { fish, crab }.
 import { D } from './data.js';
 import { defOf, workOf, supplyName } from './buildings.js';
+import { factoryFloor, listText } from './factory.js';
 import { donateAll, museumOpen } from './museum.js';
 import { gamble, gamblePrice } from './smith.js';
 import { hasRod, fishOf, catchOne, claimChallenge } from './fishing.js';
@@ -54,23 +56,31 @@ export const potCount = b => (b.held?.fish ? b.held.fish / F().pot.fish : 0) + (
 export function farmTick(s, n, rnd = Math.random) {
   if (!n) return [];
   s.clock = (s.clock || 0) + n;
-  const P = F().pot; let ripened = 0, caught = 0;
-  for (const b of built(s)) {
-    const d = defOf(b.id);
-    if (d.plot && b.crop && !ripe(b)) { b.crop.grown += n * workOf(s, b); if (ripe(b)) ripened++; }
-    if (d.pot) {
-      b.prog = (b.prog || 0) + n * workOf(s, b) / P.every;
-      while (b.prog >= 1 && potCount(b) < P.cap) {
-        b.prog -= 1; const h = (b.held ||= {});
-        if (rnd() < P.crabChance) h.crab = (h.crab || 0) + 1; else h.fish = (h.fish || 0) + P.fish;
-        caught++;
+  const P = F().pot; let ripened = 0, caught = 0, gold = 0; const made = {};
+  // One floor at a time, so plots ripen before a Thresher looks at them and a
+  // Mill's Flour is there for the Hopper next to it on the following floor.
+  for (let i = 0; i < n; i++) {
+    for (const b of built(s)) {
+      const d = defOf(b.id);
+      if (d.plot && b.crop && !ripe(b)) { b.crop.grown += workOf(s, b); if (ripe(b)) ripened++; }
+      if (d.pot) {
+        b.prog = (b.prog || 0) + workOf(s, b) / P.every;
+        while (b.prog >= 1 && potCount(b) < P.cap) {
+          b.prog -= 1; const h = (b.held ||= {});
+          if (rnd() < P.crabChance) h.crab = (h.crab || 0) + 1; else h.fish = (h.fish || 0) + P.fish;
+          caught++;
+        }
+        if (potCount(b) >= P.cap) b.prog = Math.min(b.prog, 1);
       }
-      if (potCount(b) >= P.cap) b.prog = Math.min(b.prog, 1);
     }
+    const f = factoryFloor(s); gold += f.gold;
+    for (const [k, m] of Object.entries(f.made)) made[k] = (made[k] || 0) + m;
   }
   const out = [];
-  if (ripened) out.push(`${n} floor${n > 1 ? 's' : ''} passed in town. ${ripened} crop${ripened > 1 ? 's are' : ' is'} ready to pick.`);
+  if (ripened) out.push(`${n} floor${n > 1 ? 's' : ''} passed in town. ${ripened} crop${ripened > 1 ? 's' : ''} ripened.`);
   if (caught) out.push(`Your crab pots caught ${caught} thing${caught > 1 ? 's' : ''}.`);
+  if (Object.keys(made).length) out.push(`Your farm made ${listText(made)}. Walk in to take it, or let a Hopper carry it on.`);
+  if (gold) out.push(`The shipping bin sold its load for ${gold} gold.`);
   return out;
 }
 

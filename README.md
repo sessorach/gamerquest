@@ -321,3 +321,4 @@ Settled the core design, then built a first playable dungeon run.
 - Build mode is a panel across the top of the screen, with the fields below it.
 - Workshops turn supplies into other things each trip home: Wheat into Flour, Timber into Planks, Ore into Ingots, Herbs into potions. New crops, a Sprinkler and two Flour meals go with them.
 - The town nudges you to get Tobin's hoe early and plant something, and Crop Plots show a + when empty and a ! when ripe.
+- The farm factory: everything in the fields runs on dungeon floors. Buildings keep what they make until you take it or a Hopper carries it on, workshops work on what's loaded into them, Threshers pick and replant crops, and a Shipping Bin sells what goes in it.

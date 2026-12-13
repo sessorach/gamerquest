@@ -381,5 +381,30 @@
     "choregamble": "A wager box. Lock it, and the smith empties it each time you get home: any gold above the floor you set goes on gambles, upgrades come home, and the rest gets sold. It's by the forge, and the settings are on the Gambling tab in your cabinet.",
     "hoe": "Here's your hoe. Put a Crop Plot or two out in the fields and plant Wheat: it's cheap, and it grows a little for every dungeon floor you clear. Once you've a few sheaves, I'll build you a Mill.",
     "deed1": "Bridge is in. Mind the third plank. The meadow over the brook is yours."
+  },
+  "factory": {
+    "note": "Every farm building's store holds up to outCap things; a workshop's hopper holds up to inBatches batches of each input.",
+    "outCap": 12,
+    "inBatches": 3
+  },
+  "ship": {
+    "wheat": 3,
+    "herbs": 4,
+    "veg": 3,
+    "eggs": 4,
+    "honey": 7,
+    "fish": 2,
+    "flour": 6,
+    "bread": 12,
+    "planks": 5,
+    "ingots": 11,
+    "mushroom": 5,
+    "thornberry": 6,
+    "crab": 4,
+    "pepper": 4,
+    "snail": 4,
+    "firesalt": 6,
+    "health": 12,
+    "mana": 15
   }
 }

@@ -523,6 +523,10 @@ export function renderTown(cv, t, now = performance.now()) {
       sprite(icon, done ? '#f0d070' : '#7ac060', b.x + 0.3, b.y + 0.25, ts * (done ? 0.6 : 0.45), '*');
     }
     if (d.pot && potCount(b) > 0) sprite(D.fishing.fishIcon, '#a8e0f0', b.x + 0.4, b.y - 0.15, ts * 0.5, '>');
+    // Goods sitting in a farm building's store, waiting to be taken or carried on.
+    const [k] = Object.keys(b.out || {}).filter(k => b.out[k] > 0);
+    if (k && !d.bin) { const sup = D.buildings.supplies[k], icon = sup?.icon || D.sprites.consumables?.[k];
+      if (icon) sprite(icon, sup?.color || '#f0d070', b.x + 0.45, b.y + 0.45, ts * 0.5, '*'); }
   }
   if (bv) {
     const box = (x, y, color, w = 2) => { const [px, py] = at(x, y); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.strokeRect(px + 1.5, py + 1.5, ts - 3, ts - 3); };

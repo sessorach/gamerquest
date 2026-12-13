@@ -78,12 +78,15 @@ export function whyNot(s, x, y, skip = null, id = skip?.id) {
   const [sx, sy] = T.start;
   if (x === sx && y === sy) return 'That\'s where you come home to.';
   if (built(s).some(b => b !== skip && b.x === x && b.y === y)) return 'Something already stands there.';
-  return reachable(s, x, y, skip) ? null : 'That would wall something off.';
+  return reachable(s, x, y, skip, id) ? null : 'That would wall something off.';
 }
 
 // With a building at (x, y), can you still walk from where you arrive to
 // every place, every townsperson, the gate and every building?
-function reachable(s, nx, ny, skip) {
+// Movers (Threshers, Hoppers) and helpers like Wells and Lanterns never need you to walk up
+// to them, so they can sit in the middle of a block of plots or workshops.
+const handsOff = id => { const d = id && defOf(id); return !!d && !!(d.thresher || d.hopper || (d.boosts && !d.makes && !d.converts && !d.plot && !d.run && !d.pot)); };
+function reachable(s, nx, ny, skip, newId) {
   const T = town(), w = W(), h = H(), block = new Uint8Array(w * h), rows = rowsFor(s);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ('T#~w'.includes(rows[y][x])) block[y * w + x] = 1;
   // The gate opens in time, so it counts as a way through; nothing can be built on it all the same.
@@ -104,9 +107,13 @@ function reachable(s, nx, ny, skip) {
   }
   // Something is reachable when you can stand next to it (side by side, not on a corner).
   const touch = tiles => tiles.some(([x, y]) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].some(([ax, ay]) => ax >= 0 && ay >= 0 && ax < w && ay < h && seen[ay * w + ax]));
+  // Field buildings can be reached on a corner too (you can step diagonally), which leaves
+  // room to pack workshops and movers together.
+  const corner = tiles => tiles.some(([x, y]) => [-1, 0, 1].some(dx => [-1, 0, 1].some(dy => { const ax = x + dx, ay = y + dy; return (dx || dy) && ax >= 0 && ay >= 0 && ax < w && ay < h && seen[ay * w + ax]; })));
   const wants = [...T.places.map(placeTiles), ...T.folk.flatMap(f => [[[f.x, f.y]], ...(f.greet ? [[[f.greet.x, f.greet.y]]] : [])]), ...(T.gate ? [[[T.gate.x, T.gate.y]]] : []),
-    ...others.map(b => [[b.x, b.y]]), [[nx, ny]]];
-  return wants.every(touch);
+  ];
+  const mine = [...others.filter(b => !handsOff(b.id)).map(b => [[b.x, b.y]]), ...(handsOff(skip?.id ?? newId) ? [] : [[[nx, ny]]])];
+  return wants.every(touch) && mine.every(corner);
 }
 
 // ---- how hard a building works ----
@@ -210,65 +217,24 @@ export function takeDown(s, uid) {
 // Coming home from a run, however it ended: makers get on with it, the Counting
 // House pays out. Returns lines for the summary ("The gardens grew a Health Potion.").
 export function townTrip(s) {
-  const lines = [], made = {};
+  const lines = [];
   s.trips = (s.trips || 0) + 1;
   for (const b of built(s)) {
     const d = defOf(b.id), w = workOf(s, b);
-    if (d.makes) {
-      b.prog = (b.prog || 0) + w / d.makes.every;
-      while (b.prog >= 1) { b.prog -= 1; made[d.makes.item] = (made[d.makes.item] || 0) + 1; }
-    }
     if (d.interest) {
       const pay = Math.min(Math.round(d.interest.cap * w), Math.floor(s.gold * d.interest.rate * w));
       if (pay > 0) { s.gold += pay; lines.push(`The ${d.name} paid ${pay} gold.`); }
     }
   }
-  lines.push(...convertTrip(s));
-  for (const [item, n] of Object.entries(made)) {
-    if (B().supplies[item]) { (s.supplies ||= {})[item] = (s.supplies[item] || 0) + n; lines.push(`Your town made ${n} ${supplyName(item)}.`); continue; }
-    s.potions[item] = (s.potions[item] || 0) + n;
-    const name = D.items.consumables[item]?.name || item;
-    lines.push(`Your town made ${n} ${name}${n > 1 ? 's' : ''}. They're on your cottage shelf.`);
-  }
   lines.push(...mealTrip(s));
   return lines;
 }
 
-// Workshops (Mill, Sawmill, Smelter, Apothecary, Still) turn supplies into other things.
-// Each builds up work every trip; when a batch is due it takes its inputs from your
-// supplies, or waits, full, until they're there. First-stage workshops go first, so a
-// Sawmill's Planks are there for anything that needs them later the same trip.
-// What they make goes straight into your supplies, or onto the cottage shelf for potions.
-function convertTrip(s) {
-  const lines = [], did = {}, waiting = new Set();
-  const list = built(s).filter(b => defOf(b.id).converts).sort((a, b) => (defOf(a.id).stage || 1) - (defOf(b.id).stage || 1));
-  for (const b of list) {
-    const d = defOf(b.id), c = d.converts, w = workOf(s, b);
-    b.prog = Math.min(c.every > 1 ? 1 + w / c.every : 2, (b.prog || 0) + w / c.every);
-    while (b.prog >= 1) {
-      if (!Object.entries(c.in).every(([k, n]) => (s.supplies?.[k] || 0) >= n)) { b.prog = 1; waiting.add(d.name); break; }
-      b.prog -= 1;
-      for (const [k, n] of Object.entries(c.in)) s.supplies[k] -= n;
-      for (const [k, n] of Object.entries(c.out)) {
-        if (B().supplies[k]) (s.supplies ||= {})[k] = (s.supplies[k] || 0) + n; else s.potions[k] = (s.potions[k] || 0) + n;
-      }
-      (did[b.id] ||= { name: d.name, n: 0 }).n++;
-    }
-  }
-  for (const [id, t] of Object.entries(did)) {
-    const c = defOf(id).converts, x = k => B().supplies[k] ? supplyName(k) : D.items.consumables[k]?.name || k;
-    const side = o => Object.entries(o).map(([k, n]) => `${n * t.n} ${x(k)}`).join(' and ');
-    lines.push(`Your ${t.name}${built(s).filter(b => b.id === id).length > 1 ? 's' : ''} turned ${side(c.in)} into ${side(c.out)}.`);
-  }
-  if (waiting.size) lines.push(`Waiting on supplies: ${[...waiting].join(', ')}.`);
-  return lines;
-}
-
-// How long until a maker's next thing, in trips, for its tooltip.
-export function tripsLeft(s, b) {
-  const d = defOf(b.id), w = workOf(s, b);
-  if (!d.makes || w <= 0) return null;
-  return Math.max(1, Math.ceil((1 - (b.prog || 0)) * d.makes.every / w));
+// How long until a maker's or workshop's next batch, in dungeon floors, for its tooltip.
+export function floorsLeft(s, b) {
+  const d = defOf(b.id), w = workOf(s, b), every = d.makes?.every || d.converts?.every;
+  if (!every || w <= 0) return null;
+  return Math.max(1, Math.ceil((1 - Math.min(1, b.prog || 0)) * every / w));
 }
 
 // On Idle with the Salvager, gear up to the rarity you chose is broken into the

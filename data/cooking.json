@@ -115,6 +115,19 @@
       },
       "desc": "Crab and turnip in a crust you could stand on. It keeps for four runs."
     },
+    "ploughman": {
+      "name": "Ploughman's Lunch",
+      "cost": {
+        "bread": 2,
+        "eggs": 1,
+        "veg": 1
+      },
+      "runs": 3,
+      "run": {
+        "goldFind": 0.06
+      },
+      "desc": "Bread from your own Bakery, an egg and a pickled something. Farmers swear by it."
+    },
     "smoked": {
       "name": "Smoked Eel",
       "cost": {
