@@ -593,8 +593,8 @@ const VALET_STATS = ['maxHp', 'maxMana', 'armor', 'crit', 'dodge', 'spell', 'spe
 function valetHtml() {
   const s = G.save, o = valetSettings(s), U = D.town.carpenter.upgrades;
   const chip = (key, v, label, on) => `<button class="chip ${on ? 'on' : ''}" data-vset="${key}" data-v="${v}">${label}</button>`;
-  const block = (id, body) => hasUpgrade(s, id) ? `<div class="setrow"><b>${esc(U[id].name)}</b>${body}</div>`
-    : `<div class="setrow locked"><b class="muted">${esc(U[id].name)}</b> <span class="muted small">· from Tobin</span><p class="muted small">${esc(U[id].desc)}</p></div>`;
+  const block = (id, body) => hasUpgrade(s, id) ? `<div class="setrow"><b>${esc(U[id].name)}</b>${body}</div>` : '';
+  const more = ['valetswap', 'valettags', 'valeteye'].filter(id => !hasUpgrade(s, id)).length;
   const slotName = sl => sl === 'ring' ? 'Rings' : sl[0].toUpperCase() + sl.slice(1);
   return `<p class="small">Each time you get home, the valet equips the best piece from your stash in any slot you have nothing in.</p>
     ${block('valetswap', `<p class="small">Swaps: <span class="chips">${chip('swap', 0, 'Empty slots only', !o.swap)}${chip('swap', 1, 'Upgrades too', o.swap)}</span></p>
@@ -603,7 +603,8 @@ function valetHtml() {
     ${block('valettags', `<p class="small">Leave these slots alone:</p><div class="chips">${D.gear.slots.map(sl => `<button class="chip ${o.locks.includes(sl) ? 'on' : ''}" data-vlock="${sl}">${slotName(sl)}</button>`).join('')}</div>
       <p class="small">While you have a saved gear set equipped: <span class="chips">${chip('leaveSets', 0, 'Carry on', !o.leaveSets)}${chip('leaveSets', 1, 'Leave it alone', o.leaveSets)}</span></p>`)}
     ${block('valeteye', `<p class="small">Rank gear by: <span class="chips">${chip('pref', '', 'Rarity, then item level', !o.pref)}${VALET_STATS.map(k => chip('pref', k, esc(STAT_NAMES[k]), o.pref === k)).join('')}</span></p>
-      <p class="muted small">With a stat picked, more of it wins whatever the rarity. Ties go to rarity, then item level.</p>`)}`;
+      <p class="muted small">With a stat picked, more of it wins whatever the rarity. Ties go to rarity, then item level.</p>`)}
+    ${more ? `<p class="muted small qlater">Tobin can teach the valet ${more} more trick${more > 1 ? 's' : ''}. See his workshop.</p>` : ''}`;
 }
 function choresHtml() {
   const s = G.save, C = D.farm.chores, U = D.town.carpenter.upgrades;
@@ -612,7 +613,8 @@ function choresHtml() {
     ? `<div class="setrow">${c.icon ? `<img class="ficon" src="${iconURL(c.icon, c.color)}" alt=""> ` : ''}<b>${esc(c.name)}</b> <span class="chips"><button class="chip ${choreOn(s, id) ? 'on' : ''}" data-chore="${id}" data-v="1">On</button><button class="chip ${choreOn(s, id) ? '' : 'on'}" data-chore="${id}" data-v="0">Off</button></span><p class="muted small">${esc(c.desc)}</p></div>`
     : `<div class="setrow locked"><b class="muted">${esc(c.name)}</b> <span class="muted small">· a gadget from Tobin${U[id]?.requires && !hasUpgrade(s, U[id].requires) ? `, after the ${esc(U[U[id].requires].name.toLowerCase())}` : ''}</span><p class="muted small">${esc(c.desc)}</p></div>`;
   // A tab for each group of gadgets, then the settings tabs.
-  const groupRows = g => Object.entries(C).filter(([, c]) => c.group === g).map(row).join('');
+  const groupRows = g => { const all = Object.entries(C).filter(([, c]) => c.group === g), mine = all.filter(([id]) => hasUpgrade(s, id)), more = all.length - mine.length;
+    return (mine.length ? mine.map(row).join('') : '<p class="muted small">None here yet.</p>') + (more ? `<p class="muted small qlater">Tobin can make ${more} more gadget${more > 1 ? 's' : ''} for this shelf. See his workshop.</p>` : ''); };
   // The route board: which cleared dungeons Repeat works through.
   const route = hasUpgrade(s, 'route') ? `<p class="small">Repeat goes on to the next ticked dungeon after each run, in the road's order, and starts again from the top. Tick none to keep running the same one.</p>
     <div class="chips">${Object.entries(D.dungeons).filter(([id]) => s.clears?.[id]).map(([id, d]) => `<button class="chip ${s.route?.includes(id) ? 'on' : ''}" data-route="${id}">${esc(d.name)}</button>`).join('')}</div>` : '';
@@ -622,7 +624,7 @@ function choresHtml() {
     <p class="small">Slots to gamble on (none ticked means all of them):</p><div class="chips">${D.gear.slots.map(sl => `<button class="chip ${g.slots?.includes(sl) ? 'on' : ''}" data-gslot="${sl}">${esc(sl[0].toUpperCase() + sl.slice(1))}</button>`).join('')}</div>
     <p class="muted small">Up to ${D.farm.gamble.maxPerTrip} tries each time you get home, and only once the smith's forge is lit.</p>` : '';
   const groups = Object.entries(D.farm.gadgetGroups).map(([g, name]) => { const ids = Object.entries(C).filter(([, c]) => c.group === g).map(([id]) => id);
-    return [g, `${esc(name)} <span class="muted">${ids.filter(id => hasUpgrade(s, id)).length}/${ids.length}</span>`]; });
+    return [g, `${esc(name)} <span class="muted">${ids.filter(id => hasUpgrade(s, id)).length}</span>`]; });
   const tabs = [...groups, hasUpgrade(s, 'chorevalet') && ['valet', 'Valet'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
   if (!tabs.some(([id]) => id === choreTab)) choreTab = groups[0][0];
   return `${tabs.length > 1 ? `<div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${choreTab === id ? 'on' : ''}" data-choretab="${id}">${name}</button>`).join('')}</div>` : ''}
