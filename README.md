@@ -332,3 +332,5 @@ Settled the core design, then built a first playable dungeon run.
   "you're N levels under it" note in the dungeon list.
 - The late dungeons need a road built by Tobin before you can enter: big supply,
   farm-good and gold costs that take a stretch of idling to line up.
+- Tobin's war drum adds a Hard switch to the late dungeons: monsters start a level
+  above you, with more supplies and gold.

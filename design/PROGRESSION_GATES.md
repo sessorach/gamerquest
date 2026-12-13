@@ -153,3 +153,12 @@ Bastion 5.2, Fen 8.3, Spire 11.6, Frostfang 14.7, Deepvault 19.7, Hollow Gate
 25.5 h, level 100 at 25.5 h (was 20.7). A player who builds everything else
 first lands the Gate at about 34 h. The catch: idling for the roads also earns
 XP, so players arrive near the top of each late dungeon's level range.
+
+### Hard switch (the war drum)
+
+Tobin's war drum (120 Steel, 20 Fittings, 40 Planks, 15,000 gold; after the siege
+ladders) puts a Hard switch on each dungeon past the Bastion in the dungeon list.
+On Hard the whole dungeon shifts up so its first floor is one level above you
+(capped at 105), deeper floors climb from there, and monsters carry 1.5x supplies
+and 1.25x gold. Loot comes at the higher level too. It's saved per dungeon, so
+Repeat keeps it. Numbers are in `data/tuning.json` under `hard`.

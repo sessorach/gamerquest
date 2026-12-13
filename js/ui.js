@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
-  interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, handInLine, folkName, dungeonOpen, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
+  interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, handInLine, folkName, dungeonOpen, hardOK, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
@@ -406,10 +406,12 @@ function dungeonsHtml() {
     const supLine = (sup ? ` · drops <span style="color:${esc(D.buildings.supplies[sup].color)}">${esc(supplyName(sup))}</span>${have ? ` (you have ${have})` : ''}` : '')
       + (ing ? `, and <span style="color:${esc(D.buildings.supplies[ing].color)}">${esc(supplyName(ing))}</span> for the tavern${ihave ? ` (you have ${ihave})` : ''}` : '');
     const facts = `Levels ${d.levels[0]}-${d.levels[1]}${open ? `, ${levelTag(d)}` : ''} · ${d.floors.length} floors${n ? ` · cleared ${n}×` : open ? ' · not cleared yet' : ''}${supLine}`;
-    const tags = [next && '<span class="tag new">Next</span>', j && `<span class="tag">${j} job${j > 1 ? 's' : ''} here</span>`].filter(Boolean).join('');
+    const hard = open && hardOK(s, id), hardOn = hard && s.hard?.[id];
+    const tags = [hardOn && '<span class="tag bad">Hard</span>', next && '<span class="tag new">Next</span>', j && `<span class="tag">${j} job${j > 1 ? 's' : ''} here</span>`].filter(Boolean).join('');
     return `<div class="dungeon ${open ? '' : 'locked'} ${next ? 'ready' : ''}"><div class="row"><b class="grow">${esc(d.name)}${tags}</b>
+        ${hard ? `<label class="small hardsw"><input type="checkbox" data-hard="${esc(id)}" ${hardOn ? 'checked' : ''}> Hard</label>` : ''}
         ${open ? `<button data-enter="${esc(id)}">Set out</button>` : `<span class="muted small">${!s.clears[d.requires] ? `Clear ${esc(D.dungeons[d.requires].name)} first` : `Tobin needs to build the ${esc(D.town.carpenter.upgrades[d.way].name.replace(/^./, c => c.toLowerCase()))}`}</span>`}</div>
-      <p class="muted small">${facts}</p>${open ? `<p class="small">${esc(d.blurb)}</p>` : ''}</div>`;
+      <p class="muted small">${facts}</p>${hardOn ? `<p class="small bad">Hard: monsters start a level above you (${Math.min(D.tuning.hard.cap, levelFor(s.totalXp) + D.tuning.hard.above)}) and climb from there. Half again the supplies, a quarter more gold.</p>` : ''}${open ? `<p class="small">${esc(d.blurb)}</p>` : ''}</div>`;
   };
   const open = ids.filter(id => dungeonOpen(s, id)), shut = ids.filter(id => !dungeonOpen(s, id));
   return open.map(card).join('') + (shut.length ? `<div class="qsep"><span>Later</span></div>${shut.map(card).join('')}` : '');
@@ -904,7 +906,7 @@ function guideHtml() {
       `The milestones in tiers 4 and 5 are the ones that change how you play. Most of them work for every class you have, so a Warrior's Blood Price will pay for a Mage's spells.`,
       `${tl.maxPoints} points take one tree to its capstone with plenty left over, but never two. Even ${per} points in a class gets you its first milestone. That can be reason enough to bring it along. Changing talents is free in town.`])
     + sec('Dungeons', [
-      `The first three dungeons are a few floors each. After that they get much longer, which is where Idle earns its keep. There's a boss at the bottom of each one, and beating it clears the dungeon and opens the next. From the Ashen Bastion on, the road in is blocked too: Tobin has to build a way through first, like siege ladders or a causeway. They're big jobs, so plan on idling for the supplies and keeping your workshops busy.`,
+      `The first three dungeons are a few floors each. After that they get much longer, which is where Idle earns its keep. There's a boss at the bottom of each one, and beating it clears the dungeon and opens the next. From the Ashen Bastion on, the road in is blocked too: Tobin has to build a way through first, like siege ladders or a causeway. They're big jobs, so plan on idling for the supplies and keeping your workshops busy. Once you're past the Bastion, Tobin's war drum gives those dungeons a Hard switch in the dungeon list: the monsters start a level above you, and they carry half again the supplies and a quarter more gold.`,
       `When a run's going badly, read an Escape Scroll and go home with what you've found. It works as long as no enemy can see you. If it keeps going badly, run an earlier dungeon a few times for levels and gear.`,
       `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`,
       `Each level takes about ${Math.round((D.tuning.xpGrowth.need - 1) * 100)}% more XP than the last, and stronger monsters pay more, so the fastest way to level is the deepest dungeon you can handle. Once you're more than ${D.tuning.xpGrowth.grace} levels above a monster, it pays ${Math.round((1 - D.tuning.xpGrowth.gap) * 100)}% less XP for each extra level, and the road out of town shows when a dungeon's kills are paying less. Old dungeons are still worth farming for supplies and gold.`])
@@ -1652,6 +1654,7 @@ $('modal').addEventListener('click', e => {
 $('modal').addEventListener('change', e => {
   if (!place) return;
   if (e.target.id === 'hstat') { homeStat = e.target.value; renderPlace(); return; }
+  if (e.target.dataset.hard) { const h = (G.save.hard ||= {}); if (e.target.checked) h[e.target.dataset.hard] = true; else delete h[e.target.dataset.hard]; writeSave(G.save); refresh(); return; }
   if (e.target.dataset.mkeep) { const k = (G.save.mealKeep ||= {}); if (e.target.checked) k[e.target.dataset.mkeep] = true; else delete k[e.target.dataset.mkeep]; writeSave(G.save); return; }
 });
 
@@ -1742,7 +1745,7 @@ function draw() {
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
     <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => { const p = xpProg(id); return `<span class="${maxCls(p).trim()}" style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * p.frac}%"></i></span>`; }).join('')}</div>
     ${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${statusMore(r)}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}
-    <div class="facts"><span>${esc(r.dungeon.name)} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
+    <div class="facts"><span>${esc(r.dungeon.name)}${r.hard ? ' <b class="bad">Hard</b>' : ''} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button></div>`;
   if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date
   // Enter's slot is always on the bar, lit up when there's something here to use.

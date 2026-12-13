@@ -217,7 +217,10 @@ const the = m => m.def.elite ? m.def.name : `the ${m.def.name}`;
 const The = m => m.def.elite ? m.def.name : `The ${m.def.name}`;
 const tal = () => G.stats.tal;
 // Gear found on a run, with the Treasure Hunter and Keen Eye talents applied.
-export const floorLvl = () => floorLevel(R().dungeon, R().floor);
+// Hard (the war drum): the whole dungeon shifts up so its first floor is a level above you.
+export const hardOK = (s, id) => !!(D.dungeons[id]?.way && s.upgrades?.includes('wardrum'));
+export const floorLvl = () => { const r = R(), base = floorLevel(r.dungeon, r.floor);
+  return r.hard ? Math.min(D.tuning.hard.cap, base + Math.max(0, r.hard - r.dungeon.levels[0])) : base; };
 const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, (tal().luck || 0) + (G.stats.magicFind || 0));
 export const needsDir = a => ['melee', 'line', 'charge', 'ball', 'blink', 'pierce', 'step'].includes(a.shape);
 
@@ -280,6 +283,8 @@ export function startRun(dungeonId) {
   G.stats = computeStats(s);
   G.run = {
     dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, over: false, log: [], fx: [],
+    // Hard: the level the first floor starts at (a level above you), or 0.
+    hard: s.hard?.[dungeonId] && hardOK(s, dungeonId) ? levelFor(s.totalXp) + D.tuning.hard.above : 0,
     hp: G.stats.maxHp, mana: G.stats.maxMana, manaThisTurn: 0, cds: {}, kcds: {},
     ward: 0, regen: null, ground: null, brace: null, blood: null, // your active effects
     // You carry at most tuning.potionCap of each potion; the rest wait in the cottage ('home').
@@ -292,7 +297,7 @@ export function startRun(dungeonId) {
     // The newer classes: corpses and traps on this floor, and what you've used lately (the Esotericist's memory).
     turn: 0, corpses: [], traps: [], recent: [], lastUse: {}, floorUsed: [], lastAbility: null, repeated: false, manaPotions: 0, farHits: 0,
   };
-  log(`You enter ${G.run.dungeon.name}.`, 'big');
+  log(`You enter ${G.run.dungeon.name}.${G.run.hard ? ' You beat the war drum, and something deep inside answers.' : ''}`, 'big');
   newFloor();
 }
 
@@ -698,7 +703,7 @@ function pickUp(it) {
     if (o.kind === 'home' && first) takeJob(o);
   }
   else if (it.gold) {
-    const g = Math.round(it.gold * (1 + (tal().gold || 0) + (G.stats.goldFind || 0)));
+    const g = Math.round(it.gold * (1 + (tal().gold || 0) + (G.stats.goldFind || 0)) * (r.hard ? D.tuning.hard.gold : 1));
     r.gold += g; log(`You pick up ${g} gold.`, 'loot');
   }
   else if (it.gear) {
@@ -913,7 +918,7 @@ function kill(m) {
   const sup = !m.summoned && supplyOf(r.dungeonId), Bd = D.buildings;
   if (sup) {
     // A dungeon's 'supplyRate' thins its drops, so the late dungeons pay about as much per run as the early ones.
-    const rate = (r.dungeon.supplyRate ?? 1) * (1 + (G.stats.supplyFind || 0)), base = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : Bd.supplyChance;
+    const rate = (r.dungeon.supplyRate ?? 1) * (1 + (G.stats.supplyFind || 0)) * (r.hard ? D.tuning.hard.supply : 1), base = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : Bd.supplyChance;
     const n = Math.floor(base * rate) + (chance(base * rate % 1) ? 1 : 0);
     if (n) { r.supply = (r.supply || 0) + n; emit(m, `+${n} ${supplyName(sup)}`, Bd.supplies[sup].color); }
   }

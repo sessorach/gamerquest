@@ -2974,3 +2974,6 @@ The designer's list, all done:
   sledge and furs, vault lift, Gate wards), each costing hundreds of the last
   dungeon's supply, dozens of farm goods and 24,000-105,000 gold. Career sim:
   20.7 h to 25.5 h (about 34 h if a player builds everything else first).
+- **Hard switch for the late dungeons (designer decision).** Unlocked by Tobin's
+  war drum. Monsters start a level above you, 1.5x supplies, 1.25x gold. For
+  players who over-level while idling for the roads.
