@@ -152,59 +152,174 @@
   "chores": {
     "chorerestock": {
       "name": "Order bell",
-      "desc": "Rings at Peg's when you get home, and she sends up potions and scrolls to top you back up to what you carry, out of your gold."
+      "desc": "Rings at Peg's when you get home, and she sends up potions and scrolls to top you back up to what you carry, out of your gold.",
+      "icon": "px:bell",
+      "color": "#e0c060",
+      "at": {
+        "place": "market",
+        "dx": -0.5,
+        "dy": 0.05
+      },
+      "group": "errands"
     },
     "choreharvest": {
       "name": "Clockwork harvester",
-      "desc": "A little brass harvester that picks every ripe crop when you get home."
+      "desc": "A little brass harvester that picks every ripe crop when you get home.",
+      "icon": "px:harvester",
+      "color": "#d0b070",
+      "at": {
+        "tile": [
+          7.2,
+          15.25
+        ]
+      },
+      "group": "farm"
     },
     "chorereplant": {
       "name": "Seed drill",
-      "desc": "Plants the same crop again after a harvest, if you can pay for the seed."
+      "desc": "Plants the same crop again after a harvest, if you can pay for the seed.",
+      "icon": "px:seeddrill",
+      "color": "#a8c070",
+      "at": {
+        "tile": [
+          6.3,
+          15.25
+        ]
+      },
+      "group": "farm"
     },
     "chorepots": {
       "name": "Pot winch",
-      "desc": "Hauls up the crab pots and brings in whatever they've caught when you get home."
+      "desc": "Hauls up the crab pots and brings in whatever they've caught when you get home.",
+      "icon": "px:winch",
+      "color": "#b08a60",
+      "at": {
+        "near": "crabpot",
+        "dx": -0.35,
+        "dy": -0.25
+      },
+      "group": "farm"
     },
     "chorepond": {
       "name": "Clockwork rod",
-      "desc": "Casts a line in the town pond a few times while you're away, on worms, and hands in the Fisher's challenge when it's done. Needs your rod to copy."
+      "desc": "Casts a line in the town pond a few times while you're away, on worms, and hands in the Fisher's challenge when it's done. Needs your rod.",
+      "icon": "px:clockrod",
+      "color": "#d0b070",
+      "at": {
+        "tile": [
+          20.1,
+          13.0
+        ]
+      },
+      "group": "farm"
     },
     "choreclerk": {
       "name": "Pigeon post",
-      "desc": "A pigeon that takes every job on the board and cashes in the ones you've finished, so their gold and XP land as you get home."
+      "desc": "A pigeon that takes every job on the board and cashes in the ones you've finished, so their gold and XP land as you get home.",
+      "icon": "px:pigeon",
+      "color": "#c8c8d8",
+      "at": {
+        "place": "board",
+        "dx": 0.6,
+        "dy": -0.3
+      },
+      "group": "errands"
     },
     "chorevalet": {
       "name": "Clockwork valet",
-      "desc": "Equips the best piece from your stash in any slot you have nothing in. It never takes off anything you have equipped, and it leaves the offhand empty under a two-handed weapon."
+      "desc": "Equips the best piece from your stash in any slot you have nothing in. It never takes off anything you have equipped, and it leaves the offhand empty under a two-handed weapon.",
+      "icon": "px:valet",
+      "color": "#d0b070",
+      "at": {
+        "place": "home",
+        "dx": -0.55,
+        "dy": 1.0
+      },
+      "group": "gear"
     },
     "sellnormal": {
       "name": "Sorting chute",
-      "desc": "Sends plain (white) gear you bring home down a chute to Peg, unless it's better than what you have equipped."
+      "desc": "Sends plain (white) gear you bring home down a chute to Peg, unless it's better than what you have equipped.",
+      "icon": "px:chute",
+      "color": "#a08060",
+      "at": {
+        "place": "home",
+        "dx": 2.0,
+        "dy": 1.0
+      },
+      "group": "gear"
     },
     "sellmagic": {
       "name": "Finer chute",
-      "desc": "Lets magic (blue) gear down the chute too, unless it's better than what you have equipped."
+      "desc": "Lets magic (blue) gear down the chute too, unless it's better than what you have equipped.",
+      "icon": "px:chute",
+      "color": "#7aa0e0",
+      "at": {
+        "place": "home",
+        "dx": 2.0,
+        "dy": 1.0
+      },
+      "group": "gear"
     },
     "selllevel": {
       "name": "Old gear chute",
-      "desc": "Sends any non-unique gear you bring home that's at least 10 item levels below your character level down to Peg."
+      "desc": "Sends any non-unique gear you bring home that's at least 10 item levels below your character level down to Peg.",
+      "icon": "px:chute",
+      "color": "#a08060",
+      "at": {
+        "place": "home",
+        "dx": 2.0,
+        "dy": 1.0
+      },
+      "group": "gear"
     },
     "chorecook": {
       "name": "Dumbwaiter",
-      "desc": "Sends your ingredients down to the tavern, and Hilde cooks another of any meal you've ticked \"Keep it coming\" on when it runs out."
+      "desc": "Sends your ingredients down to the tavern, and Hilde cooks another of any meal you've ticked \"Keep it coming\" on when it runs out.",
+      "icon": "px:dumbwaiter",
+      "color": "#c09060",
+      "at": {
+        "place": "tavern",
+        "dx": 1.0,
+        "dy": 0.1
+      },
+      "group": "errands"
     },
     "choredonate": {
       "name": "Curio cart",
-      "desc": "Wheels any fish, junk or beast trophy Ottilie is missing over to the museum. Relics and heaps of supplies still wait for you to decide."
+      "desc": "Wheels any fish, junk or beast trophy Ottilie is missing over to the museum. Relics and heaps of supplies still wait for you to decide.",
+      "icon": "px:cart",
+      "color": "#b08050",
+      "at": {
+        "place": "museum",
+        "dx": 1.05,
+        "dy": 0.45
+      },
+      "group": "errands"
     },
     "route": {
       "name": "Route board",
-      "desc": "Repeat moves on to the next dungeon on your route after each run, instead of going back into the same one."
+      "desc": "Repeat moves on to the next dungeon on your route after each run, instead of going back into the same one.",
+      "icon": "px:routeboard",
+      "color": "#a07850",
+      "at": {
+        "place": "home",
+        "dx": 2.0,
+        "dy": 0.05
+      },
+      "group": "errands"
     },
     "choregamble": {
       "name": "Wager box",
-      "desc": "Spends gold above your floor at the smith on the slots you pick. Anything better than what you have equipped goes to your stash, and the rest is sold on the spot."
+      "desc": "Spends gold above your floor at the smith on the slots you pick. Anything better than what you have equipped goes to your stash, and the rest is sold on the spot.",
+      "icon": "px:wagerbox",
+      "color": "#e0c060",
+      "at": {
+        "place": "forge",
+        "dx": 1.0,
+        "dy": 0.45
+      },
+      "group": "gear"
     }
   },
   "gamble": {
@@ -214,5 +329,11 @@
   },
   "pond": {
     "casts": 3
+  },
+  "gadgetNote": "Each gadget's icon and where it stands in town ('at': next to a place, a fixed tile, or near your first building of a kind). Gadgets that share a spot (the three chutes) draw once, the last one you have.",
+  "gadgetGroups": {
+    "errands": "Errands in town",
+    "farm": "Fields and pond",
+    "gear": "Gear"
   }
 }

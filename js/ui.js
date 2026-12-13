@@ -104,6 +104,7 @@ function drawTown() {
   const buildTip = canBuild() && !s.seen?.build && !t.build && !t.room ? `Tobin's workshop is open. Press Build${touchy ? '' : ' (B)'} at the top to put up buildings in the fields south of town, or walk into his workshop for class buildings.` : '';
   $('log').innerHTML = t.msg || buildTip ? `<div class="big">${esc(t.msg || buildTip)}</div>` : '';
   t.trophies = (s.fish?.wall || []).map(x => D.fishing.catches[x.id]).filter(Boolean);
+  t.gadgets = t.room ? [] : gadgetsInTown(s);
   // Quest markers: a ! over whoever or whatever has something for you.
   t.marks = [];
   for (const f of t.folk) { const m = folkMark(f, s) || (f.fisher && fishOf(s).challenge?.done ? '?' : '') || (f.curator && anyToDonate(s) ? '?' : ''); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
@@ -113,6 +114,22 @@ function drawTown() {
     if (m) t.marks.push({ x: p.x + p.w / 2, y: p.y, m });
   }
   paint();
+}
+
+// Tobin's gadgets you own, standing in town where they do their jobs (data/farm.json 'at').
+// One that's switched off is drawn faint. Gadgets sharing a spot draw once.
+function gadgetsInTown(s) {
+  const spots = new Map();
+  if (!hasUpgrade(s, 'chorewheel')) return [];
+  for (const [id, c] of Object.entries(D.farm.chores)) {
+    if (!c.at || !hasUpgrade(s, id)) continue;
+    const a = c.at, p = a.place && D.town.places.find(x => x.id === a.place), b = a.near && (s.buildings || []).find(x => x.id === a.near);
+    const xy = a.tile ? a.tile : p ? [p.x + a.dx, p.y + a.dy] : b ? [b.x + (a.dx || 0), b.y + (a.dy || 0)] : null;
+    if (!xy) continue;
+    const key = xy.join(','), on = choreOn(s, id), was = spots.get(key);
+    spots.set(key, { x: xy[0], y: xy[1], icon: c.icon, color: c.color, dim: !(on || was && !was.dim) });
+  }
+  return [...spots.values()];
 }
 
 // ---- rooms you walk into (js/rooms.js): your cottage and the museum ----
@@ -569,7 +586,7 @@ function plotHtml() {
 }
 
 // Tobin's gadgets: chores done for you whenever you come home. Each gadget is one of Tobin's upgrades.
-let choreTab = 'gadgets';
+let choreTab = 'errands';
 // The valet's settings. Each block is one of Tobin's add-ons; until it's built,
 // a greyed line says what it would do.
 const VALET_STATS = ['maxHp', 'maxMana', 'armor', 'crit', 'dodge', 'spell', 'spellPct', 'goldFind', 'magicFind', 'xpFind'];
@@ -591,9 +608,11 @@ function valetHtml() {
 function choresHtml() {
   const s = G.save, C = D.farm.chores, U = D.town.carpenter.upgrades;
   if (!hasUpgrade(s, 'chorewheel')) return '<p class="muted">Tobin can build you a gadget cabinet. Each gadget in it gets a chore done for you whenever you come home.</p>';
-  const rows = Object.entries(C).map(([id, c]) => hasUpgrade(s, id)
-    ? `<div class="setrow"><b>${esc(c.name)}</b> <span class="chips"><button class="chip ${choreOn(s, id) ? 'on' : ''}" data-chore="${id}" data-v="1">On</button><button class="chip ${choreOn(s, id) ? '' : 'on'}" data-chore="${id}" data-v="0">Off</button></span><p class="muted small">${esc(c.desc)}</p></div>`
-    : `<div class="setrow locked"><b class="muted">${esc(c.name)}</b> <span class="muted small">· a gadget from Tobin${U[id]?.requires && !hasUpgrade(s, U[id].requires) ? `, after the ${esc(U[U[id].requires].name.toLowerCase())}` : ''}</span><p class="muted small">${esc(c.desc)}</p></div>`).join('');
+  const row = ([id, c]) => hasUpgrade(s, id)
+    ? `<div class="setrow">${c.icon ? `<img class="ficon" src="${iconURL(c.icon, c.color)}" alt=""> ` : ''}<b>${esc(c.name)}</b> <span class="chips"><button class="chip ${choreOn(s, id) ? 'on' : ''}" data-chore="${id}" data-v="1">On</button><button class="chip ${choreOn(s, id) ? '' : 'on'}" data-chore="${id}" data-v="0">Off</button></span><p class="muted small">${esc(c.desc)}</p></div>`
+    : `<div class="setrow locked"><b class="muted">${esc(c.name)}</b> <span class="muted small">· a gadget from Tobin${U[id]?.requires && !hasUpgrade(s, U[id].requires) ? `, after the ${esc(U[U[id].requires].name.toLowerCase())}` : ''}</span><p class="muted small">${esc(c.desc)}</p></div>`;
+  // A tab for each group of gadgets, then the settings tabs.
+  const groupRows = g => Object.entries(C).filter(([, c]) => c.group === g).map(row).join('');
   // The route board: which cleared dungeons Repeat works through.
   const route = hasUpgrade(s, 'route') ? `<p class="small">Repeat goes on to the next ticked dungeon after each run, in the road's order, and starts again from the top. Tick none to keep running the same one.</p>
     <div class="chips">${Object.entries(D.dungeons).filter(([id]) => s.clears?.[id]).map(([id, d]) => `<button class="chip ${s.route?.includes(id) ? 'on' : ''}" data-route="${id}">${esc(d.name)}</button>`).join('')}</div>` : '';
@@ -602,10 +621,12 @@ function choresHtml() {
   const gamble = hasUpgrade(s, 'choregamble') ? `<p class="small">Keeps at least <b>${floor.toLocaleString('en')}</b> gold. <span class="chips">${[5000, 20000, 50000, 100000, 250000].map(v => `<button class="chip ${v === floor ? 'on' : ''}" data-gfloor="${v}">${v.toLocaleString('en')}</button>`).join('')}</span></p>
     <p class="small">Slots to gamble on (none ticked means all of them):</p><div class="chips">${D.gear.slots.map(sl => `<button class="chip ${g.slots?.includes(sl) ? 'on' : ''}" data-gslot="${sl}">${esc(sl[0].toUpperCase() + sl.slice(1))}</button>`).join('')}</div>
     <p class="muted small">Up to ${D.farm.gamble.maxPerTrip} tries each time you get home, and only once the smith's forge is lit.</p>` : '';
-  const tabs = [['gadgets', 'Gadgets'], hasUpgrade(s, 'chorevalet') && ['valet', 'Valet'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
-  if (!tabs.some(([id]) => id === choreTab)) choreTab = 'gadgets';
+  const groups = Object.entries(D.farm.gadgetGroups).map(([g, name]) => { const ids = Object.entries(C).filter(([, c]) => c.group === g).map(([id]) => id);
+    return [g, `${esc(name)} <span class="muted">${ids.filter(id => hasUpgrade(s, id)).length}/${ids.length}</span>`]; });
+  const tabs = [...groups, hasUpgrade(s, 'chorevalet') && ['valet', 'Valet'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
+  if (!tabs.some(([id]) => id === choreTab)) choreTab = groups[0][0];
   return `${tabs.length > 1 ? `<div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${choreTab === id ? 'on' : ''}" data-choretab="${id}">${name}</button>`).join('')}</div>` : ''}
-    ${choreTab === 'valet' ? valetHtml() : choreTab === 'route' ? route : choreTab === 'gamble' ? gamble : `<p class="small">Tobin's gadgets get to work each time you get home, before you see what you brought back. Switch each one on or off here.</p>${rows}`}`;
+    ${choreTab === 'valet' ? valetHtml() : choreTab === 'route' ? route : choreTab === 'gamble' ? gamble : `<p class="small">Tobin's gadgets get to work each time you get home, before you see what you brought back. Switch each one on or off here.</p>${groupRows(choreTab)}`}`;
 }
 
 // The tavern: order a meal from what you've got, and keep it coming.

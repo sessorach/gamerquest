@@ -2868,3 +2868,13 @@ The designer's list, all done:
   End-of-run lines name the gadget ("The pot winch emptied 3 crab pots").
   Save and data ids are unchanged (chorewheel, chorerestock…), so old saves keep
   everything.
+- **Gadgets set up in town (designer: "get them set up").** Each gadget you
+  own now stands where it works, with its own sprite: the order bell beside
+  the market, a pigeon on the job board, the clockwork rod at the pond, the pot
+  winch by your first crab pot, the harvester and seed drill on the way to the
+  fields, the dumbwaiter at the tavern, the curio cart at the museum, the wager
+  box by the forge, and the valet, route board and sorting chute around your
+  cottage. One you've switched off is drawn faint. Positions and icons live in
+  data/farm.json ('at', 'icon'). The cabinet page splits the gadgets into three
+  tabs (Errands in town, Fields and pond, Gear), each showing how many you have,
+  so nothing scrolls a long way.

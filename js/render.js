@@ -539,6 +539,8 @@ export function renderTown(cv, t, now = performance.now()) {
     ctx.fillStyle = '#eadfcc'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
     ctx.fillStyle = '#d04a3a'; ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI, 2 * Math.PI); ctx.fill();
   }
+  // Tobin's gadgets, where they work (faint if switched off).
+  for (const g of t.gadgets || []) { if (g.dim) ctx.globalAlpha = 0.4; sprite(g.icon, g.color, g.x, g.y, ts * 0.6, '*'); ctx.globalAlpha = 1; }
   for (const f of t.folk) sprite(f.sprite, f.color, f.x + 0.1, f.y + 0.1, ts * 0.8, 'p');
   for (const k of t.marks || []) marker(ctx, k.m, k.x * ts - ox, k.y * ts - oy, ts);
   sprite(playerCell(), '#4fe3c1', t.p.x + 0.08, t.p.y + 0.08, ts * 0.84, '@');
