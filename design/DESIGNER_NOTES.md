@@ -2952,3 +2952,5 @@ The designer's list, all done:
   pass on what's put onto them but never pull. Long Arms reach two tiles each way. Big
   Chests hold 150. A new "Moving and storage" build tab holds all of these plus the
   Hopper, Crate, Storehouse and Shipping Bin.
+- **Belts are Wooden Chutes (designer direction: keep the pastoral village feel).** Same
+  building (id `belt`), new name, sprite and wording: a trough of boards on trestles.

@@ -123,7 +123,7 @@ export function factoryFloor(s) {
   // Everything that makes goods puts them into the building it faces.
   const stored = {};
   for (const b of list) { const d = defOf(b.id); if ((d.makes || d.converts || d.thresher) && total(b.out)) pushFrom(s, b, PUSH(d), stored); }
-  // Belts pass on what's on them. They never pull: something has to put goods onto them.
+  // Wooden Chutes (id belt) slide on what's in them. They never pull: something has to put goods into them.
   for (const b of list) { const d = defOf(b.id); if (d.belt && total(b.out)) pushFrom(s, b, d.belt, stored); }
   // Hoppers pass on what they hold, then take from the building behind them (a crate,
   // a crab pot, anything with goods waiting). One step a floor, like a belt.
