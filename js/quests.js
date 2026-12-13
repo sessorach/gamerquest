@@ -9,7 +9,7 @@ const lvl = (s, id, levelFor) => levelFor(id === 'adventurer' ? s.totalXp || 0 :
 // Board quests you can see: their prerequisite is done, you can reach the dungeon
 // it sends you to, and, for class trials, you have the class. `ready` says whether
 // you meet the level to take it.
-const reachable = (s, d) => !d || !D.dungeons[d]?.requires || !!s.clears?.[D.dungeons[d].requires];
+const reachable = (s, d) => !d || ((!D.dungeons[d]?.requires || !!s.clears?.[D.dungeons[d].requires]) && (!D.dungeons[d]?.way || (s.upgrades || []).includes(D.dungeons[d].way)));
 export function boardQuests(s, levelFor) {
   return Object.entries(D.quests).filter(([id, q]) => q.source === 'board' && !s.quests[id]
     && (!q.after || s.quests[q.after] === 'done') && (!q.needs || s.unlocked.includes(q.needs.class))

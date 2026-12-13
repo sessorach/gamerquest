@@ -408,7 +408,7 @@ function dungeonsHtml() {
     const facts = `Levels ${d.levels[0]}-${d.levels[1]}${open ? `, ${levelTag(d)}` : ''} · ${d.floors.length} floors${n ? ` · cleared ${n}×` : open ? ' · not cleared yet' : ''}${supLine}`;
     const tags = [next && '<span class="tag new">Next</span>', j && `<span class="tag">${j} job${j > 1 ? 's' : ''} here</span>`].filter(Boolean).join('');
     return `<div class="dungeon ${open ? '' : 'locked'} ${next ? 'ready' : ''}"><div class="row"><b class="grow">${esc(d.name)}${tags}</b>
-        ${open ? `<button data-enter="${esc(id)}">Set out</button>` : `<span class="muted small">Clear ${esc(D.dungeons[d.requires].name)} first</span>`}</div>
+        ${open ? `<button data-enter="${esc(id)}">Set out</button>` : `<span class="muted small">${!s.clears[d.requires] ? `Clear ${esc(D.dungeons[d.requires].name)} first` : `Tobin needs to build the ${esc(D.town.carpenter.upgrades[d.way].name.replace(/^./, c => c.toLowerCase()))}`}</span>`}</div>
       <p class="muted small">${facts}</p>${open ? `<p class="small">${esc(d.blurb)}</p>` : ''}</div>`;
   };
   const open = ids.filter(id => dungeonOpen(s, id)), shut = ids.filter(id => !dungeonOpen(s, id));
@@ -904,7 +904,7 @@ function guideHtml() {
       `The milestones in tiers 4 and 5 are the ones that change how you play. Most of them work for every class you have, so a Warrior's Blood Price will pay for a Mage's spells.`,
       `${tl.maxPoints} points take one tree to its capstone with plenty left over, but never two. Even ${per} points in a class gets you its first milestone. That can be reason enough to bring it along. Changing talents is free in town.`])
     + sec('Dungeons', [
-      `The first three dungeons are a few floors each. After that they get much longer, which is where Idle earns its keep. There's a boss at the bottom of each one, and beating it clears the dungeon and opens the next.`,
+      `The first three dungeons are a few floors each. After that they get much longer, which is where Idle earns its keep. There's a boss at the bottom of each one, and beating it clears the dungeon and opens the next. From the Ashen Bastion on, the road in is blocked too: Tobin has to build a way through first, like siege ladders or a causeway. They're big jobs, so plan on idling for the supplies and keeping your workshops busy.`,
       `When a run's going badly, read an Escape Scroll and go home with what you've found. It works as long as no enemy can see you. If it keeps going badly, run an earlier dungeon a few times for levels and gear.`,
       `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`,
       `Each level takes about ${Math.round((D.tuning.xpGrowth.need - 1) * 100)}% more XP than the last, and stronger monsters pay more, so the fastest way to level is the deepest dungeon you can handle. Once you're more than ${D.tuning.xpGrowth.grace} levels above a monster, it pays ${Math.round((1 - D.tuning.xpGrowth.gap) * 100)}% less XP for each extra level, and the road out of town shows when a dungeon's kills are paying less. Old dungeons are still worth farming for supplies and gold.`])
@@ -1591,7 +1591,7 @@ $('modal').addEventListener('click', e => {
       // Shown as a long toast over the page, so nothing on it moves.
       if (intro) { refresh(`<span class="long"></span>Tobin: "${esc(intro)}"`); return; }
       if (/^deed/.test(b.dataset.upbuy)) { G.town = makeTown(G.town?.p, s); refresh(D.farm.intros?.[b.dataset.upbuy] ? `<span class="long"></span>Tobin: "${esc(D.farm.intros[b.dataset.upbuy])}"` : 'Tobin\'s lads get to work, and the new field is yours to build on.'); return; }
-      refresh(`Tobin builds you the ${esc(u.name.toLowerCase())}.${b.dataset.upbuy === 'enchanter' ? ' The smith can rework bonuses now, at the market.' : ''}${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
+      refresh(`Tobin builds you the ${esc(u.name.toLowerCase())}.${b.dataset.upbuy === 'enchanter' ? ' The smith can rework bonuses now, at the market.' : ''}${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.way ? ` ${D.dungeons[u.way].name} is open.` : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
     }
     return; }
   if (b.dataset.htab) { hallTab = b.dataset.htab; renderPlace(); return; }

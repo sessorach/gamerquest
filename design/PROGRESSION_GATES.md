@@ -132,3 +132,24 @@ The wager box first needed Void Ingots and only a quarter of players got it
 before level 100. It now needs Restored Relics (designer decision), and lands
 at about 17.8 hours, just after the Deepvault. Void Ingots are kept for the
 level-3 class buildings.
+
+## Roads to the late dungeons (2026-12-13)
+
+From the Ashen Bastion on, a dungeon opens only when the one before is cleared
+**and** Tobin has built the way in. Each road is a big job meant to take a stretch
+of idling and a busy farm:
+
+| Dungeon | Road | Cost |
+|---|---|---|
+| Ashen Bastion | Siege ladders | 300 Cinderstone, 36 Tools, 90 Planks, 24,000 gold |
+| Sallow Fen | Causeway | 300 Steel, 36 Fittings, 120 Planks, 36,000 gold |
+| Galecrown Spire | Stair irons | 400 Peat, 60 Bricks, 30 Fittings, 54,000 gold |
+| Frostfang Pass | Sledge and furs | 400 Stormglass, 45 Lenses, 45 Bricks, 75,000 gold |
+| The Deepvault | Vault lift | 450 Rime, 45 Cold Stores, 45 Fittings, 105,000 gold |
+| The Hollow Gate | Gate wards | 400 Relics, 40 Restored Relics, 40 Lenses, 100,000 gold |
+
+Career sim, a player who goes for each road first: Cinderdeep cleared at 3.7 h,
+Bastion 5.2, Fen 8.3, Spire 11.6, Frostfang 14.7, Deepvault 19.7, Hollow Gate
+25.5 h, level 100 at 25.5 h (was 20.7). A player who builds everything else
+first lands the Gate at about 34 h. The catch: idling for the roads also earns
+XP, so players arrive near the top of each late dungeon's level range.

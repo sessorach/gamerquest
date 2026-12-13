@@ -68,6 +68,8 @@ gadget cabinet and its gadgets, then town and class buildings.
 | 17.5 | 95 | 162 (32) | Hollow Gate cleared | |
 | 19.6 | 100 | 168 (32) | Level 100 | |
 
+**Update (2026-12-13, roads):** the late dungeons now need a road from Tobin; the Hollow Gate is cleared at about 25.5 h. See `PROGRESSION_GATES.md`.
+
 **Update (2026-12-13, farm required):** Tobin's work from the Grove on also
 asks for farm goods. New timings: Repeat 2.6 h, gadget cabinet 3.8 h, valet 4.8 h,
 sorting hatch 4.8 h, finer hatch 7.7 h, old gear hatch 8.0 h, dumbwaiter 10.0 h,

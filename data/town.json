@@ -1560,6 +1560,12 @@
         "cost": {"timber": 40, "ore": 20, "heartwood": 10, "planks": 10, "gold": 1500}
       },
       "deed1": {"name": "Footbridge over the brook", "cost": {"heartwood": 20, "planks": 12, "gold": 1500}, "group": "town", "desc": "Tobin bridges the brook east of your first field. The meadow on the far side is yours to build on."},
+      "waybastion": {"name": "Siege ladders", "cost": {"cinderstone": 300, "tools": 36, "planks": 90, "gold": 24000}, "group": "town", "way": "bastion", "desc": "The Bastion's gate has been shut for a century. These get you over the wall."},
+      "wayfen": {"name": "Causeway", "cost": {"steel": 300, "fittings": 36, "planks": 120, "gold": 36000}, "group": "town", "way": "fen", "desc": "Planks and iron pins laid across the bog, so you reach the Fen with both boots."},
+      "wayspire": {"name": "Stair irons", "cost": {"peat": 400, "bricks": 60, "fittings": 30, "gold": 54000}, "group": "town", "way": "spire", "desc": "Iron rungs set into the Spire's broken stair. Tobin fires the mortar himself."},
+      "wayfrost": {"name": "Sledge and furs", "cost": {"stormglass": 400, "lenses": 45, "bricks": 45, "gold": 75000}, "group": "town", "way": "frostfang", "desc": "A sledge for the climb, furs for the cold, and a lantern that doesn't freeze."},
+      "wayvault": {"name": "Vault lift", "cost": {"rime": 450, "coldstore": 45, "fittings": 45, "gold": 105000}, "group": "town", "way": "deepvault", "desc": "A cage and a winch to get you down the Deepvault shaft, and back up."},
+      "waygate": {"name": "Gate wards", "cost": {"relics": 400, "restored": 40, "lenses": 40, "gold": 100000}, "group": "town", "way": "gate", "desc": "Restored wards and ground lenses, so the Hollow Gate lets you in and lets you out."},
       "deed2": {"name": "Clear the hedgerow", "cost": {"cinderstone": 30, "tools": 8, "gold": 4000}, "requires": "deed1", "group": "town", "desc": "Grubs out a gap in the hedge below your first field, and the field behind it opens up."},
       "deed3": {"name": "Drain the bottom field", "cost": {"peat": 30, "bricks": 20, "gold": 8000}, "requires": "deed2", "group": "town", "desc": "Digs drains through the boggy field in the far corner, past the gap in the east hedge. It's the last land south of town."},
       "enchanter": {

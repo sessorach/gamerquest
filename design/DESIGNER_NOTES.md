@@ -2969,3 +2969,8 @@ The designer's list, all done:
 - **Wager box needs Restored Relics (designer decision).** 60 Relics, 12
   Restored Relics, 30,000 gold, so it lands around the Deepvault (17.8 h in the
   sim). Void Ingots stay for the level-3 class buildings.
+- **Roads to the late dungeons (designer decision: pad the late game).** From the
+  Bastion on, Tobin builds the way in (siege ladders, causeway, stair irons,
+  sledge and furs, vault lift, Gate wards), each costing hundreds of the last
+  dungeon's supply, dozens of farm goods and 24,000-105,000 gold. Career sim:
+  20.7 h to 25.5 h (about 34 h if a player builds everything else first).

@@ -330,3 +330,5 @@ Settled the core design, then built a first playable dungeon run.
   (Fitter, Kiln, Glassblower, Icehouse, Restorer, Void Crucible), deeds spread
   over the Grove, Cinderdeep and the Fen, six meals that use old supplies, and a
   "you're N levels under it" note in the dungeon list.
+- The late dungeons need a road built by Tobin before you can enter: big supply,
+  farm-good and gold costs that take a stretch of idling to line up.

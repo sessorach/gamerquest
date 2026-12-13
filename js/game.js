@@ -43,7 +43,9 @@ export const classXpFor = (id, L) => Math.round(xpFor(L) * cScale(id));
 // Class slots: one per different dungeon cleared, up to three. The first run is Adventurer only.
 export const slotCount = s => Math.min(3, Object.values(s.clears).filter(n => n > 0).length);
 // A dungeon opens once the one it requires has been cleared.
-export const dungeonOpen = (s, id) => !D.dungeons[id].requires || s.clears[D.dungeons[id].requires] > 0;
+// A dungeon opens when the one before it is cleared and, for the late ones, Tobin has built the way in.
+export const dungeonOpen = (s, id) => { const d = D.dungeons[id];
+  return (!d.requires || s.clears[d.requires] > 0) && (!d.way || (s.upgrades || []).includes(d.way)); };
 export const BAR_SIZE = 5;
 
 // The ability bar: BAR_SIZE slots, kept in the save as a list of ability ids
@@ -1931,6 +1933,9 @@ export function endRun(kind) {
     if (o && (o.done || (o.kind === 'home' && o.got))) delete s.found?.[r.dungeonId]; // the job's finished
     if (kind === 'victory') {
       s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
+      // The late dungeons need a way in: say so the first time the one before is cleared.
+      const onward = Object.entries(D.dungeons).find(([, d]) => d.requires === r.dungeonId && d.way && !(s.upgrades || []).includes(d.way));
+      if (onward && s.clears[r.dungeonId] === 1) r.wayLine = (`The road on to ${onward[1].name.replace(/^The /, 'the ')} is blocked. Tobin can build the ${D.town.carpenter.upgrades[onward[1].way].name.replace(/^./, c => c.toLowerCase())} to get you through.`);
       // Clear quests, with a trial's conditions checked against how the run went.
       for (const [id, q] of Object.entries(D.quests)) {
         const g = q.goal;
@@ -1947,6 +1952,7 @@ export function endRun(kind) {
   // The town gets on with things while you're away: one 'trip' a run, however it ended.
   (s.lifetime ||= {}).potions = (s.lifetime.potions || 0) + r.potionsUsed; // the Apothecary's teacher counts these
   r.townLines = townTrip(s);
+  if (r.wayLine) r.townLines.unshift(r.wayLine);
   // Time in town is counted in floors: every floor you cleared, even on a run that ended badly.
   r.townLines.push(...farmTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
   const better = it => betterThanEquipped(s, it);
