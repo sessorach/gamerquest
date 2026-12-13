@@ -334,3 +334,5 @@ Settled the core design, then built a first playable dungeon run.
   farm-good and gold costs that take a stretch of idling to line up.
 - Tobin's war drum adds a Hard switch to the late dungeons: monsters start a level
   above you, with more supplies and gold.
+- Challenge modes for the late dungeons (Hard, dry run, lights out, swarm), each
+  boss's trophies for a new Feats wing in the museum.

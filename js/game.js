@@ -222,6 +222,12 @@ export const floorLvl = () => floorLevel(R().dungeon, R().floor);
 // is at least as tough as a monster a level above you. r.hard is that level, set when the
 // run starts.
 export const hardOK = (s, id) => !!(D.dungeons[id]?.way && s.upgrades?.includes('wardrum'));
+// Challenge modes (data/museum.json 'challenges'): which you can switch on for a dungeon,
+// and which are on. Hard's switch lives in s.hard, the others in s.modes[dungeon].
+export const modesFor = (s, id) => !D.dungeons[id]?.way ? [] : Object.entries(D.museum.challenges || {}).filter(([k, c]) => k !== 'note' && s.upgrades?.includes(c.needs)).map(([k]) => k);
+export const modeOn = (s, id, k) => k === 'hard' ? !!s.hard?.[id] : !!s.modes?.[id]?.[k];
+export const modesOn = (s, id) => modesFor(s, id).filter(k => modeOn(s, id, k));
+export const runMode = k => !!R()?.modes?.includes(k);
 const statLvl = (r, lvl) => r?.hard ? Math.max(lvl, Math.min(D.tuning.hard.cap, r.hard)) : lvl;
 export function foeFor(id, lvl, r = G.run) {
   const sl = statLvl(r, lvl);
@@ -291,6 +297,7 @@ export function startRun(dungeonId) {
     dungeonId, dungeon: D.dungeons[dungeonId], floor: 0, over: false, log: [], fx: [],
     // Hard: the level the first floor starts at (a level above you), or 0.
     hard: s.hard?.[dungeonId] && hardOK(s, dungeonId) ? levelFor(s.totalXp) + D.tuning.hard.above : 0,
+    modes: modesOn(s, dungeonId), // challenge modes on for this run (Hard included)
     hp: G.stats.maxHp, mana: G.stats.maxMana, manaThisTurn: 0, cds: {}, kcds: {},
     ward: 0, regen: null, ground: null, brace: null, blood: null, // your active effects
     // You carry at most tuning.potionCap of each potion; the rest wait in the cottage ('home').
@@ -304,6 +311,8 @@ export function startRun(dungeonId) {
     turn: 0, corpses: [], traps: [], recent: [], lastUse: {}, floorUsed: [], lastAbility: null, repeated: false, manaPotions: 0, farHits: 0,
   };
   log(`You enter ${G.run.dungeon.name}.${G.run.hard ? ' You beat the war drum, and something deep inside answers.' : ''}`, 'big');
+  const others = G.run.modes.filter(k => k !== 'hard').map(k => D.museum.challenges[k].name);
+  if (others.length) log(`Challenge: ${others.join(', ')}.`, 'big');
   newFloor();
 }
 
@@ -419,7 +428,7 @@ function newFloor() {
     }
   };
   // A Bait Pit in town crowds every floor.
-  const crowd = f.monsters * (G.stats.crowd || 0), mons = f.monsters + Math.floor(crowd) + (chance(crowd % 1) ? 1 : 0);
+  const crowd = f.monsters * ((G.stats.crowd || 0) + (r.modes?.includes('swarm') ? 1 : 0)), mons = f.monsters + Math.floor(crowd) + (chance(crowd % 1) ? 1 : 0);
   for (let i = 0; i < mons; i++) { const p = free(); if (p) spawnGroup(weighted(f.spawn), p.x, p.y); }
   // Maybe an elite and its escort (never on the first floor or a boss floor).
   const ec = D.elites.dungeons[r.dungeonId];
@@ -613,7 +622,7 @@ function wake(m) {
 
 function updateFov() {
   const r = R();
-  const rad = D.tuning.viewRadius, w = r.map.w;
+  const rad = r.modes?.includes('dark') ? D.museum.challengeView : D.tuning.viewRadius, w = r.map.w;
   r.vis = fov(r.map, r.p.x, r.p.y, rad);
   // Only the square around you can be in view.
   for (let y = Math.max(0, r.p.y - rad); y <= Math.min(r.map.h - 1, r.p.y + rad); y++)
@@ -1539,6 +1548,7 @@ export const enemyInSight = () => R().monsters.some(m => R().vis[at(m.x, m.y)]);
 export function usePotion(id) {
   const r = R(), c = D.items.consumables[id];
   if (!(r.pack[id] > 0)) { log(`No ${c.name}s left.`); return false; }
+  if (!c.escape && r.modes?.includes('dry')) { log("Not on a dry run. You left the potions at home on purpose."); return false; }
   if (c.escape && enemyInSight() && !tal().escapeArtist) { log("You can't read the scroll with enemies in sight. Lose them first."); return false; }
   r.pack[id]--;
   if (id === 'health' && r.freePots > 0) r.freePots--; // Deep Pockets' potions go first
@@ -1946,6 +1956,9 @@ export function endRun(kind) {
       s.clears[r.dungeonId] = (s.clears[r.dungeonId] || 0) + 1;
       // The late dungeons need a way in: say so the first time the one before is cleared.
       const onward = Object.entries(D.dungeons).find(([, d]) => d.requires === r.dungeonId && d.way && !(s.upgrades || []).includes(d.way));
+      // Challenge trophies: one per mode that was on, the first time.
+      for (const k of r.modes || []) { const id = `${k}:${r.dungeonId}`; if ((s.feats ||= []).includes(id)) continue;
+        s.feats.push(id); (r.featLines ||= []).push(`New trophy: the ${D.monsters[r.dungeon.floors.at(-1).boss].name}'s ${D.museum.challenges[k].trophy}, for clearing it on ${D.museum.challenges[k].name}. Ottilie has a case waiting in the Feats wing.`); }
       if (onward && s.clears[r.dungeonId] === 1) r.wayLine = (`The road on to ${onward[1].name.replace(/^The /, 'the ')} is blocked. Tobin can build the ${D.town.carpenter.upgrades[onward[1].way].name.replace(/^./, c => c.toLowerCase())} to get you through.`);
       // Clear quests, with a trial's conditions checked against how the run went.
       for (const [id, q] of Object.entries(D.quests)) {
@@ -1964,6 +1977,7 @@ export function endRun(kind) {
   (s.lifetime ||= {}).potions = (s.lifetime.potions || 0) + r.potionsUsed; // the Apothecary's teacher counts these
   r.townLines = townTrip(s);
   if (r.wayLine) r.townLines.unshift(r.wayLine);
+  if (r.featLines) r.townLines.unshift(...r.featLines);
   // Time in town is counted in floors: every floor you cleared, even on a run that ended badly.
   r.townLines.push(...farmTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
   const better = it => betterThanEquipped(s, it);

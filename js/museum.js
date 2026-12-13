@@ -47,12 +47,20 @@ export function entries(s, wing) {
     const item = ownedUnique(s, id);
     return { id, name: u.name, known: !!item || have(id), done: have(id), can: !have(id) && !!item, why: item ? null : 'Find one in a dungeon.', hint: u.desc || '' };
   });
+  if (wing === 'feats') return feats().map(([mode, did]) => {
+    const c = M().challenges[mode], boss = D.monsters[D.dungeons[did].floors.at(-1).boss], got = (s.feats || []).includes(`${mode}:${did}`);
+    return { id: `${mode}:${did}`, name: `${boss.name}'s ${c.trophy}`, known: got || have(`${mode}:${did}`), done: have(`${mode}:${did}`), can: got && !have(`${mode}:${did}`),
+      why: got ? null : `Clear ${D.dungeons[did].name} on ${c.name}.`, hint: `${c.name}: ${c.desc}`, mode, boss: D.dungeons[did].floors.at(-1).boss };
+  });
   if (wing === 'curios') return Object.entries(D.buildings.supplies).map(([id, v]) => {
     const need = curioFor(id), n = s.supplies?.[id] || 0;
     return { id, name: `A heap of ${v.name}`, known: n > 0 || have(id), done: have(id), can: !have(id) && n >= need, why: `${n} of ${need} ${v.name}.`, hint: v.dungeon ? `${v.name} comes from ${D.dungeons[v.dungeon]?.name}.` : '', need };
   });
   return [];
 }
+// Every challenge trophy there is: each mode, for each dungeon past the Bastion.
+export const modeIds = () => Object.keys(M().challenges || {}).filter(k => k !== 'note');
+const feats = () => modeIds().flatMap(mode => Object.entries(D.dungeons).filter(([, d]) => d.way).map(([did]) => [mode, did]));
 // A unique you own that isn't equipped: stash first, then saved items.
 function ownedUnique(s, id) { return [...(s.stash || []), ...(s.vault || [])].find(i => i.unique === id); }
 
@@ -76,13 +84,13 @@ export function donate(s, wing, id, ilvl = 1) {
   if (out.full && complete(s) && !s.museumDone) { s.museumDone = true; out.item = makeUnique(M().complete, ilvl); s.stash.push(out.item); }
   return out;
 }
-// Everything a wing will take without giving up an item or a heap: fish, junk and trophies.
+// Everything a wing will take without giving up an item or a heap: fish, junk, beasts and feats.
 export function donateAll(s, wing, ilvl = 1) {
   const res = [];
   for (const e of entries(s, wing)) if (e.can && wing !== 'relics' && wing !== 'curios') res.push(donate(s, wing, e.id, ilvl));
   return res;
 }
-export const complete = s => Object.keys(M().wings).every(w => { const p = progress(s, w); return p.of && p.done === p.of; });
+export const complete = s => Object.keys(M().wings).filter(w => !M().wings[w].extra).every(w => { const p = progress(s, w); return p.of && p.done === p.of; });
 
 // The run bonuses your wings give.
 export function museumEffects(s) {
@@ -94,5 +102,7 @@ export function museumEffects(s) {
     if (p.of && p.done * 2 >= p.of) add(def.half);
     if (p.of && p.done === p.of) add(def.full);
   }
+  // Each challenge trophy adds its mode's own small bonus.
+  for (const id of given(s, 'feats')) add(M().challenges[id.split(':')[0]]?.each);
   return run;
 }

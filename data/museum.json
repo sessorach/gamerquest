@@ -2,13 +2,121 @@
   "note": "The museum: five wings, each filled one donation at a time. Fish and junk count once you've caught them (a rare fish also costs one from your creel). Beasts need kills: 'kills' of an ordinary monster, 'bossKills' of a boss. Relics are droppable uniques, given up for good. Curios take a pile of one supply: 'curio' says how much, by kind of supply. Each wing pays 'half' when it's half full and 'full' on top when it's done, as run bonuses. Filling every wing gives the 'complete' unique.",
   "kills": 25,
   "bossKills": 3,
-  "curio": { "dungeon": 60, "from": 30, "ingredient": 15 },
-  "wings": {
-    "fish": { "name": "Fish", "blurb": "Every fish and rare fish you've caught. A rare one costs you one from your creel; the common ones she has stuffed from your description.", "half": { "supplyFind": 0.02 }, "full": { "supplyFind": 0.02, "magicFind": 0.02 } },
-    "junk": { "name": "Junk", "blurb": "Everything you've pulled out of the water that isn't a fish. She calls it social history.", "half": { "goldFind": 0.02 }, "full": { "goldFind": 0.02 } },
-    "beasts": { "name": "Beasts", "blurb": "A trophy for every monster in the dungeons. She wants proof you know the thing: 25 kills of an ordinary one, 3 of a boss.", "half": { "xpFind": 0.02 }, "full": { "xpFind": 0.02, "crit": 0.02 } },
-    "relics": { "name": "Relics", "blurb": "Named items from the dungeons. A donated relic stays behind glass for good, so only give her one you can spare.", "half": { "magicFind": 0.02 }, "full": { "magicFind": 0.02 } },
-    "curios": { "name": "Curios", "blurb": "A big heap of every supply there is, for the stores display. She's very particular about the heaps.", "half": { "hpPct": 0.03 }, "full": { "hpPct": 0.02, "dodge": 0.02 } }
+  "curio": {
+    "dungeon": 60,
+    "from": 30,
+    "ingredient": 15
   },
-  "complete": "monocle"
+  "wings": {
+    "fish": {
+      "name": "Fish",
+      "blurb": "Every fish and rare fish you've caught. A rare one costs you one from your creel; the common ones she has stuffed from your description.",
+      "half": {
+        "supplyFind": 0.02
+      },
+      "full": {
+        "supplyFind": 0.02,
+        "magicFind": 0.02
+      }
+    },
+    "junk": {
+      "name": "Junk",
+      "blurb": "Everything you've pulled out of the water that isn't a fish. She calls it social history.",
+      "half": {
+        "goldFind": 0.02
+      },
+      "full": {
+        "goldFind": 0.02
+      }
+    },
+    "beasts": {
+      "name": "Beasts",
+      "blurb": "A trophy for every monster in the dungeons. She wants proof you know the thing: 25 kills of an ordinary one, 3 of a boss.",
+      "half": {
+        "xpFind": 0.02
+      },
+      "full": {
+        "xpFind": 0.02,
+        "crit": 0.02
+      }
+    },
+    "relics": {
+      "name": "Relics",
+      "blurb": "Named items from the dungeons. A donated relic stays behind glass for good, so only give her one you can spare.",
+      "half": {
+        "magicFind": 0.02
+      },
+      "full": {
+        "magicFind": 0.02
+      }
+    },
+    "curios": {
+      "name": "Curios",
+      "blurb": "A big heap of every supply there is, for the stores display. She's very particular about the heaps.",
+      "half": {
+        "hpPct": 0.03
+      },
+      "full": {
+        "hpPct": 0.02,
+        "dodge": 0.02
+      }
+    },
+    "feats": {
+      "name": "Feats",
+      "extra": true,
+      "blurb": "A trophy for every late boss beaten in every challenge: Hard, a dry run, lights out and a swarm. Each one adds a small bonus of its own, and the full set a bigger one.",
+      "half": {
+        "goldFind": 0.03
+      },
+      "full": {
+        "magicFind": 0.03,
+        "xpFind": 0.03
+      }
+    }
+  },
+  "complete": "monocle",
+  "challenges": {
+    "note": "Challenge modes for the dungeons past the Bastion, switched on per dungeon in the dungeon list. Clearing a dungeon with one on earns that mode's trophy for its boss, for the museum's Feats wing. 'each' is the run bonus every donated trophy of that mode gives.",
+    "hard": {
+      "name": "Hard",
+      "needs": "wardrum",
+      "trophy": "head",
+      "color": "#f08070",
+      "desc": "Monsters are as tough as ones a level above you.",
+      "each": {
+        "hpPct": 0.01
+      }
+    },
+    "dry": {
+      "name": "Dry run",
+      "needs": "challenges",
+      "trophy": "dry medal",
+      "color": "#d0b070",
+      "desc": "No potions. Scrolls are fine.",
+      "each": {
+        "crit": 0.005
+      }
+    },
+    "dark": {
+      "name": "Lights out",
+      "needs": "challenges",
+      "trophy": "lantern",
+      "color": "#8090d0",
+      "desc": "You see 3 tiles around you, not the usual.",
+      "each": {
+        "dodge": 0.005
+      }
+    },
+    "swarm": {
+      "name": "Swarm",
+      "needs": "challenges",
+      "trophy": "banner",
+      "color": "#90c070",
+      "desc": "Twice the monsters on every floor.",
+      "each": {
+        "xpFind": 0.01
+      }
+    }
+  },
+  "challengeView": 3
 }

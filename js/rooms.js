@@ -51,18 +51,19 @@ function cottage(s, outside) {
 
 // The museum: one long room, the wings in rows of glass cases with walkways
 // between, and Ottilie at her desk by the far wall.
-const WINGS = ['fish', 'junk', 'relics', 'curios', 'beasts'];
+const WINGS = ['fish', 'junk', 'relics', 'curios', 'beasts', 'feats'];
 const RUN = 22; // cases in a row
 export function caseSprite(wing, id) {
   if (wing === 'fish' || wing === 'junk') { const c = D.fishing.catches[id]; return [c.icon || (c.kind === 'junk' ? D.fishing.junkIcon : D.fishing.fishIcon), c.color || '#c8b8a0']; }
   if (wing === 'beasts') { const m = D.monsters[id]; return [D.sprites.monsters[id], m.color, m.glyph]; }
   if (wing === 'relics') { const u = D.gear.uniques[id]; return [D.sprites.gear[u.base], D.gear.rarity.unique.color]; }
+  if (wing === 'feats') { const [mode, did] = id.split(':'), b = D.dungeons[did].floors.at(-1).boss; return [D.sprites.monsters[b], D.museum.challenges[mode].color, D.monsters[b].glyph]; }
   const sp = D.buildings.supplies[id];
   return [sp.icon || [1, 11], sp.color || '#c0b090']; // the supply's own icon
 }
 function museum(s, outside) {
   // Pairs of case rows back to back, each pair between two walkways.
-  const caseRows = [2, 3, 5, 6, 8, 9, 11, 12], w = RUN + 4, h = 16, rows = shell(w, h, Math.floor(w / 2));
+  const caseRows = [2, 3, 5, 6, 8, 9, 11, 12, 14, 15], w = RUN + 4, h = 19, rows = shell(w, h, Math.floor(w / 2));
   const cases = [], labels = [];
   let row = 0, col = 0;
   for (const wing of WINGS) {

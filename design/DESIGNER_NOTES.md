@@ -2977,3 +2977,6 @@ The designer's list, all done:
 - **Hard switch for the late dungeons (designer decision).** Unlocked by Tobin's
   war drum. Monsters start a level above you, 1.5x supplies, 1.25x gold. For
   players who over-level while idling for the roads.
+- **Challenge modes and boss trophies (designer decision).** Hard plus a dry run,
+  lights out and a swarm (Tobin's challenge board). Each late boss beaten in each
+  mode gives a trophy for the museum's new Feats wing, each with a small bonus.

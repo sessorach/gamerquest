@@ -184,3 +184,21 @@ death rates make it pay): 26.0 hours to the Hollow Gate and level 100, against 2
 without. Hard was used on about 2 of 254 Idle runs: the dungeon you farm for the next
 road is nearly always the newest one, where Hard on Idle is too deadly to pay. Hard
 is a challenge mode, not a farming accelerator.
+
+### Challenge modes and the Feats wing
+
+Four switches per late dungeon, in the dungeon list (they stack):
+
+| Mode | Unlocked by | What it does | Each trophy gives |
+|---|---|---|---|
+| Hard | war drum | Monsters as tough as one a level above you | +1% Health |
+| Dry run | challenge board | No potions (scrolls are fine) | +0.5% crit |
+| Lights out | challenge board | You see 3 tiles around you | +0.5% dodge |
+| Swarm | challenge board | Twice the monster groups on every floor | +1% XP |
+
+The challenge board costs 150 Steel, 30 Fittings and 20,000 gold, after the war
+drum. Clearing a late dungeon with a mode on wins that boss's trophy for the mode
+(for example the Ashen Marshal's dry medal): 4 modes x 6 dungeons = 24 trophies.
+They go in the museum's Feats wing, which also pays +3% gold at half full and +3%
+magic find and XP when full. Feats doesn't count toward the Curator's Monocle.
+Everything is in `data/museum.json` under `challenges`.
