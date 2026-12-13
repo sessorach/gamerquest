@@ -85,7 +85,7 @@ export function whyNot(s, x, y, skip = null, id = skip?.id) {
 // every place, every townsperson, the gate and every building?
 // Movers (Threshers, Hoppers) and helpers like Wells and Lanterns never need you to walk up
 // to them, so they can sit in the middle of a block of plots or workshops.
-const handsOff = id => { const d = id && defOf(id); return !!d && !!(d.thresher || d.hopper || (d.boosts && !d.makes && !d.converts && !d.plot && !d.run && !d.pot)); };
+const handsOff = id => { const d = id && defOf(id); return !!d && !!(d.thresher || d.hopper || d.belt || (d.boosts && !d.makes && !d.converts && !d.plot && !d.run && !d.pot)); };
 function reachable(s, nx, ny, skip, newId) {
   const T = town(), w = W(), h = H(), block = new Uint8Array(w * h), rows = rowsFor(s);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ('T#~w'.includes(rows[y][x])) block[y * w + x] = 1;
@@ -179,7 +179,7 @@ const nextUid = s => Math.max(uids, ...built(s).map(b => b.uid || 0)) + 1;
 // Facing, for buildings you aim (Threshers, Hoppers): 0 up, 1 right, 2 down, 3 left.
 export const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 export const DIR_NAMES = ['up', 'right', 'down', 'left'];
-export const aimed = id => { const d = defOf(id); return !!(d?.thresher || d?.hopper || d?.converts || d?.makes); };
+export const aimed = id => { const d = defOf(id); return !!(d?.thresher || d?.hopper || d?.belt || d?.converts || d?.makes); };
 export const dirOf = b => b.dir ?? 1;
 export function build(s, id, x, y, dir = 1) {
   const d = defOf(id);
@@ -202,7 +202,8 @@ export function moveBuilding(s, uid, x, y, dir) {
 export function reachOf(id, x, y, dir = 1) {
   const d = defOf(id), ring8 = ring(x, y), [dx, dy] = DIRS[dir];
   if (d.thresher) return { pick: ring8.filter(([ax, ay]) => !(ax === x + dx && ay === y + dy)), to: [[x + dx, y + dy]] };
-  if (d.hopper) return { from: [[x - dx, y - dy]], to: [[x + dx, y + dy]] };
+  if (d.hopper) { const r = d.reach || 1; return { from: [[x - dx * r, y - dy * r]], to: [[x + dx * r, y + dy * r]] }; }
+  if (d.belt) return { to: [[x + dx, y + dy]] };
   if (d.converts || d.makes) return { to: [[x + dx, y + dy]], ...(d.boosts ? { help: ring8 } : {}) };
   if (d.boosts) return { help: ring8 };
   return {};

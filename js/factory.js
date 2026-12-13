@@ -25,8 +25,11 @@ const BATCHES = () => F().factory?.inBatches ?? 3;
 const near = (a, b) => a !== b && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) === 1;
 const neighbours = (s, b) => built(s).filter(o => near(o, b));
 const at = (s, x, y) => built(s).find(o => o.x === x && o.y === y);
-export const front = (s, b) => { const [dx, dy] = DIRS[dirOf(b)]; return at(s, b.x + dx, b.y + dy); };
-export const behind = (s, b) => { const [dx, dy] = DIRS[dirOf(b)]; return at(s, b.x - dx, b.y - dy); };
+const reach = b => defOf(b.id).reach || 1;
+export const front = (s, b) => { const [dx, dy] = DIRS[dirOf(b)], r = reach(b); return at(s, b.x + dx * r, b.y + dy * r); };
+export const behind = (s, b) => { const [dx, dy] = DIRS[dirOf(b)], r = reach(b); return at(s, b.x - dx * r, b.y - dy * r); };
+// Movers can be set to carry one kind of thing only (b.only).
+const carries = (b, k) => !b.only || b.only === k;
 
 // ---- what a building can take or give ----
 
@@ -36,6 +39,7 @@ export function room(s, b, k) {
   if (d.converts) { const need = d.converts.in[k]; return need ? Math.max(0, need * BATCHES() - (b.in?.[k] || 0)) : 0; }
   if (d.crate) return Math.max(0, d.crate - total(b.out));
   if (d.hopper) return Math.max(0, d.hopper - total(b.out));
+  if (d.belt) return Math.max(0, d.belt - total(b.out));
   if (d.bin) return shipPrice(k) > 0 ? Infinity : 0;
   if (d.store) return Infinity;
   return 0;
@@ -46,17 +50,21 @@ function put(b, store, k, n) { const o = (b[store] ||= {}); o[k] = (o[k] || 0) +
 function takeOut(b, k, n) { b.out[k] -= n; if (b.out[k] <= 0) delete b.out[k]; }
 export const shipPrice = k => F().ship?.[k] || 0;
 // What can take goods: workshops that use them, crates, and the bin (which sells them).
-export const takes = b => { const d = b && defOf(b.id); return !!d && !!(d.converts || d.crate || d.bin || d.store || d.hopper); };
-const PUSH = d => d.thresher || d.hopper || d.push || F().factory?.push || 6;
+export const takes = b => { const d = b && defOf(b.id); return !!d && !!(d.converts || d.crate || d.bin || d.store || d.hopper || d.belt); };
+const PUSH = d => d.thresher || d.hopper || d.belt || d.push || F().factory?.push || 6;
+// Buildings that make goods can be told to hold on to them (b.hold): nothing leaves.
+export const canHold = id => { const d = defOf(id); return !!(d.makes || d.converts || d.thresher); };
 // Put up to cap of src's output into the building it faces. stored counts what went
 // to your supplies through a Storehouse, for the run summary.
 function pushFrom(s, src, cap, stored) {
   let moved = 0;
+  if (src.hold) return 0;
   const t = front(s, src);
   if (!t || !takes(t)) return 0;
   const td = defOf(t.id);
   for (const [k, n] of Object.entries(src.out || {})) {
     if (moved >= cap) break;
+    if (!carries(src, k)) continue;
     const m = Math.min(n, room(s, t, k), cap - moved);
     if (m <= 0) continue;
     takeOut(src, k, m); moved += m;
@@ -115,6 +123,8 @@ export function factoryFloor(s) {
   // Everything that makes goods puts them into the building it faces.
   const stored = {};
   for (const b of list) { const d = defOf(b.id); if ((d.makes || d.converts || d.thresher) && total(b.out)) pushFrom(s, b, PUSH(d), stored); }
+  // Belts pass on what's on them. They never pull: something has to put goods onto them.
+  for (const b of list) { const d = defOf(b.id); if (d.belt && total(b.out)) pushFrom(s, b, d.belt, stored); }
   // Hoppers pass on what they hold, then take from the building behind them (a crate,
   // a crab pot, anything with goods waiting). One step a floor, like a belt.
   for (const h of list.filter(b => defOf(b.id).hopper)) {
@@ -124,8 +134,9 @@ export function factoryFloor(s) {
     if (!src) continue;
     const sd = defOf(src.id);
     if (sd.pot && src.held) { src.out = { ...(src.held.fish ? { fish: src.held.fish } : {}), ...(src.held.crab ? { crab: src.held.crab } : {}) }; src.held = null; }
-    if ((sd.makes || sd.converts || sd.thresher || sd.pot || sd.crate || sd.hopper) && total(src.out)) {
+    if ((sd.makes || sd.converts || sd.thresher || sd.pot || sd.crate || sd.hopper || sd.belt) && !src.hold && total(src.out)) {
       for (const [k, n] of Object.entries(src.out)) {
+        if (!carries(h, k)) continue;
         const m = Math.min(n, room(s, h, k)); if (m <= 0) continue;
         takeOut(src, k, m); put(h, 'out', k, m);
       }
@@ -163,7 +174,7 @@ export function load(s, b) {
 // Walking into a factory building: take its goods, and top up its inputs. Returns a line, or null.
 export function tend(s, b) {
   const d = defOf(b.id);
-  if (!(d.makes || d.converts || d.thresher || d.crate || d.hopper)) return null;
+  if (!(d.makes || d.converts || d.thresher || d.crate || d.hopper || d.belt)) return null;
   const got = collect(s, b), fed = load(s, b), parts = [];
   if (Object.keys(got).length) parts.push(`You take out ${listText(got)}.`);
   if (Object.keys(fed).length) parts.push(`You load in ${listText(fed)}.`);
@@ -191,6 +202,6 @@ export const storeText = b => [b.in && total(b.in) ? `Input: ${listText(b.in)}.`
 export function fill(b) {
   const d = defOf(b.id);
   const inCap = d.converts ? Object.values(d.converts.in).reduce((a, n) => a + n * BATCHES(), 0) : 0;
-  const outCap = d.crate || d.hopper || ((d.makes || d.converts) ? OUT_CAP() : d.thresher ? OUT_CAP() * 2 : 0);
+  const outCap = d.crate || d.hopper || d.belt || ((d.makes || d.converts) ? OUT_CAP() : d.thresher ? OUT_CAP() * 2 : 0);
   return { in: inCap ? Math.min(1, total(b.in) / inCap) : null, out: outCap ? Math.min(1, total(b.out) / outCap) : null };
 }

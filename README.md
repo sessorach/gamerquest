@@ -325,3 +325,4 @@ Settled the core design, then built a first playable dungeon run.
 - The Clockwork harvester, Seed drill and Pot winch are retired: Threshers and Hoppers automate the farm now. If you'd bought them, you get your Heartwood, Contraband and gold back.
 - Threshers and Hoppers now face a way: press R or Turn to aim them. Build mode lights up the tiles a building reaches (blue in, orange out, green boosted).
 - Farm buildings have an input and an output: each one puts what it makes into the building it faces. New Storehouse, Toolworks, Preserver and Pie Oven; chains can now meet at multi-input workshops.
+- Build mode: hold a building's output, set a Hopper to carry one thing only, and lay Belts, Long Arms and Big Chests (new "Moving and storage" tab).

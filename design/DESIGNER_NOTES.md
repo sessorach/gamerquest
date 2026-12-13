@@ -2946,3 +2946,9 @@ The designer's list, all done:
   -> Pies). Tools go into the Pie Oven and the bottom-field deed. Map tiles show a blue
   input bar and an orange output bar. Taking a building down gives its contents back.
   Old saves aim existing workshops and makers at their most useful neighbour.
+- **Hold, filters, belts, long arms and chests (designer direction: Factorio-style
+  flexibility).** Any building that makes goods can be set to hold its output. Hoppers
+  and Long Arms can be set to carry one kind of thing only. Belts (3 Timber) hold 4 and
+  pass on what's put onto them but never pull. Long Arms reach two tiles each way. Big
+  Chests hold 150. A new "Moving and storage" build tab holds all of these plus the
+  Hopper, Crate, Storehouse and Shipping Bin.

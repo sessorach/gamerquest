@@ -533,7 +533,7 @@ export function renderTown(cv, t, now = performance.now()) {
     }
     if (d.pot && potCount(b) > 0) sprite(D.fishing.fishIcon, '#a8e0f0', b.x + 0.4, b.y - 0.15, ts * 0.5, '>');
     // Movers show which way they face: a small arrow on the edge they put things out of.
-    if (d.thresher || d.hopper || d.converts || d.makes) arrow(b.x, b.y, b.dir ?? 1, '#f0a040');
+    if (d.thresher || d.hopper || d.belt || d.converts || d.makes) arrow(b.x, b.y, b.dir ?? 1, '#f0a040');
     // The input and output trackers: a blue bar for what's waiting to go in, an orange
     // one for what's waiting to go out, along the bottom of the tile.
     const fl = storeFill(b);
