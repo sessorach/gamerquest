@@ -2980,3 +2980,5 @@ The designer's list, all done:
 - **Challenge modes and boss trophies (designer decision).** Hard plus a dry run,
   lights out and a swarm (Tobin's challenge board). Each late boss beaten in each
   mode gives a trophy for the museum's new Feats wing, each with a small bonus.
+- **Challenges stay on the late dungeons only (designer decision).** Early dungeons
+  would hand a strong character free trophies.
