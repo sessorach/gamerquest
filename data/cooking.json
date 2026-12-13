@@ -1,5 +1,5 @@
 {
-  "note": "Meals at the tavern. Cooking one costs its ingredients and gives its 'run' bonus for 'runs' trips (a trip ends however a run ends). With 'Keep it coming' on, the cook makes it again when it runs out, if you have the ingredients. One meal at a time; two with the kitchen. 'needs' is a Tobin upgrade. Dungeon ingredients (Goblin Peppers, Briar Mushrooms, Cave Crabs, Thornberries, Sewer Snails, Fire Salt) drop from monsters in their dungeon once the tavern is open; chances are in buildings.json (ingredientChance, ingredientElite, ingredientBoss).",
+  "note": "Meals at the tavern. Cooking one costs its ingredients and gives its 'run' bonus for 'runs' trips (a trip ends however a run ends). With 'Keep it coming' on, the cook makes it again when it runs out, if you have the ingredients. One meal at a time; two with the kitchen. 'needs' is a Tobin upgrade. Dungeon ingredients (Goblin Peppers, Briar Mushrooms, Cave Crabs, Thornberries, Sewer Snails, Fire Salt) drop from monsters in their dungeon once the tavern is open; chances are in buildings.json (ingredientChance, ingredientElite, ingredientBoss). Late meals use up supplies from earlier dungeons (Ore, Scrap, Timber, Heartwood, Peat, Cinderstone), which otherwise pile up once their dungeons are behind you.",
   "slots": 1,
   "kitchenSlots": 2,
   "meals": {
@@ -215,6 +215,86 @@
         "xpFind": 0.05
       },
       "desc": "Two of your own pies and something green so Hilde can call it balanced."
+    },
+    "stonesoup": {
+      "name": "Stone Soup",
+      "cost": {
+        "ore": 12,
+        "veg": 4,
+        "mushroom": 2
+      },
+      "runs": 3,
+      "run": {
+        "hpPct": 0.08,
+        "xpFind": 0.03
+      },
+      "desc": "Greyvein Ore boiled for flavour, which Hilde swears is a real thing. The stones come out before it's served."
+    },
+    "tinker": {
+      "name": "Tinker's Breakfast",
+      "cost": {
+        "scrap": 15,
+        "eggs": 4,
+        "bread": 1
+      },
+      "runs": 3,
+      "run": {
+        "goldFind": 0.06
+      },
+      "desc": "Hilde trades the tinker your Scrap for the use of his griddle, and he throws in the sausages."
+    },
+    "charroast": {
+      "name": "Charcoal Roast",
+      "cost": {
+        "timber": 15,
+        "fish": 6,
+        "veg": 2
+      },
+      "runs": 3,
+      "run": {
+        "xpFind": 0.06
+      },
+      "desc": "A whole fire's worth of Timber burnt down to coals for one fish. Worth it."
+    },
+    "heartsmoke": {
+      "name": "Heartwood-Smoked Trout",
+      "cost": {
+        "heartwood": 10,
+        "fish": 8
+      },
+      "runs": 3,
+      "run": {
+        "supplyFind": 0.08,
+        "magicFind": 0.02
+      },
+      "desc": "Grove Heartwood smoulders for days. Hilde finally has a use for it."
+    },
+    "bogbake": {
+      "name": "Bog Bake",
+      "cost": {
+        "peat": 10,
+        "snail": 4,
+        "veg": 2
+      },
+      "runs": 4,
+      "run": {
+        "magicFind": 0.06
+      },
+      "desc": "Baked slow in a Fen Peat fire. Smells like the Fen, tastes better than it smells."
+    },
+    "emberpie": {
+      "name": "Ember Pie",
+      "cost": {
+        "cinderstone": 8,
+        "pie": 1,
+        "firesalt": 2
+      },
+      "runs": 4,
+      "run": {
+        "crit": 0.03,
+        "xpFind": 0.04
+      },
+      "desc": "One of your pies, reheated on Cinderdeep stones until the crust glows. Eat it fast."
     }
   },
   "special": {

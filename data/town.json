@@ -1051,12 +1051,7 @@
       },
       "barracks3": {
         "name": "Barracks, third level",
-        "cost": {
-          "scrap": 150,
-          "relics": 30,
-          "voidshards": 30,
-          "gold": 6000
-        },
+        "cost": {"scrap": 150, "coldstore": 12, "gold": 6000},
         "passive": {
           "maxHp": 5
         },
@@ -1090,12 +1085,7 @@
       },
       "library3": {
         "name": "Library, third level",
-        "cost": {
-          "timber": 150,
-          "relics": 30,
-          "voidshards": 30,
-          "gold": 6000
-        },
+        "cost": {"timber": 150, "coldstore": 12, "gold": 6000},
         "passive": {
           "maxMana": 5
         },
@@ -1129,12 +1119,7 @@
       },
       "chapel3": {
         "name": "Chapel, third level",
-        "cost": {
-          "ore": 150,
-          "relics": 30,
-          "voidshards": 30,
-          "gold": 6000
-        },
+        "cost": {"ore": 150, "coldstore": 12, "gold": 6000},
         "passive": {
           "healing": 0.05
         },
@@ -1156,10 +1141,7 @@
       },
       "forge2": {
         "name": "Forge, second level",
-        "cost": {
-          "cinderstone": 80,
-          "gold": 1500
-        },
+        "cost": {"cinderstone": 80, "tools": 10, "gold": 1500},
         "passive": {
           "burningPct": 0.1
         },
@@ -1169,12 +1151,7 @@
       },
       "forge3": {
         "name": "Forge, third level",
-        "cost": {
-          "cinderstone": 150,
-          "relics": 30,
-          "voidshards": 30,
-          "gold": 6000
-        },
+        "cost": {"cinderstone": 150, "coldstore": 12, "gold": 6000},
         "passive": {
           "burningPct": 0.1
         },
@@ -1196,10 +1173,7 @@
       },
       "grove2": {
         "name": "Old oak, second level",
-        "cost": {
-          "heartwood": 80,
-          "gold": 1500
-        },
+        "cost": {"heartwood": 80, "planks": 15, "gold": 1500},
         "passive": {
           "dodge": 0.02
         },
@@ -1209,12 +1183,7 @@
       },
       "grove3": {
         "name": "Old oak, third level",
-        "cost": {
-          "heartwood": 150,
-          "relics": 30,
-          "voidshards": 30,
-          "gold": 6000
-        },
+        "cost": {"heartwood": 150, "restored": 12, "gold": 6000},
         "passive": {
           "dodge": 0.02
         },
@@ -1224,9 +1193,7 @@
       },
       "den": {
         "name": "Card den",
-        "cost": {
-          "heartwood": 50
-        },
+        "cost": {"heartwood": 50, "planks": 10},
         "passive": {
           "goldFind": 0.1
         },
@@ -1235,10 +1202,7 @@
       },
       "den2": {
         "name": "Card den, second level",
-        "cost": {
-          "contraband": 80,
-          "gold": 1500
-        },
+        "cost": {"contraband": 80, "tools": 8, "gold": 1500},
         "passive": {
           "goldFind": 0.1
         },
@@ -1248,12 +1212,7 @@
       },
       "den3": {
         "name": "Card den, third level",
-        "cost": {
-          "contraband": 150,
-          "relics": 30,
-          "voidshards": 30,
-          "gold": 6000
-        },
+        "cost": {"contraband": 150, "restored": 12, "gold": 6000},
         "passive": {
           "goldFind": 0.1
         },
@@ -1263,11 +1222,7 @@
       },
       "guildhall": {
         "name": "Guild Hall",
-        "cost": {
-          "heartwood": 75,
-          "ore": 50,
-          "scrap": 25
-        },
+        "cost": {"heartwood": 75, "ore": 50, "scrap": 25, "planks": 15},
         "passive": {
           "magicFind": 0.05
         },
@@ -1276,10 +1231,7 @@
       },
       "guildhall2": {
         "name": "Guild Hall, second level",
-        "cost": {
-          "relics": 80,
-          "gold": 1500
-        },
+        "cost": {"relics": 80, "restored": 12, "gold": 1500},
         "passive": {
           "magicFind": 0.05
         },
@@ -1289,11 +1241,7 @@
       },
       "guildhall3": {
         "name": "Guild Hall, third level",
-        "cost": {
-          "relics": 30,
-          "voidshards": 30,
-          "gold": 6000
-        },
+        "cost": {"relics": 100, "restored": 12, "gold": 6000},
         "passive": {
           "magicFind": 0.05
         },
@@ -1303,9 +1251,7 @@
       },
       "chapterhouse": {
         "name": "Chapterhouse",
-        "cost": {
-          "cinderstone": 65
-        },
+        "cost": {"cinderstone": 65, "tools": 10},
         "passive": {
           "armor": 2
         },
@@ -1314,10 +1260,7 @@
       },
       "chapterhouse2": {
         "name": "Chapterhouse, second level",
-        "cost": {
-          "steel": 80,
-          "gold": 1500
-        },
+        "cost": {"steel": 80, "fittings": 15, "gold": 1500},
         "passive": {
           "armor": 2
         },
@@ -1327,12 +1270,7 @@
       },
       "chapterhouse3": {
         "name": "Chapterhouse, third level",
-        "cost": {
-          "steel": 150,
-          "relics": 30,
-          "voidshards": 30,
-          "gold": 6000
-        },
+        "cost": {"steel": 150, "restored": 12, "gold": 6000},
         "passive": {
           "armor": 2
         },
@@ -1342,9 +1280,7 @@
       },
       "observatory": {
         "name": "Observatory",
-        "cost": {
-          "peat": 65
-        },
+        "cost": {"peat": 65, "bricks": 15},
         "passive": {
           "spellPct": 0.05
         },
@@ -1353,10 +1289,7 @@
       },
       "observatory2": {
         "name": "Observatory, second level",
-        "cost": {
-          "stormglass": 80,
-          "gold": 1500
-        },
+        "cost": {"stormglass": 80, "lenses": 15, "gold": 1500},
         "passive": {
           "spellPct": 0.05
         },
@@ -1366,12 +1299,7 @@
       },
       "observatory3": {
         "name": "Observatory, third level",
-        "cost": {
-          "stormglass": 150,
-          "relics": 30,
-          "voidshards": 30,
-          "gold": 6000
-        },
+        "cost": {"stormglass": 150, "voidingots": 12, "gold": 6000},
         "passive": {
           "spellPct": 0.05
         },
@@ -1381,9 +1309,7 @@
       },
       "graveyard": {
         "name": "Graveyard",
-        "cost": {
-          "steel": 65
-        },
+        "cost": {"steel": 65, "fittings": 12},
         "passive": {
           "xpFind": 0.05
         },
@@ -1392,10 +1318,7 @@
       },
       "graveyard2": {
         "name": "Graveyard, second level",
-        "cost": {
-          "peat": 80,
-          "gold": 1500
-        },
+        "cost": {"peat": 80, "bricks": 15, "gold": 1500},
         "passive": {
           "xpFind": 0.05
         },
@@ -1405,12 +1328,7 @@
       },
       "graveyard3": {
         "name": "Graveyard, third level",
-        "cost": {
-          "peat": 150,
-          "relics": 30,
-          "voidshards": 30,
-          "gold": 6000
-        },
+        "cost": {"peat": 150, "voidingots": 12, "gold": 6000},
         "passive": {
           "xpFind": 0.05
         },
@@ -1420,9 +1338,7 @@
       },
       "kennel": {
         "name": "Kennel",
-        "cost": {
-          "stormglass": 65
-        },
+        "cost": {"stormglass": 65, "lenses": 12},
         "passive": {
           "crit": 0.02
         },
@@ -1431,10 +1347,7 @@
       },
       "kennel2": {
         "name": "Kennel, second level",
-        "cost": {
-          "rime": 80,
-          "gold": 1500
-        },
+        "cost": {"rime": 80, "coldstore": 15, "gold": 1500},
         "passive": {
           "crit": 0.02
         },
@@ -1444,12 +1357,7 @@
       },
       "kennel3": {
         "name": "Kennel, third level",
-        "cost": {
-          "rime": 150,
-          "relics": 30,
-          "voidshards": 30,
-          "gold": 6000
-        },
+        "cost": {"rime": 150, "voidingots": 12, "gold": 6000},
         "passive": {
           "crit": 0.02
         },
@@ -1500,7 +1408,7 @@
         "group": "adventure",
         "name": "Tactics board",
         "desc": "Give each Auto ability conditions, like only under half Health or only with three enemies in sight.",
-        "cost": { "heartwood":  25, "gold":  1200 },
+        "cost": {"heartwood": 25, "planks": 8, "gold": 1200},
         "requires": "autoab"
       },
       "idle": {
@@ -1517,55 +1425,40 @@
         "group": "adventure",
         "name": "Signal bell",
         "desc": "Repeat: after a clear, Idle heads home and goes straight back into the same dungeon.",
-        "cost": { "heartwood":  30, "gold":  1800 },
+        "cost": {"heartwood": 30, "planks": 10, "gold": 1800},
         "requires": "idle"
       },
       "ledger": {
         "group": "town",
         "name": "Build ledger",
         "desc": "Save and load builds (your classes, bar and talents) at the training hall.",
-        "cost": {
-          "heartwood": 15,
-          "gold": 1200
-        }
+        "cost": {"ore": 25, "gold": 1200}
       },
       "chest": {
         "name": "Storage chest",
         "desc": "Adds Saved items to your cottage, for gear you mean to keep. Nothing in the chest is ever sold.",
         "holds": 20,
-        "cost": {
-          "heartwood": 15,
-          "gold": 900
-        },
+        "cost": {"heartwood": 15, "planks": 6, "gold": 900},
         "group": "cottage"
       },
       "shelves": {
         "name": "Sorting shelves",
         "desc": "Sort your stash and saved items by level, slot or rarity.",
-        "cost": {
-          "heartwood": 20,
-          "gold": 900
-        },
+        "cost": {"ore": 25, "gold": 900},
         "group": "cottage"
       },
       "rack": {
         "name": "Gear rack",
         "desc": "Save what you have equipped as a gear set and swap sets in one click. Holds 2 sets.",
         "sets": 2,
-        "cost": {
-          "contraband": 20,
-          "gold": 300
-        },
+        "cost": {"contraband": 20, "tools": 2, "gold": 300},
         "requires": "chest",
         "group": "cottage"
       },
       "lens": {
         "name": "Appraiser's lens",
         "desc": "Filter your gear by a stat, like gold found or spell power.",
-        "cost": {
-          "contraband": 25,
-          "gold": 300
-        },
+        "cost": {"contraband": 25, "tools": 2, "gold": 300},
         "requires": "shelves",
         "group": "cottage"
       },
@@ -1573,10 +1466,7 @@
         "name": "Bigger chest",
         "desc": "Saved items holds 50.",
         "holds": 50,
-        "cost": {
-          "cinderstone": 30,
-          "gold": 500
-        },
+        "cost": {"cinderstone": 30, "tools": 4, "gold": 500},
         "requires": "chest",
         "group": "cottage"
       },
@@ -1584,10 +1474,7 @@
         "name": "Bigger rack",
         "desc": "Holds 5 gear sets.",
         "sets": 5,
-        "cost": {
-          "steel": 30,
-          "gold": 600
-        },
+        "cost": {"steel": 30, "fittings": 4, "gold": 600},
         "requires": "rack",
         "group": "cottage"
       },
@@ -1595,10 +1482,7 @@
         "name": "Strongroom",
         "desc": "Saved items holds 120.",
         "holds": 120,
-        "cost": {
-          "peat": 40,
-          "gold": 800
-        },
+        "cost": {"peat": 40, "bricks": 8, "gold": 800},
         "requires": "chest2",
         "group": "cottage"
       },
@@ -1606,10 +1490,7 @@
         "name": "Armory wall",
         "desc": "Holds 10 gear sets.",
         "sets": 10,
-        "cost": {
-          "stormglass": 40,
-          "gold": 1000
-        },
+        "cost": {"stormglass": 40, "lenses": 6, "gold": 1000},
         "requires": "rack2",
         "group": "cottage"
       },
@@ -1638,44 +1519,28 @@
         "name": "Tackle box",
         "requires": "reel",
         "desc": "A second hook on the line. One fish in five comes in with a friend.",
-        "cost": {
-          "ore": 20,
-          "heartwood": 8,
-          "gold": 900
-        }
+        "cost": {"contraband": 10, "tools": 2, "gold": 900}
       },
       "lure": {
         "group": "town",
         "name": "Spinning lure",
         "requires": "reel",
         "desc": "Less junk on the hook, and rare fish bite half again as often.",
-        "cost": {
-          "heartwood": 12,
-          "contraband": 6,
-          "gold": 1500
-        }
+        "cost": {"heartwood": 12, "contraband": 6, "tools": 2, "gold": 1500}
       },
       "keepnet": {
         "group": "town",
         "name": "Keepnet",
         "requires": "tackle",
         "desc": "Every fishing spot in a dungeon gives you one more cast before the fish scatter.",
-        "cost": {
-          "contraband": 12,
-          "steel": 6,
-          "gold": 2500
-        }
+        "cost": {"contraband": 12, "steel": 6, "fittings": 4, "gold": 2500}
       },
       "goldhook": {
         "group": "town",
         "name": "Golden hook",
         "requires": "lure",
         "desc": "Rare fish bite twice as often, and everything comes in a little heavier. The Fisher is jealous.",
-        "cost": {
-          "peat": 15,
-          "stormglass": 6,
-          "gold": 6000
-        }
+        "cost": {"peat": 15, "stormglass": 6, "lenses": 6, "gold": 6000}
       },
       "tavern": {
         "group": "town",
@@ -1692,23 +1557,14 @@
         "name": "Tavern kitchen",
         "requires": "tavern",
         "desc": "A proper kitchen, so Hilde can keep two meals going at once and cook Smoked Eel, Cinder Chili and the Adventurer's Feast.",
-        "cost": {
-          "timber": 40,
-          "ore": 20,
-          "heartwood": 10,
-          "gold": 1500
-        }
+        "cost": {"timber": 40, "ore": 20, "heartwood": 10, "planks": 10, "gold": 1500}
       },
-      "deed1": {"name": "Footbridge over the brook", "cost": {"timber": 30, "scrap": 20, "gold": 500}, "group": "town", "desc": "Tobin bridges the brook east of your first field. The meadow on the far side is yours to build on."},
-      "deed2": {"name": "Clear the hedgerow", "cost": {"heartwood": 25, "planks": 12, "gold": 2500}, "requires": "deed1", "group": "town", "desc": "Grubs out a gap in the hedge below your first field, and the field behind it opens up."},
-      "deed3": {"name": "Drain the bottom field", "cost": {"ingots": 20, "tools": 6, "contraband": 30, "gold": 8000}, "requires": "deed2", "group": "town", "desc": "Digs drains through the boggy field in the far corner, past the gap in the east hedge. It's the last land south of town."},
+      "deed1": {"name": "Footbridge over the brook", "cost": {"heartwood": 20, "planks": 12, "gold": 1500}, "group": "town", "desc": "Tobin bridges the brook east of your first field. The meadow on the far side is yours to build on."},
+      "deed2": {"name": "Clear the hedgerow", "cost": {"cinderstone": 30, "tools": 8, "gold": 4000}, "requires": "deed1", "group": "town", "desc": "Grubs out a gap in the hedge below your first field, and the field behind it opens up."},
+      "deed3": {"name": "Drain the bottom field", "cost": {"peat": 30, "bricks": 20, "gold": 8000}, "requires": "deed2", "group": "town", "desc": "Digs drains through the boggy field in the far corner, past the gap in the east hedge. It's the last land south of town."},
       "enchanter": {
         "name": "Enchanter's bench",
-        "cost": {
-          "ore": 60,
-          "cinderstone": 40,
-          "gold": 2500
-        },
+        "cost": {"ore": 60, "cinderstone": 40, "tools": 6, "gold": 2500},
         "requires": "forge",
         "group": "town",
         "desc": "A bench beside the forge. The smith can rework one bonus on an item you've equipped, for a price that climbs each time."
@@ -1738,7 +1594,7 @@
         "group": "cottage",
         "name": "Gadget cabinet",
         "desc": "A cabinet in your cottage for Tobin's gadgets. Each one gets a chore done in a blink whenever you come home, and he makes them one at a time.",
-        "cost": { "heartwood":  20, "ore":  20, "gold":  800 }
+        "cost": {"heartwood": 20, "ore": 20, "planks": 10, "gold": 800}
       },
       "chorerestock": {
         "group": "cottage",
@@ -1759,84 +1615,84 @@
         "requires": "chorewheel",
         "name": "Pigeon post",
         "desc": "A pigeon that flies to the board, takes every job and cashes in the finished ones as you get home.",
-        "cost": { "contraband":  30, "gold":  2000 }
+        "cost": {"contraband": 30, "tools": 4, "gold": 2000}
       },
       "chorevalet": {
         "group": "cottage",
         "requires": "chorewheel",
         "name": "Clockwork valet",
         "desc": "A brass valet that equips the best piece from your stash in any slot you have nothing in.",
-        "cost": { "contraband":  25, "gold":  1500 }
+        "cost": {"contraband": 25, "tools": 4, "gold": 1500}
       },
       "valettags": {
         "group": "cottage",
         "requires": "chorevalet",
         "name": "Valet's slot tags",
         "desc": "Tag slots for the valet to leave alone, and tell it to keep its hands off while you have a saved gear set equipped.",
-        "cost": { "contraband":  30, "gold":  2500 }
+        "cost": {"contraband": 30, "tools": 4, "gold": 2500}
       },
       "valetswap": {
         "group": "cottage",
         "requires": "chorevalet",
         "name": "Valet's ledger",
         "desc": "The valet can swap in upgrades as well as fill empty slots, with a margin you set, and it can be told to leave uniques on.",
-        "cost": { "cinderstone":  40, "gold":  4000 }
+        "cost": {"cinderstone": 40, "tools": 6, "gold": 4000}
       },
       "valeteye": {
         "group": "cottage",
         "requires": "chorevalet",
         "name": "Valet's eye",
         "desc": "Pick one stat, and the valet ranks gear by it first: more of that stat wins, whatever the rarity.",
-        "cost": { "steel":  40, "gold":  6000 }
+        "cost": {"steel": 40, "fittings": 8, "gold": 6000}
       },
       "sellnormal": {
         "group": "cottage",
         "requires": "chorewheel",
         "name": "Sorting hatch",
         "desc": "A hatch with a slide down to Peg's. Plain gear you bring home goes through it and gets sold, unless it's better than what you have equipped.",
-        "cost": { "cinderstone":  60, "gold":  2500 }
+        "cost": {"cinderstone": 60, "tools": 6, "gold": 2500}
       },
       "sellmagic": {
         "group": "cottage",
         "requires": "sellnormal",
         "name": "Finer hatch",
         "desc": "Lets magic gear through the sorting hatch too, unless it's better than what you have equipped.",
-        "cost": { "steel":  60, "gold":  5000 }
+        "cost": {"steel": 60, "fittings": 8, "gold": 5000}
       },
       "selllevel": {
         "group": "cottage",
         "requires": "sellnormal",
         "name": "Old gear hatch",
         "desc": "Sends any gear you bring home that's 10 or more item levels below your character level down to Peg, rares included. Never uniques.",
-        "cost": { "peat":  60, "gold":  8000 }
+        "cost": {"peat": 60, "bricks": 10, "gold": 8000}
       },
       "chorecook": {
         "group": "cottage",
         "requires": "chorewheel",
         "name": "Dumbwaiter",
         "desc": "Sends ingredients down to the tavern to keep your meals going: whatever you've ticked Keep it coming on, Hilde cooks again when it runs out.",
-        "cost": { "stormglass": 60, "gold": 10000 }
+        "cost": {"stormglass": 60, "lenses": 10, "gold": 10000}
       },
       "choredonate": {
         "group": "cottage",
         "requires": "chorewheel",
         "name": "Curio cart",
         "desc": "A cart that wheels Ottilie any fish, junk or beast trophy she's missing, each time you get home.",
-        "cost": { "rime": 60, "gold": 15000 }
+        "cost": {"rime": 60, "coldstore": 10, "gold": 15000}
       },
       "route": {
         "group": "cottage",
         "requires": "chorewheel",
         "name": "Route board",
         "desc": "Pin a route of dungeons on the board by your door, and Repeat works its way through them instead of running the same one, so supplies come in evenly.",
-        "cost": { "relics": 60, "gold": 25000 }
+        "cost": {"relics": 60, "restored": 10, "gold": 25000}
       },
       "choregamble": {
         "group": "cottage",
         "requires": "chorewheel",
         "name": "Wager box",
         "desc": "A locked box the smith empties each time you get home: whatever gold you have above a floor you set goes on gambles, keeping upgrades and selling the rest.",
-        "cost": { "voidshards": 60, "gold": 40000 }
+        "cost": {"voidshards": 60, "voidingots": 10, "gold": 40000}
       }
     }
   },

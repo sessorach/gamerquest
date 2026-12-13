@@ -326,3 +326,7 @@ Settled the core design, then built a first playable dungeon run.
 - Threshers and Hoppers now face a way: press R or Turn to aim them. Build mode lights up the tiles a building reaches (blue in, orange out, green boosted).
 - Farm buildings have an input and an output: each one puts what it makes into the building it faces. New Storehouse, Toolworks, Preserver and Pie Oven; chains can now meet at multi-input workshops.
 - Build mode: hold a building's output, set a Hopper to carry one thing only, and lay Wooden Chutes, Long Arms and Big Chests (new "Moving and storage" tab).
+- Farm goods now gate Tobin's work from the Grove on. Six new late workshops
+  (Fitter, Kiln, Glassblower, Icehouse, Restorer, Void Crucible), deeds spread
+  over the Grove, Cinderdeep and the Fen, six meals that use old supplies, and a
+  "you're N levels under it" note in the dungeon list.

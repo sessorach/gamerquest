@@ -61,7 +61,7 @@ next dungeon. Warrior, Mage and Priest come from quests alone.
    except dying in it; the dungeon list shows its level band but nothing compares
    it to you.
 
-## Proposal: one of each, every dungeon
+## Proposal: one of each, every dungeon (built 2026-12-13)
 
 Each dungeon opens one beat of each kind, so every clear changes something in
 the dungeon, the cottage, the town and the fields:
@@ -100,3 +100,33 @@ Smaller fixes alongside:
 - The dungeon list says when a dungeon is above you ("You're 8 levels under
   this one").
 - Re-run `tools/career.py` and the early simulator against the new costs.
+
+## Built (2026-12-13)
+
+The proposal above is in the game, with two changes from the draft:
+
+- Meals do more than stay optional: six new meals use old dungeon supplies
+  (Stone Soup takes Ore, Tinker's Hash Scrap, Charcoal Roast Timber, Heartsmoke
+  Stew Heartwood, Bog Bake Peat, Ember Pie Cinderstone), so early supplies keep a
+  use once Tobin stops asking for them.
+- The Toolworks moved to the Underways, and Threshers, Hoppers, Chutes and Big
+  Chests to the Grove, so each farm tier lines up with the dungeon that opens it.
+
+Simulated career (`tools/career.py`, median of 30 players) after the change:
+
+| Beat | Hour | Level |
+|---|---|---|
+| Grove cleared | 2.0 | 31 |
+| Deed 1 | 2.8 | 41 |
+| Deed 2 | 4.9 | 51 |
+| Bastion cleared | 6.3 | 57 |
+| Deed 3 | 8.3 | 69 |
+| Chapterhouse (Fittings) | 9.5 | 74 |
+| Kennel (Cold Stores) | 12.9 | 82 |
+| Deepvault cleared | 16.6 | 87 |
+| Hollow Gate cleared | 19.1 | 95 |
+| Level 100 | 20.9 | 100 |
+
+The whole career went from 19.0 to about 21 hours, inside the 20–30 hour target.
+The wager box (needs Void Ingots) is the last thing bought, by about a quarter of
+simulated players before level 100.

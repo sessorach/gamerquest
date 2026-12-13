@@ -2957,3 +2957,12 @@ The designer's list, all done:
 - **Gear chutes are sorting hatches (designer direction).** Sorting hatch, Finer hatch
   and Old gear hatch, so "chute" only means the Wooden Chute in the fields. The Hopper's
   description now says "a funnel on legs". Ids are unchanged, so saves keep them.
+
+- **The farm is part of progression (designer decision).** From the Grove on,
+  Tobin's work asks for a farm good next to the dungeon supply: Planks, then
+  Tools, then one late component per dungeon (Fittings, Bricks, Lenses, Cold
+  Stores, Restored Relics, Void Ingots), each from a new workshop the dungeon
+  opens. Deeds land at the Grove, Cinderdeep and the Fen. Level-3 landmarks are
+  spread over the last three dungeons. Six meals use old dungeon supplies so they
+  never go dead. The dungeon list warns when you're under a dungeon's level.
+  Career sim: 21 hours to level 100. See `PROGRESSION_GATES.md`.

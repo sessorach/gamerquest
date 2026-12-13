@@ -26,6 +26,21 @@ ORDER = ['warren', 'briarwood', 'mine', 'grove', 'underways', 'cinderdeep', 'bas
 SUP = {'warren': 'scrap', 'briarwood': 'timber', 'mine': 'ore', 'grove': 'heartwood', 'underways': 'contraband', 'cinderdeep': 'cinderstone',
        'bastion': 'steel', 'fen': 'peat', 'spire': 'stormglass', 'frostfang': 'rime', 'deepvault': 'relics', 'gate': 'voidshards'}
 
+# The farm (2026-12-13): goods made in the fields from dungeon supplies. Each opens when its
+# dungeon is cleared; a player is assumed to build two of each workshop straight away. Per
+# dungeon floor cleared: how many it makes, and what each one uses up. Herbs and Fish are free.
+FARM = {
+    'planks': ('mine', 2.0, {'timber': 4 / 3}),
+    'ingots': ('mine', 0.8, {'ore': 1.5, 'timber': 0.5}),
+    'tools': ('underways', 0.8, {'planks': 1, 'ingots': 0.5}),
+    'fittings': ('bastion', 1.0, {'steel': 1, 'ingots': 0.5}),
+    'bricks': ('fen', 1.5, {'peat': 2 / 3, 'timber': 2 / 3}),
+    'lenses': ('spire', 0.8, {'stormglass': 1}),
+    'coldstore': ('frostfang', 0.8, {'rime': 1}),
+    'restored': ('deepvault', 0.8, {'relics': 1, 'tools': 0.5}),
+    'voidingots': ('gate', 0.67, {'voidshards': 1, 'ingots': 1}),
+}
+FARM_CAP = 30  # a player holds a workshop's output past this (so it stops eating supplies)
 A = dict(curve='exp', g=1.10, m=1.05, base=50, mbase=1.0, gap=0.85, grace=4, jobs=0.25, trials=40, show=0, seed=1,
          hand=2.2, autohand=1.3, norm=1, upm=350, winlo=0.35, winper=0.07, cap=100, hours=200, flat=0)
 for kv in sys.argv[1:]:
@@ -60,9 +75,10 @@ def run_xp(d, lvl):
     return units * A['mbase'] * A['m'] ** (Lm - 1) * T['killXp'] * pen * (1 + A['jobs'])
 
 # ---- what the player buys, in order (an automation-first player) ----
-WANT = ['workshop', 'jobboard', 'auto', 'forge', 'idle', 'autoab', 'potrules', 'repeat', 'barracks', 'library', 'chapel', 'hoe', 'chorewheel', 'chorerestock', 'autocond',
-        'chest', 'shelves', 'journal', 'grove', 'choreclerk', 'chorevalet', 'chorepond', 'sellnormal', 'den', 'museum', 'tavern', 'rod', 'sellmagic',
-        'selllevel', 'chorecook', 'choredonate', 'route', 'choregamble', 'rack', 'lens', 'ledger', 'chapterhouse', 'observatory', 'graveyard', 'kennel', 'guildhall', 'enchanter']
+WANT = ['workshop', 'jobboard', 'auto', 'forge', 'idle', 'autoab', 'potrules', 'repeat', 'deed1', 'barracks', 'library', 'chapel', 'hoe', 'chorewheel', 'chorerestock', 'autocond',
+        'chest', 'shelves', 'journal', 'grove', 'choreclerk', 'chorevalet', 'chorepond', 'sellnormal', 'deed2', 'den', 'museum', 'tavern', 'rod', 'sellmagic',
+        'selllevel', 'deed3', 'chorecook', 'choredonate', 'route', 'choregamble', 'rack', 'lens', 'ledger', 'chapterhouse', 'observatory', 'graveyard', 'kennel', 'guildhall', 'enchanter',
+        ]
 COST = {k: dict(v['cost']) for k, v in U.items()}
 COST['workshop'] = {Q['workshop']['goal']['supply']: Q['workshop']['goal']['count']}
 COST['jobboard'] = {Q['jobboard']['goal']['supply']: Q['jobboard']['goal']['count']}
@@ -91,7 +107,7 @@ def sim(rnd, show=False):
                     if r == 'gold': s['gold'] -= n
                     elif r != 'fish': s['sup'][r] -= n
                 s['got'].add(k); note('bought ' + k)
-            elif all(r == 'gold' or (r == 'fish' and 'rod' in s['got']) or any(SUP[d] == r and s['clears'].get(d) for d in ORDER) for r in COST[k]) and not (REQ.get(k) and REQ[k] not in s['got']):
+            elif all(r == 'gold' or (r == 'fish' and 'rod' in s['got']) or any(SUP[d] == r and s['clears'].get(d) for d in ORDER) or (r in FARM and s['clears'].get(FARM[r][0])) for r in COST[k]) and not (REQ.get(k) and REQ[k] not in s['got']):
                 return k  # the first thing still wanted that's reachable: save up for it
         return None
     def one_run(d, idle):
@@ -108,6 +124,15 @@ def sim(rnd, show=False):
         if won or True:
             s['gold'] += c['gold'] * frac
             sup = SUP[d]; s['sup'][sup] = s['sup'].get(sup, 0) + (c['sup'] * frac if won else 0)
+        # The farm works while you clear floors.
+        floors = len(D[d]['floors']) * frac
+        for g, (dg, rate, ins) in FARM.items():
+            if not s['clears'].get(dg): continue
+            n = min(rate * floors, FARM_CAP - s['sup'].get(g, 0))
+            for r, per in ins.items(): n = min(n, s['sup'].get(r, 0) / per)
+            if n <= 0: continue
+            for r, per in ins.items(): s['sup'][r] -= n * per
+            s['sup'][g] = s['sup'].get(g, 0) + n
         old = s['lvl']; s['lvl'] = level_for(s['xp'])
         if won and not s['clears'].get(d): note(f'first clear: {d}')
         if won: s['clears'][d] = s['clears'].get(d, 0) + 1
@@ -126,7 +151,13 @@ def sim(rnd, show=False):
         target = None
         if saving:
             short = [r for r, n in COST[saving].items() if not have(r, n)]
-            if short: target = max((d for d in cleared if SUP[d] == short[0]), key=lambda d: ORDER.index(d), default=None)
+            if short:
+                r0 = short[0]
+                # A farm good: farm the dungeon whose supply it's short of, else any dungeon (floors make it).
+                if r0 in FARM:
+                    lack = [r for r, per in FARM[r0][2].items() if s['sup'].get(r, 0) < per * 3 and r not in FARM]
+                    r0 = lack[0] if lack else None
+                target = max((d for d in cleared if SUP[d] == r0), key=lambda d: ORDER.index(d), default=None) if r0 else None
         if not target:
             def rate(d):
                 c = CAL[d]['idle' if can_idle and 'idle' in CAL[d] else 'hand']
@@ -144,7 +175,7 @@ def when(s, msg):
     return None
 print(f"curve={A['curve']} g={A['g']} m={A['m']} gap={A['gap']} grace={A['grace']} flat={A['flat']} · {int(A['trials'])} players · median")
 print(f"{'event':26} {'hour':>5} {'level':>5} {'runs':>5} {'by hand':>7}")
-for ev in ['bought workshop', 'bought jobboard', 'bought auto', 'bought forge', 'bought idle', 'bought autoab', 'bought repeat', 'bought autocond', 'bought hoe', 'bought chorewheel', 'bought chorerestock', 'bought choreclerk', 'bought chorevalet', 'bought chorepond', 'bought sellnormal', 'bought sellmagic', 'bought selllevel', 'bought chorecook', 'bought choredonate', 'bought route', 'bought choregamble', 'bought museum', 'bought tavern', 'bought guildhall'] + [f'first clear: {d}' for d in ORDER]:
+for ev in ['bought workshop', 'bought jobboard', 'bought auto', 'bought forge', 'bought idle', 'bought autoab', 'bought repeat', 'bought autocond', 'bought hoe', 'bought chorewheel', 'bought chorerestock', 'bought choreclerk', 'bought chorevalet', 'bought chorepond', 'bought sellnormal', 'bought sellmagic', 'bought selllevel', 'bought chorecook', 'bought choredonate', 'bought route', 'bought choregamble', 'bought museum', 'bought tavern', 'bought guildhall', 'bought deed1', 'bought deed2', 'bought deed3', 'bought chapterhouse', 'bought kennel'] + [f'first clear: {d}' for d in ORDER]:
     xs = [w for w in (when(s, ev) for s in runs) if w]
     if not xs: print(f'{ev:26}  never'); continue
     print(f"{ev:26} {med([x[0] for x in xs]):5.1f} {med([x[1] for x in xs]):5} {med([x[2] for x in xs]):5} {med([x[3] for x in xs]):7}" + ('' if len(xs) == len(runs) else f'  ({len(xs)}/{len(runs)})'))

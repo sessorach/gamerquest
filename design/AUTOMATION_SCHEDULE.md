@@ -68,6 +68,13 @@ gadget cabinet and its gadgets, then town and class buildings.
 | 17.5 | 95 | 162 (32) | Hollow Gate cleared | |
 | 19.6 | 100 | 168 (32) | Level 100 | |
 
+**Update (2026-12-13, farm required):** Tobin's work from the Grove on also
+asks for farm goods. New timings: Repeat 2.6 h, gadget cabinet 3.8 h, valet 4.8 h,
+sorting hatch 4.8 h, finer hatch 7.7 h, old gear hatch 8.0 h, dumbwaiter 10.0 h,
+curio cart 12.6 h, route board 17.3 h, wager box 20.4 h (a quarter of players).
+Hollow Gate cleared at 19.1 h, level 100 at 20.9 h. Details in
+`PROGRESSION_GATES.md`.
+
 About 32 runs are played by hand over a whole career: all of the first hour,
 then one to three tries at each new dungeon. Everything else is Idle.
 

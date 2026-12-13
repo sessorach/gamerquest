@@ -368,6 +368,12 @@
     "mana": 15,
     "tools": 30,
     "preserves": 14,
-    "pie": 40
+    "pie": 40,
+    "fittings": 20,
+    "bricks": 16,
+    "lenses": 30,
+    "coldstore": 28,
+    "restored": 45,
+    "voidingots": 60
   }
 }
