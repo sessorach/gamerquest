@@ -1747,27 +1747,6 @@
         "desc": "A bell wired to Peg's counter. Ring it as you get home and she tops your potions and scrolls back up to what you carry, out of your gold.",
         "cost": { "ore":  25, "gold":  600 }
       },
-      "choreharvest": {
-        "group": "cottage",
-        "requires": "chorewheel",
-        "name": "Clockwork harvester",
-        "desc": "A little brass harvester that picks every ripe crop when you get home.",
-        "cost": { "heartwood":  30, "gold":  1200 }
-      },
-      "chorereplant": {
-        "group": "cottage",
-        "requires": "choreharvest",
-        "name": "Seed drill",
-        "desc": "After a harvest, the seed drill plants the same crop again, if you can pay for the seed.",
-        "cost": { "contraband":  60, "gold":  2000 }
-      },
-      "chorepots": {
-        "group": "cottage",
-        "requires": "chorewheel",
-        "name": "Pot winch",
-        "desc": "Hauls up your crab pots and empties them when you get home.",
-        "cost": { "contraband":  40, "gold":  1500 }
-      },
       "chorepond": {
         "group": "cottage",
         "requires": "chorewheel",

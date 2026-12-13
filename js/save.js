@@ -144,6 +144,15 @@ export function loadSave(n = slot) {
         for (let i = 1; i <= need; i++) if (!m.upgrades.includes('deed' + i)) m.upgrades.push('deed' + i);
         m.townLayout = 3;
       }
+      // The farm gadgets (harvester, seed drill, pot winch) gave way to Threshers and Hoppers.
+      // Anyone who bought one gets its price back.
+      const RETIRED = { choreharvest: { heartwood: 30, gold: 1200 }, chorereplant: { contraband: 60, gold: 2000 }, chorepots: { contraband: 40, gold: 1500 } };
+      for (const [id, cost] of Object.entries(RETIRED)) {
+        if (!m.upgrades?.includes(id)) continue;
+        m.upgrades = m.upgrades.filter(u => u !== id);
+        for (const [k, n] of Object.entries(cost)) { if (k === 'gold') m.gold = (m.gold || 0) + n; else (m.supplies ||= {})[k] = (m.supplies[k] || 0) + n; }
+        if (m.chores) delete m.chores[id];
+      }
       delete m.testTalents; // the old testing switch for a full pool of talent points; extra points spent are trimmed when the town loads
       // Quest items used to be kept in the save; one brought home means its quest is finished.
       if (s.qitems?.notebook && m.quests.scholar === 'active') m.quests = { ...m.quests, scholar: 'ready' };

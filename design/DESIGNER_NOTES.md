@@ -2924,3 +2924,8 @@ The designer's list, all done:
   and helpers (Wells, Lanterns) don't need to be reachable, and other field
   buildings can be reached on a corner, so chains can be packed tight. The
   Clockwork harvester gadget still picks every ripe plot into your supplies.
+- **Farm gadgets retired (designer decision).** The Clockwork harvester, Seed
+  drill and Pot winch are gone in favour of Threshers and Hoppers: the farm is
+  automated only by buildings that move goods physically. Saves that had them
+  get their price back on load. The cabinet's "Fields and pond" tab is now
+  "The pond" (just the clockwork rod).

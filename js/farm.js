@@ -110,18 +110,6 @@ export function sellsItem(s, it, charLevel, better) {
 export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better = null } = {}) {
   const out = [];
   if (!has(s, 'chorewheel')) return out;
-  if (choreOn(s, 'choreharvest')) {
-    const got = [];
-    for (const b of built(s)) if (defOf(b.id).plot && ripe(b)) {
-      const id = b.crop.id, c = harvest(s, b); got.push(c.name);
-      if (choreOn(s, 'chorereplant')) sow(s, b, id);
-    }
-    if (got.length) out.push(`The harvester picked ${got.length} crop${got.length > 1 ? 's' : ''}${choreOn(s, 'chorereplant') ? ', and the seed drill replanted what it could' : ''}.`);
-  }
-  if (choreOn(s, 'chorepots')) {
-    let n = 0; for (const b of built(s)) if (defOf(b.id).pot && emptyPot(s, b)) n++;
-    if (n) out.push(`The pot winch emptied ${n} crab pot${n > 1 ? 's' : ''}.`);
-  }
   // Peg's standing order: top your potions back up to what you carry, out of your gold.
   if (choreOn(s, 'chorerestock')) {
     let n = 0, spent = 0;

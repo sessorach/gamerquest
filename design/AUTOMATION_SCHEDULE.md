@@ -136,3 +136,9 @@ Ideas that fit the cabinet, roughly in the order I'd build them:
   of stopping, at the cost of the run's finds as usual.
 - **Seed shed (with replant).** Replant picks the crop you're shortest of for
   your meals, not just the same crop again.
+
+> **Retired (designer decision):** the Clockwork harvester, Seed drill and Pot winch
+> are gone. The farm is automated by buildings in the fields instead: Threshers
+> pick and replant crops, Hoppers empty crab pots and carry goods between
+> workshops, and Storage Crates and the Shipping Bin end a chain. Saves that had
+> bought them get their price back.
