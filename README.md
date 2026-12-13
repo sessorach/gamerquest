@@ -317,3 +317,7 @@ Settled the core design, then built a first playable dungeon run.
 - Tobin's gadgets stand in town where they work, each with its own sprite, and the gadget cabinet splits them into three tabs.
 - Tobin tells you what each gadget does, and where it is, when you buy it.
 - Tobin's workshop only shows what you can work towards now, and what you've built moves to a Built tab. The Build bar hides buildings that aren't open yet.
+- The fields are four parcels split by a brook and hedgerows. You start with one, and Tobin opens the rest in turn.
+- Build mode is a panel across the top of the screen, with the fields below it.
+- Workshops turn supplies into other things each trip home: Wheat into Flour, Timber into Planks, Ore into Ingots, Herbs into potions. New crops, a Sprinkler and two Flour meals go with them.
+- The town nudges you to get Tobin's hoe early and plant something, and Crop Plots show a + when empty and a ! when ripe.

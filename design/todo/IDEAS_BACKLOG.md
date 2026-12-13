@@ -237,3 +237,33 @@ yet; revisit after the automation schedule settles.
 - **Valet's eye, second stat (on hold, designer agreed).** A tie-break stat
   after the first. Held until the valet weighs whole outfits rather than one
   slot at a time, since one stat already covers gold or magic-find farming.
+
+## Farming and base building, next layers (cozy-farm-game ideas)
+
+Drawn from the general shape of cozy farm and village games, not any one game.
+Each fits the town clock (dungeon floors) and the trips-home loop.
+
+- **Seasons.** The town clock rolls a season every so many floors. Some crops only
+  grow in one season; a festival day at each turn (fishing derby, harvest fair,
+  lantern night) with a one-off prize.
+- **Crop quality.** Silver and gold crops, more likely next to Compost and
+  Sprinklers. Workshops pay out more for better inputs; gold Wheat makes
+  Fine Flour for better meals.
+- **Fertiliser and soil.** Plots remember what grew last; rotating crops keeps the
+  soil good, the same crop twice runs it down. Compost resets it.
+- **Kegs and preserves jars.** Slow workshops that turn crops into high-value
+  goods for gold (jam, cider, pickles). A late gold sink that pays back.
+- **Animals that need feeding.** Coops and Hives already exist; a Barn with
+  cows or goats that need Hay (from Wheat) each trip, and give Milk for meals.
+  Unfed animals stop producing, never die.
+- **Friendship.** Townsfolk hearts raised by gifts from your farm (Hilde likes
+  Honey, Tobin likes Planks). Each heart level gives a small perk or recipe.
+- **Shipping bin.** Drop surplus farm goods in a bin; they sell while you're away.
+  An early gold trickle and a reason to over-plant.
+- **Town rating.** Decor and tidy fields raise a star rating; each star brings a
+  visitor (a travelling merchant, a seed seller) or a small town-wide bonus.
+- **Decor.** Fences, paths, flower beds, lamps. No stats, or tiny ones; they
+  count towards the town rating.
+- **Gadgets for the farm chain.** Later gadgets that move goods between
+  workshops: a hopper that feeds the Mill from your Wheat as it ripens, a cart
+  that carries Flour to the tavern. The full pipeline then runs itself.

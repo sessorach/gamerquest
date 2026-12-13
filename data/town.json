@@ -22,23 +22,23 @@
     "T___,,,,_________~~~__,,,,,,,T",
     "TT________TT____~~~~~_,_____TT",
     "TTT_________TT________,____TTT",
-    "TTTTTTTT..TTTTT.TTTTTT,TTT.TTT",
-    "T.....................,......T",
-    "T......T.......T.............T",
-    "T...TT.........TT...~~..T....T",
-    "TT..T...............~~.......T",
-    "T....................~.......T",
-    "T........TT............T.....T",
-    "T........T........TT.........T",
-    "T............................T",
-    "T1111111111111133333T33333333T",
-    "T1111T1111111T133333333333333T",
-    "T1111111111T11133333333333333T",
-    "T11111111111111333333333T3333T",
-    "T2222222222222244444444444T44T",
-    "T22T2222222222244444444444444T",
-    "T2T22222222222244T44444444444T",
-    "T22222222T2222244444444444444T",
+    "TTTTTTTT..TTTTTTTTTTTTTTTTTTTT",
+    "T.............~~1111111111111T",
+    "T..T..........~~11111111T1111T",
+    "T.............~~111T111111111T",
+    "T.............111111111111111T",
+    "T.........~~..~~1111111111111T",
+    "T.........~...~~1111111111T11T",
+    "T...........T.~~1111111111111T",
+    "T.............~~1111111111111T",
+    "TTTTTT2TTTTTTT~~TTTTTT3TTTTTTT",
+    "T2222222222222~~3333333333333T",
+    "T222222T222222~~333333333T333T",
+    "T222T222222222~~3333333333333T",
+    "T2222222222222~~33T3333333333T",
+    "T222222222T222~~33333333333~3T",
+    "T2222222222222~~33333T3333~~3T",
+    "T2222222222222~~3333333333333T",
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "places": [
@@ -1699,41 +1699,9 @@
           "gold": 1500
         }
       },
-      "deed1": {
-        "name": "Deed to the south meadow",
-        "cost": {
-          "gold": 3000
-        },
-        "group": "town",
-        "desc": "Buys the meadow below the fields off the old landholder. Clears it so you can build there."
-      },
-      "deed2": {
-        "name": "Deed to the south woodlot",
-        "cost": {
-          "gold": 8000
-        },
-        "requires": "deed1",
-        "group": "town",
-        "desc": "Buys the woodlot below the south meadow. It's the same landholder, and he's charging more."
-      },
-      "deed3": {
-        "name": "Deed to the far meadow",
-        "cost": {
-          "gold": 20000
-        },
-        "requires": "deed1",
-        "group": "town",
-        "desc": "Buys the meadow beside the south meadow, at the far side of the fields, and has it cleared and fenced."
-      },
-      "deed4": {
-        "name": "Deed to the far woodlot",
-        "cost": {
-          "gold": 45000
-        },
-        "requires": "deed3",
-        "group": "town",
-        "desc": "Buys the woodlot below the far meadow, the last land south of town. He knows you want it."
-      },
+      "deed1": {"name": "Footbridge over the brook", "cost": {"timber": 30, "scrap": 20, "gold": 500}, "group": "town", "desc": "Tobin bridges the brook east of your first field. The meadow on the far side is yours to build on."},
+      "deed2": {"name": "Clear the hedgerow", "cost": {"heartwood": 25, "planks": 12, "gold": 2500}, "requires": "deed1", "group": "town", "desc": "Grubs out a gap in the hedge below your first field, and the field behind it opens up."},
+      "deed3": {"name": "Drain the bottom field", "cost": {"ingots": 20, "contraband": 30, "gold": 8000}, "requires": "deed2", "group": "town", "desc": "Digs drains through the boggy field in the far corner, past the gap in the east hedge. It's the last land south of town."},
       "enchanter": {
         "name": "Enchanter's bench",
         "cost": {
@@ -1761,9 +1729,9 @@
         "name": "Hoe and seed tray",
         "desc": "Lets you build Crop Plots out in the fields. Plant seeds in them and they grow a little for every dungeon floor you clear. Later dungeons bring better seeds.",
         "cost": {
-          "timber": 6,
-          "scrap": 4,
-          "gold": 200
+          "timber": 4,
+          "scrap": 3,
+          "gold": 60
         }
       },
       "chorewheel": {

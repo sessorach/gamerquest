@@ -48,7 +48,7 @@ export function newSave() {
     name: '', // picked at your cottage, which has a ! until you have one
     look: 0, // which of the sprites in sprites.looks is you
     gold: 0,
-    townLayout: 2, // 2: the fields are south of town, not east
+    townLayout: 3, // 2: the fields are south of town, not east; 3: split into four parcels
     potions: { health: 4, mana: 1, escape: 0 }, // no gold to start, so the potions the old 30 gold bought come with you
     xp: { adventurer: 0 },
     totalXp: 0,
@@ -135,6 +135,14 @@ export function loadSave(n = slot) {
           else if (b.x > 40) { b.x = 1; b.y = 24; }
         }
         m.townLayout = 2;
+      }
+      // The fields were split into four parcels (one open at the start; a footbridge, a
+      // hedgerow and drains open the rest). A save with more buildings than its open
+      // field can hold gets enough parcels opened free; fixOverlaps then moves strays.
+      if ((s.townLayout || 1) < 3) {
+        const n = (m.buildings || []).length, need = n > 220 ? 3 : n > 140 ? 2 : n > 60 ? 1 : 0;
+        for (let i = 1; i <= need; i++) if (!m.upgrades.includes('deed' + i)) m.upgrades.push('deed' + i);
+        m.townLayout = 3;
       }
       delete m.testTalents; // the old testing switch for a full pool of talent points; extra points spent are trimmed when the town loads
       // Quest items used to be kept in the save; one brought home means its quest is finished.

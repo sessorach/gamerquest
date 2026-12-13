@@ -82,7 +82,18 @@ export function makeTown(spawn, s) {
   const buildings = s?.buildings || [], bld = new Array(w * h).fill(null);
   for (const b of buildings) { block[b.y * w + b.x] = 1; bld[b.y * w + b.x] = b; }
   const [sx, sy] = T.start;
-  return { w, h, rows, block, place, bld, buildings, folk, gate, upgrades: s?.upgrades || [], p: spawn || { x: sx, y: sy }, msg: '', say: null, said: {} };
+  // The tree line just above the first field row: where build mode's view starts.
+  const fieldTop = Math.max(0, D.town.map.findIndex(r => /^T[.\d]/.test(r)) - 1);
+  // Fields that aren't open yet, with the middle of each, for a label saying what opens it.
+  const locked = [];
+  for (const d of '123456789') {
+    const tiles = []; D.town.map.forEach((r, y) => [...r].forEach((c, x) => c === d && tiles.push([x, y])));
+    if (!tiles.length || s?.upgrades?.includes('deed' + d)) continue;
+    const u = D.town.carpenter.upgrades['deed' + d];
+    const [mx, my] = [tiles.reduce((a, [x]) => a + x, 0) / tiles.length, tiles.reduce((a, [, y]) => a + y, 0) / tiles.length];
+    locked.push({ x: mx + 0.5, y: my, name: u ? `${u.name}: see Tobin` : 'Not open yet' });
+  }
+  return { w, h, rows, block, place, bld, buildings, folk, gate, fieldTop, locked, upgrades: s?.upgrades || [], p: spawn || { x: sx, y: sy }, msg: '', say: null, said: {} };
 }
 
 const inside = (t, x, y) => x >= 0 && y >= 0 && x < t.w && y < t.h;

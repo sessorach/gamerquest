@@ -2894,3 +2894,17 @@ The designer's list, all done:
   you've built leaves its tab for a new **Built** tab, listed one line each by
   group (a class building's lot once, at its highest level). The Build bar
   likewise drops buildings that aren't open yet for "+N more later".
+- **Fields in four parcels, build mode on top, workshops (designer request).**
+  The fields are now four parcels split by a brook and hedgerows. You start
+  with the north-west one; Tobin opens the others in order: a footbridge
+  (Timber and Scrap), a gap in the hedge (Heartwood and Planks), then drains
+  (Ingots and Contraband). Locked parcels carry a label saying what opens them.
+  Old saves get parcels for free by how many buildings they already had.
+  Build mode now drops a fixed-height panel across the top of the screen, and
+  the map below shows just the fields. Workshops (Mill, Sawmill, Smelter,
+  Apothecary, Still) turn supplies into other supplies or potions each trip
+  home, waiting if they're short; new crops (Wheat, Wild Herbs), new supplies
+  (Flour, Planks, Ingots), a Sprinkler for plots, and two Flour meals give the
+  chains somewhere to go. Early on, the hoe is cheap (4 Timber, 3 Scrap, 60
+  gold), the town nudges you to buy it, build a plot and plant it, and plots
+  show a green + when empty and a ! when ripe.

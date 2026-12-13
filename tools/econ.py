@@ -25,7 +25,7 @@ def order(name):
     land3=[k for k in ids if items[k]['group']=='landmark' and LV(k)==3]
     bld=[k for k in ids if items[k]['group']=='building']
     cot=[k for k in ids if items[k]['group']=='cottage']
-    town_=['ledger','enchanter']; deeds=['deed1','deed2','deed3','deed4']; cls=[k for k in ids if items[k]['group']=='class']
+    town_=['ledger','enchanter']; deeds=['deed1','deed2','deed3']; cls=[k for k in ids if items[k]['group']=='class']
     q=['Q:workshop','Q:jobboard']
     if name=='idle_first': return q+adv+['forge']+land1+bld+cot+town_+land2+cls+deeds+land3
     if name=='town_first': return q+['forge']+land1+bld+adv+cot+town_+land2+cls+deeds+land3
@@ -65,7 +65,7 @@ for f,runs in runs_by_c.items():
     print('=====',f.split('/')[-1],'runs',len(runs),'hours',runs[-1]['h'])
     for st in strats:
         log,se,got,ever=sim(runs,st)
-        key={k:None for k in ['Q:workshop','Q:jobboard','auto','idle','repeat','forge','chest','rack','guildhall','C:apothecary','deed1','deed4','enchanter']}
+        key={k:None for k in ['Q:workshop','Q:jobboard','auto','idle','repeat','forge','chest','rack','guildhall','C:apothecary','deed1','deed3','enchanter']}
         for h,stg,k in log:
             if k in key and key[k] is None: key[k]=f'{h:.1f}h/{stg}'
         print(f'  [{st}] bought {len(got)}/{len(items)} · ' + ' '.join(f'{k}={v or "never"}' for k,v in key.items()))

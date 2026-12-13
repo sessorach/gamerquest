@@ -89,6 +89,32 @@
       },
       "desc": "Cave Crabs from Greyvein, boiled with whatever's growing. Messy and very filling."
     },
+    "loaf": {
+      "name": "Farmhouse Loaf",
+      "cost": {
+        "flour": 4,
+        "honey": 1
+      },
+      "runs": 3,
+      "run": {
+        "xpFind": 0.04,
+        "goldFind": 0.02
+      },
+      "desc": "Flour from your own Mill, and Hilde won't stop telling people."
+    },
+    "pasty": {
+      "name": "Hunter's Pasty",
+      "cost": {
+        "flour": 3,
+        "crab": 3,
+        "veg": 2
+      },
+      "runs": 4,
+      "run": {
+        "hpPct": 0.12
+      },
+      "desc": "Crab and turnip in a crust you could stand on. It keeps for four runs."
+    },
     "smoked": {
       "name": "Smoked Eel",
       "cost": {

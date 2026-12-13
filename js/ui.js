@@ -98,16 +98,25 @@ function drawTown() {
   $('bar').innerHTML = t.build ? buildBarHtml() : t.room ? `<p class="hint">${t.room === 'museum' ? 'Walk into a case to see what goes there, or to donate. Ottilie has the full list.' : 'Walk into something to use it.'} The door's at the bottom${touchy ? '' : ', or press Esc to go out'}.</p>`
     : '<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road at the top of town.</p>';
   $('bar').classList.toggle('building', !!t.build);
+  $('game').classList.toggle('bmode', !!t.build);
+  // Build mode: the panel sits across the top of the map at a fixed height, and the map
+  // below it shows just the fields.
+  t.buildTop = t.build ? $('bar').offsetHeight : 0;
   t.buildView = t.build ? buildView() : null;
   $('prompt').hidden = true; $('track').hidden = true;
   // Until you've opened build mode once, the town reminds you it's there.
   const buildTip = canBuild() && !s.seen?.build && !t.build && !t.room ? `Tobin's workshop is open. Press Build${touchy ? '' : ' (B)'} at the top to put up buildings in the fields south of town, or walk into his workshop for class buildings.` : '';
-  $('log').innerHTML = t.msg || buildTip ? `<div class="big">${esc(t.msg || buildTip)}</div>` : '';
+  $('log').innerHTML = t.msg || buildTip || farmTip(s) ? `<div class="big">${esc(t.msg || buildTip || farmTip(s))}</div>` : '';
   t.trophies = (s.fish?.wall || []).map(x => D.fishing.catches[x.id]).filter(Boolean);
   t.gadgets = t.room ? [] : gadgetsInTown(s);
   // Quest markers: a ! over whoever or whatever has something for you.
   t.marks = [];
   for (const f of t.folk) { const m = folkMark(f, s) || (f.fisher && fishOf(s).challenge?.done ? '?' : '') || (f.curator && anyToDonate(s) ? '?' : ''); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
+  // Crop Plots: ! when something's ripe, + when one's empty.
+  if (!t.room) for (const b of s.buildings || []) if (D.buildings.buildings[b.id]?.plot) {
+    const m = b.crop ? (ripe(b) ? '!' : '') : '+';
+    if (m) t.marks.push({ x: b.x + 0.5, y: b.y, m });
+  }
   for (const p of t.room ? [] : D.town.places) {
     if (!placeBuilt(p, s)) continue;
     const m = placeMark(p, s) || (p.id === 'board' ? boardMark(s) : '');
@@ -886,12 +895,13 @@ function guideHtml() {
       `Once you have a rod, walking into the Fisher opens his page. He always has one challenge going, like five Bronze Bream, a Pike over a certain weight or a few catches at a dungeon spot. A finished challenge shows a ? over his head: hand it in for Fisher's Tokens, a little gold and some Fish, and he sets the next one straight away. If you leave a challenge, he swaps it for another after a few trips home. He spends tokens on crates of Fish, boxes of dungeon bait, a lucky float that doubles your rare odds for a while, extra trophy plaques and one ring he's very fond of.`,
       `Tobin can also build a museum north of the market. Curator Ottilie wants one of everything: every fish and piece of junk you've caught, a trophy for every monster (25 kills, or 3 of a boss), the named items from the dungeons, and a big heap of every supply. Walk in and the wings are rows of glass cases, which fill with what you've given her. Walk into an empty case to see what goes there, or to donate it if you can; anything that costs you something asks twice. Ottilie, at the back, has the full list and a Donate all button. Each of her five wings gives every run a small bonus when it's half full, and more when it's done. A ? over the museum means something's ready to donate.`,
       `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey. Monsters in the first six dungeons also start dropping ingredients for her, like Goblin Peppers in the Warren and Cave Crabs in Greyvein. A meal gives your next few runs a bonus, like more XP or more Health. Once Tobin builds you a dumbwaiter, tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Every few trips she also has a special: a meal made with one particular rare fish, at twice the bonus. Bring her the fish, or sell it to her for twice what the Fisher pays. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer. Once the tavern's up you can walk inside: Hilde's behind the bar, and the menu board, the stove and the bar all open her cooking page.`,
-      `Tobin's hoe lets you build Crop Plots in the fields. Walk into an empty plot to plant something, and it grows a little for every dungeon floor you clear, so a long run brings in more. Walk in again when it's ripe to pick it. Turnips are the first crop, and clearing dungeons opens more, from Briar Mushrooms to Healroot, which grows a Health Potion. Wells, Beehives and Scarecrows next to a plot make it grow faster. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
+      `Tobin's hoe lets you build Crop Plots in the fields. Walk into an empty plot to plant something, and it grows a little for every dungeon floor you clear, so a long run brings in more. Walk in again when it's ripe to pick it. Wheat, Wild Herbs and Turnips come first, and clearing dungeons opens more, from Briar Mushrooms to Healroot. Wells, Beehives, Scarecrows and Sprinklers next to a plot make it grow faster. A green + marks an empty plot, and a ! one that's ripe.`,
+      `Workshops turn one supply into another every trip home: the Mill grinds Wheat into Flour, the Sawmill saws Timber into Planks, the Smelter melts Ore into Ingots, the Apothecary brews Herbs into Health Potions and the Still makes Mana Potions. If a workshop is short of what it needs, it waits until you have it. Hilde bakes with Flour, and Tobin's later jobs want Planks and Ingots, so a few plots feeding a Mill and an Apothecary keep you in bread and potions without buying any. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
       `Tobin also makes gadgets for a cabinet in your cottage. Each one gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork harvester and a seed drill pick and replant your crops, and a pot winch empties the crab pots. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting chutes sell gear you've brought home that's no better than what you have equipped. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk into the cabinet to switch gadgets on or off.`])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
-      `Tobin's workshop has four tabs of things to build. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has deeds and the like, and Your cottage has storage, sorting, gear sets and gadgets. Each tab only shows what you can get the supplies for now; a line at the bottom says how many more ideas he has for later. A green edge marks anything you can afford right now, and once something's built it moves to the Built tab.`,
-      `For everything else, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town. Your buildings go in the fields south of town, where trees and a pond get in the way. Tobin sells deeds to more land further south.`,
+      `Tobin's workshop has four tabs of things to build. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has new fields and the like, and Your cottage has storage, sorting, gear sets and gadgets. Each tab only shows what you can get the supplies for now; a line at the bottom says how many more ideas he has for later. A green edge marks anything you can afford right now, and once something's built it moves to the Built tab.`,
+      `For everything else, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town. Build mode drops a panel across the top of the screen, with the fields below it. Your buildings go in the fields south of town. You start with one field, and a brook, a hedgerow and a bog split off three more. Tobin opens each one up in turn, from his Around town tab: a footbridge, a gap in the hedge, then drains.`,
       `Most field buildings give every run a small bonus. Each Training Dummy adds 0.5% XP, each Money Changer 0.5% gold, each Scavenger's Shed 1% supplies and each Charm Seller 0.5% magic find. With Bait Pits you meet more monsters on every floor, and with Trophy Walls more elite packs. Gardens and the Herbalist brew potions every few trips home. A few one-of-a-kind buildings change how you play, like the Training Yard, which gives your benched classes some XP.`,
       `Where you put a building matters. What stands on the eight tiles around it changes how well it works: a Lantern helps anything, a Well speeds up gardens, and most bonus buildings help one other kind. Two of the same side by side work a little worse, and each copy costs more than the last, so a good field mixes things up. While you're placing one, the map shows how well it would work there.`,
       `${touchy ? 'Tap' : 'Click'} a building in build mode to move it or take it down. Moving is free, and taking one down gives back everything it cost, so you can try a layout and change your mind.`,
@@ -1554,9 +1564,10 @@ $('modal').addEventListener('click', e => {
       s.upgrades.push(b.dataset.upbuy); checkSupplyQuests(s); writeSave(s);
       // A gadget: Tobin tells you what it does and where it is.
       const intro = D.farm.intros?.[b.dataset.upbuy];
+      if (/^deed/.test(b.dataset.upbuy)) G.town = makeTown(G.town?.p, s);
       // Shown as a long toast over the page, so nothing on it moves.
       if (intro) { refresh(`<span class="long"></span>Tobin: "${esc(intro)}"`); return; }
-      if (/^deed/.test(b.dataset.upbuy)) { G.town = makeTown(G.town?.p, s); refresh('The land is yours. Tobin\'s lads clear the scrub, and you can build there now.'); return; }
+      if (/^deed/.test(b.dataset.upbuy)) { G.town = makeTown(G.town?.p, s); refresh(D.farm.intros?.[b.dataset.upbuy] ? `<span class="long"></span>Tobin: "${esc(D.farm.intros[b.dataset.upbuy])}"` : 'Tobin\'s lads get to work, and the new field is yours to build on.'); return; }
       refresh(`Tobin builds you the ${esc(u.name.toLowerCase())}.${b.dataset.upbuy === 'enchanter' ? ' The smith can rework bonuses now, at the market.' : ''}${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
     }
     return; }
@@ -2287,6 +2298,9 @@ function buildingStatus(b) {
   const s = G.save, d = defOf(b.id), { work, parts } = workAt(s, b.id, b.x, b.y, b), out = [`Working at ${pctText(work)}${partsText(parts)}.`];
   if (d.makes) { const n = tripsLeft(s, b), name = D.items.consumables[d.makes.item].name;
     out.push(n == null ? 'It\'s stopped: something next to it is too noisy.' : `Next ${name} in ${n} trip${n === 1 ? '' : 's'} home.`); }
+  if (d.converts) { const c = d.converts, x = k => D.buildings.supplies[k]?.name || D.items.consumables[k]?.name || k, side = o => Object.entries(o).map(([k, n]) => `${n} ${x(k)}`).join(' and ');
+    const short = Object.entries(c.in).filter(([k, n]) => (s.supplies?.[k] || 0) < n).map(([k]) => x(k));
+    out.push(`Turns ${side(c.in)} into ${side(c.out)} every ${c.every === 1 ? 'trip' : `${c.every} trips`} home.${short.length ? ` You're short of ${short.join(' and ')}.` : ''}`); }
   if (d.plot) out.push(b.crop ? `${cropOf(b.crop.id).name}: ready in ${ticksLeft(s, b)} more floor${ticksLeft(s, b) === 1 ? '' : 's'} of dungeon.` : 'Empty. Walk in to plant something.');
   if (d.pot) out.push(`${potCount(b) ? `It holds ${Math.floor(potCount(b))} catch${potCount(b) >= 2 ? 'es' : ''}.` : 'Nothing in it yet.'} It catches something every ${D.farm.pot.every} floors or so, up to ${D.farm.pot.cap}.`);
   if (d.benchXp) out.push(`Classes on the bench earn ${Math.round(d.benchXp * work * 100)}% of your XP.`);
@@ -2294,17 +2308,30 @@ function buildingStatus(b) {
   if (d.forgive) out.push('An Idle Repeat chain carries on past one fall.');
   if (d.run) out.push(Object.entries(d.run).map(([k, v]) => runText(k, v * work)).join(', ') + '.');
   if (d.salvage) out.push(`Salvage on Idle gives ${Object.entries(d.salvage).map(([k, v]) => `${Math.round(v * work * 10) / 10} a ${k} item`).join(', ')}.`);
-  if (!d.makes && !d.plot && !d.pot && !d.benchXp && !d.interest && !d.forgive && !d.salvage && !d.run && d.boosts) out.push('It helps whatever\'s next to it.');
+  if (!d.makes && !d.converts && !d.plot && !d.pot && !d.benchXp && !d.interest && !d.forgive && !d.salvage && !d.run && d.boosts) out.push('It helps whatever\'s next to it.');
   return out.join(' ');
 }
 
+// Farming nudges until you've got going: Tobin's hoe, then a plot or two, then seeds in them.
+// Crops grow while you're in a dungeon, so the earlier they're in the ground the better.
+function farmTip(s) {
+  if (G.town?.build || G.town?.room || !hasUpgrade(s, 'workshop')) return '';
+  const plots = (s.buildings || []).filter(b => D.buildings.buildings[b.id]?.plot);
+  if (!hasUpgrade(s, 'hoe')) return (s.clears?.briarwood || 0) > 0 ? 'Tobin can make you a hoe. Crops grow a little for every dungeon floor you clear, so plant some before your next run.' : '';
+  if (!plots.length) return `Put a Crop Plot or two in the fields: press Build${touchy ? '' : ' (B)'}, then Farm and food. Wheat is cheap, and it grows while you're away.`;
+  const empty = plots.filter(b => !b.crop).length;
+  if (empty === plots.length) return `Walk into a Crop Plot (the green +) to plant seeds. They grow while you're in a dungeon.`;
+  return '';
+}
+
 // The build bar's tabs, by what a building does.
-const BLD_GROUPS = { run: 'Run bonuses', make: 'Food and potions', help: 'Helpers', special: 'One of a kind' };
+const BLD_GROUPS = { make: 'Farm and food', work: 'Workshops', run: 'Run bonuses', help: 'Helpers', special: 'One of a kind' };
 const BLD_ABOUT = { run: 'Small bonuses to every run. Each one costs more than the last, and two the same side by side work a little worse.',
-  make: 'Potions for your runs and food for the tavern, a little every few trips home.', help: 'They make whatever is next to them work better.',
+  make: 'Crop Plots and what helps them grow, plus potions for your runs and food for the tavern, a little every few trips home.',
+  work: 'Workshops turn one supply into another each trip home: Wheat into Flour, Timber into Planks, Herbs into potions. Feed them and they run themselves.', help: 'They make whatever is next to them work better.',
   special: 'You can only have one of each. They change how the town works.' };
-const bldGroup = d => d.makes || d.plot || d.pot || d.boosts?.plot ? 'make' : d.run ? 'run' : d.benchXp || d.interest || d.forgive || d.salvage || d.mealRuns ? 'special' : 'help';
-let bldTab = 'run';
+const bldGroup = d => d.converts ? 'work' : d.makes || d.plot || d.pot || d.boosts?.plot ? 'make' : d.run ? 'run' : d.benchXp || d.interest || d.forgive || d.salvage || d.mealRuns ? 'special' : 'help';
+let bldTab = 'make';
 function buildBarHtml() {
   const s = G.save, bm = G.town.build, tap = touchy ? 'Tap' : 'Click';
   const sup = Object.entries(D.buildings.supplies).filter(([id]) => (s.supplies?.[id] || 0) > 0)
@@ -2329,7 +2356,7 @@ function buildBarHtml() {
   // Tabs by what a building does. Ones you can't build yet are left out, with a count at the end.
   const open = new Set(available(s).map(([id]) => id)), all = Object.entries(D.buildings.buildings);
   const counts = Object.fromEntries(Object.keys(BLD_GROUPS).map(g => [g, all.filter(([id, d]) => bldGroup(d) === g && open.has(id) && !atMax(s, id) && canAfford(s, id)).length]));
-  if (!BLD_GROUPS[bldTab]) bldTab = 'run';
+  if (!BLD_GROUPS[bldTab]) bldTab = 'make';
   const tabs = `<div class="chips tabs bldtabs">${Object.entries(BLD_GROUPS).map(([g, name]) => `<button class="chip ${bldTab === g ? 'on' : ''}" data-bldtab="${g}">${name}${counts[g] ? ` <span class="good">${counts[g]}</span>` : ''}</button>`).join('')}</div>`;
   const tile = ([id, d]) => {
     const pic = iconURL(d.sprite, d.color), img = pic ? `<img src="${pic}" alt="">` : `<span class="dot" style="background:${esc(d.color)}"></span>`;

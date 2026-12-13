@@ -94,6 +94,11 @@
       "color": "#f0e0b0",
       "icon": "px:eggs"
     },
+    "wheat": { "name": "Wheat", "from": "Crop Plots", "color": "#e0c060", "icon": "px:wheat" },
+    "herbs": { "name": "Herbs", "from": "Crop Plots", "color": "#70b060", "icon": "px:herbs" },
+    "flour": { "name": "Flour", "from": "the Mill", "color": "#efe6cf", "icon": "px:flour" },
+    "planks": { "name": "Planks", "from": "the Sawmill", "color": "#c89860", "icon": "px:planks" },
+    "ingots": { "name": "Ingots", "from": "the Smelter", "color": "#c0c8d0", "icon": "px:ingot" },
     "honey": {
       "name": "Honey",
       "from": "Beehives",
@@ -144,6 +149,12 @@
     }
   },
   "buildings": {
+    "mill": { "name": "Mill", "sprite": "px:mill", "color": "#d8c8a0", "max": null, "growth": 1.25, "cost": { "timber": 12, "scrap": 6 }, "needs": "hoe", "converts": { "in": { "wheat": 3 }, "out": { "flour": 2 }, "every": 1 }, "stage": 1, "desc": "Grinds 3 Wheat into 2 Flour every trip home, if you have the Wheat. Hilde bakes with Flour, and Tobin wants some for his bigger jobs." },
+    "sawmill": { "name": "Sawmill", "sprite": "px:sawmill", "color": "#c89860", "max": null, "growth": 1.25, "cost": { "timber": 15, "ore": 6 }, "requires": "mine", "converts": { "in": { "timber": 4 }, "out": { "planks": 3 }, "every": 1 }, "stage": 1, "desc": "Saws 4 Timber into 3 Planks every trip home. Tobin's later jobs want Planks, not logs." },
+    "smelter": { "name": "Smelter", "sprite": "px:smelter", "color": "#e08850", "max": null, "growth": 1.25, "cost": { "ore": 20, "scrap": 10 }, "requires": "mine", "converts": { "in": { "ore": 3, "timber": 1 }, "out": { "ingots": 2 }, "every": 2 }, "stage": 1, "desc": "Melts 3 Ore, with a Timber for the fire, into 2 Ingots every 2 trips home. Sprinklers and Tobin's bigger jobs need Ingots." },
+    "apothecary": { "name": "Apothecary", "sprite": "px:apothecary", "color": "#e06060", "max": null, "growth": 1.3, "cost": { "planks": 6, "ore": 6 }, "needs": "hoe", "converts": { "in": { "herbs": 3 }, "out": { "health": 1 }, "every": 2 }, "stage": 2, "desc": "Brews 3 Herbs into a Health Potion every 2 trips home. Keep the Herbs coming and you'll never buy a potion again." },
+    "still": { "name": "Still", "sprite": "px:still", "color": "#7090e0", "max": null, "growth": 1.3, "cost": { "ingots": 4, "planks": 4 }, "needs": "hoe", "converts": { "in": { "herbs": 2, "mushroom": 2 }, "out": { "mana": 1 }, "every": 2 }, "stage": 2, "desc": "Distils 2 Herbs and 2 Briar Mushrooms into a Mana Potion every 2 trips home." },
+    "sprinkler": { "name": "Sprinkler", "sprite": "px:sprinkler", "color": "#80b8e8", "max": null, "cost": { "ingots": 4, "planks": 2 }, "needs": "hoe", "boosts": { "plot": 0.4 }, "desc": "Copper pipes and a little wheel. Crop Plots next to it grow 40% faster." },
     "garden": {
       "name": "Herb Garden",
       "sprite": [

@@ -272,6 +272,11 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
    grows upward over the map instead of pushing it, so the town never shifts. */
 #game:not(.run) { grid-template-rows: auto 1fr 50px; }
 #game:not(.run) #bar { align-self: end; position: relative; z-index: 10; min-height: 50px; box-sizing: border-box; }
+/* Build mode: the panel drops over the top of the map at a fixed height, and the
+   map below it shows the fields. The bottom row folds away while you build. */
+#game.bmode:not(.run) { grid-template-rows: auto 1fr 0px; }
+#game.bmode:not(.run) #stage { grid-row: 2; grid-column: 1; }
+#game.bmode:not(.run) #bar { grid-row: 2; grid-column: 1; align-self: start; height: min(44%, 340px); max-height: none; min-height: 0; border-top: 0; border-bottom: 2px solid var(--amber); box-shadow: 0 6px 14px #000a; padding: 10px 14px; }
 .bldhead { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 13px; margin-bottom: 6px; } .bldhead b.gold { color: var(--amber); }
 .bldhead .sup { display: inline-flex; align-items: center; gap: 4px; }
 .bldline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .bldline .grow { flex: 1 1 260px; } .bldline .bad { color: #ff8a7a; }

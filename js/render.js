@@ -387,14 +387,14 @@ export function render(cv, aim, now = performance.now()) {
 }
 
 // The classic quest marker over someone's head: ! has something for you,
-// ? is waiting for what you're carrying.
+// ? is waiting for what you're carrying. + is an empty Crop Plot waiting for seeds.
 export function marker(ctx, m, cx, top, ts) {
   const fs = Math.max(14, Math.round(ts * 0.55));
   ctx.font = `900 ${fs}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
   // 'waiting' is a grey ?: a quest underway that this person will take back.
   const ch = m === 'waiting' ? '?' : m;
   ctx.lineWidth = Math.max(3, fs / 5); ctx.strokeStyle = '#1a1206'; ctx.strokeText(ch, cx, top + 2);
-  ctx.fillStyle = m === 'waiting' ? '#9a9a9a' : m === '?' ? '#ffe680' : '#ffd23a'; ctx.fillText(ch, cx, top + 2);
+  ctx.fillStyle = m === 'waiting' ? '#9a9a9a' : m === '?' ? '#ffe680' : m === '+' ? '#9fdc8a' : '#ffd23a'; ctx.fillText(ch, cx, top + 2);
 }
 
 // A speech bubble over someone's head: their name, then what they said,
@@ -444,12 +444,22 @@ export function renderTown(cv, t, now = performance.now()) {
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.imageSmoothingEnabled = false;
-  const cols = W < 700 ? 15 : t.w, rows = W < 700 ? 15 : t.h;
-  const ts = Math.max(16, Math.floor(Math.min(W / cols, H / rows)));
-  // Centre on you, but don't scroll past the town's edges when it fits.
-  const fitX = t.w * ts <= W, fitY = t.h * ts <= H;
-  const ox = fitX ? (t.w * ts - W) / 2 : Math.max(0, Math.min(t.w * ts - W, t.p.x * ts + ts / 2 - W / 2));
-  const oy = fitY ? (t.h * ts - H) / 2 : Math.max(0, Math.min(t.h * ts - H, t.p.y * ts + ts / 2 - H / 2));
+  let ts, ox, oy;
+  if (t.build && t.fieldTop != null) {
+    // Build mode: fit the fields into the space under the build panel.
+    const top = t.buildTop || 0, room = Math.max(60, H - top), fr = t.h - t.fieldTop;
+    ts = Math.max(12, Math.floor(Math.min(W / t.w, room / fr)));
+    ox = t.w * ts <= W ? (t.w * ts - W) / 2 : Math.max(0, Math.min(t.w * ts - W, (t.build.at?.x ?? t.p.x) * ts + ts / 2 - W / 2));
+    oy = t.fieldTop * ts - top - Math.max(0, (room - fr * ts) / 2);
+    if (fr * ts > room) oy = Math.max(t.fieldTop * ts - top, Math.min(t.h * ts - H, (t.build.at?.y ?? t.fieldTop + fr / 2) * ts - top - room / 2));
+  } else {
+    const cols = W < 700 ? 15 : t.w, rows = W < 700 ? 15 : t.h;
+    ts = Math.max(16, Math.floor(Math.min(W / cols, H / rows)));
+    // Centre on you, but don't scroll past the town's edges when it fits.
+    const fitX = t.w * ts <= W, fitY = t.h * ts <= H;
+    ox = fitX ? (t.w * ts - W) / 2 : Math.max(0, Math.min(t.w * ts - W, t.p.x * ts + ts / 2 - W / 2));
+    oy = fitY ? (t.h * ts - H) / 2 : Math.max(0, Math.min(t.h * ts - H, t.p.y * ts + ts / 2 - H / 2));
+  }
   Object.assign(view, { ts, ox, oy });
   ctx.fillStyle = '#0b0908';
   ctx.fillRect(0, 0, W, H);
@@ -494,6 +504,7 @@ export function renderTown(cv, t, now = performance.now()) {
     const below = p.y + p.h >= t.h;
     label(p.name, (p.x + p.w / 2) * ts - ox, below ? (p.y - 0.42) * ts - oy : (p.y + p.h) * ts - oy + 2, !up);
   }
+  for (const l of t.locked || []) label(l.name, l.x * ts - ox, l.y * ts - oy, true);
   // Buildings you've put up, and in build mode where things can go.
   const bv = t.buildView;
   if (bv) {

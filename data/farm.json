@@ -1,6 +1,30 @@
 {
   "note": "Crops, crab pots and Tobin's gadgets. Time in town is counted in floors: every floor you clear in a dungeon, wherever it is, is one tick, so a long run grows things further. Crops grow faster next to Wells, Beehives, Compost Heaps and Greenhouses. Seed costs are paid when you plant.",
   "crops": {
+    "wheat": {
+      "name": "Wheat",
+      "seed": {
+        "gold": 15
+      },
+      "ticks": 6,
+      "gives": {
+        "wheat": 4
+      },
+      "color": "#e0c060",
+      "desc": "The easy one. Four sheaves of Wheat for the Mill."
+    },
+    "herbs": {
+      "name": "Wild Herbs",
+      "seed": {
+        "gold": 20
+      },
+      "ticks": 7,
+      "gives": {
+        "herbs": 3
+      },
+      "color": "#70b060",
+      "desc": "Sage, feverfew and something Hilde won't name. The Apothecary brews them into potions."
+    },
     "turnip": {
       "name": "Turnips",
       "seed": {
@@ -354,6 +378,8 @@
     "chorecook": "This one's a dumbwaiter down to the tavern. Tick Keep it coming on a meal at Hilde's, and it sends down the ingredients when that meal runs out. Hilde says thank you, and to stop sending her turnips. It's at the tavern.",
     "choredonate": "A curio cart. When you get home it wheels Ottilie any fish, junk or beast trophy she hasn't got. Relics and heaps it leaves for you to decide. It's parked by the museum.",
     "route": "A route board. Pin the dungeons you want, and Repeat works through them in order instead of going back into the same one. It's by your cottage door, and the pins are on the Route board tab in your cabinet.",
-    "choregamble": "A wager box. Lock it, and the smith empties it each time you get home: any gold above the floor you set goes on gambles, upgrades come home, and the rest gets sold. It's by the forge, and the settings are on the Gambling tab in your cabinet."
+    "choregamble": "A wager box. Lock it, and the smith empties it each time you get home: any gold above the floor you set goes on gambles, upgrades come home, and the rest gets sold. It's by the forge, and the settings are on the Gambling tab in your cabinet.",
+    "hoe": "Here's your hoe. Put a Crop Plot or two out in the fields and plant Wheat: it's cheap, and it grows a little for every dungeon floor you clear. Once you've a few sheaves, I'll build you a Mill.",
+    "deed1": "Bridge is in. Mind the third plank. The meadow over the brook is yours."
   }
 }

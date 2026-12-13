@@ -36,7 +36,7 @@ export const costText = cost => Object.entries(cost).map(([k, n]) => `${n} ${k =
 const town = () => D.town;
 const W = () => town().map[0].length, H = () => town().map.length;
 // The town's map as this save sees it. Digits on the map are land you buy with
-// a deed from Tobin (upgrades deed1..deed4): open fields once bought, wild
+// one of Tobin's field upgrades (deed1..deed3: footbridge, hedgerow, drains): open once built, wild
 // scrub ('w') until then.
 export const rowsFor = s => town().map.map(r => r.replace(/[1-9]/g, d => s?.upgrades?.includes('deed' + d) || globalThis.GQ_UNLOCK_ALL ? '.' : 'w'));
 const ring = (x, y) => [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]].map(([dx, dy]) => [x + dx, y + dy]);
@@ -73,7 +73,7 @@ export function whyNot(s, x, y, skip = null, id = skip?.id) {
   const T = town(), ch = rowsFor(s)[y]?.[x];
   if (id && defOf(id)?.nearWater && ch === '.' && !ring(x, y).some(([nx, ny]) => rowsFor(s)[ny]?.[nx] === '~')) return 'Crab pots have to touch the pond.';
   if (x < 0 || y < 0 || x >= W() || y >= H()) return 'Off the edge of town.';
-  if (ch !== '.') return ch === ',' ? 'Keep the path clear.' : ch === '_' ? 'Not in the town proper. Build out in the fields, south of town.' : ch === 'w' ? 'Not your land yet. Tobin sells the deed.' : 'Only on open grass.';
+  if (ch !== '.') return ch === ',' ? 'Keep the path clear.' : ch === '_' ? 'Not in the town proper. Build out in the fields, south of town.' : ch === 'w' ? 'Not open yet. Tobin can open this field up: see his workshop.' : 'Only on open grass.';
   if (fixedBlocks().has(`${x},${y}`)) return 'Something already stands there.';
   const [sx, sy] = T.start;
   if (x === sx && y === sy) return 'That\'s where you come home to.';
@@ -139,7 +139,7 @@ export function givesAt(s, id, x, y, skip = null) {
   return neighboursAt(s, x, y, skip).buildings.map(n => [defOf(n.id).name, d.boosts?.[n.id] ?? (n.id !== id ? d.boosts?.['*'] : undefined)]).filter(([, v]) => v);
 }
 // Whether a building does something itself, or only helps (or hinders) its neighbours.
-export const worksItself = id => { const d = defOf(id); return !!(d.makes || d.plot || d.pot || d.mealRuns || d.benchXp || d.interest || d.salvage || d.forgive || d.run); };
+export const worksItself = id => { const d = defOf(id); return !!(d.makes || d.converts || d.plot || d.pot || d.mealRuns || d.benchXp || d.interest || d.salvage || d.forgive || d.run); };
 
 // What a run-changing building gives, as text: '+3.8% XP earned'.
 export const RUN_TEXT = { xpFind: 'XP earned', goldFind: 'gold found', magicFind: 'chance of magic or better gear', supplyFind: 'supplies', crowd: 'monsters on every floor', elite: 'more often for elite packs', hpPct: 'Health', crit: 'crit chance', dodge: 'dodge' };
@@ -223,6 +223,7 @@ export function townTrip(s) {
       if (pay > 0) { s.gold += pay; lines.push(`The ${d.name} paid ${pay} gold.`); }
     }
   }
+  lines.push(...convertTrip(s));
   for (const [item, n] of Object.entries(made)) {
     if (B().supplies[item]) { (s.supplies ||= {})[item] = (s.supplies[item] || 0) + n; lines.push(`Your town made ${n} ${supplyName(item)}.`); continue; }
     s.potions[item] = (s.potions[item] || 0) + n;
@@ -230,6 +231,36 @@ export function townTrip(s) {
     lines.push(`Your town made ${n} ${name}${n > 1 ? 's' : ''}. They're on your cottage shelf.`);
   }
   lines.push(...mealTrip(s));
+  return lines;
+}
+
+// Workshops (Mill, Sawmill, Smelter, Apothecary, Still) turn supplies into other things.
+// Each builds up work every trip; when a batch is due it takes its inputs from your
+// supplies, or waits, full, until they're there. First-stage workshops go first, so a
+// Sawmill's Planks are there for anything that needs them later the same trip.
+// What they make goes straight into your supplies, or onto the cottage shelf for potions.
+function convertTrip(s) {
+  const lines = [], did = {}, waiting = new Set();
+  const list = built(s).filter(b => defOf(b.id).converts).sort((a, b) => (defOf(a.id).stage || 1) - (defOf(b.id).stage || 1));
+  for (const b of list) {
+    const d = defOf(b.id), c = d.converts, w = workOf(s, b);
+    b.prog = Math.min(c.every > 1 ? 1 + w / c.every : 2, (b.prog || 0) + w / c.every);
+    while (b.prog >= 1) {
+      if (!Object.entries(c.in).every(([k, n]) => (s.supplies?.[k] || 0) >= n)) { b.prog = 1; waiting.add(d.name); break; }
+      b.prog -= 1;
+      for (const [k, n] of Object.entries(c.in)) s.supplies[k] -= n;
+      for (const [k, n] of Object.entries(c.out)) {
+        if (B().supplies[k]) (s.supplies ||= {})[k] = (s.supplies[k] || 0) + n; else s.potions[k] = (s.potions[k] || 0) + n;
+      }
+      (did[b.id] ||= { name: d.name, n: 0 }).n++;
+    }
+  }
+  for (const [id, t] of Object.entries(did)) {
+    const c = defOf(id).converts, x = k => B().supplies[k] ? supplyName(k) : D.items.consumables[k]?.name || k;
+    const side = o => Object.entries(o).map(([k, n]) => `${n * t.n} ${x(k)}`).join(' and ');
+    lines.push(`Your ${t.name}${built(s).filter(b => b.id === id).length > 1 ? 's' : ''} turned ${side(c.in)} into ${side(c.out)}.`);
+  }
+  if (waiting.size) lines.push(`Waiting on supplies: ${[...waiting].join(', ')}.`);
   return lines;
 }
 
