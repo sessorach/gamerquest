@@ -2846,3 +2846,25 @@ The designer's list, all done:
   - Eye (40 Steel, 6,000 gold): rank by one stat (gold find, magic find,
     Health…). More of it wins whatever the rarity; ties go to rarity, then
     item level. Lets a gold-farming character keep its gold-find pieces on.
+- **Chore wheel renamed to Tobin's gadgets (designer request).** "Chore wheel"
+  was meant as the household rota joke, so the fiction is now little tools and
+  automatons that get a chore done in a blink. The cottage furniture is the
+  Gadget cabinet (new cog sprite), and each automation is a named gadget:
+
+  | Was | Now |
+  |---|---|
+  | Restock spoke | Order bell |
+  | Harvest / Replant | Clockwork harvester / Seed drill |
+  | Crab pot spoke | Pot winch |
+  | Pond line | Clockwork rod |
+  | Job clerk | Pigeon post |
+  | Valet | Clockwork valet |
+  | Selling / Magic / Old gear spokes | Sorting chute / Finer chute / Old gear chute |
+  | Cooking spoke | Dumbwaiter |
+  | Donation spoke | Curio cart |
+  | Route board | Route board |
+  | Gambling spoke | Wager box |
+
+  End-of-run lines name the gadget ("The pot winch emptied 3 crab pots").
+  Save and data ids are unchanged (chorewheel, chorerestock…), so old saves keep
+  everything.

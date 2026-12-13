@@ -1768,57 +1768,57 @@
       },
       "chorewheel": {
         "group": "cottage",
-        "name": "Chore wheel",
-        "desc": "A wheel by your cottage door. Each spoke is a job done for you whenever you come home, and Tobin makes the spokes one at a time.",
+        "name": "Gadget cabinet",
+        "desc": "A cabinet in your cottage for Tobin's gadgets. Each one gets a chore done in a blink whenever you come home, and he makes them one at a time.",
         "cost": { "heartwood":  20, "ore":  20, "gold":  800 }
       },
       "chorerestock": {
         "group": "cottage",
         "requires": "chorewheel",
-        "name": "Restock spoke",
-        "desc": "The chore wheel has Peg top your potions and scrolls back up to what you carry, out of your gold.",
+        "name": "Order bell",
+        "desc": "A bell wired to Peg's counter. Ring it as you get home and she tops your potions and scrolls back up to what you carry, out of your gold.",
         "cost": { "ore":  25, "gold":  600 }
       },
       "choreharvest": {
         "group": "cottage",
         "requires": "chorewheel",
-        "name": "Harvest spoke",
-        "desc": "The chore wheel picks every ripe crop when you get home.",
+        "name": "Clockwork harvester",
+        "desc": "A little brass harvester that picks every ripe crop when you get home.",
         "cost": { "heartwood":  30, "gold":  1200 }
       },
       "chorereplant": {
         "group": "cottage",
         "requires": "choreharvest",
-        "name": "Replant spoke",
-        "desc": "After a harvest, the chore wheel plants the same crop again, if you can pay for the seed.",
+        "name": "Seed drill",
+        "desc": "After a harvest, the seed drill plants the same crop again, if you can pay for the seed.",
         "cost": { "contraband":  60, "gold":  2000 }
       },
       "chorepots": {
         "group": "cottage",
         "requires": "chorewheel",
-        "name": "Crab pot spoke",
-        "desc": "The chore wheel empties your crab pots when you get home.",
+        "name": "Pot winch",
+        "desc": "Hauls up your crab pots and empties them when you get home.",
         "cost": { "contraband":  40, "gold":  1500 }
       },
       "chorepond": {
         "group": "cottage",
         "requires": "chorewheel",
-        "name": "Pond line spoke",
-        "desc": "The chore wheel casts a line in the pond while you're away and hands in the Fisher's challenge when it's done.",
+        "name": "Clockwork rod",
+        "desc": "A rod on a spring that casts a line in the pond while you're away, and hands in the Fisher's challenge when it's done.",
         "cost": { "fish":  40, "timber":  20, "gold":  1200 }
       },
       "choreclerk": {
         "group": "cottage",
         "requires": "chorewheel",
-        "name": "Job clerk spoke",
-        "desc": "The chore wheel takes every job on the board and cashes in the finished ones as you get home.",
+        "name": "Pigeon post",
+        "desc": "A pigeon that flies to the board, takes every job and cashes in the finished ones as you get home.",
         "cost": { "contraband":  30, "gold":  2000 }
       },
       "chorevalet": {
         "group": "cottage",
         "requires": "chorewheel",
-        "name": "Valet spoke",
-        "desc": "The chore wheel equips the best piece from your stash in any slot you have nothing in.",
+        "name": "Clockwork valet",
+        "desc": "A brass valet that equips the best piece from your stash in any slot you have nothing in.",
         "cost": { "contraband":  25, "gold":  1500 }
       },
       "valettags": {
@@ -1845,50 +1845,50 @@
       "sellnormal": {
         "group": "cottage",
         "requires": "chorewheel",
-        "name": "Selling spoke",
-        "desc": "The chore wheel sells plain gear you bring home, unless it's better than what you have equipped.",
+        "name": "Sorting chute",
+        "desc": "A chute down to Peg's. Plain gear you bring home goes down it and gets sold, unless it's better than what you have equipped.",
         "cost": { "cinderstone":  60, "gold":  2500 }
       },
       "sellmagic": {
         "group": "cottage",
         "requires": "sellnormal",
-        "name": "Magic selling spoke",
-        "desc": "The chore wheel can sell magic gear you bring home too, unless it's better than what you have equipped.",
+        "name": "Finer chute",
+        "desc": "Lets magic gear down the sorting chute too, unless it's better than what you have equipped.",
         "cost": { "steel":  60, "gold":  5000 }
       },
       "selllevel": {
         "group": "cottage",
         "requires": "sellnormal",
-        "name": "Old gear spoke",
-        "desc": "The chore wheel sells any gear you bring home that's 10 or more item levels below your character level, rares included. Never uniques.",
+        "name": "Old gear chute",
+        "desc": "Sends any gear you bring home that's 10 or more item levels below your character level down to Peg, rares included. Never uniques.",
         "cost": { "peat":  60, "gold":  8000 }
       },
       "chorecook": {
         "group": "cottage",
         "requires": "chorewheel",
-        "name": "Cooking spoke",
-        "desc": "The chore wheel keeps your meals going: whatever you've ticked Keep it coming on at the tavern, Hilde cooks again when it runs out.",
+        "name": "Dumbwaiter",
+        "desc": "Sends ingredients down to the tavern to keep your meals going: whatever you've ticked Keep it coming on, Hilde cooks again when it runs out.",
         "cost": { "stormglass": 60, "gold": 10000 }
       },
       "choredonate": {
         "group": "cottage",
         "requires": "chorewheel",
-        "name": "Donation spoke",
-        "desc": "The chore wheel takes Ottilie any fish, junk or beast trophy she's missing, each time you get home.",
+        "name": "Curio cart",
+        "desc": "A cart that wheels Ottilie any fish, junk or beast trophy she's missing, each time you get home.",
         "cost": { "rime": 60, "gold": 15000 }
       },
       "route": {
         "group": "cottage",
         "requires": "chorewheel",
         "name": "Route board",
-        "desc": "Pin a route of dungeons by the wheel, and Repeat works its way through them instead of running the same one, so supplies come in evenly.",
+        "desc": "Pin a route of dungeons on the board by your door, and Repeat works its way through them instead of running the same one, so supplies come in evenly.",
         "cost": { "relics": 60, "gold": 25000 }
       },
       "choregamble": {
         "group": "cottage",
         "requires": "chorewheel",
-        "name": "Gambling spoke",
-        "desc": "The chore wheel gambles at the smith with whatever gold you have above a floor you set, keeping upgrades and selling the rest.",
+        "name": "Wager box",
+        "desc": "A locked box the smith empties each time you get home: whatever gold you have above a floor you set goes on gambles, keeping upgrades and selling the rest.",
         "cost": { "voidshards": 60, "gold": 40000 }
       }
     }

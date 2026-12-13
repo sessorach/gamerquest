@@ -39,7 +39,7 @@ export function cook(s, id) {
   return true;
 }
 
-// Keep it coming works through the chore wheel's cooking spoke (switched on).
+// Keep it coming works through the dumbwaiter gadget (chorecook, switched on).
 export const keeps = s => (s.upgrades?.includes('chorecook') || globalThis.GQ_UNLOCK_ALL) && s.chores?.chorecook !== false;
 // Coming home: each meal has one run fewer. One that runs out is cooked again
 // if you asked for that and have the ingredients. Returns lines for the summary.

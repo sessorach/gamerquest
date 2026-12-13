@@ -1,5 +1,7 @@
 # Progression and automation schedule (2026-12-12)
 
+> Naming: the chore wheel was renamed to **Tobin's gadgets** in a **gadget cabinet**. Each automation is a named gadget (order bell, clockwork harvester, seed drill, pot winch, clockwork rod, pigeon post, clockwork valet, sorting chutes, dumbwaiter, curio cart, route board, wager box). Save and data ids still say `chore…`.
+
 How a fresh save is meant to unfold: when each automation tool arrives, how
 deep you are, how many runs you've played by hand, and how XP holds it together.
 Numbers come from `tools/career.py`, a career simulator fed by bot measurements
@@ -46,7 +48,7 @@ level 94.
 
 The simulated player chases automation first: anything Tobin can build gets bought
 as soon as it's affordable, in this order: Auto tools, then Idle, Repeat, the chore
-wheel and its spokes, then town and class buildings.
+gadget cabinet and its gadgets, then town and class buildings.
 
 | Hour | Level | Runs (by hand) | What arrives | Paid with |
 |---|---|---|---|---|
@@ -56,12 +58,12 @@ wheel and its spokes, then town and class buildings.
 | 1.2 | 23 | 10 (10) | **Idle**, Auto ability list | Ore |
 | 1.7 | 31 | 21 (12) | Thornwick Grove cleared | |
 | 2.3 | 39 | 26 (13) | **Repeat** | Heartwood |
-| 2.5–2.9 | 39–42 | 31–40 | Hoe (crop plots), **chore wheel**, Auto conditions | Heartwood, Ore |
-| 4.0–4.9 | 47–51 | 56–78 (16) | Wheel: harvest, crab pots, replant | Heartwood, Contraband |
-| 4.2 | 50 | 59 | Wheel: sell plain gear | Cinderstone |
+| 2.5–2.9 | 39–42 | 31–40 | Hoe (crop plots), **gadget cabinet**, Auto conditions | Heartwood, Ore |
+| 4.0–4.9 | 47–51 | 56–78 (16) | Gadget: harvest, crab pots, replant | Heartwood, Contraband |
+| 4.2 | 50 | 59 | Gadget: sell plain gear | Cinderstone |
 | 4.5 | 50 | 71 | Museum, tavern | |
-| 6.8 | 63 | 87 (21) | Wheel: sell magic gear | Steel |
-| 7.7 | 66 | 89 (21) | Wheel: sell old gear | Peat |
+| 6.8 | 63 | 87 (21) | Gadget: sell magic gear | Steel |
+| 7.7 | 66 | 89 (21) | Gadget: sell old gear | Peat |
 | 14.8 | 87 | 152 (29) | Deepvault cleared | |
 | 17.5 | 95 | 162 (32) | Hollow Gate cleared | |
 | 19.6 | 100 | 168 (32) | Level 100 | |
@@ -78,32 +80,32 @@ separately.
 
 Every automation tool is its own unlock, paid for in the supply of the dungeon
 you're working on when it's due. You do each job by hand first, then buy the
-spoke that does it for you.
+gadget that does it for you.
 
 | Tier | Dungeon | Theme | Unlocks | Built? |
 |---|---|---|---|---|
 | A | Warren, Briarwood | Hold the button | Auto, ability list, potion rules | yes |
 | B | Greyvein Mine | Walk away | Idle | yes |
-| C | Thornwick Grove | Leave it running | Repeat, conditions, chore wheel + harvest | yes |
-| D | Underways | The farm runs itself | Wheel: crab pots, replant | yes |
-| E | Cinderdeep | Sorting | Wheel: sell plain gear | yes |
-| F | Bastion, Fen | Better sorting | Wheel: sell magic, sell old gear | yes |
-| G | Spire | Kitchen | Wheel: cook (Hilde's "Keep it coming" now needs this spoke) | yes, ~10 h |
-| H | Frostfang | Curator | Wheel: donate fish, junk and beast trophies to the museum | yes, ~12 h |
+| C | Thornwick Grove | Leave it running | Repeat, conditions, gadget cabinet + harvest | yes |
+| D | Underways | The farm runs itself | Gadget: crab pots, replant | yes |
+| E | Cinderdeep | Sorting | Gadget: sell plain gear | yes |
+| F | Bastion, Fen | Better sorting | Gadget: sell magic, sell old gear | yes |
+| G | Spire | Kitchen | Gadget: cook (Hilde's "Keep it coming" now needs this gadget) | yes, ~10 h |
+| H | Frostfang | Curator | Gadget: donate fish, junk and beast trophies to the museum | yes, ~12 h |
 | I | Deepvault | Rotation | Route board: Repeat works through a list of cleared dungeons in turn | yes, ~15.5 h |
-| J | Hollow Gate | Shopping | Wheel: gamble at the smith above a gold floor, on chosen slots, keeping upgrades and selling the rest (up to 10 tries a trip) | yes, ~18 h |
+| J | Hollow Gate | Shopping | Gadget: gamble at the smith above a gold floor, on chosen slots, keeping upgrades and selling the rest (up to 10 tries a trip) | yes, ~18 h |
 
 Tiers G to J give the second half of the game its own automation goals. Costs:
 60 Stormglass and 10,000 gold, 60 Rime and 15,000, 60 Relics and 25,000, and
 60 Void Shards and 40,000. In the simulator each is bought within an hour of
 its dungeon's first clear.
 
-### More spokes (built)
+### More gadgets (built)
 
-Three spokes that fill in the early and middle tiers. Each one automates a chore
+Three gadgets that fill in the early and middle tiers. Each one automates a chore
 you already do by hand every trip home.
 
-| Spoke | Tier | Cost | What it does | Bought (sim) |
+| Gadget | Tier | Cost | What it does | Bought (sim) |
 |---|---|---|---|---|
 | Restock | C | 25 Ore, 600 gold | Peg tops your potions and scrolls back up to your carry caps, out of your gold. Never buys past the cap | ~2.8 h |
 | Job clerk | D | 30 Contraband, 2,000 gold | Takes every job on the board and cashes in finished ones as you get home, in one summary line plus any level-ups | ~4.0 h |
@@ -115,7 +117,7 @@ you already do by hand every trip home.
 
 ### Drafts (not built)
 
-Ideas that fit the wheel, roughly in the order I'd build them:
+Ideas that fit the cabinet, roughly in the order I'd build them:
 
 - **Wardrobe (with the route board).** Each stop on the route can name a gear
   set, so Repeat swaps into your gold-find set for the dungeon you farm for gold

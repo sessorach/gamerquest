@@ -313,3 +313,4 @@ Settled the core design, then built a first playable dungeon run.
 - Chore wheel: the Valet fills empty gear slots from your stash after each run.
 - Fixed: the smith's slot gamble could hand over a unique for a different slot.
 - Valet add-ons from Tobin: slot tags, a ledger that swaps in upgrades by a margin you set, and an eye that ranks gear by one stat.
+- The chore wheel is now Tobin's gadgets: a gadget cabinet in your cottage, with an order bell, a clockwork harvester, a pigeon post and the rest, each named in the end-of-run summary.

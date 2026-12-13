@@ -1,4 +1,4 @@
-// Crops, crab pots and the chore wheel (data/farm.json). No DOM here.
+// Crops, crab pots and Tobin's gadgets (data/farm.json). No DOM here.
 // Time in town is counted in floors cleared: farmTick(s, n) moves it on n.
 // Plots and pots are buildings (data/buildings.json): a plot keeps
 // b.crop = { id, grown } and a pot keeps b.held = { fish, crab }.
@@ -74,8 +74,8 @@ export function farmTick(s, n, rnd = Math.random) {
   return out;
 }
 
-// ---- the chore wheel ----
-// Each spoke is a Tobin upgrade, and switched on or off at the wheel (s.chores[id] === false is off).
+// ---- Tobin's gadgets (ids say "chore" from when this was a chore wheel) ----
+// Each gadget is a Tobin upgrade, switched on or off at the gadget cabinet (s.chores[id] === false is off).
 export const choreOn = (s, id) => has(s, id) && s.chores?.[id] !== false;
 // The route board: where Repeat goes after a run in 'from'. The next dungeon on your
 // route after it, in the road's order, wrapping round; the same one without a route.
@@ -106,11 +106,11 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
       const id = b.crop.id, c = harvest(s, b); got.push(c.name);
       if (choreOn(s, 'chorereplant')) sow(s, b, id);
     }
-    if (got.length) out.push(`The chore wheel: picked ${got.length} crop${got.length > 1 ? 's' : ''}${choreOn(s, 'chorereplant') ? ' and replanted what it could' : ''}.`);
+    if (got.length) out.push(`The harvester picked ${got.length} crop${got.length > 1 ? 's' : ''}${choreOn(s, 'chorereplant') ? ', and the seed drill replanted what it could' : ''}.`);
   }
   if (choreOn(s, 'chorepots')) {
     let n = 0; for (const b of built(s)) if (defOf(b.id).pot && emptyPot(s, b)) n++;
-    if (n) out.push(`The chore wheel: emptied ${n} crab pot${n > 1 ? 's' : ''}.`);
+    if (n) out.push(`The pot winch emptied ${n} crab pot${n > 1 ? 's' : ''}.`);
   }
   // Peg's standing order: top your potions back up to what you carry, out of your gold.
   if (choreOn(s, 'chorerestock')) {
@@ -119,7 +119,7 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
       const cap = D.tuning.potionCap?.[id] ?? 0;
       while ((s.potions[id] || 0) < cap && s.gold >= c.price) { s.potions[id] = (s.potions[id] || 0) + 1; s.gold -= c.price; n++; spent += c.price; }
     }
-    if (n) out.push(`The chore wheel: Peg restocked ${n} of your potions and scrolls for ${spent} gold.`);
+    if (n) out.push(`The order bell rang, and Peg sent up ${n} potions and scrolls for ${spent} gold.`);
   }
   // The pond line: a few casts on worms while you're away, and the Fisher's challenge handed in when it's done.
   if (choreOn(s, 'chorepond') && hasRod(s)) {
@@ -132,19 +132,19 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
     f.bait = bait;
     const c = claimChallenge(s);
     const got = [fish && `${fish} Fish`, rare && `${rare} rare fish for your creel`, junk && `${junk} piece${junk > 1 ? 's' : ''} of junk`].filter(Boolean);
-    out.push(`The chore wheel: the pond line brought in ${got.length > 1 ? `${got.slice(0, -1).join(', ')} and ${got.at(-1)}` : got[0] || 'nothing'}.${c ? ` It handed in the Fisher's challenge for ${c.tokens} token${c.tokens > 1 ? 's' : ''}.` : ''}`);
+    out.push(`The clockwork rod brought in ${got.length > 1 ? `${got.slice(0, -1).join(', ')} and ${got.at(-1)}` : got[0] || 'nothing'}.${c ? ` It handed in the Fisher's challenge for ${c.tokens} token${c.tokens > 1 ? 's' : ''}.` : ''}`);
   }
   const sell = bag.filter(it => sellsItem(s, it, charLevel, better));
   if (sell.length) {
     const ids = new Set(sell.map(it => it.uid)); let gold = 0;
     for (const it of sell) gold += price(it);
     s.stash = s.stash.filter(it => !ids.has(it.uid)); s.gold += gold;
-    out.push(`The chore wheel: sold ${sell.length} item${sell.length > 1 ? 's' : ''} you brought home, for ${gold} gold.`);
+    out.push(`The sorting chute sold ${sell.length} item${sell.length > 1 ? 's' : ''} you brought home, for ${gold} gold.`);
   }
   // Donations: what Ottilie will take without costing you an item or a heap.
   if (choreOn(s, 'choredonate') && museumOpen(s)) {
     const got = ['fish', 'junk', 'beasts'].flatMap(w => donateAll(s, w, charLevel)).filter(Boolean);
-    if (got.length) out.push(`The chore wheel: gave the museum ${got.length === 1 ? got[0].name : `${got.length} new pieces`}.${got.some(x => x.full) ? ' A wing is full!' : got.some(x => x.half) ? ' A wing is half full.' : ''}${got.some(x => x.item) ? ` Ottilie left ${got.find(x => x.item).item.name} in your stash.` : ''}`);
+    if (got.length) out.push(`The curio cart took the museum ${got.length === 1 ? got[0].name : `${got.length} new pieces`}.${got.some(x => x.full) ? ' A wing is full!' : got.some(x => x.half) ? ' A wing is half full.' : ''}${got.some(x => x.item) ? ` Ottilie left ${got.find(x => x.item).item.name} in your stash.` : ''}`);
   }
   // Gambling: gold above the floor goes to the smith, on the slots you picked.
   if (choreOn(s, 'choregamble') && has(s, 'forge')) {
@@ -159,7 +159,7 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
       else { s.stash.pop(); const v = price(it); s.gold += v; sold += v; }
     }
     s.gambling = g;
-    if (n) out.push(`The chore wheel: gambled ${n} time${n > 1 ? 's' : ''} at the smith for ${spent.toLocaleString('en')} gold. ${kept ? `Kept ${kept} upgrade${kept > 1 ? 's' : ''}` : 'No upgrades'}${sold ? `, and sold the rest for ${sold.toLocaleString('en')} gold` : ''}.`);
+    if (n) out.push(`The wager box paid for ${n} gamble${n > 1 ? 's' : ''} at the smith, ${spent.toLocaleString('en')} gold in all. ${kept ? `Kept ${kept} upgrade${kept > 1 ? 's' : ''}` : 'No upgrades'}${sold ? `, and sold the rest for ${sold.toLocaleString('en')} gold` : ''}.`);
   }
   // The valet: fills empty slots from your stash, best first. It never takes off
   // anything you have on, so a slot you've left empty on purpose (the offhand,
@@ -181,7 +181,7 @@ export function clerk(s, { isOpen, cash, refresh }) {
   while (s.claims?.length) { const name = s.claims[0].name, line = cash(0), i = line.indexOf('. ', name.length); if (i >= 0) ups.push(line.slice(i + 2)); }
   if (!took.length && !n) return [];
   const paid = [gold && `${gold.toLocaleString('en')} gold`, xp && `${xp.toLocaleString('en')} XP`].filter(Boolean).join(' and ');
-  return [`The chore wheel: the job clerk ${[n && `cashed in ${n} finished job${n > 1 ? 's' : ''}${paid ? ` for ${paid}` : ''}`, took.length && `took ${took.length} new one${took.length > 1 ? 's' : ''}`].filter(Boolean).join(', and ')}.`, ...ups];
+  return [`The pigeon post ${[n && `cashed in ${n} finished job${n > 1 ? 's' : ''}${paid ? ` for ${paid}` : ''}`, took.length && `took ${took.length} new one${took.length > 1 ? 's' : ''}`].filter(Boolean).join(', and ')}.`, ...ups];
 }
 
 // The valet. Out of the box it only fills empty slots. Tobin's add-ons let it
@@ -221,7 +221,7 @@ export function valet(s) {
   }
   if (swapped.length) tidySets(s);
   const and = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0], out = [];
-  if (put.length) out.push(`The chore wheel: the valet equipped ${and(put)} in ${put.length > 1 ? 'empty slots' : 'an empty slot'}.`);
-  if (swapped.length) out.push(`The chore wheel: the valet swapped in ${and(swapped)}. What came off is in your stash, or in Saved items if a gear set uses it.`);
+  if (put.length) out.push(`The clockwork valet equipped ${and(put)} in ${put.length > 1 ? 'empty slots' : 'an empty slot'}.`);
+  if (swapped.length) out.push(`The clockwork valet swapped in ${and(swapped)}. What came off is in your stash, or in Saved items if a gear set uses it.`);
   return out;
 }

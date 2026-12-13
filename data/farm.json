@@ -1,5 +1,5 @@
 {
-  "note": "Crops, crab pots and the chore wheel. Time in town is counted in floors: every floor you clear in a dungeon, wherever it is, is one tick, so a long run grows things further. Crops grow faster next to Wells, Beehives, Compost Heaps and Greenhouses. Seed costs are paid when you plant.",
+  "note": "Crops, crab pots and Tobin's gadgets. Time in town is counted in floors: every floor you clear in a dungeon, wherever it is, is one tick, so a long run grows things further. Crops grow faster next to Wells, Beehives, Compost Heaps and Greenhouses. Seed costs are paid when you plant.",
   "crops": {
     "turnip": {
       "name": "Turnips",
@@ -151,59 +151,59 @@
   },
   "chores": {
     "chorerestock": {
-      "name": "Restock potions",
-      "desc": "Peg tops your potions and scrolls back up to what you carry into a dungeon, out of your gold."
+      "name": "Order bell",
+      "desc": "Rings at Peg's when you get home, and she sends up potions and scrolls to top you back up to what you carry, out of your gold."
     },
     "choreharvest": {
-      "name": "Harvest",
-      "desc": "Picks every ripe crop when you get home."
+      "name": "Clockwork harvester",
+      "desc": "A little brass harvester that picks every ripe crop when you get home."
     },
     "chorereplant": {
-      "name": "Replant",
+      "name": "Seed drill",
       "desc": "Plants the same crop again after a harvest, if you can pay for the seed."
     },
     "chorepots": {
-      "name": "Empty the crab pots",
-      "desc": "Brings in whatever the crab pots have caught when you get home."
+      "name": "Pot winch",
+      "desc": "Hauls up the crab pots and brings in whatever they've caught when you get home."
     },
     "chorepond": {
-      "name": "Pond line",
-      "desc": "Casts a line in the town pond a few times while you're away, on worms, and hands in the Fisher's challenge when it's done. Needs your rod."
+      "name": "Clockwork rod",
+      "desc": "Casts a line in the town pond a few times while you're away, on worms, and hands in the Fisher's challenge when it's done. Needs your rod to copy."
     },
     "choreclerk": {
-      "name": "Job clerk",
-      "desc": "Takes every job on the board and cashes in the ones you've finished, so their gold and XP land as you get home."
+      "name": "Pigeon post",
+      "desc": "A pigeon that takes every job on the board and cashes in the ones you've finished, so their gold and XP land as you get home."
     },
     "chorevalet": {
-      "name": "Valet",
+      "name": "Clockwork valet",
       "desc": "Equips the best piece from your stash in any slot you have nothing in. It never takes off anything you have equipped, and it leaves the offhand empty under a two-handed weapon."
     },
     "sellnormal": {
-      "name": "Sell plain gear",
-      "desc": "Sells plain (white) gear you bring home, unless it's better than what you have equipped."
+      "name": "Sorting chute",
+      "desc": "Sends plain (white) gear you bring home down a chute to Peg, unless it's better than what you have equipped."
     },
     "sellmagic": {
-      "name": "Sell magic gear",
-      "desc": "Sells magic (blue) gear you bring home, unless it's better than what you have equipped."
+      "name": "Finer chute",
+      "desc": "Lets magic (blue) gear down the chute too, unless it's better than what you have equipped."
     },
     "selllevel": {
-      "name": "Sell old gear",
-      "desc": "Sells any non-unique gear you bring home that's at least 10 item levels below your character level."
+      "name": "Old gear chute",
+      "desc": "Sends any non-unique gear you bring home that's at least 10 item levels below your character level down to Peg."
     },
     "chorecook": {
-      "name": "Cook",
-      "desc": "Has Hilde cook another of any meal you've ticked \"Keep it coming\" on, when it runs out and you have the ingredients."
+      "name": "Dumbwaiter",
+      "desc": "Sends your ingredients down to the tavern, and Hilde cooks another of any meal you've ticked \"Keep it coming\" on when it runs out."
     },
     "choredonate": {
-      "name": "Donate to the museum",
-      "desc": "Gives Ottilie any fish, junk or beast trophy she's missing. Relics and heaps of supplies still wait for you to decide."
+      "name": "Curio cart",
+      "desc": "Wheels any fish, junk or beast trophy Ottilie is missing over to the museum. Relics and heaps of supplies still wait for you to decide."
     },
     "route": {
       "name": "Route board",
       "desc": "Repeat moves on to the next dungeon on your route after each run, instead of going back into the same one."
     },
     "choregamble": {
-      "name": "Gamble at the smith",
+      "name": "Wager box",
       "desc": "Spends gold above your floor at the smith on the slots you pick. Anything better than what you have equipped goes to your stash, and the rest is sold on the spot."
     }
   },
