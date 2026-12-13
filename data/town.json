@@ -1814,6 +1814,13 @@
         "desc": "The chore wheel takes every job on the board and cashes in the finished ones as you get home.",
         "cost": { "contraband":  30, "gold":  2000 }
       },
+      "chorevalet": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Valet spoke",
+        "desc": "The chore wheel equips the best piece from your stash in any slot you have nothing in.",
+        "cost": { "contraband":  25, "gold":  1500 }
+      },
       "sellnormal": {
         "group": "cottage",
         "requires": "chorewheel",

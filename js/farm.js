@@ -7,6 +7,7 @@ import { defOf, workOf, supplyName } from './buildings.js';
 import { donateAll, museumOpen } from './museum.js';
 import { gamble, gamblePrice } from './smith.js';
 import { hasRod, fishOf, catchOne, claimChallenge } from './fishing.js';
+import { slotsFor, twoHanded, rarityRank, equipSlots } from './gear.js';
 
 const F = () => D.farm;
 const built = s => s.buildings || [];
@@ -159,6 +160,20 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
     }
     s.gambling = g;
     if (n) out.push(`The chore wheel: gambled ${n} time${n > 1 ? 's' : ''} at the smith for ${spent.toLocaleString('en')} gold. ${kept ? `Kept ${kept} upgrade${kept > 1 ? 's' : ''}` : 'No upgrades'}${sold ? `, and sold the rest for ${sold.toLocaleString('en')} gold` : ''}.`);
+  }
+  // The valet: fills empty slots from your stash, best first. It never takes off
+  // anything you have on, so a slot you've left empty on purpose (the offhand,
+  // under a two-handed weapon) stays that way.
+  if (choreOn(s, 'chorevalet')) {
+    const put = [];
+    for (const sl of equipSlots()) {
+      if (s.equip[sl] || (sl === 'offhand' && twoHanded(s.equip.weapon))) continue;
+      const best = s.stash.filter(it => slotsFor(it).includes(sl) && !(sl === 'weapon' && twoHanded(it) && s.equip.offhand))
+        .sort((a, b) => rarityRank(b) - rarityRank(a) || (b.ilvl || 0) - (a.ilvl || 0))[0];
+      if (!best) continue;
+      s.equip[sl] = best; s.stash = s.stash.filter(it => it !== best); put.push(best.name);
+    }
+    if (put.length) out.push(`The chore wheel: the valet equipped ${put.length > 1 ? `${put.slice(0, -1).join(', ')} and ${put.at(-1)}` : put[0]} in ${put.length > 1 ? 'empty slots' : 'an empty slot'}.`);
   }
   return out;
 }

@@ -44,7 +44,8 @@ export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null) {
   const weights = Object.fromEntries(order.filter(k => order.indexOf(k) >= order.indexOf(minRarity))
     .map(k => [k, g.rarity[k].weight * (k === 'normal' ? 1 : 1 + luck)]));
   let rarity = weighted(weights);
-  const uniques = Object.keys(g.uniques).filter(id => !g.uniques[id].noDrop && !g.uniques[id].noRandom) // a boss's own unique only drops from it.filter(id => !slot || g.bases[g.uniques[id].base].slot === slot);
+  // A boss's own unique (noRandom) only drops from that boss.
+  const uniques = Object.keys(g.uniques).filter(id => !g.uniques[id].noDrop && !g.uniques[id].noRandom).filter(id => !slot || g.bases[g.uniques[id].base].slot === slot);
   if (rarity === 'unique' && uniques.length) return makeUnique(pick(uniques), ilvl);
   if (rarity === 'unique') rarity = 'rare'; // no unique for that slot yet
   const baseId = pick(Object.keys(g.bases).filter(id => !g.bases[id].noDrop).filter(id => !slot || g.bases[id].slot === slot)), b = g.bases[baseId];

@@ -107,15 +107,13 @@ you already do by hand every trip home.
 |---|---|---|---|---|
 | Restock | C | 25 Ore, 600 gold | Peg tops your potions and scrolls back up to your carry caps, out of your gold. Never buys past the cap | ~2.8 h |
 | Job clerk | D | 30 Contraband, 2,000 gold | Takes every job on the board and cashes in finished ones as you get home, in one summary line plus any level-ups | ~4.0 h |
+| Valet | D | 25 Contraband, 1,500 gold | Fills any empty gear slot with the best piece in your stash (rarest, then highest item level). Never takes anything off, and leaves the offhand empty under a two-handed weapon | ~4.1 h |
 | Pond line | D | 40 Fish, 20 Timber, 1,200 gold | Three casts in the town pond per trip, always on worms so it never eats your bait, and hands in the Fisher's challenge when it's done. Needs the rod | ~4.6 h |
 
 ### Drafts (not built)
 
 Ideas that fit the wheel, roughly in the order I'd build them:
 
-- **Valet (tier F).** Equips anything you bring home that beats what you have on,
-  by the same "better" rule the selling spokes use. Off by default, since it
-  could undo a careful gear set. A safer version only fills empty slots.
 - **Wardrobe (with the route board).** Each stop on the route can name a gear
   set, so Repeat swaps into your gold-find set for the dungeon you farm for gold
   and back into your fighting set for the next one.

@@ -2826,3 +2826,11 @@ The designer's list, all done:
 - **Three new crops.** Sewer Cress (Underways: Sewer Snails and Vegetables),
   Wayfern (Fen: an Escape Scroll) and Frost Melons (Frostfang: lots of
   Vegetables and a little Honey).
+- **Valet (designer decision: empty slots only).** A chore wheel spoke, 25
+  Contraband and 1,500 gold, after the job clerk. Each trip home it fills any
+  empty gear slot from the stash: rarest first, then highest item level. It
+  never takes off anything equipped, so a gear set can't be undone, and it
+  leaves the offhand empty under a two-handed weapon.
+- **Fix: the smith's slot gamble.** Since the boss-uniques commit, a slot
+  gamble that rolled a unique could give one for another slot. The unique pool
+  now filters by slot again.

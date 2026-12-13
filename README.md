@@ -310,3 +310,5 @@ Settled the core design, then built a first playable dungeon run.
 - **Faster.** Long runs and Idle take about a third of the processing they did, mostly from quicker pathfinding for monsters and Auto.
 - **More to find.** Every boss has its own unique now, six more uniques can drop anywhere, elites have four new powers, and three new crops grow in the fields.
 - **Stash limit.** The stash holds 500 pieces; past that, Peg buys the cheapest at the end of a run. If the browser ever runs out of room to save, the game says so.
+- Chore wheel: the Valet fills empty gear slots from your stash after each run.
+- Fixed: the smith's slot gamble could hand over a unique for a different slot.
