@@ -2966,3 +2966,6 @@ The designer's list, all done:
   spread over the last three dungeons. Six meals use old dungeon supplies so they
   never go dead. The dungeon list warns when you're under a dungeon's level.
   Career sim: 21 hours to level 100. See `PROGRESSION_GATES.md`.
+- **Wager box needs Restored Relics (designer decision).** 60 Relics, 12
+  Restored Relics, 30,000 gold, so it lands around the Deepvault (17.8 h in the
+  sim). Void Ingots stay for the level-3 class buildings.

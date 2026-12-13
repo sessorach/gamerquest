@@ -71,7 +71,7 @@ gadget cabinet and its gadgets, then town and class buildings.
 **Update (2026-12-13, farm required):** Tobin's work from the Grove on also
 asks for farm goods. New timings: Repeat 2.6 h, gadget cabinet 3.8 h, valet 4.8 h,
 sorting hatch 4.8 h, finer hatch 7.7 h, old gear hatch 8.0 h, dumbwaiter 10.0 h,
-curio cart 12.6 h, route board 17.3 h, wager box 20.4 h (a quarter of players).
+curio cart 12.6 h, route board 16.5 h, wager box 17.8 h (moved to Restored Relics).
 Hollow Gate cleared at 19.1 h, level 100 at 20.9 h. Details in
 `PROGRESSION_GATES.md`.
 

@@ -1692,7 +1692,7 @@
         "requires": "chorewheel",
         "name": "Wager box",
         "desc": "A locked box the smith empties each time you get home: whatever gold you have above a floor you set goes on gambles, keeping upgrades and selling the rest.",
-        "cost": {"voidshards": 60, "voidingots": 10, "gold": 40000}
+        "cost": { "relics": 60, "restored": 12, "gold": 30000 }
       }
     }
   },

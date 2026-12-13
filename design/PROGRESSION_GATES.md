@@ -128,5 +128,7 @@ Simulated career (`tools/career.py`, median of 30 players) after the change:
 | Level 100 | 20.9 | 100 |
 
 The whole career went from 19.0 to about 21 hours, inside the 20–30 hour target.
-The wager box (needs Void Ingots) is the last thing bought, by about a quarter of
-simulated players before level 100.
+The wager box first needed Void Ingots and only a quarter of players got it
+before level 100. It now needs Restored Relics (designer decision), and lands
+at about 17.8 hours, just after the Deepvault. Void Ingots are kept for the
+level-3 class buildings.
