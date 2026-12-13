@@ -234,3 +234,6 @@ yet; revisit after the automation schedule settles.
 - A sawmill and smelter that turn Timber and Ore into Planks and Ingots for
   higher-tier buildings.
 - Crop and pot sprites are placeholders.
+- **Valet's eye, second stat (on hold, designer agreed).** A tie-break stat
+  after the first. Held until the valet weighs whole outfits rather than one
+  slot at a time, since one stat already covers gold or magic-find farming.
