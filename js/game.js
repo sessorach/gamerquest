@@ -1963,7 +1963,7 @@ export function endRun(kind) {
     const cheap = s.stash.filter(it => it.rarity !== 'unique').sort((a, b) => sellPrice(a) - sellPrice(b)).slice(0, over), ids = new Set(cheap.map(it => it.uid));
     const gold = cheap.reduce((a, it) => a + sellPrice(it), 0);
     s.stash = s.stash.filter(it => !ids.has(it.uid)); s.gold += gold;
-    r.townLines.push(`Your stash holds ${D.tuning.stashMax} pieces, so Peg bought the ${cheap.length} worth least for ${gold.toLocaleString('en')} gold.`);
+    r.townLines.push(`There's room for ${D.tuning.stashMax} pieces in your stash, so Peg bought the ${cheap.length} worth least for ${gold.toLocaleString('en')} gold.`);
   }
   writeSave(s);
   G.onEnd(kind);
