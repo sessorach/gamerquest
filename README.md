@@ -316,3 +316,4 @@ Settled the core design, then built a first playable dungeon run.
 - The chore wheel is now Tobin's gadgets: a gadget cabinet in your cottage, with an order bell, a clockwork harvester, a pigeon post and the rest, each named in the end-of-run summary.
 - Tobin's gadgets stand in town where they work, each with its own sprite, and the gadget cabinet splits them into three tabs.
 - Tobin tells you what each gadget does, and where it is, when you buy it.
+- Tobin's workshop only shows what you can work towards now, and what you've built moves to a Built tab. The Build bar hides buildings that aren't open yet.

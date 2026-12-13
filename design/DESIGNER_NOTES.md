@@ -2887,3 +2887,10 @@ The designer's list, all done:
 - **Central control:** the Gadget cabinet in your cottage is the one place to
   switch every gadget on or off and set the Valet, Route board and Gambling
   options. The sprites in town are only for show.
+- **Tobin's page decluttered (designer request).** Each tab only shows what
+  you could work towards now: anything needing a supply from a dungeon you
+  can't get into (and you don't already have enough of) is hidden, with one
+  line saying how many more ideas he has and which dungeon starts them. What
+  you've built leaves its tab for a new **Built** tab, listed one line each by
+  group (a class building's lot once, at its highest level). The Build bar
+  likewise drops buildings that aren't open yet for "+N more later".

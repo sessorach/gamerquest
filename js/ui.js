@@ -888,7 +888,7 @@ function guideHtml() {
       `Tobin also makes gadgets for a cabinet in your cottage. Each one gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork harvester and a seed drill pick and replant your crops, and a pot winch empties the crab pots. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting chutes sell gear you've brought home that's no better than what you have equipped. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk into the cabinet to switch gadgets on or off.`])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
-      `Tobin's workshop has four tabs. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has deeds and the like, and Your cottage has storage, sorting and gear sets. Whatever needs a supply from a dungeon you can't reach yet is listed under Later, and a green edge marks anything you can afford right now.`,
+      `Tobin's workshop has four tabs of things to build. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has deeds and the like, and Your cottage has storage, sorting, gear sets and gadgets. Each tab only shows what you can get the supplies for now; a line at the bottom says how many more ideas he has for later. A green edge marks anything you can afford right now, and once something's built it moves to the Built tab.`,
       `For everything else, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town. Your buildings go in the fields south of town, where trees and a pond get in the way. Tobin sells deeds to more land further south.`,
       `Most field buildings give every run a small bonus. Each Training Dummy adds 0.5% XP, each Money Changer 0.5% gold, each Scavenger's Shed 1% supplies and each Charm Seller 0.5% magic find. With Bait Pits you meet more monsters on every floor, and with Trophy Walls more elite packs. Gardens and the Herbalist brew potions every few trips home. A few one-of-a-kind buildings change how you play, like the Training Yard, which gives your benched classes some XP.`,
       `Where you put a building matters. What stands on the eight tiles around it changes how well it works: a Lantern helps anything, a Well speeds up gardens, and most bonus buildings help one other kind. Two of the same side by side work a little worse, and each copy costs more than the last, so a good field mixes things up. While you're placing one, the map shows how well it would work there.`,
@@ -1149,20 +1149,31 @@ function carpenterHtml() {
     return g === 'landmark' ? list.sort(([, a], [, b]) => tier(a) - tier(b) || size(a) - size(b)) : list; };
   // One tab per group; each says how many things in it you could build right now.
   const ready = g => inGroup(g).filter(([id, u]) => !hasUpgrade(s, id) && !(u.requires && !hasUpgrade(s, u.requires)) && canPayFor(s, u.cost)).length;
-  if (!C.groups[carpTab]) carpTab = Object.keys(C.groups)[0];
-  const tabs = `<div class="chips tabs">${Object.entries(C.groups).map(([g, name]) => `<button class="chip ${carpTab === g ? 'on' : ''}" data-ctab="${esc(g)}">${esc(name)}${ready(g) ? ` <span class="good">${ready(g)}</span>` : ''}</button>`).join('')}</div>`;
+  // What you've built leaves its tab for the Built tab, so each tab only holds what's left to do.
+  // A lot counts once, at the highest level you've built.
+  const nextLevel = id => { const base = id.replace(/[23]$/, ''), n = /[23]$/.test(id) ? +id.at(-1) : 1; return base + (n + 1); };
+  const built = Object.entries(U).filter(([id, u]) => hasUpgrade(s, id) && (u.group !== 'landmark' || !(U[nextLevel(id)] && hasUpgrade(s, nextLevel(id)))));
+  const tabList = [...Object.entries(C.groups), ['built', 'Built']];
+  if (!tabList.some(([g]) => g === carpTab)) carpTab = tabList[0][0];
+  const tabs = `<div class="chips tabs">${tabList.map(([g, name]) => `<button class="chip ${carpTab === g ? 'on' : ''}" data-ctab="${esc(g)}">${esc(name)}${g === 'built' ? ` <span class="muted">${built.length}</span>` : ready(g) ? ` <span class="good">${ready(g)}</span>` : ''}</button>`).join('')}</div>`;
   // Every tab's panel is there; only the picked one shows.
   // In town splits in two: lots that bring a new class (not built yet), then bonuses for the classes you have.
   const isNew = ([id]) => !/[23]$/.test(id) && !hasUpgrade(s, id) && lotBrings(id);
   // Anything that needs a supply from a dungeon you can't get into yet goes below a line, at the end.
-  const reach = ([id, u]) => hasUpgrade(s, id) || Object.keys(u.cost).every(k => k === 'gold' || !D.buildings.supplies[k]?.dungeon || dungeonOpen(s, D.buildings.supplies[k]?.dungeon));
-  const laterNote = list => { const dn = [...new Set(list.flatMap(([, u]) => Object.keys(u.cost).filter(k => k !== 'gold').map(k => D.buildings.supplies[k]?.dungeon)).filter(d => d && !dungeonOpen(s, d)))];
-    return `<div class="qsep"><span>Later</span></div><p class="muted small">These need supplies from dungeons you can't get into yet: ${esc(dn.map(d => D.dungeons[d].name).join(', '))}.</p>`; };
+  // A supply counts if its dungeon is open to you, or you already have enough of it.
+  const reach = ([id, u]) => hasUpgrade(s, id) || Object.entries(u.cost).every(([k, n]) => k === 'gold' || !D.buildings.supplies[k]?.dungeon || dungeonOpen(s, D.buildings.supplies[k]?.dungeon) || have(k) >= n);
+  // Those stay hidden: one line says how many, and which dungeon opens the first of them.
+  const laterNote = list => { const dn = [...new Set(list.flatMap(([, u]) => Object.keys(u.cost).filter(k => k !== 'gold').map(k => D.buildings.supplies[k]?.dungeon)).filter(d => d && !dungeonOpen(s, d)))]
+      .sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    return `<p class="muted small qlater">Tobin has ${list.length} more idea${list.length > 1 ? 's' : ''} here for later, starting with supplies from ${esc(D.dungeons[dn[0]]?.name || 'deeper dungeons')}.</p>`; };
   const body = g => {
-    const all = inGroup(g), list = all.filter(reach), later = all.filter(e => !reach(e));
-    const tail = later.length ? laterNote(later) + (g === 'landmark' ? `<div class="qgrid">${later.map(row).join('')}</div>` : tree(later)) : '';
-    if (g !== 'landmark') return tree(list) + tail;
+    if (g === 'built') return builtHtml();
+    const all = inGroup(g).filter(([id]) => !hasUpgrade(s, id)), list = all.filter(reach), later = all.filter(e => !reach(e));
+    const tail = later.length ? laterNote(later) : '';
+    const empty = list.length ? '' : '<p class="muted small">Nothing left to build here for now.</p>';
+    if (g !== 'landmark') return empty + tree(list) + tail;
     const fresh = list.filter(isNew), rest = list.filter(e => !isNew(e));
+    if (!list.length) return empty + tail;
     return `<div class="carpnote small"><b>New classes come from these.</b> Each one brings a teacher to town with a quest for the next dungeon, and the quest gives you the class. They're in the order you'll reach them, so once you have the supplies, this is the next thing to build.</div>
       ${fresh.length ? `<h3 class="qhead">New classes</h3><div class="qgrid">${fresh.map(row).join('')}</div>` : ''}
       ${rest.length ? `<h3 class="qhead">For the classes you have</h3><p class="muted small">Each gives a small bonus while it stands. Building them up gives more, and their third level leads to a class's capstone.</p><div class="qgrid">${rest.map(row).join('')}</div>` : ''}${tail}`;
@@ -1184,7 +1195,12 @@ function carpenterHtml() {
         return `${i ? `<p class="muted small qafter">↓ After the ${esc(after.join(' or the '))}</p>` : ''}<div class="qgrid">${r.map(row).join('')}</div>`;
       }).join('');
   };
-  const groups = `${tabs}${Object.keys(C.groups).map(g => `<div class="tabbody" ${g === carpTab ? '' : 'hidden'}>${body(g)}</div>`).join('')}`;
+  // The Built tab: everything you've had Tobin make, by tab, one line each.
+  const builtHtml = () => !built.length ? '<p class="muted small">Nothing yet.</p>' : Object.entries(C.groups).map(([g, name]) => {
+    const mine = built.filter(([, u]) => u.group === g);
+    return mine.length ? `<h3 class="qhead">${esc(name)}</h3><ul class="builtlist">${mine.map(([id, u]) => { const lvl = u.group === 'landmark' ? (/[23]$/.test(id) ? +id.at(-1) : 1) : 0;
+      return `<li><b>✓ ${esc(lvl > 1 ? u.name.split(',')[0] : u.name)}</b>${lvl ? ` <span class="muted small">level ${lvl} of 3</span>` : ''} <span class="muted small">${esc(u.desc)}</span></li>`; }).join('')}</ul>` : ''; }).join('');
+  const groups = `${tabs}${tabList.map(([g]) => `<div class="tabbody" ${g === carpTab ? '' : 'hidden'}>${body(g)}</div>`).join('')}`;
   return `<p class="muted small">"Bring me the makings and I'll build it. Your cottage could do with some help, I'd say. I've seen it."</p>
     ${groups}
     <p class="muted small">Tobin builds for the town too: press Build${touchy ? '' : ' (<kbd>B</kbd>)'} outside to put up buildings on the grass.</p>`;
@@ -2308,7 +2324,7 @@ function buildBarHtml() {
     return `${head}<div class="bldline"><span class="grow"><b>${esc(d.name)}.</b> ${esc(buildingStatus(b))}<br><span class="muted small">${esc(d.desc)}</span></span>
       <button class="chip" data-bldmove="${b.uid}">Move</button><button class="chip" data-blddown="${b.uid}">Take down <span class="muted">(get back ${esc(costText(refundOf(s, b.uid)))})</span></button><button class="chip" data-bldcancel="1">Close</button></div>`;
   }
-  // Tabs by what a building does. Ones you can't build yet still show, greyed, with when they come.
+  // Tabs by what a building does. Ones you can't build yet are left out, with a count at the end.
   const open = new Set(available(s).map(([id]) => id)), all = Object.entries(D.buildings.buildings);
   const counts = Object.fromEntries(Object.keys(BLD_GROUPS).map(g => [g, all.filter(([id, d]) => bldGroup(d) === g && open.has(id) && !atMax(s, id) && canAfford(s, id)).length]));
   if (!BLD_GROUPS[bldTab]) bldTab = 'run';
@@ -2322,7 +2338,7 @@ function buildBarHtml() {
   };
   const mine = all.filter(([, d]) => bldGroup(d) === bldTab), now = mine.filter(([id]) => open.has(id)), later = mine.filter(([id]) => !open.has(id));
   return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. ${tap} one you've built to move it or take it down. The town works each time you come home from a run.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div>
-    ${tabs}<p class="muted small bldabout">${BLD_ABOUT[bldTab]}</p><div class="bldlist">${now.map(tile).join('')}${later.length ? `<span class="bldsep"></span>${later.map(tile).join('')}` : ''}</div>`;
+    ${tabs}<p class="muted small bldabout">${BLD_ABOUT[bldTab]}</p><div class="bldlist">${now.map(tile).join('')}${later.length ? `<span class="muted small bldmore">+${later.length} more later</span>` : ''}</div>`;
 }
 
 // What the map draws in build mode: where it can go, the one in your hand, and
