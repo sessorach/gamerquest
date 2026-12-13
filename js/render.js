@@ -6,6 +6,7 @@ import { D, STAMP } from './data.js';
 import { G, DIRS, abilityPath, monAt, aimed, targetsFor, shotLine } from './game.js';
 import { WALL, BUSH, WATER } from './map.js';
 import { ripe, potCount, cropOf } from './farm.js';
+import { fill as storeFill } from './factory.js';
 
 export const view = { ts: 32, ox: 0, oy: 0 };
 
@@ -532,7 +533,16 @@ export function renderTown(cv, t, now = performance.now()) {
     }
     if (d.pot && potCount(b) > 0) sprite(D.fishing.fishIcon, '#a8e0f0', b.x + 0.4, b.y - 0.15, ts * 0.5, '>');
     // Movers show which way they face: a small arrow on the edge they put things out of.
-    if (d.thresher || d.hopper) arrow(b.x, b.y, b.dir ?? 1, '#f0a040');
+    if (d.thresher || d.hopper || d.converts || d.makes) arrow(b.x, b.y, b.dir ?? 1, '#f0a040');
+    // The input and output trackers: a blue bar for what's waiting to go in, an orange
+    // one for what's waiting to go out, along the bottom of the tile.
+    const fl = storeFill(b);
+    if (fl.in != null || fl.out != null) {
+      const [px, py] = at(b.x, b.y), bh = Math.max(2, ts * 0.08), y0 = py + ts - bh - 1;
+      const bar = (x0, w, f, c) => { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(x0, y0, w, bh); if (f > 0) { ctx.fillStyle = c; ctx.fillRect(x0, y0, Math.max(1, w * f), bh); } };
+      if (fl.in != null && fl.out != null) { const w = (ts - 6) / 2; bar(px + 2, w, fl.in, '#6eaaf0'); bar(px + 4 + w, w, fl.out, '#f0a040'); }
+      else bar(px + 2, ts - 4, fl.in ?? fl.out, fl.in != null ? '#6eaaf0' : '#f0a040');
+    }
     // Goods sitting in a farm building's store, waiting to be taken or carried on.
     const [k] = Object.keys(b.out || {}).filter(k => b.out[k] > 0);
     if (k && !d.bin) { const sup = D.buildings.supplies[k], icon = sup?.icon || D.sprites.consumables?.[k];

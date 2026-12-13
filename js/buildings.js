@@ -179,7 +179,7 @@ const nextUid = s => Math.max(uids, ...built(s).map(b => b.uid || 0)) + 1;
 // Facing, for buildings you aim (Threshers, Hoppers): 0 up, 1 right, 2 down, 3 left.
 export const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 export const DIR_NAMES = ['up', 'right', 'down', 'left'];
-export const aimed = id => { const d = defOf(id); return !!(d?.thresher || d?.hopper); };
+export const aimed = id => { const d = defOf(id); return !!(d?.thresher || d?.hopper || d?.converts || d?.makes); };
 export const dirOf = b => b.dir ?? 1;
 export function build(s, id, x, y, dir = 1) {
   const d = defOf(id);
@@ -203,6 +203,7 @@ export function reachOf(id, x, y, dir = 1) {
   const d = defOf(id), ring8 = ring(x, y), [dx, dy] = DIRS[dir];
   if (d.thresher) return { pick: ring8.filter(([ax, ay]) => !(ax === x + dx && ay === y + dy)), to: [[x + dx, y + dy]] };
   if (d.hopper) return { from: [[x - dx, y - dy]], to: [[x + dx, y + dy]] };
+  if (d.converts || d.makes) return { to: [[x + dx, y + dy]], ...(d.boosts ? { help: ring8 } : {}) };
   if (d.boosts) return { help: ring8 };
   return {};
 }
@@ -224,8 +225,14 @@ export function takeDown(s, uid) {
   const top = built(s).filter(x => x.id === b.id && x.paid).sort((x, y) => total(y) - total(x))[0];
   if (top && top !== b && b.paid) [top.paid, b.paid] = [b.paid, top.paid];
   for (const [k, n] of Object.entries(b.paid || defOf(b.id).cost)) { if (k === 'gold') s.gold += n; else s.supplies[k] = (s.supplies[k] || 0) + n; }
+  // Whatever was inside it, input or output, goes to your supplies.
+  const inside = {};
+  for (const store of [b.in, b.out, b.held]) for (const [k, n] of Object.entries(store || {})) if (n > 0) {
+    if (D.items.consumables[k]) s.potions[k] = (s.potions[k] || 0) + n; else s.supplies[k] = (s.supplies[k] || 0) + n;
+    inside[k] = (inside[k] || 0) + n;
+  }
   s.buildings = built(s).filter(x => x !== b);
-  return true;
+  return { inside };
 }
 
 // ---- the town at work ----

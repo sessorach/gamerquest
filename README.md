@@ -324,3 +324,4 @@ Settled the core design, then built a first playable dungeon run.
 - The farm factory: everything in the fields runs on dungeon floors. Buildings keep what they make until you take it or a Hopper carries it on, workshops work on what's loaded into them, Threshers pick and replant crops, and a Shipping Bin sells what goes in it.
 - The Clockwork harvester, Seed drill and Pot winch are retired: Threshers and Hoppers automate the farm now. If you'd bought them, you get your Heartwood, Contraband and gold back.
 - Threshers and Hoppers now face a way: press R or Turn to aim them. Build mode lights up the tiles a building reaches (blue in, orange out, green boosted).
+- Farm buildings have an input and an output: each one puts what it makes into the building it faces. New Storehouse, Toolworks, Preserver and Pie Oven; chains can now meet at multi-input workshops.

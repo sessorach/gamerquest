@@ -1701,7 +1701,7 @@
       },
       "deed1": {"name": "Footbridge over the brook", "cost": {"timber": 30, "scrap": 20, "gold": 500}, "group": "town", "desc": "Tobin bridges the brook east of your first field. The meadow on the far side is yours to build on."},
       "deed2": {"name": "Clear the hedgerow", "cost": {"heartwood": 25, "planks": 12, "gold": 2500}, "requires": "deed1", "group": "town", "desc": "Grubs out a gap in the hedge below your first field, and the field behind it opens up."},
-      "deed3": {"name": "Drain the bottom field", "cost": {"ingots": 20, "contraband": 30, "gold": 8000}, "requires": "deed2", "group": "town", "desc": "Digs drains through the boggy field in the far corner, past the gap in the east hedge. It's the last land south of town."},
+      "deed3": {"name": "Drain the bottom field", "cost": {"ingots": 20, "tools": 6, "contraband": 30, "gold": 8000}, "requires": "deed2", "group": "town", "desc": "Digs drains through the boggy field in the far corner, past the gap in the east hedge. It's the last land south of town."},
       "enchanter": {
         "name": "Enchanter's bench",
         "cost": {

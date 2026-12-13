@@ -2936,3 +2936,13 @@ The designer's list, all done:
   building in hand, picked or under the mouse lights up what it reaches: blue for
   picked/taken from, orange for put into, green for what a helper boosts. Old saves
   aim existing movers at the neighbour most likely to take their goods.
+- **Input and output on every factory building (designer direction).** Workshops,
+  makers and Threshers face a way and, each floor, put their output into the building
+  they face if it takes it (workshop input, Hopper, Crate, Storehouse, Bin). Hoppers
+  hold a few goods and move them a step a floor, taking from behind (crates and crab
+  pots included). New: the Storehouse (sends goods straight to supplies), and
+  multi-input workshops where chains meet: Toolworks (Planks + Ingots -> Tools),
+  Preserver (Vegetables + Honey -> Preserves) and Pie Oven (Flour + Eggs + Preserves
+  -> Pies). Tools go into the Pie Oven and the bottom-field deed. Map tiles show a blue
+  input bar and an orange output bar. Taking a building down gives its contents back.
+  Old saves aim existing workshops and makers at their most useful neighbour.

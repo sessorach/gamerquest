@@ -342,9 +342,10 @@
     "deed1": "Bridge is in. Mind the third plank. The meadow over the brook is yours."
   },
   "factory": {
-    "note": "Every farm building's store holds up to outCap things; a workshop's hopper holds up to inBatches batches of each input.",
+    "note": "Every farm building's store holds up to outCap things; a workshop's input holds up to inBatches batches of each input. Each floor a building puts up to push things into the building it faces.",
     "outCap": 12,
-    "inBatches": 3
+    "inBatches": 3,
+    "push": 6
   },
   "ship": {
     "wheat": 3,
@@ -364,6 +365,9 @@
     "snail": 4,
     "firesalt": 6,
     "health": 12,
-    "mana": 15
+    "mana": 15,
+    "tools": 30,
+    "preserves": 14,
+    "pie": 40
   }
 }

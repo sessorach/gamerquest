@@ -1,15 +1,16 @@
 // The farm factory. No DOM here.
 // Everything in the fields runs on the town clock, one dungeon floor at a time, so
-// buildings work on a shared schedule. Makers and workshops keep what they make in
-// their own little store (b.out) until you walk in and take it, or a Hopper carries
-// it on. Workshops take their inputs from their own hopper (b.in), which you fill by
-// walking in with the goods, or which a Thresher or Hopper next door fills for you.
+// buildings work on a shared schedule. Every building that handles goods has an input
+// (b.in, for workshops) and an output (b.out). Each floor, anything that makes goods
+// puts its output into the building it faces, if that building takes them:
 //
-//   Crop Plot --(Thresher)--> Mill --(Hopper)--> Bakery --(Hopper)--> Shipping Bin
+//   plots -> Thresher -> Mill -> Bakery -> Shipping Bin    (each facing the next)
 //
-// Movers are aimed. A Thresher picks the plots around it and puts what it picked into
-// the one tile it faces; a Hopper takes from the tile behind it and puts into the tile
-// in front. So where a mover stands, and which way it faces, is the puzzle.
+// Workshops take what they need into their input; a Storage Crate holds goods; a
+// Storehouse sends them straight to your supplies; a Shipping Bin sells them. A Hopper
+// takes from the building behind it, holds a few, and puts them into the one in front,
+// so it can pull from a crate or a crab pot, or bridge a gap. A workshop that needs two
+// or three things is where chains meet. You can always walk in and do it by hand.
 import { D } from './data.js';
 import { defOf, workOf, supplyName, DIRS, dirOf } from './buildings.js';
 
@@ -34,26 +35,34 @@ export function room(s, b, k) {
   const d = defOf(b.id);
   if (d.converts) { const need = d.converts.in[k]; return need ? Math.max(0, need * BATCHES() - (b.in?.[k] || 0)) : 0; }
   if (d.crate) return Math.max(0, d.crate - total(b.out));
+  if (d.hopper) return Math.max(0, d.hopper - total(b.out));
   if (d.bin) return shipPrice(k) > 0 ? Infinity : 0;
+  if (d.store) return Infinity;
   return 0;
 }
+// Goods into your own supplies, or potions onto the shelf.
+export function toSupplies(s, k, n) { if (isPotion(k)) s.potions[k] = (s.potions[k] || 0) + n; else (s.supplies ||= {})[k] = (s.supplies[k] || 0) + n; }
 function put(b, store, k, n) { const o = (b[store] ||= {}); o[k] = (o[k] || 0) + n; }
 function takeOut(b, k, n) { b.out[k] -= n; if (b.out[k] <= 0) delete b.out[k]; }
 export const shipPrice = k => F().ship?.[k] || 0;
 // What can take goods: workshops that use them, crates, and the bin (which sells them).
-const RANK = b => { const d = defOf(b.id); return d.converts ? 0 : d.crate ? 1 : d.bin ? 2 : 9; }; // 9: takes nothing
-function pushFrom(s, from, src, cap) {
+export const takes = b => { const d = b && defOf(b.id); return !!d && !!(d.converts || d.crate || d.bin || d.store || d.hopper); };
+const PUSH = d => d.thresher || d.hopper || d.push || F().factory?.push || 6;
+// Put up to cap of src's output into the building it faces. stored counts what went
+// to your supplies through a Storehouse, for the run summary.
+function pushFrom(s, src, cap, stored) {
   let moved = 0;
-  const t0 = front(s, from), takers = t0 && RANK(t0) < 9 && t0 !== src ? [t0] : [];
-  for (const [k, n0] of Object.entries(src.out || {})) {
-    let n = n0;
-    for (const t of takers) {
-      if (moved >= cap || n <= 0) break;
-      const m = Math.min(n, room(s, t, k), cap - moved);
-      if (m <= 0) continue;
-      takeOut(src, k, m); n -= m; moved += m;
-      if (defOf(t.id).converts) put(t, 'in', k, m); else put(t, 'out', k, m);
-    }
+  const t = front(s, src);
+  if (!t || !takes(t)) return 0;
+  const td = defOf(t.id);
+  for (const [k, n] of Object.entries(src.out || {})) {
+    if (moved >= cap) break;
+    const m = Math.min(n, room(s, t, k), cap - moved);
+    if (m <= 0) continue;
+    takeOut(src, k, m); moved += m;
+    if (td.converts) put(t, 'in', k, m);
+    else if (td.store) { toSupplies(s, k, m); if (stored) stored[k] = (stored[k] || 0) + m; }
+    else put(t, 'out', k, m);
   }
   return moved;
 }
@@ -89,22 +98,8 @@ export function factoryFloor(s) {
         p.crop = { id, grown: 0 };
       }
     }
-    pushFrom(s, t, t, d.thresher);
   }
-  // Hoppers carry from anything next to them that has a store (makers, workshops,
-  // threshers, crab pots) to anything next to them that takes it.
-  for (const h of list.filter(b => defOf(b.id).hopper)) {
-    let left = defOf(h.id).hopper;
-    for (const src of [behind(s, h)].filter(Boolean)) {
-      const sd = defOf(src.id);
-      if (sd.pot && src.held) { src.out = { ...(src.held.fish ? { fish: src.held.fish } : {}), ...(src.held.crab ? { crab: src.held.crab } : {}) }; src.held = null; }
-      if (!(sd.makes || sd.converts || sd.thresher || sd.pot) || !total(src.out)) continue;
-      left -= pushFrom(s, h, src, left);
-      if (sd.pot && total(src.out)) { src.held = { fish: src.out.fish || 0, crab: src.out.crab || 0 }; } // what didn't fit goes back in the pot
-      if (sd.pot) src.out = {};
-    }
-  }
-  // Workshops work through their hoppers.
+  // Workshops work through what's in their input.
   for (const b of list) {
     const d = defOf(b.id), c = d.converts;
     if (!c) continue;
@@ -117,13 +112,33 @@ export function factoryFloor(s) {
       for (const [k, n] of Object.entries(c.out)) { put(b, 'out', k, n); made[k] = (made[k] || 0) + n; }
     }
   }
+  // Everything that makes goods puts them into the building it faces.
+  const stored = {};
+  for (const b of list) { const d = defOf(b.id); if ((d.makes || d.converts || d.thresher) && total(b.out)) pushFrom(s, b, PUSH(d), stored); }
+  // Hoppers pass on what they hold, then take from the building behind them (a crate,
+  // a crab pot, anything with goods waiting). One step a floor, like a belt.
+  for (const h of list.filter(b => defOf(b.id).hopper)) {
+    const cap = defOf(h.id).hopper;
+    pushFrom(s, h, cap, stored);
+    const src = behind(s, h);
+    if (!src) continue;
+    const sd = defOf(src.id);
+    if (sd.pot && src.held) { src.out = { ...(src.held.fish ? { fish: src.held.fish } : {}), ...(src.held.crab ? { crab: src.held.crab } : {}) }; src.held = null; }
+    if ((sd.makes || sd.converts || sd.thresher || sd.pot || sd.crate || sd.hopper) && total(src.out)) {
+      for (const [k, n] of Object.entries(src.out)) {
+        const m = Math.min(n, room(s, h, k)); if (m <= 0) continue;
+        takeOut(src, k, m); put(h, 'out', k, m);
+      }
+    }
+    if (sd.pot) { if (total(src.out)) src.held = { fish: src.out.fish || 0, crab: src.out.crab || 0 }; src.out = {}; } // what didn't fit goes back in the pot
+  }
   // Shipping bins sell what's in them.
   for (const b of list.filter(b => defOf(b.id).bin)) {
     for (const [k, n] of Object.entries(b.out || {})) gold += n * shipPrice(k);
     b.out = {};
   }
   if (gold) { s.gold += gold; (s.farm ||= {}).shipped = (s.farm.shipped || 0) + gold; }
-  return { gold, made };
+  return { gold, made, stored };
 }
 
 // ---- you, walking in ----
@@ -131,9 +146,7 @@ export function factoryFloor(s) {
 // Take everything out of a building's store into your supplies (or onto the shelf, for potions).
 export function collect(s, b) {
   const got = { ...(b.out || {}) };
-  for (const [k, n] of Object.entries(got)) {
-    if (isPotion(k)) s.potions[k] = (s.potions[k] || 0) + n; else (s.supplies ||= {})[k] = (s.supplies[k] || 0) + n;
-  }
+  for (const [k, n] of Object.entries(got)) toSupplies(s, k, n);
   b.out = {};
   return got;
 }
@@ -150,7 +163,7 @@ export function load(s, b) {
 // Walking into a factory building: take its goods, and top up its inputs. Returns a line, or null.
 export function tend(s, b) {
   const d = defOf(b.id);
-  if (!(d.makes || d.converts || d.thresher || d.crate)) return null;
+  if (!(d.makes || d.converts || d.thresher || d.crate || d.hopper)) return null;
   const got = collect(s, b), fed = load(s, b), parts = [];
   if (Object.keys(got).length) parts.push(`You take out ${listText(got)}.`);
   if (Object.keys(fed).length) parts.push(`You load in ${listText(fed)}.`);
@@ -173,4 +186,11 @@ export function mark(s, b) {
   if (d.converts && !Object.entries(d.converts.in).every(([k, n]) => (b.in?.[k] || 0) >= n)) return '?';
   return '';
 }
-export const storeText = b => [b.in && total(b.in) ? `Waiting to go in: ${listText(b.in)}.` : '', b.out && total(b.out) ? `Ready to take: ${listText(b.out)}.` : ''].filter(Boolean).join(' ');
+export const storeText = b => [b.in && total(b.in) ? `Input: ${listText(b.in)}.` : '', b.out && total(b.out) ? `Output: ${listText(b.out)}.` : ''].filter(Boolean).join(' ');
+// How full a building's input and output are, 0 to 1, for the little bars on the map.
+export function fill(b) {
+  const d = defOf(b.id);
+  const inCap = d.converts ? Object.values(d.converts.in).reduce((a, n) => a + n * BATCHES(), 0) : 0;
+  const outCap = d.crate || d.hopper || ((d.makes || d.converts) ? OUT_CAP() : d.thresher ? OUT_CAP() * 2 : 0);
+  return { in: inCap ? Math.min(1, total(b.in) / inCap) : null, out: outCap ? Math.min(1, total(b.out) / outCap) : null };
+}

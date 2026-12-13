@@ -202,6 +202,19 @@
       },
       "needs": "tavern2",
       "desc": "A bit of everything. You'll need a lie down afterwards."
+    },
+    "piesupper": {
+      "name": "Pie Supper",
+      "cost": {
+        "pie": 2,
+        "veg": 1
+      },
+      "runs": 4,
+      "run": {
+        "goldFind": 0.05,
+        "xpFind": 0.05
+      },
+      "desc": "Two of your own pies and something green so Hilde can call it balanced."
     }
   },
   "special": {
