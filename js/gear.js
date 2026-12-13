@@ -16,7 +16,7 @@ export const unarmedDamage = () => [...D.items.unarmed.damage];
 // Rarity as a number: normal 0, magic 1, rare 2, unique 3.
 export const rarityRank = it => Object.keys(D.gear.rarity).indexOf(typeof it === 'string' ? it : it.rarity);
 // Better than what's equipped in a slot it fits: rarer, or as rare with a higher item level.
-// A rough rule, for the sorting chutes and the wager box.
+// A rough rule, for the sorting hatches and the wager box.
 export const betterThanEquipped = (s, it) => slotsFor(it).some(sl => { const e = s.equip[sl];
   return !e || rarityRank(it) > rarityRank(e) || (rarityRank(it) === rarityRank(e) && it.ilvl > (e.ilvl || 0)); });
 export const slotsFor = it => it.slot === 'weapon' && !twoHanded(it) ? ['weapon', 'offhand'] : it.slot === 'ring' ? ['ring', 'ring2'] : [it.slot];

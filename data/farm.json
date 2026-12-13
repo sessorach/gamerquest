@@ -224,8 +224,8 @@
       "group": "gear"
     },
     "sellnormal": {
-      "name": "Sorting chute",
-      "desc": "Sends plain (white) gear you bring home down a chute to Peg, unless it's better than what you have equipped.",
+      "name": "Sorting hatch",
+      "desc": "Sends plain (white) gear you bring home through a hatch to Peg, unless it's better than what you have equipped.",
       "icon": "px:chute",
       "color": "#a08060",
       "at": {
@@ -236,8 +236,8 @@
       "group": "gear"
     },
     "sellmagic": {
-      "name": "Finer chute",
-      "desc": "Lets magic (blue) gear down the chute too, unless it's better than what you have equipped.",
+      "name": "Finer hatch",
+      "desc": "Lets magic (blue) gear through the hatch too, unless it's better than what you have equipped.",
       "icon": "px:chute",
       "color": "#7aa0e0",
       "at": {
@@ -248,7 +248,7 @@
       "group": "gear"
     },
     "selllevel": {
-      "name": "Old gear chute",
+      "name": "Old gear hatch",
       "desc": "Sends any non-unique gear you bring home that's at least 10 item levels below your character level down to Peg.",
       "icon": "px:chute",
       "color": "#a08060",
@@ -316,7 +316,7 @@
   "pond": {
     "casts": 3
   },
-  "gadgetNote": "Each gadget's icon and where it stands in town ('at': next to a place, a fixed tile, or near your first building of a kind). Gadgets that share a spot (the three chutes) draw once, the last one you have.",
+  "gadgetNote": "Each gadget's icon and where it stands in town ('at': next to a place, a fixed tile, or near your first building of a kind). Gadgets that share a spot (the three hatches) draw once, the last one you have.",
   "gadgetGroups": {
     "errands": "Errands in town",
     "farm": "The pond",
@@ -331,9 +331,9 @@
     "valettags": "Slot tags for the valet. Tag a slot and it keeps its hands off. You can also tell it to leave a gear set alone while you've got one on. The settings are on the Valet tab in your cabinet.",
     "valetswap": "I've given the valet a ledger. Now it swaps in upgrades as well as filling gaps, by a margin you pick, and it leaves your uniques on unless you say so. The settings are on the Valet tab in your cabinet.",
     "valeteye": "A new eye for the valet. Pick a stat, and it ranks your gear by that first. Handy if you're out for gold and not glory. It's on the Valet tab in your cabinet.",
-    "sellnormal": "A chute from your cottage straight down to Peg's. Plain gear you bring home goes down it, unless it beats what you have on, and Peg sends the gold back up. It's round the side of your cottage.",
-    "sellmagic": "I've widened the chute. Magic gear fits down it now too, same rule: only if it's no better than what you have on.",
-    "selllevel": "This chute is for old gear. Anything 10 item levels or more below you goes down it, rares and all. Never uniques. I'm not a monster.",
+    "sellnormal": "A hatch in your cottage wall with a slide straight down to Peg's. Plain gear you bring home goes through it, unless it beats what you have on, and Peg sends the gold back up. It's round the side of your cottage.",
+    "sellmagic": "I've widened the hatch. Magic gear fits through it now too, same rule: only if it's no better than what you have on.",
+    "selllevel": "This hatch is for old gear. Anything 10 item levels or more below you goes through it, rares and all. Never uniques. I'm not a monster.",
     "chorecook": "This one's a dumbwaiter down to the tavern. Tick Keep it coming on a meal at Hilde's, and it sends down the ingredients when that meal runs out. Hilde says thank you, and to stop sending her turnips. It's at the tavern.",
     "choredonate": "A curio cart. When you get home it wheels Ottilie any fish, junk or beast trophy she hasn't got. Relics and heaps it leaves for you to decide. It's parked by the museum.",
     "route": "A route board. Pin the dungeons you want, and Repeat works through them in order instead of going back into the same one. It's by your cottage door, and the pins are on the Route board tab in your cabinet.",

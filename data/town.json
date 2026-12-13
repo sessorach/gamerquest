@@ -1792,21 +1792,21 @@
       "sellnormal": {
         "group": "cottage",
         "requires": "chorewheel",
-        "name": "Sorting chute",
-        "desc": "A chute down to Peg's. Plain gear you bring home goes down it and gets sold, unless it's better than what you have equipped.",
+        "name": "Sorting hatch",
+        "desc": "A hatch with a slide down to Peg's. Plain gear you bring home goes through it and gets sold, unless it's better than what you have equipped.",
         "cost": { "cinderstone":  60, "gold":  2500 }
       },
       "sellmagic": {
         "group": "cottage",
         "requires": "sellnormal",
-        "name": "Finer chute",
-        "desc": "Lets magic gear down the sorting chute too, unless it's better than what you have equipped.",
+        "name": "Finer hatch",
+        "desc": "Lets magic gear through the sorting hatch too, unless it's better than what you have equipped.",
         "cost": { "steel":  60, "gold":  5000 }
       },
       "selllevel": {
         "group": "cottage",
         "requires": "sellnormal",
-        "name": "Old gear chute",
+        "name": "Old gear hatch",
         "desc": "Sends any gear you bring home that's 10 or more item levels below your character level down to Peg, rares included. Never uniques.",
         "cost": { "peat":  60, "gold":  8000 }
       },

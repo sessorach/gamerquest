@@ -2954,3 +2954,6 @@ The designer's list, all done:
   Hopper, Crate, Storehouse and Shipping Bin.
 - **Belts are Wooden Chutes (designer direction: keep the pastoral village feel).** Same
   building (id `belt`), new name, sprite and wording: a trough of boards on trestles.
+- **Gear chutes are sorting hatches (designer direction).** Sorting hatch, Finer hatch
+  and Old gear hatch, so "chute" only means the Wooden Chute in the fields. The Hopper's
+  description now says "a funnel on legs". Ids are unchanged, so saves keep them.

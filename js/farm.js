@@ -139,7 +139,7 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
     const ids = new Set(sell.map(it => it.uid)); let gold = 0;
     for (const it of sell) gold += price(it);
     s.stash = s.stash.filter(it => !ids.has(it.uid)); s.gold += gold;
-    out.push(`The sorting chute sold ${sell.length} item${sell.length > 1 ? 's' : ''} you brought home, for ${gold} gold.`);
+    out.push(`The sorting hatch sold ${sell.length} item${sell.length > 1 ? 's' : ''} you brought home, for ${gold} gold.`);
   }
   // Donations: what Ottilie will take without costing you an item or a heap.
   if (choreOn(s, 'choredonate') && museumOpen(s)) {

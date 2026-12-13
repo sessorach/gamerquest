@@ -1,6 +1,6 @@
 # Progression and automation schedule (2026-12-12)
 
-> Naming: the chore wheel was renamed to **Tobin's gadgets** in a **gadget cabinet**. Each automation is a named gadget (order bell, clockwork harvester, seed drill, pot winch, clockwork rod, pigeon post, clockwork valet, sorting chutes, dumbwaiter, curio cart, route board, wager box). Save and data ids still say `chore…`.
+> Naming: the chore wheel was renamed to **Tobin's gadgets** in a **gadget cabinet**. Each automation is a named gadget (order bell, clockwork harvester, seed drill, pot winch, clockwork rod, pigeon post, clockwork valet, sorting hatches, dumbwaiter, curio cart, route board, wager box). Save and data ids still say `chore…`.
 
 How a fresh save is meant to unfold: when each automation tool arrives, how
 deep you are, how many runs you've played by hand, and how XP holds it together.
