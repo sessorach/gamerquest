@@ -487,6 +487,14 @@ export function renderTown(cv, t, now = performance.now()) {
     for (const [dx, dy] of [[-o, 0], [o, 0], [0, -o], [0, o]]) ctx.drawImage(dark, px + dx, py + dy, n, n);
     ctx.drawImage(tinted(cell, color), px, py, n, n);
   };
+  // An arrowhead on the edge of tile (x, y) that dir faces (0 up, 1 right, 2 down, 3 left).
+  const arrow = (x, y, dir, color) => {
+    const [px, py] = at(x, y), c = ts / 2, a = ts * 0.16, e = ts * 0.44;
+    const pts = [[[c, c - e - a * 0.2], [c - a, c - e + a], [c + a, c - e + a]], [[c + e + a * 0.2, c], [c + e - a, c - a], [c + e - a, c + a]],
+      [[c, c + e + a * 0.2], [c - a, c + e - a], [c + a, c + e - a]], [[c - e - a * 0.2, c], [c - e + a, c - a], [c - e + a, c + a]]][dir];
+    ctx.beginPath(); pts.forEach(([ax, ay], i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, px + ax, py + ay)); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = '#1a1206'; ctx.lineWidth = 1; ctx.stroke();
+  };
   const label = (text, cx, y, dim) => {
     ctx.font = `600 ${Math.max(11, Math.round(ts * 0.3))}px system-ui, sans-serif`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
@@ -523,6 +531,8 @@ export function renderTown(cv, t, now = performance.now()) {
       sprite(icon, done ? '#f0d070' : '#7ac060', b.x + 0.3, b.y + 0.25, ts * (done ? 0.6 : 0.45), '*');
     }
     if (d.pot && potCount(b) > 0) sprite(D.fishing.fishIcon, '#a8e0f0', b.x + 0.4, b.y - 0.15, ts * 0.5, '>');
+    // Movers show which way they face: a small arrow on the edge they put things out of.
+    if (d.thresher || d.hopper) arrow(b.x, b.y, b.dir ?? 1, '#f0a040');
     // Goods sitting in a farm building's store, waiting to be taken or carried on.
     const [k] = Object.keys(b.out || {}).filter(k => b.out[k] > 0);
     if (k && !d.bin) { const sup = D.buildings.supplies[k], icon = sup?.icon || D.sprites.consumables?.[k];
@@ -530,6 +540,16 @@ export function renderTown(cv, t, now = performance.now()) {
   }
   if (bv) {
     const box = (x, y, color, w = 2) => { const [px, py] = at(x, y); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.strokeRect(px + 1.5, py + 1.5, ts - 3, ts - 3); };
+    const fill = (x, y, color) => { const [px, py] = at(x, y); ctx.fillStyle = color; ctx.fillRect(px + 2, py + 2, ts - 4, ts - 4); };
+    // What the building in hand, picked or under the mouse reaches: green it helps,
+    // blue it picks or takes from, orange it puts into.
+    const rc = bv.reach;
+    if (rc) {
+      for (const [x, y] of rc.help || []) { fill(x, y, 'rgba(159,220,138,.3)'); box(x, y, '#9fdc8a', 1.5); }
+      for (const [x, y] of rc.pick || []) { fill(x, y, 'rgba(110,170,240,.3)'); box(x, y, '#6eaaf0', 1.5); }
+      for (const [x, y] of rc.from || []) { fill(x, y, 'rgba(110,170,240,.35)'); box(x, y, '#6eaaf0', 2.5); }
+      for (const [x, y] of rc.to || []) { fill(x, y, 'rgba(240,160,64,.35)'); box(x, y, '#f0a040', 2.5); }
+    }
     for (const n of bv.near) box(n.x, n.y, n.good ? '#9fdc8a' : '#ff8a7a');
     if (bv.pick) box(bv.pick.x, bv.pick.y, '#f0d070', 3);
     const g = bv.ghost;

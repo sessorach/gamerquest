@@ -2929,3 +2929,10 @@ The designer's list, all done:
   automated only by buildings that move goods physically. Saves that had them
   get their price back on load. The cabinet's "Fields and pond" tab is now
   "The pond" (just the clockwork rod).
+- **Aimed movers (designer direction, Factorio-style placement).** Threshers and
+  Hoppers face a way (R or Turn to aim; a small orange arrow on the map shows it).
+  A Thresher picks the 7 plots around it and puts into the tile in front; a Hopper
+  takes from the tile behind and puts into the tile in front. In build mode, the
+  building in hand, picked or under the mouse lights up what it reaches: blue for
+  picked/taken from, orange for put into, green for what a helper boosts. Old saves
+  aim existing movers at the neighbour most likely to take their goods.

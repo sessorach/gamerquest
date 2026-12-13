@@ -153,6 +153,17 @@ export function loadSave(n = slot) {
         for (const [k, n] of Object.entries(cost)) { if (k === 'gold') m.gold = (m.gold || 0) + n; else (m.supplies ||= {})[k] = (m.supplies[k] || 0) + n; }
         if (m.chores) delete m.chores[id];
       }
+      // Threshers and Hoppers now face a way. Ones built before that get aimed at the
+      // neighbour most likely to take their goods, so a working chain keeps working.
+      const STEP = [[0, -1], [1, 0], [0, 1], [-1, 0]], bAt = (x, y) => (m.buildings || []).find(o => o.x === x && o.y === y);
+      const bdefs = D.buildings?.buildings || {}, takes = o => o && (bdefs[o.id]?.converts || bdefs[o.id]?.crate || bdefs[o.id]?.bin || bdefs[o.id]?.hopper);
+      const gives = o => o && !bdefs[o.id]?.plot && (bdefs[o.id]?.makes || bdefs[o.id]?.converts || bdefs[o.id]?.thresher || bdefs[o.id]?.pot);
+      for (const o of m.buildings || []) {
+        const d = bdefs[o.id]; if (!d || o.dir != null || !(d.thresher || d.hopper)) continue;
+        const score = k => { const [dx, dy] = STEP[k], f = bAt(o.x + dx, o.y + dy), bk = bAt(o.x - dx, o.y - dy);
+          return (takes(f) ? 2 : 0) + (d.hopper && gives(bk) ? 1 : 0) - (bdefs[f?.id]?.plot ? 1 : 0); };
+        o.dir = [1, 2, 3, 0].reduce((best, k) => score(k) > score(best) ? k : best, 1);
+      }
       delete m.testTalents; // the old testing switch for a full pool of talent points; extra points spent are trimmed when the town loads
       // Quest items used to be kept in the save; one brought home means its quest is finished.
       if (s.qitems?.notebook && m.quests.scholar === 'active') m.quests = { ...m.quests, scholar: 'ready' };

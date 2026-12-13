@@ -7,9 +7,11 @@
 //
 //   Crop Plot --(Thresher)--> Mill --(Hopper)--> Bakery --(Hopper)--> Shipping Bin
 //
-// Movers only work with what's right next to them (the 8 tiles around).
+// Movers are aimed. A Thresher picks the plots around it and puts what it picked into
+// the one tile it faces; a Hopper takes from the tile behind it and puts into the tile
+// in front. So where a mover stands, and which way it faces, is the puzzle.
 import { D } from './data.js';
-import { defOf, workOf, supplyName } from './buildings.js';
+import { defOf, workOf, supplyName, DIRS, dirOf } from './buildings.js';
 
 const F = () => D.farm;
 const built = s => s.buildings || [];
@@ -21,6 +23,9 @@ const OUT_CAP = () => F().factory?.outCap ?? 12;
 const BATCHES = () => F().factory?.inBatches ?? 3;
 const near = (a, b) => a !== b && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) === 1;
 const neighbours = (s, b) => built(s).filter(o => near(o, b));
+const at = (s, x, y) => built(s).find(o => o.x === x && o.y === y);
+export const front = (s, b) => { const [dx, dy] = DIRS[dirOf(b)]; return at(s, b.x + dx, b.y + dy); };
+export const behind = (s, b) => { const [dx, dy] = DIRS[dirOf(b)]; return at(s, b.x - dx, b.y - dy); };
 
 // ---- what a building can take or give ----
 
@@ -35,11 +40,11 @@ export function room(s, b, k) {
 function put(b, store, k, n) { const o = (b[store] ||= {}); o[k] = (o[k] || 0) + n; }
 function takeOut(b, k, n) { b.out[k] -= n; if (b.out[k] <= 0) delete b.out[k]; }
 export const shipPrice = k => F().ship?.[k] || 0;
-// Takers next door, best first: workshops that use it, then crates, then the bin (which sells it).
-const RANK = b => { const d = defOf(b.id); return d.converts ? 0 : d.crate ? 1 : d.bin ? 2 : 9; };
+// What can take goods: workshops that use them, crates, and the bin (which sells them).
+const RANK = b => { const d = defOf(b.id); return d.converts ? 0 : d.crate ? 1 : d.bin ? 2 : 9; }; // 9: takes nothing
 function pushFrom(s, from, src, cap) {
   let moved = 0;
-  const takers = neighbours(s, from).filter(o => RANK(o) < 9 && o !== src).sort((a, b) => RANK(a) - RANK(b));
+  const t0 = front(s, from), takers = t0 && RANK(t0) < 9 && t0 !== src ? [t0] : [];
   for (const [k, n0] of Object.entries(src.out || {})) {
     let n = n0;
     for (const t of takers) {
@@ -71,8 +76,9 @@ export function factoryFloor(s) {
   // then hand what they picked to whatever's next to them.
   for (const t of list.filter(b => defOf(b.id).thresher)) {
     const d = defOf(t.id);
+    const out = front(s, t);
     for (const p of neighbours(s, t)) {
-      if (!defOf(p.id).plot || !p.crop || p.crop.grown < F().crops[p.crop.id].ticks) continue;
+      if (p === out || !defOf(p.id).plot || !p.crop || p.crop.grown < F().crops[p.crop.id].ticks) continue;
       const c = F().crops[p.crop.id], gives = Object.entries(c.gives);
       if (gives.some(([k]) => k === 'gold')) continue; // the miller pays you for Golden Wheat in person
       if (total(t.out) + gives.reduce((a, [, n]) => a + n, 0) > OUT_CAP() * 2) continue;
@@ -89,8 +95,7 @@ export function factoryFloor(s) {
   // threshers, crab pots) to anything next to them that takes it.
   for (const h of list.filter(b => defOf(b.id).hopper)) {
     let left = defOf(h.id).hopper;
-    for (const src of neighbours(s, h)) {
-      if (left <= 0) break;
+    for (const src of [behind(s, h)].filter(Boolean)) {
       const sd = defOf(src.id);
       if (sd.pot && src.held) { src.out = { ...(src.held.fish ? { fish: src.held.fish } : {}), ...(src.held.crab ? { crab: src.held.crab } : {}) }; src.held = null; }
       if (!(sd.makes || sd.converts || sd.thresher || sd.pot) || !total(src.out)) continue;

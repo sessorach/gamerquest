@@ -176,19 +176,35 @@ export function townEffects(s) {
 let uids = 0;
 const nextUid = s => Math.max(uids, ...built(s).map(b => b.uid || 0)) + 1;
 
-export function build(s, id, x, y) {
+// Facing, for buildings you aim (Threshers, Hoppers): 0 up, 1 right, 2 down, 3 left.
+export const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+export const DIR_NAMES = ['up', 'right', 'down', 'left'];
+export const aimed = id => { const d = defOf(id); return !!(d?.thresher || d?.hopper); };
+export const dirOf = b => b.dir ?? 1;
+export function build(s, id, x, y, dir = 1) {
   const d = defOf(id);
   if (!d || atMax(s, id) || !canAfford(s, id) || whyNot(s, x, y, null, id)) return false;
   const paid = costFor(s, id);
   for (const [k, n] of Object.entries(paid)) { if (k === 'gold') s.gold -= n; else s.supplies[k] -= n; }
-  (s.buildings ||= []).push({ uid: uids = nextUid(s), id, x, y, prog: 0, ...(d.growth ? { paid } : {}) });
+  (s.buildings ||= []).push({ uid: uids = nextUid(s), id, x, y, prog: 0, ...(d.growth ? { paid } : {}), ...(aimed(id) ? { dir } : {}) });
   return true;
 }
-export function moveBuilding(s, uid, x, y) {
+export function moveBuilding(s, uid, x, y, dir) {
   const b = built(s).find(b => b.uid === uid);
   if (!b || whyNot(s, x, y, b)) return false;
   b.x = x; b.y = y;
+  if (dir != null && aimed(b.id)) b.dir = dir;
   return true;
+}
+// The tiles a building would reach from (x, y) facing dir, for the build view's colours:
+// area: what it works on or helps (green for helpers, blue for a Thresher's plots);
+// from: where a Hopper takes from (blue); to: where a mover puts things (orange).
+export function reachOf(id, x, y, dir = 1) {
+  const d = defOf(id), ring8 = ring(x, y), [dx, dy] = DIRS[dir];
+  if (d.thresher) return { pick: ring8.filter(([ax, ay]) => !(ax === x + dx && ay === y + dy)), to: [[x + dx, y + dy]] };
+  if (d.hopper) return { from: [[x - dx, y - dy]], to: [[x + dx, y + dy]] };
+  if (d.boosts) return { help: ring8 };
+  return {};
 }
 // What taking a building down gives back: the dearest price paid for one of its kind.
 export function refundOf(s, uid) {

@@ -323,3 +323,4 @@ Settled the core design, then built a first playable dungeon run.
 - The town nudges you to get Tobin's hoe early and plant something, and Crop Plots show a + when empty and a ! when ripe.
 - The farm factory: everything in the fields runs on dungeon floors. Buildings keep what they make until you take it or a Hopper carries it on, workshops work on what's loaded into them, Threshers pick and replant crops, and a Shipping Bin sells what goes in it.
 - The Clockwork harvester, Seed drill and Pot winch are retired: Threshers and Hoppers automate the farm now. If you'd bought them, you get your Heartwood, Contraband and gold back.
+- Threshers and Hoppers now face a way: press R or Turn to aim them. Build mode lights up the tiles a building reaches (blue in, orange out, green boosted).
