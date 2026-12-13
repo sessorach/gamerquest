@@ -106,8 +106,8 @@ Smaller fixes alongside:
 The proposal above is in the game, with two changes from the draft:
 
 - Meals do more than stay optional: six new meals use old dungeon supplies
-  (Stone Soup takes Ore, Tinker's Hash Scrap, Charcoal Roast Timber, Heartsmoke
-  Stew Heartwood, Bog Bake Peat, Ember Pie Cinderstone), so early supplies keep a
+  (Stone Soup takes Ore, Tinker's Breakfast Scrap, Charcoal Roast Timber,
+  Heartwood-Smoked Trout Heartwood, Bog Bake Peat, Ember Pie Cinderstone), so early supplies keep a
   use once Tobin stops asking for them.
 - The Toolworks moved to the Underways, and Threshers, Hoppers, Chutes and Big
   Chests to the Grove, so each farm tier lines up with the dungeon that opens it.
