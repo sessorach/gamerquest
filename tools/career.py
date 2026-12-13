@@ -42,7 +42,7 @@ FARM = {
 }
 FARM_CAP = 60  # a player holds a workshop's output past this (so it stops eating supplies)
 A = dict(curve='exp', g=1.10, m=1.05, base=50, mbase=1.0, gap=0.85, grace=4, jobs=0.25, trials=40, show=0, seed=1,
-         hand=2.2, autohand=1.3, norm=1, upm=350, winlo=0.35, winper=0.07, cap=100, hours=200, flat=0, wayx=1, wayf=1, wayg=1)
+         hand=2.2, autohand=1.3, norm=1, upm=350, winlo=0.35, winper=0.07, cap=100, hours=200, flat=0, wayx=1, wayf=1, wayg=1, hard=0)
 for kv in sys.argv[1:]:
     k, v = kv.split('='); A[k] = v if k == 'curve' else float(v)
 
@@ -75,7 +75,7 @@ def run_xp(d, lvl):
     return units * A['mbase'] * A['m'] ** (Lm - 1) * T['killXp'] * pen * (1 + A['jobs'])
 
 # ---- what the player buys, in order (an automation-first player) ----
-WANT = ['workshop', 'jobboard', 'auto', 'forge', 'idle', 'autoab', 'potrules', 'repeat', 'waybastion', 'wayfen', 'wayspire', 'wayfrost', 'wayvault', 'waygate', 'deed1', 'barracks', 'library', 'chapel', 'hoe', 'chorewheel', 'chorerestock', 'autocond',
+WANT = ['workshop', 'jobboard', 'auto', 'forge', 'idle', 'autoab', 'potrules', 'repeat', 'waybastion', 'wardrum', 'wayfen', 'wayspire', 'wayfrost', 'wayvault', 'waygate', 'deed1', 'barracks', 'library', 'chapel', 'hoe', 'chorewheel', 'chorerestock', 'autocond',
         'chest', 'shelves', 'journal', 'grove', 'choreclerk', 'chorevalet', 'chorepond', 'sellnormal', 'deed2', 'den', 'museum', 'tavern', 'rod', 'sellmagic',
         'selllevel', 'deed3', 'chorecook', 'choredonate', 'route', 'choregamble', 'rack', 'lens', 'ledger', 'chapterhouse', 'observatory', 'graveyard', 'kennel', 'guildhall', 'enchanter',
         ]
@@ -96,9 +96,13 @@ for kv in sys.argv[1:]:
         k, v = kv[5:].split('=', 1); COST[k] = {a: int(b) for a, b in (x.split(':') for x in v.split(','))}
 
 # A player holds a good once they have enough for the biggest thing that wants it.
+# Hard on Idle, from the bot (2026-12-13): deaths by dungeons cleared past this one, and
+# supplies and gold per run against a normal run.
+HARD_DEATH = {'bastion': [.79, .62, .04], 'fen': [.37, .04, 0], 'spire': [.34, .08, .04], 'frostfang': [.5, .25, .34], 'deepvault': [.33, .42], 'gate': [.34]}
+HARD_SUP, HARD_GOLD = 1.35, 1.2
 CAPS = {g: max([FARM_CAP] + [c[g] for c in COST.values() if g in c]) for g in FARM}
 def sim(rnd, show=False):
-    s = dict(lvl=1, xp=0, gold=0, sup={}, got=set(), clears={}, t=0.0, hand=0, idle=0, log=[])
+    s = dict(lvl=1, xp=0, gold=0, sup={}, got=set(), clears={}, t=0.0, hand=0, idle=0, log=[], hardruns=0)
     def note(msg): s['log'].append((s['t'] / 60, s['lvl'], s['hand'] + s['idle'], s['hand'], msg))
     # Pond Fish aren't modelled: once you have the rod, assume you have enough of them.
     def have(r, n): return s['gold'] >= n if r == 'gold' else 'rod' in s['got'] if r == 'fish' else s['sup'].get(r, 0) >= n
@@ -127,12 +131,21 @@ def sim(rnd, show=False):
         else: s['hand'] += 1
         lo, hi = D[d]['levels']
         win = 1.0 if s['clears'].get(d) and (idle and s['lvl'] >= lo or not idle) else min(0.95, A['winlo'] + A['winper'] * (s['lvl'] - lo))
+        # hard=1: on Idle in a late dungeon, with the war drum, Hard is switched on when it
+        # pays (more supplies after falls than a normal run). Deaths are the bot's measured
+        # rates by how many dungeons past this one you've cleared.
+        hmul = (1, 1)
+        if A['hard'] and idle and 'wardrum' in s['got'] and D[d].get('way') and s['clears'].get(d):
+            past = sum(1 for x in ORDER[ORDER.index(d) + 1:] if s['clears'].get(x))
+            p = HARD_DEATH[d][min(past, len(HARD_DEATH[d]) - 1)]
+            if HARD_SUP * (1 - p) > 1.05:
+                s['hardruns'] += 1; win = 1 - p; hmul = (HARD_SUP, HARD_GOLD)
         won = rnd.random() < win
         frac = 1.0 if won else rnd.uniform(0.3, 0.8)
         s['xp'] += run_xp(d, s['lvl']) * frac
         if won or True:
-            s['gold'] += c['gold'] * frac
-            sup = SUP[d]; s['sup'][sup] = s['sup'].get(sup, 0) + (c['sup'] * frac if won else 0)
+            s['gold'] += c['gold'] * frac * hmul[1]
+            sup = SUP[d]; s['sup'][sup] = s['sup'].get(sup, 0) + (c['sup'] * frac * hmul[0] if won else 0)
         # The farm works while you clear floors.
         floors = len(D[d]['floors']) * frac
         for g, (dg, rate, ins) in FARM.items():
@@ -187,10 +200,11 @@ def when(s, msg):
     return None
 print(f"curve={A['curve']} g={A['g']} m={A['m']} gap={A['gap']} grace={A['grace']} flat={A['flat']} · {int(A['trials'])} players · median")
 print(f"{'event':26} {'hour':>5} {'level':>5} {'runs':>5} {'by hand':>7}")
-for ev in ['bought waybastion', 'bought wayfen', 'bought wayspire', 'bought wayfrost', 'bought wayvault', 'bought waygate', 'bought workshop', 'bought jobboard', 'bought auto', 'bought forge', 'bought idle', 'bought autoab', 'bought repeat', 'bought autocond', 'bought hoe', 'bought chorewheel', 'bought chorerestock', 'bought choreclerk', 'bought chorevalet', 'bought chorepond', 'bought sellnormal', 'bought sellmagic', 'bought selllevel', 'bought chorecook', 'bought choredonate', 'bought route', 'bought choregamble', 'bought museum', 'bought tavern', 'bought guildhall', 'bought deed1', 'bought deed2', 'bought deed3', 'bought chapterhouse', 'bought kennel'] + [f'first clear: {d}' for d in ORDER]:
+for ev in ['bought wardrum', 'bought waybastion', 'bought wayfen', 'bought wayspire', 'bought wayfrost', 'bought wayvault', 'bought waygate', 'bought workshop', 'bought jobboard', 'bought auto', 'bought forge', 'bought idle', 'bought autoab', 'bought repeat', 'bought autocond', 'bought hoe', 'bought chorewheel', 'bought chorerestock', 'bought choreclerk', 'bought chorevalet', 'bought chorepond', 'bought sellnormal', 'bought sellmagic', 'bought selllevel', 'bought chorecook', 'bought choredonate', 'bought route', 'bought choregamble', 'bought museum', 'bought tavern', 'bought guildhall', 'bought deed1', 'bought deed2', 'bought deed3', 'bought chapterhouse', 'bought kennel'] + [f'first clear: {d}' for d in ORDER]:
     xs = [w for w in (when(s, ev) for s in runs) if w]
     if not xs: print(f'{ev:26}  never'); continue
     print(f"{ev:26} {med([x[0] for x in xs]):5.1f} {med([x[1] for x in xs]):5} {med([x[2] for x in xs]):5} {med([x[3] for x in xs]):7}" + ('' if len(xs) == len(runs) else f'  ({len(xs)}/{len(runs)})'))
+print(f"Hard runs: {med([s['hardruns'] for s in runs])} of {med([s['idle'] for s in runs])} Idle runs")
 print(f"end: {med([s['t'] / 60 for s in runs]):.1f} hours, level {med([s['lvl'] for s in runs])}, {med([s['hand'] for s in runs])} runs by hand, {med([s['idle'] for s in runs])} on Idle")
 # Back-farming: a player who stops at the Briarwood and idles it.
 def backfarm(d, n_list=(10, 25, 50, 100, 200)):

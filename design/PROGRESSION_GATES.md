@@ -178,3 +178,9 @@ per Idle run, normal vs Hard, and supplies per run):
 
 A first try at Hard shifted every floor up by the gap and climbed with depth; the
 bot died on nearly every Hard run, so it was flattened to "a level above you".
+
+Career sim with Hard (`tools/career.py hard=1`, Hard used on Idle whenever the bot's
+death rates make it pay): 26.0 hours to the Hollow Gate and level 100, against 26.4
+without. Hard was used on about 2 of 254 Idle runs: the dungeon you farm for the next
+road is nearly always the newest one, where Hard on Idle is too deadly to pay. Hard
+is a challenge mode, not a farming accelerator.
