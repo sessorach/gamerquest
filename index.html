@@ -303,6 +303,7 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 /* A note after something you did floats at the bottom of the page and fades, so nothing moves. */
 .card.place { position: relative; }
 .note.toast { position: sticky; bottom: 12px; margin: 12px auto 0; max-width: 640px; z-index: 5; box-shadow: 0 6px 24px #000c; animation: toast 7s ease-out forwards; pointer-events: none; }
+.note.toast:has(.long) { animation-duration: 14s; }
 @keyframes toast { 0% { opacity: 0; transform: translateY(8px); } 6% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; } }
 .quest.gone { opacity: .45; }
 /* The run's Auto row: the Auto button and its quick toggles, above the ability bar. */

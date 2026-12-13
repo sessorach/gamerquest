@@ -335,5 +335,25 @@
     "errands": "Errands in town",
     "farm": "Fields and pond",
     "gear": "Gear"
+  },
+  "intros": {
+    "chorewheel": "There. A cabinet for your cottage, with a shelf for every gadget I make you. Each one does a chore while you're walking in the door. Walk into the cabinet to switch them on or off. It's empty for now, but I'll fix that.",
+    "chorerestock": "An order bell. It's wired to Peg's counter, so it rings when you get home and she sends up potions and scrolls until you're back to what you carry. She bills you, not me. It hangs by the market.",
+    "choreharvest": "A clockwork harvester. Wind it once a season, it does the rest: anything ripe, it picks. Don't stand in front of it. It's parked on the path down to the fields.",
+    "chorereplant": "Seed drill. Follows the harvester and plants the same crop again, if you can pay for the seed. If you can't, it sulks. It's parked next to the harvester.",
+    "chorepots": "Pot winch. Hauls your crab pots up and empties them when you get home, so your back doesn't have to. It's by your first crab pot.",
+    "chorepond": "A rod on a spring. It casts in the pond while you're away, on worms, and it hands the Fisher his challenge when it's done. He says it's cheating. He also asked if I'd make him one. It's at the town pond.",
+    "choreclerk": "Meet the pigeon. Every time you get home, she flies to the board, takes every job going and cashes in the ones you've finished. Paid in crumbs. She's sitting on the job board.",
+    "chorevalet": "A clockwork valet. Anything you've left empty, it fills from your stash with the best piece it can find. It won't take anything off you. Not yet, anyway; I can teach it more. It stands by your cottage.",
+    "valettags": "Slot tags for the valet. Tag a slot and it keeps its hands off. You can also tell it to leave a gear set alone while you've got one on. The settings are on the Valet tab in your cabinet.",
+    "valetswap": "I've given the valet a ledger. Now it swaps in upgrades as well as filling gaps, by a margin you pick, and it leaves your uniques on unless you say so. The settings are on the Valet tab in your cabinet.",
+    "valeteye": "A new eye for the valet. Pick a stat, and it ranks your gear by that first. Handy if you're out for gold and not glory. It's on the Valet tab in your cabinet.",
+    "sellnormal": "A chute from your cottage straight down to Peg's. Plain gear you bring home goes down it, unless it beats what you have on, and Peg sends the gold back up. It's round the side of your cottage.",
+    "sellmagic": "I've widened the chute. Magic gear fits down it now too, same rule: only if it's no better than what you have on.",
+    "selllevel": "This chute is for old gear. Anything 10 item levels or more below you goes down it, rares and all. Never uniques. I'm not a monster.",
+    "chorecook": "This one's a dumbwaiter down to the tavern. Tick Keep it coming on a meal at Hilde's, and it sends down the ingredients when that meal runs out. Hilde says thank you, and to stop sending her turnips. It's at the tavern.",
+    "choredonate": "A curio cart. When you get home it wheels Ottilie any fish, junk or beast trophy she hasn't got. Relics and heaps it leaves for you to decide. It's parked by the museum.",
+    "route": "A route board. Pin the dungeons you want, and Repeat works through them in order instead of going back into the same one. It's by your cottage door, and the pins are on the Route board tab in your cabinet.",
+    "choregamble": "A wager box. Lock it, and the smith empties it each time you get home: any gold above the floor you set goes on gambles, upgrades come home, and the rest gets sold. It's by the forge, and the settings are on the Gambling tab in your cabinet."
   }
 }

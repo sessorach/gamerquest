@@ -2878,3 +2878,12 @@ The designer's list, all done:
   data/farm.json ('at', 'icon'). The cabinet page splits the gadgets into three
   tabs (Errands in town, Fields and pond, Gear), each showing how many you have,
   so nothing scrolls a long way.
+- **Tobin introduces each gadget (designer request).** Buying the cabinet, a
+  gadget or a valet add-on shows Tobin's line about it as a long toast (14 s
+  instead of 7) over his page: what it does, a joke, and where it stands in
+  town or which cabinet tab holds its settings. Lines live in data/farm.json
+  'intros'. A pinned box at the top of his page was tried and dropped, because
+  it pushed the cards down after a click.
+- **Central control:** the Gadget cabinet in your cottage is the one place to
+  switch every gadget on or off and set the Valet, Route board and Gambling
+  options. The sprites in town are only for show.

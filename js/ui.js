@@ -1534,6 +1534,10 @@ $('modal').addEventListener('click', e => {
     if (u && !hasUpgrade(s, b.dataset.upbuy) && canPayFor(s, u.cost)) {
       for (const [k, n] of Object.entries(u.cost)) if (k === 'gold') s.gold -= n; else s.supplies[k] -= n;
       s.upgrades.push(b.dataset.upbuy); checkSupplyQuests(s); writeSave(s);
+      // A gadget: Tobin tells you what it does and where it is.
+      const intro = D.farm.intros?.[b.dataset.upbuy];
+      // Shown as a long toast over the page, so nothing on it moves.
+      if (intro) { refresh(`<span class="long"></span>Tobin: "${esc(intro)}"`); return; }
       if (/^deed/.test(b.dataset.upbuy)) { G.town = makeTown(G.town?.p, s); refresh('The land is yours. Tobin\'s lads clear the scrub, and you can build there now.'); return; }
       refresh(`Tobin builds you the ${esc(u.name.toLowerCase())}.${b.dataset.upbuy === 'enchanter' ? ' The smith can rework bonuses now, at the market.' : ''}${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
     }
