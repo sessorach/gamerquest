@@ -7,7 +7,7 @@ import { defOf, workOf, supplyName } from './buildings.js';
 import { donateAll, museumOpen } from './museum.js';
 import { gamble, gamblePrice } from './smith.js';
 import { hasRod, fishOf, catchOne, claimChallenge } from './fishing.js';
-import { slotsFor, twoHanded, rarityRank, equipSlots } from './gear.js';
+import { slotsFor, twoHanded, rarityRank, equipSlots, wornSet, tidySets } from './gear.js';
 
 const F = () => D.farm;
 const built = s => s.buildings || [];
@@ -164,17 +164,7 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
   // The valet: fills empty slots from your stash, best first. It never takes off
   // anything you have on, so a slot you've left empty on purpose (the offhand,
   // under a two-handed weapon) stays that way.
-  if (choreOn(s, 'chorevalet')) {
-    const put = [];
-    for (const sl of equipSlots()) {
-      if (s.equip[sl] || (sl === 'offhand' && twoHanded(s.equip.weapon))) continue;
-      const best = s.stash.filter(it => slotsFor(it).includes(sl) && !(sl === 'weapon' && twoHanded(it) && s.equip.offhand))
-        .sort((a, b) => rarityRank(b) - rarityRank(a) || (b.ilvl || 0) - (a.ilvl || 0))[0];
-      if (!best) continue;
-      s.equip[sl] = best; s.stash = s.stash.filter(it => it !== best); put.push(best.name);
-    }
-    if (put.length) out.push(`The chore wheel: the valet equipped ${put.length > 1 ? `${put.slice(0, -1).join(', ')} and ${put.at(-1)}` : put[0]} in ${put.length > 1 ? 'empty slots' : 'an empty slot'}.`);
-  }
+  if (choreOn(s, 'chorevalet')) out.push(...valet(s));
   return out;
 }
 
@@ -192,4 +182,46 @@ export function clerk(s, { isOpen, cash, refresh }) {
   if (!took.length && !n) return [];
   const paid = [gold && `${gold.toLocaleString('en')} gold`, xp && `${xp.toLocaleString('en')} XP`].filter(Boolean).join(' and ');
   return [`The chore wheel: the job clerk ${[n && `cashed in ${n} finished job${n > 1 ? 's' : ''}${paid ? ` for ${paid}` : ''}`, took.length && `took ${took.length} new one${took.length > 1 ? 's' : ''}`].filter(Boolean).join(', and ')}.`, ...ups];
+}
+
+// The valet. Out of the box it only fills empty slots. Tobin's add-ons let it
+// swap in upgrades (with a margin, and sparing uniques), skip slots you've tagged,
+// leave a saved gear set alone, and rank pieces by one stat you care about.
+export function valetSettings(s) {
+  const v = s.valet || {}, h = id => has(s, id);
+  return {
+    swap: h('valetswap') && !!v.swap, margin: h('valetswap') ? v.margin ?? 0 : 0, keepUniques: v.keepUniques ?? true,
+    locks: h('valettags') ? v.locks || [] : [], leaveSets: h('valettags') && !!v.leaveSets,
+    pref: h('valeteye') ? v.pref || null : null,
+  };
+}
+const statOf = (it, k) => it?.stats?.[k] || 0;
+// Is piece a better than piece b, by the valet's settings? With a stat picked,
+// more of that stat wins outright; a tie falls back to rarity, then item level.
+function valetBetter(a, b, o) {
+  if (!b) return true;
+  if (o.pref && statOf(a, o.pref) !== statOf(b, o.pref)) return statOf(a, o.pref) > statOf(b, o.pref);
+  return rarityRank(a) > rarityRank(b) || (rarityRank(a) === rarityRank(b) && (a.ilvl || 0) >= (b.ilvl || 0) + Math.max(1, o.margin));
+}
+export function valet(s) {
+  const o = valetSettings(s), put = [], swapped = [];
+  if (o.leaveSets && wornSet(s) >= 0) return [];
+  const rank = (a, b) => (o.pref ? statOf(b, o.pref) - statOf(a, o.pref) : 0) || rarityRank(b) - rarityRank(a) || (b.ilvl || 0) - (a.ilvl || 0);
+  for (const sl of equipSlots()) {
+    if (o.locks.includes(sl) || (sl === 'ring2' && o.locks.includes('ring'))) continue;
+    const cur = s.equip[sl];
+    if (sl === 'offhand' && twoHanded(s.equip.weapon)) continue;
+    if (cur && (!o.swap || (o.keepUniques && cur.rarity === 'unique'))) continue;
+    const fits = it => slotsFor(it).includes(sl) && !(sl === 'weapon' && twoHanded(it) && s.equip.offhand);
+    const best = s.stash.filter(fits).sort(rank)[0];
+    if (!best || (cur && !valetBetter(best, cur, o))) continue;
+    s.stash = s.stash.filter(it => it !== best);
+    if (cur) { s.stash.push(cur); swapped.push(`${best.name} for ${cur.name}`); } else put.push(best.name);
+    s.equip[sl] = best;
+  }
+  if (swapped.length) tidySets(s);
+  const and = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0], out = [];
+  if (put.length) out.push(`The chore wheel: the valet equipped ${and(put)} in ${put.length > 1 ? 'empty slots' : 'an empty slot'}.`);
+  if (swapped.length) out.push(`The chore wheel: the valet swapped in ${and(swapped)}. What came off is in your stash, or in Saved items if a gear set uses it.`);
+  return out;
 }

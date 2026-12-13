@@ -2834,3 +2834,15 @@ The designer's list, all done:
 - **Fix: the smith's slot gamble.** Since the boss-uniques commit, a slot
   gamble that rolled a unique could give one for another slot. The unique pool
   now filters by slot again.
+- **Valet add-ons (designer request: advanced settings, unlocked with
+  materials).** Three Tobin upgrades after the Valet, each a block on a new
+  Valet tab of the chore wheel (greyed with its description until built):
+  - Slot tags (30 Contraband, 2,500 gold): slots the valet never touches
+    (Rings covers both), and "leave a saved gear set alone".
+  - Ledger (40 Cinderstone, 4,000 gold): "Upgrades too" as well as empty slots.
+    Rarer wins; the same rarity needs an item-level margin you pick. Uniques
+    stay on unless you say they can be swapped. What comes off goes to the
+    stash, or Saved items if a gear set uses it.
+  - Eye (40 Steel, 6,000 gold): rank by one stat (gold find, magic find,
+    Health…). More of it wins whatever the rarity; ties go to rarity, then
+    item level. Lets a gold-farming character keep its gold-find pieces on.

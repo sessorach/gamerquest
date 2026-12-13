@@ -312,3 +312,4 @@ Settled the core design, then built a first playable dungeon run.
 - **Stash limit.** The stash holds 500 pieces; past that, Peg buys the cheapest at the end of a run. If the browser ever runs out of room to save, the game says so.
 - Chore wheel: the Valet fills empty gear slots from your stash after each run.
 - Fixed: the smith's slot gamble could hand over a unique for a different slot.
+- Valet add-ons from Tobin: slot tags, a ledger that swaps in upgrades by a margin you set, and an eye that ranks gear by one stat.

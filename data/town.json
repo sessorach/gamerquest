@@ -1821,6 +1821,27 @@
         "desc": "The chore wheel equips the best piece from your stash in any slot you have nothing in.",
         "cost": { "contraband":  25, "gold":  1500 }
       },
+      "valettags": {
+        "group": "cottage",
+        "requires": "chorevalet",
+        "name": "Valet's slot tags",
+        "desc": "Tag slots for the valet to leave alone, and tell it to keep its hands off while you have a saved gear set equipped.",
+        "cost": { "contraband":  30, "gold":  2500 }
+      },
+      "valetswap": {
+        "group": "cottage",
+        "requires": "chorevalet",
+        "name": "Valet's ledger",
+        "desc": "The valet can swap in upgrades as well as fill empty slots, with a margin you set, and it can be told to leave uniques on.",
+        "cost": { "cinderstone":  40, "gold":  4000 }
+      },
+      "valeteye": {
+        "group": "cottage",
+        "requires": "chorevalet",
+        "name": "Valet's eye",
+        "desc": "Pick one stat, and the valet ranks gear by it first: more of that stat wins, whatever the rarity.",
+        "cost": { "steel":  40, "gold":  6000 }
+      },
       "sellnormal": {
         "group": "cottage",
         "requires": "chorewheel",

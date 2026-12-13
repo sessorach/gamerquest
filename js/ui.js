@@ -7,7 +7,7 @@ import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
-import { crops, cropOf, ripe, ticksLeft, canSow, sow, harvest, emptyPot, potCount, givesText, choreOn, routeNext } from './farm.js';
+import { crops, cropOf, ripe, ticksLeft, canSow, sow, harvest, emptyPot, potCount, givesText, choreOn, routeNext, valetSettings } from './farm.js';
 
 // Your settings (save.js), shared by every save slot.
 const settings = loadSettings();
@@ -570,6 +570,24 @@ function plotHtml() {
 
 // The chore wheel: jobs done for you whenever you come home. Each spoke is one of Tobin's upgrades.
 let choreTab = 'spokes';
+// The valet's settings. Each block is one of Tobin's add-ons; until it's built,
+// a greyed line says what it would do.
+const VALET_STATS = ['maxHp', 'maxMana', 'armor', 'crit', 'dodge', 'spell', 'spellPct', 'goldFind', 'magicFind', 'xpFind'];
+function valetHtml() {
+  const s = G.save, o = valetSettings(s), U = D.town.carpenter.upgrades;
+  const chip = (key, v, label, on) => `<button class="chip ${on ? 'on' : ''}" data-vset="${key}" data-v="${v}">${label}</button>`;
+  const block = (id, body) => hasUpgrade(s, id) ? `<div class="setrow"><b>${esc(U[id].name)}</b>${body}</div>`
+    : `<div class="setrow locked"><b class="muted">${esc(U[id].name)}</b> <span class="muted small">· from Tobin</span><p class="muted small">${esc(U[id].desc)}</p></div>`;
+  const slotName = sl => sl === 'ring' ? 'Rings' : sl[0].toUpperCase() + sl.slice(1);
+  return `<p class="small">Each time you get home, the valet equips the best piece from your stash in any slot you have nothing in.</p>
+    ${block('valetswap', `<p class="small">Swaps: <span class="chips">${chip('swap', 0, 'Empty slots only', !o.swap)}${chip('swap', 1, 'Upgrades too', o.swap)}</span></p>
+      <p class="small">Same rarity: swap only when the new piece is this many item levels higher. <span class="chips">${[1, 5, 10, 20].map(n => chip('margin', n, `+${n}`, Math.max(1, o.margin) === n)).join('')}</span></p>
+      <p class="small">Uniques you have equipped: <span class="chips">${chip('keepUniques', 1, 'Leave them on', o.keepUniques)}${chip('keepUniques', 0, 'Can be swapped', !o.keepUniques)}</span></p>`)}
+    ${block('valettags', `<p class="small">Leave these slots alone:</p><div class="chips">${D.gear.slots.map(sl => `<button class="chip ${o.locks.includes(sl) ? 'on' : ''}" data-vlock="${sl}">${slotName(sl)}</button>`).join('')}</div>
+      <p class="small">While you have a saved gear set equipped: <span class="chips">${chip('leaveSets', 0, 'Carry on', !o.leaveSets)}${chip('leaveSets', 1, 'Leave it alone', o.leaveSets)}</span></p>`)}
+    ${block('valeteye', `<p class="small">Rank gear by: <span class="chips">${chip('pref', '', 'Rarity, then item level', !o.pref)}${VALET_STATS.map(k => chip('pref', k, esc(STAT_NAMES[k]), o.pref === k)).join('')}</span></p>
+      <p class="muted small">With a stat picked, more of it wins whatever the rarity. Ties go to rarity, then item level.</p>`)}`;
+}
 function choresHtml() {
   const s = G.save, C = D.farm.chores, U = D.town.carpenter.upgrades;
   if (!hasUpgrade(s, 'chorewheel')) return '<p class="muted">Tobin can build you a chore wheel. Each spoke on it is a job done for you whenever you come home.</p>';
@@ -584,10 +602,10 @@ function choresHtml() {
   const gamble = hasUpgrade(s, 'choregamble') ? `<p class="small">Keeps at least <b>${floor.toLocaleString('en')}</b> gold. <span class="chips">${[5000, 20000, 50000, 100000, 250000].map(v => `<button class="chip ${v === floor ? 'on' : ''}" data-gfloor="${v}">${v.toLocaleString('en')}</button>`).join('')}</span></p>
     <p class="small">Slots to gamble on (none ticked means all of them):</p><div class="chips">${D.gear.slots.map(sl => `<button class="chip ${g.slots?.includes(sl) ? 'on' : ''}" data-gslot="${sl}">${esc(sl[0].toUpperCase() + sl.slice(1))}</button>`).join('')}</div>
     <p class="muted small">Up to ${D.farm.gamble.maxPerTrip} tries each time you get home, and only once the smith's forge is lit.</p>` : '';
-  const tabs = [['spokes', 'Spokes'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
+  const tabs = [['spokes', 'Spokes'], hasUpgrade(s, 'chorevalet') && ['valet', 'Valet'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
   if (!tabs.some(([id]) => id === choreTab)) choreTab = 'spokes';
   return `${tabs.length > 1 ? `<div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${choreTab === id ? 'on' : ''}" data-choretab="${id}">${name}</button>`).join('')}</div>` : ''}
-    ${choreTab === 'route' ? route : choreTab === 'gamble' ? gamble : `<p class="small">The wheel turns each time you get home, before you see what you brought back.</p>${rows}`}`;
+    ${choreTab === 'valet' ? valetHtml() : choreTab === 'route' ? route : choreTab === 'gamble' ? gamble : `<p class="small">The wheel turns each time you get home, before you see what you brought back.</p>${rows}`}`;
 }
 
 // The tavern: order a meal from what you've got, and keep it coming.
@@ -846,7 +864,7 @@ function guideHtml() {
       `Tobin can also build a museum north of the market. Curator Ottilie wants one of everything: every fish and piece of junk you've caught, a trophy for every monster (25 kills, or 3 of a boss), the named items from the dungeons, and a big heap of every supply. Walk in and the wings are rows of glass cases, which fill with what you've given her. Walk into an empty case to see what goes there, or to donate it if you can; anything that costs you something asks twice. Ottilie, at the back, has the full list and a Donate all button. Each of her five wings gives every run a small bonus when it's half full, and more when it's done. A ? over the museum means something's ready to donate.`,
       `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey. Monsters in the first six dungeons also start dropping ingredients for her, like Goblin Peppers in the Warren and Cave Crabs in Greyvein. A meal gives your next few runs a bonus, like more XP or more Health. Once the chore wheel has its cooking spoke, tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Every few trips she also has a special: a meal made with one particular rare fish, at twice the bonus. Bring her the fish, or sell it to her for twice what the Fisher pays. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer. Once the tavern's up you can walk inside: Hilde's behind the bar, and the menu board, the stove and the bar all open her cooking page.`,
       `Tobin's hoe lets you build Crop Plots in the fields. Walk into an empty plot to plant something, and it grows a little for every dungeon floor you clear, so a long run brings in more. Walk in again when it's ripe to pick it. Turnips are the first crop, and clearing dungeons opens more, from Briar Mushrooms to Healroot, which grows a Health Potion. Wells, Beehives and Scarecrows next to a plot make it grow faster. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
-      `Tobin can also build a chore wheel for your cottage. Each spoke is its own job that runs when you get home: topping up your potions at Peg's, picking ripe crops, replanting them, emptying the crab pots, casting a line in the pond, taking jobs and cashing in finished ones at the board, filling empty gear slots from your stash, selling plain or magic gear you've brought home that's no better than what you have equipped, cooking your meals again, and taking the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a gambling spoke spends your gold above a floor you set at the smith. Walk into the wheel to switch spokes on or off.`])
+      `Tobin can also build a chore wheel for your cottage. Each spoke is its own job that runs when you get home: topping up your potions at Peg's, picking ripe crops, replanting them, emptying the crab pots, casting a line in the pond, taking jobs and cashing in finished ones at the board, filling empty gear slots from your stash (and, with Tobin's add-ons, swapping in upgrades by rules you set), selling plain or magic gear you've brought home that's no better than what you have equipped, cooking your meals again, and taking the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a gambling spoke spends your gold above a floor you set at the smith. Walk into the wheel to switch spokes on or off.`])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
       `Tobin's workshop has four tabs. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has deeds and the like, and Your cottage has storage, sorting and gear sets. Whatever needs a supply from a dungeon you can't reach yet is listed under Later, and a green edge marks anything you can afford right now.`,
@@ -1512,6 +1530,9 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.chore) { (G.save.chores ||= {})[b.dataset.chore] = b.dataset.v === '1'; writeSave(G.save); renderPlace(); return; }
   if (b.dataset.choretab) { choreTab = b.dataset.choretab; renderPlace(); return; }
   if (b.dataset.route) { const r = (G.save.route ||= []), k = r.indexOf(b.dataset.route); if (k >= 0) r.splice(k, 1); else r.push(b.dataset.route); writeSave(G.save); renderPlace(); return; }
+  if (b.dataset.vset) { const v = (G.save.valet ||= {}), k = b.dataset.vset, x = b.dataset.v;
+    v[k] = k === 'pref' ? x || null : k === 'margin' ? +x : x === '1'; writeSave(G.save); renderPlace(); return; }
+  if (b.dataset.vlock) { const l = ((G.save.valet ||= {}).locks ||= []), k = l.indexOf(b.dataset.vlock); if (k >= 0) l.splice(k, 1); else l.push(b.dataset.vlock); writeSave(G.save); renderPlace(); return; }
   if (b.dataset.gfloor) { (G.save.gambling ||= {}).floor = +b.dataset.gfloor; writeSave(G.save); renderPlace(); return; }
   if (b.dataset.gslot) { const g = (G.save.gambling ||= {}), sl = (g.slots ||= []), k = sl.indexOf(b.dataset.gslot); if (k >= 0) sl.splice(k, 1); else sl.push(b.dataset.gslot); writeSave(G.save); renderPlace(); return; }
   if (b.dataset.hfull) { place = { ...D.town.places.find(p => p.id === 'home') }; renderPlace(); return; }
