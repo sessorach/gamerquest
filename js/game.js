@@ -218,11 +218,11 @@ const The = m => m.def.elite ? m.def.name : `The ${m.def.name}`;
 const tal = () => G.stats.tal;
 // Gear found on a run, with the Treasure Hunter and Keen Eye talents applied.
 export const floorLvl = () => floorLevel(R().dungeon, R().floor);
-// Hard (the war drum): monsters keep their level (and their XP and loot), but get the
-// Health, damage and armor of a monster as far above them as the dungeon's first floor is
-// below a level above you. r.hard is that level, set when the run starts.
+// Hard (the war drum): monsters keep their level (and their XP and loot), but every floor
+// is at least as tough as a monster a level above you. r.hard is that level, set when the
+// run starts.
 export const hardOK = (s, id) => !!(D.dungeons[id]?.way && s.upgrades?.includes('wardrum'));
-const statLvl = (r, lvl) => r?.hard ? Math.min(D.tuning.hard.cap, lvl + Math.max(0, r.hard - r.dungeon.levels[0])) : lvl;
+const statLvl = (r, lvl) => r?.hard ? Math.max(lvl, Math.min(D.tuning.hard.cap, r.hard)) : lvl;
 export function foeFor(id, lvl, r = G.run) {
   const sl = statLvl(r, lvl);
   return sl === lvl ? foeAt(id, lvl) : { ...foeAt(id, sl), lvl, xp: monsterAt(id, lvl).xp };

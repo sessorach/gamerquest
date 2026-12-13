@@ -159,7 +159,22 @@ XP, so players arrive near the top of each late dungeon's level range.
 Tobin's war drum (120 Steel, 20 Fittings, 40 Planks, 15,000 gold; after the siege
 ladders) puts a Hard switch on each dungeon past the Bastion in the dungeon list.
 On Hard, monsters keep their level, XP and loot level, but get the Health, damage
-and armor of monsters further up: the first floor is as tough as one a level above
-you (capped at 105), and deeper floors climb from there. They carry 1.5x supplies
+and armor of monsters further up: every floor is at least as tough as a monster a
+level above you (capped at 105). They carry 1.5x supplies
 and 1.25x gold. (Designer decision: stats only, no higher levels or gear.) It's saved per dungeon, so
 Repeat keeps it. Numbers are in `data/tuning.json` under `hard`.
+
+Bot check on Idle (8 careers, Warrior/Mage/Priest with the default Auto list; deaths
+per Idle run, normal vs Hard, and supplies per run):
+
+| Dungeon | Just cleared | One dungeon later | Two later | Supplies, normal → Hard |
+|---|---|---|---|---|
+| Bastion | 12% → 79% | 0% → 62% | 0% → 4% | 21 → 28 |
+| Fen | 4% → 37% | 0% → 4% | 4% → 0% | 22 → 32 |
+| Spire | 4% → 34% | 0% → 8% | 0% → 4% | 18 → 22 |
+| Frostfang | 30% → 50% | 0% → 25% | 0% → 34% | 24 → 32 |
+| Deepvault | 25% → 33% | 0% → 42% | | 17 → 22 |
+| Hollow Gate | 16% → 34% | | | 29 → 40 |
+
+A first try at Hard shifted every floor up by the gap and climbed with depth; the
+bot died on nearly every Hard run, so it was flattened to "a level above you".

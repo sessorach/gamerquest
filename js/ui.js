@@ -411,7 +411,7 @@ function dungeonsHtml() {
     return `<div class="dungeon ${open ? '' : 'locked'} ${next ? 'ready' : ''}"><div class="row"><b class="grow">${esc(d.name)}${tags}</b>
         ${hard ? `<label class="small hardsw"><input type="checkbox" data-hard="${esc(id)}" ${hardOn ? 'checked' : ''}> Hard</label>` : ''}
         ${open ? `<button data-enter="${esc(id)}">Set out</button>` : `<span class="muted small">${!s.clears[d.requires] ? `Clear ${esc(D.dungeons[d.requires].name)} first` : `Tobin needs to build the ${esc(D.town.carpenter.upgrades[d.way].name.replace(/^./, c => c.toLowerCase()))}`}</span>`}</div>
-      <p class="muted small">${facts}</p>${hardOn ? `<p class="small bad">Hard: monsters are as tough as level ${Math.min(D.tuning.hard.cap, levelFor(s.totalXp) + D.tuning.hard.above)} ones on the first floor, and tougher deeper down. They keep their own level, XP and loot, and carry half again the supplies and a quarter more gold.</p>` : ''}${open ? `<p class="small">${esc(d.blurb)}</p>` : ''}</div>`;
+      <p class="muted small">${facts}</p>${hardOn ? `<p class="small bad">Hard: monsters are as tough as level ${Math.min(D.tuning.hard.cap, levelFor(s.totalXp) + D.tuning.hard.above)} ones on every floor. They keep their own level, XP and loot, and carry half again the supplies and a quarter more gold.</p>` : ''}${open ? `<p class="small">${esc(d.blurb)}</p>` : ''}</div>`;
   };
   const open = ids.filter(id => dungeonOpen(s, id)), shut = ids.filter(id => !dungeonOpen(s, id));
   return open.map(card).join('') + (shut.length ? `<div class="qsep"><span>Later</span></div>${shut.map(card).join('')}` : '');
