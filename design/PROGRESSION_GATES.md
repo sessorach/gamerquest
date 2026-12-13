@@ -1,0 +1,102 @@
+# Progression gates (2026-12-13)
+
+What stops a player from doing the next thing, where each gate sits, and where
+they don't line up. Pulled from the data files on this date. A proposal to align
+them is at the end.
+
+## The kinds of gate
+
+| Gate | What it is | Where it lives |
+|---|---|---|
+| **Power** | Character level, gear and build. The only thing that really stops you entering the next dungeon; the game only asks that you've cleared the one before. Back-farming is limited by kill XP falling off for monsters well below you. | `dungeons.json` (`levels`, `requires`), `tuning.json` (`xpGrowth`) |
+| **Dungeon clear** | Opens the next dungeon, that dungeon's supply, field buildings that `require` it, and the townsfolk who `appear` after it. | `dungeons.json`, `buildings.json`, `town.json` folk |
+| **Dungeon supply** | Each dungeon drops one supply (Scrap, Timber, Ore … Void Shards). Almost every unlock costs one or two. | `buildings.json` supplies, every `cost` |
+| **Farm goods** | Planks, Ingots, Tools (and Flour, Bread, Preserves, Pies). Made in the fields. | `buildings.json` converts |
+| **Quest** | Every class and every capstone. Most class teachers only arrive once you've built their landmark. | `quests.json`, `town.json` folk `needs` |
+| **Gold** | A side cost on most of Tobin's work, and the big late gadget prices. | every `cost` |
+| **Space** | Field land. One parcel to start, three deeds to open the rest. | `town.json` deed1–3 |
+
+## The spine as it is now
+
+What each dungeon's supply pays for (the dearest supply in a cost decides its row).
+
+| # | Dungeon | Class there | Auto and Idle | Cottage and gadgets | Town | Landmarks | New field buildings |
+|---|---|---|---|---|---|---|---|
+| 0 | Warren | Warrior | | | | | 10 |
+| 1 | Briarwood | Mage | Auto, ability list, potion rules | clockwork rod | rod, tavern, hoe, **deed1** | barracks, library, library 2, forge | 15 |
+| 2 | Greyvein | Priest | Idle, journal | order bell | reel, museum | chapel, chapel 2, grove | 12 (incl. Sawmill, Smelter) |
+| 3 | Grove | Druid | Repeat, Auto conditions | stash chest, shelves, **gadget cabinet** | ledger, tackle, kitchen, **deed2** | grove 2, den, Guild Hall | 2 |
+| 4 | Underways | Rogue | | rack, lens, pigeon post, valet, valet tags | lure, **deed3** | den 2 | 0 |
+| 5 | Cinderdeep | Pyromancer | | stash 2, valet ledger, sorting hatch | enchanter | forge 2, chapterhouse | 0 |
+| 6 | Bastion | Paladin | | rack 2, valet eye, finer hatch | keepnet | chapterhouse 2, graveyard | 0 |
+| 7 | Fen | Necromancer | | stash 3, old gear hatch | | observatory, graveyard 2 | 1 (Compost) |
+| 8 | Spire | Esotericist | | rack 3, dumbwaiter | gold hook | observatory 2, kennel | 1 (Greenhouse) |
+| 9 | Frostfang | Ranger | | curio cart | | kennel 2 | 0 |
+| 10 | Deepvault | | | route board | | Guild Hall 2 | 0 |
+| 11 | Hollow Gate | (capstones) | | wager box | | **all 11 level-3 landmarks** | 0 |
+
+The class pattern is already consistent from Grove on: you build a landmark with
+the last dungeon's supply, a teacher turns up, and their quest sends you into the
+next dungeon. Warrior, Mage and Priest come from quests alone.
+
+## Where it doesn't line up
+
+1. **The farm feeds nothing outside the farm.** Planks, Ingots and Tools are only
+   spent on more farm buildings and two deeds. Flour, Bread, Preserves and Pies
+   are only for meals and the bin. No class, gadget or landmark ever needs
+   anything the farm makes, so the whole factory is optional. The Mill's own
+   description says Tobin wants Flour for his bigger jobs; nothing does.
+2. **The Grove is overloaded and everything after the Cinderdeep is thin.** The
+   Grove pays for 12 things. The Underways to the Deepvault pay for 2–5 each,
+   almost all cottage gadgets and landmark upgrades.
+3. **The fields stop growing early.** No new field building from the Underways to
+   the Hollow Gate except Compost and the Greenhouse. The factory is complete by
+   Greyvein (plus the Toolworks).
+4. **All the land is open by the Underways.** The deeds need Heartwood, Planks,
+   Ingots, Tools and Contraband, so space stops being a gate for the last eight
+   dungeons.
+5. **The level-3 landmarks arrive in one lump.** All eleven cost Relics and Void
+   Shards, so they all wait for the last dungeon.
+6. **The power gate is invisible.** Nothing tells you a dungeon is beyond you
+   except dying in it; the dungeon list shows its level band but nothing compares
+   it to you.
+
+## Proposal: one of each, every dungeon
+
+Each dungeon opens one beat of each kind, so every clear changes something in
+the dungeon, the cottage, the town and the fields:
+
+| # | Dungeon | Class | Automation | Farm tier (new workshop and good) | Land |
+|---|---|---|---|---|---|
+| 0 | Warren | Warrior | | Dummies, Lanterns, Wells | start parcel |
+| 1 | Briarwood | Mage | Auto | Plots, Mill (Flour) | |
+| 2 | Greyvein | Priest | Idle | Sawmill, Smelter (Planks, Ingots) | |
+| 3 | Grove | Druid | Repeat | Thresher, Hopper, Chutes, crates | deed 1 |
+| 4 | Underways | Rogue | gadget cabinet | Toolworks (Tools) | |
+| 5 | Cinderdeep | Pyromancer | valet, sorting hatch | Bakery, Preserver, Pie Oven (Bread, Pies) | deed 2 |
+| 6 | Bastion | Paladin | finer hatch | **Fitter**: Steel + Ingots into Fittings | |
+| 7 | Fen | Necromancer | old gear hatch | **Kiln**: Peat + Timber into Bricks | deed 3 |
+| 8 | Spire | Esotericist | dumbwaiter | **Glassblower**: Stormglass + Herbs into Lenses | |
+| 9 | Frostfang | Ranger | curio cart | **Icehouse**: Rime + Fish into Cold Stores | |
+| 10 | Deepvault | | route board | **Restorer**: Relics + Tools into Restored Relics | |
+| 11 | Hollow Gate | capstones | wager box | **Void Crucible**: Void Shards + Ingots into Void Ingots | |
+
+And the farm becomes part of the spine: from the Grove on, Tobin's work asks for
+one farm good next to the dungeon supply, the newest one the player can make.
+
+- Grove-tier work wants Planks; Underways and Cinderdeep work wants Tools.
+- Each late landmark (level 2) wants that dungeon's component: the Chapterhouse
+  wants Fittings, the Graveyard Bricks, the Observatory Lenses, the Kennel Cold
+  Stores.
+- The level-3 landmarks stop sharing one cost. Each wants its own dungeon's supply
+  plus a late component (Restored Relics or Void Ingots), so they spread over the
+  last three dungeons instead of all waiting for the Gate.
+- Meals stay optional: Flour, Bread, Preserves and Pies remain tavern and bin
+  goods, so the food side of the farm is a reward, not a gate.
+
+Smaller fixes alongside:
+- Move a few Grove unlocks (ledger, shelves, tackle) to Greyvein or the Underways.
+- Deeds at the Grove, Cinderdeep and Fen.
+- The dungeon list says when a dungeon is above you ("You're 8 levels under
+  this one").
+- Re-run `tools/career.py` and the early simulator against the new costs.
