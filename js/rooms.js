@@ -62,7 +62,7 @@ export function caseSprite(wing, id) {
 }
 function museum(s, outside) {
   // Pairs of case rows back to back, each pair between two walkways.
-  const caseRows = [2, 3, 5, 6, 8, 9], w = RUN + 4, h = 13, rows = shell(w, h, Math.floor(w / 2));
+  const caseRows = [2, 3, 5, 6, 8, 9, 11, 12], w = RUN + 4, h = 16, rows = shell(w, h, Math.floor(w / 2));
   const cases = [], labels = [];
   let row = 0, col = 0;
   for (const wing of WINGS) {

@@ -2805,3 +2805,24 @@ The designer's list, all done:
   the rod): three casts on worms per trip, and hands in the Fisher's challenge.
   More drafts (valet, wardrobe per route stop, bait keeper, supply broker and
   others) are in design/AUTOMATION_SCHEDULE.md.
+- **Performance pass (2026-12-13).** Profiled the bot on long Cinderdeep runs:
+  62 s down to 18 s for the same work. Monsters' path map is built only when a
+  monster needs it and uses a flat queue; "is a monster here?" checks use a
+  tile grid instead of searching the list; Auto's explore scan and path search
+  stop early; field of view only updates the square around you; the XP table
+  is cached. Browser: town drawing is about 3% of a core, a dungeon at rest
+  near zero, an Auto turn about 0.4 ms.
+- **Stash cap.** The stash holds 500 pieces (tuning.stashMax). Past that, at
+  the end of a run Peg buys the ones worth least (never a unique). A save that
+  fails because the browser's storage is full now shows a banner instead of
+  failing silently.
+- **Sixteen new uniques.** Every boss now has its own unique (30% drop, and
+  only from that boss; the Chief's Cleaver and Abbot's Censer included). Six
+  more can drop anywhere. The Relics wing goes from 4 cases to 20, and the
+  museum room gains a fourth pair of case rows.
+- **Four new elite powers.** Giant (60% more Health), Slinger (throws stones
+  from 4 tiles), Rallying (calls two more of its kind at half Health) and
+  Warband (twice the escort).
+- **Three new crops.** Sewer Cress (Underways: Sewer Snails and Vegetables),
+  Wayfern (Fen: an Escape Scroll) and Frost Melons (Frostfang: lots of
+  Vegetables and a little Honey).

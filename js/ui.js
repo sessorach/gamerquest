@@ -311,6 +311,13 @@ function banner(title, sub, color) {
   clearTimeout(banner.t); banner.t = setTimeout(() => { b.hidden = true; }, 4300);
 }
 
+// A save that didn't go through (the browser's storage is full, say): say so, once a minute at most.
+globalThis.GQ_SAVE_FAILED = () => {
+  if (Date.now() - (GQ_SAVE_FAILED.at || 0) < 60000) return;
+  GQ_SAVE_FAILED.at = Date.now();
+  banner("Your game didn't save", "The browser's storage for this page is full. Selling old gear from your stash frees some up.", '#e05050');
+};
+
 function openPlace(p) {
   place = p; placeNote = ''; sellArmed = false; boardSlots = null;
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
@@ -652,7 +659,7 @@ function homeHtml() {
   // Two sets of tabs: you (equipped, gear sets, name and look) on the left, and what you own on the right.
   const left = [['you', 'Equipped'], ...(setLimit(s) ? [['sets', 'Gear sets']] : []), ['look', 'Name and look']];
   if (!left.some(t => t[0] === homeLeft)) homeLeft = 'you';
-  const right = [['stash', `Stash · ${s.stash.length}`], ...(vaultSize(s) ? [['saved', `Saved items · ${vault.length}`]] : []), ['shelf', 'Potions and supplies'], ...(hasRod(s) ? [['fish', `Fish · ${fishOf(s).total}`]] : [])];
+  const right = [['stash', `Stash · ${s.stash.length}${s.stash.length >= D.tuning.stashMax * 0.8 ? ` of ${D.tuning.stashMax}` : ''}`], ...(vaultSize(s) ? [['saved', `Saved items · ${vault.length}`]] : []), ['shelf', 'Potions and supplies'], ...(hasRod(s) ? [['fish', `Fish · ${fishOf(s).total}`]] : [])];
   if (!right.some(t => t[0] === homeRight)) homeRight = 'stash';
   const solo = place?.only;
   if (solo) return `<div class="solo">${{

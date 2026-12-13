@@ -169,5 +169,6 @@ export function loadSave(n = slot) {
 }
 
 export function writeSave(s) {
-  try { localStorage.setItem(key(slot), JSON.stringify({ ...s, savedAt: Date.now() })); } catch (e) { /* no storage */ }
+  try { localStorage.setItem(key(slot), JSON.stringify({ ...s, savedAt: Date.now() })); return true; }
+  catch (e) { if (/quota/i.test(e?.name || '')) globalThis.GQ_SAVE_FAILED?.(e); return false; } // a full store says so (ui.js); no storage at all is quiet
 }

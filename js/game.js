@@ -4,7 +4,7 @@ import { D } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, makeCaves, makeGlades, makeMarsh, makeSewers, makeFortress, makeTower, makeVoid, fov, WALL, BUSH, FLOOR, WATER } from './map.js';
 import { writeSave } from './save.js';
-import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade, sellPrice } from './gear.js';
+import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade, sellPrice, betterThanEquipped } from './gear.js';
 import { farmTick, runChores, clerk } from './farm.js';
 import { complete, bountyReward, pickObjective, foundText, refreshBounties } from './quests.js';
 import { talentEffects } from './talents.js';
@@ -19,7 +19,13 @@ export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0],
 
 // Each level needs 'need' times the XP of the one before (tuning.xpGrowth), so the
 // numbers climb fast: early levels come in a run or two, the last ones take hours.
-export const xpFor = L => { const { base, need } = D.tuning.xpGrowth; return Math.round(base * (need ** (L - 1) - 1) / (need - 1)); };
+// Worked out once per curve (the bot and tests can change it) and looked up after that.
+let xpTable = null, xpKey = '';
+export const xpFor = L => {
+  const { base, need } = D.tuning.xpGrowth, key = `${base}/${need}`;
+  if (key !== xpKey) { xpKey = key; xpTable = []; }
+  return xpTable[L] ??= Math.round(base * (need ** (L - 1) - 1) / (need - 1));
+};
 // What killing a monster pays once you've out-levelled it: full XP up to 'grace' levels
 // below you, then 'gap' less for each level past that.
 export const xpFalloff = (mlvl, plvl) => { const { gap, grace } = D.tuning.xpGrowth; return gap ** Math.max(0, plvl - mlvl - grace); };
@@ -517,6 +523,8 @@ export function eliteDef(def, e) {
     if (p.damage) d.damage = d.damage.map(x => Math.round(x * p.damage));
     if (p.armor) d.armor = (d.armor || 0) + p.armor + Math.floor((p.armorPerLevel || 0) * def.lvl);
     if (p.dodge) d.dodge = Math.max(d.dodge || 0, p.dodge);
+    if (p.hp) d.hp = Math.round(d.hp * p.hp);
+    if (p.range && !d.range) { d.range = p.range; d.shot = p.shot || 'arrow'; }
     for (const k of ['lifesteal', 'manaBurn', 'regen', 'thorns', 'swift']) if (p[k]) d[k] = p[k];
   }
   return d;
@@ -529,7 +537,10 @@ function spawnElite(id, x, y, n, name = null, escort = null) {
   const m = spawnMonster(id, x, y, pack);
   m.elite = { name: name || `${pick(E.names.first)}${pick(E.names.second)} the ${D.monsters[id].name}`, powers };
   m.def = eliteDef(m.def, m.elite); m.hp = m.def.hp;
-  placeAround(m, id, escort ?? rint(E.escort[0], E.escort[1]), pack);
+  const ps = powers.map(p => E.powers[p]), call = ps.find(p => p.calls);
+  // Rallying: calls more of its own kind when it's hurt (as a boss does).
+  if (call && !m.def.summon) m.def.summon = { at: 0.5, id, count: call.calls };
+  placeAround(m, id, Math.round((escort ?? rint(E.escort[0], E.escort[1])) * Math.max(1, ...ps.map(p => p.escort || 1))), pack);
   return m;
 }
 
@@ -589,8 +600,11 @@ function wake(m) {
 
 function updateFov() {
   const r = R();
-  r.vis = fov(r.map, r.p.x, r.p.y, D.tuning.viewRadius);
-  for (let i = 0; i < r.vis.length; i++) if (r.vis[i]) r.seen[i] = 1;
+  const rad = D.tuning.viewRadius, w = r.map.w;
+  r.vis = fov(r.map, r.p.x, r.p.y, rad);
+  // Only the square around you can be in view.
+  for (let y = Math.max(0, r.p.y - rad); y <= Math.min(r.map.h - 1, r.p.y + rad); y++)
+    for (let i = y * w + Math.max(0, r.p.x - rad), e = y * w + Math.min(w - 1, r.p.x + rad); i <= e; i++) if (r.vis[i]) r.seen[i] = 1;
   // An elite says who it is the first time you see it.
   for (const mo of r.monsters) if (mo.elite && !mo.met && r.vis[at(mo.x, mo.y)]) {
     mo.met = true;
@@ -1732,22 +1746,34 @@ function unGrow() {
 }
 
 // Distance from the player to every reachable tile, for monsters to path by.
+// Only reaches 30 steps out: nothing further away moves by it anyway.
 function distMap() {
-  const r = R(), m = r.map, d = new Int16Array(m.w * m.h).fill(-1), q = [[r.p.x, r.p.y]];
-  d[at(r.p.x, r.p.y)] = 0;
-  for (let h = 0; h < q.length; h++) {
-    const [x, y] = q[h], v = d[at(x, y)];
+  const r = R(), m = r.map, w = m.w, d = new Int16Array(w * m.h).fill(-1), q = new Int32Array(w * m.h);
+  let tail = 0; q[tail++] = at(r.p.x, r.p.y); d[q[0]] = 0;
+  for (let h = 0; h < tail; h++) {
+    const i = q[h], x = i % w, y = (i / w) | 0, v = d[i];
     if (v > 30) continue;
     for (const [dx, dy] of DIRS) {
-      const nx = x + dx, ny = y + dy;
-      if (walkable(nx, ny) && d[at(nx, ny)] < 0) { d[at(nx, ny)] = v + 1; q.push([nx, ny]); }
+      const nx = x + dx, ny = y + dy, j = ny * w + nx;
+      if (d[j] < 0 && walkable(nx, ny)) { d[j] = v + 1; q[tail++] = j; }
     }
   }
   return d;
 }
 
+// Which tiles might hold a monster, so 'is anything standing here?' doesn't search
+// the whole list for every tile a path looks at. A marked tile is checked properly.
+function occupancy() {
+  const r = R(), occ = new Uint8Array(r.map.w * r.map.h);
+  for (const o of r.monsters) occ[at(o.x, o.y)] = 1;
+  return occ;
+}
+
 function monstersAct() {
-  const r = R(), d = distMap();
+  const r = R();
+  let d = null; // built the first time a monster needs it: you don't move during their turn
+  let occ = occupancy(), occN = r.monsters.length;
+  const monHere = (x, y) => { if (r.monsters.length !== occN) { occ = occupancy(); occN = r.monsters.length; } return occ[at(x, y)] && monAt(x, y); };
   for (const m of [...r.monsters]) {
     if (r.over) return;
     if (!r.monsters.includes(m)) continue;
@@ -1771,7 +1797,7 @@ function monstersAct() {
     if (m.def.regen && m.hp < m.def.hp) m.hp = Math.min(m.def.hp, m.hp + Math.max(1, Math.round(m.def.hp * m.def.regen)));
     if (!m.awake) continue;
     if (m.stun > 0) { m.stun--; continue; }
-    const free = (x, y) => walkable(x, y) && !monAt(x, y) && !allyAt(x, y) && !(x === r.p.x && y === r.p.y);
+    const free = (x, y) => walkable(x, y) && !monHere(x, y) && !allyAt(x, y) && !(x === r.p.x && y === r.p.y);
     const rooted = m.root > 0;
     if (rooted) m.root--;
     // Who it's after: a summon that's drawn it (and is still around), then you if
@@ -1782,12 +1808,12 @@ function monstersAct() {
       if (m.def.range && cheb(m, al) <= m.def.range && r.vis[at(al.x, al.y)] && clearShot(m, al)) { r.beat++; shot(m.def.shot || 'arrow', m, al); hitAlly(m, al, true); continue; }
       if (rooted) continue;
       const st = stepToward(m, (x, y) => Math.max(Math.abs(x - al.x), Math.abs(y - al.y)) <= 1 && free(x, y), (x, y) => !free(x, y));
-      if (st) { [m.x, m.y] = st; sprung(m); }
+      if (st) { [m.x, m.y] = st; occ[at(m.x, m.y)] = 1; sprung(m); }
       continue;
     }
     if (m.def.erratic && !rooted && chance(m.def.erratic)) {
       const opts = DIRS.map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => free(x, y));
-      if (opts.length) { [m.x, m.y] = pick(opts); sprung(m); }
+      if (opts.length) { [m.x, m.y] = pick(opts); occ[at(m.x, m.y)] = 1; sprung(m); }
       continue;
     }
     const dist = Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y));
@@ -1798,13 +1824,14 @@ function monstersAct() {
     // A Swift elite takes a second step, unless the first brought it next to you.
     for (let step = 0; step < (m.def.swift ? 2 : 1); step++) {
       if (step && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= 1) break;
+      d ||= distMap();
       let best = null, bestD = d[at(m.x, m.y)];
       for (const [dx, dy] of DIRS) {
         const x = m.x + dx, y = m.y + dy, v = d[at(x, y)];
         if (free(x, y) && v >= 0 && (bestD < 0 || v < bestD)) { best = [x, y]; bestD = v; }
       }
       if (!best) break;
-      [m.x, m.y] = best;
+      [m.x, m.y] = best; occ[at(m.x, m.y)] = 1;
       if (sprung(m)) break; // a Snare Trap stops it where it stands
     }
   }
@@ -1922,8 +1949,7 @@ export function endRun(kind) {
   r.townLines = townTrip(s);
   // Time in town is counted in floors: every floor you cleared, even on a run that ended badly.
   r.townLines.push(...farmTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
-  // Better than what's equipped: rarer, or as rare with a higher item level. (A rough rule for the chore wheel.)
-  const RK = { normal: 0, magic: 1, rare: 2, unique: 3 }, better = it => slotsFor(it).some(sl => { const e = s.equip[sl]; return !e || RK[it.rarity] > RK[e.rarity] || (RK[it.rarity] === RK[e.rarity] && it.ilvl > (e.ilvl || 0)); });
+  const better = it => betterThanEquipped(s, it);
   r.townLines.push(...runChores(s, { bag: kind === 'death' ? [] : r.bag, charLevel: levelFor(s.totalXp), price: sellPrice, better }));
   // This run's work is saved; finished bounties come off the board.
   for (const id of r.readied) s.quests[id] = 'ready';
@@ -1931,6 +1957,14 @@ export function endRun(kind) {
   for (const b of s.bounties || []) b.progress += r.hunt[b.uid] || 0;
   s.bounties = (s.bounties || []).filter(b => !(b.progress >= b.count || (b.taken && b.kind === 'clear' && kind === 'victory' && b.dungeon === r.dungeonId)));
   r.townLines.push(...clerk(s, { isOpen: dungeonOpen, cash: cashIn, refresh: refreshBounties }));
+  // A full stash: Peg buys whatever's worth least (never a unique) to make room.
+  const over = s.stash.length - (D.tuning.stashMax || Infinity);
+  if (over > 0) {
+    const cheap = s.stash.filter(it => it.rarity !== 'unique').sort((a, b) => sellPrice(a) - sellPrice(b)).slice(0, over), ids = new Set(cheap.map(it => it.uid));
+    const gold = cheap.reduce((a, it) => a + sellPrice(it), 0);
+    s.stash = s.stash.filter(it => !ids.has(it.uid)); s.gold += gold;
+    r.townLines.push(`Your stash holds ${D.tuning.stashMax} pieces, so Peg bought the ${cheap.length} worth least for ${gold.toLocaleString('en')} gold.`);
+  }
   writeSave(s);
   G.onEnd(kind);
 }

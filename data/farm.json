@@ -84,6 +84,21 @@
       "color": "#e05040",
       "desc": "Planted in a pinch of Cinderstone. Peppers, and the salt that crusts on them."
     },
+    "cress": {
+      "name": "Sewer Cress",
+      "seed": {
+        "gold": 60,
+        "contraband": 1
+      },
+      "ticks": 9,
+      "gives": {
+        "snail": 2,
+        "veg": 1
+      },
+      "requires": "underways",
+      "color": "#70a060",
+      "desc": "It grows anywhere it's damp and dark, and Sewer Snails love it. So do you, once it's cooked."
+    },
     "goldwheat": {
       "name": "Golden Wheat",
       "seed": {
@@ -97,6 +112,35 @@
       "requires": "spire",
       "color": "#f0d050",
       "desc": "It grows best in a lightning storm. The miller pays in gold."
+    },
+    "wayfern": {
+      "name": "Wayfern",
+      "seed": {
+        "gold": 110,
+        "peat": 2
+      },
+      "ticks": 16,
+      "gives": {
+        "escape": 1
+      },
+      "requires": "fen",
+      "color": "#c0d0a0",
+      "desc": "Its fronds curl into the shape of the way home. Hilde's cousin presses them into Escape Scrolls."
+    },
+    "frostmelon": {
+      "name": "Frost Melons",
+      "seed": {
+        "gold": 160,
+        "rime": 2
+      },
+      "ticks": 18,
+      "gives": {
+        "veg": 8,
+        "honey": 1
+      },
+      "requires": "frostfang",
+      "color": "#a0e0f0",
+      "desc": "Crunchy, cold all the way through, and somehow sweeter than honey. It keeps a whole kitchen in vegetables."
     }
   },
   "pot": {

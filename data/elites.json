@@ -29,6 +29,10 @@
     "manaburn": { "name": "Mana Burn", "desc": "drains 3 of your mana with each hit", "manaBurn": 3 },
     "regenerating": { "name": "Regenerating", "desc": "heals 5% of its Health every turn", "regen": 0.05 },
     "thorns": { "name": "Thorns", "desc": "hurts you for 2 when you hit it in melee", "thorns": 2 },
-    "swift": { "name": "Swift", "desc": "moves two tiles a turn", "swift": 1 }
+    "swift": { "name": "Swift", "desc": "moves two tiles a turn", "swift": 1 },
+    "giant": { "name": "Giant", "desc": "has 60% more Health", "hp": 1.6 },
+    "slinger": { "name": "Slinger", "desc": "throws stones from up to 4 tiles away", "range": 4, "shot": "rock" },
+    "rallying": { "name": "Rallying", "desc": "calls two more of its kind when it's badly hurt", "calls": 2 },
+    "warband": { "name": "Warband", "desc": "brings twice the usual company", "escort": 2 }
   }
 }

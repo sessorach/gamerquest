@@ -14,7 +14,6 @@ export const menu = s => Object.entries(C().meals).filter(([, m]) => !m.needs ||
 // A meal on your table: a menu meal by id, or Hilde's special, which carries its own name and bonus.
 const defOf = x => x.run ? x : mealOf(x.id);
 export const activeMeals = s => (s.meals || []).filter(m => m.runs > 0 && defOf(m));
-export const mealName = x => defOf(x)?.name;
 // The Smokehouse makes every meal last longer.
 export const extraRuns = s => (s.buildings || []).reduce((n, b) => n + (D.buildings.buildings[b.id]?.mealRuns || 0), 0);
 export const canPay = (s, cost) => Object.entries(cost).every(([k, n]) => k === 'gold' ? s.gold >= n : (s.supplies?.[k] || 0) >= n);

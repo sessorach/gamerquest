@@ -242,13 +242,12 @@ export function tripsLeft(s, b) {
 
 // On Idle with the Salvager, gear up to the rarity you chose is broken into the
 // dungeon's supply instead of coming home. Returns [kept, supplies].
-const RANK = { normal: 0, magic: 1, rare: 2, unique: 3 };
 export function salvageBag(s, bag, upTo, dungeonId) {
   const sv = townEffects(s).salvage, sup = supplyOf(dungeonId);
   if (!sv || !upTo || upTo === 'off' || !sup) return [bag, 0];
   let n = 0;
   const kept = bag.filter(it => {
-    if (it.unique || it.locked || RANK[it.rarity] > RANK[upTo] || !sv[it.rarity]) return true;
+    if (it.unique || it.locked || Object.keys(D.gear.rarity).indexOf(it.rarity) > Object.keys(D.gear.rarity).indexOf(upTo) || !sv[it.rarity]) return true;
     n += sv[it.rarity];
     return false;
   });

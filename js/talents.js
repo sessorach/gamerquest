@@ -43,7 +43,6 @@ export function pointsTotal(s, charLevel) {
   return Math.max(0, Math.min(T().maxPoints, Math.ceil((charLevel - f + 1) * T().maxPoints / span)));
 }
 // The character level a given number of points arrives at.
-export function levelForPoints(n) { for (let L = 1; L <= D.tuning.maxLevel; L++) if (pointsTotal({}, L) >= n) return L; return null; }
 
 // Milestones aren't spent on, so they don't count.
 export const spentIn = (s, tree) => tiersOf(tree).flat().reduce((n, t) => n + (t.milestone ? 0 : ranksIn(s, tree)[t.id] || 0), 0);

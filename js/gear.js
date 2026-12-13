@@ -13,6 +13,12 @@ export const unarmedDamage = () => [...D.items.unarmed.damage];
 
 // Where an item can be equipped. A one-handed weapon also fits the offhand slot
 // (dual wielding), and a ring fits either ring slot.
+// Rarity as a number: normal 0, magic 1, rare 2, unique 3.
+export const rarityRank = it => Object.keys(D.gear.rarity).indexOf(typeof it === 'string' ? it : it.rarity);
+// Better than what's equipped in a slot it fits: rarer, or as rare with a higher item level.
+// A rough rule, for the chore wheel's selling and gambling.
+export const betterThanEquipped = (s, it) => slotsFor(it).some(sl => { const e = s.equip[sl];
+  return !e || rarityRank(it) > rarityRank(e) || (rarityRank(it) === rarityRank(e) && it.ilvl > (e.ilvl || 0)); });
 export const slotsFor = it => it.slot === 'weapon' && !twoHanded(it) ? ['weapon', 'offhand'] : it.slot === 'ring' ? ['ring', 'ring2'] : [it.slot];
 // Every equipment slot: the item slots, plus a second ring.
 export const equipSlots = () => [...D.gear.slots, 'ring2'];
@@ -38,7 +44,7 @@ export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null) {
   const weights = Object.fromEntries(order.filter(k => order.indexOf(k) >= order.indexOf(minRarity))
     .map(k => [k, g.rarity[k].weight * (k === 'normal' ? 1 : 1 + luck)]));
   let rarity = weighted(weights);
-  const uniques = Object.keys(g.uniques).filter(id => !g.uniques[id].noDrop).filter(id => !slot || g.bases[g.uniques[id].base].slot === slot);
+  const uniques = Object.keys(g.uniques).filter(id => !g.uniques[id].noDrop && !g.uniques[id].noRandom) // a boss's own unique only drops from it.filter(id => !slot || g.bases[g.uniques[id].base].slot === slot);
   if (rarity === 'unique' && uniques.length) return makeUnique(pick(uniques), ilvl);
   if (rarity === 'unique') rarity = 'rare'; // no unique for that slot yet
   const baseId = pick(Object.keys(g.bases).filter(id => !g.bases[id].noDrop).filter(id => !slot || g.bases[id].slot === slot)), b = g.bases[baseId];
@@ -115,6 +121,8 @@ const LINES = {
   manaOnKill: v => `+${v} mana each time you kill something`,
   spellblade: () => 'Your weapon hits count as spells, with your spell power and spell boosts',
   healing: v => `Healing is ${pct(v)} stronger`,
+  potionPower: v => `Potions do ${pct(v)} more`, rootedPct: v => `Your hits do ${pct(v)} more damage to Rooted enemies`,
+  farPct: v => `Your hits do ${pct(v)} more damage from 3 or more tiles away`,
   goldFind: v => `+${pct(v)} gold found`, xpFind: v => `+${pct(v)} XP earned`, magicFind: v => `+${pct(v)} chance of magic or better gear`,
 };
 
@@ -122,9 +130,7 @@ export function itemLines(item) {
   const out = [];
   if (item.damage) out.push(`${item.damage[0]}–${item.damage[1]} damage${twoHanded(item) ? ', two-handed' : ''}`);
   if (D.gear.bases[item.base]?.range) out.push(`Shoots anything in sight up to ${D.gear.bases[item.base].range} tiles away`);
-  // A unique's special effect is described in its own words, so skip its plain-stat line.
-  const special = new Set(item.unique ? ['wardOnHurt'] : []);
-  for (const [k, v] of Object.entries(item.stats)) if (!special.has(k)) out.push(LINES[k] ? LINES[k](v) : `${k} ${v}`);
+  for (const [k, v] of Object.entries(item.stats)) out.push(LINES[k] ? LINES[k](v) : `${k} ${v}`);
   if (item.unique) out.push(D.gear.uniques[item.unique].desc);
   return out;
 }
@@ -192,10 +198,9 @@ export function fromVault(s, uid) {
 }
 
 // Sorting and filtering a list of gear (Sorting shelves, Appraiser's lens).
-const RANK = it => Object.keys(D.gear.rarity).indexOf(it.rarity);
 export const SORTS = { new: 'Newest', level: 'Item level', slot: 'Slot', rarity: 'Rarity' };
 export function sortGear(list, how) {
-  const by = { level: (a, b) => b.ilvl - a.ilvl, rarity: (a, b) => RANK(b) - RANK(a) || b.ilvl - a.ilvl,
+  const by = { level: (a, b) => b.ilvl - a.ilvl, rarity: (a, b) => rarityRank(b) - rarityRank(a) || b.ilvl - a.ilvl,
     slot: (a, b) => D.gear.slots.indexOf(a.slot) - D.gear.slots.indexOf(b.slot) || b.ilvl - a.ilvl }[how];
   return by ? [...list].sort(by) : [...list].reverse(); // 'new': most recent first
 }

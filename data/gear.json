@@ -279,6 +279,7 @@
       "desc": "It's warm to the touch, and warmer the closer you get to something on fire."
     },
     "cleaver": {
+      "noRandom": true,
       "name": "Chief's Cleaver",
       "base": "axe",
       "damage": [
@@ -306,9 +307,10 @@
           "p": 4
         }
       },
-      "desc": "When you're hit and have no Guard, gain 4 Guard."
+      "desc": "Stitched from a saint's robes. It looks after whoever's inside it, whether they deserve it or not."
     },
     "censer": {
+      "noRandom": true,
       "name": "Abbot's Censer",
       "base": "amulet",
       "stats": {
@@ -336,7 +338,23 @@
         "spellblade": 1
       },
       "desc": "It's charred black and still warm all the way through. Whoever carried it last didn't make it out of the catacombs."
-    }
+    },
+    "tricorn": { "name": "The Captain's Tricorn", "base": "cap", "stats": { "goldFind": 0.08, "dodge": { "base": 0.02, "per": 0.0002}}, "desc": "It was somebody else's hat first, then his, and now it's yours. It's had a busy life.", "noRandom": true},
+    "heartseed": { "name": "Heartrot Seed", "base": "amulet", "stats": { "rootedPct": 0.12, "maxHp": { "p": 5}}, "desc": "It beats, very slowly, if you hold it long enough.", "noRandom": true},
+    "fencegloves": { "name": "The Fence's Gloves", "base": "gloves", "stats": { "goldFind": 0.1, "crit": { "base": 0.03, "per": 0.0002}}, "desc": "Fingerless, for counting. A little sticky, for everything else.", "noRandom": true},
+    "forgemaul": { "name": "Forgemaster's Maul", "base": "maul", "stats": { "fireHit": { "p": 2}, "burningPct": 0.1}, "desc": "It never quite cools down, so neither does whatever it hits.", "noRandom": true},
+    "ashplate": { "name": "Ashen Marshal's Plate", "base": "mail", "stats": { "armor": { "p": 2.5}, "maxHp": { "p": 6}}, "desc": "Grey all the way through, and it still stands to attention when you put it down.", "noRandom": true},
+    "mirelocket": { "name": "Mire Mother's Locket", "base": "amulet", "stats": { "healing": 0.12, "potionPower": 0.15}, "desc": "There's a lock of hair inside. You don't want to know whose.", "noRandom": true},
+    "stormtome": { "name": "Stormglass Tome", "base": "tome", "stats": { "spellPct": 0.1, "maxMana": { "h": 6}}, "desc": "The pages crackle when you turn them, and your hair stands up.", "noRandom": true},
+    "stagbow": { "name": "White Stag Bow", "base": "bow", "stats": { "farPct": 0.12, "crit": { "base": 0.04, "per": 0.0002}}, "desc": "Carved from a shed antler. The stag didn't need it any more, and it wasn't asked.", "noRandom": true},
+    "keyring": { "name": "Keeper's Ring of Keys", "base": "ring", "stats": { "magicFind": 0.1, "xpFind": 0.04}, "desc": "Eleven keys on a band, and none of them fit anything you've found yet.", "noRandom": true},
+    "patroncrown": { "name": "The Patron's Crown", "base": "cap", "stats": { "spell": { "p": 4}, "maxHp": { "p": 6}, "xpFind": 0.06}, "desc": "It was made for a bigger head than yours, and it's working on that.", "noRandom": true},
+    "lasthope": { "name": "Cobbler's Last Hope", "base": "boots", "stats": { "dodge": { "base": 0.04, "per": 0.0003}, "maxHp": { "p": 3}}, "desc": "Somebody walked out of the Warren in these. Nobody else did." },
+    "dentbuckler": { "name": "Hedge Knight's Buckler", "base": "buckler", "stats": { "armor": { "p": 2}, "dodge": { "base": 0.03, "per": 0.0002}}, "desc": "There's a dent in it shaped exactly like a goblin." },
+    "diggergloves": { "name": "Gravedigger's Gloves", "base": "gloves", "stats": { "damage": { "p": 1}, "maxHp": { "p": 3}}, "desc": "Worn through at the knuckles. He dug a lot, and argued more." },
+    "hymnal": { "name": "Brother Tam's Hymnal", "base": "tome", "stats": { "healing": 0.15, "spell": { "p": 2}}, "desc": "Every hymn in it is about soup. Brother Tam had priorities." },
+    "copper": { "name": "Lucky Copper", "base": "ring", "stats": { "goldFind": 0.08, "magicFind": 0.04, "crit": 0.02}, "desc": "A bent coin on a loop of wire. It's been lucky for everyone but the last owner." },
+    "wolfskin": { "name": "Wolfskin Jerkin", "base": "jerkin", "stats": { "maxHp": { "p": 5}, "dodge": 0.03}, "desc": "Warm, and it still growls a little when it's wet." }
   },
   "dropChance": 0.087,
   "floorItems": 1,

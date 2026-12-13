@@ -85,14 +85,13 @@ export function routeNext(s, from) {
   const i = order.indexOf(from);
   return on.find(d => order.indexOf(d) > i) || on[0];
 }
-const RANK = { normal: 0, magic: 1, rare: 2, unique: 3 };
 // Would auto-sell take this item? Never uniques, quest or locked items, or anything better than what's equipped there.
 export function sellsItem(s, it, charLevel, better) {
   if (!it || it.unique || it.locked || it.quest) return false;
   if (better?.(it)) return false;
   if (choreOn(s, 'sellnormal') && it.rarity === 'normal') return true;
   if (choreOn(s, 'sellmagic') && it.rarity === 'magic') return true;
-  if (choreOn(s, 'selllevel') && RANK[it.rarity] < 3 && (it.ilvl || 0) <= charLevel - 10) return true;
+  if (choreOn(s, 'selllevel') && it.rarity !== 'unique' && (it.ilvl || 0) <= charLevel - 10) return true;
   return false;
 }
 // Runs when you get home. bag: what came home this run (already in the stash).

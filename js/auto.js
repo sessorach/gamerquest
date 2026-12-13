@@ -30,7 +30,8 @@ export function autoStep(idle) {
   const r = G.run, m = r.map, idx = (x, y) => y * m.w + x;
   const seen = (x, y) => r.seen[idx(x, y)], from = [r.p.x, r.p.y];
   const foes = r.monsters.filter(o => r.vis[idx(o.x, o.y)]);
-  const inView = (x, y) => r.vis[idx(x, y)] && monAt(x, y);
+  const occ = new Uint8Array(m.w * m.h); for (const o of foes) occ[idx(o.x, o.y)] = 1; // the monsters in view, by tile
+  const inView = (x, y) => occ[idx(x, y)] === 1;
   const open = (x, y) => walkable(x, y) && seen(x, y) && !inView(x, y);
   let path;
   if (foes.length) {
@@ -71,9 +72,14 @@ export function autoStep(idle) {
     // nothing left to explore.
     const here = (x, y) => x === r.p.x && y === r.p.y;
     const edge = r.items.filter(o => seen(o.x, o.y) && !here(o.x, o.y)).map(o => [o.x, o.y]);
-    for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
-      if (!seen(x, y) || !walkable(x, y) || here(x, y)) continue;
-      if (DIRS.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < m.w && ny < m.h && !seen(nx, ny); })) edge.push([x, y]);
+    const sn = r.seen, w = m.w, h = m.h;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (!sn[i]) continue;
+      // An unseen neighbour first (cheap, and rarely true), then whether you can stand here.
+      let fringe = false;
+      for (let k = 0; k < 8 && !fringe; k++) { const nx = x + DIRS[k][0], ny = y + DIRS[k][1]; fringe = nx >= 0 && ny >= 0 && nx < w && ny < h && !sn[ny * w + nx]; }
+      if (fringe && !here(x, y) && walkable(x, y)) edge.push([x, y]);
     }
     if (edge.length) path = straightPath(m.w, m.h, open, from, edge);
     // Explored and picked clean (or the rest is out of reach): head for the

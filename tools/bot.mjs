@@ -416,7 +416,7 @@ if (process.env.CAREER) {
       }
     }
     const avg = a => a.length ? (a.reduce((s, x) => s + x, 0) / a.length).toFixed(1) : '-';
-    console.log(`PACE build ${BUILD.join(',')} · Idle list ${IDLE} · XP curve ${D.tuning.xpCurve} · ${CAMPAIGNS} characters`);
+    console.log(`PACE build ${BUILD.join(',')} · Idle list ${IDLE} · XP curve ${JSON.stringify(D.tuning.xpGrowth)} · ${CAMPAIGNS} characters`);
     console.log(`Auto/Idle set needs ${JSON.stringify(TOOLKIT)}; time at ${HANDTPS} turns/s by hand, ${IDLETPS} on Idle`);
     console.log('dungeon      levels  arrive leave  runs  =hand +farm before +farm here   idle deaths  stuck  hours  total  gold/hr (found+sold)');
     let tot = 0, hrs = 0;
