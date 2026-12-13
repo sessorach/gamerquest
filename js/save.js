@@ -45,6 +45,7 @@ export function writeSettings(s) { try { localStorage.setItem(SETTINGS_KEY, JSON
 
 export function newSave() {
   return {
+    roads: 1, // saves from before the roads to the late dungeons get them free when they load
     name: '', // picked at your cottage, which has a ! until you have one
     look: 0, // which of the sprites in sprites.looks is you
     gold: 0,
@@ -165,6 +166,12 @@ export function loadSave(n = slot) {
         const score = k => { const [dx, dy] = STEP[k], f = bAt(o.x + dx, o.y + dy), bk = bAt(o.x - dx, o.y - dy);
           return takes(f) * (d.hopper ? 1 : 2) + (d.hopper && gives(bk) ? 4 : 0) - (bdefs[f?.id]?.plot ? 1 : 0); };
         o.dir = [1, 2, 3, 0].reduce((best, k) => score(k) > score(best) ? k : best, 1);
+      }
+      // The late dungeons need a road from Tobin now. A save from before that gets the road
+      // to any dungeon it could already enter, so nobody is shut out of a dungeon they had.
+      if (!s.roads) {
+        for (const d of Object.values(D.dungeons || {})) if (d.way && d.requires && m.clears?.[d.requires] > 0 && !m.upgrades.includes(d.way)) m.upgrades.push(d.way);
+        m.roads = 1;
       }
       delete m.testTalents; // the old testing switch for a full pool of talent points; extra points spent are trimmed when the town loads
       // Quest items used to be kept in the save; one brought home means its quest is finished.
