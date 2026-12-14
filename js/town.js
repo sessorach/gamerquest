@@ -76,6 +76,7 @@ export function makeTown(spawn, s) {
     const i = (p.y + dy) * w + p.x + dx;
     place[i] = p; block[i] = 1;
   }
+  for (const p of T.places) if (p.sign) block[p.sign[1] * w + p.sign[0]] = 1; // the signposts by the roads out
   for (const f of folk) block[f.y * w + f.x] = 1;
   const g = T.gate, gate = g && gateShut(s) ? g : null;
   if (gate) block[g.y * w + g.x] = 1;

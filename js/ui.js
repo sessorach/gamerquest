@@ -99,7 +99,7 @@ function drawTown() {
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
     <span class="hlinks">${canBuild() && !t.room ? `<button class="menubtn ${t.build ? 'on' : ''} ${s.seen?.build ? '' : 'nudge'}" id="tobuild">${t.build ? 'Done building' : 'Build'}${touchy ? '' : ' <kbd>B</kbd>'}</button>` : ''}<button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
   $('bar').innerHTML = t.build ? buildBarHtml() : t.room ? `<p class="hint">${t.room === 'museum' ? 'Walk into a case to see what goes there, or to donate. Ottilie has the full list.' : 'Walk into something to use it.'} The door's at the bottom${touchy ? '' : ', or press Esc to go out'}.</p>`
-    : '<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road at the top of town.</p>';
+    : `<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town${placeBuilt(D.town.places.find(q => q.id === 'ridge') || {}, G.save) ? ', and the Old Ridge is off the east road' : ''}.</p>`;
   $('bar').classList.toggle('building', !!t.build);
   $('game').classList.toggle('bmode', !!t.build);
   // Build mode: the panel sits across the top of the map at a fixed height, and the map

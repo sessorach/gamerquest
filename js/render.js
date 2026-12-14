@@ -505,7 +505,16 @@ export function renderTown(cv, t, now = performance.now()) {
   };
   if (t.gate) sprite(S.fence, t.gate.color, t.gate.x, t.gate.y, ts, '='); // under the Dungeons label
   for (const p of D.town.places) {
-    if (p.id === 'dungeons') { const [px, py] = at(p.x, p.y); ctx.fillStyle = '#5a4a36'; ctx.fillRect(px, py, ts, ts); }
+    if (p.exit != null) { // a way out of town: the road runs off the map, with a signpost pointing along it
+      const [px, py] = at(p.x, p.y); ctx.fillStyle = '#5a4a36'; ctx.fillRect(px, py, ts, ts);
+      { const c = ts / 2, a = ts * 0.3, rot = [[0, -1], [1, 0], [0, 1], [-1, 0]][p.exit], [ux, uy] = rot, [vx, vy] = [-uy, ux];
+        ctx.beginPath(); ctx.moveTo(px + c + ux * a, py + c + uy * a); ctx.lineTo(px + c - ux * a * 0.6 + vx * a, py + c - uy * a * 0.6 + vy * a); ctx.lineTo(px + c - ux * a * 0.6 - vx * a, py + c - uy * a * 0.6 - vy * a); ctx.closePath();
+        ctx.fillStyle = '#f0d070'; ctx.fill(); ctx.strokeStyle = '#1a1206'; ctx.lineWidth = 2; ctx.stroke(); }
+      const [sx, sy] = p.sign || [p.x, p.y];
+      sprite([1, 7], '#c8a070', sx, sy, ts, '|');
+      const [ldx, ldy] = p.signLabel || [0, 1]; label(`${p.name} ${'↑→↓←'[p.exit]}`, (sx + 0.5 + ldx) * ts - ox, (sy + ldy) * ts - oy + 2, false);
+      continue;
+    }
     const up = !p.needs || globalThis.GQ_UNLOCK_ALL || t.upgrades?.includes(p.needs); // not built yet: a faint outline of what's coming
     if (!up) ctx.globalAlpha = 0.25;
     sprite(p.sprite, p.color, p.x, p.y, ts * p.w, p.name[0]);
