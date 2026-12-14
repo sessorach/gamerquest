@@ -1,16 +1,29 @@
 # The Old Ridge (tower defense)
 
-A side game off the east edge of town, open after the Briarwood. Goblins come down a track; you put towers on stone pads to stop them.
+A side game off the east edge of town, open after Greyvein Mine. Goblins come down a track; you put towers on stone pads to stop them.
 
-- **Towers are bought once and kept** with dungeon supplies at the ridge. Every copy costs the same (designer: variety should come from strategy, not price ramps).
-- **Upgrades are per copy,** and they're what gets dear: each level costs more, from a later dungeon, so main-game progress opens better ridge solutions.
-- **Fast button** plays a fight at three times the speed.
-- **Each map has a placement limit** (2, 3, 4, 5, 6 across the five maps). Early maps are tight, later maps take more, so towers bought early are never wasted.
-- **Nothing to lose.** A failed hold costs nothing; each wave held pays a share of the map's supplies, and you can retry as often as you like.
-- **Three results per map,** each paying a bonus the first time: Held; Not one through; With one to spare (no leaks, one tower fewer than the limit).
-- **The ridge watch** (a lookout you hire there) holds one chosen map for you. Every 10 floors you clear, it pays that map's idle share, x1, x1.5 or x2 by your best result there. Maps only pay supplies from earlier dungeons, at well under what idling that dungeon would earn: a trickle for the farm, never the fastest route.
-- Maps unlock with dungeon clears: Sheep Lane (Briarwood), The Stile (Greyvein), Badger Hollow (Grove), Old Crossing (Underways), The Gap (Cinderdeep).
-- Towers (genre staples, our own take): Slinger (cheap, fast, short), Archer post (long, hits flyers), Honey pot (slows), Bolt thrower (ignores armour), Sheepdog kennel (knocks back), Lantern post (reveals sneaks; later they take extra damage), Bee skep (poison through armour, hits flyers), Scarecrow (stuns nearby), War banner (support: +damage to towers near it), Trebuchet (long-range blast, can't hit flyers), Toll hut (no fighting, more pay per wave), Fire brazier (hits everything near it).
-- Goblins: grunt, runner (fast), armoured brute, sneak (only hit when a lantern shows it), crow rider (flies: only some towers hit it, ignores slows and knockback), shaman (heals goblins near it), ratling sack (bursts into three runners), chief (costs 3 lives).
-- Simulation check: from Badger Hollow on, a full set of archers loses and a mixed set holds, so variety comes from what the goblins do.
-- Numbers live in `data/ridge.json`; logic in `js/ridge.js`.
+## The loop (designer's)
+- **Towers are bought once and kept** with dungeon supplies. Every copy costs the same; variety comes from what the goblins do, not from price ramps.
+- **Upgrades are per copy** and they're what gets dear: four levels, each costing supplies from a dungeon further on (plus a farm good), so a map's top levels need towers built from much later dungeons.
+- **Four maps, each lasting several dungeons,** with four levels each. A level opens after its dungeon and once you've held the level before it. Later levels pay from a wider range of supplies:
+
+| Map | Towers | Level 1 / 2 / 3 / 4 open after | Pays |
+|---|---|---|---|
+| Sheep Lane | 6 | Greyvein, Grove, Underways, Cinderdeep | Scrap, then + Timber, + Ore, then all three x1.5 |
+| The Stile | 10 | Underways, Cinderdeep, Bastion, Fen | Ore, Heartwood, Contraband |
+| Badger Hollow | 15 | Bastion, Fen, Spire, Frostfang | Heartwood, Contraband, Cinderstone, Steel |
+| The Gap | 20 | Spire, Frostfang, Deepvault, Hollow Gate | Cinderstone, Steel, Peat |
+
+  Together they cover supplies through the Fen (8 of 12 dungeons).
+- **Nothing to lose.** A failed hold costs nothing, and each wave survived pays a share. First hold of a level (★) and first hold with nothing through (★★) pay bonuses.
+- **The ridge watch** (a lookout you hire there) holds one map at your best level. Every 10 floors you clear it pays that level's supplies, 25% more if you held it clean. It's a trickle for the farm, never the fastest route.
+- **Fast button** plays a fight at three times the speed. "Try again" keeps your layout.
+
+## Towers (genre staples, our own take)
+Slinger (cheap, fast, short), Archer post (long, hits flyers), Honey pot (slows), Bolt thrower (ignores armour), Sheepdog kennel (knocks back, three times per goblin), Lantern post (reveals sneaks; later they take extra damage), Bee skep (poison through armour, hits flyers), Scarecrow (scares still, then the goblin shrugs off the next fright for a moment), War banner (support: +damage to towers near it), Trebuchet (long-range blast, can't hit flyers), Toll hut (no fighting, more pay per wave), Fire brazier (hits everything near it), Frost bell (Frostfang: chips and slows everything near it, flyers too), Storm rod (Spire: lightning that chains to more goblins, through armour).
+
+## Goblins
+Grunt, runner (fast), armoured brute, sneak (only hit when a lantern shows it), crow rider (flies: only some towers hit it; ignores slows and knockback), shaman (heals goblins near it), ratling sack (bursts into three runners), chief (costs 3 lives), hill ogre (slow, very armoured), barrow wraith (sneaks and flies).
+
+## Balance
+Each level's goblin toughness (`hp`) is tuned by a simulation: the towers you could own and upgrade by that level's dungeon, placed simply, hold it with at least 6 lives left; with towers from two dungeons earlier, every level after each map's first loses; a full set of archers loses everywhere past the first two maps. Numbers live in `data/ridge.json`; logic in `js/ridge.js`.

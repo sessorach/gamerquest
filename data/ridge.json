@@ -25,19 +25,27 @@
         {
           "dmg": 3,
           "double": true
+        },
+        {
+          "dmg": 5
         }
       ],
       "up": [
         {
-          "scrap": 12
+          "timber": 10,
+          "planks": 3
         },
         {
-          "timber": 15,
-          "ore": 6
+          "heartwood": 18,
+          "ingots": 6
         },
         {
-          "heartwood": 12,
-          "planks": 6
+          "cinderstone": 26,
+          "honey": 9
+        },
+        {
+          "peat": 34,
+          "fittings": 12
         }
       ]
     },
@@ -63,20 +71,28 @@
         },
         {
           "dmg": 9
+        },
+        {
+          "dmg": 13,
+          "double": true
         }
       ],
       "up": [
         {
-          "timber": 15,
-          "ore": 8
+          "ore": 10,
+          "ingots": 3
         },
         {
-          "heartwood": 15,
-          "planks": 6
+          "contraband": 18,
+          "honey": 6
         },
         {
-          "contraband": 20,
-          "ingots": 8
+          "steel": 26,
+          "fittings": 9
+        },
+        {
+          "stormglass": 34,
+          "bricks": 12
         }
       ],
       "air": true
@@ -99,25 +115,33 @@
           "range": 2
         },
         {
-          "slow": 0.65
+          "slow": 0.6
         },
         {
-          "range": 2,
-          "slow": 0.8
+          "slow": 0.7,
+          "range": 2
+        },
+        {
+          "slow": 0.8,
+          "range": 3
         }
       ],
       "up": [
         {
-          "heartwood": 10,
-          "honey": 3
+          "ore": 10,
+          "ingots": 3
         },
         {
-          "contraband": 10,
+          "contraband": 18,
           "honey": 6
         },
         {
-          "cinderstone": 15,
-          "honey": 10
+          "steel": 26,
+          "fittings": 9
+        },
+        {
+          "stormglass": 34,
+          "bricks": 12
         }
       ]
     },
@@ -144,20 +168,27 @@
         {
           "dmg": 28,
           "range": 3
+        },
+        {
+          "dmg": 40
         }
       ],
       "up": [
         {
-          "ore": 20,
-          "heartwood": 8
+          "heartwood": 10,
+          "honey": 3
         },
         {
-          "contraband": 15,
-          "ingots": 6
+          "cinderstone": 18,
+          "fittings": 6
         },
         {
-          "cinderstone": 20,
-          "ingots": 12
+          "peat": 26,
+          "bricks": 9
+        },
+        {
+          "rime": 34,
+          "lenses": 12
         }
       ]
     },
@@ -184,20 +215,27 @@
         {
           "knock": 4,
           "range": 2
+        },
+        {
+          "every": 2
         }
       ],
       "up": [
         {
-          "ore": 15,
-          "heartwood": 6
+          "heartwood": 10,
+          "honey": 3
         },
         {
-          "heartwood": 15,
-          "contraband": 8
+          "cinderstone": 18,
+          "fittings": 6
         },
         {
-          "contraband": 20,
-          "planks": 10
+          "peat": 26,
+          "bricks": 9
+        },
+        {
+          "rime": 34,
+          "lenses": 12
         }
       ]
     },
@@ -224,20 +262,27 @@
         {
           "range": 4,
           "boost": 0.25
+        },
+        {
+          "boost": 0.4
         }
       ],
       "up": [
         {
-          "ore": 15,
-          "heartwood": 6
+          "heartwood": 10,
+          "honey": 3
         },
         {
-          "contraband": 12,
-          "lenses": 3
+          "cinderstone": 18,
+          "fittings": 6
         },
         {
-          "cinderstone": 15,
-          "lenses": 6
+          "peat": 26,
+          "bricks": 9
+        },
+        {
+          "rime": 34,
+          "lenses": 12
         }
       ]
     },
@@ -263,20 +308,27 @@
         },
         {
           "poison": 3
+        },
+        {
+          "poison": 5
         }
       ],
       "up": [
         {
-          "heartwood": 15,
-          "honey": 4
+          "contraband": 10,
+          "fittings": 3
         },
         {
-          "contraband": 15,
-          "honey": 8
+          "steel": 18,
+          "bricks": 6
         },
         {
-          "cinderstone": 18,
-          "honey": 12
+          "stormglass": 26,
+          "lenses": 9
+        },
+        {
+          "relics": 34,
+          "coldstore": 12
         }
       ]
     },
@@ -303,20 +355,27 @@
         {
           "every": 4,
           "stun": 4
+        },
+        {
+          "every": 3
         }
       ],
       "up": [
         {
-          "heartwood": 15,
-          "veg": 6
+          "contraband": 10,
+          "fittings": 3
         },
         {
-          "contraband": 15,
-          "wheat": 10
+          "steel": 18,
+          "bricks": 6
         },
         {
-          "cinderstone": 15,
-          "bread": 6
+          "stormglass": 26,
+          "lenses": 9
+        },
+        {
+          "relics": 34,
+          "coldstore": 12
         }
       ]
     },
@@ -342,20 +401,27 @@
         },
         {
           "aura": 0.5
+        },
+        {
+          "aura": 0.7
         }
       ],
       "up": [
         {
-          "contraband": 15,
-          "planks": 8
+          "contraband": 10,
+          "fittings": 3
         },
         {
-          "cinderstone": 15,
-          "ingots": 8
+          "steel": 18,
+          "bricks": 6
         },
         {
-          "steel": 15,
-          "fittings": 4
+          "stormglass": 26,
+          "lenses": 9
+        },
+        {
+          "relics": 34,
+          "coldstore": 12
         }
       ]
     },
@@ -382,20 +448,27 @@
         {
           "dmg": 18,
           "range": 6
+        },
+        {
+          "dmg": 26
         }
       ],
       "up": [
         {
-          "contraband": 20,
-          "ingots": 8
+          "cinderstone": 10,
+          "bricks": 3
         },
         {
-          "cinderstone": 20,
-          "steel": 6
+          "peat": 18,
+          "lenses": 6
         },
         {
-          "steel": 20,
-          "bricks": 8
+          "rime": 26,
+          "coldstore": 9
+        },
+        {
+          "voidshards": 34,
+          "tools": 12
         }
       ]
     },
@@ -421,20 +494,27 @@
         },
         {
           "earn": 0.5
+        },
+        {
+          "earn": 0.7
         }
       ],
       "up": [
         {
-          "contraband": 15,
-          "coin": 5
+          "cinderstone": 10,
+          "bricks": 3
         },
         {
-          "cinderstone": 15,
-          "coin": 10
+          "peat": 18,
+          "lenses": 6
         },
         {
-          "steel": 15,
-          "coin": 20
+          "rime": 26,
+          "coldstore": 9
+        },
+        {
+          "voidshards": 34,
+          "tools": 12
         }
       ]
     },
@@ -461,20 +541,125 @@
         },
         {
           "dmg": 10
+        },
+        {
+          "dmg": 14
         }
       ],
       "up": [
         {
-          "cinderstone": 20,
-          "steel": 6
+          "steel": 10,
+          "lenses": 3
         },
         {
-          "steel": 15,
-          "fittings": 4
+          "stormglass": 18,
+          "coldstore": 6
         },
         {
-          "peat": 20,
-          "bricks": 8
+          "relics": 26,
+          "tools": 9
+        },
+        {
+          "voidshards": 34,
+          "planks": 12
+        }
+      ]
+    },
+    "frostbell": {
+      "name": "Frost bell",
+      "sprite": "px:rt_bell",
+      "color": "#a0e0ff",
+      "range": 2,
+      "dmg": 2,
+      "every": 2,
+      "splash": true,
+      "slow": 0.4,
+      "air": true,
+      "desc": "Rings out cold: chips at every goblin near it and slows them, flyers too.",
+      "cost": {
+        "rime": 12,
+        "stormglass": 6
+      },
+      "levels": [
+        {
+          "slow": 0.5
+        },
+        {
+          "dmg": 4
+        },
+        {
+          "range": 3
+        },
+        {
+          "dmg": 7,
+          "slow": 0.6
+        }
+      ],
+      "up": [
+        {
+          "relics": 10,
+          "ingots": 3
+        },
+        {
+          "voidshards": 18,
+          "honey": 6
+        },
+        {
+          "voidshards": 26,
+          "fittings": 9
+        },
+        {
+          "voidshards": 34,
+          "bricks": 12
+        }
+      ]
+    },
+    "stormrod": {
+      "name": "Storm rod",
+      "sprite": "px:rt_rod",
+      "color": "#c0a0ff",
+      "range": 3,
+      "dmg": 7,
+      "every": 3,
+      "chain": 3,
+      "air": true,
+      "desc": "Lightning jumps from the lead goblin to two more near it, and goes through armour.",
+      "pierce": true,
+      "cost": {
+        "stormglass": 12,
+        "steel": 8
+      },
+      "levels": [
+        {
+          "dmg": 10
+        },
+        {
+          "chain": 4
+        },
+        {
+          "dmg": 15
+        },
+        {
+          "dmg": 22,
+          "chain": 5
+        }
+      ],
+      "up": [
+        {
+          "rime": 10,
+          "planks": 3
+        },
+        {
+          "voidshards": 18,
+          "ingots": 6
+        },
+        {
+          "voidshards": 26,
+          "honey": 9
+        },
+        {
+          "voidshards": 34,
+          "fittings": 12
         }
       ]
     }
@@ -543,245 +728,695 @@
       "hp": 90,
       "speed": 1,
       "armour": 3
+    },
+    "wraith": {
+      "name": "Barrow wraith",
+      "sprite": "px:rg_shaman",
+      "color": "#c0d0e0",
+      "hp": 40,
+      "speed": 1,
+      "sneak": true,
+      "fly": true
+    },
+    "ogre": {
+      "name": "Hill ogre",
+      "sprite": "px:rg_brute",
+      "color": "#a06040",
+      "hp": 120,
+      "speed": 0.5,
+      "armour": 8
     }
   },
   "maps": [
     {
       "id": "lane",
       "name": "Sheep Lane",
-      "after": "briarwood",
-      "limit": 2,
-      "hp": 1,
+      "limit": 6,
       "grid": [
-        "####o#######",
-        "S====##o##o#",
-        "o##o=###===E",
-        "####=###=###",
-        "####=====###",
-        "############",
-        "############"
+        "################",
+        "S======o#o##o###",
+        "###o#o=##=====##",
+        "######=##=o#o=##",
+        "#o=====##=###=##",
+        "##=######=###=##",
+        "#o=#####o=o##=##",
+        "##=##o###=###==E",
+        "##========#####o",
+        "#o##############"
       ],
-      "waves": [
+      "levels": [
         {
-          "grunt": 4
+          "after": "mine",
+          "hp": 1.26,
+          "waves": [
+            {
+              "grunt": 4,
+              "runner": 2
+            },
+            {
+              "runner": 5
+            },
+            {
+              "brute": 6,
+              "runner": 3
+            },
+            {
+              "grunt": 7,
+              "runner": 3
+            },
+            {
+              "brute": 2,
+              "grunt": 6
+            }
+          ],
+          "pays": [
+            "scrap"
+          ],
+          "payMult": 1
         },
         {
-          "grunt": 6
+          "after": "grove",
+          "hp": 0.9,
+          "waves": [
+            {
+              "grunt": 6,
+              "runner": 3
+            },
+            {
+              "runner": 7,
+              "crow": 3
+            },
+            {
+              "brute": 8
+            },
+            {
+              "sneak": 9,
+              "grunt": 4
+            },
+            {
+              "crow": 10,
+              "sneak": 5
+            },
+            {
+              "crow": 3,
+              "grunt": 8
+            }
+          ],
+          "pays": [
+            "scrap",
+            "timber"
+          ],
+          "payMult": 1
         },
         {
-          "grunt": 5,
-          "runner": 3
+          "after": "underways",
+          "hp": 1.52,
+          "waves": [
+            {
+              "grunt": 8,
+              "runner": 4
+            },
+            {
+              "runner": 9,
+              "crow": 4
+            },
+            {
+              "brute": 10
+            },
+            {
+              "sneak": 11,
+              "grunt": 5
+            },
+            {
+              "crow": 12,
+              "sneak": 6
+            },
+            {
+              "grunt": 13,
+              "runner": 6
+            },
+            {
+              "crow": 4,
+              "grunt": 10
+            }
+          ],
+          "pays": [
+            "scrap",
+            "timber",
+            "ore"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "cinderdeep",
+          "hp": 1.76,
+          "waves": [
+            {
+              "grunt": 10,
+              "runner": 5
+            },
+            {
+              "runner": 11,
+              "crow": 5
+            },
+            {
+              "brute": 12
+            },
+            {
+              "sneak": 13,
+              "grunt": 6
+            },
+            {
+              "crow": 14,
+              "sneak": 7
+            },
+            {
+              "grunt": 15,
+              "runner": 7
+            },
+            {
+              "runner": 16,
+              "crow": 8
+            },
+            {
+              "crow": 5,
+              "grunt": 12
+            }
+          ],
+          "pays": [
+            "scrap",
+            "timber",
+            "ore"
+          ],
+          "payMult": 1.5
         }
-      ],
-      "pay": {
-        "scrap": 3,
-        "timber": 3
-      },
-      "idle": {
-        "scrap": 2,
-        "timber": 2
-      }
+      ]
     },
     {
       "id": "stile",
       "name": "The Stile",
-      "after": "mine",
-      "limit": 3,
-      "hp": 1.3,
+      "limit": 10,
       "grid": [
-        "o############",
-        "S===###====##",
-        "###=###=#o=##",
-        "###=###=##=##",
-        "###=o#o=##=##",
-        "###=====##=#o",
-        "#####o####==E",
-        "##########o##"
+        "###############o##",
+        "S====###########=E",
+        "####=#######o###=#",
+        "###o=###=====###=#",
+        "####=###=###=###=#",
+        "#o#o=o##=##o=###=#",
+        "#====###=###=###=#",
+        "#=######=##o=###=o",
+        "o=######=###=##o=#",
+        "#=#o##o#=###=====#",
+        "#========######o##",
+        "o#o####o#o########"
       ],
-      "waves": [
+      "levels": [
         {
-          "grunt": 6
+          "after": "underways",
+          "hp": 2.76,
+          "waves": [
+            {
+              "grunt": 4,
+              "runner": 2
+            },
+            {
+              "runner": 5
+            },
+            {
+              "brute": 6,
+              "runner": 3
+            },
+            {
+              "grunt": 7,
+              "runner": 3
+            },
+            {
+              "brute": 2,
+              "grunt": 6
+            }
+          ],
+          "pays": [
+            "ore"
+          ],
+          "payMult": 1
         },
         {
-          "runner": 6
+          "after": "cinderdeep",
+          "hp": 2.14,
+          "waves": [
+            {
+              "grunt": 6,
+              "runner": 3
+            },
+            {
+              "runner": 7,
+              "crow": 3
+            },
+            {
+              "brute": 8
+            },
+            {
+              "sneak": 9,
+              "grunt": 4
+            },
+            {
+              "crow": 10,
+              "sneak": 5
+            },
+            {
+              "crow": 3,
+              "grunt": 8
+            }
+          ],
+          "pays": [
+            "ore",
+            "heartwood"
+          ],
+          "payMult": 1
         },
         {
-          "grunt": 5,
-          "brute": 1
+          "after": "bastion",
+          "hp": 2.1,
+          "waves": [
+            {
+              "grunt": 8,
+              "runner": 4
+            },
+            {
+              "runner": 9,
+              "crow": 4
+            },
+            {
+              "brute": 10,
+              "grunt": 5
+            },
+            {
+              "sneak": 11
+            },
+            {
+              "crow": 12,
+              "nest": 6
+            },
+            {
+              "shaman": 13,
+              "brute": 6
+            },
+            {
+              "nest": 4,
+              "grunt": 10
+            }
+          ],
+          "pays": [
+            "ore",
+            "heartwood",
+            "contraband"
+          ],
+          "payMult": 1
         },
         {
-          "sneak": 3,
-          "grunt": 4
+          "after": "fen",
+          "hp": 2.53,
+          "waves": [
+            {
+              "grunt": 10,
+              "runner": 5
+            },
+            {
+              "runner": 11,
+              "crow": 5
+            },
+            {
+              "brute": 12,
+              "grunt": 6
+            },
+            {
+              "sneak": 13
+            },
+            {
+              "crow": 14,
+              "nest": 7
+            },
+            {
+              "shaman": 15,
+              "brute": 7
+            },
+            {
+              "nest": 16,
+              "shaman": 8
+            },
+            {
+              "nest": 5,
+              "grunt": 12
+            }
+          ],
+          "pays": [
+            "ore",
+            "heartwood",
+            "contraband"
+          ],
+          "payMult": 1.5
         }
-      ],
-      "pay": {
-        "timber": 4,
-        "ore": 4
-      },
-      "idle": {
-        "timber": 2,
-        "ore": 2,
-        "scrap": 2
-      }
+      ]
     },
     {
       "id": "hollow",
       "name": "Badger Hollow",
-      "after": "grove",
-      "limit": 4,
-      "hp": 1.7,
+      "limit": 15,
       "grid": [
-        "o#############",
-        "S=====#####o##",
-        "##o##=###====#",
-        "####o=o##=##=#",
-        "##====###=o#=#",
-        "##=#o####=##=#",
-        "##=######=##=o",
-        "##========##=E",
-        "#########o####"
+        "####################",
+        "#o#o#o#######=====o#",
+        "S=====#######=###=##",
+        "##o##=######o=o##=##",
+        "#####=o#o####=###=##",
+        "#####=###=====###=##",
+        "####o=###=o######=##",
+        "#o====###=#######=o#",
+        "##=o#####=######o=##",
+        "##=#####o=#######=##",
+        "##=######=##o####=o#",
+        "##=###o##=##======##",
+        "##========#o=####o#o",
+        "#######o####=======E"
       ],
-      "waves": [
+      "levels": [
         {
-          "grunt": 8
+          "after": "bastion",
+          "hp": 8.66,
+          "waves": [
+            {
+              "runner": 4,
+              "brute": 2
+            },
+            {
+              "brute": 5
+            },
+            {
+              "sneak": 6,
+              "brute": 3
+            },
+            {
+              "runner": 7,
+              "brute": 3
+            },
+            {
+              "sneak": 2,
+              "runner": 6
+            }
+          ],
+          "pays": [
+            "heartwood"
+          ],
+          "payMult": 1
         },
         {
-          "crow": 4,
-          "grunt": 3
+          "after": "fen",
+          "hp": 7.24,
+          "waves": [
+            {
+              "runner": 6,
+              "brute": 3
+            },
+            {
+              "brute": 7,
+              "shaman": 3
+            },
+            {
+              "sneak": 8
+            },
+            {
+              "crow": 9,
+              "runner": 4
+            },
+            {
+              "shaman": 10,
+              "crow": 5
+            },
+            {
+              "shaman": 3,
+              "runner": 8
+            }
+          ],
+          "pays": [
+            "heartwood",
+            "contraband"
+          ],
+          "payMult": 1
         },
         {
-          "brute": 3,
-          "grunt": 4
+          "after": "spire",
+          "hp": 5.27,
+          "waves": [
+            {
+              "runner": 8,
+              "brute": 4
+            },
+            {
+              "brute": 9,
+              "shaman": 4
+            },
+            {
+              "sneak": 10,
+              "runner": 5
+            },
+            {
+              "crow": 11
+            },
+            {
+              "shaman": 12,
+              "chief": 6
+            },
+            {
+              "nest": 13,
+              "sneak": 6
+            },
+            {
+              "chief": 4,
+              "runner": 10
+            }
+          ],
+          "pays": [
+            "heartwood",
+            "contraband",
+            "cinderstone"
+          ],
+          "payMult": 1
         },
         {
-          "sneak": 5,
-          "runner": 4
-        },
-        {
-          "brute": 3,
-          "shaman": 1,
-          "grunt": 3
+          "after": "frostfang",
+          "hp": 7.43,
+          "waves": [
+            {
+              "runner": 10,
+              "brute": 5
+            },
+            {
+              "brute": 11,
+              "shaman": 5
+            },
+            {
+              "sneak": 12,
+              "ogre": 6
+            },
+            {
+              "crow": 13,
+              "sneak": 6
+            },
+            {
+              "shaman": 14,
+              "nest": 7
+            },
+            {
+              "nest": 15,
+              "runner": 7
+            },
+            {
+              "chief": 16,
+              "crow": 8
+            },
+            {
+              "ogre": 5,
+              "runner": 12
+            }
+          ],
+          "pays": [
+            "heartwood",
+            "contraband",
+            "cinderstone",
+            "steel"
+          ],
+          "payMult": 1
         }
-      ],
-      "pay": {
-        "ore": 5,
-        "heartwood": 4
-      },
-      "idle": {
-        "ore": 3,
-        "heartwood": 2,
-        "timber": 2
-      }
-    },
-    {
-      "id": "crossing",
-      "name": "Old Crossing",
-      "after": "underways",
-      "limit": 5,
-      "hp": 2.4,
-      "grid": [
-        "################",
-        "S======###=====o",
-        "##o###=##o=o##=#",
-        "######=###=###=#",
-        "##=====##o=#o#=#",
-        "##=#######=#===#",
-        "##=#######=o=###",
-        "##=========#=###",
-        "####o####o##Eo##"
-      ],
-      "waves": [
-        {
-          "grunt": 10
-        },
-        {
-          "nest": 3
-        },
-        {
-          "brute": 4,
-          "shaman": 2
-        },
-        {
-          "crow": 6,
-          "runner": 6
-        },
-        {
-          "sneak": 6,
-          "brute": 2
-        },
-        {
-          "chief": 1,
-          "nest": 2,
-          "grunt": 6
-        }
-      ],
-      "pay": {
-        "heartwood": 5,
-        "contraband": 4
-      },
-      "idle": {
-        "heartwood": 3,
-        "contraband": 2,
-        "ore": 2
-      }
+      ]
     },
     {
       "id": "gap",
       "name": "The Gap",
-      "after": "cinderdeep",
-      "limit": 6,
-      "hp": 3.5,
+      "limit": 20,
       "grid": [
-        "#o##############",
-        "S====###o#######",
-        "###o=o#====o####",
-        "####=##=##=#####",
-        "####=#o=#o=##==E",
-        "###o=##=##=##=##",
-        "####=o#=##=#o=##",
-        "####=##=##=##=o#",
-        "####====##====##",
-        "####o###########"
+        "######################",
+        "S===###########o######",
+        "###=###########=====##",
+        "###=###=====o##=##o=##",
+        "###=o#o=o#o=##o=###=##",
+        "##o=###=###=###=o##=o#",
+        "###=###=###=o##=###=##",
+        "###=o##=###=##o=###=##",
+        "###=###=###=###=#===o#",
+        "##o=###=###=##o=o=####",
+        "###=###=###=o##=#=####",
+        "###=#o#=o##=###=o====E",
+        "###=====###=o##=######",
+        "##o#####o##=====o#####",
+        "##########o##o########"
       ],
-      "waves": [
+      "levels": [
         {
-          "runner": 14
+          "after": "spire",
+          "hp": 45.19,
+          "waves": [
+            {
+              "brute": 4,
+              "sneak": 2
+            },
+            {
+              "sneak": 5
+            },
+            {
+              "crow": 6,
+              "sneak": 3
+            },
+            {
+              "brute": 7,
+              "sneak": 3
+            },
+            {
+              "crow": 2,
+              "brute": 6
+            }
+          ],
+          "pays": [
+            "cinderstone"
+          ],
+          "payMult": 1
         },
         {
-          "brute": 6,
-          "shaman": 2
+          "after": "frostfang",
+          "hp": 40.62,
+          "waves": [
+            {
+              "brute": 6,
+              "sneak": 3
+            },
+            {
+              "sneak": 7,
+              "nest": 3
+            },
+            {
+              "crow": 8
+            },
+            {
+              "shaman": 9,
+              "brute": 4
+            },
+            {
+              "nest": 10,
+              "shaman": 5
+            },
+            {
+              "nest": 3,
+              "brute": 8
+            }
+          ],
+          "pays": [
+            "cinderstone",
+            "steel"
+          ],
+          "payMult": 1
         },
         {
-          "nest": 4,
-          "crow": 4
+          "after": "deepvault",
+          "hp": 18.84,
+          "waves": [
+            {
+              "brute": 8,
+              "sneak": 4
+            },
+            {
+              "sneak": 9,
+              "nest": 4
+            },
+            {
+              "crow": 10,
+              "brute": 5
+            },
+            {
+              "shaman": 11
+            },
+            {
+              "nest": 12,
+              "ogre": 6
+            },
+            {
+              "chief": 13,
+              "crow": 6
+            },
+            {
+              "ogre": 4,
+              "brute": 10
+            }
+          ],
+          "pays": [
+            "cinderstone",
+            "steel",
+            "peat"
+          ],
+          "payMult": 1
         },
         {
-          "chief": 1,
-          "sneak": 6
-        },
-        {
-          "brute": 6,
-          "shaman": 3,
-          "crow": 4
-        },
-        {
-          "nest": 5,
-          "chief": 1
-        },
-        {
-          "chief": 3,
-          "shaman": 2
+          "after": "gate",
+          "hp": 16.39,
+          "waves": [
+            {
+              "brute": 10,
+              "sneak": 5
+            },
+            {
+              "sneak": 11,
+              "nest": 5
+            },
+            {
+              "crow": 12,
+              "wraith": 6
+            },
+            {
+              "shaman": 13,
+              "crow": 6
+            },
+            {
+              "nest": 14,
+              "chief": 7
+            },
+            {
+              "chief": 15,
+              "brute": 7
+            },
+            {
+              "ogre": 16,
+              "shaman": 8
+            },
+            {
+              "wraith": 5,
+              "brute": 12
+            }
+          ],
+          "pays": [
+            "cinderstone",
+            "steel",
+            "peat"
+          ],
+          "payMult": 1.5
         }
-      ],
-      "pay": {
-        "contraband": 5,
-        "cinderstone": 4
-      },
-      "idle": {
-        "contraband": 3,
-        "cinderstone": 2,
-        "heartwood": 2
-      }
+      ]
     }
   ],
   "steps": [
@@ -789,22 +1424,13 @@
       "id": "clear",
       "name": "Held",
       "desc": "Hold every wave.",
-      "mult": 1,
-      "bonus": 6
+      "mult": 1
     },
     {
       "id": "clean",
       "name": "Not one through",
       "desc": "Hold every wave without a single goblin getting past.",
-      "mult": 1.5,
-      "bonus": 10
-    },
-    {
-      "id": "lean",
-      "name": "With one to spare",
-      "desc": "Hold without a leak, using one tower fewer than the map allows.",
-      "mult": 2,
-      "bonus": 16
+      "mult": 1.25
     }
   ],
   "watch": {
@@ -816,5 +1442,11 @@
       "gold": 1500
     },
     "desc": "A lookout on the ridge who holds your chosen map for you. Every 10 floors you clear, it pays that map's share, more for a better result there."
+  },
+  "pay": {
+    "perWave": 2,
+    "bonusHeld": 8,
+    "bonusClean": 12,
+    "idle": 3
   }
 }

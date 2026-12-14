@@ -8,9 +8,22 @@ import { canPay, thingsText } from './mayor.js';
 const R = () => D.ridge;
 export const towerDef = t => R().towers[t];
 export const mapDef = id => R().maps.find(m => m.id === id);
-export const ridgeOf = s => (s.ridge ||= { towers: [], best: {}, watch: false, watchMap: null, prog: 0 });
-export const mapOpen = (s, m) => !m.after || (s.clears?.[m.after] || 0) > 0;
+export const ridgeOf = s => { const r = (s.ridge ||= { towers: [], best: {}, clean: {}, watch: false, watchMap: null, prog: 0 });
+  r.clean ||= {}; for (const k of Object.keys(r.best)) if (typeof r.best[k] !== 'number' || !mapDef(k)) delete r.best[k];
+  return r; };
+// best[map] is the highest level you've held there (0-based); clean['map:level'] marks one held with nothing through.
+export const levelOpen = (s, m, L) => (s.clears?.[m.levels[L].after] || 0) > 0 && (L === 0 || (ridgeOf(s).best[m.id] ?? -1) >= L - 1);
+export const mapOpen = (s, m) => levelOpen(s, m, 0);
+// Why a level is shut, or null.
+export function whyShut(s, m, L) {
+  if (!((s.clears?.[m.levels[L].after] || 0) > 0)) return `after ${D.dungeons[m.levels[L].after]?.name || m.levels[L].after}`;
+  if (L > 0 && (ridgeOf(s).best[m.id] ?? -1) < L - 1) return `hold level ${L} first`;
+  return null;
+}
 export const ridgeOpen = s => mapOpen(s, R().maps[0]);
+// What a level pays: its supplies, split evenly, times its multiplier.
+export const levelPay = (m, L, n) => { const lv = m.levels[L], each = Math.max(1, Math.round(n * (lv.payMult || 1) * (1 + 0.25 * L)));
+  return Object.fromEntries(lv.pays.map(k => [k, each])); };
 function add(s, k, n) {
   if (k === 'gold') s.gold += n;
   else (s.supplies ||= {})[k] = (s.supplies[k] || 0) + n;
@@ -46,6 +59,7 @@ export function statsOf(c) {
   const d = towerDef(c.type), keys = ['range', 'dmg', 'every', 'slow', 'knock', 'poison', 'stun', 'aura', 'earn', 'boost'];
   const o = Object.fromEntries(keys.map(k => [k, d[k] || 0]));
   for (const k of ['splash', 'pierce', 'blast', 'reveal', 'air', 'double']) o[k] = !!d[k];
+  o.chain = d.chain || 0;
   for (let i = 0; i < c.lvl; i++) Object.assign(o, d.levels[i]);
   return o;
 }
@@ -68,24 +82,24 @@ export function pathOf(m) {
 export const padsOf = m => m.grid.flatMap((r, y) => [...r].map((ch, x) => ch === 'o' ? [x, y] : null).filter(Boolean));
 
 // A fight: plain data, moved on a tick at a time.
-export function newFight(m, placed, s) {
+export function newFight(m, placed, s, L = 0) {
   const earn = s ? Object.values(placed).reduce((t, i) => t + (statsOf(ridgeOf(s).towers[i] || { type: 'archer', lvl: 0 }).earn || 0), 0) : 0;
-  return { map: m.id, path: pathOf(m), placed: { ...placed }, wave: 0, queue: [], gobs: [], lives: R().lives, leaks: 0, held: 0,
+  return { map: m.id, lvl: L, path: pathOf(m), placed: { ...placed }, wave: 0, queue: [], gobs: [], lives: R().lives, leaks: 0, held: 0,
     tick: 0, cool: {}, shots: [], done: false, won: false, gap: 0, earn };
 }
-function waveQueue(m, w) { const q = []; for (const [k, n] of Object.entries(m.waves[w])) for (let i = 0; i < n; i++) q.push(k);
+function waveQueue(m, L, w) { const q = []; for (const [k, n] of Object.entries(m.levels[L].waves[w])) for (let i = 0; i < n; i++) q.push(k);
   return q.sort((a, b) => R().goblins[a].speed - R().goblins[b].speed); }
 const cheb = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
-const spawn = (m, k, pos = 0) => { const hp = Math.round(R().goblins[k].hp * m.hp); return { k, hp, max: hp, pos, psn: 0, pt: 0, stun: 0 }; };
+const spawn = (m, L, k, pos = 0) => { const hp = Math.round(R().goblins[k].hp * m.levels[L].hp); return { k, hp, max: hp, pos, psn: 0, pt: 0, stun: 0 }; };
 export function step(s, f) {
   if (f.done) return f;
   const m = mapDef(f.map), G = R().goblins, end = f.path.length - 1;
   f.tick++; f.shots = [];
   if (!f.queue.length && !f.gobs.length) {
-    if (f.started) { f.held++; if (f.wave >= m.waves.length) { f.done = true; f.won = f.lives > 0; return f; } }
-    f.queue = waveQueue(m, f.wave++); f.started = true; f.gap = 0;
+    if (f.started) { f.held++; if (f.wave >= m.levels[f.lvl].waves.length) { f.done = true; f.won = f.lives > 0; return f; } }
+    f.queue = waveQueue(m, f.lvl, f.wave++); f.started = true; f.gap = 0;
   }
-  if (f.queue.length && f.gap-- <= 0) { f.gobs.push(spawn(m, f.queue.shift())); f.gap = 1; }
+  if (f.queue.length && f.gap-- <= 0) { f.gobs.push(spawn(m, f.lvl, f.queue.shift())); f.gap = 1; }
   const tileOf = g => f.path[Math.min(end, Math.floor(g.pos))];
   const towers = Object.entries(f.placed).map(([pad, i]) => { const c = ridgeOf(s).towers[i]; return c && { pad, at: pad.split(',').map(Number), st: statsOf(c) }; }).filter(Boolean);
   // Lanterns show up sneaks; banners lift the towers next to them.
@@ -104,11 +118,12 @@ export function step(s, f) {
     f.cool[t.pad] = st.every;
     const lead = [...near].sort((a, b) => b.pos - a.pos);
     if (st.poison) for (const g of near) { g.psn = Math.max(g.psn, st.poison); g.pt = 6; f.shots.push([t.at, tileOf(g)]); }
-    if (st.stun) for (const g of near) if (!G[g.k].fly) g.stun = Math.max(g.stun, st.stun);
-    if (st.knock) { const g = lead.find(x => !G[x.k].fly); if (g) { g.pos = Math.max(0, g.pos - st.knock); f.shots.push([t.at, tileOf(g)]); } }
+    if (st.stun) for (const g of near) if (!G[g.k].fly && !(g.calm > f.tick)) { g.stun = Math.max(g.stun, st.stun); g.calm = f.tick + st.stun + 4; } // a scared goblin shrugs off the next fright for a moment
+    if (st.knock) { const g = lead.find(x => !G[x.k].fly && (x.kb || 0) < 3); if (g) { g.kb = (g.kb || 0) + 1; g.pos = Math.max(0, g.pos - st.knock); f.shots.push([t.at, tileOf(g)]); } } // each goblin can only be chased back three times
     if (!st.dmg) continue;
     const dmg = st.dmg * lift(t);
     let hit = st.splash ? near : lead.slice(0, st.double ? 2 : 1);
+    if (st.chain) { const c = tileOf(hit[0]); hit = [hit[0], ...f.gobs.filter(g => g !== hit[0] && g.hp > 0 && seen(g) && cheb(c, tileOf(g)) <= 2).slice(0, st.chain - 1)]; }
     if (st.blast) { const c = tileOf(hit[0]); hit = f.gobs.filter(g => g.hp > 0 && !G[g.k].fly && cheb(c, tileOf(g)) <= 1); }
     for (const g of hit) { hurt(g, dmg, st.pierce); f.shots.push([t.at, tileOf(g)]); }
   }
@@ -116,7 +131,7 @@ export function step(s, f) {
   for (const g of f.gobs) if (g.pt > 0 && g.hp > 0) { g.hp -= g.psn; g.pt--; }
   if (f.tick % 4 === 0) for (const sh of f.gobs) if (G[sh.k].heal && sh.hp > 0) for (const g of f.gobs) if (g.hp > 0 && Math.abs(g.pos - sh.pos) <= 1.5) g.hp = Math.min(g.max, g.hp + G[sh.k].heal);
   const born = [];
-  for (const g of f.gobs) if (g.hp <= 0 && G[g.k].splits) for (const [k, n] of Object.entries(G[g.k].splits)) for (let i = 0; i < n; i++) born.push(spawn(m, k, Math.max(0, g.pos - i * 0.3)));
+  for (const g of f.gobs) if (g.hp <= 0 && G[g.k].splits) for (const [k, n] of Object.entries(G[g.k].splits)) for (let i = 0; i < n; i++) born.push(spawn(m, f.lvl, k, Math.max(0, g.pos - i * 0.3)));
   f.gobs = f.gobs.filter(g => g.hp > 0).concat(born);
   for (const g of f.gobs) { if (g.stun > 0) { g.stun--; continue; } g.pos += G[g.k].speed * 0.5 * (1 - (slow.get(g) || 0)); }
   for (const g of f.gobs) if (g.pos >= end) { g.hp = 0; f.leaks++; f.lives -= g.k === 'chief' ? 3 : 1; }
@@ -125,33 +140,23 @@ export function step(s, f) {
   return f;
 }
 // Run a fight to its end without drawing it (for tests and the bot).
-export function simulate(s, m, placed, cap = 5000) { const f = newFight(m, placed, s); while (!f.done && f.tick < cap) step(s, f); return f; }
+export function simulate(s, m, placed, L = 0, cap = 8000) { const f = newFight(m, placed, s, L); while (!f.done && f.tick < cap) step(s, f); return f; }
 
-// What a finished fight earned: each wave held pays the map's share, and the
-// first time you reach a result on a map it pays a bonus on top.
-export function stepsOf(m, f) {
-  const n = Object.keys(f.placed).length, out = [];
-  if (f.won) out.push(0);
-  if (f.won && !f.leaks) out.push(1);
-  if (f.won && !f.leaks && n <= m.limit - 1) out.push(2);
-  return out;
-}
+// What a finished fight earned: each wave held pays a share of the level's
+// supplies, and the first time you hold a level (and hold it clean) pays a bonus.
 export function settle(s, f) {
-  const m = mapDef(f.map), r = ridgeOf(s), got = {}, lines = [];
-  const held = Math.min(f.held, m.waves.length);
-  if (held) { const g = scale(m.pay, held / m.waves.length * (1 + (f.earn || 0))); give(s, g); Object.assign(got, g); }
-  const prev = r.best[m.id] ?? -1;
-  for (const i of stepsOf(m, f)) if (i > prev) {
-    const st = R().steps[i], b = scale(m.pay, st.bonus); give(s, b); lines.push(`First time ${st.name.toLowerCase()} on ${m.name}: ${thingsText(b)}.`);
-    r.best[m.id] = i;
-  }
+  const m = mapDef(f.map), L = f.lvl, P = R().pay, r = ridgeOf(s), lines = [], waves = m.levels[L].waves.length;
+  const held = Math.min(f.held, waves), got = held ? levelPay(m, L, P.perWave * held * (1 + (f.earn || 0))) : {};
+  give(s, got);
+  if (f.won && (r.best[m.id] ?? -1) < L) { r.best[m.id] = L; const b = levelPay(m, L, P.bonusHeld); give(s, b); lines.push(`First hold of ${m.name} level ${L + 1}: ${thingsText(b)}.`); }
+  if (f.won && !f.leaks && !r.clean[`${m.id}:${L}`]) { r.clean[`${m.id}:${L}`] = true; const b = levelPay(m, L, P.bonusClean); give(s, b); lines.push(`Not one through on level ${L + 1}: ${thingsText(b)}.`); }
   return { held, got, lines, best: r.best[m.id] ?? -1 };
 }
 
 // ---- the ridge watch ----
 export const watchCost = () => R().watch.cost;
 export function buyWatch(s) { const r = ridgeOf(s); if (r.watch || !canPay(s, watchCost())) return false; pay(s, watchCost()); r.watch = true; return true; }
-export const watchPays = (s, id) => { const m = mapDef(id), b = ridgeOf(s).best[id]; return m && b >= 0 ? scale(m.idle, R().steps[b].mult) : null; };
+export const watchPays = (s, id) => { const m = mapDef(id), r = ridgeOf(s), b = r.best[id] ?? -1; return m && b >= 0 ? levelPay(m, b, R().pay.idle * (r.clean[`${id}:${b}`] ? 1.25 : 1)) : null; };
 // n floors pass. Returns lines for the run summary.
 export function ridgeTick(s, n) {
   const r = s.ridge; if (!r?.watch || !r.watchMap || !n) return [];
