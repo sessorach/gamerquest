@@ -6,6 +6,7 @@ import { makeFloor, makeForest, makeCaves, makeGlades, makeMarsh, makeSewers, ma
 import { writeSave } from './save.js';
 import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade, sellPrice, betterThanEquipped } from './gear.js';
 import { farmTick, runChores, clerk } from './farm.js';
+import { ridgeTick } from './ridge.js';
 import { complete, bountyReward, pickObjective, foundText, refreshBounties } from './quests.js';
 import { talentEffects } from './talents.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
@@ -2002,6 +2003,7 @@ export function endRun(kind) {
   if (r.featLines) r.townLines.unshift(...r.featLines);
   // Time in town is counted in floors: every floor you cleared, even on a run that ended badly.
   r.townLines.push(...farmTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
+  r.townLines.push(...ridgeTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
   const better = it => betterThanEquipped(s, it);
   r.townLines.push(...runChores(s, { bag: kind === 'death' ? [] : r.bag, charLevel: levelFor(s.totalXp), price: sellPrice, better }));
   // This run's work is saved; finished bounties come off the board.

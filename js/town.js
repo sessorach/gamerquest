@@ -59,7 +59,7 @@ export function givesNow(f, s) {
 export const takesNow = (f, s) => [f.takes, ...gives(f)].find(id => id && s?.quests?.[id] === 'ready') || null;
 // Some places have to be built first (the job board, Tobin's workshop).
 // Until then they show as an empty lot.
-export const placeBuilt = (p, s) => p.mayor ? !!s?.mayor || !!globalThis.GQ_UNLOCK_ALL : !p.needs || !!globalThis.GQ_UNLOCK_ALL || !!s?.upgrades?.includes(p.needs);
+export const placeBuilt = (p, s) => p.afterClear ? (s?.clears?.[p.afterClear] || 0) > 0 || !!globalThis.GQ_UNLOCK_ALL : p.mayor ? !!s?.mayor || !!globalThis.GQ_UNLOCK_ALL : !p.needs || !!globalThis.GQ_UNLOCK_ALL || !!s?.upgrades?.includes(p.needs);
 export function placeMark(p, s) {
   if (p.id === 'help' && !s?.readHelp) return '!';
   if (p.id === 'home' && !s?.name) return '!'; // until you've told the town your name

@@ -43,6 +43,18 @@
   ],
   "places": [
     {
+      "id": "ridge",
+      "name": "The Old Ridge",
+      "x": 28,
+      "y": 11,
+      "w": 1,
+      "h": 1,
+      "sprite": "px:ridge",
+      "color": "#b0a080",
+      "afterClear": "briarwood",
+      "blurb": "A goblin track comes down the hill here. Tobin's towers go on the old stone pads, and the goblins don't get past."
+    },
+    {
       "id": "townhall",
       "name": "Town Hall",
       "x": 13,

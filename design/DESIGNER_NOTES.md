@@ -3086,3 +3086,4 @@ The designer's list, all done:
   Peg, Ottilie) blocked town tiles at their room coordinates, which could
   stop you building in the fields.
 - **Town, round three (designer asked).** Every townsperson now has a sprite of their own (19 new ones in `data/pixels.json`, `folk_*`). The town hall is 2x2 below the training hall, the Guild Hall sits in the top row with the other landmarks (Old Wenna beside it), and Tobin's workshop moved into the middle of town, above the tavern by the trees.
+- **The Old Ridge (designer's loop).** A tower defense side game east of town, open after the Briarwood: towers bought once with dungeon supplies and upgraded per copy, a placement limit per map that grows on later maps, nothing lost on a failed hold, three first-time results per map, and a ridge watch that pays your best map every 10 floors. See `design/RIDGE.md`.
