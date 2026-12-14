@@ -141,12 +141,12 @@ of idling and a busy farm:
 
 | Dungeon | Road | Cost |
 |---|---|---|
-| Ashen Bastion | Siege ladders | 300 Cinderstone, 36 Tools, 90 Planks, 24,000 gold |
-| Sallow Fen | Causeway | 300 Steel, 36 Fittings, 120 Planks, 36,000 gold |
-| Galecrown Spire | Stair irons | 400 Peat, 60 Bricks, 30 Fittings, 54,000 gold |
-| Frostfang Pass | Sledge and furs | 400 Stormglass, 45 Lenses, 45 Bricks, 75,000 gold |
-| The Deepvault | Vault lift | 450 Rime, 45 Cold Stores, 45 Fittings, 105,000 gold |
-| The Hollow Gate | Gate wards | 400 Relics, 40 Restored Relics, 40 Lenses, 100,000 gold |
+| Ashen Bastion | Siege ladders | 300 Cinderstone, 36 Tools, 90 Planks, 16,000 gold |
+| Sallow Fen | Causeway | 300 Steel, 36 Fittings, 120 Planks, 24,000 gold |
+| Galecrown Spire | Stair irons | 400 Peat, 60 Bricks, 30 Fittings, 36,000 gold |
+| Frostfang Pass | Sledge and furs | 400 Stormglass, 45 Lenses, 45 Bricks, 50,000 gold |
+| The Deepvault | Vault lift | 450 Rime, 45 Cold Stores, 45 Fittings, 70,000 gold |
+| The Hollow Gate | Gate wards | 400 Relics, 40 Restored Relics, 40 Lenses, 65,000 gold |
 
 Career sim, a player who goes for each road first: Cinderdeep cleared at 3.7 h,
 Bastion 5.2, Fen 8.3, Spire 11.6, Frostfang 14.7, Deepvault 19.7, Hollow Gate
@@ -202,3 +202,9 @@ drum. Clearing a late dungeon with a mode on wins that boss's trophy for the mod
 They go in the museum's Feats wing, which also pays +3% gold at half full and +3%
 magic find and XP when full. Feats doesn't count toward the Curator's Monocle.
 Everything is in `data/museum.json` under `challenges`.
+
+**Road gold cut by a third (designer decision, 2026-12-14).** 16,000 / 24,000 /
+36,000 / 50,000 / 70,000 / 65,000. Gold pressure stays on purpose. Career sim: a
+player who builds each road first clears the Hollow Gate at 24.3 h (level 100 at
+27.6 h); one who builds everything else first, at 31.5 h. A road-first player
+still puts off most gadgets and level-2/3 class buildings until after the Gate.

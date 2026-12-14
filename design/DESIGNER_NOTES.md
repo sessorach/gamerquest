@@ -2982,3 +2982,5 @@ The designer's list, all done:
   mode gives a trophy for the museum's new Feats wing, each with a small bonus.
 - **Challenges stay on the late dungeons only (designer decision).** Early dungeons
   would hand a strong character free trophies.
+- **Road gold cut by a third (designer decision).** Gold pressure is fine; we'll
+  find ways to farm it. Gate at 24–32 h depending on what a player builds first.
