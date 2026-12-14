@@ -172,6 +172,7 @@ full blow-by-blow is in the git history).
 - Gold sinks: roads, deeds, the enchanter, the smith and the wager box.
 
 ### Latest
+- **A tidier town.** The town hall and the four new townsfolk have sprites of their own. The museum sits by the road out, and class landmarks like the Chapterhouse and the Barracks moved to the edges of town.
 - **Mayor of Millbrook.** After Cinderdeep you're named mayor. The town hall gives you a piece of town business every few trips home, Crusader Kings-style: spend your own gold and supplies to keep people happy, or keep them and let the town grumble. Business is random and repeatable (26 events), and it queues up (up to 5) until you deal with it. Some choices come back later as follow-ups, 14 of them, and a few chain into short storylines. The town hall hints at what's brewing. Later you can hire a deputy and set them to Generous, Fair, Stingy or Keep my friends (spend to keep the people you pick at Fond) to deal with the queue while you idle. Add-ons for the deputy set how much gold they leave you, a reserve for each supply, and a target mood for each person. Twelve townsfolk, four of them new, have opinion meters; the ones who like you give perks such as cheaper potions, longer meals or small run bonuses, and the ones who don't can make the market dearer.
 - **The Mint:** a workshop after the Underways that turns 3 Ingots into a bag
   of Coin every 4 floors, for the Shipping Bin to sell at 60 gold.

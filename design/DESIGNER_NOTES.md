@@ -3065,3 +3065,13 @@ The designer's list, all done:
   "Something's going on along the back of the Briarwood.") under a Brewing
   heading, with no timing, so a choice you made hangs over the town until it
   comes back.
+- **Town hall and new townsfolk sprites; town tidy (designer request).** Our
+  own 1-bit sprites for the town hall (a little civic building with a clock
+  tower), Marla (wide straw hat and a hoe), Agnes (a candle), Pip (a cap,
+  shorter than everyone) and Widow Fenwick (headscarf and a cane). Busy
+  places sit on the path: the museum moved next to the road out, by the
+  market. Landmarks that only matter for their class went to the edges: the
+  Chapterhouse to the top, the Barracks to the east side. Marla stands by
+  the way down to the fields, Agnes by the tavern, Widow Fenwick by the
+  training hall and the town hall. Orrin and Ilse now stand by their own
+  buildings, and nobody stands on a building's name any more.
