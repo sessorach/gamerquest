@@ -3085,3 +3085,4 @@ The designer's list, all done:
   Guild Hall. Fixed a bug on the way: townsfolk who live in a room (Hilde,
   Peg, Ottilie) blocked town tiles at their room coordinates, which could
   stop you building in the fields.
+- **Town, round three (designer asked).** Every townsperson now has a sprite of their own (19 new ones in `data/pixels.json`, `folk_*`). The town hall is 2x2 below the training hall, the Guild Hall sits in the top row with the other landmarks (Old Wenna beside it), and Tobin's workshop moved into the middle of town, above the tavern by the trees.

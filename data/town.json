@@ -45,10 +45,10 @@
     {
       "id": "townhall",
       "name": "Town Hall",
-      "x": 14,
-      "y": 8,
-      "w": 1,
-      "h": 1,
+      "x": 13,
+      "y": 11,
+      "w": 2,
+      "h": 2,
       "sprite": "px:townhall",
       "color": "#d0a070",
       "blurb": "Millbrook's town hall: one room, one desk and a clerk who has been waiting years for someone to sign things.",
@@ -116,8 +116,8 @@
     {
       "id": "carpenter",
       "name": "Workshop",
-      "x": 24,
-      "y": 6,
+      "x": 19,
+      "y": 9,
       "w": 1,
       "h": 1,
       "sprite": [
@@ -211,8 +211,8 @@
     {
       "id": "guildhall",
       "name": "Guild Hall",
-      "x": 13,
-      "y": 13,
+      "x": 23,
+      "y": 1,
       "w": 1,
       "h": 1,
       "sprite": [
@@ -420,10 +420,7 @@
     {
       "x": 17,
       "y": 6,
-      "sprite": [
-        29,
-        0
-      ],
+      "sprite": "px:folk_captain",
       "color": "#c8d4e8",
       "name": "Guard Captain",
       "gives": [
@@ -457,12 +454,9 @@
       }
     },
     {
-      "x": 25,
-      "y": 6,
-      "sprite": [
-        25,
-        2
-      ],
+      "x": 21,
+      "y": 9,
+      "sprite": "px:folk_tobin",
       "color": "#c89868",
       "name": "Tobin",
       "proper": true,
@@ -472,7 +466,7 @@
         "jobboard"
       ],
       "offers": {
-        "workshop": "New in town. Tobin, carpenter. I'd set up shop on that empty patch by the market, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back six Scrap and I'll build you whatever you like.",
+        "workshop": "New in town. Tobin, carpenter. I'd set up shop on that empty patch above the tavern, but the goblins have had every nail and hinge in Millbrook. They hoard the stuff down in the Warren. Bring me back six Scrap and I'll build you whatever you like.",
         "jobboard": "Right, next job. The Guard Captain wants a proper job board, and so does everyone with work going spare. I've got the planks, but no nails or brackets. Another four Scrap from the Warren and it's yours."
       },
       "waitings": {
@@ -507,12 +501,9 @@
       }
     },
     {
-      "x": 13,
-      "y": 11,
-      "sprite": [
-        25,
-        1
-      ],
+      "x": 11,
+      "y": 12,
+      "sprite": "px:folk_miller",
       "color": "#c8b898",
       "name": "Miller",
       "lines": [
@@ -530,10 +521,7 @@
     {
       "x": 24,
       "y": 8,
-      "sprite": [
-        30,
-        3
-      ],
+      "sprite": "px:folk_trader",
       "color": "#d0a0b0",
       "name": "Trader",
       "lines": [
@@ -552,10 +540,7 @@
     {
       "x": 16,
       "y": 13,
-      "sprite": [
-        26,
-        1
-      ],
+      "sprite": "px:folk_fisher",
       "color": "#a8c0d0",
       "name": "Fisher",
       "lines": [
@@ -570,10 +555,7 @@
     {
       "x": 4,
       "y": 9,
-      "sprite": [
-        24,
-        0
-      ],
+      "sprite": "px:folk_pilgrim",
       "color": "#e8dca0",
       "name": "Pilgrim",
       "appears": "captain",
@@ -612,10 +594,7 @@
     {
       "x": 22,
       "y": 4,
-      "sprite": [
-        24,
-        2
-      ],
+      "sprite": "px:folk_pyromancer",
       "color": "#e07a40",
       "name": "Hooded Pyromancer",
       "only": "embers",
@@ -664,10 +643,7 @@
     {
       "x": 23,
       "y": 3,
-      "sprite": [
-        25,
-        1
-      ],
+      "sprite": "px:folk_warden",
       "color": "#7ec850",
       "name": "Grove Warden",
       "appears": "greyvein",
@@ -708,10 +684,7 @@
     {
       "x": 10,
       "y": 8,
-      "sprite": [
-        24,
-        1
-      ],
+      "sprite": "px:folk_scholar",
       "color": "#a8a0e0",
       "name": "Wandering Scholar",
       "only": "scholar",
@@ -744,10 +717,7 @@
     {
       "x": 19,
       "y": 3,
-      "sprite": [
-        31,
-        1
-      ],
+      "sprite": "px:folk_wren",
       "color": "#c06ad8",
       "name": "Wren",
       "proper": true,
@@ -789,10 +759,7 @@
     {
       "x": 20,
       "y": 1,
-      "sprite": [
-        28,
-        0
-      ],
+      "sprite": "px:folk_aldric",
       "color": "#e8c050",
       "name": "Brother Aldric",
       "proper": true,
@@ -834,10 +801,7 @@
     {
       "x": 13,
       "y": 1,
-      "sprite": [
-        24,
-        4
-      ],
+      "sprite": "px:folk_orrin",
       "color": "#a0e0c0",
       "name": "Orrin Gale",
       "proper": true,
@@ -879,10 +843,7 @@
     {
       "x": 5,
       "y": 1,
-      "sprite": [
-        30,
-        1
-      ],
+      "sprite": "px:folk_ilse",
       "color": "#e888c8",
       "name": "Ilse",
       "proper": true,
@@ -924,10 +885,7 @@
     {
       "x": 26,
       "y": 2,
-      "sprite": [
-        26,
-        4
-      ],
+      "sprite": "px:folk_brenna",
       "color": "#5cc8c0",
       "name": "Brenna",
       "proper": true,
@@ -967,12 +925,9 @@
       }
     },
     {
-      "x": 14,
-      "y": 12,
-      "sprite": [
-        25,
-        1
-      ],
+      "x": 22,
+      "y": 1,
+      "sprite": "px:folk_wenna",
       "color": "#c8e0a0",
       "name": "Old Wenna",
       "proper": true,
@@ -999,10 +954,7 @@
     {
       "x": 5,
       "y": 2,
-      "sprite": [
-        26,
-        3
-      ],
+      "sprite": "px:folk_hilde",
       "color": "#e8b080",
       "name": "Hilde",
       "needs": "tavern",
@@ -1016,10 +968,7 @@
     {
       "x": 12,
       "y": 1,
-      "sprite": [
-        24,
-        1
-      ],
+      "sprite": "px:folk_ottilie",
       "color": "#b0a0d0",
       "name": "Curator Ottilie",
       "curator": true,
@@ -1034,10 +983,7 @@
     {
       "x": 4,
       "y": 2,
-      "sprite": [
-        30,
-        3
-      ],
+      "sprite": "px:folk_peg",
       "color": "#e0b060",
       "name": "Peg",
       "room": "market",
@@ -1050,10 +996,7 @@
     {
       "x": 10,
       "y": 2,
-      "sprite": [
-        28,
-        1
-      ],
+      "sprite": "px:folk_smith",
       "color": "#e07a3a",
       "name": "The smith",
       "room": "market",

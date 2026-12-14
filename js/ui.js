@@ -272,7 +272,7 @@ function townMove(dx, dy) {
     t.msg = `New quest: ${D.quests[gid].name}.${took ? ` You're ${took} gold lighter.` : ''}${t.gate && !gateShut(s) ? ' The gate on the north road is open.' : ''}`;
     if (t.gate && !gateShut(s)) { t.block[t.gate.y * t.w + t.gate.x] = 0; t.gate = null; }
     refreshBounties(s, (s, id) => !gateShut(s) && dungeonOpen(s, id)); writeSave(s);
-    if (f.greet) { t.refolk = true; t.msg += ` ${f.name} will see you at his workshop, by the market.`; } // he goes once you step away
+    if (f.greet) { t.refolk = true; t.msg += ` ${f.name} will see you at his workshop, above the tavern.`; } // he goes once you step away
   }
   else if (f?.curator) { const p = D.town.places.find(x => x.id === 'museum'); t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) }; openPlace(p); }
   else if (f?.fisher && hasRod(G.save)) { challenge(G.save); t.say = { x: f.x, y: f.y, name: f.name, text: fisherLine(t, f) }; openPlace({ id: 'fisher', name: 'The Fisher', blurb: 'An old man on an upturned bucket, who has been fishing this pond since before the town had a name.' }); }
