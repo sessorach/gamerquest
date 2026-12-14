@@ -1,0 +1,18 @@
+{
+  "_doc": "Wayside shrines: now and then a dungeon floor has one. Pray at it (Enter) and pick one of three blessings, which last the rest of the run. Auto and Idle walk past them: they're for runs you play by hand. hand: runs played mostly by hand (at most handShare of actions on Auto) bring home this much more supply.",
+  "chance": 0.18,
+  "offer": 3,
+  "hand": { "bonus": 0.15, "handShare": 0.2, "minActs": 20 },
+  "boons": {
+    "stone":   { "name": "Blessing of Stone",   "desc": "+15% Health",              "fx": { "hpPct": 0.15 } },
+    "edge":    { "name": "Blessing of the Edge", "desc": "+4% crit chance",         "fx": { "crit": 0.04 } },
+    "wind":    { "name": "Blessing of Wind",    "desc": "+4% dodge",                "fx": { "dodge": 0.04 } },
+    "ward":    { "name": "Blessing of the Ward", "desc": "+6 Armor",                "fx": { "armor": 6 } },
+    "spark":   { "name": "Blessing of the Spark", "desc": "+8 spell power",         "fx": { "spell": 8 } },
+    "coin":    { "name": "Blessing of Coin",    "desc": "+20% gold found",          "fx": { "goldFind": 0.2 } },
+    "lore":    { "name": "Blessing of Lore",    "desc": "+15% XP",                  "fx": { "xpFind": 0.15 } },
+    "plenty":  { "name": "Blessing of Plenty",  "desc": "+20% supplies",            "fx": { "supplyFind": 0.2 } },
+    "fortune": { "name": "Blessing of Fortune", "desc": "+15% chance of magic or better gear", "fx": { "magicFind": 0.15 } },
+    "mend":    { "name": "Blessing of Mending", "desc": "Heal fully now, and +10% Health", "fx": { "hpPct": 0.1 }, "heal": true }
+  }
+}

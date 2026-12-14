@@ -3,7 +3,7 @@ import { D, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
-  interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
+  interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
@@ -974,6 +974,7 @@ function guideHtml() {
       `A new dungeon usually takes a few tries by hand. Once you've outgrown it, Idle can farm it for you while you sort out your build. The next class is waiting in the next dungeon.`])
     + sec('Controls', [
       `Move with <kbd>WASD</kbd> or the arrow keys, or click or tap where you want to go. <kbd>Q</kbd> <kbd>E</kbd> <kbd>Z</kbd> <kbd>C</kbd> move diagonally. Walk into an enemy to attack it and into a person to talk to them. <kbd>1</kbd>–<kbd>${BAR_SIZE}</kbd> use the abilities on your bar, and <kbd>Space</kbd> waits a turn.`,
+      `Now and then a floor has a wayside shrine, a pale blue *. Stand on it and press <kbd>Enter</kbd> to pray, and pick one of three blessings, such as more Health, crit, gold or supplies, for the rest of the run. Auto and Idle walk past them. Runs you play mostly by hand (no more than a fifth of your moves on Auto) also bring home 15% more supplies.`,
       `<kbd>Enter</kbd> takes the stairs down, the way home or a shrine when you're standing on it. <kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll. In a dungeon <kbd>B</kbd> opens your bag; in town it opens build mode. <kbd>N</kbd>, <kbd>J</kbd> and <kbd>L</kbd> fold up the minimap, your objectives and the log. <kbd>O</kbd> opens this menu.`,
       `On a phone, press and hold any button on the bar to see what it does.`])
     + sec('Auto and Idle', [
@@ -983,7 +984,7 @@ function guideHtml() {
       `Left alone, Auto only swings your weapon. The practice dummy lets you give it a list of abilities to work through, and the tactics board adds conditions to each one, like only under half Health. With the potion belt, you choose when it drinks and when it reads an Escape Scroll. All of these settings are in the Menu, and the Auto row has the quick ones.`,
       `How safe Idle is depends on your level. Monsters above you hit harder and take longer to kill, so idling a dungeon you've only just cleared is a gamble. Once you're ${T.idleSafe ?? 5} levels past its top, you're safe there.`])
     + sec('Health and mana', [
-      `Health doesn't come back while you stand around. Each flight of stairs gives back ${pct(T.stairsHeal)} of your Health and ${pct(T.stairsMana)} of your mana, a shrine fills both, and the rest comes from potions, heals and a few talents.`,
+      `Health doesn't come back while you stand around. Each flight of stairs gives back ${pct(T.stairsHeal)} of your Health and ${pct(T.stairsMana)} of your mana, the Pilgrim's shrine fills both, and the rest comes from potions, heals and a few talents.`,
       `Engine classes make mana. A Warrior gets it from being hit, a Rogue from killing things up close, and an Esotericist from using abilities it hasn't used lately. Staves and a few abilities give a little too. Waiting never does.`,
       `Guard takes hits before your Health does.`])
     + sec('Fighting', [
@@ -1905,7 +1906,7 @@ function draw() {
   if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date
   // Enter's slot is always on the bar, lit up when there's something here to use.
   const here = o => o && r.p.x === o.x && r.p.y === o.y;
-  const use = here(r.portal) ? 'Go home' : here(r.stairs) ? 'Descend' : here(r.shrine) ? 'Pray' : '';
+  const use = here(r.portal) ? 'Go home' : here(r.stairs) ? 'Descend' : here(r.shrine) || here(r.altar) ? 'Pray' : '';
   const bar = abilities(), last = bar.findLastIndex(Boolean);
   $('bar').innerHTML = autoRow() + bar.slice(0, last + 1).map((a, i) => {
     if (!a) return `<span class="ab gap"><kbd>${i + 1}</kbd></span>`;
@@ -2015,9 +2016,23 @@ function act(fn) {
   if (!G.run || G.run.over) return;
   if (playing()) { pending = fn; if (!raf) paint(); return; }
   G.run.say = null; // a speech bubble lasts until your next move
+  G.run.acts = (G.run.acts || 0) + 1; if (autoActing) G.run.autoActs = (G.run.autoActs || 0) + 1;
   fn();
   if (G.run && !G.run.over) draw();
+  if (G.run?.boonPick && !autoActing) showBoons();
 }
+// A wayside shrine's blessings: pick one for the rest of the run, or walk away for now.
+let autoActing = false;
+function showBoons() {
+  const r = G.run, B = D.boons.boons;
+  $('modal').className = '';
+  $('modal').innerHTML = `<div class="card place"><div class="place-head"><h2>A wayside shrine</h2><button id="closeboon">Not now <kbd>Esc</kbd></button></div>
+    <p class="muted small">Pick one blessing. It lasts the rest of this run.</p>
+    <div class="quests">${r.boonPick.map((id, i) => `<div class="quest ready"><b>${esc(B[id].name)}</b><p class="small">${esc(B[id].desc)}</p><button data-boon="${i}">Take it <kbd>${i + 1}</kbd></button></div>`).join('')}</div></div>`;
+  $('modal').hidden = false;
+}
+function pickBoon(i) { if (chooseBoon(i)) { $('modal').hidden = true; G.stats = G.stats; draw(); } }
+function closeBoons() { if (G.run) G.run.boonPick = null; $('modal').hidden = true; }
 
 function pickAbility(i) {
   const a = abilities()[i];
@@ -2045,6 +2060,11 @@ function direction(d) {
 }
 
 document.addEventListener('keydown', e => {
+  if (G.run?.boonPick && !$('modal').hidden) {
+    const n = +e.key; if (n >= 1 && n <= G.run.boonPick.length) { e.preventDefault(); pickBoon(n - 1); return; }
+    if (e.code === 'Escape') { e.preventDefault(); closeBoons(); return; }
+    return;
+  }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (wiping()) { e.preventDefault(); return; } // nothing moves mid-wipe
   if (settingsOpen) { if (e.code === 'Escape' || e.code === 'KeyO') { e.preventDefault(); closeSettings(); } return; }
@@ -2213,6 +2233,10 @@ function endDrag(e, drop) {
 addEventListener('pointerup', e => endDrag(e, true));
 addEventListener('pointercancel', e => endDrag(e, false));
 // The click that ends a drag isn't a click on the chip.
+$('modal').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !G.run?.boonPick) return;
+  if (b.dataset.boon) pickBoon(+b.dataset.boon); else if (b.id === 'closeboon') closeBoons();
+});
 $('modal').addEventListener('click', e => { if (dragClick) { dragClick = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 $('modal').addEventListener('pointerleave', () => showTip(null));
 // Hovering a tile or chip in the hall shows the same tooltip as the dungeon bar.
@@ -2342,10 +2366,12 @@ function autoLoop() {
     // on forever: take a plain step instead, or stop.
     let done;
     act(() => {
+      autoActing = true;
       const step = st => st === 'enter' ? interact() : Array.isArray(st) && move(st[0], st[1]);
       done = c.potion ? usePotion(c.potion) : c.ability ? useAbility(c.ability, c.dir) : c.shot ? shootAt(c.shot) : step(c.step);
       if (!done && !c.step && G.run && !G.run.over) done = step(autoStep(idling()));
     });
+    autoActing = false;
     if (!done) { autoStop(); return; }
     // Careful: with an enemy in sight, one turn per press, like auto-walk stopping.
     if (!c.potion && opt('auto') === 'careful' && enemyInSight()) { autoStop(); return; }

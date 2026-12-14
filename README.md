@@ -173,6 +173,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Wayside shrines and the hand-play bonus.** About 1 floor in 6 has a wayside shrine (a pale blue \*). Press Enter on it and pick one of three blessings for the rest of the run, from ten (Health, crit, dodge, Armor, spell power, gold, XP, supplies, magic find, or a full heal). Auto and Idle walk past them. A run played mostly by hand (at most a fifth of actions on Auto) also brings home 15% more supplies. Data in data/boons.json.
+
 - **Museum bundles.** 21 themed bundles across the wings, after Stardew's Community Center: a room for each dungeon (its beasts and its supply heaps), plus Pond life, Prize catches, Wild waters, Lost property, Far-flung junk, the farm fair, Workshop goods, Fine goods and the Rogues' gallery of bosses. Fill one and Ottilie pays once: gold and supplies, and for some a small permanent bonus. A Bundles tab on her page shows each one's progress; the curio cart's line says when it fills one. Data in data/museum.json, bundles.
 
 - **Mayor business follows the town's mood.** Random business is now drawn with weights, after Reigns: people sore with you make more of it, a glum town draws town-wide business, a full purse (20,000+) draws money asks and an empty one (under 1,000) fewer, a stack of 200+ of a supply draws business that wants it, and business decided recently comes round less. The town hall says why each piece turned up. Numbers in data/mayor.json, weights.

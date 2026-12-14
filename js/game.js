@@ -158,7 +158,39 @@ export function computeStats(s) {
   if (tfx.hpPct) st.maxHp = Math.round(st.maxHp * (1 + tfx.hpPct));
   if (tfx.crit) st.crit = Math.min(t.critCap, st.crit + tfx.crit);
   if (tfx.dodge) st.dodge = Math.min(t.dodgeCap, st.dodge + tfx.dodge);
+  // Shrine blessings on this run.
+  const bfx = boonFx();
+  for (const k of ['goldFind', 'xpFind', 'magicFind', 'supplyFind']) if (bfx[k]) st[k] = (st[k] || 0) + bfx[k];
+  if (bfx.hpPct) st.maxHp = Math.round(st.maxHp * (1 + bfx.hpPct));
+  if (bfx.crit) st.crit = Math.min(t.critCap, st.crit + bfx.crit);
+  if (bfx.dodge) st.dodge = Math.min(t.dodgeCap, st.dodge + bfx.dodge);
+  if (bfx.armor) st.armor += bfx.armor;
+  if (bfx.spell) st.spellAll += bfx.spell;
   return st;
+}
+
+// Wayside shrines: blessings for the rest of a run (data/boons.json).
+function boonFx() {
+  const fx = {};
+  for (const id of G.run?.boons || []) for (const [k, v] of Object.entries(D.boons?.boons[id]?.fx || {})) fx[k] = (fx[k] || 0) + v;
+  return fx;
+}
+// Played mostly by hand so far? Then supplies come in a little faster.
+export function handPlayed(r = G.run) {
+  const H = D.boons?.hand; if (!H || !r) return false;
+  const acts = r.acts || 0; return acts < H.minActs || (r.autoActs || 0) / acts <= H.handShare;
+}
+const handMult = () => handPlayed() ? 1 + D.boons.hand.bonus : 1;
+// Pick one of the shrine's blessings. Returns its name, or null.
+export function chooseBoon(i) {
+  const r = G.run, a = r?.altar; if (!a || !a.offer[i]) return null;
+  const id = a.offer[i], b = D.boons.boons[id];
+  (r.boons ||= []).push(id); r.altar = null; r.boonPick = null;
+  G.stats = computeStats(G.save);
+  if (b.heal) { r.hp = G.stats.maxHp; r.mana = G.stats.maxMana; }
+  ring(r.p, 3, '#ffe680'); emit(null, b.name, '#ffe680');
+  log(`You pray at the wayside shrine. ${b.name}: ${b.desc} for the rest of this run.`, 'big');
+  return b.name;
 }
 
 // Talents that change an ability. Abilities here are copies, so editing is safe
@@ -497,6 +529,10 @@ function newFloor() {
     if (e && qs[id] === 'active' && !r.readied.includes(id) && !(q.goal.item && r.qitems[q.goal.item]))
       spawnElite(e.monster, p.x, p.y, e.powers, e.name, e.escort).questElite = id;
   }
+  // A wayside shrine, now and then: a pick of blessings for the rest of the run.
+  r.altar = null;
+  if (D.boons && !r.shrine && Math.random() < D.boons.chance) { const p = free();
+    if (p) { const ids = Object.keys(D.boons.boons).sort(() => Math.random() - 0.5).slice(0, D.boons.offer); r.altar = { ...p, offer: ids }; } }
   updateFov();
   if (tal().scout && r.stairs) { r.seen[at(r.stairs.x, r.stairs.y)] = 1; log('You know where the stairs are.'); }
   r.sense = !!tal().treasureSense;
@@ -666,6 +702,7 @@ function stepTo(x, y) {
   if (r.chest && r.chest.x === x && r.chest.y === y) openChest();
   if (r.stairs && r.stairs.x === x && r.stairs.y === y) log('Stairs down. Press Enter to take them.', 'big');
   if (r.shrine && r.shrine.x === x && r.shrine.y === y) log("The Pilgrim's shrine. Press Enter to pray.", 'big');
+  if (r.altar && r.altar.x === x && r.altar.y === y) log('A wayside shrine. Press Enter to pray, and pick a blessing for the rest of this run.', 'big');
   if (r.portal && r.portal.x === x && r.portal.y === y) log('The way home. Press Enter to leave with your loot.', 'big');
 }
 
@@ -955,7 +992,7 @@ function kill(m) {
   const sup = !m.summoned && supplyOf(r.dungeonId), Bd = D.buildings;
   if (sup) {
     // A dungeon's 'supplyRate' thins its drops, so the late dungeons pay about as much per run as the early ones.
-    const rate = (r.dungeon.supplyRate ?? 1) * (1 + (G.stats.supplyFind || 0)) * (r.hard ? D.tuning.hard.supply : 1), base = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : Bd.supplyChance;
+    const rate = (r.dungeon.supplyRate ?? 1) * (1 + (G.stats.supplyFind || 0)) * handMult() * (r.hard ? D.tuning.hard.supply : 1), base = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : Bd.supplyChance;
     const n = Math.floor(base * rate) + (chance(base * rate % 1) ? 1 : 0);
     if (n) { r.supply = (r.supply || 0) + n; emit(m, `+${n} ${supplyName(sup)}`, Bd.supplies[sup].color); }
   }
@@ -1620,6 +1657,7 @@ export function interact() {
     r.shrine = null;
     return endTurn();
   }
+  if (r.altar && r.p.x === r.altar.x && r.p.y === r.altar.y) { r.boonPick = r.altar.offer; return true; }
   if (r.portal && r.p.x === r.portal.x && r.p.y === r.portal.y) { endRun('victory'); return true; }
   return false;
 }
