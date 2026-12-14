@@ -144,7 +144,7 @@ export function pickObjective(dungeonId, s) {
     for (const k of ['offer', 'thanks', 'text', 'item']) if (o[k]) o[k] = fill(o[k]);
   }
   const base = scaled(B().dungeons[dungeonId].rewards.objective, dungeonId), mul = o.pay || 1;
-  return { ...o, got: false, done: false, have: 0, key: false, met: kept ? o.met : false, reward: { xp: Math.round(base.xp * mul), gold: Math.round(base.gold * mul) } };
+  return { ...o, got: false, done: false, have: 0, hasKey: false, met: kept ? o.met : false, reward: { xp: Math.round(base.xp * mul), gold: Math.round(base.gold * mul) } };
 }
 
 // A found job in words, for the board and the objectives list.

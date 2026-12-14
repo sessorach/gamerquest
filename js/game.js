@@ -463,7 +463,7 @@ function newFloor() {
     } else if (o.kind === 'cache' && !o.got) { // a locked chest, and a monster on the floor carrying its key
       const pc = free(), holders = r.monsters.filter(mo => !mo.ally && !mo.def.boss);
       if (pc) r.chest = { ...pc, name: o.item };
-      if (holders.length) (pick(holders).carry ||= []).push({ objective: true, name: o.key });
+      if (holders.length) (pick(holders).carry ||= []).push({ objective: true, name: typeof o.key === 'string' ? o.key : 'Key' });
     }
   }
   // A fishing spot: on a floor with water, now and then a rippling patch by the shore.
@@ -683,7 +683,7 @@ function castSpot() {
 // A found job's locked cache: with its key, stepping on it opens it for gold and a piece of gear.
 function openChest() {
   const r = R(), o = r.objective, c = r.chest;
-  if (!o?.key) { if (!o.seenChest) { o.seenChest = true; log(`${o.text} It's locked. Something on this floor must have the key.`, 'big'); } else log(`The ${c.name} is locked.`); return; }
+  if (!(o?.hasKey || o?.key === true)) { if (!o.seenChest) { o.seenChest = true; log(`${o.text} It's locked. Something on this floor must have the key.`, 'big'); } else log(`The ${c.name} is locked.`); return; }
   r.chest = null; o.got = o.done = true;
   const g = Math.round(o.reward.gold * 2 * (1 + (tal().gold || 0) + (G.stats.goldFind || 0))), gear = findGear(floorLvl(), 'magic');
   r.gold += g; r.bag.push(gear);
@@ -704,7 +704,7 @@ function pickUp(it) {
     } else log(`You pick up the ${it.name}. Bring it back to ${who ? folkName(who) : 'the job board'}.`, 'loot');
   }
   else if (it.objective && r.objective.kind === 'cache') {
-    r.objective.key = true; emit(null, it.name, '#ff9a4a');
+    r.objective.hasKey = true; emit(null, it.name, '#ff9a4a');
     log(`You pick up the ${it.name}. ${r.chest ? `It'll open the ${r.chest.name}.` : 'It must open something on this floor.'}`, 'loot');
   }
   else if (it.objective && (r.objective.count || 1) > 1 && (r.objective.have = (r.objective.have || 0) + 1) < r.objective.count) {

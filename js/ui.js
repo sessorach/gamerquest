@@ -1903,7 +1903,7 @@ function trackHtml() {
       ? o.got ? `Take the ${o.item}${o.count > 1 ? 's' : ''} back to the ${o.npc.name}.` : o.met ? `Find the ${o.item}${o.count > 1 ? 's' : ''} for the ${o.npc.name} (${fl}).${n}` : null
       : o.kind === 'slay' ? o.got ? `Tell the ${o.npc.name} ${o.elite} is dead.` : o.met ? `Kill ${o.elite} (${fl}).` : null
       : o.kind === 'hunt' ? o.got ? `Back to the ${o.npc.name}.` : o.met ? `Kill ${many(o.monster, o.count)} for the ${o.npc.name}. <span class="n">${o.have || 0} / ${o.count}</span>` : null
-      : o.kind === 'cache' ? o.key ? `Open the ${o.item} (${fl}).` : o.seenChest ? `Find the key to the ${o.item} (${fl}).` : null
+      : o.kind === 'cache' ? (o.hasKey || o.key === true) ? `Open the ${o.item} (${fl}).` : o.seenChest ? `Find the key to the ${o.item} (${fl}).` : null
       : o.got ? `Bring the ${o.item}${o.count > 1 ? 's' : ''} back to town.` : G.save.found?.[here] || o.have ? `Find the ${o.item}${o.count > 1 ? 's' : ''} (${fl}) and bring ${o.count > 1 ? 'them' : 'it'} back to town.${n}` : null;
     // Not met or found yet: just a placeholder, so the list stays short.
     rows.push(line ? `<li class="obj">${line.replace(/<span.*$/, m => '\u0000' + m).split('\u0000').map((t, i) => i ? t : esc(t)).join('')}</li>` : '<li class="obj"><i>Undiscovered</i></li>');
