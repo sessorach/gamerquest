@@ -1,6 +1,6 @@
 // Being mayor of Millbrook (data/mayor.json). Partway through the game the
 // council names you mayor. From then on the town hall has business for you
-// every few trips home: a choice between spending your own gold and supplies
+// every few trips home, which waits for you in a queue: a choice between spending your own gold and supplies
 // to keep people happy, or looking after yourself. Townsfolk each have an
 // opinion of you, from -100 to 100, and the ones who like you give you
 // something back: cheaper potions, more XP, better finds.
@@ -53,57 +53,106 @@ function shift(s, changes) {
 // The council names you mayor on your first trip home after clearing 'after'.
 export function nominate(s) {
   if (s.mayor || !(s.clears?.[M().after] > 0)) return null;
-  s.mayor = { since: s.trips || 0, opinion: Object.fromEntries(folkIds().map(id => [id, M().folk[id].new ? 0 : M().start])), event: null, next: (s.trips || 0) + 1, seen: [], log: [] };
+  s.mayor = { since: s.trips || 0, opinion: Object.fromEntries(folkIds().map(id => [id, M().folk[id].new ? 0 : M().start])), queue: [], next: (s.trips || 0) + 1, log: [], decided: 0 };
   return 'The council has named you mayor of Millbrook. The town clerk is waiting at the town hall with the first bit of business.';
 }
 
+// Something random off the list: never one that's already waiting, or the one you just decided.
 function pickEvent(s) {
-  const seen = s.mayor.seen || [], all = M().events;
-  // Everything once before anything comes round again.
-  let pool = all.filter(e => !seen.includes(e.id));
-  if (!pool.length) { s.mayor.seen = []; pool = all.filter(e => e.id !== s.mayor.log.at(-1)?.id); }
-  return pool[Math.floor(Math.random() * pool.length)];
+  const my = s.mayor, waiting = my.queue.map(q => q.id), last = my.log.at(-1)?.id;
+  let pool = M().events.filter(e => !waiting.includes(e.id) && e.id !== last);
+  if (!pool.length) pool = M().events.filter(e => !waiting.includes(e.id));
+  return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
 }
+export const queueOf = s => s.mayor?.queue || [];
 
-// Each trip home: opinions drift back towards nothing, a new piece of business
-// turns up when it's due, and business left too long gets decided without you.
+// Each trip home: opinions drift back towards nothing, and a new piece of
+// business joins the queue when it's due. Nothing is ever decided without you,
+// unless you've hired a deputy and told them to.
 export function mayorTrip(s) {
   const lines = [], n = nominate(s);
   if (n) lines.push(n);
   if (!s.mayor) return lines;
   const t = s.trips || 0, my = s.mayor, gossip = opinion(s, 'fenwick');
+  my.queue ||= [];
+  if (my.event) { my.queue.push(my.event); delete my.event; } // saves from before the queue
   // Widow Fenwick sets the tone: when she likes you, opinions fade half as fast; when she's sour, twice as fast.
   const drift = gossip >= M().fond ? (t % 2 ? M().drift : 0) : gossip <= M().sour ? M().drift * 2 : M().drift;
   if (!n) for (const id of folkIds()) { const o = opinion(s, id); if (o) my.opinion[id] = o > 0 ? Math.max(0, o - drift) : Math.min(0, o + drift); }
-  if (my.event && t - my.event.since >= M().expires) {
-    const e = eventDef(my.event.id);
-    shift(s, e.ignore.opinion);
-    my.log.push({ id: e.id, choice: -1, trip: t });
-    lines.push(`Town business: ${e.ignore.result}`);
-    my.event = null; my.next = t + M().every;
+  if (t >= my.next) {
+    my.next = t + M().every;
+    const e = my.queue.length < M().queueMax && pickEvent(s);
+    if (e) { my.queue.push({ id: e.id, since: t }); lines.push(`Town business: ${e.title}. The clerk has it at the town hall.`); }
   }
-  if (!my.event && t >= my.next) {
-    const e = pickEvent(s);
-    my.event = { id: e.id, since: t };
-    (my.seen ||= []).push(e.id);
-    lines.push(`Town business: ${e.title}. The clerk has it at the town hall.`);
-  }
+  lines.push(...deputyTrip(s));
+  const w = my.queue.length;
+  if (w && !lines.some(l => l.startsWith('Town business'))) lines.push(`${w} piece${w === 1 ? '' : 's'} of town business waiting at the town hall.`);
   return lines;
 }
 
-// Making a choice: pay its cost, take its gain, and everyone involved remembers.
-export function decide(s, i) {
-  const my = s.mayor, e = my?.event && eventDef(my.event.id), c = e?.choices[i];
+// Making a choice on a piece of business in the queue: pay its cost, take its
+// gain, and everyone involved remembers.
+export function decide(s, i, qi = 0, by = null) {
+  const my = s.mayor, q = my?.queue?.[qi], e = q && eventDef(q.id), c = e?.choices[i];
   if (!c) return null;
   const cost = costOf(s, c), gain = gainOf(s, c);
   if (!canPay(s, cost)) return null;
   for (const [k, n] of Object.entries(cost)) add(s, k, -n);
   for (const [k, n] of Object.entries(gain)) add(s, k, n);
   shift(s, c.opinion);
-  my.log.push({ id: e.id, choice: i, trip: s.trips || 0 });
+  my.log.push({ id: e.id, choice: i, trip: s.trips || 0, ...(by ? { by } : {}) });
   if (my.log.length > 40) my.log.splice(0, my.log.length - 40);
-  my.event = null; my.next = (s.trips || 0) + M().every;
+  if (!by) my.decided = (my.decided || 0) + 1;
+  my.queue.splice(qi, 1);
   return c.result;
+}
+
+// The deputy: hired once you've decided enough business yourself.
+const DEP = () => M().deputy;
+export const deputyHired = s => !!s.mayor?.deputy;
+export function whyNotDeputy(s) {
+  if (!s.mayor) return 'You\'re not the mayor.';
+  if (s.mayor.deputy) return 'You already have one.';
+  const left = DEP().after - (s.mayor.decided || 0);
+  if (left > 0) return `The clerk wants to see you decide ${left} more piece${left === 1 ? '' : 's'} of business yourself first.`;
+  if (!canPay(s, DEP().cost)) return `You need ${thingsText(DEP().cost)}.`;
+  return null;
+}
+export function hireDeputy(s) {
+  if (whyNotDeputy(s)) return false;
+  for (const [k, n] of Object.entries(DEP().cost)) add(s, k, -n);
+  s.mayor.deputy = { mode: 'off' };
+  return true;
+}
+// What a choice costs, counted in gold: supplies at what the Shipping Bin pays, potions at Peg's price.
+const worth = (k, n) => n * (k === 'gold' ? 1 : isPotion(k) ? D.items.consumables[k].price : D.farm?.ship?.[k] ?? 15);
+const valueOf = o => Object.entries(o).reduce((t, [k, n]) => t + worth(k, n), 0);
+const goodwill = c => Object.entries(c.opinion || {}).reduce((t, [k, n]) => t + n * (k === 'all' ? folkIds().length : 1), 0);
+// Which choice the deputy would make on this business, or -1 to leave it for you.
+export function deputyPick(s, id, mode = s.mayor?.deputy?.mode) {
+  const e = eventDef(id);
+  if (!e || !mode || mode === 'off') return -1;
+  const opts = e.choices.map((c, i) => {
+    const cost = costOf(s, c), net = valueOf(cost) - valueOf(gainOf(s, c));
+    // The deputy never spends your last gold: they keep DEP().keep back.
+    const ok = canPay(s, cost) && s.gold - (cost.gold || 0) >= Math.min(DEP().keep, s.gold);
+    return { i, ok, net, good: goodwill(c) };
+  }).filter(o => o.ok);
+  if (!opts.length) return -1;
+  const score = { generous: o => o.good * 1e6 - o.net, stingy: o => -o.net * 1e3 + o.good, fair: o => o.good * DEP().opinionGold * goldScale(s) - o.net }[mode];
+  return opts.reduce((a, b) => score(b) > score(a) ? b : a).i;
+}
+function deputyTrip(s) {
+  const my = s.mayor, out = [];
+  if (!my.deputy || my.deputy.mode === 'off') return out;
+  for (let qi = 0; qi < my.queue.length;) {
+    const q = my.queue[qi], i = deputyPick(s, q.id);
+    if (i < 0) { qi++; continue; }
+    const e = eventDef(q.id);
+    decide(s, i, qi, 'deputy');
+    out.push(`Your deputy dealt with ${e.title.charAt(0).toLowerCase() + e.title.slice(1)}: ${e.choices[i].label.charAt(0).toLowerCase() + e.choices[i].label.slice(1)}.`);
+  }
+  return out;
 }
 
 // What someone's opinion of you is worth right now: the perk's size, or 0.

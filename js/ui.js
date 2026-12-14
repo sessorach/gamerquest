@@ -42,7 +42,7 @@ import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuildi
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
-import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice } from './mayor.js';
+import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy } from './mayor.js';
 import { straightPath } from './path.js';
 import { autoChoice, autoStep, enemyInSight } from './auto.js';
 
@@ -559,25 +559,33 @@ let mayorTab = 'business';
 function townhallHtml() {
   const s = G.save, my = s.mayor, M = D.mayor;
   if (!my) return '<p class="muted">The clerk looks up, then back down. You\'re not the mayor.</p>';
-  const tabs = [['business', `Business${my.event ? ' (1)' : ''}`], ['folk', 'Townsfolk'], ['ledger', 'Ledger']];
+  const queue = queueOf(s), dep = M.deputy;
+  const tabs = [['business', `Business${queue.length ? ` (${queue.length})` : ''}`], ['folk', 'Townsfolk'], ['deputy', 'Deputy'], ['ledger', 'Ledger']];
   const who = k => k === 'all' ? 'everyone' : M.folk[k]?.name || k;
   const opText = o => Object.entries(o || {}).map(([k, n]) => `<span class="${n > 0 ? 'good' : 'bad'}">${esc(who(k))} ${n > 0 ? '+' : ''}${n}</span>`).join(', ');
   let body = '';
   if (mayorTab === 'business') {
-    const e = my.event && eventDef(my.event.id);
-    if (!e) body = `<p class="muted">Nothing on the desk. The clerk says something will turn up within ${Math.max(1, my.next - (s.trips || 0))} trip${my.next - (s.trips || 0) === 1 ? '' : 's'} home. Something always does.</p>`;
-    else {
-      const left = M.expires - ((s.trips || 0) - my.event.since);
-      body = `<h3>${esc(e.title)} <span class="muted">· decided for you in ${left} trip${left === 1 ? '' : 's'} home</span></h3><p>${esc(e.text)}</p>
+    const soon = Math.max(1, my.next - (s.trips || 0)), full = queue.length >= M.queueMax;
+    const head = `<p class="muted small">${full ? `The desk is full: ${M.queueMax} things waiting. Nothing new comes in until you clear some.` : `More business turns up in ${soon} trip${soon === 1 ? '' : 's'} home. It waits here until you deal with it.`}</p>`;
+    body = head + (queue.length ? queue.map((q, qi) => {
+      const e = eventDef(q.id), pick = deputyPick(s, q.id);
+      return `<h3>${esc(e.title)} <span class="muted">· ${(s.trips || 0) - q.since ? `waiting ${(s.trips || 0) - q.since} trip${(s.trips || 0) - q.since === 1 ? '' : 's'}` : 'new'}</span></h3><p>${esc(e.text)}</p>
         <div class="quests">${e.choices.map((c, i) => {
           const cost = mayorCost(s, c), gain = mayorGain(s, c), ok = mayorCanPay(s, cost);
-          return `<div class="quest ${ok ? 'ready' : ''}"><b>${esc(c.label)}</b>
+          return `<div class="quest ${ok ? 'ready' : ''}"><b>${esc(c.label)}</b>${pick === i ? ' <span class="muted small">· your deputy\'s pick</span>' : ''}
             <p class="small">${Object.keys(cost).length ? `Costs ${esc(thingsText(cost))}. ` : 'Costs nothing. '}${Object.keys(gain).length ? `You get ${esc(thingsText(gain))}. ` : ''}</p>
             <p class="small">${opText(c.opinion) || '<span class="muted">Nobody minds either way.</span>'}</p>
-            <button data-decide="${i}" ${ok ? '' : 'disabled title="You can\'t pay for that."'}>Do it</button></div>`;
-        }).join('')}</div>
-        <p class="muted small">Leave it, and it goes like this: ${esc(e.ignore.result)} (${opText(e.ignore.opinion)})</p>`;
-    }
+            <button data-decide="${qi}:${i}" ${ok ? '' : 'disabled title="You can\'t pay for that."'}>Do it</button></div>`;
+        }).join('')}</div>`;
+    }).join('') : '<p class="muted">Nothing on the desk.</p>');
+  } else if (mayorTab === 'deputy') {
+    const why = whyNotDeputy(s), mode = my.deputy?.mode || 'off';
+    body = my.deputy ? `<p class="small">Your deputy decides any business waiting each time you get home, the way you tell them to. They never leave you with less than ${dep.keep} gold, and anything they can't pay for waits for you.</p>
+      ${Object.entries(dep.modes).map(([id, n]) => `<div class="quest ${mode === id ? 'ready' : ''}"><b>${esc(n)}</b>${mode === id ? ' <span class="good small">· chosen</span>' : ''}
+        <p class="muted small">${esc(id === 'off' ? 'Your deputy leaves everything for you.' : dep.desc[id])}</p>${mode === id ? '' : `<button data-depmode="${id}">Choose</button>`}</div>`).join('')}`
+      : `<p class="small">The clerk knows someone: a sharp young deputy who'll deal with town business while you're out, as generously or as tightly as you like.</p>
+        <div class="quest ${why ? '' : 'ready'}"><b>Hire a deputy</b><p class="small">Costs ${esc(thingsText(dep.cost))}. You've decided ${my.decided || 0} of the ${dep.after} pieces of business the clerk wants to see first.</p>
+        <button data-hiredep="1" ${why ? `disabled title="${esc(why)}"` : ''}>Hire</button>${why ? `<p class="muted small">${esc(why)}</p>` : ''}</div>`;
   } else if (mayorTab === 'folk') {
     body = `<p class="small">The town's mood: <b>${esc(mood(townMood(s)))}</b>. Opinions fade back towards nothing by ${M.drift} a trip home. At ${M.fond} someone is Fond and their perk starts; at ${M.devoted}, Devoted, and it's bigger. At ${M.sour} or below they're Sour, and price perks turn into markups.</p>
       ${Object.entries(M.folk).map(([id, f]) => {
@@ -588,7 +596,7 @@ function townhallHtml() {
       }).join('')}`;
   } else {
     const log = [...(my.log || [])].reverse();
-    body = log.length ? log.map(l => { const e = eventDef(l.id); return `<div class="row small"><span class="muted">Trip ${l.trip}</span>&nbsp;<b>${esc(e?.title || l.id)}</b>: ${esc(l.choice < 0 ? 'left it' : e?.choices[l.choice]?.label || '')}</div>`; }).join('') : '<p class="muted">Nothing decided yet.</p>';
+    body = log.length ? log.map(l => { const e = eventDef(l.id); return `<div class="row small"><span class="muted">Trip ${l.trip}</span>&nbsp;<b>${esc(e?.title || l.id)}</b>: ${esc(l.choice < 0 ? 'left it' : e?.choices[l.choice]?.label || '')}${l.by ? ' <span class="muted">(your deputy)</span>' : ''}</div>`; }).join('') : '<p class="muted">Nothing decided yet.</p>';
   }
   return `<div class="chips tabs">${tabs.map(([id, n]) => `<button class="chip ${mayorTab === id ? 'on' : ''}" data-mytab="${id}">${esc(n)}</button>`).join('')}</div><div class="tabbody">${body}</div>`;
 }
@@ -957,8 +965,9 @@ function guideHtml() {
       `Workshops turn one supply into another: the Mill grinds Wheat into Flour, the Bakery bakes Flour into Bread, the Sawmill saws Timber into Planks, the Smelter melts Ore into Ingots, the Apothecary brews Herbs into Health Potions and the Still makes Mana Potions. After the Underways, the Mint strikes Ingots into Coin, which is only good for selling: point it at a Shipping Bin and ring it with Money Changers for a steady trickle of gold. Every building that handles goods has an input and an output, shown by the little bars along its bottom: blue for what's waiting to go in, orange for what's waiting to come out. A workshop only works on what's in its input, so walk in with the goods to load it (a ? means it's empty), and walk in again to take what it made. Or let the farm do it. Anything that makes goods (a Thresher, a workshop, a garden or coop) faces a way, shown by its small orange arrow, and each floor it puts what it made into the building it faces, if that building takes it. Press R, or Turn, to aim one while you place it or after you've picked it. A Thresher picks ripe crops from the plots around it and replants them. A Hopper takes from the building behind it and puts into the one in front, a step a floor, so it can empty a crate or a crab pot. A Long Arm does the same over a gap of one tile. A Wooden Chute slides whatever's put into it along to the building it faces, so a line of chutes carries goods across the field. You can set a Hopper or Long Arm to carry one kind of thing only, and set any building that makes goods to hold its output, so you can keep a stack of Flour instead of baking it all. A Big Chest holds 150 things. Some workshops need two or three things, so that's where chains meet: the Toolworks wants Planks and Ingots, and the Pie Oven wants Flour, Eggs and Preserves. The farm isn't optional for long. From the Grove on, Tobin's work needs something the farm makes as well as a dungeon supply: Planks, then Tools, then from the Bastion on a new good from each dungeon's own workshop (Fittings, Bricks, Lenses, Cold Stores, Restored Relics, Void Ingots). Each of those workshops opens when you clear its dungeon. The bigger plots of land come at the Grove, Cinderdeep and the Fen. A chain ends in a Storage Crate, for you to empty, a Storehouse, which sends goods straight to your supplies, or a Shipping Bin, which sells them. Plots round a Thresher facing a Mill, facing a Bakery, facing a Bin, makes gold while you're away. Take down a building with goods in it and they go to your supplies. Hold one, pick one or point at one in build mode and the tiles it reaches light up: blue for what it picks or takes from, orange for where it puts things, green for what a helper makes work better. Movers and helpers like Wells don't need you to reach them, and anything else can be reached on a corner, so you can pack a chain tight. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
       `Tobin also makes gadgets for a cabinet in your cottage. Each one gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting hatches sell gear you've brought home that's no better than what you have equipped. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk into the cabinet to switch gadgets on or off.`])
     + sec('Being mayor', [
-      `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a piece of business for you, marked with a ! over the town hall.`,
-      `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Leave it ${D.mayor.expires} trips and it's decided for you, rarely well. Gold costs grow with the dungeons you've cleared.`,
+      `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
+      `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is picked at random and comes round again, and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
+      `Once you've decided ${D.mayor.deputy.after} pieces of business yourself, the clerk can find you a deputy. Tell them to be Generous, Fair or Stingy, and they'll deal with the queue each time you get home, which is handy while you're idling. They always leave you ${D.mayor.deputy.keep} gold.`,
       `The Townsfolk tab shows what everyone thinks of you. At ${D.mayor.fond} someone is Fond, and their perk starts: Peg's potions get cheaper, Garrick adds XP, Sabine adds gold found and so on. At ${D.mayor.devoted} the perk is bigger. At ${D.mayor.sour} or below Peg and the smith charge you more. Opinions fade a little every trip home, so you have to keep at it. Widow Fenwick changes how fast.`,
     ])
     + sec('Building', [
@@ -1640,7 +1649,9 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.ctab) { carpTab = b.dataset.ctab; renderPlace(); return; }
   if (b.dataset.mktab) { marketTab = b.dataset.mktab; renderPlace(); return; }
   if (b.dataset.mytab) { mayorTab = b.dataset.mytab; renderPlace(); return; }
-  if (b.dataset.decide) { const r = mayorDecide(G.save, +b.dataset.decide); if (r) { writeSave(G.save); sfx('coins'); refresh(r); } return; }
+  if (b.dataset.decide) { const [qi, i] = b.dataset.decide.split(':').map(Number), r = mayorDecide(G.save, i, qi); if (r) { writeSave(G.save); sfx('coins'); refresh(r); } return; }
+  if (b.dataset.hiredep) { if (hireDeputy(G.save)) { writeSave(G.save); sfx('coins'); refresh('The deputy takes the desk by the door and sharpens three pencils.'); } return; }
+  if (b.dataset.depmode) { G.save.mayor.deputy.mode = b.dataset.depmode; writeSave(G.save); refresh(); return; }
   if (b.dataset.hsel) {
     if (b.classList.contains('sitem')) { stashClick(b.dataset.hsel); return; }
     homeSel = homeSel === b.dataset.hsel ? null : b.dataset.hsel; renderPlace();

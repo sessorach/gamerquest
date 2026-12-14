@@ -3018,3 +3018,15 @@ The designer's list, all done:
     keep them and annoy someone). Left 4 trips, it's decided for you. Gold
     costs scale with dungeons cleared. Every event comes up once before any
     repeats. Numbers and text are in data/mayor.json.
+- **Mayor business queues; the deputy (designer request).** Town business is
+  random and repeatable: any event can come round again (never one that's
+  already waiting, or the one just decided). It no longer decides itself:
+  new business joins a queue every 3 trips home, up to 5 waiting, and waits
+  for you, so an idling player can deal with it later.
+  - Once you've decided 8 pieces of business yourself, the clerk offers a
+    deputy (4,000 gold, 30 Planks, 10 Bread). Set them to Generous (most
+    goodwill you can afford), Fair (goodwill weighed against cost, 12 gold a
+    point, scaled like event gold) or Stingy (cheapest, takes any gain), or
+    leave it to you. They deal with the queue each trip home, never leave you
+    under 1,000 gold, and leave anything they can't pay for. Their decisions
+    don't count towards your 8. The Business tab marks your deputy's pick.

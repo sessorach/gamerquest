@@ -63,7 +63,7 @@ export const placeBuilt = (p, s) => p.mayor ? !!s?.mayor || !!globalThis.GQ_UNLO
 export function placeMark(p, s) {
   if (p.id === 'help' && !s?.readHelp) return '!';
   if (p.id === 'home' && !s?.name) return '!'; // until you've told the town your name
-  if (p.id === 'townhall' && s?.mayor?.event) return '!'; // business waiting
+  if (p.id === 'townhall' && (s?.mayor?.queue?.length || s?.mayor?.event)) return '!'; // business waiting
   if (p.id === 'museum' && globalThis.GQ_MUSEUM_READY?.(s)) return '?'; // something's ready to donate (set by ui.js)
   return '';
 }
