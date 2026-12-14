@@ -31,6 +31,13 @@ Maps are stored as routes (corner to corner) and pad lists in `data/ridge.json`;
 ## Towers (genre staples, our own take)
 Slinger (cheap, fast, short), Archer post (long, hits flyers), Honey pot (slows), Bolt thrower (ignores armour), Sheepdog kennel (knocks back, three times per goblin), Lantern post (reveals sneaks; later they take extra damage), Bee skep (poison through armour, hits flyers), Scarecrow (scares still, then the goblin shrugs off the next fright for a moment), War banner (support: +damage to towers near it), Trebuchet (long-range blast, can't hit flyers), Toll hut (no fighting, more pay per wave), Fire brazier (hits everything near it), Frost bell (Frostfang: chips and slows everything near it, flyers too), Storm rod (Spire: lightning that chains to more goblins, through armour).
 
+## Mid-bosses (level 20 of each map)
+Each map's second tier ends with a smaller boss that tests one idea. Toughness tuned on its own (`bossHp`), and like every boss, letting it through costs all 10 lives.
+- **Sheep Lane: the Ram Captain.** Armour 10, so small hits do nothing.
+- **The Stile: the Haywain.** A slow cart that breaks into three brutes.
+- **Badger Hollow: the Rook Mother.** Flies and heals everything near her.
+- **The Gap: the Frost Troll.** Armour 12, and breaks into two ogres.
+
 ## Bosses (level 40 of each map, the last Warband)
 Each map's last level ends with a boss that needs a particular answer. Letting one through loses the fight (it costs all 10 lives). The level list marks them with ☠, and the level's page says what the boss needs.
 - **The Iron Ogre** (Sheep Lane): plated; only bolts, bee stings and lightning hurt it.

@@ -1087,6 +1087,56 @@
       ],
       "lives": 10,
       "tip": "Flies, and shrugs off arrows and fire. Only lightning and frost touch it."
+    },
+    "ramcaptain": {
+      "name": "The Ram Captain",
+      "boss": true,
+      "sprite": "px:rg_brute",
+      "color": "#d0b080",
+      "hp": 140,
+      "speed": 1,
+      "armour": 10,
+      "lives": 10,
+      "tip": "Armour so thick that small hits do nothing. Bring heavy hitters, and slow him down."
+    },
+    "haywain": {
+      "name": "The Haywain",
+      "boss": true,
+      "sprite": "px:rg_sack",
+      "color": "#d8c060",
+      "hp": 120,
+      "speed": 0.5,
+      "splits": {
+        "brute": 3
+      },
+      "lives": 10,
+      "tip": "A cart stacked with brutes. Break it and three armoured goblins climb out."
+    },
+    "rookmother": {
+      "name": "The Rook Mother",
+      "boss": true,
+      "sprite": "px:rg_crow",
+      "color": "#606080",
+      "hp": 160,
+      "speed": 1,
+      "fly": true,
+      "heal": 5,
+      "lives": 10,
+      "tip": "She flies, and she heals everything near her. Bring towers that hit flyers, and kill her first."
+    },
+    "frosttroll": {
+      "name": "The Frost Troll",
+      "boss": true,
+      "sprite": "px:rg_brute",
+      "color": "#a0c8e0",
+      "hp": 220,
+      "speed": 0.5,
+      "armour": 12,
+      "splits": {
+        "ogre": 2
+      },
+      "lives": 10,
+      "tip": "Heavily armoured, and when it falls it breaks into two ogres."
     }
   },
   "maps": [
@@ -1796,14 +1846,17 @@
             },
             {
               "crow": 3,
-              "grunt": 8
+              "grunt": 8,
+              "ramcaptain": 1
             }
           ],
           "pays": [
             "scrap",
             "timber"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "boss": "ramcaptain",
+          "bossHp": 0.57
         },
         {
           "after": "underways",
@@ -3488,14 +3541,17 @@
             },
             {
               "crow": 3,
-              "grunt": 8
+              "grunt": 8,
+              "haywain": 1
             }
           ],
           "pays": [
             "ore",
             "heartwood"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "boss": "haywain",
+          "bossHp": 2.57
         },
         {
           "after": "bastion",
@@ -5220,14 +5276,17 @@
             },
             {
               "shaman": 3,
-              "runner": 8
+              "runner": 8,
+              "rookmother": 1
             }
           ],
           "pays": [
             "heartwood",
             "contraband"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "boss": "rookmother",
+          "bossHp": 0.1
         },
         {
           "after": "spire",
@@ -6991,14 +7050,17 @@
             },
             {
               "nest": 3,
-              "brute": 8
+              "brute": 8,
+              "frosttroll": 1
             }
           ],
           "pays": [
             "cinderstone",
             "steel"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "boss": "frosttroll",
+          "bossHp": 0.68
         },
         {
           "after": "deepvault",
