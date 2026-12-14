@@ -118,10 +118,16 @@ export function whyNotDeputy(s) {
   if (!canPay(s, DEP().cost)) return `You need ${thingsText(DEP().cost)}.`;
   return null;
 }
+export function toggleFriend(s, id) {
+  const d = s.mayor?.deputy;
+  if (!d || !M().folk[id]) return;
+  d.friends ||= [...DEP().friends];
+  d.friends = d.friends.includes(id) ? d.friends.filter(x => x !== id) : [...d.friends, id];
+}
 export function hireDeputy(s) {
   if (whyNotDeputy(s)) return false;
   for (const [k, n] of Object.entries(DEP().cost)) add(s, k, -n);
-  s.mayor.deputy = { mode: 'off' };
+  s.mayor.deputy = { mode: 'off', friends: [...DEP().friends] };
   return true;
 }
 // What a choice costs, counted in gold: supplies at what the Shipping Bin pays, potions at Peg's price.
@@ -139,7 +145,13 @@ export function deputyPick(s, id, mode = s.mayor?.deputy?.mode) {
     return { i, ok, net, good: goodwill(c) };
   }).filter(o => o.ok);
   if (!opts.length) return -1;
-  const score = { generous: o => o.good * 1e6 - o.net, stingy: o => -o.net * 1e3 + o.good, fair: o => o.good * DEP().opinionGold * goldScale(s) - o.net }[mode];
+  // Keep my friends: goodwill for the people you picked counts while they're short of comfortably Fond,
+  // and anything that would cost them goodwill always counts. Everyone else is treated Stingy.
+  const friends = s.mayor?.deputy?.friends || DEP().friends;
+  const forFriends = c => Object.entries(c.opinion || {}).reduce((t, [k, n]) => t + (k === 'all' ? friends : friends.includes(k) ? [k] : [])
+    .reduce((u, id) => u + (n < 0 || opinion(s, id) < M().fond + DEP().comfy ? n : 0), 0), 0);
+  opts.forEach(o => { o.friend = forFriends(e.choices[o.i]); });
+  const score = { friends: o => o.friend * DEP().opinionGold * DEP().friendWeight * goldScale(s) - o.net, generous: o => o.good * 1e6 - o.net, stingy: o => -o.net * 1e3 + o.good, fair: o => o.good * DEP().opinionGold * goldScale(s) - o.net }[mode];
   return opts.reduce((a, b) => score(b) > score(a) ? b : a).i;
 }
 function deputyTrip(s) {

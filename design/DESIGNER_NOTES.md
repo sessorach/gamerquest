@@ -3030,3 +3030,8 @@ The designer's list, all done:
     leave it to you. They deal with the queue each trip home, never leave you
     under 1,000 gold, and leave anything they can't pay for. Their decisions
     don't count towards your 8. The Business tab marks your deputy's pick.
+- **Deputy preset: Keep my friends (designer agreed).** You pick who counts
+  as a friend (Peg and the smith by default). Goodwill for a friend counts at
+  3x the Fair rate until they're 15 past Fond; anything that would cost a
+  friend goodwill always counts against a choice. Everyone else is treated
+  Stingy.
