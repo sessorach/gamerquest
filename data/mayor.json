@@ -1650,5 +1650,18 @@
         }
       ]
     }
-  ]
+  ],
+  "weights": {
+    "_doc": "How the town draws its next random business, Reigns style: every event starts at 1 and is multiplied by whatever fits the state of the town. why: the line the clerk gives, shown with the business.",
+    "sourPerson": 1.6,
+    "moodLow": 1.5,
+    "rich": 1.5,
+    "richGold": 20000,
+    "poor": 0.5,
+    "poorGold": 1000,
+    "glut": 1.6,
+    "glutAt": 200,
+    "recent": 0.3,
+    "recentN": 5
+  }
 }

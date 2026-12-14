@@ -57,14 +57,38 @@ export function nominate(s) {
   return 'The council has named you mayor of Millbrook. The town clerk is waiting at the town hall with the first bit of business.';
 }
 
-// Something random off the list: never one that's already waiting, or the one you just decided.
-function pickEvent(s) {
+// How likely an event is to turn up next, given the state of the town, and the clerk's
+// reason. Sour people make trouble; a glum town brings town-wide business; a full purse
+// brings people asking for money and an empty one fewer; a glut of a supply brings people
+// who've heard you have it; business you've just dealt with comes round less.
+export function eventWeight(s, e) {
+  const W = M().weights, my = s.mayor, why = [];
+  let w = e.weight ?? 1;
+  const people = new Set(), costs = new Set(); let gold = false;
+  for (const c of e.choices) { Object.keys(c.opinion || {}).forEach(k => people.add(k)); Object.keys(c.cost || {}).forEach(k => k === 'gold' ? gold = true : costs.add(k)); }
+  const sour = [...people].filter(k => k !== 'all' && M().folk[k] && opinion(s, k) <= M().sour);
+  if (sour.length) { w *= W.sourPerson ** sour.length; why.push(`${sour.map(k => M().folk[k].name).join(' and ')} ${sour.length > 1 ? 'are' : 'is'} sore with you`); }
+  if (people.has('all') && townMood(s) <= M().sour) { w *= W.moodLow; why.push('the whole town is in a mood'); }
+  if (gold && s.gold >= W.richGold) { w *= W.rich; why.push('word is your purse is full'); }
+  if (gold && s.gold < W.poorGold) w *= W.poor;
+  const glut = [...costs].filter(k => (s.supplies?.[k] || 0) >= W.glutAt);
+  if (glut.length) { w *= W.glut; why.push(`everyone knows you've ${glut.map(k => supplyName(k)).join(' and ')} to spare`); }
+  if ((my?.log || []).slice(-W.recentN).some(l => l.id === e.id)) w *= W.recent;
+  return { w, why: why[0] || '' };
+}
+// Something off the list, weighted by eventWeight: never one that's already waiting, or the one you just decided.
+function pickEvent(s, rnd = Math.random) {
   const my = s.mayor, waiting = my.queue.map(q => q.id), last = my.log.at(-1)?.id;
   const random = M().events.filter(e => !e.follow); // follow-ups only come from an earlier choice
   let pool = random.filter(e => !waiting.includes(e.id) && e.id !== last);
   if (!pool.length) pool = random.filter(e => !waiting.includes(e.id));
-  return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+  if (!pool.length) return null;
+  const ws = pool.map(e => eventWeight(s, e).w), total = ws.reduce((a, b) => a + b, 0);
+  let r = rnd() * total;
+  for (let i = 0; i < pool.length; i++) { r -= ws[i]; if (r <= 0) return pool[i]; }
+  return pool.at(-1);
 }
+export { pickEvent };
 export const queueOf = s => s.mayor?.queue || [];
 
 // Each trip home: opinions drift back towards nothing, and a new piece of
@@ -91,7 +115,7 @@ export function mayorTrip(s) {
   if (t >= my.next) {
     my.next = t + M().every;
     const e = my.queue.length < M().queueMax && pickEvent(s);
-    if (e) { my.queue.push({ id: e.id, since: t }); lines.push(`Town business: ${e.title}. The clerk has it at the town hall.`); }
+    if (e) { my.queue.push({ id: e.id, since: t, why: eventWeight(s, e).why }); lines.push(`Town business: ${e.title}. The clerk has it at the town hall.`); }
   }
   lines.push(...deputyTrip(s));
   const w = my.queue.length;
