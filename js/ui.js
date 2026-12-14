@@ -979,7 +979,7 @@ function guideHtml() {
       `Workshops turn one supply into another: the Mill grinds Wheat into Flour, the Bakery bakes Flour into Bread, the Sawmill saws Timber into Planks, the Smelter melts Ore into Ingots, the Apothecary brews Herbs into Health Potions and the Still makes Mana Potions. After the Underways, the Mint strikes Ingots into Coin, which is only good for selling: point it at a Shipping Bin and ring it with Money Changers for a steady trickle of gold. Every building that handles goods has an input and an output, shown by the little bars along its bottom: blue for what's waiting to go in, orange for what's waiting to come out. A workshop only works on what's in its input, so walk in with the goods to load it (a ? means it's empty), and walk in again to take what it made. Or let the farm do it. Anything that makes goods (a Thresher, a workshop, a garden or coop) faces a way, shown by its small orange arrow, and each floor it puts what it made into the building it faces, if that building takes it. Press R, or Turn, to aim one while you place it or after you've picked it. A Thresher picks ripe crops from the plots around it and replants them. A Hopper takes from the building behind it and puts into the one in front, a step a floor, so it can empty a crate or a crab pot. A Long Arm does the same over a gap of one tile. A Wooden Chute slides whatever's put into it along to the building it faces, so a line of chutes carries goods across the field. You can set a Hopper or Long Arm to carry one kind of thing only, and set any building that makes goods to hold its output, so you can keep a stack of Flour instead of baking it all. A Big Chest holds 150 things. Some workshops need two or three things, so that's where chains meet: the Toolworks wants Planks and Ingots, and the Pie Oven wants Flour, Eggs and Preserves. The farm isn't optional for long. From the Grove on, Tobin's work needs something the farm makes as well as a dungeon supply: Planks, then Tools, then from the Bastion on a new good from each dungeon's own workshop (Fittings, Bricks, Lenses, Cold Stores, Restored Relics, Void Ingots). Each of those workshops opens when you clear its dungeon. The bigger plots of land come at the Grove, Cinderdeep and the Fen. A chain ends in a Storage Crate, for you to empty, a Storehouse, which sends goods straight to your supplies, or a Shipping Bin, which sells them. Plots round a Thresher facing a Mill, facing a Bakery, facing a Bin, makes gold while you're away. Take down a building with goods in it and they go to your supplies. Hold one, pick one or point at one in build mode and the tiles it reaches light up: blue for what it picks or takes from, orange for where it puts things, green for what a helper makes work better. Movers and helpers like Wells don't need you to reach them, and anything else can be reached on a corner, so you can pack a chain tight. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
       `Tobin also makes gadgets for a cabinet in your cottage. Each one gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting hatches sell gear you've brought home that's no better than what you have equipped. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk into the cabinet to switch gadgets on or off.`])
     + sec('The Old Ridge', [
-      `Once you've cleared the Briarwood, the Old Ridge opens on the east edge of town. Goblins come down a track, and you stop them with towers on the stone pads. Towers are bought once with dungeon supplies and kept for good. Each one of a kind costs more than the last, and you upgrade each copy on its own.`,
+      `Once you've cleared the Briarwood, the Old Ridge opens on the east edge of town. Goblins come down a track, and you stop them with towers on the stone pads. Towers are bought once with dungeon supplies and kept for good, and every copy costs the same. You upgrade each copy on its own, and each level costs more. Goblins come in kinds (armoured, sneaky, flying, healing), so later maps need a mix of towers. The Fast button speeds a fight up.`,
       `Every map only has room for a few towers, and later maps take more. Losing costs nothing, and every wave you hold pays a little. Each map has three results to reach (held, not one through, and with one tower to spare), and each pays a bonus the first time. Hire a lookout and they'll hold your best map for you, paying out every 10 floors you clear.`])
     + sec('Being mayor', [
       `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
@@ -1672,6 +1672,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.rgsel) { if (rgFight && !rgFight.f) { rgFight.sel = +b.dataset.rgsel; renderPlace(); } return; }
   if (b.dataset.rgpad) { ridgePad(b.dataset.rgpad); return; }
   if (b.dataset.rggo) { ridgeGo(); return; }
+  if (b.dataset.rgfast) { rgFast = !rgFast; if (rgTimer) ridgeRun(); renderPlace(); return; }
   if (b.dataset.rgback) { ridgeStop(); rgFight = null; renderPlace(); return; }
   if (b.dataset.rgwatch) { if (rgBuyWatch(G.save)) { writeSave(G.save); sfx('coins'); refresh('The lookout climbs up to the ridge with a flask and a horn.'); } return; }
   if (b.dataset.rgwmap) { G.save.ridge.watchMap = b.dataset.rgwmap; writeSave(G.save); refresh(); return; }
@@ -2903,7 +2904,7 @@ $('modal').addEventListener('change', e => {
 });
 
 // ---- the Old Ridge (tower defense) ----
-let rgTab = 'maps', rgFight = null, rgTimer = null;
+let rgTab = 'maps', rgFight = null, rgTimer = null, rgFast = false;
 function ridgeStop() { if (rgTimer) { clearInterval(rgTimer); rgTimer = null; } }
 const rgCanPay = (s, c) => mayorCanPay(s, c), rgThings = o => thingsText(o);
 const rgIcon = (sp, color, cls = 'rgi') => { const u = iconURL(sp, color); return u ? `<img class="${cls}" src="${u}" alt="">` : ''; };
@@ -2939,24 +2940,31 @@ function ridgePad(k) {
 function ridgeGo() {
   const F = rgFight; if (!F || F.f) return;
   if (!Object.keys(F.placed).length) { refresh('Place at least one tower first.'); return; }
-  F.f = rgNewFight(rgMapDef(F.map), F.placed); renderPlace();
+  F.f = rgNewFight(rgMapDef(F.map), F.placed, G.save); renderPlace(); ridgeRun();
+}
+function ridgeRun() {
+  const F = rgFight; ridgeStop();
   rgTimer = setInterval(() => {
     rgStep(G.save, F.f);
     if (F.f.done) { ridgeStop(); F.res = rgSettle(G.save, F.f); writeSave(G.save); sfx(F.f.won ? 'coins' : 'click'); renderPlace(); return; }
     ridgeDraw();
-  }, D.ridge.tickMs);
+  }, D.ridge.tickMs / (rgFast ? 3 : 1));
 }
 function ridgeHtml() {
   const s = G.save, r = rgOf(s), RD = D.ridge;
   const tabs = `<div class="tabs">${[['maps', 'Maps'], ['towers', `Towers (${r.towers.length})`], ['watch', 'Ridge watch']].map(([k, n]) => `<button class="${rgTab === k ? 'on' : ''}" data-rgtab="${k}">${n}</button>`).join('')}</div>`;
   const towerLine = (c, i) => { const d = RD.towers[c.type], st = rgStats(c);
-    return `${rgIcon(d.sprite, d.color)} <b>${esc(d.name)}</b> <span class="muted small">level ${c.lvl + 1} · ${st.dmg ? `${st.dmg} damage${st.splash ? ' to all nearby' : ''}, every ${st.every}` : `slows by ${Math.round(st.slow * 100)}%`}, reach ${st.range}${st.pierce ? ', ignores armour' : ''}</span>`; };
+    const bits = [st.dmg && `${st.dmg} damage${st.splash ? ' to all nearby' : st.blast ? ' in a blast' : st.double ? ' to two' : ''}, every ${st.every}`, st.slow && `slows ${Math.round(st.slow * 100)}%`,
+      st.knock && `knocks back ${st.knock}`, st.poison && `stings ${st.poison} a beat`, st.stun && `scares still for ${st.stun}`, st.aura && `+${Math.round(st.aura * 100)}% to towers near it`,
+      st.reveal && `shows sneaks${st.boost ? `, who take ${Math.round(st.boost * 100)}% more` : ''}`, st.earn && `+${Math.round(st.earn * 100)}% pay`,
+      st.range && `reach ${st.range}`, st.pierce && 'ignores armour', st.air && 'hits flyers'].filter(Boolean).join(', ');
+    return `${rgIcon(d.sprite, d.color)} <b>${esc(d.name)}</b> <span class="muted small">level ${c.lvl + 1} · ${bits}</span>`; };
   if (rgFight) {
     const F = rgFight, m = rgMapDef(F.map), used = new Set(Object.values(F.placed));
     const list = r.towers.map((c, i) => `<button class="rgpick ${F.sel === i ? 'on' : ''}" data-rgsel="${i}" ${F.f || used.has(i) ? 'disabled' : ''}>${towerLine(c, i)}${used.has(i) ? ' <span class="good small">placed</span>' : ''}</button>`).join('') || '<p class="muted">You don\'t own any towers yet. Buy some on the Towers tab.</p>';
     return `${tabs}<h3>${esc(m.name)} <span class="muted small">room for ${m.limit} towers · ${m.waves.length} waves</span></h3>
       <div class="rgwrap"><div><div id="rgboard">${ridgeBoard()}</div><div id="rgstatus">${ridgeStatus()}</div>
-      <p>${!F.f ? '<button data-rggo="1" class="good">Send them up the hill</button> ' : ''}${!F.f || F.f.done ? '<button data-rgback="1">Back to the maps</button>' : ''}${F.f?.done ? ` <button data-rgmap="${esc(m.id)}">Try again</button>` : ''}</p></div>
+      <p>${!F.f ? '<button data-rggo="1" class="good">Send them up the hill</button> ' : ''}<button data-rgfast="1" class="${rgFast ? 'on' : ''}" title="Plays the fight at three times the speed">Fast ${rgFast ? 'on' : 'off'}</button> ${!F.f || F.f.done ? '<button data-rgback="1">Back to the maps</button>' : ''}${F.f?.done ? ` <button data-rgmap="${esc(m.id)}">Try again</button>` : ''}</p></div>
       <div class="rglist"><h3>Your towers</h3>${list}</div></div>`;
   }
   if (rgTab === 'towers') {
@@ -2964,7 +2972,7 @@ function ridgeHtml() {
       return `<li>${towerLine(c, i)} ${up ? `<button data-rgup="${i}" ${rgCanPay(s, up) ? '' : 'disabled'}>Upgrade: ${esc(rgThings(up))}</button>` : '<span class="muted small">fully upgraded</span>'}</li>`; }).join('');
     const shop = Object.entries(RD.towers).filter(([t]) => rgTowerOpen(s, t)).map(([t, d]) => { const c = rgBuyCost(s, t);
       return `<li>${rgIcon(d.sprite, d.color)} <b>${esc(d.name)}</b> <span class="muted small">${esc(d.desc)} You own ${rgOwned(s, t)}.</span> <button data-rgbuy="${t}" ${rgCanPay(s, c) ? '' : 'disabled'}>Buy: ${esc(rgThings(c))}</button></li>`; }).join('');
-    return `${tabs}<p class="muted">Towers are yours for good, and each map lets you place a few of them. Each one you buy of a kind costs more than the last, and each copy is upgraded on its own.</p>
+    return `${tabs}<p class="muted">Towers are yours for good, and every copy costs the same. Each map lets you place a few, and each copy is upgraded on its own, with each level dearer than the last. Goblins come in kinds: armour, sneaks, flyers, shamans who heal, sacks of ratlings. No one tower handles them all.</p>
       <h3>Buy</h3><ul class="plain">${shop}</ul><h3>Yours</h3>${mine ? `<ul class="plain">${mine}</ul>` : '<p class="muted">None yet.</p>'}`;
   }
   if (rgTab === 'watch') {

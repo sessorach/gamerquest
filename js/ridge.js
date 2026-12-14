@@ -43,7 +43,9 @@ export function upgrade(s, i) {
 }
 // A copy's numbers: the base, with each level it has bought laid over the top.
 export function statsOf(c) {
-  const d = towerDef(c.type), o = { range: d.range, dmg: d.dmg, every: d.every, slow: d.slow || 0, splash: !!d.splash, pierce: !!d.pierce };
+  const d = towerDef(c.type), keys = ['range', 'dmg', 'every', 'slow', 'knock', 'poison', 'stun', 'aura', 'earn', 'boost'];
+  const o = Object.fromEntries(keys.map(k => [k, d[k] || 0]));
+  for (const k of ['splash', 'pierce', 'blast', 'reveal', 'air', 'double']) o[k] = !!d[k];
   for (let i = 0; i < c.lvl; i++) Object.assign(o, d.levels[i]);
   return o;
 }
@@ -66,13 +68,15 @@ export function pathOf(m) {
 export const padsOf = m => m.grid.flatMap((r, y) => [...r].map((ch, x) => ch === 'o' ? [x, y] : null).filter(Boolean));
 
 // A fight: plain data, moved on a tick at a time.
-export function newFight(m, placed) {
+export function newFight(m, placed, s) {
+  const earn = s ? Object.values(placed).reduce((t, i) => t + (statsOf(ridgeOf(s).towers[i] || { type: 'archer', lvl: 0 }).earn || 0), 0) : 0;
   return { map: m.id, path: pathOf(m), placed: { ...placed }, wave: 0, queue: [], gobs: [], lives: R().lives, leaks: 0, held: 0,
-    tick: 0, cool: {}, shots: [], done: false, won: false, gap: 0 };
+    tick: 0, cool: {}, shots: [], done: false, won: false, gap: 0, earn };
 }
-function waveQueue(m, w) { const q = []; for (const [k, n] of Object.entries(m.waves[w])) for (let i = 0; i < n; i++) q.push(k); // mixed, runners last
+function waveQueue(m, w) { const q = []; for (const [k, n] of Object.entries(m.waves[w])) for (let i = 0; i < n; i++) q.push(k);
   return q.sort((a, b) => R().goblins[a].speed - R().goblins[b].speed); }
 const cheb = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
+const spawn = (m, k, pos = 0) => { const hp = Math.round(R().goblins[k].hp * m.hp); return { k, hp, max: hp, pos, psn: 0, pt: 0, stun: 0 }; };
 export function step(s, f) {
   if (f.done) return f;
   const m = mapDef(f.map), G = R().goblins, end = f.path.length - 1;
@@ -81,30 +85,47 @@ export function step(s, f) {
     if (f.started) { f.held++; if (f.wave >= m.waves.length) { f.done = true; f.won = f.lives > 0; return f; } }
     f.queue = waveQueue(m, f.wave++); f.started = true; f.gap = 0;
   }
-  if (f.queue.length && f.gap-- <= 0) { const k = f.queue.shift(); f.gobs.push({ k, hp: Math.round(G[k].hp * m.hp), max: Math.round(G[k].hp * m.hp), pos: 0 }); f.gap = 1; }
+  if (f.queue.length && f.gap-- <= 0) { f.gobs.push(spawn(m, f.queue.shift())); f.gap = 1; }
   const tileOf = g => f.path[Math.min(end, Math.floor(g.pos))];
-  // Towers act, then goblins move.
+  const towers = Object.entries(f.placed).map(([pad, i]) => { const c = ridgeOf(s).towers[i]; return c && { pad, at: pad.split(',').map(Number), st: statsOf(c) }; }).filter(Boolean);
+  // Lanterns show up sneaks; banners lift the towers next to them.
+  const lit = new Map();
+  for (const t of towers) if (t.st.reveal) for (const g of f.gobs) if (cheb(t.at, tileOf(g)) <= t.st.range) lit.set(g, Math.max(lit.get(g) || 0, t.st.boost || 0));
+  const lift = t => 1 + Math.max(0, ...towers.filter(b => b.st.aura && b !== t && cheb(b.at, t.at) <= b.st.range).map(b => b.st.aura));
+  const seen = g => !G[g.k].sneak || lit.has(g);
+  const hurt = (g, n, pierce) => { g.hp -= Math.max(1, Math.round((n - (pierce ? 0 : G[g.k].armour || 0)) * (1 + (lit.get(g) || 0)))); };
   const slow = new Map();
-  for (const [pad, i] of Object.entries(f.placed)) {
-    const c = ridgeOf(s).towers[i]; if (!c) continue;
-    const st = statsOf(c), at = pad.split(',').map(Number);
-    const near = f.gobs.filter(g => g.hp > 0 && cheb(at, tileOf(g)) <= st.range);
-    if (st.slow) for (const g of near) slow.set(g, Math.max(slow.get(g) || 0, st.slow));
-    if (!st.dmg || !near.length) continue;
-    if ((f.cool[pad] = (f.cool[pad] || 0) - 1) > 0) continue;
-    f.cool[pad] = st.every;
-    const hit = st.splash ? near : [near.reduce((a, b) => b.pos > a.pos ? b : a)];
-    for (const g of hit) { g.hp -= Math.max(1, st.dmg - (st.pierce ? 0 : G[g.k].armour || 0)); f.shots.push([at, tileOf(g)]); }
+  for (const t of towers) {
+    const st = t.st;
+    const near = f.gobs.filter(g => g.hp > 0 && cheb(t.at, tileOf(g)) <= st.range && seen(g) && (!G[g.k].fly || st.air || st.splash || st.poison));
+    if (st.slow) for (const g of near) if (!G[g.k].fly) slow.set(g, Math.max(slow.get(g) || 0, st.slow));
+    if (!near.length || !(st.dmg || st.knock || st.poison || st.stun)) continue;
+    if ((f.cool[t.pad] = (f.cool[t.pad] || 0) - 1) > 0) continue;
+    f.cool[t.pad] = st.every;
+    const lead = [...near].sort((a, b) => b.pos - a.pos);
+    if (st.poison) for (const g of near) { g.psn = Math.max(g.psn, st.poison); g.pt = 6; f.shots.push([t.at, tileOf(g)]); }
+    if (st.stun) for (const g of near) if (!G[g.k].fly) g.stun = Math.max(g.stun, st.stun);
+    if (st.knock) { const g = lead.find(x => !G[x.k].fly); if (g) { g.pos = Math.max(0, g.pos - st.knock); f.shots.push([t.at, tileOf(g)]); } }
+    if (!st.dmg) continue;
+    const dmg = st.dmg * lift(t);
+    let hit = st.splash ? near : lead.slice(0, st.double ? 2 : 1);
+    if (st.blast) { const c = tileOf(hit[0]); hit = f.gobs.filter(g => g.hp > 0 && !G[g.k].fly && cheb(c, tileOf(g)) <= 1); }
+    for (const g of hit) { hurt(g, dmg, st.pierce); f.shots.push([t.at, tileOf(g)]); }
   }
-  f.gobs = f.gobs.filter(g => g.hp > 0);
-  for (const g of f.gobs) g.pos += G[g.k].speed * 0.5 * (1 - (slow.get(g) || 0));
+  // Stings, shamans, and goblins that burst into more goblins.
+  for (const g of f.gobs) if (g.pt > 0 && g.hp > 0) { g.hp -= g.psn; g.pt--; }
+  if (f.tick % 4 === 0) for (const sh of f.gobs) if (G[sh.k].heal && sh.hp > 0) for (const g of f.gobs) if (g.hp > 0 && Math.abs(g.pos - sh.pos) <= 1.5) g.hp = Math.min(g.max, g.hp + G[sh.k].heal);
+  const born = [];
+  for (const g of f.gobs) if (g.hp <= 0 && G[g.k].splits) for (const [k, n] of Object.entries(G[g.k].splits)) for (let i = 0; i < n; i++) born.push(spawn(m, k, Math.max(0, g.pos - i * 0.3)));
+  f.gobs = f.gobs.filter(g => g.hp > 0).concat(born);
+  for (const g of f.gobs) { if (g.stun > 0) { g.stun--; continue; } g.pos += G[g.k].speed * 0.5 * (1 - (slow.get(g) || 0)); }
   for (const g of f.gobs) if (g.pos >= end) { g.hp = 0; f.leaks++; f.lives -= g.k === 'chief' ? 3 : 1; }
   f.gobs = f.gobs.filter(g => g.hp > 0);
   if (f.lives <= 0) { f.lives = 0; f.done = true; f.won = false; }
   return f;
 }
 // Run a fight to its end without drawing it (for tests and the bot).
-export function simulate(s, m, placed, cap = 5000) { const f = newFight(m, placed); while (!f.done && f.tick < cap) step(s, f); return f; }
+export function simulate(s, m, placed, cap = 5000) { const f = newFight(m, placed, s); while (!f.done && f.tick < cap) step(s, f); return f; }
 
 // What a finished fight earned: each wave held pays the map's share, and the
 // first time you reach a result on a map it pays a bonus on top.
@@ -118,7 +139,7 @@ export function stepsOf(m, f) {
 export function settle(s, f) {
   const m = mapDef(f.map), r = ridgeOf(s), got = {}, lines = [];
   const held = Math.min(f.held, m.waves.length);
-  if (held) { const g = scale(m.pay, held / m.waves.length); give(s, g); Object.assign(got, g); }
+  if (held) { const g = scale(m.pay, held / m.waves.length * (1 + (f.earn || 0))); give(s, g); Object.assign(got, g); }
   const prev = r.best[m.id] ?? -1;
   for (const i of stepsOf(m, f)) if (i > prev) {
     const st = R().steps[i], b = scale(m.pay, st.bonus); give(s, b); lines.push(`First time ${st.name.toLowerCase()} on ${m.name}: ${thingsText(b)}.`);
