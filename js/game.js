@@ -7,6 +7,7 @@ import { writeSave } from './save.js';
 import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade, sellPrice, betterThanEquipped } from './gear.js';
 import { farmTick, runChores, clerk } from './farm.js';
 import { ridgeTick } from './ridge.js';
+import { strayFor, adopt, petTick } from './pets.js';
 import { complete, bountyReward, pickObjective, foundText, refreshBounties } from './quests.js';
 import { talentEffects } from './talents.js';
 import { P, floorLevel, damageAt, armorCut } from './scale.js';
@@ -466,6 +467,8 @@ function newFloor() {
       if (holders.length) (pick(holders).carry ||= []).push({ objective: true, name: typeof o.key === 'string' ? o.key : 'Key' });
     }
   }
+  // Now and then a stray, once there's a pet house to bring it home to.
+  if (Math.random() < (D.pets?.chance || 0)) { const kind = strayFor(G.save, r.dungeonId), ps = kind && free(); if (ps) r.items.push({ ...ps, pet: kind }); }
   // A fishing spot: on a floor with water, now and then a rippling patch by the shore.
   const spotKey = { glades: 'grove', sewers: 'sewer', marsh: 'fen' }[kind], sp = spotKey && D.fishing?.spots[spotKey];
   if (sp && chance(sp.chance)) {
@@ -694,6 +697,7 @@ function openChest() {
 function pickUp(it) {
   const r = R();
   r.items.splice(r.items.indexOf(it), 1);
+  if (it.pet) { (r.strays ||= []).push(it.pet); emit(null, '♥', '#f090b0'); log(`A ${D.pets.species[it.pet].name.toLowerCase()} sniffs your hand and decides to follow you. Get it home and it'll move into the pet house.`, 'loot'); return; }
   if (it.quest) {
     r.qitems[it.quest] = 1; emit(null, it.name, '#ff9a4a');
     const [id] = Object.entries(D.quests).find(([, q]) => q.goal.item === it.quest), who = handInTo(id);
@@ -1970,6 +1974,7 @@ export function endRun(kind) {
       if (out.challenge) r.questLog.push("That's the Fisher's challenge done. He'll want to hear about it.");
     }
     s.stash.push(...r.bag);
+    if (r.strays?.length) r.petLines = adopt(s, r.strays);
     // Quest items brought home finish their quest.
     for (const [id, q] of Object.entries(D.quests)) if (q.goal.type === 'bring' && r.qitems[q.goal.item] && s.quests[id] === 'active') questDone(id);
     const o = r.objective;
@@ -2001,9 +2006,12 @@ export function endRun(kind) {
   r.townLines = townTrip(s);
   if (r.wayLine) r.townLines.unshift(r.wayLine);
   if (r.featLines) r.townLines.unshift(...r.featLines);
+  if (r.petLines) r.townLines.unshift(...r.petLines);
+  else if (kind === 'death' && r.strays?.length) r.townLines.unshift(`The stray${r.strays.length > 1 ? 's' : ''} following you bolted when you fell.`);
   // Time in town is counted in floors: every floor you cleared, even on a run that ended badly.
   r.townLines.push(...farmTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
   r.townLines.push(...ridgeTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
+  r.townLines.push(...petTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
   const better = it => betterThanEquipped(s, it);
   r.townLines.push(...runChores(s, { bag: kind === 'death' ? [] : r.bag, charLevel: levelFor(s.totalXp), price: sellPrice, better }));
   // This run's work is saved; finished bounties come off the board.

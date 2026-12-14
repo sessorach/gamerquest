@@ -43,6 +43,19 @@
   ],
   "places": [
     {
+      "id": "pethouse",
+      "name": "Pet house",
+      "x": 2,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "sprite": [19, 8],
+      "color": "#d0a070",
+      "needs": "pethouse",
+      "unbuilt": "There's room here for a little pet house. Tobin could build one.",
+      "blurb": "Strays you've brought home from the dungeons. Feed them, play with them, brush them. They don't do much. That's fine."
+    },
+    {
       "id": "ridge",
       "name": "The Old Ridge",
       "x": 29,
@@ -1626,6 +1639,33 @@
         "name": "Ridge horn",
         "desc": "A horn on a post at the Old Ridge, and a lookout's chair beside it. The lookout holds one map at your best level and sends its supplies down every 10 floors you clear.",
         "cost": { "ore": 30, "planks": 10, "gold": 1500 }
+      },
+      "pethouse": {
+        "group": "town",
+        "name": "Build a pet house",
+        "desc": "A little house by your cottage for strays. Once it's up, now and then a stray turns up in a dungeon: walk into it and it follows you home. Room for 2.",
+        "cost": { "timber": 20, "scrap": 15, "gold": 400 }
+      },
+      "pethouse2": {
+        "group": "town",
+        "requires": "pethouse",
+        "name": "Pet house, bigger",
+        "desc": "Another room on the pet house, and a proper door. Room for 4.",
+        "cost": { "heartwood": 20, "planks": 10, "gold": 2000 }
+      },
+      "pethouse3": {
+        "group": "town",
+        "requires": "pethouse2",
+        "name": "Pet house, grand",
+        "desc": "An upstairs, a scratching post and a window seat. Room for 7.",
+        "cost": { "steel": 20, "cinderstone": 20, "gold": 6000 }
+      },
+      "chorepets": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Pet sitter",
+        "desc": "A clockwork sitter for the pet house. Each trip home it brushes every pet and feeds any that are getting unhappy, from your supplies.",
+        "cost": { "veg": 20, "eggs": 10, "gold": 1500 }
       },
       "chorepond": {
         "group": "cottage",

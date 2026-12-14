@@ -40,6 +40,7 @@ import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawM
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, floorsLeft, aimed as faces, dirOf, reachOf, DIR_NAMES, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
+import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename } from './pets.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
 import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, gateOpen as rgGateOpen, gateText as rgGateText, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, prevHeld as rgPrevHeld, mapBought as rgMapBought, canBuyMap as rgCanBuyMap, buyMap as rgBuyMap, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays } from './ridge.js';
@@ -365,7 +366,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, ridge: ridgeHtml, plot: plotHtml, chores: choresHtml, bin: binHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, ridge: ridgeHtml, pethouse: petHouseHtml, plot: plotHtml, chores: choresHtml, bin: binHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) && !p.only ? 'page' : '';
@@ -978,6 +979,11 @@ function guideHtml() {
       `Everything in the fields runs on the same clock: one tick for every dungeon floor you clear. Gardens, coops and workshops keep what they make in their own store, and a ! over a building means there's something to take. Walk in to take it.`,
       `Workshops turn one supply into another: the Mill grinds Wheat into Flour, the Bakery bakes Flour into Bread, the Sawmill saws Timber into Planks, the Smelter melts Ore into Ingots, the Apothecary brews Herbs into Health Potions and the Still makes Mana Potions. After the Underways, the Mint strikes Ingots into Coin, which is only good for selling: point it at a Shipping Bin and ring it with Money Changers for a steady trickle of gold. Every building that handles goods has an input and an output, shown by the little bars along its bottom: blue for what's waiting to go in, orange for what's waiting to come out. A workshop only works on what's in its input, so walk in with the goods to load it (a ? means it's empty), and walk in again to take what it made. Or let the farm do it. Anything that makes goods (a Thresher, a workshop, a garden or coop) faces a way, shown by its small orange arrow, and each floor it puts what it made into the building it faces, if that building takes it. Press R, or Turn, to aim one while you place it or after you've picked it. A Thresher picks ripe crops from the plots around it and replants them. A Hopper takes from the building behind it and puts into the one in front, a step a floor, so it can empty a crate or a crab pot. A Long Arm does the same over a gap of one tile. A Wooden Chute slides whatever's put into it along to the building it faces, so a line of chutes carries goods across the field. You can set a Hopper or Long Arm to carry one kind of thing only, and set any building that makes goods to hold its output, so you can keep a stack of Flour instead of baking it all. A Big Chest holds 150 things. Some workshops need two or three things, so that's where chains meet: the Toolworks wants Planks and Ingots, and the Pie Oven wants Flour, Eggs and Preserves. The farm isn't optional for long. From the Grove on, Tobin's work needs something the farm makes as well as a dungeon supply: Planks, then Tools, then from the Bastion on a new good from each dungeon's own workshop (Fittings, Bricks, Lenses, Cold Stores, Restored Relics, Void Ingots). Each of those workshops opens when you clear its dungeon. The bigger plots of land come at the Grove, Cinderdeep and the Fen. A chain ends in a Storage Crate, for you to empty, a Storehouse, which sends goods straight to your supplies, or a Shipping Bin, which sells them. Plots round a Thresher facing a Mill, facing a Bakery, facing a Bin, makes gold while you're away. Take down a building with goods in it and they go to your supplies. Hold one, pick one or point at one in build mode and the tiles it reaches light up: blue for what it picks or takes from, orange for where it puts things, green for what a helper makes work better. Movers and helpers like Wells don't need you to reach them, and anything else can be reached on a corner, so you can pack a chain tight. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
       `Tobin also makes gadgets for a cabinet in your cottage. Each one gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting hatches sell gear you've brought home that's no better than what you have equipped. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk into the cabinet to switch gadgets on or off.`])
+    + sec('Pets', [
+      "Tobin can build a pet house next to your cottage. Once it's up, a stray turns up on a dungeon floor now and then, marked with a little ♥. Walk into it and it follows you; get home and it moves in. If you fall, it bolts. Each dungeon has its own strays: ratlings in the Warren, wolf pups in the Briarwood, ember bats in the Cinderdeep, and so on.",
+      'Each pet gives a tiny bonus to your runs, such as +1% gold found, scaled by how happy it is. Happiness drops as you clear floors. Each trip home you can feed them (each kind has its own food, from your supplies), brush them and play with them. Every pet has a favourite toy; find it and they love it, then they pick a new one.',
+      "The pet house holds 2, and Tobin can build it bigger, to 4 and then 7. If it's full, new strays wander off again. Later, Tobin's pet sitter gadget brushes everyone each trip home and feeds anyone glum. It can't play. He tried.",
+    ])
     + sec('The Old Ridge', [
       `Once you've cleared Greyvein Mine, the Old Ridge opens on the east edge of town. Goblins come down a track, and you stop them with towers on the stone pads. Towers are bought once with dungeon supplies and kept for good, and every copy costs the same. You upgrade each copy on its own, and each level costs more. Goblins come in kinds (armoured, sneaky, flying, healing), so later maps need a mix of towers. The Fast button speeds a fight up.`,
       `There are four maps, with room for 6, 10, 15 and 20 towers, and each has forty levels: ten open with each dungeon you clear further on, and each map has its own ten raids: armour, sneaks, flyers, healers, a stampede packed nose to tail, a level with fewer pads to use, one where only a few can get through. You hold them in order, and only the tenth pays the new supply, so you can't stumble into it with one lucky layout. Higher levels and need towers upgraded with supplies from much later dungeons. Losing costs nothing, and every wave you survive pays a little. Holding a level, and holding it with nothing through, each pay a bonus the first time. Each map's last level ends with a boss (marked ☠) that only certain towers can deal with, and letting it through loses the fight. Tobin's Ridge horn, a gadget for your cabinet, sends a lookout to hold one map at your best level for you, paying out every 10 floors you clear.`])
@@ -1674,6 +1680,15 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.rggo) { ridgeGo(); return; }
   if (b.dataset.rgfast) { rgFast = !rgFast; if (rgTimer) ridgeRun(); renderPlace(); return; }
   if (b.dataset.rgback) { ridgeStop(); rgFight = null; renderPlace(); return; }
+  if (b.dataset.petfeed || b.dataset.petgroom || b.dataset.petplay || b.dataset.petname || b.dataset.petfree) {
+    const s = G.save, [id, toy] = (b.dataset.petfeed || b.dataset.petgroom || b.dataset.petplay || b.dataset.petname || b.dataset.petfree).split(':'), p = petsOf(s).find(q => q.id === id); if (!p) return;
+    if (b.dataset.petfeed) petMsg = petFeed(s, p) ? `${p.name} wolfs it down.` : '';
+    else if (b.dataset.petgroom) petMsg = petGroom(s, p) ? `${p.name} leans into the brush.` : '';
+    else if (b.dataset.petplay) { const r = petPlay(s, p, toy); petMsg = r == null ? '' : r ? `${p.name} goes wild for the ${D.pets.toyNames[toy].toLowerCase()}! That's the favourite.` : `${p.name} humours you with the ${D.pets.toyNames[toy].toLowerCase()}, but it's not the favourite.`; }
+    else if (b.dataset.petname) { const n = prompt(`A new name for ${p.name}?`, p.name); if (n) { petRename(s, id, n); petMsg = `${p.name} it is.`; } }
+    else if (b.dataset.petfree) { if (!confirm(`Let ${p.name} go back to the wild? It might turn up again one day.`)) return; petRelease(s, id); petMsg = `${p.name} trots off without looking back.`; }
+    writeSave(s); renderPlace(); return;
+  }
   if (b.dataset.rgbuymap) { if (rgBuyMap(G.save, rgMapDef(b.dataset.rgbuymap))) { writeSave(G.save); refresh(`${rgMapDef(b.dataset.rgbuymap).name} is open.`); } return; }
   if (b.dataset.rgwmap) { rgOf(G.save).watchMap = b.dataset.rgwmap; writeSave(G.save); refresh(); return; }
   if (b.dataset.mytab) { mayorTab = b.dataset.mytab; renderPlace(); return; }
@@ -2960,6 +2975,30 @@ function ridgeRun() {
     ridgeDraw();
   }, D.ridge.tickMs / (rgFast ? 3 : 1));
 }
+// ---- the pet house ----
+let petMsg = '';
+function petHouseHtml() {
+  const s = G.save, ps = petsOf(s), room = petRoom(s), P = D.pets;
+  const sitter = (s.upgrades || []).includes('chorepets') ? (s.chores?.chorepets !== false ? 'The pet sitter brushes everyone and feeds anyone glum each trip home.' : 'The pet sitter is switched off in your gadget cabinet.') : '';
+  const rows = ps.map(p => { const sp = speciesOf(p); if (!sp) return '';
+    const eats = Object.entries(sp.eats).map(([k, n]) => `${n} ${supplyName(k)}`).join(', ');
+    const bonus = Object.entries(sp.run).map(([k, v]) => runText(k, v * p.joy / 100)).join(', ');
+    const mood = p.joy >= 80 ? 'delighted' : p.joy >= 55 ? 'content' : p.joy >= 25 ? 'a bit glum' : 'miserable';
+    const toys = P.toys.map(t => `<button class="chip" data-petplay="${p.id}:${t}" ${p.played ? 'disabled' : ''}>${esc(P.toyNames[t])}</button>`).join('');
+    return `<li class="petrow"><img class="ficon big" src="${iconURL(D.sprites.monsters[sp.sprite], sp.color)}" alt="">
+      <div><b>${esc(p.name)}</b> <span class="muted small">${esc(sp.name)} · ${mood}</span>
+      <div class="petbar"><i style="width:${p.joy}%"></i></div>
+      <p class="muted small">${esc(sp.line)} Happiness ${p.joy} of 100 · ${esc(bonus)}.</p>
+      <p><button data-petfeed="${p.id}" ${petCanFeed(s, p) && p.joy < 100 ? '' : 'disabled'}>Feed (${esc(eats)})</button>
+        <button data-petgroom="${p.id}" ${p.groomed ? 'disabled' : ''}>${p.groomed ? 'Brushed' : 'Brush'}</button>
+        <span class="small muted">${p.played ? 'Played already this trip.' : 'Play with:'}</span> ${toys}</p>
+      <p class="small"><button class="linkish" data-petname="${p.id}">Rename</button> · <button class="linkish" data-petfree="${p.id}">Let ${esc(p.name)} go</button></p></div></li>`; }).join('');
+  return `<p class="muted">Every so often a stray turns up on a dungeon floor, marked with a little ♥: walk into it and it follows you home. Each pet does a tiny something for your runs, more the happier it is. Mostly, though, they're just nice to have.</p>
+    <p><b>${ps.length} of ${room}</b> <span class="muted small">pets. ${ps.length >= room ? 'The house is full: Tobin can build on another room.' : ''} Happiness drops as you clear floors. Feed, brush and play each trip home: each pet has a favourite toy, and finding it makes their day.${sitter ? ' ' + sitter : ''}</span></p>
+    ${petMsg ? `<p class="good">${esc(petMsg)}</p>` : ''}
+    ${rows ? `<ul class="plain pets">${rows}</ul>` : '<p class="muted">No pets yet. Keep an eye out for a ♥ on a dungeon floor.</p>'}`;
+}
+
 function ridgeHtml() {
   const s = G.save, r = rgOf(s), RD = D.ridge;
   const tabs = `<div class="tabs">${[['maps', 'Maps'], ['towers', `Towers (${r.towers.length})`], ['watch', 'Ridge horn']].map(([k, n]) => `<button class="${rgTab === k ? 'on' : ''}" data-rgtab="${k}">${n}</button>`).join('')}</div>`;

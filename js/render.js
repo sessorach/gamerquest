@@ -300,6 +300,7 @@ export function render(cv, aim, now = performance.now()) {
   for (const it of r.items) {
     if (!visAt(it.x, it.y)) continue;
     if (it.quest || it.objective) thing(it.x, it.y, S.questItem, '#ff7a3a', '*', 0.6, '#fff');
+    else if (it.pet) { const sp = D.pets.species[it.pet]; thing(it.x, it.y, S.monsters[sp.sprite], sp.color, '♥', 0.55); }
     else if (it.gold) thing(it.x, it.y, S.gold, '#e8c440', '$', 0.6, '#3a2a00');
     else if (it.gear) thing(it.x, it.y, S.gear[it.gear.base], D.gear.rarity[it.gear.rarity].color, D.gear.bases[it.gear.base].glyph, 0.62);
     else { const c = D.items.consumables[it.id]; thing(it.x, it.y, S.consumables[it.id], c.color, c.glyph, 0.6, '#fff'); }

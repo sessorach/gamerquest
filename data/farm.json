@@ -194,6 +194,14 @@
       "at": { "place": "ridge", "dx": -0.6, "dy": 0.1 },
       "group": "errands"
     },
+    "chorepets": {
+      "name": "Pet sitter",
+      "desc": "Brushes every pet each trip home, and feeds any below 60 happiness from your supplies.",
+      "icon": [19, 8],
+      "color": "#d0a070",
+      "at": { "place": "pethouse", "dx": 0.6, "dy": 0.1 },
+      "group": "errands"
+    },
     "chorepond": {
       "name": "Clockwork rod",
       "desc": "Casts a line in the town pond a few times while you're away, on worms, and hands in the Fisher's challenge when it's done. Needs your rod.",
@@ -331,6 +339,7 @@
     "chorewheel": "There. A cabinet for your cottage, with a shelf for every gadget I make you. Each one does a chore while you're walking in the door. Walk into the cabinet to switch them on or off. It's empty for now, but I'll fix that.",
     "chorerestock": "An order bell. It's wired to Peg's counter, so it rings when you get home and she sends up potions and scrolls until you're back to what you carry. She bills you, not me. It hangs by the market.",
     "choreridge": "A horn on a post at the ridge, and a chair for a lookout. Pick a map in your cabinet and they'll hold it at the best level you've managed, every 10 floors you clear, and blow the horn when the supplies come down. It's at the Old Ridge.",
+    "chorepets": "A little clockwork nanny for the pet house. It brushes everyone each time you get home, and feeds anyone who's looking glum, out of your supplies. It can't play. I tried. It's by the pet house.",
     "chorepond": "A rod on a spring. It casts in the pond while you're away, on worms, and it hands the Fisher his challenge when it's done. He says it's cheating. He also asked if I'd make him one. It's at the town pond.",
     "choreclerk": "Meet the pigeon. Every time you get home, she flies to the board, takes every job going and cashes in the ones you've finished. Paid in crumbs. She's sitting on the job board.",
     "chorevalet": "A clockwork valet. Anything you've left empty, it fills from your stash with the best piece it can find. It won't take anything off you. Not yet, anyway; I can teach it more. It stands by your cottage.",
