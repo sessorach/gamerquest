@@ -181,7 +181,7 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
   // Donations: what Ottilie will take without costing you an item or a heap.
   if (choreOn(s, 'choredonate') && museumOpen(s)) {
     const got = ['fish', 'junk', 'beasts'].flatMap(w => donateAll(s, w, charLevel)).filter(Boolean);
-    if (got.length) out.push(`The curio cart took the museum ${got.length === 1 ? got[0].name : `${got.length} new pieces`}.${got.some(x => x.full) ? ' A wing is full!' : got.some(x => x.half) ? ' A wing is half full.' : ''}${got.some(x => x.item) ? ` Ottilie left ${got.find(x => x.item).item.name} in your stash.` : ''}`);
+    if (got.length) out.push(`The curio cart took the museum ${got.length === 1 ? got[0].name : `${got.length} new pieces`}.${got.some(x => x.full) ? ' A wing is full!' : got.some(x => x.half) ? ' A wing is half full.' : ''}${got.some(x => x.bundles) ? ` That filled ${got.flatMap(x => x.bundles || []).map(b => b.name).join(' and ')}, and Ottilie paid out.` : ''}${got.some(x => x.item) ? ` Ottilie left ${got.find(x => x.item).item.name} in your stash.` : ''}`);
   }
   // Gambling: gold above the floor goes to the smith, on the slots you picked.
   if (choreOn(s, 'choregamble') && has(s, 'forge')) {

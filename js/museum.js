@@ -81,6 +81,7 @@ export function donate(s, wing, id, ilvl = 1) {
   const after = progress(s, wing), out = { name: e.name };
   if (before.done * 2 < before.of && after.done * 2 >= after.of) out.half = wing;
   if (after.done === after.of) out.full = wing;
+  const b = payBundles(s); if (b.length) out.bundles = b;
   if (out.full && complete(s) && !s.museumDone) { s.museumDone = true; out.item = makeUnique(M().complete, ilvl); s.stash.push(out.item); }
   return out;
 }
@@ -89,6 +90,20 @@ export function donateAll(s, wing, ilvl = 1) {
   const res = [];
   for (const e of entries(s, wing)) if (e.can && wing !== 'relics' && wing !== 'curios') res.push(donate(s, wing, e.id, ilvl));
   return res;
+}
+// Bundles: themed sets of cases across wings. Fill one and Ottilie pays its reward once.
+export const bundles = () => M().bundles?.list || [];
+export function bundleProgress(s, b) { const done = b.items.filter(([w, id]) => donated(s, w, id)).length; return { done, of: b.items.length, paid: (s.bundles || []).includes(b.id) }; }
+// Pay out any bundle that's just been filled. Returns the bundles paid.
+export function payBundles(s) {
+  const paid = [];
+  for (const b of bundles()) {
+    const p = bundleProgress(s, b); if (p.paid || p.done < p.of) continue;
+    (s.bundles ||= []).push(b.id);
+    for (const [k, v] of Object.entries(b.reward)) { if (k === 'run') continue; if (k === 'gold') s.gold += v; else (s.supplies ||= {})[k] = (s.supplies[k] || 0) + v; }
+    paid.push(b);
+  }
+  return paid;
 }
 export const complete = s => Object.keys(M().wings).filter(w => !M().wings[w].extra).every(w => { const p = progress(s, w); return p.of && p.done === p.of; });
 
@@ -102,6 +117,7 @@ export function museumEffects(s) {
     if (p.of && p.done * 2 >= p.of) add(def.half);
     if (p.of && p.done === p.of) add(def.full);
   }
+  for (const b of bundles()) if ((s.bundles || []).includes(b.id)) add(b.reward.run);
   // Each challenge trophy adds its mode's own small bonus.
   for (const id of given(s, 'feats')) add(M().challenges[id.split(':')[0]]?.each);
   return run;

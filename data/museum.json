@@ -118,5 +118,735 @@
       }
     }
   },
-  "challengeView": 3
+  "challengeView": 3,
+  "bundles": {
+    "_doc": "Ottilie's bundles: themed sets of cases across wings. Fill every case in one and she pays its reward once: gold and supplies straight away, and any run bonus for good.",
+    "list": [
+      {
+        "id": "room_warren",
+        "name": "The Goblin Warren room",
+        "items": [
+          [
+            "beasts",
+            "rat"
+          ],
+          [
+            "beasts",
+            "bat"
+          ],
+          [
+            "beasts",
+            "goblin"
+          ],
+          [
+            "curios",
+            "scrap"
+          ],
+          [
+            "curios",
+            "pepper"
+          ]
+        ],
+        "reward": {
+          "gold": 250,
+          "scrap": 15
+        }
+      },
+      {
+        "id": "room_briarwood",
+        "name": "The Briarwood room",
+        "items": [
+          [
+            "beasts",
+            "wolf"
+          ],
+          [
+            "beasts",
+            "thug"
+          ],
+          [
+            "beasts",
+            "archer"
+          ],
+          [
+            "curios",
+            "timber"
+          ],
+          [
+            "curios",
+            "mushroom"
+          ]
+        ],
+        "reward": {
+          "gold": 760,
+          "timber": 20
+        }
+      },
+      {
+        "id": "room_mine",
+        "name": "Greyvein Mine room",
+        "items": [
+          [
+            "beasts",
+            "kobold"
+          ],
+          [
+            "beasts",
+            "spider"
+          ],
+          [
+            "beasts",
+            "slinger"
+          ],
+          [
+            "beasts",
+            "skeleton"
+          ],
+          [
+            "beasts",
+            "ghoul"
+          ],
+          [
+            "beasts",
+            "spirit"
+          ],
+          [
+            "curios",
+            "ore"
+          ],
+          [
+            "curios",
+            "crab"
+          ]
+        ],
+        "reward": {
+          "gold": 1450,
+          "ore": 25,
+          "run": {
+            "supplyFind": 0.01
+          }
+        }
+      },
+      {
+        "id": "room_grove",
+        "name": "Thornwick Grove room",
+        "items": [
+          [
+            "beasts",
+            "crawler"
+          ],
+          [
+            "beasts",
+            "stag"
+          ],
+          [
+            "beasts",
+            "sapsprite"
+          ],
+          [
+            "beasts",
+            "treant"
+          ],
+          [
+            "curios",
+            "heartwood"
+          ],
+          [
+            "curios",
+            "thornberry"
+          ]
+        ],
+        "reward": {
+          "gold": 2300,
+          "heartwood": 30
+        }
+      },
+      {
+        "id": "room_underways",
+        "name": "The Underways room",
+        "items": [
+          [
+            "beasts",
+            "sewerrat"
+          ],
+          [
+            "beasts",
+            "cutpurse"
+          ],
+          [
+            "beasts",
+            "leech"
+          ],
+          [
+            "beasts",
+            "crossbow"
+          ],
+          [
+            "curios",
+            "contraband"
+          ],
+          [
+            "curios",
+            "snail"
+          ]
+        ],
+        "reward": {
+          "gold": 3280,
+          "contraband": 35
+        }
+      },
+      {
+        "id": "room_cinderdeep",
+        "name": "Cinderdeep room",
+        "items": [
+          [
+            "beasts",
+            "firebeetle"
+          ],
+          [
+            "beasts",
+            "emberbat"
+          ],
+          [
+            "beasts",
+            "cultist"
+          ],
+          [
+            "beasts",
+            "slaggolem"
+          ],
+          [
+            "curios",
+            "cinderstone"
+          ],
+          [
+            "curios",
+            "firesalt"
+          ]
+        ],
+        "reward": {
+          "gold": 4400,
+          "cinderstone": 40,
+          "run": {
+            "supplyFind": 0.01
+          }
+        }
+      },
+      {
+        "id": "room_bastion",
+        "name": "The Ashen Bastion room",
+        "items": [
+          [
+            "beasts",
+            "hound"
+          ],
+          [
+            "beasts",
+            "knight"
+          ],
+          [
+            "beasts",
+            "bearer"
+          ],
+          [
+            "beasts",
+            "siege"
+          ],
+          [
+            "curios",
+            "steel"
+          ]
+        ],
+        "reward": {
+          "gold": 5620,
+          "steel": 45
+        }
+      },
+      {
+        "id": "room_fen",
+        "name": "Sallow Fen room",
+        "items": [
+          [
+            "beasts",
+            "crow"
+          ],
+          [
+            "beasts",
+            "drowned"
+          ],
+          [
+            "beasts",
+            "lurker"
+          ],
+          [
+            "beasts",
+            "bogwitch"
+          ],
+          [
+            "curios",
+            "peat"
+          ]
+        ],
+        "reward": {
+          "gold": 6960,
+          "peat": 50
+        }
+      },
+      {
+        "id": "room_spire",
+        "name": "Galecrown Spire room",
+        "items": [
+          [
+            "beasts",
+            "stormling"
+          ],
+          [
+            "beasts",
+            "armor"
+          ],
+          [
+            "beasts",
+            "initiate"
+          ],
+          [
+            "beasts",
+            "gargoyle"
+          ],
+          [
+            "curios",
+            "stormglass"
+          ]
+        ],
+        "reward": {
+          "gold": 8410,
+          "stormglass": 55,
+          "run": {
+            "supplyFind": 0.01
+          }
+        }
+      },
+      {
+        "id": "room_frostfang",
+        "name": "Frostfang Pass room",
+        "items": [
+          [
+            "beasts",
+            "frostwolf"
+          ],
+          [
+            "beasts",
+            "harpy"
+          ],
+          [
+            "beasts",
+            "icearcher"
+          ],
+          [
+            "beasts",
+            "troll"
+          ],
+          [
+            "curios",
+            "rime"
+          ]
+        ],
+        "reward": {
+          "gold": 9950,
+          "rime": 60
+        }
+      },
+      {
+        "id": "room_deepvault",
+        "name": "The Deepvault room",
+        "items": [
+          [
+            "beasts",
+            "vaultguard"
+          ],
+          [
+            "curios",
+            "relics"
+          ]
+        ],
+        "reward": {
+          "gold": 11590,
+          "relics": 65
+        }
+      },
+      {
+        "id": "room_gate",
+        "name": "The Hollow Gate room",
+        "items": [
+          [
+            "beasts",
+            "voidling"
+          ],
+          [
+            "beasts",
+            "wraith"
+          ],
+          [
+            "beasts",
+            "hknight"
+          ],
+          [
+            "beasts",
+            "hseer"
+          ],
+          [
+            "curios",
+            "voidshards"
+          ]
+        ],
+        "reward": {
+          "gold": 13320,
+          "voidshards": 70,
+          "run": {
+            "supplyFind": 0.01
+          }
+        }
+      },
+      {
+        "id": "pond",
+        "name": "Pond life",
+        "items": [
+          [
+            "fish",
+            "perch"
+          ],
+          [
+            "fish",
+            "roach"
+          ],
+          [
+            "fish",
+            "bream"
+          ],
+          [
+            "fish",
+            "carp"
+          ],
+          [
+            "fish",
+            "eel"
+          ],
+          [
+            "fish",
+            "pike"
+          ]
+        ],
+        "reward": {
+          "gold": 400,
+          "fish": 30
+        }
+      },
+      {
+        "id": "prize",
+        "name": "Prize catches",
+        "items": [
+          [
+            "fish",
+            "goldcarp"
+          ],
+          [
+            "fish",
+            "ghostperch"
+          ],
+          [
+            "fish",
+            "armoured"
+          ],
+          [
+            "fish",
+            "glasseel"
+          ],
+          [
+            "fish",
+            "mayor"
+          ],
+          [
+            "fish",
+            "crownpike"
+          ],
+          [
+            "fish",
+            "gnasher"
+          ]
+        ],
+        "reward": {
+          "gold": 2500,
+          "run": {
+            "magicFind": 0.01
+          }
+        }
+      },
+      {
+        "id": "wild",
+        "name": "Wild waters",
+        "items": [
+          [
+            "fish",
+            "mossback"
+          ],
+          [
+            "fish",
+            "dryadkoi"
+          ],
+          [
+            "fish",
+            "gutterpike"
+          ],
+          [
+            "fish",
+            "lanternfish"
+          ],
+          [
+            "fish",
+            "boggar"
+          ],
+          [
+            "fish",
+            "wisppike"
+          ],
+          [
+            "fish",
+            "drownedcarp"
+          ]
+        ],
+        "reward": {
+          "gold": 6000,
+          "run": {
+            "xpFind": 0.01
+          }
+        }
+      },
+      {
+        "id": "lost",
+        "name": "Lost property",
+        "items": [
+          [
+            "junk",
+            "boot"
+          ],
+          [
+            "junk",
+            "sandal"
+          ],
+          [
+            "junk",
+            "notice"
+          ],
+          [
+            "junk",
+            "plank"
+          ],
+          [
+            "junk",
+            "nails"
+          ],
+          [
+            "junk",
+            "kettle"
+          ]
+        ],
+        "reward": {
+          "gold": 300,
+          "planks": 20
+        }
+      },
+      {
+        "id": "farflung",
+        "name": "Far-flung junk",
+        "items": [
+          [
+            "junk",
+            "acorns"
+          ],
+          [
+            "junk",
+            "letter"
+          ],
+          [
+            "junk",
+            "wellington"
+          ]
+        ],
+        "reward": {
+          "gold": 1500,
+          "heartwood": 20
+        }
+      },
+      {
+        "id": "fair",
+        "name": "The farm fair",
+        "items": [
+          [
+            "curios",
+            "veg"
+          ],
+          [
+            "curios",
+            "eggs"
+          ],
+          [
+            "curios",
+            "wheat"
+          ],
+          [
+            "curios",
+            "honey"
+          ],
+          [
+            "curios",
+            "herbs"
+          ]
+        ],
+        "reward": {
+          "gold": 800,
+          "bread": 10
+        }
+      },
+      {
+        "id": "workshop",
+        "name": "Workshop goods",
+        "items": [
+          [
+            "curios",
+            "planks"
+          ],
+          [
+            "curios",
+            "ingots"
+          ],
+          [
+            "curios",
+            "flour"
+          ],
+          [
+            "curios",
+            "bread"
+          ],
+          [
+            "curios",
+            "tools"
+          ],
+          [
+            "curios",
+            "preserves"
+          ],
+          [
+            "curios",
+            "pie"
+          ]
+        ],
+        "reward": {
+          "gold": 3000,
+          "run": {
+            "goldFind": 0.01
+          }
+        }
+      },
+      {
+        "id": "fine",
+        "name": "Fine goods",
+        "items": [
+          [
+            "curios",
+            "fittings"
+          ],
+          [
+            "curios",
+            "bricks"
+          ],
+          [
+            "curios",
+            "lenses"
+          ],
+          [
+            "curios",
+            "coldstore"
+          ],
+          [
+            "curios",
+            "restored"
+          ],
+          [
+            "curios",
+            "voidingots"
+          ],
+          [
+            "curios",
+            "coin"
+          ]
+        ],
+        "reward": {
+          "gold": 20000,
+          "run": {
+            "magicFind": 0.01,
+            "goldFind": 0.01
+          }
+        }
+      },
+      {
+        "id": "bosses",
+        "name": "Rogues’ gallery",
+        "items": [
+          [
+            "beasts",
+            "chief"
+          ],
+          [
+            "beasts",
+            "captain"
+          ],
+          [
+            "beasts",
+            "abbot"
+          ],
+          [
+            "beasts",
+            "heartrot"
+          ],
+          [
+            "beasts",
+            "fence"
+          ],
+          [
+            "beasts",
+            "forgemaster"
+          ],
+          [
+            "beasts",
+            "marshal"
+          ],
+          [
+            "beasts",
+            "miremother"
+          ],
+          [
+            "beasts",
+            "warden"
+          ],
+          [
+            "beasts",
+            "whitestag"
+          ],
+          [
+            "beasts",
+            "keeper"
+          ],
+          [
+            "beasts",
+            "patron"
+          ]
+        ],
+        "reward": {
+          "gold": 15000,
+          "run": {
+            "xpFind": 0.02
+          }
+        }
+      }
+    ]
+  }
 }

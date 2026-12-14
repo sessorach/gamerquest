@@ -173,6 +173,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Museum bundles.** 21 themed bundles across the wings, after Stardew's Community Center: a room for each dungeon (its beasts and its supply heaps), plus Pond life, Prize catches, Wild waters, Lost property, Far-flung junk, the farm fair, Workshop goods, Fine goods and the Rogues' gallery of bosses. Fill one and Ottilie pays once: gold and supplies, and for some a small permanent bonus. A Bundles tab on her page shows each one's progress; the curio cart's line says when it fills one. Data in data/museum.json, bundles.
+
 - **Mayor business follows the town's mood.** Random business is now drawn with weights, after Reigns: people sore with you make more of it, a glum town draws town-wide business, a full purse (20,000+) draws money asks and an empty one (under 1,000) fewer, a stack of 200+ of a supply draws business that wants it, and business decided recently comes round less. The town hall says why each piece turned up. Numbers in data/mayor.json, weights.
 
 - **The switchboard, and gear rules.** Tobin's gadget cabinet is now the **Switchboard**: one wall of levers in your cottage for everything that works while you're out. Tabs: the gadgets (by group), **Gear rules**, **Auto and Idle** (the Menu's settings), **Deputy** (once you're mayor), plus the Ridge horn, Route board and Gambling. **Gear rules** replace the sorting hatches' on/off switches: a list read top to bottom, each rule `rarity · level · stat → sell / save / keep`, first match wins. The hatches and the valet's eye unlock what a rule can test and do; rules you can't use yet show greyed with what they need. Old saves turn their hatch switches into rules. The clockwork valet's settings sit on the same tab.
