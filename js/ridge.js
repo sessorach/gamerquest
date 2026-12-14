@@ -11,6 +11,9 @@ export const mapDef = id => R().maps.find(m => m.id === id);
 export const ridgeOf = s => { const r = (s.ridge ||= { towers: [], best: {}, clean: {}, watchMap: null, prog: 0 });
   r.clean ||= {}; if (r.watch) { (s.upgrades ||= []).includes('choreridge') || s.upgrades.push('choreridge'); delete r.watch; } // the old hired lookout is the horn now
   for (const k of Object.keys(r.best)) if (typeof r.best[k] !== 'number' || !mapDef(k)) delete r.best[k];
+  if (!r.v) { r.v = 2; // maps went from 4 levels to 40: an old level L is the last of the new tier L
+    for (const k of Object.keys(r.best)) r.best[k] = r.best[k] * 10 + 9;
+    r.clean = Object.fromEntries(Object.keys(r.clean).map(k => { const [m, L] = k.split(':'); return [`${m}:${+L * 10 + 9}`, true]; })); }
   return r; };
 // best[map] is the highest level you've held there (0-based); clean['map:level'] marks one held with nothing through.
 export const levelOpen = (s, m, L) => (s.clears?.[m.levels[L].after] || 0) > 0 && (L === 0 || (ridgeOf(s).best[m.id] ?? -1) >= L - 1);
@@ -23,7 +26,7 @@ export function whyShut(s, m, L) {
 }
 export const ridgeOpen = s => mapOpen(s, R().maps[0]);
 // What a level pays: its supplies, split evenly, times its multiplier.
-export const levelPay = (m, L, n) => { const lv = m.levels[L], each = Math.max(1, Math.round(n * (lv.payMult || 1) * (1 + 0.25 * L)));
+export const levelPay = (m, L, n) => { const lv = m.levels[L], each = Math.max(1, Math.round(n * (lv.payMult || 1) * (1 + 0.25 * (lv.tier ?? L) + 0.02 * (lv.step || 0))));
   return Object.fromEntries(lv.pays.map(k => [k, each])); };
 function add(s, k, n) {
   if (k === 'gold') s.gold += n;

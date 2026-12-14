@@ -6,7 +6,7 @@ A side game off the east edge of town, open after Greyvein Mine. Goblins come do
 - **Towers are bought once and kept** with dungeon supplies. Every copy costs the same; variety comes from what the goblins do, not from price ramps.
 - **Upgrades are per copy** and they're what gets dear. Each level costs supplies from one dungeon further on plus a farm good, and amounts grow (10, 16, 22...). Early towers go up to 8 levels (their last needs supplies from the Spire to the Hollow Gate); later towers start stronger but have fewer levels left (Storm rod 3, Frost bell 2). The first four levels add features (reach, double shots, chains); later levels make a tower about 30% better at what it does.
 - **Old towers stay useful.** In the simulation, a set of only the first nine tower kinds, upgraded as far as your supplies allow, holds every level. Newer kinds bring new tactics (chain lightning, flyer-hitting slows) rather than raw power, and the hard walls are upgrade materials.
-- **Four maps, each lasting several dungeons,** with four levels each. A level opens after its dungeon and once you've held the level before it. Later levels pay from a wider range of supplies:
+- **Four maps, each lasting several dungeons,** with forty levels each: ten per dungeon, one tier per dungeon. Each of a tier's ten is a different raid (Skirmish, The rush, Shield wall, Night raid, Crow day, The healers, Ratlings, The long night, Pincer, Warband), so no one layout holds them all. Levels open in order. Levels 1-9 of a tier pay the previous tier's supplies; only the tenth (Warband) pays the tier's new supply, so the ridge horn can only farm it once the whole tier is held. Hardness ramps through a tier: steps 1-9 are tuned to 50-78% of what the expected towers can hold, the Warband to 85%. First-hold bonus 3 and clean bonus 4 per level (were 8 and 12, with ten times the levels). A level opens after its dungeon and once you've held the level before it. Later levels pay from a wider range of supplies:
 
 | Map | Towers | Level 1 / 2 / 3 / 4 open after | Pays |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Maps are stored as routes (corner to corner) and pad lists in `data/ridge.json`;
 ## Towers (genre staples, our own take)
 Slinger (cheap, fast, short), Archer post (long, hits flyers), Honey pot (slows), Bolt thrower (ignores armour), Sheepdog kennel (knocks back, three times per goblin), Lantern post (reveals sneaks; later they take extra damage), Bee skep (poison through armour, hits flyers), Scarecrow (scares still, then the goblin shrugs off the next fright for a moment), War banner (support: +damage to towers near it), Trebuchet (long-range blast, can't hit flyers), Toll hut (no fighting, more pay per wave), Fire brazier (hits everything near it), Frost bell (Frostfang: chips and slows everything near it, flyers too), Storm rod (Spire: lightning that chains to more goblins, through armour).
 
-## Bosses (level 4 of each map)
+## Bosses (level 40 of each map, the last Warband)
 Each map's last level ends with a boss that needs a particular answer. Letting one through loses the fight (it costs all 10 lives). The level list marks them with ☠, and the level's page says what the boss needs.
 - **The Iron Ogre** (Sheep Lane): plated; only bolts, bee stings and lightning hurt it.
 - **The Shadow Queen** (The Stile): a sneak who heals every goblin near her; light the whole track.
