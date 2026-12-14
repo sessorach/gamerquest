@@ -1,5 +1,5 @@
 {
-  "note": "Being mayor of Millbrook. You're nominated on your first trip home after clearing 'after'. Every 'every' trips home the town hall gets a new piece of business, picked at random (never one that's already waiting, or the one you just decided), until 'queueMax' are waiting. Business waits until you decide it, or until your deputy does. Opinions run from -100 to 100 and drift 'drift' a trip back towards 0. At 'fond' and 'devoted' a person's perk kicks in (devoted gives the bigger number); at 'sour' or below, a price perk turns into a markup. Gold costs and gains are multiplied by 1 + 'goldScale' x dungeons cleared. 'all' in an opinion change means everyone. 'deputy' is the assistant you can hire once you've decided 'after' pieces of business yourself; 'keep' is how much gold they always leave you, and 'opinionGold' is how much gold one point of opinion is worth to the Fair preset. 'friends' is who the Keep my friends preset looks after by default; it values their goodwill at 'friendWeight' times the Fair rate until they're 'comfy' points past Fond.",
+  "note": "Being mayor of Millbrook. You're nominated on your first trip home after clearing 'after'. Every 'every' trips home the town hall gets a new piece of business, picked at random (never one that's already waiting, or the one you just decided), until 'queueMax' are waiting. Business waits until you decide it, or until your deputy does. Opinions run from -100 to 100 and drift 'drift' a trip back towards 0. At 'fond' and 'devoted' a person's perk kicks in (devoted gives the bigger number); at 'sour' or below, a price perk turns into a markup. Gold costs and gains are multiplied by 1 + 'goldScale' x dungeons cleared. 'all' in an opinion change means everyone. 'deputy' is the assistant you can hire once you've decided 'after' pieces of business yourself; 'keep' is how much gold they always leave you, and 'opinionGold' is how much gold one point of opinion is worth to the Fair preset. 'friends' is who the Keep my friends preset looks after by default; it values their goodwill at 'friendWeight' times the Fair rate until they're 'comfy' points past Fond. 'addons' are the deputy's upgrades, bought at the town hall: the purse sets the gold they keep, the stores set a reserve per supply or potion, and standing orders give each person a target mood for Keep my friends.",
   "after": "cinderdeep",
   "every": 3,
   "queueMax": 5,
@@ -36,7 +36,59 @@
       "smith"
     ],
     "friendWeight": 3,
-    "comfy": 15
+    "comfy": 15,
+    "addons": {
+      "purse": {
+        "name": "Deputy's purse",
+        "desc": "Choose how much gold your deputy always leaves you, instead of 1,000.",
+        "cost": {
+          "cinderstone": 25,
+          "gold": 3000
+        },
+        "options": [
+          0,
+          1000,
+          5000,
+          10000,
+          25000,
+          50000,
+          100000
+        ]
+      },
+      "stores": {
+        "name": "Deputy's stores",
+        "desc": "Set a reserve for each supply and potion town business can cost. Your deputy won't spend below it.",
+        "cost": {
+          "steel": 25,
+          "fittings": 6,
+          "gold": 5000
+        },
+        "options": [
+          0,
+          5,
+          10,
+          25,
+          50,
+          100,
+          250
+        ]
+      },
+      "orders": {
+        "name": "Standing orders",
+        "desc": "Replaces the friends list with a target for each person: ignore them, keep them off Sour, keep them Fond or keep them Devoted. Keep my friends then spends to hold everyone at their target.",
+        "cost": {
+          "peat": 30,
+          "bricks": 8,
+          "gold": 8000
+        },
+        "targets": {
+          "none": "Ignore",
+          "notsour": "Not Sour",
+          "fond": "Fond",
+          "devoted": "Devoted"
+        }
+      }
+    }
   },
   "folk": {
     "peg": {

@@ -3035,3 +3035,15 @@ The designer's list, all done:
   3x the Fair rate until they're 15 past Fond; anything that would cost a
   friend goodwill always counts against a choice. Everyone else is treated
   Stingy.
+- **Deputy add-ons (designer request).** Bought at the town hall's Deputy
+  tab once you have a deputy:
+  - Deputy's purse (25 Cinderstone, 3,000 gold): choose the gold they always
+    leave you, from 0 to 100,000 (default 1,000).
+  - Deputy's stores (25 Steel, 6 Fittings, 5,000 gold): a reserve for each
+    supply or potion business can cost (Planks, Health Potions, Honey, Fish,
+    Ore, Bread, Scrap); they won't spend below it.
+  - Standing orders (30 Peat, 8 Bricks, 8,000 gold): the advanced Keep my
+    friends. Each person gets a target: Ignore, Not Sour, Fond or Devoted.
+    Keep my friends then spends to hold everyone 15 points past their line,
+    never picks something that costs a targeted person goodwill, and is
+    Stingy with the ignored.

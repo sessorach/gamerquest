@@ -118,6 +118,37 @@ export function whyNotDeputy(s) {
   if (!canPay(s, DEP().cost)) return `You need ${thingsText(DEP().cost)}.`;
   return null;
 }
+// The deputy's add-ons, bought at the town hall.
+export const hasAddon = (s, id) => !!s.mayor?.deputy?.addons?.includes(id);
+export function whyNotAddon(s, id) {
+  const a = DEP().addons[id];
+  if (!a || !s.mayor?.deputy) return 'Hire a deputy first.';
+  if (hasAddon(s, id)) return 'You have it.';
+  return canPay(s, a.cost) ? null : `You need ${thingsText(a.cost)}.`;
+}
+export function buyAddon(s, id) {
+  if (whyNotAddon(s, id)) return false;
+  for (const [k, n] of Object.entries(DEP().addons[id].cost)) add(s, k, -n);
+  (s.mayor.deputy.addons ||= []).push(id);
+  return true;
+}
+export const keepGold = s => hasAddon(s, 'purse') ? s.mayor.deputy.keepGold ?? DEP().keep : DEP().keep;
+export const reserveOf = (s, k) => hasAddon(s, 'stores') ? s.mayor.deputy.reserve?.[k] || 0 : 0;
+// Standing orders give everyone a target; without them, friends are kept Fond and everyone else ignored.
+export function targetOf(s, id) {
+  const d = s.mayor?.deputy;
+  if (hasAddon(s, 'orders') && d.targets?.[id]) return d.targets[id];
+  return (d?.friends || DEP().friends).includes(id) ? 'fond' : 'none';
+}
+// Everything business can ask you to pay with, for the stores add-on.
+export const businessThings = () => [...new Set(M().events.flatMap(e => e.choices.flatMap(c => Object.keys(c.cost || {}))))].filter(k => k !== 'gold');
+export function setDeputy(s, what, key, value) {
+  const d = s.mayor?.deputy;
+  if (!d) return;
+  if (what === 'keepGold' && hasAddon(s, 'purse')) d.keepGold = +value;
+  if (what === 'reserve' && hasAddon(s, 'stores')) (d.reserve ||= {})[key] = +value;
+  if (what === 'target' && hasAddon(s, 'orders') && M().folk[key] && DEP().addons.orders.targets[value]) (d.targets ||= {})[key] = value;
+}
 export function toggleFriend(s, id) {
   const d = s.mayor?.deputy;
   if (!d || !M().folk[id]) return;
@@ -140,16 +171,18 @@ export function deputyPick(s, id, mode = s.mayor?.deputy?.mode) {
   if (!e || !mode || mode === 'off') return -1;
   const opts = e.choices.map((c, i) => {
     const cost = costOf(s, c), net = valueOf(cost) - valueOf(gainOf(s, c));
-    // The deputy never spends your last gold: they keep DEP().keep back.
-    const ok = canPay(s, cost) && s.gold - (cost.gold || 0) >= Math.min(DEP().keep, s.gold);
+    // The deputy never spends below what you've told them to keep: gold, and with the stores add-on, each supply.
+    const ok = canPay(s, cost) && s.gold - (cost.gold || 0) >= Math.min(keepGold(s), s.gold)
+      && Object.entries(cost).every(([k, n]) => k === 'gold' || haveOf(s, k) - n >= reserveOf(s, k));
     return { i, ok, net, good: goodwill(c) };
   }).filter(o => o.ok);
   if (!opts.length) return -1;
   // Keep my friends: goodwill for the people you picked counts while they're short of comfortably Fond,
   // and anything that would cost them goodwill always counts. Everyone else is treated Stingy.
-  const friends = s.mayor?.deputy?.friends || DEP().friends;
-  const forFriends = c => Object.entries(c.opinion || {}).reduce((t, [k, n]) => t + (k === 'all' ? friends : friends.includes(k) ? [k] : [])
-    .reduce((u, id) => u + (n < 0 || opinion(s, id) < M().fond + DEP().comfy ? n : 0), 0), 0);
+  // Each friend's line: the plain friends list keeps them Fond; standing orders set it per person.
+  const lineOf = id => { const t = targetOf(s, id); return t === 'none' ? null : t === 'notsour' ? M().sour : t === 'devoted' ? M().devoted : M().fond; };
+  const forFriends = c => Object.entries(c.opinion || {}).reduce((t, [k, n]) => t + (k === 'all' ? folkIds() : [k])
+    .reduce((u, id) => { const line = M().folk[id] ? lineOf(id) : null; return u + (line !== null && (n < 0 || opinion(s, id) < line + DEP().comfy) ? n : 0); }, 0), 0);
   opts.forEach(o => { o.friend = forFriends(e.choices[o.i]); });
   const score = { friends: o => o.friend * DEP().opinionGold * DEP().friendWeight * goldScale(s) - o.net, generous: o => o.good * 1e6 - o.net, stingy: o => -o.net * 1e3 + o.good, fair: o => o.good * DEP().opinionGold * goldScale(s) - o.net }[mode];
   return opts.reduce((a, b) => score(b) > score(a) ? b : a).i;

@@ -42,7 +42,7 @@ import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuildi
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
-import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend } from './mayor.js';
+import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
 import { straightPath } from './path.js';
 import { autoChoice, autoStep, enemyInSight } from './auto.js';
 
@@ -580,10 +580,20 @@ function townhallHtml() {
     }).join('') : '<p class="muted">Nothing on the desk.</p>');
   } else if (mayorTab === 'deputy') {
     const why = whyNotDeputy(s), mode = my.deputy?.mode || 'off';
-    body = my.deputy ? `<p class="small">Your deputy decides any business waiting each time you get home, the way you tell them to. They never leave you with less than ${dep.keep} gold, and anything they can't pay for waits for you.</p>
+    body = my.deputy ? `<p class="small">Your deputy decides any business waiting each time you get home, the way you tell them to. They never leave you with less than ${keepGold(s).toLocaleString()} gold, and anything they can't pay for waits for you.</p>
       ${Object.entries(dep.modes).map(([id, n]) => `<div class="quest ${mode === id ? 'ready' : ''}"><b>${esc(n)}</b>${mode === id ? ' <span class="good small">· chosen</span>' : ''}
         <p class="muted small">${esc(id === 'off' ? 'Your deputy leaves everything for you.' : dep.desc[id])}</p>${mode === id ? '' : `<button data-depmode="${id}">Choose</button>`}
-        ${id === 'friends' ? `<div class="chips">${Object.entries(M.folk).map(([fid, f]) => { const on = (my.deputy.friends || dep.friends).includes(fid); return `<button class="chip ${on ? 'on' : ''}" data-depfriend="${fid}" title="${esc(perkText(fid))}">${esc(f.name)}</button>`; }).join('')}</div><p class="muted small">Pick who counts as a friend. Hover a name to see what they give you.</p>` : ''}</div>`).join('')}`
+        ${id === 'friends' && hasAddon(s, 'orders') ? `<p class="muted small">Your standing orders, below, say who to look after.</p>` : ''}
+        ${id === 'friends' && !hasAddon(s, 'orders') ? `<div class="chips">${Object.entries(M.folk).map(([fid, f]) => { const on = (my.deputy.friends || dep.friends).includes(fid); return `<button class="chip ${on ? 'on' : ''}" data-depfriend="${fid}" title="${esc(perkText(fid))}">${esc(f.name)}</button>`; }).join('')}</div><p class="muted small">Pick who counts as a friend. Hover a name to see what they give you.</p>` : ''}</div>`).join('')}`
+        + `<h3>Add-ons</h3>${Object.entries(dep.addons).map(([aid, ad]) => {
+          if (!hasAddon(s, aid)) { const w = whyNotAddon(s, aid); return `<div class="quest ${w ? '' : 'ready'}"><b>${esc(ad.name)}</b> <span class="muted small">· ${esc(thingsText(ad.cost))}</span><p class="muted small">${esc(ad.desc)}</p><button data-depaddon="${aid}" ${w ? `disabled title="${esc(w)}"` : ''}>Buy</button></div>`; }
+          const sel = (what, key, val, opts) => `<select data-depset="${what}" data-depkey="${esc(key)}">${opts.map(([v, n]) => `<option value="${esc(String(v))}" ${String(v) === String(val) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+          let set = '';
+          if (aid === 'purse') set = `<p class="small">Always leave me ${sel('keepGold', '', keepGold(s), ad.options.map(v => [v, `${v.toLocaleString()} gold`]))}</p>`;
+          if (aid === 'stores') set = `<div class="depgrid">${businessThings().map(k => `<span class="small">${esc(mayorThing(k))}</span>${sel('reserve', k, reserveOf(s, k), ad.options.map(v => [v, v ? `keep ${v}` : 'spend it all']))}`).join('')}</div>`;
+          if (aid === 'orders') set = `<div class="depgrid">${Object.entries(M.folk).map(([fid, f]) => `<span class="small" title="${esc(perkText(fid))}">${esc(f.name)} <span class="muted">· ${esc(mood(mayorOpinion(s, fid)))}</span></span>${sel('target', fid, targetOf(s, fid), Object.entries(ad.targets))}`).join('')}</div>`;
+          return `<div class="quest"><b>${esc(ad.name)}</b><p class="muted small">${esc(ad.desc)}</p>${set}</div>`;
+        }).join('')}`
       : `<p class="small">The clerk knows someone: a sharp young deputy who'll deal with town business while you're out, as generously or as tightly as you like.</p>
         <div class="quest ${why ? '' : 'ready'}"><b>Hire a deputy</b><p class="small">Costs ${esc(thingsText(dep.cost))}. You've decided ${my.decided || 0} of the ${dep.after} pieces of business the clerk wants to see first.</p>
         <button data-hiredep="1" ${why ? `disabled title="${esc(why)}"` : ''}>Hire</button>${why ? `<p class="muted small">${esc(why)}</p>` : ''}</div>`;
@@ -968,7 +978,7 @@ function guideHtml() {
     + sec('Being mayor', [
       `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
       `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is picked at random and comes round again, and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
-      `Once you've decided ${D.mayor.deputy.after} pieces of business yourself, the clerk can find you a deputy. Tell them to be Generous, Fair or Stingy, or to Keep your friends happy (the people you pick, at Fond), and they'll deal with the queue each time you get home, which is handy while you're idling. They always leave you ${D.mayor.deputy.keep} gold.`,
+      `Once you've decided ${D.mayor.deputy.after} pieces of business yourself, the clerk can find you a deputy. Tell them to be Generous, Fair or Stingy, or to Keep your friends happy (the people you pick, at Fond), and they'll deal with the queue each time you get home, which is handy while you're idling. They always leave you ${D.mayor.deputy.keep} gold. Add-ons at the town hall let you set how much gold and how many of each supply they leave you, and a target mood for each person.`,
       `The Townsfolk tab shows what everyone thinks of you. At ${D.mayor.fond} someone is Fond, and their perk starts: Peg's potions get cheaper, Garrick adds XP, Sabine adds gold found and so on. At ${D.mayor.devoted} the perk is bigger. At ${D.mayor.sour} or below Peg and the smith charge you more. Opinions fade a little every trip home, so you have to keep at it. Widow Fenwick changes how fast.`,
     ])
     + sec('Building', [
@@ -1652,6 +1662,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.mytab) { mayorTab = b.dataset.mytab; renderPlace(); return; }
   if (b.dataset.decide) { const [qi, i] = b.dataset.decide.split(':').map(Number), r = mayorDecide(G.save, i, qi); if (r) { writeSave(G.save); sfx('coins'); refresh(r); } return; }
   if (b.dataset.hiredep) { if (hireDeputy(G.save)) { writeSave(G.save); sfx('coins'); refresh('The deputy takes the desk by the door and sharpens three pencils.'); } return; }
+  if (b.dataset.depaddon) { if (buyAddon(G.save, b.dataset.depaddon)) { writeSave(G.save); sfx('coins'); refresh(`${D.mayor.deputy.addons[b.dataset.depaddon].name}: done.`); } return; }
   if (b.dataset.depfriend) { toggleFriend(G.save, b.dataset.depfriend); writeSave(G.save); refresh(); return; }
   if (b.dataset.depmode) { G.save.mayor.deputy.mode = b.dataset.depmode; writeSave(G.save); refresh(); return; }
   if (b.dataset.hsel) {
@@ -2867,6 +2878,12 @@ $('modal').addEventListener('change', e => {
   if (v) c[sel.dataset.key] = v; else delete c[sel.dataset.key];
   if (!Object.keys(c).length) delete G.save.autoConds[sel.dataset.cond];
   writeSave(G.save); renderSettings();
+});
+
+// The deputy's settings at the town hall.
+$('modal').addEventListener('change', e => {
+  const sel = e.target.closest?.('select[data-depset]'); if (!sel) return;
+  setDeputy(G.save, sel.dataset.depset, sel.dataset.depkey, sel.value); writeSave(G.save); refresh();
 });
 
 // ---- boot ----
