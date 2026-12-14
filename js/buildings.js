@@ -48,7 +48,8 @@ const placeTiles = p => { const out = []; for (let dy = 0; dy < p.h; dy++) for (
 function fixedBlocks() {
   const T = town(), out = new Map();
   for (const p of T.places) for (const [x, y] of placeTiles(p)) out.set(`${x},${y}`, { kind: 'place', p });
-  for (const f of T.folk) for (const at of [f, f.greet].filter(Boolean)) out.set(`${at.x},${at.y}`, { kind: 'folk', f });
+  // Folk who live inside a room (Hilde, Peg, Ottilie) stand at room coordinates, not on the town map.
+  for (const f of T.folk) if (!f.room) for (const at of [f, f.greet].filter(Boolean)) out.set(`${at.x},${at.y}`, { kind: 'folk', f });
   if (T.gate) out.set(`${T.gate.x},${T.gate.y}`, { kind: 'gate' });
   return out;
 }
@@ -111,7 +112,7 @@ function reachable(s, nx, ny, skip, newId) {
   // Field buildings can be reached on a corner too (you can step diagonally), which leaves
   // room to pack workshops and movers together.
   const corner = tiles => tiles.some(([x, y]) => [-1, 0, 1].some(dx => [-1, 0, 1].some(dy => { const ax = x + dx, ay = y + dy; return (dx || dy) && ax >= 0 && ay >= 0 && ax < w && ay < h && seen[ay * w + ax]; })));
-  const wants = [...T.places.map(placeTiles), ...T.folk.flatMap(f => [[[f.x, f.y]], ...(f.greet ? [[[f.greet.x, f.greet.y]]] : [])]), ...(T.gate ? [[[T.gate.x, T.gate.y]]] : []),
+  const wants = [...T.places.map(placeTiles), ...T.folk.filter(f => !f.room).flatMap(f => [[[f.x, f.y]], ...(f.greet ? [[[f.greet.x, f.greet.y]]] : [])]), ...(T.gate ? [[[T.gate.x, T.gate.y]]] : []),
   ];
   const mine = [...others.filter(b => !handsOff(b.id)).map(b => [[b.x, b.y]]), ...(handsOff(skip?.id ?? newId) ? [] : [[[nx, ny]]])];
   return wants.every(touch) && mine.every(corner);

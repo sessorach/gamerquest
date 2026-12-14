@@ -3075,3 +3075,13 @@ The designer's list, all done:
   the way down to the fields, Agnes by the tavern, Widow Fenwick by the
   training hall and the town hall. Orrin and Ilse now stand by their own
   buildings, and nobody stands on a building's name any more.
+- **Town split in two (designer request).** Buildings you walk into are 2x2:
+  the tavern and the museum joined the cottage, market and training hall.
+  Landmarks you don't really use (observatory, graveyard, Chapterhouse,
+  library, chapel, Barracks, Card den, Old oak) sit in two rows along the top
+  of town, with their people beside them. Below a gap, everything you use
+  sits on the path: cottage, signpost, training hall, town hall, job board,
+  market, forge, workshop, museum (by the road out), tavern (by the pond),
+  Guild Hall. Fixed a bug on the way: townsfolk who live in a room (Hilde,
+  Peg, Ottilie) blocked town tiles at their room coordinates, which could
+  stop you building in the fields.

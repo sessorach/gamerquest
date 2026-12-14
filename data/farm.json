@@ -192,10 +192,7 @@
       "icon": "px:clockrod",
       "color": "#d0b070",
       "at": {
-        "tile": [
-          20.1,
-          13.0
-        ]
+        "tile": [21.1, 13.2]
       },
       "group": "farm"
     },
@@ -266,7 +263,7 @@
       "color": "#c09060",
       "at": {
         "place": "tavern",
-        "dx": 1.0,
+        "dx": 2.0,
         "dy": 0.1
       },
       "group": "errands"
@@ -278,7 +275,7 @@
       "color": "#b08050",
       "at": {
         "place": "museum",
-        "dx": 1.05,
+        "dx": 2.05,
         "dy": 0.45
       },
       "group": "errands"
