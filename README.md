@@ -172,6 +172,7 @@ full blow-by-blow is in the git history).
 - Gold sinks: roads, deeds, the enchanter, the smith and the wager box.
 
 ### Latest
+- **Mayor of Millbrook.** After Cinderdeep you're named mayor. The town hall gives you a piece of town business every few trips home, Crusader Kings-style: spend your own gold and supplies to keep people happy, or keep them and let the town grumble. Twelve townsfolk, four of them new, have opinion meters; the ones who like you give perks such as cheaper potions, longer meals or small run bonuses, and the ones who don't can make the market dearer.
 - **The Mint:** a workshop after the Underways that turns 3 Ingots into a bag
   of Coin every 4 floors, for the Shipping Bin to sell at 60 gold.
 - **39 new uniques**, 63 in all, with new powers: life leech, thorns, cleave,

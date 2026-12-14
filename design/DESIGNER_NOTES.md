@@ -3002,3 +3002,19 @@ The designer's list, all done:
   (loot bucket and gear stand: the paper doll, stats and stash, with drag to
   equip), Name and look (mirror), Gear sets (rack), Saved items (chest),
   Potions and supplies (shelf) and Creel and trophies (creel).
+- **Mayor of Millbrook (designer request).** On the first trip home after
+  clearing Cinderdeep, the council names you mayor. The town hall opens (one
+  tile across from the training hall) and four new townsfolk turn up who exist
+  for their opinion meters: Marla Tillwright (farmer, magic find), Agnes Wick
+  (chandler, crit), Pip (errand runner, dodge) and Widow Fenwick (gossip:
+  when she's Fond, opinions fade half as fast; Sour, twice as fast).
+  - Twelve people have an opinion of you from -100 to 100, fading 1 a trip
+    home. Fond (50) turns on a perk, Devoted (80) makes it bigger, Sour (-50)
+    turns Peg's and the smith's discounts into markups. Perks: potion and
+    gamble prices, meals lasting longer (Hilde), extra Fisher's Tokens, and
+    small run bonuses (supplies, Health, XP, gold, magic find, crit, dodge).
+  - Every 3 trips home the clerk has a piece of business: 18 events, each
+    with 2-3 choices (spend gold, supplies or potions to please someone, or
+    keep them and annoy someone). Left 4 trips, it's decided for you. Gold
+    costs scale with dungeons cleared. Every event comes up once before any
+    repeats. Numbers and text are in data/mayor.json.

@@ -7,6 +7,7 @@
 import { D } from './data.js';
 import { mealEffects, mealTrip } from './cooking.js';
 import { museumEffects } from './museum.js';
+import { mayorStats, mayorTrip } from './mayor.js';
 
 const B = () => D.buildings;
 export const defOf = id => B().buildings[id];
@@ -168,6 +169,7 @@ export function townEffects(s) {
   add(mealEffects(s));
   for (const f of s.fish?.wall || []) add(D.fishing?.catches[f.id]?.run);
   add(museumEffects(s)); // filled wings at the museum
+  add(mayorStats(s)); // townsfolk who like their mayor
   return e;
 }
 
@@ -251,6 +253,7 @@ export function townTrip(s) {
     }
   }
   lines.push(...mealTrip(s));
+  lines.push(...mayorTrip(s));
   return lines;
 }
 

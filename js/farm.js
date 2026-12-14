@@ -8,6 +8,7 @@ import { defOf, workOf, supplyName } from './buildings.js';
 import { factoryFloor, listText } from './factory.js';
 import { donateAll, museumOpen } from './museum.js';
 import { gamble, gamblePrice } from './smith.js';
+import { potionPrice } from './mayor.js';
 import { hasRod, fishOf, catchOne, claimChallenge } from './fishing.js';
 import { slotsFor, twoHanded, rarityRank, equipSlots, wornSet, tidySets } from './gear.js';
 
@@ -117,7 +118,8 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
     let n = 0, spent = 0;
     for (const [id, c] of Object.entries(D.items.consumables)) {
       const cap = D.tuning.potionCap?.[id] ?? 0;
-      while ((s.potions[id] || 0) < cap && s.gold >= c.price) { s.potions[id] = (s.potions[id] || 0) + 1; s.gold -= c.price; n++; spent += c.price; }
+      const pr = potionPrice(s, id);
+      while ((s.potions[id] || 0) < cap && s.gold >= pr) { s.potions[id] = (s.potions[id] || 0) + 1; s.gold -= pr; n++; spent += pr; }
     }
     if (n) out.push(`The order bell rang, and Peg sent up ${n} potions and scrolls for ${spent} gold.`);
   }

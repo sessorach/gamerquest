@@ -42,6 +42,7 @@ import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuildi
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
+import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice } from './mayor.js';
 import { straightPath } from './path.js';
 import { autoChoice, autoStep, enemyInSight } from './auto.js';
 
@@ -206,10 +207,10 @@ function roomCase(t, c, confirm) {
 }
 // Peg's shelves: walking into one buys one.
 function buyOne(id) {
-  const s = G.save, c = D.items.consumables[id], have = s.potions[id] || 0;
-  if (s.gold < c.price) { sfx('error'); return `${c.price} gold each, and you've got ${s.gold}. You have ${have}.`; }
-  s.gold -= c.price; s.potions[id] = have + 1; writeSave(s); sfx('coins');
-  return `Bought one for ${c.price} gold. You have ${have + 1}, and you carry ${potionCap(id)} into a dungeon.`;
+  const s = G.save, pr = potionPrice(s, id), have = s.potions[id] || 0;
+  if (s.gold < pr) { sfx('error'); return `${pr} gold each, and you've got ${s.gold}. You have ${have}.`; }
+  s.gold -= pr; s.potions[id] = have + 1; writeSave(s); sfx('coins');
+  return `Bought one for ${pr} gold. You have ${have + 1}, and you carry ${potionCap(id)} into a dungeon.`;
 }
 
 // Banners and a save after donating, from the museum page or a case.
@@ -363,7 +364,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, plot: plotHtml, chores: choresHtml, bin: binHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, plot: plotHtml, chores: choresHtml, bin: binHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) && !p.only ? 'page' : '';
@@ -429,7 +430,7 @@ function shopHtml() {
   return `${Object.entries(cons).map(([id, c]) => `
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span>
       <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}, carry ${potionCap(id)}</span></span>
-      <button data-buy="${esc(id)}" ${s.gold < c.price ? 'disabled' : ''}>Buy · ${c.price}g</button></div>`).join('')}
+      <button data-buy="${esc(id)}" ${s.gold < potionPrice(s, id) ? 'disabled' : ''}>Buy · ${potionPrice(s, id)}g</button></div>`).join('')}
     <p class="muted small">You can carry ${Object.keys(cons).map(id => `${potionCap(id)} ${cons[id].name}${potionCap(id) === 1 ? '' : 's'}`).join(', ')} into a dungeon, and any more wait in your cottage to top you up each time you set out. Potions you bring along stay yours even if you fall. Anything you pick up on a run only counts once it's home, gold and gear and quest items alike, and an Escape Scroll gets you there early as long as nothing's looking at you when you read it. Gear is sold from the stash in your cottage.</p>`;
 }
 
@@ -553,6 +554,45 @@ function museumHtml() {
 }
 
 // The Fisher's page: his milestones, this week's challenge and his token shop.
+// The town hall, once you're mayor: the business waiting, what everyone thinks of you, and what you've decided.
+let mayorTab = 'business';
+function townhallHtml() {
+  const s = G.save, my = s.mayor, M = D.mayor;
+  if (!my) return '<p class="muted">The clerk looks up, then back down. You\'re not the mayor.</p>';
+  const tabs = [['business', `Business${my.event ? ' (1)' : ''}`], ['folk', 'Townsfolk'], ['ledger', 'Ledger']];
+  const who = k => k === 'all' ? 'everyone' : M.folk[k]?.name || k;
+  const opText = o => Object.entries(o || {}).map(([k, n]) => `<span class="${n > 0 ? 'good' : 'bad'}">${esc(who(k))} ${n > 0 ? '+' : ''}${n}</span>`).join(', ');
+  let body = '';
+  if (mayorTab === 'business') {
+    const e = my.event && eventDef(my.event.id);
+    if (!e) body = `<p class="muted">Nothing on the desk. The clerk says something will turn up within ${Math.max(1, my.next - (s.trips || 0))} trip${my.next - (s.trips || 0) === 1 ? '' : 's'} home. Something always does.</p>`;
+    else {
+      const left = M.expires - ((s.trips || 0) - my.event.since);
+      body = `<h3>${esc(e.title)} <span class="muted">· decided for you in ${left} trip${left === 1 ? '' : 's'} home</span></h3><p>${esc(e.text)}</p>
+        <div class="quests">${e.choices.map((c, i) => {
+          const cost = mayorCost(s, c), gain = mayorGain(s, c), ok = mayorCanPay(s, cost);
+          return `<div class="quest ${ok ? 'ready' : ''}"><b>${esc(c.label)}</b>
+            <p class="small">${Object.keys(cost).length ? `Costs ${esc(thingsText(cost))}. ` : 'Costs nothing. '}${Object.keys(gain).length ? `You get ${esc(thingsText(gain))}. ` : ''}</p>
+            <p class="small">${opText(c.opinion) || '<span class="muted">Nobody minds either way.</span>'}</p>
+            <button data-decide="${i}" ${ok ? '' : 'disabled title="You can\'t pay for that."'}>Do it</button></div>`;
+        }).join('')}</div>
+        <p class="muted small">Leave it, and it goes like this: ${esc(e.ignore.result)} (${opText(e.ignore.opinion)})</p>`;
+    }
+  } else if (mayorTab === 'folk') {
+    body = `<p class="small">The town's mood: <b>${esc(mood(townMood(s)))}</b>. Opinions fade back towards nothing by ${M.drift} a trip home. At ${M.fond} someone is Fond and their perk starts; at ${M.devoted}, Devoted, and it's bigger. At ${M.sour} or below they're Sour, and price perks turn into markups.</p>
+      ${Object.entries(M.folk).map(([id, f]) => {
+        const o = mayorOpinion(s, id), v = perkValue(s, id), on = v > 0 || (f.perk?.gossip && o >= M.fond), bad = v < 0 || (f.perk?.gossip && o <= M.sour);
+        return `<div class="row"><span class="grow"><b>${esc(f.name)}</b> <span class="muted small">· ${esc(f.role)}</span><br>
+          <span class="small ${on ? 'good' : bad ? 'bad' : 'muted'}">${esc(perkText(id))}</span></span>
+          <span class="opin"><span class="fbar"><i style="width:${Math.round((o + 100) / 2)}%"></i></span><span class="small">${esc(mood(o))} (${o > 0 ? '+' : ''}${o})</span></span></div>`;
+      }).join('')}`;
+  } else {
+    const log = [...(my.log || [])].reverse();
+    body = log.length ? log.map(l => { const e = eventDef(l.id); return `<div class="row small"><span class="muted">Trip ${l.trip}</span>&nbsp;<b>${esc(e?.title || l.id)}</b>: ${esc(l.choice < 0 ? 'left it' : e?.choices[l.choice]?.label || '')}</div>`; }).join('') : '<p class="muted">Nothing decided yet.</p>';
+  }
+  return `<div class="chips tabs">${tabs.map(([id, n]) => `<button class="chip ${mayorTab === id ? 'on' : ''}" data-mytab="${id}">${esc(n)}</button>`).join('')}</div><div class="tabbody">${body}</div>`;
+}
+
 function fisherHtml() {
   const s = G.save, f = fishOf(s), c = challenge(s), m = nextMilestone(s), left = challengeLeft(s);
   const reward = [`${c.tokens} token${c.tokens > 1 ? 's' : ''}`, `${c.gold} gold`].concat(c.fish ? `${c.fish} Fish` : []).join(', ');
@@ -916,6 +956,11 @@ function guideHtml() {
       `Everything in the fields runs on the same clock: one tick for every dungeon floor you clear. Gardens, coops and workshops keep what they make in their own store, and a ! over a building means there's something to take. Walk in to take it.`,
       `Workshops turn one supply into another: the Mill grinds Wheat into Flour, the Bakery bakes Flour into Bread, the Sawmill saws Timber into Planks, the Smelter melts Ore into Ingots, the Apothecary brews Herbs into Health Potions and the Still makes Mana Potions. After the Underways, the Mint strikes Ingots into Coin, which is only good for selling: point it at a Shipping Bin and ring it with Money Changers for a steady trickle of gold. Every building that handles goods has an input and an output, shown by the little bars along its bottom: blue for what's waiting to go in, orange for what's waiting to come out. A workshop only works on what's in its input, so walk in with the goods to load it (a ? means it's empty), and walk in again to take what it made. Or let the farm do it. Anything that makes goods (a Thresher, a workshop, a garden or coop) faces a way, shown by its small orange arrow, and each floor it puts what it made into the building it faces, if that building takes it. Press R, or Turn, to aim one while you place it or after you've picked it. A Thresher picks ripe crops from the plots around it and replants them. A Hopper takes from the building behind it and puts into the one in front, a step a floor, so it can empty a crate or a crab pot. A Long Arm does the same over a gap of one tile. A Wooden Chute slides whatever's put into it along to the building it faces, so a line of chutes carries goods across the field. You can set a Hopper or Long Arm to carry one kind of thing only, and set any building that makes goods to hold its output, so you can keep a stack of Flour instead of baking it all. A Big Chest holds 150 things. Some workshops need two or three things, so that's where chains meet: the Toolworks wants Planks and Ingots, and the Pie Oven wants Flour, Eggs and Preserves. The farm isn't optional for long. From the Grove on, Tobin's work needs something the farm makes as well as a dungeon supply: Planks, then Tools, then from the Bastion on a new good from each dungeon's own workshop (Fittings, Bricks, Lenses, Cold Stores, Restored Relics, Void Ingots). Each of those workshops opens when you clear its dungeon. The bigger plots of land come at the Grove, Cinderdeep and the Fen. A chain ends in a Storage Crate, for you to empty, a Storehouse, which sends goods straight to your supplies, or a Shipping Bin, which sells them. Plots round a Thresher facing a Mill, facing a Bakery, facing a Bin, makes gold while you're away. Take down a building with goods in it and they go to your supplies. Hold one, pick one or point at one in build mode and the tiles it reaches light up: blue for what it picks or takes from, orange for where it puts things, green for what a helper makes work better. Movers and helpers like Wells don't need you to reach them, and anything else can be reached on a corner, so you can pack a chain tight. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
       `Tobin also makes gadgets for a cabinet in your cottage. Each one gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting hatches sell gear you've brought home that's no better than what you have equipped. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk into the cabinet to switch gadgets on or off.`])
+    + sec('Being mayor', [
+      `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a piece of business for you, marked with a ! over the town hall.`,
+      `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Leave it ${D.mayor.expires} trips and it's decided for you, rarely well. Gold costs grow with the dungeons you've cleared.`,
+      `The Townsfolk tab shows what everyone thinks of you. At ${D.mayor.fond} someone is Fond, and their perk starts: Peg's potions get cheaper, Garrick adds XP, Sabine adds gold found and so on. At ${D.mayor.devoted} the perk is bigger. At ${D.mayor.sour} or below Peg and the smith charge you more. Opinions fade a little every trip home, so you have to keep at it. Widow Fenwick changes how fast.`,
+    ])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
       `Tobin's workshop has four tabs of things to build. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has new fields and the like, and Your cottage has storage, sorting, gear sets and gadgets. Each tab only shows what you can get the supplies for now; a line at the bottom says how many more ideas he has for later. A green edge marks anything you can afford right now, and once something's built it moves to the Built tab.`,
@@ -1532,8 +1577,8 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.btab) { boardTab = b.dataset.btab; renderPlace(); return; }
   if (b.dataset.accept) { accept(G.save, b.dataset.accept); writeSave(G.save); refresh(); return; }
   if (b.dataset.buy) {
-    const c = D.items.consumables[b.dataset.buy];
-    if (G.save.gold >= c.price) { G.save.gold -= c.price; G.save.potions[b.dataset.buy] = (G.save.potions[b.dataset.buy] || 0) + 1; writeSave(G.save); }
+    const pr = potionPrice(G.save, b.dataset.buy);
+    if (G.save.gold >= pr) { G.save.gold -= pr; G.save.potions[b.dataset.buy] = (G.save.potions[b.dataset.buy] || 0) + 1; writeSave(G.save); }
     refresh();
     return;
   }
@@ -1594,6 +1639,8 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.htab) { hallTab = b.dataset.htab; renderPlace(); return; }
   if (b.dataset.ctab) { carpTab = b.dataset.ctab; renderPlace(); return; }
   if (b.dataset.mktab) { marketTab = b.dataset.mktab; renderPlace(); return; }
+  if (b.dataset.mytab) { mayorTab = b.dataset.mytab; renderPlace(); return; }
+  if (b.dataset.decide) { const r = mayorDecide(G.save, +b.dataset.decide); if (r) { writeSave(G.save); sfx('coins'); refresh(r); } return; }
   if (b.dataset.hsel) {
     if (b.classList.contains('sitem')) { stashClick(b.dataset.hsel); return; }
     homeSel = homeSel === b.dataset.hsel ? null : b.dataset.hsel; renderPlace();

@@ -43,6 +43,19 @@
   ],
   "places": [
     {
+      "id": "townhall",
+      "name": "Town Hall",
+      "x": 14,
+      "y": 8,
+      "w": 1,
+      "h": 1,
+      "sprite": [7, 19],
+      "color": "#d0a070",
+      "blurb": "Millbrook's town hall: one room, one desk and a clerk who has been waiting years for someone to sign things.",
+      "mayor": true,
+      "unbuilt": "The old council house. It's been shuttered since the last mayor left in a hurry."
+    },
+    {
       "id": "home",
       "name": "Your cottage",
       "x": 3,
@@ -368,6 +381,42 @@
     "color": "#e0b060"
   },
   "folk": [
+    {
+      "x": 6,
+      "y": 1,
+      "sprite": [26, 1],
+      "color": "#a0c070",
+      "name": "Marla Tillwright",
+      "afterClear": "cinderdeep",
+      "lines": ["The east fields grow turnips and complaints. Mostly turnips.", "If you're the mayor, you can tell the crows to leave. Nobody else has managed it."]
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "sprite": [27, 1],
+      "color": "#e0c080",
+      "name": "Agnes Wick",
+      "afterClear": "cinderdeep",
+      "lines": ["Candles, lamp oil, wax for your boots. If it burns or shines, it's mine.", "The lamplighter is me. I also make the lamps. It's a small town."]
+    },
+    {
+      "x": 16,
+      "y": 9,
+      "sprite": [24, 2],
+      "color": "#c0b0a0",
+      "name": "Pip",
+      "afterClear": "cinderdeep",
+      "lines": ["Need something carried? A copper a trip. Two if it's heavy. Three if it's alive.", "I'm not lazy, I'm between errands."]
+    },
+    {
+      "x": 26,
+      "y": 9,
+      "sprite": [25, 2],
+      "color": "#b090b0",
+      "name": "Widow Fenwick",
+      "afterClear": "cinderdeep",
+      "lines": ["I don't gossip. I simply know things, and sometimes I mention them.", "Garrick owes Sabine eleven gold. You didn't hear it from me."]
+    },
     {
       "x": 17,
       "y": 6,

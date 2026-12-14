@@ -3,6 +3,7 @@
 // drop. A fixed price per item level, so it's a steady way to burn gold on the
 // slot you care about. Numbers live in data/town.json under "smith".
 import { D } from './data.js';
+import { priceMult } from './mayor.js';
 import { makeItem, rerollAffix, affixLine } from './gear.js';
 
 const S = () => D.town.smith;
@@ -16,7 +17,7 @@ export function smithIlvl(s) {
   return best;
 }
 
-export const gamblePrice = s => Math.round(S().base + S().perIlvl * smithIlvl(s));
+export const gamblePrice = s => Math.round((S().base + S().perIlvl * smithIlvl(s)) * priceMult(s, 'gamble'));
 
 // A message for the player, or null if it couldn't be done. What you got goes
 // to your cottage, and s.smithLast remembers it so the market can show it.

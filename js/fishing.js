@@ -6,6 +6,7 @@
 // Saves keep s.fish: { total, junk, counts, best, got, creel: [{ id, lb, uid }], wall: [same] }.
 import { D } from './data.js';
 import { makeUnique } from './gear.js';
+import { tokenBonus } from './mayor.js';
 
 const F = () => D.fishing;
 export function fishOf(s) {
@@ -172,7 +173,7 @@ function challengeTick(s, out) {
 export function claimChallenge(s, rnd = Math.random) {
   const f = fishOf(s), c = f.challenge;
   if (!c?.done) return null;
-  f.tokens = (f.tokens || 0) + c.tokens; s.gold += c.gold;
+  f.tokens = (f.tokens || 0) + c.tokens + tokenBonus(s); s.gold += c.gold;
   if (c.fish) (s.supplies ||= {}).fish = (s.supplies.fish || 0) + c.fish;
   f.challenges = (f.challenges || 0) + 1;
   f.challenge = newChallenge(s, rnd);

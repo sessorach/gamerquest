@@ -4,6 +4,7 @@
 // ingredients. One meal at a time, two once Tobin builds the kitchen.
 // Saves keep s.meals: [{ id, runs }], and s.mealKeep: { id: true }.
 import { D } from './data.js';
+import { mealBonus } from './mayor.js';
 
 const C = () => D.cooking;
 const has = (s, id) => !!s.upgrades?.includes(id);
@@ -15,7 +16,7 @@ export const menu = s => Object.entries(C().meals).filter(([, m]) => !m.needs ||
 const defOf = x => x.run ? x : mealOf(x.id);
 export const activeMeals = s => (s.meals || []).filter(m => m.runs > 0 && defOf(m));
 // The Smokehouse makes every meal last longer.
-export const extraRuns = s => (s.buildings || []).reduce((n, b) => n + (D.buildings.buildings[b.id]?.mealRuns || 0), 0);
+export const extraRuns = s => (s.buildings || []).reduce((n, b) => n + (D.buildings.buildings[b.id]?.mealRuns || 0), 0) + mealBonus(s);
 export const canPay = (s, cost) => Object.entries(cost).every(([k, n]) => k === 'gold' ? s.gold >= n : (s.supplies?.[k] || 0) >= n);
 const pay = (s, cost) => { for (const [k, n] of Object.entries(cost)) { if (k === 'gold') s.gold -= n; else s.supplies[k] -= n; } };
 
