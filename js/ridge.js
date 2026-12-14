@@ -65,26 +65,31 @@ export function statsOf(c) {
 }
 
 // ---- a map ----
-// The path, in order, from S to E: each step goes to the one path tile next to it it hasn't been on.
-export function pathOf(m) {
-  const g = m.grid, at = (x, y) => g[y]?.[x];
-  let sx, sy; g.forEach((r, y) => { const x = r.indexOf('S'); if (x >= 0) { sx = x; sy = y; } });
-  const out = [[sx, sy]], seen = new Set([`${sx},${sy}`]);
-  for (;;) {
-    const [x, y] = out[out.length - 1];
-    if (at(x, y) === 'E') return out;
-    const nx = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [x + dx, y + dy])
-      .find(([a, b]) => !seen.has(`${a},${b}`) && ['=', 'E'].includes(at(a, b)));
-    if (!nx) return out;
-    seen.add(`${nx[0]},${nx[1]}`); out.push(nx);
-  }
+// A map is drawn from its routes (corner to corner) and its pads. Each route is
+// a track from an entrance to the barn; two routes can share their last stretch.
+const tilesOf = route => { const out = [];
+  for (let i = 0; i + 1 < route.length; i++) { let [x, y] = route[i]; const [tx, ty] = route[i + 1];
+    while (x !== tx || y !== ty) { if (!out.length || out.at(-1)[0] !== x || out.at(-1)[1] !== y) out.push([x, y]); x += Math.sign(tx - x); y += Math.sign(ty - y); } }
+  out.push(route.at(-1)); return out; };
+const cache = new Map();
+export function pathsOf(m) { if (!cache.has(m.id + ':p')) cache.set(m.id + ':p', m.routes.map(tilesOf)); return cache.get(m.id + ':p'); }
+export const pathOf = m => pathsOf(m)[0];
+export const padsOf = m => m.pads;
+export function gridOf(m) {
+  const k = m.id + ':g'; if (cache.has(k)) return cache.get(k);
+  const [w, h] = m.size, g = Array.from({ length: h }, () => Array(w).fill('#'));
+  for (const p of pathsOf(m)) for (const [x, y] of p) g[y][x] = '=';
+  for (const [x, y] of m.tunnel || []) g[y][x] = 't';
+  for (const p of pathsOf(m)) { g[p[0][1]][p[0][0]] = 'S'; g[p.at(-1)[1]][p.at(-1)[0]] = 'E'; }
+  for (const [x, y] of m.pads) g[y][x] = 'o';
+  const out = g.map(r => r.join('')); cache.set(k, out); return out;
 }
-export const padsOf = m => m.grid.flatMap((r, y) => [...r].map((ch, x) => ch === 'o' ? [x, y] : null).filter(Boolean));
+const hidden = (m, t) => (m.tunnel || []).some(([x, y]) => x === t[0] && y === t[1]);
 
 // A fight: plain data, moved on a tick at a time.
 export function newFight(m, placed, s, L = 0) {
   const earn = s ? Object.values(placed).reduce((t, i) => t + (statsOf(ridgeOf(s).towers[i] || { type: 'archer', lvl: 0 }).earn || 0), 0) : 0;
-  return { map: m.id, lvl: L, path: pathOf(m), placed: { ...placed }, wave: 0, queue: [], gobs: [], lives: R().lives, leaks: 0, held: 0,
+  return { map: m.id, lvl: L, paths: pathsOf(m), next: 0, placed: { ...placed }, wave: 0, queue: [], gobs: [], lives: R().lives, leaks: 0, held: 0,
     tick: 0, cool: {}, shots: [], done: false, won: false, gap: 0, earn };
 }
 function waveQueue(m, L, w) { const q = []; for (const [k, n] of Object.entries(m.levels[L].waves[w])) for (let i = 0; i < n; i++) q.push(k);
@@ -93,20 +98,20 @@ const cheb = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
 const spawn = (m, L, k, pos = 0) => { const hp = Math.round(R().goblins[k].hp * m.levels[L].hp); return { k, hp, max: hp, pos, psn: 0, pt: 0, stun: 0 }; };
 export function step(s, f) {
   if (f.done) return f;
-  const m = mapDef(f.map), G = R().goblins, end = f.path.length - 1;
+  const m = mapDef(f.map), G = R().goblins;
   f.tick++; f.shots = [];
   if (!f.queue.length && !f.gobs.length) {
     if (f.started) { f.held++; if (f.wave >= m.levels[f.lvl].waves.length) { f.done = true; f.won = f.lives > 0; return f; } }
     f.queue = waveQueue(m, f.lvl, f.wave++); f.started = true; f.gap = 0;
   }
-  if (f.queue.length && f.gap-- <= 0) { f.gobs.push(spawn(m, f.lvl, f.queue.shift())); f.gap = 1; }
-  const tileOf = g => f.path[Math.min(end, Math.floor(g.pos))];
+  if (f.queue.length && f.gap-- <= 0) { const g = spawn(m, f.lvl, f.queue.shift()); g.pi = f.next++ % f.paths.length; f.gobs.push(g); f.gap = 1; }
+  const endOf = g => f.paths[g.pi || 0].length - 1, tileOf = g => f.paths[g.pi || 0][Math.min(endOf(g), Math.floor(g.pos))];
   const towers = Object.entries(f.placed).map(([pad, i]) => { const c = ridgeOf(s).towers[i]; return c && { pad, at: pad.split(',').map(Number), st: statsOf(c) }; }).filter(Boolean);
   // Lanterns show up sneaks; banners lift the towers next to them.
   const lit = new Map();
   for (const t of towers) if (t.st.reveal) for (const g of f.gobs) if (cheb(t.at, tileOf(g)) <= t.st.range) lit.set(g, Math.max(lit.get(g) || 0, t.st.boost || 0));
   const lift = t => 1 + Math.max(0, ...towers.filter(b => b.st.aura && b !== t && cheb(b.at, t.at) <= b.st.range).map(b => b.st.aura));
-  const seen = g => !G[g.k].sneak || lit.has(g);
+  const seen = g => !hidden(m, tileOf(g)) && (!G[g.k].sneak || lit.has(g));
   const hurt = (g, n, pierce) => { g.hp -= Math.max(1, Math.round((n - (pierce ? 0 : G[g.k].armour || 0)) * (1 + (lit.get(g) || 0)))); };
   const slow = new Map();
   for (const t of towers) {
@@ -131,10 +136,10 @@ export function step(s, f) {
   for (const g of f.gobs) if (g.pt > 0 && g.hp > 0) { g.hp -= g.psn; g.pt--; }
   if (f.tick % 4 === 0) for (const sh of f.gobs) if (G[sh.k].heal && sh.hp > 0) for (const g of f.gobs) if (g.hp > 0 && Math.abs(g.pos - sh.pos) <= 1.5) g.hp = Math.min(g.max, g.hp + G[sh.k].heal);
   const born = [];
-  for (const g of f.gobs) if (g.hp <= 0 && G[g.k].splits) for (const [k, n] of Object.entries(G[g.k].splits)) for (let i = 0; i < n; i++) born.push(spawn(m, f.lvl, k, Math.max(0, g.pos - i * 0.3)));
+  for (const g of f.gobs) if (g.hp <= 0 && G[g.k].splits) for (const [k, n] of Object.entries(G[g.k].splits)) for (let i = 0; i < n; i++) born.push({ ...spawn(m, f.lvl, k, Math.max(0, g.pos - i * 0.3)), pi: g.pi });
   f.gobs = f.gobs.filter(g => g.hp > 0).concat(born);
   for (const g of f.gobs) { if (g.stun > 0) { g.stun--; continue; } g.pos += G[g.k].speed * 0.5 * (1 - (slow.get(g) || 0)); }
-  for (const g of f.gobs) if (g.pos >= end) { g.hp = 0; f.leaks++; f.lives -= g.k === 'chief' ? 3 : 1; }
+  for (const g of f.gobs) if (g.pos >= endOf(g)) { g.hp = 0; f.leaks++; f.lives -= g.k === 'chief' ? 3 : 1; }
   f.gobs = f.gobs.filter(g => g.hp > 0);
   if (f.lives <= 0) { f.lives = 0; f.done = true; f.won = false; }
   return f;

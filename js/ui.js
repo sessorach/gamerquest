@@ -42,7 +42,7 @@ import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuildi
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
-import { ridgeOf as rgOf, mapDef as rgMapDef, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, step as rgStep, settle as rgSettle, buyWatch as rgBuyWatch, watchPays as rgWatchPays } from './ridge.js';
+import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, step as rgStep, settle as rgSettle, buyWatch as rgBuyWatch, watchPays as rgWatchPays } from './ridge.js';
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
 import { straightPath } from './path.js';
 import { autoChoice, autoStep, enemyInSight } from './auto.js';
@@ -2910,13 +2910,13 @@ const rgCanPay = (s, c) => mayorCanPay(s, c), rgThings = o => thingsText(o), rgT
 const rgIcon = (sp, color, cls = 'rgi') => { const u = iconURL(sp, color); return u ? `<img class="${cls}" src="${u}" alt="">` : ''; };
 function ridgeBoard() {
   const F = rgFight, m = rgMapDef(F.map), f = F.f, r = rgOf(G.save);
-  const gob = new Map(); if (f) for (const g of f.gobs) { const t = f.path[Math.min(f.path.length - 1, Math.floor(g.pos))]; gob.set(t.join(','), g); }
+  const grid = rgGridOf(m), gob = new Map(); if (f) for (const g of f.gobs) { const p = f.paths[g.pi || 0], t = p[Math.min(p.length - 1, Math.floor(g.pos))]; gob.set(t.join(','), g); }
   const shot = new Set(f ? f.shots.map(([, b]) => b.join(',')) : []);
-  return `<div class="rgrid" style="grid-template-columns:repeat(${m.grid[0].length},34px)">${m.grid.flatMap((row, y) => [...row].map((ch, x) => {
+  return `<div class="rgrid" style="grid-template-columns:repeat(${grid[0].length},34px)">${grid.flatMap((row, y) => [...row].map((ch, x) => {
     const k = `${x},${y}`, g = gob.get(k), ti = F.placed[k];
-    const inner = g ? rgIcon(D.ridge.goblins[g.k].sprite, D.ridge.goblins[g.k].color) + `<i class="rghp" style="width:${Math.round(100 * g.hp / g.max)}%"></i>`
+    const inner = g && ch !== 't' ? rgIcon(D.ridge.goblins[g.k].sprite, D.ridge.goblins[g.k].color) + `<i class="rghp" style="width:${Math.round(100 * g.hp / g.max)}%"></i>`
       : ti != null ? rgIcon(D.ridge.towers[r.towers[ti].type].sprite, D.ridge.towers[r.towers[ti].type].color) : ch === 'S' ? '<span class="muted">⇢</span>' : ch === 'E' ? '<span class="bad">⌂</span>' : '';
-    const cls = ch === 'o' ? 'pad' : '=SE'.includes(ch) ? 'path' : 'rock';
+    const cls = ch === 'o' ? 'pad' : ch === 't' ? 'path tunnel' : '=SE'.includes(ch) ? 'path' : 'rock';
     return ch === 'o' && !f ? `<button class="rc ${cls}" data-rgpad="${k}" title="${ti != null ? 'Click to take it back' : 'A stone pad: place a tower here'}">${inner}</button>`
       : `<span class="rc ${cls}${shot.has(k) ? ' hit' : ''}">${inner}</span>`; })).join('')}</div>`;
 }
@@ -2962,7 +2962,7 @@ function ridgeHtml() {
   if (rgFight) {
     const F = rgFight, m = rgMapDef(F.map), used = new Set(Object.values(F.placed));
     const list = r.towers.map((c, i) => `<button class="rgpick ${F.sel === i ? 'on' : ''}" data-rgsel="${i}" ${F.f || used.has(i) ? 'disabled' : ''}>${towerLine(c, i)}${used.has(i) ? ' <span class="good small">placed</span>' : ''}</button>`).join('') || '<p class="muted">You don\'t own any towers yet. Buy some on the Towers tab.</p>';
-    return `${tabs}<h3>${esc(m.name)}, level ${F.lvl + 1} <span class="muted small">room for ${m.limit} towers · ${m.levels[F.lvl].waves.length} waves · pays ${esc(m.levels[F.lvl].pays.map(k => rgThing(k)).join(', '))}</span></h3>
+    return `${tabs}<h3>${esc(m.name)}, level ${F.lvl + 1} <span class="muted small">room for ${m.limit} towers · ${m.levels[F.lvl].waves.length} waves · pays ${esc(m.levels[F.lvl].pays.map(k => rgThing(k)).join(', '))}</span></h3><p class="muted small">${esc(m.feature || '')}</p>
       <div class="rgwrap"><div><div id="rgboard">${ridgeBoard()}</div><div id="rgstatus">${ridgeStatus()}</div>
       <p>${!F.f ? '<button data-rggo="1" class="good">Send them up the hill</button> ' : ''}<button data-rgfast="1" class="${rgFast ? 'on' : ''}" title="Plays the fight at three times the speed">Fast ${rgFast ? 'on' : 'off'}</button> ${!F.f || F.f.done ? '<button data-rgback="1">Back to the maps</button>' : ''}${F.f?.done ? ` <button data-rgmap="${esc(m.id)}:${F.lvl}">Try again (same layout)</button>` : ''}${F.f?.done && F.f.won && F.lvl + 1 < m.levels.length && rgLevelOpen(G.save, m, F.lvl + 1) ? ` <button class="good" data-rgmap="${esc(m.id)}:${F.lvl + 1}">Level ${F.lvl + 2}</button>` : ''}</p></div>
       <div class="rglist"><h3>Your towers</h3>${list}</div></div>`;
@@ -2987,7 +2987,7 @@ function ridgeHtml() {
     const lv = m.levels.map((l, L) => { const why = rgWhyShut(s, m, L), clean = r.clean[`${m.id}:${L}`];
       return why ? `<span class="muted small" title="Opens ${esc(why)}">Level ${L + 1}: ${esc(why)}</span>`
         : `<button data-rgmap="${m.id}:${L}" title="Pays ${esc(l.pays.map(k => rgThing(k)).join(', '))}">Level ${L + 1} ${L <= b ? (clean ? '★★' : '★☆') : '☆☆'}</button>`; }).join(' ');
-    return `<li><b>${esc(m.name)}</b> <span class="muted small">room for ${m.limit} towers</span><br>${lv}</li>`; }).join('');
+    return `<li><b>${esc(m.name)}</b> <span class="muted small">room for ${m.limit} towers · ${esc(m.feature || '')}</span><br>${lv}</li>`; }).join('');
   return `${tabs}<p class="muted">Pick a map and a level, put your towers on its pads, and send the goblins up. Losing costs nothing: try another layout. Each level pays more kinds of supplies than the one before, and holding it (★) and holding it with nothing through (★★) each pay a bonus the first time.</p><ul class="plain rgmaps">${maps}</ul>`;
 }
 

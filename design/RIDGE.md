@@ -19,6 +19,14 @@ A side game off the east edge of town, open after Greyvein Mine. Goblins come do
 - **The ridge watch** (a lookout you hire there) holds one map at your best level. Every 10 floors you clear it pays that level's supplies, 25% more if you held it clean. It's a trickle for the farm, never the fastest route.
 - **Fast button** plays a fight at three times the speed. "Try again" keeps your layout.
 
+## The maps (hand-designed, one feature each)
+- **Sheep Lane, the hairpin:** out along one straight and back along another, so towers between them get two goes at every goblin.
+- **The Stile, the spiral:** the track winds in to a barn in the middle, so towers on the hill inside see two or three laps.
+- **Badger Hollow, two tracks:** goblins come from two sides (alternating) and join at the hollow. Towers at the join cover both; the far ends need watching too.
+- **The Gap, the tunnel:** the middle run passes under the cliff, where no tower can see a goblin. Long straights either side suit the trebuchet.
+
+Maps are stored as routes (corner to corner) and pad lists in `data/ridge.json`; the grid is drawn from them.
+
 ## Towers (genre staples, our own take)
 Slinger (cheap, fast, short), Archer post (long, hits flyers), Honey pot (slows), Bolt thrower (ignores armour), Sheepdog kennel (knocks back, three times per goblin), Lantern post (reveals sneaks; later they take extra damage), Bee skep (poison through armour, hits flyers), Scarecrow (scares still, then the goblin shrugs off the next fright for a moment), War banner (support: +damage to towers near it), Trebuchet (long-range blast, can't hit flyers), Toll hut (no fighting, more pay per wave), Fire brazier (hits everything near it), Frost bell (Frostfang: chips and slows everything near it, flyers too), Storm rod (Spire: lightning that chains to more goblins, through armour).
 

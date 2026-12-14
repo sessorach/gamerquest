@@ -173,6 +173,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Ridge maps hand-designed (designer agreed).** Sheep Lane is a hairpin, The Stile a spiral to a barn in the middle, Badger Hollow two tracks that join, and The Gap has a tunnel no tower can see into. Maps are now routes plus pads; toughness retuned by simulation.
+
 - **Ridge maps rework (designer's plan).** Four maps that each last several dungeons, four levels each, opening Greyvein through the Hollow Gate. Tower room runs 6, 10, 15, 20. Later levels pay from a wider range of supplies, covering everything through the Fen, and need towers upgraded with much later supplies. Two new late towers (Storm rod, Frost bell) and two goblins (hill ogre, barrow wraith). Level toughness is tuned by simulation.
 
 - **Ridge round two (designer asked).** A Fast button; every copy of a tower costs the same (upgrades are what get dear); twelve towers and eight goblin kinds borrowed loosely from genre staples (support banner, reveal lantern, poison bees, knockback dog, stun scarecrow, blast trebuchet, a toll hut that earns; sneaks, flyers, healers, splitters). Later maps need a mix to hold.
