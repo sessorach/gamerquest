@@ -40,7 +40,7 @@ import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawM
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, floorsLeft, aimed as faces, dirOf, reachOf, DIR_NAMES, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
-import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename } from './pets.js';
+import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename, petName, petColor, rareOf as petRare, messOf as petMess, muckOut as petMuck } from './pets.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
 import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, gateOpen as rgGateOpen, gateText as rgGateText, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, prevHeld as rgPrevHeld, mapBought as rgMapBought, canBuyMap as rgCanBuyMap, buyMap as rgBuyMap, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays } from './ridge.js';
@@ -982,7 +982,9 @@ function guideHtml() {
     + sec('Pets', [
       "Tobin can build a pet house next to your cottage. Once it's up, a stray turns up on a dungeon floor now and then, marked with a little ♥. Walk into it and it follows you; get home and it moves in. If you fall, it bolts. Each dungeon has its own strays: ratlings in the Warren, wolf pups in the Briarwood, ember bats in the Cinderdeep, and so on.",
       'Each pet gives a tiny bonus to your runs, such as +1% gold found, scaled by how happy it is. Happiness drops as you clear floors. Each trip home you can feed them (each kind has its own food, from your supplies), brush them and play with them. Every pet has a favourite toy; find it and they love it, then they pick a new one.',
-      "The pet house holds 2, and Tobin can build it bigger, to 4 and then 7. If it's full, new strays wander off again. Later, Tobin's pet sitter gadget brushes everyone each trip home and feeds anyone glum. It can't play. He tried.",
+      "The pet house holds 1, and Tobin can build it bigger, a room at a time, up to 4. If it's full, new strays wander off again. Now and then a stray is a rare one: golden, silver, ghostly, ember or starry, with its bonus times 2.5. Worth making room for.",
+      "Pets make a mess as you clear floors, more with more pets. Past half, they get glum twice as fast, and a filthy house puts strays off moving in. Muck out at the pet house to clear it.",
+      "Tobin's gadgets take it off your hands, bit by bit: the pet sitter brushes everyone and feeds anyone glum, the muck rake mucks out, and the toy box lets every pet play with its favourite. All three work each trip home.",
     ])
     + sec('The Old Ridge', [
       `Once you've cleared Greyvein Mine, the Old Ridge opens on the east edge of town. Goblins come down a track, and you stop them with towers on the stone pads. Towers are bought once with dungeon supplies and kept for good, and every copy costs the same. You upgrade each copy on its own, and each level costs more. Goblins come in kinds (armoured, sneaky, flying, healing), so later maps need a mix of towers. The Fast button speeds a fight up.`,
@@ -1680,6 +1682,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.rggo) { ridgeGo(); return; }
   if (b.dataset.rgfast) { rgFast = !rgFast; if (rgTimer) ridgeRun(); renderPlace(); return; }
   if (b.dataset.rgback) { ridgeStop(); rgFight = null; renderPlace(); return; }
+  if (b.dataset.petmuck) { petMsg = petMuck(G.save) ? 'You muck out the pet house. Everyone looks relieved, you included.' : ''; save(G.save); refresh(); return; }
   if (b.dataset.petfeed || b.dataset.petgroom || b.dataset.petplay || b.dataset.petname || b.dataset.petfree) {
     const s = G.save, [id, toy] = (b.dataset.petfeed || b.dataset.petgroom || b.dataset.petplay || b.dataset.petname || b.dataset.petfree).split(':'), p = petsOf(s).find(q => q.id === id); if (!p) return;
     if (b.dataset.petfeed) petMsg = petFeed(s, p) ? `${p.name} wolfs it down.` : '';
@@ -2982,11 +2985,11 @@ function petHouseHtml() {
   const sitter = (s.upgrades || []).includes('chorepets') ? (s.chores?.chorepets !== false ? 'The pet sitter brushes everyone and feeds anyone glum each trip home.' : 'The pet sitter is switched off in your gadget cabinet.') : '';
   const rows = ps.map(p => { const sp = speciesOf(p); if (!sp) return '';
     const eats = Object.entries(sp.eats).map(([k, n]) => `${n} ${supplyName(k)}`).join(', ');
-    const bonus = Object.entries(sp.run).map(([k, v]) => runText(k, v * p.joy / 100)).join(', ');
+    const bonus = Object.entries(sp.run).map(([k, v]) => runText(k, v * p.joy / 100 * (petRare(p) ? P.rare.mult : 1))).join(', ');
     const mood = p.joy >= 80 ? 'delighted' : p.joy >= 55 ? 'content' : p.joy >= 25 ? 'a bit glum' : 'miserable';
     const toys = P.toys.map(t => `<button class="chip" data-petplay="${p.id}:${t}" ${p.played ? 'disabled' : ''}>${esc(P.toyNames[t])}</button>`).join('');
-    return `<li class="petrow"><img class="ficon big" src="${iconURL(D.sprites.monsters[sp.sprite], sp.color)}" alt="">
-      <div><b>${esc(p.name)}</b> <span class="muted small">${esc(sp.name)} · ${mood}</span>
+    return `<li class="petrow"><img class="ficon big" src="${iconURL(D.sprites.monsters[sp.sprite], petColor(p))}" alt="">
+      <div><b>${esc(p.name)}</b> <span class="muted small">${petRare(p) ? '<span class="good">rare</span> ' : ''}${esc(petName(p))} · ${mood}</span>
       <div class="petbar"><i style="width:${p.joy}%"></i></div>
       <p class="muted small">${esc(sp.line)} Happiness ${p.joy} of 100 · ${esc(bonus)}.</p>
       <p><button data-petfeed="${p.id}" ${petCanFeed(s, p) && p.joy < 100 ? '' : 'disabled'}>Feed (${esc(eats)})</button>
@@ -2994,7 +2997,9 @@ function petHouseHtml() {
         <span class="small muted">${p.played ? 'Played already this trip.' : 'Play with:'}</span> ${toys}</p>
       <p class="small"><button class="linkish" data-petname="${p.id}">Rename</button> · <button class="linkish" data-petfree="${p.id}">Let ${esc(p.name)} go</button></p></div></li>`; }).join('');
   return `<p class="muted">Every so often a stray turns up on a dungeon floor, marked with a little ♥: walk into it and it follows you home. Each pet does a tiny something for your runs, more the happier it is. Mostly, though, they're just nice to have.</p>
-    <p><b>${ps.length} of ${room}</b> <span class="muted small">pets. ${ps.length >= room ? 'The house is full: Tobin can build on another room.' : ''} Happiness drops as you clear floors. Feed, brush and play each trip home: each pet has a favourite toy, and finding it makes their day.${sitter ? ' ' + sitter : ''}</span></p>
+    <p><b>${ps.length} of ${room}</b> <span class="muted small">pets. ${ps.length >= room ? 'The house is full: Tobin can build on another room.' : ''} Happiness drops as you clear floors. Feed, brush and play each trip home: each pet has a favourite toy, and finding it makes their day. Now and then a stray is a rare one, in its own colours, with a bigger bonus.${sitter ? ' ' + sitter : ''}</span></p>
+    <p class="small"><span class="muted">Mess:</span> <span class="${petMess(s) >= P.mess.bad ? 'bad' : ''}">${petMess(s)} of ${P.mess.full}</span> <button data-petmuck="1" ${petMess(s) ? '' : 'disabled'}>Muck out</button>
+      <span class="muted">${(s.upgrades || []).includes('chorepetclean') && s.chores?.chorepetclean !== false ? 'The muck rake does this for you each trip home.' : `Every pet makes a mess as you clear floors. Past ${P.mess.bad}, they get glum twice as fast; at ${P.mess.full}, no stray will move in.`}</span></p>
     ${petMsg ? `<p class="good">${esc(petMsg)}</p>` : ''}
     ${rows ? `<ul class="plain pets">${rows}</ul>` : '<p class="muted">No pets yet. Keep an eye out for a ♥ on a dungeon floor.</p>'}`;
 }

@@ -5,6 +5,13 @@ import { D } from './data.js';
 const P = () => D.pets;
 export const petsOf = s => (s.pets ||= []);
 export const speciesOf = p => P().species[p.kind];
+// Rare variants: own name and colour, bigger bonus.
+export const rareOf = p => p.rare ? P().rare.kinds[p.rare] : null;
+export const petName = p => { const sp = speciesOf(p), r = rareOf(p); return (r ? r.name + ' ' : '') + (sp?.name || ''); };
+export const petColor = p => rareOf(p)?.color || speciesOf(p)?.color;
+const petMult = p => rareOf(p) ? P().rare.mult : 1;
+export const messOf = s => s.petMess || 0;
+export function muckOut(s) { if (!messOf(s)) return false; s.petMess = 0; return true; }
 // Room in the pet house: the best house you've built.
 export const capacity = s => Math.max(0, ...Object.entries(P().houses).filter(([u]) => (s.upgrades || []).includes(u)).map(([, n]) => n));
 export const houseBuilt = s => capacity(s) > 0;
@@ -21,9 +28,11 @@ export function adopt(s, kinds) {
   const lines = [];
   for (const kind of kinds) {
     if (!P().species[kind]) continue;
+    if (messOf(s) >= P().mess.full) { lines.push(`A ${P().species[kind].name.toLowerCase()} followed you home, took one sniff at the pet house and left. It needs mucking out.`); continue; }
     if (petsOf(s).length >= capacity(s)) { lines.push(`A ${P().species[kind].name.toLowerCase()} followed you home, but the pet house is full. It wandered off again.`); continue; }
     const p = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind, name: pickName(s), joy: P().start, fav: newToy(), groomed: false };
-    petsOf(s).push(p); lines.push(`A ${P().species[kind].name.toLowerCase()} followed you home. It's in the pet house now. You've called it ${p.name}.`);
+    if (Math.random() < P().rare.chance) { const ks = Object.keys(P().rare.kinds); p.rare = ks[Math.floor(Math.random() * ks.length)]; }
+    petsOf(s).push(p); lines.push(`${p.rare ? 'A rare one! ' : ''}A ${petName(p).toLowerCase()} followed you home. It's in the pet house now. You've called it ${p.name}.`);
   }
   return lines;
 }
@@ -49,7 +58,7 @@ export function rename(s, id, name) { const p = petsOf(s).find(p => p.id === id)
 // Each pet's bonus, scaled by happiness.
 export function petEffects(s) {
   const e = {};
-  for (const p of s.pets || []) { const sp = speciesOf(p); if (!sp) continue; for (const [k, v] of Object.entries(sp.run)) e[k] = (e[k] || 0) + v * p.joy / 100; }
+  for (const p of s.pets || []) { const sp = speciesOf(p); if (!sp) continue; for (const [k, v] of Object.entries(sp.run)) e[k] = (e[k] || 0) + v * p.joy / 100 * petMult(p); }
   return e;
 }
 // Floors cleared: happiness drops; you can play and groom again. The pet sitter feeds
@@ -58,7 +67,13 @@ export function petTick(s, n) {
   const ps = s.pets || []; if (!ps.length) return [];
   const lines = [];
   s.petProg = (s.petProg || 0) + n; const drop = Math.floor(s.petProg / P().decayPerFloors); s.petProg -= drop * P().decayPerFloors;
-  for (const p of ps) { p.joy = clamp(p.joy - drop); p.played = false; p.groomed = false; }
+  // Mess builds with every pet; a messy house makes them glum twice as fast.
+  const M = P().mess; s.petMessProg = (s.petMessProg || 0) + n * ps.length; const dirt = Math.floor(s.petMessProg / M.perFloors); s.petMessProg -= dirt * M.perFloors;
+  const before = messOf(s) >= M.bad;
+  if ((s.upgrades || []).includes('chorepetclean') && s.chores?.chorepetclean !== false) { if (messOf(s) + dirt > 0) lines.push('The muck rake mucked out the pet house.'); s.petMess = 0; }
+  else s.petMess = Math.min(M.full, messOf(s) + dirt);
+  for (const p of ps) { p.joy = clamp(p.joy - drop * (before || messOf(s) >= M.bad ? 2 : 1)); p.played = false; p.groomed = false; }
+  if ((s.upgrades || []).includes('chorepetplay') && s.chores?.chorepetplay !== false) { for (const p of ps) play(s, p, p.fav); lines.push('The toy box came out: every pet played with its favourite.'); }
   if ((s.upgrades || []).includes('chorepets') && s.chores?.chorepets !== false) {
     let fed = 0, groomed = 0, hungry = 0;
     for (const p of ps) {
@@ -68,6 +83,7 @@ export function petTick(s, n) {
     }
     if (fed || groomed) lines.push(`The pet sitter groomed ${groomed} pet${groomed === 1 ? '' : 's'} and fed ${fed} meal${fed === 1 ? '' : 's'}.${hungry ? ` ${hungry} still want food you don't have.` : ''}`);
   }
+  if (messOf(s) >= M.bad) lines.push(messOf(s) >= M.full ? 'The pet house is filthy. No stray will move in until you muck it out.' : 'The pet house needs mucking out: the pets are getting glum twice as fast.');
   const sad = ps.filter(p => p.joy < 25);
   if (sad.length) lines.push(`${sad.map(p => p.name).join(', ')} ${sad.length === 1 ? 'is' : 'are'} miserable in the pet house.`);
   return lines;

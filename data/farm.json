@@ -202,6 +202,22 @@
       "at": { "place": "pethouse", "dx": 0.6, "dy": 0.1 },
       "group": "errands"
     },
+    "chorepetclean": {
+      "name": "Muck rake",
+      "desc": "Mucks out the pet house each trip home.",
+      "icon": [19, 8],
+      "color": "#a08060",
+      "at": { "place": "pethouse", "dx": -0.3, "dy": 0.1 },
+      "group": "errands"
+    },
+    "chorepetplay": {
+      "name": "Toy box",
+      "desc": "Every pet plays with its favourite toy each trip home.",
+      "icon": [19, 8],
+      "color": "#e07090",
+      "at": { "place": "pethouse", "dx": 0.15, "dy": 0.7 },
+      "group": "errands"
+    },
     "chorepond": {
       "name": "Clockwork rod",
       "desc": "Casts a line in the town pond a few times while you're away, on worms, and hands in the Fisher's challenge when it's done. Needs your rod.",
@@ -340,6 +356,8 @@
     "chorerestock": "An order bell. It's wired to Peg's counter, so it rings when you get home and she sends up potions and scrolls until you're back to what you carry. She bills you, not me. It hangs by the market.",
     "choreridge": "A horn on a post at the ridge, and a chair for a lookout. Pick a map in your cabinet and they'll hold it at the best level you've managed, every 10 floors you clear, and blow the horn when the supplies come down. It's at the Old Ridge.",
     "chorepets": "A little clockwork nanny for the pet house. It brushes everyone each time you get home, and feeds anyone who's looking glum, out of your supplies. It can't play. I tried. It's by the pet house.",
+    "chorepetclean": "A rake on a clockwork arm. It mucks out the pet house every time you get home, and tips it on the compost heap. Don't ask what it's done to the compost heap. It's by the pet house.",
+    "chorepetplay": "A toy box. The lid springs open when you get home, and each pet digs out whatever it's mad about that week. Saves you guessing. It's by the pet house.",
     "chorepond": "A rod on a spring. It casts in the pond while you're away, on worms, and it hands the Fisher his challenge when it's done. He says it's cheating. He also asked if I'd make him one. It's at the town pond.",
     "choreclerk": "Meet the pigeon. Every time you get home, she flies to the board, takes every job going and cashes in the ones you've finished. Paid in crumbs. She's sitting on the job board.",
     "chorevalet": "A clockwork valet. Anything you've left empty, it fills from your stash with the best piece it can find. It won't take anything off you. Not yet, anyway; I can teach it more. It stands by your cottage.",

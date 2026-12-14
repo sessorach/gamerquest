@@ -3,26 +3,255 @@
   "chance": 0.05,
   "decayPerFloors": 3,
   "start": 70,
-  "feed": { "gain": 30 },
-  "play": { "right": 25, "wrong": 6 },
-  "groom": { "gain": 12 },
-  "toys": ["ball", "stick", "string", "bell"],
-  "toyNames": { "ball": "Ball", "stick": "Stick", "string": "Bit of string", "bell": "Little bell" },
-  "houses": { "pethouse": 2, "pethouse2": 4, "pethouse3": 7 },
-  "sitter": { "below": 60 },
-  "names": ["Biscuit", "Pickle", "Mossy", "Turnip", "Sir Wiggles", "Pebble", "Crumpet", "Nettle", "Bramble", "Clover", "Muffin", "Old Tom", "Sprocket", "Dumpling", "Parsnip", "Button", "Gravy", "Pudding", "Captain", "Wellington", "Tuppence", "Bean", "Fig", "Noodle"],
+  "feed": {
+    "gain": 30
+  },
+  "play": {
+    "right": 25,
+    "wrong": 6
+  },
+  "groom": {
+    "gain": 12
+  },
+  "toys": [
+    "ball",
+    "stick",
+    "string",
+    "bell"
+  ],
+  "toyNames": {
+    "ball": "Ball",
+    "stick": "Stick",
+    "string": "Bit of string",
+    "bell": "Little bell"
+  },
+  "houses": {
+    "pethouse": 1,
+    "pethouse2": 2,
+    "pethouse3": 3,
+    "pethouse4": 4
+  },
+  "sitter": {
+    "below": 60
+  },
+  "names": [
+    "Biscuit",
+    "Pickle",
+    "Mossy",
+    "Turnip",
+    "Sir Wiggles",
+    "Pebble",
+    "Crumpet",
+    "Nettle",
+    "Bramble",
+    "Clover",
+    "Muffin",
+    "Old Tom",
+    "Sprocket",
+    "Dumpling",
+    "Parsnip",
+    "Button",
+    "Gravy",
+    "Pudding",
+    "Captain",
+    "Wellington",
+    "Tuppence",
+    "Bean",
+    "Fig",
+    "Noodle"
+  ],
   "species": {
-    "ratling":   { "name": "Ratling",        "sprite": "rat",       "color": "#b0a090", "dungeon": "warren",     "eats": { "scrap": 1 },       "run": { "goldFind": 0.01 },   "line": "Steals shiny things. Brings some of them back." },
-    "wolfpup":   { "name": "Wolf pup",       "sprite": "wolf",      "color": "#a0a0a0", "dungeon": "briarwood",  "eats": { "fish": 2 },        "run": { "hpPct": 0.015 },     "line": "Sleeps on your feet. Very warm." },
-    "cavebat":   { "name": "Cave bat",       "sprite": "bat",       "color": "#9080a0", "dungeon": "mine",       "eats": { "honey": 1 },       "run": { "dodge": 0.005 },     "line": "Hangs from the rafters and screams at the dawn." },
-    "sapling":   { "name": "Sapling sprite", "sprite": "sapsprite", "color": "#80c060", "dungeon": "grove",      "eats": { "veg": 1 },  "run": { "xpFind": 0.01 },     "line": "Grows a leaf when it's happy. It has three." },
-    "sewerrat":  { "name": "Sewer rat",      "sprite": "sewerrat",  "color": "#807060", "dungeon": "underways",  "eats": { "bread": 1 },       "run": { "magicFind": 0.01 },  "line": "Finds things in the bins. Some of them are good." },
-    "emberbat":  { "name": "Ember bat",      "sprite": "emberbat",  "color": "#e08040", "dungeon": "cinderdeep", "eats": { "cinderstone": 1 }, "run": { "crit": 0.005 },      "line": "Warm to the touch. Keep it away from the hay." },
-    "houndpup":  { "name": "Hound pup",      "sprite": "hound",     "color": "#c09060", "dungeon": "bastion",    "eats": { "fish": 2 },        "run": { "hpPct": 0.02 },      "line": "Was a war dog. Now it fetches socks." },
-    "bogcrow":   { "name": "Bog crow",       "sprite": "crow",      "color": "#505070", "dungeon": "fen",        "eats": { "eggs": 1 },        "run": { "supplyFind": 0.01 }, "line": "Says one word. It isn't a nice word." },
-    "stormling": { "name": "Stormling",      "sprite": "stormling", "color": "#90c0e0", "dungeon": "spire",      "eats": { "honey": 1 },       "run": { "crit": 0.006 },      "line": "Crackles when you stroke it. You stop stroking it." },
-    "frostpup":  { "name": "Frost wolf pup", "sprite": "frostwolf", "color": "#c0e0f0", "dungeon": "frostfang",  "eats": { "fish": 3 },        "run": { "dodge": 0.006 },     "line": "Sleeps in the snow. Only in the snow." },
-    "gargoyle":  { "name": "Pocket gargoyle","sprite": "gargoyle",  "color": "#a0a0b0", "dungeon": "deepvault",  "eats": { "ore": 2 },         "run": { "goldFind": 0.015 },  "line": "Sits very still on the roof. Watches." },
-    "voidling":  { "name": "Voidling",       "sprite": "voidling",  "color": "#a070e0", "dungeon": "gate",       "eats": { "bread": 2 },       "run": { "xpFind": 0.015 },    "line": "Nobody knows what it is. It seems fine." }
+    "ratling": {
+      "name": "Ratling",
+      "sprite": "rat",
+      "color": "#b0a090",
+      "dungeon": "warren",
+      "eats": {
+        "scrap": 1
+      },
+      "run": {
+        "goldFind": 0.01
+      },
+      "line": "Steals shiny things. Brings some of them back."
+    },
+    "wolfpup": {
+      "name": "Wolf pup",
+      "sprite": "wolf",
+      "color": "#a0a0a0",
+      "dungeon": "briarwood",
+      "eats": {
+        "fish": 2
+      },
+      "run": {
+        "hpPct": 0.015
+      },
+      "line": "Sleeps on your feet. Very warm."
+    },
+    "cavebat": {
+      "name": "Cave bat",
+      "sprite": "bat",
+      "color": "#9080a0",
+      "dungeon": "mine",
+      "eats": {
+        "honey": 1
+      },
+      "run": {
+        "dodge": 0.005
+      },
+      "line": "Hangs from the rafters and screams at the dawn."
+    },
+    "sapling": {
+      "name": "Sapling sprite",
+      "sprite": "sapsprite",
+      "color": "#80c060",
+      "dungeon": "grove",
+      "eats": {
+        "veg": 1
+      },
+      "run": {
+        "xpFind": 0.01
+      },
+      "line": "Grows a leaf when it's happy. It has three."
+    },
+    "sewerrat": {
+      "name": "Sewer rat",
+      "sprite": "sewerrat",
+      "color": "#807060",
+      "dungeon": "underways",
+      "eats": {
+        "bread": 1
+      },
+      "run": {
+        "magicFind": 0.01
+      },
+      "line": "Finds things in the bins. Some of them are good."
+    },
+    "emberbat": {
+      "name": "Ember bat",
+      "sprite": "emberbat",
+      "color": "#e08040",
+      "dungeon": "cinderdeep",
+      "eats": {
+        "cinderstone": 1
+      },
+      "run": {
+        "crit": 0.005
+      },
+      "line": "Warm to the touch. Keep it away from the hay."
+    },
+    "houndpup": {
+      "name": "Hound pup",
+      "sprite": "hound",
+      "color": "#c09060",
+      "dungeon": "bastion",
+      "eats": {
+        "fish": 2
+      },
+      "run": {
+        "hpPct": 0.02
+      },
+      "line": "Was a war dog. Now it fetches socks."
+    },
+    "bogcrow": {
+      "name": "Bog crow",
+      "sprite": "crow",
+      "color": "#505070",
+      "dungeon": "fen",
+      "eats": {
+        "eggs": 1
+      },
+      "run": {
+        "supplyFind": 0.01
+      },
+      "line": "Says one word. It isn't a nice word."
+    },
+    "stormling": {
+      "name": "Stormling",
+      "sprite": "stormling",
+      "color": "#90c0e0",
+      "dungeon": "spire",
+      "eats": {
+        "honey": 1
+      },
+      "run": {
+        "crit": 0.006
+      },
+      "line": "Crackles when you stroke it. You stop stroking it."
+    },
+    "frostpup": {
+      "name": "Frost wolf pup",
+      "sprite": "frostwolf",
+      "color": "#c0e0f0",
+      "dungeon": "frostfang",
+      "eats": {
+        "fish": 3
+      },
+      "run": {
+        "dodge": 0.006
+      },
+      "line": "Sleeps in the snow. Only in the snow."
+    },
+    "gargoyle": {
+      "name": "Pocket gargoyle",
+      "sprite": "gargoyle",
+      "color": "#a0a0b0",
+      "dungeon": "deepvault",
+      "eats": {
+        "ore": 2
+      },
+      "run": {
+        "goldFind": 0.015
+      },
+      "line": "Sits very still on the roof. Watches."
+    },
+    "voidling": {
+      "name": "Voidling",
+      "sprite": "voidling",
+      "color": "#a070e0",
+      "dungeon": "gate",
+      "eats": {
+        "bread": 2
+      },
+      "run": {
+        "xpFind": 0.015
+      },
+      "line": "Nobody knows what it is. It seems fine."
+    }
+  },
+  "rare": {
+    "_doc": "A stray is sometimes a rare variant: its own colour, and its bonus multiplied.",
+    "chance": 0.04,
+    "mult": 2.5,
+    "kinds": {
+      "golden": {
+        "name": "Golden",
+        "color": "#f0c840"
+      },
+      "silver": {
+        "name": "Silver",
+        "color": "#d8e0e8"
+      },
+      "ghostly": {
+        "name": "Ghostly",
+        "color": "#a8f0e8"
+      },
+      "ember": {
+        "name": "Ember",
+        "color": "#f07038"
+      },
+      "starry": {
+        "name": "Starry",
+        "color": "#9888f0"
+      }
+    }
+  },
+  "mess": {
+    "_doc": "The pet house gets messy: each pet adds 1 mess every perFloors floors cleared, up to 100. At \"bad\" or more, happiness falls twice as fast. At 100, strays won't move in. Muck out to clear it.",
+    "perFloors": 4,
+    "bad": 50,
+    "full": 100
+  },
+  "toybox": {
+    "_doc": "Toy box gadget: every pet plays with its favourite toy each trip home."
   }
 }

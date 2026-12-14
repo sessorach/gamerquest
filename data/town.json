@@ -1643,22 +1643,29 @@
       "pethouse": {
         "group": "town",
         "name": "Build a pet house",
-        "desc": "A little house by your cottage for strays. Once it's up, now and then a stray turns up in a dungeon: walk into it and it follows you home. Room for 2.",
+        "desc": "A little house by your cottage for strays. Once it's up, now and then a stray turns up in a dungeon: walk into it and it follows you home. Room for 1.",
         "cost": { "timber": 20, "scrap": 15, "gold": 400 }
       },
       "pethouse2": {
         "group": "town",
         "requires": "pethouse",
         "name": "Pet house, bigger",
-        "desc": "Another room on the pet house, and a proper door. Room for 4.",
+        "desc": "Another room on the pet house, and a proper door. Room for 2.",
         "cost": { "heartwood": 20, "planks": 10, "gold": 2000 }
       },
       "pethouse3": {
         "group": "town",
         "requires": "pethouse2",
         "name": "Pet house, grand",
-        "desc": "An upstairs, a scratching post and a window seat. Room for 7.",
+        "desc": "An upstairs, a scratching post and a window seat. Room for 3.",
         "cost": { "steel": 20, "cinderstone": 20, "gold": 6000 }
+      },
+      "pethouse4": {
+        "group": "town",
+        "requires": "pethouse3",
+        "name": "Pet house, palatial",
+        "desc": "A conservatory, a heated floor and a bell on a rope that nobody's allowed to ring. Room for 4, and that's the lot.",
+        "cost": { "stormglass": 20, "peat": 25, "gold": 12000 }
       },
       "chorepets": {
         "group": "cottage",
@@ -1666,6 +1673,20 @@
         "name": "Pet sitter",
         "desc": "A clockwork sitter for the pet house. Each trip home it brushes every pet and feeds any that are getting unhappy, from your supplies.",
         "cost": { "veg": 20, "eggs": 10, "gold": 1500 }
+      },
+      "chorepetclean": {
+        "group": "cottage",
+        "requires": "chorepets",
+        "name": "Muck rake",
+        "desc": "A clockwork rake for the pet house. Each trip home it mucks out, so the mess never builds up.",
+        "cost": { "steel": 25, "fittings": 6, "gold": 5000 }
+      },
+      "chorepetplay": {
+        "group": "cottage",
+        "requires": "chorepets",
+        "name": "Toy box",
+        "desc": "A box of toys on a spring lid. Each trip home every pet digs out its favourite and plays with it.",
+        "cost": { "stormglass": 20, "planks": 30, "gold": 8000 }
       },
       "chorepond": {
         "group": "cottage",
