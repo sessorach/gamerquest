@@ -1615,6 +1615,13 @@
         "desc": "A bell wired to Peg's counter. Ring it as you get home and she tops your potions and scrolls back up to what you carry, out of your gold.",
         "cost": { "ore":  25, "gold":  600 }
       },
+      "choreridge": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Ridge horn",
+        "desc": "A horn on a post at the Old Ridge, and a lookout's chair beside it. The lookout holds one map at your best level and sends its supplies down every 10 floors you clear.",
+        "cost": { "ore": 30, "planks": 10, "gold": 1500 }
+      },
       "chorepond": {
         "group": "cottage",
         "requires": "chorewheel",

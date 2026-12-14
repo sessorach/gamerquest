@@ -28,6 +28,18 @@
         },
         {
           "dmg": 5
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -36,16 +48,32 @@
           "planks": 3
         },
         {
-          "heartwood": 18,
-          "ingots": 6
+          "ore": 16,
+          "ingots": 5
         },
         {
-          "cinderstone": 26,
-          "honey": 9
+          "heartwood": 22,
+          "honey": 7
         },
         {
-          "peat": 34,
-          "fittings": 12
+          "contraband": 28,
+          "fittings": 9
+        },
+        {
+          "cinderstone": 34,
+          "bricks": 11
+        },
+        {
+          "steel": 40,
+          "lenses": 13
+        },
+        {
+          "peat": 46,
+          "coldstore": 15
+        },
+        {
+          "stormglass": 52,
+          "tools": 17
         }
       ]
     },
@@ -75,6 +103,18 @@
         {
           "dmg": 13,
           "double": true
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -83,16 +123,32 @@
           "ingots": 3
         },
         {
-          "contraband": 18,
-          "honey": 6
+          "heartwood": 16,
+          "honey": 5
         },
         {
-          "steel": 26,
-          "fittings": 9
+          "contraband": 22,
+          "fittings": 7
         },
         {
-          "stormglass": 34,
-          "bricks": 12
+          "cinderstone": 28,
+          "bricks": 9
+        },
+        {
+          "steel": 34,
+          "lenses": 11
+        },
+        {
+          "peat": 40,
+          "coldstore": 13
+        },
+        {
+          "stormglass": 46,
+          "tools": 15
+        },
+        {
+          "rime": 52,
+          "planks": 17
         }
       ],
       "air": true
@@ -124,6 +180,18 @@
         {
           "slow": 0.8,
           "range": 3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -132,16 +200,32 @@
           "ingots": 3
         },
         {
-          "contraband": 18,
-          "honey": 6
+          "heartwood": 16,
+          "honey": 5
         },
         {
-          "steel": 26,
-          "fittings": 9
+          "contraband": 22,
+          "fittings": 7
         },
         {
-          "stormglass": 34,
-          "bricks": 12
+          "cinderstone": 28,
+          "bricks": 9
+        },
+        {
+          "steel": 34,
+          "lenses": 11
+        },
+        {
+          "peat": 40,
+          "coldstore": 13
+        },
+        {
+          "stormglass": 46,
+          "tools": 15
+        },
+        {
+          "rime": 52,
+          "planks": 17
         }
       ]
     },
@@ -171,6 +255,18 @@
         },
         {
           "dmg": 40
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -179,16 +275,32 @@
           "honey": 3
         },
         {
-          "cinderstone": 18,
-          "fittings": 6
+          "contraband": 16,
+          "fittings": 5
         },
         {
-          "peat": 26,
-          "bricks": 9
+          "cinderstone": 22,
+          "bricks": 7
         },
         {
-          "rime": 34,
-          "lenses": 12
+          "steel": 28,
+          "lenses": 9
+        },
+        {
+          "peat": 34,
+          "coldstore": 11
+        },
+        {
+          "stormglass": 40,
+          "tools": 13
+        },
+        {
+          "rime": 46,
+          "planks": 15
+        },
+        {
+          "relics": 52,
+          "ingots": 17
         }
       ]
     },
@@ -218,6 +330,18 @@
         },
         {
           "every": 2
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -226,16 +350,32 @@
           "honey": 3
         },
         {
-          "cinderstone": 18,
-          "fittings": 6
+          "contraband": 16,
+          "fittings": 5
         },
         {
-          "peat": 26,
-          "bricks": 9
+          "cinderstone": 22,
+          "bricks": 7
         },
         {
-          "rime": 34,
-          "lenses": 12
+          "steel": 28,
+          "lenses": 9
+        },
+        {
+          "peat": 34,
+          "coldstore": 11
+        },
+        {
+          "stormglass": 40,
+          "tools": 13
+        },
+        {
+          "rime": 46,
+          "planks": 15
+        },
+        {
+          "relics": 52,
+          "ingots": 17
         }
       ]
     },
@@ -265,6 +405,18 @@
         },
         {
           "boost": 0.4
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -273,16 +425,32 @@
           "honey": 3
         },
         {
-          "cinderstone": 18,
-          "fittings": 6
+          "contraband": 16,
+          "fittings": 5
         },
         {
-          "peat": 26,
-          "bricks": 9
+          "cinderstone": 22,
+          "bricks": 7
         },
         {
-          "rime": 34,
-          "lenses": 12
+          "steel": 28,
+          "lenses": 9
+        },
+        {
+          "peat": 34,
+          "coldstore": 11
+        },
+        {
+          "stormglass": 40,
+          "tools": 13
+        },
+        {
+          "rime": 46,
+          "planks": 15
+        },
+        {
+          "relics": 52,
+          "ingots": 17
         }
       ]
     },
@@ -311,6 +479,18 @@
         },
         {
           "poison": 5
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -319,16 +499,32 @@
           "fittings": 3
         },
         {
-          "steel": 18,
-          "bricks": 6
+          "cinderstone": 16,
+          "bricks": 5
         },
         {
-          "stormglass": 26,
-          "lenses": 9
+          "steel": 22,
+          "lenses": 7
         },
         {
-          "relics": 34,
-          "coldstore": 12
+          "peat": 28,
+          "coldstore": 9
+        },
+        {
+          "stormglass": 34,
+          "tools": 11
+        },
+        {
+          "rime": 40,
+          "planks": 13
+        },
+        {
+          "relics": 46,
+          "ingots": 15
+        },
+        {
+          "voidshards": 52,
+          "honey": 17
         }
       ]
     },
@@ -358,6 +554,18 @@
         },
         {
           "every": 3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -366,16 +574,32 @@
           "fittings": 3
         },
         {
-          "steel": 18,
-          "bricks": 6
+          "cinderstone": 16,
+          "bricks": 5
         },
         {
-          "stormglass": 26,
-          "lenses": 9
+          "steel": 22,
+          "lenses": 7
         },
         {
-          "relics": 34,
-          "coldstore": 12
+          "peat": 28,
+          "coldstore": 9
+        },
+        {
+          "stormglass": 34,
+          "tools": 11
+        },
+        {
+          "rime": 40,
+          "planks": 13
+        },
+        {
+          "relics": 46,
+          "ingots": 15
+        },
+        {
+          "voidshards": 52,
+          "honey": 17
         }
       ]
     },
@@ -404,6 +628,18 @@
         },
         {
           "aura": 0.7
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -412,16 +648,32 @@
           "fittings": 3
         },
         {
-          "steel": 18,
-          "bricks": 6
+          "cinderstone": 16,
+          "bricks": 5
         },
         {
-          "stormglass": 26,
-          "lenses": 9
+          "steel": 22,
+          "lenses": 7
         },
         {
-          "relics": 34,
-          "coldstore": 12
+          "peat": 28,
+          "coldstore": 9
+        },
+        {
+          "stormglass": 34,
+          "tools": 11
+        },
+        {
+          "rime": 40,
+          "planks": 13
+        },
+        {
+          "relics": 46,
+          "ingots": 15
+        },
+        {
+          "voidshards": 52,
+          "honey": 17
         }
       ]
     },
@@ -451,6 +703,15 @@
         },
         {
           "dmg": 26
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -459,16 +720,28 @@
           "bricks": 3
         },
         {
-          "peat": 18,
-          "lenses": 6
+          "steel": 16,
+          "lenses": 5
         },
         {
-          "rime": 26,
-          "coldstore": 9
+          "peat": 22,
+          "coldstore": 7
         },
         {
-          "voidshards": 34,
-          "tools": 12
+          "stormglass": 28,
+          "tools": 9
+        },
+        {
+          "rime": 34,
+          "planks": 11
+        },
+        {
+          "relics": 40,
+          "ingots": 13
+        },
+        {
+          "voidshards": 46,
+          "honey": 15
         }
       ]
     },
@@ -497,6 +770,15 @@
         },
         {
           "earn": 0.7
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -505,16 +787,28 @@
           "bricks": 3
         },
         {
-          "peat": 18,
-          "lenses": 6
+          "steel": 16,
+          "lenses": 5
         },
         {
-          "rime": 26,
-          "coldstore": 9
+          "peat": 22,
+          "coldstore": 7
         },
         {
-          "voidshards": 34,
-          "tools": 12
+          "stormglass": 28,
+          "tools": 9
+        },
+        {
+          "rime": 34,
+          "planks": 11
+        },
+        {
+          "relics": 40,
+          "ingots": 13
+        },
+        {
+          "voidshards": 46,
+          "honey": 15
         }
       ]
     },
@@ -544,6 +838,12 @@
         },
         {
           "dmg": 14
+        },
+        {
+          "power": 1.3
+        },
+        {
+          "power": 1.3
         }
       ],
       "up": [
@@ -552,16 +852,24 @@
           "lenses": 3
         },
         {
-          "stormglass": 18,
-          "coldstore": 6
+          "peat": 16,
+          "coldstore": 5
         },
         {
-          "relics": 26,
-          "tools": 9
+          "stormglass": 22,
+          "tools": 7
         },
         {
-          "voidshards": 34,
-          "planks": 12
+          "rime": 28,
+          "planks": 9
+        },
+        {
+          "relics": 34,
+          "ingots": 11
+        },
+        {
+          "voidshards": 40,
+          "honey": 13
         }
       ]
     },
@@ -570,10 +878,10 @@
       "sprite": "px:rt_bell",
       "color": "#a0e0ff",
       "range": 2,
-      "dmg": 2,
+      "dmg": 6,
       "every": 2,
       "splash": true,
-      "slow": 0.4,
+      "slow": 0.45,
       "air": true,
       "desc": "Rings out cold: chips at every goblin near it and slows them, flyers too.",
       "cost": {
@@ -582,17 +890,11 @@
       },
       "levels": [
         {
-          "slow": 0.5
+          "slow": 0.55
         },
         {
-          "dmg": 4
-        },
-        {
+          "dmg": 10,
           "range": 3
-        },
-        {
-          "dmg": 7,
-          "slow": 0.6
         }
       ],
       "up": [
@@ -601,16 +903,8 @@
           "ingots": 3
         },
         {
-          "voidshards": 18,
-          "honey": 6
-        },
-        {
-          "voidshards": 26,
-          "fittings": 9
-        },
-        {
-          "voidshards": 34,
-          "bricks": 12
+          "voidshards": 16,
+          "honey": 5
         }
       ]
     },
@@ -619,7 +913,7 @@
       "sprite": "px:rt_rod",
       "color": "#c0a0ff",
       "range": 3,
-      "dmg": 7,
+      "dmg": 14,
       "every": 3,
       "chain": 3,
       "air": true,
@@ -631,16 +925,13 @@
       },
       "levels": [
         {
-          "dmg": 10
+          "dmg": 20
         },
         {
           "chain": 4
         },
         {
-          "dmg": 15
-        },
-        {
-          "dmg": 22,
+          "dmg": 30,
           "chain": 5
         }
       ],
@@ -650,16 +941,12 @@
           "planks": 3
         },
         {
-          "voidshards": 18,
-          "ingots": 6
+          "relics": 16,
+          "ingots": 5
         },
         {
-          "voidshards": 26,
-          "honey": 9
-        },
-        {
-          "voidshards": 34,
-          "fittings": 12
+          "voidshards": 22,
+          "honey": 7
         }
       ]
     }
@@ -755,7 +1042,7 @@
       "levels": [
         {
           "after": "mine",
-          "hp": 1.87,
+          "hp": 1.99,
           "waves": [
             {
               "grunt": 4,
@@ -784,7 +1071,7 @@
         },
         {
           "after": "grove",
-          "hp": 0.55,
+          "hp": 0.68,
           "waves": [
             {
               "grunt": 6,
@@ -818,7 +1105,7 @@
         },
         {
           "after": "underways",
-          "hp": 0.79,
+          "hp": 1.15,
           "waves": [
             {
               "grunt": 8,
@@ -857,7 +1144,7 @@
         },
         {
           "after": "cinderdeep",
-          "hp": 0.79,
+          "hp": 3.72,
           "waves": [
             {
               "grunt": 10,
@@ -995,7 +1282,7 @@
       "levels": [
         {
           "after": "underways",
-          "hp": 3.66,
+          "hp": 7.1,
           "waves": [
             {
               "grunt": 4,
@@ -1024,7 +1311,7 @@
         },
         {
           "after": "cinderdeep",
-          "hp": 2.97,
+          "hp": 14.15,
           "waves": [
             {
               "grunt": 6,
@@ -1058,7 +1345,7 @@
         },
         {
           "after": "bastion",
-          "hp": 3.63,
+          "hp": 15.71,
           "waves": [
             {
               "grunt": 8,
@@ -1097,7 +1384,7 @@
         },
         {
           "after": "fen",
-          "hp": 5.28,
+          "hp": 20.53,
           "waves": [
             {
               "grunt": 10,
@@ -1263,7 +1550,7 @@
       "levels": [
         {
           "after": "bastion",
-          "hp": 8.73,
+          "hp": 47.19,
           "waves": [
             {
               "runner": 4,
@@ -1292,7 +1579,7 @@
         },
         {
           "after": "fen",
-          "hp": 6.01,
+          "hp": 31.87,
           "waves": [
             {
               "runner": 6,
@@ -1326,7 +1613,7 @@
         },
         {
           "after": "spire",
-          "hp": 9.43,
+          "hp": 35.3,
           "waves": [
             {
               "runner": 8,
@@ -1365,7 +1652,7 @@
         },
         {
           "after": "frostfang",
-          "hp": 6.75,
+          "hp": 28.4,
           "waves": [
             {
               "runner": 10,
@@ -1583,7 +1870,7 @@
       "levels": [
         {
           "after": "spire",
-          "hp": 18.65,
+          "hp": 58.81,
           "waves": [
             {
               "brute": 4,
@@ -1612,7 +1899,7 @@
         },
         {
           "after": "frostfang",
-          "hp": 25.85,
+          "hp": 73.58,
           "waves": [
             {
               "brute": 6,
@@ -1646,7 +1933,7 @@
         },
         {
           "after": "deepvault",
-          "hp": 11.62,
+          "hp": 53.86,
           "waves": [
             {
               "brute": 8,
@@ -1685,7 +1972,7 @@
         },
         {
           "after": "gate",
-          "hp": 5.88,
+          "hp": 12.87,
           "waves": [
             {
               "brute": 10,
@@ -1930,14 +2217,7 @@
     }
   ],
   "watch": {
-    "every": 10,
-    "cost": {
-      "timber": 30,
-      "ore": 20,
-      "planks": 10,
-      "gold": 1500
-    },
-    "desc": "A lookout on the ridge who holds your chosen map for you. Every 10 floors you clear, it pays that map's share, more for a better result there."
+    "every": 10
   },
   "pay": {
     "perWave": 2,

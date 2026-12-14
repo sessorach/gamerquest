@@ -42,7 +42,7 @@ import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuildi
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
-import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, step as rgStep, settle as rgSettle, buyWatch as rgBuyWatch, watchPays as rgWatchPays } from './ridge.js';
+import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays } from './ridge.js';
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
 import { straightPath } from './path.js';
 import { autoChoice, autoStep, enemyInSight } from './auto.js';
@@ -718,10 +718,10 @@ function choresHtml() {
     <p class="muted small">Up to ${D.farm.gamble.maxPerTrip} tries each time you get home, and only once the smith's forge is lit.</p>` : '';
   const groups = Object.entries(D.farm.gadgetGroups).map(([g, name]) => { const ids = Object.entries(C).filter(([, c]) => c.group === g).map(([id]) => id);
     return [g, `${esc(name)} <span class="muted">${ids.filter(id => hasUpgrade(s, id)).length}</span>`]; });
-  const tabs = [...groups, hasUpgrade(s, 'chorevalet') && ['valet', 'Valet'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
+  const tabs = [...groups, hasUpgrade(s, 'chorevalet') && ['valet', 'Valet'], hasUpgrade(s, 'choreridge') && ['ridge', 'Ridge horn'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
   if (!tabs.some(([id]) => id === choreTab)) choreTab = groups[0][0];
   return `${tabs.length > 1 ? `<div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${choreTab === id ? 'on' : ''}" data-choretab="${id}">${name}</button>`).join('')}</div>` : ''}
-    ${choreTab === 'valet' ? valetHtml() : choreTab === 'route' ? route : choreTab === 'gamble' ? gamble : `<p class="small">Tobin's gadgets get to work each time you get home, before you see what you brought back. Switch each one on or off here.</p>${groupRows(choreTab)}`}`;
+    ${choreTab === 'valet' ? valetHtml() : choreTab === 'ridge' ? ridgeWatchHtml() : choreTab === 'route' ? route : choreTab === 'gamble' ? gamble : `<p class="small">Tobin's gadgets get to work each time you get home, before you see what you brought back. Switch each one on or off here.</p>${groupRows(choreTab)}`}`;
 }
 
 // The tavern: order a meal from what you've got, and keep it coming.
@@ -980,7 +980,7 @@ function guideHtml() {
       `Tobin also makes gadgets for a cabinet in your cottage. Each one gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting hatches sell gear you've brought home that's no better than what you have equipped. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk into the cabinet to switch gadgets on or off.`])
     + sec('The Old Ridge', [
       `Once you've cleared Greyvein Mine, the Old Ridge opens on the east edge of town. Goblins come down a track, and you stop them with towers on the stone pads. Towers are bought once with dungeon supplies and kept for good, and every copy costs the same. You upgrade each copy on its own, and each level costs more. Goblins come in kinds (armoured, sneaky, flying, healing), so later maps need a mix of towers. The Fast button speeds a fight up.`,
-      `There are four maps, with room for 6, 10, 15 and 20 towers, and each has four levels that open as you clear dungeons further on. Higher levels pay more kinds of supplies, and need towers upgraded with supplies from much later dungeons. Losing costs nothing, and every wave you survive pays a little. Holding a level, and holding it with nothing through, each pay a bonus the first time. Hire a lookout and they'll hold one map at your best level for you, paying out every 10 floors you clear.`])
+      `There are four maps, with room for 6, 10, 15 and 20 towers, and each has four levels that open as you clear dungeons further on. Higher levels pay more kinds of supplies, and need towers upgraded with supplies from much later dungeons. Losing costs nothing, and every wave you survive pays a little. Holding a level, and holding it with nothing through, each pay a bonus the first time. Tobin's Ridge horn, a gadget for your cabinet, sends a lookout to hold one map at your best level for you, paying out every 10 floors you clear.`])
     + sec('Being mayor', [
       `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
       `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is picked at random and comes round again, and some choices come back later as follow-ups (the town hall marks which, and lists what's brewing), and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
@@ -1674,8 +1674,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.rggo) { ridgeGo(); return; }
   if (b.dataset.rgfast) { rgFast = !rgFast; if (rgTimer) ridgeRun(); renderPlace(); return; }
   if (b.dataset.rgback) { ridgeStop(); rgFight = null; renderPlace(); return; }
-  if (b.dataset.rgwatch) { if (rgBuyWatch(G.save)) { writeSave(G.save); sfx('coins'); refresh('The lookout climbs up to the ridge with a flask and a horn.'); } return; }
-  if (b.dataset.rgwmap) { G.save.ridge.watchMap = b.dataset.rgwmap; writeSave(G.save); refresh(); return; }
+  if (b.dataset.rgwmap) { rgOf(G.save).watchMap = b.dataset.rgwmap; writeSave(G.save); refresh(); return; }
   if (b.dataset.mytab) { mayorTab = b.dataset.mytab; renderPlace(); return; }
   if (b.dataset.decide) { const [qi, i] = b.dataset.decide.split(':').map(Number), r = mayorDecide(G.save, i, qi); if (r) { writeSave(G.save); sfx('coins'); refresh(r); } return; }
   if (b.dataset.hiredep) { if (hireDeputy(G.save)) { writeSave(G.save); sfx('coins'); refresh('The deputy takes the desk by the door and sharpens three pencils.'); } return; }
@@ -2904,6 +2903,16 @@ $('modal').addEventListener('change', e => {
 });
 
 // ---- the Old Ridge (tower defense) ----
+// The Ridge horn's settings: in Tobin's gadget cabinet, and shown at the ridge too.
+function ridgeWatchHtml() {
+  const s = G.save, r = rgOf(s), RD = D.ridge;
+  if (!hasUpgrade(s, 'choreridge')) return `<p class="muted">Tobin can make you a Ridge horn for your gadget cabinet. A lookout holds one map for you at your best level there, and sends its supplies down every ${RD.watch.every} floors you clear.</p>`;
+  const opts = RD.maps.filter(m => (r.best[m.id] ?? -1) >= 0).map(m => { const p = rgWatchPays(s, m.id);
+    return `<div class="setrow"><button class="chip ${r.watchMap === m.id ? 'on' : ''}" data-rgwmap="${m.id}">${esc(m.name)}</button> <span class="muted small">level ${r.best[m.id] + 1}${r.clean[`${m.id}:${r.best[m.id]}`] ? ', held clean' : ''}: ${esc(thingsText(p))} every ${RD.watch.every} floors</span></div>`; }).join('');
+  return `<p class="small">The lookout holds the map you pick at the best level you've held there${rgWatchOn(s) ? '' : '. <span class="warn">The horn is switched off in your gadget cabinet.</span>'}</p>
+    ${opts || '<p class="muted small">Hold a level at the Old Ridge first, then the lookout can hold it for you.</p>'}
+    ${r.watchMap ? `<p class="muted small">${RD.watch.every - Math.floor(r.prog || 0)} floors until the next payout.</p>` : ''}`;
+}
 let rgTab = 'maps', rgFight = null, rgTimer = null, rgFast = false;
 function ridgeStop() { if (rgTimer) { clearInterval(rgTimer); rgTimer = null; } }
 const rgCanPay = (s, c) => mayorCanPay(s, c), rgThings = o => thingsText(o), rgThing = k => mayorThing(k);
@@ -2952,7 +2961,7 @@ function ridgeRun() {
 }
 function ridgeHtml() {
   const s = G.save, r = rgOf(s), RD = D.ridge;
-  const tabs = `<div class="tabs">${[['maps', 'Maps'], ['towers', `Towers (${r.towers.length})`], ['watch', 'Ridge watch']].map(([k, n]) => `<button class="${rgTab === k ? 'on' : ''}" data-rgtab="${k}">${n}</button>`).join('')}</div>`;
+  const tabs = `<div class="tabs">${[['maps', 'Maps'], ['towers', `Towers (${r.towers.length})`], ['watch', 'Ridge horn']].map(([k, n]) => `<button class="${rgTab === k ? 'on' : ''}" data-rgtab="${k}">${n}</button>`).join('')}</div>`;
   const towerLine = (c, i) => { const d = RD.towers[c.type], st = rgStats(c);
     const bits = [st.dmg && `${st.dmg} damage${st.splash ? ' to all nearby' : st.blast ? ' in a blast' : st.double ? ' to two' : ''}, every ${st.every}`, st.slow && `slows ${Math.round(st.slow * 100)}%`,
       st.knock && `knocks back ${st.knock}`, st.poison && `stings ${st.poison} a beat`, st.stun && `scares still for ${st.stun}`, st.aura && `+${Math.round(st.aura * 100)}% to towers near it`,
@@ -2975,13 +2984,7 @@ function ridgeHtml() {
     return `${tabs}<p class="muted">Towers are yours for good, and every copy costs the same. Each map lets you place a few, and each copy is upgraded on its own, with each level dearer than the last. Goblins come in kinds: armour, sneaks, flyers, shamans who heal, sacks of ratlings. No one tower handles them all.</p>
       <h3>Buy</h3><ul class="plain">${shop}</ul><h3>Yours</h3>${mine ? `<ul class="plain">${mine}</ul>` : '<p class="muted">None yet.</p>'}`;
   }
-  if (rgTab === 'watch') {
-    if (!r.watch) return `${tabs}<p>${esc(RD.watch.desc)}</p><p><button data-rgwatch="1" ${rgCanPay(s, RD.watch.cost) ? '' : 'disabled'}>Hire a lookout: ${esc(rgThings(RD.watch.cost))}</button></p>`;
-    const opts = RD.maps.filter(m => (r.best[m.id] ?? -1) >= 0).map(m => { const p = rgWatchPays(s, m.id);
-      return `<li><button class="${r.watchMap === m.id ? 'on' : ''}" data-rgwmap="${m.id}">${esc(m.name)}</button> <span class="muted small">level ${r.best[m.id] + 1}: ${esc(rgThings(p))} every ${RD.watch.every} floors</span></li>`; }).join('');
-    return `${tabs}<p>${esc(RD.watch.desc)}</p>${opts ? `<ul class="plain">${opts}</ul>` : '<p class="muted">Hold a map first, then the lookout can hold it for you.</p>'}
-      ${r.watchMap ? `<p class="muted small">${RD.watch.every - Math.floor(r.prog || 0)} floors until the next payout.</p>` : ''}`;
-  }
+  if (rgTab === 'watch') return `${tabs}${ridgeWatchHtml()}`;
   const maps = RD.maps.map(m => { const b = r.best[m.id] ?? -1;
     if (!rgMapOpen(s, m)) return `<li class="muted">${esc(m.name)}: opens ${esc(rgWhyShut(s, m, 0))} · room for ${m.limit} towers</li>`;
     const lv = m.levels.map((l, L) => { const why = rgWhyShut(s, m, L), clean = r.clean[`${m.id}:${L}`];

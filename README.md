@@ -173,6 +173,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Ridge horn gadget and deeper upgrades (designer asked).** The ridge watch is now Tobin's Ridge horn, a gadget in the cabinet with a Ridge horn tab to pick the map (an old hired lookout carries over). Early towers upgrade up to 8 levels, each costing supplies from one dungeon further on, so old towers keep up with new kinds; upgrade materials are the walls. Retuned by simulation.
+
 - **Ridge maps hand-designed (designer agreed).** Sheep Lane is a hairpin, The Stile a spiral to a barn in the middle, Badger Hollow two tracks that join, and The Gap has a tunnel no tower can see into. Maps are now routes plus pads; toughness retuned by simulation.
 
 - **Ridge maps rework (designer's plan).** Four maps that each last several dungeons, four levels each, opening Greyvein through the Hollow Gate. Tower room runs 6, 10, 15, 20. Later levels pay from a wider range of supplies, covering everything through the Fen, and need towers upgraded with much later supplies. Two new late towers (Storm rod, Frost bell) and two goblins (hill ogre, barrow wraith). Level toughness is tuned by simulation.

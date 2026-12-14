@@ -8,8 +8,9 @@ import { canPay, thingsText } from './mayor.js';
 const R = () => D.ridge;
 export const towerDef = t => R().towers[t];
 export const mapDef = id => R().maps.find(m => m.id === id);
-export const ridgeOf = s => { const r = (s.ridge ||= { towers: [], best: {}, clean: {}, watch: false, watchMap: null, prog: 0 });
-  r.clean ||= {}; for (const k of Object.keys(r.best)) if (typeof r.best[k] !== 'number' || !mapDef(k)) delete r.best[k];
+export const ridgeOf = s => { const r = (s.ridge ||= { towers: [], best: {}, clean: {}, watchMap: null, prog: 0 });
+  r.clean ||= {}; if (r.watch) { (s.upgrades ||= []).includes('choreridge') || s.upgrades.push('choreridge'); delete r.watch; } // the old hired lookout is the horn now
+  for (const k of Object.keys(r.best)) if (typeof r.best[k] !== 'number' || !mapDef(k)) delete r.best[k];
   return r; };
 // best[map] is the highest level you've held there (0-based); clean['map:level'] marks one held with nothing through.
 export const levelOpen = (s, m, L) => (s.clears?.[m.levels[L].after] || 0) > 0 && (L === 0 || (ridgeOf(s).best[m.id] ?? -1) >= L - 1);
@@ -60,7 +61,11 @@ export function statsOf(c) {
   const o = Object.fromEntries(keys.map(k => [k, d[k] || 0]));
   for (const k of ['splash', 'pierce', 'blast', 'reveal', 'air', 'double']) o[k] = !!d[k];
   o.chain = d.chain || 0;
-  for (let i = 0; i < c.lvl; i++) Object.assign(o, d.levels[i]);
+  for (let i = 0; i < c.lvl; i++) { const L = d.levels[i];
+    // Late levels just make a tower better at what it does, so an old favourite keeps up with newer kinds.
+    if (L.power) { o.dmg *= L.power; o.poison *= L.power; o.aura *= 1.15; o.earn *= 1.15; o.boost && (o.boost += 0.05); o.slow && (o.slow = 1 - (1 - o.slow) / 1.15); o.stun && (o.stun += 0.5); o.knock && (o.knock += 0.5); }
+    else Object.assign(o, L); }
+  for (const k of ['dmg', 'poison']) o[k] = Math.round(o[k] * 10) / 10;
   return o;
 }
 
@@ -158,17 +163,16 @@ export function settle(s, f) {
   return { held, got, lines, best: r.best[m.id] ?? -1 };
 }
 
-// ---- the ridge watch ----
-export const watchCost = () => R().watch.cost;
-export function buyWatch(s) { const r = ridgeOf(s); if (r.watch || !canPay(s, watchCost())) return false; pay(s, watchCost()); r.watch = true; return true; }
+// ---- the ridge watch: Tobin's Ridge horn gadget ----
+export const watchOn = s => !!s.upgrades?.includes('choreridge') && s.chores?.choreridge !== false;
 export const watchPays = (s, id) => { const m = mapDef(id), r = ridgeOf(s), b = r.best[id] ?? -1; return m && b >= 0 ? levelPay(m, b, R().pay.idle * (r.clean[`${id}:${b}`] ? 1.25 : 1)) : null; };
 // n floors pass. Returns lines for the run summary.
 export function ridgeTick(s, n) {
-  const r = s.ridge; if (!r?.watch || !r.watchMap || !n) return [];
+  const r = s.ridge; if (!watchOn(s) || !r?.watchMap || !n) return [];
   const per = watchPays(s, r.watchMap); if (!per) return [];
   r.prog = (r.prog || 0) + n; let times = 0;
   while (r.prog >= R().watch.every) { r.prog -= R().watch.every; times++; }
   if (!times) return [];
   const g = scale(per, times); give(s, g);
-  return [`The ridge watch held ${mapDef(r.watchMap).name}: ${thingsText(g)}.`];
+  return [`The ridge horn sounded: the lookout held ${mapDef(r.watchMap).name} for ${thingsText(g)}.`];
 }

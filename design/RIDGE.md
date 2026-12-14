@@ -4,7 +4,8 @@ A side game off the east edge of town, open after Greyvein Mine. Goblins come do
 
 ## The loop (designer's)
 - **Towers are bought once and kept** with dungeon supplies. Every copy costs the same; variety comes from what the goblins do, not from price ramps.
-- **Upgrades are per copy** and they're what gets dear: four levels, each costing supplies from a dungeon further on (plus a farm good), so a map's top levels need towers built from much later dungeons.
+- **Upgrades are per copy** and they're what gets dear. Each level costs supplies from one dungeon further on plus a farm good, and amounts grow (10, 16, 22...). Early towers go up to 8 levels (their last needs supplies from the Spire to the Hollow Gate); later towers start stronger but have fewer levels left (Storm rod 3, Frost bell 2). The first four levels add features (reach, double shots, chains); later levels make a tower about 30% better at what it does.
+- **Old towers stay useful.** In the simulation, a set of only the first nine tower kinds, upgraded as far as your supplies allow, holds every level. Newer kinds bring new tactics (chain lightning, flyer-hitting slows) rather than raw power, and the hard walls are upgrade materials.
 - **Four maps, each lasting several dungeons,** with four levels each. A level opens after its dungeon and once you've held the level before it. Later levels pay from a wider range of supplies:
 
 | Map | Towers | Level 1 / 2 / 3 / 4 open after | Pays |
@@ -16,7 +17,7 @@ A side game off the east edge of town, open after Greyvein Mine. Goblins come do
 
   Together they cover supplies through the Fen (8 of 12 dungeons).
 - **Nothing to lose.** A failed hold costs nothing, and each wave survived pays a share. First hold of a level (★) and first hold with nothing through (★★) pay bonuses.
-- **The ridge watch** (a lookout you hire there) holds one map at your best level. Every 10 floors you clear it pays that level's supplies, 25% more if you held it clean. It's a trickle for the farm, never the fastest route.
+- **The Ridge horn** (a Tobin gadget in your cabinet, switched on and pointed at a map there or on the ridge's Ridge horn tab) sends a lookout to hold one map at your best level. Every 10 floors you clear it pays that level's supplies, 25% more if you held it clean. It's a trickle for the farm, never the fastest route.
 - **Fast button** plays a fight at three times the speed. "Try again" keeps your layout.
 
 ## The maps (hand-designed, one feature each)
