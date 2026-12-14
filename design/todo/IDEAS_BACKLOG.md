@@ -267,3 +267,8 @@ Each fits the town clock (dungeon floors) and the trips-home loop.
 - **Gadgets for the farm chain.** Later gadgets that move goods between
   workshops: a hopper that feeds the Mill from your Wheat as it ripens, a cart
   that carries Flour to the tavern. The full pipeline then runs itself.
+
+## Town minigames (backburner, designer's ideas, 2026-12-14)
+Extensions of being mayor. Not to start until the ridge and mayor systems settle.
+- **The notice board ("internet janitor simulator").** A board beside the job board where townsfolk pin messages. Posts pile up between trips home; some start quarrels that grow into threads (Peg vs the smith over prices, Pip's anonymous jokes, lost-cat notices that turn into blame). You moderate: take posts down, pin a reply, step in to settle a quarrel (costs or pays opinion with the people involved), or leave it and see how it plays out. Ties into opinion meters and could feed follow-up mayor events. A deputy-style gadget could moderate on a preset later.
+- **Settler dossiers (loosely Papers, Please).** The town starts sparse; over time people ask to move in. Each applicant comes with a short dossier (trade, what they'd bring, a quirk, sometimes a claim to check against what you know). You admit or turn them away; admitted folk get opinion meters, small perks and their own mayor events. A roster screen lists residents and applicants, and lets you ask someone to leave. Anyone turned away or sent off can apply again later, so the pool never runs out. Build a big roster, reusing the townsfolk already drafted (mayor folk, class-quest givers, shopkeepers) so some current residents could arrive this way instead of being there from the start.
