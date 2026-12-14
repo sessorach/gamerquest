@@ -2994,3 +2994,6 @@ The designer's list, all done:
   strongest only drop deep.
 - **README reorganised (designer request).** A brief overview at the top, and
   update notes grouped by part of the game describing how things work now.
+- **Elites drop uniques (designer decision).** Each elite has a 2% chance to
+  drop a random unique on top of its usual loot (`data/elites.json`,
+  `loot.uniqueChance`), so packs are worth hunting when you farm.

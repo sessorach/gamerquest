@@ -178,3 +178,5 @@ full blow-by-blow is in the git history).
   more damage to the nearly dead or the untouched, harder hits while you're
   hurt, crit damage, Root or stun on hit, Health, Guard or a burst on a kill,
   and a riposte when you dodge. Stronger ones only drop at higher item levels.
+- **Elites carry uniques:** each elite has a 2% chance to drop a unique, any
+  one that can drop at its level.

@@ -16,7 +16,7 @@
   },
   "stats": { "hp": 1.8, "damage": 1.2, "xp": 3 },
   "escort": [2, 3],
-  "loot": { "gear": 1, "minRarity": "magic", "gold": 3 },
+  "loot": { "gear": 1, "minRarity": "magic", "gold": 3, "uniqueChance": 0.02 },
   "names": {
     "first": ["Grim", "Rot", "Ash", "Gloom", "Bone", "Blood", "Mold", "Soot", "Rust", "Bile", "Thorn", "Murk", "Pale", "Cinder", "Sludge", "Grit", "Wart", "Gnarl", "Dread", "Blight"],
     "second": ["maw", "fang", "gut", "hide", "claw", "spine", "skull", "grin", "shank", "tooth", "howl", "scab", "hook", "belly", "nose", "knuckle", "tongue", "eye", "foot", "chin"]

@@ -1034,6 +1034,8 @@ function kill(m) {
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.p.x && y === r.p.y));
     const loot = [...Array.from({ length: L.gear }, () => ({ gear: findGear(m.def.lvl + 2, L.minRarity) })),
       { gold: Math.round(L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * Math.floor(r.floor * (r.dungeon.thin ?? 1))) * (r.dungeon.goldRate ?? 1)) }];
+    // Now and then an elite carries a unique, any one that can drop at its level.
+    if (L.uniqueChance && chance(L.uniqueChance)) loot.unshift({ gear: findGear(m.def.lvl + 2, 'unique') });
     loot.forEach((it, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], ...it }));
   } else if (!itemAt(m.x, m.y)) {
     const thin = r.dungeon.thin ?? 1;
