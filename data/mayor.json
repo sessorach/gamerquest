@@ -1,5 +1,5 @@
 {
-  "note": "Being mayor of Millbrook. You're nominated on your first trip home after clearing 'after'. Every 'every' trips home the town hall gets a new piece of business, picked at random (never one that's already waiting, or the one you just decided), until 'queueMax' are waiting. Business waits until you decide it, or until your deputy does. Opinions run from -100 to 100 and drift 'drift' a trip back towards 0. At 'fond' and 'devoted' a person's perk kicks in (devoted gives the bigger number); at 'sour' or below, a price perk turns into a markup. Gold costs and gains are multiplied by 1 + 'goldScale' x dungeons cleared. 'all' in an opinion change means everyone. 'deputy' is the assistant you can hire once you've decided 'after' pieces of business yourself; 'keep' is how much gold they always leave you, and 'opinionGold' is how much gold one point of opinion is worth to the Fair preset. 'friends' is who the Keep my friends preset looks after by default; it values their goodwill at 'friendWeight' times the Fair rate until they're 'comfy' points past Fond. 'addons' are the deputy's upgrades, bought at the town hall: the purse sets the gold they keep, the stores set a reserve per supply or potion, and standing orders give each person a target mood for Keep my friends.",
+  "note": "Being mayor of Millbrook. You're nominated on your first trip home after clearing 'after'. Every 'every' trips home the town hall gets a new piece of business, picked at random (never one that's already waiting, or the one you just decided), until 'queueMax' are waiting. Business waits until you decide it, or until your deputy does. Opinions run from -100 to 100 and drift 'drift' a trip back towards 0. At 'fond' and 'devoted' a person's perk kicks in (devoted gives the bigger number); at 'sour' or below, a price perk turns into a markup. Gold costs and gains are multiplied by 1 + 'goldScale' x dungeons cleared. 'all' in an opinion change means everyone. 'deputy' is the assistant you can hire once you've decided 'after' pieces of business yourself; 'keep' is how much gold they always leave you, and 'opinionGold' is how much gold one point of opinion is worth to the Fair preset. 'friends' is who the Keep my friends preset looks after by default; it values their goodwill at 'friendWeight' times the Fair rate until they're 'comfy' points past Fond. 'addons' are the deputy's upgrades, bought at the town hall: the purse sets the gold they keep, the stores set a reserve per supply or potion, and standing orders give each person a target mood for Keep my friends. A choice's 'next' queues a follow-up event after 'nextIn' trips home; events marked 'follow' only come as follow-ups, never at random.",
   "after": "cinderdeep",
   "every": 3,
   "queueMax": 5,
@@ -245,7 +245,9 @@
             "marla": 15,
             "miller": 5
           },
-          "result": "Marla gets through the winter, and she's started saving four-leaf clovers for you."
+          "result": "Marla gets through the winter, and she's started saving four-leaf clovers for you.",
+          "next": "marla_crop",
+          "nextIn": 8
         },
         {
           "label": "Buy her surplus cheap",
@@ -298,7 +300,9 @@
             "captain": -5,
             "fenwick": -10
           },
-          "result": "Your purse is heavier. So is the mood on the forest road."
+          "result": "Your purse is heavier. So is the mood on the forest road.",
+          "next": "smugglers",
+          "nextIn": 4
         }
       ]
     },
@@ -315,7 +319,9 @@
           "opinion": {
             "all": 6
           },
-          "result": "There's dancing, a pie contest and a small fire. Everyone agrees it's the best in years."
+          "result": "There's dancing, a pie contest and a small fire. Everyone agrees it's the best in years.",
+          "next": "festival_fire",
+          "nextIn": 2
         },
         {
           "label": "Something modest",
@@ -334,7 +340,9 @@
             "pip": -10,
             "hilde": -5
           },
-          "result": "The festival's off. Pip holds a small one in protest."
+          "result": "The festival's off. Pip holds a small one in protest.",
+          "next": "pip_festival",
+          "nextIn": 3
         }
       ]
     },
@@ -369,7 +377,9 @@
           "opinion": {
             "marla": -15
           },
-          "result": "Marla loses two ewes and gains a grudge."
+          "result": "Marla loses two ewes and gains a grudge.",
+          "next": "wolves_back",
+          "nextIn": 5
         }
       ]
     },
@@ -438,7 +448,9 @@
             "tobin": -10,
             "fenwick": -5
           },
-          "result": "Both of them paid. Neither of them is pleased about the other one paying."
+          "result": "Both of them paid. Neither of them is pleased about the other one paying.",
+          "next": "ore_feud",
+          "nextIn": 4
         }
       ]
     },
@@ -619,7 +631,9 @@
             "captain": -20,
             "fenwick": -5
           },
-          "result": "Two fewer guards. The Captain does the night shift himself, pointedly."
+          "result": "Two fewer guards. The Captain does the night shift himself, pointedly.",
+          "next": "bandits",
+          "nextIn": 4
         }
       ]
     },
@@ -662,7 +676,9 @@
             "peg": -10,
             "trader": -10
           },
-          "result": "The pedlar's stall does well. Peg's and Sabine's prices suddenly go up."
+          "result": "The pedlar's stall does well. Peg's and Sabine's prices suddenly go up.",
+          "next": "pedlar_back",
+          "nextIn": 4
         },
         {
           "label": "Send him on his way",
@@ -688,7 +704,9 @@
             "hilde": 10,
             "pip": 10
           },
-          "result": "Pip finds the cat in the mill's flour bin within the hour, and the reward vanishes just as fast."
+          "result": "Pip finds the cat in the mill's flour bin within the hour, and the reward vanishes just as fast.",
+          "next": "cat_again",
+          "nextIn": 6
         },
         {
           "label": "Cats come back",
@@ -747,14 +765,18 @@
             "fenwick": 10,
             "pip": 5
           },
-          "result": "The statue goes up. It's a good likeness, apart from the nose."
+          "result": "The statue goes up. It's a good likeness, apart from the nose.",
+          "next": "statue_nose",
+          "nextIn": 6
         },
         {
           "label": "The town pays",
           "opinion": {
             "all": -5
           },
-          "result": "The statue goes up on the town's money. Someone puts a bucket on its head that night."
+          "result": "The statue goes up on the town's money. Someone puts a bucket on its head that night.",
+          "next": "statue_bucket",
+          "nextIn": 3
         },
         {
           "label": "No statue, thank you",
@@ -790,7 +812,827 @@
           "opinion": {
             "fenwick": -5
           },
-          "result": "The well has a lid now. The smell doesn't, entirely."
+          "result": "The well has a lid now. The smell doesn't, entirely.",
+          "next": "well_worse",
+          "nextIn": 5
+        }
+      ]
+    },
+    {
+      "id": "smugglers",
+      "title": "Carts on the old track",
+      "text": "Since you raised the tolls, Sabine's carts have been taking the old track round the back of the Briarwood. The Guard Captain wants it closed.",
+      "choices": [
+        {
+          "label": "Pay the watch to close it",
+          "cost": {
+            "gold": 200
+          },
+          "opinion": {
+            "captain": 10,
+            "trader": -10
+          },
+          "result": "The old track is closed. Sabine's carts pay the toll, loudly."
+        },
+        {
+          "label": "Turn a blind eye",
+          "opinion": {
+            "trader": 10,
+            "captain": -10,
+            "fenwick": -5
+          },
+          "result": "The carts keep using the track. The Captain keeps a list of them."
+        },
+        {
+          "label": "Charge them to use it",
+          "gain": {
+            "gold": 250
+          },
+          "opinion": {
+            "captain": -15,
+            "fenwick": -10
+          },
+          "result": "Now there are two tolls, and you get both. It can't last.",
+          "next": "inquiry",
+          "nextIn": 5
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "inquiry",
+      "title": "A man from the county",
+      "text": "A man from the county has arrived with a ledger and a lot of questions about a track behind the Briarwood.",
+      "choices": [
+        {
+          "label": "Make it worth his while to leave",
+          "cost": {
+            "gold": 400
+          },
+          "opinion": {
+            "fenwick": -5
+          },
+          "result": "He leaves with a full purse and an empty ledger."
+        },
+        {
+          "label": "Own up and pay the fine",
+          "cost": {
+            "gold": 300
+          },
+          "opinion": {
+            "all": 3,
+            "trader": 5
+          },
+          "result": "You pay the fine in the square, where everyone can see. People respect it, mostly."
+        },
+        {
+          "label": "Say it was Sabine's idea",
+          "opinion": {
+            "trader": -25,
+            "captain": 5
+          },
+          "result": "The man from the county fines Sabine. Sabine will remember this for the rest of her life."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "statue_nose",
+      "title": "The statue's nose",
+      "text": "Someone has taken the nose off your statue. Pip has a new doorstop that looks a lot like a nose.",
+      "choices": [
+        {
+          "label": "Have a new nose carved",
+          "cost": {
+            "gold": 80,
+            "ore": 5
+          },
+          "opinion": {
+            "fenwick": 5
+          },
+          "result": "The statue gets a new nose. It's a better nose than the first one, and a better nose than yours."
+        },
+        {
+          "label": "Leave it off",
+          "opinion": {
+            "all": 2
+          },
+          "result": "The noseless statue becomes a town landmark. People rub where the nose was, for luck."
+        },
+        {
+          "label": "Make Pip put it back",
+          "opinion": {
+            "pip": -10,
+            "peg": 5
+          },
+          "result": "Pip puts the nose back, with glue, at a slight angle."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "statue_bucket",
+      "title": "The bucket on the statue",
+      "text": "The bucket is still on your statue's head. It's been a week. Nobody has taken it off, and somebody has painted a face on it.",
+      "choices": [
+        {
+          "label": "Leave it, it suits me",
+          "opinion": {
+            "all": 4
+          },
+          "result": "You leave the bucket on. The town decides you have a sense of humour after all."
+        },
+        {
+          "label": "Have it taken down",
+          "cost": {
+            "gold": 20
+          },
+          "opinion": {
+            "pip": -5,
+            "fenwick": -5
+          },
+          "result": "The bucket comes down. Another one goes up the next night."
+        },
+        {
+          "label": "Find out who did it",
+          "opinion": {
+            "pip": -10,
+            "captain": 5
+          },
+          "result": "It was Pip. Of course it was Pip."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "cat_again",
+      "title": "Hilde's cat, again",
+      "text": "Hilde's cat is missing again. Pip has already asked whether the reward still stands.",
+      "choices": [
+        {
+          "label": "Put up the reward again",
+          "cost": {
+            "gold": 30
+          },
+          "opinion": {
+            "pip": 5,
+            "hilde": 5
+          },
+          "result": "Pip finds the cat within the hour. In the flour bin. Again.",
+          "next": "cat_racket",
+          "nextIn": 6
+        },
+        {
+          "label": "Ask Pip where the cat is",
+          "opinion": {
+            "pip": -10,
+            "hilde": 5
+          },
+          "result": "Pip looks wounded, then goes and gets the cat."
+        },
+        {
+          "label": "Let Hilde look herself",
+          "opinion": {
+            "hilde": -5,
+            "miller": -5
+          },
+          "result": "Hilde finds the cat in the flour bin and gives Garrick a talking-to he didn't deserve."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "cat_racket",
+      "title": "Pip's business",
+      "text": "Widow Fenwick says Pip has been hiding Hilde's cat in the mill for the reward money. She has a diagram.",
+      "choices": [
+        {
+          "label": "Make Pip the official cat-finder",
+          "cost": {
+            "gold": 20
+          },
+          "opinion": {
+            "pip": 15,
+            "hilde": -5
+          },
+          "result": "Pip gets a small wage and a badge he made himself. The cat stops going missing."
+        },
+        {
+          "label": "Tell Hilde",
+          "opinion": {
+            "hilde": 10,
+            "pip": -15
+          },
+          "result": "Hilde gives Pip a lecture, then a bowl of stew, then another lecture."
+        },
+        {
+          "label": "Ask for a share",
+          "gain": {
+            "gold": 40
+          },
+          "opinion": {
+            "pip": 5,
+            "fenwick": -10
+          },
+          "result": "Pip pays you a cut of every future reward. You are now part of a cat racket."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "marla_crop",
+      "title": "Marla's bumper crop",
+      "text": "Marla's fields came in better than anyone can remember. She hasn't forgotten who saw her through the thin year.",
+      "choices": [
+        {
+          "label": "Accept a share",
+          "gain": {
+            "veg": 15
+          },
+          "opinion": {
+            "marla": 5
+          },
+          "result": "Marla sends up fifteen Vegetables and a note that just says THANK YOU in very big letters."
+        },
+        {
+          "label": "Tell her to sell it",
+          "opinion": {
+            "marla": 10,
+            "trader": 5
+          },
+          "result": "Marla sells to Sabine and gets a good price. Both of them are pleased with you."
+        },
+        {
+          "label": "Buy it at a fair price",
+          "cost": {
+            "gold": 60
+          },
+          "gain": {
+            "veg": 20
+          },
+          "opinion": {
+            "marla": 8
+          },
+          "result": "You pay Marla properly for twenty Vegetables. She's never been paid properly before."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "pedlar_back",
+      "title": "The pedlar wants a shop",
+      "text": "The pedlar's back. Business was good, and now he wants a proper shop on the square, with a sign.",
+      "choices": [
+        {
+          "label": "Sell him the lease",
+          "gain": {
+            "gold": 300
+          },
+          "opinion": {
+            "peg": -15,
+            "trader": -15
+          },
+          "result": "The pedlar gets his shop. Peg and Sabine get a new enemy, and so do you."
+        },
+        {
+          "label": "Send him on his way",
+          "opinion": {
+            "peg": 10,
+            "trader": 10
+          },
+          "result": "The pedlar takes his sign elsewhere. Peg and Sabine pretend they never minded."
+        },
+        {
+          "label": "A stall on market days only",
+          "gain": {
+            "gold": 100
+          },
+          "opinion": {
+            "peg": -5,
+            "trader": -5
+          },
+          "result": "The pedlar sets up twice a week, and everyone grumbles in moderation."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "pip_festival",
+      "title": "Pip's festival",
+      "text": "Pip's protest festival got out of hand. It now has a band, a pie stall and most of the town, and Pip wants the square for it every year.",
+      "choices": [
+        {
+          "label": "Give him the square and some bread",
+          "cost": {
+            "bread": 6
+          },
+          "opinion": {
+            "pip": 15,
+            "all": 2
+          },
+          "result": "Pip's festival is official. It has a banner, and the banner has a spelling mistake."
+        },
+        {
+          "label": "Join in",
+          "cost": {
+            "gold": 50
+          },
+          "opinion": {
+            "all": 3,
+            "pip": 10
+          },
+          "result": "You turn up, buy a pie and dance badly. The town talks about it for weeks."
+        },
+        {
+          "label": "Ban it",
+          "opinion": {
+            "pip": -15,
+            "fenwick": -5,
+            "marla": -5
+          },
+          "result": "The festival's banned. It goes ahead in Marla's barn anyway."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "festival_fire",
+      "title": "After the festival",
+      "text": "The small fire at the festival wasn't as small as it looked. It took most of Tobin's fence with it.",
+      "choices": [
+        {
+          "label": "Send planks for a new fence",
+          "cost": {
+            "planks": 10
+          },
+          "opinion": {
+            "tobin": 10
+          },
+          "result": "Tobin builds a new fence, and a better one. He makes sure you notice the joints."
+        },
+        {
+          "label": "Pay him for his trouble",
+          "cost": {
+            "gold": 100
+          },
+          "opinion": {
+            "tobin": 6
+          },
+          "result": "Tobin takes the gold and builds the fence himself, slowly, at you."
+        },
+        {
+          "label": "He should have moved it",
+          "opinion": {
+            "tobin": -10
+          },
+          "result": "Tobin points out that fences don't move. He doesn't build you anything for a while."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "well_worse",
+      "title": "The well, again",
+      "text": "The lid on the well has stopped helping. The smell has reached the tavern, and Hilde says it's ruining the stew.",
+      "choices": [
+        {
+          "label": "Dig it out properly this time",
+          "cost": {
+            "gold": 150,
+            "scrap": 10
+          },
+          "opinion": {
+            "all": 3,
+            "hilde": 5
+          },
+          "result": "The well's dug out and lined with stone. The water's clear, and the square smells of nothing at all."
+        },
+        {
+          "label": "Another lid",
+          "cost": {
+            "planks": 4
+          },
+          "opinion": {
+            "fenwick": -10,
+            "hilde": -5,
+            "pip": -5
+          },
+          "result": "Two lids now. The smell finds a way."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "ore_feud",
+      "title": "The forge and the workshop",
+      "text": "The smith and Tobin have stopped speaking since you sold them both the ore rights. Neither will do work that needs the other one.",
+      "choices": [
+        {
+          "label": "Buy them a drink at the tavern",
+          "cost": {
+            "gold": 60
+          },
+          "opinion": {
+            "smith": 8,
+            "tobin": 8,
+            "hilde": 5
+          },
+          "result": "Three rounds in, they're speaking again. Six rounds in, they're singing."
+        },
+        {
+          "label": "Side with the smith",
+          "opinion": {
+            "smith": 10,
+            "tobin": -15
+          },
+          "result": "The smith gets the ore. Tobin sends his nails by post from the city, and the bill to you."
+        },
+        {
+          "label": "Side with Tobin",
+          "opinion": {
+            "tobin": 10,
+            "smith": -15
+          },
+          "result": "Tobin gets the ore. The smith doesn't say anything, very loudly."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "bandits",
+      "title": "Bandits on the road",
+      "text": "The two guards you let go have taken up a new line of work on the forest road. Sabine has lost two carts.",
+      "choices": [
+        {
+          "label": "Hire them back",
+          "cost": {
+            "gold": 250
+          },
+          "opinion": {
+            "captain": 10,
+            "trader": 10
+          },
+          "result": "The two guards come back to the watch, a bit sheepish and a lot better paid."
+        },
+        {
+          "label": "Send the watch, with potions",
+          "cost": {
+            "health": 2
+          },
+          "opinion": {
+            "captain": 5,
+            "trader": 5
+          },
+          "result": "The watch catches them by the old oak. Nobody's badly hurt, thanks to your potions."
+        },
+        {
+          "label": "The forest road isn't our problem",
+          "opinion": {
+            "trader": -15,
+            "captain": -5
+          },
+          "result": "Sabine starts sending her carts the long way round, and her prices go up to match."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "wolves_back",
+      "title": "Wolves in the lane",
+      "text": "The wolves have got bold. One came down the lane last night, and Pip chased it off with a broom.",
+      "choices": [
+        {
+          "label": "Pay the watch for patrols now",
+          "cost": {
+            "gold": 180
+          },
+          "opinion": {
+            "captain": 10,
+            "marla": 5,
+            "pip": 5
+          },
+          "result": "The watch walks the lanes at night. Pip is given a medal, made by Pip."
+        },
+        {
+          "label": "Give Pip a better broom",
+          "cost": {
+            "gold": 10
+          },
+          "opinion": {
+            "pip": 15,
+            "marla": -5
+          },
+          "result": "Pip guards the lane with a proper broom and a lantern. The wolves stop coming."
+        },
+        {
+          "label": "They'll go back to the woods",
+          "opinion": {
+            "marla": -10,
+            "fenwick": -10
+          },
+          "result": "They do, eventually, with another of Marla's ewes."
+        }
+      ],
+      "follow": true
+    },
+    {
+      "id": "bridge",
+      "title": "The footbridge",
+      "text": "The footbridge over the stream by Marla's fields has rotted through. People are wading, and they're not happy about it.",
+      "choices": [
+        {
+          "label": "Send planks for a new one",
+          "cost": {
+            "planks": 12
+          },
+          "opinion": {
+            "marla": 8,
+            "all": 1
+          },
+          "result": "The new bridge is sturdy and even has a rail. Pip has already fallen off it."
+        },
+        {
+          "label": "Stepping stones",
+          "cost": {
+            "ore": 8
+          },
+          "opinion": {
+            "marla": 3
+          },
+          "result": "You put in stepping stones, and some of them are even flat. Most people make it across."
+        },
+        {
+          "label": "People can jump",
+          "opinion": {
+            "marla": -8,
+            "fenwick": -5
+          },
+          "result": "People jump. Most of them make it, and the ones who don't come to tell you."
+        }
+      ]
+    },
+    {
+      "id": "county",
+      "title": "The county wants its due",
+      "text": "A letter from the county says Millbrook hasn't paid its dues in eleven years. It's very politely worded, which is worse.",
+      "choices": [
+        {
+          "label": "Pay the dues",
+          "cost": {
+            "gold": 250
+          },
+          "opinion": {
+            "captain": 5,
+            "fenwick": 5
+          },
+          "result": "The county is paid. Nothing happens, which is exactly what you were paying for."
+        },
+        {
+          "label": "Pay in fish",
+          "cost": {
+            "fish": 20
+          },
+          "opinion": {
+            "fisher": -5,
+            "fenwick": 5
+          },
+          "result": "The county gets a cart of fish. They don't write back, which you take as a yes."
+        },
+        {
+          "label": "Write back saying you never got it",
+          "opinion": {
+            "fenwick": -5,
+            "captain": -5
+          },
+          "result": "The county writes back saying they're sure you did. This could go on for years."
+        }
+      ]
+    },
+    {
+      "id": "wedding",
+      "title": "A wedding",
+      "text": "Garrick and Sabine are getting married. Widow Fenwick says she knew before they did.",
+      "choices": [
+        {
+          "label": "A wedding gift from the mayor",
+          "cost": {
+            "gold": 120
+          },
+          "opinion": {
+            "miller": 10,
+            "trader": 10,
+            "fenwick": 5
+          },
+          "result": "You give them a clock. They already have two, but this one's from the mayor."
+        },
+        {
+          "label": "Bake the cake",
+          "cost": {
+            "bread": 6,
+            "honey": 2
+          },
+          "opinion": {
+            "miller": 12,
+            "trader": 12,
+            "hilde": 5
+          },
+          "result": "The cake is enormous and only slightly leans. Hilde helped."
+        },
+        {
+          "label": "Send a card",
+          "opinion": {
+            "miller": -3,
+            "trader": -3
+          },
+          "result": "They get a card. Fenwick reads it out to everyone, twice."
+        }
+      ]
+    },
+    {
+      "id": "cough",
+      "title": "A cough going round",
+      "text": "Half the town has a cough, and the other half is about to. Agnes has run out of throat sweets.",
+      "choices": [
+        {
+          "label": "Hand out potions",
+          "cost": {
+            "health": 3
+          },
+          "opinion": {
+            "all": 3
+          },
+          "result": "The cough clears up. Everyone says it was the potions, though it was probably the rest."
+        },
+        {
+          "label": "Send herbs to Agnes",
+          "cost": {
+            "herbs": 8
+          },
+          "opinion": {
+            "agnes": 10,
+            "all": 1
+          },
+          "result": "Agnes makes a syrup that tastes terrible and works."
+        },
+        {
+          "label": "It will pass",
+          "opinion": {
+            "all": -2
+          },
+          "result": "It does pass, slowly, after it's been through everyone."
+        }
+      ]
+    },
+    {
+      "id": "pie",
+      "title": "The pie contest",
+      "text": "You've been asked to judge the pie contest. Hilde, Peg and Marla have all entered, and they've all made sure you know which one is theirs.",
+      "choices": [
+        {
+          "label": "Hilde's wins",
+          "opinion": {
+            "hilde": 12,
+            "peg": -6,
+            "marla": -6
+          },
+          "result": "Hilde wins with a rabbit pie. Peg and Marla say the judging was rigged, which it was."
+        },
+        {
+          "label": "Peg's wins",
+          "opinion": {
+            "peg": 12,
+            "hilde": -6,
+            "marla": -6
+          },
+          "result": "Peg wins with something she says is plum. Hilde and Marla don't say anything."
+        },
+        {
+          "label": "Marla's wins",
+          "opinion": {
+            "marla": 12,
+            "hilde": -6,
+            "peg": -6
+          },
+          "result": "Marla wins with a turnip pie, which nobody expected, including Marla."
+        },
+        {
+          "label": "A three-way tie, and a prize each",
+          "cost": {
+            "gold": 90
+          },
+          "opinion": {
+            "hilde": 4,
+            "peg": 4,
+            "marla": 4
+          },
+          "result": "Everyone wins, and everyone knows what you did."
+        }
+      ]
+    },
+    {
+      "id": "haunting",
+      "title": "The old mill",
+      "text": "Pip says the old mill is haunted. Garrick says it isn't. Garrick also won't go in after dark.",
+      "choices": [
+        {
+          "label": "Spend a night there yourself",
+          "opinion": {
+            "miller": 10,
+            "pip": -5,
+            "fenwick": 5
+          },
+          "result": "You spend the night in the old mill. It's owls. It was always owls."
+        },
+        {
+          "label": "Pay Agnes to light it up",
+          "cost": {
+            "gold": 60
+          },
+          "opinion": {
+            "agnes": 8,
+            "miller": 5
+          },
+          "result": "Agnes hangs lanterns all through the old mill. It's very pretty, and no longer haunted."
+        },
+        {
+          "label": "Charge people to see the ghost",
+          "gain": {
+            "gold": 80
+          },
+          "opinion": {
+            "pip": 10,
+            "miller": -10
+          },
+          "result": "You sell tickets. Pip plays the ghost. It's a great success until Garrick finds out."
+        }
+      ]
+    },
+    {
+      "id": "chimney",
+      "title": "A chimney fire",
+      "text": "Agnes's chimney caught fire, and the soot went all over Peg's washing.",
+      "choices": [
+        {
+          "label": "Pay for a sweep and new washing",
+          "cost": {
+            "gold": 90
+          },
+          "opinion": {
+            "agnes": 6,
+            "peg": 6
+          },
+          "result": "The chimney's swept and the washing is new. Nobody's talking about soot any more."
+        },
+        {
+          "label": "Agnes pays for the washing",
+          "opinion": {
+            "peg": 8,
+            "agnes": -8
+          },
+          "result": "Agnes pays. She mutters about it while she does."
+        },
+        {
+          "label": "Washing gets dirty",
+          "opinion": {
+            "peg": -8,
+            "fenwick": -5
+          },
+          "result": "Peg hangs her sooty washing in the square as a protest."
+        }
+      ]
+    },
+    {
+      "id": "eggs",
+      "title": "A wedding breakfast",
+      "text": "Hilde is doing a wedding breakfast for the whole valley, and she's short of eggs. She's very short of eggs.",
+      "choices": [
+        {
+          "label": "Send her eggs",
+          "cost": {
+            "eggs": 12
+          },
+          "opinion": {
+            "hilde": 12,
+            "all": 1
+          },
+          "result": "Hilde makes the biggest omelette anyone's seen. The valley talks about Millbrook for a month."
+        },
+        {
+          "label": "Send flour instead",
+          "cost": {
+            "flour": 8
+          },
+          "opinion": {
+            "hilde": 6
+          },
+          "result": "It's pancakes instead. Nobody minds pancakes."
+        },
+        {
+          "label": "She should have planned better",
+          "opinion": {
+            "hilde": -8
+          },
+          "result": "Hilde makes do, and she makes sure everyone knows why it's porridge."
         }
       ]
     }

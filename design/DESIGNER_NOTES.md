@@ -3047,3 +3047,16 @@ The designer's list, all done:
     Keep my friends then spends to hold everyone 15 points past their line,
     never picks something that costs a targeted person goodwill, and is
     Stingy with the ignored.
+- **More mayor events and follow-ups (designer request).** 40 events now:
+  26 come at random, 14 are follow-ups. A choice with `next` queues its
+  follow-up `nextIn` trips later (it waits if the desk is full, and never
+  turns up at random). Follow-ups can chain: raise the tolls → carts on the
+  old track → charge them too → a man from the county. Others: the statue's
+  nose (or the bucket), Hilde's cat → Pip's cat racket, Marla's bumper crop
+  after you helped her, the pedlar wanting a shop, Pip's protest festival,
+  the festival fire, the well getting worse, the smith and Tobin feuding,
+  sacked guards turning bandit, wolves in the lane. New random events: the
+  footbridge, the county's dues, Garrick and Sabine's wedding, a cough going
+  round, the pie contest, the haunted mill, a chimney fire, a wedding
+  breakfast. The Business tab marks follow-ups and choices that will come
+  back.

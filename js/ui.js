@@ -569,10 +569,10 @@ function townhallHtml() {
     const head = `<p class="muted small">${full ? `The desk is full: ${M.queueMax} things waiting. Nothing new comes in until you clear some.` : `More business turns up in ${soon} trip${soon === 1 ? '' : 's'} home. It waits here until you deal with it.`}</p>`;
     body = head + (queue.length ? queue.map((q, qi) => {
       const e = eventDef(q.id), pick = deputyPick(s, q.id);
-      return `<h3>${esc(e.title)} <span class="muted">· ${(s.trips || 0) - q.since ? `waiting ${(s.trips || 0) - q.since} trip${(s.trips || 0) - q.since === 1 ? '' : 's'}` : 'new'}</span></h3><p>${esc(e.text)}</p>
+      return `<h3>${esc(e.title)}${e.follow ? ' <span class="good small">· follows on</span>' : ''} <span class="muted">· ${(s.trips || 0) - q.since ? `waiting ${(s.trips || 0) - q.since} trip${(s.trips || 0) - q.since === 1 ? '' : 's'}` : 'new'}</span></h3><p>${esc(e.text)}</p>
         <div class="quests">${e.choices.map((c, i) => {
           const cost = mayorCost(s, c), gain = mayorGain(s, c), ok = mayorCanPay(s, cost);
-          return `<div class="quest ${ok ? 'ready' : ''}"><b>${esc(c.label)}</b>${pick === i ? ' <span class="muted small">· your deputy\'s pick</span>' : ''}
+          return `<div class="quest ${ok ? 'ready' : ''}"><b>${esc(c.label)}</b>${pick === i ? ' <span class="muted small">· your deputy\'s pick</span>' : ''}${c.next ? ' <span class="muted small">· this will come back</span>' : ''}
             <p class="small">${Object.keys(cost).length ? `Costs ${esc(thingsText(cost))}. ` : 'Costs nothing. '}${Object.keys(gain).length ? `You get ${esc(thingsText(gain))}. ` : ''}</p>
             <p class="small">${opText(c.opinion) || '<span class="muted">Nobody minds either way.</span>'}</p>
             <button data-decide="${qi}:${i}" ${ok ? '' : 'disabled title="You can\'t pay for that."'}>Do it</button></div>`;
@@ -607,7 +607,7 @@ function townhallHtml() {
       }).join('')}`;
   } else {
     const log = [...(my.log || [])].reverse();
-    body = log.length ? log.map(l => { const e = eventDef(l.id); return `<div class="row small"><span class="muted">Trip ${l.trip}</span>&nbsp;<b>${esc(e?.title || l.id)}</b>: ${esc(l.choice < 0 ? 'left it' : e?.choices[l.choice]?.label || '')}${l.by ? ' <span class="muted">(your deputy)</span>' : ''}</div>`; }).join('') : '<p class="muted">Nothing decided yet.</p>';
+    body = log.length ? log.map(l => { const e = eventDef(l.id); return `<div class="row small"><span class="muted">Trip ${l.trip}</span>&nbsp;<b>${esc(e?.title || l.id)}</b>${e?.follow ? ' <span class="muted">(follow-up)</span>' : ''}: ${esc(l.choice < 0 ? 'left it' : e?.choices[l.choice]?.label || '')}${l.by ? ' <span class="muted">(your deputy)</span>' : ''}</div>`; }).join('') : '<p class="muted">Nothing decided yet.</p>';
   }
   return `<div class="chips tabs">${tabs.map(([id, n]) => `<button class="chip ${mayorTab === id ? 'on' : ''}" data-mytab="${id}">${esc(n)}</button>`).join('')}</div><div class="tabbody">${body}</div>`;
 }
@@ -977,7 +977,7 @@ function guideHtml() {
       `Tobin also makes gadgets for a cabinet in your cottage. Each one gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting hatches sell gear you've brought home that's no better than what you have equipped. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk into the cabinet to switch gadgets on or off.`])
     + sec('Being mayor', [
       `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
-      `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is picked at random and comes round again, and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
+      `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is picked at random and comes round again, and some choices come back later as follow-ups (the town hall marks which), and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
       `Once you've decided ${D.mayor.deputy.after} pieces of business yourself, the clerk can find you a deputy. Tell them to be Generous, Fair or Stingy, or to Keep your friends happy (the people you pick, at Fond), and they'll deal with the queue each time you get home, which is handy while you're idling. They always leave you ${D.mayor.deputy.keep} gold. Add-ons at the town hall let you set how much gold and how many of each supply they leave you, and a target mood for each person.`,
       `The Townsfolk tab shows what everyone thinks of you. At ${D.mayor.fond} someone is Fond, and their perk starts: Peg's potions get cheaper, Garrick adds XP, Sabine adds gold found and so on. At ${D.mayor.devoted} the perk is bigger. At ${D.mayor.sour} or below Peg and the smith charge you more. Opinions fade a little every trip home, so you have to keep at it. Widow Fenwick changes how fast.`,
     ])

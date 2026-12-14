@@ -60,8 +60,9 @@ export function nominate(s) {
 // Something random off the list: never one that's already waiting, or the one you just decided.
 function pickEvent(s) {
   const my = s.mayor, waiting = my.queue.map(q => q.id), last = my.log.at(-1)?.id;
-  let pool = M().events.filter(e => !waiting.includes(e.id) && e.id !== last);
-  if (!pool.length) pool = M().events.filter(e => !waiting.includes(e.id));
+  const random = M().events.filter(e => !e.follow); // follow-ups only come from an earlier choice
+  let pool = random.filter(e => !waiting.includes(e.id) && e.id !== last);
+  if (!pool.length) pool = random.filter(e => !waiting.includes(e.id));
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
 }
 export const queueOf = s => s.mayor?.queue || [];
@@ -79,6 +80,14 @@ export function mayorTrip(s) {
   // Widow Fenwick sets the tone: when she likes you, opinions fade half as fast; when she's sour, twice as fast.
   const drift = gossip >= M().fond ? (t % 2 ? M().drift : 0) : gossip <= M().sour ? M().drift * 2 : M().drift;
   if (!n) for (const id of folkIds()) { const o = opinion(s, id); if (o) my.opinion[id] = o > 0 ? Math.max(0, o - drift) : Math.min(0, o + drift); }
+  // Follow-ups from earlier choices arrive when they're due, as long as there's room on the desk.
+  for (const f of [...(my.pending || [])]) {
+    if (t < f.at || my.queue.length >= M().queueMax) continue;
+    my.pending.splice(my.pending.indexOf(f), 1);
+    if (my.queue.some(q => q.id === f.id)) continue;
+    my.queue.push({ id: f.id, since: t });
+    lines.push(`Town business: ${eventDef(f.id).title}. It follows on from something you decided. The clerk has it at the town hall.`);
+  }
   if (t >= my.next) {
     my.next = t + M().every;
     const e = my.queue.length < M().queueMax && pickEvent(s);
@@ -100,6 +109,8 @@ export function decide(s, i, qi = 0, by = null) {
   for (const [k, n] of Object.entries(cost)) add(s, k, -n);
   for (const [k, n] of Object.entries(gain)) add(s, k, n);
   shift(s, c.opinion);
+  // Some choices have consequences: a follow-up turns up a few trips later.
+  if (c.next && eventDef(c.next)) (my.pending ||= []).push({ id: c.next, at: (s.trips || 0) + (c.nextIn || 4) });
   my.log.push({ id: e.id, choice: i, trip: s.trips || 0, ...(by ? { by } : {}) });
   if (my.log.length > 40) my.log.splice(0, my.log.length - 40);
   if (!by) my.decided = (my.decided || 0) + 1;
