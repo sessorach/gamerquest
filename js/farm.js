@@ -10,7 +10,7 @@ import { donateAll, museumOpen } from './museum.js';
 import { gamble, gamblePrice } from './smith.js';
 import { potionPrice } from './mayor.js';
 import { hasRod, fishOf, catchOne, claimChallenge } from './fishing.js';
-import { slotsFor, twoHanded, rarityRank, equipSlots, wornSet, tidySets } from './gear.js';
+import { slotsFor, twoHanded, rarityRank, equipSlots, wornSet, tidySets, toVault, vaultRoom } from './gear.js';
 
 const F = () => D.farm;
 const built = s => s.buildings || [];
@@ -88,7 +88,7 @@ export function farmTick(s, n, rnd = Math.random) {
 }
 
 // ---- Tobin's gadgets (ids say "chore" from when this was a chore wheel) ----
-// Each gadget is a Tobin upgrade, switched on or off at the gadget cabinet (s.chores[id] === false is off).
+// Each gadget is a Tobin upgrade, switched on or off at the switchboard (s.chores[id] === false is off).
 export const choreOn = (s, id) => has(s, id) && s.chores?.[id] !== false;
 // The route board: where Repeat goes after a run in 'from'. The next dungeon on your
 // route after it, in the road's order, wrapping round; the same one without a route.
@@ -99,15 +99,47 @@ export function routeNext(s, from) {
   const i = order.indexOf(from);
   return on.find(d => order.indexOf(d) > i) || on[0];
 }
-// Would auto-sell take this item? Never uniques, quest or locked items, or anything better than what's equipped there.
-export function sellsItem(s, it, charLevel, better) {
-  if (!it || it.unique || it.locked || it.quest) return false;
-  if (better?.(it)) return false;
-  if (choreOn(s, 'sellnormal') && it.rarity === 'normal') return true;
-  if (choreOn(s, 'sellmagic') && it.rarity === 'magic') return true;
-  if (choreOn(s, 'selllevel') && it.rarity !== 'unique' && (it.ilvl || 0) <= charLevel - 10) return true;
-  return false;
+// Gear rules: one list, read top to bottom, for what happens to gear you bring home.
+// The first rule an item matches decides: keep it, sell it, or put it in Saved items.
+// A rule: { rarity: 'normal'|'magic'|'rare'|'any', old: bool (10+ item levels under you),
+// stat: a stat key or null (has any of it), act: 'sell'|'save'|'keep' }.
+// What each part needs from Tobin: selling plain gear the sorting hatch, magic the finer
+// hatch, rares and the "old" test the old gear hatch, a stat test the valet's eye.
+export const RULE_RARITIES = ['normal', 'magic', 'rare', 'any'];
+export function ruleNeeds(r) {
+  const n = new Set();
+  if (r.act === 'sell') n.add(r.rarity === 'normal' ? 'sellnormal' : r.rarity === 'magic' ? 'sellmagic' : 'selllevel');
+  if (r.act === 'save') n.add('sellnormal');
+  if (r.old) n.add('selllevel');
+  if (r.stat) n.add('valeteye');
+  return [...n];
 }
+export const ruleLive = (s, r) => ruleNeeds(r).every(id => has(s, id));
+// Your rules. An old save keeps what its hatches did, as rules, until you change them.
+export function gearRules(s) {
+  if (s.gearRules) return s.gearRules;
+  const r = [];
+  if (has(s, 'selllevel') && choreOn(s, 'selllevel')) r.push({ rarity: 'any', old: true, stat: null, act: 'sell' });
+  if (has(s, 'sellmagic') && choreOn(s, 'sellmagic')) r.push({ rarity: 'magic', old: false, stat: null, act: 'sell' });
+  if (has(s, 'sellnormal') && choreOn(s, 'sellnormal')) r.push({ rarity: 'normal', old: false, stat: null, act: 'sell' });
+  return r;
+}
+export function ruleMatches(r, it, charLevel) {
+  if (r.rarity !== 'any' && it.rarity !== r.rarity) return false;
+  if (r.old && (it.ilvl || 0) > charLevel - 10) return false;
+  if (r.stat && !(it.stats?.[r.stat] > 0)) return false;
+  return true;
+}
+// What the rules do with an item: 'sell', 'save' or 'keep'. Never sells uniques,
+// quest or locked items, or anything better than what's equipped there.
+export function ruleFor(s, it, charLevel, better) {
+  if (!it || it.quest) return 'keep';
+  const r = gearRules(s).find(r => ruleLive(s, r) && ruleMatches(r, it, charLevel));
+  if (!r) return 'keep';
+  if (r.act === 'sell' && (it.unique || it.rarity === 'unique' || it.locked || better?.(it))) return 'keep';
+  return r.act;
+}
+export const sellsItem = (s, it, charLevel, better) => ruleFor(s, it, charLevel, better) === 'sell';
 // Runs when you get home. bag: what came home this run (already in the stash).
 // price(it) and better(it) come from the caller, so this file needn't know gear rules.
 export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better = null } = {}) {
@@ -136,12 +168,15 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
     const got = [fish && `${fish} Fish`, rare && `${rare} rare fish for your creel`, junk && `${junk} piece${junk > 1 ? 's' : ''} of junk`].filter(Boolean);
     out.push(`The clockwork rod brought in ${got.length > 1 ? `${got.slice(0, -1).join(', ')} and ${got.at(-1)}` : got[0] || 'nothing'}.${c ? ` It handed in the Fisher's challenge for ${c.tokens} token${c.tokens > 1 ? 's' : ''}.` : ''}`);
   }
+  const save = bag.filter(it => ruleFor(s, it, charLevel, better) === 'save'); let saved = 0;
+  for (const it of save) if (s.stash.some(x => x.uid === it.uid) && toVault(s, it.uid)) saved++;
+  if (saved) out.push(`Your gear rules put ${saved} item${saved > 1 ? 's' : ''} in Saved items.${save.length > saved ? ` ${save.length - saved} didn't fit.` : ''}`);
   const sell = bag.filter(it => sellsItem(s, it, charLevel, better));
   if (sell.length) {
     const ids = new Set(sell.map(it => it.uid)); let gold = 0;
     for (const it of sell) gold += price(it);
     s.stash = s.stash.filter(it => !ids.has(it.uid)); s.gold += gold;
-    out.push(`The sorting hatch sold ${sell.length} item${sell.length > 1 ? 's' : ''} you brought home, for ${gold} gold.`);
+    out.push(`Your gear rules sold ${sell.length} item${sell.length > 1 ? 's' : ''} you brought home, for ${gold} gold.`);
   }
   // Donations: what Ottilie will take without costing you an item or a heap.
   if (choreOn(s, 'choredonate') && museumOpen(s)) {

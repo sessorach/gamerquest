@@ -45,7 +45,7 @@ function cottage(s, outside) {
   ];
   if (hasRod(s)) objs.push(F(11, 1, D.fishing.fishIcon, '#a8e0f0', 'Creel and trophies', 'fish', { creel: fishOf(s).creel.length }));
   const wheel = !!s.upgrades?.includes('chorewheel') || globalThis.GQ_UNLOCK_ALL;
-  objs.push(F(9, 5, 'px:gadgets', '#d0b070', 'Gadget cabinet', null, wheel ? { page: 'chores' } : { ghost: "Tobin can build you a gadget cabinet, for little machines that get chores done whenever you come home." }));
+  objs.push(F(9, 5, 'px:gadgets', '#d0b070', 'Switchboard', null, wheel ? { page: 'chores' } : { ghost: "Tobin can build you a switchboard, for little machines that get chores done whenever you come home." }));
   return finish('home', rows, objs, [], [], outside);
 }
 

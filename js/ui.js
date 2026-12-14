@@ -8,7 +8,7 @@ import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, mig
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
 import { tend, ship, mark as factoryMark, storeText, itemName, listText, shipPrice, canHold } from './factory.js';
-import { crops, cropOf, ripe, ticksLeft, canSow, sow, harvest, emptyPot, potCount, givesText, choreOn, routeNext, valetSettings } from './farm.js';
+import { crops, cropOf, ripe, ticksLeft, canSow, sow, harvest, emptyPot, potCount, givesText, choreOn, routeNext, valetSettings, gearRules, ruleLive, ruleNeeds, RULE_RARITIES } from './farm.js';
 
 // Your settings (save.js), shared by every save slot.
 const settings = loadSettings();
@@ -558,6 +558,30 @@ function museumHtml() {
 // The Fisher's page: his milestones, this week's challenge and his token shop.
 // The town hall, once you're mayor: the business waiting, what everyone thinks of you, and what you've decided.
 let mayorTab = 'business';
+// The deputy: hire them, pick how they decide, and their add-ons. Shown at the town hall and on the switchboard.
+function deputyHtml() {
+  const s = G.save, my = s.mayor, M = D.mayor, dep = M.deputy;
+  if (!my) return '<p class="muted">You\'ll need to be mayor before you can hire a deputy.</p>';
+    const why = whyNotDeputy(s), mode = my.deputy?.mode || 'off';
+    return my.deputy ? `<p class="small">Your deputy decides any business waiting each time you get home, the way you tell them to. They never leave you with less than ${keepGold(s).toLocaleString()} gold, and anything they can't pay for waits for you.</p>
+      ${Object.entries(dep.modes).map(([id, n]) => `<div class="quest ${mode === id ? 'ready' : ''}"><b>${esc(n)}</b>${mode === id ? ' <span class="good small">· chosen</span>' : ''}
+        <p class="muted small">${esc(id === 'off' ? 'Your deputy leaves everything for you.' : dep.desc[id])}</p>${mode === id ? '' : `<button data-depmode="${id}">Choose</button>`}
+        ${id === 'friends' && hasAddon(s, 'orders') ? `<p class="muted small">Your standing orders, below, say who to look after.</p>` : ''}
+        ${id === 'friends' && !hasAddon(s, 'orders') ? `<div class="chips">${Object.entries(M.folk).map(([fid, f]) => { const on = (my.deputy.friends || dep.friends).includes(fid); return `<button class="chip ${on ? 'on' : ''}" data-depfriend="${fid}" title="${esc(perkText(fid))}">${esc(f.name)}</button>`; }).join('')}</div><p class="muted small">Pick who counts as a friend. Hover a name to see what they give you.</p>` : ''}</div>`).join('')}`
+        + `<h3>Add-ons</h3>${Object.entries(dep.addons).map(([aid, ad]) => {
+          if (!hasAddon(s, aid)) { const w = whyNotAddon(s, aid); return `<div class="quest ${w ? '' : 'ready'}"><b>${esc(ad.name)}</b> <span class="muted small">· ${esc(thingsText(ad.cost))}</span><p class="muted small">${esc(ad.desc)}</p><button data-depaddon="${aid}" ${w ? `disabled title="${esc(w)}"` : ''}>Buy</button></div>`; }
+          const sel = (what, key, val, opts) => `<select data-depset="${what}" data-depkey="${esc(key)}">${opts.map(([v, n]) => `<option value="${esc(String(v))}" ${String(v) === String(val) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+          let set = '';
+          if (aid === 'purse') set = `<p class="small">Always leave me ${sel('keepGold', '', keepGold(s), ad.options.map(v => [v, `${v.toLocaleString()} gold`]))}</p>`;
+          if (aid === 'stores') set = `<div class="depgrid">${businessThings().map(k => `<span class="small">${esc(mayorThing(k))}</span>${sel('reserve', k, reserveOf(s, k), ad.options.map(v => [v, v ? `keep ${v}` : 'spend it all']))}`).join('')}</div>`;
+          if (aid === 'orders') set = `<div class="depgrid">${Object.entries(M.folk).map(([fid, f]) => `<span class="small" title="${esc(perkText(fid))}">${esc(f.name)} <span class="muted">· ${esc(mood(mayorOpinion(s, fid)))}</span></span>${sel('target', fid, targetOf(s, fid), Object.entries(ad.targets))}`).join('')}</div>`;
+          return `<div class="quest"><b>${esc(ad.name)}</b><p class="muted small">${esc(ad.desc)}</p>${set}</div>`;
+        }).join('')}`
+      : `<p class="small">The clerk knows someone: a sharp young deputy who'll deal with town business while you're out, as generously or as tightly as you like.</p>
+        <div class="quest ${why ? '' : 'ready'}"><b>Hire a deputy</b><p class="small">Costs ${esc(thingsText(dep.cost))}. You've decided ${my.decided || 0} of the ${dep.after} pieces of business the clerk wants to see first.</p>
+        <button data-hiredep="1" ${why ? `disabled title="${esc(why)}"` : ''}>Hire</button>${why ? `<p class="muted small">${esc(why)}</p>` : ''}</div>`;
+}
+
 function townhallHtml() {
   const s = G.save, my = s.mayor, M = D.mayor;
   if (!my) return '<p class="muted">The clerk looks up, then back down. You\'re not the mayor.</p>';
@@ -583,24 +607,7 @@ function townhallHtml() {
     const brewing = (my.pending || []).map(f => eventDef(f.id)?.brewing).filter(Boolean);
     if (brewing.length) body += `<h3>Brewing</h3><ul class="brewing">${brewing.map(b => `<li class="small">${esc(b)}</li>`).join('')}</ul>`;
   } else if (mayorTab === 'deputy') {
-    const why = whyNotDeputy(s), mode = my.deputy?.mode || 'off';
-    body = my.deputy ? `<p class="small">Your deputy decides any business waiting each time you get home, the way you tell them to. They never leave you with less than ${keepGold(s).toLocaleString()} gold, and anything they can't pay for waits for you.</p>
-      ${Object.entries(dep.modes).map(([id, n]) => `<div class="quest ${mode === id ? 'ready' : ''}"><b>${esc(n)}</b>${mode === id ? ' <span class="good small">· chosen</span>' : ''}
-        <p class="muted small">${esc(id === 'off' ? 'Your deputy leaves everything for you.' : dep.desc[id])}</p>${mode === id ? '' : `<button data-depmode="${id}">Choose</button>`}
-        ${id === 'friends' && hasAddon(s, 'orders') ? `<p class="muted small">Your standing orders, below, say who to look after.</p>` : ''}
-        ${id === 'friends' && !hasAddon(s, 'orders') ? `<div class="chips">${Object.entries(M.folk).map(([fid, f]) => { const on = (my.deputy.friends || dep.friends).includes(fid); return `<button class="chip ${on ? 'on' : ''}" data-depfriend="${fid}" title="${esc(perkText(fid))}">${esc(f.name)}</button>`; }).join('')}</div><p class="muted small">Pick who counts as a friend. Hover a name to see what they give you.</p>` : ''}</div>`).join('')}`
-        + `<h3>Add-ons</h3>${Object.entries(dep.addons).map(([aid, ad]) => {
-          if (!hasAddon(s, aid)) { const w = whyNotAddon(s, aid); return `<div class="quest ${w ? '' : 'ready'}"><b>${esc(ad.name)}</b> <span class="muted small">· ${esc(thingsText(ad.cost))}</span><p class="muted small">${esc(ad.desc)}</p><button data-depaddon="${aid}" ${w ? `disabled title="${esc(w)}"` : ''}>Buy</button></div>`; }
-          const sel = (what, key, val, opts) => `<select data-depset="${what}" data-depkey="${esc(key)}">${opts.map(([v, n]) => `<option value="${esc(String(v))}" ${String(v) === String(val) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
-          let set = '';
-          if (aid === 'purse') set = `<p class="small">Always leave me ${sel('keepGold', '', keepGold(s), ad.options.map(v => [v, `${v.toLocaleString()} gold`]))}</p>`;
-          if (aid === 'stores') set = `<div class="depgrid">${businessThings().map(k => `<span class="small">${esc(mayorThing(k))}</span>${sel('reserve', k, reserveOf(s, k), ad.options.map(v => [v, v ? `keep ${v}` : 'spend it all']))}`).join('')}</div>`;
-          if (aid === 'orders') set = `<div class="depgrid">${Object.entries(M.folk).map(([fid, f]) => `<span class="small" title="${esc(perkText(fid))}">${esc(f.name)} <span class="muted">· ${esc(mood(mayorOpinion(s, fid)))}</span></span>${sel('target', fid, targetOf(s, fid), Object.entries(ad.targets))}`).join('')}</div>`;
-          return `<div class="quest"><b>${esc(ad.name)}</b><p class="muted small">${esc(ad.desc)}</p>${set}</div>`;
-        }).join('')}`
-      : `<p class="small">The clerk knows someone: a sharp young deputy who'll deal with town business while you're out, as generously or as tightly as you like.</p>
-        <div class="quest ${why ? '' : 'ready'}"><b>Hire a deputy</b><p class="small">Costs ${esc(thingsText(dep.cost))}. You've decided ${my.decided || 0} of the ${dep.after} pieces of business the clerk wants to see first.</p>
-        <button data-hiredep="1" ${why ? `disabled title="${esc(why)}"` : ''}>Hire</button>${why ? `<p class="muted small">${esc(why)}</p>` : ''}</div>`;
+    body = deputyHtml();
   } else if (mayorTab === 'folk') {
     body = `<p class="small">The town's mood: <b>${esc(mood(townMood(s)))}</b>. Opinions fade back towards nothing by ${M.drift} a trip home. At ${M.fond} someone is Fond and their perk starts; at ${M.devoted}, Devoted, and it's bigger. At ${M.sour} or below they're Sour, and price perks turn into markups.</p>
       ${Object.entries(M.folk).map(([id, f]) => {
@@ -700,10 +707,27 @@ function valetHtml() {
       <p class="muted small">With a stat picked, more of it wins whatever the rarity. Ties go to rarity, then item level.</p>`)}
     ${more ? `<p class="muted small qlater">Tobin can teach the valet ${more} more trick${more > 1 ? 's' : ''}. See his workshop.</p>` : ''}`;
 }
+// Gear rules: one list, top to bottom, for what happens to gear you bring home.
+const RULE_RARITY_NAMES = { normal: 'Plain', magic: 'Magic', rare: 'Rare', any: 'Any' }, RULE_ACTS = { sell: 'Sell it', save: 'Save it', keep: 'Keep it' };
+function gearRulesHtml() {
+  const s = G.save, U = D.town.carpenter.upgrades, rules = gearRules(s);
+  const sel = (i, k, v, opts) => `<select data-grule="${i}" data-gk="${k}">${opts.map(([o, n]) => `<option value="${esc(o)}" ${String(o) === String(v ?? '') ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+  const stats = [['', 'any stats'], ...VALET_STATS.map(k => [k, `has ${STAT_NAMES[k] || k}`])];
+  const rows = rules.map((r, i) => { const live = ruleLive(s, r), need = ruleNeeds(r).filter(id => !hasUpgrade(s, id));
+    return `<li class="grule ${live ? "" : "locked"}">${sel(i, 'rarity', r.rarity, RULE_RARITIES.map(k => [k, RULE_RARITY_NAMES[k]]))}
+      ${sel(i, 'old', r.old ? 1 : 0, [[0, 'any level'], [1, '10+ levels under you']])} ${sel(i, 'stat', r.stat || '', stats)} → ${sel(i, 'act', r.act, Object.entries(RULE_ACTS))}
+      <button class="chip" data-gmove="${i}:-1" ${i ? '' : 'disabled'}>↑</button><button class="chip" data-gmove="${i}:1" ${i < rules.length - 1 ? '' : 'disabled'}>↓</button><button class="chip" data-gdel="${i}">✕</button>
+      ${live ? '' : `<span class="muted small">· off until Tobin makes the ${need.map(id => esc(U[id]?.name.toLowerCase() || id)).join(' and ')}</span>`}</li>`; }).join('');
+  return `<p class="small">What happens to gear you bring home. Each item takes the first rule it matches, top to bottom; anything no rule matches stays in your stash. Selling never touches uniques, quest items or anything better than what you have equipped.</p>
+    ${rows ? `<ol class="plain grules">${rows}</ol>` : '<p class="muted small">No rules yet: everything stays in your stash.</p>'}
+    <p><button data-gadd="1">Add a rule</button></p>`;
+}
 function choresHtml() {
   const s = G.save, C = D.farm.chores, U = D.town.carpenter.upgrades;
-  if (!hasUpgrade(s, 'chorewheel')) return '<p class="muted">Tobin can build you a gadget cabinet. Each gadget in it gets a chore done for you whenever you come home.</p>';
-  const row = ([id, c]) => hasUpgrade(s, id)
+  if (!hasUpgrade(s, 'chorewheel')) return '<p class="muted">Tobin can build you a switchboard: one wall of levers for every gadget and helper that works for you while you\'re out.</p>';
+  const row = ([id, c]) => hasUpgrade(s, id) && /^sell/.test(id)
+    ? `<div class="setrow">${c.icon ? `<img class="ficon" src="${iconURL(c.icon, c.color)}" alt=""> ` : ''}<b>${esc(c.name)}</b> <span class="muted small">· set what it does on the Gear rules tab</span><p class="muted small">${esc(c.desc)}</p></div>`
+    : hasUpgrade(s, id)
     ? `<div class="setrow">${c.icon ? `<img class="ficon" src="${iconURL(c.icon, c.color)}" alt=""> ` : ''}<b>${esc(c.name)}</b> <span class="chips"><button class="chip ${choreOn(s, id) ? 'on' : ''}" data-chore="${id}" data-v="1">On</button><button class="chip ${choreOn(s, id) ? '' : 'on'}" data-chore="${id}" data-v="0">Off</button></span><p class="muted small">${esc(c.desc)}</p></div>`
     : `<div class="setrow locked"><b class="muted">${esc(c.name)}</b> <span class="muted small">· a gadget from Tobin${U[id]?.requires && !hasUpgrade(s, U[id].requires) ? `, after the ${esc(U[U[id].requires].name.toLowerCase())}` : ''}</span><p class="muted small">${esc(c.desc)}</p></div>`;
   // A tab for each group of gadgets, then the settings tabs.
@@ -719,10 +743,12 @@ function choresHtml() {
     <p class="muted small">Up to ${D.farm.gamble.maxPerTrip} tries each time you get home, and only once the smith's forge is lit.</p>` : '';
   const groups = Object.entries(D.farm.gadgetGroups).map(([g, name]) => { const ids = Object.entries(C).filter(([, c]) => c.group === g).map(([id]) => id);
     return [g, `${esc(name)} <span class="muted">${ids.filter(id => hasUpgrade(s, id)).length}</span>`]; });
-  const tabs = [...groups, hasUpgrade(s, 'chorevalet') && ['valet', 'Valet'], hasUpgrade(s, 'choreridge') && ['ridge', 'Ridge horn'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
+  const tabs = [...groups, (hasUpgrade(s, 'chorevalet') || hasUpgrade(s, 'sellnormal')) && ['rules', 'Gear rules'], can('auto') && ['auto', 'Auto and Idle'], s.mayor && ['deputy', 'Deputy'], hasUpgrade(s, 'choreridge') && ['ridge', 'Ridge horn'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
   if (!tabs.some(([id]) => id === choreTab)) choreTab = groups[0][0];
   return `${tabs.length > 1 ? `<div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${choreTab === id ? 'on' : ''}" data-choretab="${id}">${name}</button>`).join('')}</div>` : ''}
-    ${choreTab === 'valet' ? valetHtml() : choreTab === 'ridge' ? ridgeWatchHtml() : choreTab === 'route' ? route : choreTab === 'gamble' ? gamble : `<p class="small">Tobin's gadgets get to work each time you get home, before you see what you brought back. Switch each one on or off here.</p>${groupRows(choreTab)}`}`;
+    ${choreTab === 'rules' ? gearRulesHtml() + (hasUpgrade(s, 'chorevalet') ? `<h3>The clockwork valet</h3>${valetHtml()}` : '')
+      : choreTab === 'auto' ? `<div class="menubox"><p class="muted small">The same settings as in the Menu. They apply to every save slot.</p>${settingRows(SETTINGS.filter(st => (st.tab || 'auto') === 'auto' && (!st.show || st.show(G.save)) && (!st.needs || can(st.needs))))}</div>`
+      : choreTab === 'deputy' ? deputyHtml() : choreTab === 'ridge' ? ridgeWatchHtml() : choreTab === 'route' ? route : choreTab === 'gamble' ? gamble : `<p class="small">Tobin's gadgets get to work each time you get home, before you see what you brought back. Switch each one on or off here.</p>${groupRows(choreTab)}`}`;
 }
 
 // The tavern: order a meal from what you've got, and keep it coming.
@@ -978,7 +1004,7 @@ function guideHtml() {
       `Tobin's hoe lets you build Crop Plots in the fields. Walk into an empty plot to plant something, and it grows a little for every dungeon floor you clear, so a long run brings in more. Walk in again when it's ripe to pick it. Wheat, Wild Herbs and Turnips come first, and clearing dungeons opens more, from Briar Mushrooms to Healroot. Wells, Beehives, Scarecrows and Sprinklers next to a plot make it grow faster. A green + marks an empty plot, and a ! one that's ripe.`,
       `Everything in the fields runs on the same clock: one tick for every dungeon floor you clear. Gardens, coops and workshops keep what they make in their own store, and a ! over a building means there's something to take. Walk in to take it.`,
       `Workshops turn one supply into another: the Mill grinds Wheat into Flour, the Bakery bakes Flour into Bread, the Sawmill saws Timber into Planks, the Smelter melts Ore into Ingots, the Apothecary brews Herbs into Health Potions and the Still makes Mana Potions. After the Underways, the Mint strikes Ingots into Coin, which is only good for selling: point it at a Shipping Bin and ring it with Money Changers for a steady trickle of gold. Every building that handles goods has an input and an output, shown by the little bars along its bottom: blue for what's waiting to go in, orange for what's waiting to come out. A workshop only works on what's in its input, so walk in with the goods to load it (a ? means it's empty), and walk in again to take what it made. Or let the farm do it. Anything that makes goods (a Thresher, a workshop, a garden or coop) faces a way, shown by its small orange arrow, and each floor it puts what it made into the building it faces, if that building takes it. Press R, or Turn, to aim one while you place it or after you've picked it. A Thresher picks ripe crops from the plots around it and replants them. A Hopper takes from the building behind it and puts into the one in front, a step a floor, so it can empty a crate or a crab pot. A Long Arm does the same over a gap of one tile. A Wooden Chute slides whatever's put into it along to the building it faces, so a line of chutes carries goods across the field. You can set a Hopper or Long Arm to carry one kind of thing only, and set any building that makes goods to hold its output, so you can keep a stack of Flour instead of baking it all. A Big Chest holds 150 things. Some workshops need two or three things, so that's where chains meet: the Toolworks wants Planks and Ingots, and the Pie Oven wants Flour, Eggs and Preserves. The farm isn't optional for long. From the Grove on, Tobin's work needs something the farm makes as well as a dungeon supply: Planks, then Tools, then from the Bastion on a new good from each dungeon's own workshop (Fittings, Bricks, Lenses, Cold Stores, Restored Relics, Void Ingots). Each of those workshops opens when you clear its dungeon. The bigger plots of land come at the Grove, Cinderdeep and the Fen. A chain ends in a Storage Crate, for you to empty, a Storehouse, which sends goods straight to your supplies, or a Shipping Bin, which sells them. Plots round a Thresher facing a Mill, facing a Bakery, facing a Bin, makes gold while you're away. Take down a building with goods in it and they go to your supplies. Hold one, pick one or point at one in build mode and the tiles it reaches light up: blue for what it picks or takes from, orange for where it puts things, green for what a helper makes work better. Movers and helpers like Wells don't need you to reach them, and anything else can be reached on a corner, so you can pack a chain tight. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
-      `Tobin also makes gadgets for a cabinet in your cottage. Each one gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting hatches sell gear you've brought home that's no better than what you have equipped. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk into the cabinet to switch gadgets on or off.`])
+      `Tobin builds you a switchboard in your cottage: one wall of levers for everything that works while you're out. Every gadget he makes gets a lever there, and so do your gear rules, the Auto and Idle settings and, once you're mayor, your deputy. Each gadget gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting hatches let you write gear rules: a list, read top to bottom, that sells or saves gear you bring home by rarity, level and stats. The first rule an item matches decides, and nothing better than what you have equipped is ever sold. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk up to the switchboard to pull the levers.`])
     + sec('Pets', [
       "Tobin can build a pet house next to your cottage. Once it's up, a stray turns up on a dungeon floor now and then, marked with a little ♥. Walk into it and it follows you; get home and it moves in. If you fall, it bolts. Each dungeon has its own strays: ratlings in the Warren, wolf pups in the Briarwood, ember bats in the Cinderdeep, and so on.",
       'Each pet gives a tiny bonus to your runs, such as +1% gold found, scaled by how happy it is. Happiness drops as you clear floors. Each trip home you can feed them (each kind has its own food, from your supplies), brush them and play with them. Every pet has a favourite toy; find it and they love it, then they pick a new one.',
@@ -988,7 +1014,7 @@ function guideHtml() {
     ])
     + sec('The Old Ridge', [
       `Once you've cleared Greyvein Mine, the Old Ridge opens on the east edge of town. Goblins come down a track, and you stop them with towers on the stone pads. Towers are bought once with dungeon supplies and kept for good, and every copy costs the same. You upgrade each copy on its own, and each level costs more. Goblins come in kinds (armoured, sneaky, flying, healing), so later maps need a mix of towers. The Fast button speeds a fight up.`,
-      `There are four maps, with room for 6, 10, 15 and 20 towers, and each has forty levels: ten open with each dungeon you clear further on, and each map has its own ten raids: armour, sneaks, flyers, healers, a stampede packed nose to tail, a level with fewer pads to use, one where only a few can get through. You hold them in order, and only the tenth pays the new supply, so you can't stumble into it with one lucky layout. Higher levels and need towers upgraded with supplies from much later dungeons. Losing costs nothing, and every wave you survive pays a little. Holding a level, and holding it with nothing through, each pay a bonus the first time. Each map's last level ends with a boss (marked ☠) that only certain towers can deal with, and letting it through loses the fight. Tobin's Ridge horn, a gadget for your cabinet, sends a lookout to hold one map at your best level for you, paying out every 10 floors you clear.`])
+      `There are four maps, with room for 6, 10, 15 and 20 towers, and each has forty levels: ten open with each dungeon you clear further on, and each map has its own ten raids: armour, sneaks, flyers, healers, a stampede packed nose to tail, a level with fewer pads to use, one where only a few can get through. You hold them in order, and only the tenth pays the new supply, so you can't stumble into it with one lucky layout. Higher levels and need towers upgraded with supplies from much later dungeons. Losing costs nothing, and every wave you survive pays a little. Holding a level, and holding it with nothing through, each pay a bonus the first time. Each map's last level ends with a boss (marked ☠) that only certain towers can deal with, and letting it through loses the fight. Tobin's Ridge horn, a gadget for your switchboard, sends a lookout to hold one map at your best level for you, paying out every 10 floors you clear.`])
     + sec('Being mayor', [
       `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
       `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is picked at random and comes round again, and some choices come back later as follow-ups (the town hall marks which, and lists what's brewing), and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
@@ -1709,6 +1735,13 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.ship) { const bb = (G.save.buildings || []).find(x => x.uid === place.uid); if (bb && ship(G.save, bb, b.dataset.ship, +b.dataset.n)) { writeSave(G.save); sfx('loot'); } renderPlace(); return; }
   if (b.dataset.sow) { const bb = (G.save.buildings || []).find(x => x.uid === place.uid); if (bb && sow(G.save, bb, b.dataset.sow)) { writeSave(G.save); sfx('build'); closePlace(); G.town.msg = `You plant the ${cropOf(b.dataset.sow).name.toLowerCase()}. Clear some dungeon floors and it'll be ready.`; drawTown(); } return; }
   if (b.dataset.chore) { (G.save.chores ||= {})[b.dataset.chore] = b.dataset.v === '1'; writeSave(G.save); renderPlace(); return; }
+  if (b.dataset.gadd || b.dataset.gmove || b.dataset.gdel) {
+    const s = G.save, r = (s.gearRules = gearRules(s).map(x => ({ ...x })));
+    if (b.dataset.gadd) r.push({ rarity: 'normal', old: false, stat: null, act: 'sell' });
+    else if (b.dataset.gdel) r.splice(+b.dataset.gdel, 1);
+    else { const [i, d] = b.dataset.gmove.split(':').map(Number); [r[i], r[i + d]] = [r[i + d], r[i]]; }
+    writeSave(s); refresh(); return;
+  }
   if (b.dataset.choretab) { choreTab = b.dataset.choretab; renderPlace(); return; }
   if (b.dataset.route) { const r = (G.save.route ||= []), k = r.indexOf(b.dataset.route); if (k >= 0) r.splice(k, 1); else r.push(b.dataset.route); writeSave(G.save); renderPlace(); return; }
   if (b.dataset.vset) { const v = (G.save.valet ||= {}), k = b.dataset.vset, x = b.dataset.v;
@@ -1751,6 +1784,8 @@ $('modal').addEventListener('click', e => {
 
 $('modal').addEventListener('change', e => {
   if (!place) return;
+  if (e.target.dataset.grule) { const s = G.save, r = (s.gearRules = gearRules(s).map(x => ({ ...x }))), x = r[+e.target.dataset.grule], k = e.target.dataset.gk, v = e.target.value;
+    x[k] = k === 'old' ? v === '1' : k === 'stat' ? (v || null) : v; writeSave(s); refresh(); return; }
   if (e.target.id === 'hstat') { homeStat = e.target.value; renderPlace(); return; }
   if (e.target.dataset.mode) { const [id, k] = e.target.dataset.mode.split('|'), s = G.save;
     const set = k === 'hard' ? (s.hard ||= {}) : ((s.modes ||= {})[id] ||= {}), key = k === 'hard' ? id : k;
@@ -2904,7 +2939,7 @@ $('modal').addEventListener('click', e => {
     }
     writeSave(G.save); renderSettings(); return;
   }
-  if (b?.dataset.setting) { settings[b.dataset.setting] = b.dataset.value; writeSettings(settings); if (b.dataset.setting === 'sound') { setVolume(b.dataset.value); sfx('good'); } renderSettings(); }
+  if (b?.dataset.setting) { settings[b.dataset.setting] = b.dataset.value; writeSettings(settings); if (b.dataset.setting === 'sound') { setVolume(b.dataset.value); sfx('good'); } if (place) refresh(); else renderSettings(); }
 });
 // An Auto condition picked: stored per ability, any (0) clears it.
 $('modal').addEventListener('change', e => {
@@ -2922,13 +2957,13 @@ $('modal').addEventListener('change', e => {
 });
 
 // ---- the Old Ridge (tower defense) ----
-// The Ridge horn's settings: in Tobin's gadget cabinet, and shown at the ridge too.
+// The Ridge horn's settings: in Tobin's switchboard, and shown at the ridge too.
 function ridgeWatchHtml() {
   const s = G.save, r = rgOf(s), RD = D.ridge;
-  if (!hasUpgrade(s, 'choreridge')) return `<p class="muted">Tobin can make you a Ridge horn for your gadget cabinet. A lookout holds one map for you at your best level there, and sends its supplies down every ${RD.watch.every} floors you clear.</p>`;
+  if (!hasUpgrade(s, 'choreridge')) return `<p class="muted">Tobin can make you a Ridge horn for your switchboard. A lookout holds one map for you at your best level there, and sends its supplies down every ${RD.watch.every} floors you clear.</p>`;
   const opts = RD.maps.filter(m => (r.best[m.id] ?? -1) >= 0).map(m => { const p = rgWatchPays(s, m.id);
     return `<div class="setrow"><button class="chip ${r.watchMap === m.id ? 'on' : ''}" data-rgwmap="${m.id}">${esc(m.name)}</button> <span class="muted small">level ${r.best[m.id] + 1}${r.clean[`${m.id}:${r.best[m.id]}`] ? ', held clean' : ''}: ${esc(thingsText(p))} every ${RD.watch.every} floors</span></div>`; }).join('');
-  return `<p class="small">The lookout holds the map you pick at the best level you've held there${rgWatchOn(s) ? '' : '. <span class="warn">The horn is switched off in your gadget cabinet.</span>'}</p>
+  return `<p class="small">The lookout holds the map you pick at the best level you've held there${rgWatchOn(s) ? '' : '. <span class="warn">The horn is switched off in your switchboard.</span>'}</p>
     ${opts || '<p class="muted small">Hold a level at the Old Ridge first, then the lookout can hold it for you.</p>'}
     ${r.watchMap ? `<p class="muted small">${RD.watch.every - Math.floor(r.prog || 0)} floors until the next payout.</p>` : ''}`;
 }
@@ -2982,7 +3017,7 @@ function ridgeRun() {
 let petMsg = '';
 function petHouseHtml() {
   const s = G.save, ps = petsOf(s), room = petRoom(s), P = D.pets;
-  const sitter = (s.upgrades || []).includes('chorepets') ? (s.chores?.chorepets !== false ? 'The pet sitter brushes everyone and feeds anyone glum each trip home.' : 'The pet sitter is switched off in your gadget cabinet.') : '';
+  const sitter = (s.upgrades || []).includes('chorepets') ? (s.chores?.chorepets !== false ? 'The pet sitter brushes everyone and feeds anyone glum each trip home.' : 'The pet sitter is switched off in your switchboard.') : '';
   const rows = ps.map(p => { const sp = speciesOf(p); if (!sp) return '';
     const eats = Object.entries(sp.eats).map(([k, n]) => `${n} ${supplyName(k)}`).join(', ');
     const bonus = Object.entries(sp.run).map(([k, v]) => runText(k, v * p.joy / 100 * (petRare(p) ? P.rare.mult : 1))).join(', ');

@@ -1622,8 +1622,8 @@
       },
       "chorewheel": {
         "group": "cottage",
-        "name": "Gadget cabinet",
-        "desc": "A cabinet in your cottage for Tobin's gadgets. Each one gets a chore done in a blink whenever you come home, and he makes them one at a time.",
+        "name": "Switchboard",
+        "desc": "A wall of brass levers in your cottage, one for everything that works for you while you're out: Tobin's gadgets, your gear rules, Auto and Idle, and your deputy once you're mayor. Every gadget he makes after this gets a lever here.",
         "cost": {"heartwood": 20, "ore": 20, "planks": 10, "gold": 800}
       },
       "chorerestock": {
