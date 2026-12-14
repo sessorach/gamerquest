@@ -1032,6 +1032,61 @@
       "hp": 120,
       "speed": 0.5,
       "armour": 8
+    },
+    "ironogre": {
+      "name": "The Iron Ogre",
+      "boss": true,
+      "sprite": "px:rg_brute",
+      "color": "#c0c8d0",
+      "hp": 260,
+      "speed": 0.5,
+      "only": [
+        "bolt",
+        "bees",
+        "stormrod"
+      ],
+      "lives": 10,
+      "tip": "Plated head to foot. Only bolts, bee stings and lightning get through."
+    },
+    "shadowqueen": {
+      "name": "The Shadow Queen",
+      "boss": true,
+      "sprite": "px:rg_shaman",
+      "color": "#8060c0",
+      "hp": 200,
+      "speed": 1,
+      "sneak": true,
+      "heal": 8,
+      "lives": 10,
+      "tip": "Unseen without a lantern, and she mends every goblin round her. Light the whole track."
+    },
+    "ratking": {
+      "name": "The Rat King",
+      "boss": true,
+      "sprite": "px:rg_sack",
+      "color": "#c09060",
+      "hp": 300,
+      "speed": 0.75,
+      "splits": {
+        "nest": 4
+      },
+      "lives": 10,
+      "tip": "Bursts into four ratling sacks, which burst again. Towers that hit a crowd at once win here."
+    },
+    "wyrm": {
+      "name": "The Storm Wyrm",
+      "boss": true,
+      "sprite": "px:rg_crow",
+      "color": "#80c0ff",
+      "hp": 400,
+      "speed": 1,
+      "fly": true,
+      "only": [
+        "stormrod",
+        "frostbell"
+      ],
+      "lives": 10,
+      "tip": "Flies, and shrugs off arrows and fire. Only lightning and frost touch it."
     }
   },
   "maps": [
@@ -1175,7 +1230,8 @@
             },
             {
               "crow": 5,
-              "grunt": 12
+              "grunt": 12,
+              "ironogre": 1
             }
           ],
           "pays": [
@@ -1183,7 +1239,9 @@
             "timber",
             "ore"
           ],
-          "payMult": 1.5
+          "payMult": 1.5,
+          "boss": "ironogre",
+          "bossHp": 0.32
         }
       ],
       "size": [
@@ -1415,7 +1473,8 @@
             },
             {
               "nest": 5,
-              "grunt": 12
+              "grunt": 12,
+              "shadowqueen": 1
             }
           ],
           "pays": [
@@ -1423,7 +1482,9 @@
             "heartwood",
             "contraband"
           ],
-          "payMult": 1.5
+          "payMult": 1.5,
+          "boss": "shadowqueen",
+          "bossHp": 0.4
         }
       ],
       "size": [
@@ -1684,7 +1745,8 @@
             },
             {
               "ogre": 5,
-              "runner": 12
+              "runner": 12,
+              "ratking": 1
             }
           ],
           "pays": [
@@ -1693,7 +1755,9 @@
             "cinderstone",
             "steel"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "boss": "ratking",
+          "bossHp": 1.77
         }
       ],
       "size": [
@@ -2004,7 +2068,8 @@
             },
             {
               "wraith": 5,
-              "brute": 12
+              "brute": 12,
+              "wyrm": 1
             }
           ],
           "pays": [
@@ -2012,7 +2077,9 @@
             "steel",
             "peat"
           ],
-          "payMult": 1.5
+          "payMult": 1.5,
+          "boss": "wyrm",
+          "bossHp": 0.13
         }
       ],
       "size": [

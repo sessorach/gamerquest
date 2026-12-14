@@ -173,6 +173,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Ridge bosses (designer asked).** Each map's level 4 ends with a boss that needs a specific tactic: the Iron Ogre (only bolts, stings, lightning), the Shadow Queen (a healing sneak), the Rat King (splits twice), the Storm Wyrm (flies; only lightning and frost). A boss getting through loses the fight. Boss toughness tuned separately by simulation.
+
 - **Ridge horn gadget and deeper upgrades (designer asked).** The ridge watch is now Tobin's Ridge horn, a gadget in the cabinet with a Ridge horn tab to pick the map (an old hired lookout carries over). Early towers upgrade up to 8 levels, each costing supplies from one dungeon further on, so old towers keep up with new kinds; upgrade materials are the walls. Retuned by simulation.
 
 - **Ridge maps hand-designed (designer agreed).** Sheep Lane is a hairpin, The Stile a spiral to a barn in the middle, Badger Hollow two tracks that join, and The Gap has a tunnel no tower can see into. Maps are now routes plus pads; toughness retuned by simulation.

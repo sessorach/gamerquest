@@ -31,6 +31,15 @@ Maps are stored as routes (corner to corner) and pad lists in `data/ridge.json`;
 ## Towers (genre staples, our own take)
 Slinger (cheap, fast, short), Archer post (long, hits flyers), Honey pot (slows), Bolt thrower (ignores armour), Sheepdog kennel (knocks back, three times per goblin), Lantern post (reveals sneaks; later they take extra damage), Bee skep (poison through armour, hits flyers), Scarecrow (scares still, then the goblin shrugs off the next fright for a moment), War banner (support: +damage to towers near it), Trebuchet (long-range blast, can't hit flyers), Toll hut (no fighting, more pay per wave), Fire brazier (hits everything near it), Frost bell (Frostfang: chips and slows everything near it, flyers too), Storm rod (Spire: lightning that chains to more goblins, through armour).
 
+## Bosses (level 4 of each map)
+Each map's last level ends with a boss that needs a particular answer. Letting one through loses the fight (it costs all 10 lives). The level list marks them with ☠, and the level's page says what the boss needs.
+- **The Iron Ogre** (Sheep Lane): plated; only bolts, bee stings and lightning hurt it.
+- **The Shadow Queen** (The Stile): a sneak who heals every goblin near her; light the whole track.
+- **The Rat King** (Badger Hollow): bursts into four ratling sacks, which burst again; needs towers that hit a crowd.
+- **The Storm Wyrm** (The Gap): flies and only lightning and frost touch it, so it needs the Storm rod or Frost bell.
+
+In the simulation, a set of only the first nine tower kinds still holds Sheep Lane and Badger Hollow level 4 (bolts and bees answer those bosses), but loses The Stile and The Gap level 4. Boss toughness (`bossHp`) is tuned separately from the level's other goblins.
+
 ## Goblins
 Grunt, runner (fast), armoured brute, sneak (only hit when a lantern shows it), crow rider (flies: only some towers hit it; ignores slows and knockback), shaman (heals goblins near it), ratling sack (bursts into three runners), chief (costs 3 lives), hill ogre (slow, very armoured), barrow wraith (sneaks and flies).
 

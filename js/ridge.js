@@ -100,7 +100,7 @@ export function newFight(m, placed, s, L = 0) {
 function waveQueue(m, L, w) { const q = []; for (const [k, n] of Object.entries(m.levels[L].waves[w])) for (let i = 0; i < n; i++) q.push(k);
   return q.sort((a, b) => R().goblins[a].speed - R().goblins[b].speed); }
 const cheb = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
-const spawn = (m, L, k, pos = 0) => { const hp = Math.round(R().goblins[k].hp * m.levels[L].hp); return { k, hp, max: hp, pos, psn: 0, pt: 0, stun: 0 }; };
+const spawn = (m, L, k, pos = 0) => { const lv = m.levels[L], hp = Math.round(R().goblins[k].hp * lv.hp * (R().goblins[k].boss ? lv.bossHp ?? 1 : 1)); return { k, hp, max: hp, pos, psn: 0, pt: 0, stun: 0 }; };
 export function step(s, f) {
   if (f.done) return f;
   const m = mapDef(f.map), G = R().goblins;
@@ -111,12 +111,13 @@ export function step(s, f) {
   }
   if (f.queue.length && f.gap-- <= 0) { const g = spawn(m, f.lvl, f.queue.shift()); g.pi = f.next++ % f.paths.length; f.gobs.push(g); f.gap = 1; }
   const endOf = g => f.paths[g.pi || 0].length - 1, tileOf = g => f.paths[g.pi || 0][Math.min(endOf(g), Math.floor(g.pos))];
-  const towers = Object.entries(f.placed).map(([pad, i]) => { const c = ridgeOf(s).towers[i]; return c && { pad, at: pad.split(',').map(Number), st: statsOf(c) }; }).filter(Boolean);
+  const towers = Object.entries(f.placed).map(([pad, i]) => { const c = ridgeOf(s).towers[i]; return c && { pad, type: c.type, at: pad.split(',').map(Number), st: statsOf(c) }; }).filter(Boolean);
   // Lanterns show up sneaks; banners lift the towers next to them.
   const lit = new Map();
   for (const t of towers) if (t.st.reveal) for (const g of f.gobs) if (cheb(t.at, tileOf(g)) <= t.st.range) lit.set(g, Math.max(lit.get(g) || 0, t.st.boost || 0));
   const lift = t => 1 + Math.max(0, ...towers.filter(b => b.st.aura && b !== t && cheb(b.at, t.at) <= b.st.range).map(b => b.st.aura));
   const seen = g => !hidden(m, tileOf(g)) && (!G[g.k].sneak || lit.has(g));
+  const can = (g, t) => !G[g.k].only || G[g.k].only.includes(t.type); // a boss only some towers can hurt
   const hurt = (g, n, pierce) => { g.hp -= Math.max(1, Math.round((n - (pierce ? 0 : G[g.k].armour || 0)) * (1 + (lit.get(g) || 0)))); };
   const slow = new Map();
   for (const t of towers) {
@@ -127,7 +128,7 @@ export function step(s, f) {
     if ((f.cool[t.pad] = (f.cool[t.pad] || 0) - 1) > 0) continue;
     f.cool[t.pad] = st.every;
     const lead = [...near].sort((a, b) => b.pos - a.pos);
-    if (st.poison) for (const g of near) { g.psn = Math.max(g.psn, st.poison); g.pt = 6; f.shots.push([t.at, tileOf(g)]); }
+    if (st.poison) for (const g of near) if (can(g, t)) { g.psn = Math.max(g.psn, st.poison); g.pt = 6; f.shots.push([t.at, tileOf(g)]); }
     if (st.stun) for (const g of near) if (!G[g.k].fly && !(g.calm > f.tick)) { g.stun = Math.max(g.stun, st.stun); g.calm = f.tick + st.stun + 4; } // a scared goblin shrugs off the next fright for a moment
     if (st.knock) { const g = lead.find(x => !G[x.k].fly && (x.kb || 0) < 3); if (g) { g.kb = (g.kb || 0) + 1; g.pos = Math.max(0, g.pos - st.knock); f.shots.push([t.at, tileOf(g)]); } } // each goblin can only be chased back three times
     if (!st.dmg) continue;
@@ -135,7 +136,7 @@ export function step(s, f) {
     let hit = st.splash ? near : lead.slice(0, st.double ? 2 : 1);
     if (st.chain) { const c = tileOf(hit[0]); hit = [hit[0], ...f.gobs.filter(g => g !== hit[0] && g.hp > 0 && seen(g) && cheb(c, tileOf(g)) <= 2).slice(0, st.chain - 1)]; }
     if (st.blast) { const c = tileOf(hit[0]); hit = f.gobs.filter(g => g.hp > 0 && !G[g.k].fly && cheb(c, tileOf(g)) <= 1); }
-    for (const g of hit) { hurt(g, dmg, st.pierce); f.shots.push([t.at, tileOf(g)]); }
+    for (const g of hit) { if (can(g, t)) hurt(g, dmg, st.pierce); f.shots.push([t.at, tileOf(g)]); }
   }
   // Stings, shamans, and goblins that burst into more goblins.
   for (const g of f.gobs) if (g.pt > 0 && g.hp > 0) { g.hp -= g.psn; g.pt--; }
@@ -144,7 +145,7 @@ export function step(s, f) {
   for (const g of f.gobs) if (g.hp <= 0 && G[g.k].splits) for (const [k, n] of Object.entries(G[g.k].splits)) for (let i = 0; i < n; i++) born.push({ ...spawn(m, f.lvl, k, Math.max(0, g.pos - i * 0.3)), pi: g.pi });
   f.gobs = f.gobs.filter(g => g.hp > 0).concat(born);
   for (const g of f.gobs) { if (g.stun > 0) { g.stun--; continue; } g.pos += G[g.k].speed * 0.5 * (1 - (slow.get(g) || 0)); }
-  for (const g of f.gobs) if (g.pos >= endOf(g)) { g.hp = 0; f.leaks++; f.lives -= g.k === 'chief' ? 3 : 1; }
+  for (const g of f.gobs) if (g.pos >= endOf(g)) { g.hp = 0; f.leaks++; f.lives -= G[g.k].lives || (g.k === 'chief' ? 3 : 1); }
   f.gobs = f.gobs.filter(g => g.hp > 0);
   if (f.lives <= 0) { f.lives = 0; f.done = true; f.won = false; }
   return f;
