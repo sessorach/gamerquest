@@ -368,7 +368,7 @@ function renderPlace() {
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) && !p.only ? 'page' : '';
   $('modal').innerHTML = `<div class="card place ${p.id}">
-    <div class="place-head"><h2>${esc(p.name)}</h2>${p.id === 'hall' ? hallFacts() : ''}<span class="purse"><b>${G.save.gold}</b> gold</span><button id="closeplace">Leave <kbd>Esc</kbd></button></div>
+    <div class="place-head"><h2>${esc(p.name)}${placeCount(p)}</h2>${p.id === 'hall' ? hallFacts() : ''}<span class="purse"><b>${G.save.gold}</b> gold</span><button id="closeplace">Leave <kbd>Esc</kbd></button></div>
     ${p.blurb ? `<p class="muted">${esc(p.blurb)}</p>` : ''}
     ${body()}
     ${placeNote && Date.now() - placeNoteAt < 7000 ? `<div class="note toast" style="animation-delay:-${Date.now() - placeNoteAt}ms">${placeNote}</div>` : ''}</div>`;
@@ -707,6 +707,16 @@ function supplyBox() {
     <p class="muted small">For putting up buildings in town${canBuild() ? `: press Build${touchy ? '' : ' (<kbd>B</kbd>)'} outside` : ', once Tobin the carpenter has set up shop'}.</p>`;
 }
 
+// A cottage panel's count goes in its title: Gear sets · 2 of 10.
+function placeCount(p) {
+  const s = G.save;
+  if (p.id !== 'home') return '';
+  if (p.only === 'sets') return ` <span class="muted">· ${(s.gearSets || []).length} of ${setLimit(s)}</span>`;
+  if (p.only === 'saved') return ` <span class="muted">· ${(s.vault || []).length} of ${vaultSize(s)}</span>`;
+  if (p.only === 'gear') return ` <span class="muted">· ${s.stash.length} in your stash${s.stash.length >= D.tuning.stashMax * 0.8 ? ` of ${D.tuning.stashMax}` : ''}</span>`;
+  return '';
+}
+
 function homeHtml() {
   const s = G.save, L = levelFor(s.totalXp);
   if (homeSel && !findItem(homeSel)?.it && !homeSel.startsWith('slot:')) homeSel = null;
@@ -731,13 +741,13 @@ function homeHtml() {
     // Your gear: the paper doll and your numbers on the left, the stash on the right. Drag gear onto a slot to equip it.
     gear: () => `<div class="hcols home">
       <div class="hworn">${dollHtml(homeSel, 'hsel')}<h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}</div>
-      <div class="hstash">${detailBox(homeDetail())}<h3>Stash <span class="muted">· ${s.stash.length}${s.stash.length >= D.tuning.stashMax * 0.8 ? ` of ${D.tuning.stashMax}` : ''}</span></h3>${tools}
+      <div class="hstash">${detailBox(homeDetail())}${tools}
         ${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
         ${narrowed ? '' : sellAllHtml()}</div></div>`,
     look: () => `<form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
       <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>`,
     sets: () => gearSetsHtml(),
-    saved: () => `${detailBox(homeDetail())}<h3>Saved items <span class="muted">· ${vault.length} of ${vaultSize(s)}</span></h3>${tools}
+    saved: () => `${detailBox(homeDetail())}${tools}
       ${vault.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing saved matches.</p>') : '<p class="muted small">Empty. Pick something in your stash at the gear stand and Save it to keep it here for good. Nothing in here is ever sold.</p>'}`,
     shelf: () => potionShelf(),
     fish: () => fishLogHtml(),
@@ -753,7 +763,7 @@ function gearSetsHtml() {
       ${on === i ? '' : `<button data-gsetwear="${i}">Equip</button>`}
       <button class="link" data-gsetsave="${i}" ${any ? '' : 'disabled'} title="Replace this set with what you have equipped now">Save over</button>
       <button class="x" data-gsetdel="${i}" aria-label="Delete ${esc(set.name)}">✕</button></div>`).join('');
-  return `<h3>Gear sets <span class="muted">· ${sets.length} of ${setLimit(s)}</span></h3>${rows || '<p class="muted small">None yet. Save an outfit for each job, say one for fighting and one for gold farming, and swap between them here.</p>'}
+  return `${rows || '<p class="muted small">None yet. Save an outfit for each job, say one for fighting and one for gold farming, and swap between them here.</p>'}
     ${full ? '<p class="muted small">Your rack is full. Save over a set, or ask Tobin for a bigger rack.</p>'
       : `<form id="gsetform" class="row"><input id="gsetname" maxlength="24" placeholder="Name this outfit" autocomplete="off"><button ${any ? '' : 'disabled'}>Save what I have equipped</button></form>`}
     <p class="muted small">What a set isn't wearing waits in Saved items, where it's never sold.</p>`;

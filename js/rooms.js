@@ -63,8 +63,8 @@ export function caseSprite(wing, id) {
 }
 function museum(s, outside) {
   // Pairs of case rows back to back, each pair between two walkways.
-  const caseRows = [2, 3, 5, 6, 8, 9, 11, 12, 14, 15], w = RUN + 4, h = 19, rows = shell(w, h, Math.floor(w / 2));
-  const cases = [], labels = [];
+  // Lay the wings out first, row by row, then size the room to fit: it grows as the wings do.
+  const placed = [];
   let row = 0, col = 0;
   for (const wing of WINGS) {
     const list = museumEntries(s, wing);
@@ -72,11 +72,17 @@ function museum(s, outside) {
     else if (col) col++;
     list.forEach((e, i) => {
       if (col >= RUN) { row++; col = 0; }
-      const y = caseRows[row], x = 2 + col;
-      if (i === 0) labels.push({ x, y: y + (row % 2 ? 1 : -1), text: D.museum.wings[wing].name, below: row % 2 === 1 });
-      cases.push({ x, y, wing, ...e, sprite: caseSprite(wing, e.id) });
+      placed.push({ row, col, wing, e, first: i === 0 });
       col++;
     });
+  }
+  const caseRow = r => 2 + Math.floor(r / 2) * 3 + (r % 2);
+  const w = RUN + 4, h = Math.max(19, caseRow(row) + 4), rows = shell(w, h, Math.floor(w / 2));
+  const cases = [], labels = [];
+  for (const { row: r, col: c, wing, e, first } of placed) {
+    const y = caseRow(r), x = 2 + c;
+    if (first) labels.push({ x, y: y + (r % 2 ? 1 : -1), text: D.museum.wings[wing].name, below: r % 2 === 1 });
+    cases.push({ x, y, wing, ...e, sprite: caseSprite(wing, e.id) });
   }
   const objs = [{ x: 14, y: 1, cell: [2, 7], color: '#a07850', name: "Ottilie's desk", page: true }];
   const folk = D.town.folk.filter(f => f.room === 'museum').map(f => ({ ...f }));
