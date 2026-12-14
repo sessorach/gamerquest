@@ -172,6 +172,7 @@ full blow-by-blow is in the git history).
 - Gold sinks: roads, deeds, the enchanter, the smith and the wager box.
 
 ### Latest
+- **Each ridge map has its own raids (designer asked).** Every map has ten raids of its own, named and themed for the place (Sheep Lane: Stampede, Fog on the lane, Last sheep in...; The Gap: In the tunnel, Barrow-host, Narrow pass...). Raids can also change the rules: fewer towers, fewer lives (4-5 instead of 10), goblins packed nose to tail, or extra waves. All 160 levels retuned; each holds with the expected towers.
 - **Ridge maps padded to 40 levels (designer asked).** Ten levels per dungeon on each map, 160 in all. Each tier's ten are different raids (Skirmish, The rush, Shield wall, Night raid, Crow day, The healers, Ratlings, The long night, Pincer, Warband), held in order. Levels 1-9 pay the previous tier's supplies; only the tenth pays the tier's new supply, so you can't solve a tier by accident. Hardness ramps within a tier; bosses moved to level 40. First-hold and clean bonuses cut to 3 and 4 per level. The map list groups levels by dungeon and shows "x of 10 held".
 
 - **Ridge bosses (designer asked).** Each map's level 4 ends with a boss that needs a specific tactic: the Iron Ogre (only bolts, stings, lightning), the Shadow Queen (a healing sneak), the Rat King (splits twice), the Storm Wyrm (flies; only lightning and frost). A boss getting through loses the fight. Boss toughness tuned separately by simulation.

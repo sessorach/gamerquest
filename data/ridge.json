@@ -1099,8 +1099,8 @@
           "after": "mine",
           "tier": 0,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Market day",
+          "note": "Goblins mixed in with the sheep traffic. A bit of everything.",
           "hp": 0.83,
           "waves": [
             {
@@ -1129,9 +1129,9 @@
           "after": "mine",
           "tier": 0,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 2.81,
+          "name": "Stampede",
+          "note": "They've spooked the flock and come in behind it, fast and packed close.",
+          "hp": 2.38,
           "waves": [
             {
               "runner": 3,
@@ -1153,14 +1153,15 @@
           "pays": [
             "scrap"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "gap": 0
         },
         {
           "after": "mine",
           "tier": 0,
           "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
+          "name": "Tinkers' cart",
+          "note": "An armoured column, pushing a cart up the lane.",
           "hp": 0.99,
           "waves": [
             {
@@ -1189,8 +1190,8 @@
           "after": "mine",
           "tier": 0,
           "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
+          "name": "Fog on the lane",
+          "note": "Sneaks in the morning fog.",
           "hp": 3.28,
           "waves": [
             {
@@ -1218,8 +1219,8 @@
           "after": "mine",
           "tier": 0,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
+          "name": "Crow-scarers",
+          "note": "Crow riders, low over the hedges.",
           "hp": 3.47,
           "waves": [
             {
@@ -1247,77 +1248,9 @@
           "after": "mine",
           "tier": 0,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 0.83,
-          "waves": [
-            {
-              "brute": 3,
-              "grunt": 1
-            },
-            {
-              "grunt": 4,
-              "brute": 2
-            },
-            {
-              "brute": 6,
-              "grunt": 2
-            },
-            {
-              "grunt": 7,
-              "brute": 3
-            },
-            {
-              "brute": 8,
-              "grunt": 4
-            }
-          ],
-          "pays": [
-            "scrap"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "mine",
-          "tier": 0,
-          "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 3.02,
-          "waves": [
-            {
-              "runner": 3,
-              "grunt": 1
-            },
-            {
-              "grunt": 4,
-              "runner": 2
-            },
-            {
-              "runner": 6,
-              "grunt": 2
-            },
-            {
-              "grunt": 7,
-              "runner": 3
-            },
-            {
-              "runner": 8,
-              "grunt": 4
-            }
-          ],
-          "pays": [
-            "scrap"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "mine",
-          "tier": 0,
-          "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
-          "hp": 0.76,
+          "name": "One gate short",
+          "note": "The farmer's using two pads for his hay. Fewer towers.",
+          "hp": 0.57,
           "waves": [
             {
               "brute": 3,
@@ -1338,18 +1271,53 @@
             {
               "grunt": 8,
               "runner": 4
+            }
+          ],
+          "pays": [
+            "scrap"
+          ],
+          "payMult": 1,
+          "limit": 4
+        },
+        {
+          "after": "mine",
+          "tier": 0,
+          "step": 6,
+          "name": "Shearing week",
+          "note": "Every hand's busy. Lots of small goblins, wave after wave.",
+          "hp": 2.17,
+          "waves": [
+            {
+              "grunt": 3,
+              "runner": 1
+            },
+            {
+              "runner": 4,
+              "grunt": 2
+            },
+            {
+              "grunt": 6,
+              "runner": 2
+            },
+            {
+              "runner": 7,
+              "grunt": 3
+            },
+            {
+              "grunt": 8,
+              "runner": 4
             },
             {
               "runner": 10,
-              "brute": 4
+              "grunt": 4
             },
             {
-              "brute": 11,
-              "grunt": 5
+              "grunt": 11,
+              "runner": 5
             },
             {
-              "grunt": 12,
-              "runner": 6
+              "runner": 12,
+              "grunt": 6
             }
           ],
           "pays": [
@@ -1360,9 +1328,44 @@
         {
           "after": "mine",
           "tier": 0,
+          "step": 7,
+          "name": "Last sheep in",
+          "note": "The flock's still out. Only five can get through before it's lost.",
+          "hp": 0.94,
+          "waves": [
+            {
+              "brute": 3,
+              "grunt": 1
+            },
+            {
+              "grunt": 4,
+              "runner": 2
+            },
+            {
+              "runner": 6,
+              "brute": 2
+            },
+            {
+              "brute": 7,
+              "grunt": 3
+            },
+            {
+              "grunt": 8,
+              "runner": 4
+            }
+          ],
+          "pays": [
+            "scrap"
+          ],
+          "payMult": 1,
+          "lives": 5
+        },
+        {
+          "after": "mine",
+          "tier": 0,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
+          "name": "Brute and crow",
+          "note": "Armour on the ground, crows in the air.",
           "hp": 0.96,
           "waves": [
             {
@@ -1390,8 +1393,8 @@
           "after": "mine",
           "tier": 0,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "The lane raid",
+          "note": "The full raid comes down the lane.",
           "hp": 1.99,
           "waves": [
             {
@@ -1423,8 +1426,8 @@
           "after": "grove",
           "tier": 1,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Market day",
+          "note": "Goblins mixed in with the sheep traffic. A bit of everything.",
           "hp": 0.63,
           "waves": [
             {
@@ -1457,42 +1460,43 @@
           "after": "grove",
           "tier": 1,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 0.96,
+          "name": "Stampede",
+          "note": "They've spooked the flock and come in behind it, fast and packed close.",
+          "hp": 1.31,
           "waves": [
             {
               "runner": 4,
-              "crow": 2
-            },
-            {
-              "crow": 6,
               "grunt": 2
             },
             {
-              "grunt": 7,
-              "runner": 3
+              "grunt": 6,
+              "runner": 2
             },
             {
-              "runner": 8,
-              "crow": 4
+              "runner": 7,
+              "grunt": 3
             },
             {
-              "crow": 10,
+              "grunt": 8,
+              "runner": 4
+            },
+            {
+              "runner": 10,
               "grunt": 4
             }
           ],
           "pays": [
             "scrap"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "gap": 0
         },
         {
           "after": "grove",
           "tier": 1,
           "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
+          "name": "Tinkers' cart",
+          "note": "An armoured column, pushing a cart up the lane.",
           "hp": 0.38,
           "waves": [
             {
@@ -1525,8 +1529,8 @@
           "after": "grove",
           "tier": 1,
           "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
+          "name": "Fog on the lane",
+          "note": "Sneaks in the morning fog.",
           "hp": 1.1,
           "waves": [
             {
@@ -1563,8 +1567,8 @@
           "after": "grove",
           "tier": 1,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
+          "name": "Crow-scarers",
+          "note": "Crow riders, low over the hedges.",
           "hp": 1.14,
           "waves": [
             {
@@ -1601,71 +1605,84 @@
           "after": "grove",
           "tier": 1,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 0.45,
+          "name": "One gate short",
+          "note": "The farmer's using two pads for his hay. Fewer towers.",
+          "hp": 0.35,
           "waves": [
             {
               "brute": 4,
+              "crow": 2
+            },
+            {
+              "crow": 6,
               "grunt": 2
             },
             {
-              "grunt": 6,
-              "brute": 2
+              "grunt": 7,
+              "runner": 3
             },
             {
-              "brute": 7,
-              "grunt": 3
+              "runner": 8,
+              "sneak": 4
             },
             {
-              "grunt": 8,
+              "sneak": 10,
               "brute": 4
             },
             {
-              "brute": 10,
-              "grunt": 4
-            },
-            {
-              "grunt": 11,
-              "brute": 5
+              "brute": 11,
+              "crow": 5
             }
           ],
           "pays": [
             "scrap"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "limit": 4
         },
         {
           "after": "grove",
           "tier": 1,
           "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 2.19,
+          "name": "Shearing week",
+          "note": "Every hand's busy. Lots of small goblins, wave after wave.",
+          "hp": 1.48,
           "waves": [
             {
-              "runner": 4,
-              "grunt": 2
-            },
-            {
-              "grunt": 6,
+              "grunt": 4,
               "runner": 2
             },
             {
-              "runner": 7,
-              "grunt": 3
+              "runner": 6,
+              "grunt": 2
             },
             {
-              "grunt": 8,
-              "runner": 4
+              "grunt": 7,
+              "runner": 3
             },
             {
-              "runner": 10,
+              "runner": 8,
               "grunt": 4
             },
             {
-              "grunt": 11,
-              "runner": 5
+              "grunt": 10,
+              "runner": 4
+            },
+            {
+              "runner": 11,
+              "grunt": 5
+            },
+            {
+              "grunt": 12,
+              "runner": 6
+            },
+            {
+              "runner": 14,
+              "grunt": 6
+            },
+            {
+              "grunt": 15,
+              "runner": 7
             }
           ],
           "pays": [
@@ -1677,8 +1694,8 @@
           "after": "grove",
           "tier": 1,
           "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
+          "name": "Last sheep in",
+          "note": "The flock's still out. Only five can get through before it's lost.",
           "hp": 0.41,
           "waves": [
             {
@@ -1704,31 +1721,20 @@
             {
               "brute": 11,
               "crow": 5
-            },
-            {
-              "crow": 12,
-              "grunt": 6
-            },
-            {
-              "grunt": 14,
-              "runner": 6
-            },
-            {
-              "runner": 15,
-              "sneak": 7
             }
           ],
           "pays": [
             "scrap"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "lives": 5
         },
         {
           "after": "grove",
           "tier": 1,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
+          "name": "Brute and crow",
+          "note": "Armour on the ground, crows in the air.",
           "hp": 0.52,
           "waves": [
             {
@@ -1765,8 +1771,8 @@
           "after": "grove",
           "tier": 1,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "The lane raid",
+          "note": "The full raid comes down the lane.",
           "hp": 0.68,
           "waves": [
             {
@@ -1803,8 +1809,8 @@
           "after": "underways",
           "tier": 2,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Market day",
+          "note": "Goblins mixed in with the sheep traffic. A bit of everything.",
           "hp": 0.54,
           "waves": [
             {
@@ -1842,28 +1848,28 @@
           "after": "underways",
           "tier": 2,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 1.41,
+          "name": "Stampede",
+          "note": "They've spooked the flock and come in behind it, fast and packed close.",
+          "hp": 2.17,
           "waves": [
             {
               "runner": 6,
-              "crow": 2
+              "grunt": 2
             },
             {
-              "crow": 7,
-              "grunt": 3
+              "grunt": 7,
+              "runner": 3
             },
             {
-              "grunt": 8,
+              "runner": 8,
+              "grunt": 4
+            },
+            {
+              "grunt": 10,
               "runner": 4
             },
             {
-              "runner": 10,
-              "crow": 4
-            },
-            {
-              "crow": 11,
+              "runner": 11,
               "grunt": 5
             },
             {
@@ -1875,14 +1881,15 @@
             "scrap",
             "timber"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "gap": 0
         },
         {
           "after": "underways",
           "tier": 2,
           "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
+          "name": "Tinkers' cart",
+          "note": "An armoured column, pushing a cart up the lane.",
           "hp": 0.87,
           "waves": [
             {
@@ -1920,8 +1927,8 @@
           "after": "underways",
           "tier": 2,
           "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
+          "name": "Fog on the lane",
+          "note": "Sneaks in the morning fog.",
           "hp": 1.78,
           "waves": [
             {
@@ -1963,8 +1970,8 @@
           "after": "underways",
           "tier": 2,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
+          "name": "Crow-scarers",
+          "note": "Crow riders, low over the hedges.",
           "hp": 0.87,
           "waves": [
             {
@@ -2006,95 +2013,9 @@
           "after": "underways",
           "tier": 2,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 0.81,
-          "waves": [
-            {
-              "brute": 6,
-              "grunt": 2
-            },
-            {
-              "grunt": 7,
-              "brute": 3
-            },
-            {
-              "brute": 8,
-              "grunt": 4
-            },
-            {
-              "grunt": 10,
-              "brute": 4
-            },
-            {
-              "brute": 11,
-              "grunt": 5
-            },
-            {
-              "grunt": 12,
-              "brute": 6
-            },
-            {
-              "brute": 14,
-              "grunt": 6
-            }
-          ],
-          "pays": [
-            "scrap",
-            "timber"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "underways",
-          "tier": 2,
-          "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 2.88,
-          "waves": [
-            {
-              "runner": 6,
-              "grunt": 2
-            },
-            {
-              "grunt": 7,
-              "runner": 3
-            },
-            {
-              "runner": 8,
-              "grunt": 4
-            },
-            {
-              "grunt": 10,
-              "runner": 4
-            },
-            {
-              "runner": 11,
-              "grunt": 5
-            },
-            {
-              "grunt": 12,
-              "runner": 6
-            },
-            {
-              "runner": 14,
-              "grunt": 6
-            }
-          ],
-          "pays": [
-            "scrap",
-            "timber"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "underways",
-          "tier": 2,
-          "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
-          "hp": 0.81,
+          "name": "One gate short",
+          "note": "The farmer's using two pads for his hay. Fewer towers.",
+          "hp": 0.57,
           "waves": [
             {
               "brute": 6,
@@ -2123,18 +2044,62 @@
             {
               "crow": 14,
               "grunt": 6
+            }
+          ],
+          "pays": [
+            "scrap",
+            "timber"
+          ],
+          "payMult": 1,
+          "limit": 4
+        },
+        {
+          "after": "underways",
+          "tier": 2,
+          "step": 6,
+          "name": "Shearing week",
+          "note": "Every hand's busy. Lots of small goblins, wave after wave.",
+          "hp": 2.43,
+          "waves": [
+            {
+              "grunt": 6,
+              "runner": 2
             },
             {
-              "grunt": 15,
-              "runner": 7
+              "runner": 7,
+              "grunt": 3
             },
             {
-              "runner": 16,
-              "sneak": 8
+              "grunt": 8,
+              "runner": 4
             },
             {
-              "sneak": 18,
-              "brute": 8
+              "runner": 10,
+              "grunt": 4
+            },
+            {
+              "grunt": 11,
+              "runner": 5
+            },
+            {
+              "runner": 12,
+              "grunt": 6
+            },
+            {
+              "grunt": 14,
+              "runner": 6
+            },
+            {
+              "runner": 15,
+              "grunt": 7
+            },
+            {
+              "grunt": 16,
+              "runner": 8
+            },
+            {
+              "runner": 18,
+              "grunt": 8
             }
           ],
           "pays": [
@@ -2146,9 +2111,53 @@
         {
           "after": "underways",
           "tier": 2,
+          "step": 7,
+          "name": "Last sheep in",
+          "note": "The flock's still out. Only five can get through before it's lost.",
+          "hp": 0.71,
+          "waves": [
+            {
+              "brute": 6,
+              "crow": 2
+            },
+            {
+              "crow": 7,
+              "grunt": 3
+            },
+            {
+              "grunt": 8,
+              "runner": 4
+            },
+            {
+              "runner": 10,
+              "sneak": 4
+            },
+            {
+              "sneak": 11,
+              "brute": 5
+            },
+            {
+              "brute": 12,
+              "crow": 6
+            },
+            {
+              "crow": 14,
+              "grunt": 6
+            }
+          ],
+          "pays": [
+            "scrap",
+            "timber"
+          ],
+          "payMult": 1,
+          "lives": 5
+        },
+        {
+          "after": "underways",
+          "tier": 2,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
+          "name": "Brute and crow",
+          "note": "Armour on the ground, crows in the air.",
           "hp": 0.74,
           "waves": [
             {
@@ -2190,8 +2199,8 @@
           "after": "underways",
           "tier": 2,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "The lane raid",
+          "note": "The full raid comes down the lane.",
           "hp": 1.15,
           "waves": [
             {
@@ -2233,8 +2242,8 @@
           "after": "cinderdeep",
           "tier": 3,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Market day",
+          "note": "Goblins mixed in with the sheep traffic. A bit of everything.",
           "hp": 2.4,
           "waves": [
             {
@@ -2277,28 +2286,28 @@
           "after": "cinderdeep",
           "tier": 3,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 5.39,
+          "name": "Stampede",
+          "note": "They've spooked the flock and come in behind it, fast and packed close.",
+          "hp": 5.59,
           "waves": [
             {
               "runner": 7,
-              "crow": 3
+              "grunt": 3
             },
             {
-              "crow": 8,
-              "grunt": 4
-            },
-            {
-              "grunt": 10,
+              "grunt": 8,
               "runner": 4
             },
             {
-              "runner": 11,
-              "crow": 5
+              "runner": 10,
+              "grunt": 4
             },
             {
-              "crow": 12,
+              "grunt": 11,
+              "runner": 5
+            },
+            {
+              "runner": 12,
               "grunt": 6
             },
             {
@@ -2307,7 +2316,7 @@
             },
             {
               "runner": 15,
-              "crow": 7
+              "grunt": 7
             }
           ],
           "pays": [
@@ -2315,14 +2324,15 @@
             "timber",
             "ore"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "gap": 0
         },
         {
           "after": "cinderdeep",
           "tier": 3,
           "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
+          "name": "Tinkers' cart",
+          "note": "An armoured column, pushing a cart up the lane.",
           "hp": 2.45,
           "waves": [
             {
@@ -2365,8 +2375,8 @@
           "after": "cinderdeep",
           "tier": 3,
           "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
+          "name": "Fog on the lane",
+          "note": "Sneaks in the morning fog.",
           "hp": 4.8,
           "waves": [
             {
@@ -2413,8 +2423,8 @@
           "after": "cinderdeep",
           "tier": 3,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
+          "name": "Crow-scarers",
+          "note": "Crow riders, low over the hedges.",
           "hp": 6.44,
           "waves": [
             {
@@ -2461,105 +2471,9 @@
           "after": "cinderdeep",
           "tier": 3,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 2.9,
-          "waves": [
-            {
-              "brute": 7,
-              "grunt": 3
-            },
-            {
-              "grunt": 8,
-              "brute": 4
-            },
-            {
-              "brute": 10,
-              "grunt": 4
-            },
-            {
-              "grunt": 11,
-              "brute": 5
-            },
-            {
-              "brute": 12,
-              "grunt": 6
-            },
-            {
-              "grunt": 14,
-              "brute": 6
-            },
-            {
-              "brute": 15,
-              "grunt": 7
-            },
-            {
-              "grunt": 16,
-              "brute": 8
-            }
-          ],
-          "pays": [
-            "scrap",
-            "timber",
-            "ore"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "cinderdeep",
-          "tier": 3,
-          "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 7.99,
-          "waves": [
-            {
-              "runner": 7,
-              "grunt": 3
-            },
-            {
-              "grunt": 8,
-              "runner": 4
-            },
-            {
-              "runner": 10,
-              "grunt": 4
-            },
-            {
-              "grunt": 11,
-              "runner": 5
-            },
-            {
-              "runner": 12,
-              "grunt": 6
-            },
-            {
-              "grunt": 14,
-              "runner": 6
-            },
-            {
-              "runner": 15,
-              "grunt": 7
-            },
-            {
-              "grunt": 16,
-              "runner": 8
-            }
-          ],
-          "pays": [
-            "scrap",
-            "timber",
-            "ore"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "cinderdeep",
-          "tier": 3,
-          "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
-          "hp": 2.83,
+          "name": "One gate short",
+          "note": "The farmer's using two pads for his hay. Fewer towers.",
+          "hp": 2.71,
           "waves": [
             {
               "brute": 7,
@@ -2592,18 +2506,67 @@
             {
               "grunt": 16,
               "runner": 8
+            }
+          ],
+          "pays": [
+            "scrap",
+            "timber",
+            "ore"
+          ],
+          "payMult": 1,
+          "limit": 4
+        },
+        {
+          "after": "cinderdeep",
+          "tier": 3,
+          "step": 6,
+          "name": "Shearing week",
+          "note": "Every hand's busy. Lots of small goblins, wave after wave.",
+          "hp": 7.49,
+          "waves": [
+            {
+              "grunt": 7,
+              "runner": 3
             },
             {
-              "runner": 18,
-              "sneak": 8
+              "runner": 8,
+              "grunt": 4
             },
             {
-              "sneak": 19,
-              "brute": 9
+              "grunt": 10,
+              "runner": 4
             },
             {
-              "brute": 20,
-              "crow": 10
+              "runner": 11,
+              "grunt": 5
+            },
+            {
+              "grunt": 12,
+              "runner": 6
+            },
+            {
+              "runner": 14,
+              "grunt": 6
+            },
+            {
+              "grunt": 15,
+              "runner": 7
+            },
+            {
+              "runner": 16,
+              "grunt": 8
+            },
+            {
+              "grunt": 18,
+              "runner": 8
+            },
+            {
+              "runner": 19,
+              "grunt": 9
+            },
+            {
+              "grunt": 20,
+              "runner": 10
             }
           ],
           "pays": [
@@ -2616,9 +2579,58 @@
         {
           "after": "cinderdeep",
           "tier": 3,
+          "step": 7,
+          "name": "Last sheep in",
+          "note": "The flock's still out. Only five can get through before it's lost.",
+          "hp": 3.15,
+          "waves": [
+            {
+              "brute": 7,
+              "crow": 3
+            },
+            {
+              "crow": 8,
+              "grunt": 4
+            },
+            {
+              "grunt": 10,
+              "runner": 4
+            },
+            {
+              "runner": 11,
+              "sneak": 5
+            },
+            {
+              "sneak": 12,
+              "brute": 6
+            },
+            {
+              "brute": 14,
+              "crow": 6
+            },
+            {
+              "crow": 15,
+              "grunt": 7
+            },
+            {
+              "grunt": 16,
+              "runner": 8
+            }
+          ],
+          "pays": [
+            "scrap",
+            "timber",
+            "ore"
+          ],
+          "payMult": 1,
+          "lives": 5
+        },
+        {
+          "after": "cinderdeep",
+          "tier": 3,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
+          "name": "Brute and crow",
+          "note": "Armour on the ground, crows in the air.",
           "hp": 3.11,
           "waves": [
             {
@@ -2665,8 +2677,8 @@
           "after": "cinderdeep",
           "tier": 3,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "The lane raid",
+          "note": "The full raid comes down the lane.",
           "hp": 3.72,
           "waves": [
             {
@@ -2810,8 +2822,8 @@
           "after": "underways",
           "tier": 0,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Over the stile",
+          "note": "They climb over one at a time. A bit of everything.",
           "hp": 3.12,
           "waves": [
             {
@@ -2840,25 +2852,21 @@
           "after": "underways",
           "tier": 0,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 13.83,
+          "name": "Barn dance",
+          "note": "The healers came with the band. Shamans keep everyone patched up.",
+          "hp": 16.13,
           "waves": [
             {
-              "runner": 3,
-              "grunt": 1
+              "grunt": 3
             },
             {
-              "grunt": 4,
-              "runner": 2
+              "grunt": 4
             },
             {
-              "runner": 6,
-              "grunt": 2
+              "grunt": 6
             },
             {
-              "grunt": 7,
-              "runner": 3
+              "grunt": 7
             }
           ],
           "pays": [
@@ -2870,25 +2878,21 @@
           "after": "underways",
           "tier": 0,
           "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
-          "hp": 3.69,
+          "name": "Rats in the hay",
+          "note": "Sacks of ratlings rolled down the spiral.",
+          "hp": 15.53,
           "waves": [
             {
-              "brute": 3,
-              "grunt": 1
+              "runner": 3
             },
             {
-              "grunt": 4,
-              "brute": 2
+              "runner": 4
             },
             {
-              "brute": 6,
-              "grunt": 2
+              "runner": 6
             },
             {
-              "grunt": 7,
-              "brute": 3
+              "runner": 7
             }
           ],
           "pays": [
@@ -2900,24 +2904,29 @@
           "after": "underways",
           "tier": 0,
           "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 15.38,
+          "name": "Lantern-out",
+          "note": "Someone blew the lanterns out. Sneaks all the way round.",
+          "hp": 3.77,
           "waves": [
             {
-              "runner": 3
+              "brute": 3,
+              "grunt": 1
             },
             {
+              "grunt": 4,
+              "runner": 2
+            },
+            {
+              "runner": 6,
+              "brute": 2
+            },
+            {
+              "brute": 7,
+              "grunt": 3
+            },
+            {
+              "grunt": 8,
               "runner": 4
-            },
-            {
-              "runner": 6
-            },
-            {
-              "runner": 7
-            },
-            {
-              "runner": 8
             }
           ],
           "pays": [
@@ -2929,24 +2938,29 @@
           "after": "underways",
           "tier": 0,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
-          "hp": 16.26,
+          "name": "Weathervane",
+          "note": "Crows circling the barn roof.",
+          "hp": 3.99,
           "waves": [
             {
-              "runner": 3
+              "brute": 3,
+              "grunt": 1
             },
             {
+              "grunt": 4,
+              "runner": 2
+            },
+            {
+              "runner": 6,
+              "brute": 2
+            },
+            {
+              "brute": 7,
+              "grunt": 3
+            },
+            {
+              "grunt": 8,
               "runner": 4
-            },
-            {
-              "runner": 6
-            },
-            {
-              "runner": 7
-            },
-            {
-              "runner": 8
             }
           ],
           "pays": [
@@ -2958,46 +2972,12 @@
           "after": "underways",
           "tier": 0,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 3.12,
+          "name": "Tight turns",
+          "note": "Half the inner pads are fenced off. Fewer towers.",
+          "hp": 3.84,
           "waves": [
             {
               "brute": 3,
-              "grunt": 1
-            },
-            {
-              "grunt": 4,
-              "brute": 2
-            },
-            {
-              "brute": 6,
-              "grunt": 2
-            },
-            {
-              "grunt": 7,
-              "brute": 3
-            },
-            {
-              "brute": 8,
-              "grunt": 4
-            }
-          ],
-          "pays": [
-            "ore"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "underways",
-          "tier": 0,
-          "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 15.32,
-          "waves": [
-            {
-              "runner": 3,
               "grunt": 1
             },
             {
@@ -3006,29 +2986,30 @@
             },
             {
               "runner": 6,
-              "grunt": 2
+              "brute": 2
             },
             {
-              "grunt": 7,
-              "runner": 3
+              "brute": 7,
+              "grunt": 3
             },
             {
-              "runner": 8,
-              "grunt": 4
+              "grunt": 8,
+              "runner": 4
             }
           ],
           "pays": [
             "ore"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "limit": 7
         },
         {
           "after": "underways",
           "tier": 0,
-          "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
-          "hp": 2.86,
+          "step": 6,
+          "name": "Harvest moon",
+          "note": "A long night of raids round the spiral.",
+          "hp": 2.73,
           "waves": [
             {
               "brute": 3,
@@ -3071,10 +3052,10 @@
         {
           "after": "underways",
           "tier": 0,
-          "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 3.44,
+          "step": 7,
+          "name": "Packed lanes",
+          "note": "They come in close, nose to tail.",
+          "hp": 3.68,
           "waves": [
             {
               "brute": 3
@@ -3095,14 +3076,45 @@
           "pays": [
             "ore"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "gap": 0
+        },
+        {
+          "after": "underways",
+          "tier": 0,
+          "step": 8,
+          "name": "Last bale",
+          "note": "The barn's nearly empty. Only five can get through.",
+          "hp": 3.19,
+          "waves": [
+            {
+              "brute": 3
+            },
+            {
+              "brute": 4
+            },
+            {
+              "brute": 6
+            },
+            {
+              "brute": 7
+            },
+            {
+              "brute": 8
+            }
+          ],
+          "pays": [
+            "ore"
+          ],
+          "payMult": 1,
+          "lives": 5
         },
         {
           "after": "underways",
           "tier": 0,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Round the barn",
+          "note": "The full raid winds in to the barn.",
           "hp": 7.1,
           "waves": [
             {
@@ -3134,8 +3146,8 @@
           "after": "cinderdeep",
           "tier": 1,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Over the stile",
+          "note": "They climb over one at a time. A bit of everything.",
           "hp": 11.04,
           "waves": [
             {
@@ -3168,29 +3180,24 @@
           "after": "cinderdeep",
           "tier": 1,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 9.9,
+          "name": "Barn dance",
+          "note": "The healers came with the band. Shamans keep everyone patched up.",
+          "hp": 42.39,
           "waves": [
             {
-              "runner": 4,
-              "crow": 2
-            },
-            {
-              "crow": 6,
-              "grunt": 2
-            },
-            {
-              "grunt": 7,
-              "runner": 3
-            },
-            {
-              "runner": 8,
-              "crow": 4
-            },
-            {
-              "crow": 10,
               "grunt": 4
+            },
+            {
+              "grunt": 6
+            },
+            {
+              "grunt": 7
+            },
+            {
+              "grunt": 8
+            },
+            {
+              "grunt": 10
             }
           ],
           "pays": [
@@ -3202,29 +3209,24 @@
           "after": "cinderdeep",
           "tier": 1,
           "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
-          "hp": 10.27,
+          "name": "Rats in the hay",
+          "note": "Sacks of ratlings rolled down the spiral.",
+          "hp": 41.37,
           "waves": [
             {
-              "brute": 4,
-              "grunt": 2
+              "runner": 4
             },
             {
-              "grunt": 6,
-              "brute": 2
+              "runner": 6
             },
             {
-              "brute": 7,
-              "grunt": 3
+              "runner": 7
             },
             {
-              "grunt": 8,
-              "brute": 4
+              "runner": 8
             },
             {
-              "brute": 10,
-              "grunt": 4
+              "runner": 10
             }
           ],
           "pays": [
@@ -3236,33 +3238,27 @@
           "after": "cinderdeep",
           "tier": 1,
           "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 14.67,
+          "name": "Lantern-out",
+          "note": "Someone blew the lanterns out. Sneaks all the way round.",
+          "hp": 13.27,
           "waves": [
             {
-              "sneak": 4,
-              "runner": 2
-            },
-            {
-              "runner": 6,
-              "sneak": 2
-            },
-            {
-              "sneak": 7,
-              "runner": 3
-            },
-            {
-              "runner": 8,
               "sneak": 4
             },
             {
-              "sneak": 10,
-              "runner": 4
+              "sneak": 6
             },
             {
-              "runner": 11,
-              "sneak": 5
+              "sneak": 7
+            },
+            {
+              "sneak": 8
+            },
+            {
+              "sneak": 10
+            },
+            {
+              "sneak": 11
             }
           ],
           "pays": [
@@ -3274,32 +3270,32 @@
           "after": "cinderdeep",
           "tier": 1,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
-          "hp": 10.65,
+          "name": "Weathervane",
+          "note": "Crows circling the barn roof.",
+          "hp": 8.82,
           "waves": [
             {
               "crow": 4,
-              "runner": 2
+              "sneak": 2
             },
             {
-              "runner": 6,
+              "sneak": 6,
               "crow": 2
             },
             {
               "crow": 7,
-              "runner": 3
+              "sneak": 3
             },
             {
-              "runner": 8,
+              "sneak": 8,
               "crow": 4
             },
             {
               "crow": 10,
-              "runner": 4
+              "sneak": 4
             },
             {
-              "runner": 11,
+              "sneak": 11,
               "crow": 5
             }
           ],
@@ -3312,85 +3308,48 @@
           "after": "cinderdeep",
           "tier": 1,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 12.16,
+          "name": "Tight turns",
+          "note": "Half the inner pads are fenced off. Fewer towers.",
+          "hp": 9.4,
           "waves": [
             {
               "brute": 4,
+              "crow": 2
+            },
+            {
+              "crow": 6,
               "grunt": 2
             },
             {
-              "grunt": 6,
-              "brute": 2
+              "grunt": 7,
+              "runner": 3
             },
             {
-              "brute": 7,
-              "grunt": 3
+              "runner": 8,
+              "sneak": 4
             },
             {
-              "grunt": 8,
+              "sneak": 10,
               "brute": 4
             },
             {
-              "brute": 10,
-              "grunt": 4
-            },
-            {
-              "grunt": 11,
-              "brute": 5
+              "brute": 11,
+              "crow": 5
             }
           ],
           "pays": [
             "ore"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "limit": 7
         },
         {
           "after": "cinderdeep",
           "tier": 1,
           "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 45.14,
-          "waves": [
-            {
-              "runner": 4,
-              "grunt": 2
-            },
-            {
-              "grunt": 6,
-              "runner": 2
-            },
-            {
-              "runner": 7,
-              "grunt": 3
-            },
-            {
-              "grunt": 8,
-              "runner": 4
-            },
-            {
-              "runner": 10,
-              "grunt": 4
-            },
-            {
-              "grunt": 11,
-              "runner": 5
-            }
-          ],
-          "pays": [
-            "ore"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "cinderdeep",
-          "tier": 1,
-          "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
-          "hp": 10.8,
+          "name": "Harvest moon",
+          "note": "A long night of raids round the spiral.",
+          "hp": 10.29,
           "waves": [
             {
               "brute": 4,
@@ -3437,47 +3396,75 @@
         {
           "after": "cinderdeep",
           "tier": 1,
-          "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 11.53,
+          "step": 7,
+          "name": "Packed lanes",
+          "note": "They come in close, nose to tail.",
+          "hp": 10.68,
           "waves": [
             {
-              "brute": 4,
-              "crow": 2
-            },
-            {
-              "crow": 6,
-              "brute": 2
-            },
-            {
-              "brute": 7,
-              "crow": 3
-            },
-            {
-              "crow": 8,
               "brute": 4
             },
             {
-              "brute": 10,
-              "crow": 4
+              "brute": 6
             },
             {
-              "crow": 11,
-              "brute": 5
+              "brute": 7
+            },
+            {
+              "brute": 8
+            },
+            {
+              "brute": 10
+            },
+            {
+              "brute": 11
             }
           ],
           "pays": [
             "ore"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "gap": 0
+        },
+        {
+          "after": "cinderdeep",
+          "tier": 1,
+          "step": 8,
+          "name": "Last bale",
+          "note": "The barn's nearly empty. Only five can get through.",
+          "hp": 11.21,
+          "waves": [
+            {
+              "brute": 4
+            },
+            {
+              "brute": 6
+            },
+            {
+              "brute": 7
+            },
+            {
+              "brute": 8
+            },
+            {
+              "brute": 10
+            },
+            {
+              "brute": 11
+            }
+          ],
+          "pays": [
+            "ore"
+          ],
+          "payMult": 1,
+          "lives": 5
         },
         {
           "after": "cinderdeep",
           "tier": 1,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Round the barn",
+          "note": "The full raid winds in to the barn.",
           "hp": 14.15,
           "waves": [
             {
@@ -3514,8 +3501,8 @@
           "after": "bastion",
           "tier": 2,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Over the stile",
+          "note": "They climb over one at a time. A bit of everything.",
           "hp": 12.82,
           "waves": [
             {
@@ -3553,33 +3540,33 @@
           "after": "bastion",
           "tier": 2,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 12.27,
+          "name": "Barn dance",
+          "note": "The healers came with the band. Shamans keep everyone patched up.",
+          "hp": 17.4,
           "waves": [
             {
-              "runner": 6,
-              "crow": 2
+              "shaman": 6,
+              "grunt": 2
             },
             {
-              "crow": 7,
-              "grunt": 3
+              "grunt": 7,
+              "shaman": 3
             },
             {
-              "grunt": 8,
-              "runner": 4
+              "shaman": 8,
+              "grunt": 4
             },
             {
-              "runner": 10,
-              "crow": 4
+              "grunt": 10,
+              "shaman": 4
             },
             {
-              "crow": 11,
+              "shaman": 11,
               "grunt": 5
             },
             {
               "grunt": 12,
-              "runner": 6
+              "shaman": 6
             }
           ],
           "pays": [
@@ -3592,33 +3579,33 @@
           "after": "bastion",
           "tier": 2,
           "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
-          "hp": 16.27,
+          "name": "Rats in the hay",
+          "note": "Sacks of ratlings rolled down the spiral.",
+          "hp": 14.58,
           "waves": [
             {
-              "brute": 6,
-              "grunt": 2
+              "nest": 6,
+              "runner": 2
             },
             {
-              "grunt": 7,
-              "brute": 3
+              "runner": 7,
+              "nest": 3
             },
             {
-              "brute": 8,
-              "grunt": 4
+              "nest": 8,
+              "runner": 4
             },
             {
-              "grunt": 10,
-              "brute": 4
+              "runner": 10,
+              "nest": 4
             },
             {
-              "brute": 11,
-              "grunt": 5
+              "nest": 11,
+              "runner": 5
             },
             {
-              "grunt": 12,
-              "brute": 6
+              "runner": 12,
+              "nest": 6
             }
           ],
           "pays": [
@@ -3631,37 +3618,37 @@
           "after": "bastion",
           "tier": 2,
           "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 21.73,
+          "name": "Lantern-out",
+          "note": "Someone blew the lanterns out. Sneaks all the way round.",
+          "hp": 19.75,
           "waves": [
             {
               "sneak": 6,
-              "runner": 2
+              "shaman": 2
             },
             {
-              "runner": 7,
+              "shaman": 7,
               "sneak": 3
             },
             {
               "sneak": 8,
-              "runner": 4
+              "shaman": 4
             },
             {
-              "runner": 10,
+              "shaman": 10,
               "sneak": 4
             },
             {
               "sneak": 11,
-              "runner": 5
+              "shaman": 5
             },
             {
-              "runner": 12,
+              "shaman": 12,
               "sneak": 6
             },
             {
               "sneak": 14,
-              "runner": 6
+              "shaman": 6
             }
           ],
           "pays": [
@@ -3674,37 +3661,37 @@
           "after": "bastion",
           "tier": 2,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
-          "hp": 13.12,
+          "name": "Weathervane",
+          "note": "Crows circling the barn roof.",
+          "hp": 12.66,
           "waves": [
             {
               "crow": 6,
-              "runner": 2
+              "sneak": 2
             },
             {
-              "runner": 7,
+              "sneak": 7,
               "crow": 3
             },
             {
               "crow": 8,
-              "runner": 4
+              "sneak": 4
             },
             {
-              "runner": 10,
+              "sneak": 10,
               "crow": 4
             },
             {
               "crow": 11,
-              "runner": 5
+              "sneak": 5
             },
             {
-              "runner": 12,
+              "sneak": 12,
               "crow": 6
             },
             {
               "crow": 14,
-              "runner": 6
+              "sneak": 6
             }
           ],
           "pays": [
@@ -3717,59 +3704,16 @@
           "after": "bastion",
           "tier": 2,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 14.74,
+          "name": "Tight turns",
+          "note": "Half the inner pads are fenced off. Fewer towers.",
+          "hp": 12.24,
           "waves": [
             {
-              "shaman": 6,
-              "brute": 2
+              "brute": 6,
+              "crow": 2
             },
             {
-              "brute": 7,
-              "grunt": 3
-            },
-            {
-              "grunt": 8,
-              "shaman": 4
-            },
-            {
-              "shaman": 10,
-              "brute": 4
-            },
-            {
-              "brute": 11,
-              "grunt": 5
-            },
-            {
-              "grunt": 12,
-              "shaman": 6
-            },
-            {
-              "shaman": 14,
-              "brute": 6
-            }
-          ],
-          "pays": [
-            "ore",
-            "heartwood"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "bastion",
-          "tier": 2,
-          "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 15.95,
-          "waves": [
-            {
-              "nest": 6,
-              "runner": 2
-            },
-            {
-              "runner": 7,
+              "crow": 7,
               "grunt": 3
             },
             {
@@ -3782,30 +3726,31 @@
             },
             {
               "runner": 11,
-              "grunt": 5
+              "shaman": 5
             },
             {
-              "grunt": 12,
-              "nest": 6
+              "shaman": 12,
+              "sneak": 6
             },
             {
-              "nest": 14,
-              "runner": 6
+              "sneak": 14,
+              "brute": 6
             }
           ],
           "pays": [
             "ore",
             "heartwood"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "limit": 7
         },
         {
           "after": "bastion",
           "tier": 2,
-          "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
-          "hp": 13.64,
+          "step": 6,
+          "name": "Harvest moon",
+          "note": "A long night of raids round the spiral.",
+          "hp": 13,
           "waves": [
             {
               "brute": 6,
@@ -3857,52 +3802,97 @@
         {
           "after": "bastion",
           "tier": 2,
-          "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 15.99,
+          "step": 7,
+          "name": "Packed lanes",
+          "note": "They come in close, nose to tail.",
+          "hp": 12.04,
           "waves": [
             {
               "brute": 6,
-              "crow": 2
+              "nest": 2
             },
             {
-              "crow": 7,
+              "nest": 7,
               "brute": 3
             },
             {
               "brute": 8,
-              "crow": 4
+              "nest": 4
             },
             {
-              "crow": 10,
+              "nest": 10,
               "brute": 4
             },
             {
               "brute": 11,
-              "crow": 5
+              "nest": 5
             },
             {
-              "crow": 12,
+              "nest": 12,
               "brute": 6
             },
             {
               "brute": 14,
-              "crow": 6
+              "nest": 6
             }
           ],
           "pays": [
             "ore",
             "heartwood"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "gap": 0
+        },
+        {
+          "after": "bastion",
+          "tier": 2,
+          "step": 8,
+          "name": "Last bale",
+          "note": "The barn's nearly empty. Only five can get through.",
+          "hp": 10.99,
+          "waves": [
+            {
+              "shaman": 6,
+              "brute": 2
+            },
+            {
+              "brute": 7,
+              "shaman": 3
+            },
+            {
+              "shaman": 8,
+              "brute": 4
+            },
+            {
+              "brute": 10,
+              "shaman": 4
+            },
+            {
+              "shaman": 11,
+              "brute": 5
+            },
+            {
+              "brute": 12,
+              "shaman": 6
+            },
+            {
+              "shaman": 14,
+              "brute": 6
+            }
+          ],
+          "pays": [
+            "ore",
+            "heartwood"
+          ],
+          "payMult": 1,
+          "lives": 5
         },
         {
           "after": "bastion",
           "tier": 2,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Round the barn",
+          "note": "The full raid winds in to the barn.",
           "hp": 15.71,
           "waves": [
             {
@@ -3944,8 +3934,8 @@
           "after": "fen",
           "tier": 3,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Over the stile",
+          "note": "They climb over one at a time. A bit of everything.",
           "hp": 19.62,
           "waves": [
             {
@@ -3988,80 +3978,36 @@
           "after": "fen",
           "tier": 3,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 19.45,
+          "name": "Barn dance",
+          "note": "The healers came with the band. Shamans keep everyone patched up.",
+          "hp": 22.15,
           "waves": [
             {
-              "runner": 7,
-              "crow": 3
-            },
-            {
-              "crow": 8,
-              "grunt": 4
-            },
-            {
-              "grunt": 10,
-              "runner": 4
-            },
-            {
-              "runner": 11,
-              "crow": 5
-            },
-            {
-              "crow": 12,
-              "grunt": 6
-            },
-            {
-              "grunt": 14,
-              "runner": 6
-            },
-            {
-              "runner": 15,
-              "crow": 7
-            }
-          ],
-          "pays": [
-            "ore",
-            "heartwood",
-            "contraband"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "fen",
-          "tier": 3,
-          "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
-          "hp": 21.74,
-          "waves": [
-            {
-              "brute": 7,
+              "shaman": 7,
               "grunt": 3
             },
             {
               "grunt": 8,
-              "brute": 4
+              "shaman": 4
             },
             {
-              "brute": 10,
+              "shaman": 10,
               "grunt": 4
             },
             {
               "grunt": 11,
-              "brute": 5
+              "shaman": 5
             },
             {
-              "brute": 12,
+              "shaman": 12,
               "grunt": 6
             },
             {
               "grunt": 14,
-              "brute": 6
+              "shaman": 6
             },
             {
-              "brute": 15,
+              "shaman": 15,
               "grunt": 7
             }
           ],
@@ -4075,41 +4021,85 @@
         {
           "after": "fen",
           "tier": 3,
-          "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 36.65,
+          "step": 2,
+          "name": "Rats in the hay",
+          "note": "Sacks of ratlings rolled down the spiral.",
+          "hp": 20.79,
           "waves": [
             {
-              "sneak": 7,
+              "nest": 7,
               "runner": 3
             },
             {
               "runner": 8,
-              "sneak": 4
+              "nest": 4
             },
             {
-              "sneak": 10,
+              "nest": 10,
               "runner": 4
             },
             {
               "runner": 11,
-              "sneak": 5
+              "nest": 5
             },
             {
-              "sneak": 12,
+              "nest": 12,
               "runner": 6
             },
             {
               "runner": 14,
+              "nest": 6
+            },
+            {
+              "nest": 15,
+              "runner": 7
+            }
+          ],
+          "pays": [
+            "ore",
+            "heartwood",
+            "contraband"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "fen",
+          "tier": 3,
+          "step": 3,
+          "name": "Lantern-out",
+          "note": "Someone blew the lanterns out. Sneaks all the way round.",
+          "hp": 23.18,
+          "waves": [
+            {
+              "sneak": 7,
+              "shaman": 3
+            },
+            {
+              "shaman": 8,
+              "sneak": 4
+            },
+            {
+              "sneak": 10,
+              "shaman": 4
+            },
+            {
+              "shaman": 11,
+              "sneak": 5
+            },
+            {
+              "sneak": 12,
+              "shaman": 6
+            },
+            {
+              "shaman": 14,
               "sneak": 6
             },
             {
               "sneak": 15,
-              "runner": 7
+              "shaman": 7
             },
             {
-              "runner": 16,
+              "shaman": 16,
               "sneak": 8
             }
           ],
@@ -4124,40 +4114,40 @@
           "after": "fen",
           "tier": 3,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
-          "hp": 21.53,
+          "name": "Weathervane",
+          "note": "Crows circling the barn roof.",
+          "hp": 19.98,
           "waves": [
             {
               "crow": 7,
-              "runner": 3
+              "sneak": 3
             },
             {
-              "runner": 8,
+              "sneak": 8,
               "crow": 4
             },
             {
               "crow": 10,
-              "runner": 4
+              "sneak": 4
             },
             {
-              "runner": 11,
+              "sneak": 11,
               "crow": 5
             },
             {
               "crow": 12,
-              "runner": 6
+              "sneak": 6
             },
             {
-              "runner": 14,
+              "sneak": 14,
               "crow": 6
             },
             {
               "crow": 15,
-              "runner": 7
+              "sneak": 7
             },
             {
-              "runner": 16,
+              "sneak": 16,
               "crow": 8
             }
           ],
@@ -4172,64 +4162,16 @@
           "after": "fen",
           "tier": 3,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 21.32,
+          "name": "Tight turns",
+          "note": "Half the inner pads are fenced off. Fewer towers.",
+          "hp": 18.2,
           "waves": [
             {
-              "shaman": 7,
-              "brute": 3
+              "brute": 7,
+              "crow": 3
             },
             {
-              "brute": 8,
-              "grunt": 4
-            },
-            {
-              "grunt": 10,
-              "shaman": 4
-            },
-            {
-              "shaman": 11,
-              "brute": 5
-            },
-            {
-              "brute": 12,
-              "grunt": 6
-            },
-            {
-              "grunt": 14,
-              "shaman": 6
-            },
-            {
-              "shaman": 15,
-              "brute": 7
-            },
-            {
-              "brute": 16,
-              "grunt": 8
-            }
-          ],
-          "pays": [
-            "ore",
-            "heartwood",
-            "contraband"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "fen",
-          "tier": 3,
-          "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 25.46,
-          "waves": [
-            {
-              "nest": 7,
-              "runner": 3
-            },
-            {
-              "runner": 8,
+              "crow": 8,
               "grunt": 4
             },
             {
@@ -4242,19 +4184,19 @@
             },
             {
               "runner": 12,
-              "grunt": 6
+              "shaman": 6
             },
             {
-              "grunt": 14,
-              "nest": 6
+              "shaman": 14,
+              "sneak": 6
             },
             {
-              "nest": 15,
-              "runner": 7
+              "sneak": 15,
+              "brute": 7
             },
             {
-              "runner": 16,
-              "grunt": 8
+              "brute": 16,
+              "crow": 8
             }
           ],
           "pays": [
@@ -4262,15 +4204,16 @@
             "heartwood",
             "contraband"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "limit": 7
         },
         {
           "after": "fen",
           "tier": 3,
-          "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
-          "hp": 23.25,
+          "step": 6,
+          "name": "Harvest moon",
+          "note": "A long night of raids round the spiral.",
+          "hp": 22.16,
           "waves": [
             {
               "brute": 7,
@@ -4327,41 +4270,41 @@
         {
           "after": "fen",
           "tier": 3,
-          "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 23.94,
+          "step": 7,
+          "name": "Packed lanes",
+          "note": "They come in close, nose to tail.",
+          "hp": 20.92,
           "waves": [
             {
               "brute": 7,
-              "crow": 3
+              "nest": 3
             },
             {
-              "crow": 8,
+              "nest": 8,
               "brute": 4
             },
             {
               "brute": 10,
-              "crow": 4
+              "nest": 4
             },
             {
-              "crow": 11,
+              "nest": 11,
               "brute": 5
             },
             {
               "brute": 12,
-              "crow": 6
+              "nest": 6
             },
             {
-              "crow": 14,
+              "nest": 14,
               "brute": 6
             },
             {
               "brute": 15,
-              "crow": 7
+              "nest": 7
             },
             {
-              "crow": 16,
+              "nest": 16,
               "brute": 8
             }
           ],
@@ -4370,14 +4313,64 @@
             "heartwood",
             "contraband"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "gap": 0
+        },
+        {
+          "after": "fen",
+          "tier": 3,
+          "step": 8,
+          "name": "Last bale",
+          "note": "The barn's nearly empty. Only five can get through.",
+          "hp": 16.53,
+          "waves": [
+            {
+              "shaman": 7,
+              "brute": 3
+            },
+            {
+              "brute": 8,
+              "shaman": 4
+            },
+            {
+              "shaman": 10,
+              "brute": 4
+            },
+            {
+              "brute": 11,
+              "shaman": 5
+            },
+            {
+              "shaman": 12,
+              "brute": 6
+            },
+            {
+              "brute": 14,
+              "shaman": 6
+            },
+            {
+              "shaman": 15,
+              "brute": 7
+            },
+            {
+              "brute": 16,
+              "shaman": 8
+            }
+          ],
+          "pays": [
+            "ore",
+            "heartwood",
+            "contraband"
+          ],
+          "payMult": 1,
+          "lives": 5
         },
         {
           "after": "fen",
           "tier": 3,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Round the barn",
+          "note": "The full raid winds in to the barn.",
           "hp": 20.53,
           "waves": [
             {
@@ -4549,8 +4542,8 @@
           "after": "bastion",
           "tier": 0,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Two burrows",
+          "note": "Both routes at once. A bit of everything.",
           "hp": 24.61,
           "waves": [
             {
@@ -4579,21 +4572,21 @@
           "after": "bastion",
           "tier": 0,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 71.01,
+          "name": "Badger's revenge",
+          "note": "Ogres, slow and hard to stop.",
+          "hp": 22.33,
           "waves": [
             {
-              "runner": 3
+              "brute": 3
             },
             {
-              "runner": 4
+              "brute": 4
             },
             {
-              "runner": 6
+              "brute": 6
             },
             {
-              "runner": 7
+              "brute": 7
             }
           ],
           "pays": [
@@ -4605,8 +4598,8 @@
           "after": "bastion",
           "tier": 0,
           "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
+          "name": "Chieftain's guard",
+          "note": "Chiefs leading armoured goblins.",
           "hp": 23.79,
           "waves": [
             {
@@ -4631,43 +4624,9 @@
           "after": "bastion",
           "tier": 0,
           "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 34.93,
-          "waves": [
-            {
-              "sneak": 3,
-              "runner": 1
-            },
-            {
-              "runner": 4,
-              "sneak": 2
-            },
-            {
-              "sneak": 6,
-              "runner": 2
-            },
-            {
-              "runner": 7,
-              "sneak": 3
-            },
-            {
-              "sneak": 8,
-              "runner": 4
-            }
-          ],
-          "pays": [
-            "heartwood"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "bastion",
-          "tier": 0,
-          "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
-          "hp": 74.49,
+          "name": "Ratling warren",
+          "note": "Sacks bursting where the two routes meet.",
+          "hp": 63.36,
           "waves": [
             {
               "runner": 3
@@ -4683,6 +4642,36 @@
             },
             {
               "runner": 8
+            }
+          ],
+          "pays": [
+            "heartwood"
+          ],
+          "payMult": 1,
+          "gap": 0
+        },
+        {
+          "after": "bastion",
+          "tier": 0,
+          "step": 4,
+          "name": "Hedge creepers",
+          "note": "Sneaks along both hedges.",
+          "hp": 39.72,
+          "waves": [
+            {
+              "sneak": 3
+            },
+            {
+              "sneak": 4
+            },
+            {
+              "sneak": 6
+            },
+            {
+              "sneak": 7
+            },
+            {
+              "sneak": 8
             }
           ],
           "pays": [
@@ -4694,24 +4683,29 @@
           "after": "bastion",
           "tier": 0,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 24.19,
+          "name": "Rookery",
+          "note": "Crows from the old rookery over the hollow.",
+          "hp": 33.23,
           "waves": [
             {
-              "brute": 3
+              "brute": 3,
+              "runner": 1
             },
             {
-              "brute": 4
+              "runner": 4,
+              "sneak": 2
             },
             {
-              "brute": 6
+              "sneak": 6,
+              "brute": 2
             },
             {
-              "brute": 7
+              "brute": 7,
+              "runner": 3
             },
             {
-              "brute": 8
+              "runner": 8,
+              "sneak": 4
             }
           ],
           "pays": [
@@ -4723,37 +4717,43 @@
           "after": "bastion",
           "tier": 0,
           "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 82.64,
+          "name": "Roots in the way",
+          "note": "Tree roots have taken some pads. Fewer towers.",
+          "hp": 28.99,
           "waves": [
             {
+              "brute": 3,
+              "runner": 1
+            },
+            {
+              "runner": 4,
+              "sneak": 2
+            },
+            {
+              "sneak": 6,
+              "brute": 2
+            },
+            {
+              "brute": 7,
               "runner": 3
             },
             {
-              "runner": 4
-            },
-            {
-              "runner": 6
-            },
-            {
-              "runner": 7
-            },
-            {
-              "runner": 8
+              "runner": 8,
+              "sneak": 4
             }
           ],
           "pays": [
             "heartwood"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "limit": 11
         },
         {
           "after": "bastion",
           "tier": 0,
           "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
+          "name": "The long dig",
+          "note": "They keep coming out of the ground.",
           "hp": 21.88,
           "waves": [
             {
@@ -4798,37 +4798,43 @@
           "after": "bastion",
           "tier": 0,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 27.95,
+          "name": "Sett held",
+          "note": "The badgers won't have you lose many. Only five can get through.",
+          "hp": 29.57,
           "waves": [
             {
-              "brute": 3
+              "brute": 3,
+              "runner": 1
             },
             {
-              "brute": 4
+              "runner": 4,
+              "sneak": 2
             },
             {
-              "brute": 6
+              "sneak": 6,
+              "brute": 2
             },
             {
-              "brute": 7
+              "brute": 7,
+              "runner": 3
             },
             {
-              "brute": 8
+              "runner": 8,
+              "sneak": 4
             }
           ],
           "pays": [
             "heartwood"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "lives": 5
         },
         {
           "after": "bastion",
           "tier": 0,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Hollow warband",
+          "note": "The full raid down both routes.",
           "hp": 47.18,
           "waves": [
             {
@@ -4860,8 +4866,8 @@
           "after": "fen",
           "tier": 1,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Two burrows",
+          "note": "Both routes at once. A bit of everything.",
           "hp": 30.73,
           "waves": [
             {
@@ -4894,29 +4900,24 @@
           "after": "fen",
           "tier": 1,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 26.86,
+          "name": "Badger's revenge",
+          "note": "Ogres, slow and hard to stop.",
+          "hp": 34.51,
           "waves": [
             {
-              "runner": 4,
-              "crow": 2
+              "brute": 4
             },
             {
-              "crow": 6,
-              "runner": 2
+              "brute": 6
             },
             {
-              "runner": 7,
-              "crow": 3
+              "brute": 7
             },
             {
-              "crow": 8,
-              "runner": 4
+              "brute": 8
             },
             {
-              "runner": 10,
-              "crow": 4
+              "brute": 10
             }
           ],
           "pays": [
@@ -4928,8 +4929,8 @@
           "after": "fen",
           "tier": 1,
           "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
+          "name": "Chieftain's guard",
+          "note": "Chiefs leading armoured goblins.",
           "hp": 36.77,
           "waves": [
             {
@@ -4957,123 +4958,9 @@
           "after": "fen",
           "tier": 1,
           "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 52.06,
-          "waves": [
-            {
-              "sneak": 4,
-              "runner": 2
-            },
-            {
-              "runner": 6,
-              "sneak": 2
-            },
-            {
-              "sneak": 7,
-              "runner": 3
-            },
-            {
-              "runner": 8,
-              "sneak": 4
-            },
-            {
-              "sneak": 10,
-              "runner": 4
-            },
-            {
-              "runner": 11,
-              "sneak": 5
-            }
-          ],
-          "pays": [
-            "heartwood"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "fen",
-          "tier": 1,
-          "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
-          "hp": 27.47,
-          "waves": [
-            {
-              "crow": 4,
-              "runner": 2
-            },
-            {
-              "runner": 6,
-              "crow": 2
-            },
-            {
-              "crow": 7,
-              "runner": 3
-            },
-            {
-              "runner": 8,
-              "crow": 4
-            },
-            {
-              "crow": 10,
-              "runner": 4
-            },
-            {
-              "runner": 11,
-              "crow": 5
-            }
-          ],
-          "pays": [
-            "heartwood"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "fen",
-          "tier": 1,
-          "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 30.16,
-          "waves": [
-            {
-              "shaman": 4,
-              "brute": 2
-            },
-            {
-              "brute": 6,
-              "shaman": 2
-            },
-            {
-              "shaman": 7,
-              "brute": 3
-            },
-            {
-              "brute": 8,
-              "shaman": 4
-            },
-            {
-              "shaman": 10,
-              "brute": 4
-            },
-            {
-              "brute": 11,
-              "shaman": 5
-            }
-          ],
-          "pays": [
-            "heartwood"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "fen",
-          "tier": 1,
-          "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 114.82,
+          "name": "Ratling warren",
+          "note": "Sacks bursting where the two routes meet.",
+          "hp": 94.32,
           "waves": [
             {
               "runner": 4
@@ -5097,14 +4984,130 @@
           "pays": [
             "heartwood"
           ],
+          "payMult": 1,
+          "gap": 0
+        },
+        {
+          "after": "fen",
+          "tier": 1,
+          "step": 4,
+          "name": "Hedge creepers",
+          "note": "Sneaks along both hedges.",
+          "hp": 44.53,
+          "waves": [
+            {
+              "sneak": 4,
+              "shaman": 2
+            },
+            {
+              "shaman": 6,
+              "sneak": 2
+            },
+            {
+              "sneak": 7,
+              "shaman": 3
+            },
+            {
+              "shaman": 8,
+              "sneak": 4
+            },
+            {
+              "sneak": 10,
+              "shaman": 4
+            },
+            {
+              "shaman": 11,
+              "sneak": 5
+            }
+          ],
+          "pays": [
+            "heartwood"
+          ],
           "payMult": 1
         },
         {
           "after": "fen",
           "tier": 1,
+          "step": 5,
+          "name": "Rookery",
+          "note": "Crows from the old rookery over the hollow.",
+          "hp": 21.24,
+          "waves": [
+            {
+              "crow": 4,
+              "shaman": 2
+            },
+            {
+              "shaman": 6,
+              "crow": 2
+            },
+            {
+              "crow": 7,
+              "shaman": 3
+            },
+            {
+              "shaman": 8,
+              "crow": 4
+            },
+            {
+              "crow": 10,
+              "shaman": 4
+            },
+            {
+              "shaman": 11,
+              "crow": 5
+            }
+          ],
+          "pays": [
+            "heartwood"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "fen",
+          "tier": 1,
+          "step": 6,
+          "name": "Roots in the way",
+          "note": "Tree roots have taken some pads. Fewer towers.",
+          "hp": 21,
+          "waves": [
+            {
+              "brute": 4,
+              "crow": 2
+            },
+            {
+              "crow": 6,
+              "runner": 2
+            },
+            {
+              "runner": 7,
+              "shaman": 3
+            },
+            {
+              "shaman": 8,
+              "sneak": 4
+            },
+            {
+              "sneak": 10,
+              "brute": 4
+            },
+            {
+              "brute": 11,
+              "crow": 5
+            }
+          ],
+          "pays": [
+            "heartwood"
+          ],
+          "payMult": 1,
+          "limit": 11
+        },
+        {
+          "after": "fen",
+          "tier": 1,
           "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
+          "name": "The long dig",
+          "note": "They keep coming out of the ground.",
           "hp": 27.63,
           "waves": [
             {
@@ -5153,9 +5156,9 @@
           "after": "fen",
           "tier": 1,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 25.44,
+          "name": "Sett held",
+          "note": "The badgers won't have you lose many. Only five can get through.",
+          "hp": 25.68,
           "waves": [
             {
               "brute": 4,
@@ -5163,36 +5166,37 @@
             },
             {
               "crow": 6,
-              "brute": 2
+              "runner": 2
             },
             {
-              "brute": 7,
-              "crow": 3
+              "runner": 7,
+              "shaman": 3
             },
             {
-              "crow": 8,
+              "shaman": 8,
+              "sneak": 4
+            },
+            {
+              "sneak": 10,
               "brute": 4
             },
             {
-              "brute": 10,
-              "crow": 4
-            },
-            {
-              "crow": 11,
-              "brute": 5
+              "brute": 11,
+              "crow": 5
             }
           ],
           "pays": [
             "heartwood"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "lives": 5
         },
         {
           "after": "fen",
           "tier": 1,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Hollow warband",
+          "note": "The full raid down both routes.",
           "hp": 31.87,
           "waves": [
             {
@@ -5229,8 +5233,8 @@
           "after": "spire",
           "tier": 2,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Two burrows",
+          "note": "Both routes at once. A bit of everything.",
           "hp": 23.2,
           "waves": [
             {
@@ -5268,33 +5272,27 @@
           "after": "spire",
           "tier": 2,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 34.73,
+          "name": "Badger's revenge",
+          "note": "Ogres, slow and hard to stop.",
+          "hp": 54.52,
           "waves": [
             {
-              "runner": 6,
-              "crow": 2
+              "brute": 6
             },
             {
-              "crow": 7,
-              "runner": 3
+              "brute": 7
             },
             {
-              "runner": 8,
-              "crow": 4
+              "brute": 8
             },
             {
-              "crow": 10,
-              "runner": 4
+              "brute": 10
             },
             {
-              "runner": 11,
-              "crow": 5
+              "brute": 11
             },
             {
-              "crow": 12,
-              "runner": 6
+              "brute": 12
             }
           ],
           "pays": [
@@ -5307,33 +5305,33 @@
           "after": "spire",
           "tier": 2,
           "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
-          "hp": 18.8,
+          "name": "Chieftain's guard",
+          "note": "Chiefs leading armoured goblins.",
+          "hp": 21.23,
           "waves": [
             {
-              "brute": 6,
-              "chief": 2
+              "chief": 6,
+              "brute": 2
             },
             {
-              "chief": 7,
-              "brute": 3
+              "brute": 7,
+              "chief": 3
             },
             {
-              "brute": 8,
-              "chief": 4
-            },
-            {
-              "chief": 10,
+              "chief": 8,
               "brute": 4
             },
             {
-              "brute": 11,
-              "chief": 5
+              "brute": 10,
+              "chief": 4
             },
             {
-              "chief": 12,
-              "brute": 6
+              "chief": 11,
+              "brute": 5
+            },
+            {
+              "brute": 12,
+              "chief": 6
             }
           ],
           "pays": [
@@ -5346,138 +5344,9 @@
           "after": "spire",
           "tier": 2,
           "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 121.15,
-          "waves": [
-            {
-              "sneak": 6,
-              "runner": 2
-            },
-            {
-              "runner": 7,
-              "sneak": 3
-            },
-            {
-              "sneak": 8,
-              "runner": 4
-            },
-            {
-              "runner": 10,
-              "sneak": 4
-            },
-            {
-              "sneak": 11,
-              "runner": 5
-            },
-            {
-              "runner": 12,
-              "sneak": 6
-            },
-            {
-              "sneak": 14,
-              "runner": 6
-            }
-          ],
-          "pays": [
-            "heartwood",
-            "contraband"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "spire",
-          "tier": 2,
-          "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
-          "hp": 39.63,
-          "waves": [
-            {
-              "crow": 6,
-              "runner": 2
-            },
-            {
-              "runner": 7,
-              "crow": 3
-            },
-            {
-              "crow": 8,
-              "runner": 4
-            },
-            {
-              "runner": 10,
-              "crow": 4
-            },
-            {
-              "crow": 11,
-              "runner": 5
-            },
-            {
-              "runner": 12,
-              "crow": 6
-            },
-            {
-              "crow": 14,
-              "runner": 6
-            }
-          ],
-          "pays": [
-            "heartwood",
-            "contraband"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "spire",
-          "tier": 2,
-          "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 66.39,
-          "waves": [
-            {
-              "shaman": 6,
-              "brute": 2
-            },
-            {
-              "brute": 7,
-              "shaman": 3
-            },
-            {
-              "shaman": 8,
-              "brute": 4
-            },
-            {
-              "brute": 10,
-              "shaman": 4
-            },
-            {
-              "shaman": 11,
-              "brute": 5
-            },
-            {
-              "brute": 12,
-              "shaman": 6
-            },
-            {
-              "shaman": 14,
-              "brute": 6
-            }
-          ],
-          "pays": [
-            "heartwood",
-            "contraband"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "spire",
-          "tier": 2,
-          "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 52.35,
+          "name": "Ratling warren",
+          "note": "Sacks bursting where the two routes meet.",
+          "hp": 40.08,
           "waves": [
             {
               "nest": 6,
@@ -5512,14 +5381,145 @@
             "heartwood",
             "contraband"
           ],
+          "payMult": 1,
+          "gap": 0
+        },
+        {
+          "after": "spire",
+          "tier": 2,
+          "step": 4,
+          "name": "Hedge creepers",
+          "note": "Sneaks along both hedges.",
+          "hp": 102.21,
+          "waves": [
+            {
+              "sneak": 6,
+              "shaman": 2
+            },
+            {
+              "shaman": 7,
+              "sneak": 3
+            },
+            {
+              "sneak": 8,
+              "shaman": 4
+            },
+            {
+              "shaman": 10,
+              "sneak": 4
+            },
+            {
+              "sneak": 11,
+              "shaman": 5
+            },
+            {
+              "shaman": 12,
+              "sneak": 6
+            },
+            {
+              "sneak": 14,
+              "shaman": 6
+            }
+          ],
+          "pays": [
+            "heartwood",
+            "contraband"
+          ],
           "payMult": 1
         },
         {
           "after": "spire",
           "tier": 2,
+          "step": 5,
+          "name": "Rookery",
+          "note": "Crows from the old rookery over the hollow.",
+          "hp": 36.64,
+          "waves": [
+            {
+              "crow": 6,
+              "shaman": 2
+            },
+            {
+              "shaman": 7,
+              "crow": 3
+            },
+            {
+              "crow": 8,
+              "shaman": 4
+            },
+            {
+              "shaman": 10,
+              "crow": 4
+            },
+            {
+              "crow": 11,
+              "shaman": 5
+            },
+            {
+              "shaman": 12,
+              "crow": 6
+            },
+            {
+              "crow": 14,
+              "shaman": 6
+            }
+          ],
+          "pays": [
+            "heartwood",
+            "contraband"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "spire",
+          "tier": 2,
+          "step": 6,
+          "name": "Roots in the way",
+          "note": "Tree roots have taken some pads. Fewer towers.",
+          "hp": 20.54,
+          "waves": [
+            {
+              "brute": 6,
+              "chief": 2
+            },
+            {
+              "chief": 7,
+              "crow": 3
+            },
+            {
+              "crow": 8,
+              "nest": 4
+            },
+            {
+              "nest": 10,
+              "runner": 4
+            },
+            {
+              "runner": 11,
+              "shaman": 5
+            },
+            {
+              "shaman": 12,
+              "sneak": 6
+            },
+            {
+              "sneak": 14,
+              "brute": 6
+            }
+          ],
+          "pays": [
+            "heartwood",
+            "contraband"
+          ],
+          "payMult": 1,
+          "limit": 11
+        },
+        {
+          "after": "spire",
+          "tier": 2,
           "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
+          "name": "The long dig",
+          "note": "They keep coming out of the ground.",
           "hp": 19.28,
           "waves": [
             {
@@ -5573,51 +5573,45 @@
           "after": "spire",
           "tier": 2,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 43.16,
+          "name": "Sett held",
+          "note": "The badgers won't have you lose many. Only five can get through.",
+          "hp": 21.58,
           "waves": [
             {
-              "brute": 6,
-              "crow": 2
+              "chief": 6
             },
             {
-              "crow": 7,
-              "brute": 3
+              "chief": 7
             },
             {
-              "brute": 8,
-              "crow": 4
+              "chief": 8
             },
             {
-              "crow": 10,
-              "brute": 4
+              "chief": 10
             },
             {
-              "brute": 11,
-              "crow": 5
+              "chief": 11
             },
             {
-              "crow": 12,
-              "brute": 6
+              "chief": 12
             },
             {
-              "brute": 14,
-              "crow": 6
+              "chief": 14
             }
           ],
           "pays": [
             "heartwood",
             "contraband"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "lives": 5
         },
         {
           "after": "spire",
           "tier": 2,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Hollow warband",
+          "note": "The full raid down both routes.",
           "hp": 35.3,
           "waves": [
             {
@@ -5659,8 +5653,8 @@
           "after": "frostfang",
           "tier": 3,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Two burrows",
+          "note": "Both routes at once. A bit of everything.",
           "hp": 25.52,
           "waves": [
             {
@@ -5703,37 +5697,37 @@
           "after": "frostfang",
           "tier": 3,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 39.93,
+          "name": "Badger's revenge",
+          "note": "Ogres, slow and hard to stop.",
+          "hp": 23.5,
           "waves": [
             {
-              "runner": 7,
-              "crow": 3
+              "ogre": 7,
+              "brute": 3
             },
             {
-              "crow": 8,
-              "runner": 4
+              "brute": 8,
+              "ogre": 4
             },
             {
-              "runner": 10,
-              "crow": 4
+              "ogre": 10,
+              "brute": 4
             },
             {
-              "crow": 11,
-              "runner": 5
+              "brute": 11,
+              "ogre": 5
             },
             {
-              "runner": 12,
-              "crow": 6
+              "ogre": 12,
+              "brute": 6
             },
             {
-              "crow": 14,
-              "runner": 6
+              "brute": 14,
+              "ogre": 6
             },
             {
-              "runner": 15,
-              "crow": 7
+              "ogre": 15,
+              "brute": 7
             }
           ],
           "pays": [
@@ -5747,16 +5741,16 @@
           "after": "frostfang",
           "tier": 3,
           "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
-          "hp": 20.77,
+          "name": "Chieftain's guard",
+          "note": "Chiefs leading armoured goblins.",
+          "hp": 20.34,
           "waves": [
             {
-              "brute": 7,
-              "ogre": 3
+              "chief": 7,
+              "brute": 3
             },
             {
-              "ogre": 8,
+              "brute": 8,
               "chief": 4
             },
             {
@@ -5765,19 +5759,19 @@
             },
             {
               "brute": 11,
-              "ogre": 5
+              "chief": 5
             },
             {
-              "ogre": 12,
-              "chief": 6
-            },
-            {
-              "chief": 14,
+              "chief": 12,
               "brute": 6
             },
             {
-              "brute": 15,
-              "ogre": 7
+              "brute": 14,
+              "chief": 6
+            },
+            {
+              "chief": 15,
+              "brute": 7
             }
           ],
           "pays": [
@@ -5791,153 +5785,9 @@
           "after": "frostfang",
           "tier": 3,
           "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 89.42,
-          "waves": [
-            {
-              "sneak": 7,
-              "runner": 3
-            },
-            {
-              "runner": 8,
-              "sneak": 4
-            },
-            {
-              "sneak": 10,
-              "runner": 4
-            },
-            {
-              "runner": 11,
-              "sneak": 5
-            },
-            {
-              "sneak": 12,
-              "runner": 6
-            },
-            {
-              "runner": 14,
-              "sneak": 6
-            },
-            {
-              "sneak": 15,
-              "runner": 7
-            },
-            {
-              "runner": 16,
-              "sneak": 8
-            }
-          ],
-          "pays": [
-            "heartwood",
-            "contraband",
-            "cinderstone"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "frostfang",
-          "tier": 3,
-          "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
-          "hp": 45.48,
-          "waves": [
-            {
-              "crow": 7,
-              "runner": 3
-            },
-            {
-              "runner": 8,
-              "crow": 4
-            },
-            {
-              "crow": 10,
-              "runner": 4
-            },
-            {
-              "runner": 11,
-              "crow": 5
-            },
-            {
-              "crow": 12,
-              "runner": 6
-            },
-            {
-              "runner": 14,
-              "crow": 6
-            },
-            {
-              "crow": 15,
-              "runner": 7
-            },
-            {
-              "runner": 16,
-              "crow": 8
-            }
-          ],
-          "pays": [
-            "heartwood",
-            "contraband",
-            "cinderstone"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "frostfang",
-          "tier": 3,
-          "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 65.18,
-          "waves": [
-            {
-              "shaman": 7,
-              "brute": 3
-            },
-            {
-              "brute": 8,
-              "shaman": 4
-            },
-            {
-              "shaman": 10,
-              "brute": 4
-            },
-            {
-              "brute": 11,
-              "shaman": 5
-            },
-            {
-              "shaman": 12,
-              "brute": 6
-            },
-            {
-              "brute": 14,
-              "shaman": 6
-            },
-            {
-              "shaman": 15,
-              "brute": 7
-            },
-            {
-              "brute": 16,
-              "shaman": 8
-            }
-          ],
-          "pays": [
-            "heartwood",
-            "contraband",
-            "cinderstone"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "frostfang",
-          "tier": 3,
-          "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 58.75,
+          "name": "Ratling warren",
+          "note": "Sacks bursting where the two routes meet.",
+          "hp": 52.78,
           "waves": [
             {
               "nest": 7,
@@ -5977,14 +5827,160 @@
             "contraband",
             "cinderstone"
           ],
+          "payMult": 1,
+          "gap": 0
+        },
+        {
+          "after": "frostfang",
+          "tier": 3,
+          "step": 4,
+          "name": "Hedge creepers",
+          "note": "Sneaks along both hedges.",
+          "hp": 88.48,
+          "waves": [
+            {
+              "sneak": 7,
+              "shaman": 3
+            },
+            {
+              "shaman": 8,
+              "sneak": 4
+            },
+            {
+              "sneak": 10,
+              "shaman": 4
+            },
+            {
+              "shaman": 11,
+              "sneak": 5
+            },
+            {
+              "sneak": 12,
+              "shaman": 6
+            },
+            {
+              "shaman": 14,
+              "sneak": 6
+            },
+            {
+              "sneak": 15,
+              "shaman": 7
+            },
+            {
+              "shaman": 16,
+              "sneak": 8
+            }
+          ],
+          "pays": [
+            "heartwood",
+            "contraband",
+            "cinderstone"
+          ],
           "payMult": 1
         },
         {
           "after": "frostfang",
           "tier": 3,
+          "step": 5,
+          "name": "Rookery",
+          "note": "Crows from the old rookery over the hollow.",
+          "hp": 41.74,
+          "waves": [
+            {
+              "crow": 7,
+              "shaman": 3
+            },
+            {
+              "shaman": 8,
+              "crow": 4
+            },
+            {
+              "crow": 10,
+              "shaman": 4
+            },
+            {
+              "shaman": 11,
+              "crow": 5
+            },
+            {
+              "crow": 12,
+              "shaman": 6
+            },
+            {
+              "shaman": 14,
+              "crow": 6
+            },
+            {
+              "crow": 15,
+              "shaman": 7
+            },
+            {
+              "shaman": 16,
+              "crow": 8
+            }
+          ],
+          "pays": [
+            "heartwood",
+            "contraband",
+            "cinderstone"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "frostfang",
+          "tier": 3,
+          "step": 6,
+          "name": "Roots in the way",
+          "note": "Tree roots have taken some pads. Fewer towers.",
+          "hp": 22.58,
+          "waves": [
+            {
+              "brute": 7,
+              "chief": 3
+            },
+            {
+              "chief": 8,
+              "crow": 4
+            },
+            {
+              "crow": 10,
+              "nest": 4
+            },
+            {
+              "nest": 11,
+              "ogre": 5
+            },
+            {
+              "ogre": 12,
+              "runner": 6
+            },
+            {
+              "runner": 14,
+              "shaman": 6
+            },
+            {
+              "shaman": 15,
+              "sneak": 7
+            },
+            {
+              "sneak": 16,
+              "brute": 8
+            }
+          ],
+          "pays": [
+            "heartwood",
+            "contraband",
+            "cinderstone"
+          ],
+          "payMult": 1,
+          "limit": 11
+        },
+        {
+          "after": "frostfang",
+          "tier": 3,
           "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
+          "name": "The long dig",
+          "note": "They keep coming out of the ground.",
           "hp": 23.07,
           "waves": [
             {
@@ -6043,41 +6039,41 @@
           "after": "frostfang",
           "tier": 3,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 39.15,
+          "name": "Sett held",
+          "note": "The badgers won't have you lose many. Only five can get through.",
+          "hp": 24.63,
           "waves": [
             {
-              "brute": 7,
-              "crow": 3
+              "chief": 7,
+              "ogre": 3
             },
             {
-              "crow": 8,
+              "ogre": 8,
+              "chief": 4
+            },
+            {
+              "chief": 10,
               "ogre": 4
             },
             {
-              "ogre": 10,
-              "brute": 4
+              "ogre": 11,
+              "chief": 5
             },
             {
-              "brute": 11,
-              "crow": 5
-            },
-            {
-              "crow": 12,
+              "chief": 12,
               "ogre": 6
             },
             {
               "ogre": 14,
-              "brute": 6
+              "chief": 6
             },
             {
-              "brute": 15,
-              "crow": 7
+              "chief": 15,
+              "ogre": 7
             },
             {
-              "crow": 16,
-              "ogre": 8
+              "ogre": 16,
+              "chief": 8
             }
           ],
           "pays": [
@@ -6085,14 +6081,15 @@
             "contraband",
             "cinderstone"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "lives": 5
         },
         {
           "after": "frostfang",
           "tier": 3,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Hollow warband",
+          "note": "The full raid down both routes.",
           "hp": 28.4,
           "waves": [
             {
@@ -6316,8 +6313,8 @@
           "after": "spire",
           "tier": 0,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Through the Gap",
+          "note": "A bit of everything through the pass.",
           "hp": 40.06,
           "waves": [
             {
@@ -6346,61 +6343,9 @@
           "after": "spire",
           "tier": 0,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 36.72,
-          "waves": [
-            {
-              "crow": 3
-            },
-            {
-              "crow": 4
-            },
-            {
-              "crow": 6
-            },
-            {
-              "crow": 7
-            }
-          ],
-          "pays": [
-            "cinderstone"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "spire",
-          "tier": 0,
-          "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
-          "hp": 111.37,
-          "waves": [
-            {
-              "brute": 3
-            },
-            {
-              "brute": 4
-            },
-            {
-              "brute": 6
-            },
-            {
-              "brute": 7
-            }
-          ],
-          "pays": [
-            "cinderstone"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "spire",
-          "tier": 0,
-          "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 34.22,
+          "name": "In the tunnel",
+          "note": "Sneaks who use the tunnel to slip past.",
+          "hp": 30.26,
           "waves": [
             {
               "sneak": 3
@@ -6413,9 +6358,65 @@
             },
             {
               "sneak": 7
+            }
+          ],
+          "pays": [
+            "cinderstone"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "spire",
+          "tier": 0,
+          "step": 2,
+          "name": "Barrow-host",
+          "note": "Wraiths: they fly, and they hide.",
+          "hp": 45.67,
+          "waves": [
+            {
+              "brute": 3,
+              "crow": 1
             },
             {
-              "sneak": 8
+              "crow": 4,
+              "sneak": 2
+            },
+            {
+              "sneak": 6,
+              "brute": 2
+            },
+            {
+              "brute": 7,
+              "crow": 3
+            }
+          ],
+          "pays": [
+            "cinderstone"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "spire",
+          "tier": 0,
+          "step": 3,
+          "name": "Rockfall",
+          "note": "Ogres and armour, slow up the pass.",
+          "hp": 103.2,
+          "waves": [
+            {
+              "brute": 3
+            },
+            {
+              "brute": 4
+            },
+            {
+              "brute": 6
+            },
+            {
+              "brute": 7
+            },
+            {
+              "brute": 8
             }
           ],
           "pays": [
@@ -6427,8 +6428,8 @@
           "after": "spire",
           "tier": 0,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
+          "name": "Updraft",
+          "note": "Crows riding the wind through the Gap.",
           "hp": 42.65,
           "waves": [
             {
@@ -6456,38 +6457,9 @@
           "after": "spire",
           "tier": 0,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 115.15,
-          "waves": [
-            {
-              "brute": 3
-            },
-            {
-              "brute": 4
-            },
-            {
-              "brute": 6
-            },
-            {
-              "brute": 7
-            },
-            {
-              "brute": 8
-            }
-          ],
-          "pays": [
-            "cinderstone"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "spire",
-          "tier": 0,
-          "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 44.92,
+          "name": "Narrow pass",
+          "note": "Snow on the ledges. Fewer towers.",
+          "hp": 15.68,
           "waves": [
             {
               "brute": 3,
@@ -6513,15 +6485,51 @@
           "pays": [
             "cinderstone"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "limit": 15
+        },
+        {
+          "after": "spire",
+          "tier": 0,
+          "step": 6,
+          "name": "Warchiefs",
+          "note": "Chiefs and their shamans, packed close.",
+          "hp": 41.7,
+          "waves": [
+            {
+              "brute": 3,
+              "crow": 1
+            },
+            {
+              "crow": 4,
+              "sneak": 2
+            },
+            {
+              "sneak": 6,
+              "brute": 2
+            },
+            {
+              "brute": 7,
+              "crow": 3
+            },
+            {
+              "crow": 8,
+              "sneak": 4
+            }
+          ],
+          "pays": [
+            "cinderstone"
+          ],
+          "payMult": 1,
+          "gap": 0
         },
         {
           "after": "spire",
           "tier": 0,
           "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
-          "hp": 39.22,
+          "name": "Endless pass",
+          "note": "The longest night at the Gap.",
+          "hp": 34.87,
           "waves": [
             {
               "brute": 3,
@@ -6554,6 +6562,10 @@
             {
               "crow": 12,
               "sneak": 6
+            },
+            {
+              "sneak": 14,
+              "brute": 6
             }
           ],
           "pays": [
@@ -6565,9 +6577,9 @@
           "after": "spire",
           "tier": 0,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 62.02,
+          "name": "Last watch",
+          "note": "The watch is spent. Only four can get through.",
+          "hp": 45.07,
           "waves": [
             {
               "brute": 3,
@@ -6575,32 +6587,33 @@
             },
             {
               "crow": 4,
+              "sneak": 2
+            },
+            {
+              "sneak": 6,
               "brute": 2
             },
             {
-              "brute": 6,
-              "crow": 2
+              "brute": 7,
+              "crow": 3
             },
             {
-              "crow": 7,
-              "brute": 3
-            },
-            {
-              "brute": 8,
-              "crow": 4
+              "crow": 8,
+              "sneak": 4
             }
           ],
           "pays": [
             "cinderstone"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "lives": 4
         },
         {
           "after": "spire",
           "tier": 0,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Storm over the Gap",
+          "note": "The full raid, under a storm.",
           "hp": 58.8,
           "waves": [
             {
@@ -6632,8 +6645,8 @@
           "after": "frostfang",
           "tier": 1,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Through the Gap",
+          "note": "A bit of everything through the pass.",
           "hp": 33.62,
           "waves": [
             {
@@ -6666,67 +6679,9 @@
           "after": "frostfang",
           "tier": 1,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 48.49,
-          "waves": [
-            {
-              "crow": 4
-            },
-            {
-              "crow": 6
-            },
-            {
-              "crow": 7
-            },
-            {
-              "crow": 8
-            },
-            {
-              "crow": 10
-            }
-          ],
-          "pays": [
-            "cinderstone"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "frostfang",
-          "tier": 1,
-          "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
-          "hp": 108.06,
-          "waves": [
-            {
-              "brute": 4
-            },
-            {
-              "brute": 6
-            },
-            {
-              "brute": 7
-            },
-            {
-              "brute": 8
-            },
-            {
-              "brute": 10
-            }
-          ],
-          "pays": [
-            "cinderstone"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "frostfang",
-          "tier": 1,
-          "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 31.65,
+          "name": "In the tunnel",
+          "note": "Sneaks who use the tunnel to slip past.",
+          "hp": 28.66,
           "waves": [
             {
               "sneak": 4
@@ -6742,9 +6697,67 @@
             },
             {
               "sneak": 10
+            }
+          ],
+          "pays": [
+            "cinderstone"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "frostfang",
+          "tier": 1,
+          "step": 2,
+          "name": "Barrow-host",
+          "note": "Wraiths: they fly, and they hide.",
+          "hp": 168.8,
+          "waves": [
+            {
+              "shaman": 4
             },
             {
-              "sneak": 11
+              "shaman": 6
+            },
+            {
+              "shaman": 7
+            },
+            {
+              "shaman": 8
+            },
+            {
+              "shaman": 10
+            }
+          ],
+          "pays": [
+            "cinderstone"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "frostfang",
+          "tier": 1,
+          "step": 3,
+          "name": "Rockfall",
+          "note": "Ogres and armour, slow up the pass.",
+          "hp": 103.44,
+          "waves": [
+            {
+              "brute": 4
+            },
+            {
+              "brute": 6
+            },
+            {
+              "brute": 7
+            },
+            {
+              "brute": 8
+            },
+            {
+              "brute": 10
+            },
+            {
+              "brute": 11
             }
           ],
           "pays": [
@@ -6756,8 +6769,8 @@
           "after": "frostfang",
           "tier": 1,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
+          "name": "Updraft",
+          "note": "Crows riding the wind through the Gap.",
           "hp": 54.63,
           "waves": [
             {
@@ -6788,79 +6801,81 @@
           "after": "frostfang",
           "tier": 1,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 105.38,
+          "name": "Narrow pass",
+          "note": "Snow on the ledges. Fewer towers.",
+          "hp": 28.54,
           "waves": [
             {
-              "shaman": 4,
-              "brute": 2
+              "brute": 4,
+              "crow": 2
             },
             {
-              "brute": 6,
-              "shaman": 2
+              "crow": 6,
+              "nest": 2
             },
             {
-              "shaman": 7,
-              "brute": 3
+              "nest": 7,
+              "shaman": 3
             },
             {
-              "brute": 8,
-              "shaman": 4
+              "shaman": 8,
+              "sneak": 4
             },
             {
-              "shaman": 10,
+              "sneak": 10,
               "brute": 4
             },
             {
               "brute": 11,
-              "shaman": 5
+              "crow": 5
             }
           ],
           "pays": [
             "cinderstone"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "limit": 15
         },
         {
           "after": "frostfang",
           "tier": 1,
           "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 171.24,
+          "name": "Warchiefs",
+          "note": "Chiefs and their shamans, packed close.",
+          "hp": 176.56,
           "waves": [
             {
-              "nest": 4
+              "shaman": 4
             },
             {
-              "nest": 6
+              "shaman": 6
             },
             {
-              "nest": 7
+              "shaman": 7
             },
             {
-              "nest": 8
+              "shaman": 8
             },
             {
-              "nest": 10
+              "shaman": 10
             },
             {
-              "nest": 11
+              "shaman": 11
             }
           ],
           "pays": [
             "cinderstone"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "gap": 0
         },
         {
           "after": "frostfang",
           "tier": 1,
           "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
-          "hp": 46.91,
+          "name": "Endless pass",
+          "note": "The longest night at the Gap.",
+          "hp": 39.15,
           "waves": [
             {
               "brute": 4,
@@ -6897,6 +6912,10 @@
             {
               "shaman": 15,
               "sneak": 7
+            },
+            {
+              "sneak": 16,
+              "brute": 8
             }
           ],
           "pays": [
@@ -6908,9 +6927,9 @@
           "after": "frostfang",
           "tier": 1,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 59.07,
+          "name": "Last watch",
+          "note": "The watch is spent. Only four can get through.",
+          "hp": 44.16,
           "waves": [
             {
               "brute": 4,
@@ -6918,36 +6937,37 @@
             },
             {
               "crow": 6,
-              "brute": 2
+              "nest": 2
             },
             {
-              "brute": 7,
-              "crow": 3
+              "nest": 7,
+              "shaman": 3
             },
             {
-              "crow": 8,
+              "shaman": 8,
+              "sneak": 4
+            },
+            {
+              "sneak": 10,
               "brute": 4
             },
             {
-              "brute": 10,
-              "crow": 4
-            },
-            {
-              "crow": 11,
-              "brute": 5
+              "brute": 11,
+              "crow": 5
             }
           ],
           "pays": [
             "cinderstone"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "lives": 4
         },
         {
           "after": "frostfang",
           "tier": 1,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Storm over the Gap",
+          "note": "The full raid, under a storm.",
           "hp": 73.57,
           "waves": [
             {
@@ -6984,8 +7004,8 @@
           "after": "deepvault",
           "tier": 2,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Through the Gap",
+          "note": "A bit of everything through the pass.",
           "hp": 39.68,
           "waves": [
             {
@@ -7023,81 +7043,9 @@
           "after": "deepvault",
           "tier": 2,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 47.88,
-          "waves": [
-            {
-              "crow": 6
-            },
-            {
-              "crow": 7
-            },
-            {
-              "crow": 8
-            },
-            {
-              "crow": 10
-            },
-            {
-              "crow": 11
-            },
-            {
-              "crow": 12
-            }
-          ],
-          "pays": [
-            "cinderstone",
-            "steel"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "deepvault",
-          "tier": 2,
-          "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
-          "hp": 37.27,
-          "waves": [
-            {
-              "brute": 6,
-              "ogre": 2
-            },
-            {
-              "ogre": 7,
-              "chief": 3
-            },
-            {
-              "chief": 8,
-              "brute": 4
-            },
-            {
-              "brute": 10,
-              "ogre": 4
-            },
-            {
-              "ogre": 11,
-              "chief": 5
-            },
-            {
-              "chief": 12,
-              "brute": 6
-            }
-          ],
-          "pays": [
-            "cinderstone",
-            "steel"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "deepvault",
-          "tier": 2,
-          "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 32.93,
+          "name": "In the tunnel",
+          "note": "Sneaks who use the tunnel to slip past.",
+          "hp": 30.52,
           "waves": [
             {
               "sneak": 6
@@ -7116,9 +7064,82 @@
             },
             {
               "sneak": 12
+            }
+          ],
+          "pays": [
+            "cinderstone",
+            "steel"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "deepvault",
+          "tier": 2,
+          "step": 2,
+          "name": "Barrow-host",
+          "note": "Wraiths: they fly, and they hide.",
+          "hp": 174.29,
+          "waves": [
+            {
+              "shaman": 6
             },
             {
-              "sneak": 14
+              "shaman": 7
+            },
+            {
+              "shaman": 8
+            },
+            {
+              "shaman": 10
+            },
+            {
+              "shaman": 11
+            },
+            {
+              "shaman": 12
+            }
+          ],
+          "pays": [
+            "cinderstone",
+            "steel"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "deepvault",
+          "tier": 2,
+          "step": 3,
+          "name": "Rockfall",
+          "note": "Ogres and armour, slow up the pass.",
+          "hp": 48.54,
+          "waves": [
+            {
+              "ogre": 6,
+              "brute": 2
+            },
+            {
+              "brute": 7,
+              "ogre": 3
+            },
+            {
+              "ogre": 8,
+              "brute": 4
+            },
+            {
+              "brute": 10,
+              "ogre": 4
+            },
+            {
+              "ogre": 11,
+              "brute": 5
+            },
+            {
+              "brute": 12,
+              "ogre": 6
+            },
+            {
+              "ogre": 14,
+              "brute": 6
             }
           ],
           "pays": [
@@ -7131,8 +7152,8 @@
           "after": "deepvault",
           "tier": 2,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
+          "name": "Updraft",
+          "note": "Crows riding the wind through the Gap.",
           "hp": 57.28,
           "waves": [
             {
@@ -7167,36 +7188,36 @@
           "after": "deepvault",
           "tier": 2,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 114.99,
+          "name": "Narrow pass",
+          "note": "Snow on the ledges. Fewer towers.",
+          "hp": 25.21,
           "waves": [
             {
-              "shaman": 6,
-              "brute": 2
+              "brute": 6,
+              "chief": 2
             },
             {
-              "brute": 7,
-              "shaman": 3
+              "chief": 7,
+              "crow": 3
             },
             {
-              "shaman": 8,
-              "brute": 4
+              "crow": 8,
+              "nest": 4
             },
             {
-              "brute": 10,
-              "shaman": 4
+              "nest": 10,
+              "ogre": 4
             },
             {
-              "shaman": 11,
-              "brute": 5
+              "ogre": 11,
+              "shaman": 5
             },
             {
-              "brute": 12,
-              "shaman": 6
+              "shaman": 12,
+              "sneak": 6
             },
             {
-              "shaman": 14,
+              "sneak": 14,
               "brute": 6
             }
           ],
@@ -7204,50 +7225,59 @@
             "cinderstone",
             "steel"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "limit": 15
         },
         {
           "after": "deepvault",
           "tier": 2,
           "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 195.95,
+          "name": "Warchiefs",
+          "note": "Chiefs and their shamans, packed close.",
+          "hp": 42.22,
           "waves": [
             {
-              "nest": 6
+              "chief": 6,
+              "shaman": 2
             },
             {
-              "nest": 7
+              "shaman": 7,
+              "chief": 3
             },
             {
-              "nest": 8
+              "chief": 8,
+              "shaman": 4
             },
             {
-              "nest": 10
+              "shaman": 10,
+              "chief": 4
             },
             {
-              "nest": 11
+              "chief": 11,
+              "shaman": 5
             },
             {
-              "nest": 12
+              "shaman": 12,
+              "chief": 6
             },
             {
-              "nest": 14
+              "chief": 14,
+              "shaman": 6
             }
           ],
           "pays": [
             "cinderstone",
             "steel"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "gap": 0
         },
         {
           "after": "deepvault",
           "tier": 2,
           "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
+          "name": "Endless pass",
+          "note": "The longest night at the Gap.",
           "hp": 44.43,
           "waves": [
             {
@@ -7289,6 +7319,10 @@
             {
               "crow": 18,
               "nest": 8
+            },
+            {
+              "nest": 19,
+              "ogre": 9
             }
           ],
           "pays": [
@@ -7301,51 +7335,45 @@
           "after": "deepvault",
           "tier": 2,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 68.39,
+          "name": "Last watch",
+          "note": "The watch is spent. Only four can get through.",
+          "hp": 58.59,
           "waves": [
             {
-              "brute": 6,
-              "crow": 2
+              "ogre": 6
             },
             {
-              "crow": 7,
-              "ogre": 3
+              "ogre": 7
             },
             {
-              "ogre": 8,
-              "brute": 4
+              "ogre": 8
             },
             {
-              "brute": 10,
-              "crow": 4
+              "ogre": 10
             },
             {
-              "crow": 11,
-              "ogre": 5
+              "ogre": 11
             },
             {
-              "ogre": 12,
-              "brute": 6
+              "ogre": 12
             },
             {
-              "brute": 14,
-              "crow": 6
+              "ogre": 14
             }
           ],
           "pays": [
             "cinderstone",
             "steel"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "lives": 4
         },
         {
           "after": "deepvault",
           "tier": 2,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Storm over the Gap",
+          "note": "The full raid, under a storm.",
           "hp": 53.85,
           "waves": [
             {
@@ -7387,8 +7415,8 @@
           "after": "gate",
           "tier": 3,
           "step": 0,
-          "name": "Skirmish",
-          "note": "A bit of everything.",
+          "name": "Through the Gap",
+          "note": "A bit of everything through the pass.",
           "hp": 8.63,
           "waves": [
             {
@@ -7431,90 +7459,9 @@
           "after": "gate",
           "tier": 3,
           "step": 1,
-          "name": "The rush",
-          "note": "Fast goblins, and lots of them.",
-          "hp": 60.18,
-          "waves": [
-            {
-              "crow": 7
-            },
-            {
-              "crow": 8
-            },
-            {
-              "crow": 10
-            },
-            {
-              "crow": 11
-            },
-            {
-              "crow": 12
-            },
-            {
-              "crow": 14
-            },
-            {
-              "crow": 15
-            }
-          ],
-          "pays": [
-            "cinderstone",
-            "steel",
-            "peat"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "gate",
-          "tier": 3,
-          "step": 2,
-          "name": "Shield wall",
-          "note": "Armour. Plain arrows bounce off.",
-          "hp": 52.32,
-          "waves": [
-            {
-              "brute": 7,
-              "ogre": 3
-            },
-            {
-              "ogre": 8,
-              "chief": 4
-            },
-            {
-              "chief": 10,
-              "brute": 4
-            },
-            {
-              "brute": 11,
-              "ogre": 5
-            },
-            {
-              "ogre": 12,
-              "chief": 6
-            },
-            {
-              "chief": 14,
-              "brute": 6
-            },
-            {
-              "brute": 15,
-              "ogre": 7
-            }
-          ],
-          "pays": [
-            "cinderstone",
-            "steel",
-            "peat"
-          ],
-          "payMult": 1
-        },
-        {
-          "after": "gate",
-          "tier": 3,
-          "step": 3,
-          "name": "Night raid",
-          "note": "Sneaks you can't see without a lantern.",
-          "hp": 5.59,
+          "name": "In the tunnel",
+          "note": "Sneaks who use the tunnel to slip past.",
+          "hp": 4.94,
           "waves": [
             {
               "sneak": 7,
@@ -7543,10 +7490,98 @@
             {
               "sneak": 15,
               "wraith": 7
+            }
+          ],
+          "pays": [
+            "cinderstone",
+            "steel",
+            "peat"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "gate",
+          "tier": 3,
+          "step": 2,
+          "name": "Barrow-host",
+          "note": "Wraiths: they fly, and they hide.",
+          "hp": 5.27,
+          "waves": [
+            {
+              "wraith": 7,
+              "shaman": 3
             },
             {
-              "wraith": 16,
-              "sneak": 8
+              "shaman": 8,
+              "wraith": 4
+            },
+            {
+              "wraith": 10,
+              "shaman": 4
+            },
+            {
+              "shaman": 11,
+              "wraith": 5
+            },
+            {
+              "wraith": 12,
+              "shaman": 6
+            },
+            {
+              "shaman": 14,
+              "wraith": 6
+            },
+            {
+              "wraith": 15,
+              "shaman": 7
+            }
+          ],
+          "pays": [
+            "cinderstone",
+            "steel",
+            "peat"
+          ],
+          "payMult": 1
+        },
+        {
+          "after": "gate",
+          "tier": 3,
+          "step": 3,
+          "name": "Rockfall",
+          "note": "Ogres and armour, slow up the pass.",
+          "hp": 71.06,
+          "waves": [
+            {
+              "ogre": 7,
+              "brute": 3
+            },
+            {
+              "brute": 8,
+              "ogre": 4
+            },
+            {
+              "ogre": 10,
+              "brute": 4
+            },
+            {
+              "brute": 11,
+              "ogre": 5
+            },
+            {
+              "ogre": 12,
+              "brute": 6
+            },
+            {
+              "brute": 14,
+              "ogre": 6
+            },
+            {
+              "ogre": 15,
+              "brute": 7
+            },
+            {
+              "brute": 16,
+              "ogre": 8
             }
           ],
           "pays": [
@@ -7560,8 +7595,8 @@
           "after": "gate",
           "tier": 3,
           "step": 4,
-          "name": "Crow day",
-          "note": "Flyers. Only some towers can reach them.",
+          "name": "Updraft",
+          "note": "Crows riding the wind through the Gap.",
           "hp": 5.91,
           "waves": [
             {
@@ -7608,41 +7643,41 @@
           "after": "gate",
           "tier": 3,
           "step": 5,
-          "name": "The healers",
-          "note": "Shamans patching up everyone near them.",
-          "hp": 160.51,
+          "name": "Narrow pass",
+          "note": "Snow on the ledges. Fewer towers.",
+          "hp": 3,
           "waves": [
             {
-              "shaman": 7,
-              "brute": 3
+              "brute": 7,
+              "chief": 3
             },
             {
-              "brute": 8,
-              "shaman": 4
+              "chief": 8,
+              "crow": 4
             },
             {
-              "shaman": 10,
-              "brute": 4
+              "crow": 10,
+              "nest": 4
             },
             {
-              "brute": 11,
-              "shaman": 5
+              "nest": 11,
+              "ogre": 5
             },
             {
-              "shaman": 12,
-              "brute": 6
-            },
-            {
-              "brute": 14,
+              "ogre": 12,
               "shaman": 6
             },
             {
-              "shaman": 15,
-              "brute": 7
+              "shaman": 14,
+              "sneak": 6
             },
             {
-              "brute": 16,
-              "shaman": 8
+              "sneak": 15,
+              "wraith": 7
+            },
+            {
+              "wraith": 16,
+              "brute": 8
             }
           ],
           "pays": [
@@ -7650,39 +7685,48 @@
             "steel",
             "peat"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "limit": 15
         },
         {
           "after": "gate",
           "tier": 3,
           "step": 6,
-          "name": "Ratlings",
-          "note": "Sacks that burst into runners.",
-          "hp": 276.33,
+          "name": "Warchiefs",
+          "note": "Chiefs and their shamans, packed close.",
+          "hp": 61.9,
           "waves": [
             {
-              "nest": 7
+              "chief": 7,
+              "shaman": 3
             },
             {
-              "nest": 8
+              "shaman": 8,
+              "chief": 4
             },
             {
-              "nest": 10
+              "chief": 10,
+              "shaman": 4
             },
             {
-              "nest": 11
+              "shaman": 11,
+              "chief": 5
             },
             {
-              "nest": 12
+              "chief": 12,
+              "shaman": 6
             },
             {
-              "nest": 14
+              "shaman": 14,
+              "chief": 6
             },
             {
-              "nest": 15
+              "chief": 15,
+              "shaman": 7
             },
             {
-              "nest": 16
+              "shaman": 16,
+              "chief": 8
             }
           ],
           "pays": [
@@ -7690,14 +7734,15 @@
             "steel",
             "peat"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "gap": 0
         },
         {
           "after": "gate",
           "tier": 3,
           "step": 7,
-          "name": "The long night",
-          "note": "More waves than usual. Pace yourself.",
+          "name": "Endless pass",
+          "note": "The longest night at the Gap.",
           "hp": 6.88,
           "waves": [
             {
@@ -7743,6 +7788,10 @@
             {
               "crow": 20,
               "nest": 10
+            },
+            {
+              "nest": 22,
+              "ogre": 10
             }
           ],
           "pays": [
@@ -7756,41 +7805,41 @@
           "after": "gate",
           "tier": 3,
           "step": 8,
-          "name": "Pincer",
-          "note": "Armour and flyers together.",
-          "hp": 7.21,
+          "name": "Last watch",
+          "note": "The watch is spent. Only four can get through.",
+          "hp": 6.99,
           "waves": [
             {
-              "brute": 7,
-              "crow": 3
+              "wraith": 7,
+              "ogre": 3
             },
             {
-              "crow": 8,
-              "ogre": 4
-            },
-            {
-              "ogre": 10,
+              "ogre": 8,
               "wraith": 4
             },
             {
-              "wraith": 11,
-              "brute": 5
+              "wraith": 10,
+              "ogre": 4
             },
             {
-              "brute": 12,
-              "crow": 6
+              "ogre": 11,
+              "wraith": 5
             },
             {
-              "crow": 14,
+              "wraith": 12,
               "ogre": 6
             },
             {
-              "ogre": 15,
-              "wraith": 7
+              "ogre": 14,
+              "wraith": 6
             },
             {
-              "wraith": 16,
-              "brute": 8
+              "wraith": 15,
+              "ogre": 7
+            },
+            {
+              "ogre": 16,
+              "wraith": 8
             }
           ],
           "pays": [
@@ -7798,14 +7847,15 @@
             "steel",
             "peat"
           ],
-          "payMult": 1
+          "payMult": 1,
+          "lives": 4
         },
         {
           "after": "gate",
           "tier": 3,
           "step": 9,
-          "name": "Warband",
-          "note": "The full raid, with whatever leads it.",
+          "name": "Storm over the Gap",
+          "note": "The full raid, under a storm.",
           "hp": 12.87,
           "waves": [
             {

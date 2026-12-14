@@ -17,6 +17,9 @@ export const ridgeOf = s => { const r = (s.ridge ||= { towers: [], best: {}, cle
   return r; };
 // best[map] is the highest level you've held there (0-based); clean['map:level'] marks one held with nothing through.
 export const levelOpen = (s, m, L) => (s.clears?.[m.levels[L].after] || 0) > 0 && (L === 0 || (ridgeOf(s).best[m.id] ?? -1) >= L - 1);
+// A level can ask for fewer towers or lives, or send goblins packed close.
+export const limitOf = (m, L) => m.levels[L]?.limit ?? m.limit;
+export const livesOf = (m, L) => m.levels[L]?.lives ?? R().lives;
 export const mapOpen = (s, m) => levelOpen(s, m, 0);
 // Why a level is shut, or null.
 export function whyShut(s, m, L) {
@@ -97,7 +100,7 @@ const hidden = (m, t) => (m.tunnel || []).some(([x, y]) => x === t[0] && y === t
 // A fight: plain data, moved on a tick at a time.
 export function newFight(m, placed, s, L = 0) {
   const earn = s ? Object.values(placed).reduce((t, i) => t + (statsOf(ridgeOf(s).towers[i] || { type: 'archer', lvl: 0 }).earn || 0), 0) : 0;
-  return { map: m.id, lvl: L, paths: pathsOf(m), next: 0, placed: { ...placed }, wave: 0, queue: [], gobs: [], lives: R().lives, leaks: 0, held: 0,
+  return { map: m.id, lvl: L, paths: pathsOf(m), next: 0, placed: { ...placed }, wave: 0, queue: [], gobs: [], lives: livesOf(m, L), leaks: 0, held: 0,
     tick: 0, cool: {}, shots: [], done: false, won: false, gap: 0, earn };
 }
 function waveQueue(m, L, w) { const q = []; for (const [k, n] of Object.entries(m.levels[L].waves[w])) for (let i = 0; i < n; i++) q.push(k);
@@ -112,7 +115,7 @@ export function step(s, f) {
     if (f.started) { f.held++; if (f.wave >= m.levels[f.lvl].waves.length) { f.done = true; f.won = f.lives > 0; return f; } }
     f.queue = waveQueue(m, f.lvl, f.wave++); f.started = true; f.gap = 0;
   }
-  if (f.queue.length && f.gap-- <= 0) { const g = spawn(m, f.lvl, f.queue.shift()); g.pi = f.next++ % f.paths.length; f.gobs.push(g); f.gap = 1; }
+  if (f.queue.length && f.gap-- <= 0) { const g = spawn(m, f.lvl, f.queue.shift()); g.pi = f.next++ % f.paths.length; f.gobs.push(g); f.gap = m.levels[f.lvl].gap ?? 1; }
   const endOf = g => f.paths[g.pi || 0].length - 1, tileOf = g => f.paths[g.pi || 0][Math.min(endOf(g), Math.floor(g.pos))];
   const towers = Object.entries(f.placed).map(([pad, i]) => { const c = ridgeOf(s).towers[i]; return c && { pad, type: c.type, at: pad.split(',').map(Number), st: statsOf(c) }; }).filter(Boolean);
   // Lanterns show up sneaks; banners lift the towers next to them.
