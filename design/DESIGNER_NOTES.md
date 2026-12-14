@@ -3060,3 +3060,8 @@ The designer's list, all done:
   round, the pie contest, the haunted mill, a chimney fire, a wedding
   breakfast. The Business tab marks follow-ups and choices that will come
   back.
+- **Brewing hints (designer agreed).** While a follow-up is on its way, the
+  town hall's Business tab lists its vague "brewing" line (for example
+  "Something's going on along the back of the Briarwood.") under a Brewing
+  heading, with no timing, so a choice you made hangs over the town until it
+  comes back.

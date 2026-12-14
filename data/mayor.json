@@ -1,5 +1,5 @@
 {
-  "note": "Being mayor of Millbrook. You're nominated on your first trip home after clearing 'after'. Every 'every' trips home the town hall gets a new piece of business, picked at random (never one that's already waiting, or the one you just decided), until 'queueMax' are waiting. Business waits until you decide it, or until your deputy does. Opinions run from -100 to 100 and drift 'drift' a trip back towards 0. At 'fond' and 'devoted' a person's perk kicks in (devoted gives the bigger number); at 'sour' or below, a price perk turns into a markup. Gold costs and gains are multiplied by 1 + 'goldScale' x dungeons cleared. 'all' in an opinion change means everyone. 'deputy' is the assistant you can hire once you've decided 'after' pieces of business yourself; 'keep' is how much gold they always leave you, and 'opinionGold' is how much gold one point of opinion is worth to the Fair preset. 'friends' is who the Keep my friends preset looks after by default; it values their goodwill at 'friendWeight' times the Fair rate until they're 'comfy' points past Fond. 'addons' are the deputy's upgrades, bought at the town hall: the purse sets the gold they keep, the stores set a reserve per supply or potion, and standing orders give each person a target mood for Keep my friends. A choice's 'next' queues a follow-up event after 'nextIn' trips home; events marked 'follow' only come as follow-ups, never at random.",
+  "note": "Being mayor of Millbrook. You're nominated on your first trip home after clearing 'after'. Every 'every' trips home the town hall gets a new piece of business, picked at random (never one that's already waiting, or the one you just decided), until 'queueMax' are waiting. Business waits until you decide it, or until your deputy does. Opinions run from -100 to 100 and drift 'drift' a trip back towards 0. At 'fond' and 'devoted' a person's perk kicks in (devoted gives the bigger number); at 'sour' or below, a price perk turns into a markup. Gold costs and gains are multiplied by 1 + 'goldScale' x dungeons cleared. 'all' in an opinion change means everyone. 'deputy' is the assistant you can hire once you've decided 'after' pieces of business yourself; 'keep' is how much gold they always leave you, and 'opinionGold' is how much gold one point of opinion is worth to the Fair preset. 'friends' is who the Keep my friends preset looks after by default; it values their goodwill at 'friendWeight' times the Fair rate until they're 'comfy' points past Fond. 'addons' are the deputy's upgrades, bought at the town hall: the purse sets the gold they keep, the stores set a reserve per supply or potion, and standing orders give each person a target mood for Keep my friends. A choice's 'next' queues a follow-up event after 'nextIn' trips home; events marked 'follow' only come as follow-ups, never at random. A follow-up's 'brewing' line shows at the town hall while it's on its way.",
   "after": "cinderdeep",
   "every": 3,
   "queueMax": 5,
@@ -857,7 +857,8 @@
           "nextIn": 5
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "Something's going on along the back of the Briarwood."
     },
     {
       "id": "inquiry",
@@ -894,7 +895,8 @@
           "result": "The man from the county fines Sabine. Sabine will remember this for the rest of her life."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "Someone in the county has been reading about Millbrook."
     },
     {
       "id": "statue_nose",
@@ -928,7 +930,8 @@
           "result": "Pip puts the nose back, with glue, at a slight angle."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "Pip has been looking at your statue a lot."
     },
     {
       "id": "statue_bucket",
@@ -962,7 +965,8 @@
           "result": "It was Pip. Of course it was Pip."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "Nobody has climbed up to take the bucket off yet."
     },
     {
       "id": "cat_again",
@@ -999,7 +1003,8 @@
           "result": "Hilde finds the cat in the flour bin and gives Garrick a talking-to he didn't deserve."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "Hilde's cat has a look about it."
     },
     {
       "id": "cat_racket",
@@ -1037,7 +1042,8 @@
           "result": "Pip pays you a cut of every future reward. You are now part of a cat racket."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "Widow Fenwick has been watching Pip, and taking notes."
     },
     {
       "id": "marla_crop",
@@ -1076,7 +1082,8 @@
           "result": "You pay Marla properly for twenty Vegetables. She's never been paid properly before."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "Marla's fields are coming up green."
     },
     {
       "id": "pedlar_back",
@@ -1114,7 +1121,8 @@
           "result": "The pedlar sets up twice a week, and everyone grumbles in moderation."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "The pedlar keeps measuring the square."
     },
     {
       "id": "pip_festival",
@@ -1153,7 +1161,8 @@
           "result": "The festival's banned. It goes ahead in Marla's barn anyway."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "Pip has been collecting chairs."
     },
     {
       "id": "festival_fire",
@@ -1188,7 +1197,8 @@
           "result": "Tobin points out that fences don't move. He doesn't build you anything for a while."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "There's a smell of smoke behind Tobin's workshop."
     },
     {
       "id": "well_worse",
@@ -1220,7 +1230,8 @@
           "result": "Two lids now. The smell finds a way."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "The lid on the well has started to bulge."
     },
     {
       "id": "ore_feud",
@@ -1256,7 +1267,8 @@
           "result": "Tobin gets the ore. The smith doesn't say anything, very loudly."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "The smith and Tobin have stopped nodding to each other."
     },
     {
       "id": "bandits",
@@ -1294,7 +1306,8 @@
           "result": "Sabine starts sending her carts the long way round, and her prices go up to match."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "Two familiar faces were seen on the forest road."
     },
     {
       "id": "wolves_back",
@@ -1333,7 +1346,8 @@
           "result": "They do, eventually, with another of Marla's ewes."
         }
       ],
-      "follow": true
+      "follow": true,
+      "brewing": "The wolves have been howling closer to town."
     },
     {
       "id": "bridge",
