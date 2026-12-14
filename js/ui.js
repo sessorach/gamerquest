@@ -42,7 +42,7 @@ import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuildi
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
-import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays } from './ridge.js';
+import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, prevHeld as rgPrevHeld, mapBought as rgMapBought, canBuyMap as rgCanBuyMap, buyMap as rgBuyMap, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays } from './ridge.js';
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
 import { straightPath } from './path.js';
 import { autoChoice, autoStep, enemyInSight } from './auto.js';
@@ -1674,6 +1674,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.rggo) { ridgeGo(); return; }
   if (b.dataset.rgfast) { rgFast = !rgFast; if (rgTimer) ridgeRun(); renderPlace(); return; }
   if (b.dataset.rgback) { ridgeStop(); rgFight = null; renderPlace(); return; }
+  if (b.dataset.rgbuymap) { if (rgBuyMap(G.save, rgMapDef(b.dataset.rgbuymap))) { writeSave(G.save); refresh(`${rgMapDef(b.dataset.rgbuymap).name} is open.`); } return; }
   if (b.dataset.rgwmap) { rgOf(G.save).watchMap = b.dataset.rgwmap; writeSave(G.save); refresh(); return; }
   if (b.dataset.mytab) { mayorTab = b.dataset.mytab; renderPlace(); return; }
   if (b.dataset.decide) { const [qi, i] = b.dataset.decide.split(':').map(Number), r = mayorDecide(G.save, i, qi); if (r) { writeSave(G.save); sfx('coins'); refresh(r); } return; }
@@ -2986,7 +2987,10 @@ function ridgeHtml() {
   }
   if (rgTab === 'watch') return `${tabs}${ridgeWatchHtml()}`;
   const maps = RD.maps.map(m => { const b = r.best[m.id] ?? -1;
-    if (!rgMapOpen(s, m)) return `<li class="muted">${esc(m.name)}: opens ${esc(rgWhyShut(s, m, 0))} · room for ${m.limit} towers</li>`;
+    if (!rgMapOpen(s, m)) { const cost = m.unlock ? Object.entries(m.unlock).map(([k, n]) => `${n.toLocaleString('en')} ${k === 'gold' ? 'gold' : rgThing(k)}`).join(', ') : '';
+      const ready = (s.clears?.[m.levels[0].after] || 0) > 0 && rgPrevHeld(s, m) && !rgMapBought(s, m);
+      return ready ? `<li><b>${esc(m.name)}</b> <span class="muted small">room for ${m.limit} towers · ${esc(m.feature || '')}</span><br><button class="${rgCanBuyMap(s, m) ? 'good' : ''}" data-rgbuymap="${m.id}" ${rgCanBuyMap(s, m) ? '' : 'disabled'}>Open the map: ${esc(cost)}</button></li>`
+        : `<li class="muted">${esc(m.name)}: opens ${esc(rgWhyShut(s, m, 0))}${cost ? `, then costs ${esc(cost)}` : ''} · room for ${m.limit} towers</li>`; }
     const tiers = [];
     m.levels.forEach((l, L) => { const t = l.tier ?? L; (tiers[t] ||= []).push(L); });
     const lv = tiers.map((Ls, t) => { const first = Ls[0], last = Ls.at(-1), shut = rgWhyShut(s, m, first) && (b < first - 1 || !((s.clears?.[m.levels[first].after] || 0) > 0));
@@ -2998,7 +3002,7 @@ function ridgeHtml() {
         return why ? `<span class="rglv muted small" title="${esc(tip)}">${L + 1}. ${esc(l.name || '')}</span>`
           : `<button class="rglv" data-rgmap="${m.id}:${L}" title="${esc(tip)}">${L + 1}. ${esc(l.name || 'Level')}${l.boss ? ' ☠' : ''} ${L <= b ? (clean ? '★★' : '★☆') : '☆☆'}</button>`; }).join(' '); }).join('');
     return `<li><b>${esc(m.name)}</b> <span class="muted small">room for ${m.limit} towers · ${esc(m.feature || '')}</span>${lv}</li>`; }).join('');
-  return `${tabs}<p class="muted">Pick a map and a level, put your towers on its pads, and send the goblins up. Losing costs nothing: try another layout. Each dungeon you clear opens ten levels on a map, each a different kind of raid. They pay the supplies you already get from the ridge; hold all ten and the last one pays the new supply too. Holding a level (★) and holding it with nothing through (★★) each pay a bonus the first time.</p><ul class="plain rgmaps">${maps}</ul>`;
+  return `${tabs}<p class="muted">Pick a map and a level, put your towers on its pads, and send the goblins up. Losing costs nothing: try another layout. Each dungeon you clear opens ten levels on a map, each a different kind of raid, and every tenth level ends with a boss that pays a good deal more. A new map opens once you've held every level of the one before and paid to open it. They pay the supplies you already get from the ridge; hold all ten and the last one pays the new supply too. Holding a level (★) and holding it with nothing through (★★) each pay a bonus the first time.</p><ul class="plain rgmaps">${maps}</ul>`;
 }
 
 // ---- boot ----

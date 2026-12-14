@@ -1137,6 +1137,107 @@
       },
       "lives": 10,
       "tip": "Heavily armoured, and when it falls it breaks into two ogres."
+    },
+    "bellwether": {
+      "name": "The Bellwether",
+      "boss": true,
+      "sprite": "px:rg_runner",
+      "color": "#f0e0a0",
+      "hp": 60,
+      "speed": 2,
+      "lives": 10,
+      "tip": "Fast as a startled ram. Slow him down, or have something hit hard as he goes past."
+    },
+    "shearer": {
+      "name": "The Shearer",
+      "boss": true,
+      "sprite": "px:rg_runner",
+      "color": "#8090a0",
+      "hp": 120,
+      "speed": 1.5,
+      "sneak": true,
+      "armour": 6,
+      "lives": 10,
+      "tip": "Armoured, quick and hidden. You need a lantern on him and something that gets through his armour."
+    },
+    "scarecrowlord": {
+      "name": "The Scarecrow Lord",
+      "boss": true,
+      "sprite": "px:rg_shaman",
+      "color": "#c0a060",
+      "hp": 110,
+      "speed": 1,
+      "heal": 3,
+      "lives": 10,
+      "tip": "He patches up everything round him. Kill him first, or the whole wave keeps standing."
+    },
+    "millrat": {
+      "name": "The Mill Rat",
+      "boss": true,
+      "sprite": "px:rg_sack",
+      "color": "#907060",
+      "hp": 150,
+      "speed": 1,
+      "splits": {
+        "nest": 2
+      },
+      "lives": 10,
+      "tip": "A rat the size of a pony. It bursts into ratling sacks, which burst again."
+    },
+    "oldbrock": {
+      "name": "Old Brock",
+      "boss": true,
+      "sprite": "px:rg_brute",
+      "color": "#c0c0b0",
+      "hp": 240,
+      "speed": 0.5,
+      "armour": 9,
+      "only": [
+        "bolt",
+        "trebuchet",
+        "stormrod",
+        "brazier"
+      ],
+      "lives": 10,
+      "tip": "The hollow's oldest badger has turned. Only big hits get through his hide: bolts, trebuchet stones, fire and lightning."
+    },
+    "warlord": {
+      "name": "The Warlord",
+      "boss": true,
+      "sprite": "px:rg_chief",
+      "color": "#e06040",
+      "hp": 260,
+      "speed": 1,
+      "armour": 6,
+      "heal": 4,
+      "lives": 10,
+      "tip": "Armoured, and heals the chiefs around him. Break his guard and kill him first."
+    },
+    "icewitch": {
+      "name": "The Ice Witch",
+      "boss": true,
+      "sprite": "px:rg_shaman",
+      "color": "#c0e0f0",
+      "hp": 200,
+      "speed": 1.5,
+      "fly": true,
+      "lives": 10,
+      "tip": "She flies fast through the pass, in a coat of ice that turns small hits. Bring towers that hit flyers, and hit hard.",
+      "armour": 4
+    },
+    "avalanche": {
+      "name": "The Avalanche",
+      "boss": true,
+      "sprite": "px:rg_brute",
+      "color": "#e0e8f0",
+      "hp": 300,
+      "speed": 0.5,
+      "armour": 10,
+      "splits": {
+        "brute": 4
+      },
+      "lives": 10,
+      "tip": "Rolls down the pass in armour, then breaks into four brutes."
     }
   },
   "maps": [
@@ -1464,13 +1565,16 @@
             },
             {
               "brute": 2,
-              "grunt": 6
+              "grunt": 6,
+              "bellwether": 1
             }
           ],
           "pays": [
             "scrap"
           ],
-          "payMult": 1
+          "payMult": 1.25,
+          "boss": "bellwether",
+          "bossHp": 0.53
         },
         {
           "after": "grove",
@@ -1854,7 +1958,7 @@
             "scrap",
             "timber"
           ],
-          "payMult": 1,
+          "payMult": 1.5,
           "boss": "ramcaptain",
           "bossHp": 0.57
         },
@@ -2281,7 +2385,8 @@
             },
             {
               "crow": 4,
-              "grunt": 10
+              "grunt": 10,
+              "shearer": 1
             }
           ],
           "pays": [
@@ -2289,7 +2394,9 @@
             "timber",
             "ore"
           ],
-          "payMult": 1
+          "payMult": 1.75,
+          "boss": "shearer",
+          "bossHp": 0.29
         },
         {
           "after": "cinderdeep",
@@ -2772,7 +2879,7 @@
             "timber",
             "ore"
           ],
-          "payMult": 1.5,
+          "payMult": 2,
           "boss": "ironogre",
           "bossHp": 0.32
         }
@@ -3187,13 +3294,16 @@
             },
             {
               "brute": 2,
-              "grunt": 6
+              "grunt": 6,
+              "scarecrowlord": 1
             }
           ],
           "pays": [
             "ore"
           ],
-          "payMult": 1
+          "payMult": 1.25,
+          "boss": "scarecrowlord",
+          "bossHp": 0.03
         },
         {
           "after": "cinderdeep",
@@ -3549,7 +3659,7 @@
             "ore",
             "heartwood"
           ],
-          "payMult": 1,
+          "payMult": 1.5,
           "boss": "haywain",
           "bossHp": 2.57
         },
@@ -3976,7 +4086,8 @@
             },
             {
               "nest": 4,
-              "grunt": 10
+              "grunt": 10,
+              "millrat": 1
             }
           ],
           "pays": [
@@ -3984,7 +4095,9 @@
             "heartwood",
             "contraband"
           ],
-          "payMult": 1
+          "payMult": 1.75,
+          "boss": "millrat",
+          "bossHp": 1.28
         },
         {
           "after": "fen",
@@ -4467,7 +4580,7 @@
             "heartwood",
             "contraband"
           ],
-          "payMult": 1.5,
+          "payMult": 2,
           "boss": "shadowqueen",
           "bossHp": 0.4
         }
@@ -4587,7 +4700,12 @@
           9,
           8
         ]
-      ]
+      ],
+      "unlock": {
+        "contraband": 40,
+        "ore": 20,
+        "gold": 3000
+      }
     },
     {
       "id": "hollow",
@@ -4910,13 +5028,16 @@
             },
             {
               "sneak": 2,
-              "runner": 6
+              "runner": 6,
+              "oldbrock": 1
             }
           ],
           "pays": [
             "heartwood"
           ],
-          "payMult": 1
+          "payMult": 1.25,
+          "boss": "oldbrock",
+          "bossHp": 0.24
         },
         {
           "after": "fen",
@@ -5284,7 +5405,7 @@
             "heartwood",
             "contraband"
           ],
-          "payMult": 1,
+          "payMult": 1.5,
           "boss": "rookmother",
           "bossHp": 0.1
         },
@@ -5698,7 +5819,8 @@
             },
             {
               "chief": 4,
-              "runner": 10
+              "runner": 10,
+              "warlord": 1
             }
           ],
           "pays": [
@@ -5706,7 +5828,9 @@
             "contraband",
             "cinderstone"
           ],
-          "payMult": 1
+          "payMult": 1.75,
+          "boss": "warlord",
+          "bossHp": 0.51
         },
         {
           "after": "frostfang",
@@ -6191,7 +6315,7 @@
             "cinderstone",
             "steel"
           ],
-          "payMult": 1,
+          "payMult": 2,
           "boss": "ratking",
           "bossHp": 1.77
         }
@@ -6361,7 +6485,12 @@
           0,
           9
         ]
-      ]
+      ],
+      "unlock": {
+        "steel": 40,
+        "cinderstone": 30,
+        "gold": 8000
+      }
     },
     {
       "id": "gap",
@@ -6692,13 +6821,16 @@
             },
             {
               "crow": 2,
-              "brute": 6
+              "brute": 6,
+              "icewitch": 1
             }
           ],
           "pays": [
             "cinderstone"
           ],
-          "payMult": 1
+          "payMult": 1.25,
+          "boss": "icewitch",
+          "bossHp": 0.04
         },
         {
           "after": "frostfang",
@@ -7058,7 +7190,7 @@
             "cinderstone",
             "steel"
           ],
-          "payMult": 1,
+          "payMult": 1.5,
           "boss": "frosttroll",
           "bossHp": 0.68
         },
@@ -7463,7 +7595,8 @@
             },
             {
               "ogre": 4,
-              "brute": 10
+              "brute": 10,
+              "avalanche": 1
             }
           ],
           "pays": [
@@ -7471,7 +7604,9 @@
             "steel",
             "peat"
           ],
-          "payMult": 1
+          "payMult": 1.75,
+          "boss": "avalanche",
+          "bossHp": 1
         },
         {
           "after": "gate",
@@ -7959,7 +8094,7 @@
             "steel",
             "peat"
           ],
-          "payMult": 1.5,
+          "payMult": 2,
           "boss": "wyrm",
           "bossHp": 0.13
         }
@@ -8148,7 +8283,12 @@
           0,
           9
         ]
-      ]
+      ],
+      "unlock": {
+        "stormglass": 40,
+        "peat": 30,
+        "gold": 15000
+      }
     }
   ],
   "steps": [

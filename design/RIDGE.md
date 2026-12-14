@@ -31,6 +31,14 @@ Maps are stored as routes (corner to corner) and pad lists in `data/ridge.json`;
 ## Towers (genre staples, our own take)
 Slinger (cheap, fast, short), Archer post (long, hits flyers), Honey pot (slows), Bolt thrower (ignores armour), Sheepdog kennel (knocks back, three times per goblin), Lantern post (reveals sneaks; later they take extra damage), Bee skep (poison through armour, hits flyers), Scarecrow (scares still, then the goblin shrugs off the next fright for a moment), War banner (support: +damage to towers near it), Trebuchet (long-range blast, can't hit flyers), Toll hut (no fighting, more pay per wave), Fire brazier (hits everything near it), Frost bell (Frostfang: chips and slows everything near it, flyers too), Storm rod (Spire: lightning that chains to more goblins, through armour).
 
+## Opening maps
+A map after Sheep Lane opens once (1) its first dungeon is cleared, (2) every level of the map before it is held, and (3) you pay its unlock once: The Stile 40 Contraband, 20 Ore, 3,000 gold; Badger Hollow 40 Steel, 30 Cinderstone, 8,000 gold; The Gap 40 Stormglass, 30 Peat, 15,000 gold. Maps you'd already played on an old save count as open.
+
+## A boss every ten levels
+Levels 10, 20, 30 and 40 of every map end with a boss, sixteen in all, each tuned on its own (`bossHp`). They're farming plateaus: boss levels pay ×1.25, ×1.5, ×1.75 and ×2, so the ridge horn on a boss level is a step up.
+- **Level 10:** the Bellwether (fast), the Scarecrow Lord (heals), Old Brock (only bolts, trebuchet, fire, lightning hurt him), the Ice Witch (flies fast, armour 4).
+- **Level 30:** the Shearer (armoured sneak), the Mill Rat (splits into ratling sacks), the Warlord (armour, heals chiefs), the Avalanche (armour 10, breaks into four brutes).
+
 ## Mid-bosses (level 20 of each map)
 Each map's second tier ends with a smaller boss that tests one idea. Toughness tuned on its own (`bossHp`), and like every boss, letting it through costs all 10 lives.
 - **Sheep Lane: the Ram Captain.** Armour 10, so small hits do nothing.

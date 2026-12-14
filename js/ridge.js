@@ -16,15 +16,23 @@ export const ridgeOf = s => { const r = (s.ridge ||= { towers: [], best: {}, cle
     r.clean = Object.fromEntries(Object.keys(r.clean).map(k => { const [m, L] = k.split(':'); return [`${m}:${+L * 10 + 9}`, true]; })); }
   return r; };
 // best[map] is the highest level you've held there (0-based); clean['map:level'] marks one held with nothing through.
-export const levelOpen = (s, m, L) => (s.clears?.[m.levels[L].after] || 0) > 0 && (L === 0 || (ridgeOf(s).best[m.id] ?? -1) >= L - 1);
+// A map after the first also needs the one before it fully held, and its unlock paid for once.
+const prevMap = m => { const i = R().maps.findIndex(x => x.id === m.id); return i > 0 ? R().maps[i - 1] : null; };
+export const prevHeld = (s, m) => { const p = prevMap(m); return !p || (ridgeOf(s).best[p.id] ?? -1) >= p.levels.length - 1; };
+export const mapBought = (s, m) => !m.unlock || !!ridgeOf(s).bought?.[m.id] || (ridgeOf(s).best[m.id] ?? -1) >= 0;
+export const canBuyMap = (s, m) => !mapBought(s, m) && (s.clears?.[m.levels[0].after] || 0) > 0 && prevHeld(s, m) && Object.entries(m.unlock).every(([k, n]) => (k === 'gold' ? s.gold : s.supplies?.[k] || 0) >= n);
+export function buyMap(s, m) { if (!canBuyMap(s, m)) return false; pay(s, m.unlock); (ridgeOf(s).bought ||= {})[m.id] = true; return true; }
+export const levelOpen = (s, m, L) => (s.clears?.[m.levels[L].after] || 0) > 0 && (L === 0 ? prevHeld(s, m) && mapBought(s, m) : (ridgeOf(s).best[m.id] ?? -1) >= L - 1);
 // A level can ask for fewer towers or lives, or send goblins packed close.
 export const limitOf = (m, L) => m.levels[L]?.limit ?? m.limit;
 export const livesOf = (m, L) => m.levels[L]?.lives ?? R().lives;
 export const mapOpen = (s, m) => levelOpen(s, m, 0);
 // Why a level is shut, or null.
 export function whyShut(s, m, L) {
-  if (!((s.clears?.[m.levels[L].after] || 0) > 0)) return `after ${D.dungeons[m.levels[L].after]?.name || m.levels[L].after}`;
+  if (!((s.clears?.[m.levels[L].after] || 0) > 0)) return `after ${D.dungeons[m.levels[L].after]?.name || m.levels[L].after}${L === 0 && !prevHeld(s, m) ? ` and once all of ${prevMap(m).name} is held` : ''}`;
   if (L > 0 && (ridgeOf(s).best[m.id] ?? -1) < L - 1) return `hold level ${L} first`;
+  if (L === 0 && !prevHeld(s, m)) return `once all of ${prevMap(m).name} is held`;
+  if (L === 0 && !mapBought(s, m)) return 'once you pay to open it';
   return null;
 }
 export const ridgeOpen = s => mapOpen(s, R().maps[0]);
