@@ -50,7 +50,7 @@ export function floorLevel(dungeon, f) {
 //   { h: 3 }       3 × H(ilvl)
 //   { base, per }  base + per × ilvl
 //   { base, every } base + 1 for every `every` item levels
-const WHOLE = new Set(['maxHp', 'maxMana', 'armor', 'damage', 'spell', 'wardOnHurt', 'fireHit', 'manaOnKill']);
+const WHOLE = new Set(['maxHp', 'maxMana', 'armor', 'damage', 'spell', 'wardOnHurt', 'fireHit', 'manaOnKill', 'thornsHit', 'riposte', 'healOnKill', 'guardOnKill', 'burstOnKill']);
 export function statAt(stat, spec, ilvl) {
   let v;
   if (typeof spec === 'number') v = spec;

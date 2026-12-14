@@ -44,8 +44,8 @@ export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null) {
   const weights = Object.fromEntries(order.filter(k => order.indexOf(k) >= order.indexOf(minRarity))
     .map(k => [k, g.rarity[k].weight * (k === 'normal' ? 1 : 1 + luck)]));
   let rarity = weighted(weights);
-  // A boss's own unique (noRandom) only drops from that boss.
-  const uniques = Object.keys(g.uniques).filter(id => !g.uniques[id].noDrop && !g.uniques[id].noRandom).filter(id => !slot || g.bases[g.uniques[id].base].slot === slot);
+  // A boss's own unique (noRandom) only drops from that boss, and a unique with a minIlvl only drops that deep or deeper.
+  const uniques = Object.keys(g.uniques).filter(id => !g.uniques[id].noDrop && !g.uniques[id].noRandom && ilvl >= (g.uniques[id].minIlvl || 0)).filter(id => !slot || g.bases[g.uniques[id].base].slot === slot);
   if (rarity === 'unique' && uniques.length) return makeUnique(pick(uniques), ilvl);
   if (rarity === 'unique') rarity = 'rare'; // no unique for that slot yet
   const baseId = pick(Object.keys(g.bases).filter(id => !g.bases[id].noDrop).filter(id => !slot || g.bases[id].slot === slot)), b = g.bases[baseId];
@@ -124,6 +124,19 @@ const LINES = {
   healing: v => `Healing is ${pct(v)} stronger`,
   potionPower: v => `Potions do ${pct(v)} more`, rootedPct: v => `Your hits do ${pct(v)} more damage to Rooted enemies`,
   farPct: v => `Your hits do ${pct(v)} more damage from 3 or more tiles away`,
+  lifeLeech: v => `Your weapon hits heal you for ${pct(v)} of the damage`,
+  thornsHit: v => `Anything that hits you up close takes ${v} damage`,
+  cleave: v => `${pct(v)} chance a weapon hit carries on into another enemy next to you, for half`,
+  executePct: v => `Your hits do ${pct(v)} more damage to enemies under 30% Health`,
+  freshPct: v => `Your hits do ${pct(v)} more damage to enemies that haven't been hurt yet`,
+  rageLow: v => `Your hits do ${pct(v)} more damage while you're under half Health`,
+  critDmg: v => `Crits do ${pct(v)} more damage`,
+  rootHit: v => `${pct(v)} chance a weapon hit Roots the enemy for 2 turns`,
+  stunHit: v => `${pct(v)} chance a weapon hit stuns the enemy for a turn`,
+  healOnKill: v => `Heal ${v} Health each time you kill something`,
+  guardOnKill: v => `Gain ${v} Guard each time you kill something`,
+  burstOnKill: v => `Whatever you kill bursts, doing ${v} damage to everything next to it`,
+  riposte: v => `When you dodge an attack up close, hit back for ${v}`,
   goldFind: v => `+${pct(v)} gold found`, xpFind: v => `+${pct(v)} XP earned`, magicFind: v => `+${pct(v)} chance of magic or better gear`,
 };
 

@@ -2984,3 +2984,13 @@ The designer's list, all done:
   would hand a strong character free trophies.
 - **Road gold cut by a third (designer decision).** Gold pressure is fine; we'll
   find ways to farm it. Gate at 24–32 h depending on what a player builds first.
+- **The Mint and a unique pass (designer request).** The Mint (after the
+  Underways) strikes 3 Ingots into a bag of Coin every 4 floors; Coin only
+  sells, at 60 gold, and Money Changers next to the Mint speed it up. 39 new
+  uniques bring the total to 63, with thirteen new powers in the spirit of
+  Diablo and Torchlight uniques (life leech, thorns, cleave, execute, first
+  strike, rage when hurt, crit damage, Root or stun on hit, Health, Guard or a
+  corpse burst on a kill, riposte). A unique can carry a `minIlvl`, so the
+  strongest only drop deep.
+- **README reorganised (designer request).** A brief overview at the top, and
+  update notes grouped by part of the game describing how things work now.

@@ -852,11 +852,15 @@ function strikeOnce(m, power, fixed, fx = {}) {
   // The Ranger's Steady Aim: harder hits on anything 3 or more tiles away.
   const far = cheb(m, r.p) >= 3;
   if (far && G.stats.farPct) d = Math.round(d * (1 + G.stats.farPct));
+  // Unique powers: more against the nearly dead, the untouched, and while you're badly hurt yourself.
+  if (G.stats.executePct && m.hp < m.def.hp * 0.3) d = Math.round(d * (1 + G.stats.executePct));
+  if (G.stats.freshPct && m.hp >= m.def.hp) d = Math.round(d * (1 + G.stats.freshPct));
+  if (G.stats.rageLow && r.hp < G.stats.maxHp / 2) d = Math.round(d * (1 + G.stats.rageLow));
   m.lastSpell = spell;
   let crit = chance(G.stats.crit);
   if (r.sureCrit) { crit = true; r.sureCrit = false; } // Assassin: the first hit after a Shadowstep
   if (far && tal().deadeye && (r.farHits = (r.farHits || 0) + 1) % 3 === 0) crit = true; // Deadeye: every third far hit
-  if (crit) d = Math.round(d * D.tuning.critMult);
+  if (crit) d = Math.round(d * D.tuning.critMult * (1 + (G.stats.critDmg || 0)));
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
   if (m.root && G.stats.rootedPct) d = Math.round(d * (1 + G.stats.rootedPct)); // the Druid's Rootbound
   d = Math.max(1, d - (fx.ignoreArmor ? 0 : (m.def.armor || 0))); // Backstab finds the gaps in armor
@@ -867,6 +871,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   const bl = R().blood;
   if (bl) { healAbility(bl.heal); gainMana(bl.mana); }
   if (r.aura) healAbility(r.aura.heal); // the Paladin's Aura of Devotion
+  if (!fixed && G.stats.lifeLeech) { const h = Math.round(d * G.stats.lifeLeech); if (h > 0) heal(h); } // a unique's life leech
   wake(m);
   emit(m, crit ? `${d}!` : `${d}`, crit ? '#ffb347' : '#ffffff', 'hit');
   log(`${crit ? 'Critical! ' : ''}You hit ${the(m)} for ${d}.`, crit ? 'crit' : '');
@@ -891,6 +896,13 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (fx.ability && tal().firebrand) ignite(m, { dmg: tal().firebrand, turns: 3 }); // the Pyromancer's Firebrand
   // A fire weapon (the Emberwood Staff) sets whatever it hits Burning.
   if (!fixed && G.stats.fireHit) ignite(m, { dmg: G.stats.fireHit, turns: 3 });
+  // Unique powers on a weapon hit: a chance to Root or stun it, and a chance to cleave into a second enemy next to you.
+  if (!fixed && G.stats.rootHit && chance(G.stats.rootHit)) root(m, 2);
+  if (!fixed && G.stats.stunHit && chance(G.stats.stunHit)) { m.stun = Math.max(m.stun, 1); emit(m, 'stunned', '#ffe680'); }
+  if (!fixed && !G.stats.range && G.stats.cleave && chance(G.stats.cleave)) {
+    const o = r.monsters.find(o => o !== m && cheb(o, r.p) <= 1);
+    if (o) { log(`Your swing carries on into ${the(o)}.`); hurt(o, Math.max(1, Math.round(d / 2)), '#e8e0d0'); }
+  }
   const s = m.def.summon;
   if (s && !m.summoned && m.hp <= m.def.hp * s.at) {
     m.summoned = true;
@@ -924,6 +936,11 @@ function kill(m) {
   r.kills++;
   if (m.id && D.monsters[m.id]) { const sl = (G.save.slain ||= {}); sl[m.id] = (sl[m.id] || 0) + 1; } // for the museum's Beasts wing
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
+  // Unique powers on a kill: Health back, Guard, and a burst that hurts everything next to the body (it can chain).
+  if (G.stats.healOnKill && r.hp > 0) heal(G.stats.healOnKill);
+  if (G.stats.guardOnKill && r.hp > 0) { r.ward = Math.max(r.ward || 0, guardOf(G.stats.guardOnKill)); }
+  if (G.stats.burstOnKill) { emit(m, 'burst', '#ff9a5a');
+    for (const o of r.monsters.filter(o => cheb(o, m) <= 1)) hurt(o, G.stats.burstOnKill, '#ff9a5a'); }
   // Living Flame: a Burning enemy's fire jumps to whatever's next to it when it dies.
   if (m.burn && tal().spreadOnDeath) for (const o of r.monsters) if (!o.burn && Math.max(Math.abs(o.x - m.x), Math.abs(o.y - m.y)) <= 1) { ignite(o, m.burn); wake(o); emit(o, 'burning', '#ff8a3a'); }
   // A long dungeon's 'thin' scales what ordinary kills pay (see stretchDungeons in scale.js).
@@ -1864,7 +1881,9 @@ function monstersAct() {
 const SHOT_WORDS = { arrow: ['arrow', 'shoots'], rock: ['stone', 'pelts'], magic: ['bolt', 'blasts'], fire: ['fire', 'scorches'] };
 function monsterAttack(m, shot = false) {
   const r = R();
-  if (chance(G.stats.dodge)) { log(`You dodge ${the(m)}'s ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][0] : 'attack'}.`, 'good'); emit(null, 'dodge', '#c8c0b0'); return; }
+  if (chance(G.stats.dodge)) { log(`You dodge ${the(m)}'s ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][0] : 'attack'}.`, 'good'); emit(null, 'dodge', '#c8c0b0');
+    if (!shot && G.stats.riposte) hurt(m, G.stats.riposte, '#e8e0d0'); // a unique's riposte
+    return; }
   // The Paladin's Divine Shield: nothing gets through.
   if (r.divine) { emit(null, 'shielded', '#ffe680'); log(`${The(m)}'s ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][0] : 'attack'} can't touch you.`, 'good'); return; }
   // The Paladin's Retribution: while the Aura's up, a hit up close costs the attacker.
@@ -1873,6 +1892,7 @@ function monsterAttack(m, shot = false) {
   const aura = () => { if (r.aura && r.hp > 0) healAbility(r.aura.heal); };
   // The Druid's Thornskin: a hit up close costs the attacker first.
   if (!shot && r.thorns) { hurt(m, r.thorns.dmg, '#7ec850'); if (m.hp <= 0) return; }
+  if (!shot && G.stats.thornsHit) { hurt(m, G.stats.thornsHit, '#c8a070'); if (m.hp <= 0) return; } // a unique's thorns
   let dmg = rint(m.def.damage[0], m.def.damage[1]);
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
   dmg = Math.max(1, Math.round(dmg * (1 - armorCut(G.stats.armor, m.def.lvl))));
