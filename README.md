@@ -178,5 +178,9 @@ full blow-by-blow is in the git history).
   more damage to the nearly dead or the untouched, harder hits while you're
   hurt, crit damage, Root or stun on hit, Health, Guard or a burst on a kill,
   and a riposte when you dodge. Stronger ones only drop at higher item levels.
+- **The cottage, one job per piece of furniture:** the loot bucket and gear
+  stand open your gear (equipped and stash), the mirror your name and look,
+  the gear rack your sets, the chest your Saved items, the shelf your potions
+  and supplies, and the creel your fish. No more tabs that repeat each other.
 - **Elites carry uniques:** each elite has a 2% chance to drop a unique, any
   one that can drop at its level.

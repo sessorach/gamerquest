@@ -1,7 +1,7 @@
 // Rooms you can walk into: your cottage and the museum. A room looks like a
 // small town to the rest of the code (rows, block, folk, p), so walking,
 // clicking and talking work the same. Furniture (objs) opens a part of the
-// cottage page; museum cases (cases) show what you've donated, and walking
+// cottage panel; museum cases (cases) show what you've donated, and walking
 // into one donates. The room keeps the town you came from in 'outside'.
 import { D } from './data.js';
 import { entries as museumEntries } from './museum.js';
@@ -29,7 +29,7 @@ function finish(id, rows, objs, cases, folk, outside, labels = []) {
     objs, cases, folk, labels, outside, p: { x: door, y: h - 2 }, msg: '', say: null, said: {}, marks: [] };
 }
 
-// Your cottage. Each piece of furniture opens its part of the cottage page;
+// Your cottage. Each piece of furniture opens its own panel of the cottage;
 // the ones Tobin hasn't built yet stand faint, with a note.
 function cottage(s, outside) {
   const rows = shell(13, 8, 6), F = (x, y, cell, color, name, tab, extra = {}) => ({ x, y, cell, color, name, tab, ...extra });

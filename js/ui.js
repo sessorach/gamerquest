@@ -147,7 +147,7 @@ function gadgetsInTown(s) {
 }
 
 // ---- rooms you walk into (js/rooms.js): your cottage and the museum ----
-const FOCUS = new Set(['look', 'sets', 'saved', 'shelf', 'fish']);
+const COTTAGE_PANELS = { gear: 'Your gear', look: 'Name and look', sets: 'Gear sets', saved: 'Saved items', shelf: 'Potions and supplies', fish: 'Creel and trophies' };
 globalThis.GQ_MUSEUM_READY = anyToDonate; // the ? over the museum, from town.js
 const ROOM_HELLO = { home: 'Home. Your loot goes in the bucket.', museum: 'The museum. It smells of polish and pond water.', market: 'The market. Walk into a shelf to buy one.', tavern: 'The Leaky Kettle. It smells of fish stew and woodsmoke.' };
 function enterRoom(id) {
@@ -184,10 +184,10 @@ function roomMove(t, x, y) {
     else if (o.says) t.say = { x, y, name: o.name, text: o.says };
     else if (o.page) openPlace(D.town.places.find(p => p.id === (o.page === true ? 'museum' : o.page)) || { id: o.page, name: o.name, blurb: '' });
     else if (o.tab) {
-      if (['you', 'sets', 'look'].includes(o.tab)) homeLeft = o.tab; else homeRight = o.tab;
-      const home = D.town.places.find(p => p.id === 'home');
-      // Small furniture opens just its own part, with no tabs; the bucket and gear stand open the whole page.
-      openPlace(FOCUS.has(o.tab) ? { ...home, name: o.name, blurb: '', only: o.tab } : home);
+      // Each piece of furniture opens its own panel, and no two show the same thing.
+      // The loot bucket and the gear stand both open your gear: what's equipped and your stash.
+      const home = D.town.places.find(p => p.id === 'home'), only = o.tab === 'you' || o.tab === 'stash' ? 'gear' : o.tab;
+      openPlace({ ...home, name: COTTAGE_PANELS[only] || o.name, blurb: '', only });
     }
   } else if (c) roomCase(t, c, confirm);
   else if (!t.block[y * t.w + x] && x >= 0 && y >= 0 && x < t.w && y < t.h) t.p = { x, y };
@@ -436,7 +436,7 @@ function shopHtml() {
 // ---- your cottage: a full-screen page ----
 // What you're wearing and your stats on the left, the stash as a grid in the
 // middle, and the item you picked on the right, next to what it would replace.
-let homeSel = null, homeFilter = 'all', homeSort = 'new', homeStat = '', homeLeft = 'you', homeRight = 'stash';
+let homeSel = null, homeFilter = 'all', homeSort = 'new', homeStat = '';
 // A row of tabs over panels that are all drawn, the inactive ones hidden.
 const tabsHtml = (list, now, attr) => `<div class="chips tabs">${list.map(([id, name]) => `<button class="chip ${now === id ? 'on' : ''}" data-${attr}="${id}">${name}</button>`).join('')}</div>`;
 const tabPanel = (on, html) => `<div class="tabbody" ${on ? '' : 'hidden'}>${html}</div>`;
@@ -710,54 +710,39 @@ function supplyBox() {
 function homeHtml() {
   const s = G.save, L = levelFor(s.totalXp);
   if (homeSel && !findItem(homeSel)?.it && !homeSel.startsWith('slot:')) homeSel = null;
-  const vault = s.vault || [], all = [...s.stash, ...vault];
-  const slots = D.gear.slots.filter(sl => all.some(i => i.slot === sl));
+  const vault = s.vault || [], panel = place?.only || 'gear';
+  // The slot chips, sorting (Tobin's shelves) and the stat filter (his lens) apply to the list on show:
+  // your stash at the gear stand, Saved items at the chest.
+  const list = panel === 'saved' ? vault : s.stash;
+  const slots = D.gear.slots.filter(sl => list.some(i => i.slot === sl));
   if (homeFilter !== 'all' && !slots.includes(homeFilter)) homeFilter = 'all';
   if (!hasUpgrade(s, 'shelves')) homeSort = 'new';
-  const stats = hasUpgrade(s, 'lens') ? statsOn(all) : [];
+  const stats = hasUpgrade(s, 'lens') ? statsOn(list) : [];
   if (!stats.includes(homeStat)) homeStat = '';
-  // The slot chips, sorting (Tobin's shelves) and the stat filter (his lens) apply to both lists.
-  const pick = list => sortGear(list.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (!homeStat || i.stats?.[homeStat])), homeSort);
-  const gridOf = list => list.map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}" draggable="true" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
+  const pick = l => sortGear(l.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (!homeStat || i.stats?.[homeStat])), homeSort);
+  const grid = pick(list).map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}" draggable="true" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
       ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${setsWith(s, it.uid).length ? '<span class="lock" title="In a gear set">★</span>' : ''}</button>`).join('');
-  const grid = gridOf(pick(s.stash)), vgrid = gridOf(pick(vault)), narrowed = homeFilter !== 'all' || homeStat;
+  const narrowed = homeFilter !== 'all' || homeStat;
   const tools = `${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
       ${hasUpgrade(s, 'shelves') || stats.length ? `<div class="row hsort">${hasUpgrade(s, 'shelves') ? `<span class="muted small">Sort</span>${Object.entries(SORTS).map(([k, n]) => `<button class="chip ${homeSort === k ? 'on' : ''}" data-hsort="${k}">${n}</button>`).join('')}` : ''}
         ${stats.length ? `<select id="hstat" aria-label="Only gear with this stat"><option value="">Any stat</option>${stats.map(k => `<option value="${k}" ${homeStat === k ? 'selected' : ''}>${esc(STAT_NAMES[k])}</option>`).join('')}</select>` : ''}</div>` : ''}`;
-  const chest = vaultSize(s) ? `<h3>Saved items <span class="muted">· ${vault.length} of ${vaultSize(s)}</span></h3>
-      ${vault.length ? (vgrid ? `<div class="sgrid">${vgrid}</div>` : '<p class="muted small">Nothing saved matches.</p>') : '<p class="muted small">Empty. Pick something in your stash and Save it to keep it here for good. Nothing in here is ever sold.</p>'}`
-    : s.upgrades?.includes('workshop') ? '<p class="muted small">Tobin can build you a storage chest at his workshop, for gear you want to keep.</p>' : '';
   const looks = D.sprites.looks || [D.sprites.player];
-  // Two sets of tabs: you (equipped, gear sets, name and look) on the left, and what you own on the right.
-  const left = [['you', 'Equipped'], ...(setLimit(s) ? [['sets', 'Gear sets']] : []), ['look', 'Name and look']];
-  if (!left.some(t => t[0] === homeLeft)) homeLeft = 'you';
-  const right = [['stash', `Stash · ${s.stash.length}${s.stash.length >= D.tuning.stashMax * 0.8 ? ` of ${D.tuning.stashMax}` : ''}`], ...(vaultSize(s) ? [['saved', `Saved items · ${vault.length}`]] : []), ['shelf', 'Potions and supplies'], ...(hasRod(s) ? [['fish', `Fish · ${fishOf(s).total}`]] : [])];
-  if (!right.some(t => t[0] === homeRight)) homeRight = 'stash';
-  const solo = place?.only;
-  if (solo) return `<div class="solo">${{
+  const panels = {
+    // Your gear: the paper doll and your numbers on the left, the stash on the right. Drag gear onto a slot to equip it.
+    gear: () => `<div class="hcols home">
+      <div class="hworn">${dollHtml(homeSel, 'hsel')}<h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}</div>
+      <div class="hstash">${detailBox(homeDetail())}<h3>Stash <span class="muted">· ${s.stash.length}${s.stash.length >= D.tuning.stashMax * 0.8 ? ` of ${D.tuning.stashMax}` : ''}</span></h3>${tools}
+        ${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
+        ${narrowed ? '' : sellAllHtml()}</div></div>`,
     look: () => `<form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
       <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>`,
     sets: () => gearSetsHtml(),
-    saved: () => `${detailBox(homeDetail())}${tools}${chest}`,
+    saved: () => `${detailBox(homeDetail())}<h3>Saved items <span class="muted">· ${vault.length} of ${vaultSize(s)}</span></h3>${tools}
+      ${vault.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing saved matches.</p>') : '<p class="muted small">Empty. Pick something in your stash at the gear stand and Save it to keep it here for good. Nothing in here is ever sold.</p>'}`,
     shelf: () => potionShelf(),
     fish: () => fishLogHtml(),
-  }[solo]()}<p class="muted small"><button class="link" data-hfull="1">Open the whole cottage page</button></p></div>`;
-  const stashBody = `${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
-      ${narrowed ? '' : sellAllHtml()}${vaultSize(s) ? '' : chest}`;
-  return `<div class="hcols home">
-    <div class="hworn">${tabsHtml(left, homeLeft, 'hleft')}
-      ${tabPanel(homeLeft === 'you', `${dollHtml(homeSel, 'hsel')}<h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}`)}
-      ${setLimit(s) ? tabPanel(homeLeft === 'sets', gearSetsHtml()) : ''}
-      ${tabPanel(homeLeft === 'look', `<h3>Name and look</h3>
-      <form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
-      <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>`)}</div>
-    <div class="hstash">${detailBox(homeDetail())}${tabsHtml(right, homeRight, 'hright')}
-      ${homeRight === 'shelf' || homeRight === 'fish' ? '' : tools}
-      ${tabPanel(homeRight === 'stash', stashBody)}
-      ${vaultSize(s) ? tabPanel(homeRight === 'saved', chest) : ''}
-      ${tabPanel(homeRight === 'shelf', potionShelf())}
-      ${hasRod(s) ? tabPanel(homeRight === 'fish', fishLogHtml()) : ''}</div>
-  </div>`;
+  };
+  return panel === 'gear' ? panels.gear() : `<div class="solo">${(panels[panel] || panels.gear)()}</div>`;
 }
 
 // Gear sets: save what you've got equipped under a name, and put the whole lot back on in one go.
@@ -911,9 +896,9 @@ function guideHtml() {
       `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`,
       `Each level takes about ${Math.round((D.tuning.xpGrowth.need - 1) * 100)}% more XP than the last, and stronger monsters pay more, so the fastest way to level is the deepest dungeon you can handle. Once you're more than ${D.tuning.xpGrowth.grace} levels above a monster, it pays ${Math.round((1 - D.tuning.xpGrowth.gap) * 100)}% less XP for each extra level, and the road out of town shows when a dungeon's kills are paying less. Old dungeons are still worth farming for supplies and gold.`])
     + sec('Town', [
-      `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home. Your stash has room for ${D.tuning.stashMax} pieces, and past that Peg buys whatever's worth least each time you get back. Walk into your cottage to go inside: the loot bucket holds your stash, the gear stand and mirror are you, and the shelf, chest, gear rack and creel each open their part. Press Esc or walk out of the door to leave.`,
+      `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home. Your stash has room for ${D.tuning.stashMax} pieces, and past that Peg buys whatever's worth least each time you get back. Walk into your cottage to go inside. Each piece of furniture does one job: the loot bucket and gear stand open your gear (what's equipped and your stash, drag to equip), the mirror your name and look, the gear rack your gear sets, the storage chest your Saved items, the shelf your potions and supplies, and the creel your fish. Press Esc or walk out of the door to leave.`,
       `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
-      `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done. Tobin can improve your rod, and in your cottage's Fish tab you can pick a dungeon ingredient as bait. When the float dips in the town pond, walk into it or press Space to strike for a heavier fish and a better shot at a rare one.`,
+      `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done. Tobin can improve your rod, and at the creel in your cottage you can pick a dungeon ingredient as bait. When the float dips in the town pond, walk into it or press Space to strike for a heavier fish and a better shot at a rare one.`,
       `Once you have a rod, walking into the Fisher opens his page. He always has one challenge going, like five Bronze Bream, a Pike over a certain weight or a few catches at a dungeon spot. A finished challenge shows a ? over his head: hand it in for Fisher's Tokens, a little gold and some Fish, and he sets the next one straight away. If you leave a challenge, he swaps it for another after a few trips home. He spends tokens on crates of Fish, boxes of dungeon bait, a lucky float that doubles your rare odds for a while, extra trophy plaques and one ring he's very fond of.`,
       `Tobin can also build a museum north of the market. Curator Ottilie wants one of everything: every fish and piece of junk you've caught, a trophy for every monster (25 kills, or 3 of a boss), the named items from the dungeons, and a big heap of every supply. Walk in and the wings are rows of glass cases, which fill with what you've given her. Walk into an empty case to see what goes there, or to donate it if you can; anything that costs you something asks twice. Ottilie, at the back, has the full list and a Donate all button. Each of her five wings gives every run a small bonus when it's half full, and more when it's done. A ? over the museum means something's ready to donate.`,
       `Once Tobin rebuilds the tavern, Hilde cooks meals from Fish, Vegetables, Eggs and Honey. Monsters in the first six dungeons also start dropping ingredients for her, like Goblin Peppers in the Warren and Cave Crabs in Greyvein. Some of her dishes use up supplies from dungeons you've left behind, like Ore for Stone Soup and Peat for a Bog Bake, so those stop piling up. A meal gives your next few runs a bonus, like more XP or more Health. Once Tobin builds you a dumbwaiter, tick Keep it coming and she cooks another each time one runs out, as long as you keep her supplied. Every few trips she also has a special: a meal made with one particular rare fish, at twice the bonus. Bring her the fish, or sell it to her for twice what the Fisher pays. Vegetable Patches, Chicken Coops and Beehives in your fields grow the ingredients, and a Smokehouse makes every meal last longer. Once the tavern's up you can walk inside: Hilde's behind the bar, and the menu board, the stove and the bar all open her cooking page.`,
@@ -1615,9 +1600,6 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.vlock) { const l = ((G.save.valet ||= {}).locks ||= []), k = l.indexOf(b.dataset.vlock); if (k >= 0) l.splice(k, 1); else l.push(b.dataset.vlock); writeSave(G.save); renderPlace(); return; }
   if (b.dataset.gfloor) { (G.save.gambling ||= {}).floor = +b.dataset.gfloor; writeSave(G.save); renderPlace(); return; }
   if (b.dataset.gslot) { const g = (G.save.gambling ||= {}), sl = (g.slots ||= []), k = sl.indexOf(b.dataset.gslot); if (k >= 0) sl.splice(k, 1); else sl.push(b.dataset.gslot); writeSave(G.save); renderPlace(); return; }
-  if (b.dataset.hfull) { place = { ...D.town.places.find(p => p.id === 'home') }; renderPlace(); return; }
-  if (b.dataset.hleft) { homeLeft = b.dataset.hleft; renderPlace(); return; }
-  if (b.dataset.hright) { homeRight = b.dataset.hright; renderPlace(); return; }
   if (b.dataset.fmount) { mount(G.save, b.dataset.fmount); writeSave(G.save); refresh(); return; }
   if (b.dataset.mtab) { museumTab = b.dataset.mtab; renderPlace(); return; }
   if (b.dataset.donate || b.dataset.donateall) {
@@ -2833,7 +2815,9 @@ $('modal').addEventListener('change', e => {
 })();
 
 // For the test bot and debugging in the console.
-window.GQ = { G, log, openPlace, enterDungeon: enterNow, view, drawTown, showTown };
+// For tests: open one of the cottage's panels as its furniture would.
+const openCottage = only => openPlace({ ...D.town.places.find(p => p.id === 'home'), name: COTTAGE_PANELS[only], blurb: '', only });
+window.GQ = { G, log, openPlace, openCottage, enterDungeon: enterNow, view, drawTown, showTown };
 
 // With the travel journal, closing or hiding the tab saves the run where it stands.
 addEventListener('pagehide', () => saveRun());

@@ -2997,3 +2997,8 @@ The designer's list, all done:
 - **Elites drop uniques (designer decision).** Each elite has a 2% chance to
   drop a random unique on top of its usual loot (`data/elites.json`,
   `loot.uniqueChance`), so packs are worth hunting when you farm.
+- **Cottage panels, no overlap (designer request).** The tabbed cottage page is
+  gone. Each piece of furniture opens one panel that shows one thing: Your gear
+  (loot bucket and gear stand: the paper doll, stats and stash, with drag to
+  equip), Name and look (mirror), Gear sets (rack), Saved items (chest),
+  Potions and supplies (shelf) and Creel and trophies (creel).
