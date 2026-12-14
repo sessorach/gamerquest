@@ -31,6 +31,9 @@ Maps are stored as routes (corner to corner) and pad lists in `data/ridge.json`;
 ## Towers (genre staples, our own take)
 Slinger (cheap, fast, short), Archer post (long, hits flyers), Honey pot (slows), Bolt thrower (ignores armour), Sheepdog kennel (knocks back, three times per goblin), Lantern post (reveals sneaks; later they take extra damage), Bee skep (poison through armour, hits flyers), Scarecrow (scares still, then the goblin shrugs off the next fright for a moment), War banner (support: +damage to towers near it), Trebuchet (long-range blast, can't hit flyers), Toll hut (no fighting, more pay per wave), Fire brazier (hits everything near it), Frost bell (Frostfang: chips and slows everything near it, flyers too), Storm rod (Spire: lightning that chains to more goblins, through armour).
 
+## The ridge gates its own upgrades
+A tower, or a tower's next level, that costs a dungeon's supply can only be bought once you've reached the ridge levels that dungeon opens, on any map (an Archer post's Heartwood level needs Sheep Lane level 11 open, and so on). Having the supplies isn't enough. So a player who ignores the ridge for a while and comes back rich still climbs through the puzzles in order, with towers at the strength each tier was tuned for. Supplies from before Greyvein (Scrap, Timber) never gate anything. The towers tab says what to reach: "reach the ridge levels opened by Thornwick Grove first".
+
 ## Opening maps
 Every map opens once (1) its first dungeon is cleared, (2) every level of the map before it is held (not needed for Sheep Lane), and (3) you pay its unlock once: Sheep Lane 25 Ore, 20 Timber, 800 gold; The Stile 40 Contraband, 20 Ore, 3,000 gold; Badger Hollow 40 Steel, 30 Cinderstone, 8,000 gold; The Gap 40 Stormglass, 30 Peat, 15,000 gold. Maps you'd already played on an old save count as open.
 

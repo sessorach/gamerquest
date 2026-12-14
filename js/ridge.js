@@ -49,7 +49,20 @@ export const scale = (o, k) => Object.fromEntries(Object.entries(o).map(([r, n])
 
 // ---- your towers ----
 export const owned = (s, t) => ridgeOf(s).towers.filter(c => c.type === t).length;
-// A tower type opens once you can get its supplies: any dungeon that drops one of them, cleared.
+// The ridge gates its own progress: a tower or upgrade that needs a dungeon's supply only
+// opens once you've reached the ridge levels that dungeon opens, on any map. So a player who
+// comes to the ridge late still works up through the puzzles instead of buying past them.
+export function gateOf(cost) {
+  const order = Object.keys(D.dungeons); let best = -1;
+  for (const k of Object.keys(cost || {})) { const dg = D.buildings.supplies[k]?.dungeon; if (dg) best = Math.max(best, order.indexOf(dg)); }
+  const dg = order[best];
+  return dg && R().maps.some(m => m.levels.some(l => l.after === dg)) ? dg : null;
+}
+export const reached = (s, dg) => R().maps.some(m => { const L = m.levels.findIndex(l => l.after === dg); return L >= 0 && levelOpen(s, m, L); });
+export const gateOpen = (s, cost) => { const dg = gateOf(cost); return !dg || reached(s, dg); };
+export const gateText = cost => { const dg = gateOf(cost); return dg ? `reach the ridge levels opened by ${D.dungeons[dg]?.name || dg}` : ''; };
+// A tower type shows once you can get its supplies (any dungeon that drops one of them, cleared);
+// you can buy it once the ridge gate above is open.
 export const towerOpen = (s, t) => Object.keys(towerDef(t).cost).every(k => k === 'gold' || (s.supplies?.[k] || 0) > 0 || supplyCleared(s, k));
 function supplyCleared(s, k) {
   const dg = D.buildings.supplies[k]?.dungeon;
@@ -58,14 +71,14 @@ function supplyCleared(s, k) {
 export const buyCost = (s, t) => scale(towerDef(t).cost, R().costGrowth ** owned(s, t));
 export function buyTower(s, t) {
   const c = buyCost(s, t);
-  if (!canPay(s, c)) return false;
+  if (!canPay(s, c) || !gateOpen(s, c)) return false;
   pay(s, c); ridgeOf(s).towers.push({ type: t, lvl: 0 });
   return true;
 }
 export const upCost = c => towerDef(c.type).up[c.lvl] || null;
 export function upgrade(s, i) {
   const c = ridgeOf(s).towers[i], cost = c && upCost(c);
-  if (!cost || !canPay(s, cost)) return false;
+  if (!cost || !canPay(s, cost) || !gateOpen(s, cost)) return false;
   pay(s, cost); c.lvl++;
   return true;
 }
