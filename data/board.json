@@ -1,0 +1,659 @@
+{
+  "note": "The notice board, beside the job board, goes up once you're mayor. Each trip home a new post may go up ('chance', up to 'max' on the board). Notices come down by themselves after 'lasts' trips. Spam and rants cost goodwill each trip they stay up ('idle'). Quarrels add a line each trip you leave them; after the last line they boil over ('fallout'). Taking a post down or answering it shifts opinions at once.",
+  "chance": 0.75,
+  "max": 6,
+  "quarrelChance": 0.25,
+  "posts": [
+    {
+      "id": "cat",
+      "kind": "notice",
+      "by": "hilde",
+      "text": "LOST: one cat, ginger, answers to nothing. If found, do not give her ham.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "hilde": -3
+          },
+          "result": "Down it comes."
+        }
+      ],
+      "lasts": 4
+    },
+    {
+      "id": "saw",
+      "kind": "notice",
+      "by": "tobin",
+      "text": "FOR SALE: saw, slightly bent. Still saws. Mostly in a line.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "tobin": -3
+          },
+          "result": "Down it comes."
+        }
+      ],
+      "lasts": 4
+    },
+    {
+      "id": "choir",
+      "kind": "notice",
+      "by": "agnes",
+      "text": "Chapel choir needs voices. Any voices. We are not fussy. Please.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "agnes": -4
+          },
+          "result": "Down it comes."
+        },
+        {
+          "label": "Sign up for the choir",
+          "opinion": {
+            "agnes": 6,
+            "all": -1
+          },
+          "result": "You sing at practice. Everyone hears. Agnes is thrilled."
+        }
+      ],
+      "lasts": 4
+    },
+    {
+      "id": "eggs",
+      "kind": "notice",
+      "by": "marla",
+      "text": "Eggs, two a penny, from the hens who survived the wolf. They're nervous but the eggs are fine.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "marla": -3
+          },
+          "result": "Down it comes."
+        }
+      ],
+      "lasts": 4
+    },
+    {
+      "id": "lessons",
+      "kind": "notice",
+      "by": "smith",
+      "text": "Smithing lessons. Bring your own thumbs.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "smith": -3
+          },
+          "result": "Down it comes."
+        }
+      ],
+      "lasts": 4
+    },
+    {
+      "id": "stall",
+      "kind": "notice",
+      "by": "peg",
+      "text": "Peg's has new stock. Same as the old stock but dusted.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "peg": -3
+          },
+          "result": "Down it comes."
+        }
+      ],
+      "lasts": 4
+    },
+    {
+      "id": "rowing",
+      "kind": "notice",
+      "by": "fisher",
+      "text": "Anyone seen my other boot. Left the boat with two.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "fisher": -3
+          },
+          "result": "Down it comes."
+        },
+        {
+          "label": "Pin up \"It's in the pond\"",
+          "opinion": {
+            "fisher": 3
+          },
+          "result": "The Fisher reads it, nods, and goes fishing for his boot."
+        }
+      ],
+      "lasts": 4
+    },
+    {
+      "id": "bridge",
+      "kind": "notice",
+      "by": "fenwick",
+      "text": "Bridge club, Thursdays. New players welcome. Cheats are not, Garrick.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "fenwick": -5
+          },
+          "result": "Down it comes."
+        }
+      ],
+      "lasts": 4
+    },
+    {
+      "id": "pipsale",
+      "kind": "spam",
+      "by": "pip",
+      "text": "GENUINE DRAGON SCALES. 3 for a crown. Do NOT ask where from.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "pip": -2,
+            "fenwick": 2
+          },
+          "result": "Down it comes."
+        },
+        {
+          "label": "Pin up \"These are fish scales\"",
+          "opinion": {
+            "pip": -4,
+            "all": 1
+          },
+          "result": "Pip takes it personally. Everyone else has a laugh."
+        }
+      ],
+      "idle": {
+        "all": -1
+      },
+      "lasts": 4
+    },
+    {
+      "id": "pipcure",
+      "kind": "spam",
+      "by": "pip",
+      "text": "PIP'S MIRACLE TONIC. Cures warts, gout and Tuesdays. Mostly pond.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "pip": -2,
+            "agnes": 2
+          },
+          "result": "Down it comes."
+        },
+        {
+          "label": "Buy a bottle",
+          "opinion": {
+            "pip": 5,
+            "agnes": -2
+          },
+          "result": "It is mostly pond. You feel exactly the same."
+        }
+      ],
+      "idle": {
+        "all": -1
+      },
+      "lasts": 4
+    },
+    {
+      "id": "sabinead",
+      "kind": "spam",
+      "by": "trader",
+      "text": "SABINE'S CARTS: anything you want, from anywhere you want, at a price you'll want to forget.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "trader": -2,
+            "peg": 3
+          },
+          "result": "Down it comes."
+        }
+      ],
+      "idle": {
+        "peg": -1
+      },
+      "lasts": 4
+    },
+    {
+      "id": "chain",
+      "kind": "spam",
+      "by": "pip",
+      "text": "Copy this notice out three times and pin it up, or a goose will find you. Not a threat. A goose.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "pip": -1,
+            "all": 1
+          },
+          "result": "Down it comes."
+        }
+      ],
+      "idle": {
+        "all": -1
+      },
+      "lasts": 4
+    },
+    {
+      "id": "peglate",
+      "kind": "rant",
+      "by": "smith",
+      "text": "Peg's scales are a liar's scales. Weighed my nails and got a different answer twice.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "smith": -3,
+            "peg": 3
+          },
+          "result": "Down it comes. Peg notices."
+        },
+        {
+          "label": "Pin up \"Bring your nails to the town hall\"",
+          "opinion": {
+            "smith": 2,
+            "peg": 1
+          },
+          "result": "Your clerk weighs nails all afternoon. Both of them were wrong."
+        }
+      ],
+      "idle": {
+        "peg": -2
+      },
+      "lasts": 4
+    },
+    {
+      "id": "watchsleep",
+      "kind": "rant",
+      "by": "fenwick",
+      "text": "The night watch sleeps. I have counted the snores. There were eleven.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "fenwick": -4,
+            "captain": 3
+          },
+          "result": "Down it comes. The Captain looks relieved."
+        },
+        {
+          "label": "Pin up \"Duly noted\"",
+          "opinion": {
+            "fenwick": 3,
+            "captain": -1
+          },
+          "result": "Fenwick takes \"duly noted\" as a personal victory."
+        }
+      ],
+      "idle": {
+        "captain": -2
+      },
+      "lasts": 4
+    },
+    {
+      "id": "tobinfence",
+      "kind": "rant",
+      "by": "marla",
+      "text": "Somebody built my fence ten feet into my own field. I won't name him. It was Tobin.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "marla": -3,
+            "tobin": 3
+          },
+          "result": "Down it comes."
+        },
+        {
+          "label": "Have Tobin move it",
+          "opinion": {
+            "marla": 6,
+            "tobin": 2
+          },
+          "result": "Tobin moves the fence. Marla gets ten feet of field back.",
+          "cost": {
+            "gold": 300
+          }
+        }
+      ],
+      "idle": {
+        "tobin": -2
+      },
+      "lasts": 4
+    },
+    {
+      "id": "fishsmell",
+      "kind": "rant",
+      "by": "hilde",
+      "text": "Whoever leaves fish on my step: I know it's a gift. Please stop gifting.",
+      "choices": [
+        {
+          "label": "Leave it",
+          "opinion": {},
+          "result": "You leave it up."
+        },
+        {
+          "label": "Take it down",
+          "opinion": {
+            "hilde": -2,
+            "fisher": 2
+          },
+          "result": "Down it comes."
+        },
+        {
+          "label": "Pin up \"From the Fisher, with love\"",
+          "opinion": {
+            "hilde": 2,
+            "fisher": -2
+          },
+          "result": "Hilde has a word with the Fisher. The fish move to the next step."
+        }
+      ],
+      "idle": {
+        "fisher": -1
+      },
+      "lasts": 4
+    }
+  ],
+  "quarrels": [
+    {
+      "id": "prices",
+      "a": "peg",
+      "b": "smith",
+      "stages": [
+        "PEG: Nails have gone up again. Ask the smith why.",
+        "SMITH: Ore's gone up. Ask the dungeon why.",
+        "PEG: The dungeon doesn't charge four pence a nail.",
+        "SMITH: Then buy your nails off the dungeon."
+      ],
+      "choices": [
+        {
+          "label": "Back Peg: pin up a fair price for nails",
+          "opinion": {
+            "peg": 6,
+            "smith": -5
+          },
+          "result": "Peg pins your price over the counter. The smith hammers louder for a week."
+        },
+        {
+          "label": "Back the smith: ore costs what it costs",
+          "opinion": {
+            "smith": 6,
+            "peg": -5
+          },
+          "result": "The smith nods at you in the street. Peg's prices go up out of spite."
+        },
+        {
+          "label": "Tell them both to sort it out over a drink",
+          "opinion": {
+            "peg": -2,
+            "smith": -2,
+            "all": 1
+          },
+          "result": "They do. It takes four drinks and nobody remembers the price."
+        }
+      ],
+      "fallout": {
+        "peg": -5,
+        "smith": -5,
+        "all": -1
+      }
+    },
+    {
+      "id": "noise",
+      "a": "fenwick",
+      "b": "pip",
+      "stages": [
+        "FENWICK: Someone on this lane plays a tin whistle at midnight.",
+        "ANONYMOUS: Someone on this lane has very good hearing for her age.",
+        "FENWICK: I know it's you, Pip. Your handwriting slopes.",
+        "ANONYMOUS (Pip): My handwriting doesn't slope, it leans with confidence."
+      ],
+      "choices": [
+        {
+          "label": "Back Fenwick: no whistles after dark",
+          "opinion": {
+            "fenwick": 6,
+            "pip": -5
+          },
+          "result": "Pip's whistle goes quiet. A trumpet appears the following week."
+        },
+        {
+          "label": "Back Pip: music is good for the lane",
+          "opinion": {
+            "pip": 6,
+            "fenwick": -5
+          },
+          "result": "Fenwick writes a letter to the county about you. Pip plays you a tune."
+        },
+        {
+          "label": "Tell them both to keep it down",
+          "opinion": {
+            "fenwick": -2,
+            "pip": -2,
+            "all": 1
+          },
+          "result": "Both of them keep it down, in the loudest way possible."
+        }
+      ],
+      "fallout": {
+        "fenwick": -6,
+        "pip": -3,
+        "all": -1
+      }
+    },
+    {
+      "id": "pond",
+      "a": "fisher",
+      "b": "marla",
+      "stages": [
+        "FISHER: Somebody's sheep are drinking my pond. Fish don't like it.",
+        "MARLA: Sheep were drinking that pond before you were fishing it.",
+        "FISHER: Sheep can't fish.",
+        "MARLA: Neither can you, from what I hear."
+      ],
+      "choices": [
+        {
+          "label": "Back the Fisher: fence the sheep off the bank",
+          "opinion": {
+            "fisher": 6,
+            "marla": -5
+          },
+          "result": "The sheep sulk. The fish, possibly, are happier."
+        },
+        {
+          "label": "Back Marla: sheep have to drink somewhere",
+          "opinion": {
+            "marla": 6,
+            "fisher": -5
+          },
+          "result": "The Fisher fishes at the far end, glaring at a sheep."
+        },
+        {
+          "label": "Tell them to take turns",
+          "opinion": {
+            "fisher": -2,
+            "marla": -2,
+            "all": 1
+          },
+          "result": "Sheep in the morning, fishing in the afternoon. It almost works."
+        }
+      ],
+      "fallout": {
+        "fisher": -5,
+        "marla": -5
+      }
+    },
+    {
+      "id": "pies",
+      "a": "hilde",
+      "b": "peg",
+      "stages": [
+        "HILDE: Peg is selling my pies by the slice at twice the price.",
+        "PEG: I'm selling them by the slice at a fair price for a slice.",
+        "HILDE: A slice is a sixth. Yours are an eighth.",
+        "PEG: Mine are a generous eighth."
+      ],
+      "choices": [
+        {
+          "label": "Back Hilde: her pies, her price",
+          "opinion": {
+            "hilde": 6,
+            "peg": -5
+          },
+          "result": "Peg stops selling pies. Hilde puts the price up anyway."
+        },
+        {
+          "label": "Back Peg: a slice is a slice",
+          "opinion": {
+            "peg": 6,
+            "hilde": -5
+          },
+          "result": "Hilde bakes smaller pies out of protest. Nobody notices."
+        },
+        {
+          "label": "Make them split the takings",
+          "opinion": {
+            "hilde": -2,
+            "peg": -2,
+            "all": 1
+          },
+          "result": "They split the takings. They also split the counter in half with a chalk line."
+        }
+      ],
+      "fallout": {
+        "hilde": -5,
+        "peg": -5,
+        "all": -1
+      }
+    },
+    {
+      "id": "mill",
+      "a": "miller",
+      "b": "trader",
+      "stages": [
+        "GARRICK: Sabine's carts are wearing ruts in my mill lane.",
+        "SABINE: Your mill lane was ruts before my carts arrived.",
+        "GARRICK: They were MY ruts.",
+        "SABINE: Then charge me rent for them."
+      ],
+      "choices": [
+        {
+          "label": "Back Garrick: carts go round by the road",
+          "opinion": {
+            "miller": 6,
+            "trader": -5
+          },
+          "result": "Sabine's carts take the long way. Her prices go up a penny."
+        },
+        {
+          "label": "Back Sabine: the lane is a public way",
+          "opinion": {
+            "trader": 6,
+            "miller": -5
+          },
+          "result": "Garrick fills his ruts with flour sacks out of spite."
+        },
+        {
+          "label": "Have the town fix the lane",
+          "opinion": {
+            "miller": 3,
+            "trader": 3
+          },
+          "result": "Tobin lays gravel. Everyone complains about the gravel instead.",
+          "cost": {
+            "gold": 400
+          }
+        }
+      ],
+      "fallout": {
+        "miller": -5,
+        "trader": -5
+      }
+    }
+  ]
+}

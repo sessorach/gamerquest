@@ -126,6 +126,22 @@
       "blurb": "Where your gold goes. Peg sells potions and scrolls at the front. Out back, the smith will make you something for any slot you like, though what comes out is up to him."
     },
     {
+      "id": "notices",
+      "name": "Notice board",
+      "x": 14,
+      "y": 6,
+      "w": 1,
+      "h": 1,
+      "sprite": [
+        16,
+        7
+      ],
+      "color": "#a0c0e0",
+      "blurb": "Where Millbrook pins up what it thinks. As mayor, it's yours to keep civil.",
+      "mayor": true,
+      "unbuilt": "A bare plank beside the job board. Whoever's mayor gets to deal with what goes on it."
+    },
+    {
       "id": "board",
       "name": "Job board",
       "x": 18,

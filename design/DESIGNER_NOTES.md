@@ -3124,3 +3124,9 @@ The designer's list, all done:
   a rebuild is all or nothing and keeps matching buildings in place (crops and
   contents intact). The Output tab is measured, not predicted: the factory
   logs made and used each floor, kept for 30 floors.
+
+- **Notice board (designer agreed: the "internet janitor simulator").** Free
+  with being mayor, beside the job board. Posts are notices (harmless, fade),
+  junk and grumbles (cost goodwill while up), and rows (escalate a line a trip,
+  then boil over). Not automated yet: a deputy-style "board warden" gadget
+  with presets is the natural next step.

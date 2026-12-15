@@ -172,6 +172,7 @@ full blow-by-blow is in the git history).
 - Gold sinks: roads, deeds, the enchanter, the smith and the wager box.
 
 ### Latest
+- **The notice board.** Goes up beside the job board once you're mayor. Each trip home there's a 75% chance of a new post, up to 6. Notices fade by themselves; junk (Pip's dragon scales) and grumbles (the smith on Peg's scales) cost goodwill each trip they stay up; rows (Peg against the smith over nail prices) grow a line a trip and boil over after the last. You take posts down, pin replies, or settle rows by backing one side or both. 16 posts and 5 rows in `data/board.json`.
 - **Field blueprints and the production overview.** Tobin's drafting table (20 Timber, 10 Planks, 800 gold, after the hoe) adds two build-mode tabs. **Plans**: 3 saved field layouts; rebuilding one takes down what doesn't match (full refund, contents to supplies) and puts up the rest, all or nothing, or says what you're short of. **Output**: made, used and net per 10 floors over the last 30 floors, shipping-bin gold, and workshops that are stuck (waiting for goods, or full).
 - **Hilde's order board.** A second tab at the tavern holds up to 3 orders from townsfolk (1-3 of one meal, due within 4-7 trips home). Hilde cooks them from your supplies; you get gold (2.5x what the ingredients would fetch in a bin, at least 40 a meal) and, as mayor, 5 goodwill with whoever ordered. A new order every 2 trips home; missed ones just come down. Numbers in `data/cooking.json` under `orders`.
 

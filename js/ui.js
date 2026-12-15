@@ -36,6 +36,7 @@ import { ROOMS, makeRoom, objAt, caseAt } from './rooms.js';
 import { museumOpen, entries as museumEntries, progress as museumProgress, anyToDonate, donate, donateAll, bundles as museumBundles, bundleProgress } from './museum.js';
 import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare, rodMods, baitOf, setBait, challenge, challengeLeft, challengeText, claimChallenge, whyNotToken, buyToken } from './fishing.js';
 import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial, keeps, orders, orderCost, orderLeft, whoName, whyNotOrder, fillOrder } from './cooking.js';
+import { postsOf, postDef, nameOf as postBy, moderate, canAfford as canModerate } from './board.js';
 import { MAX_BLUEPRINTS, canDraft, saveBlueprint, deleteBlueprint, planBlueprint, useBlueprint, shortText, production, stuck } from './blueprints.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
@@ -368,7 +369,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, ridge: ridgeHtml, pethouse: petHouseHtml, plot: plotHtml, chores: choresHtml, bin: binHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, pethouse: petHouseHtml, plot: plotHtml, chores: choresHtml, bin: binHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) && !p.only ? 'page' : '';
@@ -660,6 +661,22 @@ function fisherHtml() {
   return `<p class="small">${f.total} fish caught${f.challenges ? `, ${f.challenges} challenge${f.challenges === 1 ? '' : 's'} done` : ''}. ${m ? `Next gift at ${m.fish} fish: ${esc(m.name)}.` : 'You\'ve had every gift he has.'}${luck}</p>
     ${ch}<h3>His tackle box <span class="muted">· you have ${f.tokens || 0} Fisher's Token${f.tokens === 1 ? '' : 's'}</span></h3>
     <div class="quests">${shop}</div>`;
+}
+
+// The notice board: you moderate what townsfolk pin up.
+function noticesHtml() {
+  const s = G.save, ps = postsOf(s), t = s.trips || 0;
+  const KIND = { notice: 'Notice', spam: 'Junk', rant: 'Grumble' };
+  const opText = o => Object.entries(o || {}).map(([k, n]) => `${k === 'all' ? 'everyone' : postBy(k)} ${n > 0 ? '+' : ''}${n}`).join(', ');
+  const card = (p, i) => { const d = postDef(p);
+    const body = p.q ? d.stages.slice(0, (p.stage || 0) + 1).map(l => `<p class="small">${esc(l)}</p>`).join('') : `<p class="small">"${esc(d.text)}" <span class="muted">· ${esc(postBy(d.by))}</span></p>`;
+    const tag = p.q ? `<b>A row: ${esc(postBy(d.a))} and ${esc(postBy(d.b))}</b> <span class="warn small">· boils over in ${d.stages.length - (p.stage || 0)} trip${d.stages.length - (p.stage || 0) === 1 ? '' : 's'} home</span>`
+      : `<b>${KIND[d.kind]}</b>${d.idle ? ` <span class="warn small">· while it's up, each trip: ${esc(opText(d.idle))}</span>` : ` <span class="muted small">· comes down by itself in ${Math.max(1, d.lasts - (t - p.since))} trip${d.lasts - (t - p.since) === 1 ? '' : 's'}</span>`}`;
+    const btns = d.choices.map((c, ci) => (!p.q && ci === 0) ? '' : `<button class="chip" data-post="${i}:${ci}" ${canModerate(s, c) ? '' : 'disabled'} title="${canModerate(s, c) ? esc(opText(c.opinion)) : 'You can\'t afford it'}">${esc(c.label)}${c.cost ? ` <span class="muted">(${c.cost.gold} gold)</span>` : ''}</button>`).join(' ');
+    return `<div class="quest">${tag}${body}<div>${btns}</div></div>`; };
+  return `<p class="small">What Millbrook pins up between your trips home. Notices come down by themselves. Junk and grumbles cost you goodwill each trip they stay up, and a row grows a line each trip until it boils over. Hover a button to see who it pleases.</p>
+    ${ps.length ? `<div class="quests">${ps.map(card).join('')}</div>` : '<p class="muted small">Nothing pinned up. Give it a trip or two.</p>'}
+    ${s.board?.done ? `<p class="muted small">You've dealt with ${s.board.done} post${s.board.done === 1 ? '' : 's'}.</p>` : ''}`;
 }
 
 let tavernTab = 'table';
@@ -1062,6 +1079,7 @@ function guideHtml() {
       `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is drawn at random, but what's going on in town tips the draw: people who are sore with you make more trouble, a glum town brings town-wide business, a full purse brings people asking for money, and a pile of any supply brings people who've heard you have it. The clerk says why each piece turned up. Business comes round again, and some choices come back later as follow-ups (the town hall marks which, and lists what's brewing), and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
       `Once you've decided ${D.mayor.deputy.after} pieces of business yourself, the clerk can find you a deputy. Tell them to be Generous, Fair or Stingy, or to Keep your friends happy (the people you pick, at Fond), and they'll deal with the queue each time you get home, which is handy while you're idling. They always leave you ${D.mayor.deputy.keep} gold. Add-ons at the town hall let you set how much gold and how many of each supply they leave you, and a target mood for each person.`,
       `The Townsfolk tab shows what everyone thinks of you. At ${D.mayor.fond} someone is Fond, and their perk starts: Peg's potions get cheaper, Garrick adds XP, Sabine adds gold found and so on. At ${D.mayor.devoted} the perk is bigger. At ${D.mayor.sour} or below Peg and the smith charge you more. Opinions fade a little every trip home, so you have to keep at it. Widow Fenwick changes how fast.`,
+      `Once you\'re mayor, a notice board goes up beside the job board. Townsfolk pin things on it between your trips home. Notices come down by themselves. Junk and grumbles cost you goodwill every trip they stay up, so take them down or answer them. A row between two people grows a line each trip; settle it, or it boils over and both of them blame you.`,
     ])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
@@ -1810,6 +1828,7 @@ $('modal').addEventListener('click', e => {
     return;
   }
   if (b.dataset.fsell) { const g = sellRare(G.save, b.dataset.fsell); writeSave(G.save); refresh(`The Fisher gives you ${g} gold for it.`); return; }
+  if (b.dataset.post) { const [i, ci] = b.dataset.post.split(':').map(Number), r = moderate(G.save, i, ci); if (r) { writeSave(G.save); refresh(r.result); } return; }
   if (b.dataset.tvtab) { tavernTab = b.dataset.tvtab; renderPlace(); return; }
   if (b.dataset.fillorder != null) { const r = fillOrder(G.save, +b.dataset.fillorder); if (r) { writeSave(G.save); const m = mealOf(r.meal);
     refresh(`Hilde sends out ${r.n} ${r.n === 1 ? m.name : m.name + 's'} to ${whoName(r.who)}. +${r.gold} gold${r.goodwill ? `, and ${whoName(r.who)} likes you a bit more` : ''}.`); } return; }

@@ -8,6 +8,7 @@ import { D } from './data.js';
 import { mealEffects, mealTrip } from './cooking.js';
 import { museumEffects } from './museum.js';
 import { mayorStats, mayorTrip } from './mayor.js';
+import { boardTrip } from './board.js';
 import { petEffects } from './pets.js';
 
 const B = () => D.buildings;
@@ -257,6 +258,7 @@ export function townTrip(s) {
   }
   lines.push(...mealTrip(s));
   lines.push(...mayorTrip(s));
+  lines.push(...boardTrip(s));
   return lines;
 }
 
