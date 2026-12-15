@@ -115,3 +115,58 @@ export function sellSpecial(s) {
   const gold = D.fishing.catches[sp.rare].sell * SP().buyMult;
   s.gold += gold; return gold;
 }
+
+// ---- Hilde's order board ----
+// Townsfolk order meals: "2 Crab Boils for the night watch, within 5 trips".
+// Hilde cooks them from your supplies and sends them out; you get gold, and
+// goodwill with whoever ordered once you're mayor. A missed order just goes
+// away, so it's never a loss. Saves keep s.orders: [{ meal, n, until, gold, who }],
+// s.orderNext (trip when the next one comes in) and s.ordersDone.
+const OR = () => C().orders;
+const shipValue = cost => Object.entries(cost).reduce((t, [k, n]) => t + n * (D.farm.ship?.[k] ?? OR().unknownPrice), 0);
+export const orderPay = (id, n) => n * Math.max(OR().minGold, Math.round(shipValue(mealOf(id).cost) * OR().payMult / 5) * 5);
+export const orderCost = o => Object.fromEntries(Object.entries(mealOf(o.meal).cost).map(([k, v]) => [k, v * o.n]));
+const roll = ([a, b]) => a + Math.floor(Math.random() * (b - a + 1));
+function newOrder(s) {
+  const trips = s.trips || 0, taken = (s.orders || []).map(o => o.meal);
+  const meals = menu(s).map(([id]) => id).filter(id => id !== 'feast' && !taken.includes(id));
+  const folk = Object.keys(OR().for).filter(id => id !== 'hilde' || Math.random() < 0.3);
+  if (!meals.length) return null;
+  const meal = meals[Math.floor(Math.random() * meals.length)], n = roll(OR().count);
+  return { meal, n, until: trips + roll(OR().deadline), gold: orderPay(meal, n), who: folk[Math.floor(Math.random() * folk.length)] };
+}
+// Drops missed orders and takes new ones. Returns the list.
+export function orders(s) {
+  if (!tavernOpen(s)) return [];
+  const trips = s.trips || 0;
+  s.orders = (s.orders || []).filter(o => o.until > trips && mealOf(o.meal));
+  // The first look fills the board; after that one comes in every few trips, catching up if you've been away.
+  if (s.orderNext == null) s.orderNext = trips - OR().every * (OR().max - 1);
+  while (s.orders.length < OR().max && trips >= s.orderNext) {
+    const o = newOrder(s); if (!o) break;
+    s.orders.push(o); s.orderNext += OR().every;
+  }
+  if (s.orderNext <= trips) s.orderNext = trips + OR().every;
+  return s.orders;
+}
+export const orderLeft = (s, o) => Math.max(0, o.until - (s.trips || 0));
+export const whoName = id => D.mayor?.folk?.[id]?.name || id;
+export function whyNotOrder(s, i) {
+  const o = orders(s)[i];
+  if (!o) return 'That order is gone.';
+  if (!canPay(s, orderCost(o))) return 'You don\'t have the ingredients.';
+  return null;
+}
+export function fillOrder(s, i) {
+  if (whyNotOrder(s, i)) return null;
+  const o = s.orders[i];
+  pay(s, orderCost(o)); s.gold += o.gold;
+  let goodwill = 0;
+  if (s.mayor && D.mayor?.folk?.[o.who]) {
+    goodwill = OR().goodwill;
+    s.mayor.opinion = s.mayor.opinion || {};
+    s.mayor.opinion[o.who] = Math.min(100, (s.mayor.opinion[o.who] || 0) + goodwill);
+  }
+  s.orders.splice(i, 1); s.ordersDone = (s.ordersDone || 0) + 1;
+  return { ...o, goodwill };
+}

@@ -3112,3 +3112,9 @@ The designer's list, all done:
 - **Shrine boons and hand-play bonus (designer agreed, from the systems review).** data/boons.json: chance 0.18 a floor, offer 3 of 10. Blessings sit in r.boons and feed computeStats. Hand play: ui counts r.acts and r.autoActs; handPlayed() is true under 20 actions or at most 20% on Auto, and multiplies the supply drop rate by 1.15. Gives manual runs a reason to exist next to Idle without making Idle worse.
 
 - **Ridge tower paths (designer asked: toggleable, not locked).** data/ridge.json towers.*.paths: two per kind, each {add, mul, set} laid over statsOf after levels, clamped (range ≥1, every ≥1, slow 0-0.9, chain ≥1). c.path on each copy; setPath any time outside a fight. Level tuning was done with plain towers, so paths only widen the ways to hold a level.
+
+- **Hilde's order board (designer agreed, shortlist item 7).** Up to 3 meal
+  orders on a tavern tab, each due within 4-7 trips home. Filling one pays
+  gold and, as mayor, goodwill with the person who ordered. Unpunishing: a
+  missed order just comes down. Orders don't use table slots. Not automated
+  yet; a later gadget could send out orders you have the ingredients for.

@@ -303,5 +303,36 @@
     "extraRuns": 2,
     "buyMult": 2,
     "note": "Hilde's special changes every 'every' trips home: one meal from the menu, made with a rare fish from your creel, at 'bonus' times the bonus and 'extraRuns' more runs. Or she buys that rare fish for 'buyMult' times the Fisher's price, once per special."
+  },
+  "orders": {
+    "note": "Hilde's order board. Up to 'max' orders at once; a new one comes in every 'every' trips home while there's room. Each asks for 1-3 of one menu meal within 'deadline' trips home and pays 'payMult' times what the ingredients would fetch in a shipping bin (at least 'minGold' a meal), plus 'goodwill' with whoever ordered it once you're mayor. A missed order just goes away.",
+    "max": 3,
+    "every": 2,
+    "deadline": [
+      4,
+      7
+    ],
+    "count": [
+      1,
+      3
+    ],
+    "payMult": 2.5,
+    "minGold": 40,
+    "goodwill": 5,
+    "unknownPrice": 4,
+    "for": {
+      "peg": "for her stall, so she can sell it by the slice",
+      "smith": "to eat at the anvil, which Hilde says is disgusting",
+      "tobin": "for the lads putting up a barn",
+      "hilde": "for a wedding party that's booked the back room",
+      "fisher": "to eat on the bank while nothing bites",
+      "captain": "for the night watch",
+      "miller": "for the millhands at harvest",
+      "trader": "to sell on the forest road at twice the price",
+      "marla": "for the shearers",
+      "agnes": "for the chapel's poor box supper",
+      "pip": "and swears they'll pay this time",
+      "fenwick": "for her bridge club, who are vicious"
+    }
   }
 }
