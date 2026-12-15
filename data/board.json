@@ -1,5 +1,5 @@
 {
-  "note": "The notice board, beside the job board, goes up once you're mayor. Each trip home a new post may go up ('chance', up to 'max' on the board). Notices come down by themselves after 'lasts' trips. Spam and rants cost goodwill each trip they stay up ('idle'). Quarrels add a line each trip you leave them; after the last line they boil over ('fallout'). Taking a post down or answering it shifts opinions at once.",
+  "note": "The notice board, beside the job board, goes up once you're mayor. Like town business, it waits for you: nothing on it costs you anything while you're away. Each trip home a new post may go up ('chance'), until 'max' are waiting. Notices come down by themselves after 'lasts' trips. Junk, grumbles and rows stay until you deal with them; a row adds a line each trip until it has said everything, then waits. The trade-off is in the choice you make.",
   "chance": 0.75,
   "max": 6,
   "quarrelChance": 0.25,
@@ -215,9 +215,6 @@
           "result": "Pip takes it personally. Everyone else has a laugh."
         }
       ],
-      "idle": {
-        "all": -1
-      },
       "lasts": 4
     },
     {
@@ -248,9 +245,6 @@
           "result": "It is mostly pond. You feel exactly the same."
         }
       ],
-      "idle": {
-        "all": -1
-      },
       "lasts": 4
     },
     {
@@ -273,9 +267,6 @@
           "result": "Down it comes."
         }
       ],
-      "idle": {
-        "peg": -1
-      },
       "lasts": 4
     },
     {
@@ -298,9 +289,6 @@
           "result": "Down it comes."
         }
       ],
-      "idle": {
-        "all": -1
-      },
       "lasts": 4
     },
     {
@@ -331,9 +319,6 @@
           "result": "Your clerk weighs nails all afternoon. Both of them were wrong."
         }
       ],
-      "idle": {
-        "peg": -2
-      },
       "lasts": 4
     },
     {
@@ -364,9 +349,6 @@
           "result": "Fenwick takes \"duly noted\" as a personal victory."
         }
       ],
-      "idle": {
-        "captain": -2
-      },
       "lasts": 4
     },
     {
@@ -400,9 +382,6 @@
           }
         }
       ],
-      "idle": {
-        "tobin": -2
-      },
       "lasts": 4
     },
     {
@@ -433,9 +412,6 @@
           "result": "Hilde has a word with the Fisher. The fish move to the next step."
         }
       ],
-      "idle": {
-        "fisher": -1
-      },
       "lasts": 4
     }
   ],
@@ -476,12 +452,7 @@
           },
           "result": "They do. It takes four drinks and nobody remembers the price."
         }
-      ],
-      "fallout": {
-        "peg": -5,
-        "smith": -5,
-        "all": -1
-      }
+      ]
     },
     {
       "id": "noise",
@@ -519,12 +490,7 @@
           },
           "result": "Both of them keep it down, in the loudest way possible."
         }
-      ],
-      "fallout": {
-        "fenwick": -6,
-        "pip": -3,
-        "all": -1
-      }
+      ]
     },
     {
       "id": "pond",
@@ -562,11 +528,7 @@
           },
           "result": "Sheep in the morning, fishing in the afternoon. It almost works."
         }
-      ],
-      "fallout": {
-        "fisher": -5,
-        "marla": -5
-      }
+      ]
     },
     {
       "id": "pies",
@@ -604,12 +566,7 @@
           },
           "result": "They split the takings. They also split the counter in half with a chalk line."
         }
-      ],
-      "fallout": {
-        "hilde": -5,
-        "peg": -5,
-        "all": -1
-      }
+      ]
     },
     {
       "id": "mill",
@@ -649,11 +606,7 @@
             "gold": 400
           }
         }
-      ],
-      "fallout": {
-        "miller": -5,
-        "trader": -5
-      }
+      ]
     }
   ]
 }

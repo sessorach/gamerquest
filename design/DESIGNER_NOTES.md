@@ -3130,3 +3130,7 @@ The designer's list, all done:
   junk and grumbles (cost goodwill while up), and rows (escalate a line a trip,
   then boil over). Not automated yet: a deputy-style "board warden" gadget
   with presets is the natural next step.
+
+- **Idling never quietly costs you (designer rule).** Town systems either wait
+  for you or run out harmlessly; the trade-off comes from how you choose. The
+  notice board was changed to follow it: no per-trip costs, no boiling over.

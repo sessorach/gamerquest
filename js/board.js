@@ -1,7 +1,7 @@
 // The notice board: townsfolk pin things up between your trips home, and as
-// mayor you moderate. Notices come down by themselves; spam and rants cost
-// goodwill each trip they stay up; quarrels grow a line each trip you leave
-// them, then boil over. Saves keep s.board: { posts: [{ id, q, stage, since }], done }.
+// mayor you moderate. Like town business, it waits: nothing costs goodwill
+// while you're away. Notices come down by themselves; junk, grumbles and rows
+// stay until you deal with them, and the choice is where the trade-off is. Saves keep s.board: { posts: [{ id, q, stage, since }], done }.
 import { D } from './data.js';
 
 const B = () => D.board;
@@ -23,16 +23,11 @@ function shift(s, changes) {
 export function boardTrip(s, rnd = Math.random) {
   if (!boardOpen(s)) return [];
   const b = (s.board ||= { posts: [], done: 0 }), t = s.trips || 0, lines = [];
+  // Nothing here costs you anything while you're away: rows say more, notices fade, the rest waits.
   for (const p of [...postsOf(s)]) {
     const d = postDef(p);
-    if (p.q) {
-      p.stage = (p.stage || 0) + 1;
-      if (p.stage >= d.stages.length) { shift(s, d.fallout); b.posts.splice(b.posts.indexOf(p), 1);
-        lines.push(`On the notice board, ${nameOf(d.a)} and ${nameOf(d.b)}'s row boiled over. Neither thinks much of you for letting it.`); }
-      continue;
-    }
-    shift(s, d.idle);
-    if (t - p.since >= d.lasts) b.posts.splice(b.posts.indexOf(p), 1);
+    if (p.q) { p.stage = Math.min((p.stage || 0) + 1, d.stages.length - 1); continue; }
+    if (d.kind === 'notice' && t - p.since >= d.lasts) b.posts.splice(b.posts.indexOf(p), 1);
   }
   if (b.posts.length < B().max && rnd() < B().chance) {
     const up = new Set(b.posts.map(p => p.id));
@@ -45,8 +40,8 @@ export function boardTrip(s, rnd = Math.random) {
       lines.push(quarrel ? `A row has started on the notice board: ${nameOf(x.a)} against ${nameOf(x.b)}.` : `${nameOf(x.by)} pinned something new on the notice board.`);
     }
   }
-  const bad = postsOf(s).filter(p => p.q || postDef(p).idle).length;
-  if (bad && !lines.length) lines.push(`${bad} thing${bad === 1 ? '' : 's'} on the notice board could do with your attention.`);
+  const n = postsOf(s).filter(p => p.q || postDef(p).kind !== 'notice').length;
+  if (n && !lines.length) lines.push(`${n} thing${n === 1 ? '' : 's'} waiting on the notice board.`);
   return lines;
 }
 
