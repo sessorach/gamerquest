@@ -1785,6 +1785,20 @@
         "desc": "Sends ingredients down to the tavern to keep your meals going: whatever you've ticked Keep it coming on, Hilde cooks again when it runs out.",
         "cost": {"stormglass": 60, "lenses": 10, "gold": 10000}
       },
+      "choreorders": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Order spike",
+        "desc": "A spike by Hilde's order board, wired to your switchboard. Each time you get home it sends out any order you have the ingredients for, if it pays enough, and never cooks the last of a supply your deputy keeps in reserve.",
+        "cost": {"planks": 15, "bread": 10, "gold": 2500}
+      },
+      "choreboard": {
+        "group": "cottage",
+        "requires": "chorewheel",
+        "name": "Board warden",
+        "desc": "A little clockwork clerk with a pin and a pencil. Each time you get home it deals with the notice board for you, the way you tell it to: tidy, or kind to your friends.",
+        "cost": {"steel": 20, "fittings": 10, "gold": 4000}
+      },
       "choredonate": {
         "group": "cottage",
         "requires": "chorewheel",

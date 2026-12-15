@@ -210,6 +210,22 @@
       "at": { "place": "pethouse", "dx": -0.3, "dy": 0.1 },
       "group": "errands"
     },
+    "choreorders": {
+      "name": "Order spike",
+      "desc": "Sends out Hilde's orders you have the ingredients for, if they pay enough, keeping your deputy's reserves.",
+      "icon": "px:letter",
+      "color": "#e0c080",
+      "at": { "place": "tavern", "dx": -0.6, "dy": 0.1 },
+      "group": "errands"
+    },
+    "choreboard": {
+      "name": "Board warden",
+      "desc": "Deals with the notice board each trip home, on the setting you choose.",
+      "icon": "px:notice",
+      "color": "#a0c0e0",
+      "at": { "place": "notices", "dx": 0.8, "dy": 0.2 },
+      "group": "errands"
+    },
     "chorepetplay": {
       "name": "Toy box",
       "desc": "Every pet plays with its favourite toy each trip home.",
@@ -352,6 +368,8 @@
     "gear": "Gear"
   },
   "intros": {
+    "choreorders": "There. An order spike, by Hilde's board. Anything you've got the makings of, it sends down to her and she sends it out. Tell it how little it should bother with on the Switchboard. It hangs by the tavern.",
+    "choreboard": "Meet the board warden. Pin in one hand, pencil in the other, no opinions of its own. You give it those on the Switchboard. It stands by the notice board.",
     "chorewheel": "There. A switchboard for your cottage: a lever for every gadget I make you, and a few for the things you already set by hand. Gear rules, Auto, your deputy if you get one. One wall, everything on it. Walk up to it to pull the levers.",
     "chorerestock": "An order bell. It's wired to Peg's counter, so it rings when you get home and she sends up potions and scrolls until you're back to what you carry. She bills you, not me. It hangs by the market.",
     "choreridge": "A horn on a post at the ridge, and a chair for a lookout. Pick a map on your switchboard and they'll hold it at the best level you've managed, every 10 floors you clear, and blow the horn when the supplies come down. It's at the Old Ridge.",

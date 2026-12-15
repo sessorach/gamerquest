@@ -3139,3 +3139,8 @@ The designer's list, all done:
   move only through choices (business, notice board, orders). Fenwick's perk
   became word of mouth (+1 / -1 on goodwill you earn with others). Pet
   happiness has a floor of 25 under neglect. Drafts doc idle audit updated.
+
+- **Board warden and order spike (designer agreed).** Built from the drafts.
+  The warden never spends gold (a row whose only both-sides answer costs gold
+  is left for you). Friends come from the deputy's list or standing orders.
+  The spike keeps the deputy's store reserves.

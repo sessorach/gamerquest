@@ -4,7 +4,7 @@
 // ingredients. One meal at a time, two once Tobin builds the kitchen.
 // Saves keep s.meals: [{ id, runs }], and s.mealKeep: { id: true }.
 import { D } from './data.js';
-import { mealBonus, nudge } from './mayor.js';
+import { mealBonus, nudge, reserveOf } from './mayor.js';
 
 const C = () => D.cooking;
 const has = (s, id) => !!s.upgrades?.includes(id);
@@ -168,4 +168,18 @@ export function fillOrder(s, i) {
   }
   s.orders.splice(i, 1); s.ordersDone = (s.ordersDone || 0) + 1;
   return { ...o, goodwill };
+}
+
+// The order spike: each trip home, send out every order you can fill that pays at
+// least s.orderMin gold, never cooking below your deputy's reserves.
+export const ORDER_MINS = [0, 50, 100, 200, 400];
+export function runOrders(s) {
+  const out = [];
+  for (let i = orders(s).length - 1; i >= 0; i--) {
+    const o = s.orders[i], cost = orderCost(o);
+    if (o.gold < (s.orderMin || 0)) continue;
+    if (!Object.entries(cost).every(([k, n]) => (s.supplies?.[k] || 0) - n >= reserveOf(s, k))) continue;
+    const r = fillOrder(s, i); if (r) out.push(r);
+  }
+  return out;
 }

@@ -3,7 +3,7 @@
 // while you're away. Notices come down by themselves; junk, grumbles and rows
 // stay until you deal with them, and the choice is where the trade-off is. Saves keep s.board: { posts: [{ id, q, stage, since }], done }.
 import { D } from './data.js';
-import { nudge } from './mayor.js';
+import { nudge, targetOf } from './mayor.js';
 
 const B = () => D.board;
 const folk = () => Object.keys(D.mayor.folk);
@@ -36,6 +36,7 @@ export function boardTrip(s, rnd = Math.random) {
       lines.push(quarrel ? `A row has started on the notice board: ${nameOf(x.a)} against ${nameOf(x.b)}.` : `${nameOf(x.by)} pinned something new on the notice board.`);
     }
   }
+  lines.push(...wardenTrip(s));
   const n = postsOf(s).filter(p => p.q || postDef(p).kind !== 'notice').length;
   if (n && !lines.length) lines.push(`${n} thing${n === 1 ? '' : 's'} waiting on the notice board.`);
   return lines;
@@ -52,4 +53,31 @@ export function moderate(s, i, ci) {
   if (!leave) { s.board.posts.splice(s.board.posts.indexOf(p), 1); s.board.done = (s.board.done || 0) + 1; }
   else p.left = true;
   return { ...c, leave };
+}
+
+// The board warden: deals with what's waiting, on its setting.
+// tidy: junk and grumbles come down, rows get told off. friends: like tidy, but it
+// backs a friend in a row and never takes down a friend's post. Notices are left be.
+export const WARDEN_MODES = ['off', 'tidy', 'friends'];
+const friend = (s, id) => targetOf(s, id) !== 'none';
+const downIdx = d => d.choices.findIndex(c => c.label === 'Take it down');
+export function wardenPick(s, p, mode) {
+  const d = postDef(p);
+  if (p.q) {
+    if (mode === 'friends' && friend(s, d.a) !== friend(s, d.b)) return friend(s, d.a) ? 0 : 1;
+    return d.choices.findIndex(c => !c.cost && c.opinion?.all); // never spends your gold
+  }
+  if (d.kind === 'notice') return -1;
+  if (mode === 'friends' && friend(s, d.by)) return -1;
+  return downIdx(d);
+}
+export function wardenTrip(s) {
+  const on = (s.upgrades || []).includes('choreboard') && s.chores?.choreboard !== false, mode = s.warden || 'tidy';
+  if (!on || mode === 'off' || !boardOpen(s)) return [];
+  let n = 0;
+  for (let i = postsOf(s).length - 1; i >= 0; i--) {
+    const ci = wardenPick(s, postsOf(s)[i], mode);
+    if (ci >= 0 && moderate(s, i, ci)) n++;
+  }
+  return n ? [`The board warden dealt with ${n} thing${n === 1 ? '' : 's'} on the notice board.`] : [];
 }

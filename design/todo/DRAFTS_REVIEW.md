@@ -22,13 +22,13 @@ for you, or run out harmlessly. Trade-offs come from the choices you make.
 
 Both issues above are fixed: opinions don't drift, Fenwick's perk is now word of mouth, and pets stop at 25%.
 
-## 2. Board warden (gadget)
+## 2. Board warden (gadget): BUILT
 - **What:** moderates the notice board on Idle, like the deputy does business.
 - **Presets:** Leave it all to me; Tidy (takes junk and grumbles down, tells both sides of a row off); Keep my friends (uses the deputy's friend list: sides with friends in rows, never takes down a friend's post).
 - **Cost:** after the deputy. 20 Steel, 10 Fittings, 4,000 gold.
 - **Where:** a tab on the Switchboard, next to Deputy.
 
-## 3. Order runner (gadget)
+## 3. Order runner (gadget): BUILT as the order spike
 - **What:** sends out Hilde's orders you have the ingredients for, each trip home.
 - **Settings:** only orders paying at least X gold; respects the deputy's stores reserves, so it never cooks your last Bread.
 - **Cost:** after the dumbwaiter. 15 Planks, 10 Bread, 2,500 gold.

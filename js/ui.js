@@ -35,8 +35,8 @@ let settingsOpen = false;
 import { ROOMS, makeRoom, objAt, caseAt } from './rooms.js';
 import { museumOpen, entries as museumEntries, progress as museumProgress, anyToDonate, donate, donateAll, bundles as museumBundles, bundleProgress } from './museum.js';
 import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare, rodMods, baitOf, setBait, challenge, challengeLeft, challengeText, claimChallenge, whyNotToken, buyToken } from './fishing.js';
-import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial, keeps, orders, orderCost, orderLeft, whoName, whyNotOrder, fillOrder } from './cooking.js';
-import { postsOf, postDef, nameOf as postBy, moderate, canAfford as canModerate } from './board.js';
+import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial, keeps, ORDER_MINS, orders, orderCost, orderLeft, whoName, whyNotOrder, fillOrder } from './cooking.js';
+import { postsOf, postDef, nameOf as postBy, moderate, canAfford as canModerate, WARDEN_MODES } from './board.js';
 import { MAX_BLUEPRINTS, canDraft, saveBlueprint, deleteBlueprint, planBlueprint, useBlueprint, shortText, production, stuck } from './blueprints.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
@@ -144,7 +144,7 @@ function gadgetsInTown(s) {
     if (!c.at || !hasUpgrade(s, id)) continue;
     const a = c.at, p = a.place && D.town.places.find(x => x.id === a.place), b = a.near && (s.buildings || []).find(x => x.id === a.near);
     const xy = a.tile ? a.tile : p ? [p.x + a.dx, p.y + a.dy] : b ? [b.x + (a.dx || 0), b.y + (a.dy || 0)] : null;
-    if (!xy) continue;
+    if (!xy || (p && !placeBuilt(p, s))) continue; // no gadget by a building that isn't up yet
     const key = xy.join(','), on = choreOn(s, id), was = spots.get(key);
     spots.set(key, { x: xy[0], y: xy[1], icon: c.icon, color: c.color, dim: !(on || was && !was.dim) });
   }
@@ -795,12 +795,25 @@ function choresHtml() {
     <p class="muted small">Up to ${D.farm.gamble.maxPerTrip} tries each time you get home, and only once the smith's forge is lit.</p>` : '';
   const groups = Object.entries(D.farm.gadgetGroups).map(([g, name]) => { const ids = Object.entries(C).filter(([, c]) => c.group === g).map(([id]) => id);
     return [g, `${esc(name)} <span class="muted">${ids.filter(id => hasUpgrade(s, id)).length}</span>`]; });
-  const tabs = [...groups, (hasUpgrade(s, 'chorevalet') || hasUpgrade(s, 'sellnormal')) && ['rules', 'Gear rules'], can('auto') && ['auto', 'Auto and Idle'], s.mayor && ['deputy', 'Deputy'], hasUpgrade(s, 'choreridge') && ['ridge', 'Ridge horn'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
+  const tabs = [...groups, (hasUpgrade(s, 'chorevalet') || hasUpgrade(s, 'sellnormal')) && ['rules', 'Gear rules'], can('auto') && ['auto', 'Auto and Idle'], s.mayor && ['deputy', 'Deputy'], (hasUpgrade(s, 'choreboard') || hasUpgrade(s, 'choreorders')) && ['spike', 'Board and orders'], hasUpgrade(s, 'choreridge') && ['ridge', 'Ridge horn'], route && ['route', 'Route board'], gamble && ['gamble', 'Gambling']].filter(Boolean);
   if (!tabs.some(([id]) => id === choreTab)) choreTab = groups[0][0];
   return `${tabs.length > 1 ? `<div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${choreTab === id ? 'on' : ''}" data-choretab="${id}">${name}</button>`).join('')}</div>` : ''}
     ${choreTab === 'rules' ? gearRulesHtml() + (hasUpgrade(s, 'chorevalet') ? `<h3>The clockwork valet</h3>${valetHtml()}` : '')
       : choreTab === 'auto' ? `<div class="menubox"><p class="muted small">The same settings as in the Menu. They apply to every save slot.</p>${settingRows(SETTINGS.filter(st => (st.tab || 'auto') === 'auto' && (!st.show || st.show(G.save)) && (!st.needs || can(st.needs))))}</div>`
-      : choreTab === 'deputy' ? deputyHtml() : choreTab === 'ridge' ? ridgeWatchHtml() : choreTab === 'route' ? route : choreTab === 'gamble' ? gamble : `<p class="small">Tobin's gadgets get to work each time you get home, before you see what you brought back. Switch each one on or off here.</p>${groupRows(choreTab)}`}`;
+      : choreTab === 'deputy' ? deputyHtml() : choreTab === 'spike' ? spikeHtml() : choreTab === 'ridge' ? ridgeWatchHtml() : choreTab === 'route' ? route : choreTab === 'gamble' ? gamble : `<p class="small">Tobin's gadgets get to work each time you get home, before you see what you brought back. Switch each one on or off here.</p>${groupRows(choreTab)}`}`;
+}
+
+// Settings for the board warden and the order spike.
+function spikeHtml() {
+  const s = G.save, chip = (attr, v, on, label, tip = '') => `<button class="chip ${on ? 'on' : ''}" data-${attr}="${v}" title="${esc(tip)}">${label}</button>`;
+  const W = { off: ['Leave it all to me', 'It does nothing.'], tidy: ['Tidy', 'Takes junk and grumbles down, and tells both sides of a row to sort it out. Leaves notices, and never spends your gold.'],
+    friends: ['Keep my friends', 'Like Tidy, but it backs a friend in a row and never takes down a friend\'s post. Friends are the deputy\'s list (or anyone with a standing order).'] };
+  const warden = hasUpgrade(s, 'choreboard') ? `<h3>The board warden</h3><div class="chips">${WARDEN_MODES.map(m => chip('warden', m, (s.warden || 'tidy') === m, W[m][0], W[m][1])).join('')}</div>
+    <p class="muted small">${esc(W[s.warden || 'tidy'][1])}</p>` : '<p class="muted small">Tobin can make you a board warden, to deal with the notice board while you\'re away.</p>';
+  const spike = hasUpgrade(s, 'choreorders') ? `<h3>The order spike</h3><p class="small">Sends out any of Hilde's orders you have the ingredients for, if it pays at least:</p>
+    <div class="chips">${ORDER_MINS.map(n => chip('ordermin', n, (s.orderMin || 0) === n, n ? `${n} gold` : 'Anything')).join('')}</div>
+    <p class="muted small">It never cooks below the reserves on your deputy's stores, if you've bought them.</p>` : '<p class="muted small">Tobin can make you an order spike, to fill Hilde\'s orders while you\'re away.</p>';
+  return warden + spike;
 }
 
 // The tavern: order a meal from what you've got, and keep it coming.
@@ -1080,6 +1093,7 @@ function guideHtml() {
       `Once you've decided ${D.mayor.deputy.after} pieces of business yourself, the clerk can find you a deputy. Tell them to be Generous, Fair or Stingy, or to Keep your friends happy (the people you pick, at Fond), and they'll deal with the queue each time you get home, which is handy while you're idling. They always leave you ${D.mayor.deputy.keep} gold. Add-ons at the town hall let you set how much gold and how many of each supply they leave you, and a target mood for each person.`,
       `The Townsfolk tab shows what everyone thinks of you. At ${D.mayor.fond} someone is Fond, and their perk starts: Peg's potions get cheaper, Garrick adds XP, Sabine adds gold found and so on. At ${D.mayor.devoted} the perk is bigger. At ${D.mayor.sour} or below Peg and the smith charge you more. Opinions only change through what you decide, so idling never costs you goodwill. Widow Fenwick spreads the word: when she\'s Fond, goodwill you earn with anyone else counts 1 more, and when she\'s Sour, 1 less.`,
       `Once you\'re mayor, a notice board goes up beside the job board. Townsfolk pin things on it between your trips home. Like town business, it waits for you: nothing on it costs you while you\'re away, however many runs you idle. Notices come down by themselves. Junk, grumbles and rows between two people stay until you deal with them, and how you deal with them is what pleases or annoys people.`,
+      `Two of Tobin\'s gadgets help here. The board warden deals with the notice board each trip home: Tidy takes junk and grumbles down and tells both sides of a row off, and Keep my friends also backs a friend in a row and leaves friends\' posts up. The order spike sends out Hilde\'s orders you have the ingredients for, if they pay what you ask, and never cooks below your deputy\'s reserves. Set both on the Switchboard\'s Board and orders tab.`,
     ])
     + sec('Building', [
       `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
@@ -1829,6 +1843,8 @@ $('modal').addEventListener('click', e => {
   }
   if (b.dataset.fsell) { const g = sellRare(G.save, b.dataset.fsell); writeSave(G.save); refresh(`The Fisher gives you ${g} gold for it.`); return; }
   if (b.dataset.post) { const [i, ci] = b.dataset.post.split(':').map(Number), r = moderate(G.save, i, ci); if (r) { writeSave(G.save); refresh(r.result); } return; }
+  if (b.dataset.warden) { G.save.warden = b.dataset.warden; writeSave(G.save); renderPlace(); return; }
+  if (b.dataset.ordermin != null) { G.save.orderMin = +b.dataset.ordermin; writeSave(G.save); renderPlace(); return; }
   if (b.dataset.tvtab) { tavernTab = b.dataset.tvtab; renderPlace(); return; }
   if (b.dataset.fillorder != null) { const r = fillOrder(G.save, +b.dataset.fillorder); if (r) { writeSave(G.save); const m = mealOf(r.meal);
     refresh(`Hilde sends out ${r.n} ${r.n === 1 ? m.name : m.name + 's'} to ${whoName(r.who)}. +${r.gold} gold${r.goodwill ? `, and ${whoName(r.who)} likes you a bit more` : ''}.`); } return; }
