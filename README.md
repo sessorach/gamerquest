@@ -173,6 +173,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Ridge tower paths.** Every tower kind has two paths, after Bloons TD 6, but switchable: each copy can take either or stay plain, free to change any time outside a fight (Towers tab, or under each tower while placing). Each path is a trade laid over the copy's levels, e.g. archer Longbow (+2 reach, slower) or Volley (two arrows, each weaker); bolt Heavy or Repeater; frost bell Deep freeze or Shatter; storm rod Forked or Lightning strike. Data in data/ridge.json, each tower's paths.
+
 - **Wayside shrines and the hand-play bonus.** About 1 floor in 6 has a wayside shrine (a pale blue \*). Press Enter on it and pick one of three blessings for the rest of the run, from ten (Health, crit, dodge, Armor, spell power, gold, XP, supplies, magic find, or a full heal). Auto and Idle walk past them. A run played mostly by hand (at most a fifth of actions on Auto) also brings home 15% more supplies. Data in data/boons.json.
 
 - **Museum bundles.** 21 themed bundles across the wings, after Stardew's Community Center: a room for each dungeon (its beasts and its supply heaps), plus Pond life, Prize catches, Wild waters, Lost property, Far-flung junk, the farm fair, Workshop goods, Fine goods and the Rogues' gallery of bosses. Fill one and Ottilie pays once: gold and supplies, and for some a small permanent bonus. A Bundles tab on her page shows each one's progress; the curio cart's line says when it fills one. Data in data/museum.json, bundles.

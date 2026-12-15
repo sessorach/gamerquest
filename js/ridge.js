@@ -82,6 +82,9 @@ export function upgrade(s, i) {
   pay(s, cost); c.lvl++;
   return true;
 }
+// Paths: each copy can take one of its kind's two paths, or none. Free to switch outside a fight.
+export const towerPath = c => (towerDef(c.type).paths || []).find(p => p.id === c.path) || null;
+export function setPath(s, i, id) { const c = ridgeOf(s).towers[i]; if (!c) return false; c.path = (towerDef(c.type).paths || []).some(p => p.id === id) ? id : null; return true; }
 // A copy's numbers: the base, with each level it has bought laid over the top.
 export function statsOf(c) {
   const d = towerDef(c.type), keys = ['range', 'dmg', 'every', 'slow', 'knock', 'poison', 'stun', 'aura', 'earn', 'boost'];
@@ -92,6 +95,15 @@ export function statsOf(c) {
     // Late levels just make a tower better at what it does, so an old favourite keeps up with newer kinds.
     if (L.power) { o.dmg *= L.power; o.poison *= L.power; o.aura *= 1.15; o.earn *= 1.15; o.boost && (o.boost += 0.05); o.slow && (o.slow = 1 - (1 - o.slow) / 1.15); o.stun && (o.stun += 0.5); o.knock && (o.knock += 0.5); }
     else Object.assign(o, L); }
+  // A path: a trade laid over the levels (towerDef(t).paths).
+  const P = towerPath(c);
+  if (P) {
+    for (const [k, v] of Object.entries(P.add || {})) o[k] = (o[k] || 0) + v;
+    for (const [k, v] of Object.entries(P.mul || {})) o[k] = (o[k] || 0) * v;
+    Object.assign(o, P.set || {});
+    o.range = Math.max(c.type === 'toll' && !P.set?.slow ? 0 : 1, o.range); o.every = Math.max(1, o.every);
+    o.slow = Math.min(0.9, Math.max(0, o.slow)); if (d.chain) o.chain = Math.max(1, o.chain);
+  }
   for (const k of ['dmg', 'poison']) o[k] = Math.round(o[k] * 10) / 10;
   return o;
 }
