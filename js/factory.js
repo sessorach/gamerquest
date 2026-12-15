@@ -79,7 +79,7 @@ function pushFrom(s, src, cap, stored) {
 
 // Returns { shipped gold, made: {k: n} } so the caller can sum the floors for the run summary.
 export function factoryFloor(s) {
-  const made = {}; let gold = 0;
+  const made = {}, used = {}; let gold = 0;
   const list = built(s);
   // Makers (gardens, coops...) fill their own store.
   for (const b of list) {
@@ -99,7 +99,7 @@ export function factoryFloor(s) {
       const c = F().crops[p.crop.id], gives = Object.entries(c.gives);
       if (gives.some(([k]) => k === 'gold')) continue; // the miller pays you for Golden Wheat in person
       if (total(t.out) + gives.reduce((a, [, n]) => a + n, 0) > OUT_CAP() * 2) continue;
-      for (const [k, n] of gives) put(t, 'out', k, n);
+      for (const [k, n] of gives) { put(t, 'out', k, n); made[k] = (made[k] || 0) + n; }
       const id = p.crop.id; p.crop = null; (s.farm ||= {}).harvests = (s.farm.harvests || 0) + 1;
       if (d.replant && Object.entries(c.seed).every(([k, n]) => (k === 'gold' ? s.gold : s.supplies?.[k] || 0) >= n)) {
         for (const [k, n] of Object.entries(c.seed)) { if (k === 'gold') s.gold -= n; else s.supplies[k] -= n; }
@@ -116,7 +116,7 @@ export function factoryFloor(s) {
       const outN = Object.values(c.out).reduce((a, n) => a + n, 0);
       if (!Object.entries(c.in).every(([k, n]) => (b.in?.[k] || 0) >= n) || total(b.out) + outN > OUT_CAP()) { b.prog = 1; break; }
       b.prog -= 1;
-      for (const [k, n] of Object.entries(c.in)) b.in[k] -= n;
+      for (const [k, n] of Object.entries(c.in)) { b.in[k] -= n; used[k] = (used[k] || 0) + n; }
       for (const [k, n] of Object.entries(c.out)) { put(b, 'out', k, n); made[k] = (made[k] || 0) + n; }
     }
   }
@@ -149,7 +149,10 @@ export function factoryFloor(s) {
     b.out = {};
   }
   if (gold) { s.gold += gold; (s.farm ||= {}).shipped = (s.farm.shipped || 0) + gold; }
-  return { gold, made, stored };
+  // The last 30 floors of making and using, for the Production tab.
+  const log = ((s.farm ||= {}).prod ||= []);
+  log.push({ made, used, gold }); if (log.length > 30) log.splice(0, log.length - 30);
+  return { gold, made, used, stored };
 }
 
 // ---- you, walking in ----

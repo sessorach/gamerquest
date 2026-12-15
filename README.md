@@ -172,6 +172,7 @@ full blow-by-blow is in the git history).
 - Gold sinks: roads, deeds, the enchanter, the smith and the wager box.
 
 ### Latest
+- **Field blueprints and the production overview.** Tobin's drafting table (20 Timber, 10 Planks, 800 gold, after the hoe) adds two build-mode tabs. **Plans**: 3 saved field layouts; rebuilding one takes down what doesn't match (full refund, contents to supplies) and puts up the rest, all or nothing, or says what you're short of. **Output**: made, used and net per 10 floors over the last 30 floors, shipping-bin gold, and workshops that are stuck (waiting for goods, or full).
 - **Hilde's order board.** A second tab at the tavern holds up to 3 orders from townsfolk (1-3 of one meal, due within 4-7 trips home). Hilde cooks them from your supplies; you get gold (2.5x what the ingredients would fetch in a bin, at least 40 a meal) and, as mayor, 5 goodwill with whoever ordered. A new order every 2 trips home; missed ones just come down. Numbers in `data/cooking.json` under `orders`.
 
 - **Ridge tower paths.** Every tower kind has two paths, after Bloons TD 6, but switchable: each copy can take either or stay plain, free to change any time outside a fight (Towers tab, or under each tower while placing). Each path is a trade laid over the copy's levels, e.g. archer Longbow (+2 reach, slower) or Volley (two arrows, each weaker); bolt Heavy or Repeater; frost bell Deep freeze or Shatter; storm rod Forked or Lightning strike. Data in data/ridge.json, each tower's paths.

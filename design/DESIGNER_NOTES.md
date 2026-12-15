@@ -3118,3 +3118,9 @@ The designer's list, all done:
   gold and, as mayor, goodwill with the person who ordered. Unpunishing: a
   missed order just comes down. Orders don't use table slots. Not automated
   yet; a later gadget could send out orders you have the ingredients for.
+
+- **Blueprints and production overview (designer agreed, shortlist item 8).**
+  Tobin's drafting table, cheap and early (after the hoe). 3 blueprint slots;
+  a rebuild is all or nothing and keeps matching buildings in place (crops and
+  contents intact). The Output tab is measured, not predicted: the factory
+  logs made and used each floor, kept for 30 floors.

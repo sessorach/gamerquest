@@ -1620,6 +1620,17 @@
           "gold": 60
         }
       },
+      "drafting": {
+        "group": "town",
+        "name": "Drafting table",
+        "desc": "Tobin draws up your field layouts. Save up to 3 as blueprints and he'll rebuild one for you: he takes down what doesn't fit (you get it all back) and puts up the rest, if you can pay. Also adds a Production tab to the build panel: what your fields make and use, and which buildings are stuck.",
+        "requires": "hoe",
+        "cost": {
+          "timber": 20,
+          "planks": 10,
+          "gold": 800
+        }
+      },
       "chorewheel": {
         "group": "cottage",
         "name": "Switchboard",

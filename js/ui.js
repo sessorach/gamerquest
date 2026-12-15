@@ -36,6 +36,7 @@ import { ROOMS, makeRoom, objAt, caseAt } from './rooms.js';
 import { museumOpen, entries as museumEntries, progress as museumProgress, anyToDonate, donate, donateAll, bundles as museumBundles, bundleProgress } from './museum.js';
 import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare, rodMods, baitOf, setBait, challenge, challengeLeft, challengeText, claimChallenge, whyNotToken, buyToken } from './fishing.js';
 import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial, keeps, orders, orderCost, orderLeft, whoName, whyNotOrder, fillOrder } from './cooking.js';
+import { MAX_BLUEPRINTS, canDraft, saveBlueprint, deleteBlueprint, planBlueprint, useBlueprint, shortText, production, stuck } from './blueprints.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, floorsLeft, aimed as faces, dirOf, reachOf, DIR_NAMES, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
@@ -1069,6 +1070,7 @@ function guideHtml() {
       `Most field buildings give every run a small bonus. Each Training Dummy adds 0.5% XP, each Money Changer 0.5% gold, each Scavenger's Shed 1% supplies and each Charm Seller 0.5% magic find. With Bait Pits you meet more monsters on every floor, and with Trophy Walls more elite packs. Gardens and the Herbalist brew potions every few trips home. A few one-of-a-kind buildings change how you play, like the Training Yard, which gives your benched classes some XP.`,
       `Where you put a building matters. What stands on the eight tiles around it changes how well it works: a Lantern helps anything, a Well speeds up gardens, and most bonus buildings help one other kind. Two of the same side by side work a little worse, and each copy costs more than the last, so a good field mixes things up. While you're placing one, the map shows how well it would work there.`,
       `${touchy ? 'Tap' : 'Click'} a building in build mode to move it or take it down. Moving is free, and taking one down gives back everything it cost, so you can try a layout and change your mind.`,
+      `Tobin\'s drafting table adds two tabs to build mode. Plans keeps up to 3 saved field layouts: save how your fields stand, and later Tobin puts them back that way, taking down what doesn\'t fit (a full refund) and putting up the rest, all or nothing. Output shows what your fields make and use per 10 floors, and lists any workshop that\'s stuck waiting for goods or too full to work.`,
       `Class buildings can be built up twice more. The second level costs a stack of the class's dungeon supply and some gold, and doubles the building's bonus. The third costs more, plus Relics from the Deepvault and Void Shards from the Hollow Gate. It triples the bonus, and the teacher offers the class's capstone trial.`])
     + sec('Saving', [
       `The game saves in town and when a run ends. If you close it partway through a dungeon, that run is gone, along with anything you found in it. With Tobin's travel journal, the run is saved at every flight of stairs and when you close the game, and you pick up where you left off. To switch characters or delete one, use Save slots in town.`]);
@@ -2620,8 +2622,12 @@ function buildBarHtml() {
   // Tabs by what a building does. Ones you can't build yet are left out, with a count at the end.
   const open = new Set(available(s).map(([id]) => id)), all = Object.entries(D.buildings.buildings);
   const counts = Object.fromEntries(Object.keys(BLD_GROUPS).map(g => [g, all.filter(([id, d]) => bldGroup(d) === g && open.has(id) && !atMax(s, id) && canAfford(s, id)).length]));
-  if (!BLD_GROUPS[bldTab]) bldTab = 'make';
-  const tabs = `<div class="chips tabs bldtabs">${Object.entries(BLD_GROUPS).map(([g, name]) => `<button class="chip ${bldTab === g ? 'on' : ''}" data-bldtab="${g}">${name}${counts[g] ? ` <span class="good">${counts[g]}</span>` : ''}</button>`).join('')}</div>`;
+  const extra = canDraft(s) ? { plans: 'Plans', prod: 'Output' } : {};
+  if (!BLD_GROUPS[bldTab] && !extra[bldTab]) bldTab = 'make';
+  const nStuck = canDraft(s) ? stuck(s).length : 0;
+  const tabs = `<div class="chips tabs bldtabs">${Object.entries(BLD_GROUPS).map(([g, name]) => `<button class="chip ${bldTab === g ? 'on' : ''}" data-bldtab="${g}">${name}${counts[g] ? ` <span class="good">${counts[g]}</span>` : ''}</button>`).join('')}${Object.entries(extra).map(([g, name]) => `<button class="chip ${bldTab === g ? 'on' : ''}" data-bldtab="${g}">${name}${g === 'prod' && nStuck ? ` <span class="warn" title="${nStuck} stuck">!${nStuck}</span>` : ''}</button>`).join('')}</div>`;
+  if (bldTab === 'plans') return `${head}${tabs}${blueprintsHtml()}`;
+  if (bldTab === 'prod') return `${head}${tabs}${productionHtml()}`;
   const tile = ([id, d]) => {
     const pic = iconURL(d.sprite, d.color), img = pic ? `<img src="${pic}" alt="">` : `<span class="dot" style="background:${esc(d.color)}"></span>`;
     if (!open.has(id)) return `<button class="bldtile later" disabled>${img}<b>${esc(d.name)}</b><span class="muted">${d.needs && !G.save.upgrades?.includes(d.needs) ? `Needs Tobin's ${esc(D.town.carpenter.upgrades[d.needs]?.name.toLowerCase() || d.needs)}` : `After ${esc(D.dungeons[d.requires]?.name || 'a later dungeon')}`}</span></button>`;
@@ -2632,6 +2638,33 @@ function buildBarHtml() {
   const mine = all.filter(([, d]) => bldGroup(d) === bldTab), now = mine.filter(([id]) => open.has(id)), later = mine.filter(([id]) => !open.has(id));
   return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. ${tap} one you've built to move it or take it down. The town works each time you come home from a run.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div>
     ${tabs}<p class="muted small bldabout">${BLD_ABOUT[bldTab]}</p><div class="bldlist">${now.map(tile).join('')}${later.length ? `<span class="muted small bldmore">+${later.length} more later</span>` : ''}</div>`;
+}
+
+// Tobin's drafting table: saved field layouts he rebuilds for you.
+function blueprintsHtml() {
+  const s = G.save, bps = s.blueprints || [];
+  const row = i => { const bp = bps[i];
+    if (!bp) return `<div class="quest"><b>Empty slot ${i + 1}</b> <button class="chip" data-bpsave="${i}" ${(s.buildings || []).length ? '' : 'disabled title="Build something first"'}>Save the fields as they are</button></div>`;
+    const p = planBlueprint(s, i), n = bp.items.length;
+    const plan = p.ok ? (p.down || p.up ? `Tobin would ${[p.down ? `take down ${p.down}` : '', p.up ? `put up ${p.up}` : ''].filter(Boolean).join(' and ')}${p.kept ? `, and leave ${p.kept} where they are` : ''}.` : 'Your fields already match it.')
+      : [Object.keys(p.short || {}).length ? `You're short of ${esc(shortText(p.short))}.` : '', ...(p.problems || []).map(esc)].filter(Boolean).join(' ');
+    return `<div class="quest ${p.ok && (p.down || p.up) ? 'ready' : ''}"><b>${esc(bp.name)}</b> <span class="muted small">· ${n} building${n === 1 ? '' : 's'}</span>
+      <p class="small ${p.ok ? '' : 'warn'}">${plan}</p>
+      <button class="chip" data-bpuse="${i}" ${p.ok && (p.down || p.up) ? '' : 'disabled'}>Rebuild it</button> <button class="chip" data-bpsave="${i}">Save over it</button> <button class="chip" data-bpdel="${i}">Forget it</button></div>`; };
+  return `<p class="muted small bldabout">Save how your fields are laid out, and Tobin can put them back that way later: he takes down what doesn't fit (you get it all back, and whatever was inside goes to your supplies) and puts up the rest. Handy for swapping between a farming layout and a run-bonus one.</p>
+    <div class="quests">${Array.from({ length: MAX_BLUEPRINTS }, (_, i) => row(i)).join('')}</div>`;
+}
+// What the fields make and use, per 10 floors, and which workshops are stuck.
+function productionHtml() {
+  const s = G.save, pr = production(s), st = stuck(s);
+  const name = k => D.items.consumables[k] ? D.items.consumables[k].name + 's' : supplyName(k);
+  const rows = pr.rows.map(r => { const net = Math.round((r.made - r.used) * 10) / 10;
+    return `<tr><td>${esc(name(r.k))}</td><td>${r.made || '–'}</td><td>${r.used || '–'}</td><td class="${net < 0 ? 'warn' : net > 0 ? 'good' : 'muted'}">${net > 0 ? '+' : ''}${net}</td></tr>`; }).join('');
+  return `<p class="muted small bldabout">Per 10 floors of dungeon, averaged over the last ${pr.floors || 'few'} floor${pr.floors === 1 ? '' : 's'}. "Used" is what workshops took in; a minus means a chain is eating its stock faster than it's made.</p>
+    ${pr.rows.length ? `<table class="prodtab"><tr><th></th><th>Made</th><th>Used</th><th>Net</th></tr>${rows}</table>` : '<p class="muted small">Nothing made yet. Clear some floors with things built.</p>'}
+    ${pr.gold ? `<p class="small">Shipping bins: ${pr.gold} gold per 10 floors.</p>` : ''}
+    <h3>Stuck <span class="muted">· ${st.length}</span></h3>
+    ${st.length ? `<ul class="small">${st.map(({ b, why }) => `<li><b>${esc(defOf(b.id).name)}</b> at ${b.x}, ${b.y}: ${esc(why)}</li>`).join('')}</ul>` : '<p class="muted small">Every workshop has what it needs.</p>'}`;
 }
 
 // What the map draws in build mode: where it can go, the one in your hand, and
@@ -2868,6 +2901,12 @@ $('bar').addEventListener('click', e => {
   else if (b.dataset.bldcancel) buildBack();
   else if (b.dataset.bldok) buildConfirm();
   else if (b.dataset.bldtab) { bldTab = b.dataset.bldtab; drawTown(); }
+  else if (b.dataset.bpsave != null) { const i = +b.dataset.bpsave, old = G.save.blueprints?.[i];
+    const nm = prompt('Name this layout', old?.name || `Layout ${i + 1}`); if (nm == null) return;
+    if (saveBlueprint(G.save, i, nm.trim())) refreshTown(`Saved your fields as ${G.save.blueprints[i].name}.`); }
+  else if (b.dataset.bpdel != null) { deleteBlueprint(G.save, +b.dataset.bpdel); refreshTown('Tobin rubs out the blueprint.'); }
+  else if (b.dataset.bpuse != null) { const p = useBlueprint(G.save, +b.dataset.bpuse);
+    if (p.ok) { G.town.build.pick = null; sfx('build'); refreshTown(`Tobin rebuilt your fields: ${p.down} taken down, ${p.up} put up${p.kept ? `, ${p.kept} left where they were` : ''}.`); } }
   else if (b.dataset.bldsel) { bm.sel = b.dataset.bldsel; bm.pick = null; bm.at = null; drawTown(); }
   else if (b.dataset.blddown) { const uid = +b.dataset.blddown, d = defOf(builtOne(uid).id), back = costText(refundOf(G.save, uid));
     const done = takeDown(G.save, uid);
