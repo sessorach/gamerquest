@@ -3,6 +3,7 @@
 // while you're away. Notices come down by themselves; junk, grumbles and rows
 // stay until you deal with them, and the choice is where the trade-off is. Saves keep s.board: { posts: [{ id, q, stage, since }], done }.
 import { D } from './data.js';
+import { nudge } from './mayor.js';
 
 const B = () => D.board;
 const folk = () => Object.keys(D.mayor.folk);
@@ -12,12 +13,7 @@ export { postDef };
 export const nameOf = id => D.mayor.folk[id]?.name || id;
 export const postsOf = s => (s.board?.posts || []).filter(postDef);
 
-function shift(s, changes) {
-  const my = s.mayor; if (!my) return;
-  my.opinion ||= {};
-  for (const [who, n] of Object.entries(changes || {}))
-    for (const id of who === 'all' ? folk() : [who]) if (D.mayor.folk[id]) my.opinion[id] = Math.max(-100, Math.min(100, (my.opinion[id] || 0) + n));
-}
+const shift = nudge;
 
 // Each trip home: idle costs, quarrels grow, notices fade, and maybe something new goes up.
 export function boardTrip(s, rnd = Math.random) {

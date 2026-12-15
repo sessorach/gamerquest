@@ -17,17 +17,10 @@ for you, or run out harmlessly. Trade-offs come from the choices you make.
 | Meals | Run out after their runs. The dumbwaiter can keep one going. | OK |
 | Crops, workshops | Crops wait ripe; workshops stop when full. | OK |
 | Stash | At 500 pieces Peg buys the cheapest. | OK |
-| **Mayor opinions** | **Drift 1 point a trip back towards 0, so Fond people slip and their perks stop while you idle.** | **Issue** |
-| **Pets** | **Happiness falls every 3 floors, faster with mess. The muck rake and toy box automate it.** | **Issue (mild)** |
+| Mayor opinions | No longer drift; they only move through your choices (fixed). | OK |
+| Pets | Happiness falls as you clear floors but stops at 25% (fixed); the muck rake and toy box automate care. | OK |
 
-**Proposal, opinions:** drop the per-trip drift. Opinions only move through
-your choices (business, board, orders), so a long idle leaves everyone where
-you left them. Widow Fenwick's perk (slower drift) would need a new job, say
-a cheaper deputy, or opinion gains +1.
-
-**Proposal, pets:** keep the decay (it's the point of a Tamagotchi), but floor
-happiness at 25% rather than 0 so an ignored pet still gives a little, and
-never leaves.
+Both issues above are fixed: opinions don't drift, Fenwick's perk is now word of mouth, and pets stop at 25%.
 
 ## 2. Board warden (gadget)
 - **What:** moderates the notice board on Idle, like the deputy does business.

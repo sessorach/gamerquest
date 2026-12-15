@@ -253,5 +253,7 @@
   },
   "toybox": {
     "_doc": "Toy box gadget: every pet plays with its favourite toy each trip home."
-  }
+  },
+  "joyFloor": 25,
+  "_joyFloor": "Neglect never takes a pet below this happiness, so idling a long time costs little and no pet ever leaves."
 }

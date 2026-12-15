@@ -72,7 +72,8 @@ export function petTick(s, n) {
   const before = messOf(s) >= M.bad;
   if ((s.upgrades || []).includes('chorepetclean') && s.chores?.chorepetclean !== false) { if (messOf(s) + dirt > 0) lines.push('The muck rake mucked out the pet house.'); s.petMess = 0; }
   else s.petMess = Math.min(M.full, messOf(s) + dirt);
-  for (const p of ps) { p.joy = clamp(p.joy - drop * (before || messOf(s) >= M.bad ? 2 : 1)); p.played = false; p.groomed = false; }
+  // Neglect stops at the floor: idling never costs you a pet, or all of its bonus.
+  for (const p of ps) { p.joy = Math.max(Math.min(p.joy, P().joyFloor ?? 0), clamp(p.joy - drop * (before || messOf(s) >= M.bad ? 2 : 1))); p.played = false; p.groomed = false; }
   if ((s.upgrades || []).includes('chorepetplay') && s.chores?.chorepetplay !== false) { for (const p of ps) play(s, p, p.fav); lines.push('The toy box came out: every pet played with its favourite.'); }
   if ((s.upgrades || []).includes('chorepets') && s.chores?.chorepets !== false) {
     let fed = 0, groomed = 0, hungry = 0;

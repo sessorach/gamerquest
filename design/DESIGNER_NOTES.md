@@ -3134,3 +3134,8 @@ The designer's list, all done:
 - **Idling never quietly costs you (designer rule).** Town systems either wait
   for you or run out harmlessly; the trade-off comes from how you choose. The
   notice board was changed to follow it: no per-trip costs, no boiling over.
+
+- **Idling is safe (designer agreed).** No per-trip opinion drift: opinions
+  move only through choices (business, notice board, orders). Fenwick's perk
+  became word of mouth (+1 / -1 on goodwill you earn with others). Pet
+  happiness has a floor of 25 under neglect. Drafts doc idle audit updated.

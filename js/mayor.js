@@ -38,12 +38,26 @@ export function mood(o) {
 // How the whole town feels: the average of everyone's opinion.
 export const townMood = s => Math.round(folkIds().reduce((t, id) => t + opinion(s, id), 0) / folkIds().length);
 
+// Widow Fenwick spreads word: when she's Fond, every goodwill you earn with
+// someone else counts 1 more; when she's Sour, 1 less.
+export function gossip(s, id, n) {
+  if (id === 'fenwick' || n <= 0) return n;
+  const g = opinion(s, 'fenwick');
+  return g >= M().fond ? n + 1 : g <= M().sour ? Math.max(0, n - 1) : n;
+}
+// Change someone's opinion of you ('all' for everyone), after Fenwick's word.
+export function nudge(s, changes) {
+  if (!s.mayor) return;
+  s.mayor.opinion ||= {};
+  for (const [who, n] of Object.entries(changes || {}))
+    for (const id of who === 'all' ? folkIds() : [who]) if (M().folk[id]) s.mayor.opinion[id] = Math.max(-100, Math.min(100, opinion(s, id) + gossip(s, id, n)));
+}
 function shift(s, changes) {
   const out = [];
   for (const [who, n] of Object.entries(changes || {})) {
     for (const id of who === 'all' ? folkIds() : [who]) {
       if (!M().folk[id]) continue;
-      s.mayor.opinion[id] = Math.max(-100, Math.min(100, opinion(s, id) + n));
+      s.mayor.opinion[id] = Math.max(-100, Math.min(100, opinion(s, id) + gossip(s, id, n)));
     }
     out.push([who, n]);
   }
@@ -91,19 +105,16 @@ function pickEvent(s, rnd = Math.random) {
 export { pickEvent };
 export const queueOf = s => s.mayor?.queue || [];
 
-// Each trip home: opinions drift back towards nothing, and a new piece of
-// business joins the queue when it's due. Nothing is ever decided without you,
+// Each trip home: a new piece of business joins the queue when it's due.
+// Opinions don't fade: idling never costs you goodwill. Nothing is ever decided without you,
 // unless you've hired a deputy and told them to.
 export function mayorTrip(s) {
   const lines = [], n = nominate(s);
   if (n) lines.push(n);
   if (!s.mayor) return lines;
-  const t = s.trips || 0, my = s.mayor, gossip = opinion(s, 'fenwick');
+  const t = s.trips || 0, my = s.mayor;
   my.queue ||= [];
   if (my.event) { my.queue.push(my.event); delete my.event; } // saves from before the queue
-  // Widow Fenwick sets the tone: when she likes you, opinions fade half as fast; when she's sour, twice as fast.
-  const drift = gossip >= M().fond ? (t % 2 ? M().drift : 0) : gossip <= M().sour ? M().drift * 2 : M().drift;
-  if (!n) for (const id of folkIds()) { const o = opinion(s, id); if (o) my.opinion[id] = o > 0 ? Math.max(0, o - drift) : Math.min(0, o + drift); }
   // Follow-ups from earlier choices arrive when they're due, as long as there's room on the desk.
   for (const f of [...(my.pending || [])]) {
     if (t < f.at || my.queue.length >= M().queueMax) continue;
@@ -270,6 +281,6 @@ export function perkText(id) {
   if (p.price === 'gamble') return `Fond: the smith's tries ${pct(p.fond)} cheaper (${pct(p.devoted)} if devoted). Sour: ${pct(p.sour)} dearer.`;
   if (p.mealRuns) return `Fond: meals last ${p.fond} more run (${p.devoted} if devoted).`;
   if (p.tokens) return `Fond: ${p.fond} more Fisher's Token for each challenge (${p.devoted} if devoted).`;
-  if (p.gossip) return 'Fond: everyone\'s opinion of you fades half as fast. Sour: twice as fast.';
+  if (p.gossip) return 'Fond: goodwill you earn with anyone else counts 1 more. Sour: 1 less.';
   return `Fond: +${pct(p.fond)} ${STAT_WORDS[p.stat]} (+${pct(p.devoted)} if devoted).`;
 }

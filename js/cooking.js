@@ -4,7 +4,7 @@
 // ingredients. One meal at a time, two once Tobin builds the kitchen.
 // Saves keep s.meals: [{ id, runs }], and s.mealKeep: { id: true }.
 import { D } from './data.js';
-import { mealBonus } from './mayor.js';
+import { mealBonus, nudge } from './mayor.js';
 
 const C = () => D.cooking;
 const has = (s, id) => !!s.upgrades?.includes(id);
@@ -163,9 +163,8 @@ export function fillOrder(s, i) {
   pay(s, orderCost(o)); s.gold += o.gold;
   let goodwill = 0;
   if (s.mayor && D.mayor?.folk?.[o.who]) {
-    goodwill = OR().goodwill;
-    s.mayor.opinion = s.mayor.opinion || {};
-    s.mayor.opinion[o.who] = Math.min(100, (s.mayor.opinion[o.who] || 0) + goodwill);
+    const before = s.mayor.opinion?.[o.who] || 0;
+    nudge(s, { [o.who]: OR().goodwill }); goodwill = (s.mayor.opinion[o.who] || 0) - before;
   }
   s.orders.splice(i, 1); s.ordersDone = (s.ordersDone || 0) + 1;
   return { ...o, goodwill };
