@@ -36,6 +36,7 @@ import { ROOMS, makeRoom, objAt, caseAt } from './rooms.js';
 import { museumOpen, entries as museumEntries, progress as museumProgress, anyToDonate, donate, donateAll, bundles as museumBundles, bundleProgress } from './museum.js';
 import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare, rodMods, baitOf, setBait, challenge, challengeLeft, challengeText, claimChallenge, whyNotToken, buyToken } from './fishing.js';
 import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial, keeps, ORDER_MINS, orders, orderCost, orderLeft, whoName, whyNotOrder, fillOrder } from './cooking.js';
+import { queueOf as settlerQueue, residentsOf, applicant, claimsOf, canAsk, askAround, admit, turnAway, askToLeave, roomFor } from './settlers.js';
 import { postsOf, postDef, nameOf as postBy, moderate, canAfford as canModerate, WARDEN_MODES } from './board.js';
 import { MAX_BLUEPRINTS, canDraft, saveBlueprint, deleteBlueprint, planBlueprint, useBlueprint, shortText, production, stuck } from './blueprints.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
@@ -601,11 +602,32 @@ function deputyHtml() {
         <button data-hiredep="1" ${why ? `disabled title="${esc(why)}"` : ''}>Hire</button>${why ? `<p class="muted small">${esc(why)}</p>` : ''}</div>`;
 }
 
+// Settlers: dossiers to read, Fenwick to ask, and a roster of who's moved in.
+function settlersHtml() {
+  const s = G.save, T = D.settlers, q = settlerQueue(s), rs = residentsOf(s), room = roomFor(s);
+  const perk = run => Object.entries(run).map(([k, v]) => runText(k, v)).join(', ');
+  const dossier = (x, i) => { const a = applicant(x.id), [c1, c2] = claimsOf(x);
+    const check = x.checked == null ? (canAsk(s) ? `<button class="chip" data-stask="${i}">Ask Widow Fenwick</button>` : '<span class="muted small">Widow Fenwick won\'t help while she\'s Sour with you.</span>')
+      : x.checked ? '<span class="good small">Fenwick: "It all checks out."</span>' : `<span class="bad small">Fenwick: "That second one? Never happened."</span>`;
+    return `<div class="quest"><b>${esc(a.name)}</b> <span class="muted small">· ${esc(a.trade)} · applied trip ${x.since}</span>
+      <p class="small"><i>${esc(a.quirk)}</i></p>
+      <ul class="small"><li>${esc(c1)}</li><li>${esc(c2)}</li></ul>
+      <p class="small good">Would bring: ${esc(perk(a.run))}</p>
+      <div>${check} <button class="chip" data-stin="${i}" ${room ? '' : `disabled title="Every home's taken. Ask someone to leave first."`}>Let them in</button> <button class="chip" data-staway="${i}">Turn them away</button></div></div>`; };
+  const resident = r => { const a = applicant(r.id), bad = r.lie && r.found;
+    return `<div class="row small"><b>${esc(a.name)}</b>&nbsp;<span class="muted">${esc(a.trade)}, since trip ${r.since}</span>&nbsp;<span class="${bad ? 'bad' : 'good'}">${esc(perk(bad ? a.trouble : a.run))}${bad ? ' (made up their papers)' : ''}</span>&nbsp;<button class="chip" data-stleave="${esc(r.id)}">Ask them to leave</button></div>`; };
+  return `<p class="small">People ask to move to Millbrook every ${T.every} trips home. Read the dossier: sometimes the second claim is made up, and a liar brings trouble instead of their trade. Widow Fenwick will tell you if it checks out. Applications wait for you, and anyone you turn away or send off can apply again later.</p>
+    <h3>Applications <span class="muted">· ${q.length} of ${T.queueMax}</span></h3>
+    ${q.length ? `<div class="quests">${q.map(dossier).join('')}</div>` : '<p class="muted small">Nobody waiting. Someone new asks every few trips home.</p>'}
+    <h3>Residents <span class="muted">· ${rs.length} of ${T.homes} homes</span></h3>
+    ${rs.length ? rs.map(resident).join('') : '<p class="muted small">Nobody new has moved in yet.</p>'}`;
+}
+
 function townhallHtml() {
   const s = G.save, my = s.mayor, M = D.mayor;
   if (!my) return '<p class="muted">The clerk looks up, then back down. You\'re not the mayor.</p>';
   const queue = queueOf(s), dep = M.deputy;
-  const tabs = [['business', `Business${queue.length ? ` (${queue.length})` : ''}`], ['folk', 'Townsfolk'], ['deputy', 'Deputy'], ['ledger', 'Ledger']];
+  const tabs = [['business', `Business${queue.length ? ` (${queue.length})` : ''}`], ['folk', 'Townsfolk'], ['settlers', `Settlers${settlerQueue(s).length ? ` (${settlerQueue(s).length})` : ''}`], ['deputy', 'Deputy'], ['ledger', 'Ledger']];
   const who = k => k === 'all' ? 'everyone' : M.folk[k]?.name || k;
   const opText = o => Object.entries(o || {}).map(([k, n]) => `<span class="${n > 0 ? 'good' : 'bad'}">${esc(who(k))} ${n > 0 ? '+' : ''}${n}</span>`).join(', ');
   let body = '';
@@ -626,6 +648,8 @@ function townhallHtml() {
     }).join('') : '<p class="muted">Nothing on the desk.</p>');
     const brewing = (my.pending || []).map(f => eventDef(f.id)?.brewing).filter(Boolean);
     if (brewing.length) body += `<h3>Brewing</h3><ul class="brewing">${brewing.map(b => `<li class="small">${esc(b)}</li>`).join('')}</ul>`;
+  } else if (mayorTab === 'settlers') {
+    body = settlersHtml();
   } else if (mayorTab === 'deputy') {
     body = deputyHtml();
   } else if (mayorTab === 'folk') {
@@ -1088,6 +1112,7 @@ function guideHtml() {
       `There are four maps, with room for 6, 10, 15 and 20 towers, and each has forty levels: ten open with each dungeon you clear further on, and each map has its own ten raids: armour, sneaks, flyers, healers, a stampede packed nose to tail, a level with fewer pads to use, one where only a few can get through. You hold them in order, and only the tenth pays the new supply, so you can't stumble into it with one lucky layout. Higher levels and need towers upgraded with supplies from much later dungeons. Losing costs nothing, and every wave you survive pays a little. Holding a level, and holding it with nothing through, each pay a bonus the first time. Each map's last level ends with a boss (marked ☠) that only certain towers can deal with, and letting it through loses the fight. Tobin's Ridge horn, a gadget for your switchboard, sends a lookout to hold one map at your best level for you, paying out every 10 floors you clear.`,
       `Every kind of tower has two paths, such as the archer's Longbow (more reach, a little slower) or Volley (two arrows a shot, each weaker). Each copy can take one path or stay plain, and you can switch it for free any time you're not in a fight: on the Towers tab, or under each tower while you're placing them. Paths are trades, so the right one depends on the level.`])
     + sec('Being mayor', [
+      `<b>Settlers.</b> Newcomers apply to move in every few trips home. Read their dossier on the town hall's Settlers tab, ask Widow Fenwick if their story checks out, then let them in or turn them away. Each brings a small bonus, unless they lied. Nothing expires, and anyone you send off can apply again.`,
       `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
       `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is drawn at random, but what's going on in town tips the draw: people who are sore with you make more trouble, a glum town brings town-wide business, a full purse brings people asking for money, and a pile of any supply brings people who've heard you have it. The clerk says why each piece turned up. Business comes round again, and some choices come back later as follow-ups (the town hall marks which, and lists what's brewing), and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
       `Once you've decided ${D.mayor.deputy.after} pieces of business yourself, the clerk can find you a deputy. Tell them to be Generous, Fair or Stingy, or to Keep your friends happy (the people you pick, at Fond), and they'll deal with the queue each time you get home, which is handy while you're idling. They always leave you ${D.mayor.deputy.keep} gold. Add-ons at the town hall let you set how much gold and how many of each supply they leave you, and a target mood for each person.`,
@@ -1796,6 +1821,10 @@ $('modal').addEventListener('click', e => {
   }
   if (b.dataset.rgbuymap) { if (rgBuyMap(G.save, rgMapDef(b.dataset.rgbuymap))) { writeSave(G.save); refresh(`${rgMapDef(b.dataset.rgbuymap).name} is open.`); } return; }
   if (b.dataset.rgwmap) { rgOf(G.save).watchMap = b.dataset.rgwmap; writeSave(G.save); refresh(); return; }
+  if (b.dataset.stask != null) { const r = askAround(G.save, +b.dataset.stask); if (r != null) { writeSave(G.save); refresh(r ? 'Widow Fenwick says it all checks out.' : 'Widow Fenwick says the second claim never happened.'); } return; }
+  if (b.dataset.stin != null) { const a = admit(G.save, +b.dataset.stin); if (a) { writeSave(G.save); refresh(`${a.name} moves in.`); } return; }
+  if (b.dataset.staway != null) { const a = turnAway(G.save, +b.dataset.staway); if (a) { writeSave(G.save); refresh(`You turn ${a.name} away. They might try again later.`); } return; }
+  if (b.dataset.stleave) { const a = askToLeave(G.save, b.dataset.stleave); if (a) { writeSave(G.save); refresh(`${a.name} packs up and leaves.`); } return; }
   if (b.dataset.mytab) { mayorTab = b.dataset.mytab; renderPlace(); return; }
   if (b.dataset.decide) { const [qi, i] = b.dataset.decide.split(':').map(Number), r = mayorDecide(G.save, i, qi); if (r) { writeSave(G.save); sfx('coins'); refresh(r); } return; }
   if (b.dataset.hiredep) { if (hireDeputy(G.save)) { writeSave(G.save); sfx('coins'); refresh('The deputy takes the desk by the door and sharpens three pencils.'); } return; }

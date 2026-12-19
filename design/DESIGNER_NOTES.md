@@ -3144,3 +3144,5 @@ The designer's list, all done:
   The warden never spends gold (a row whose only both-sides answer costs gold
   is left for you). Friends come from the deputy's list or standing orders.
   The spike keeps the deputy's store reserves.
+
+- **Settler dossiers (built, MVP).** Applicants queue like business (max 3, one every 4 trips), never expire, so idling is safe. 4 homes. About 3 in 10 lie in their second claim; Fenwick checks it unless she's Sour. A liar is found out after 3 trips and gives their `trouble` instead of their `run`. Turned-away or departed settlers can reapply after 6 trips. Not yet: settlers walking in town, or existing townsfolk arriving this way. Data in `data/settlers.json`.

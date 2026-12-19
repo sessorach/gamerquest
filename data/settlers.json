@@ -1,0 +1,249 @@
+{
+  "note": "Settlers, once you're mayor. Every 'every' trips home a new applicant asks to move in, until 'queueMax' are waiting; applications wait for you and never expire. Each dossier has two claims; with chance 'lieChance' the second is a lie ('lie' text), and a liar brings 'trouble' instead of 'run'. Ask Widow Fenwick (free, once per applicant, unless she's Sour) and she says whether it all checks out. Let them in (up to 'homes' residents) or turn them away; you can ask a resident to leave from the roster. Anyone turned away or sent off can apply again later. A liar is found out 'foundOut' trips after moving in.",
+  "every": 4,
+  "queueMax": 3,
+  "homes": 4,
+  "lieChance": 0.3,
+  "foundOut": 3,
+  "applicants": [
+    {
+      "id": "bram",
+      "name": "Bram Oakes",
+      "trade": "cooper",
+      "run": {
+        "supplyFind": 0.02
+      },
+      "quirk": "Talks to his barrels. Says they listen better than people.",
+      "claims": [
+        "Made barrels for the Greyvein miners for ten years.",
+        "Has his own tools."
+      ],
+      "lie": "Made barrels for the King's own cellar.",
+      "trouble": {
+        "supplyFind": -0.01
+      }
+    },
+    {
+      "id": "ysolde",
+      "name": "Ysolde Marsh",
+      "trade": "herbalist",
+      "run": {
+        "hpPct": 0.02
+      },
+      "quirk": "Smells strongly of mint. On purpose.",
+      "claims": [
+        "Trained under the chapel sisters at Fenbridge.",
+        "Can set a bone."
+      ],
+      "lie": "Cured the Duke of a curse, once.",
+      "trouble": {
+        "hpPct": -0.01
+      }
+    },
+    {
+      "id": "corwin",
+      "name": "Corwin Ashby",
+      "trade": "retired soldier",
+      "run": {
+        "crit": 0.005
+      },
+      "quirk": "Salutes the Guard Captain. The Captain hasn't asked him to.",
+      "claims": [
+        "Served twelve years on the border.",
+        "Still has his pension letter."
+      ],
+      "lie": "Was a captain himself. Of something.",
+      "trouble": {
+        "crit": -0.003
+      }
+    },
+    {
+      "id": "nell",
+      "name": "Nell Hatchard",
+      "trade": "tutor",
+      "run": {
+        "xpFind": 0.02
+      },
+      "quirk": "Corrects your grammar on the form. In red.",
+      "claims": [
+        "Taught letters to the Fenbridge children.",
+        "Has three references."
+      ],
+      "lie": "Wrote half the books in the library.",
+      "trouble": {
+        "xpFind": -0.01
+      }
+    },
+    {
+      "id": "odo",
+      "name": "Odo Pell",
+      "trade": "pedlar",
+      "run": {
+        "goldFind": 0.02
+      },
+      "quirk": "Has never once paid full price for anything.",
+      "claims": [
+        "Walks the forest road twice a year.",
+        "Sabine knows him."
+      ],
+      "lie": "Sabine owes him money. A lot of it.",
+      "trouble": {
+        "goldFind": -0.01
+      }
+    },
+    {
+      "id": "maud",
+      "name": "Maud Fairweather",
+      "trade": "beekeeper",
+      "run": {
+        "supplyFind": 0.015
+      },
+      "quirk": "Wears the veil indoors. Just in case.",
+      "claims": [
+        "Kept bees at Thornwick for twenty years.",
+        "Brings three hives."
+      ],
+      "lie": "Her bees once fought off a bear.",
+      "trouble": {
+        "supplyFind": -0.01
+      }
+    },
+    {
+      "id": "jory",
+      "name": "Jory Quill",
+      "trade": "tinker",
+      "run": {
+        "magicFind": 0.02
+      },
+      "quirk": "Takes your quill apart while you're still writing with it.",
+      "claims": [
+        "Mends pots and locks.",
+        "Learned from Tobin's old master."
+      ],
+      "lie": "Built the clock in the county tower.",
+      "trouble": {
+        "magicFind": -0.01
+      }
+    },
+    {
+      "id": "wynn",
+      "name": "Wynn Gale",
+      "trade": "shepherd",
+      "run": {
+        "dodge": 0.005
+      },
+      "quirk": "Whistles at everything. The sheep come. So do the dogs.",
+      "claims": [
+        "Lost her flock to wolves up north.",
+        "Marla has met her."
+      ],
+      "lie": "Has never lost a single sheep in her life.",
+      "trouble": {
+        "dodge": -0.003
+      }
+    },
+    {
+      "id": "ansel",
+      "name": "Brother Ansel",
+      "trade": "wandering friar",
+      "run": {
+        "xpFind": 0.015
+      },
+      "quirk": "Blesses the inkpot before he signs.",
+      "claims": [
+        "Walked from the abbey at Coldwater.",
+        "Agnes wrote to his abbot."
+      ],
+      "lie": "Has a letter from the Bishop. Somewhere.",
+      "trouble": {
+        "xpFind": -0.01
+      }
+    },
+    {
+      "id": "tamsin",
+      "name": "Tamsin Rook",
+      "trade": "locksmith",
+      "run": {
+        "goldFind": 0.015
+      },
+      "quirk": "Can't walk past a lock without looking at it.",
+      "claims": [
+        "Apprenticed in the city for six years.",
+        "Has her papers from the guild."
+      ],
+      "lie": "Has never picked a lock that wasn't hers.",
+      "trouble": {
+        "goldFind": -0.01
+      }
+    },
+    {
+      "id": "gideon",
+      "name": "Gideon Hale",
+      "trade": "gravedigger",
+      "run": {
+        "magicFind": 0.015
+      },
+      "quirk": "Very cheerful. Unsettlingly so.",
+      "claims": [
+        "Kept the Fenbridge churchyard tidy for years.",
+        "Agnes knows the parish."
+      ],
+      "lie": "Has never once found anything valuable in a grave.",
+      "trouble": {
+        "magicFind": -0.01
+      }
+    },
+    {
+      "id": "liesl",
+      "name": "Liesl Brandt",
+      "trade": "brewer",
+      "run": {
+        "hpPct": 0.015
+      },
+      "quirk": "Brought a sample. The clerk has had two.",
+      "claims": [
+        "Brewed for the Leaky Kettle before it shut.",
+        "Hilde will remember her."
+      ],
+      "lie": "Her ale has won prizes in three counties.",
+      "trouble": {
+        "hpPct": -0.01
+      }
+    },
+    {
+      "id": "piers",
+      "name": "Piers Mallory",
+      "trade": "dog trainer",
+      "run": {
+        "crit": 0.004
+      },
+      "quirk": "Arrived with four dogs. Says he only has two.",
+      "claims": [
+        "Trained the county hounds.",
+        "His dogs are very well behaved."
+      ],
+      "lie": "His dogs can count.",
+      "trouble": {
+        "crit": -0.003
+      }
+    },
+    {
+      "id": "rosalind",
+      "name": "Rosalind Vane",
+      "trade": "cartographer",
+      "run": {
+        "supplyFind": 0.015,
+        "xpFind": 0.005
+      },
+      "quirk": "Has drawn a map of the clerk's desk.",
+      "claims": [
+        "Mapped the roads for the county.",
+        "Has been down the Warren, with a lantern."
+      ],
+      "lie": "Has mapped the Hollow Gate. All of it.",
+      "trouble": {
+        "supplyFind": -0.01
+      }
+    }
+  ]
+}

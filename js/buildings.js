@@ -9,6 +9,7 @@ import { mealEffects, mealTrip } from './cooking.js';
 import { museumEffects } from './museum.js';
 import { mayorStats, mayorTrip } from './mayor.js';
 import { boardTrip } from './board.js';
+import { settlersTrip, settlerEffects } from './settlers.js';
 import { petEffects } from './pets.js';
 
 const B = () => D.buildings;
@@ -174,6 +175,7 @@ export function townEffects(s) {
   add(museumEffects(s)); // filled wings at the museum
   add(mayorStats(s)); // townsfolk who like their mayor
   add(petEffects(s)); // happy pets, a tiny bit each
+  add(settlerEffects(s)); // settlers who moved in
   return e;
 }
 
@@ -259,6 +261,7 @@ export function townTrip(s) {
   lines.push(...mealTrip(s));
   lines.push(...mayorTrip(s));
   lines.push(...boardTrip(s));
+  lines.push(...settlersTrip(s));
   return lines;
 }
 

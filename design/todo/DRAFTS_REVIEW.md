@@ -33,7 +33,7 @@ Both issues above are fixed: opinions don't drift, Fenwick's perk is now word of
 - **Settings:** only orders paying at least X gold; respects the deputy's stores reserves, so it never cooks your last Bread.
 - **Cost:** after the dumbwaiter. 15 Planks, 10 Bread, 2,500 gold.
 
-## 4. Settler dossiers
+## 4. Settler dossiers (BUILT)
 - **What:** Millbrook starts with fewer people; newcomers apply to move in, each with a short dossier (trade, what they'd bring, a quirk, sometimes a claim you can check).
 - **Choices:** let them in or turn them away. Residents get an opinion meter, a small perk and a few board posts and business events of their own.
 - **Roster:** lists residents and applicants; you can ask someone to leave. Anyone turned away or sent off can apply again later.
