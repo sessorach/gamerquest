@@ -3150,3 +3150,5 @@ The designer's list, all done:
 - **Chute Fork and hand-play line (built).** The fork (id `splitter`) is a chute with `split`: one thing at a time, alternating left then right, never straight on; if one side is full or missing, everything goes to the other. The run summary now says "Played by hand" when the supply bonus applied.
 
 - **Settlers in town (built).** Residents appear as townsfolk with a tinted settler sprite, at one of four spots (`spots` in data/settlers.json), and take a random step about a third of the time you move, staying within `roam` (3) tiles. They never step onto you or anyone else. Liars who've been found out open with a sheepish line.
+
+- **Settler sprites.** Settlers reuse a townsperson's sprite picked for their trade (cooper uses Tobin's, soldier the Captain's, brewer Hilde's and so on), recoloured. Sprites are one-colour silhouettes tinted at draw time, so the 23 existing ones cover all 14 settlers; each colour is kept clearly apart from the original's.
