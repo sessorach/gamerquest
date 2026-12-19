@@ -172,6 +172,7 @@ full blow-by-blow is in the git history).
 - Gold sinks: roads, deeds, the enchanter, the smith and the wager box.
 
 ### Latest
+- **Consolidation pass.** A "New:" banner the first time each part of town opens, and the town hint leads with what to aim for next. The guide only covers what you've opened. Tests now live in `tests/` (`tests/run.sh`). Small voice fixes and dead code removed.
 - **Settlers walk in town.** Each resident you let in stands near a spot of their own and wanders a few tiles from it as you walk about. Bump into one to chat; one who lied about their papers admits it.
 - **Chute Fork** (6 Timber, 2 Planks): a chute that sends goods out to its left and right in turn, so one line feeds two workshops. Pair it with Hopper filters to sort. **Hand-play line:** the run summary now says when a run counted as played by hand and earned the supply bonus.
 - **Settler dossiers.** Once you're mayor, someone asks to move to Millbrook every 4 trips home. Read their dossier, ask Widow Fenwick whether the second claim is true, then let them in or turn them away. Up to 4 homes; each resident brings a small run bonus, or a small minus if they lied and get found out. Applications wait; anyone turned away or asked to leave can apply again later. Town hall, Settlers tab.

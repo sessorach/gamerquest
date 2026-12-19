@@ -3152,3 +3152,5 @@ The designer's list, all done:
 - **Settlers in town (built).** Residents appear as townsfolk with a tinted settler sprite, at one of four spots (`spots` in data/settlers.json), and take a random step about a third of the time you move, staying within `roam` (3) tiles. They never step onto you or anyone else. Liars who've been found out open with a sheepish line.
 
 - **Settler sprites.** Settlers reuse a townsperson's sprite picked for their trade (cooper uses Tobin's, soldier the Captain's, brewer Hilde's and so on), recoloured. Sprites are one-colour silhouettes tinted at draw time, so the 23 existing ones cover all 14 settlers; each colour is kept clearly apart from the original's.
+
+- **Consolidation (2026-12-19).** Each system announces itself once with a "New:" banner when it opens (NEWS in ui.js; saves that already had a system skip its banner). The town hint leads with "Next:": the first job, then the first uncleared dungeon or Tobin's road to it. The guide hides sections and paragraphs for systems not yet open, so it grows with the game instead of front-loading everything.
