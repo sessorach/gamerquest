@@ -3146,3 +3146,5 @@ The designer's list, all done:
   The spike keeps the deputy's store reserves.
 
 - **Settler dossiers (built, MVP).** Applicants queue like business (max 3, one every 4 trips), never expire, so idling is safe. 4 homes. About 3 in 10 lie in their second claim; Fenwick checks it unless she's Sour. A liar is found out after 3 trips and gives their `trouble` instead of their `run`. Turned-away or departed settlers can reapply after 6 trips. Not yet: settlers walking in town, or existing townsfolk arriving this way. Data in `data/settlers.json`.
+
+- **Chute Fork and hand-play line (built).** The fork (id `splitter`) is a chute with `split`: one thing at a time, alternating left then right, never straight on; if one side is full or missing, everything goes to the other. The run summary now says "Played by hand" when the supply bonus applied.

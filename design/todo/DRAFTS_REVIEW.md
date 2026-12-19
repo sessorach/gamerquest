@@ -40,11 +40,11 @@ Both issues above are fixed: opinions don't drift, Fenwick's perk is now word of
 - **Idle-safe:** applicants wait in a queue like business (up to 3); nothing expires.
 - **First pass:** 12 new applicants, plus 4 current townsfolk who'd arrive this way on a new save (Sabine, Pip, Widow Fenwick, Agnes).
 
-## 5. Chute splitter
+## 5. Chute splitter (BUILT)
 - **What:** a Wooden Chute piece that sends goods alternately left and right. With the Hopper's carry filter, enough for sorting lines without new rules.
 - **Cost:** 4 Planks, 2 Ingots.
 
-## 6. Hand-play bonus in the run summary
+## 6. Hand-play bonus in the run summary (BUILT)
 - **What:** the summary says "Played by hand: monsters dropped 15% more supplies", so the bonus is visible.
 
 ## Not drafted

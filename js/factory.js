@@ -75,6 +75,24 @@ function pushFrom(s, src, cap, stored) {
   return moved;
 }
 
+// A Chute Fork: one thing at a time, out to its left, then its right, then its left again.
+export const sides = (s, b) => [3, 1].map(t => { const [dx, dy] = DIRS[(dirOf(b) + t) % 4]; return at(s, b.x + dx, b.y + dy); });
+function splitFrom(s, src, cap, stored) {
+  if (src.hold) return 0;
+  const outs = sides(s, src); let moved = 0, misses = 0;
+  while (moved < cap && total(src.out) && misses < 2) {
+    const t = outs[src.flip ? 1 : 0]; src.flip = !src.flip;
+    const k = t && takes(t) && Object.keys(src.out).find(k => room(s, t, k) > 0);
+    if (!k) { misses++; continue; }
+    misses = 0; takeOut(src, k, 1); moved++;
+    const td = defOf(t.id);
+    if (td.converts) put(t, 'in', k, 1);
+    else if (td.store) { toSupplies(s, k, 1); if (stored) stored[k] = (stored[k] || 0) + 1; }
+    else put(t, 'out', k, 1);
+  }
+  return moved;
+}
+
 // ---- one floor passes ----
 
 // Returns { shipped gold, made: {k: n} } so the caller can sum the floors for the run summary.
@@ -124,7 +142,7 @@ export function factoryFloor(s) {
   const stored = {};
   for (const b of list) { const d = defOf(b.id); if ((d.makes || d.converts || d.thresher) && total(b.out)) pushFrom(s, b, PUSH(d), stored); }
   // Wooden Chutes (id belt) slide on what's in them. They never pull: something has to put goods into them.
-  for (const b of list) { const d = defOf(b.id); if (d.belt && total(b.out)) pushFrom(s, b, d.belt, stored); }
+  for (const b of list) { const d = defOf(b.id); if (d.belt && total(b.out)) d.split ? splitFrom(s, b, d.belt, stored) : pushFrom(s, b, d.belt, stored); }
   // Hoppers pass on what they hold, then take from the building behind them (a crate,
   // a crab pot, anything with goods waiting). One step a floor, like a belt.
   for (const h of list.filter(b => defOf(b.id).hopper)) {

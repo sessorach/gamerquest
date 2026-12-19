@@ -211,6 +211,7 @@ export function reachOf(id, x, y, dir = 1) {
   const d = defOf(id), ring8 = ring(x, y), [dx, dy] = DIRS[dir];
   if (d.thresher) return { pick: ring8.filter(([ax, ay]) => !(ax === x + dx && ay === y + dy)), to: [[x + dx, y + dy]] };
   if (d.hopper) { const r = d.reach || 1; return { from: [[x - dx * r, y - dy * r]], to: [[x + dx * r, y + dy * r]] }; }
+  if (d.split) return { to: [3, 1].map(t => { const [ax, ay] = DIRS[(dir + t) % 4]; return [x + ax, y + ay]; }) };
   if (d.belt) return { to: [[x + dx, y + dy]] };
   if (d.converts || d.makes) return { to: [[x + dx, y + dy]], ...(d.boosts ? { help: ring8 } : {}) };
   if (d.boosts) return { help: ring8 };
