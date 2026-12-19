@@ -40,7 +40,7 @@ import { queueOf as settlerQueue, residentsOf, applicant, claimsOf, canAsk, askA
 import { postsOf, postDef, nameOf as postBy, moderate, canAfford as canModerate, WARDEN_MODES } from './board.js';
 import { MAX_BLUEPRINTS, canDraft, saveBlueprint, deleteBlueprint, planBlueprint, useBlueprint, shortText, production, stuck } from './blueprints.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
-import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt } from './town.js';
+import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt, wander } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, floorsLeft, aimed as faces, dirOf, reachOf, DIR_NAMES, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename, petName, petColor, rareOf as petRare, messOf as petMess, muckOut as petMuck } from './pets.js';
@@ -284,7 +284,7 @@ function townMove(dx, dy) {
   else if (f?.fisher && hasRod(G.save)) { challenge(G.save); t.say = { x: f.x, y: f.y, name: f.name, text: fisherLine(t, f) }; openPlace({ id: 'fisher', name: 'The Fisher', blurb: 'An old man on an upturned bucket, who has been fishing this pond since before the town had a name.' }); }
   else if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
   else if (t.rows[y]?.[x] === '~') castAt(t, x, y);
-  else if (townWalkable(t, x, y)) t.p = { x, y };
+  else if (townWalkable(t, x, y)) { t.p = { x, y }; wander(t); }
   drawTown();
 }
 
@@ -1822,9 +1822,9 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.rgbuymap) { if (rgBuyMap(G.save, rgMapDef(b.dataset.rgbuymap))) { writeSave(G.save); refresh(`${rgMapDef(b.dataset.rgbuymap).name} is open.`); } return; }
   if (b.dataset.rgwmap) { rgOf(G.save).watchMap = b.dataset.rgwmap; writeSave(G.save); refresh(); return; }
   if (b.dataset.stask != null) { const r = askAround(G.save, +b.dataset.stask); if (r != null) { writeSave(G.save); refresh(r ? 'Widow Fenwick says it all checks out.' : 'Widow Fenwick says the second claim never happened.'); } return; }
-  if (b.dataset.stin != null) { const a = admit(G.save, +b.dataset.stin); if (a) { writeSave(G.save); refresh(`${a.name} moves in.`); } return; }
+  if (b.dataset.stin != null) { const a = admit(G.save, +b.dataset.stin); if (a) { if (G.town) G.town.refolk = true; writeSave(G.save); refresh(`${a.name} moves in.`); } return; }
   if (b.dataset.staway != null) { const a = turnAway(G.save, +b.dataset.staway); if (a) { writeSave(G.save); refresh(`You turn ${a.name} away. They might try again later.`); } return; }
-  if (b.dataset.stleave) { const a = askToLeave(G.save, b.dataset.stleave); if (a) { writeSave(G.save); refresh(`${a.name} packs up and leaves.`); } return; }
+  if (b.dataset.stleave) { const a = askToLeave(G.save, b.dataset.stleave); if (a) { if (G.town) G.town.refolk = true; writeSave(G.save); refresh(`${a.name} packs up and leaves.`); } return; }
   if (b.dataset.mytab) { mayorTab = b.dataset.mytab; renderPlace(); return; }
   if (b.dataset.decide) { const [qi, i] = b.dataset.decide.split(':').map(Number), r = mayorDecide(G.save, i, qi); if (r) { writeSave(G.save); sfx('coins'); refresh(r); } return; }
   if (b.dataset.hiredep) { if (hireDeputy(G.save)) { writeSave(G.save); sfx('coins'); refresh('The deputy takes the desk by the door and sharpens three pencils.'); } return; }

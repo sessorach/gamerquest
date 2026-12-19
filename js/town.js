@@ -3,6 +3,7 @@
 // one is how you use it. No DOM here; ui.js opens what a place offers.
 import { D } from './data.js';
 import { rowsFor } from './buildings.js';
+import { residentsOf, applicant } from './settlers.js';
 
 // Who's in town: story characters turn up as soon as you take their quest,
 // and wait there for you.
@@ -25,7 +26,7 @@ const present = s => D.town.folk.map(f => placed(f, s)).filter(f => !f.room && (
 export function nextLine(t, f, s) {
   const g = givesNow(f, s), wait = s?.quests?.[g || f.takes] === 'active' && (f.waitings?.[g] || f.waiting);
   const lines = f.after && done(s, f.after.quest) ? f.after.lines : wait || f.lines || [f.says];
-  const k = `${f.x},${f.y}`, i = t.said[k] || 0;
+  const k = f.id || `${f.x},${f.y}`, i = t.said[k] || 0;
   t.said[k] = i + 1;
   return lines[i % lines.length];
 }
@@ -78,6 +79,17 @@ export function makeTown(spawn, s) {
   }
   for (const p of T.places) if (p.sign) block[p.sign[1] * w + p.sign[0]] = 1; // the signposts by the roads out
   for (const f of folk) block[f.y * w + f.x] = 1;
+  // Settlers you've let in stand near their spot and wander a little (see wander below).
+  const free = (x, y) => x > 0 && y > 0 && x < w - 1 && y < h - 1 && !block[y * w + x] && '_,.'.includes(rows[y][x]);
+  residentsOf(s).forEach((r, i) => {
+    const a = applicant(r.id), T2 = D.settlers, [hx, hy] = T2.spots[i % T2.spots.length];
+    let spot = null;
+    for (let d = 0; d <= 3 && !spot; d++) for (let dy = -d; dy <= d && !spot; dy++) for (let dx = -d; dx <= d && !spot; dx++) if (free(hx + dx, hy + dy)) spot = [hx + dx, hy + dy];
+    if (!a || !spot) return;
+    const f = { id: 'settler:' + a.id, name: a.name, sprite: a.sprite, color: a.color, x: spot[0], y: spot[1], home: spot, wander: true,
+      lines: r.lie && r.found ? [T2.foundLine, ...a.lines] : a.lines };
+    folk.push(f); block[f.y * w + f.x] = 1;
+  });
   const g = T.gate, gate = g && gateShut(s) ? g : null;
   if (gate) block[g.y * w + g.x] = 1;
   // Buildings you've put up (js/buildings.js) stand on the grass and block it too.
@@ -102,6 +114,17 @@ const inside = (t, x, y) => x >= 0 && y >= 0 && x < t.w && y < t.h;
 export const townWalkable = (t, x, y) => inside(t, x, y) && !t.block[y * t.w + x];
 export const placeAt = (t, x, y) => inside(t, x, y) ? t.place[y * t.w + x] : null;
 export const buildingAt = (t, x, y) => inside(t, x, y) ? t.bld[y * t.w + x] : null;
+// Settlers take a step now and then as you walk about, staying near home.
+export function wander(t, rnd = Math.random) {
+  const R = D.settlers?.roam || 3;
+  for (const f of t.folk) {
+    if (!f.wander || rnd() > 0.35) continue;
+    const [dx, dy] = [[1, 0], [-1, 0], [0, 1], [0, -1]][Math.floor(rnd() * 4)], x = f.x + dx, y = f.y + dy;
+    if (Math.abs(x - f.home[0]) > R || Math.abs(y - f.home[1]) > R) continue;
+    if (t.block[y * t.w + x] || !'_,.'.includes(t.rows[y]?.[x]) || (t.p.x === x && t.p.y === y)) continue;
+    t.block[f.y * t.w + f.x] = 0; f.x = x; f.y = y; t.block[y * t.w + x] = 1;
+  }
+}
 export const folkAt = (t, x, y) => t.folk.find(f => f.x === x && f.y === y);
 
 // Coming home from a dungeon, you arrive in front of your cottage.

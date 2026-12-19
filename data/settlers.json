@@ -21,7 +21,13 @@
       "lie": "Made barrels for the King's own cellar.",
       "trouble": {
         "supplyFind": -0.01
-      }
+      },
+      "color": "#c89060",
+      "sprite": "px:folk_settler",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good cooper.",
+        "(Talks to his barrels. Says they listen better than people.)"
+      ]
     },
     {
       "id": "ysolde",
@@ -38,7 +44,13 @@
       "lie": "Cured the Duke of a curse, once.",
       "trouble": {
         "hpPct": -0.01
-      }
+      },
+      "color": "#8fb8d8",
+      "sprite": "px:folk_settler2",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good herbalist.",
+        "(Smells strongly of mint. On purpose.)"
+      ]
     },
     {
       "id": "corwin",
@@ -55,7 +67,13 @@
       "lie": "Was a captain himself. Of something.",
       "trouble": {
         "crit": -0.003
-      }
+      },
+      "color": "#d8a0c0",
+      "sprite": "px:folk_settler",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good retired soldier.",
+        "(Salutes the Guard Captain. The Captain hasn't asked him to.)"
+      ]
     },
     {
       "id": "nell",
@@ -72,7 +90,13 @@
       "lie": "Wrote half the books in the library.",
       "trouble": {
         "xpFind": -0.01
-      }
+      },
+      "color": "#a0c878",
+      "sprite": "px:folk_settler2",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good tutor.",
+        "(Corrects your grammar on the form. In red.)"
+      ]
     },
     {
       "id": "odo",
@@ -89,7 +113,13 @@
       "lie": "Sabine owes him money. A lot of it.",
       "trouble": {
         "goldFind": -0.01
-      }
+      },
+      "color": "#e0c070",
+      "sprite": "px:folk_settler",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good pedlar.",
+        "(Has never once paid full price for anything.)"
+      ]
     },
     {
       "id": "maud",
@@ -106,7 +136,13 @@
       "lie": "Her bees once fought off a bear.",
       "trouble": {
         "supplyFind": -0.01
-      }
+      },
+      "color": "#b0a0e0",
+      "sprite": "px:folk_settler2",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good beekeeper.",
+        "(Wears the veil indoors. Just in case.)"
+      ]
     },
     {
       "id": "jory",
@@ -123,7 +159,13 @@
       "lie": "Built the clock in the county tower.",
       "trouble": {
         "magicFind": -0.01
-      }
+      },
+      "color": "#d88070",
+      "sprite": "px:folk_settler",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good tinker.",
+        "(Takes your quill apart while you're still writing with it.)"
+      ]
     },
     {
       "id": "wynn",
@@ -140,7 +182,13 @@
       "lie": "Has never lost a single sheep in her life.",
       "trouble": {
         "dodge": -0.003
-      }
+      },
+      "color": "#80c8b8",
+      "sprite": "px:folk_settler2",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good shepherd.",
+        "(Whistles at everything. The sheep come. So do the dogs.)"
+      ]
     },
     {
       "id": "ansel",
@@ -157,7 +205,13 @@
       "lie": "Has a letter from the Bishop. Somewhere.",
       "trouble": {
         "xpFind": -0.01
-      }
+      },
+      "color": "#c8b890",
+      "sprite": "px:folk_settler",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good wandering friar.",
+        "(Blesses the inkpot before he signs.)"
+      ]
     },
     {
       "id": "tamsin",
@@ -174,7 +228,13 @@
       "lie": "Has never picked a lock that wasn't hers.",
       "trouble": {
         "goldFind": -0.01
-      }
+      },
+      "color": "#a8a8c0",
+      "sprite": "px:folk_settler2",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good locksmith.",
+        "(Can't walk past a lock without looking at it.)"
+      ]
     },
     {
       "id": "gideon",
@@ -191,7 +251,13 @@
       "lie": "Has never once found anything valuable in a grave.",
       "trouble": {
         "magicFind": -0.01
-      }
+      },
+      "color": "#e0a060",
+      "sprite": "px:folk_settler",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good gravedigger.",
+        "(Very cheerful. Unsettlingly so.)"
+      ]
     },
     {
       "id": "liesl",
@@ -208,7 +274,13 @@
       "lie": "Her ale has won prizes in three counties.",
       "trouble": {
         "hpPct": -0.01
-      }
+      },
+      "color": "#90b070",
+      "sprite": "px:folk_settler2",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good brewer.",
+        "(Brought a sample. The clerk has had two.)"
+      ]
     },
     {
       "id": "piers",
@@ -225,7 +297,13 @@
       "lie": "His dogs can count.",
       "trouble": {
         "crit": -0.003
-      }
+      },
+      "color": "#c090a0",
+      "sprite": "px:folk_settler",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good dog trainer.",
+        "(Arrived with four dogs. Says he only has two.)"
+      ]
     },
     {
       "id": "rosalind",
@@ -243,7 +321,34 @@
       "lie": "Has mapped the Hollow Gate. All of it.",
       "trouble": {
         "supplyFind": -0.01
-      }
+      },
+      "color": "#70a8d0",
+      "sprite": "px:folk_settler2",
+      "lines": [
+        "Settling in nicely. Millbrook could do with a good cartographer.",
+        "(Has drawn a map of the clerk's desk.)"
+      ]
     }
-  ]
+  ],
+  "spots": [
+    [
+      9,
+      12
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      18,
+      9
+    ]
+  ],
+  "roam": 3,
+  "_roam": "Residents stand near one of these spots and wander up to `roam` tiles from it, a step now and then as you walk round town.",
+  "foundLine": "I may have... improved my papers a little. Everyone does it, don't they?"
 }

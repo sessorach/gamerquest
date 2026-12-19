@@ -172,6 +172,7 @@ full blow-by-blow is in the git history).
 - Gold sinks: roads, deeds, the enchanter, the smith and the wager box.
 
 ### Latest
+- **Settlers walk in town.** Each resident you let in stands near a spot of their own and wanders a few tiles from it as you walk about. Bump into one to chat; one who lied about their papers admits it.
 - **Chute Fork** (6 Timber, 2 Planks): a chute that sends goods out to its left and right in turn, so one line feeds two workshops. Pair it with Hopper filters to sort. **Hand-play line:** the run summary now says when a run counted as played by hand and earned the supply bonus.
 - **Settler dossiers.** Once you're mayor, someone asks to move to Millbrook every 4 trips home. Read their dossier, ask Widow Fenwick whether the second claim is true, then let them in or turn them away. Up to 4 homes; each resident brings a small run bonus, or a small minus if they lied and get found out. Applications wait; anyone turned away or asked to leave can apply again later. Town hall, Settlers tab.
 - **Board warden and order spike (gadgets).** Board warden (20 Steel, 10 Fittings, 4,000 gold): deals with the notice board each trip home; Tidy (junk and grumbles down, rows told off, never spends gold) or Keep my friends (backs a friend in a row, leaves friends' posts). Order spike (15 Planks, 10 Bread, 2,500 gold): sends out Hilde's orders you can fill that pay at least a set amount, keeping the deputy's reserves. Settings on the Switchboard's Board and orders tab. Gadgets no longer show in town beside a building that isn't up yet.
