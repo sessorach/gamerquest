@@ -21,11 +21,20 @@ decision record; my habits go here.
   - `js/quests.js`: the quest board, accepting and rewards. The dungeon
     hooks (shrines, characters, quest drops, trials) are in `game.js`.
   - `js/town.js`: the walkable town map (layout and places in `data/town.json`).
-    `js/smith.js`: the smithy's stock, gambling and reforging.
+    `js/smith.js`: the smith's slot gambling.
   - `js/scale.js`: the power curve (monster, weapon and gear growth by
     level), dungeon floor levels, gear stat specs and the armor share.
   - `js/talents.js`: talent points, tier rules and adding up effects. Where
     each effect acts is in `game.js` (`G.stats.tal`).
+- Town and side systems, one module each (rules only, no DOM; the screens are in `ui.js`):
+  - `js/buildings.js` placing and town bonuses, `js/factory.js` the farm factory (moving goods),
+    `js/farm.js` crops, crab pots and Tobin's gadgets, `js/blueprints.js` field plans and the Output tab.
+  - `js/mayor.js` business, opinions and the deputy; `js/board.js` the notice board; `js/settlers.js` dossiers and residents.
+  - `js/cooking.js` meals and Hilde's orders; `js/fishing.js`; `js/museum.js` wings and bundles; `js/pets.js`; `js/ridge.js` the tower defense.
+  - `js/rooms.js` walk-in rooms; `js/auto.js` Auto and Idle decisions; `js/smith.js` gambling.
+- `tests/`: `tests/run.sh` runs everything (unit tests in `tests/unit/*.mjs`, then browser tests in
+  `tests/browser/*.cjs` on a local server at port 8123, two at a time, failures retried once alone).
+  `tests/run.sh unit` for unit tests only, `tests/run.sh <name>` for one. Add a test there for each new system.
 - Effects (`emit`, and projectiles, lunges, rings and beams in `game.js`)
   carry a beat number; `render.js` plays beats in order and sets
   `anim.until`, and `ui.js` holds the next command until then.

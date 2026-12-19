@@ -1,0 +1,21 @@
+const R = new URL('../../', import.meta.url).pathname, fs = await import('fs');
+const { D } = await import(R + 'js/data.js');
+for (const f of fs.readdirSync(R + 'data')) if (f.endsWith('.json')) D[f.slice(0, -5)] = JSON.parse(fs.readFileSync(R + 'data/' + f));
+globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+const b = await import(R + 'js/buildings.js'), sv = await import(R + 'js/save.js'), g = await import(R + 'js/game.js');
+const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
+const near = (a, x) => Math.abs(a - x) < 1e-9;
+const gm = await import(R + "js/game.js");
+const s = sv.newSave(); s.clears = { warren: 1, briarwood: 1, mine: 1, grove: 1, underways: 1, cinderdeep: 1 };
+ok(!gm.dungeonOpen(s, 'bastion'), 'bastion shut without the ladders');
+s.upgrades.push('waybastion'); ok(gm.dungeonOpen(s, 'bastion'), 'bastion open with ladders');
+ok(!gm.dungeonOpen(s, 'fen'), 'fen shut before bastion clear');
+s.clears.bastion = 1; ok(!gm.dungeonOpen(s, 'fen'), 'fen shut without causeway');
+for (const [id, d] of Object.entries(D.dungeons)) if (d.way) ok(D.town.carpenter.upgrades[d.way]?.way === id, 'way links ' + id);
+// old saves keep the dungeons they could enter; new ones don't get free roads
+const store = {}; globalThis.localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; }, removeItem: k => { delete store[k]; } };
+const old = sv.newSave(); delete old.roads; old.clears = { warren: 1, briarwood: 1, mine: 1, grove: 1, underways: 1, cinderdeep: 1, bastion: 1 }; old.upgrades = ['workshop'];
+store[Object.keys(store)[0] || 'x'] = '';
+sv.writeSave(old); const k0 = Object.keys(store).find(k => store[k] && store[k].includes('"bastion"'));
+const back = sv.loadSave(); ok(back && back.upgrades.includes('waybastion') && back.upgrades.includes('wayfen') && !back.upgrades.includes('wayspire'), 'old save gets the roads it could use: ' + (back?.upgrades || []).filter(u => u.startsWith('way')).join(','));
+const fresh = sv.newSave(); fresh.clears = { cinderdeep: 1 }; sv.writeSave(fresh); ok(!sv.loadSave().upgrades.includes('waybastion'), 'new save gets no free road');

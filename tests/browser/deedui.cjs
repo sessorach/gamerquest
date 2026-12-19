@@ -1,0 +1,32 @@
+const { chromium } = require('playwright');
+const S = process.env.S;
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1366, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
+  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(200);
+  const out = {};
+  await p.evaluate(async () => {
+    const gear = await import('/js/gear.js'), s = GQ.G.save; s.quests = { warren: 'done' }; s.clears = { warren: 1, briarwood: 1, mine: 1 }; s.name = 'Tess';
+    s.upgrades = ['workshop', 'forge', 'deed1']; s.gold = 50000; s.supplies = { ore: 100, cinderstone: 100 };
+    s.equip.helmet = gear.makeItem(40, 'rare', 0, 'helmet');
+  });
+  await p.evaluate(async () => { const { D } = await import('/js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'workshop' || x.id === 'carpenter')); }); await p.waitForTimeout(200);
+  out.tabs = await p.evaluate(() => [...document.querySelectorAll('[data-ctab]')].map(b => b.dataset.ctab));
+  await p.evaluate(() => document.querySelector('[data-ctab="town"]')?.click()); await p.waitForTimeout(100);
+  out.buyable = await p.evaluate(() => [...document.querySelectorAll('[data-upbuy]')].map(b => b.dataset.upbuy + (b.disabled ? '(x)' : '')));
+  await p.evaluate(() => document.querySelector('[data-upbuy="enchanter"]')?.click()); await p.waitForTimeout(100);
+  await p.evaluate(() => document.querySelector('[data-upbuy="deed2"]')?.click()); await p.waitForTimeout(100);
+  out.note = await p.evaluate(() => document.querySelector('.place .note')?.textContent);
+  out.up = await p.evaluate(() => GQ.G.save.upgrades.join());
+  out.blocked = await p.evaluate(() => [GQ.G.town.block[30 * GQ.G.town.w + 4], GQ.G.town.block[26 * GQ.G.town.w + 20], GQ.G.town.w, GQ.G.town.h]);
+  await p.evaluate(async () => { const { D } = await import('/js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'market')); }); await p.waitForTimeout(200);
+  await p.evaluate(() => document.querySelector('[data-mktab="smith"]')?.click()); await p.waitForTimeout(100);
+  out.chips = await p.evaluate(() => [...document.querySelectorAll('[data-enchant]')].map(b => b.textContent));
+  await p.evaluate(() => document.querySelector('[data-enchant]')?.click()); await p.waitForTimeout(100);
+  out.after = await p.evaluate(() => ({ note: document.querySelector('.place .note')?.textContent, chips: [...document.querySelectorAll('[data-enchant]')].map(b => b.textContent), gold: GQ.G.save.gold }));
+  await p.screenshot({ path: `${S}/enchant.png` });
+  await p.evaluate(() => document.querySelector('.place .close, #closeplace, [data-close]')?.click()); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  await p.screenshot({ path: `${S}/deedtown.png` });
+  console.log(JSON.stringify(out, null, 1)); console.log('ERRORS', errs); await b.close();
+})();

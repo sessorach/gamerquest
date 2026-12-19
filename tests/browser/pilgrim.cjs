@@ -1,0 +1,42 @@
+const { chromium } = require('playwright');
+const S = process.env.S;
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1366, height: 860 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(100);
+  const k = c => p.evaluate(c => document.dispatchEvent(new KeyboardEvent('keydown', { code: c, bubbles: true })), c);
+  const ev = (f, a) => p.evaluate(f, a);
+  const reload = async () => { await ev(() => localStorage.setItem(Object.keys(localStorage).find(k => !k.includes('settings')), JSON.stringify(GQ.G.save))); await p.reload(); await p.waitForTimeout(800); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(150); };
+  console.log('pilgrim before captain:', await ev(() => GQ.G.town.folk.some(f => f.name === 'Pilgrim')));
+  await ev(() => { const s = GQ.G.save; s.quests = { warren: 'done', captain: 'done' }; s.unlocked = ['warrior', 'mage']; s.active = ['warrior']; s.clears = { warren: 1, briarwood: 1 }; });
+  await reload();
+  console.log('pilgrim after captain:', await ev(() => GQ.G.town.folk.some(f => f.name === 'Pilgrim')), 'marks', JSON.stringify(await ev(() => GQ.G.town.marks.filter(m => m.x === 4.5))));
+  await ev(() => { GQ.G.town.p = { x: 5, y: 9 }; }); await k('ArrowLeft'); await p.waitForTimeout(100);
+  console.log('offer:', JSON.stringify(await ev(() => ({ msg: GQ.G.town.msg, q: GQ.G.save.quests.pilgrim }))));
+  await p.screenshot({ path: `${S}/pilgrim-offer.png` });
+  // board shouldn't list it
+  console.log('on board offer?', await ev(async () => { const q = await import('./js/quests.js'); const g = await import('./js/game.js'); return q.boardQuests(GQ.G.save, g.levelFor).map(x => x.id); }));
+  // Run into mine on the shrine floor
+  await ev(async () => { const g = await import('./js/game.js'); g.startRun('mine'); const r = GQ.G.run; GQ.G.onEnd = () => {}; for (let i = 0; i < 6 && !r.shrine; i++) { r.stairs && (r.p = { ...r.stairs }); g.interact(); } });
+  const info = await ev(() => { const r = GQ.G.run, sh = r.shrine; return { floor: r.floor, shrine: !!sh, near: sh && r.monsters.filter(m => Math.max(Math.abs(m.x - sh.x), Math.abs(m.y - sh.y)) <= 3 && m.id === 'skeleton').length }; });
+  console.log('shrine floor', JSON.stringify(info));
+  await ev(() => { const r = GQ.G.run; r.monsters = r.monsters.filter(m => Math.max(Math.abs(m.x - r.shrine.x), Math.abs(m.y - r.shrine.y)) > 4); r.p = { x: r.shrine.x, y: r.shrine.y }; r.hp = 5; });
+  await k('Space'); await p.waitForTimeout(300);
+  console.log('enter slot:', await ev(() => document.querySelector('[data-go]').outerHTML.slice(0, 120)));
+  await p.screenshot({ path: `${S}/pilgrim-shrine.png` });
+  await k('Enter'); await p.waitForTimeout(700);
+  console.log('prayed:', JSON.stringify(await ev(() => ({ hp: GQ.G.run.hp, readied: GQ.G.run.readied, log: GQ.G.run.log.slice(-3).map(l => l.msg) }))));
+  await p.screenshot({ path: `${S}/pilgrim-pray.png` });
+  await k('Space'); await p.waitForTimeout(200);
+  console.log('enter slot now:', await ev(() => document.querySelector('[data-go]').outerHTML.slice(0, 160)));
+  await ev(async () => { const g = await import('./js/game.js'); const r = GQ.G.run; r.portal = { x: r.p.x, y: r.p.y }; r.monsters = []; g.interact(); });
+  await ev(() => { GQ.G.run = null; }); await reload();
+  console.log('quest state', await ev(() => GQ.G.save.quests.pilgrim), 'mark', JSON.stringify(await ev(() => GQ.G.town.marks.filter(m => m.x === 4.5))));
+  await ev(() => { GQ.G.town.p = { x: 5, y: 9 }; }); await k('ArrowLeft'); await p.waitForTimeout(600);
+  console.log('handin:', JSON.stringify(await ev(() => ({ msg: GQ.G.town.msg, unlocked: GQ.G.save.unlocked, banner: document.getElementById('banner').innerText }))));
+  await p.screenshot({ path: `${S}/pilgrim-handin.png` });
+  console.log('ERRORS', errs);
+  await b.close();
+})();

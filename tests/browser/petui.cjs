@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1300, height: 900 } }); const errs = [];
+  p.on('pageerror', e => errs.push(String(e)));
+  const ok = (c, m) => console.log(c ? 'ok  ' : 'FAIL', m);
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(300);
+  await p.evaluate(() => { const s = GQ.G.save; s.name = 'T'; s.clears = { warren: 1, briarwood: 1, mine: 1 }; s.upgrades = ['workshop', 'pethouse', 'pethouse2']; s.supplies = { scrap: 5, fish: 4 };
+    s.pets = [{ id: 'a', kind: 'ratling', name: 'Biscuit', joy: 40, fav: 'ball' }, { id: 'b', kind: 'wolfpup', name: 'Pickle', joy: 85, fav: 'bell' }]; GQ.showTown(); GQ.G.town.p = { x: 2, y: 13 }; GQ.drawTown(); });
+  await p.waitForTimeout(300); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => /Pet house/.test(document.querySelector('.card.place h2')?.textContent || '')), 'walking into the pet house opens it');
+  ok(await p.evaluate(() => document.querySelectorAll('.petrow').length === 2 && /2 of 2/.test(document.querySelector('.card.place').innerText)), 'lists both pets and the room');
+  await p.evaluate(() => document.querySelector('[data-petfeed="a"]').click()); await p.waitForTimeout(100);
+  ok(await p.evaluate(() => GQ.G.save.pets[0].joy === 70 && GQ.G.save.supplies.scrap === 4), 'feeding works');
+  await p.evaluate(() => document.querySelector('[data-petplay="a:ball"]').click()); await p.waitForTimeout(100);
+  ok(await p.evaluate(() => GQ.G.save.pets[0].joy === 95 && /favourite/.test(document.querySelector('.card.place').innerText)), 'the favourite toy');
+  await p.evaluate(() => document.querySelector('[data-petgroom="b"]').click()); await p.waitForTimeout(100);
+  ok(await p.evaluate(() => GQ.G.save.pets[1].joy === 97), 'brushing');
+  await p.screenshot({ path: process.env.S + '/petui.png' });
+  console.log('ERRORS', errs); await b.close();
+})();

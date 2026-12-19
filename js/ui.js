@@ -98,12 +98,13 @@ function drawTown() {
   if (G.town?.room) refreshRoom(G.town);
   const s = G.save, t = G.town, L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
   checkSupplyQuests(s);
+  newsCheck(s);
   $('hud').innerHTML = `<div class="facts"><span class="town-name">${esc(D.town.name)}</span>${s.name ? `<span>${esc(s.name)}</span>` : ''}
     <span><b class="gold">${s.gold}</b> gold</span><span>Character level ${L}</span>
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
     <span class="hlinks">${canBuild() && !t.room ? `<button class="menubtn ${t.build ? 'on' : ''} ${s.seen?.build ? '' : 'nudge'}" id="tobuild">${t.build ? 'Done building' : 'Build'}${touchy ? '' : ' <kbd>B</kbd>'}</button>` : ''}<button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
   $('bar').innerHTML = t.build ? buildBarHtml() : t.room ? `<p class="hint">${t.room === 'museum' ? 'Walk into a case to see what goes there, or to donate. Ottilie has the full list.' : 'Walk into something to use it.'} The door's at the bottom${touchy ? '' : ', or press Esc to go out'}.</p>`
-    : `<p class="hint">Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town${placeBuilt(D.town.places.find(q => q.id === 'ridge') || {}, G.save) ? ', and the Old Ridge is off the east road' : ''}.</p>`;
+    : `<p class="hint">${nextGoal(G.save) ? `<b>Next:</b> ${esc(nextGoal(G.save))} · ` : ''}Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town${placeBuilt(D.town.places.find(q => q.id === 'ridge') || {}, G.save) ? ', and the Old Ridge is off the east road' : ''}.</p>`;
   $('bar').classList.toggle('building', !!t.build);
   $('game').classList.toggle('bmode', !!t.build);
   // Build mode: the panel sits across the top of the map at a fixed height, and the map
@@ -342,13 +343,47 @@ function fisherLine(t, f) {
 
 
 // A moment worth a fanfare (a new class): a big line over the screen that fades out.
+// Banners wait their turn, so two unlocks at once both get read.
 function banner(title, sub, color) {
-  const b = $('banner');
+  if (!$('banner').hidden && banner.busy) { (banner.q ||= []).push([title, sub, color]); return; }
+  showBanner(title, sub, color);
+}
+function showBanner(title, sub, color) {
+  const b = $('banner'); banner.busy = true;
   b.hidden = true; void b.offsetWidth; // restart the animation
   b.style.setProperty('--c', color || '#e0a83a');
   b.innerHTML = `<b>${esc(title)}</b><span>${esc(sub)}</span>`;
   b.hidden = false;
-  clearTimeout(banner.t); banner.t = setTimeout(() => { b.hidden = true; }, 4300);
+  clearTimeout(banner.t); banner.t = setTimeout(() => { b.hidden = true; banner.busy = false; const n = banner.q?.shift(); if (n) setTimeout(() => showBanner(...n), 250); }, 4300);
+}
+
+// The first time each part of town opens up, say where it is and what it's for. Once per save.
+const NEWS = [
+  ['board', s => placeBuilt(placeOf('board'), s), 'Job board', 'Pick up jobs by the market. They pay for things you\'d do in the dungeons anyway.'],
+  ['forge', s => placeBuilt(placeOf('forge'), s), 'The forge', 'The forge behind the market is lit again, and the Hooded Pyromancer has moved in.'],
+  ['rod', s => s.upgrades?.includes('rod'), 'Fishing', 'Walk into the pond by the tavern to cast. The Fisher has challenges once you\'ve caught a few.'],
+  ['tavern', s => placeBuilt(placeOf('tavern'), s), 'The tavern', 'Hilde cooks meals for buffs on your next runs, and pins orders on her board for gold.'],
+  ['museum', s => placeBuilt(placeOf('museum'), s), 'The museum', 'Ottilie wants one of everything. Full wings and bundles pay out.'],
+  ['pethouse', s => placeBuilt(placeOf('pethouse'), s), 'The pet house', 'Strays from the dungeons can follow you home now. Keep them happy for a small bonus.'],
+  ['ridge', s => placeBuilt(placeOf('ridge'), s), 'The Old Ridge', 'Goblins on the ridge, off the east road. Hold it with towers for supplies, even while you\'re away.'],
+  ['chorewheel', s => s.upgrades?.includes('chorewheel'), 'The Switchboard', 'Every gadget Tobin makes is switched and set from the lever wall in your cottage.'],
+  ['mayor', s => !!s.mayor, 'You\'re mayor', 'The town hall has business waiting. The notice board and settlers are yours to deal with too. Nothing there goes off while you\'re away.'],
+];
+// The one thing to aim for next: the first dungeon you haven't cleared, or the road to it.
+function nextGoal(s) {
+  if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
+  const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return '';
+  const d = D.dungeons[id];
+  if (d.requires && !(s.clears?.[d.requires] > 0)) return '';
+  if (d.way && !s.upgrades?.includes(d.way)) return `${D.town.carpenter.upgrades[d.way]?.name || 'a road'} from Tobin opens the way to ${d.name}.`;
+  return `clear ${d.name} (level ${d.levels[0]}+).`;
+}
+const placeOf = id => D.town.places.find(p => p.id === id) || {};
+function newsCheck(s) {
+  const seen = (s.seen ||= {}), fresh = NEWS.filter(([id, on]) => !seen['news_' + id] && on(s));
+  // A save that already had these before this pointer existed skips them quietly.
+  if (!seen.newsInit) { seen.newsInit = 1; for (const [id] of fresh) seen['news_' + id] = 1; return; }
+  for (const [id, , title, sub] of fresh) { seen['news_' + id] = 1; banner('New: ' + title, sub); }
 }
 
 // A save that didn't go through (the browser's storage is full, say): say so, once a minute at most.

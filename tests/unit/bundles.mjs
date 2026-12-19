@@ -1,0 +1,17 @@
+const R = new URL('../../', import.meta.url).pathname, fs = await import('fs');
+const { D, FILES } = await import(R + 'js/data.js');
+for (const f of FILES) D[f] = JSON.parse(fs.readFileSync(R + 'data/' + f + '.json', 'utf8'));
+const mu = await import(R + 'js/museum.js'), sv = await import(R + 'js/save.js'), bl = await import(R + 'js/buildings.js');
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok', m); };
+const s = sv.newSave(); s.upgrades = ['museum']; s.gold = 0;
+ok(mu.bundles().length >= 20 && mu.bundles().every(b => b.items.every(([w, id]) => mu.entries(s, w).some(e => e.id === id))), 'every bundle case exists');
+const pond = mu.bundles().find(b => b.id === 'pond');
+s.fish = { counts: Object.fromEntries(pond.items.map(([, id]) => [id, 1])), creel: [] };
+let res = []; for (const [w, id] of pond.items.slice(0, -1)) res.push(mu.donate(s, w, id));
+ok(!res.some(r => r.bundles) && mu.bundleProgress(s, pond).done === 5, '5 of 6: nothing paid yet');
+const last = mu.donate(s, ...pond.items.at(-1));
+ok(last.bundles?.[0]?.id === 'pond' && s.gold === pond.reward.gold && s.supplies.fish === pond.reward.fish, 'the sixth fills it: paid gold and Fish');
+ok(mu.payBundles(s).length === 0 && s.gold === pond.reward.gold, 'paid only once');
+const prize = mu.bundles().find(b => b.id === 'prize'); s.bundles.push('prize');
+ok(Math.abs((mu.museumEffects(s).magicFind || 0) - prize.reward.run.magicFind) < 1e-9, 'a paid bundle run bonus counts');
+console.log(bad ? `${bad} FAIL` : 'all ok');

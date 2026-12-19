@@ -1,0 +1,31 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1100, height: 800 } }); const errs = [];
+  p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept('Bread line'));
+  let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok', m); };
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(600);
+  await p.evaluate(async () => { const s = GQ.G.save; s.clears = { warren: 2, briarwood: 2, mine: 1 }; s.quests = { warren: 'done', workshop: 'done' };
+    s.upgrades = ['workshop', 'board', 'hoe', 'drafting']; s.seen = { build: true }; s.gold = 3000; s.supplies = { scrap: 40, timber: 200, ore: 40, planks: 60, ingots: 30, wheat: 12 };
+    const bm = await import('./js/buildings.js'), f = await import('./js/farm.js');
+    bm.build(s, 'mill', 7, 20, 1); bm.build(s, 'crate', 8, 20); bm.build(s, 'mill', 3, 22); s.buildings[0].in = { wheat: 12 };
+    f.farmTick(s, 8); GQ.showTown(); });
+  await p.evaluate(() => document.getElementById('cv').dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyB', key: 'b', bubbles: true }))); await p.waitForTimeout(300);
+  ok(await p.$('[data-bldtab="plans"]') && await p.$('[data-bldtab="prod"]'), 'two new tabs');
+  ok(/!1/.test(await p.$eval('[data-bldtab="prod"]', x => x.innerText)), 'production tab counts the stuck mill');
+  await p.click('[data-bldtab="prod"]'); await p.waitForTimeout(200);
+  const prod = await p.evaluate(() => document.querySelector('.prodtab')?.innerText || '');
+  ok(/Flour/.test(prod) && /Wheat/.test(prod), 'production table: ' + prod.replace(/\s+/g, ' '));
+  await p.screenshot({ path: process.env.S + '/bp_prod.png' });
+  await p.click('[data-bldtab="plans"]'); await p.waitForTimeout(200);
+  await p.click('[data-bpsave="0"]'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => GQ.G.save.blueprints?.[0]?.name === 'Bread line'), 'saved with a name');
+  await p.evaluate(async () => { const bm = await import('./js/buildings.js'), s = GQ.G.save; for (const x of [...s.buildings]) bm.takeDown(s, x.uid); GQ.showTown(); });
+  await p.evaluate(() => document.getElementById('cv').dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyB', key: 'b', bubbles: true }))); await p.waitForTimeout(300);
+  if (!(await p.$('[data-bpuse="0"]'))) { await p.click('[data-bldtab="plans"]'); await p.waitForTimeout(200); }
+  await p.screenshot({ path: process.env.S + '/bp_plans.png' });
+  await p.click('[data-bpuse="0"]'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => GQ.G.save.buildings.length === 3), 'rebuilt 3');
+  ok(!errs.length, 'no errors ' + errs.join('; '));
+  console.log(bad ? bad + ' FAIL' : 'all ok'); console.log('ERRORS', errs); await b.close();
+})();

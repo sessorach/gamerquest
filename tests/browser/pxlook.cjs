@@ -1,0 +1,23 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 800 } }); const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(300);
+  await p.evaluate(async () => { const D = (await import('./js/data.js')).D, s = GQ.G.save;
+    s.upgrades = ['workshop', 'rod', 'museum', 'chest', 'board']; s.clears = { warren: 1, briarwood: 1 };
+    const counts = {}; for (const k of Object.keys(D.fishing.catches)) counts[k] = 3;
+    s.fish = { total: 200, junk: 30, counts, best: {}, got: ['stool', 'bait', 'wall'], wall: [{ id: 'mayor', lb: 5, uid: 'a' }, { id: 'gnasher', lb: 5, uid: 'b' }, { id: 'dryadkoi', lb: 5, uid: 'c' }], creel: [] };
+    s.supplies = {}; for (const k of Object.keys(D.buildings.supplies)) s.supplies[k] = 5;
+    const mus = await import('./js/museum.js'); s.museum = {};
+    for (const w of ['fish', 'junk', 'curios', 'beasts']) s.museum[w] = mus.entries(s, w).map(e => e.id);
+    GQ.showTown(); const m = D.town.places.find(x => x.id === 'museum'); GQ.G.town.p = { x: m.x, y: m.y + 1 }; GQ.drawTown(); });
+  await p.keyboard.press('ArrowUp'); await p.waitForTimeout(400);
+  await p.screenshot({ path: process.env.S + '/px_museum.png' });
+  await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  await p.evaluate(async () => { const D = (await import('./js/data.js')).D; GQ.openPlace({ ...D.town.places.find(x => x.id === 'home'), only: 'fish', name: 'Creel', blurb: '' }); });
+  await p.waitForTimeout(300); await p.screenshot({ path: process.env.S + '/px_fishlog.png' });
+  await p.evaluate(async () => { const D = (await import('./js/data.js')).D; GQ.openPlace({ ...D.town.places.find(x => x.id === 'home'), only: 'shelf', name: 'Shelf', blurb: '' }); });
+  await p.waitForTimeout(300); await p.screenshot({ path: process.env.S + '/px_shelf.png' });
+  console.log('ERRORS', errs); await b.close();
+})();

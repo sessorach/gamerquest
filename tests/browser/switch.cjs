@@ -1,0 +1,32 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1100, height: 1000 } }); const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(600);
+  let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m); };
+  await p.evaluate(async () => { const s = GQ.G.save; s.clears = { warren: 2, briarwood: 2, mine: 1, cinderdeep: 1 };
+    s.upgrades = ['workshop', 'trailmap', 'auto', 'idle', 'chorewheel', 'sellnormal', 'sellmagic', 'chorevalet']; s.mayor ||= { opinion: {}, queue: [], next: 99, decided: 0 }; GQ.showTown();
+    GQ.openPlace({ id: 'chores', name: 'Switchboard', blurb: '' }); });
+  await p.waitForTimeout(300);
+  const tabs = await p.evaluate(() => [...document.querySelectorAll('[data-choretab]')].map(b => b.dataset.choretab));
+  ok(tabs.includes('rules') && tabs.includes('deputy'), 'tabs: ' + tabs.join(','));
+  await p.click('[data-choretab="rules"]'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => document.querySelectorAll('.grules li').length === 2), 'two rules from the hatches');
+  await p.click('[data-gadd]'); await p.waitForTimeout(200);
+  await p.selectOption('select[data-grule="2"][data-gk="act"]', 'save'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => GQ.G.save.gearRules.length === 3 && GQ.G.save.gearRules[2].act === 'save'), 'add a rule and change it');
+  await p.click('[data-gmove="2:-1"]'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => GQ.G.save.gearRules[1].act === 'save'), 'move it up');
+  await p.click('[data-gdel="1"]'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => GQ.G.save.gearRules.length === 2), 'delete it');
+  ok(await p.evaluate(() => /clockwork valet/i.test(document.querySelector('.place').innerText)), 'valet settings on the same tab');
+  await p.screenshot({ path: process.env.S + '/switch_rules.png' });
+  if (tabs.includes('auto')) { await p.click('[data-choretab="auto"]'); await p.waitForTimeout(200);
+    const n = await p.evaluate(() => document.querySelectorAll('.place [data-setting]').length); ok(n > 0, 'auto settings shown: ' + n);
+    await p.click('.place [data-setting]:not(.on)'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => !!document.querySelector('.place.chores, .card.place')), 'a setting clicked: still on the switchboard'); }
+  await p.click('[data-choretab="deputy"]'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => /deputy/i.test(document.querySelector('.place').innerText)), 'deputy tab');
+  console.log('ERRORS', errs); await b.close(); process.exit(bad ? 1 : 0);
+})();

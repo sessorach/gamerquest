@@ -1,0 +1,24 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1100, height: 800 } }); const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok', m); };
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(600);
+  await p.evaluate(() => { const s = GQ.G.save; s.mayor = { opinion: {}, queue: [], next: 99 }; s.gold = 1000; s.trips = 5;
+    s.settlers = { queue: [{ id: 'bram', lie: false, checked: null, since: 4 }, { id: 'ysolde', lie: true, checked: null, since: 5 }], residents: [], gone: {}, next: 99 }; GQ.showTown(); });
+  const ids = await p.evaluate(() => GQ.G.save.settlers.queue.map(x => x.id));
+  await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'townhall')); }); await p.waitForTimeout(300);
+  await p.evaluate(() => [...document.querySelectorAll('[data-mytab]')].find(x => x.dataset.mytab === 'settlers')?.click()); await p.waitForTimeout(300);
+  ok((await p.$$('[data-stin]')).length === 2, 'two dossiers');
+  await p.screenshot({ path: process.env.S + '/settlers.png' });
+  await p.click('[data-stask="0"]'); await p.waitForTimeout(200);
+  await p.click('[data-stin="0"]'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => GQ.G.save.settlers.residents.length === 1), 'let in');
+  await p.click('[data-staway="0"]'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => GQ.G.save.settlers.queue.length === 0), 'turned away');
+  await p.click('[data-stleave]'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => GQ.G.save.settlers.residents.length === 0), 'asked to leave');
+  ok(!errs.length, 'no errors ' + errs.join('; '));
+  console.log(bad ? bad + ' FAIL' : 'all ok'); console.log('ERRORS', errs); await b.close();
+})();

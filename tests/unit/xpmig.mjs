@@ -1,0 +1,12 @@
+const R = new URL('../../', import.meta.url).pathname, fs = await import('fs');
+const { D } = await import(R + 'js/data.js');
+for (const f of fs.readdirSync(R + 'data')) if (f.endsWith('.json')) D[f.slice(0, -5)] = JSON.parse(fs.readFileSync(R + 'data/' + f));
+globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+const sv = await import(R + "js/save.js"), g = await import(R + "js/game.js");
+const oldXpFor = L => { const n = L - 1; return Math.round(6.83 * n * n + 26 * n); };
+const store = {}; globalThis.localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; }, removeItem: k => { delete store[k]; } };
+const s = sv.newSave(); delete s.xpCurve; s.totalXp = Math.round((oldXpFor(30) + oldXpFor(31)) / 2); s.xp = { adventurer: 0, warrior: Math.round(oldXpFor(20) * 0.5) };
+store['gamerquest-slot-1'] = JSON.stringify(s);
+const m = sv.loadSave ? sv.loadSave(1) : sv.readSave(1);
+console.log('char', g.levelFor(m.totalXp), m.totalXp, 'warrior', g.classLevel(m, 'warrior'), 'curve', m.xpCurve);
+for (const L of [2, 5, 10, 16, 26, 37, 50, 70, 100]) console.log(L, g.xpFor(L));

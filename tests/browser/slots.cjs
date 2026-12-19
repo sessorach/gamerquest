@@ -1,0 +1,28 @@
+const { chromium } = require('playwright');
+const S = process.env.S;
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1366, height: 800 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('gamerquest-save-v1', JSON.stringify({ gold: 77, totalXp: 500, xp: { warrior: 400 }, unlocked: ['warrior'], active: ['warrior'], quests: { warren: 'done' }, clears: { warren: 1 } })); });
+  await p.reload(); await p.waitForTimeout(1000);
+  console.log('keys:', await p.evaluate(() => Object.keys(localStorage)));
+  await p.screenshot({ path: `${S}/title.png` });
+  await p.click('[data-new="2"]'); await p.waitForTimeout(300);
+  console.log('new slot 2:', JSON.stringify(await p.evaluate(() => ({ gold: GQ.G.save.gold, name: GQ.G.save.name, marks: GQ.G.town.marks, msg: GQ.G.town.msg }))));
+  await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'home')); }); await p.waitForTimeout(200);
+  await p.evaluate(() => GQ.openCottage('look')); await p.waitForTimeout(100); await p.fill('#yname', 'Mira'); await p.click('#youform button'); await p.waitForTimeout(100);
+  await p.click('[data-look="5"]'); await p.waitForTimeout(100);
+  await p.screenshot({ path: `${S}/cottage-you.png` });
+  console.log('named:', JSON.stringify(await p.evaluate(() => ({ name: GQ.G.save.name, look: GQ.G.save.look, note: document.querySelector('#modal .note')?.innerText }))));
+  await p.keyboard.press('Escape'); await p.waitForTimeout(100);
+  await p.screenshot({ path: `${S}/town-named.png` });
+  await p.click('#toslots'); await p.waitForTimeout(200);
+  await p.screenshot({ path: `${S}/title2.png` });
+  console.log('slots:', await p.evaluate(() => document.querySelector('.slots').innerText));
+  await p.click('[data-del="1"]'); await p.waitForTimeout(100);
+  console.log('armed:', await p.evaluate(() => document.querySelector('[data-del="1"]').innerText));
+  await p.click('[data-del="1"]'); await p.waitForTimeout(100);
+  await p.click('[data-play="2"]'); await p.waitForTimeout(200);
+  console.log('play 2:', await p.evaluate(() => GQ.G.save.name), 'keys', await p.evaluate(() => Object.keys(localStorage)));
+  console.log('ERRORS', errs); await b.close();
+})();

@@ -8,7 +8,6 @@ import { D } from './data.js';
 import { supplyName } from './buildings.js';
 
 const M = () => D.mayor;
-export const isMayor = s => !!s?.mayor;
 export const folkIds = () => Object.keys(M().folk);
 
 // Gold grows with how far you've got, so the choices still matter late on.
@@ -155,7 +154,6 @@ export function decide(s, i, qi = 0, by = null) {
 
 // The deputy: hired once you've decided enough business yourself.
 const DEP = () => M().deputy;
-export const deputyHired = s => !!s.mayor?.deputy;
 export function whyNotDeputy(s) {
   if (!s.mayor) return 'You\'re not the mayor.';
   if (s.mayor.deputy) return 'You already have one.';

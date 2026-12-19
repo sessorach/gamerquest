@@ -35,7 +35,6 @@ export function whyShut(s, m, L) {
   if (L === 0 && !mapBought(s, m)) return 'once you pay to open it';
   return null;
 }
-export const ridgeOpen = s => mapOpen(s, R().maps[0]);
 // What a level pays: its supplies, split evenly, times its multiplier.
 export const levelPay = (m, L, n) => { const lv = m.levels[L], each = Math.max(1, Math.round(n * (lv.payMult || 1) * (1 + 0.25 * (lv.tier ?? L) + 0.02 * (lv.step || 0))));
   return Object.fromEntries(lv.pays.map(k => [k, each])); };
@@ -117,8 +116,6 @@ const tilesOf = route => { const out = [];
   out.push(route.at(-1)); return out; };
 const cache = new Map();
 export function pathsOf(m) { if (!cache.has(m.id + ':p')) cache.set(m.id + ':p', m.routes.map(tilesOf)); return cache.get(m.id + ':p'); }
-export const pathOf = m => pathsOf(m)[0];
-export const padsOf = m => m.pads;
 export function gridOf(m) {
   const k = m.id + ':g'; if (cache.has(k)) return cache.get(k);
   const [w, h] = m.size, g = Array.from({ length: h }, () => Array(w).fill('#'));

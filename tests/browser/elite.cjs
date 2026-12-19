@@ -1,0 +1,31 @@
+const { chromium } = require('playwright');
+const S = process.env.S;
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1366, height: 860 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(100);
+  const ev = (f, a) => p.evaluate(f, a);
+  const k = c => p.evaluate(c => document.dispatchEvent(new KeyboardEvent('keydown', { code: c, bubbles: true })), c);
+  const info = await ev(async () => { const { D } = await import('./js/data.js'); D.elites.dungeons.mine.chance = 1; const s = GQ.G.save; s.quests = { warren: 'done', captain: 'done' }; s.clears = { warren: 1, briarwood: 1 };
+    s.bounties = [{ uid: 'x', dungeon: 'mine', kind: 'hunt', monster: 'spider', count: 15, progress: 0, taken: true, name: 'Spider Season' }];
+    const g = await import('./js/game.js'); g.startRun('mine'); const r = GQ.G.run; GQ.G.onEnd = () => {};
+    const sp0 = r.monsters.filter(m => m.id === 'spider').length;
+    r.p = { ...r.stairs }; g.interact();
+    const e = r.monsters.find(m => m.elite);
+    // walk the player next to the elite so it's in view
+    r.p = { x: e.x, y: e.y + 1 }; if (!g.walkable(r.p.x, r.p.y) || g.monAt(r.p.x, r.p.y)) r.p = { x: e.x - 1, y: e.y };
+    for (const m of r.monsters) m.stun = 99;
+    return { sp0, sp1: r.monsters.filter(m => m.id === 'spider').length, plan: r.huntPlan, total: r.monsters.length, elite: { name: e.def.name, powers: e.elite.powers, hp: e.def.hp, dmg: e.def.damage, armor: e.def.armor, escort: r.monsters.filter(m => m.pack === e.pack).length - 1 } };
+  });
+  console.log(JSON.stringify(info));
+  await k('Space'); await p.waitForTimeout(400);
+  console.log('log:', await ev(() => GQ.G.run.log.slice(-3).map(l => l.msg).join(' / ')));
+  await p.screenshot({ path: `${S}/elite.png` });
+  const loot = await ev(async () => { const g = await import('./js/game.js'); const r = GQ.G.run, e = r.monsters.find(m => m.elite); const n0 = r.items.length; e.hp = 1; e.def.dodge = 0;
+    const dir = [Math.sign(e.x - r.p.x), Math.sign(e.y - r.p.y)]; g.move(...dir); return { killed: !r.monsters.includes(e), items: r.items.slice(n0).map(i => i.gear ? i.gear.rarity + ' ' + i.gear.name : i.gold ? i.gold + ' gold' : i.id), log: r.log.slice(-3).map(l => l.msg) }; });
+  console.log(JSON.stringify(loot));
+  console.log('ERRORS', errs);
+  await b.close();
+})();

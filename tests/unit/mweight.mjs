@@ -1,0 +1,24 @@
+const R = new URL('../../', import.meta.url).pathname, fs = await import('fs');
+const { D, FILES } = await import(R + 'js/data.js');
+for (const f of FILES) D[f] = JSON.parse(fs.readFileSync(R + 'data/' + f + '.json', 'utf8'));
+const my = await import(R + 'js/mayor.js'), sv = await import(R + 'js/save.js');
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok', m); };
+const s = sv.newSave(); s.clears = { cinderdeep: 1 }; my.becomeMayor ? my.becomeMayor(s) : null;
+s.mayor ||= { opinion: {}, queue: [], next: 0, log: [], decided: 0 };
+const ev = id => D.mayor.events.find(e => e.id === id);
+s.gold = 5000; const base = my.eventWeight(s, ev('leak'));
+ok(base.w === 1 && !base.why, 'a quiet town: weight 1, no reason');
+s.mayor.opinion.hilde = D.mayor.sour; const sore = my.eventWeight(s, ev('leak'));
+ok(sore.w > 1.5 && /Hilde/.test(sore.why), 'Hilde sore: her business comes up more, and says why: ' + sore.why);
+s.mayor.opinion.hilde = 0; s.gold = 50000; ok(my.eventWeight(s, ev('leak')).w === D.mayor.weights.rich && my.eventWeight(s, ev('pedlar')).w === 1, 'a full purse: money asks come up more');
+s.gold = 100; ok(my.eventWeight(s, ev('leak')).w === D.mayor.weights.poor, 'an empty purse: fewer money asks');
+s.gold = 5000; s.supplies = { fish: 500 }; const g = my.eventWeight(s, ev('stock')); ok(g.w > 1 && /Fish/.test(g.why), 'a glut of Fish: ' + g.why);
+s.mayor.log = [{ id: 'stock' }]; ok(my.eventWeight(s, ev('stock')).w < g.w, 'just decided: comes round less');
+// the draw follows the weights
+s.supplies = {}; s.mayor.log = []; s.gold = 5000; for (const k of Object.keys(D.mayor.folk)) s.mayor.opinion[k] = 0;
+s.mayor.opinion.hilde = D.mayor.sour - 10;
+let hits = 0, N = 4000; const hildeIds = new Set(D.mayor.events.filter(e => !e.follow && e.choices.some(c => c.opinion?.hilde)).map(e => e.id));
+for (let i = 0; i < N; i++) if (hildeIds.has(my.pickEvent(s).id)) hits++;
+const share = hits / N, fair = hildeIds.size / D.mayor.events.filter(e => !e.follow).length;
+ok(share > fair * 1.3, `a sore Hilde: her business is ${Math.round(share * 100)}% of draws vs ${Math.round(fair * 100)}% fair`);
+console.log(bad ? `${bad} FAIL` : 'all ok');

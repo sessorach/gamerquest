@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1100, height: 900 } }); const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(600);
+  const out = {};
+  await p.evaluate(() => { const s = GQ.G.save; s.clears = { warren: 2, briarwood: 2, mine: 1 }; s.quests = { warren: 'done', workshop: 'done' };
+    s.upgrades = ['workshop', 'board', 'chorewheel', 'chorevalet']; GQ.showTown(); });
+  await p.evaluate(() => GQ.openPlace({ id: 'chores', name: 'Chore wheel', blurb: '' })); await p.waitForTimeout(300);
+  await p.click('[data-choretab="rules"]'); await p.waitForTimeout(200);
+  out.locked = await p.evaluate(() => ({ locked: document.querySelectorAll('#place .setrow.locked, .setrow.locked').length, chips: document.querySelectorAll('[data-vset]').length }));
+  await p.evaluate(() => { GQ.G.save.upgrades.push('valetswap', 'valettags', 'valeteye'); GQ.openPlace({ id: 'chores', name: 'Chore wheel', blurb: '' }); }); await p.waitForTimeout(300);
+  await p.click('[data-vset="swap"][data-v="1"]'); await p.click('[data-vset="margin"][data-v="10"]'); await p.click('[data-vset="keepUniques"][data-v="0"]');
+  await p.click('[data-vlock="ring"]'); await p.click('[data-vset="leaveSets"][data-v="1"]'); await p.click('[data-vset="pref"][data-v="goldFind"]'); await p.waitForTimeout(200);
+  out.state = await p.evaluate(() => GQ.G.save.valet);
+  out.onChips = await p.evaluate(() => [...document.querySelectorAll('[data-vset].on, [data-vlock].on')].map(b => b.innerText));
+  await p.screenshot({ path: process.env.S + '/valetui.png' });
+  const st = out.state;
+  const good = out.locked.locked === 0 && out.locked.chips === 0 && st.swap === true && st.margin === 10 && st.keepUniques === false && st.locks.includes('ring') && st.leaveSets === true && st.pref === 'goldFind';
+  console.log(JSON.stringify(out)); console.log(good ? 'PASS' : 'FAIL'); console.log('ERRORS', errs); await b.close(); process.exit(good && !errs.length ? 0 : 1);
+})();

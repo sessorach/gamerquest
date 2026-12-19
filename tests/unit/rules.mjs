@@ -1,0 +1,23 @@
+const R = new URL('../../', import.meta.url).pathname, fs = await import('fs');
+const { D, FILES } = await import(R + 'js/data.js');
+for (const f of FILES) D[f] = JSON.parse(fs.readFileSync(R + 'data/' + f + '.json', 'utf8'));
+const fm = await import(R + 'js/farm.js'), sv = await import(R + 'js/save.js');
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok', m); };
+const it = (rarity, ilvl, stats = {}, extra = {}) => ({ uid: Math.random().toString(36), rarity, ilvl, stats, name: rarity + ilvl, ...extra });
+const s = sv.newSave(); s.upgrades = ['chorewheel', 'sellnormal'];
+ok(fm.gearRules(s).length === 1 && fm.gearRules(s)[0].rarity === 'normal', 'an old save: the plain hatch becomes a rule');
+ok(fm.ruleFor(s, it('normal', 5), 30) === 'sell' && fm.ruleFor(s, it('magic', 5), 30) === 'keep', 'plain sells, magic kept');
+s.chores = { sellnormal: false }; ok(fm.gearRules(s).length === 0, 'a hatch switched off: no rule');
+s.gearRules = [{ rarity: 'magic', old: false, stat: null, act: 'sell' }]; ok(fm.ruleFor(s, it('magic', 5), 30) === 'keep', 'a rule you lack the hatch for is off');
+s.upgrades.push('sellmagic', 'selllevel', 'valeteye', 'vault1');
+s.gearRules = [{ rarity: 'any', old: false, stat: 'goldFind', act: 'save' }, { rarity: 'rare', old: true, stat: null, act: 'sell' }, { rarity: 'any', old: false, stat: null, act: 'sell' }];
+ok(fm.ruleFor(s, it('rare', 5, { goldFind: 3 }), 30) === 'save', 'first match wins: gold find saved');
+ok(fm.ruleFor(s, it('rare', 5), 30) === 'sell' && fm.ruleFor(s, it('rare', 25), 30) === 'sell', 'old rares sold, then the catch-all');
+ok(fm.ruleFor(s, it('unique', 1, {}, { unique: true }), 30) === 'keep', 'never sells a unique');
+ok(fm.ruleFor(s, it('normal', 1), 30, () => true) === 'keep', 'never sells an upgrade');
+// runChores: sells and saves
+D.town.carpenter.upgrades.vault1 ||= { holds: 10 };
+const a = it('normal', 2), b = it('magic', 2, { goldFind: 2 }); s.stash = [a, b]; s.gold = 0;
+const lines = fm.runChores(s, { bag: [a, b], charLevel: 30, price: () => 7 });
+ok(!s.stash.length && s.vault?.some(x => x.uid === b.uid) && s.gold === 7 && lines.some(l => /gear rules sold 1/.test(l)) && lines.some(l => /Saved items/.test(l)), 'coming home: one sold, one saved');
+console.log(bad ? `${bad} FAIL` : 'all ok');

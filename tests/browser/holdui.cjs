@@ -1,0 +1,26 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push(String(e)));
+  const ok = (c, m) => console.log((c ? 'ok   ' : 'FAIL ') + m);
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(600);
+  await p.evaluate(async () => { const s = GQ.G.save; s.clears = { warren: 2, briarwood: 2, mine: 1 }; s.quests = { warren: 'done', workshop: 'done' };
+    s.upgrades = ['workshop', 'board', 'hoe']; s.seen = { build: true }; s.gold = 3000; s.supplies = { scrap: 40, timber: 200, ore: 40, planks: 60, ingots: 30 };
+    const bm = await import('./js/buildings.js'); bm.build(s, 'mill', 5, 20, 1); bm.build(s, 'hopper', 6, 20, 1); bm.build(s, 'chest', 7, 20); GQ.showTown(); });
+  await p.evaluate(() => document.getElementById('cv').dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyB', key: 'b', bubbles: true }))); await p.waitForTimeout(300);
+  const uid = id => p.evaluate(id => GQ.G.save.buildings.find(b => b.id === id).uid, id);
+  const mill = await uid('mill'), hop = await uid('hopper');
+  await p.evaluate(u => { GQ.G.town.build.pick = u; GQ.drawTown(); }, mill); await p.waitForTimeout(150);
+  await p.click(`[data-bldhold="${mill}"]`); await p.waitForTimeout(150);
+  ok(await p.evaluate(u => GQ.G.save.buildings.find(b => b.uid === u).hold === true, mill), 'Hold output switches on');
+  ok(/Holding output/.test(await p.evaluate(() => document.getElementById('bar').innerText)), 'button says Holding output');
+  await p.evaluate(u => { GQ.G.town.build.pick = u; GQ.drawTown(); }, hop); await p.waitForTimeout(150);
+  await p.selectOption(`select[data-bldonly="${hop}"]`, 'flour'); await p.waitForTimeout(150);
+  ok(await p.evaluate(u => GQ.G.save.buildings.find(b => b.uid === u).only === 'flour', hop), 'hopper set to carry Flour only');
+  ok(/only carries Flour/.test(await p.evaluate(() => document.getElementById('bar').innerText)), 'status says it only carries Flour');
+  await p.evaluate(() => { GQ.G.town.build.pick = null; GQ.drawTown(); });
+  const tabs = await p.evaluate(() => document.getElementById('bar').innerText);
+  ok(/Moving and storage/.test(tabs), 'Moving and storage tab shows');
+  console.log('ERRORS', errs); await b.close();
+})();

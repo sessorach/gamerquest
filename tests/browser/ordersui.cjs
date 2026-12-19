@@ -1,0 +1,26 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1100, height: 800 } }); const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(600);
+  let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok', m); };
+  await p.evaluate(() => { const s = GQ.G.save; s.upgrades.push('workshop', 'tavern'); s.trips = 5; s.mayor = { opinion: {} }; GQ.showTown(); });
+  await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'tavern')); }); await p.waitForTimeout(300);
+  ok(await p.$('[data-tvtab="orders"]'), 'order board tab');
+  await p.click('[data-tvtab="orders"]'); await p.waitForTimeout(200);
+  ok(await p.$$eval('[data-fillorder]', b => b.length === 3 && b.every(x => x.disabled)), '3 orders, none ready');
+  await p.evaluate(async () => { const ck = await import('./js/cooking.js'); const s = GQ.G.save; s.supplies = s.supplies || {};
+    for (const [k, n] of Object.entries(ck.orderCost(s.orders[0]))) s.supplies[k] = (s.supplies[k] || 0) + n; GQ.refresh?.(); });
+  await p.click('[data-tvtab="orders"]'); await p.waitForTimeout(200);
+  const g = await p.evaluate(() => GQ.G.save.gold);
+  ok(!(await p.$eval('[data-fillorder="0"]', x => x.disabled)), 'first order ready');
+  await p.screenshot({ path: process.env.S + '/orders.png' });
+  await p.click('[data-fillorder="0"]'); await p.waitForTimeout(300);
+  const r = await p.evaluate(g => ({ paid: GQ.G.save.gold - g, n: GQ.G.save.orders.length, done: GQ.G.save.ordersDone, op: Object.values(GQ.G.save.mayor.opinion) }), g);
+  ok(r.paid > 0 && r.n === 2 && r.done === 1 && r.op.includes(5), 'sent out: ' + JSON.stringify(r));
+  await p.click('[data-tvtab="table"]'); await p.waitForTimeout(200);
+  ok(await p.$('[data-cook]'), 'menu tab still works');
+  ok(!errs.length, 'no errors ' + errs.join('; '));
+  console.log(bad ? bad + ' FAIL' : 'all ok'); console.log('ERRORS', errs); await b.close();
+})();

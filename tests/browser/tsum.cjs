@@ -1,0 +1,20 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
+  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(100);
+  await p.evaluate(async () => { const g = await import('./js/game.js'); const s = GQ.G.save;
+    s.quests = { warren: 'done' }; s.clears = { warren: 1, briarwood: 1, mine: 1 }; s.unlocked = ['warrior', 'mage', 'priest'];
+    s.active = ['warrior', 'mage', 'priest']; for (const c of s.active) s.xp[c] = g.xpFor(23); s.totalXp = g.xpFor(40);
+    s.talents = { adventurer: { quickstudy: 2, deeppockets: 0 }, warrior: { heavyblows: 1 } }; });
+  await p.evaluate(() => GQ.openPlace({ id: 'hall', name: 'Training hall' })); await p.waitForTimeout(300);
+  await p.evaluate(() => { const b = [...document.querySelectorAll('[data-htab]')].find(b => b.dataset.htab === 'talents'); b && b.click(); }); await p.waitForTimeout(300);
+  const txt = await p.evaluate(() => [...document.querySelectorAll('.tal')].filter(t => /Quick Study|Prospector|Heavy Blows/.test(t.textContent)).map(t => t.querySelector('p').textContent));
+  console.log(txt);
+  console.log('resetall button', await p.evaluate(() => !!document.querySelector('[data-tresetall]')));
+  await p.screenshot({ path: `${process.env.S}/tsum.png` });
+  await p.click('[data-tresetall]'); await p.waitForTimeout(200);
+  console.log('after reset', await p.evaluate(() => JSON.stringify(GQ.G.save.talents)), await p.evaluate(() => !!document.querySelector('[data-tresetall]')));
+  console.log('ERRORS', errs); await b.close();
+})();

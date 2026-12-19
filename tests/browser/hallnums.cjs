@@ -1,0 +1,25 @@
+const { chromium } = require('playwright');
+const S = process.env.S;
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1366, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(100);
+  const ev = (f, a) => p.evaluate(f, a);
+  await ev(async () => { const g = await import('./js/game.js'); const s = GQ.G.save; s.unlocked = ['warrior','mage']; s.active = ['warrior','mage']; s.clears = { warren: 1, briarwood: 1 };
+    s.totalXp = g.xpFor(12); s.xp.adventurer = g.xpFor(12); s.xp.warrior = g.xpFor(8); s.xp.mage = g.xpFor(9); s.talents = { mage: { focus: 2, arcanemind: 1 }, adventurer: { quickstudy: 1 } };
+    const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'hall')); });
+  await p.waitForTimeout(150);
+  await p.click('[data-htab="classes"]').catch(e => console.log('no tab', e.message));
+  await p.waitForTimeout(100);
+  await ev(() => { document.querySelector('[data-hsel="mage"], [data-pick="mage"], [data-hclass="mage"]')?.click(); });
+  await p.waitForTimeout(150);
+  console.log((await ev(() => [...document.querySelectorAll('.nums')].map(n => n.closest('li').querySelector('b').innerText + ': ' + n.innerText).join('\n'))));
+  await p.screenshot({ path: `${S}/hallnums.png`, fullPage: true });
+  await p.click('[data-htab="talents"]'); await p.waitForTimeout(100);
+  await ev(() => { for (const b of document.querySelectorAll('[data-tadd]')) if (b.dataset.tadd.startsWith('adventurer')) {} });
+  console.log(await ev(() => [...document.querySelectorAll('.tal p')].slice(0, 4).map(p => p.innerText).join(' | ')));
+  console.log('ERRORS', errs);
+  await b.close();
+})();

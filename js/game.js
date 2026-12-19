@@ -261,7 +261,6 @@ export const hardOK = (s, id) => !!(D.dungeons[id]?.way && s.upgrades?.includes(
 export const modesFor = (s, id) => !D.dungeons[id]?.way ? [] : Object.entries(D.museum.challenges || {}).filter(([k, c]) => k !== 'note' && s.upgrades?.includes(c.needs)).map(([k]) => k);
 export const modeOn = (s, id, k) => k === 'hard' ? !!s.hard?.[id] : !!s.modes?.[id]?.[k];
 export const modesOn = (s, id) => modesFor(s, id).filter(k => modeOn(s, id, k));
-export const runMode = k => !!R()?.modes?.includes(k);
 const statLvl = (r, lvl) => r?.hard ? Math.max(lvl, Math.min(D.tuning.hard.cap, r.hard)) : lvl;
 export function foeFor(id, lvl, r = G.run) {
   const sl = statLvl(r, lvl);

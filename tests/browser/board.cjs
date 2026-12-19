@@ -1,0 +1,37 @@
+const { chromium } = require('playwright');
+const S = process.env.S;
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1366, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(100);
+  const k = c => p.evaluate(c => document.dispatchEvent(new KeyboardEvent('keydown', { code: c, bubbles: true })), c);
+  const ev = (f, a) => p.evaluate(f, a);
+  const save = () => ev(() => localStorage.setItem(Object.keys(localStorage)[0], JSON.stringify(GQ.G.save)));
+  await ev(() => { GQ.G.town.p = { x: 16, y: 6 }; }); await k('ArrowRight');
+  await ev(() => { const s = GQ.G.save; s.quests.warren = 'done'; s.unlocked = ['warrior']; s.active = ['warrior']; s.clears.warren = 1; }); await save();
+  await p.reload(); await p.waitForTimeout(800); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(100);
+  console.log('bounties:', JSON.stringify(await ev(() => GQ.G.save.bounties.map(b => [b.dungeon, b.kind, b.name, b.count]))));
+  // Found job: meet the traveller, die, come back, finish, escape
+  const meet = async () => ev(async () => { const g = await import('./js/game.js'); const { D } = await import('./js/data.js'); g.startRun('warren'); const r = GQ.G.run; GQ.G.onEnd = () => {};
+    if (!GQ.G.save.found?.warren) r.objective = { ...D.bounties.objectives[0], floor: 0, got: false, done: false, reward: D.bounties.dungeons.warren.rewards.objective };
+    r.onpc = { x: r.p.x + 1, y: r.p.y, ...r.objective.npc }; r.map.t[r.p.y * r.map.w + r.p.x + 1] = 1; r.monsters = []; return r.objective.met || false; });
+  console.log('first meet, already met?', await meet());
+  await k('ArrowRight'); await p.waitForTimeout(200);
+  console.log('found saved:', JSON.stringify(await ev(() => GQ.G.save.found)), await ev(() => GQ.G.run.log.at(-1).msg));
+  await k('Space'); await p.waitForTimeout(300); console.log('tracker:', await ev(() => document.getElementById('track').innerText));
+  await ev(async () => { const g = await import('./js/game.js'); g.endRun('death'); GQ.G.run = null; }); await save();
+  console.log('after death found:', JSON.stringify(await ev(() => Object.keys(GQ.G.save.found))));
+  await p.reload(); await p.waitForTimeout(800); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(100);
+  await ev(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'board')); }); await p.waitForTimeout(150);
+  await p.screenshot({ path: `${S}/board-special.png` });
+  await p.click('button[data-btab="warren"]'); await p.waitForTimeout(150);
+  await p.screenshot({ path: `${S}/board-warren.png` });
+  console.log('warren tab:', (await ev(() => document.getElementById('modal').innerText)).split('Quick job')[1]?.slice(0, 600));
+  await k('Escape');
+  console.log('second meet, already met?', await meet());
+  await ev(() => { GQ.G.run.objective.got = true; }); await k('ArrowRight'); await p.waitForTimeout(200);
+  await ev(async () => { const g = await import('./js/game.js'); GQ.G.run.pack.escape = 1; g.usePotion('escape'); });
+  console.log('after escape:', JSON.stringify(await ev(() => ({ found: GQ.G.save.found, claims: GQ.G.save.claims, log: GQ.G.run.questLog }))));
+  console.log('ERRORS', errs); await b.close();
+})();

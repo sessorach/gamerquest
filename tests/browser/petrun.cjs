@@ -1,0 +1,20 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 900 } }); const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  const ok = (c, m) => console.log((c ? 'ok   ' : 'FAIL ') + m);
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
+  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(200);
+  const res = await p.evaluate(async () => { const { D } = await import('./js/data.js'), g = await import('./js/game.js');
+    const s = GQ.G.save; s.quests = { warren: 'done', captain: 'done' }; s.clears = { warren: 1 }; s.upgrades = ['workshop', 'pethouse']; GQ.G.onEnd = () => {};
+    D.pets.chance = 1; g.startRun('warren'); const r = GQ.G.run;
+    const it = r.items.find(i => i.pet); if (!it) return { spawned: false };
+    r.monsters = []; const x = it.x - 1, y = it.y; r.map.t[y * r.map.w + x] = r.map.t[it.y * r.map.w + it.x]; r.p = { x, y };
+    g.move(1, 0); const carried = (r.strays || []).slice();
+    g.endRun('escape'); return { spawned: true, kind: it.pet, carried, pets: s.pets.map(q => q.kind), lines: r.townLines };
+  });
+  ok(res.spawned && res.kind === 'ratling', 'a ratling stray turns up in the Warren');
+  ok(res.carried?.[0] === 'ratling', 'walking into it, it follows you');
+  ok(res.pets?.[0] === 'ratling' && res.lines.some(l => /followed you home/.test(l)), 'getting home, it moves into the pet house');
+  console.log('ERRORS', errs); await b.close();
+})();
