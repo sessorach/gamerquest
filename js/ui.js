@@ -506,7 +506,7 @@ function findItem(key) {
 function dollHtml(sel, attr) {
   const s = G.save, look = iconURL(playerCell(), '#4fe3c1');
   return `<div class="doll">${equipSlots().map(slot => { const it = worn(slot), on = sel === `slot:${slot}` || (it && sel === it.uid);
-    return `<button class="dslot ${on ? 'sel' : ''} ${it ? '' : 'empty'}" ${it && attr === 'hsel' ? 'draggable="true"' : ''} style="grid-area:${esc(slot)}${it ? `;border-color:${esc(rarityColor(it))}` : ''}" data-${attr}="slot:${esc(slot)}" title="${esc(it ? it.name : SLOT_NAMES[slot])}">
+    return `<button class="dslot ${on ? 'sel' : ''} ${it ? '' : 'empty'}" ${it && (attr === 'hsel' || attr === 'bsel') ? 'draggable="true"' : ''} style="grid-area:${esc(slot)}${it ? `;border-color:${esc(rarityColor(it))}` : ''}" data-${attr}="slot:${esc(slot)}" title="${esc(it ? it.name : SLOT_NAMES[slot])}">
       ${it ? icon(it) : '<span class="icon"></span>'}<span class="dname" ${it ? `style="color:${esc(rarityColor(it))}"` : ''}>${esc(it ? it.name : slot === 'weapon' ? D.items.unarmed.name : 'Empty')}</span><span class="dlabel">${esc(SLOT_NAMES[slot])}</span></button>`; }).join('')}
     <div class="dyou">${look ? `<img src="${look}" alt="">` : ''}<b>${esc(s.name || 'You')}</b></div></div>`;
 }
@@ -1719,12 +1719,13 @@ function equipFromHome(uid, slot) {
 }
 const clearDrop = () => document.querySelectorAll('.dropok, .dropping').forEach(e => e.classList.remove('dropok', 'dropping'));
 $('modal').addEventListener('dragstart', e => {
-  const b = e.target.closest?.('.sitem[data-hsel], .dslot[data-hsel]');
+  const b = e.target.closest?.('.sitem[data-hsel], .dslot[data-hsel], .sitem[data-bsel], .dslot[data-bsel]');
   if (!b) return;
-  dragUid = b.dataset.hsel; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragUid);
-  if (dragUid.startsWith('slot:')) { document.querySelector('.hstash')?.classList.add('dropok'); return; }
-  const it = findItem(dragUid)?.it;
-  for (const sl of it ? slotsFor(it) : []) document.querySelector(`.dslot[data-hsel="slot:${sl}"]`)?.classList.add('dropok');
+  const inBag = !!b.dataset.bsel; dragUid = inBag ? 'bag:' + b.dataset.bsel : b.dataset.hsel; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragUid);
+  const key = inBag ? 'bsel' : 'hsel', uid = inBag ? b.dataset.bsel : dragUid;
+  if (uid.startsWith('slot:')) { document.querySelector('.hstash')?.classList.add('dropok'); return; }
+  const it = inBag ? G.run?.bag.find(x => x.uid === uid) : findItem(uid)?.it;
+  for (const sl of it ? slotsFor(it) : []) document.querySelector(`.dslot[data-${key}="slot:${sl}"]`)?.classList.add('dropok');
 });
 $('modal').addEventListener('dragend', () => { dragUid = null; clearDrop(); });
 $('modal').addEventListener('dragover', e => {
@@ -1739,6 +1740,12 @@ $('modal').addEventListener('drop', e => {
   if (!t || !uid) return;
   e.preventDefault();
   const s = G.save;
+  if (uid.startsWith('bag:')) { // the bag on a run
+    const u = uid.slice(4);
+    if (u.startsWith('slot:')) { if (t.classList.contains('hstash') && s.equip[u.slice(5)]) { unequipToBag(u.slice(5)); saveRun(); bagSel = null; renderBag(); } return; }
+    if (t.dataset.bsel?.startsWith('slot:')) { equipFromBag(u, t.dataset.bsel.slice(5)); saveRun(); bagSel = t.dataset.bsel; renderBag(); }
+    return;
+  }
   if (uid.startsWith('slot:') && t.classList.contains('hstash')) {
     const sl = uid.slice(5); if (!s.equip[sl]) return;
     s.stash.push(s.equip[sl]); delete s.equip[sl]; tidySets(s); homeSel = null; writeSave(s); renderPlace(); return;
@@ -2864,7 +2871,7 @@ $('modal').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b || !G.run) return;
   if (b.id === 'closebag') closeBag();
-  else if (b.dataset.bsel) { bagSel = bagSel === b.dataset.bsel ? null : b.dataset.bsel; renderBag(); if (bagSel) showBagDetail(); }
+  else if (b.dataset.bsel) bagClick(b.dataset.bsel);
   else if (b.dataset.wear) { equipFromBag(b.dataset.wear, b.dataset.hand); saveRun(); bagSel = `slot:${b.dataset.hand}`; renderBag(); }
   else if (b.dataset.boff) { const it = G.save.equip[b.dataset.boff]; unequipToBag(b.dataset.boff); saveRun(); bagSel = it?.uid || null; renderBag(); }
 });
@@ -2881,11 +2888,23 @@ function openBag() {
   $('closebag').focus();
 }
 
+// In the bag, as in the cottage: one click opens an item, a quick second click equips it.
+let bagTimer = null, bagUid = null;
+function bagClick(uid) {
+  if (bagTimer && bagUid === uid) {
+    clearTimeout(bagTimer); bagTimer = bagUid = null;
+    const it = G.run?.bag.find(x => x.uid === uid);
+    if (it) { const sl = slotsFor(it).find(x => !G.save.equip[x]) || slotsFor(it)[0]; equipFromBag(uid, sl); saveRun(); bagSel = `slot:${sl}`; renderBag(); }
+    return;
+  }
+  clearTimeout(bagTimer); bagUid = uid;
+  bagTimer = setTimeout(() => { bagTimer = bagUid = null; if (!G.run) return; bagSel = bagSel === uid ? null : uid; renderBag(); if (bagSel) showBagDetail(); }, 220);
+}
 function renderBag() {
   const r = G.run, scroll = $('modal').firstElementChild?.scrollTop || 0;
   if (bagSel && !bagSel.startsWith('slot:') && !r.bag.some(it => it.uid === bagSel)) bagSel = null;
   const pots = Object.entries(D.items.consumables).map(([id, c]) => `<span class="pot"><span class="dot" style="background:${esc(c.color)}"></span>${r.pack[id] || 0} ${esc(c.name)}${(r.pack[id] || 0) === 1 ? '' : 's'}</span>`).join('');
-  const grid = r.bag.map(it => `<button class="sitem ${bagSel === it.uid ? 'sel' : ''}" data-bsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
+  const grid = r.bag.map(it => `<button class="sitem ${bagSel === it.uid ? 'sel' : ''}" draggable="true" data-bsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
       ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span></button>`).join('');
   $('modal').className = 'page';
   $('modal').innerHTML = `<div class="card place bag">
