@@ -70,7 +70,7 @@
             "agnes": 6,
             "all": -1
           },
-          "result": "You sing at practice. Everyone hears. Agnes is thrilled."
+          "result": "You sing at practice, and everyone hears. Agnes is thrilled."
         }
       ],
       "lasts": 4
@@ -121,7 +121,7 @@
       "id": "stall",
       "kind": "notice",
       "by": "peg",
-      "text": "Peg's has new stock. Same as the old stock but dusted.",
+      "text": "New stock at Peg's. Same as the old stock, but dusted.",
       "choices": [
         {
           "label": "Leave it",

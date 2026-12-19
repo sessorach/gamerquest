@@ -581,7 +581,7 @@
             "miller": 10,
             "tobin": -5
           },
-          "result": "Tobin patches it with a lot of muttering. It'll hold, probably."
+          "result": "Tobin patches it with a lot of muttering and says it'll hold if nobody jumps on it."
         },
         {
           "label": "Buy up his flour while it's cheap",
@@ -811,7 +811,7 @@
           "opinion": {
             "fenwick": -5
           },
-          "result": "The well has a lid now. The smell doesn't, entirely.",
+          "result": "The well has a lid now. The smell gets out round the edges.",
           "next": "well_worse",
           "nextIn": 5
         }
@@ -883,7 +883,7 @@
             "all": 3,
             "trader": 5
           },
-          "result": "You pay the fine in the square, where everyone can see. People respect it, mostly."
+          "result": "You pay the fine in the square, where everyone can see. Most people respect that."
         },
         {
           "label": "Say it was Sabine's idea",
