@@ -211,7 +211,7 @@ export function fromVault(s, uid) {
   return true;
 }
 
-// Sorting and filtering a list of gear (Sorting shelves, Appraiser's lens).
+// Sorting and filtering a list of gear (the loot bucket, Appraiser's lens).
 export const SORTS = { new: 'Newest', level: 'Item level', slot: 'Slot', rarity: 'Rarity' };
 export function sortGear(list, how) {
   const by = { level: (a, b) => b.ilvl - a.ilvl, rarity: (a, b) => rarityRank(b) - rarityRank(a) || b.ilvl - a.ilvl,

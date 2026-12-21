@@ -42,12 +42,13 @@ const S = process.env.S;
     for (const sl of ['ring', 'gloves', 'helmet', 'boots', 'weapon', 'chest']) s.stash.push(gear.makeItem(20, 'magic', 0, sl));
     const { D } = await import('/js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'home')); });
   await p.waitForTimeout(150);
-  out.cottage = await p.evaluate(() => { const r = { sort: document.querySelectorAll('[data-hsort]').length, stat: document.querySelectorAll('#hstat option').length }; GQ.openCottage('saved'); r.saved = !!document.body.innerText.match(/Saved items · 0 of 20/); GQ.openCottage('sets'); r.sets = document.body.innerText.includes('Gear sets · 0 of 2'); GQ.openCottage('gear'); return r; });
+  out.cottage = await p.evaluate(() => { const r = { sort: document.querySelectorAll('[data-hsort]').length, stat: document.querySelectorAll('#hstat option').length }; GQ.openCottage('saved'); r.saved = !!document.body.innerText.match(/Saved items · 0 of 20/); GQ.openCottage('sets'); r.sets = document.body.innerText.includes('Gear sets · 0 of 2'); GQ.openCottage('bucket'); r.sort = document.querySelectorAll('[data-hsort]').length; r.stat = document.querySelectorAll('#hstat option').length; GQ.openCottage('gear'); return r; });
   const uids = await p.evaluate(() => GQ.G.save.stash.map(i => i.uid));
   // save two into the chest
   for (const u of uids.slice(0, 2)) { await p.evaluate(u => { const v = (GQ.G.save.vault || []).some(i => i.uid === u); if (!document.querySelector(`[data-hsel="${u}"]`)) GQ.openCottage(v ? 'saved' : 'gear'); document.querySelector(`[data-hsel="${u}"]`).click(); }, u); await p.waitForTimeout(350); await p.evaluate(() => document.querySelector('[data-tovault]').click()); await p.waitForTimeout(60); }
   out.vault = await p.evaluate(() => GQ.G.save.vault.length + '/' + GQ.G.save.stash.length);
   // sort by level, filter by a stat
+  await p.evaluate(() => GQ.openCottage('bucket')); await p.waitForTimeout(80);
   await p.evaluate(() => document.querySelector('[data-hsort="level"]').click()); await p.waitForTimeout(60);
   const opt = await p.evaluate(() => document.querySelectorAll('#hstat option')[1]?.value);
   await p.selectOption('#hstat', opt); await p.waitForTimeout(100);
@@ -66,7 +67,7 @@ const S = process.env.S;
   out.afterA = await p.evaluate(() => ({ equip: Object.values(GQ.G.save.equip).filter(Boolean).map(i => i.uid), vault: GQ.G.save.vault.map(i => i.uid), stash: GQ.G.save.stash.length, on: document.querySelector('.gset.on b')?.textContent }));
   out.uids = uids.slice(0, 3);
   // sell the stash: the vault stays
-  await p.evaluate(() => GQ.openCottage('gear')); await p.waitForTimeout(80);
+  await p.evaluate(() => GQ.openCottage('bucket')); await p.waitForTimeout(80);
   await p.evaluate(() => document.getElementById('sellarm').click()); await p.waitForTimeout(50);
   await p.evaluate(() => document.getElementById('sellall').click()); await p.waitForTimeout(80);
   out.afterSell = await p.evaluate(() => ({ stash: GQ.G.save.stash.length, vault: GQ.G.save.vault.length }));

@@ -3154,3 +3154,12 @@ The designer's list, all done:
 - **Settler sprites.** Settlers reuse a townsperson's sprite picked for their trade (cooper uses Tobin's, soldier the Captain's, brewer Hilde's and so on), recoloured. Sprites are one-colour silhouettes tinted at draw time, so the 23 existing ones cover all 14 settlers; each colour is kept clearly apart from the original's.
 
 - **Consolidation (2026-12-19).** Each system announces itself once with a "New:" banner when it opens (NEWS in ui.js; saves that already had a system skip its banner). The town hint leads with "Next:": the first job, then the first uncleared dungeon or Tobin's road to it. The guide hides sections and paragraphs for systems not yet open, so it grows with the game instead of front-loading everything.
+
+- **Cottage furniture, split again (2026-12-21).** The designer: the gear stand
+  and loot bucket were redundant. The gear stand is the basic item, for equipping
+  and reviewing. The loot bucket is a tool for filtering and selling in bulk, and
+  has to be unlocked. The gear rack saves loadouts. Built by turning the Sorting
+  shelves upgrade (id `shelves`) into the Loot bucket, cheaper than before
+  (12 Timber, 300 gold, was 25 Ore, 900 gold) since bulk selling now waits on it.
+  Before that you sell one piece at a time at the stand. Selling in the bucket
+  covers exactly what the filters show, minus anything you leave out.

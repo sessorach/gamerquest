@@ -1481,9 +1481,9 @@
         "group": "cottage"
       },
       "shelves": {
-        "name": "Sorting shelves",
-        "desc": "Sort your stash and saved items by level, slot or rarity.",
-        "cost": {"ore": 25, "gold": 900},
+        "name": "Loot bucket",
+        "desc": "A big bucket to tip your stash into. Filter it by slot and rarity, and sell what's left showing in one go. It also sorts your stash and Saved items by level, slot or rarity.",
+        "cost": {"timber": 12, "gold": 300},
         "group": "cottage"
       },
       "rack": {
@@ -1496,7 +1496,7 @@
       },
       "lens": {
         "name": "Appraiser's lens",
-        "desc": "Filter your gear by a stat, like gold found or spell power.",
+        "desc": "Filter the loot bucket and Saved items by a stat, like gold found or spell power.",
         "cost": {"contraband": 25, "tools": 2, "gold": 300},
         "requires": "shelves",
         "group": "cottage"

@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(300);
   const out = {};
   await p.evaluate(async () => { const gear = await import('./js/gear.js'), s = GQ.G.save; s.name = 'Tess';
-    s.upgrades = ['workshop', 'rod', 'museum', 'chest']; s.clears = { warren: 1, briarwood: 1 }; s.quests = { warren: 'done', workshop: 'done' };
+    s.upgrades = ['workshop', 'rod', 'museum', 'chest', 'shelves']; s.clears = { warren: 1, briarwood: 1 }; s.quests = { warren: 'done', workshop: 'done' };
     for (let i = 0; i < 6; i++) s.stash.push(gear.makeUnique(i % 2 ? 'cleaver' : 'kindling', 5));
     s.potions = { health: 5, mana: 3, escape: 1 };
     s.fish = { total: 40, junk: 3, counts: { perch: 4, boot: 2, goldcarp: 1, roach: 1, mayor: 1 }, best: {}, got: ['stool', 'bait', 'wall'], wall: [{ id: 'goldcarp', lb: 5, uid: 'w' }], creel: [{ id: 'mayor', lb: 20, uid: 'm' }] };

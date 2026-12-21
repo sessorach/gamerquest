@@ -154,9 +154,9 @@ function gadgetsInTown(s) {
 }
 
 // ---- rooms you walk into (js/rooms.js): your cottage and the museum ----
-const COTTAGE_PANELS = { gear: 'Your gear', look: 'Name and look', sets: 'Gear sets', saved: 'Saved items', shelf: 'Potions and supplies', fish: 'Creel and trophies' };
+const COTTAGE_PANELS = { gear: 'Your gear', bucket: 'Loot bucket', look: 'Name and look', sets: 'Gear sets', saved: 'Saved items', shelf: 'Potions and supplies', fish: 'Creel and trophies' };
 globalThis.GQ_MUSEUM_READY = anyToDonate; // the ? over the museum, from town.js
-const ROOM_HELLO = { home: 'Home. Your loot goes in the bucket.', museum: 'The museum. It smells of polish and pond water.', market: 'The market. Walk into a shelf to buy one.', tavern: 'The Leaky Kettle. It smells of fish stew and woodsmoke.' };
+const ROOM_HELLO = { home: 'Home. Your gear is on the stand by the back wall.', museum: 'The museum. It smells of polish and pond water.', market: 'The market. Walk into a shelf to buy one.', tavern: 'The Leaky Kettle. It smells of fish stew and woodsmoke.' };
 function enterRoom(id) {
   const out = G.town; out.msg = ''; out.say = null; townWalking = null;
   G.town = makeRoom(id, G.save, out);
@@ -192,8 +192,7 @@ function roomMove(t, x, y) {
     else if (o.page) openPlace(D.town.places.find(p => p.id === (o.page === true ? 'museum' : o.page)) || { id: o.page, name: o.name, blurb: '' });
     else if (o.tab) {
       // Each piece of furniture opens its own panel, and no two show the same thing.
-      // The loot bucket and the gear stand both open your gear: what's equipped and your stash.
-      const home = D.town.places.find(p => p.id === 'home'), only = o.tab === 'you' || o.tab === 'stash' ? 'gear' : o.tab;
+      const home = D.town.places.find(p => p.id === 'home'), only = o.tab;
       openPlace({ ...home, name: COTTAGE_PANELS[only] || o.name, blurb: '', only });
     }
   } else if (c) roomCase(t, c, confirm);
@@ -394,7 +393,7 @@ globalThis.GQ_SAVE_FAILED = () => {
 };
 
 function openPlace(p) {
-  place = p; placeNote = ''; sellArmed = false; boardSlots = null;
+  place = p; placeNote = ''; sellArmed = false; sellOut.clear(); homeFilter = homeRarity = 'all'; homeStat = ''; boardSlots = null;
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
 }
@@ -478,7 +477,7 @@ function shopHtml() {
 // ---- your cottage: a full-screen page ----
 // What you're wearing and your stats on the left, the stash as a grid in the
 // middle, and the item you picked on the right, next to what it would replace.
-let homeSel = null, homeFilter = 'all', homeSort = 'new', homeStat = '';
+let homeSel = null, homeFilter = 'all', homeSort = 'new', homeStat = '', homeRarity = 'all';
 // A row of tabs over panels that are all drawn, the inactive ones hidden.
 const tabsHtml = (list, now, attr) => `<div class="chips tabs">${list.map(([id, name]) => `<button class="chip ${now === id ? 'on' : ''}" data-${attr}="${id}">${name}</button>`).join('')}</div>`;
 const tabPanel = (on, html) => `<div class="tabbody" ${on ? '' : 'hidden'}>${html}</div>`;
@@ -929,7 +928,7 @@ function placeCount(p) {
   if (p.id !== 'home') return '';
   if (p.only === 'sets') return ` <span class="muted">· ${(s.gearSets || []).length} of ${setLimit(s)}</span>`;
   if (p.only === 'saved') return ` <span class="muted">· ${(s.vault || []).length} of ${vaultSize(s)}</span>`;
-  if (p.only === 'gear') return ` <span class="muted">· ${s.stash.length} in your stash${s.stash.length >= D.tuning.stashMax * 0.8 ? ` of ${D.tuning.stashMax}` : ''}</span>`;
+  if (p.only === 'gear' || p.only === 'bucket') return ` <span class="muted">· ${s.stash.length} in your stash${s.stash.length >= D.tuning.stashMax * 0.8 ? ` of ${D.tuning.stashMax}` : ''}</span>`;
   return '';
 }
 
@@ -937,20 +936,22 @@ function homeHtml() {
   const s = G.save, L = levelFor(s.totalXp);
   if (homeSel && !findItem(homeSel)?.it && !homeSel.startsWith('slot:')) homeSel = null;
   const vault = s.vault || [], panel = place?.only || 'gear';
-  // The slot chips, sorting (Tobin's shelves) and the stat filter (his lens) apply to the list on show:
-  // your stash at the gear stand, Saved items at the chest.
+  // The gear stand has the slot chips and no more. Sorting (it comes with the loot bucket) and the stat filter
+  // (Tobin's lens) are for the bucket and the storage chest; the rarity chips are the bucket's own.
   const list = panel === 'saved' ? vault : s.stash;
   const slots = D.gear.slots.filter(sl => list.some(i => i.slot === sl));
   if (homeFilter !== 'all' && !slots.includes(homeFilter)) homeFilter = 'all';
   if (!hasUpgrade(s, 'shelves')) homeSort = 'new';
-  const stats = hasUpgrade(s, 'lens') ? statsOn(list) : [];
+  const full = panel !== 'gear', sorts = full && hasUpgrade(s, 'shelves'), stats = full && hasUpgrade(s, 'lens') ? statsOn(list) : [];
+  const rarities = Object.keys(D.gear.rarity).filter(r => list.some(i => i.rarity === r));
+  if (panel !== 'bucket' || !rarities.includes(homeRarity)) homeRarity = 'all';
   if (!stats.includes(homeStat)) homeStat = '';
-  const pick = l => sortGear(l.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (!homeStat || i.stats?.[homeStat])), homeSort);
-  const grid = pick(list).map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}" draggable="true" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
+  const pick = l => sortGear(l.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (homeRarity === 'all' || i.rarity === homeRarity) && (!homeStat || i.stats?.[homeStat])), sorts ? homeSort : 'new');
+  const grid = pick(list).map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}${panel === 'bucket' && sellOut.has(it.uid) ? ' out' : ''}" draggable="${panel !== 'bucket'}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
       ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${setsWith(s, it.uid).length ? '<span class="lock" title="In a gear set">★</span>' : ''}</button>`).join('');
-  const narrowed = homeFilter !== 'all' || homeStat;
   const tools = `${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
-      ${hasUpgrade(s, 'shelves') || stats.length ? `<div class="row hsort">${hasUpgrade(s, 'shelves') ? `<span class="muted small">Sort</span>${Object.entries(SORTS).map(([k, n]) => `<button class="chip ${homeSort === k ? 'on' : ''}" data-hsort="${k}">${n}</button>`).join('')}` : ''}
+      ${panel === 'bucket' && rarities.length ? `<div class="chips">${['all', ...rarities].map(r => `<button class="chip ${homeRarity === r ? 'on' : ''}" data-hrarity="${r}">${r === 'all' ? 'Any rarity' : r === 'normal' ? 'Plain' : esc(r[0].toUpperCase() + r.slice(1))}</button>`).join('')}</div>` : ''}
+      ${sorts || stats.length ? `<div class="row hsort">${sorts ? `<span class="muted small">Sort</span>${Object.entries(SORTS).map(([k, n]) => `<button class="chip ${homeSort === k ? 'on' : ''}" data-hsort="${k}">${n}</button>`).join('')}` : ''}
         ${stats.length ? `<select id="hstat" aria-label="Only gear with this stat"><option value="">Any stat</option>${stats.map(k => `<option value="${k}" ${homeStat === k ? 'selected' : ''}>${esc(STAT_NAMES[k])}</option>`).join('')}</select>` : ''}</div>` : ''}`;
   const looks = D.sprites.looks || [D.sprites.player];
   const panels = {
@@ -959,7 +960,10 @@ function homeHtml() {
       <div class="hworn">${dollHtml(homeSel, 'hsel')}<h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}</div>
       <div class="hstash">${detailBox(homeDetail())}${tools}
         ${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
-        ${narrowed ? '' : sellAllHtml()}</div></div>`,
+        ${s.stash.length > 5 && can('workshop') && !hasUpgrade(s, 'shelves') ? '<p class="muted small">Tobin can build you a loot bucket, for sorting your stash and selling it in bulk.</p>' : ''}</div></div>`,
+    // The loot bucket: the sale on the left, where it stays put, and the stash with every filter on the right.
+    bucket: () => `<div class="hcols home bucket"><div class="hworn">${bucketSaleHtml()}${bucketDetail()}</div>
+      <div class="hstash">${tools}${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up in here.</p>'}</div></div>`,
     look: () => `<form id="youform" class="row"><input id="yname" maxlength="20" placeholder="Your name" value="${esc(s.name || '')}" autocomplete="off"><button>Save</button></form>
       <div class="looks">${looks.map((c, i) => `<button class="look ${(s.look || 0) === i ? 'sel' : ''}" data-look="${i}" title="Look ${i + 1}"><img src="${iconURL(c, '#4fe3c1')}" alt="Look ${i + 1}"></button>`).join('')}</div>`,
     sets: () => gearSetsHtml(),
@@ -1006,22 +1010,27 @@ function homeDetail() {
   return pair(`<h3>From your stash</h3>${itemHtml(it, `${equipButtons(it, 'equip')}${save}<button data-sell="${esc(it.uid)}">Sell · ${sellPrice(it)}g</button>`, compares(it) + setNote)}`, now);
 }
 
-// Selling in bulk takes the whole stash; Saved items are never touched. "Sell all" asks once before it goes.
-let sellArmed = false;
-function sellAllHtml() {
-  const s = G.save, open = s.stash, plain = open.filter(i => i.rarity === 'normal');
-  const gold = list => list.reduce((n, i) => n + sellPrice(i), 0);
-  if (!open.length) { sellArmed = false; return ''; }
-  const good = open.filter(i => i.rarity !== 'normal');
-  const kinds = Object.keys(D.gear.rarity).filter(r => r !== 'normal').map(r => [r, good.filter(i => i.rarity === r).length]).filter(([, n]) => n);
-  const warn = kinds.length ? ` That includes ${kinds.map(([r, n]) => `${n} ${r}`).join(', ')}.` : '';
-  const n = open.length, what = `everything in your stash (${n} item${n === 1 ? '' : 's'})`, chest = vaultSize(s) > 0;
-  return `<div class="sellrow">
-    ${plain.length && plain.length < n ? `<button class="link" id="sellnormal">Sell plain (white) items · ${gold(plain)}g</button>` : ''}
-    ${sellArmed ? `<p class="small warn">Sell ${what} for ${gold(open)}g?${esc(warn)}${chest ? ' Saved items stay.' : ''}</p>
-      <button id="sellall" class="danger">Yes, sell them</button> <button id="sellcancel">Cancel</button>`
-      : `<button id="sellarm">Sell the stash · ${n} item${n === 1 ? '' : 's'} · ${gold(open)}g</button>`}
-    ${chest ? '<p class="muted small">Save anything you want to keep, then sell the rest in one go.</p>' : ''}</div>`;
+// The loot bucket: narrow your stash down with the filters, then sell what's showing in one go. Click an item
+// for a look at it, and leave it out if you want it kept. Saved items never show here. It asks once before it sells.
+let sellArmed = false, sellOut = new Set();
+const bucketFor = () => bucketShown(G.save).filter(i => !sellOut.has(i.uid));
+function bucketShown(s) {
+  const stat = hasUpgrade(s, 'lens') ? homeStat : '';
+  return sortGear(s.stash.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (homeRarity === 'all' || i.rarity === homeRarity) && (!stat || i.stats?.[stat])), homeSort);
+}
+function bucketSaleHtml() {
+  const list = bucketFor(), n = list.length, all = bucketShown(G.save).length, gold = list.reduce((t, i) => t + sellPrice(i), 0);
+  const kinds = Object.keys(D.gear.rarity).map(r => [r, list.filter(i => i.rarity === r).length]).filter(([, k]) => k);
+  return `<div class="sellrow"><h3>Sell what's showing</h3>
+    <p>${n} item${n === 1 ? '' : 's'} for <b>${gold.toLocaleString('en')}g</b>${all > n ? ` <span class="muted small">· ${all - n} left out</span>` : ''}</p>
+    <p class="muted small">${kinds.length ? kinds.map(([r, k]) => `${k} ${r === 'normal' ? 'plain' : r}`).join(', ') : 'Nothing to sell.'}</p>
+    ${sellArmed && n ? '<button id="sellall" class="danger">Yes, sell them</button> <button id="sellcancel">Cancel</button>' : `<button id="sellarm" ${n ? '' : 'disabled'}>Sell ${n === 1 ? 'it' : `all ${n}`}</button>`}</div>`;
+}
+function bucketDetail() {
+  const f = homeSel && findItem(homeSel);
+  if (!f?.it || f.slot || f.vault) return '<p class="muted small">Click an item for a closer look, or to leave it out of the sale.</p>';
+  const { it } = f, out = sellOut.has(it.uid), room = vaultSize(G.save) - (G.save.vault || []).length;
+  return `<div class="hdetail">${itemHtml(it, `<button data-sellout="${esc(it.uid)}">${out ? 'Put it back in' : 'Leave it out'}</button>${vaultSize(G.save) ? `<button data-tovault="${esc(it.uid)}" ${room > 0 ? '' : 'disabled title="Saved items is full"'}>Save</button>` : ''}<button data-tostand="${esc(it.uid)}">Try it at the gear stand</button>`, compares(it))}</div>`;
 }
 
 const SLOT_NAMES = { weapon: 'Weapon', offhand: 'Offhand', helmet: 'Helmet', chest: 'Chest', gloves: 'Gloves', boots: 'Boots', ring: 'Left ring', ring2: 'Right ring', amulet: 'Amulet' };
@@ -1125,7 +1134,7 @@ function guideHtml() {
       `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`,
       `Each level takes about ${Math.round((D.tuning.xpGrowth.need - 1) * 100)}% more XP than the last, and stronger monsters pay more, so the fastest way to level is the deepest dungeon you can handle. Once you're more than ${D.tuning.xpGrowth.grace} levels above a monster, it pays ${Math.round((1 - D.tuning.xpGrowth.gap) * 100)}% less XP for each extra level, and the road out of town shows when a dungeon's kills are paying less. Old dungeons are still worth farming for supplies and gold.`])
     + sec('Town', [
-      `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home. Your stash has room for ${D.tuning.stashMax} pieces, and past that Peg buys whatever's worth least each time you get back. Walk into your cottage to go inside. Each piece of furniture does one job: the loot bucket and gear stand open your gear (what's equipped and your stash, drag to equip), the mirror your name and look, the gear rack your gear sets, the storage chest your Saved items, the shelf your potions and supplies, and the creel your fish. Press Esc or walk out of the door to leave.`,
+      `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home. Your stash has room for ${D.tuning.stashMax} pieces, and past that Peg buys whatever's worth least each time you get back. Walk into your cottage to go inside. Each piece of furniture does one job: the gear stand is where you look over your stash and equip things (drag one onto a slot, or double-click it), the mirror your name and look, the loot bucket sorts and filters your stash and sells it in bulk, the gear rack keeps your gear sets, the storage chest your Saved items, the shelf your potions and supplies, and the creel your fish. Press Esc or walk out of the door to leave.`,
       `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
       up('workshop') && `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done. Tobin can improve your rod, and at the creel in your cottage you can pick a dungeon ingredient as bait. When the float dips in the town pond, walk into it or press Space to strike for a heavier fish and a better shot at a rare one.`,
       up('rod') && `Once you have a rod, walking into the Fisher opens his page. He always has one challenge going, like five Bronze Bream, a Pike over a certain weight or a few catches at a dungeon spot. A finished challenge shows a ? over his head: hand it in for Fisher's Tokens, a little gold and some Fish, and he sets the next one straight away. If you leave a challenge, he swaps it for another after a few trips home. He spends tokens on crates of Fish, boxes of dungeon bait, a lucky float that doubles your rare odds for a while, extra trophy plaques and one ring he's very fond of.`,
@@ -1798,6 +1807,9 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.unequip) { s.stash.push(s.equip[b.dataset.unequip]); delete s.equip[b.dataset.unequip]; tidySets(s); writeSave(s); refresh(); return; }
   if (b.dataset.tovault) { toVault(s, b.dataset.tovault); sellArmed = false; writeSave(s); refresh(); return; }
   if (b.dataset.fromvault) { fromVault(s, b.dataset.fromvault); writeSave(s); refresh(); return; }
+  if (b.dataset.tostand) { openCottage('gear'); homeSel = b.dataset.tostand; renderPlace(); return; }
+  if (b.dataset.sellout) { const u = b.dataset.sellout; if (!sellOut.delete(u)) sellOut.add(u); sellArmed = false; refresh(); return; }
+  if (b.dataset.hrarity) { homeRarity = b.dataset.hrarity; sellArmed = false; renderPlace(); return; }
   if (b.dataset.hsort) { homeSort = b.dataset.hsort; renderPlace(); return; }
   if (b.dataset.sell) { s.gold += sellPrice(take(b.dataset.sell)); writeSave(s); refresh(); return; }
   if (b.dataset.gsetwear) { const r = equipGearSet(s, +b.dataset.gsetwear), set = s.gearSets[+b.dataset.gsetwear];
@@ -1806,9 +1818,9 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.gsetdel) { const [set] = s.gearSets.splice(+b.dataset.gsetdel, 1); writeSave(s); refresh(`Deleted the ${esc(set.name)} set. Its gear stays in Saved items.`); return; }
   if (b.id === 'sellarm') { sellArmed = true; refresh(); return; }
   if (b.id === 'sellcancel') { sellArmed = false; refresh(); return; }
-  if (b.id === 'sellnormal' || b.id === 'sellall') {
+  if (b.id === 'sellall') {
     let n = 0, g = 0;
-    for (const it of s.stash.filter(i => b.id === 'sellall' || i.rarity === 'normal')) { g += sellPrice(take(it.uid)); n++; }
+    for (const it of bucketFor()) { g += sellPrice(take(it.uid)); n++; }
     s.gold += g; sellArmed = false;
     writeSave(s); refresh(`Sold ${n} item${n === 1 ? '' : 's'} for ${g}g.`); return;
   }
@@ -1876,7 +1888,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.depfriend) { toggleFriend(G.save, b.dataset.depfriend); writeSave(G.save); refresh(); return; }
   if (b.dataset.depmode) { G.save.mayor.deputy.mode = b.dataset.depmode; writeSave(G.save); refresh(); return; }
   if (b.dataset.hsel) {
-    if (b.classList.contains('sitem')) { stashClick(b.dataset.hsel); return; }
+    if (b.classList.contains('sitem') && place.only !== 'bucket') { stashClick(b.dataset.hsel); return; }
     homeSel = homeSel === b.dataset.hsel ? null : b.dataset.hsel; renderPlace();
     if (homeSel && innerWidth <= 700) document.querySelector('.hdetail')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     return;
@@ -1926,7 +1938,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.bait) { setBait(G.save, b.dataset.bait); writeSave(G.save); renderPlace(); return; }
   if (b.dataset.cook) { const id = b.dataset.cook; if (cook(G.save, id)) { writeSave(G.save); refresh(`Hilde brings out the ${mealOf(id).name}.`); } return; }
   if (b.dataset.funmount) { unmount(G.save, b.dataset.funmount); writeSave(G.save); refresh(); return; }
-  if (b.dataset.hfilter) { homeFilter = b.dataset.hfilter; renderPlace(); return; }
+  if (b.dataset.hfilter) { homeFilter = b.dataset.hfilter; sellArmed = false; renderPlace(); return; }
   if (b.dataset.slotin) { setSlots([...s.active, b.dataset.slotin], b.dataset.slotin); writeSave(s); refresh(''); return; }
   if (b.dataset.swap) { const [id, i] = b.dataset.swap.split(':'), a = [...s.active]; a[+i] = id; setSlots(a, id); writeSave(s); refresh(''); return; }
   if (b.dataset.unslot) { setSlots(s.active.filter(id => id !== b.dataset.unslot)); writeSave(s); refresh(''); return; }
@@ -1941,7 +1953,7 @@ $('modal').addEventListener('change', e => {
   if (!place) return;
   if (e.target.dataset.grule) { const s = G.save, r = (s.gearRules = gearRules(s).map(x => ({ ...x }))), x = r[+e.target.dataset.grule], k = e.target.dataset.gk, v = e.target.value;
     x[k] = k === 'old' ? v === '1' : k === 'stat' ? (v || null) : v; writeSave(s); refresh(); return; }
-  if (e.target.id === 'hstat') { homeStat = e.target.value; renderPlace(); return; }
+  if (e.target.id === 'hstat') { homeStat = e.target.value; sellArmed = false; renderPlace(); return; }
   if (e.target.dataset.mode) { const [id, k] = e.target.dataset.mode.split('|'), s = G.save;
     const set = k === 'hard' ? (s.hard ||= {}) : ((s.modes ||= {})[id] ||= {}), key = k === 'hard' ? id : k;
     if (e.target.checked) set[key] = true; else delete set[key];
