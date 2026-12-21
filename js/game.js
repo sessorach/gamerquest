@@ -439,7 +439,7 @@ function newFloor() {
   const m = kind === 'forest' ? makeForest(w, h, dn.forest) : kind === 'caves' ? makeCaves(w, h, dn.caves) : SHAPES[kind] ? SHAPES[kind](w, h) : makeFloor(w, h, dn.rooms);
   if (f.style) m.style = f.style; // how the floor is drawn: 'crypt' is cold grey stone
   Object.assign(r, { map: m, seen: new Uint8Array(w * h), vis: new Uint8Array(w * h),
-    monsters: [], items: [], stairs: null, portal: null, npc: null, shrine: null, fishSpot: null });
+    monsters: [], items: [], stairs: null, portal: null, npc: null, onpc: null, chest: null, altar: null, shrine: null, fishSpot: null });
   r.p = { ...m.start };
   r.growth = null; r.thorns = null;
   r.corpses = []; r.traps = []; r.floorUsed = []; r.once = {};

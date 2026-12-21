@@ -172,6 +172,7 @@ full blow-by-blow is in the git history).
 - Gold sinks: roads, deeds, the enchanter, the smith and the wager box.
 
 ### Latest
+- **Fix: quest chests and quest-givers left behind.** A locked quest chest or a quest character from one floor stayed on the next floor at the same spot, often inside a tree or a wall, where you couldn't reach it. They're now cleared when you take the stairs.
 - **Minimap click to walk.** A new Display setting, Minimap: Click to walk. Click an explored spot on the minimap and you walk there. Off by default, no unlock needed. **Forge card** now leads with gambling for gear and only hints at the Pyromancer until it's built.
 - **Drag and double-click in the bag.** On a run, drag an item from your bag onto a slot, or double-click it, to equip it; drag an equipped slot back onto the bag to unequip. Same as the cottage.
 - **Consolidation pass.** A "New:" banner the first time each part of town opens, and the town hint leads with what to aim for next. The guide only covers what you've opened. Tests now live in `tests/` (`tests/run.sh`). Small voice fixes and dead code removed.
