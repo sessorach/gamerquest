@@ -605,6 +605,8 @@
       "color": "#e8dca0",
       "name": "Pilgrim",
       "appears": "captain",
+      "appearsClear": "briarwood",
+      "handInUnmet": "You're the one who went down into Greyvein. We haven't met. I kept a shrine in the abbey under that mine, until the dead got up and stood around it, and I ran. This morning it went quiet, and I felt it all the way up here. That was you.\n\nKneel down a moment. Whatever's down there has been waiting a long time for someone to carry it, and I think it's picked you.",
       "gives": [
         "pilgrim",
         "priestcap"

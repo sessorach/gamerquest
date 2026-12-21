@@ -3163,3 +3163,10 @@ The designer's list, all done:
   (12 Timber, 300 gold, was 25 Ore, 900 gold) since bulk selling now waits on it.
   Before that you sell one piece at a time at the stand. Selling in the bucket
   covers exactly what the filters show, minus anything you leave out.
+
+- **Auto stuck on chests, and the Pilgrim's arrival (2026-12-21).** Auto now
+  checks that you hold a cache's key, not that the key has a name. Monsters can't
+  spawn on the tile you start a floor on. The Pilgrim used to wait for the Bandit
+  Captain board job to be handed in, so they could turn up after Greyvein with a
+  quest you'd already finished. They now arrive once the Briarwood is cleared,
+  with a banner, and have their own hand-in line if you'd never met.

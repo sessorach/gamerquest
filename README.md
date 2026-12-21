@@ -173,6 +173,8 @@ full blow-by-blow is in the git history).
 - Gold sinks: roads, deeds, the enchanter, the smith and the wager box.
 
 ### Latest
+- **Fixed: Auto stuck on locked chests.** Auto and Idle now leave a locked chest alone until they've picked up its key, then go back and open it. A monster could also start a floor on your own tile, which stopped Auto for good; that can't happen now.
+- **The Pilgrim explains things.** The Pilgrim turns up once you've cleared the Briarwood, with a banner. If you kill the Hollow Abbot before that meeting, the hand-in now says what you did when you hand the quest in.
 - **Gear stand and loot bucket split up.** The gear stand is for looking over and equipping gear. The loot bucket is now one of Tobin's upgrades (it replaces the Sorting shelves: 12 Timber, 300 gold) and does the filtering, sorting and bulk selling.
 - **Centred bars.** On a wide screen, Health, mana and XP sit centred over the ability bar, with Guard and statuses to their left and the dungeon name and Menu to their right. The bars stay put as statuses come and go.
 - **Fix: quest chests and quest-givers left behind.** A locked quest chest or a quest character from one floor stayed on the next floor at the same spot, often inside a tree or a wall, where you couldn't reach it. They're now cleared when you take the stairs.

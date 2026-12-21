@@ -263,7 +263,7 @@ function townMove(dx, dy) {
   // a job for you gives it the first time you talk to them.
   if (f && takesNow(f, G.save)) {
     const id = takesNow(f, G.save);
-    t.say = { x: f.x, y: f.y, name: f.name, text: f.handIns?.[id] || f.handIn || 'Good work.' };
+    t.say = { x: f.x, y: f.y, name: f.name, text: G.save.unmet?.[id] && f.handInUnmet || f.handIns?.[id] || f.handIn || 'Good work.' };
     t.msg = handIn(id);
     refolk(t);
     const greeter = t.folk.find(g => g !== f && g.greet && folkMark(g, G.save) === '!');
@@ -358,8 +358,9 @@ function showBanner(title, sub, color) {
 
 // The first time each part of town opens up, say where it is and what it's for. Once per save.
 const NEWS = [
+  ['pilgrim', s => s.quests.pilgrim !== 'done' && G.town?.folk?.some(f => f.name === 'Pilgrim'), 'The Pilgrim', 'Someone new is in town, by your cottage. The Pilgrim ran from a shrine under Greyvein Mine, and could use your help.'],
   ['board', s => placeBuilt(placeOf('board'), s), 'Job board', 'Pick up jobs by the market. They pay for things you\'d do in the dungeons anyway.'],
-  ['forge', s => placeBuilt(placeOf('forge'), s), 'The forge', 'The forge behind the market is lit again, and the Hooded Pyromancer has moved in.'],
+  ['forge', s => placeBuilt(placeOf('forge'), s), 'The forge', 'The forge behind the market is lit again, and the smith is back. Pay him and he\'ll bring out something for whichever slot you pick.'],
   ['rod', s => s.upgrades?.includes('rod'), 'Fishing', 'Walk into the pond by the tavern to cast. The Fisher has challenges once you\'ve caught a few.'],
   ['tavern', s => placeBuilt(placeOf('tavern'), s), 'The tavern', 'Hilde cooks meals for buffs on your next runs, and pins orders on her board for gold.'],
   ['museum', s => placeBuilt(placeOf('museum'), s), 'The museum', 'Ottilie wants one of everything. Full wings and bundles pay out.'],

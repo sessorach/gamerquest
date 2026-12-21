@@ -29,7 +29,8 @@ export function autoPotion(o) {
 export function autoStep(idle) {
   const r = G.run, m = r.map, idx = (x, y) => y * m.w + x;
   const seen = (x, y) => r.seen[idx(x, y)], from = [r.p.x, r.p.y];
-  const foes = r.monsters.filter(o => r.vis[idx(o.x, o.y)]);
+  // (One on your own tile can't be hit: step off it first.)
+  const foes = r.monsters.filter(o => r.vis[idx(o.x, o.y)] && cheb(o, r.p) > 0);
   const occ = new Uint8Array(m.w * m.h); for (const o of foes) occ[idx(o.x, o.y)] = 1; // the monsters in view, by tile
   const inView = (x, y) => occ[idx(x, y)] === 1;
   const open = (x, y) => walkable(x, y) && seen(x, y) && !inView(x, y);
@@ -48,7 +49,7 @@ export function autoStep(idle) {
     // (their '?'), and open a cache once you hold its key.
     const o = r.objective;
     const errand = r.onpc && (o?.got || !o?.met) && seen(r.onpc.x, r.onpc.y) ? { at: r.onpc, talk: true }
-      : r.chest && o?.key && seen(r.chest.x, r.chest.y) ? { at: r.chest, step: true }
+      : r.chest && (o?.hasKey || o?.key === true) && seen(r.chest.x, r.chest.y) ? { at: r.chest, step: true }
       : r.shrine && seen(r.shrine.x, r.shrine.y) ? { at: r.shrine }
       : r.npc && seen(r.npc.x, r.npc.y) ? { at: r.npc, talk: true }
       // A fishing spot, if you've got a rod: walking into the water casts.

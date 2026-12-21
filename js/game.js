@@ -457,7 +457,7 @@ function newFloor() {
     for (let i = 0; i < 200; i++) {
       const room = pick(m.rooms.slice(1));
       const x = rint(room.x, room.x + room.w - 1), y = rint(room.y, room.y + room.h - 1);
-      if (walkable(x, y) && !monAt(x, y) && !itemAt(x, y) && !(r.stairs && r.stairs.x === x && r.stairs.y === y)) return { x, y };
+      if (walkable(x, y) && !(x === r.p.x && y === r.p.y) && !monAt(x, y) && !itemAt(x, y) && !(r.stairs && r.stairs.x === x && r.stairs.y === y)) return { x, y };
     }
   };
   // A Bait Pit in town crowds every floor.
@@ -1040,7 +1040,7 @@ function kill(m) {
     const g = q.goal, open = !qs[id] || qs[id] === 'active';
     // The early class quests can't be missed: the boss of the dungeon that opens their
     // class slot finishes them (the Pilgrim's) or carries their item (the Scholar's), met or not.
-    if (g.orKill === m.id && open && !r.readied.includes(id)) { qs[id] = 'active'; log(g.orKillLog, 'big'); questDone(id); continue; }
+    if (g.orKill === m.id && open && !r.readied.includes(id)) { if (!qs[id]) (G.save.unmet ||= {})[id] = true; qs[id] = 'active'; log(g.orKillLog, 'big'); questDone(id); continue; }
     if (g.always === m.id && open && !r.qitems[g.item] && !r.items.some(i => i.quest === g.item)) { r.items.push({ x: m.x, y: m.y, quest: g.item, name: g.itemName }); continue; }
     if (qs[id] !== 'active') continue;
     // A quest's named elite: beating it is the job (Wren), or it drops what you came for (the Grave Lantern).

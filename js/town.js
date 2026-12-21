@@ -9,7 +9,8 @@ import { residentsOf, applicant } from './settlers.js';
 // and wait there for you.
 const done = (s, q) => s?.quests?.[q] === 'done';
 // 'onlyAt' narrows it to some states of that quest (the Pyromancer turns up once you've done the job),
-// and 'appears' brings someone to town once a quest is done (the Pilgrim, after the Bandit Captain).
+// and 'appears' brings someone to town once a quest is done. The Pilgrim turns up for that (the Bandit Captain),
+// or once you've cleared 'appearsClear' (the Briarwood), or if you've finished the quest without meeting them.
 // Someone with both turns up for either (the Pyromancer: the staff job, or once Greyvein's done).
 const onlyMet = (f, s) => f.onlyAt ? f.onlyAt.includes(s?.quests?.[f.only]) : !!s?.quests?.[f.only];
 // 'afterClear' keeps someone away until you've cleared that dungeon (the later class teachers).
@@ -18,7 +19,7 @@ const onlyMet = (f, s) => f.onlyAt ? f.onlyAt.includes(s?.quests?.[f.only]) : !!
 // goes to his workshop.
 const placed = (f, s) => f.greet && !s?.quests?.[f.greet.until] ? { ...f, x: f.greet.x, y: f.greet.y } : f;
 const present = s => D.town.folk.map(f => placed(f, s)).filter(f => !f.room && (!f.needs || !!globalThis.GQ_UNLOCK_ALL || !!s?.upgrades?.includes(f.needs)) && (!f.afterClear || s?.clears?.[f.afterClear] > 0) && (f.appears && f.only ? done(s, f.appears) || onlyMet(f, s)
-  : (!f.appears || done(s, f.appears)) && (!f.only || onlyMet(f, s))));
+  : (!f.appears || done(s, f.appears) || s?.clears?.[f.appearsClear] > 0 || (f.appearsClear && gives(f).some(q => s?.quests?.[q]))) && (!f.only || onlyMet(f, s))));
 
 // What someone says next. They take turns through their lines, use their
 // 'waiting' lines while their quest is underway, and swap to their 'after'
