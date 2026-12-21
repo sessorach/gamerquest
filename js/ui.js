@@ -2031,11 +2031,10 @@ function draw() {
   if (!r) { if (G.town) drawTown(); return; }
   const st = G.stats;
   $('hud').innerHTML = `
-    <span class="gslot">${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}</span>
-    <div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
+    <div class="hleft"><div class="hstat">${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${statusMore(r)}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}</div><span class="gslot">${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}</span></div>
+    <div class="hmid"><div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
-    <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => { const p = xpProg(id); return `<span class="${maxCls(p).trim()}" style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * p.frac}%"></i></span>`; }).join('')}</div>
-    ${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${statusMore(r)}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}
+    <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => { const p = xpProg(id); return `<span class="${maxCls(p).trim()}" style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * p.frac}%"></i></span>`; }).join('')}</div></div>
     <div class="facts"><span>${esc(r.dungeon.name)}${(r.modes || []).map(k => ` <b style="color:${esc(D.museum.challenges[k].color)}">${esc(D.museum.challenges[k].name)}</b>`).join('')} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
       <button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button></div>`;
   if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date

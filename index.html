@@ -62,6 +62,14 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
    objectives top left, the log top right; each panel folds up. */
 #game.run { grid-template-rows: 1fr auto auto; } #game.run #stage { order: 1; } #game.run #bar { order: 3; border-top: 0; }
 #game.run #hud { order: 2; border-bottom: 0; border-top: 1px solid var(--line); padding-bottom: 2px; }
+/* On a run the bars sit dead centre over the ability bar. Guard and statuses build out to the left and the
+   dungeon and Menu sit to the right, so nothing that comes and goes moves them. Narrow screens just wrap. */
+.hleft, .hmid { display: contents; } .hstat { display: flex; flex-wrap: wrap; gap: 4px 8px; order: 1; } .hstat:empty { display: none; } #game.run .facts { order: 2; align-items: center; }
+@media (max-width: 999px) { #game.run .facts #tosettings { margin-left: auto; } }
+@media (min-width: 1000px) {
+  #game.run #hud { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .hleft, .hmid { display: flex; align-items: center; gap: 4px 14px; } .hleft { justify-content: flex-end; } .hstat { order: 0; justify-content: flex-end; }
+}
 #game.run #side { display: flex; position: absolute; left: 10px; top: 10px; flex-direction: column; align-items: flex-start; gap: 8px; max-width: min(300px, 44%); }
 #game.run #logbox { left: auto; bottom: auto; right: 10px; top: 10px; width: min(400px, 46%); background: rgba(11,9,8,.78); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px 6px; }
 #game.run #logbtn { display: block; pointer-events: auto; }
@@ -192,7 +200,7 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .looks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 8px 0 4px; }
 .look { padding: 4px; aspect-ratio: 1; display: grid; place-items: center; } .look img { width: 100%; max-width: 36px; image-rendering: pixelated; }
 .look.sel { border-color: var(--amber); background: #3a2c16; }
-#youform input { flex: 1; min-width: 0; } .facts:has(.toslots) { flex: 1; } .facts .toslots { padding: 0; } #game.run .facts #tosettings { margin-left: auto; }
+#youform input { flex: 1; min-width: 0; } .facts:has(.toslots) { flex: 1; } .facts .toslots { padding: 0; }
 .hcols.market { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
 .hcols.market .stock { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .hcols.market .stock .gear:nth-child(2) { border-top: 0; }
 .hcols.board > div > h3:first-child, .hcols.market > div > h3:first-child { margin-top: 4px; } .hcols .chips.tabs { margin: 4px 0 8px; } .hcols h4 { margin: 14px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted, #a99a84); }
