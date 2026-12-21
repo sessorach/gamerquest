@@ -457,7 +457,7 @@ function newFloor() {
     for (let i = 0; i < 200; i++) {
       const room = pick(m.rooms.slice(1));
       const x = rint(room.x, room.x + room.w - 1), y = rint(room.y, room.y + room.h - 1);
-      if (walkable(x, y) && !(x === r.p.x && y === r.p.y) && !monAt(x, y) && !itemAt(x, y) && !(r.stairs && r.stairs.x === x && r.stairs.y === y)) return { x, y };
+      if (walkable(x, y) && !(x === r.p.x && y === r.p.y) && !allyAt(x, y) && !monAt(x, y) && !itemAt(x, y) && !(r.stairs && r.stairs.x === x && r.stairs.y === y)) return { x, y };
     }
   };
   // A Bait Pit in town crowds every floor.
@@ -649,7 +649,7 @@ function placeAround(m, id, n, pack = 0) {
   for (let rad = 1; rad <= 3 && out.length < n; rad++)
     for (let dy = -rad; dy <= rad && out.length < n; dy++) for (let dx = -rad; dx <= rad && out.length < n; dx++) {
       const x = m.x + dx, y = m.y + dy;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) === rad && walkable(x, y) && !monAt(x, y) && !(x === r.p.x && y === r.p.y)) out.push(spawnMonster(id, x, y, pack));
+      if (Math.max(Math.abs(dx), Math.abs(dy)) === rad && walkable(x, y) && !monAt(x, y) && !allyAt(x, y) && !(x === r.p.x && y === r.p.y)) out.push(spawnMonster(id, x, y, pack));
     }
   return out;
 }
