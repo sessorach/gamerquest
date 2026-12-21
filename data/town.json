@@ -1174,7 +1174,8 @@
         "passive": {
           "burningPct": 0.1
         },
-        "desc": "Get the cold forge behind the market going again. The smith comes back to make gear for any slot you pay for, and it draws the Hooded Pyromancer to town.",
+        "desc": "Get the cold forge behind the market going again, and the smith comes back to work it. Pick a slot, pay him, and he makes you a piece of gear for it: good, bad or very good. A lit forge might draw someone else to town, too. Someone who likes the heat.",
+        "teaser": true,
         "group": "landmark"
       },
       "forge2": {

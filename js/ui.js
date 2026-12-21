@@ -1401,7 +1401,7 @@ function carpenterHtml() {
     const cost = Object.entries(u.cost).map(([k, n]) => `<span class="${have(k) >= n ? 'good' : ''}">${n} ${esc(nm(k))}</span>`).join(', ');
     const lvl = u.group === 'landmark' ? (/[23]$/.test(id) ? +id.at(-1) : 1) : 0;
     const lvlNote = lvl ? ` <span class="muted small">${owned ? `level ${lvl} of 3` : lvl > 1 ? `to level ${lvl}` : ''}</span>` : '';
-    const br = lvl === 1 && lotBrings(id), brings = !br ? '' : br.guild ? '<p class="small brings">Brings the town classes. You pay their teachers instead of doing a quest.</p>'
+    const br = lvl === 1 && !(u.teaser && !owned) && lotBrings(id), brings = !br ? '' : br.guild ? '<p class="small brings">Brings the town classes. You pay their teachers instead of doing a quest.</p>'
       : `<p class="small brings">Brings ${/(Warden|Pyromancer|Captain|Scholar|Pilgrim)$/.test(br.teacher) ? 'the ' : ''}${esc(br.teacher)}, who teaches the <b>${esc(D.classes[br.cls].name)}</b>${br.dungeon ? `. The quest is in ${esc(br.dungeon)}` : ''}.</p>`;
     // Where a supply you've none of comes from.
     const from = Object.keys(u.cost).filter(k => k !== 'gold' && !have(k)).map(k => `${supplyName(k)} comes from ${D.buildings.supplies[k]?.from || D.dungeons[D.buildings.supplies[k]?.dungeon]?.name || 'a dungeon'}`);
@@ -2305,6 +2305,23 @@ $('cv').addEventListener('click', e => {
   if (path) { walking = path; walkStep(); }
 });
 
+// With the Minimap setting on Click to walk, a click on an explored spot of the minimap walks you there.
+$('mini').addEventListener('click', e => {
+  const r = G.run; if (wiping() || !r || r.over || settings.miniWalk !== 'on' || targeting) return;
+  const rect = $('mini').getBoundingClientRect(), c = rect.width / r.map.w;
+  const tx = Math.floor((e.clientX - rect.left) / c), ty = Math.floor((e.clientY - rect.top) / c);
+  // Snap to the nearest explored, walkable tile within a couple of tiles: a minimap dot is small.
+  let best = null;
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+    const x = tx + dx, y = ty + dy, i = y * r.map.w + x;
+    if (x < 0 || y < 0 || x >= r.map.w || y >= r.map.h || !r.seen[i] || !walkable(x, y)) continue;
+    const d = dx * dx + dy * dy; if (!best || d < best.d) best = { x, y, d };
+  }
+  if (!best || (best.x === r.p.x && best.y === r.p.y)) return;
+  const path = findPath(best.x, best.y);
+  if (path) { walking = path; walkStep(); }
+});
+
 // While aiming, the direction under the mouse lights up its path.
 $('cv').addEventListener('mousemove', e => {
   const bm = !G.run && G.town?.build;
@@ -3058,6 +3075,9 @@ const SETTINGS = [
     ['chime', 'Chime', 'Idle plays quietly, with a chime when each run ends, so you can tell from across the room.'],
     ['all', 'Everything', 'Every hit and pickup, the same as when you play.'],
     ['none', 'Silent', 'Nothing at all while Idle plays.']] },
+  { key: 'miniWalk', name: 'Minimap', tab: 'display', options: [
+    ['off', 'Just a map', 'The minimap only shows where you\'ve been.'],
+    ['on', 'Click to walk', 'Click or tap a spot you\'ve explored on the minimap and you walk there, the same as clicking the map. Handy for going back to clear a corner you skipped.']] },
   { key: 'arrow', name: 'Target arrow', needs: 'auto', tab: 'display', options: [
     ['off', 'Off', 'No arrow.'],
     ['on', 'On', 'A small arrow over whichever enemy Auto would go for next. With a bow that\'s the nearest one you can shoot, and otherwise it\'s one next to you or the nearest one it would walk up to.']] },
