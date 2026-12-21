@@ -7,7 +7,7 @@ import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
-import { tend, ship, mark as factoryMark, storeText, itemName, listText, shipPrice, canHold } from './factory.js';
+import { front as factoryFront, takes, tend, collect, putIn, takeBack, inputCap, workshopState, ship, mark as factoryMark, storeText, itemName, listText, shipPrice, canHold } from './factory.js';
 import { crops, cropOf, ripe, ticksLeft, canSow, sow, harvest, emptyPot, potCount, givesText, choreOn, routeNext, valetSettings, gearRules, ruleLive, ruleNeeds, RULE_RARITIES } from './farm.js';
 
 // Your settings (save.js), shared by every save slot.
@@ -256,6 +256,7 @@ function townMove(dx, dy) {
   if (b && defOf(b.id).plot && ripe(b)) { const c = harvest(G.save, b); writeSave(G.save); sfx('loot'); t.say = { x, y, name: c.name, text: `You pick the ${c.name.toLowerCase()}: ${givesText(c.gives)}. Walk in again to plant something new.` }; drawTown(); return; }
   if (b && defOf(b.id).pot && potCount(b) >= 1) { const h = emptyPot(G.save, b); writeSave(G.save); sfx('catch'); t.say = { x, y, name: 'Crab Pot', text: `You haul it up: ${[h.fish ? `${h.fish} Fish` : '', h.crab ? `${h.crab} Cave Crab${h.crab > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ')}.` }; drawTown(); return; }
   if (b && defOf(b.id).bin) { openPlace({ id: 'bin', name: 'Shipping Bin', uid: b.uid, blurb: 'Put in what you don\'t need. It sells at the end of the next floor of dungeon, while you\'re away.' }); return; }
+  if (b && (defOf(b.id).converts || defOf(b.id).crate)) { openPlace({ id: 'works', name: defOf(b.id).name, uid: b.uid, blurb: '' }); return; }
   if (b) { const line = tend(G.save, b); if (line) { writeSave(G.save); sfx('loot'); }
     t.say = { x, y, name: defOf(b.id).name, text: line || buildingStatus(b) }; drawTown(); return; }
   if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the market has the key." }; drawTown(); return; }
@@ -405,7 +406,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, pethouse: petHouseHtml, plot: plotHtml, chores: choresHtml, bin: binHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, pethouse: petHouseHtml, plot: plotHtml, chores: choresHtml, works: worksHtml, bin: binHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) && !p.only ? 'page' : '';
@@ -784,6 +785,38 @@ function plotHtml() {
     <p class="muted small">Things grow faster next to Wells, Beehives and Scarecrows, and later Compost Heaps and Greenhouses.</p>`;
 }
 
+// A workshop or a crate: what's in it, what it's doing, and putting things in or taking them out.
+function worksHtml() {
+  const s = G.save, b = (s.buildings || []).find(x => x.uid === place.uid);
+  if (!b) return '<p class="muted">It\'s gone.</p>';
+  const d = defOf(b.id), c = d.converts, have = k => (D.items.consumables[k] ? s.potions[k] : s.supplies?.[k]) || 0;
+  const chip = (act, k, n, label, on) => `<button class="chip" data-works="${act}:${esc(k)}:${n}" ${on ? '' : 'disabled'}>${label}</button>`;
+  const line = (k, note, chips) => `<div class="row wline"><span class="grow">${supIcon(k)}<b>${esc(itemName(k, 2))}</b> <span class="muted">${note}</span></span>${chips}</div>`;
+  const fl = n => `${n} floor${n === 1 ? '' : 's'}`;
+  if (!c) { // a crate or chest
+    const held = Object.entries(b.out || {}).filter(([, n]) => n > 0), n = held.reduce((a, [, x]) => a + x, 0), free = d.crate - n;
+    const mine = Object.entries(s.supplies || {}).filter(([, x]) => x > 0);
+    return `<h3>Inside <span class="muted">· ${n} of ${d.crate}</span></h3>
+      ${held.map(([k, x]) => line(k, x, chip('out', k, 1, 'Take 1', 1) + chip('out', k, x, 'Take all', 1))).join('') || '<p class="muted small">Empty.</p>'}
+      <p><button data-worksall="1" ${n ? '' : 'disabled'}>Take everything</button></p>
+      <h3>From your supplies</h3>${mine.map(([k, x]) => line(k, `you have ${x}`, chip('in', k, 1, 'Put in 1', free > 0) + chip('in', k, 10, 'Put in 10', free > 0) + chip('in', k, x, 'Put in all', free > 0))).join('') || '<p class="muted small">You\'ve no supplies to put in.</p>'}`;
+  }
+  const w = workshopState(s, b), outs = Object.keys({ ...c.out, ...(b.out || {}) });
+  const every = w.every ? Math.max(1, Math.round(w.every * 10) / 10) : null;
+  const status = w.state === 'working' ? `<b class="good">Working.</b> Makes ${esc(listText(c.out))} in ${fl(w.floors)} of dungeon. It has enough for ${w.batches} batch${w.batches === 1 ? '' : 'es'}.`
+    : w.state === 'full' ? '<b class="warn">Stopped: no room for what it makes.</b> Take some out below.'
+    : w.state === 'stopped' ? '<b class="warn">Stopped.</b> Something next to it is too noisy.'
+    : `<b class="warn">Waiting.</b> It needs ${esc(listText(w.need))}${Object.keys(b.in || {}).some(k => b.in[k] > 0) ? ' more' : ''} to start a batch.`;
+  const t = factoryFront(s, b), next = t && takes(t) ? `Each floor it passes what it makes to the ${esc(defOf(t.id).name)} it faces.` : 'What it makes waits here until you take it.';
+  return `<p class="wstatus">${status}</p>
+    <p class="muted small">Each batch turns ${esc(listText(c.in))} into ${esc(listText(c.out))}${every ? `, and takes about ${fl(every)} of dungeon` : ''}. It only works while you're in a dungeon.</p>
+    <h3>Goes in</h3>${Object.entries(c.in).map(([k, n]) => { const x = b.in?.[k] || 0, cap = inputCap(b, k), can = have(k) > 0 && x < cap;
+      return line(k, `${x} of ${cap} · you have ${have(k)}`, chip('in', k, n, `Put in ${n}`, can) + chip('in', k, cap, 'Fill', can) + chip('back', k, x, 'Take back', x > 0)); }).join('')}
+    <h3>Comes out</h3>${outs.map(k => { const x = b.out?.[k] || 0; return line(k, `${x} ready`, chip('out', k, x, 'Take', x > 0)); }).join('')}
+    <p><button data-worksall="1">Take what's ready and fill it up</button></p>
+    <p class="muted small">${next} If you take the building down, everything in it comes back to you.</p>`;
+}
+
 // The shipping bin: anything with a price goes in, and sells at the end of the next floor.
 function binHtml() {
   const s = G.save, b = (s.buildings || []).find(x => x.uid === place.uid);
@@ -1145,7 +1178,7 @@ function guideHtml() {
       up('tavern') && `Hilde also pins up orders from around town on the tavern\'s Order board: a few of one meal, wanted within a few trips home. She cooks them from your supplies and you get the money, plus goodwill with whoever ordered once you\'re mayor. Orders don\'t take a place at your table, and one you miss just comes down.`,
       up('workshop') && `Tobin's hoe lets you build Crop Plots in the fields. Walk into an empty plot to plant something, and it grows a little for every dungeon floor you clear, so a long run brings in more. Walk in again when it's ripe to pick it. Wheat, Wild Herbs and Turnips come first, and clearing dungeons opens more, from Briar Mushrooms to Healroot. Wells, Beehives, Scarecrows and Sprinklers next to a plot make it grow faster. A green + marks an empty plot, and a ! one that's ripe.`,
       up('hoe') && `Everything in the fields runs on the same clock: one tick for every dungeon floor you clear. Gardens, coops and workshops keep what they make in their own store, and a ! over a building means there's something to take. Walk in to take it.`,
-      up('hoe') && `Workshops turn one supply into another: the Mill grinds Wheat into Flour, the Bakery bakes Flour into Bread, the Sawmill saws Timber into Planks, the Smelter melts Ore into Ingots, the Apothecary brews Herbs into Health Potions and the Still makes Mana Potions. After the Underways, the Mint strikes Ingots into Coin, which is only good for selling: point it at a Shipping Bin and ring it with Money Changers for a steady trickle of gold. Every building that handles goods has an input and an output, shown by the little bars along its bottom: blue for what's waiting to go in, orange for what's waiting to come out. A workshop only works on what's in its input, so walk in with the goods to load it (a ? means it's empty), and walk in again to take what it made. Or let the farm do it. Anything that makes goods (a Thresher, a workshop, a garden or coop) faces a way, shown by its small orange arrow, and each floor it puts what it made into the building it faces, if that building takes it. Press R, or Turn, to aim one while you place it or after you've picked it. A Thresher picks ripe crops from the plots around it and replants them. A Hopper takes from the building behind it and puts into the one in front, a step a floor, so it can empty a crate or a crab pot. A Long Arm does the same over a gap of one tile. A Wooden Chute slides whatever's put into it along to the building it faces, so a line of chutes carries goods across the field. A Chute Fork sends what it gets out to its left and right in turn, so one line can feed two workshops. You can set a Hopper or Long Arm to carry one kind of thing only, and set any building that makes goods to hold its output, so you can keep a stack of Flour instead of baking it all. A Big Chest holds 150 things. Some workshops need two or three things, so that's where chains meet: the Toolworks wants Planks and Ingots, and the Pie Oven wants Flour, Eggs and Preserves. The farm isn't optional for long. From the Grove on, Tobin's work needs something the farm makes as well as a dungeon supply: Planks, then Tools, then from the Bastion on a new good from each dungeon's own workshop (Fittings, Bricks, Lenses, Cold Stores, Restored Relics, Void Ingots). Each of those workshops opens when you clear its dungeon. The bigger plots of land come at the Grove, Cinderdeep and the Fen. A chain ends in a Storage Crate, for you to empty, a Storehouse, which sends goods straight to your supplies, or a Shipping Bin, which sells them. Plots round a Thresher facing a Mill, facing a Bakery, facing a Bin, makes gold while you're away. Take down a building with goods in it and they go to your supplies. Hold one, pick one or point at one in build mode and the tiles it reaches light up: blue for what it picks or takes from, orange for where it puts things, green for what a helper makes work better. Movers and helpers like Wells don't need you to reach them, and anything else can be reached on a corner, so you can pack a chain tight. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
+      up('hoe') && `Workshops turn one supply into another: the Mill grinds Wheat into Flour, the Bakery bakes Flour into Bread, the Sawmill saws Timber into Planks, the Smelter melts Ore into Ingots, the Apothecary brews Herbs into Health Potions and the Still makes Mana Potions. After the Underways, the Mint strikes Ingots into Coin, which is only good for selling: point it at a Shipping Bin and ring it with Money Changers for a steady trickle of gold. Every building that handles goods has an input and an output, shown by the little bars along its bottom: blue for what's waiting to go in, orange for what's waiting to come out. A workshop only works on what's in its input, so walk in to open it up: you can put goods in, take them back out, collect what it made and see how long the next batch will take (a ? over it means it's short of something). Or let the farm do it. Anything that makes goods (a Thresher, a workshop, a garden or coop) faces a way, shown by its small orange arrow, and each floor it puts what it made into the building it faces, if that building takes it. Press R, or Turn, to aim one while you place it or after you've picked it. A Thresher picks ripe crops from the plots around it and replants them. A Hopper takes from the building behind it and puts into the one in front, a step a floor, so it can empty a crate or a crab pot. A Long Arm does the same over a gap of one tile. A Wooden Chute slides whatever's put into it along to the building it faces, so a line of chutes carries goods across the field. A Chute Fork sends what it gets out to its left and right in turn, so one line can feed two workshops. You can set a Hopper or Long Arm to carry one kind of thing only, and set any building that makes goods to hold its output, so you can keep a stack of Flour instead of baking it all. A Big Chest holds 150 things. Some workshops need two or three things, so that's where chains meet: the Toolworks wants Planks and Ingots, and the Pie Oven wants Flour, Eggs and Preserves. The farm isn't optional for long. From the Grove on, Tobin's work needs something the farm makes as well as a dungeon supply: Planks, then Tools, then from the Bastion on a new good from each dungeon's own workshop (Fittings, Bricks, Lenses, Cold Stores, Restored Relics, Void Ingots). Each of those workshops opens when you clear its dungeon. The bigger plots of land come at the Grove, Cinderdeep and the Fen. A chain ends in a Storage Crate, for you to empty, a Storehouse, which sends goods straight to your supplies, or a Shipping Bin, which sells them. Plots round a Thresher facing a Mill, facing a Bakery, facing a Bin, makes gold while you're away. Take down a building with goods in it and they go to your supplies. Hold one, pick one or point at one in build mode and the tiles it reaches light up: blue for what it picks or takes from, orange for where it puts things, green for what a helper makes work better. Movers and helpers like Wells don't need you to reach them, and anything else can be reached on a corner, so you can pack a chain tight. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
       up('workshop') && `Tobin builds you a switchboard in your cottage: one wall of levers for everything that works while you're out. Every gadget he makes gets a lever there, and so do your gear rules, the Auto and Idle settings and, once you're mayor, your deputy. Each gadget gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting hatches let you write gear rules: a list, read top to bottom, that sells or saves gear you bring home by rarity, level and stats. The first rule an item matches decides, and nothing better than what you have equipped is ever sold. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk up to the switchboard to pull the levers.`])
     + sec('Pets', [
       "Tobin can build a pet house next to your cottage. Once it's up, a stray turns up on a dungeon floor now and then, marked with a little ♥. Walk into it and it follows you; get home and it moves in. If you fall, it bolts. Each dungeon has its own strays: ratlings in the Warren, wolf pups in the Briarwood, ember bats in the Cinderdeep, and so on.",
@@ -1893,6 +1926,12 @@ $('modal').addEventListener('click', e => {
     homeSel = homeSel === b.dataset.hsel ? null : b.dataset.hsel; renderPlace();
     if (homeSel && innerWidth <= 700) document.querySelector('.hdetail')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     return;
+  }
+  if (b.dataset.works || b.dataset.worksall) {
+    const s = G.save, bb = (s.buildings || []).find(x => x.uid === place.uid); if (!bb) { renderPlace(); return; }
+    if (b.dataset.worksall) { if (defOf(bb.id).converts) tend(s, bb); else collect(s, bb); }
+    else { const [act, k, n] = b.dataset.works.split(':'); if (act === 'in') putIn(s, bb, k, +n); else takeBack(s, bb, act === 'back' ? 'in' : 'out', k, +n); }
+    writeSave(s); sfx('loot'); refresh(); return;
   }
   if (b.dataset.ship) { const bb = (G.save.buildings || []).find(x => x.uid === place.uid); if (bb && ship(G.save, bb, b.dataset.ship, +b.dataset.n)) { writeSave(G.save); sfx('loot'); } renderPlace(); return; }
   if (b.dataset.sow) { const bb = (G.save.buildings || []).find(x => x.uid === place.uid); if (bb && sow(G.save, bb, b.dataset.sow)) { writeSave(G.save); sfx('build'); closePlace(); G.town.msg = `You plant the ${cropOf(b.dataset.sow).name.toLowerCase()}. Clear some dungeon floors and it'll be ready.`; drawTown(); } return; }

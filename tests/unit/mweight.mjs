@@ -17,7 +17,7 @@ s.mayor.log = [{ id: 'stock' }]; ok(my.eventWeight(s, ev('stock')).w < g.w, 'jus
 // the draw follows the weights
 s.supplies = {}; s.mayor.log = []; s.gold = 5000; for (const k of Object.keys(D.mayor.folk)) s.mayor.opinion[k] = 0;
 s.mayor.opinion.hilde = D.mayor.sour - 10;
-let hits = 0, N = 4000; const hildeIds = new Set(D.mayor.events.filter(e => !e.follow && e.choices.some(c => c.opinion?.hilde)).map(e => e.id));
+let hits = 0, N = 40000; const hildeIds = new Set(D.mayor.events.filter(e => !e.follow && e.choices.some(c => c.opinion?.hilde)).map(e => e.id));
 for (let i = 0; i < N; i++) if (hildeIds.has(my.pickEvent(s).id)) hits++;
 const share = hits / N, fair = hildeIds.size / D.mayor.events.filter(e => !e.follow).length;
 ok(share > fair * 1.3, `a sore Hilde: her business is ${Math.round(share * 100)}% of draws vs ${Math.round(fair * 100)}% fair`);

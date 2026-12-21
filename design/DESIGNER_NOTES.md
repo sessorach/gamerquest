@@ -3170,3 +3170,10 @@ The designer's list, all done:
   Captain board job to be handed in, so they could turn up after Greyvein with a
   quest you'd already finished. They now arrive once the Briarwood is cleared,
   with a banner, and have their own hand-in line if you'd never met.
+
+- **Workshop panels (2026-12-21).** The designer: production buildings need an
+  interface to add and remove items, since it wasn't clear what a Sawmill was
+  doing and goods got stuck in it. Workshops and crates now open a panel instead
+  of loading themselves when you walk in. "Take what's ready and fill it up" does
+  the old thing in one press. Gardens, coops, chutes and hoppers still hand over
+  their goods when you walk in, as there's nothing to choose.

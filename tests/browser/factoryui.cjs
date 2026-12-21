@@ -15,9 +15,10 @@ const { chromium } = require('playwright');
   ok(built.every(Boolean), 'built the chain: ' + built);
   const marks = await p.evaluate(() => GQ.G.town.marks.map(m => m.m + '@' + Math.floor(m.x) + ',' + m.y).join(' '));
   ok(/\?@3,22/.test(marks), 'empty mill shows ?: ' + marks);
-  // walk into the lone mill from the side: loads wheat
-  const said = await p.evaluate(() => { const t = GQ.G.town; t.p = { x: 2, y: 22 }; GQ.drawTown(); document.getElementById('cv').dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowRight', key: 'ArrowRight', bubbles: true })); return t.say?.text || ''; });
-  ok(/load in 12 Wheat|load in 9 Wheat/.test(said), 'walk-in loads the mill: ' + said);
+  // walk into the lone mill from the side: its panel opens, and one press loads the wheat
+  const said = await p.evaluate(() => { const t = GQ.G.town; t.p = { x: 2, y: 22 }; GQ.drawTown(); document.getElementById('cv').dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowRight', key: 'ArrowRight', bubbles: true })); document.querySelector('.place.works [data-worksall]')?.click(); return JSON.stringify(GQ.G.save.buildings.at(-1).in || {}); });
+  ok(/"wheat":(9|12)/.test(said), 'the panel loads the mill: ' + said);
+  await p.keyboard.press('Escape'); await p.waitForTimeout(150);
   // bin page
   await p.evaluate(() => { const t = GQ.G.town; t.p = { x: 12, y: 20 }; t.say = null; GQ.drawTown(); document.getElementById('cv').dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowLeft', key: 'ArrowLeft', bubbles: true })); });
   await p.waitForTimeout(200);

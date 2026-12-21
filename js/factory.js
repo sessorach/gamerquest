@@ -199,8 +199,37 @@ export function tend(s, b) {
   const got = collect(s, b), fed = load(s, b), parts = [];
   if (Object.keys(got).length) parts.push(`You take out ${listText(got)}.`);
   if (Object.keys(fed).length) parts.push(`You load in ${listText(fed)}.`);
-  if (!parts.length) parts.push(d.converts ? `Nothing to take out, and you've nothing it needs. It wants ${listText(d.converts.in)} a batch.` : 'Nothing in it yet.');
+  if (!parts.length) parts.push(d.converts && Object.keys(d.converts.in).every(k => !room(s, b, k)) ? 'Nothing to take out yet, and its input is full.' : d.converts ? `Nothing to take out, and you've nothing it needs. It wants ${listText(d.converts.in)} a batch.` : 'Nothing in it yet.');
   return parts.join(' ');
+}
+// By hand, one thing at a time, from a workshop's or crate's panel. Each returns how many moved.
+const inStore = b => defOf(b.id).converts ? 'in' : 'out';
+export function putIn(s, b, k, n) {
+  const have = isPotion(k) ? s.potions[k] || 0 : s.supplies?.[k] || 0;
+  n = Math.min(n, have, room(s, b, k));
+  if (n <= 0) return 0;
+  toSupplies(s, k, -n); put(b, inStore(b), k, n);
+  return n;
+}
+export function takeBack(s, b, store, k, n) {
+  if (store !== 'in' && store !== 'out') return 0;
+  const o = b[store] || {};
+  n = Math.min(n, o[k] || 0);
+  if (n <= 0) return 0;
+  o[k] -= n; if (o[k] <= 0) delete o[k];
+  toSupplies(s, k, n);
+  return n;
+}
+export const inputCap = (b, k) => defOf(b.id).converts.in[k] * BATCHES();
+// What a workshop is up to: 'working', 'short' (with what it still needs for a batch), 'full' (its output has no
+// room) or 'stopped' (something noisy next to it). batches: how many its input is enough for. floors: until the next one.
+export function workshopState(s, b) {
+  const c = defOf(b.id).converts, rate = workOf(s, b) / c.every;
+  const batches = Math.min(...Object.entries(c.in).map(([k, n]) => Math.floor((b.in?.[k] || 0) / n)));
+  const need = Object.fromEntries(Object.entries(c.in).map(([k, n]) => [k, Math.max(0, n - (b.in?.[k] || 0))]).filter(([, n]) => n));
+  const floors = rate > 0 ? Math.max(1, Math.ceil((1 - (b.prog || 0)) / rate - 1e-9)) : null;
+  const state = !batches ? 'short' : total(b.out) + total(c.out) > OUT_CAP() ? 'full' : floors == null ? 'stopped' : 'working';
+  return { state, batches, need, floors, every: rate > 0 ? 1 / rate : null };
 }
 // Put n of k from your supplies (or shelf) in the bin. It sells at the end of the next floor.
 export function ship(s, b, k, n) {
