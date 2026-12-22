@@ -151,7 +151,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 #modal .card.place.settings { max-width: 460px; } .settings .chips { margin: 4px 0; } .hlinks { display: inline-flex; gap: 14px; margin-left: auto; }
 .town-name { color: var(--amber); font-weight: 700; } .facts b.gold { color: var(--amber); } .facts .good { color: #9fdc8a; }
 .hint { margin: 6px 8px; color: var(--muted); font-size: 14px; text-align: center; }
-.found { text-align: left; margin: 0 auto 14px; width: fit-content; padding-left: 20px; }
+.found { text-align: left; margin: 0 auto 14px; width: fit-content; padding-left: 20px; } .found.gone li { text-decoration: line-through; opacity: .55; } .lostgear { color: var(--muted); margin: 0 0 4px; }
 #tip { position: fixed; z-index: 40; max-width: 300px; background: #0e0b08f2; border: 1px solid var(--amber); border-radius: 8px; padding: 8px 12px; font-size: 14px; pointer-events: none; }
 #tip[hidden] { display: none; } #tip .reach { color: #ffd25a; margin: 2px 0; }
 .meter.hurt { animation: hurt .4s; }
@@ -298,8 +298,8 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .bldtile { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 104px; padding: 6px 4px; background: #1c1610; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; text-align: center; }
 .bldtile img, .bldtile .dot { width: 32px; height: 32px; image-rendering: pixelated; } .bldtile .dot { border-radius: 6px; }
 .bldtile:hover:not(:disabled) { border-color: #e0b060; background: #2a2014; } .bldtile:disabled { opacity: .45; cursor: default; } .bldtile .muted { font-size: 11px; }
-.menubtn.nudge { animation: nudge 1.6s ease-in-out infinite; } @keyframes nudge { 50% { box-shadow: 0 0 0 4px #e0b06066; } }
-@media (prefers-reduced-motion: reduce) { .menubtn.nudge { animation: none; box-shadow: 0 0 0 3px #e0b06066; } }
+.menubtn.nudge, .ab.nudge { animation: nudge 1.6s ease-in-out infinite; } @keyframes nudge { 50% { box-shadow: 0 0 0 4px #e0b06066; } }
+@media (prefers-reduced-motion: reduce) { .menubtn.nudge, .ab.nudge { animation: none; box-shadow: 0 0 0 3px #e0b06066; } }
 .carpnote { border: 1px solid #e0b06055; background: #e0b06010; border-radius: 8px; padding: 6px 10px; margin: 4px 0 8px; }
 .qhead { font-size: 1em; margin: 10px 0 4px; } .qafter { margin: 10px 0 2px; } .gjump { gap: 4px; margin: 2px 0 10px; } .gjump .chip { font-size: 12px; padding: 2px 8px; } .guidetext h3 { scroll-margin-top: 8px; }
 .qsep { display: flex; align-items: center; gap: 8px; margin: 16px 0 2px; color: var(--muted, #998); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; } .qsep::before, .qsep::after { content: ''; flex: 1; border-top: 1px dashed var(--line); } .qsep::before { flex: 0 0 12px; }

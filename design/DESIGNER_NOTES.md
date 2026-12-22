@@ -3177,3 +3177,8 @@ The designer's list, all done:
   of loading themselves when you walk in. "Take what's ready and fill it up" does
   the old thing in one press. Gardens, coops, chutes and hoppers still hand over
   their goods when you walk in, as there's nothing to choose.
+
+- **First playtest by an agent (2026-12-22).** It cleared nothing in two runs
+  because it never equipped the gear it found, and it went home to look for
+  loot it had lost. So: a one-time gear banner, crossed-out losses, and no
+  mention of handing in at a job board that isn't built.

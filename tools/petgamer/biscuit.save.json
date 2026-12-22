@@ -1,0 +1,3 @@
+{
+ "gamerquest-slot-1": "{\"roads\":1,\"name\":\"Biscuit\",\"look\":0,\"gold\":0,\"townLayout\":3,\"potions\":{\"health\":0,\"mana\":1,\"escape\":0},\"xp\":{\"adventurer\":176},\"totalXp\":176,\"xpScale\":5.5,\"xpCurve\":2,\"supplies\":{},\"buildings\":[],\"lifetime\":{},\"gearSets\":[],\"vault\":[],\"upgrades\":[],\"trips\":2,\"levelCap\":100,\"unlocked\":[],\"active\":[],\"bar\":null,\"equip\":{},\"stash\":[],\"clears\":{},\"quests\":{\"warren\":\"active\"},\"found\":{},\"claims\":[],\"bounties\":[],\"qabilities\":[],\"talents\":{},\"smithLast\":null,\"minimap\":true,\"builds\":[],\"readHelp\":false,\"showTracker\":null,\"savedAt\":1797898483007}"
+}

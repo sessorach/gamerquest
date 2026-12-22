@@ -173,6 +173,7 @@ full blow-by-blow is in the git history).
 - Gold sinks: roads, deeds, the enchanter, the smith and the wager box.
 
 ### Latest
+- **Kinder first dungeon.** The first gear you find gets a banner and a glowing Bag button, the "You fell" screen crosses out what you lost, and jobs done before there's a job board say you'll be paid once there is one.
 - **Fixed: monsters starting a floor on top of your summon.** The same mix-up that could put one on top of you.
 - **Workshop panels.** Walking into a workshop opens a panel: what it's doing, how long the next batch will take, and buttons to put goods in, take them back or collect what it made. Crates and chests have one too. Nothing goes in unless you put it there.
 - **Fixed: Auto stuck on locked chests.** Auto and Idle now leave a locked chest alone until they've picked up its key, then go back and open it. A monster could also start a floor on your own tile, which stopped Auto for good; that can't happen now.

@@ -1,0 +1,206 @@
+// A text version of the game, for our pet gamer (an agent that plays it like a player would).
+// The server holds one browser with the pet's own save, which it writes to a file after every
+// call, so the next session carries on. The client sends one or more actions, separated by ;
+// and prints what a player would see. See README.md in this folder.
+//   node harness.cjs serve <port> <run cap> <call cap> <save file> <log file>
+//   node harness.cjs <port> <action; action; ...>
+const http = require('http'), fs = require('fs');
+const [, , a0, ...rest] = process.argv;
+if (a0 !== 'serve') {
+  const r = http.request({ host: '127.0.0.1', port: +a0, method: 'POST' }, res => { res.setEncoding('utf8'); res.on('data', d => process.stdout.write(d)); });
+  r.on('error', e => console.log('The game is not running: ' + e.message)); r.end(rest.join(' '));
+} else (async () => {
+  const [port, runCap, cap] = rest.slice(0, 3).map(Number), [saveFile, file] = rest.slice(3), path = require('path'), ROOT = path.resolve(__dirname, '../..');
+  // Serve the game straight from the repo.
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.css': 'text/css', '.woff2': 'font/woff2' };
+  const web = http.createServer((q, res) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
+    if (!f.startsWith(ROOT + path.sep)) { res.writeHead(403); res.end(); return; }
+    fs.readFile(f, (e, d) => { res.writeHead(e ? 404 : 200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(e ? '' : d); }); });
+  await new Promise(ok => web.listen(0, '127.0.0.1', ok));
+  const { chromium } = require('playwright');
+  const b = await chromium.launch({ handleSIGTERM: false }), p = await b.newPage({ viewport: { width: 1280, height: 900 } }), errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  const stored = fs.existsSync(saveFile) ? JSON.parse(fs.readFileSync(saveFile, 'utf8')) : {};
+  await p.addInitScript(o => { if (!localStorage.getItem('petgamer')) { localStorage.setItem('petgamer', '1'); for (const [k, v] of Object.entries(o)) localStorage.setItem(k, v); } }, stored);
+  await p.goto(`http://127.0.0.1:${web.address().port}/`); await p.waitForTimeout(900);
+  await p.evaluate(async () => { window.PT = { pad: e => e.dataset.rgpad.includes(',') ? e.dataset.rgpad : (([w]) => `${e.dataset.rgpad % w},${Math.floor(e.dataset.rgpad / w)}`)(PT.D.ridge.maps.find(m => document.getElementById('modal').innerText.includes(m.name + ', level')).size), g: await import('./js/game.js'), a: await import('./js/auto.js'), t: await import('./js/town.js'), gear: await import('./js/gear.js'), sv: await import('./js/save.js'), b: await import('./js/buildings.js'), D: (await import('./js/data.js')).D }; });
+
+  // What's on screen. Buttons are numbered so they can be pressed.
+  const look = () => p.evaluate(() => {
+    const about = e => { const box = e.closest('.tal, .dungeon, .quest, .row, .upg, li, .lot, tr'), t = box && (box.querySelector('b, h3, h4')?.innerText || '').trim(); return t && !(e.innerText || '').includes(t) ? ` (${t.slice(0, 30)})` : ''; };
+    const vis = e => e && !e.hidden && e.offsetParent !== null, clean = s => (s || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+    const M = document.getElementById('modal'), T = document.getElementById('title'), out = [];
+    const root = vis(M) || (!M.hidden && M.innerHTML) ? M : !T.hidden ? T : null;
+    PT.btns = []; PT.labels = [];
+    const ban = document.getElementById('banner'); if (!ban.hidden && ban.innerText.trim() && PT.lastBan !== ban.innerText) PT.lastBan = ban.innerText, out.push('BANNER: ' + clean(ban.innerText).replace(/\n/g, ' - '));
+    const number = (els, list) => { for (const e of els) { if (e.getClientRects().length === 0 || /^Save slots$/i.test((e.innerText || '').trim())) continue; if (e.disabled) { const x = clean(e.innerText).replace(/\n/g, ' ').slice(0, 30); if (x.length > 1 && list.length < 40) list.push(`(greyed: ${x})`); continue; } PT.btns.push(e); list.push(`[${PT.btns.length}] ${e.dataset.rgpad !== undefined ? `pad ${PT.pad(e)}${e.innerText.trim() || /take it back/.test(e.title) ? ' (tower on it)' : ''}` : clean(e.innerText || e.getAttribute('aria-label') || e.title || e.placeholder || e.type).replace(/\n/g, ' ').slice(0, 60)}${about(e)}${/\b(on|sel)\b/.test(e.className) || e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true' || e.checked ? '*' : ''}${e.tagName === 'INPUT' && e.value && e.type === 'text' ? ` = "${e.value}"` : ''}${e.tagName === 'SELECT' ? ` = ${e.selectedOptions[0]?.label} of {${[...e.options].map(o => o.label).join(' / ').slice(0, 120)}}` : ''}`); PT.labels.push(list.at(-1)); } };
+    if (root) {
+      let text = clean(root.innerText).replace(/\n/g, ' | '); PT.full = text; if (text.length > 1400) text = text.slice(0, 1400) + ' ...("more" shows the rest)'; PT.shown = 1400;
+      const same = PT.lastText === text; PT.lastText = text; if (same) text = '(The panel looks the same as last turn.)';
+      const bs = []; number(root.querySelectorAll('button, input, select, a[href], [role=button], [data-hsel]:not(button)'), bs);
+      const map = root.querySelector('[data-rgpad]') && PT.D.ridge.maps.find(m => root.innerText.includes(m.name + ', level'));
+      out.push(text); if (map && !same) out.push(`Map ${map.size[0]} wide, ${map.size[1]} high, as x,y. The track runs ${map.routes.map(q => q.map(([x, y]) => `${x},${y}`).join(' to ')).join(' and also ')}, ending at your hut.`);
+      out.push('BUTTONS: ' + bs.slice(0, 60).join(' ')); return out.join('\n');
+    }
+    const G = GQ.G, r = G.run && !G.run.over ? G.run : null;
+    out.push(clean(document.getElementById('hud').innerText).replace(/\n/g, ' | ').slice(0, 260));
+    if (r) {
+      const near = r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]).map(m => m.name || m.id);
+      out.push(near.length ? 'Enemies in sight: ' + near.join(', ') : 'No enemies in sight.');
+      const L = r.log.slice(-5).map(l => l.msg); out.push('Log: ' + L.join(' / '));
+      const tr = document.getElementById('track'); if (!tr.hidden) out.push('Objectives: ' + clean(tr.innerText).replace(/\n/g, ' | '));
+    } else if (G.town) {
+      const t = G.town, s = G.save;
+      if (t.say) out.push(`${t.say.name ? t.say.name + ' says' : 'It says'}: "${t.say.text}"`);
+      if (t.msg) out.push('Message: ' + t.msg);
+      if (t.room) out.push('You are inside. Things here: ' + ([...(t.objs || []), ...t.folk].map(o => o.name + (o.ghost ? ' [not yours yet]' : '')).filter(Boolean).join(', ') + ', the door'));
+      else {
+        const q = m => m === '!' ? ' (!)' : m === '?' ? ' (?)' : '';
+        const all = t.place.filter((x, i, a) => x && a.indexOf(x) === i), up = all.filter(x => PT.t.placeBuilt(x, s)), no = all.filter(x => !up.includes(x));
+        out.push('Places: ' + up.map(x => x.name + q(PT.t.placeMark(x, s))).join(', '));
+        if (!PT.lots) { PT.lots = 1; out.push('Empty lots (listed once): ' + no.map(x => x.name).join(', ')); }
+        out.push('People: ' + t.folk.map(f => f.name + q(PT.t.folkMark(f, s))).join(', '));
+        if (s.buildings?.length) out.push('Your buildings: ' + Object.entries(s.buildings.reduce((o, x) => { const m = t.marks?.find(k => Math.floor(k.x) === x.x && k.y === x.y)?.m, k = PT.b.defOf(x.id).name + (m ? ` (${m})` : ''); o[k] = (o[k] || 0) + 1; return o; }, {})).map(([k, c]) => c > 1 ? `${c} ${k}` : k).join(', '));
+      }
+    }
+    const bs = []; number(document.querySelectorAll('#hud button, #bar button'), bs); 
+    const bar = clean(document.getElementById('bar').innerText).replace(/\n/g, ' '); if (!r) out.push('Bottom of the screen: ' + (PT.lastBar === bar ? '(same as before)' : bar.slice(0, 900))), PT.lastBar = bar;
+    if (!r && Object.values(G.save.supplies || {}).some(n => n > 0)) out.push('Supplies: ' + Object.entries(G.save.supplies).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${PT.b.supplyName(k)}`).join(', '));
+    out.push('BUTTONS: ' + bs.join(' ')); return out.join('\n');
+  });
+
+  // Number the buttons again without counting it as the player having looked.
+  const quiet = async () => { const was = await p.evaluate(() => [PT.lastText, PT.lastBar, PT.lastBan, PT.lots, PT.full, PT.shown]); await look(); await p.evaluate(w => { [PT.lastText, PT.lastBar, PT.lastBan, PT.lots, PT.full, PT.shown] = w; }, was); };
+  async function act(c) {
+    const [verb, ...w] = c.trim().split(/\s+/), arg = w.join(' ');
+    if (verb === 'look' || !verb) return '';
+    if (verb === 'press') {
+      await quiet();
+      const h = await p.evaluateHandle(n => { if (/^\d+$/.test(n)) return PT.btns[n - 1];
+        // By its text, as numbered on screen, "(which one)" included. An exact match first.
+        const t = PT.labels.map(x => x.replace(/^\[\d+\] /, '').replace(/\*(?= =|$)/, '').toLowerCase()); n = n.toLowerCase().replace(/^"|"$/g, '');
+        const i = t.indexOf(n) >= 0 ? t.indexOf(n) : t.findIndex(x => x.startsWith(n)) >= 0 ? t.findIndex(x => x.startsWith(n)) : t.findIndex(x => x.includes(n)); return PT.btns[i]; }, arg), el = h.asElement();
+      if (!el) return '!No such button.';
+      if (await el.evaluate(e => e.tagName === 'SELECT')) return '!That is a dropdown: use  choose <number> <option>.';
+      try { await el.click({ timeout: 2500 }); } catch { return '!That button could not be pressed.'; }
+      await p.waitForTimeout(350); return '';
+    }
+    if (verb === 'type') { await p.evaluate(() => document.querySelector('#modal input, #title input')?.focus()); await p.keyboard.press('Control+A'); await p.keyboard.type(arg.slice(0, 40)); return ''; }
+    if (verb === 'choose') { const h = await p.evaluateHandle(n => PT.btns[n - 1], w[0]); try { await h.asElement().selectOption({ label: w.slice(1).join(' ') }, { timeout: 1500 }); } catch { return '!No such option.'; } await p.waitForTimeout(300); return ''; }
+    if (verb === 'key') { if (!/^[A-Za-z0-9]{1,12}$/.test(arg)) return '!Bad key.'; const on = await p.evaluate(k => { const r = GQ.G.run, h = o => o && r.p.x === o.x && r.p.y === o.y; return k === 'Enter' && r && !r.over && (h(r.stairs) || h(r.portal)) ? r.floor : -1; }, arg);
+      try { await p.keyboard.press(arg); } catch { return '!No such key.'; }
+      // The stairs: wait for the last fight to finish playing back, then for the new floor.
+      if (on >= 0) await p.waitForFunction(f => { const r = GQ.G.run; return !r || r.floor !== f || r.over && /Back to town/.test(document.getElementById('modal').innerText); }, on, { timeout: 8000 }).catch(() => {});
+      await p.waitForTimeout(250); return ''; }
+    if (verb === 'go') {
+      const at = await p.evaluate(n => {
+        const t = GQ.G.town; if (!t || GQ.G.run) return '!You can only walk to places in town.'; if (!document.getElementById('modal').hidden) return '!A panel is open. Close it first (key Escape).';
+        n = n.toLowerCase(); const cv = document.getElementById('cv'); cv.focus();
+        const has = o => (o.name || '').toLowerCase().includes(n) || o.id === n;
+        let w, h, ok, me, goals;
+        w = t.w; h = t.h; me = t.p; ok = (x, y) => PT.t.townWalkable(t, x, y); goals = new Set();
+        const f = t.folk.find(has), b = (t.buildings || []).find(x => PT.b.defOf(x.id).name.toLowerCase().includes(n)), o = (t.objs || []).find(has); let pl = null;
+        if (o && !f) goals.add(o.y * w + o.x); if (t.room && /door/.test(n)) t.rows.forEach((r, y) => [...r].forEach((c, x) => c === 'D' && goals.add(y * w + x)));
+        if (f) goals.add(f.y * w + f.x); else { (t.place || []).forEach((x, i) => { if (x && has(x)) { pl = x; goals.add(i); } }); if (!pl && b) goals.add(b.y * w + b.x); if (!goals.size && /gate/.test(n) && t.gate) goals.add(t.gate.y * w + t.gate.x); if (!goals.size && /pond|water/.test(n)) t.rows.forEach((r, y) => [...r].forEach((c, x) => c === '~' && goals.add(y * w + x))); }
+        if (!goals.size) return '!Nothing in town is called that.';
+        const walk = goals => { const q = [me], from = new Map([[me.y * w + me.x, null]]);
+        while (q.length) { const c = q.shift(); for (const [k, dx, dy] of [['ArrowUp', 0, -1], ['ArrowDown', 0, 1], ['ArrowLeft', -1, 0], ['ArrowRight', 1, 0]]) { const x = c.x + dx, y = c.y + dy, i = y * w + x; if (x < 0 || y < 0 || x >= w || y >= h) continue; if (goals.has(i)) { t.p = { x: c.x, y: c.y }; GQ.drawTown(); return { key: k }; } if (ok(x, y) && !from.has(i)) { from.set(i, 1); q.push({ x, y }); } } }
+          return null; };
+        // Something past the shut gate: you get as far as the gate.
+        return walk(goals) || (t.gate && walk(new Set([t.gate.y * w + t.gate.x]))) || '!You can\'t find a way there.';
+      }, arg);
+      if (typeof at === 'string') return at;
+      await p.keyboard.press(at.key); await p.waitForTimeout(300); return '';
+    }
+    if (verb === 'enter') {
+      if (await p.evaluate(() => !!GQ.G.run && !GQ.G.run.over)) return '!You are already in a dungeon.';
+      if (!await p.evaluate(() => !!document.querySelector('#modal .place.dungeons'))) { const e = await act('go dungeons'); if (e) return e; }
+      const e = await p.evaluate(n => { const d = [...document.querySelectorAll('#modal .dungeon')].find(x => x.innerText.toLowerCase().includes(n.toLowerCase())), b = d && [...d.querySelectorAll('button')].find(x => /set out/i.test(x.innerText)); if (!d) return '!No dungeon is called that.'; if (!b || b.disabled) return '!You can\'t go there yet.'; b.click(); return ''; }, arg);
+      await p.waitForTimeout(700); return e;
+    }
+    if (verb === 'say') { // a remark for the designer, filed with where the pet was when it said it
+      const f = await facts(), at = await p.evaluate(() => { const r = GQ.G.run; return r && !r.over ? `${r.dungeon.name}, floor ${r.floor + 1}` : document.querySelector('#modal .place h2')?.innerText || (GQ.G.town?.room ? `inside: ${GQ.G.town.room}` : 'in town'); });
+      if (arg) { said++; fs.appendFileSync(remarks, `- (call ${n}, run ${f.trips - trips0 + (f.in ? 1 : 0)}, level ${f.lv || lastLv}, ${at.replace(/\s+/g, ' ')}) ${arg}\n`); } return 'Noted.'; }
+    if (verb === 'more') return p.evaluate(() => { const t = (PT.full || '').slice(PT.shown, PT.shown + 1800); PT.shown += 1800; return t ? '...' + t : 'That was all of it.'; });
+    if (verb === 'build') return p.evaluate(a => {
+      // Put one up on the first free tile, or beside a building you name, the way you'd click it in build mode.
+      const G = GQ.G, s = G.save, t = G.town, [what, by] = a.toLowerCase().split(/ (?:next to|by) /); if (!t || t.room || G.run) return '!You have to be out in town to build.'; if (!document.getElementById('modal').hidden || t.build) return '!Close what is open first (key Escape).';
+      const all = Object.keys(PT.D.buildings.buildings), id = all.find(k => PT.b.defOf(k).name.toLowerCase() === what) || all.find(k => PT.b.defOf(k).name.toLowerCase().includes(what)); if (!id) return '!Nothing you can build is called that. Look in build mode (key b).';
+      const n = PT.b.defOf(id).name, near = by && t.buildings.filter(b => PT.b.defOf(b.id).name.toLowerCase().includes(by)); if (by && !near.length) return `!You have no "${by}" to put it next to.`;
+      if (!PT.b.available(s).some(([k]) => k === id)) return `!You can't build a ${n} yet.`; if (!PT.b.canAfford(s, id)) return `!You can't afford a ${n}. It costs ${PT.b.costText(PT.b.costFor(s, id))}.`;
+      for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) { if (near && !near.some(b => Math.max(Math.abs(b.x - x), Math.abs(b.y - y)) === 1)) continue; if (PT.b.build(s, id, x, y)) { (s.seen ||= {}).build = 1; PT.sv.writeSave(s); GQ.showTown(); return `You put up a ${n}.`; } }
+      return `!There's no free spot for a ${n} there.`;
+    }, arg);
+    if (verb === 'wait') { // watch a fight on the ridge to its end
+      await p.evaluate(() => { const f = document.querySelector('[data-rgfast]'); if (f && !f.classList.contains('on')) f.click(); });
+      await p.waitForFunction(() => /Try again|Send them up/.test(document.getElementById('modal').innerText) || !document.querySelector('[data-rgfast]'), null, { timeout: 90000 }).catch(() => {}); return ''; }
+    if (verb === 'items' || verb === 'wear') return p.evaluate(([verb, n]) => {
+      const G = GQ.G, s = G.save, r = G.run && !G.run.over ? G.run : null, list = r ? r.bag : s.stash, say = it => `${it.name} (${it.rarity}, level ${it.ilvl}, ${it.slot}): ${PT.gear.itemLines(it).join(', ')}`;
+      if (verb === 'items') return `ON YOU: ${Object.entries(s.equip).filter(([, it]) => it).map(([k, it]) => `[${k}] ${say(it)}`).join(' | ') || 'nothing, bare hands'}\n${r ? 'IN YOUR BAG' : 'IN YOUR STASH'}: ${list.slice(-14).map(say).join(' | ') || 'nothing'}${list.length > 14 ? ` (and ${list.length - 14} older)` : ''}`;
+      const it = [...list].reverse().find(x => x.name.toLowerCase().includes(n.toLowerCase())); if (!it) return `!You have no "${n}" to equip.`;
+      const free = PT.gear.slotsFor(it).find(k => !s.equip[k]) || it.slot, was = s.equip[free]?.name;
+      if (r) PT.g.equipFromBag(it.uid, free); else { s.stash.splice(s.stash.indexOf(it), 1); s.stash.push(...PT.gear.wear(s.equip, it, free)); G.stats = PT.g.computeStats(s); PT.sv.writeSave(s); GQ.drawTown(); }
+      (s.seen ||= {}).bag = 1; return `You equip ${it.name}${was ? ` instead of ${was}` : ''}.`;
+    }, [verb, arg]);
+    if (verb === 'fight' || verb === 'idle') {
+      // By hand: one floor at a time, using what's on the bar and drinking Health Potions when it's going badly.
+      // Idle: the game's own Idle, with the player's own settings, and only once it's unlocked.
+      const why = await p.evaluate(async verb => {
+        const G = GQ.G, r = G.run, g = PT.g, s = G.save, idle = verb === 'idle', has = k => PT.gear.hasUpgrade(s, k), set = PT.sv.loadSettings();
+        if (!r || r.over) return '!You are not in a dungeon.'; if (!document.getElementById('modal').hidden) return '!A panel is open.';
+        if (idle && !has('idle')) return `!You haven't unlocked Idle yet.${has('auto') ? ' (Auto is what "fight" does.)' : ''}`;
+        const bar = g.barAbilities(s, G.stats).filter(Boolean).map(a => a.id), ids = !idle ? bar : has('autoab') && set.autoAb === 'on' ? (s.autoAbilities || []).filter(x => bar.includes(x)) : null;
+        const o = idle && has('potrules') ? set : {}, conds = idle && has('autocond') ? s.autoConds || {} : {}, start = r.floor, k0 = r.kills, bag0 = r.bag.length; let n = 0, drank = 0, bad = 0;
+        const found = () => { const names = r.bag.slice(bag0).map(it => it.name); return names.length ? ` Gear found: ${names.join(', ')}.` : ''; };
+        while (n++ < (idle ? 60000 : 4000) && G.run === r && !r.over) {
+          const low = r.hp < G.stats.maxHp * 0.4, foes = PT.a.enemyInSight();
+          if (!idle && low && r.pack.health > 0) { r.acts = (r.acts || 0) + 1; g.usePotion('health'); drank++; continue; }
+          if (!idle && low && foes && !PT.warned) { PT.warned = 1; return `!You stop: Health is low (${r.hp} of ${G.stats.maxHp}), no Health Potions left, enemies in sight. "fight" again carries on.${found()}`; }
+          if (!low) PT.warned = 0;
+          const c = PT.a.autoChoice(o, ids, conds, idle);
+          if (c.stop) return c.stop === 'explored' ? `Floor explored, ${r.kills - k0} kills${drank ? `, ${drank} Health Potions drunk` : ''}. You stand on the ${c.portal ? 'way home' : 'stairs'} (key Enter uses it).${found()}` : `!You see nothing left to do on this floor. (${c.stop})`;
+          r.acts = (r.acts || 0) + 1; if (idle) r.autoActs = (r.autoActs || 0) + 1;
+          const step = st => st === 'enter' ? g.interact() : Array.isArray(st) && g.move(st[0], st[1]);
+          let ok = c.potion ? g.usePotion(c.potion) : c.ability ? g.useAbility(c.ability, c.dir) : c.shot ? g.shootAt(c.shot) : step(c.step);
+          if (!ok && !c.step && !r.over) ok = step(PT.a.autoStep(idle));
+          if (!ok && ++bad > 5) return '!You can\'t get any further that way.'; if (ok) bad = 0;
+          r.fx = []; if (r.boonPick) r.boonPick = null;
+          if (!idle && r.floor !== start) break;
+        }
+        return r.over ? `The run is over: ${r.kills} kills in all.` : `You fight and explore. ${r.kills - k0} kills.${found()}`;
+      }, verb);
+      await p.keyboard.press('Shift'); await p.evaluate(() => dispatchEvent(new Event('resize')));
+      await p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {}); return why;
+    }
+    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, wait, say, fight, idle.';
+  }
+
+  for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
+  // Straight into the pet's own game: it never sees the save slots (or their Delete button).
+  await p.evaluate(() => (document.querySelector('#title [data-play]') || document.querySelector('#title [data-new]'))?.click()); await p.waitForTimeout(500);
+  await look(); await p.evaluate(() => { PT.lastText = PT.lastBar = null; PT.lots = 0; });
+  // Dungeon runs this session, counted from the save, and the diary line for each.
+  const facts = () => p.evaluate(() => { const s = GQ.G.save, r = GQ.G.run; return s && { trips: s.trips || 0, in: !!r && !r.over, dungeon: r?.dungeon?.name, gold: s.gold, lv: PT.t && document.getElementById('hud').innerText.match(/Character level (\d+)/)?.[1], clears: s.clears, ups: s.upgrades, blds: (s.buildings || []).length, cls: s.unlocked }; });
+  const remarks = path.join(__dirname, 'remarks', path.basename(file, '.log') + '.md'); fs.mkdirSync(path.dirname(remarks), { recursive: true });
+  let said = 0, lastLv = '?', n = 0, acts = 0, trips0 = (await facts())?.trips || 0; const save = t => fs.appendFileSync(file, t + '\n');
+  const keep = async () => { const o = await p.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([k]) => k !== 'petgamer'))); fs.writeFileSync(saveFile + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(saveFile + '.tmp', saveFile); };
+  for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
+  let busy = Promise.resolve();
+  http.createServer((q, res) => { let c = ''; q.on('data', d => c += d); q.on('end', () => { busy = busy.then(async () => {
+    if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
+    n++; const notes = []; let t;
+    try {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|wait|say|fight|idle)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean).slice(0, 10)) {
+        const f = await facts(); acts++;
+        const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));
+        const note = out ? `!You've had your ${runCap} runs for this session. Tidy up in town if you like, then write your report.` : await act(a);
+        if (note) notes.push(note.replace(/^!/, ''));
+        if (note?.[0] === '!') { notes.push('(Stopped there; any later actions in this call were skipped.)'); break; }
+      }
+      t = [...notes, await look()].join('\n'); await keep();
+    } catch (e) { t = [...notes, 'The tool hiccuped: ' + String(e.message).slice(0, 150)].join('\n'); }
+    const f = await facts().catch(() => null); if (f?.lv) lastLv = f.lv;
+    t = `Call ${n} of ${cap}${f ? `, run ${Math.min(runCap, f.trips - trips0 + (f.in ? 1 : 0))} of ${runCap}` : ''}\n${t}`;
+    save(`\n>>> ${c}\n${t}${errs.length ? '\nPAGE ERRORS ' + errs.splice(0).join(' ; ') : ''}`); res.end(t + '\n');
+  }); }); }).listen(port, '127.0.0.1', () => console.log('ready'));
+})();

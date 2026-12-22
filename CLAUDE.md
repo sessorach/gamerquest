@@ -42,6 +42,8 @@ decision record; my habits go here.
   per thing; `data/sprites.json` picks the sprite cell for each thing.
 - All content and numbers live in `data/*.json`: classes, monsters,
   dungeons, quests, items, talents, sprites, and `tuning.json` for game-wide numbers.
+- `tools/petgamer/`: Biscuit, our pet gamer: a cheap agent that plays the real page as text on its
+  own save and files remarks. See its README.md. Run it only when the user asks; it uses their allowance.
 - `tools/bot.mjs`: plays the dungeon with a simple bot from a fresh save
   until the first clear, and reports deaths by floor, runs to clear, HP and
   mana on arrival at each floor, and how often an ability was wanted but

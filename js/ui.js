@@ -2078,6 +2078,14 @@ function autoRow() {
 // In a run, the bar shows what an ability costs right now (free under Reprise).
 const runSub = a => a.locked ? abSub(a) : costOf(a) !== a.mana ? 'free' : `${a.mana} mp`;
 
+// Found gear, but never opened the bag: the Bag button glows, and the first piece gets a banner.
+// Not for anyone who already has something equipped, who knows how this works.
+function gearTip() {
+  const s = G.save, seen = (s.seen ||= {});
+  if (seen.bag || !G.run?.bag.length || Object.values(s.equip || {}).some(Boolean)) return false;
+  if (!seen.gear) { seen.gear = 1; banner('You found some gear', `${touchy ? 'Tap Bag' : 'Press B'} to open your bag and equip it.`, '#e0b060'); }
+  return true;
+}
 function draw() {
   const r = G.run;
   if (!r) { if (G.town) drawTown(); return; }
@@ -2105,7 +2113,7 @@ function draw() {
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found, as long as no enemies are in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
-    `<button class="ab item" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
+    `<button class="ab item ${gearTip() ? 'nudge' : ''}" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
     `<button class="ab ${use ? 'go' : 'item idle'}" data-go="1" ${use ? '' : 'disabled title="Nothing here to use. Stand on the stairs, the way home or a shrine."'}><kbd>Enter</kbd><b>${use || 'Use'}</b></button>`;
   const key = targeting && abilities().indexOf(targeting) + 1;
@@ -2917,7 +2925,7 @@ function showEnd(kind) {
     ${r.salvaged ? `<p class="note">The Salvager broke ${r.salvaged} item${r.salvaged > 1 ? 's' : ''} down for ${esc(supplyName(sup))} on the way in.</p>` : ''}
     ${(r.townLines || []).map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
-    ${r.bag.length ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
+    ${r.bag.length ? `${lost ? '<p class="lostgear small">Gone with the run:</p>' : ''}<ul class="found ${lost ? 'gone' : ''}">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     ${repeatNext && !go ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
     ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}
@@ -2969,6 +2977,7 @@ function bagClick(uid) {
   bagTimer = setTimeout(() => { bagTimer = bagUid = null; if (!G.run) return; bagSel = bagSel === uid ? null : uid; renderBag(); if (bagSel) showBagDetail(); }, 220);
 }
 function renderBag() {
+  (G.save.seen ||= {}).bag = 1; // they know where it is now: no more nudging
   const r = G.run, scroll = $('modal').firstElementChild?.scrollTop || 0;
   if (bagSel && !bagSel.startsWith('slot:') && !r.bag.some(it => it.uid === bagSel)) bagSel = null;
   const pots = Object.entries(D.items.consumables).map(([id, c]) => `<span class="pot"><span class="dot" style="background:${esc(c.color)}"></span>${r.pack[id] || 0} ${esc(c.name)}${(r.pack[id] || 0) === 1 ? '' : 's'}</span>`).join('');

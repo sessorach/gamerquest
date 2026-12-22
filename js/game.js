@@ -417,6 +417,7 @@ export function cashIn(i) {
 export const folkName = f => f.proper ? f.name : `the ${f.name}`;
 export const handInLine = (who, getHome) => who?.needs && !globalThis.GQ_UNLOCK_ALL && !G.save.upgrades?.includes(who.needs)
   ? `${folkName(who)[0].toUpperCase() + folkName(who).slice(1)} won't come to Millbrook until there's a ${D.town.carpenter.upgrades[who.needs]?.name.toLowerCase() || who.needs} to work at. Tobin can build one.`
+  : !who && !globalThis.GQ_UNLOCK_ALL && !G.save.upgrades?.includes('board') ? `${getHome ? "Get home and you'll" : "You'll"} be paid once Millbrook has a job board.`
   : `${getHome ? 'Get home, then ' : ''}${who ? `report back to ${folkName(who)} in Millbrook` : 'hand it in at the job board'}.`
   .replace(/^./, c => c.toUpperCase());
 
@@ -1997,7 +1998,7 @@ export function endRun(kind) {
     if (r.objective?.done) delete s.found?.[r.dungeonId]; // handed over in the dungeon: nothing left to do
   } else {
     for (const k in r.pack) s.potions[k] = (r.home?.[k] || 0) + r.pack[k];
-    r.questLog = r.questLog.map(m => m.replace('Get home, then hand', 'Hand')); // you're home now
+    r.questLog = r.questLog.map(m => m.replace('Get home, then hand', 'Hand').replace("Get home and you'll", "You'll")); // you're home now
     s.gold += r.gold;
     // On Idle, the Salvager breaks the gear you chose into supplies on the way in.
     if (r.salvage) { const [kept, n] = salvageBag(s, r.bag, r.salvage, r.dungeonId); r.salvaged = r.bag.length - kept.length; r.bag = kept; r.supply = (r.supply || 0) + n; }
