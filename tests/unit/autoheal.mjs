@@ -25,3 +25,11 @@ for (const [label, share] of [['hurt', 0.7], ['badly hurt', 0.3]]) {
 // An elite that heals itself gives out in the end.
 mon({ regen: 0.05 }); const m = r.monsters[0]; for (let i = 0; i < 60; i++) { r.hp = g.G.stats.maxHp; m.hp = 400; g.wait(); }
 const h = m.hp; g.wait(); ok(m.hp === h, 'after a long fight, a Regenerating elite stops healing');
+
+// Nor does rooting one enemy after another between heals (Entangle and Mend, turn about, used to go on for ever).
+s.unlocked = ['warrior', 'priest', 'druid']; s.active = ['warrior', 'priest', 'druid']; for (const c of s.active) s.xp[c] = g.classXpFor(c, 30); s.bar = ['iron', 'mend', 'entangle']; g.G.stats = g.computeStats(s);
+{ mon({}); r.monsters.push({ ...r.monsters[0] }); const two = r.monsters[1], ent = g.G.stats.abilities.find(a => a.id === 'entangle'), dist = (x, y) => Math.max(Math.abs(x - r.p.x), Math.abs(y - r.p.y));
+  find: for (let y = r.p.y - 5; y <= r.p.y + 5; y++) for (let x = r.p.x - 5; x <= r.p.x + 5; x++) if (dist(x, y) > 1 && g.walkable(x, y) && r.vis[y * r.map.w + x]) { two.x = x; two.y = y; if (g.targetsFor(ent).includes(two)) break find; }
+  for (const share of [0.7, 1]) { let hits = 0, roots = 0; r.selfRun = 0;
+    for (let i = 0; i < 40; i++) { r.hp = Math.ceil(g.G.stats.maxHp * share); r.mana = g.G.stats.maxMana; r.cds = {}; r.kcds = {}; two.root = 0; const c = au.autoChoice({}, ['mend', 'entangle', 'iron'], {}, true); if (c.ability?.id === 'entangle') roots++; if (!c.ability || !['mend', 'entangle'].includes(c.ability.id)) hits++; }
+    ok(hits >= 10 && (share < 1 || roots > 0), `with two enemies, Entangle and ${share * 100}% Health, it still attacks ${hits} turns in 40 (${roots} roots)`); } }

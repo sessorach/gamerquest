@@ -36,3 +36,12 @@ const bag = [{ rarity: 'normal' }, { rarity: 'magic' }, { rarity: 'rare' }, { ra
 const [kept, n] = b.salvageBag(sl, bag, 'magic', 'mine'); ok(kept.length === 3 && n === Math.round(4 * (D.dungeons.mine.supplyRate ?? 1)), `salvage magic: kept ${kept.length}, got ${n}`);
 const [kept2, n2] = b.salvageBag(sl, bag, 'normal', 'mine'); ok(kept2.length === 4 && n2 === Math.round(1 * (D.dungeons.mine.supplyRate ?? 1)), `salvage normal: kept ${kept2.length}, got ${n2}`);
 ok(b.townEffects(sl).forgive === 0, 'no watchtower, no forgiving');
+
+// The way into the first field is two tiles wide. The second building in it would shut the whole field off.
+{ const s = sv.newSave(); s.gold = 1e5; s.supplies = { scrap: 900, timber: 900, ore: 900 }; s.clears = { warren: 1, briarwood: 1, mine: 1 };
+  ok(b.build(s, 'sawmill', 8, 16) && !b.inTheWay(s), 'one building in the gap leaves a way past');
+  ok(!b.build(s, 'garden', 9, 16) && /wall something off/.test(b.whyNot(s, 9, 16)), 'a second one is refused');
+  s.buildings.push({ uid: 'old', id: 'garden', x: 9, y: 16, prog: 0 }); // a town that did it before the rule
+  ok(/^Your (Sawmill|Herb Garden) is blocking the way in\. Move it first\.$/.test(b.whyNot(s, 5, 20)), 'a town already shut off says why: ' + b.whyNot(s, 5, 20));
+  ok(b.moveBuilding(s, b.inTheWay(s).uid, 5, 20) && !b.whyNot(s, 5, 22), 'and moving that building opens the field again');
+  const n = s.buildings.length; for (const [x, y] of [[3, 27]]) ok(/Not open yet/.test(b.whyNot(s, x, y)), 'other fields still need their deed'); ok(s.buildings.length === n, 'nothing built on the way'); }

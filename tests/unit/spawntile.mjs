@@ -1,4 +1,4 @@
-// Nothing ever starts a floor on your tile, on a summon's tile, or on another monster's, in any dungeon.
+// You never start a floor inside a wall, and nothing ever starts one on your tile, on a summon's tile, or on another monster's, in any dungeon.
 const R = new URL('../../', import.meta.url).pathname, fs = await import('fs');
 const { D } = await import(R + 'js/data.js');
 for (const f of fs.readdirSync(R + 'data')) if (f.endsWith('.json')) D[f.slice(0, -5)] = JSON.parse(fs.readFileSync(R + 'data/' + f));
@@ -14,8 +14,9 @@ for (const dun of Object.keys(D.dungeons)) for (let n = 0; n < +(process.env.N |
     if (fl) { if (!r.stairs) break; r.allies = [{ uid: 'w', name: 'Wolf', hp: 5, max: 5, x: 0, y: 0 }]; r.monsters.length = 0; r.p = { x: r.stairs.x, y: r.stairs.y }; g.interact(); if (r.floor !== fl) break; }
     floors++;
     const on = (a, what) => { if (r.monsters.some(m => m !== a && m.x === a.x && m.y === a.y)) { const k = `${what} in ${dun}`; bad[k] = (bad[k] || 0) + 1; } };
+    if (!g.walkable(r.p.x, r.p.y)) { const k = `you in a wall in ${dun}`; bad[k] = (bad[k] || 0) + 1; }
     on(r.p, 'monster on you'); for (const a of r.allies || []) on(a, 'monster on a summon'); for (const m of r.monsters) on(m, 'two monsters');
   }
 }
-console.log(Object.keys(bad).length ? 'FAIL ' + JSON.stringify(bad) : `ok nothing shares a tile at the start of ${floors} floors`);
+console.log(Object.keys(bad).length ? 'FAIL ' + JSON.stringify(bad) : `ok you start on open ground and nothing shares a tile, over ${floors} floors`);
 process.exit(0);

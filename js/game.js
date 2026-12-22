@@ -1242,6 +1242,8 @@ export function autoCondsOk(c, foes) {
   const r = R(), st = G.stats, hp = 100 * r.hp / st.maxHp, mp = 100 * r.mana / st.maxMana;
   return !((c.hp && hp >= c.hp) || (c.mana && mp >= c.mana) || (c.manaOver && mp <= c.manaOver) || (c.foes && (c.foes < 0 ? foes > 0 : foes < c.foes)));
 }
+// Abilities that don't move a fight along: heals and the like, and a root on its own (Entangle).
+export const quiet = a => a.shape === 'self' || !!(a.root && !a.damage && !a.power);
 export function autoAbilityPick(ids, conds = {}) {
   const r = R(), st = G.stats, vis = m => r.vis[m.y * r.map.w + m.x];
   // With enemies about, only so many turns in a row on heals and the like before it has to fight
@@ -1251,7 +1253,7 @@ export function autoAbilityPick(ids, conds = {}) {
   for (const id of ids || []) {
     const a = st.abilities.find(x => x.id === id);
     if (!a || a.locked || r.cds[a.id] > 0 || r.kcds[a.id] > 0 || !affordable(a)) continue;
-    if (!autoCondsOk(conds[id], foes.length) || (a.shape === 'self' && foes.length && spent)) continue;
+    if (!autoCondsOk(conds[id], foes.length) || (quiet(a) && foes.length && spent)) continue;
     // Blood Price: pay Health only in a fight, never below half, and never for a heal
     // (paying Health to get it back would go round forever).
     if (r.mana < a.mana && (a.heal || !foes.length || r.hp - Math.ceil(a.mana - r.mana) * (tal().bloodPrice || 0) < st.maxHp / 2)) continue;

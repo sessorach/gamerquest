@@ -1,6 +1,6 @@
 // Auto and Idle: what to do with this turn. No DOM here, so the test bot
 // (tools/bot.mjs, IDLE=...) plays exactly the way Idle does in the game.
-import { G, DIRS, walkable, monAt, autoAbilityPick, bowTargets } from './game.js';
+import { G, DIRS, walkable, monAt, autoAbilityPick, quiet, bowTargets } from './game.js';
 import { straightPath } from './path.js';
 
 const cheb = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
@@ -120,7 +120,7 @@ export function autoChoice(o, ids, conds, idle) {
   const potion = autoPotion(o);
   if (potion) return { potion };
   const pick = ids ? autoAbilityPick(ids, conds) : null, r = G.run;
-  r.selfRun = pick?.a.shape === 'self' && enemyInSight() ? (r.selfRun || 0) + 1 : 0; // see autoAbilityPick
+  r.selfRun = pick && quiet(pick.a) && enemyInSight() ? (r.selfRun || 0) + 1 : 0; // see autoAbilityPick
   if (pick) return { ability: pick.a, dir: pick.dir };
   // With a bow, shoot the nearest enemy in reach instead of walking up to it.
   const shot = bowTargets()[0];

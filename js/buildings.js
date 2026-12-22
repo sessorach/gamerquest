@@ -84,7 +84,9 @@ export function whyNot(s, x, y, skip = null, id = skip?.id) {
   const [sx, sy] = T.start;
   if (x === sx && y === sy) return 'That\'s where you come home to.';
   if (built(s).some(b => b !== skip && b.x === x && b.y === y)) return 'Something already stands there.';
-  return reachable(s, x, y, skip, id) ? null : 'That would wall something off.';
+  if (reachable(s, x, y, skip, id)) return null;
+  const b = inTheWay(s);
+  return b && b !== skip ? `Your ${defOf(b.id).name} is blocking the way in. Move it first.` : 'That would wall something off.';
 }
 
 // With a building at (x, y), can you still walk from where you arrive to
@@ -92,15 +94,16 @@ export function whyNot(s, x, y, skip = null, id = skip?.id) {
 // Movers (Threshers, Hoppers) and helpers like Wells and Lanterns never need you to walk up
 // to them, so they can sit in the middle of a block of plots or workshops.
 const handsOff = id => { const d = id && defOf(id); return !!d && !!(d.thresher || d.hopper || d.belt || (d.boosts && !d.makes && !d.converts && !d.plot && !d.run && !d.pot)); };
-function reachable(s, nx, ny, skip, newId) {
+// Everywhere you can walk from where you arrive, with these buildings up (and one more at nx, ny),
+// and how much open grass that leaves cut off.
+function flood(s, others, nx, ny) {
   const T = town(), w = W(), h = H(), block = new Uint8Array(w * h), rows = rowsFor(s);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if ('T#~w'.includes(rows[y][x])) block[y * w + x] = 1;
   // The gate opens in time, so it counts as a way through; nothing can be built on it all the same.
   const fixed = fixedBlocks();
   for (const [k, v] of fixed) if (v.kind !== 'gate') { const [x, y] = k.split(',').map(Number); block[y * w + x] = 1; }
-  const others = built(s).filter(b => b !== skip);
   for (const b of others) block[b.y * w + b.x] = 1;
-  block[ny * w + nx] = 1;
+  if (nx != null) block[ny * w + nx] = 1;
   const [sx, sy] = T.start, seen = new Uint8Array(w * h), q = [[sx, sy]];
   seen[sy * w + sx] = 1;
   while (q.length) {
@@ -111,6 +114,26 @@ function reachable(s, nx, ny, skip, newId) {
       if (!seen[i] && !block[i]) { seen[i] = 1; q.push([ax, ay]); }
     }
   }
+  let cut = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (rows[y][x] === '.' && !seen[y * w + x] && !block[y * w + x]) cut++;
+  return { seen, cut };
+}
+// A gap or two closed off between buildings is fine. More than this and you've shut a way in.
+const POCKET = 6;
+// The building that's shutting off a field already, if one is: moving it opens the way again.
+// (Build mode asks about every tile at once, so the answer's kept until the layout changes.)
+let wayKey = '', wayUid = null;
+export function inTheWay(s) {
+  const all = built(s), key = all.map(b => `${b.uid}@${b.x},${b.y}`).join() + '|' + (s.upgrades || []).filter(u => /^deed/.test(u));
+  if (key !== wayKey) {
+    const cut = flood(s, all).cut;
+    wayKey = key; wayUid = cut <= POCKET ? null : all.find(b => flood(s, all.filter(o => o !== b)).cut < cut - POCKET)?.uid ?? null;
+  }
+  return all.find(b => b.uid === wayUid) || null;
+}
+function reachable(s, nx, ny, skip, newId) {
+  const T = town(), w = W(), h = H(), others = built(s).filter(b => b !== skip), { seen, cut } = flood(s, others, nx, ny);
+  if (cut > POCKET && cut > flood(s, others).cut + POCKET) return false;
   // Something is reachable when you can stand next to it (side by side, not on a corner).
   const touch = tiles => tiles.some(([x, y]) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].some(([ax, ay]) => ax >= 0 && ay >= 0 && ax < w && ay < h && seen[ay * w + ax]));
   // Field buildings can be reached on a corner too (you can step diagonally), which leaves

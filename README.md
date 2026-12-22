@@ -174,6 +174,9 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Ashen Bastion and the last dungeon:** you can't start a floor inside a wall any more. Auto and Idle used to give up when it happened, about one floor in five in the Bastion.
+- **Idle with Entangle on your bar** attacks between roots and heals. It used to swap between the two forever.
+- **You can't seal off your own field.** If you already have, the game names the building to move.
 - **The Captain's stamp:** 8 Ore and 500 gold at Tobin's workshop, and the job board gets a Hand in all button. Quests still get their own click.
 - **The job board holds still** when you hand in a whole row.
 - **The log says when armor stops most of a hit,** like "You hit the Slag Golem for 1. Its armor stopped 6."

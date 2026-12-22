@@ -137,7 +137,8 @@ if (a0 !== 'serve') {
       const n = PT.b.defOf(id).name, near = by && t.buildings.filter(b => PT.b.defOf(b.id).name.toLowerCase().includes(by)); if (by && !near.length) return `!You have no "${by}" to put it next to.`;
       if (!PT.b.available(s).some(([k]) => k === id)) return `!You can't build a ${n} yet.`; if (!PT.b.canAfford(s, id)) return `!You can't afford a ${n}. It costs ${PT.b.costText(PT.b.costFor(s, id))}.`;
       for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) { if (near && !near.some(b => Math.max(Math.abs(b.x - x), Math.abs(b.y - y)) === 1)) continue; if (PT.b.build(s, id, x, y)) { (s.seen ||= {}).build = 1; PT.sv.writeSave(s); GQ.showTown(); return `You put up a ${n}.`; } }
-      return `!There's no free spot for a ${n} there.`;
+      const whys = {}; for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) if (t.rows[y][x] === '.') { const why = PT.b.whyNot(s, x, y, null, id); if (why) whys[why] = (whys[why] || 0) + 1; }
+      return `!There's no free spot for a ${n} there. The game says: ${Object.entries(whys).sort((a, b) => b[1] - a[1])[0]?.[0] || 'nothing'}`;
     }, arg);
     if (verb === 'wait') { // watch a fight on the ridge to its end
       await p.evaluate(() => { const f = document.querySelector('[data-rgfast]'); if (f && !f.classList.contains('on')) f.click(); });

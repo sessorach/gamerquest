@@ -204,6 +204,7 @@ export const WATER = 3;
 // water, so pools still show). Fails (null) if the end isn't reachable.
 // rooms: n vertical bands, so monsters spawn away from the start.
 function finish(w, h, t, start, end, extra = {}, bands = 6, B = 2) {
+  if (t[start.y * w + start.x] !== FLOOR) return null; // a wall went up where you'd come in: draw it again
   const seen = new Uint8Array(w * h), q = [start.y * w + start.x];
   seen[q[0]] = 1;
   for (let i = 0; i < q.length; i++) {

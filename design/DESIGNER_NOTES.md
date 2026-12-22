@@ -3269,3 +3269,8 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 - It does jobs only. Quests keep their own click, since they give things like classes and abilities.
 - With five or more jobs waiting and no stamp, the board says Tobin can make one.
 - It's the step before the Pigeon post, which hands jobs in by itself for 30 Contraband, 4 Tools and 2,000 gold. Both pay through the same code now.
+
+**Found while Biscuit played session 11, by simulating the road ahead of him:**
+- Fortress floors could draw a hut over the spot you come in at (19% of Bastion floors, 9% of the last dungeon's). A map like that is now drawn again.
+- Entangle counts as a "quiet" turn, like a heal: Auto takes one, or three when you're under half Health, then has to do something that moves the fight along. Idle through the Grove with Entangle on the bar went from 7% to 100% cleared. Builds without it are unchanged.
+- A building can't cut off more than 6 tiles of open grass. The first field's way in is two tiles wide, and two buildings there used to make every other tile say "That would wall something off".
