@@ -174,7 +174,12 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
-- **Build mode says what opens the rest.** Instead of "+9 more later", it names the job at Tobin's workshop that unlocks them and what it costs. "Next:" suggests the hoe once you've got Idle and a first workshop.
+- **Fishing in long dungeons pays what it used to.** Spots turned up once per floor, so Sallow Fen was handing out about 90 catches a run. It's more like 20 now.
+- **Tap a building to open it,** even if you've walled it in. Build mode has an Open button too.
+- **The Handcart follows the whole chain.** If Tobin's next road wants Fittings, the Smelter making the Ingots for them gets its Ore as well.
+- **The hoe is part of the Farm tools now,** and build mode lists everything they open.
+- **The results card says which potions you drank.**
+- **Build mode says what opens the rest.** Instead of "+9 more later", it names the job at Tobin's workshop that unlocks them and what it costs. "Next:" suggests it once you've got Idle and a first workshop.
 - **Workshops that run dry** get a line on the results card, with what they're out of.
 - **New classes say how fast they catch up.** The training hall shows how far one more level's worth of XP would take a class that's well behind the others.
 - **Falling after the boss** tells you the boss was dead, and that it only counts once you're out.

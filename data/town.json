@@ -1088,7 +1088,7 @@
       "shelves": "get a loot bucket from Tobin's workshop, and sell your spare gear all at once (Your cottage tab).",
       "potrules": "get a Potion belt from Tobin's workshop, so Auto drinks your potions (Adventuring tab).",
       "idle": "get Idle with Waymarkers from Tobin's workshop, and it'll play whole runs for you (Adventuring tab).",
-      "hoe": "get a hoe from Tobin's workshop, so you can farm, and so your workshops can feed each other (Around town tab)."
+      "hoe": "get Farm tools from Tobin's workshop, so you can grow crops, and so your workshops can feed each other (Around town tab)."
     },
     "groups": {
       "landmark": "In town",
@@ -1670,8 +1670,8 @@
       },
       "hoe": {
         "group": "town",
-        "name": "Hoe and seed tray",
-        "desc": "Lets you build Crop Plots out in the fields. Plant seeds in them and they grow a little for every dungeon floor you clear. Later dungeons bring better seeds.",
+        "name": "Farm tools",
+        "desc": "A hoe, a seed tray and a box of fittings. The hoe lets you build Crop Plots out in the fields: plant seeds and they grow a little for every dungeon floor you clear. The rest is for moving things about, like the crates, chutes and Handcart that keep your workshops fed.",
         "cost": {
           "timber": 4,
           "scrap": 3,

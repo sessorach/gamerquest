@@ -3369,3 +3369,11 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **The hoe was hiding half the farm.** 19 buildings need it, and nothing said so. At level 71 he was
   still filling six workshops by hand. Build mode and "Next:" both point at it now. Whether the
   Causeway still feels like a chore with a Handcart is the thing to look at in session 4.
+- **Session 4: Galecrown Spire at 11.4 hours, against 13.9.** His lead was 4.7 hours at the Ashen Bastion
+  and it's about 2 now. Knowing the game gets you through the fights and the unlocks faster. It doesn't
+  speed up the supply bills much, so the late padding holds up on a second playthrough.
+- **The Handcart does what it was for.** He called the causeway bill a chore when he was filling six
+  workshops by hand. With a cart, the next one was "not a chore at all". No cost was changed.
+- **Fishing leaked gold.** A Sallow Fen run was worth about 90 catches and 6,000 gold in rare fish, because spots
+  rolled once per floor and long dungeons never thinned them. They scale like the rest of the loot now, so a
+  run has five or six spots. Worth remembering for anything else that rolls per floor.

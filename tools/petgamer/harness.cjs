@@ -87,26 +87,31 @@ if (a0 !== 'serve') {
   // Let the last turn finish playing out, so presses aren't lost on top of each other.
   // The game ignores keys during a screen wipe and queues them during a fight's playback, so wait for both.
   const settle = () => p.waitForFunction(() => performance.now() >= PT.r.anim.until && !PT.r.wiping(), null, { timeout: 4000 }).catch(() => {});
+  // A number means the button that had it when the player last looked, even if a press since has moved it.
+  const same = async arg => { const at = await p.evaluate(n => { const bare = x => (x || '').replace(/^\[\d+\] /, '').replace(/\*(?= =|$)/, ''), all = PT.labels.filter(x => x[0] === '['), want = bare(PT.told?.[n - 1]), now = all.map(bare), here = PT.where() === PT.toldAt;
+      if (!want || !here || now[n - 1] === want) return n; if (now.filter(x => x === want).length === 1) return now.indexOf(want) + 1; return now[n - 1]?.replace(/\d+/g, '') === want.replace(/\d+/g, '') ? n : { was: want, now: now[n - 1] || 'nothing' }; }, +arg);
+    return at.was ? `!Button ${arg} was "${at.was}" when you last looked, and it's "${at.now}" now. Look again first.` : String(at); };
   async function act(c) {
     const [verb, ...w] = c.trim().split(/\s+/); let arg = w.join(' ');
     if (verb === 'look' || !verb) return '';
     if (verb === 'press') {
       await quiet();
-      // A number means the button that had it when the player last looked, even if a press since has moved it.
-      if (/^\d+$/.test(arg)) { const at = await p.evaluate(n => { const bare = x => (x || '').replace(/^\[\d+\] /, '').replace(/\*(?= =|$)/, ''), all = PT.labels.filter(x => x[0] === '['), want = bare(PT.told?.[n - 1]), now = all.map(bare), same = PT.where() === PT.toldAt;
-          if (!want || !same || now[n - 1] === want) return n; if (now.filter(x => x === want).length === 1) return now.indexOf(want) + 1; return now[n - 1]?.replace(/\d+/g, '') === want.replace(/\d+/g, '') ? n : { was: want, now: now[n - 1] || 'nothing' }; }, +arg);
-        if (at.was) return `!Button ${arg} was "${at.was}" when you last looked, and it's "${at.now}" now. Look again first.`; arg = String(at); }
+      if (/^\d+$/.test(arg)) { arg = await same(arg); if (arg[0] === '!') return arg; }
       const h = await p.evaluateHandle(n => { if (/^\d+$/.test(n)) return PT.btns[n - 1];
         // By its text, as numbered on screen, "(which one)" included. An exact match first.
         const t = PT.labels.map(x => x.replace(/^\[\d+\] /, '').replace(/\*(?= =|$)/, '').toLowerCase()); n = n.toLowerCase().replace(/^"|"$/g, '');
+        const starts = t.filter(x => x.startsWith(n)); if (t.indexOf(n) < 0 && starts.length > 1 && starts.every(x => x.startsWith(n + ' ('))) return `!${starts.length} buttons say that: ${starts.slice(0, 6).join(', ')}. Say which, or use its number.`;
         const i = t.indexOf(n) >= 0 ? t.indexOf(n) : t.findIndex(x => x.startsWith(n)) >= 0 ? t.findIndex(x => x.startsWith(n)) : t.findIndex(x => x.includes(n)); return PT.btns[i]; }, arg), el = h.asElement();
-      if (!el) return '!No such button.';
+      if (!el) { const v = await h.jsonValue().catch(() => null); return typeof v === 'string' ? v : '!No such button.'; }
       if (await el.evaluate(e => e.tagName === 'SELECT')) return '!That is a dropdown: use  choose <number> <option>.';
       await settle(); try { await el.click({ timeout: 2500 }); } catch { return '!That button could not be pressed.'; }
       await p.waitForTimeout(350); await p.waitForFunction(() => !PT.r.wiping(), null, { timeout: 4000 }).catch(() => {}); return ''; // setting out plays a wipe first
     }
     if (verb === 'type') { await p.evaluate(() => document.querySelector('#modal input, #title input')?.focus()); await p.keyboard.press('Control+A'); await p.keyboard.type(arg.slice(0, 60)); return ''; }
-    if (verb === 'choose') { const h = await p.evaluateHandle(n => PT.btns[n - 1], w[0]); try { await h.asElement().selectOption({ label: w.slice(1).join(' ') }, { timeout: 1500 }); } catch { return '!No such option.'; } await p.waitForTimeout(300); return ''; }
+    if (verb === 'choose') { await quiet(); const no = await same(w[0]); if (no[0] === '!') return no; const h = await p.evaluateHandle(n => PT.btns[n - 1], no), want = w.slice(1).join(' ').toLowerCase().replace(/^"|"$/g, '');
+      const all = h.asElement() ? await h.evaluate(e => e.tagName === 'SELECT' ? [...e.options].map(o => o.label.trim()) : null) : null; if (!all) return `!Button ${w[0]} isn't a dropdown.`;
+      const l = all.map(x => x.toLowerCase()), i = l.indexOf(want) >= 0 ? l.indexOf(want) : l.findIndex(x => x.startsWith(want)); if (i < 0) return `!No such option. It has: ${all.join(', ')}.`;
+      await h.asElement().selectOption({ index: i }, { timeout: 1500 }); await p.waitForTimeout(300); return `(Set to "${all[i]}".)`; }
     if (verb === 'key') { if (!/^[A-Za-z0-9]{1,12}$/.test(arg)) return '!Bad key.'; const on = await p.evaluate(k => { const r = GQ.G.run, h = o => o && r.p.x === o.x && r.p.y === o.y; return k === 'Enter' && r && !r.over && (h(r.stairs) || h(r.portal)) ? r.floor : -1; }, arg);
       // Potions and the scroll queue behind the last fight's playback, so give those a moment to happen.
       const sig = () => { const r = GQ.G.run; return r ? JSON.stringify([r.pack, r.over]) : ''; }, was = /^[hmt]$/i.test(arg) && await p.evaluate(sig);
@@ -131,15 +136,18 @@ if (a0 !== 'serve') {
         while (q.length) { const c = q.shift(); for (const [k, dx, dy] of [['ArrowUp', 0, -1], ['ArrowDown', 0, 1], ['ArrowLeft', -1, 0], ['ArrowRight', 1, 0]]) { const x = c.x + dx, y = c.y + dy, i = y * w + x; if (x < 0 || y < 0 || x >= w || y >= h) continue; if (goals.has(i)) { t.p = { x: c.x, y: c.y }; GQ.drawTown(); return { key: k }; } if (ok(x, y) && !from.has(i)) { from.set(i, 1); q.push({ x, y }); } } }
           return null; };
         // Something past the shut gate: you get as far as the gate.
-        return walk(goals) || (t.gate && walk(new Set([t.gate.y * w + t.gate.x]))) || '!You can\'t find a way there.';
+        const way = walk(goals); if (way) return way;
+        if (b && !f && !pl) { GQ.useBuilding(t, b); return 'opened'; } // walled in: a player can still tap it
+        return (t.gate && walk(new Set([t.gate.y * w + t.gate.x]))) || '!You can\'t find a way there.';
       }, arg);
+      if (at === 'opened') { await p.waitForTimeout(300); return ''; }
       if (typeof at === 'string') return at;
       await p.keyboard.press(at.key); await p.waitForTimeout(300); return '';
     }
     if (verb === 'enter') {
       if (await p.evaluate(() => !!GQ.G.run && !GQ.G.run.over)) return '!You are already in a dungeon.';
       if (!await p.evaluate(() => !!document.querySelector('#modal .place.dungeons'))) { const e = await act('go dungeons'); if (e) return e; }
-      const e = await p.evaluate(n => { const d = [...document.querySelectorAll('#modal .dungeon')].find(x => x.innerText.toLowerCase().includes(n.toLowerCase())), b = d && [...d.querySelectorAll('button')].find(x => /set out/i.test(x.innerText)); if (!d) return '!No dungeon is called that.'; if (!b || b.disabled) return '!You can\'t go there yet.'; b.click(); return ''; }, arg); if (e) return e;
+      const e = await p.evaluate(async n => { PT.away ||= await import('./js/away.js'); PT.awayMark = PT.away.markAway(GQ.G.save); const d = [...document.querySelectorAll('#modal .dungeon')].find(x => x.innerText.toLowerCase().includes(n.toLowerCase())), b = d && [...d.querySelectorAll('button')].find(x => /set out/i.test(x.innerText)); if (!d) return '!No dungeon is called that.'; if (!b || b.disabled) return '!You can\'t go there yet.'; b.click(); return ''; }, arg); if (e) return e;
       const inside = await p.waitForFunction(() => GQ.G.run && !GQ.G.run.over, null, { timeout: 4000 }).catch(() => 0); await p.waitForTimeout(500);
       return inside ? '' : '!Set out was pressed, but you are not in a dungeon yet. Look at the screen: it may be asking you something.';
     }
@@ -255,12 +263,16 @@ if (a0 !== 'serve') {
         const note = out ? `!You've had your ${runCap} runs for this session. Tidy up in town if you like, then write your report.` : await act(a);
         if (note) notes.push(note.replace(/^!/, ''));
         // Repeat: the game's own Idle goes straight back in after a clear, so do the same (up to ten runs a call).
+        // The game's own summary of the whole stretch goes last, as it does on screen.
+        const tally = async first => p.evaluate(first => { const r = GQ.G.run; if (first) { PT.sum = PT.awayMark; PT.awayMark = null; } if (PT.sum && r?.over) PT.away.tallyAway(PT.sum, r, PT.ends.at(-1)); }, first);
+        if (a === 'idle' && note?.[0] !== '!') await tally(true);
         for (let k = 1; a === 'idle' && note?.[0] !== '!' && k < 10; k++) {
           const again = await p.evaluate(() => PT.gear.hasUpgrade(GQ.G.save, 'repeat') && PT.sv.loadSettings().repeat === 'on' && /Dungeon cleared/.test(document.getElementById('modal').innerText) && GQ.G.run?.dungeon?.name), f2 = await facts();
           if (!again || f2.trips - trips0 >= runCap) break;
           await act('press Back to town'); const e = await act('enter ' + again); if (e?.[0] === '!') break;
-          notes.push(`Repeat sends you straight back in (run ${k + 1}). ${await act('idle')}`);
+          notes.push(`Repeat sends you straight back in (run ${k + 1}). ${await act('idle')}`); await tally(false);
         }
+        if (a === 'idle') { const sum = await p.evaluate(() => { const x = PT.sum; PT.sum = null; if (!(x?.runs > 1)) return ''; const l = PT.away.awayLines(GQ.G.save, x); return `THE WHOLE STRETCH: ${l.title}. ${l.lines.join(' ')}`; }); if (sum) notes.push(sum); }
         if (note?.[0] === '!') { notes.push('(Stopped there; any later actions in this call were skipped, but remarks are kept.)'); halted = true; }
       }
       t = [...notes, await look()].join('\n'); await p.evaluate(() => { PT.told = PT.labels.filter(x => x[0] === '['); PT.toldAt = PT.where(); }); await keep();

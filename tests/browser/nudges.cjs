@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
   t = await bar({ upgrades: ['workshop', 'board', 'auto'] }); ok(/Next: save up for the forge.*600 gold \(you have 590\)\./.test(t) && !/Practice dummy/.test(t), 'then the forge, even before you can pay: ' + t.slice(0, 130));
   t = await bar({ gold: 600 }); ok(/Next: have Tobin light the forge/.test(t), 'and it says so when you can');
   t = await bar({ gold: 590, upgrades: ['workshop', 'board', 'auto', 'forge'] }); ok(/Next: get a Practice dummy/.test(t), 'then the rest of the list');
-  t = await bar({ gold: 100, supplies: { timber: 4, scrap: 3 }, upgrades: ['workshop', 'board', 'auto', 'forge', 'autoab', 'shelves', 'potrules', 'idle'], buildings: [{ uid: 1, id: 'sawmill', x: 5, y: 20, dir: 1, in: {}, out: {}, prog: 0 }] }); await bar({ buildings: [] }); ok(/Next: get a hoe from Tobin's workshop.*\(Around town tab\)/.test(t), 'and a hoe once you can Idle: ' + t.slice(0, 150));
+  t = await bar({ gold: 100, supplies: { timber: 4, scrap: 3 }, upgrades: ['workshop', 'board', 'auto', 'forge', 'autoab', 'shelves', 'potrules', 'idle'], buildings: [{ uid: 1, id: 'sawmill', x: 5, y: 20, dir: 1, in: {}, out: {}, prog: 0 }] }); await bar({ buildings: [] }); ok(/Next: get Farm tools from Tobin's workshop.*\(Around town tab\)/.test(t), 'and a hoe once you can Idle: ' + t.slice(0, 150));
   t = await bar({ upgrades: ['board'] }); ok(!/Tobin/.test(t), 'nothing before his workshop is up');
   await p.evaluate(async () => { const { computeStats } = await import('./js/game.js'); GQ.G.save.bar = ['throw', 'bandage', 'breath', 'iron', 'warcry']; GQ.G.stats = computeStats(GQ.G.save); });
   await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'hall')); });

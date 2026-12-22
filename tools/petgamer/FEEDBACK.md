@@ -41,3 +41,21 @@ Escape Scrolls together, where the tool had 29 falls.
 | "It needs 1 Ingots more" (in the log) | Fix, done | One of something is "1 Ingot" everywhere. |
 | "The Causeway is another long haul right after: Steel and gold just rain in, the Fittings and Planks are chores." | Wait and see | He was filling every workshop by hand, because he couldn't build the Handcart. Ask again once he has one. |
 | "A reason to try Druid on a given dungeon, like the Trial by Fire job gives, would get me to." | Idea | Jobs that ask for a class. It's in the backlog. |
+
+## Session 4 (level 71 to 86)
+
+| What he said | What I did | Why |
+|---|---|---|
+| "It never says the Handcart is one of the nine, and a hoe opening a cart is odd." | Fix, done | Build mode lists them by name. The hoe is called Farm tools now, and it says it's for moving goods too. |
+| "You can't find a way there: once the cart and sawmills were packed together I could not walk to one of my own Sawmills. A click on it should be enough." | Fix, done | It is now. Build mode has an Open button too. |
+| "Auto keeps 50 Ore back even though the Causeway needs Ingots made from it." | Fix, done | The cart only saw the last step, the Fitter. It follows the chain down now, so the Smelter gets its Ore until there are Ingots enough. |
+| "Never got hit · 5 potions used. Both can't be true." | Fix, done | They were Mana Potions. The card says which kind. |
+| "The results card only listing the last run of a ten run Repeat" | Fix the tool, done | The game adds the whole stretch up. His tool played each run separately, so he never saw it. |
+| "choose 2 Keep 25 said No such option, though Keep 25 is printed right there." | Fix the tool, done | |
+| "Press Build it hit the first one and I bought a Fishing rod instead of the Hoe." | Fix the tool, done | It asks which one when several buttons say the same. |
+| "That bill was not a chore at all." (the Stair irons) | Nothing | That's the one I was waiting for. |
+
+**What he didn't say:** he had 3,410 Fish and 243 rare ones in his creel, worth 123,750 gold. That's more than
+the next road costs, from about 20 runs of Sallow Fen. Fishing spots turned up once per floor, and nobody told them when the
+fen went from 8 floors to 28. They're thinned out now, like the rest of the loot. His creel and Fish were cut
+to match before session 5.

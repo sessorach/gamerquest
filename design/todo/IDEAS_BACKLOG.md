@@ -277,3 +277,5 @@ Extensions of being mayor. Not to start until the ridge and mayor systems settle
   paying a bit better than usual. The Pyromancer's trial was the only thing that got Biscuit to
   think about swapping, and he said he'd try the Druid for a reason like that. (Biscuit, second
   game, session 3)
+- **Sell spare rare fish in bulk.** The creel sells one at a time. An unlock that sells everything but the
+  heaviest of each kind would suit anyone who idles Sallow Fen a lot. Could come with the Keepnet.

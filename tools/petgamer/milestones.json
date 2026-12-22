@@ -30,5 +30,12 @@
   {"what":"level 60","hours":3.3,"runs":90,"level":61,"falls":11},
   {"what":"upgrade waybastion","hours":4.2,"runs":104,"level":64,"falls":11},
   {"what":"clear bastion","hours":4.3,"runs":105,"level":64,"falls":11},
-  {"what":"level 70","hours":6.6,"runs":127,"level":70,"falls":11}
+  {"what":"level 70","hours":6.6,"runs":127,"level":70,"falls":11},
+  {"what":"upgrade rod","hours":6.7,"runs":128,"level":71,"falls":11},
+  {"what":"upgrade hoe","hours":6.7,"runs":129,"level":71,"falls":11},
+  {"what":"upgrade wayfen","hours":9.4,"runs":182,"level":73,"falls":11},
+  {"what":"clear fen","hours":9.5,"runs":183,"level":73,"falls":11},
+  {"what":"upgrade wayspire","hours":11.4,"runs":203,"level":78,"falls":11},
+  {"what":"clear spire","hours":11.4,"runs":204,"level":78,"falls":11},
+  {"what":"level 80","hours":13,"runs":224,"level":84,"falls":11}
 ]

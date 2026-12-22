@@ -136,3 +136,6 @@ In the order you'll need it.
 - RUN 2 s3: Next is Causeway (300 Steel done 422, gold done 31k). Need 36 Fittings and 120 Planks. Fitter needs Ingots: farm Greyvein Ore for the Smelter, Briarwood Timber for 3 Sawmills.
 - RUN 2 s3: Menu button number 10 is Repeat On
 - RUN 2 s3: in the Menu the second On button is Repeat (number 10), pressing the text On hits Mode instead. Also never put a semicolon inside a note. Still to do: Druid, Firestorm job, spend talent points.
+- RUN 2 s4: Causeway and Stair irons done, Fen and Galecrown Spire cleared first try on Idle (Mend, Guardian Spirit, Iron Strike, Catch Breath, Firebolt). Level 84. Repeat is On, idle the Spire.
+- RUN 2 s4: Next is Sledge and furs (400 Stormglass, 45 Lenses, 45 Bricks, 50000g). Lenses need a Glassblower with Wild Herbs from a Crop Plot. Stormglass and Bricks nearly done.
+- RUN 2 s4: Handcart must be orthogonally beside each workshop, its panel lists them. Leave a walking gap or you cannot enter a building. Take down spare Sawmills for a refund.

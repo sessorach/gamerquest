@@ -245,6 +245,17 @@ function refolk(t) {
   Object.assign(t, { folk: n.folk, block: n.block });
 }
 // Walking around town. Bumping a place opens it; bumping a person, they talk.
+// Walk into something you've built (or tap one that's walled in): open it, or empty it.
+function useBuilding(t, b, x = b.x, y = b.y) {
+  if (defOf(b.id).plot && !b.crop) { openPlace({ id: 'plot', name: 'Crop Plot', uid: b.uid, blurb: 'Pick something to plant. It grows a little for every dungeon floor you clear.' }); return; }
+  if (defOf(b.id).plot && ripe(b)) { const id = b.crop.id, c = harvest(G.save, b); writeSave(G.save); sfx('loot'); drawTown(); openPlace({ id: 'plot', name: 'Crop Plot', uid: b.uid, blurb: `You pick the ${c.name.toLowerCase()}: ${givesText(c.gives)}. What's going in next?` }); $('modal').querySelector(`[data-sow="${id}"]:not([disabled])`)?.focus(); return; }
+  if (defOf(b.id).pot && potCount(b) >= 1) { const h = emptyPot(G.save, b); writeSave(G.save); sfx('catch'); t.say = { x, y, name: 'Crab Pot', text: `You haul it up: ${[h.fish ? `${h.fish} Fish` : '', h.crab ? `${h.crab} Cave Crab${h.crab > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ')}.` }; drawTown(); return; }
+  if (defOf(b.id).bin) { openPlace({ id: 'bin', name: 'Shipping Bin', uid: b.uid, blurb: 'Put in what you don\'t need. It sells at the end of the next floor of dungeon, while you\'re away.' }); return; }
+  if (defOf(b.id).cart) { openPlace({ id: 'cart', name: 'Handcart', uid: b.uid, blurb: '' }); return; }
+  if (defOf(b.id).converts || defOf(b.id).crate) { openPlace({ id: 'works', name: defOf(b.id).name, uid: b.uid, blurb: '' }); return; }
+  const line = tend(G.save, b); if (line) { writeSave(G.save); sfx('loot'); }
+  t.say = { x, y, name: defOf(b.id).name, text: line || buildingStatus(b) }; drawTown();
+}
 function townMove(dx, dy) {
   const t = G.town, x = t.p.x + dx, y = t.p.y + dy;
   if (t.room) { roomMove(t, x, y); return; }
@@ -261,14 +272,7 @@ function townMove(dx, dy) {
   if (p && ROOMS.has(p.id)) { enterRoom(p.id); return; }
   if (p?.id === 'statue') { if (!G.save.seen?.statue) { (G.save.seen ||= {}).statue = 1; writeSave(G.save); } openPlace({ ...p, name: statueSize(G.save) ? 'Your statue' : p.name }); return; }
   if (p) { openPlace(p); return; }
-  if (b && defOf(b.id).plot && !b.crop) { openPlace({ id: 'plot', name: 'Crop Plot', uid: b.uid, blurb: 'Pick something to plant. It grows a little for every dungeon floor you clear.' }); return; }
-  if (b && defOf(b.id).plot && ripe(b)) { const id = b.crop.id, c = harvest(G.save, b); writeSave(G.save); sfx('loot'); drawTown(); openPlace({ id: 'plot', name: 'Crop Plot', uid: b.uid, blurb: `You pick the ${c.name.toLowerCase()}: ${givesText(c.gives)}. What's going in next?` }); $('modal').querySelector(`[data-sow="${id}"]:not([disabled])`)?.focus(); return; }
-  if (b && defOf(b.id).pot && potCount(b) >= 1) { const h = emptyPot(G.save, b); writeSave(G.save); sfx('catch'); t.say = { x, y, name: 'Crab Pot', text: `You haul it up: ${[h.fish ? `${h.fish} Fish` : '', h.crab ? `${h.crab} Cave Crab${h.crab > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ')}.` }; drawTown(); return; }
-  if (b && defOf(b.id).bin) { openPlace({ id: 'bin', name: 'Shipping Bin', uid: b.uid, blurb: 'Put in what you don\'t need. It sells at the end of the next floor of dungeon, while you\'re away.' }); return; }
-  if (b && defOf(b.id).cart) { openPlace({ id: 'cart', name: 'Handcart', uid: b.uid, blurb: '' }); return; }
-  if (b && (defOf(b.id).converts || defOf(b.id).crate)) { openPlace({ id: 'works', name: defOf(b.id).name, uid: b.uid, blurb: '' }); return; }
-  if (b) { const line = tend(G.save, b); if (line) { writeSave(G.save); sfx('loot'); }
-    t.say = { x, y, name: defOf(b.id).name, text: line || buildingStatus(b) }; drawTown(); return; }
+  if (b) { useBuilding(t, b, x, y); return; }
   if (t.gate && t.gate.x === x && t.gate.y === y) { t.say = { x, y, text: "It's shut tight. If you want out, the Guard Captain by the market has the key." }; drawTown(); return; }
   // What townsfolk say goes over their heads until you move on. Someone with
   // a job for you gives it the first time you talk to them.
@@ -2877,7 +2881,8 @@ function townClick(e) {
   // Walk to the tile, or next to it if it's a building or person, then walk into it.
   const target = townWalkable(t, tx, ty) ? null : [tx, ty];
   const path = townPath(t, tx, ty);
-  if (!path) return;
+  // One of your own buildings with no way round to it still opens.
+  if (!path) { const b = !t.room && buildingAt(t, tx, ty); if (b) useBuilding(t, b); return; }
   townWalking = { path, target };
   townStep();
 }
@@ -2999,7 +3004,7 @@ function buildingStatus(b) {
 function farmTip(s) {
   if (G.town?.build || G.town?.room || !hasUpgrade(s, 'workshop')) return '';
   const plots = (s.buildings || []).filter(b => D.buildings.buildings[b.id]?.plot);
-  if (!hasUpgrade(s, 'hoe')) return (s.clears?.briarwood || 0) > 0 ? 'Tobin can make you a hoe. Crops grow a little for every dungeon floor you clear, so plant some before your next run.' : '';
+  if (!hasUpgrade(s, 'hoe')) return (s.clears?.briarwood || 0) > 0 ? 'Tobin can make you a hoe and the rest of the Farm tools. Crops grow a little for every dungeon floor you clear, so plant some before your next run.' : '';
   if (!plots.length) return `Put a Crop Plot or two in the fields: press Build${touchy ? '' : ' (B)'}, then Farm and food. Wheat is cheap, and it grows while you're away.`;
   const empty = plots.filter(b => !b.crop).length;
   if (empty === plots.length) return `Walk into a Crop Plot (the green +) to plant seeds. They grow while you're in a dungeon.`;
@@ -3041,7 +3046,7 @@ function buildBarHtml() {
   if (bm.pick) {
     const b = builtOne(bm.pick), d = defOf(b.id);
     return `${head}<div class="bldline"><span class="grow"><b>${esc(d.name)}.</b> ${esc(buildingStatus(b))}<br><span class="muted small">${esc(d.desc)}</span></span>
-      ${faces(b.id) ? `<button class="chip" data-bldturn="1">Turn <kbd>R</kbd> <span class="muted">(faces ${DIR_NAMES[dirOf(b)]})</span></button>` : ''}${d.cart ? cartGoods(s, b).map(k => `<label class="chip">${esc(itemName(k, 2))} ${keepSel(s, b, k)}</label>`).join('') : ''}${canHold(b.id) ? `<button class="chip${b.hold ? ' on' : ''}" data-bldhold="${b.uid}" title="Keep what it makes inside, instead of passing it on">${b.hold ? 'Holding output' : 'Hold output'}</button>` : ''}${d.hopper ? `<label class="chip">Carries <select data-bldonly="${b.uid}"><option value="">everything</option>${carryChoices(b).map(([k, n]) => `<option value="${k}"${b.only === k ? ' selected' : ''}>${esc(n)} only</option>`).join('')}</select></label>` : ''}<button class="chip" data-bldmove="${b.uid}">Move</button><button class="chip" data-blddown="${b.uid}">Take down <span class="muted">(get back ${esc(costText(refundOf(s, b.uid)))})</span></button><button class="chip" data-bldcancel="1">Close</button></div>`;
+      ${faces(b.id) ? `<button class="chip" data-bldturn="1">Turn <kbd>R</kbd> <span class="muted">(faces ${DIR_NAMES[dirOf(b)]})</span></button>` : ''}${d.cart ? cartGoods(s, b).map(k => `<label class="chip">${esc(itemName(k, 2))} ${keepSel(s, b, k)}</label>`).join('') : ''}${canHold(b.id) ? `<button class="chip${b.hold ? ' on' : ''}" data-bldhold="${b.uid}" title="Keep what it makes inside, instead of passing it on">${b.hold ? 'Holding output' : 'Hold output'}</button>` : ''}${d.hopper ? `<label class="chip">Carries <select data-bldonly="${b.uid}"><option value="">everything</option>${carryChoices(b).map(([k, n]) => `<option value="${k}"${b.only === k ? ' selected' : ''}>${esc(n)} only</option>`).join('')}</select></label>` : ''}${d.plot || d.bin || d.cart || d.converts || d.crate ? `<button class="chip" data-bldopen="${b.uid}">Open</button>` : ''}<button class="chip" data-bldmove="${b.uid}">Move</button><button class="chip" data-blddown="${b.uid}">Take down <span class="muted">(get back ${esc(costText(refundOf(s, b.uid)))})</span></button><button class="chip" data-bldcancel="1">Close</button></div>`;
   }
   // Tabs by what a building does. Ones you can't build yet are left out, with a count at the end.
   const open = new Set(available(s).map(([id]) => id)), all = Object.entries(D.buildings.buildings);
@@ -3067,8 +3072,8 @@ function buildBarHtml() {
 // The end of a build tab: what one of Tobin's jobs would open right now, then what has to wait for a dungeon.
 function moreToBuild(later) {
   const s = G.save, C = D.town.carpenter, by = {}; let rest = 0;
-  for (const d of later) if (d.needs && !hasUpgrade(s, d.needs) && (!d.requires || s.clears?.[d.requires] > 0)) by[d.needs] = (by[d.needs] || 0) + 1; else rest++;
-  return Object.entries(by).map(([u, n]) => `<span class="small bldmore">+${n} more after <b>${esc(C.upgrades[u].name)}</b><br><span class="muted">Tobin's workshop, ${esc(C.groups[C.upgrades[u].group])} tab: ${esc(costText(C.upgrades[u].cost))}</span></span>`).join('')
+  for (const d of later) if (d.needs && !hasUpgrade(s, d.needs) && (!d.requires || s.clears?.[d.requires] > 0)) (by[d.needs] ||= []).push(d.name); else rest++;
+  return Object.entries(by).map(([u, names]) => `<span class="small bldmore">${esc(names.join(', '))}<br><span class="muted">after <b>${esc(C.upgrades[u].name)}</b> from Tobin's workshop (${esc(C.groups[C.upgrades[u].group])} tab): ${esc(costText(C.upgrades[u].cost))}</span></span>`).join('')
     + (rest ? `<span class="muted small bldmore">+${rest} more later</span>` : '');
 }
 
@@ -3166,6 +3171,12 @@ function lastDoorHtml(s) {
     <p>It took you ${n(s.trips || 1)} run${s.trips === 1 ? '' : 's'}, ${n(s.clock || 0)} floors, ${n(kills)} monsters and ${n(drunk)} potion${drunk === 1 ? '' : 's'}.</p>
     <p>Millbrook's already heard. Go and say hello, then see what's left: every class still has one last talent to earn.</p></div>`;
 }
+// "3 Health Potions and 1 Mana Potion used". The scroll you left by isn't a drink.
+function drankText(r, kind) {
+  const mana = r.manaPotions || 0, health = r.potionsUsed - mana - (kind === 'escape' ? 1 : 0);
+  const list = [[health, 'Health'], [mana, 'Mana']].filter(([n]) => n > 0).map(([n, w]) => `${n} ${w} Potion${n > 1 ? 's' : ''}`);
+  return list.length ? `${list.join(' and ')} used` : '';
+}
 function showEnd(kind) {
   const r = G.run;
   homeSpawn = spawnFor();
@@ -3181,7 +3192,8 @@ function showEnd(kind) {
   const nextId = go ? routeNext(G.save, r.dungeonId) : r.dungeonId;
   const sum = repeatNext && away?.runs > 1 ? awayLines(G.save, away) : null; // from the second run on
   const stopped = sum ? [] : stuckShops(G.save).filter(t => !stoppedBefore.includes(t));
-  const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water` : ''].filter(Boolean).join(', ');
+  const rare = (r.catches || []).filter(c => D.fishing.catches[c.id]?.kind === 'rare').length;
+  const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water${rare ? ` (${rare} for your creel)` : ''}` : ''].filter(Boolean).join(', ');
   $('modal').innerHTML = `<div class="card end">
     <h2>${last ? `You cleared ${esc(r.dungeon.name.replace(/^The /, 'the '))}` : title}</h2><div class="endbody">
     ${last ? lastDoorHtml(G.save) : ''}
@@ -3194,7 +3206,7 @@ function showEnd(kind) {
     <p>Kept ${r.xp} experience gained this run</p>${r.portal ? `
     <p class="muted small">The boss was dead, but it only counts as a clear once you're out.</p>` : ''}` : `<p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
     <p>Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.</p>
-    <p class="muted small">${r.minHp != null ? `Lowest Health: ${r.minHp} of ${G.stats.maxHp}` : 'Never got hit'}${r.potionsUsed ? ` · ${r.potionsUsed} potion${r.potionsUsed > 1 ? 's' : ''} used` : ''}</p>`}
+    <p class="muted small">${r.minHp != null ? `Lowest Health: ${r.minHp} of ${G.stats.maxHp}` : 'Never got hit'}${drankText(r, kind) ? ` · ${drankText(r, kind)}` : ''}</p>`}
     ${r.salvaged ? `<p class="note">The Salvager broke ${r.salvaged} item${r.salvaged > 1 ? 's' : ''} down for ${esc(supplyName(sup))} on the way in.</p>` : ''}
     ${(r.townLines || []).map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${stopped.length ? `<p class="note" id="stoppednote">Your workshops need you: ${esc(stopped.join(', '))}.</p>` : ''}
@@ -3387,6 +3399,7 @@ $('bar').addEventListener('click', e => {
     if (done) { bm.pick = null; sfx('takeDown'); const inside = listText(done.inside || {}); refreshTown(`Took down the ${d.name}. You get back ${back}.${inside ? ` What was inside it, ${inside}, goes to your supplies.` : ''}`); } }
   else if (b.dataset.bldmove) { bm.moving = +b.dataset.bldmove; bm.pick = null; const o = builtOne(bm.moving); bm.at = { x: o.x, y: o.y }; bm.dir = dirOf(o); drawTown(); }
   else if (b.dataset.bldturn) buildTurn();
+  else if (b.dataset.bldopen) { const o = builtOne(+b.dataset.bldopen); toggleBuild(); useBuilding(G.town, o); }
   else if (b.dataset.bldhold) { const o = builtOne(+b.dataset.bldhold); o.hold = !o.hold; writeSave(s); drawTown(); }
 });
 
@@ -3692,7 +3705,7 @@ function ridgeHtml() {
 // For the test bot and debugging in the console.
 // For tests: open one of the cottage's panels as its furniture would.
 const openCottage = only => openPlace({ ...D.town.places.find(p => p.id === 'home'), name: COTTAGE_PANELS[only], blurb: '', only });
-window.GQ = { G, log, openPlace, openCottage, enterDungeon: enterNow, view, drawTown, showTown };
+window.GQ = { G, log, openPlace, useBuilding, openCottage, enterDungeon: enterNow, view, drawTown, showTown };
 
 // With the travel journal, closing or hiding the tab saves the run where it stands.
 addEventListener('pagehide', () => saveRun());

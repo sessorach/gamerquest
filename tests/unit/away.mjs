@@ -23,3 +23,8 @@ const run = (n, items) => ({ dungeon: { name: n }, bag: Array(items).fill({}) })
   for (let i = 0; i < 40 && (s.supplies[make] || 0) < cost[make]; i++) { f.farmTick(s, 10, () => 0.5); for (const k of Object.keys(D.buildings.buildings.restorer.converts.in)) s.supplies[k] = Math.max(s.supplies[k], 300); }
   ok(s.supplies[make] >= cost[make], `so it makes the ${cost[make]} the road needs: ${s.supplies[make]}`); ok(fx.keepOf(s, c, 'relics', o) === cost.relics, 'then the Relics are held back again');
   fx.setKeep(c, 'relics', '500'); s.supplies[make] = 0; ok(fx.keepOf(s, c, 'relics', o) === 500, 'your own number always counts'); }
+// The causeway wants Fittings, and Fittings want Ingots, so the Smelter's in on it too. The Toolworks isn't.
+{ const s = sv.newSave(), ks = Object.keys(D.dungeons); s.clears = Object.fromEntries(ks.slice(0, ks.indexOf('bastion') + 1).map(k => [k, 1])); s.upgrades = ['hoe', 'waybastion'];
+  const mk = (uid, id, x) => ({ uid, id, x, y: 20, dir: 1, in: {}, out: {}, prog: 0 }); s.buildings = [mk(1, 'handcart', 5), mk(2, 'smelter', 6), mk(3, 'fitter', 8), mk(4, 'toolworks', 10)]; s.supplies = { steel: 400, ore: 60, timber: 60 };
+  const [c, sm, fi, tw] = s.buildings, part = o => fx.roadPart(s, o), cost = fx.nextRoad(s).cost; ok(cost.fittings > 0 && part(fi) && part(sm) && !part(tw), 'the Fitter and the Smelter behind it are part of the road, the Toolworks is not');
+  ok(fx.keepOf(s, c, 'ore', sm) === 0, 'so the Smelter gets the last of the Ore'); s.supplies.ingots = 100; ok(!part(sm) && part(fi), 'until there are Ingots enough'); s.supplies.ingots = 0; s.supplies.fittings = cost.fittings; ok(!part(sm) && !part(fi), 'or Fittings enough'); }

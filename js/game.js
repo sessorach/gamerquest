@@ -10,7 +10,7 @@ import { ridgeTick } from './ridge.js';
 import { strayFor, adopt, petTick } from './pets.js';
 import { complete, bountyReward, pickObjective, foundText, refreshBounties } from './quests.js';
 import { talentEffects } from './talents.js';
-import { P, floorLevel, damageAt, armorCut } from './scale.js';
+import { P, floorLevel, damageAt, armorCut, SPOT_OF } from './scale.js';
 import { roll as fishRoll, record as fishRecord, rodMods } from './fishing.js';
 import { supplyOf, ingredientOf, supplyName, townTrip, townEffects, salvageBag } from './buildings.js';
 
@@ -531,7 +531,7 @@ function newFloor() {
   // Now and then a stray, once there's a pet house to bring it home to.
   if (Math.random() < (D.pets?.chance || 0)) { const kind = strayFor(G.save, r.dungeonId), ps = kind && free(); if (ps) r.items.push({ ...ps, pet: kind }); }
   // A fishing spot: on a floor with water, now and then a rippling patch by the shore.
-  const spotKey = { glades: 'grove', sewers: 'sewer', marsh: 'fen' }[kind], sp = spotKey && D.fishing?.spots[spotKey];
+  const spotKey = SPOT_OF[kind], sp = spotKey && D.fishing?.spots[spotKey];
   if (sp && chance(sp.chance)) {
     const shore = [];
     for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) if (m.t[y * w + x] === WATER && DIRS.some(([dx, dy]) => walkable(x + dx, y + dy))) shore.push({ x, y });
@@ -1380,7 +1380,7 @@ export function useAbility(a, dir) {
   if (r.cds[a.id] > 0) { log(`${a.name} is recharging (${r.cds[a.id]} turns).`); return false; }
   if (onceLeft(a) <= 0) { log(`${a.name} works ${a.twice ? 'twice' : 'once'} a floor. It's back on the next one.`); return false; }
   if (a.quaff && !(r.pack[a.quaff] > 0)) { log(`No ${D.items.consumables[a.quaff].name}s left.`); return false; }
-  if (a.quaff) { (r.once ||= {})[a.id] = (r.once[a.id] || 0) + 1; r.pack[a.quaff]--; if (a.quaff === 'health' && r.freePots > 0) r.freePots--; r.potionsUsed++;
+  if (a.quaff) { (r.once ||= {})[a.id] = (r.once[a.id] || 0) + 1; r.pack[a.quaff]--; if (a.quaff === 'health' && r.freePots > 0) r.freePots--; r.potionsUsed++; if (a.quaff === 'mana') r.manaPotions = (r.manaPotions || 0) + 1;
     drink(a.quaff); log(`You knock back ${an(D.items.consumables[a.quaff].name)} without missing a step.`, 'good'); updateFov(); return true; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   // The Esotericist's Reprise: this one's free, and doesn't go on cooldown.

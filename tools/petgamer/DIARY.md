@@ -36,3 +36,14 @@ Level 53 to 71 in 85 runs, 6.6 hours in all. 76 of 90 calls, about 146,000 token
 - "This is the fun part again: go away, come back rich."
 - Skipped the Druid, and said why.
 - Next: the hoe, a Handcart, and the causeway to Sallow Fen.
+
+## Session 4
+
+Level 71 to 86 in 117 runs, 14.6 hours in all. 90 of 90 calls, about 172,000 tokens. No falls.
+
+- Worked out the Handcart from the Build menu. "The cart panel is the best change."
+- The causeway: "Much less" of a chore. The stair irons after it: "Not a chore at all."
+- Sallow Fen and Galecrown Spire, both first try on Idle. The Spire took him five tries last time. "My old advice said Priest plus Rogue was needed; Pyromancer did fine, so that was wrong."
+- Walled himself out of his own Sawmills.
+- Caught 1,888 things in the fen without mentioning it once.
+- Next: 45 Lenses for the Sledge and furs, and then Frostfang Pass.
