@@ -174,6 +174,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **You can always get home from the results screen.** On a phone, a long list of loot and finished jobs could push "Back to town" off the bottom, with no way to scroll to it. It's at the top now, and the list scrolls under it. Every pop-up fits the part of the screen you can see.
+- **Tapping the minimap walks you there by default.** To turn it off, open the menu, then Display, and set Minimap to Just a map.
 - **The last boss is yours the first time.** Idle goes as far as the Patron's floor and stops there. Once you've won, it can do the whole dungeon.
 - **Four late dungeons hit harder:** Sallow Fen, Frostfang Pass, the Deepvault and the Hollow Gate. Biscuit idled most of them on his first try, so monsters there have a bit more Health and do 15 to 30% more damage. XP and loot are the same.
 - **Idle no longer stands praying at the end of a run.** If a boss fell on a wayside shrine, the way home opened on the same spot, and Enter only ever prayed.

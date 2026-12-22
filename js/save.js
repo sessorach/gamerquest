@@ -37,9 +37,14 @@ export const useSlot = n => { slot = n; };
 // escapeAt: the Health or mana % under which Auto drinks or reads ('off': never). arrow:
 // 'on' marks the enemy Auto would go for next. repeat: 'on' sends Idle back into the
 // same dungeon after a clear or an Escape Scroll, until you stop it or fall.
-const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', miniWalk: 'off', autoAb: 'off', potHp: '40', potMp: 'off', escapeAt: 'off', repeat: 'off', salvage: 'off', sound: 'on', idleSound: 'chime' };
+const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', miniWalk: 'on', autoAb: 'off', potHp: '40', potMp: 'off', escapeAt: 'off', repeat: 'off', salvage: 'off', sound: 'on', idleSound: 'chime' };
 export function loadSettings() {
-  try { return { ...SETTINGS_DEFAULT, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return { ...SETTINGS_DEFAULT }; }
+  try {
+    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+    // Walking from the minimap became the default on 2026-12-22. Settings saved before that hold 'off' whether or not anyone picked it.
+    if (!s.miniWalkOn) delete s.miniWalk;
+    return { ...SETTINGS_DEFAULT, ...s, miniWalkOn: 1 };
+  } catch (e) { return { ...SETTINGS_DEFAULT, miniWalkOn: 1 }; }
 }
 export function writeSettings(s) { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch (e) { /* no storage */ } }
 

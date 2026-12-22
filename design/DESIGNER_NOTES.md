@@ -3404,3 +3404,14 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **The Hollow Gate has the smallest margin** because level 100 is the cap. Nobody can out-level it, only out-gear it.
 - **Another Idle stall, about 1 run in 300.** A boss that fell on a wayside shrine put the way home under it, and Enter means
   pray there. The way home opens beside it now. Found by replaying runs in bulk while tuning, so it's worth doing that now and then.
+
+## Playing on a phone (2026-12-22)
+
+- **The designer got stuck on the results screen** after a first Briarwood clear on a phone, with too many jobs and items to reach
+  "Back to town". It was sized in `vh`, which on a phone counts the part of the page behind the browser's toolbar. An earlier fix
+  for the same thing on short desktop windows had the same mistake in it.
+- **The way home goes at the top of the results,** the designer's idea. The list scrolls under it, so a longer list can't push it anywhere.
+- **Pop-ups are sized against `#modal`, never in `vh` alone.** `tests/browser/endcard.cjs` shortens `#modal` the way a toolbar does and checks each one fits.
+- **Tapping the minimap to walk is on by default.** People will go looking for it, and anyone who doesn't like it can turn it off.
+  Settings saved before this change over once, because they hold 'off' whether or not anyone picked it.
+- **Holding a button to see what it does works well on a phone.** Keep it.

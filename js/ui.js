@@ -1295,7 +1295,7 @@ function guideHtml() {
       `You go down a dungeon, come home with gold, gear and supplies, and spend them in town. Each dungeon drops its own supply. Tobin the carpenter turns supplies into buildings. Some of them open new classes, some make Auto and Idle better, and some sit in the fields and give every run a small bonus.`,
       `A new dungeon usually takes a few tries by hand. Once you've outgrown it, Idle can farm it for you while you sort out your build. The next class is waiting in the next dungeon.`])
     + sec('Controls', [
-      `Move with <kbd>WASD</kbd> or the arrow keys, or click or tap where you want to go. <kbd>Q</kbd> <kbd>E</kbd> <kbd>Z</kbd> <kbd>C</kbd> move diagonally. Walk into an enemy to attack it and into a person to talk to them. <kbd>1</kbd>–<kbd>${BAR_SIZE}</kbd> use the abilities on your bar, and <kbd>Space</kbd> waits a turn.`,
+      `Move with <kbd>WASD</kbd> or the arrow keys, or click or tap where you want to go, on the map or the minimap. <kbd>Q</kbd> <kbd>E</kbd> <kbd>Z</kbd> <kbd>C</kbd> move diagonally. Walk into an enemy to attack it and into a person to talk to them. <kbd>1</kbd>–<kbd>${BAR_SIZE}</kbd> use the abilities on your bar, and <kbd>Space</kbd> waits a turn.`,
       `Now and then a floor has a wayside shrine, a pale blue *. Stand on it and press <kbd>Enter</kbd> to pray, and pick one of three blessings, such as more Health, crit, gold or supplies, for the rest of the run. Auto and Idle walk past them. Runs you play mostly by hand (no more than a fifth of your moves on Auto) also bring home 15% more supplies.`,
       `<kbd>Enter</kbd> takes the stairs down, the way home or a shrine when you're standing on it. <kbd>H</kbd> drinks a Health Potion, <kbd>M</kbd> a Mana Potion, and <kbd>T</kbd> reads an Escape Scroll. In a dungeon <kbd>B</kbd> opens your bag; in town it opens build mode. <kbd>N</kbd>, <kbd>J</kbd> and <kbd>L</kbd> fold up the minimap, your objectives and the log. <kbd>O</kbd> opens this menu.`,
       `On a phone, press and hold any button on the bar to see what it does.`])
@@ -2607,7 +2607,7 @@ $('cv').addEventListener('click', e => {
   if (path) { walking = path; walkStep(); }
 });
 
-// With the Minimap setting on Click to walk, a click on an explored spot of the minimap walks you there.
+// Unless the Minimap setting is Just a map, a click on an explored spot of the minimap walks you there.
 $('mini').addEventListener('click', e => {
   const r = G.run; if (wiping() || !r || r.over || settings.miniWalk !== 'on' || targeting) return;
   const rect = $('mini').getBoundingClientRect(), c = rect.width / r.map.w;
@@ -3206,7 +3206,8 @@ function showEnd(kind) {
   const rare = (r.catches || []).filter(c => D.fishing.catches[c.id]?.kind === 'rare').length;
   const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water${rare ? ` (${rare} for your creel)` : ''}` : ''].filter(Boolean).join(', ');
   $('modal').innerHTML = `<div class="card end">
-    <h2>${last ? `You cleared ${esc(r.dungeon.name.replace(/^The /, 'the '))}` : title}</h2><div class="endbody">
+    <h2>${last ? `You cleared ${esc(r.dungeon.name.replace(/^The /, 'the '))}` : title}</h2>
+    <div class="row"><button class="big" id="home">Back to town</button>${go ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}${repeatHint ? ' <button class="big" id="repeaton">Turn Repeat on</button>' : ''}</div><div class="endbody">
     ${last ? lastDoorHtml(G.save) : ''}
     ${sum ? `<div class="away"><h3>${esc(sum.title)}</h3>${sum.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>` : ''}
     ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}
@@ -3225,8 +3226,7 @@ function showEnd(kind) {
     ${r.bag.length && !lost ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     ${repeatNext && !go && lost ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
-    ${repeatHint ? `<p class="note" id="rpthint">Your Signal bell can send you straight back in after each clear. Repeat is off right now.</p>` : ''}</div>
-    <div class="row"><button class="big" id="home">Back to town</button>${go ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}${repeatHint ? ' <button class="big" id="repeaton">Turn Repeat on</button>' : ''}</div></div>`;
+    ${repeatHint ? `<p class="note" id="rpthint">Your Signal bell can send you straight back in after each clear. Repeat is off right now.</p>` : ''}</div></div>`;
   $('modal').hidden = false;
   $('home').focus();
   if (!go) { repeatStop(); return; }
@@ -3437,8 +3437,8 @@ const SETTINGS = [
     ['all', 'Everything', 'Every hit and pickup, the same as when you play.'],
     ['none', 'Silent', 'Nothing at all while Idle plays.']] },
   { key: 'miniWalk', name: 'Minimap', tab: 'display', options: [
-    ['off', 'Just a map', 'The minimap only shows where you\'ve been.'],
-    ['on', 'Click to walk', 'Click or tap a spot you\'ve explored on the minimap and you walk there, the same as clicking the map. Handy for going back to clear a corner you skipped.']] },
+    ['on', 'Walk there', 'Click or tap a spot you\'ve explored on the minimap and you walk there. Handy for going back to clear a corner you skipped.'],
+    ['off', 'Just a map', 'The minimap only shows where you\'ve been.']] },
   { key: 'arrow', name: 'Target arrow', needs: 'auto', tab: 'display', options: [
     ['off', 'Off', 'No arrow.'],
     ['on', 'On', 'A small arrow over whichever enemy Auto would go for next. With a bow that\'s the nearest one you can shoot, and otherwise it\'s one next to you or the nearest one it would walk up to.']] },
