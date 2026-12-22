@@ -428,7 +428,7 @@ function nextGoal(s) {
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return '';
   const d = D.dungeons[id];
   if (d.requires && !(s.clears?.[d.requires] > 0)) return '';
-  if (d.way && !s.upgrades?.includes(d.way)) return `${D.town.carpenter.upgrades[d.way]?.name || 'a road'} from Tobin opens the way to ${d.name}.`;
+  if (d.way && !s.upgrades?.includes(d.way)) { const u = D.town.carpenter.upgrades[d.way]; return `${u.name} from Tobin (under ${D.town.carpenter.groups[u.group]}) opens the way to ${d.name}.`; }
   // The road after it can cost a lot of gold, so say so while there's time to save up.
   const nd = Object.values(D.dungeons).find(x => x.requires === id && x.way && !hasUpgrade(s, x.way)), up = nd && D.town.carpenter.upgrades[nd.way], need = up?.cost.gold || 0;
   return `clear ${d.name} (level ${d.levels[0]}+).${need > s.gold ? ` Save some gold too: the ${up.name} after it cost${/s$/.test(up.name) ? '' : 's'} ${big(need)}.` : ''}`;
@@ -2085,7 +2085,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.rggo) { ridgeGo(); return; }
   if (b.dataset.rgfast) { rgFast = !rgFast; if (rgTimer) ridgeRun(); renderPlace(); return; }
   if (b.dataset.rgback) { ridgeStop(); rgFight = null; renderPlace(); return; }
-  if (b.dataset.petmuck) { petMsg = petMuck(G.save) ? 'You muck out the pet house. Everyone looks relieved, you included.' : ''; save(G.save); refresh(); return; }
+  if (b.dataset.petmuck) { petMsg = petMuck(G.save) ? 'You muck out the pet house. Everyone looks relieved, you included.' : ''; writeSave(G.save); refresh(); return; }
   if (b.dataset.petfeed || b.dataset.petgroom || b.dataset.petplay || b.dataset.petname || b.dataset.petfree) {
     const s = G.save, [id, toy] = (b.dataset.petfeed || b.dataset.petgroom || b.dataset.petplay || b.dataset.petname || b.dataset.petfree).split(':'), p = petsOf(s).find(q => q.id === id); if (!p) return;
     if (b.dataset.petfeed) petMsg = petFeed(s, p) ? `${p.name} wolfs it down.` : '';

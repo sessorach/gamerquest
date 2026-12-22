@@ -116,3 +116,12 @@ the sealed-off field. About 16 hours played in all. About 156,000 tokens.
 Level 69. Siege ladders and Causeway built, Rogue tried. 3,095 gold. About
 143,000 tokens. His clock counted Idle at a quarter of its real speed until now:
 he's played about 11.3 hours in all, not 27.5, and the hours above are too high too.
+
+## Session 13, 2026-12-22
+78 of 90 calls, 34 of 150 runs. Fell 4 times, all in the Spire.
+- Sallow Fen 20 times and the Bastion twice, for the Stair irons.
+- The Galecrown Spire: fell on floors 28, 27, 18 and 26, then cleared it with 5 of 186 Health left.
+
+Level 78, 13.9 hours in all. Stair irons and the fishing rod built. 1,933 gold.
+About 158,000 tokens. The notebook has three "fresh start" notes for the second
+playthrough.

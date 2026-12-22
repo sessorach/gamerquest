@@ -888,7 +888,7 @@ export function rollWeapon(st, hand) {
 // Would putting this on leave you better off? A rough sum of what gear does for you, for the
 // "better gear" nudges: a higher level boot can still cost you Health and armor for bonuses you don't use.
 const gearWorth = c => c.maxHp + avgWeapon(c) * 8 + c.armor * 3 + c.maxMana * 0.7 + c.spellAll * 2 + (c.crit + c.dodge) * 100;
-export const gainsFrom = s => { const now = gearWorth(computeStats(s)); return it => { const equip = { ...s.equip }; wear(equip, it, it.slot); return gearWorth(computeStats({ ...s, equip })) > now + 6; }; }; // a clear gain, not a toss-up
+export const gainsFrom = s => { const now = gearWorth(computeStats(s)); return (it, slot = it.slot) => { const equip = { ...s.equip }; wear(equip, it, slot); return gearWorth(computeStats({ ...s, equip })) > now + 6; }; }; // a clear gain, not a toss-up
 export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear.offhandWeaponShare * (st.offDmg[0] + st.offDmg[1]) / 2 : 0);
 
 // Every hit on a monster goes through here. Attacks always hit unless the

@@ -3282,3 +3282,10 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 - **Farming a road levels you past the next dungeon's first half.** He idled the Bastion at 62 (levels 52 to 62) and the Fen at 69 (59 to 72) first try. The Spire pushes back: Idle clears 0% at level 74, 42% at 76 and 75% at 79.
 - **Hard mode was already the answer to "it's too easy and too slow",** and he never saw it. The workshop's "clears to go" line points at the War drum now. On Idle at level 67, Hard drops the Bastion from 100% to 42% cleared. In the Fen at 72 it's 83%, for a quarter more Peat a run.
 - **"Better gear"** compares a rough worth (Health, damage, armor, mana, spell power, crit, dodge) and wants a clear gain. Bulk selling still holds back anything rarer or higher level, to be safe.
+
+**Session 13 (level 69 to 78, the Galecrown Spire cleared on the fifth try):**
+- **The pacing model holds up.** tools/career.py has the Spire's first clear at 12.4 hours, and he did it at 13.9. It has the whole game at 26.7, inside the 20 to 30 asked for.
+- **The Spire is the first late dungeon that pushed back.** He fell on floors 28, 27, 18 and 26 of 28. Ordered gear with Health on it, Deep Pockets and Guardian Spirit got him through, with 5 Health left. That's the loop we want: fall, change the build, try again.
+- **Farming one dungeon for one supply is still his least favourite part,** three sessions running. This time it was about 20 Fen clears for 400 Peat, about two hours. He knew about the War drum and didn't think it was worth it for one road. The designer asked for this padding, so the costs stay for now.
+- **Gambling at the smith is long odds late on.** With level 72 rares on, about 1 try in 12 is better, at 300 gold a go. Ordering is the better buy, and he said so himself.
+- **tests/unit/names.mjs** runs the linter for names that don't exist. That's how the pet house button broke, and nothing caught it for four sessions.

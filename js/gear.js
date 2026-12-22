@@ -26,9 +26,10 @@ export function stashUpgrades(s, margin = 6, test = null) {
   const two = twoHanded(s.equip.weapon), out = {};
   for (const it of s.stash) {
     if (it.slot === 'offhand' && two || it.slot === 'weapon' && twoHanded(it) !== !!two && s.equip.weapon) continue;
-    const e = it.slot === 'ring' && !s.equip.ring2 && s.equip.ring ? null : s.equip[it.slot], o = out[it.slot];
+    const { ring, ring2 } = s.equip, sl = it.slot !== 'ring' || !ring ? it.slot : !ring2 || rarityRank(ring2) < rarityRank(ring) || (rarityRank(ring2) === rarityRank(ring) && ring2.ilvl < ring.ilvl) ? 'ring2' : 'ring';
+    const e = s.equip[sl], o = out[it.slot]; // a ring is judged against the weaker of your two
     if (e && !(rarityRank(it) >= rarityRank(e) && it.ilvl >= (e.ilvl || 0) + margin)) continue;
-    if (e && test && !test(it)) continue;
+    if (e && test && !test(it, sl)) continue;
     if (!o || rarityRank(it) > rarityRank(o) || (rarityRank(it) === rarityRank(o) && it.ilvl > o.ilvl)) out[it.slot] = it;
   }
   return Object.values(out).sort((a, b) => b.ilvl - a.ilvl);

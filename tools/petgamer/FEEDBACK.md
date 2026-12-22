@@ -211,3 +211,19 @@ He was sent to each gold purchase by name, so this says what he thinks of them, 
 | "SIEGE LADDERS BUILT. That was the big goal and it felt great" | Liked | |
 | "CAUSEWAY BUILT. More relief than joy, but I am dying to see the Fen" | Liked | Mostly. |
 | "Free move and full-refund takedown made juggling workshops painless" | Liked | |
+
+## Session 13, 2026-12-22 (level 69 to 78, the Galecrown Spire cleared)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| (He didn't notice, but the page logged an error) | Fix, done | Muck out in the pet house called something that doesn't exist. It cleaned, but didn't save or say so. He first hit it in session 10, and I missed it. |
+| "Found the Stair irons under Around town, not Adventuring where I looked first" | Fix, done | "Next:" names the tab. |
+| "Smith gambles gave nothing marked better, 3900 gold for shrugs" | Fine | 13 tries at about 1 in 12. The tip was right. It had a flaw with rings, though, and that's fixed. |
+| "It plays itself fine but there's nothing for me to do while it does" | Think about | Third session running. About 20 Fen clears for one road. |
+| "Sledge and furs: about 19 more clears of a place I beat with 5 Health left. That's where I'd put it down for the night" | Watch | At level 78 Idle clears it about 7 times in 8. He may be surprised. |
+| "The stash panel prints hundreds of bare item levels, which tells me nothing" | Ignore | That's how his tool shows a grid of pictures. |
+| "`enter Galecrown Spire` didn't work" | Tool, done | It works now and says what happened when it doesn't. |
+| "GALECROWN SPIRE CLEARED! Fifth try, Health gear and Guardian Spirit did it" | Liked | |
+| "Choosing slot and bonus feels far better than the gamble did" | Liked | |
+| "The clears estimate under each item is really useful" | Liked | New this session. |
+| "The panel told me straight out, nice" (the Sawmill and the Kiln) | Liked | New this session. |

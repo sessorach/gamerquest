@@ -174,6 +174,9 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Pet house:** pressing Muck out works again. It cleaned up but never saved, and the panel didn't change.
+- **"Next:" says which of Tobin's tabs a road is under,** like "Stair irons from Tobin (under Around town)".
+- **Better gear tip:** a ring is judged against the weaker of the two you've got on.
 - **Workshop:** for something you're farming towards, the card says about how many more clears it'll take, going by your last few. In the late dungeons it mentions the War drum, which opens Hard mode and half again as many supplies.
 - **Better gear tip:** it only names pieces that leave you better off. It used to go by rarity and level alone.
 - **Workshops in the fields** say when the building they face has no use for what they make.
