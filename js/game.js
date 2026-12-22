@@ -1984,12 +1984,10 @@ function monsterAttack(m, shot = false) {
 export function endRun(kind) {
   const r = R(), s = G.save;
   r.over = true;
-  if ((r.acts || 0) >= (D.boons?.hand?.minActs || 0) && handPlayed(r)) r.questLog.push(`Played by hand: monsters dropped supplies ${Math.round(D.boons.hand.bonus * 100)}% more often this run.`);
+  if (kind !== 'death' && (r.acts || 0) >= (D.boons?.hand?.minActs || 0) && handPlayed(r)) r.questLog.push(`Played by hand: monsters dropped supplies ${Math.round(D.boons.hand.bonus * 100)}% more often this run.`);
   r.pack.health = Math.max(0, (r.pack.health || 0) - r.freePots); // Deep Pockets' potions stay behind
   if (kind === 'death') {
     // For now a death also undoes gear swaps made on the run (the real penalty is still open).
-    const own = new Set(Object.values(r.startEquip).filter(Boolean).map(it => it.uid));
-    r.lost = [...r.bag, ...Object.values(s.equip)].filter(it => it && !own.has(it.uid));
     s.equip = r.startEquip;
     for (const k in r.pack) s.potions[k] = (r.home?.[k] || 0) + Math.max(0, r.pack[k] - (r.found[k] || 0));
     const lost = [...r.claims.filter(c => c.objective).map(c => c.name),

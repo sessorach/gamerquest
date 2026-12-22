@@ -90,7 +90,8 @@ if (a0 !== 'serve') {
     if (verb === 'key') { if (!/^[A-Za-z0-9]{1,12}$/.test(arg)) return '!Bad key.'; const on = await p.evaluate(k => { const r = GQ.G.run, h = o => o && r.p.x === o.x && r.p.y === o.y; return k === 'Enter' && r && !r.over && (h(r.stairs) || h(r.portal)) ? r.floor : -1; }, arg);
       try { await p.keyboard.press(arg); } catch { return '!No such key.'; }
       // The stairs: wait for the last fight to finish playing back, then for the new floor.
-      if (on >= 0) await p.waitForFunction(f => { const r = GQ.G.run; return !r || r.floor !== f || r.over && /Back to town/.test(document.getElementById('modal').innerText); }, on, { timeout: 8000 }).catch(() => {});
+      const moved = () => p.waitForFunction(f => { const r = GQ.G.run; return !r || r.floor !== f || r.over && /Back to town/.test(document.getElementById('modal').innerText); }, on, { timeout: 2500 }).then(() => true, () => false);
+      if (on >= 0) for (let i = 0; i < 3 && !await moved(); i++) await p.keyboard.press(arg); // the first press can go to skipping the last fight's playback
       await p.waitForTimeout(250); return ''; }
     if (verb === 'go') {
       const at = await p.evaluate(n => {
@@ -121,6 +122,8 @@ if (a0 !== 'serve') {
     if (verb === 'say') { // a remark for the designer, filed with where the pet was when it said it
       const f = await facts(), at = await p.evaluate(() => { const r = GQ.G.run; return r && !r.over ? `${r.dungeon.name}, floor ${r.floor + 1}` : document.querySelector('#modal .place h2')?.innerText || (GQ.G.town?.room ? `inside: ${GQ.G.town.room}` : 'in town'); });
       if (arg) { said++; fs.appendFileSync(remarks, `- (call ${n}, run ${f.trips - trips0 + (f.in ? 1 : 0)}, level ${f.lv || lastLv}, ${at.replace(/\s+/g, ' ')}) ${arg}\n`); } return 'Noted.'; }
+    if (verb === 'remember') { fs.appendFileSync(notebook, `- ${arg}\n`); return 'Written in your notebook.'; }
+    if (verb === 'notes') return fs.existsSync(notebook) ? fs.readFileSync(notebook, 'utf8').trim() : 'Your notebook is empty.';
     if (verb === 'more') return p.evaluate(() => { const t = (PT.full || '').slice(PT.shown, PT.shown + 1800); PT.shown += 1800; return t ? '...' + t : 'That was all of it.'; });
     if (verb === 'build') return p.evaluate(a => {
       // Put one up on the first free tile, or beside a building you name, the way you'd click it in build mode.
@@ -136,8 +139,12 @@ if (a0 !== 'serve') {
       await p.waitForFunction(() => /Try again|Send them up/.test(document.getElementById('modal').innerText) || !document.querySelector('[data-rgfast]'), null, { timeout: 90000 }).catch(() => {}); return ''; }
     if (verb === 'items' || verb === 'wear') return p.evaluate(([verb, n]) => {
       const G = GQ.G, s = G.save, r = G.run && !G.run.over ? G.run : null, list = r ? r.bag : s.stash, say = it => `${it.name} (${it.rarity}, level ${it.ilvl}, ${it.slot}): ${PT.gear.itemLines(it).join(', ')}`;
-      if (verb === 'items') return `ON YOU: ${Object.entries(s.equip).filter(([, it]) => it).map(([k, it]) => `[${k}] ${say(it)}`).join(' | ') || 'nothing, bare hands'}\n${r ? 'IN YOUR BAG' : 'IN YOUR STASH'}: ${list.slice(-14).map(say).join(' | ') || 'nothing'}${list.length > 14 ? ` (and ${list.length - 14} older)` : ''}`;
-      const it = [...list].reverse().find(x => x.name.toLowerCase().includes(n.toLowerCase())); if (!it) return `!You have no "${n}" to equip.`;
+      // What it would change if you put it on, the way the gear stand and the bag show it.
+      const st = eq => { const c = PT.g.computeStats({ ...s, equip: eq }); return { damage: PT.g.avgWeapon(c), Health: c.maxHp, armor: c.armor, mana: c.maxMana, 'spell power': c.spellAll }; }, now = st(s.equip);
+      const vs = it => { const eq = { ...s.equip }; PT.gear.wear(eq, it, PT.gear.slotsFor(it).find(k => !eq[k] && !(k === 'offhand' && it.slot === 'weapon')) || it.slot); const a = st(eq), d = Object.keys(a).map(k => [k, Math.round((a[k] - now[k]) * 10) / 10]).filter(([, v]) => v); return d.length ? ` {if equipped: ${d.map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${k}`).join(', ')}}` : ''; };
+      const empty = PT.D.gear.slots.map(x => x.id || x).filter(k => !s.equip[k] && !(k === 'offhand' && PT.gear.twoHanded(s.equip.weapon))), sorted = [...list].sort((a, b) => b.ilvl - a.ilvl), top = sorted.filter((it, i) => sorted.slice(0, i).filter(x => x.slot === it.slot).length < (it.slot === 'weapon' ? 4 : 2));
+      if (verb === 'items') return `ON YOU: ${Object.entries(s.equip).filter(([, it]) => it).map(([k, it]) => `[${k}] ${say(it)}`).join(' | ') || 'nothing, bare hands'}${empty.length ? `\nEMPTY SLOTS: ${empty.join(', ')}` : ''}\n${r ? 'IN YOUR BAG' : 'IN YOUR STASH'}, highest level first: ${top.map(it => say(it) + vs(it)).join(' | ') || 'nothing'}${list.length > top.length ? ` (and ${list.length - top.length} more, lower level)` : ''}`;
+      const it = sorted.find(x => x.name.toLowerCase().includes(n.toLowerCase())); if (!it) return `!You have no "${n}" to equip.`;
       const free = PT.gear.slotsFor(it).find(k => !s.equip[k] && !(k === 'offhand' && it.slot === 'weapon' && PT.gear.twoHanded(s.equip.weapon))) || it.slot, was = s.equip[free]?.name;
       if (r) PT.g.equipFromBag(it.uid, free); else { s.stash.splice(s.stash.indexOf(it), 1); s.stash.push(...PT.gear.wear(s.equip, it, free)); G.stats = PT.g.computeStats(s); PT.sv.writeSave(s); GQ.drawTown(); }
       (s.seen ||= {}).bag = 1; return `You equip ${it.name}${was ? ` instead of ${was}` : ''}.`;
@@ -159,7 +166,7 @@ if (a0 !== 'serve') {
           if (!low) PT.warned = 0;
           const c = PT.a.autoChoice(o, ids, conds, idle);
           if (c.stop) return c.stop === 'explored' ? `Floor explored, ${r.kills - k0} kills${drank ? `, ${drank} Health Potions drunk` : ''}. You stand on the ${c.portal ? 'way home' : 'stairs'} (key Enter uses it).${found()}` : `!You see nothing left to do on this floor. (${c.stop})`;
-          r.acts = (r.acts || 0) + 1; if (idle) r.autoActs = (r.autoActs || 0) + 1;
+          PT.secs = (PT.secs || 0) + 0.25 * (idle ? 1 : has('auto') ? 1.3 : 2.2); r.acts = (r.acts || 0) + 1; if (idle) r.autoActs = (r.autoActs || 0) + 1;
           const step = st => st === 'enter' ? g.interact() : Array.isArray(st) && g.move(st[0], st[1]);
           let ok = c.potion ? g.usePotion(c.potion) : c.ability ? g.useAbility(c.ability, c.dir) : c.shot ? g.shootAt(c.shot) : step(c.step);
           if (!ok && !c.step && !r.over) ok = step(PT.a.autoStep(idle));
@@ -172,7 +179,7 @@ if (a0 !== 'serve') {
       await p.keyboard.press('Shift'); await p.evaluate(() => dispatchEvent(new Event('resize')));
       await p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {}); return why;
     }
-    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, wait, say, fight, idle.';
+    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, wait, say, remember, notes, fight, idle.';
   }
 
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
@@ -182,6 +189,8 @@ if (a0 !== 'serve') {
   // Dungeon runs this session, counted from the save, and the diary line for each.
   const facts = () => p.evaluate(() => { const s = GQ.G.save, r = GQ.G.run; return s && { trips: s.trips || 0, in: !!r && !r.over, dungeon: r?.dungeon?.name, gold: s.gold, lv: PT.t && document.getElementById('hud').innerText.match(/Character level (\d+)/)?.[1], clears: s.clears, ups: s.upgrades, blds: (s.buildings || []).length, cls: s.unlocked }; });
   const remarks = path.join(__dirname, 'remarks', path.basename(file, '.log') + '.md'); fs.mkdirSync(path.dirname(remarks), { recursive: true });
+  const notebook = path.join(__dirname, 'NOTEBOOK.md'), clockFile = path.join(__dirname, 'playtime.json'), clock = fs.existsSync(clockFile) ? JSON.parse(fs.readFileSync(clockFile, 'utf8')) : { minutes: 0 };
+  let tripsSeen = null, ranIdle = false;
   let said = 0, lastLv = '?', n = 0, acts = 0, trips0 = (await facts())?.trips || 0; const save = t => fs.appendFileSync(file, t + '\n');
   const keep = async () => { const o = await p.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([k]) => k !== 'petgamer'))); fs.writeFileSync(saveFile + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(saveFile + '.tmp', saveFile); };
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
@@ -190,7 +199,7 @@ if (a0 !== 'serve') {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
     n++; let halted = false; const notes = []; let t;
     try {
-      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|wait|say|fight|idle)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean).slice(0, 10)) {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|wait|say|remember|notes|fight|idle)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean).slice(0, 16)) {
         if (halted && !/^say\b/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;
         const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));
@@ -201,7 +210,10 @@ if (a0 !== 'serve') {
       t = [...notes, await look()].join('\n'); await keep();
     } catch (e) { t = [...notes, 'The tool hiccuped: ' + String(e.message).slice(0, 150)].join('\n'); }
     const f = await facts().catch(() => null); if (f?.lv) lastLv = f.lv;
-    t = `Call ${n} of ${cap}${f ? `, run ${Math.min(runCap, f.trips - trips0 + (f.in ? 1 : 0))} of ${runCap}` : ''}\n${t}`;
+    ranIdle ||= /(^|;)\s*idle\b/.test(c);
+    const secs = await p.evaluate(() => { const v = PT.secs || 0; PT.secs = 0; return v; }).catch(() => 0), trips = f ? f.trips : tripsSeen; // plus time in town after each run
+    clock.minutes += secs / 60 + (tripsSeen === null ? 0 : (trips - tripsSeen) * (ranIdle ? 0.3 : 1)); if (trips !== tripsSeen) { tripsSeen = trips; ranIdle = false; } fs.writeFileSync(clockFile, JSON.stringify({ minutes: Math.round(clock.minutes * 10) / 10 }) + '\n');
+    t = `Call ${n} of ${cap}${f ? `, run ${Math.min(runCap, f.trips - trips0 + (f.in ? 1 : 0))} of ${runCap}, about ${(clock.minutes / 60).toFixed(1)} hours played` : ''}\n${t}`;
     save(`\n>>> ${c}\n${t}${errs.length ? '\nPAGE ERRORS ' + errs.splice(0).join(' ; ') : ''}`); res.end(t + '\n');
   }); }); }).listen(port, '127.0.0.1', () => console.log('ready'));
 })();

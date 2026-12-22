@@ -176,7 +176,7 @@ full blow-by-blow is in the git history).
 
 - **Clearer pointers.** The "Next:" line in town says when Tobin can make an
   early must-have you can pay for, starting with the Trail map for Auto. A full
-  ability bar tells you so, and falling lists gear you'd found and equipped.
+  ability bar tells you so, and the "You fell" screen is down to three lines.
 - **Kinder first dungeon.** The first gear you find gets a banner and a glowing Bag button, the "You fell" screen crosses out what you lost, and jobs done before there's a job board say you'll be paid once there is one.
 - **Fixed: monsters starting a floor on top of your summon.** The same mix-up that could put one on top of you.
 - **Workshop panels.** Walking into a workshop opens a panel: what it's doing, how long the next batch will take, and buttons to put goods in, take them back or collect what it made. Crates and chests have one too. Nothing goes in unless you put it there.

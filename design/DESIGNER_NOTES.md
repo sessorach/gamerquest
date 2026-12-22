@@ -3190,3 +3190,6 @@ The designer's list, all done:
   short list (`firsts` in town.json) you can pay for right now. Also: a full
   ability bar explains itself, a fall lists found gear you'd equipped, and
   "an Escape Scroll".
+- **"You fell" stays short (2026-12-22).** The designer finds a list of what you
+  lost obnoxious. Three lines: floor X of Y, lost all items and gold, kept N
+  experience. Quest news still shows under it.

@@ -2920,7 +2920,7 @@ function showEnd(kind) {
   const r = G.run;
   homeSpawn = spawnFor();
   const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared' }[kind];
-  const lost = kind === 'death', gear = lost ? r.lost : r.bag;
+  const lost = kind === 'death';
   // The Watchtower lets an Idle Repeat chain carry on past a fall or two.
   const forgiven = lost && repeatNext && repeatFalls < townEffects(G.save).forgive;
   if (forgiven) repeatFalls++;
@@ -2929,13 +2929,14 @@ function showEnd(kind) {
   const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water` : ''].filter(Boolean).join(', ');
   $('modal').innerHTML = `<div class="card">
     <h2>${title}</h2>
-    <p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
-    <p>${lost ? `Lost ${[`${r.gold} gold`, supTxt, gear.length ? `${gear.length} item${gear.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ')} found on this run.`
-      : `Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${gear.length ? ` and brought home ${gear.length} item${gear.length > 1 ? 's' : ''} (see your cottage)` : ''}.`}</p>
+    ${lost ? `<p>On floor ${r.floor + 1} of ${r.dungeon.floors.length}</p>
+    <p>Lost all items and gold found this run</p>
+    <p>Kept ${r.xp} experience gained this run</p>` : `<p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
+    <p>Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.</p>`}
     ${r.salvaged ? `<p class="note">The Salvager broke ${r.salvaged} item${r.salvaged > 1 ? 's' : ''} down for ${esc(supplyName(sup))} on the way in.</p>` : ''}
     ${(r.townLines || []).map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
-    ${gear.length ? `${lost ? '<p class="lostgear small">Gone with the run:</p>' : ''}<ul class="found ${lost ? 'gone' : ''}">${gear.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
+    ${r.bag.length && !lost ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     ${repeatNext && !go ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
     ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}
