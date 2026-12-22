@@ -263,11 +263,16 @@ export const modesFor = (s, id) => !D.dungeons[id]?.way ? [] : Object.entries(D.
 export const modeOn = (s, id, k) => k === 'hard' ? !!s.hard?.[id] : !!s.modes?.[id]?.[k];
 export const modesOn = (s, id) => modesFor(s, id).filter(k => modeOn(s, id, k));
 const statLvl = (r, lvl) => r?.hard ? Math.max(lvl, Math.min(D.tuning.hard.cap, r.hard)) : lvl;
-export function foeFor(id, lvl, r = G.run) {
+export function foeFor(id, lvl, r = G.run, plain = false) {
   const sl = statLvl(r, lvl), f = sl === lvl ? foeAt(id, lvl) : { ...foeAt(id, sl), lvl, xp: monsterAt(id, lvl).xp }, t = r?.dungeon?.tough;
   // A dungeon's 'tough' ([Health, damage]) is for the late ones, where gear and talents have outgrown the levels.
-  return t ? { ...f, hp: Math.round(f.hp * t[0]), damage: f.damage.map(d => Math.round(d * t[1])) } : f;
+  // Its 'few' (the Deepvault) is for one with fewer, bigger monsters: { count: 0.4, hp: 2.4, damage: 1, regen: 0.04 }. Not its boss, or its elites, which are big enough ('plain').
+  const w = !f.boss && !plain && r?.dungeon?.few, kh = (t?.[0] ?? 1) * (w ? w.hp : 1), kd = (t?.[1] ?? 1) * (w ? w.damage : 1);
+  return t || w ? { ...f, hp: Math.round(f.hp * kh), damage: f.damage.map(d => Math.round(d * kd)), ...(w?.regen ? { regen: Math.max(f.regen || 0, w.regen) } : {}) } : f;
 }
+// How much of an ordinary monster this one counts for when it pays out (XP, supplies, drops). One of a
+// big swarm has a small 'share', and one of a few giants a large one, so a run pays the same either way.
+export const shareOf = (def, d) => (def.share ?? 1) * (!def.boss && !def.elite && d?.few ? 1 / d.few.count : 1);
 const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, (tal().luck || 0) + (G.stats.magicFind || 0), null, G.stats.rareFind || 0);
 export const needsDir = a => ['melee', 'line', 'charge', 'ball', 'blink', 'pierce', 'step'].includes(a.shape);
 
@@ -321,6 +326,7 @@ function healAbility(n) {
 }
 function heal(n, spill = true) {
   const r = R(), before = r.hp, max = G.stats.maxHp;
+  if (r.curse && n > 0) n = Math.max(1, Math.round(n * (1 - D.tuning.curseCut))); // Cursed (Sallow Fen)
   r.hp = Math.min(max, r.hp + n);
   if (r.hp > before) emit(null, `+${r.hp - before}`, '#7ee07a');
   // The Paladin's Overflow: healing past full Health becomes Guard, up to a share of max Health (all of it with Unbreakable).
@@ -354,6 +360,7 @@ export function startRun(dungeonId) {
     turn: 0, corpses: [], traps: [], recent: [], lastUse: {}, floorUsed: [], lastAbility: null, repeated: false, manaPotions: 0, farHits: 0,
   };
   log(`You enter ${G.run.dungeon.name}.${G.run.hard ? ' You beat the war drum, and something deep inside answers.' : ''}`, 'big');
+  if (G.run.dungeon.trouble && !s.clears?.[dungeonId]) log(G.run.dungeon.trouble);
   const others = G.run.modes.filter(k => k !== 'hard').map(k => D.museum.challenges[k].name);
   if (others.length) log(`Challenge: ${others.join(', ')}.`, 'big');
   newFloor();
@@ -461,7 +468,7 @@ function newFloor() {
   Object.assign(r, { map: m, seen: new Uint8Array(w * h), vis: new Uint8Array(w * h),
     monsters: [], items: [], stairs: null, portal: null, npc: null, onpc: null, chest: null, altar: null, shrine: null, fishSpot: null });
   r.p = { ...m.start };
-  r.growth = null; r.thorns = null;
+  r.growth = null; r.thorns = null; r.curse = null;
   r.corpses = []; r.traps = []; r.floorUsed = []; r.once = {};
   // The Paladin's Watchful: some Guard to start each floor with.
   if (tal().floorGuard) r.ward = Math.max(r.ward, guardOf(G.stats.maxHp * tal().floorGuard));
@@ -492,7 +499,7 @@ function newFloor() {
     return null;
   };
   // A Bait Pit in town crowds every floor.
-  const crowd = f.monsters * ((G.stats.crowd || 0) + (r.modes?.includes('swarm') ? 1 : 0)), mons = f.monsters + Math.floor(crowd) + (chance(crowd % 1) ? 1 : 0);
+  const crowd = f.monsters * ((G.stats.crowd || 0) + (r.modes?.includes('swarm') ? 1 : 0)), all = (f.monsters + crowd) * (f.boss ? 1 : dn.few?.count ?? 1), mons = Math.floor(all) + (chance(all % 1) ? 1 : 0);
   for (let i = 0; i < mons; i++) { const p = free(); if (p) spawnGroup(weighted(f.spawn), p.x, p.y); }
   // Maybe an elite and its escort (never on the first floor or a boss floor).
   const ec = D.elites.dungeons[r.dungeonId];
@@ -628,11 +635,11 @@ function spawnElite(id, x, y, n, name = null, escort = null) {
   while (powers.length < Math.min(n, ids.length)) { const p = pick(ids); if (!powers.includes(p)) powers.push(p); }
   const m = spawnMonster(id, x, y, pack);
   m.elite = { name: name || `${pick(E.names.first)}${pick(E.names.second)} the ${D.monsters[id].name}`, powers };
-  m.def = eliteDef(m.def, m.elite); m.hp = m.def.hp;
+  m.def = eliteDef(foeFor(id, m.def.lvl, R(), true), m.elite); m.hp = m.def.hp;
   const ps = powers.map(p => E.powers[p]), call = ps.find(p => p.calls);
   // Rallying: calls more of its own kind when it's hurt (as a boss does).
   if (call && !m.def.summon) m.def.summon = { at: 0.5, id, count: call.calls };
-  placeAround(m, id, Math.round((escort ?? rint(E.escort[0], E.escort[1])) * Math.max(1, ...ps.map(p => p.escort || 1))), pack);
+  placeAround(m, id, Math.round((escort ?? rint(E.escort[0], E.escort[1])) * Math.max(1, ...ps.map(p => p.escort || 1)) * (R().dungeon.few ? 0.5 : 1)), pack);
   return m;
 }
 
@@ -668,9 +675,9 @@ function huntTopUp(free) {
 }
 
 function spawnGroup(id, x, y) {
-  const def = D.monsters[id], pack = def.pack || def.escort ? ++packIds : 0;
+  const def = D.monsters[id], few = !def.boss && R().dungeon.few, pack = (def.pack && !few) || def.escort ? ++packIds : 0;
   const lead = spawnMonster(id, x, y, pack);
-  const extra = def.escort || (def.pack ? { id, count: def.pack - 1 } : null);
+  const extra = def.escort && R().dungeon.few ? { ...def.escort, count: Math.max(1, Math.round(def.escort.count / 2)) } : def.escort || (def.pack && !few ? { id, count: def.pack - 1 } : null);
   if (extra) placeAround(lead, extra.id, extra.count, pack);
 }
 
@@ -940,7 +947,10 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
   if (m.root && G.stats.rootedPct) d = Math.round(d * (1 + G.stats.rootedPct)); // the Druid's Rootbound
   const raw = d;
-  d = Math.max(1, d - (fx.ignoreArmor ? 0 : (m.def.armor || 0))); // Backstab finds the gaps in armor
+  // Plate (the Bastion's knights): weapon hits lose a share, and magic goes through as if no armor were there.
+  const plate = m.def.plate && !fx.ignoreArmor;
+  if (plate && !spell) d = Math.round(d * (1 - m.def.plate));
+  d = Math.max(1, d - (fx.ignoreArmor || (plate && spell) ? 0 : (m.def.armor || 0))); // Aimed Shot finds the gaps in armor
   const took = raw - d; // said in the log when armor ate at least half the hit
   m.hp -= d;
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, guardOf(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
@@ -985,7 +995,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (s && !m.summoned && m.hp <= m.def.hp * s.at) {
     m.summoned = true;
     log(`${The(m)} calls for help!`, 'bad');
-    for (const o of placeAround(m, s.id, s.count, m.pack)) o.awake = true;
+    for (const o of placeAround(m, s.id, r.dungeon.few ? Math.max(1, Math.round(s.count / 2)) : s.count, m.pack)) o.awake = true;
   }
   return true;
 }
@@ -1024,20 +1034,20 @@ function kill(m) {
   // Living Flame: a Burning enemy's fire jumps to whatever's next to it when it dies.
   if (m.burn && tal().spreadOnDeath) for (const o of r.monsters) if (!o.burn && Math.max(Math.abs(o.x - m.x), Math.abs(o.y - m.y)) <= 1) { ignite(o, m.burn); wake(o); emit(o, 'burning', '#ff8a3a'); }
   // A long dungeon's 'thin' scales what ordinary kills pay (see stretchDungeons in scale.js).
-  const thin = m.def.boss || m.def.elite ? 1 : (r.dungeon.thin ?? 1);
+  const share = shareOf(m.def, r.dungeon), thin = (m.def.boss || m.def.elite ? 1 : (r.dungeon.thin ?? 1)) * share;
   const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp * (r.dungeon.xp ?? 1) * thin * xpFalloff(m.def.lvl, levelFor(G.save.totalXp || 0)))); // a dungeon's 'xp' evens out its kills (tools/xpcal.py)
   // Supplies: every dungeon drops its own, for building in town. Picked up as it falls.
   const sup = !m.summoned && supplyOf(r.dungeonId), Bd = D.buildings;
   if (sup) {
     // A dungeon's 'supplyRate' thins its drops, so the late dungeons pay about as much per run as the early ones.
-    const rate = (r.dungeon.supplyRate ?? 1) * (1 + (G.stats.supplyFind || 0)) * handMult() * (r.hard ? D.tuning.hard.supply : 1), base = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : Bd.supplyChance;
+    const rate = (r.dungeon.supplyRate ?? 1) * (1 + (G.stats.supplyFind || 0)) * handMult() * share * (r.hard ? D.tuning.hard.supply : 1), base = m.def.boss ? Bd.supplyBoss : m.def.elite ? Bd.supplyElite : Bd.supplyChance;
     const n = Math.floor(base * rate) + (chance(base * rate % 1) ? 1 : 0);
     if (n) { r.supply = (r.supply || 0) + n; emit(m, `+${n} ${supplyName(sup)}`, Bd.supplies[sup].color); }
   }
   // Cooking ingredients, once the tavern's open: the dungeon's own, thinned like supplies.
   const ing = !m.summoned && G.save.upgrades?.includes('tavern') && ingredientOf(r.dungeonId);
   if (ing) {
-    const rate = (r.dungeon.supplyRate ?? 1) * (1 + (G.stats.supplyFind || 0)), base = m.def.boss ? Bd.ingredientBoss : m.def.elite ? Bd.ingredientElite : Bd.ingredientChance;
+    const rate = (r.dungeon.supplyRate ?? 1) * (1 + (G.stats.supplyFind || 0)) * share, base = m.def.boss ? Bd.ingredientBoss : m.def.elite ? Bd.ingredientElite : Bd.ingredientChance;
     const n = Math.floor(base * rate) + (chance(base * rate % 1) ? 1 : 0);
     if (n) { r.ingred = (r.ingred || 0) + n; emit(m, `+${n} ${supplyName(ing)}`, Bd.supplies[ing].color); }
   }
@@ -1121,7 +1131,6 @@ function kill(m) {
     if (L.uniqueChance && chance(L.uniqueChance)) loot.unshift({ gear: findGear(m.def.lvl + 2, 'unique') });
     loot.forEach((it, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], ...it }));
   } else if (!itemAt(m.x, m.y)) {
-    const thin = r.dungeon.thin ?? 1;
     if (chance(D.gear.dropChance * thin)) r.items.push({ x: m.x, y: m.y, gear: findGear(m.def.lvl) });
     else if (chance(D.tuning.dropChance * (r.dungeon.potionRate ?? 1) * thin)) r.items.push({ x: m.x, y: m.y, id: weighted(D.items.drops) });
   }
@@ -1677,8 +1686,9 @@ function wouldHelp(id) {
   return ((c.heal || both) && r.hp < G.stats.maxHp) || ((c.mana || both) && r.mana < G.stats.maxMana);
 }
 function drink(id) {
-  const c = D.items.consumables[id], boost = 1 + (tal().potion || 0) + (G.stats.potionPower || 0);
+  const r = R(), c = D.items.consumables[id], boost = 1 + (tal().potion || 0) + (G.stats.potionPower || 0);
   const hp = (c.heal || 0) + (tal().philosopher ? c.mana || 0 : 0), mp = (c.mana || 0) + (tal().philosopher ? c.heal || 0 : 0);
+  if (hp && r.curse) { r.curse = null; log('The potion lifts the curse.', 'good'); }
   if (hp) heal(Math.round(G.stats.maxHp * hp * boost));
   if (mp) gainMana(Math.round(G.stats.maxMana * mp * boost));
 }
@@ -1734,7 +1744,7 @@ function endTurn() {
   // After the monsters, so Brace covers 3 of their turns and Bloodlust 6 of yours.
   if (r.brace && --r.brace.turns <= 0) r.brace = null;
   if (r.blood && --r.blood.turns <= 0) r.blood = null;
-  for (const k of ['mshield', 'guardian', 'thorns', 'aura', 'divine', 'spree', 'perfect']) if (r[k] && --r[k].turns <= 0) r[k] = null;
+  for (const k of ['mshield', 'guardian', 'thorns', 'aura', 'divine', 'spree', 'perfect', 'curse']) if (r[k] && --r[k].turns <= 0) r[k] = null;
   if (r.corpses?.length) r.corpses = r.corpses.filter(c => --c.turns > 0);
   // Unbreakable: holding Guard, you heal 1 Health a turn (it doesn't spill into more Guard).
   if (tal().unbreakable && r.ward > 0 && !r.over) heal(1, false);
@@ -1922,6 +1932,15 @@ function occupancy() {
 }
 
 const HEAL_TIRES = 50; // hurt turns before an elite's own healing gives out
+// Where a caster blinks to when you get next to it (the Spire): 3 or 4 tiles off, still able to see you.
+function blinkSpot(m, free) {
+  const r = R(), out = [];
+  for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+    const t = { x: r.p.x + dx, y: r.p.y + dy };
+    if (cheb(t, r.p) >= 3 && free(t.x, t.y) && r.vis[at(t.x, t.y)] && clearShot(t, r.p)) out.push(t);
+  }
+  return out.length ? pick(out) : null;
+}
 function monstersAct() {
   const r = R();
   let d = null; // built the first time a monster needs it: you don't move during their turn
@@ -1972,6 +1991,8 @@ function monstersAct() {
       continue;
     }
     const dist = Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y));
+    if (m.blinkT > 0) m.blinkT--;
+    if (dist <= 1 && m.def.blinks && !m.blinkT && !rooted) { const to = blinkSpot(m, free); if (to) { r.beat++; emit({ x: m.x, y: m.y }, 'blink', '#a8c0ff'); [m.x, m.y] = [to.x, to.y]; m.blinkT = m.def.blinks; occ[at(m.x, m.y)] = 1; log(`${The(m)} blinks away.`); sprung(m); continue; } }
     if (dist <= 1) { r.beat++; lunge(m, r.p); monsterAttack(m); continue; }
     // Archers shoot whenever they can see you (sight is symmetric here) and you're in range.
     if (m.def.range && dist <= m.def.range && r.vis[at(m.x, m.y)]) { r.beat++; shot(m.def.shot || 'arrow', m, r.p); monsterAttack(m, true); continue; }
@@ -2029,6 +2050,8 @@ function monsterAttack(m, shot = false) {
     if (!dmg) { log(`Your Mana Shield soaks up ${the(m)}'s hit.`, 'good'); return; }
   }
   r.hp -= dmg;
+  // The Fen's dead curse you when they get through to your Health: healing does less for a while. Guard keeps it off.
+  if (m.def.curse && r.hp > 0) { if (!r.curse) { log(`${The(m)}'s ${shot ? 'bolt' : 'touch'} curses you. Your healing won't do as much for a while.`, 'bad'); emit(null, 'cursed', '#b070d0'); } r.curse = { turns: m.def.curse + 1 }; }
   // The Warrior's Last Stand: once a floor, a killing hit leaves you on 1 Health.
   if (tal().braceStand && r.hp < 1 && !r.once?.laststand) { r.hp = 1; (r.once ||= {}).laststand = 1; log('Last Stand: you stay on your feet with 1 Health.', 'big'); emit(null, 'Last Stand', '#e0a83a'); }
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true;

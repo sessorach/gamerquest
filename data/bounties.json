@@ -117,7 +117,7 @@
     },
     "frostfang": {
       "hunts": [
-        { "monster": "frostwolf", "count": [12, 18], "name": "Wolves at the Pass", "why": "The caravans won't try the pass while the frost wolves are hunting it." },
+        { "monster": "frostwolf", "count": [28, 40], "name": "Wolves at the Pass", "why": "The caravans won't try the pass while the frost wolves are hunting it." },
         { "monster": "troll", "count": [4, 7], "name": "Troll Toll", "why": "A snow troll is charging tolls on the high road. Unlike the bandits, it doesn't give receipts." }
       ],
       "clear": { "name": "Clear the Pass", "why": "The White Stag is hunting the pass again." },
@@ -129,7 +129,7 @@
     },
     "deepvault": {
       "hunts": [
-        { "monster": "vaultguard", "count": [8, 12], "name": "Break the Guard", "why": "The Patron's guardians are the only thing keeping the deeper vaults shut." }
+        { "monster": "vaultguard", "count": [6, 10], "name": "Break the Guard", "why": "The Patron's guardians are the only thing keeping the deeper vaults shut." }
       ],
       "clear": { "name": "Empty the Vault", "why": "The Patron's Keeper has been rebuilt, somehow." },
       "rewards": { "hunt": { "xp": 1040, "gold": 400 }, "clear": { "xp": 2000, "gold": 720 }, "objective": { "xp": 800, "gold": 320 } },
@@ -140,7 +140,7 @@
     },
     "gate": {
       "hunts": [
-        { "monster": "voidling", "count": [16, 24], "name": "Plug the Leaks", "why": "Little hollow things keep crawling up out of the abbey. The Pilgrim keeps sweeping them out of the shrine." }
+        { "monster": "voidling", "count": [28, 40], "name": "Plug the Leaks", "why": "Little hollow things keep crawling up out of the abbey. The Pilgrim keeps sweeping them out of the shrine." }
       ],
       "clear": { "name": "Close the Gate", "why": "The Hollow Gate is open again. Somebody has to go close it." },
       "rewards": { "hunt": { "xp": 1150, "gold": 440 }, "clear": { "xp": 2210, "gold": 795 }, "objective": { "xp": 885, "gold": 355 } },

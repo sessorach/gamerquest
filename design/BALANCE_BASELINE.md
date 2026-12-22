@@ -837,3 +837,50 @@ the gear they had on leaving that dungeon (arriving, for the Gate). Biscuit's ar
   from 0-10% to 96-100% on Idle, same gear, same level. Resetting talents is free.
 - Whole careers got about 20% longer in runs for the bot (248 to 301, 303 to 341, 171 to 204).
 - `DUMP=path/name` in tools/bot.mjs saves each character as they arrive at each dungeon, to replay a fight from there.
+
+## Late dungeons as walls (2026-12-22)
+
+`node tools/walls.mjs` runs six builds, each with gear and talents that suit it, on Idle at the top of a dungeon's level range. Clears out of
+16 runs. Bold is where a build gets stopped.
+
+| dungeon | its trick | grinder (Iron Strike) | brawler (Cleave) | blaster (Pyromancer) | sniper (Mage) | archer (bow) | summoner |
+|---|---|---|---|---|---|---|---|
+| Ashen Bastion (62) | knights lose 65% of weapon damage to plate | **13%** | 63% | 100% | 100% | 100% | 50% |
+| Sallow Fen (72) | Cursed: healing does 70% less for 6 turns | 50% | 50% | **6%** | 75% | 100% | 100% |
+| Galecrown Spire (80) | casters blink 3-4 tiles off, every 5 turns | **13%** | **6%** | 94% | 88% | 100% | 88% |
+| Frostfang Pass (87) | packs of 7 small wolves, 1,650 kills a run | **25%** | 44% | 81% | **31%** | 100% | 88% |
+| The Deepvault (95) | 40% as many, 2.3x Health, heal 8% a turn | 44% | 63% | 88% | 94% | 63% | 44% |
+| The Hollow Gate (100) | some of each, by floor | **6%** | **31%** | 75% | 81% | 44% | 88% |
+
+Before, the same builds cleared 63-100% nearly everywhere (Frostfang was the exception, at 13-88%). The archer and summoner use a
+Warrior/Druid/Priest and a Mage/Druid/Priest until the Ranger and Necromancer are unlocked.
+
+- **Five levels up:** grinder 86% in the Bastion and 64% in the Spire, brawler 71% in the Spire, and 100% for blaster in the Fen, sniper and grinder in Frostfang, and
+  summoner and grinder in the Deepvault.
+- **Biscuit's real characters**, at the top of the range: Warrior/Priest/Mage went from 50% to 0% in the Bastion (with a hammer), and
+  80% as a Pyromancer. Warrior/Priest/Rogue went from 50% to 0% in the Spire, and 90% as a Pyromancer or 70% as a Necromancer. His
+  Warrior/Priest/Pyromancer still clears Frostfang every time.
+- **What a clear pays** (nobody can be hurt, 10 to 24 runs, against before): XP 95-105%, supplies 84-108%, gold 80-109%, gear 87-106%. The low ones are
+  all the Spire over 10 runs. Over 24 runs, before the last tuning, it had XP 99%, supplies 93%, gold 95% and gear 103%.
+- One run in about 2,000 never finished (a Mage in the Hollow Gate). It hasn't happened again in several hundred more tries at the same fight. `tools/idlerun.mjs` now prints the last few turns when a run gets stuck.
+
+**Who carries whom.** The same builds with the Warrior or the Priest swapped for another class, with that class's own abilities on the bar and its own
+talents, 8 runs each, averaged over the builds that use them:
+
+| in the Warrior's place | Bastion | Spire | Deepvault |
+|---|---|---|---|
+| Warrior | 80% | 60% | 78% |
+| Esotericist | 48% | 5% | 3% |
+| Paladin | 31% | 6% | 28% |
+| Rogue | 25% | 3% | 10% |
+| Druid | 15% | 0% | 3% |
+
+| in the Priest's place | Bastion | Spire | Deepvault |
+|---|---|---|---|
+| Priest | 78% | 58% | 50% |
+| Paladin | 75% | 88% | 16% |
+| Necromancer (and Bandage) | 82% | 60% | 13% |
+| Druid (and Bandage) | 78% | 50% | 8% |
+
+The Priest is one good choice of several. The Warrior isn't: three of the five builds hardly use a Warrior ability, and still fall apart
+without the class, because its passive (mana when you're hit) pays for everyone else's.

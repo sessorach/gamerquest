@@ -3421,3 +3421,21 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **Dragging gear with a finger is our own code now,** not the browser's drag and drop, which the designer couldn't get to work in the bag on
   their phone. Hold for a fifth of a second to pick something up, so a swipe still scrolls. The tray brings the slots to your finger,
   because on a phone they're usually off the screen.
+
+## Late dungeons as walls, and who stands in for a player (2026-12-22)
+
+- **Biscuit's second game is the better stand-in for a person.** The designer: once he knows how things work, "he performs much better
+  and gets stuck a lot less". Someone who's played this kind of game before looks at it and thinks "I bet I can do this" or "I'd better
+  retreat, have a potion, go into a hallway". So test with the experienced Biscuit by default, and keep the first-timer for
+  checking what the game explains.
+- **The late dungeons should ask for different builds,** "rather than just settling on a strategy that works and using it to face roll
+  the whole game". Hard for melee, hard for one-at-a-time builds, "1 million tiny wolves". It's fine, and wanted, for a dungeon to be a real
+  wall for some builds, so players go back to the drawing board with their classes and gear sets.
+- **It starts at the Ashen Bastion,** which is where a player has six classes, two engines (Warrior, Rogue) and two damage
+  classes (Mage, Pyromancer).
+- **One trick per dungeon, said out loud.** The dungeon list has a line on each (`trouble` in data/dungeons.json), and so does the
+  log on a first visit. Don't put a second dungeon's trick in: the Deepvault had the Bastion's knights and the Fen's drowned on a few floors,
+  and that quietly shut the Ranger out. The Hollow Gate is the exception, and says so.
+- **What a clear pays doesn't change.** Swarm monsters pay a `share`, and a dungeon with `few` monsters pays more for each.
+- **Five levels over is the other way through.** Every wrong build we tried clears its wall 64-100% of the time five levels up.
+- **The Warrior is too good an engine,** still to be settled with the designer. Numbers are in BALANCE_BASELINE.md.

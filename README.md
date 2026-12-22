@@ -174,6 +174,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The last six dungeons are each hard in their own way.** The Bastion's knights shrug off weapons, the Fen's dead curse your healing, the Spire's casters blink away from you, Frostfang is one wolf pack after another, the Deepvault has a few enormous guards, and the Hollow Gate has some of everything. The dungeon list says what you're up against. No one build clears them all, so it pays to try your other classes. XP, gold, gear and supplies for a clear are about what they were.
+- **The Ranger's Aimed Shot is stronger:** 200% weapon damage, up from 150%, and armor doesn't slow it down. It was a good bit behind the Mage's Magic Missile at the same cost.
 - **Sell all at the gear stand.** One button sells everything you haven't got equipped. It asks first, and says if you're about to sell something better than what you've got on. You can also drop a piece on the box next to it to sell just that one.
 - **The loot bucket is pickier.** It can sell several rarities at once, only gear under a level, or only gear worth less than a price, and it remembers what you picked.
 - **Dragging gear works with a finger,** in the bag on a run and at the gear stand. Hold an item to pick it up, and a tray slides in with the slots it fits. Two quick taps equip it. On a phone, the bag opens on what you found.

@@ -23,7 +23,7 @@ for (const kv of (E.SET || '').split(';').filter(Boolean)) { const at = kv.index
 const store = JSON.parse(fs.readFileSync(file, 'utf8')), slot = [1, 2, 3].find(n => store[`gamerquest-slot-${n}`]);
 if (!slot) { console.log("That file hasn't got a save in it."); process.exit(1); }
 globalThis.localStorage = { getItem: k => store[k] ?? null, setItem() {}, removeItem() {} };
-const sv = await import(R + 'js/save.js'), g = await import(R + 'js/game.js'), { autoChoice, autoStep, autoList } = await import(R + 'js/auto.js'), { G } = g;
+const sv = await import(R + 'js/save.js'), g = await import(R + 'js/game.js'), { idleRun } = await import(R + 'tools/idlerun.mjs'), { G } = g;
 sv.useSlot(slot); const settings = sv.loadSettings(), text = JSON.stringify(sv.loadSave());
 
 const N = +runs, out = { file: file.split('/').slice(-3).join('/'), dungeon, runs: N, cleared: 0, lowest: [], fell: [], stuck: [], turns: 0, kills: 0 };
@@ -34,18 +34,7 @@ for (let i = 0; i < N; i++) {
   if (E.CLASSLV) for (const c of s.active) s.xp[c] = Math.max(s.xp[c] || 0, g.xpFor(+E.CLASSLV));
   if (E.BAR) { s.bar = E.BAR.split(','); s.autoAbilities = [...s.bar]; }
   s.clears = { ...s.clears, [dungeon]: Math.max(1, s.clears[dungeon] || 0) }; // so Idle doesn't stop for you at the last boss
-  Object.assign(s.potions, { health: 3, mana: 2 });
-  G.save = s; G.stats = g.computeStats(s); g.startRun(dungeon);
-  const r = G.run, bar = g.barAbilities(s, G.stats).filter(Boolean), on = bar.map(a => a.id), ids = autoList(s, bar, G.stats.abilities).filter(id => on.includes(id));
-  let lo = 1, refused = 0;
-  for (let n = 0; n < 40000 && !r.over && refused < 30; n++) {
-    const c = autoChoice({ ...settings, potHp: settings.potHp || '40' }, ids, s.autoConds || {}, true); if (c.stop) break;
-    const step = x => x === 'enter' ? g.interact() : Array.isArray(x) && g.move(x[0], x[1]);
-    let ok = c.potion ? g.usePotion(c.potion) : c.ability ? g.useAbility(c.ability, c.dir) : c.shot ? g.shootAt(c.shot) : step(c.step);
-    if (!ok && !c.step && !r.over) ok = step(autoStep(true));
-    refused = ok ? 0 : refused + 1; r.fx = []; if (r.boonPick) { r.boonPick = null; refused++; }
-    if (r.hp > 0) lo = Math.min(lo, r.hp / G.stats.maxHp);
-  }
+  const { r, lo } = idleRun(s, dungeon, settings);
   out.turns += r.turn || 0; out.kills += r.kills;
   if (!r.over) out.stuck.push(`floor ${r.floor + 1}: ${r.log.slice(-2).map(l => l.msg).join(' / ')}`); else if (r.hp > 0) { out.cleared++; out.lowest.push(lo); } else out.fell.push(r.floor + 1);
 }

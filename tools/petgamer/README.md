@@ -53,6 +53,12 @@ fish were cut to a quarter, to undo a bug that had been paying out too much.
 His clock counted Idle at a quarter of its real speed until session 13. Hours
 in earlier diary entries are too high. `milestones.json` has the right ones.
 
+## Which Biscuit to use
+
+Use the one who's finished the game before. The designer's call: he plays like someone who's played games like this, tries another
+build when he's stuck, and backs into a hallway when a fight's going badly. Give him his "Dear Biscuit, starting over" notes.
+A Biscuit with no notes is for one question only: does the game explain this well enough the first time?
+
 ## Going back to a point in a game
 
 `playthroughs/1/saves` has one save for the end of each session, and so does `playthroughs/2/saves`. They're named

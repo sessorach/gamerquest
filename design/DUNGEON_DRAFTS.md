@@ -829,6 +829,8 @@ built 2026-12-09).
 **Jobs.** Hunts: Fallen Knights (6-10), War Hounds (12-18). Clear: Hold
 the Wall.
 
+**Its trick (built 2026-12-22):** plate armor: knights and the Marshal lose most of a weapon's damage, and spells and fire go through (`plate`). The dungeon list says so.
+
 **Built so far:** map (rooms in ash grey), monsters, boss, jobs and
 elites, and Aldric's quest. Not built: facing and shields, gatehouses,
 banners, the hounds' speed, the honor guard's protection.
@@ -892,6 +894,8 @@ Drowned with her.
 
 **Jobs.** Hunts: Drowned (8-12), Crows (15-20). Clear: Drain the Fen.
 
+**Its trick (built 2026-12-22):** curses: a hit that reaches your Health cuts healing for a few turns (`curse`). The dungeon list says so.
+
 **Built so far:** map (forest, no water yet), monsters, boss, jobs and
 elites, Orrin and his quest, and corpses (the Necromancer's). Not
 built: monsters getting back up, the curse, hiding in water, the raise
@@ -953,6 +957,8 @@ two Animated Armors.
 
 **Jobs.** Hunts: Storm Elementals (8-12), Gargoyles (6-10). Clear:
 Climb Again.
+
+**Its trick (built 2026-12-22):** casters that blink away when you're next to them (`blinks`). The dungeon list says so.
 
 **Built so far:** map (rooms, going down), monsters, boss, jobs and
 elites, and Ilse's trial. Not built: climbing, marked tiles, wind,
@@ -1017,6 +1023,8 @@ snowfields with long sight lines, so ranged monsters matter.
 **Jobs.** Hunts: Frost Wolves (12-18), Snow Trolls (4-7). Clear: Clear
 the Pass.
 
+**Its trick (built 2026-12-22):** wolves in packs of seven. The dungeon list says so.
+
 **Built so far:** map (ice caves), monsters, boss, jobs and elites. Not
 built: ice, flying over walls, the trolls' regeneration, slowing, hit
 and run. Brenna, her quest and the hounds are in.
@@ -1064,6 +1072,8 @@ best uniques so far drop here, one per floor style.
   you've reached (a free point per tier, capped by the tier's ranks).
 
 **Jobs.** Hunts: Vault Guardians (8-12). Clear: Empty the Vault.
+
+**Its trick (built 2026-12-22):** fewer, much bigger monsters that heal (`few`), and no plate or curses on the Bastion and Fen floors. The dungeon list says so.
 
 **Built so far:** map (mixed styles), monsters, boss, jobs and elites.
 Not built: waypoints, copying elite powers, the Guardians' resistance,
@@ -1118,6 +1128,8 @@ shrine becomes a chapel, and the arena and the endless delve open (see
 below).
 
 **Jobs.** Hunts: Voidlings (16-24). Clear: Close the Gate.
+
+**Its trick (built 2026-12-22):** some of each, by floor: swarms, plate, blinking seers, cursing wraiths. The dungeon list says so.
 
 **Built so far:** map (hollow rooms), monsters, the Patron (one phase),
 jobs and elites. Not built: hollow tiles, splitting, walking through
