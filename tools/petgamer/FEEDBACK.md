@@ -143,3 +143,21 @@ Warren at last, escaping with its loot, and how solid the Warrior felt.
 | "499 items for 10,313g is a clear price, so I'll sell it all" | Watch | Selling loot is about 130 gold a run on top of what he finds, so he earns nearer 380 than 250. |
 | "War Cry plus fight pulled me out at 74 HP. Good fun, tense" | Liked | |
 | "The stat list is clear enough that I can compare it" (the smith) | Liked | |
+
+## Session 9, 2026-12-22 (level 46 to 47, the gold purchases, five Grove runs on Idle)
+
+He was sent to each gold purchase by name, so this says what he thinks of them, not whether players find them.
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| "The Back to town button won't press on this results screen" | Fix, done | A real bug. With 21 items the card was taller than the window and couldn't scroll. The list scrolls now and the button stays put. |
+| "That Helmet press didn't pick a slot for an order. It rolled the 186 gamble straight away" | Fix, done | Two identical rows of slots, and one of them charged you. They're on separate tabs. |
+| "The screen doesn't tell me why I died" (Cinderdeep) | Ask the designer | The three-line death screen was the designer's wording. |
+| "A spell book for a warrior" (an offhand from the smith) | Think about | He doesn't look at your classes. It's a gamble, so maybe that's fine. |
+| "The filter numbers keep shifting" (the gear stand) | Tool | Button numbers are only in his tool. |
+| "Gold isn't what's holding me back, so no" (the feast, 5,000) | Think about | It gives more gold, so it's worth least to whoever can afford it. |
+| "A 10,000 bath is a lot for a bath" | Ignore | It's meant to be. |
+| "Cinderdeep is still a wall" | Watch | He never ordered gear, and idled it at level 46 and 47. Fell on floor 11 the first time. The save has no clear. |
+| "The first time the line has pointed at the right thing" (Next:, the level 16 ring) | Liked | |
+| "This is a unique ring with 20 percent more damage... I'm buying it" | Liked | |
+| "A thousand gold to mend stairs to a room nobody can reach. I'd buy it on curiosity alone" | Liked | |

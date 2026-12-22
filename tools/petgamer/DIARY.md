@@ -80,3 +80,12 @@ which was the goal. About 120,000 tokens.
 Level 46. Sold 639 spare potions and 499 items, and has 22,984 gold. Didn't try
 the new gold purchases apart from one go at the smith. About 8.9 hours played in
 all. About 130,000 tokens.
+
+## Session 9, 2026-12-22
+53 of 90 calls, 7 of 100 runs, all on Idle.
+- Thornwick Grove: cleared five times.
+- Cinderdeep: tried twice, not cleared.
+
+Level 47. Bought the Executioner's Signet, a small statue, the stairs, a rug and
+two tries at the smith. 15,375 gold. About 9.7 hours played in all. About
+113,000 tokens.

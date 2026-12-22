@@ -174,6 +174,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The way home stays on screen** after a run with a long list of loot. The list scrolls instead.
+- **The smith has two tabs**, one for taking a chance and one for ordering, so you can't pay for the wrong one.
 - **"Next:" points at the smith** when one of your slots is far behind what he makes and you have the gold.
 - **Easier to find, harder to regret.** The Trader and the empty plinth have a ! until you've been to them, and selling a whole pile of potions asks twice.
 - **Big things to spend gold on.** The Trader sells one named item at a time (she'll hold it for you) and crates of supplies, the smith makes rares to order, and the tavern can hold a town feast. You can also put a statue of yourself in the square and furnish a room upstairs in your cottage.

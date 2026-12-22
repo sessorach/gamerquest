@@ -24,6 +24,7 @@ const { chromium } = require('playwright');
   await p.keyboard.press('Escape'); ok(await mark(24, 8) === '', 'and it goes once you have');
   // the smith
   await rich(9000); await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'market')); }); await p.evaluate(() => [...document.querySelectorAll('#modal .tabs button')].find(x => /smith/i.test(x.innerText)).click()); await p.waitForTimeout(150);
+  ok(await p.evaluate(() => !document.querySelector('[data-comgo]')), 'orders are on their own tab, away from the one-press tries'); await click('[data-smtab=order]');
   ok(await p.evaluate(() => document.querySelector('[data-comgo]').disabled), 'pick a bonus first'); await click('[data-comslot=ring]'); await click('[data-combonus=precision]'); const y0 = await p.evaluate(() => document.querySelector('[data-comgo]').getBoundingClientRect().top); await click('[data-comgo]');
   ok(await p.evaluate(() => { const it = GQ.G.save.stash.at(-1); return it.slot === 'ring' && it.rarity === 'rare' && it.stats.crit > 0; }), 'a rare ring with crit'); ok(Math.abs(await p.evaluate(() => document.querySelector('[data-comgo]').getBoundingClientRect().top) - y0) < 2, 'the button stays put'); await shot('smith'); await p.keyboard.press('Escape');
   // Next: points at the smith for a slot that's far behind, not for uniques

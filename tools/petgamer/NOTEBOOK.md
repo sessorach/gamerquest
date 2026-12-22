@@ -39,3 +39,7 @@
 - Auto Careful takes one turn per press once enemies are in sight, and Abilities On is needed for Mend and War Cry to fire
 - Iron Strike asks for an arrow key direction, and the Bag has no button for Escape Scroll
 - the stash is full at 500 but Sell all in the loot bucket cleared 499 items for 10,313g
+- Trader's Executioner's Signet (3,900g, unique) is worth it: 20 percent more damage under 30 percent health. Ring slots: wear swaps the left ring, so check items after
+- Next line flagged the Fox ring correctly
+- smith gamble button sits right above Order it, so pick slot and bonus carefully
+- Cinderdeep floor 11 death on Idle with no reason shown, and Grove idle is 5 clears this session

@@ -984,7 +984,7 @@ function tavernHtml() {
   const ings = Object.entries(D.buildings.supplies).filter(([k, v]) => v.ingredient && s.supplies?.[k]).map(([k]) => k);
   const supplies = ['fish', 'veg', 'eggs', 'honey', ...ings].map(k => `${supplyName(k)} ${s.supplies?.[k] || 0}`).join(' · ');
   const ol = orders(s), oready = ol.filter((o, i) => !whyNotOrder(s, i)).length;
-  const tabs = `<div class="tabs"><button class="chip ${tavernTab === 'table' ? 'on' : ''}" data-tvtab="table">Table and menu</button><button class="chip ${tavernTab === 'orders' ? 'on' : ''}" data-tvtab="orders">Order board <span class="muted">${ol.length}</span>${oready ? ` <span class="good">${oready} ready</span>` : ''}</button><button class="chip ${tavernTab === 'feast' ? 'on' : ''}" data-tvtab="feast">Town feast${feastRuns(s) ? ` <span class="muted">${feastRuns(s)}</span>` : ''}</button></div>`;
+  const tabs = `<div class="chips tabs"><button class="chip ${tavernTab === 'table' ? 'on' : ''}" data-tvtab="table">Table and menu</button><button class="chip ${tavernTab === 'orders' ? 'on' : ''}" data-tvtab="orders">Order board <span class="muted">${ol.length}</span>${oready ? ` <span class="good">${oready} ready</span>` : ''}</button><button class="chip ${tavernTab === 'feast' ? 'on' : ''}" data-tvtab="feast">Town feast${feastRuns(s) ? ` <span class="muted">${feastRuns(s)}</span>` : ''}</button></div>`;
   if (tavernTab === 'orders') return tabs + ordersHtml(costLine);
   if (tavernTab === 'feast') return tabs + feastHtml();
   return tabs + `<p class="small">In your supplies: ${supplies}. Fish come from the pond. For Vegetables, Eggs and Honey, press Build in town and put up a Vegetable Patch, a Chicken Coop or a Beehive (Farm and food tab). Monsters in the dungeons drop the rest, like Goblin Peppers in the Warren and Briar Mushrooms in the Briarwood.${more ? ` Your Smokehouse makes every meal last ${more} more run${more > 1 ? 's' : ''}.` : ''}</p>
@@ -1145,10 +1145,10 @@ const KIND_NAMES = { ring: 'Ring' };
 function smithHtml() {
   const s = G.save, price = gamblePrice(s), last = s.stash.find(it => it.uid === s.smithLast);
   if (!can('forge')) return `<h3>The forge</h3><p class="muted small">Cold, and has been since the smith left. ${can('workshop') ? 'Tobin could get it going again, and the smith would come back.' : 'Someone handy could get it going again.'}</p>`;
-  return `<h3>The smith <span class="muted">· item level ${smithIlvl(s)} · ${price}g a try</span></h3>
-    <p class="muted small">Pick a slot and pay, and he brings out something for it, sight unseen. It's always magic or better.</p>
-    <div class="chips gamble">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${sl}" ${s.gold < price ? 'disabled' : ''}>${sl === "ring" ? "Ring" : SLOT_NAMES[sl]}</button>`).join('')}</div>
-    ${commissionHtml(s)}
+  return `<h3>The smith <span class="muted">· item level ${smithIlvl(s)}</span></h3>
+    <div class="chips tabs"><button class="chip ${smithTab === 'try' ? 'on' : ''}" data-smtab="try">Take a chance · ${big(price)}g</button><button class="chip ${smithTab === 'order' ? 'on' : ''}" data-smtab="order">Order one made · ${big(commissionPrice(s))}g</button></div>
+    ${smithTab === 'order' ? commissionHtml(s) : `<p class="muted small">Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better.</p>
+    <div class="chips gamble">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${sl}" ${s.gold < price ? 'disabled' : ''}>${sl === "ring" ? "Ring" : SLOT_NAMES[sl]}</button>`).join('')}</div>`}
     ${smithLastHtml(s, last)}
     ${enchantHtml(s)}
     <h3>What you have equipped</h3><ul class="wornlist">${D.gear.slots.flatMap(sl => sl === 'ring' ? ['ring', 'ring2'] : [sl]).map(sl => {
@@ -1156,12 +1156,11 @@ function smithHtml() {
       return `<li><span class="muted">${esc(SLOT_NAMES[sl])}</span> ${it ? `<b style="color:${esc(rarityColor(it))}">${esc(it.name)}</b> <span class="muted small">item level ${it.ilvl || '?'}</span>` : '<span class="muted">nothing</span>'}</li>`; }).join('')}</ul>`;
 }
 // A commission: a rare for the slot you pick, with one bonus you pick.
-let commSlot = 'weapon', commBonus = '';
+let smithTab = 'try', commSlot = 'weapon', commBonus = '';
 function commissionHtml(s) {
   const price = commissionPrice(s), list = commissionBonuses(commSlot), ilvl = smithIlvl(s);
   if (!list.some(([id]) => id === commBonus)) commBonus = '';
-  return `<h3>Order one made <span class="muted">· ${big(price)}g</span></h3>
-    <p class="muted small">Always a rare. You pick the slot and one bonus, and the rest is up to him.</p>
+  return `<p class="muted small">Always a rare. You pick the slot and one bonus, and the rest is up to him.</p>
     <div class="chips comm">${D.gear.slots.map(sl => `<button class="chip ${sl === commSlot ? 'on' : ''}" data-comslot="${sl}">${sl === 'ring' ? 'Ring' : SLOT_NAMES[sl]}</button>`).join('')}</div>
     <div class="chips comm">${list.map(([id]) => `<button class="chip ${id === commBonus ? 'on' : ''}" data-combonus="${esc(id)}">${esc(affixLine({ affixes: [id], ilvl }, 0))}</button>`).join('')}</div>
     <button data-comgo="1" ${!commBonus ? 'disabled title="Pick a bonus first"' : s.gold < price ? 'disabled title="You can\'t afford it"' : ''}>Order it · ${big(price)}g</button>`;
@@ -1170,7 +1169,7 @@ function commissionHtml(s) {
 let traderTab = 'cart';
 function traderHtml() {
   const s = G.save, c = cart(s), left = cartLeft(s);
-  const tabs = `<div class="tabs"><button class="chip ${traderTab === 'cart' ? 'on' : ''}" data-trtab="cart">On the cart</button><button class="chip ${traderTab === 'crates' ? 'on' : ''}" data-trtab="crates">Crates</button></div>`;
+  const tabs = `<div class="chips tabs"><button class="chip ${traderTab === 'cart' ? 'on' : ''}" data-trtab="cart">On the cart</button><button class="chip ${traderTab === 'crates' ? 'on' : ''}" data-trtab="crates">Crates</button></div>`;
   if (traderTab === 'crates') {
     const n = cratesLeft(s);
     return `${tabs}<p class="small">Supplies from the dungeons you've cleared, for a lot more than they're worth. She has ${n} of ${D.gold.crates.perTrip} left until you've been out again.</p>
@@ -2003,6 +2002,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.feast) { const line = holdFeast(s); if (line) { sfx('coins'); writeSave(s); refresh(esc(line)); } return; }
   if (b.dataset.statue) { const n = buyStatue(s); if (n) { sfx('coins'); writeSave(s); place.name = 'Your statue'; refresh('That\'s you, in the square, for everyone to walk past.'); } return; }
   if (b.dataset.upstairs) { const it = buyUpstairs(s, b.dataset.upstairs); if (it) { sfx('coins'); writeSave(s); refresh(b.dataset.upstairs === 'stairs' ? 'The stairs hold. Close this and walk into them to go up.' : `${esc(it.name)}: delivered, and carried up by someone else.`); } return; }
+  if (b.dataset.smtab) { smithTab = b.dataset.smtab; refresh(); return; }
   if (b.dataset.gamble) { marketTab = 'smith'; const m = gamble(s, b.dataset.gamble); writeSave(s); refresh(m ? esc(m) : ''); return; }
   if (b.dataset.tadd || b.dataset.tsub) {
     const [tree, id] = (b.dataset.tadd || b.dataset.tsub).split(':');
@@ -3074,8 +3074,8 @@ function showEnd(kind) {
   const go = repeatNext && (!lost || forgiven);
   const nextId = go ? routeNext(G.save, r.dungeonId) : r.dungeonId;
   const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water` : ''].filter(Boolean).join(', ');
-  $('modal').innerHTML = `<div class="card">
-    <h2>${title}</h2>
+  $('modal').innerHTML = `<div class="card end">
+    <h2>${title}</h2><div class="endbody">
     ${lost ? `<p>On floor ${r.floor + 1} of ${r.dungeon.floors.length}</p>
     <p>Lost all items and gold found this run</p>
     <p>Kept ${r.xp} experience gained this run</p>` : `<p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
@@ -3087,7 +3087,7 @@ function showEnd(kind) {
     ${r.bag.length && !lost ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     ${repeatNext && !go ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
-    ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}
+    ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}</div>
     <div class="row"><button class="big" id="home">Back to town</button>${go ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}</div></div>`;
   $('modal').hidden = false;
   $('home').focus();
@@ -3510,7 +3510,7 @@ function petHouseHtml() {
 
 function ridgeHtml() {
   const s = G.save, r = rgOf(s), RD = D.ridge;
-  const tabs = `<div class="tabs">${[['maps', 'Maps'], ['towers', `Towers (${r.towers.length})`], ['watch', 'Ridge horn']].map(([k, n]) => `<button class="${rgTab === k ? 'on' : ''}" data-rgtab="${k}">${n}</button>`).join('')}</div>`;
+  const tabs = `<div class="chips tabs">${[['maps', 'Maps'], ['towers', `Towers (${r.towers.length})`], ['watch', 'Ridge horn']].map(([k, n]) => `<button class="${rgTab === k ? 'on' : ''}" data-rgtab="${k}">${n}</button>`).join('')}</div>`;
   const towerLine = (c, i) => { const d = RD.towers[c.type], st = rgStats(c);
     const bits = [st.dmg && `${st.dmg} damage${st.splash ? ' to all nearby' : st.blast ? ' in a blast' : st.double ? ' to two' : ''}, every ${st.every}`, st.slow && `slows ${Math.round(st.slow * 100)}%`,
       st.knock && `knocks back ${st.knock}`, st.poison && `stings ${st.poison} a beat`, st.stun && `scares still for ${st.stun}`, st.aura && `+${Math.round(st.aura * 100)}% to towers near it`,
