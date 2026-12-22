@@ -25,7 +25,22 @@ The ones waiting on a decision, so they don't get lost in the tables.
 
 ## Third game
 
-Nothing yet.
+From level 53 in his second game, with his notes from both, to see the reworked late dungeons.
+
+### Session 1 (level 53 to 70)
+
+| What he said | What I did | Why |
+|---|---|---|
+| "The rare cap I paid the smith 1,808 gold for sat in my stash instead of on my head, and my Sell all later sold it." | Fix, done | Three things went wrong. The smith was still saying "Equipped" about the piece before. He owned three rares called Old Leather Cap and put on the wrong one. And Sell all didn't think the new one was any better. The smith names the piece now, it has your name on it, there are 36 names for a rare and not 10, and nothing you've had made gets sold in bulk. |
+| Nothing, but the cap is how we found it: the "better gear" marks were wrong for him. | Fix, done | They went by rarity and item level. Equipping everything they pointed at made his Mage weaker in three dungeons out of four. They go by what your own build gets out of a piece now, and they show up in your bag on a run too. |
+| "The death screen only says who got me, not whether armor was why." And in the Fen: "The screen does not say what a Drowned does or what I should change." | Done | He said it four times. In a late dungeon you haven't cleared, the screen repeats that dungeon's line of advice. |
+| "The Workshop's Adventuring tab also has a Chapterhouse saying the Paladin quest is in the Bastion, so at first I thought that was the gate." | Wording, done | It says "once there's a way in" until there is one. |
+| "The advice on the dungeon card is real and it felt great." | Nothing | Floor 14, then a new build because of the card, then floor 19, then the clear. It's what these dungeons are for. |
+| The Bastion was "a clean, fair-feeling wall" and "the best dungeon moment of the session." | Nothing | |
+| "At level 67 I died very early in the Bastion, after clearing it 9 times at 61-65. No idea why." | Nothing | Bad luck. We sent the same character back 40 times and he cleared it 36. |
+| "Taking planks and tools out of every building by hand between runs got old." | Nothing | A Storehouse in front of a workshop does it. He'd worked that out by the end. |
+| "Repeat plus the Signal bell is a huge change... The end summary is excellent, it even says which workshops stalled." | Nothing | |
+| He never saw some of the death screens, or what the dungeon list says about the Fen. | Tool, done | He'd typed the next button before the screen came up. The tool reads both out to him now. |
 
 ## Second game
 

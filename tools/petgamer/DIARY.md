@@ -5,13 +5,25 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
-| [Third](#third-game) | just starting | Back to level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like |
+| [Third](#third-game) | 1 so far | Back to level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
 
 ## Third game
 
-He hasn't played yet.
+### Session 1
+
+Level 53 to 70 in 117 runs, from 1.9 hours to 7.9. 90 of 90 calls, about 167,000 tokens. Five falls.
+
+- Siege ladders after 1.3 hours of farming. "A project rather than a grind."
+- The Ashen Bastion, first try: floor 14 of 21, with the Iron Strike build that's finished the game twice.
+- Read the dungeon card, which says spells go through plate. Swapped to Magic Missile and Arcane Blast and moved his talents to the Mage.
+  Floor 19 with that, and then the clear, down to 45 of 153 Health with six potions left. "The best dungeon moment of the session."
+- We tried his old build in there 40 more times at the same level. It never got through.
+- Paid the smith 1,808 gold for a cap, never put it on, and sold it by accident. He owned up: "Confession."
+- Signal bell. "Nine Bastion runs on one command... one death on floor 20 is shrugged off."
+- The causeway at 7.9 hours, and one go at Sallow Fen. A Drowned got him on floor 14 of 28. "A fair next wall."
+- Next: the Fen.
 
 ## Second game
 

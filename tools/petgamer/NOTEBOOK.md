@@ -142,3 +142,7 @@ In the order you'll need it.
 - RUN 2 s5: GAME WON. Hollow Gate cleared first try on idle at level 100 with Mend, Guardian Spirit, Iron Strike, Catch Breath, Call Wolf and Druid slot 3. Left: Druid capstone, War drum Hard mode, spend 3 talent points.
 - RUN 2 s5: One moved or new building can wall you in or block doors. Take it down if go says no way. Build workshops next to Handcart, Storehouse in front, take them down when the road is bought, or they eat your stock.
 - RUN 2 s5: Capstone Roots and Teeth needs Sallow Fen as Druid with Entangle and the Mire Mother Rooted at death. Play floor 28 turn by turn with F Auto off, since fight did not earn it.
+- RUN 3: at level 70. Ashen Bastion is farm-safe with Mend, Guardian Spirit, Arcane Blast, Catch Breath, Magic Missile (Warrior, Priest, Mage, talents Mage first, Thick Skin). Iron Strike barely dents knights.
+- RUN 3: Causeway is built, Sallow Fen is open. First try fell to a Drowned on floor 14 of 28. Try smith gear (Health), more talents, meals. Repeat is On.
+- RUN 3: after ordering from the smith, check items and wear it yourself, or Sell all can sell it.
+- RUN 3: Signal bell Repeat is huge, and Storehouses facing workshops plus Handcart keep supplies flowing. Fitter needs Steel and Ingots.
