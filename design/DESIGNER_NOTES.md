@@ -3377,3 +3377,11 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **Fishing leaked gold.** A Sallow Fen run was worth about 90 catches and 6,000 gold in rare fish, because spots
   rolled once per floor and long dungeons never thinned them. They scale like the rest of the loot now, so a
   run has five or six spots. Worth remembering for anything else that rolls per floor.
+- **He finished again: 24.6 hours against 28.2, 336 runs against 409, 12 falls against 29.** Eleven of those
+  falls came in the first two hours. The lead peaked at five hours around Cinderdeep and mostly went into supply bills.
+  He got to Frostfang Pass slightly later than last time, and was 3.6 hours ahead at the end.
+  Two things muddy it: the first game started on a smaller model, and the game was being fixed all the way through both.
+- **The second game was safer than it was fun at the end.** From session 3 on he idled everything first try, bar one
+  fall on floor 39 of the Deepvault, and that fall was one of his favorite bits. Late dungeons are gated by supplies,
+  so by the time you've farmed the road you're strong enough to idle what's at the end of it.
+- **Trials say why they didn't count.** The boss ones are easy to miss once you hit hard, because the boss dies before you've set it up.

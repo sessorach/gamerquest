@@ -2,7 +2,7 @@
 // markAway(s) when the first run sets out, tallyAway(a, run, kind) as each one ends, awayLines(s, a) for the summary.
 import { D } from './data.js';
 import { levelFor } from './game.js';
-import { itemName, workshopState } from './factory.js';
+import { itemName, workshopState, heldBack } from './factory.js';
 import { defOf } from './buildings.js';
 
 export const markAway = s => ({ gold: s.gold, xp: s.totalXp, sup: { ...s.supplies }, runs: 0, clears: 0, falls: 0, items: 0, where: {} });
@@ -13,11 +13,12 @@ export function tallyAway(a, r, kind) {
 }
 const num = n => n.toLocaleString('en'), and = l => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
 // Workshops that aren't getting anything done, and why.
-export function stuckShops(s) {
+// (With busy, only the ones that need something from you, not the ones your Handcart is saving for.)
+export function stuckShops(s, busy = false) {
   const by = {};
   for (const b of s.buildings || []) {
     if (!defOf(b.id)?.converts) continue;
-    const w = workshopState(s, b), why = w.state === 'full' ? 'full' : w.state === 'short' ? `out of ${and(Object.keys(w.need).map(k => itemName(k, 2)))}` : null;
+    const w = workshopState(s, b), held = w.state === 'short' && heldBack(s, b), why = w.state === 'full' ? 'full' : held ? (busy ? null : held) : w.state === 'short' ? `out of ${and(Object.keys(w.need).map(k => itemName(k, 2)))}` : null;
     if (why) { const t = `${defOf(b.id).name} (${why})`; by[t] = (by[t] || 0) + 1; }
   }
   return Object.entries(by).map(([t, n]) => (n > 1 ? `${n} × ${t}` : t));

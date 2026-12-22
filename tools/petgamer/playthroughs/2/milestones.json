@@ -37,5 +37,13 @@
   {"what":"clear fen","hours":9.5,"runs":183,"level":73,"falls":11},
   {"what":"upgrade wayspire","hours":11.4,"runs":203,"level":78,"falls":11},
   {"what":"clear spire","hours":11.4,"runs":204,"level":78,"falls":11},
-  {"what":"level 80","hours":13,"runs":224,"level":84,"falls":11}
+  {"what":"level 80","hours":13,"runs":224,"level":84,"falls":11},
+  {"what":"level 90","hours":16.4,"runs":274,"level":90,"falls":11},
+  {"what":"upgrade wayfrost","hours":16.4,"runs":274,"level":90,"falls":11},
+  {"what":"clear frostfang","hours":17.5,"runs":284,"level":90,"falls":11},
+  {"what":"upgrade wayvault","hours":19.6,"runs":304,"level":93,"falls":11},
+  {"what":"clear deepvault","hours":21.3,"runs":315,"level":93,"falls":12},
+  {"what":"level 100","hours":24.4,"runs":335,"level":100,"falls":12},
+  {"what":"upgrade waygate","hours":24.4,"runs":335,"level":100,"falls":12},
+  {"what":"clear gate","hours":24.6,"runs":336,"level":100,"falls":12}
 ]

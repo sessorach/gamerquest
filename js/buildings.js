@@ -147,6 +147,23 @@ function reachable(s, nx, ny, skip, newId) {
   return wants.every(touch) && mine.every(corner);
 }
 
+// Standing at (x, y) with no way back to the road? The nearest tile that has one, or null if you're fine.
+// (The checks above leave small pockets alone, and you can be standing in one.)
+export function wayOut(s, x, y) {
+  const w = W(), h = H(), { seen } = flood(s, built(s)), T = town();
+  if (x < 0 || y < 0 || x >= w || y >= h || seen[y * w + x]) return null;
+  const q = [[x, y]], been = new Set([y * w + x]), solid = (ax, ay) => 'T#~w'.includes(rowsFor(s)[ay][ax]) || fixedBlocks().has(`${ax},${ay}`) || built(s).some(b => b.x === ax && b.y === ay);
+  for (let i = 0; i < q.length; i++) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { // you walk diagonally too
+    const ax = q[i][0] + dx, ay = q[i][1] + dy, k = ay * w + ax;
+    if (ax < 0 || ay < 0 || ax >= w || ay >= h || been.has(k)) continue;
+    if (seen[k]) return null;
+    been.add(k); if (!solid(ax, ay)) q.push([ax, ay]);
+  }
+  let best = null, far = Infinity;
+  for (let ay = 0; ay < h; ay++) for (let ax = 0; ax < w; ax++) { const d = Math.max(Math.abs(ax - x), Math.abs(ay - y)) + (Math.abs(ax - x) + Math.abs(ay - y)) / 99; if (seen[ay * w + ax] && d < far && !(ax === T.start[0] && ay === T.start[1] && far < Infinity)) { best = { x: ax, y: ay }; far = d; } }
+  return best;
+}
+
 // ---- how hard a building works ----
 
 // What's next to (x, y): buildings (not 'skip') and the town's own places.

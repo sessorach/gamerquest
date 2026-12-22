@@ -139,3 +139,6 @@ In the order you'll need it.
 - RUN 2 s4: Causeway and Stair irons done, Fen and Galecrown Spire cleared first try on Idle (Mend, Guardian Spirit, Iron Strike, Catch Breath, Firebolt). Level 84. Repeat is On, idle the Spire.
 - RUN 2 s4: Next is Sledge and furs (400 Stormglass, 45 Lenses, 45 Bricks, 50000g). Lenses need a Glassblower with Wild Herbs from a Crop Plot. Stormglass and Bricks nearly done.
 - RUN 2 s4: Handcart must be orthogonally beside each workshop, its panel lists them. Leave a walking gap or you cannot enter a building. Take down spare Sawmills for a refund.
+- RUN 2 s5: GAME WON. Hollow Gate cleared first try on idle at level 100 with Mend, Guardian Spirit, Iron Strike, Catch Breath, Call Wolf and Druid slot 3. Left: Druid capstone, War drum Hard mode, spend 3 talent points.
+- RUN 2 s5: One moved or new building can wall you in or block doors. Take it down if go says no way. Build workshops next to Handcart, Storehouse in front, take them down when the road is bought, or they eat your stock.
+- RUN 2 s5: Capstone Roots and Teeth needs Sallow Fen as Druid with Entangle and the Mire Mother Rooted at death. Play floor 28 turn by turn with F Auto off, since fight did not earn it.

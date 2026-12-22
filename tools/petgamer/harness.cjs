@@ -147,7 +147,7 @@ if (a0 !== 'serve') {
     if (verb === 'enter') {
       if (await p.evaluate(() => !!GQ.G.run && !GQ.G.run.over)) return '!You are already in a dungeon.';
       if (!await p.evaluate(() => !!document.querySelector('#modal .place.dungeons'))) { const e = await act('go dungeons'); if (e) return e; }
-      const e = await p.evaluate(async n => { PT.away ||= await import('./js/away.js'); PT.awayMark = PT.away.markAway(GQ.G.save); const d = [...document.querySelectorAll('#modal .dungeon')].find(x => x.innerText.toLowerCase().includes(n.toLowerCase())), b = d && [...d.querySelectorAll('button')].find(x => /set out/i.test(x.innerText)); if (!d) return '!No dungeon is called that.'; if (!b || b.disabled) return '!You can\'t go there yet.'; b.click(); return ''; }, arg); if (e) return e;
+      const e = await p.evaluate(async n => { const d = [...document.querySelectorAll('#modal .dungeon')].find(x => x.innerText.toLowerCase().includes(n.toLowerCase())), b = d && [...d.querySelectorAll('button')].find(x => /set out/i.test(x.innerText)); if (!d) return '!No dungeon is called that.'; if (!b || b.disabled) return '!You can\'t go there yet.'; b.click(); return ''; }, arg); if (e) return e;
       const inside = await p.waitForFunction(() => GQ.G.run && !GQ.G.run.over, null, { timeout: 4000 }).catch(() => 0); await p.waitForTimeout(500);
       return inside ? '' : '!Set out was pressed, but you are not in a dungeon yet. Look at the screen: it may be asking you something.';
     }
@@ -259,6 +259,7 @@ if (a0 !== 'serve') {
         if (++did > 16) { notes.push('(Only the first 16 actions in a call are played. The rest were skipped, so send them again.)'); break; }
         if (halted && !/^say\b/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;
+        if (f && !f.in) await p.evaluate(async () => { if (!GQ.G.save) return; PT.away ||= await import('./js/away.js'); PT.awayMark = PT.away.markAway(GQ.G.save); });
         const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));
         const note = out ? `!You've had your ${runCap} runs for this session. Tidy up in town if you like, then write your report.` : await act(a);
         if (note) notes.push(note.replace(/^!/, ''));

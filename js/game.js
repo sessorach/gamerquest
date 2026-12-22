@@ -1092,7 +1092,7 @@ function kill(m) {
       r.items.push({ x: m.x, y: m.y, quest: g.item, name: g.itemName });
   }
   if (m.def.boss) {
-    r.bossBurning = !!(m.burn || m.burnedDown);
+    r.bossName = the(m); r.bossBurning = !!(m.burn || m.burnedDown);
     r.bossSpell = !!m.lastSpell;
     r.bossRooted = !!m.root;
     // How the newer classes' trials check the boss's last moment.
@@ -1746,6 +1746,19 @@ function endTurn() {
   return true;
 }
 
+// Why a clear doesn't count for a trial, or '' if it does.
+const TRIALS = [
+  ['noPotions', r => !r.potionsUsed, () => 'you drank a potion'], ['noManaPotions', r => !r.manaPotions, () => 'you drank a Mana Potion'],
+  ['aboveHalf', r => !r.lowHp, () => 'you dropped below half Health'], ['noRepeat', r => !r.repeated, () => 'you used the same ability twice in a row'],
+  ['bossBurning', r => r.bossBurning, b => `${b} wasn't Burning at the end`], ['bossRooted', r => r.bossRooted, b => `${b} wasn't Rooted at the end`],
+  ['bossSpell', r => r.bossSpell, b => `it wasn't a spell that finished off ${b}`], ['bossClose', r => r.bossClose, b => `you weren't next to ${b} at the end`],
+  ['bossFar', r => r.bossFar, b => `you were too close to ${b} at the end`], ['bossGuarded', r => r.bossGuarded, () => 'you had no Guard left at the end'],
+  ['bossAllies', (r, n) => (r.bossAllies || 0) >= n, (b, r, n) => `you had ${r.bossAllies || 0} of ${n} summons standing at the end`]];
+export function trialMiss(r, q) {
+  const t = TRIALS.find(([k, met]) => q.goal[k] && !met(r, q.goal[k]));
+  return t ? t[2](r.bossName || 'the boss', r, q.goal[t[0]]) : '';
+}
+
 // ---- the Druid: roots, summons, thorns and brush ----
 function root(m, n) {
   m.root = Math.max(m.root || 0, n); wake(m);
@@ -2089,10 +2102,8 @@ export function endRun(kind) {
         const g = q.goal;
         if (s.quests[id] !== 'active' || r.readied.includes(id) || g.type !== 'clear' || g.dungeon !== r.dungeonId) continue;
         if (q.needs && !s.active.includes(q.needs.class)) continue;
-        if ((g.noPotions && r.potionsUsed) || (g.bossBurning && !r.bossBurning) || (g.bossSpell && !r.bossSpell) || (g.aboveHalf && r.lowHp) || (g.bossRooted && !r.bossRooted)) continue;
-        if ((g.bossClose && !r.bossClose) || (g.bossFar && !r.bossFar) || (g.bossGuarded && !r.bossGuarded) || (g.bossAllies && (r.bossAllies || 0) < g.bossAllies)
-          || (g.noRepeat && r.repeated) || (g.noManaPotions && r.manaPotions)) continue;
-        questDone(id);
+        const miss = trialMiss(r, q);
+        if (miss) (r.missed ||= []).push(`${q.name} doesn't count this time: ${miss}.`); else questDone(id);
       }
       for (const b of s.bounties || []) if (b.taken && b.kind === 'clear' && b.dungeon === r.dungeonId) claim(bountyReward(b), b.name);
     }
@@ -2102,6 +2113,7 @@ export function endRun(kind) {
   r.townLines = townTrip(s);
   if (r.wayLine) r.townLines.unshift(r.wayLine);
   if (r.featLines) r.townLines.unshift(...r.featLines);
+  if (r.missed) r.townLines.unshift(...r.missed);
   if (r.petLines) r.townLines.unshift(...r.petLines);
   else if (kind === 'death' && r.strays?.length) r.townLines.unshift(`The stray${r.strays.length > 1 ? 's' : ''} following you bolted when you fell.`);
   // Time in town is counted in floors: every floor you cleared, even on a run that ended badly.

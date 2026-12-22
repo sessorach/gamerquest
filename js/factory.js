@@ -120,6 +120,14 @@ export function roadPart(s, o) {
 export const keepOf = (s, b, k, o = null) => { const v = b.keep?.[k]; return v == null ? (roadPart(s, o) ? 0 : autoKeep(s, k)) : v === 'none' ? Infinity : v; };
 export function setKeep(b, k, v) { if (v === 'auto') { if (b.keep) delete b.keep[k]; } else (b.keep ||= {})[k] = v === 'none' ? v : +v; }
 // The workshops a cart can load, and everything they use.
+// A workshop that's waiting only because its Handcart is leaving you what it needs: what for. Otherwise null.
+export function heldBack(s, o) {
+  const cart = (s.buildings || []).find(b => defOf(b.id).cart && cartShops(s, b).includes(o)), need = Object.entries(workshopState(s, o).need); if (!cart || !need.length) return null;
+  if (!need.every(([k, n]) => have(s, k) >= n)) return null;
+  const ks = need.filter(([k, n]) => have(s, k) - keepOf(s, cart, k, o) < n).map(([k]) => k); if (!ks.length) return null;
+  const r = nextRoad(s), names = ks => ks.map(k => itemName(k, 2)).join(' and '), road = ks.filter(k => cart.keep?.[k] == null && r?.cost[k] > 0);
+  return road.length ? `saving ${names(road)} for the ${r.name}` : `leaving you your ${names(ks)}`;
+}
 export const cartShops = (s, b) => neighbours(s, b).filter(o => defOf(o.id).converts);
 export const cartGoods = (s, b) => [...new Set(cartShops(s, b).flatMap(o => Object.keys(defOf(o.id).converts.in)))];
 const have = (s, k) => (isPotion(k) ? s.potions?.[k] : s.supplies?.[k]) || 0;

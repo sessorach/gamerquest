@@ -7,7 +7,7 @@ import { G, DIRS, gainsFrom, computeStats, levelFor, xpFor, classList, startRun,
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
-import { front as factoryFront, takes, tend, collect, putIn, takeBack, inputCap, workshopState, ship, mark as factoryMark, storeText, itemName, listText, shipPrice, canHold, nextRoad, autoKeep, keepOf, setKeep, cartShops, cartGoods, roadPart } from './factory.js';
+import { front as factoryFront, takes, tend, collect, putIn, takeBack, inputCap, workshopState, ship, mark as factoryMark, storeText, itemName, listText, shipPrice, canHold, heldBack, nextRoad, autoKeep, keepOf, setKeep, cartShops, cartGoods, roadPart } from './factory.js';
 import { markAway, tallyAway, awayLines, stuckShops } from './away.js';
 import { crops, cropOf, ripe, ticksLeft, canSow, sow, harvest, emptyPot, potCount, givesText, choreOn, routeNext, valetSettings, gearRules, ruleLive, ruleNeeds, RULE_RARITIES } from './farm.js';
 
@@ -42,7 +42,7 @@ import { postsOf, postDef, nameOf as postBy, moderate, canAfford as canModerate,
 import { MAX_BLUEPRINTS, canDraft, saveBlueprint, deleteBlueprint, planBlueprint, useBlueprint, shortText, production, stuck } from './blueprints.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt, wander, lastDungeon } from './town.js';
-import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, floorsLeft, aimed as faces, dirOf, reachOf, DIR_NAMES, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
+import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, wayOut, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, floorsLeft, aimed as faces, dirOf, reachOf, DIR_NAMES, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { traderOpen, cart, cartPrice, cartLeft, holdCart, buyCart, crateKinds, cratePrice, cratesLeft, buyCrate, commissionPrice, commissionBonuses, commission, feastPrice, feastRuns, holdFeast, statueSize, nextStatue, buyStatue, carve, hasUp, buyUpstairs } from './gold.js';
 import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename, petName, petColor, rareOf as petRare, messOf as petMess, muckOut as petMuck } from './pets.js';
@@ -85,7 +85,7 @@ function showTown(note = '', spawn = null) {
   G.stats = computeStats(s);
   fixOverlaps(s);
   G.town = makeTown(spawn || G.town?.p, s);
-  G.town.msg = note;
+  G.town.msg = [climbOut(), note].filter(Boolean).join(' ');
   // Someone waiting to meet you (Tobin, after the Warren) says so every time you're home until you go and see them.
   const greeter = G.town.folk.find(f => f.greet && folkMark(f, s) === '!'), by = greeter && G.town.folk.find(f => f !== greeter && Math.abs(f.x - greeter.x) + Math.abs(f.y - greeter.y) === 1);
   if (greeter) G.town.msg = `${note ? note + ' ' : ''}${greeter.name} is waiting${by ? ` next to the ${by.name}` : ''}, with a job for you.`;
@@ -883,7 +883,7 @@ function worksHtml() {
   const status = w.state === 'working' ? `<b class="good">Working.</b> Makes ${esc(listText(c.out))} in ${fl(w.floors)} of dungeon. It has enough for ${w.batches} batch${w.batches === 1 ? '' : 'es'}.`
     : w.state === 'full' ? `<b class="warn">Stopped: it's full.</b> It holds ${D.farm.factory.outCap}. Take some out below${available(s).some(([k]) => k === 'storehouse') ? ', or face it into a Storehouse and it won\'t fill up' : ''}.`
     : w.state === 'stopped' ? '<b class="warn">Stopped.</b> Something next to it is too noisy.'
-    : `<b class="warn">Waiting.</b> It needs ${esc(listText(w.need))}${Object.keys(b.in || {}).some(k => b.in[k] > 0) ? ' more' : ''} to start a batch.`;
+    : `<b class="warn">Waiting.</b> It needs ${esc(listText(w.need))}${Object.keys(b.in || {}).some(k => b.in[k] > 0) ? ' more' : ''} to start a batch.${heldBack(s, b) ? ` Your Handcart is ${esc(heldBack(s, b))}.` : ''}`;
   const t = factoryFront(s, b), tc = t && defOf(t.id).converts, noUse = tc && !Object.keys(c.out).some(k => tc.in[k]);
   // Nothing brings it goods, and you could build what would: worth knowing before a long Idle.
   const feed = available(s).some(([k]) => k === 'hopper') && !(s.buildings || []).some(o => o !== b && (takes(o) && factoryFront(s, o) === b || defOf(o.id).cart && cartShops(s, o).includes(b)));
@@ -2272,7 +2272,7 @@ $('modal').addEventListener('submit', e => {
 // Heading out: a diamond wipe closes over town, then opens on the dungeon.
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let stoppedBefore = []; // workshops already stopped when this run set out
-const enterNow = id => { if (!repeatRuns) away = markAway(G.save); stoppedBefore = stuckShops(G.save); startRun(id); saveRun(); showRun(); }; // no wipe (and the debug handle's version)
+const enterNow = id => { if (!repeatRuns) away = markAway(G.save); stoppedBefore = stuckShops(G.save, true); startRun(id); saveRun(); showRun(); }; // no wipe (and the debug handle's version)
 function enterDungeon(id) {
   const go = () => enterNow(id);
   if (calm()) { go(); return; }
@@ -2906,11 +2906,17 @@ const pctText = w => `${Math.round(w * 100)}%`;
 const partsText = parts => parts.length ? ` (${parts.map(([n, v]) => `${n} ${v > 0 ? '+' : '−'}${Math.round(Math.abs(v) * 100)}%`).join(', ')})` : '';
 const builtOne = uid => (G.save.buildings || []).find(b => b.uid === uid);
 
+// If you've built yourself in, you get over it as you leave build mode.
+function climbOut() {
+  const t = G.town, to = !t.room && wayOut(G.save, t.p.x, t.p.y);
+  if (!to) return '';
+  t.p = to; return 'You\'d built yourself in, so you climbed out.';
+}
 function toggleBuild() {
   const t = G.town;
   t.build = t.build ? null : { sel: null, moving: null, pick: null, at: null };
   if (t.build && !G.save.seen?.build) { G.save.seen = { ...G.save.seen, build: true }; writeSave(G.save); }
-  t.msg = t.build ? 'Build mode. Buildings go on the open grass south of town.' : '';
+  t.msg = t.build ? 'Build mode. Buildings go on the open grass south of town.' : climbOut();
   t.say = null; townWalking = null;
   drawTown();
 }
@@ -3191,7 +3197,7 @@ function showEnd(kind) {
   const go = repeatNext && (!lost || forgiven) && !last;
   const nextId = go ? routeNext(G.save, r.dungeonId) : r.dungeonId;
   const sum = repeatNext && away?.runs > 1 ? awayLines(G.save, away) : null; // from the second run on
-  const stopped = sum ? [] : stuckShops(G.save).filter(t => !stoppedBefore.includes(t));
+  const stopped = sum ? [] : stuckShops(G.save, true).filter(t => !stoppedBefore.includes(t));
   const rare = (r.catches || []).filter(c => D.fishing.catches[c.id]?.kind === 'rare').length;
   const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water${rare ? ` (${rare} for your creel)` : ''}` : ''].filter(Boolean).join(', ');
   $('modal').innerHTML = `<div class="card end">

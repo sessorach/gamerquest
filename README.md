@@ -174,6 +174,10 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Biscuit finished the game a second time,** with his notes from the first. 24.6 hours instead of 28.2, and 12 falls instead of 29. He wrote up [what changed](tools/petgamer/playthroughs/2/scrapbook/second-time.md), and drew [a few pictures](tools/petgamer/playthroughs/2/scrapbook/moments.md).
+- **Trials say why they didn't count.** If the Mire Mother wasn't Rooted at the end, the results card tells you.
+- **You can't get stuck behind your own buildings.** Leave build mode in a spot you've closed off and you climb out.
+- **Workshops say when your Handcart is saving something,** instead of telling you they've run out.
 - **Fishing in long dungeons pays what it used to.** Spots turned up once per floor, so Sallow Fen was handing out about 90 catches a run. It's more like 20 now.
 - **Tap a building to open it,** even if you've walled it in. Build mode has an Open button too.
 - **The Handcart follows the whole chain.** If Tobin's next road wants Fittings, the Smelter making the Ingots for them gets its Ore as well.

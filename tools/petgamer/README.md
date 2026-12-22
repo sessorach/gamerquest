@@ -45,6 +45,10 @@ advice from `scrapbook/start-over.md` on top). Two things about the game changed
 in between: the Handcart exists from the start, which helps him, and Idle no
 longer gets the 15% supply bonus for playing by hand, which costs him.
 
+He finished that one in 24.6 hours, against 28.2, with 12 falls against 29.
+`compare.py playthroughs/1/milestones.json playthroughs/2/milestones.json` has the rest. In session 5 his Fish and rare
+fish were cut to a quarter, to undo a bug that had been paying out too much.
+
 His clock counted Idle at a quarter of its real speed until session 13. Hours
 in earlier diary entries are too high. `milestones.json` has the right ones.
 
