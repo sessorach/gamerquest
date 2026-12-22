@@ -3218,3 +3218,8 @@ The designer's list, all done:
 - **Watch: Idle in the Grove (2026-12-22).** Level 35 with a Warrior, Priest and
   Mage clears it 97% of the time. It's a level 26 to 37 dungeon, so that may be
   safer than "a decent margin or a particularly good build".
+- **Biscuit's sixth session (2026-12-22).** "Next:" names anyone in town with a
+  quest you haven't taken. Losing on the ridge says what got through. Run bonus
+  buildings show their bonus on the tile. The run summary has your lowest
+  Health. Still to think about: potions pile up at home (130 and 110) with
+  nothing to do.

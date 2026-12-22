@@ -1979,6 +1979,7 @@ function monsterAttack(m, shot = false) {
   // The Warrior's Last Stand: once a floor, a killing hit leaves you on 1 Health.
   if (tal().braceStand && r.hp < 1 && !r.once?.laststand) { r.hp = 1; (r.once ||= {}).laststand = 1; log('Last Stand: you stay on your feet with 1 Health.', 'big'); emit(null, 'Last Stand', '#e0a83a'); }
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true;
+  r.minHp = Math.min(r.minHp ?? r.hp, Math.max(0, r.hp)); // for the run's summary
   // Elite powers that act on a hit.
   if (m.def.lifesteal && !(m.healT >= HEAL_TIRES)) { const h = Math.min(m.def.hp - m.hp, Math.ceil(dmg * m.def.lifesteal)); if (h > 0) { m.hp += h; emit(m, `+${h}`, '#7ee07a'); } }
   if (m.def.manaBurn && r.mana >= 1) { const b = Math.min(Math.floor(r.mana), m.def.manaBurn); r.mana -= b; emit(null, `-${b} mana`, '#7fa8ff'); }

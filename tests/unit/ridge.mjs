@@ -22,7 +22,7 @@ const t = sv.newSave(); t.clears = { warren: 1, briarwood: 1, mine: 1 }; t.suppl
 ok(!rg.mapOpen(t, D.ridge.maps[0]) && (rg.ridgeOf(t).bought = { lane: true }) && rg.mapOpen(t, D.ridge.maps[0]) && !rg.levelOpen(t, D.ridge.maps[0], 1), 'Sheep Lane level 1 opens after Greyvein once paid for, level 2 waits');
 ok(rg.buyTower(t, 'archer') && rg.buyTower(t, 'archer') && rg.buyCost(t, 'archer').scrap === 8, 'copies cost the same');
 t.supplies.ingots = 10; ok(rg.upgrade(t, 0) && t.ridge.towers[0].lvl === 1 && t.ridge.towers[1].lvl === 0, 'upgrade is per copy');
-const m0 = D.ridge.maps[0]; const f0 = rg.simulate(t, m0, {}, 0); const res = rg.settle(t, f0); ok(res.held < 5 && !f0.won, 'no towers loses');
+const m0 = D.ridge.maps[0]; const f0 = rg.simulate(t, m0, {}, 0); const res = rg.settle(t, f0); ok(res.held < 5 && !f0.won, 'no towers loses'); ok(Object.values(f0.through).reduce((a, b) => a + b, 0) === f0.leaks, 'and it counts what got through');
 const fake = { map: 'lane', lvl: 0, held: 5, won: true, leaks: 0, earn: 0 }; const r2 = rg.settle(t, fake); console.log(r2);
 ok(t.ridge.best.lane === 0 && t.ridge.clean['lane:0'] && r2.lines.length === 2, 'first hold and clean hold pay bonuses');
 t.clears.grove = 1; ok(rg.levelOpen(t, m0, 1), 'level 2 opens after holding level 1 and clearing the Grove');

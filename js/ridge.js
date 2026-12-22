@@ -181,7 +181,7 @@ export function step(s, f) {
   for (const g of f.gobs) if (g.hp <= 0 && G[g.k].splits) for (const [k, n] of Object.entries(G[g.k].splits)) for (let i = 0; i < n; i++) born.push({ ...spawn(m, f.lvl, k, Math.max(0, g.pos - i * 0.3)), pi: g.pi });
   f.gobs = f.gobs.filter(g => g.hp > 0).concat(born);
   for (const g of f.gobs) { if (g.stun > 0) { g.stun--; continue; } g.pos += G[g.k].speed * 0.5 * (1 - (slow.get(g) || 0)); }
-  for (const g of f.gobs) if (g.pos >= endOf(g)) { g.hp = 0; f.leaks++; f.lives -= G[g.k].lives || (g.k === 'chief' ? 3 : 1); }
+  for (const g of f.gobs) if (g.pos >= endOf(g)) { g.hp = 0; f.leaks++; (f.through ||= {})[g.k] = (f.through[g.k] || 0) + 1; f.lives -= G[g.k].lives || (g.k === 'chief' ? 3 : 1); }
   f.gobs = f.gobs.filter(g => g.hp > 0);
   if (f.lives <= 0) { f.lives = 0; f.done = true; f.won = false; }
   return f;

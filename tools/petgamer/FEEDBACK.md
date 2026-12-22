@@ -96,3 +96,19 @@ Warren at last, escaping with its loot, and how solid the Warrior felt.
 | "The list reorders after every hand-in" | Ignore | Button numbers are the tool's. Its labels are longer now. |
 | "The death screen is clear: I lost the items and gold from the run but kept 153 XP" | Liked | |
 | "Greyvein on idle is my farm now" | Liked | |
+
+## Session 6, 2026-12-22 (level 35 to 37, Grove cleared twice on Idle, first look at the ridge and the fields)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| *(not said, from the log)* Ran the Grove again looking for the Grove Warden, who was in town | Fix, done | "Next:" says who's in town with a job, and the Old oak says so too. |
+| "Level 2 lost twice at the same spot... I'm stuck on what to fix" | Fix, done | It's fair: his five towers win 158 of 250 random layouts, and archers with bolt throwers all 250. A loss now says which goblins got through. |
+| "The descriptions don't say what they boost" (run bonuses) | Fix, done | The bonus is on each tile now. |
+| "I didn't know the arrow meant better until I opened it" | Fix, done | The note was under 104 items. It's above them now. |
+| "I can't tell from the summary how close I got to dying" | Fix, done | The summary has your lowest Health and potions used. |
+| "Build mode got stuck for me" | Tool, done | He can only place things with a command, and it refused while build mode was open. |
+| "3213 gold and nothing to spend it on that's clearly worth it" | Watch | The Signal bell is next, and it needs Planks. |
+| *(not said, from the save)* 130 Health and 110 mana potions at home, 3 to a run | Think about | They pile up with no use. |
+| "This screen is a lot to take in at once" (the ridge) | Think about | |
+| "That's a real goal and I can see the next step, so this is the most fun I've had planning so far" (the Old oak) | Liked | |
+| "Idle cleared the whole Grove, floor 12, 165 kills, and it didn't die... it feels good to watch" | Liked | |

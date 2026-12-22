@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('#title [data-new]');
   await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save);
   const bar = async patch => p.evaluate(async x => { const s = GQ.G.save; Object.assign(s, x); (await import('./js/save.js')).writeSave(s); GQ.showTown(); return document.getElementById('bar').innerText; }, patch);
-  const base = { clears: { warren: 4, briarwood: 1 }, quests: { warren: 'done', workshop: 'done', jobboard: 'done', captain: 'done' }, unlocked: ['warrior', 'mage'], active: ['warrior', 'mage'], totalXp: 9000, xp: { adventurer: 9000, warrior: 4000, mage: 100 } };
+  const base = { clears: { warren: 4, briarwood: 1 }, quests: { warren: 'done', workshop: 'done', jobboard: 'done', captain: 'done', pilgrim: 'done' }, unlocked: ['warrior', 'mage'], active: ['warrior', 'mage'], totalXp: 9000, xp: { adventurer: 9000, warrior: 4000, mage: 100 } };
   let t = await bar({ ...base, upgrades: ['workshop', 'board'], gold: 100, supplies: { timber: 20 } });
   ok(/Next: clear Greyvein Mine/.test(t), 'short of gold: just the dungeon');
   t = await bar({ gold: 590 }); ok(/Next: get Auto with a Trail map.*Then clear Greyvein Mine/.test(t), t.slice(0, 130));
@@ -40,6 +40,7 @@ const { chromium } = require('playwright');
   ok(await p.evaluate(() => { const c = [...document.querySelectorAll("#modal .sitem")]; return c.length === 4 && c.map(x => !!x.querySelector(".better")).join() === "true,true,false,false"; }), "marked and first on the gear stand"); await p.screenshot({ path: process.env.S + "/stand.png" });
   t = await p.evaluate(async () => { const { wear } = await import('./js/gear.js'), s = GQ.G.save; for (const n of ['Iron Chain Shirt', 'Cap']) { const it = s.stash.find(x => x.name === n); s.stash.splice(s.stash.indexOf(it), 1); s.stash.push(...wear(s.equip, it, it.slot)); } GQ.showTown(); return document.getElementById('bar').innerText; });
   ok(!/better gear/.test(t), 'and gone once equipped');
+  t = await p.evaluate(() => { const s = GQ.G.save; delete s.quests.pilgrim; GQ.showTown(); const a = document.getElementById('bar').innerText; s.quests.pilgrim = 'done'; return a; }); ok(/Next: the Pilgrim has a job for you in town\./.test(t), 'someone in town with a job');
   // Something to build, then a tower for an open ridge map.
   t = await p.evaluate(() => { const s = GQ.G.save, u = s.upgrades; s.upgrades = [...new Set([...u, 'workshop', 'board', 'auto', 'autoab', 'potrules', 'forge', 'idle', 'shelves'])]; s.stash = []; s.gold = 5000;
     s.supplies = { scrap: 50, timber: 50, ore: 50 }; s.buildings = []; const say = () => { GQ.showTown(); return document.getElementById('bar').innerText; }; const build = say();

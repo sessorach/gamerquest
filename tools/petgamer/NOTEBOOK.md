@@ -27,3 +27,8 @@
 - Grim Buckler is an offhand, but the Greataxe is two-handed, so wearing it empties the weapon slot. Check items after any offhand swap
 - Gear stand in the cottage lists slots that are empty
 - Greyvein on idle is the farm: about 65 kills and 250 XP a clear, 14 Ore
+- Idle clears Thornwick Grove now (floor 12, 165 kills, no death) with the Hand Axe of Vigor and Mace in the bar.
+- The Old oak (40 Ore, 25 Timber) is the Druid build. Build it before the Card den.
+- Sheep Lane level 2 (Stampede) lost after 3 waves with 5 towers. Try more towers or upgrades before the next try.
+- Greyvein on Idle is 59 kills, floor 5, with light loot. The Grove pays better.
+- Grove Warden quest: kill the Heartrot at the bottom of Thornwick Grove, then report back. Check whether Idle counts as killing it.

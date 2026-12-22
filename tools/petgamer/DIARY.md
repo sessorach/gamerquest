@@ -53,3 +53,12 @@ About 3.1 hours played in all. About 128,000 tokens.
 
 Level 35, Warrior 36. Put the Mage in his third slot. 2,564 gold, 65 Ore.
 About 3.5 hours played in all. About 100,000 tokens.
+
+## Session 6, 2026-12-22
+45 of 90 calls, 3 of 100 runs, all on Idle.
+- Thornwick Grove: cleared twice.
+- Greyvein Mine: cleared.
+
+Level 37. Grew the Old oak, bought five towers and held Sheep Lane level 1.
+Handed in five jobs. 3,474 gold. About 3.8 hours played in all. About 113,000
+tokens.

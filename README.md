@@ -174,6 +174,9 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Clearer next steps.** "Next:" names anyone in town with a job for you, a
+  lost ridge level says what got through, and the run summary shows your lowest
+  Health.
 - **Auto uses your abilities from the start.** Its list fills in from your bar
   once you have the Practice dummy, and it can't get stuck healing for ever.
 - **Talent tabs.** One for each tree, marked when there are points to spend.

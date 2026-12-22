@@ -384,11 +384,15 @@ const gearAtHome = s => { const n = stashUpgrades(s).length; return n ? `equip t
 // A class slot opens with each of the first three dungeons you clear; say so while one's empty and a class could fill it.
 const emptySlot = s => { const c = s.active.length < slotCount(s) && s.unlocked.find(k => !s.active.includes(k)); return c ? `you have an empty class slot. Put the ${D.classes[c].name} in it at the training hall.` : ''; };
 // Nothing built in the fields yet, though you could: name something worth starting with.
-const firstBuild = s => { if (!canBuild() || !hasUpgrade(s, 'auto') || tobinCan(s) || s.buildings?.length) return ''; const id = ['sawmill', 'garden'].find(k => available(s).some(([b]) => b === k) && canAfford(s, k));
+const firstBuild = s => { if (!canBuild() || !hasUpgrade(s, 'auto') || tobinCan(s) || s.buildings?.length) return ''; const id = ['sawmill', 'garden'].find(k => available(s).some(([b]) => b === k) && canAfford(s, k) && (k !== 'garden' || s.potions.health < 20));
   return id ? `you can afford ${an(D.buildings.buildings[id].name)} for your fields, ${id === 'sawmill' ? 'and Tobin will want its Planks later' : 'and it grows Health Potions while you\'re out'}. Press Build.` : ''; };
 // A ridge map open with no towers to put on it.
 const firstTower = s => s.ridge?.bought && !s.ridge.towers.length && Object.keys(D.ridge.towers).some(t => canPayFor(s, D.ridge.towers[t].cost)) ? 'the Old Ridge is open and you can afford a tower. It\'s off the east road.' : '';
-const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && gearAtHome(s), tobinCan(s), firstBuild(s), firstTower(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
+// Someone in town with a quest you haven't taken: it's easy to miss a new face by a new building.
+const folkJob = s => { const f = (G.town?.folk || []).find(f => f.gives && folkMark(f, s) === '!'); if (!f) return '';
+  const by = f.needs && D.town.carpenter.upgrades[f.needs]?.name.toLowerCase();
+  return `${/^(Guard|Hooded|Grove|Wandering|Pilgrim)/.test(f.name) ? 'the ' : ''}${f.name} has a job for you in town${by ? `, by the ${by}` : ''}.`; };
+const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && folkJob(s), !gateShut(s) && gearAtHome(s), tobinCan(s), firstBuild(s), firstTower(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return '';
@@ -1015,8 +1019,8 @@ function homeHtml() {
     gear: () => `<div class="hcols home">
       <div class="hworn">${dollHtml(homeSel, 'hsel')}<h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}</div>
       <div class="hstash">${detailBox(homeDetail())}${tools}
+        ${s.stash.length ? `<p class="muted small" ${ups.size ? '' : 'style="visibility:hidden"'}><span class="good">▲</span> is better than what you\'ve got on.</p>` : ''}
         ${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
-        ${ups.size ? '<p class="muted small"><span class="good">▲</span> is better than what you\'ve got on.</p>' : ''}
         ${s.stash.length > 5 && can('workshop') && !hasUpgrade(s, 'shelves') ? '<p class="muted small">Tobin can build you a loot bucket, for sorting your stash and selling it in bulk.</p>' : ''}</div></div>`,
     // The loot bucket: the sale on the left, where it stays put, and the stash with every filter on the right.
     bucket: () => `<div class="hcols home bucket"><div class="hworn">${bucketSaleHtml()}${bucketDetail()}</div>
@@ -2847,15 +2851,16 @@ function buildBarHtml() {
   const tabs = `<div class="chips tabs bldtabs">${Object.entries(BLD_GROUPS).map(([g, name]) => `<button class="chip ${bldTab === g ? 'on' : ''}" data-bldtab="${g}">${name}${counts[g] ? ` <span class="good">${counts[g]}</span>` : ''}</button>`).join('')}${Object.entries(extra).map(([g, name]) => `<button class="chip ${bldTab === g ? 'on' : ''}" data-bldtab="${g}">${name}${g === 'prod' && nStuck ? ` <span class="warn" title="${nStuck} stuck">!${nStuck}</span>` : ''}</button>`).join('')}</div>`;
   if (bldTab === 'plans') return `${head}${tabs}${blueprintsHtml()}`;
   if (bldTab === 'prod') return `${head}${tabs}${productionHtml()}`;
+  const BLD_SHORT = (k, v) => `+${Math.round(v * 1000) / 10}% ${{ xpFind: 'XP', goldFind: 'gold', supplyFind: 'supplies', magicFind: 'magic finds', crowd: 'monsters', elite: 'elite packs' }[k] || runText(k, v)}`;
   const tile = ([id, d]) => {
     const pic = iconURL(d.sprite, d.color), img = pic ? `<img src="${pic}" alt="">` : `<span class="dot" style="background:${esc(d.color)}"></span>`;
     if (!open.has(id)) return `<button class="bldtile later" disabled>${img}<b>${esc(d.name)}</b><span class="muted">${d.needs && !G.save.upgrades?.includes(d.needs) ? `Needs Tobin's ${esc(D.town.carpenter.upgrades[d.needs]?.name.toLowerCase() || d.needs)}` : `After ${esc(D.dungeons[d.requires]?.name || 'a later dungeon')}`}</span></button>`;
     const n = countOf(s, id), full = atMax(s, id), poor = !canAfford(s, id);
     return `<button class="bldtile ${full || poor ? '' : 'ready'}" data-bldsel="${esc(id)}" ${full || poor ? 'disabled' : ''}>${img}<b>${esc(d.name)}</b>
-      <span class="muted">${full ? `built${d.max > 1 ? ` ${n}/${d.max}` : ''}` : `${esc(costText(costFor(s, id)))}${n && d.max == null ? ` · ${n} up` : ''}`}</span></button>`;
+      <span class="muted">${full ? `built${d.max > 1 ? ` ${n}/${d.max}` : ''}` : `${esc(costText(costFor(s, id)))}${n && d.max == null ? ` · ${n} up` : ''}`}</span>${d.run ? `<span class="muted">${Object.entries(d.run).map(([k, v]) => esc(BLD_SHORT(k, v))).join(', ')}</span>` : ''}</button>`;
   };
   const mine = all.filter(([, d]) => bldGroup(d) === bldTab), now = mine.filter(([id]) => open.has(id)), later = mine.filter(([id]) => !open.has(id));
-  return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. ${tap} one you've built to move it or take it down. The town works each time you come home from a run.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div>
+  return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. ${tap} one you've built to move it or take it down. The town works for every dungeon floor you clear.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div>
     ${tabs}<p class="muted small bldabout">${BLD_ABOUT[bldTab]}</p><div class="bldlist">${now.map(tile).join('')}${later.length ? `<span class="muted small bldmore">+${later.length} more later</span>` : ''}</div>`;
 }
 
@@ -2957,7 +2962,8 @@ function showEnd(kind) {
     ${lost ? `<p>On floor ${r.floor + 1} of ${r.dungeon.floors.length}</p>
     <p>Lost all items and gold found this run</p>
     <p>Kept ${r.xp} experience gained this run</p>` : `<p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
-    <p>Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.</p>`}
+    <p>Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.</p>
+    <p class="muted small">${r.minHp != null ? `Lowest Health: ${r.minHp} of ${G.stats.maxHp}` : 'Never got hit'}${r.potionsUsed ? ` · ${r.potionsUsed} potion${r.potionsUsed > 1 ? 's' : ''} used` : ''}</p>`}
     ${r.salvaged ? `<p class="note">The Salvager broke ${r.salvaged} item${r.salvaged > 1 ? 's' : ''} down for ${esc(supplyName(sup))} on the way in.</p>` : ''}
     ${(r.townLines || []).map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
@@ -3334,6 +3340,7 @@ function ridgeStatus() {
   if (!f.done) return `<p>Wave ${Math.min(f.wave, m.levels[f.lvl].waves.length)} of ${m.levels[f.lvl].waves.length} · Lives ${f.lives} · Got through ${f.leaks}</p>`;
   const res = F.res;
   return `<p class="${f.won ? 'good' : ''}">${f.won ? (f.leaks ? 'Held!' : 'Held, and not one got through!') : `The goblins got into the lanes after ${res.held} wave${res.held === 1 ? '' : 's'}. Try another layout: it costs nothing.`}</p>
+    ${!f.won && f.through ? `<p class="muted">Got through: ${Object.entries(f.through).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} × ${esc(D.ridge.goblins[k].name)}`).join(', ')}.</p>` : ''}
     <p>${Object.keys(res.got).length ? `Paid: ${esc(rgThings(res.got))}.` : 'Nothing held this time.'}</p>${res.lines.map(l => `<p class="good">${esc(l)}</p>`).join('')}`;
 }
 function ridgeDraw() { const b = document.getElementById('rgboard'), st = document.getElementById('rgstatus'); if (b) b.innerHTML = ridgeBoard(); if (st) st.innerHTML = ridgeStatus(); }

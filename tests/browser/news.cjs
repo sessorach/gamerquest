@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
   ok((await p.textContent('#bar')).includes('Next: the Guard Captain'), 'fresh save points at the Guard Captain');
   await p.evaluate(() => { const s = GQ.G.save; s.quests = { ...s.quests, [Object.keys(s.quests || {})[0] || 'x']: 'done' }; });
   await p.evaluate(async () => { const { D } = await import('./js/data.js'); const s = GQ.G.save; s.quests[D.town.gate.opens] = 'done'; s.clears = { warren: 1 }; GQ.showTown(); });
-  ok((await p.textContent('#bar')).includes('Next: clear The Briarwood'), 'then the next dungeon: ' + (await p.textContent('#bar')).slice(0, 80));
+  ok((await p.textContent('#bar')).includes('Next: Tobin has a job for you in town. Then clear The Briarwood'), 'then the next dungeon: ' + (await p.textContent('#bar')).slice(0, 80));
   await p.evaluate(() => { const s = GQ.G.save; s.upgrades = [...(s.upgrades || []), 'board', 'rod']; GQ.showTown(); }); await p.waitForTimeout(300);
   ok((await p.textContent('#banner')).includes('New: Job board'), 'job board banner');
   await p.waitForTimeout(5000);

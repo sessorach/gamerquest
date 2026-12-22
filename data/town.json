@@ -1217,7 +1217,7 @@
         "passive": {
           "dodge": 0.02
         },
-        "desc": "Bring the old oak back to life. The Grove Warden comes to see it, and has a job for you in Thornwick Grove.",
+        "desc": "Bring the old oak back to life. The Grove Warden comes to town to see it. Talk to her there about a job in Thornwick Grove, and a new class.",
         "group": "landmark"
       },
       "grove2": {
