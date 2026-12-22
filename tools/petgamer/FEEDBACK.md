@@ -15,3 +15,30 @@ designer. **Ignore**: the pet's own mistake, or the text version's fault.
 | The name box and looks did nothing | Ignore | Never pressed Save, and the text version didn't show the pick. It does now. |
 | "Drank a Health Potion twice" | Ignore | Pressed the key twice. |
 | Died with no warning | Ignore | It was warned at 9 Health and chose to keep fighting. |
+
+## Session 1, 2026-12-22 (level 4 to 19; every remark is in `remarks/`)
+
+"Checked" says what the log or the code showed. Nothing here is changed yet.
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| "Where's the Idle or Auto option, since I want the game to play itself" | Fix | It never opened Tobin's workshop. It could have paid for the Trail map (4 Timber, 300 gold) with its 20 Timber and 590 gold. Tobin says to come by when you want something built, and a Build button appears at the same moment, so it pressed that, twice. The "Next:" line only ever said which dungeon to clear. |
+| "I can't tell if the press swapped anything" (Magic Missile onto a full bar) | Fix | Nothing happens and nothing says why. It played the rest of the session without the Mage. |
+| "The Maul went too even though the summary didn't list it" | Fix | True. Gear found and equipped on the same run is lost but isn't listed or counted. |
+| *(not said, from the log)* "You pick up a Escape Scroll." | Fix | Should be "an". |
+| "The bag won't tell me what's armour and what's junk", "I'd like to know which piece is best" | Think about | It took level 1 to 8 gear into Greyvein (level 16+), with no helmet or amulet, and left better pieces in a stash of 42. Probably why it fell. It reads a text list, so it doesn't see the comparison players get. |
+| "The storage category doesn't open" | Think about | It did open, but had nothing to build yet, only "+8 more later". It was after the Storage chest, which is Tobin's. |
+| "The Escape Scroll can't be read with enemies in sight, a problem I didn't know about" | Think about | True until Escape Artist. It never tried the scroll there, only read the talent. |
+| "The talent text is a wall", "I have no idea which talent is worth points" | Think about | It sees the page as one block of text, so worse for it than for a player. |
+| "The '3 skull' marker on Catch Breath is a mystery to me" | Think about | It's kills left until it's ready again. The tooltip says so, the button doesn't. |
+| "The 'paid once there's a job board' line keeps coming up" | Think about | New wording from the last session. It understood it, and the wait annoyed it. |
+| "The Bandit Captain is still showing as ready to hand in" | Think about | It said "Handed in", under a "Ready to hand in" heading. |
+| "Healing is too slow for the damage I'm taking" (Greyvein floor 2) | Think about | One dungeon taking a few tries is intended, and its gear was poor. Watch it next time. |
+| "The buckler knocked the Hand Axe off my hand" | Ignore | The tool's `wear` had put the axe in the off hand. Fixed in the tool. |
+| "The Hardy press failed quietly" | Ignore | It worked. |
+| "I had no warning to leave" | Ignore | Stopped at 19 of 51 Health and chose to fight on. |
+| "Button numbers change on every screen" | Ignore | Only true of the text version. |
+| "Screen is mixed up", "a mystery how I got here", "no Chief" | Ignore | It lost track inside its own long chains. `fight` had killed the Chief. |
+
+**It liked:** the lost-items list, the job board's hand-ins, clearing the
+Warren at last, escaping with its loot, and how solid the Warrior felt.

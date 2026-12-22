@@ -138,7 +138,7 @@ if (a0 !== 'serve') {
       const G = GQ.G, s = G.save, r = G.run && !G.run.over ? G.run : null, list = r ? r.bag : s.stash, say = it => `${it.name} (${it.rarity}, level ${it.ilvl}, ${it.slot}): ${PT.gear.itemLines(it).join(', ')}`;
       if (verb === 'items') return `ON YOU: ${Object.entries(s.equip).filter(([, it]) => it).map(([k, it]) => `[${k}] ${say(it)}`).join(' | ') || 'nothing, bare hands'}\n${r ? 'IN YOUR BAG' : 'IN YOUR STASH'}: ${list.slice(-14).map(say).join(' | ') || 'nothing'}${list.length > 14 ? ` (and ${list.length - 14} older)` : ''}`;
       const it = [...list].reverse().find(x => x.name.toLowerCase().includes(n.toLowerCase())); if (!it) return `!You have no "${n}" to equip.`;
-      const free = PT.gear.slotsFor(it).find(k => !s.equip[k]) || it.slot, was = s.equip[free]?.name;
+      const free = PT.gear.slotsFor(it).find(k => !s.equip[k] && !(k === 'offhand' && it.slot === 'weapon' && PT.gear.twoHanded(s.equip.weapon))) || it.slot, was = s.equip[free]?.name;
       if (r) PT.g.equipFromBag(it.uid, free); else { s.stash.splice(s.stash.indexOf(it), 1); s.stash.push(...PT.gear.wear(s.equip, it, free)); G.stats = PT.g.computeStats(s); PT.sv.writeSave(s); GQ.drawTown(); }
       (s.seen ||= {}).bag = 1; return `You equip ${it.name}${was ? ` instead of ${was}` : ''}.`;
     }, [verb, arg]);
@@ -188,14 +188,15 @@ if (a0 !== 'serve') {
   let busy = Promise.resolve();
   http.createServer((q, res) => { let c = ''; q.on('data', d => c += d); q.on('end', () => { busy = busy.then(async () => {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
-    n++; const notes = []; let t;
+    n++; let halted = false; const notes = []; let t;
     try {
       for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|wait|say|fight|idle)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean).slice(0, 10)) {
+        if (halted && !/^say\b/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;
         const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));
         const note = out ? `!You've had your ${runCap} runs for this session. Tidy up in town if you like, then write your report.` : await act(a);
         if (note) notes.push(note.replace(/^!/, ''));
-        if (note?.[0] === '!') { notes.push('(Stopped there; any later actions in this call were skipped.)'); break; }
+        if (note?.[0] === '!') { notes.push('(Stopped there; any later actions in this call were skipped, but remarks are kept.)'); halted = true; }
       }
       t = [...notes, await look()].join('\n'); await keep();
     } catch (e) { t = [...notes, 'The tool hiccuped: ' + String(e.message).slice(0, 150)].join('\n'); }
