@@ -812,3 +812,28 @@ they're short of.
 
 Before: the workshop came in 42% of saves before the Grove, and Idle in none
 without going back to the Warren for Scrap.
+
+## Late dungeons: `tough` (2026-12-22)
+
+How often Idle clears a dungeon at the top of its level range. "Ordinary" is six bot characters (Warrior/Mage/Priest,
+Warrior/Rogue/Priest and Warrior/Mage/Rogue, two of each, no smith orders and no town bonuses), 6 to 8 runs each, with
+the gear they had on leaving that dungeon (arriving, for the Gate). Biscuit's are real saves from both playthroughs, 24 to 40 runs each.
+
+| dungeon | Health, damage | ordinary before | ordinary now | five levels up | Biscuit before | Biscuit now |
+|---|---|---|---|---|---|---|
+| Sallow Fen (72) | x1.1, x1.2 | 94% | 83% | 100% | 80-83% | 46-63% |
+| Frostfang Pass (87) | x1.05, x1.15 | 94% | 83% | 91% | 100% | 100%, lowest Health 76% to 71% |
+| The Deepvault (95) | x1.1, x1.3 | 98% | 81% | 100% | 98-100% | 42% at 93, 100% at 95 |
+| The Hollow Gate (100) | x1.1, x1.25 | 87% | 52% | - | 98-100% | 100%, lowest Health about 65% to 36% |
+
+- With the gear they arrive with, ordinary characters clear the Deepvault at level 92 16% of the time (64% before).
+- Rejected: Deepvault x1.1, x1.45 and Gate x1.15, x1.5. Ordinary builds cleared that Gate 14% of the time at the
+  level cap, and the career bot couldn't get past it in 30 tries.
+- Strong builds are the ones whose Guard and healing keep coming back. One rank of Martyr moved one of Biscuit's
+  characters from 4% to 63% in the Spire at level 80.
+- **The Gate is a build problem, not a wall.** The career bot puts every talent point in Warrior, and plays the first
+  tries by hand, badly. Three of its four characters with a Priest never got past the Gate in 34 tries (one of four
+  before). Moving 13 of two of those characters' 31 points to Priest (Greater Mend, Renewal, Devotion, Deep Mend, Martyr) took them
+  from 0-10% to 96-100% on Idle, same gear, same level. Resetting talents is free.
+- Whole careers got about 20% longer in runs for the bot (248 to 301, 303 to 341, 171 to 204).
+- `DUMP=path/name` in tools/bot.mjs saves each character as they arrive at each dungeon, to replay a fight from there.

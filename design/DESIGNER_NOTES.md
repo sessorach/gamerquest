@@ -3385,3 +3385,20 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
   fall on floor 39 of the Deepvault, and that fall was one of his favorite bits. Late dungeons are gated by supplies,
   so by the time you've farmed the road you're strong enough to idle what's at the end of it.
 - **Trials say why they didn't count.** The boss ones are easy to miss once you hit hard, because the boss dies before you've set it up.
+
+## Late dungeons, and the last boss (2026-12-22)
+
+- **Idle stops at the last boss the first time.** Biscuit asked for it after both games, and the designer said
+  "have it stop at the final boss for the first time". Idle takes the stairs down to the Patron's floor and stops
+  there, rested, before anything's awake. F won't start it again in Idle mode. Holding Auto (Mode on On) still
+  works. Once the Hollow Gate's been cleared, Idle does the whole thing. (`bossIsYours` in js/auto.js)
+- **The late dungeons hit harder.** The designer asked whether the last handful needed it, and what the logs showed.
+  They did: from the Ashen Bastion on, Biscuit idled nearly everything on his first try, at the dungeon's own level.
+  The rule was always that Idle should only be safe well above it.
+- **Stats, not more monsters.** More monsters means more XP, gear and supplies per run, so the dungeon pays better as it
+  gets harder, and the pacing moves. Each late dungeon has `tough` in data/dungeons.json instead: [Health, damage].
+  XP and loot don't change. Damage does most of the work, because more Health only makes fights longer.
+- **Ordinary builds set the numbers, not Biscuit's.** The first pick (Gate 1.15 and 1.5) gave Biscuit's characters
+  a fair fight and walled everyone else out: 14% on Idle at level 100. The table's in BALANCE_BASELINE.md.
+- **The Bastion and the Spire didn't change.** A character arriving at either still loses more often than not.
+- **The Hollow Gate has the smallest margin** because level 100 is the cap. Nobody can out-level it, only out-gear it.

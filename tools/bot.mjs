@@ -398,6 +398,9 @@ if (process.env.CAREER) {
         const d = order[i], next = order[i + 1], prev = order.slice(0, i).filter(x => G.save.clears[x]).at(-1);
         const ps = (PS[d] ||= { runs: [], hand: [], farmPrev: [], farmHere: [], idleDeaths: 0, idleRuns: 0, arrive: [], leave: [], stuck: 0, secs: [], toolkit: 0 });
         ps.arrive.push(g.levelFor(G.save.totalXp || 0));
+        // DUMP=path/name: the character as they arrive at each dungeon, saved the way the browser saves, to replay a fight from there.
+        if (process.env.DUMP) { fillSlots(); prep(); const list = barIds(g.computeStats(G.save)); fs.writeFileSync(`${process.env.DUMP}-${c + 1}-${d}.json`, JSON.stringify({ 'gamerquest-slot-1': JSON.stringify({ ...G.save, bar: list, autoAbilities: list, autoSeen: list, autoConds: IDLECONDS }) })); }
+        if (d === process.env.UPTO) break;
         probe(d, 'new');
         let runs = 0, hand = 0, fp = 0, fh = 0, secs = 0;
         // Real time: turns at HANDTPS by hand (holding Auto) or IDLETPS on Idle, plus time in town between runs.

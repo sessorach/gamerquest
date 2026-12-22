@@ -135,7 +135,7 @@
   },
   "fen": {
     "name": "Sallow Fen",
-    "levels": [59, 72], "jobXp": 8.328, "questXp": 39.658,
+    "levels": [59, 72], "tough": [1.1, 1.2], "jobXp": 8.328, "questXp": 39.658,
     "length": 28, "xp": 0.9953,
     "supplyRate": 0.32,
     "potionRate": 0.3,
@@ -181,7 +181,7 @@
   },
   "frostfang": {
     "name": "Frostfang Pass",
-    "levels": [77, 87], "jobXp": 11.138, "questXp": 74.256,
+    "levels": [77, 87], "tough": [1.05, 1.15], "jobXp": 11.138, "questXp": 74.256,
     "length": 36, "xp": 0.7109,
     "supplyRate": 0.27,
     "potionRate": 0.3,
@@ -206,7 +206,7 @@
   },
   "deepvault": {
     "name": "The Deepvault",
-    "levels": [85, 95], "jobXp": 28.091, "questXp": 244.27,
+    "levels": [85, 95], "tough": [1.1, 1.3], "jobXp": 28.091, "questXp": 244.27,
     "length": 40, "xp": 1.3093,
     "supplyRate": 0.26,
     "goldRate": 2,
@@ -233,7 +233,7 @@
   },
   "gate": {
     "name": "The Hollow Gate",
-    "levels": [92, 100], "jobXp": 81.49, "questXp": 465.657,
+    "levels": [92, 100], "tough": [1.1, 1.25], "jobXp": 81.49, "questXp": 465.657,
     "length": 40, "xp": 2.9899,
     "supplyRate": 0.3,
     "potionRate": 0.3,

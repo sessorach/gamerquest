@@ -1304,7 +1304,8 @@ function guideHtml() {
       `Hold <kbd>F</kbd>, or the Auto button, and the game plays for you until you let go. It fights whatever it can see, explores, picks things up and heads for the stairs once the floor is done.`,
       `With the waymarkers built, switch Mode to Idle on the Auto row above your bar. Then one tap plays the whole dungeon, stairs and the way home included, until you fall or press a key. With the signal bell you can turn Repeat on too, and Idle goes straight back in after every clear.`,
       `Left alone, Auto only swings your weapon. The practice dummy has it use the abilities on your bar too, in an order you can change, and the tactics board adds conditions to each one, like only under half Health. With the potion belt, you choose when it drinks and when it reads an Escape Scroll. All of these settings are in the Menu, and the Auto row has the quick ones.`,
-      `How safe Idle is depends on your level. Monsters above you hit harder and take longer to kill, so idling a dungeon you've only just cleared is a gamble. Once you're ${T.idleSafe ?? 5} levels past its top, you're safe there.`])
+      `How safe Idle is depends on your level. Monsters above you hit harder and take longer to kill, so idling a dungeon you've only just cleared is a gamble. Once you're ${T.idleSafe ?? 5} levels past its top, you're usually safe there. Some of the late dungeons are tougher than their level suggests, so your gear and talents count for a lot there.`,
+      `Idle leaves one fight to you. The first time you get to the bottom of the ${D.dungeons.gate.name}, it stops when it reaches the boss's floor.`])
     + sec('Health and mana', [
       `Health doesn't come back while you stand around. Each flight of stairs gives back ${pct(T.stairsHeal)} of your Health and ${pct(T.stairsMana)} of your mana, the Pilgrim's shrine fills both, and the rest comes from potions, heals and a few talents.`,
       `Engine classes make mana. A Warrior gets it from being hit, a Rogue from killing things up close, and an Esotericist from using abilities it hasn't used lately. Staves and a few abilities give a little too. Waiting never does.`,
@@ -2813,6 +2814,10 @@ function autoLoop() {
       const portal = c.portal ? 'Go home' : 'Descend';
       if (c.stop === 'explored') log(`This floor's explored. ${touchy ? `Tap ${portal}` : 'Press Enter'} to ${c.portal ? 'go home' : 'go down'}.`);
       else if (c.stop === 'nothing') log('Nothing left to explore on this floor.');
+      else if (c.stop === 'boss') {
+        log("The Patron's on this floor, and Idle won't fight this one for you. The first time, it's yours. Set Mode to On if you want Auto's help.", 'big');
+        sfx('chime');
+      }
       draw(); autoStop(); return;
     }
     // An action the game turns down takes no turn, so trying it again would go

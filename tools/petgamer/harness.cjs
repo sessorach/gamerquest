@@ -217,6 +217,7 @@ if (a0 !== 'serve') {
           if (!idle && low && foes && !PT.warned) { PT.warned = 1; return `!You stop: Health is low (${r.hp} of ${G.stats.maxHp}), no Health Potions left, enemies in sight. "fight" again carries on.${found()}`; }
           if (!low) PT.warned = 0;
           const c = PT.a.autoChoice(o, ids, conds, idle);
+          if (c.stop === 'boss') return `Idle stops here: the Patron is on this floor, and the first time you have to fight them yourself (by hand, or with "fight"). Floor ${r.floor + 1}, ${r.hp} of ${G.stats.maxHp} Health.`;
           if (c.stop) return c.stop === 'explored' ? `Floor explored, ${r.kills - k0} kills${drank ? `, ${drank} Health Potion${drank > 1 ? 's' : ''} drunk` : ''}${mana ? `, ${mana} Mana Potion${mana > 1 ? 's' : ''} drunk` : ''}. You stand on the ${c.portal ? 'way home' : 'stairs'} (key Enter uses it).${found()}` : `!You see nothing left to do on this floor. (${c.stop})`;
           PT.secs = (PT.secs || 0) + (idle ? 0.07 : 0.25 * (has('auto') ? 1.3 : 2.2)); /* the game's own Idle takes about 14 turns a second */ r.acts = (r.acts || 0) + 1; if (idle) r.autoActs = (r.autoActs || 0) + 1;
           const step = st => st === 'enter' ? g.interact() : Array.isArray(st) && g.move(st[0], st[1]);

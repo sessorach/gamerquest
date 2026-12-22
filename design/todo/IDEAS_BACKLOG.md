@@ -280,7 +280,10 @@ Extensions of being mayor. Not to start until the ridge and mayor systems settle
 - **Sell spare rare fish in bulk.** The creel sells one at a time. An unlock that sells everything but the
   heaviest of each kind would suit anyone who idles Sallow Fen a lot. Could come with the Keepnet.
 - **From Biscuit's second review** (tools/petgamer/playthroughs/2/scrapbook/second-time.md):
-  - Stop Idle at the last door for the first clear of the Hollow Gate. He's asked for it after both games. Needs the designer's call.
+  - Staying alive late on depends a lot on the Priest tree, and Martyr most of all (one rank: 4% to 63% on Idle in the Spire).
+    Worth giving the other trees something as good, or trimming Martyr. And after a few falls in one dungeon, the
+    results card could mention that talents are free to move. (From tuning the late dungeons, 2026-12-22)
+  - ~~Stop Idle at the last door for the first clear of the Hollow Gate.~~ Done 2026-12-22: it stops on the Patron's floor.
   - "One button for the field." We don't do collect-all buttons, so the answer's probably pointing people at Threshers
     sooner. He planted and picked eight Crop Plots by hand at level 90 without building one.
   - A new wrinkle with each late road, not only bigger numbers. "The Causeway was the same job with bigger numbers."

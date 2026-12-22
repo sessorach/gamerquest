@@ -2,6 +2,7 @@
 // (tools/bot.mjs, IDLE=...) plays exactly the way Idle does in the game.
 import { G, DIRS, walkable, monAt, autoAbilityPick, quiet, bowTargets } from './game.js';
 import { straightPath } from './path.js';
+import { lastDungeon, allClear } from './town.js';
 
 const cheb = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 export const enemyInSight = () => { const r = G.run; return r.monsters.some(m => r.vis[m.y * r.map.w + m.x]); };
@@ -122,7 +123,11 @@ export function autoStep(idle) {
 // One turn of Auto: { potion }, { ability, dir }, { shot }, { step } or { stop }.
 // o: the settings; ids: the abilities on the Auto list (null when abilities are
 // off for Auto); conds: their conditions; idle: Idle mode.
+// The last boss is the player's own fight the first time: until the last dungeon's been
+// cleared once, Idle goes as far as its floor and stops. Auto (held down) still helps.
+export const bossIsYours = () => { const r = G.run; return r.dungeonId === lastDungeon() && !allClear(G.save) && r.monsters.some(m => m.def.boss); };
 export function autoChoice(o, ids, conds, idle) {
+  if (idle && bossIsYours()) return { stop: 'boss' };
   const potion = autoPotion(o);
   if (potion) return { potion };
   const pick = ids ? autoAbilityPick(ids, conds) : null, r = G.run;

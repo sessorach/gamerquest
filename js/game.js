@@ -264,8 +264,9 @@ export const modeOn = (s, id, k) => k === 'hard' ? !!s.hard?.[id] : !!s.modes?.[
 export const modesOn = (s, id) => modesFor(s, id).filter(k => modeOn(s, id, k));
 const statLvl = (r, lvl) => r?.hard ? Math.max(lvl, Math.min(D.tuning.hard.cap, r.hard)) : lvl;
 export function foeFor(id, lvl, r = G.run) {
-  const sl = statLvl(r, lvl);
-  return sl === lvl ? foeAt(id, lvl) : { ...foeAt(id, sl), lvl, xp: monsterAt(id, lvl).xp };
+  const sl = statLvl(r, lvl), f = sl === lvl ? foeAt(id, lvl) : { ...foeAt(id, sl), lvl, xp: monsterAt(id, lvl).xp }, t = r?.dungeon?.tough;
+  // A dungeon's 'tough' ([Health, damage]) is for the late ones, where gear and talents have outgrown the levels.
+  return t ? { ...f, hp: Math.round(f.hp * t[0]), damage: f.damage.map(d => Math.round(d * t[1])) } : f;
 }
 const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, (tal().luck || 0) + (G.stats.magicFind || 0), null, G.stats.rareFind || 0);
 export const needsDir = a => ['melee', 'line', 'charge', 'ball', 'blink', 'pierce', 'step'].includes(a.shape);
