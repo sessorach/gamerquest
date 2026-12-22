@@ -18,6 +18,7 @@ confusing moments. For balance numbers, use `tools/bot.mjs`.
 | `playtime.json` | Roughly how long a person would have taken, by the rules in `tools/career.py`. |
 | `milestones.json` | When he first did each thing: dungeons, upgrades, classes, every tenth level. |
 | `prompts/` | What he was told at the start of each session. |
+| `scrapbook/` | Files Biscuit made himself: drawings, a review, advice for next time. Ask him for these when a playthrough ends. |
 | `archive.sh [keep-notes]` | Files a finished playthrough in `playthroughs/` and starts a new game, with his notebook if you say so. |
 | `compare.py` | Puts two playthroughs' milestones side by side. |
 | `harness.cjs` | The game as text. |
@@ -38,6 +39,11 @@ The first one was played while the game was still changing, and sessions 1 to
 that is a better game and a better player, not only what he learned. Its
 `milestones.json` was rebuilt afterwards from the logs and saves. Runs are
 exact, and hours are good to about a tenth.
+
+The second starts with everything he wrote down (`NOTEBOOK.md`, with his own
+advice from `scrapbook/start-over.md` on top). Two things about the game changed
+in between: the Handcart exists from the start, which helps him, and Idle no
+longer gets the 15% supply bonus for playing by hand, which costs him.
 
 His clock counted Idle at a quarter of its real speed until session 13. Hours
 in earlier diary entries are too high. `milestones.json` has the right ones.

@@ -24,7 +24,7 @@ const { chromium } = require('playwright');
   await p.waitForTimeout(200); await p.screenshot({ path: process.env.S + '/farm_ripe.png' });
   const v0 = await p.evaluate(() => GQ.G.save.supplies.veg || 0);
   await p.keyboard.press('ArrowDown'); await p.waitForTimeout(300);
-  out.harvest = await p.evaluate(v0 => ({ veg: (GQ.G.save.supplies.veg || 0) - v0, crop: GQ.G.save.buildings.find(b => b.id === 'plot').crop || null, msg: document.getElementById('log').innerText }), v0);
+  out.harvest = await p.evaluate(v0 => ({ veg: (GQ.G.save.supplies.veg || 0) - v0, crop: GQ.G.save.buildings.find(b => b.id === 'plot').crop || null, msg: document.getElementById('modal').innerText, again: document.activeElement?.dataset.sow }), v0); await p.keyboard.press('Enter'); await p.waitForTimeout(250); out.again = await p.evaluate(() => GQ.G.save.buildings.find(b => b.id === 'plot').crop); await p.evaluate(() => { GQ.G.save.buildings.find(b => b.id === 'plot').crop = null; });
   // Empty the pot by walking into it.
   await p.evaluate(() => { GQ.G.town.p = { x: 9, y: 22 }; GQ.drawTown(); });
   const f0 = await p.evaluate(() => GQ.G.save.supplies.fish || 0);
@@ -48,5 +48,6 @@ const { chromium } = require('playwright');
   await p.keyboard.press('ArrowUp'); await p.waitForTimeout(400);
   out.room = await p.evaluate(() => ({ room: GQ.G.town.room, folk: (GQ.G.town.folk || []).map(f => f.name), objs: (GQ.G.town.objs || []).map(o => o.name) }));
   await p.screenshot({ path: process.env.S + '/farm_tavern.png' });
+  console.log(/You pick the/.test(out.harvest.msg) && out.harvest.again === 'turnip' && out.again?.id === 'turnip' ? 'ok' : 'FAIL', 'picking a crop goes straight to planting, and Enter plants the same again');
   console.log(JSON.stringify(out, null, 1)); console.log('ERRORS', errs); await b.close();
 })();

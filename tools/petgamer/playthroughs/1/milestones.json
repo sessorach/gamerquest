@@ -50,5 +50,10 @@
   {"what":"level 80","hours":15.5,"runs":257,"level":83,"falls":27},
   {"what":"upgrade wayfrost","hours":17,"runs":283,"level":87,"falls":27},
   {"what":"clear frostfang","hours":17.1,"runs":284,"level":87,"falls":27},
-  {"what":"level 90","hours":20.3,"runs":325,"level":91,"falls":27}
+  {"what":"level 90","hours":20.3,"runs":325,"level":91,"falls":27},
+  {"what":"upgrade wayvault","hours":22.8,"runs":375,"level":93,"falls":27},
+  {"what":"clear deepvault","hours":23.3,"runs":378,"level":93,"falls":28},
+  {"what":"level 100","hours":28.1,"runs":408,"level":100,"falls":29},
+  {"what":"upgrade waygate","hours":28.1,"runs":408,"level":100,"falls":29},
+  {"what":"clear gate","hours":28.2,"runs":409,"level":100,"falls":29}
 ]

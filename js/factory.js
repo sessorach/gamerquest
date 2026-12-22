@@ -106,7 +106,10 @@ export function nextRoad(s) {
 // takes any), or by default what the next road costs, and at least 50 of anything that drops in a dungeon.
 // Goods the farm makes are there to be used: nobody keeps 50 Ingots lying around.
 export const autoKeep = (s, k) => Math.max(D.buildings.supplies[k]?.dungeon ? F().factory?.keep ?? 50 : 0, nextRoad(s)?.cost[k] || 0);
-export const keepOf = (s, b, k) => { const v = b.keep?.[k]; return v == null ? autoKeep(s, k) : v === 'none' ? Infinity : v; };
+// A workshop making something that same road wants, and that you're still short of, can have all it needs (o):
+// holding back 400 Relics from the Restorer only keeps you from the 40 restored ones you also have to bring.
+export const roadPart = (s, o) => { const r = nextRoad(s); return !!r && !!o && Object.keys(defOf(o.id).converts?.out || {}).some(k => (r.cost[k] || 0) > have(s, k) + (o.out?.[k] || 0)); };
+export const keepOf = (s, b, k, o = null) => { const v = b.keep?.[k]; return v == null ? (roadPart(s, o) ? 0 : autoKeep(s, k)) : v === 'none' ? Infinity : v; };
 export function setKeep(b, k, v) { if (v === 'auto') { if (b.keep) delete b.keep[k]; } else (b.keep ||= {})[k] = v === 'none' ? v : +v; }
 // The workshops a cart can load, and everything they use.
 export const cartShops = (s, b) => neighbours(s, b).filter(o => defOf(o.id).converts);
@@ -119,7 +122,7 @@ function cartFloor(s, b, cap, loaded) {
   for (const shops = cartShops(s, b); left > 0 && shops.length;) {
     const o = shops.sort((x, y) => low(x) - low(y))[0], c = defOf(o.id).converts.in; let moved = 0;
     for (const k of Object.keys(c).sort((x, y) => (o.in?.[x] || 0) / c[x] - (o.in?.[y] || 0) / c[y])) {
-      const m = Math.min(c[k], room(s, o, k), left, Math.max(0, have(s, k) - keepOf(s, b, k)));
+      const m = Math.min(c[k], room(s, o, k), left, Math.max(0, have(s, k) - keepOf(s, b, k, o)));
       if (m > 0) { toSupplies(s, k, -m); put(o, 'in', k, m); left -= m; moved += m; if (loaded) loaded[k] = (loaded[k] || 0) + m; }
     }
     if (!moved) shops.shift(); // full, or nothing to spare for it

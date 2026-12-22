@@ -7,7 +7,8 @@ import { G, DIRS, gainsFrom, computeStats, levelFor, xpFor, classList, startRun,
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
-import { front as factoryFront, takes, tend, collect, putIn, takeBack, inputCap, workshopState, ship, mark as factoryMark, storeText, itemName, listText, shipPrice, canHold, nextRoad, autoKeep, keepOf, setKeep, cartShops, cartGoods } from './factory.js';
+import { front as factoryFront, takes, tend, collect, putIn, takeBack, inputCap, workshopState, ship, mark as factoryMark, storeText, itemName, listText, shipPrice, canHold, nextRoad, autoKeep, keepOf, setKeep, cartShops, cartGoods, roadPart } from './factory.js';
+import { markAway, tallyAway, awayLines } from './away.js';
 import { crops, cropOf, ripe, ticksLeft, canSow, sow, harvest, emptyPot, potCount, givesText, choreOn, routeNext, valetSettings, gearRules, ruleLive, ruleNeeds, RULE_RARITIES } from './farm.js';
 
 // Your settings (save.js), shared by every save slot.
@@ -261,7 +262,7 @@ function townMove(dx, dy) {
   if (p?.id === 'statue') { if (!G.save.seen?.statue) { (G.save.seen ||= {}).statue = 1; writeSave(G.save); } openPlace({ ...p, name: statueSize(G.save) ? 'Your statue' : p.name }); return; }
   if (p) { openPlace(p); return; }
   if (b && defOf(b.id).plot && !b.crop) { openPlace({ id: 'plot', name: 'Crop Plot', uid: b.uid, blurb: 'Pick something to plant. It grows a little for every dungeon floor you clear.' }); return; }
-  if (b && defOf(b.id).plot && ripe(b)) { const c = harvest(G.save, b); writeSave(G.save); sfx('loot'); t.say = { x, y, name: c.name, text: `You pick the ${c.name.toLowerCase()}: ${givesText(c.gives)}. Walk in again to plant something new.` }; drawTown(); return; }
+  if (b && defOf(b.id).plot && ripe(b)) { const id = b.crop.id, c = harvest(G.save, b); writeSave(G.save); sfx('loot'); drawTown(); openPlace({ id: 'plot', name: 'Crop Plot', uid: b.uid, blurb: `You pick the ${c.name.toLowerCase()}: ${givesText(c.gives)}. What's going in next?` }); $('modal').querySelector(`[data-sow="${id}"]:not([disabled])`)?.focus(); return; }
   if (b && defOf(b.id).pot && potCount(b) >= 1) { const h = emptyPot(G.save, b); writeSave(G.save); sfx('catch'); t.say = { x, y, name: 'Crab Pot', text: `You haul it up: ${[h.fish ? `${h.fish} Fish` : '', h.crab ? `${h.crab} Cave Crab${h.crab > 1 ? 's' : ''}` : ''].filter(Boolean).join(' and ')}.` }; drawTown(); return; }
   if (b && defOf(b.id).bin) { openPlace({ id: 'bin', name: 'Shipping Bin', uid: b.uid, blurb: 'Put in what you don\'t need. It sells at the end of the next floor of dungeon, while you\'re away.' }); return; }
   if (b && defOf(b.id).cart) { openPlace({ id: 'cart', name: 'Handcart', uid: b.uid, blurb: '' }); return; }
@@ -866,7 +867,7 @@ function worksHtml() {
   const w = workshopState(s, b), outs = Object.keys({ ...c.out, ...(b.out || {}) });
   const every = w.every ? Math.max(1, Math.round(w.every * 10) / 10) : null;
   const status = w.state === 'working' ? `<b class="good">Working.</b> Makes ${esc(listText(c.out))} in ${fl(w.floors)} of dungeon. It has enough for ${w.batches} batch${w.batches === 1 ? '' : 'es'}.`
-    : w.state === 'full' ? '<b class="warn">Stopped: no room for what it makes.</b> Take some out below.'
+    : w.state === 'full' ? `<b class="warn">Stopped: it's full.</b> It holds ${D.farm.factory.outCap}. Take some out below${available(s).some(([k]) => k === 'storehouse') ? ', or face it into a Storehouse and it won\'t fill up' : ''}.`
     : w.state === 'stopped' ? '<b class="warn">Stopped.</b> Something next to it is too noisy.'
     : `<b class="warn">Waiting.</b> It needs ${esc(listText(w.need))}${Object.keys(b.in || {}).some(k => b.in[k] > 0) ? ' more' : ''} to start a batch.`;
   const t = factoryFront(s, b), tc = t && defOf(t.id).converts, noUse = tc && !Object.keys(c.out).some(k => tc.in[k]);
@@ -893,12 +894,12 @@ const shopList = list => list.map(o => `the ${defOf(o.id).name}`).join(', ').rep
 function cartHtml() {
   const s = G.save, b = (s.buildings || []).find(x => x.uid === place.uid);
   if (!b) return '<p class="muted">The cart is gone.</p>';
-  const shops = cartShops(s, b), goods = cartGoods(s, b);
+  const shops = cartShops(s, b), goods = cartGoods(s, b), road = nextRoad(s), first = shops.filter(o => roadPart(s, o));
   if (!shops.length) return '<p><b class="warn">Nothing to load.</b> It needs a workshop touching it, corners count. Press Build to move it, or to put a workshop next to it.</p>';
   return `<p class="wstatus">Loads ${esc(shopList(shops))} from your supplies, up to ${defOf(b.id).cart} things a floor.</p>
-    <h3>How much to leave you</h3>${goods.map(k => { const n = D.items.consumables[k] ? s.potions[k] || 0 : s.supplies?.[k] || 0, spare = n - keepOf(s, b, k);
-      return `<div class="row wline"><span class="grow">${supIcon(k)}<b>${esc(itemName(k, 2))}</b> <span class="muted">you have ${n}, ${spare > 0 ? `${spare} to spare` : 'none to spare'}</span></span>${keepSel(s, b, k)}</div>`; }).join('')}
-    <p class="muted small">Auto keeps what Tobin's next road costs, and at least ${D.farm.factory.keep} of anything that drops in a dungeon. Face these workshops into a Storehouse and what they make comes back to your supplies.</p>`;
+    <h3>How much to leave you</h3>${goods.map(k => { const n = D.items.consumables[k] ? s.potions[k] || 0 : s.supplies?.[k] || 0, spare = n - keepOf(s, b, k), all = b.keep?.[k] == null ? first.filter(o => defOf(o.id).converts.in[k]) : [];
+      return `<div class="row wline"><span class="grow">${supIcon(k)}<b>${esc(itemName(k, 2))}</b> <span class="muted">you have ${n}, ${all.length ? `all of it for ${esc(shopList(all))}` : spare > 0 ? `${spare} to spare` : 'none to spare'}</span></span>${keepSel(s, b, k)}</div>`; }).join('')}
+    <p class="muted small">Auto keeps what Tobin's next road costs, and at least ${D.farm.factory.keep} of anything that drops in a dungeon.${first.length ? ` The ${esc(road.name)} needs what ${esc(shopList(first))} make${first.length > 1 ? '' : 's'} too, so until there's enough of that, ${first.length > 1 ? 'they get' : 'it gets'} all ${first.length > 1 ? 'they need' : 'it needs'}.` : ''} Face these workshops into a Storehouse and what they make comes back to your supplies.</p>`;
 }
 
 // The shipping bin: anything with a price goes in, and sells at the end of the next floor.
@@ -1661,7 +1662,8 @@ function carpenterHtml() {
     if (g === 'built') return builtHtml();
     const all = inGroup(g).filter(([id]) => !hasUpgrade(s, id)), list = all.filter(reach), later = all.filter(e => !reach(e));
     const tail = later.length ? laterNote(later) : '';
-    const empty = list.length ? '' : '<p class="muted small">Nothing left to build here for now.</p>';
+    const more = list.length ? [] : Object.keys(C.groups).filter(o => o !== g && inGroup(o).some(e => !hasUpgrade(s, e[0]) && reach(e))).map(o => C.groups[o]);
+    const empty = list.length ? '' : `<p class="muted small">Nothing left to build here for now.${more.length ? ` There's more under ${esc(more.join(' and '))}.` : ''}</p>`;
     if (g !== 'landmark') return empty + tree(list) + tail;
     const fresh = list.filter(isNew), rest = list.filter(e => !isNew(e));
     if (!list.length) return empty + tail;
@@ -2245,7 +2247,7 @@ $('modal').addEventListener('submit', e => {
 
 // Heading out: a diamond wipe closes over town, then opens on the dungeon.
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const enterNow = id => { startRun(id); saveRun(); showRun(); }; // no wipe (and the debug handle's version)
+const enterNow = id => { if (!repeatRuns) away = markAway(G.save); startRun(id); saveRun(); showRun(); }; // no wipe (and the debug handle's version)
 function enterDungeon(id) {
   const go = () => enterNow(id);
   if (calm()) { go(); return; }
@@ -2791,8 +2793,8 @@ function autoLoop() {
     // An action the game turns down takes no turn, so trying it again would go
     // on forever: take a plain step instead, or stop.
     let done;
+    autoActing = true; // set first: act() counts whose turn it is before playing it (the hand-play supply bonus)
     act(() => {
-      autoActing = true;
       const step = st => st === 'enter' ? interact() : Array.isArray(st) && move(st[0], st[1]);
       done = c.potion ? usePotion(c.potion) : c.ability ? useAbility(c.ability, c.dir) : c.shot ? shootAt(c.shot) : step(c.step);
       if (!done && !c.step && G.run && !G.run.over) done = step(autoStep(idling()));
@@ -3111,14 +3113,16 @@ let homeSpawn = null;
 // repeatFalls: falls the Watchtower has let the chain carry on past.
 // repeatHint: you own the Signal bell and just cleared a dungeon on Idle with Repeat off, so the summary offers it.
 let repeatHint = false;
+// away: what the chain has added up to so far (js/away.js), from when its first run set out.
+let away = null;
 let repeatNext = false, repeatRuns = 0, repeatTimer = 0, repeatStart = false, repeatFalls = 0;
-function repeatStop() { clearTimeout(repeatTimer); repeatNext = false; repeatRuns = 0; repeatFalls = 0; }
+function repeatStop() { clearTimeout(repeatTimer); repeatNext = false; repeatRuns = 0; repeatFalls = 0; away = null; }
 G.onEnd = kind => {
   const idleRun = autoOn && idling();
   // A chime when a run ends; on Idle it's the one sound, unless you've asked for all or none.
   if (!idleRun || settings.idleSound !== 'none') sfx(kind === 'death' ? 'fall' : 'chime');
   repeatNext = autoOn && idling() && opt('repeat') === 'on';
-  if (repeatNext) repeatRuns++;
+  if (repeatNext) { repeatRuns++; if (away) tallyAway(away, G.run, kind); }
   repeatHint = idleRun && kind === 'victory' && can('repeat') && opt('repeat') !== 'on';
   draw(); // plays the last turn back before the summary shows
   // Then the screen wipes out (a checkerboard for an Escape Scroll) and the summary shows.
@@ -3137,9 +3141,13 @@ function showEnd(kind) {
   if (forgiven) repeatFalls++;
   const go = repeatNext && (!lost || forgiven);
   const nextId = go ? routeNext(G.save, r.dungeonId) : r.dungeonId;
+  const sum = repeatNext && away?.runs > 1 ? awayLines(G.save, away) : null; // from the second run on
   const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water` : ''].filter(Boolean).join(', ');
   $('modal').innerHTML = `<div class="card end">
     <h2>${title}</h2><div class="endbody">
+    ${sum ? `<div class="away"><h3>${esc(sum.title)}</h3>${sum.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>` : ''}
+    ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}
+    ${sum ? '<h3 class="lastrun">This last run</h3>' : ''}
     ${lost ? `${r.killer ? `<p>${esc(r.killer)} got you</p>
     ` : ''}<p>On floor ${r.floor + 1} of ${r.dungeon.floors.length}</p>
     <p>Lost all items and gold found this run</p>
@@ -3152,7 +3160,6 @@ function showEnd(kind) {
     ${r.bag.length && !lost ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     ${repeatNext && !go ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
-    ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}
     ${repeatHint ? `<p class="note" id="rpthint">Your Signal bell can send you straight back in after each clear. Repeat is off right now.</p>` : ''}</div>
     <div class="row"><button class="big" id="home">Back to town</button>${go ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}${repeatHint ? ' <button class="big" id="repeaton">Turn Repeat on</button>' : ''}</div></div>`;
   $('modal').hidden = false;
@@ -3170,7 +3177,7 @@ $('modal').addEventListener('click', e => {
   if (e.target.id === 'home') { repeatStop(); $('modal').hidden = true; showTown('', homeSpawn); }
   // The button and the line stay where they are, so nothing on the card moves.
   if (e.target.id === 'repeaton') { settings.repeat = 'on'; writeSettings(settings); e.target.disabled = true; e.target.textContent = 'Repeat is on'; const h = $('rpthint'); h.style.minHeight = `${h.offsetHeight}px`; h.textContent = 'Your next Idle run keeps going after each clear. Turn it off by the Auto button.'; $('home').focus(); return; }
-  if (e.target.id === 'stoprepeat') { repeatStop(); e.target.remove(); $("rptnote")?.remove(); $('home').focus(); }
+  if (e.target.id === 'stoprepeat') { repeatStop(); e.target.disabled = true; e.target.textContent = 'Stopped'; const n = $('rptnote'); if (n) { n.style.minHeight = `${n.offsetHeight}px`; n.textContent = 'Repeat stopped. No more runs after this one.'; } $('home').focus(); }
   const b = e.target.closest('button');
   if (!b || !G.run) return;
   if (b.id === 'closebag') closeBag();

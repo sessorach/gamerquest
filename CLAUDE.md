@@ -27,7 +27,7 @@ decision record; my habits go here.
   - `js/talents.js`: talent points, tier rules and adding up effects. Where
     each effect acts is in `game.js` (`G.stats.tal`).
 - Town and side systems, one module each (rules only, no DOM; the screens are in `ui.js`):
-  - `js/buildings.js` placing and town bonuses, `js/factory.js` the farm factory (moving goods),
+  - `js/buildings.js` placing and town bonuses, `js/factory.js` the farm factory (moving goods), `js/away.js` what a stretch of Repeat added up to,
     `js/farm.js` crops, crab pots and Tobin's gadgets, `js/blueprints.js` field plans and the Output tab.
   - `js/mayor.js` business, opinions and the deputy; `js/board.js` the notice board; `js/settlers.js` dossiers and residents.
   - `js/cooking.js` meals and Hilde's orders; `js/fishing.js`; `js/museum.js` wings and bundles; `js/pets.js`; `js/ridge.js` the tower defense.

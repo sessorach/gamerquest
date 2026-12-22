@@ -174,6 +174,10 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Repeat adds up the whole stretch.** Leave it running and the results card opens with the total: clears, gold, XP, supplies gained and used, and any workshop that's stopped.
+- **Fixed: Idle was getting the bonus for playing by hand**, 15% more supplies. Only runs you play yourself get it now.
+- **Replanting is one step.** Pick a crop and the planting list opens, with the same crop ready under Enter.
+- **Biscuit finished the game.** His drawings, review and advice are in [tools/petgamer/playthroughs/1/scrapbook](tools/petgamer/playthroughs/1/scrapbook/moments.md).
 - **The Handcart** loads the workshops touching it from your supplies while you're out, and never goes below the level you set for each thing. It opens after the Underways.
 - **Idle no longer stalls on a finished last floor.** With the Priest's Judgment, some kills counted twice and took another monster off the floor, sometimes the boss.
 - **Hoppers can feed workshops that need two things.** They only pick up what the building in front has room for. The workshop panel says how to set one up, and where to get anything you've none of.

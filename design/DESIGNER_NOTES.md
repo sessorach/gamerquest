@@ -3317,3 +3317,21 @@ The designer picked all six drafts. Numbers are in data/gold.json.
   once, the same workshops made 6 of each.
 - **Not built:** a limit on what gets made ("stop at 45 Cold Stores"). Left alone, a cart keeps
   turning spare Rime into Cold Stores you may not want. Worth adding if players trip on it.
+
+## Biscuit finishes the game (2026-12-22)
+
+- **He cleared the Hollow Gate** at level 100, after about 28 hours and 409 runs. His review,
+  drawings and advice for next time are in `tools/petgamer/playthroughs/1/scrapbook/`.
+- **Repeat adds itself up.** From the second run on, the results card opens with the whole
+  stretch: clears, falls, gold, XP, levels, supplies gained and used, and which workshops have
+  stopped (`js/away.js`). You come back to the total, not only the last run.
+- **Idle doesn't get the hand-play bonus any more.** Runs you play yourself find supplies 15%
+  more often. Idle's turns were being counted as yours, so it always got it too. Idling for
+  supplies is about 13% slower than it was. The pacing sims had the bonus in as well.
+- **A Handcart on Auto lets the road's own workshops go first.** If Tobin's next road wants
+  Relics and Restored Relics, the Restorer gets all the Relics it needs until there are enough
+  restored ones, then the Relics are held back again.
+- Picking a crop goes straight to planting, and Enter plants the same again.
+- **For the designer:** the last dungeon fell first try on Idle, and looks like any other clear
+  when it does. How hard should it be, and how should the game mark it? It shouldn't end there
+  (it's meant to be playable for good).
