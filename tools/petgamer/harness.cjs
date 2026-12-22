@@ -147,9 +147,9 @@ if (a0 !== 'serve') {
     if (verb === 'enter') {
       if (await p.evaluate(() => !!GQ.G.run && !GQ.G.run.over)) return '!You are already in a dungeon.';
       if (!await p.evaluate(() => !!document.querySelector('#modal .place.dungeons'))) { const e = await act('go dungeons'); if (e) return e; }
-      const e = await p.evaluate(async n => { const d = [...document.querySelectorAll('#modal .dungeon')].find(x => x.innerText.toLowerCase().includes(n.toLowerCase())), b = d && [...d.querySelectorAll('button')].find(x => /set out/i.test(x.innerText)); if (!d) return '!No dungeon is called that.'; if (!b || b.disabled) return '!You can\'t go there yet.'; b.click(); return ''; }, arg); if (e) return e;
+      const e = await p.evaluate(async n => { const d = [...document.querySelectorAll('#modal .dungeon')].find(x => x.innerText.toLowerCase().includes(n.toLowerCase())), b = d && [...d.querySelectorAll('button')].find(x => /set out/i.test(x.innerText)); if (!d) return '!No dungeon is called that.'; if (!b || b.disabled) return '!You can\'t go there yet.'; const t = d.querySelector('.trouble')?.innerText; b.click(); return t ? `(The dungeon list says: ${t})` : ''; }, arg); if (e?.[0] === '!') return e;
       const inside = await p.waitForFunction(() => GQ.G.run && !GQ.G.run.over, null, { timeout: 4000 }).catch(() => 0); await p.waitForTimeout(500);
-      return inside ? '' : '!Set out was pressed, but you are not in a dungeon yet. Look at the screen: it may be asking you something.';
+      return inside ? e : '!Set out was pressed, but you are not in a dungeon yet. Look at the screen: it may be asking you something.';
     }
     if (verb === 'say') { // a remark for the designer, filed with where the pet was when it said it
       const f = await facts(), at = await p.evaluate(() => { const r = GQ.G.run; return r && !r.over ? `${r.dungeon.name}, floor ${r.floor + 1}` : document.querySelector('#modal .place h2')?.innerText || (GQ.G.town?.room ? `inside: ${GQ.G.town.room}` : 'in town'); });

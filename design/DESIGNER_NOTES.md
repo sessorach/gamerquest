@@ -3436,6 +3436,7 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **One trick per dungeon, said out loud.** The dungeon list has a line on each (`trouble` in data/dungeons.json), and so does the
   log on a first visit. Don't put a second dungeon's trick in: the Deepvault had the Bastion's knights and the Fen's drowned on a few floors,
   and that quietly shut the Ranger out. The Hollow Gate is the exception, and says so.
+  The next dungeon along shows its line while you're still saving for the road, because that's when you'd start levelling a class for it.
 - **What a clear pays doesn't change.** Swarm monsters pay a `share`, and a dungeon with `few` monsters pays more for each.
 - **Five levels over is the other way through.** Every wrong build we tried clears its wall 64-100% of the time five levels up.
 - **Battle Rhythm trimmed.** The designer: the extra mana on hit "seems kinda busted". It adds to every other hit now, not all of them.

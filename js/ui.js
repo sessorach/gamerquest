@@ -517,6 +517,8 @@ function dungeonsHtml() {
     + (s.bounties || []).filter(b => b.taken && b.dungeon === id && !(b.progress >= b.count)).length;
   const card = id => {
     const d = D.dungeons[id], open = dungeonOpen(s, id), n = s.clears[id], j = open ? jobs(id) : 0, next = open && !n;
+    // The next one along says what it's like while you're still saving for the way there, so you can plan a build for it.
+    const saving = !open && s.clears[d.requires];
     const sup = supplyOf(id), have = G.save.supplies?.[sup] || 0;
     const ing = tavernOpen(s) && ingredientOf(id), ihave = s.supplies?.[ing] || 0;
     const supLine = (sup ? ` · drops <span style="color:${esc(D.buildings.supplies[sup].color)}">${esc(supplyName(sup))}</span>${have ? ` (you have ${have})` : ''}` : '')
@@ -525,9 +527,9 @@ function dungeonsHtml() {
     const hardOn = open && hardOK(s, id) && s.hard?.[id], CH = D.museum.challenges, modes = open ? modesFor(s, id) : [];
     const on = modes.filter(k => modeOn(s, id, k)), won = k => (s.feats || []).includes(`${k}:${id}`);
     const tags = [...on.map(k => `<span class="tag" style="color:${esc(CH[k].color)};border-color:${esc(CH[k].color)}66">${esc(CH[k].name)}</span>`), next && '<span class="tag new">Next</span>', j && `<span class="tag">${j} job${j > 1 ? 's' : ''} here</span>`].filter(Boolean).join('');
-    return `<div class="dungeon ${open ? '' : 'locked'} ${next ? 'ready' : ''}"><div class="row"><b class="grow">${esc(d.name)}${tags}</b>
+    return `<div class="dungeon ${open ? '' : 'locked'} ${saving ? 'saving' : ''} ${next ? 'ready' : ''}"><div class="row"><b class="grow">${esc(d.name)}${tags}</b>
         ${open ? `<button data-enter="${esc(id)}">Set out</button>` : `<span class="muted small">${!s.clears[d.requires] ? `Clear ${esc(D.dungeons[d.requires].name)} first` : `Tobin needs to build the ${esc(D.town.carpenter.upgrades[d.way].name.replace(/^./, c => c.toLowerCase()))}`}</span>`}</div>
-      <p class="muted small">${facts}</p>${modes.length ? `<p class="small modes">Challenges: ${modes.map(k => `<label class="hardsw" title="${esc(CH[k].desc)}"><input type="checkbox" data-mode="${esc(id)}|${k}" ${modeOn(s, id, k) ? 'checked' : ''}> ${esc(CH[k].name)}${won(k) ? ' <span class="good" title="Trophy won">✓</span>' : ''}</label>`).join('')}</p>` : ''}${on.filter(k => k !== 'hard').length ? `<p class="small bad">${on.filter(k => k !== 'hard').map(k => `${esc(CH[k].name)}: ${esc(CH[k].desc)}`).join(' ')}</p>` : ''}${hardOn ? `<p class="small bad">Hard: monsters are as tough as level ${Math.min(D.tuning.hard.cap, levelFor(s.totalXp) + D.tuning.hard.above)} ones on every floor. They keep their own level, XP and loot, and carry half again the supplies and a quarter more gold.</p>` : ''}${open ? `<p class="small">${esc(d.blurb)}</p>${open && d.trouble ? `<p class="small trouble">${esc(d.trouble)}</p>` : ''}` : ''}</div>`;
+      <p class="muted small">${facts}</p>${modes.length ? `<p class="small modes">Challenges: ${modes.map(k => `<label class="hardsw" title="${esc(CH[k].desc)}"><input type="checkbox" data-mode="${esc(id)}|${k}" ${modeOn(s, id, k) ? 'checked' : ''}> ${esc(CH[k].name)}${won(k) ? ' <span class="good" title="Trophy won">✓</span>' : ''}</label>`).join('')}</p>` : ''}${on.filter(k => k !== 'hard').length ? `<p class="small bad">${on.filter(k => k !== 'hard').map(k => `${esc(CH[k].name)}: ${esc(CH[k].desc)}`).join(' ')}</p>` : ''}${hardOn ? `<p class="small bad">Hard: monsters are as tough as level ${Math.min(D.tuning.hard.cap, levelFor(s.totalXp) + D.tuning.hard.above)} ones on every floor. They keep their own level, XP and loot, and carry half again the supplies and a quarter more gold.</p>` : ''}${open || saving ? `<p class="small">${esc(d.blurb)}</p>${d.trouble ? `<p class="small trouble">${esc(d.trouble)}</p>` : ''}` : ''}</div>`;
   };
   const open = ids.filter(id => dungeonOpen(s, id)), shut = ids.filter(id => !dungeonOpen(s, id));
   const spare = betterAtHome(s).slice(0, 3).map(it => `<span style="color:${esc(rarityColor(it))}">${esc(it.name)}</span> (level ${it.ilvl})`);

@@ -177,6 +177,7 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The next dungeon says what's hard about it while you're still saving for the way there,** so you can level the right class before you go. It used to say so only once the way was open.
 - **The Rogue makes more mana.** A critical hit gives 3 now, from any distance, so it can keep a Mage or a Pyromancer going as well as fight up close. Backstab does 160% weapon damage, up from 140%.
 - **The Esotericist is easier to keep going.** Only the last 2 abilities you used count as recent, down from 3, so any three in turn always pay.
 - **Auto knows how to play them both.** With a Rogue, it finishes off an enemy next to you before it heals, because the kill dazes the others, and it doesn't Shadowstep into the middle of a pack. With an Esotericist, it goes for attacks you haven't used lately.
