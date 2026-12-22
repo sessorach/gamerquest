@@ -3076,7 +3076,8 @@ function showEnd(kind) {
   const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water` : ''].filter(Boolean).join(', ');
   $('modal').innerHTML = `<div class="card end">
     <h2>${title}</h2><div class="endbody">
-    ${lost ? `<p>On floor ${r.floor + 1} of ${r.dungeon.floors.length}</p>
+    ${lost ? `${r.killer ? `<p>${esc(r.killer)} got you</p>
+    ` : ''}<p>On floor ${r.floor + 1} of ${r.dungeon.floors.length}</p>
     <p>Lost all items and gold found this run</p>
     <p>Kept ${r.xp} experience gained this run</p>` : `<p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
     <p>Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.</p>

@@ -21,5 +21,12 @@ const { chromium } = require('playwright');
   const fell = await p.evaluate(() => document.getElementById('modal').innerText);
   ok(/On floor 1 of 3\s+Lost all items and gold found this run\s+Kept \d+ experience gained this run/.test(fell) && !await p.evaluate(() => document.querySelector('#modal .found')), 'a fall is short, with no list of what was lost');
   await p.screenshot({ path: process.env.S + '/fell.png' });
+  // What got you: a regular monster, a boss, and an elite by its own name.
+  for (const [id, kind, want] of [['cultist', '', /^An Ash Cultist got you$/m], ['wolf', '', /^A Wolf got you$/m], ['forgemaster', '', /^The Forgemaster got you$/m], ['goblin', 'elite', /^Rotmaw the Goblin got you$/m]]) {
+    await p.evaluate(() => { document.getElementById('home')?.click(); GQ.enterDungeon('warren'); }); await p.waitForFunction(() => GQ.G.run && !GQ.G.run.over); await p.waitForTimeout(900);
+    await p.evaluate(async ([id, kind]) => { const { D } = await import('./js/data.js'), r = GQ.G.run, m = r.monsters[0]; r.monsters = [m]; m.id = id; m.def = { ...D.monsters[id], lvl: 5, hp: 999, damage: [500, 500], speed: 1 }; if (kind) { m.def.elite = true; m.def.name = 'Rotmaw the Goblin'; }
+      m.hp = 999; m.awake = true; GQ.G.stats.dodge = 0; const [x, y] = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [r.p.x + a, r.p.y + b]).find(([x, y]) => g.walkable ? g.walkable(x, y) : true); m.x = x; m.y = y; r.hp = 1; g.wait(); }, [id, kind]);
+    await p.waitForSelector('#home', { timeout: 8000 }).catch(() => {}); const t = await p.evaluate(() => document.getElementById('modal').innerText); ok(want.test(t) && /On floor 1 of 3/.test(t), t.replace(/\s*\n\s*/g, ' / ').slice(0, 120)); if (id === 'cultist') await p.screenshot({ path: process.env.S + '/killer.png' });
+  }
   console.log('ERRORS', errs); await b.close();
 })();

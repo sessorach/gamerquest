@@ -152,7 +152,7 @@ He was sent to each gold purchase by name, so this says what he thinks of them, 
 |---|---|---|
 | "The Back to town button won't press on this results screen" | Fix, done | A real bug. With 21 items the card was taller than the window and couldn't scroll. The list scrolls now and the button stays put. |
 | "That Helmet press didn't pick a slot for an order. It rolled the 186 gamble straight away" | Fix, done | Two identical rows of slots, and one of them charged you. They're on separate tabs. |
-| "The screen doesn't tell me why I died" (Cinderdeep) | Ask the designer | The three-line death screen was the designer's wording. |
+| "The screen doesn't tell me why I died" (Cinderdeep) | Fix, done | The designer said yes to a line for it: "An Ash Cultist got you". |
 | "A spell book for a warrior" (an offhand from the smith) | Think about | He doesn't look at your classes. It's a gamble, so maybe that's fine. |
 | "The filter numbers keep shifting" (the gear stand) | Tool | Button numbers are only in his tool. |
 | "Gold isn't what's holding me back, so no" (the feast, 5,000) | Think about | It gives more gold, so it's worth least to whoever can afford it. |

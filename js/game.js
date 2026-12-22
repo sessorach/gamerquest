@@ -249,6 +249,7 @@ const name = m => m.def.name;
 // How a log line names a monster: "the Kobold", or an elite's own name ("Rotmaw the Kobold").
 const the = m => m.def.elite ? m.def.name : `the ${m.def.name}`;
 const The = m => m.def.elite ? m.def.name : `The ${m.def.name}`;
+const A = m => { const s = an(m.def.name); return s[0].toUpperCase() + s.slice(1); };
 const tal = () => G.stats.tal;
 // Gear found on a run, with the Treasure Hunter and Keen Eye talents applied.
 export const floorLvl = () => floorLevel(R().dungeon, R().floor);
@@ -2010,7 +2011,7 @@ function monsterAttack(m, shot = false) {
   if (r.hp <= 0 && r.guardian) { r.hp = Math.max(1, Math.round(G.stats.maxHp * r.guardian.heal)); r.guardian = null; log('Your Guardian Spirit catches you.', 'good'); emit(null, 'saved', '#ffe680'); }
   // Miracle: once per floor (it's reset on the stairs), a killing hit leaves you at 30% Health.
   if (r.hp <= 0 && tal().miracle && !r.miracle) { r.miracle = true; r.hp = Math.max(1, Math.round(G.stats.maxHp * tal().miracle)); log('A miracle! You get back up.', 'good'); emit(null, 'miracle', '#ffe680'); }
-  if (r.hp <= 0) { r.hp = 0; log('You fall...', 'bad'); endRun('death'); }
+  if (r.hp <= 0) { r.hp = 0; r.killer = m.def.elite ? m.def.name : m.def.boss ? The(m) : A(m); log('You fall...', 'bad'); endRun('death'); }
 }
 
 // Death loses what you found this run (gold, gear, quest items) and the run's

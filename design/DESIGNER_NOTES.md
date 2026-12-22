@@ -3253,3 +3253,5 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 **After Biscuit's session 8:** he had 23,000 gold and kept dying in Cinderdeep in a level 8 ring. "Next:" now names a slot that's empty or 15 levels behind the smith, once you can pay for five tries. Uniques are left alone. Simulated on his save, seven commissions and four more levels take Cinderdeep from 0% to 42%.
 
 **After Biscuit's session 9:** shown each gold purchase by name, he bought the Trader's ring (3,900), the small statue (2,500), the stairs and the rug (1,000 each). He passed on the feast ("gold isn't what's holding me back") and the bath. The smith's tries and orders are on separate tabs now, because he paid for a try while picking a slot for an order.
+
+**The death screen names what killed you,** right under "You fell": "An Ash Cultist got you". Bosses get "The", and elites go by their own names. The designer's three lines follow as they were.
