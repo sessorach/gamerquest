@@ -13,3 +13,6 @@ export async function loadData() {
   }));
   (await import('./scale.js')).stretchDungeons();
 }
+
+// "a Mace", "an Escape Scroll".
+export const an = name => `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;

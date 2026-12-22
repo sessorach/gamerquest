@@ -3182,3 +3182,11 @@ The designer's list, all done:
   because it never equipped the gear it found, and it went home to look for
   loot it had lost. So: a one-time gear banner, crossed-out losses, and no
   mention of handing in at a job board that isn't built.
+
+- **Biscuit's first session, four fixes (2026-12-22).** It wanted Auto and never
+  found it, because Tobin's "come by when you want something built" arrived with
+  a Build button. So Tobin now pitches the Trail map, both build tips send you to
+  his workshop for Auto and the forge, and "Next:" names the first thing on a
+  short list (`firsts` in town.json) you can pay for right now. Also: a full
+  ability bar explains itself, a fall lists found gear you'd equipped, and
+  "an Escape Scroll".

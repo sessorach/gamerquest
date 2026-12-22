@@ -17,8 +17,10 @@ const { chromium } = require('playwright');
   ok(!await p.evaluate(() => document.querySelector('[data-bag].nudge')), 'and stops once the bag has been opened');
   const line = await p.evaluate(() => { const a = [g.handInLine(null, false), g.handInLine(null, true)]; GQ.G.save.upgrades.push('board'); a.push(g.handInLine(null, false)); GQ.G.save.upgrades.pop(); return a; });
   ok(/paid once Millbrook has a job board/.test(line[0]) && /^Get home and you'll/.test(line[1]) && /Hand it in at the job board/.test(line[2]), line.join(' / '));
+  // One found piece equipped, and one of your own swapped into the bag for it: only what you found is lost.
+  await p.evaluate(() => { const r = GQ.G.run, own = gear.makeItem(2); own.name = 'My Own Boots'; r.startEquip.boots = own; r.bag.push(own); g.equipFromBag(r.bag[0].uid); });
   await p.evaluate(() => { GQ.G.run.hp = 0; g.endRun ? g.endRun('death') : 0; }); await p.waitForTimeout(2500);
-  ok(await p.evaluate(() => document.querySelectorAll('.found.gone li').length === 2 && /Gone with the run/.test(document.getElementById('modal').innerText)), 'a fall crosses out what was lost');
+  ok(await p.evaluate(() => document.querySelectorAll('.found.gone li').length === 2 && !/My Own Boots/.test(document.getElementById('modal').innerText) && /2 items? found/.test(document.getElementById('modal').innerText) && /Gone with the run/.test(document.getElementById('modal').innerText)), 'a fall crosses out what was lost, equipped or not, and nothing of yours');
   await p.screenshot({ path: process.env.S + '/fell.png' });
   console.log('ERRORS', errs); await b.close();
 })();

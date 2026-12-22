@@ -55,7 +55,7 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
 #banner b { display: block; font-size: 26px; color: var(--c, #e0a83a); letter-spacing: .02em; } #banner span { color: var(--muted); font-size: 14px; }
 @keyframes banner { 0% { opacity: 0; transform: translateX(-50%) scale(.8); } 10% { opacity: 1; transform: translateX(-50%) scale(1.05); } 18% { transform: translateX(-50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
 #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
-#logbox { position: absolute; left: 10px; bottom: 8px; max-width: min(520px, 90%); pointer-events: none; }
+#logbox { position: absolute; left: 10px; bottom: calc(8px + var(--barup, 0px)); max-width: min(520px, 90%); pointer-events: none; }
 #log { font-size: 14px; text-shadow: 0 1px 2px #000, 0 0 6px #000; }
 #logbtn, #side { display: none; }
 /* In a dungeon: Health and mana sit above the ability bar, the minimap and
@@ -307,7 +307,7 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .builtlist { list-style: none; padding: 0; margin: 4px 0 10px; } .builtlist li { padding: 5px 0; border-bottom: 1px solid var(--line); } .builtlist li b { color: #9fdc8a; font-weight: 600; margin-right: 4px; }
 .qlater { margin: 14px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); } .bldmore { align-self: center; padding: 0 8px; }
 .bldtabs { margin: 6px 0 2px; }
-.modal .bad, #modal .bad { color: #ff8a7a; }
+.modal .bad, #modal .bad { color: #ff8a7a; } #modal .warnline { color: #f0c070; }
 .depgrid { display: grid; grid-template-columns: 1fr auto; max-width: 460px; gap: 4px 12px; align-items: center; margin: 6px 0; } .depgrid select, .quest select { font: inherit; color: var(--ink); background: #120f0c; border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
 .brewing { margin: 4px 0; padding-left: 18px; color: var(--muted, #a89c88); font-style: italic; }
 .opin { display: flex; flex-direction: column; align-items: flex-end; min-width: 120px; }

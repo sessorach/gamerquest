@@ -1,5 +1,5 @@
 // Screens, HUD, ability bar and input.
-import { D, loadData } from './data.js';
+import { D, an, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
@@ -104,16 +104,18 @@ function drawTown() {
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
     <span class="hlinks">${canBuild() && !t.room ? `<button class="menubtn ${t.build ? 'on' : ''} ${s.seen?.build ? '' : 'nudge'}" id="tobuild">${t.build ? 'Done building' : 'Build'}${touchy ? '' : ' <kbd>B</kbd>'}</button>` : ''}<button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
   $('bar').innerHTML = t.build ? buildBarHtml() : t.room ? `<p class="hint">${t.room === 'museum' ? 'Walk into a case to see what goes there, or to donate. Ottilie has the full list.' : 'Walk into something to use it.'} The door's at the bottom${touchy ? '' : ', or press Esc to go out'}.</p>`
-    : `<p class="hint">${nextGoal(G.save) ? `<b>Next:</b> ${esc(nextGoal(G.save))} · ` : ''}Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town${placeBuilt(D.town.places.find(q => q.id === 'ridge') || {}, G.save) ? ', and the Old Ridge is off the east road' : ''}.</p>`;
+    : `<p class="hint">${nextGoal(G.save) ? `<b>Next:</b> ${esc([tobinCan(G.save), nextGoal(G.save)].filter(Boolean).join(' Then '))} · ` : ''}Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town${placeBuilt(D.town.places.find(q => q.id === 'ridge') || {}, G.save) ? ', and the Old Ridge is off the east road' : ''}.</p>`;
   $('bar').classList.toggle('building', !!t.build);
   $('game').classList.toggle('bmode', !!t.build);
   // Build mode: the panel sits across the top of the map at a fixed height, and the map
   // below it shows just the fields.
   t.buildTop = t.build ? $('bar').offsetHeight : 0;
+  // The bar sits over the bottom of the map; keep the message above it, even when the bar wraps onto a second line.
+  $('game').style.setProperty('--barup', (t.build ? 0 : Math.max(0, $('bar').offsetHeight - 50)) + 'px');
   t.buildView = t.build ? buildView() : null;
   $('prompt').hidden = true; $('track').hidden = true;
   // Until you've opened build mode once, the town reminds you it's there.
-  const buildTip = canBuild() && !s.seen?.build && !t.build && !t.room ? `Tobin's workshop is open. Press Build${touchy ? '' : ' (B)'} at the top to put up buildings in the fields south of town, or walk into his workshop for class buildings.` : '';
+  const buildTip = canBuild() && !s.seen?.build && !t.build && !t.room ? `Press Build${touchy ? '' : ' (B)'} to put things up in the fields. For Auto and the forge, walk into Tobin's workshop, above the tavern.` : '';
   $('log').innerHTML = t.msg || buildTip || farmTip(s) ? `<div class="big">${esc(t.msg || buildTip || farmTip(s))}</div>` : '';
   t.trophies = (s.fish?.wall || []).map(x => D.fishing.catches[x.id]).filter(Boolean);
   t.gadgets = t.room ? [] : gadgetsInTown(s);
@@ -269,7 +271,7 @@ function townMove(dx, dy) {
     refolk(t);
     const greeter = t.folk.find(g => g !== f && g.greet && folkMark(g, G.save) === '!');
     if (greeter) t.msg += ` ${greeter.name} is waiting next to the ${f.name}, with a job for you.`;
-    if (D.quests[id].reward.upgrade === 'workshop') banner('New: Build', `Press Build${touchy ? '' : ' (B)'} to put up buildings south of town. Tobin's workshop has the class buildings.`, '#e0b060');
+    if (D.quests[id].reward.upgrade === 'workshop') banner('New: Build', `Press Build${touchy ? '' : ' (B)'} to put up buildings in the fields. For Auto, the forge and the rest, walk into Tobin's workshop above the tavern.`, '#e0b060');
     for (const c of D.quests[id].reward.classes || []) banner(`New class: ${D.classes[c].name}`, 'Set up your classes at the training hall.', D.classes[c].color);
   }
   else if (f && givesNow(f, G.save) && !G.save.quests[givesNow(f, G.save)]) {
@@ -318,7 +320,7 @@ function fishLand(t, f, struck = false) {
     const sup = Object.entries(c.supply || {}).map(([k, n]) => `+${n} ${supplyName(k)}`).join(', ');
     t.msg = `You pull up ${withArticle(c)}. ${c.desc}${sup ? ` (${sup})` : ''}`;
   } else if (c.kind === 'rare') {
-    t.msg = `${struck ? 'You strike! ' : ''}Something odd on the line! You land ${c.proper ? c.name : `a ${c.name}`}, ${r.lb} lb. ${c.desc} It's waiting in your creel at home.`;
+    t.msg = `${struck ? 'You strike! ' : ''}Something odd on the line! You land ${c.proper ? c.name : an(c.name)}, ${r.lb} lb. ${c.desc} It's waiting in your creel at home.`;
     banner(`Rare catch: ${c.name}`, `Sell it to the Fisher for ${c.sell} gold, or hang it on your wall.`, c.color);
   } else t.msg = `${struck ? 'You strike! ' : ''}${r.double ? `Two on one line! You catch a pair of ${c.name}, the bigger one ${r.lb} lb` : `You catch a ${r.lb} lb ${c.name}`}${r.best && fishOf(s).counts[r.id] > 1 ? ', your biggest yet' : ''}. (+${r.fish} Fish)`;
   if (r.bait !== 'worms' && !baitOf(s)[1].supply && fishOf(s).bait !== 'worms') t.msg += ` That was the last of your ${D.fishing.baits[r.bait].name}, so it's worms again.`;
@@ -371,6 +373,12 @@ const NEWS = [
   ['mayor', s => !!s.mayor, 'You\'re mayor', 'The town hall has business waiting. The notice board and settlers are yours to deal with too. Nothing there goes off while you\'re away.'],
 ];
 // The one thing to aim for next: the first dungeon you haven't cleared, or the road to it.
+// The first thing on Tobin's list of early must-haves (data/town.json, 'firsts') that you can pay for right now.
+function tobinCan(s) {
+  if (!s.upgrades?.includes('workshop')) return '';
+  const C = D.town.carpenter, id = Object.keys(C.firsts).find(k => !hasUpgrade(s, k) && !(C.upgrades[k].requires && !hasUpgrade(s, C.upgrades[k].requires)) && canPayFor(s, C.upgrades[k].cost));
+  return id ? C.firsts[id] : '';
+}
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return '';
@@ -760,7 +768,7 @@ function hildeSpecialHtml() {
   if (!sp) return '';
   const m = specialMeal(s), rare = D.fishing.catches[sp.rare], why = whyNotSpecial(s), left = specialLeft(s), have = (s.fish?.creel || []).some(x => x.id === sp.rare);
   const fx = Object.entries(m.run).map(([k, v]) => runText(k, v)).join(', ');
-  const aFish = rare.proper ? rare.name : `a ${rare.name}`, theFish = rare.proper ? rare.name : `the ${rare.name}`;
+  const aFish = rare.proper ? rare.name : an(rare.name), theFish = rare.proper ? rare.name : `the ${rare.name}`;
   const cost = Object.entries(m.cost).map(([k, n]) => `${n} ${supplyName(k)}`).concat(`1 ${rare.name} from your creel`).join(', ');
   return `<h3>Hilde's special <span class="muted">· changes in ${left} trip${left === 1 ? '' : 's'} home</span></h3>
     <div class="quest special ${why ? '' : 'ready'}"><b>${esc(m.name)}</b> <span class="good small">${esc(fx)}</span> <span class="muted small">for ${m.runs + extraRuns(s)} runs</span>
@@ -1618,7 +1626,7 @@ function barHtml() {
   const rows = classList(G.save).map(id => { const c = D.classes[id], list = G.stats.abilities.filter(a => a.cls === id && !a.locked);
     return `<div class="abrow"><span class="abcls"><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.name)}</span><div class="chips">${list.map(chip).join('') || '<span class="muted small">Nothing learned yet.</span>'}</div></div>`; }).join('');
   return `<div class="hotbar">${tiles}</div>${rows}
-    <p class="muted small">Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there.</p>`;
+    <p class="${barNote ? 'warnline' : 'muted'} small" role="status">${barNote ? esc(barNote) : "Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there."}</p>`;
 }
 
 // Put ability id into bar slot i: if it was already on the bar it swaps with
@@ -1634,9 +1642,11 @@ function barTakeOff(id) {
   const s = G.save;
   s.bar = abilities().map(a => a && a.id !== id ? a.id : null); writeSave(s); refresh();
 }
+let barNote = ''; // shown under the bar once, in place of the usual line
 function barAdd(id) {
   const s = G.save, bar = abilities().map(a => a?.id || null), i = freeSlot(bar);
-  if (i < 0 || bar.includes(id)) return;
+  if (bar.includes(id)) return;
+  if (i < 0) { barNote = `Your bar's full. Take something off with its ✕ first, or drag ${G.stats.abilities.find(a => a.id === id)?.name || 'this'} onto the one you want to swap out.`; refresh(); barNote = ''; return; }
   bar[i] = id; s.bar = bar; writeSave(s); refresh();
 }
 
@@ -2724,7 +2734,7 @@ function buildConfirm() {
   sfx('build');
   // Keep the same kind in hand while you can afford another, for laying out rows of gardens.
   if (atMax(s, id) || !canAfford(s, id)) { bm.sel = null; bm.at = null; }
-  refreshTown(`Built a ${defOf(id).name}.`);
+  refreshTown(`Built ${an(defOf(id).name)}.`);
 }
 
 // What a building's doing, for its bubble and the build bar.
@@ -2910,7 +2920,7 @@ function showEnd(kind) {
   const r = G.run;
   homeSpawn = spawnFor();
   const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared' }[kind];
-  const lost = kind === 'death';
+  const lost = kind === 'death', gear = lost ? r.lost : r.bag;
   // The Watchtower lets an Idle Repeat chain carry on past a fall or two.
   const forgiven = lost && repeatNext && repeatFalls < townEffects(G.save).forgive;
   if (forgiven) repeatFalls++;
@@ -2920,12 +2930,12 @@ function showEnd(kind) {
   $('modal').innerHTML = `<div class="card">
     <h2>${title}</h2>
     <p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
-    <p>${lost ? `Lost ${[`${r.gold} gold`, supTxt, r.bag.length ? `${r.bag.length} item${r.bag.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ')} found on this run.`
-      : `Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.`}</p>
+    <p>${lost ? `Lost ${[`${r.gold} gold`, supTxt, gear.length ? `${gear.length} item${gear.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(', ')} found on this run.`
+      : `Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${gear.length ? ` and brought home ${gear.length} item${gear.length > 1 ? 's' : ''} (see your cottage)` : ''}.`}</p>
     ${r.salvaged ? `<p class="note">The Salvager broke ${r.salvaged} item${r.salvaged > 1 ? 's' : ''} down for ${esc(supplyName(sup))} on the way in.</p>` : ''}
     ${(r.townLines || []).map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
-    ${r.bag.length ? `${lost ? '<p class="lostgear small">Gone with the run:</p>' : ''}<ul class="found ${lost ? 'gone' : ''}">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
+    ${gear.length ? `${lost ? '<p class="lostgear small">Gone with the run:</p>' : ''}<ul class="found ${lost ? 'gone' : ''}">${gear.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     ${repeatNext && !go ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
     ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}

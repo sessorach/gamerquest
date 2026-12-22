@@ -4,7 +4,7 @@
 // Fish and rare fish (not junk) count towards the Fisher's milestones: a stool
 // that keeps you casting, better bait, the wall, a hat and the pond's legend.
 // Saves keep s.fish: { total, junk, counts, best, got, creel: [{ id, lb, uid }], wall: [same] }.
-import { D } from './data.js';
+import { D, an } from './data.js';
 import { makeUnique } from './gear.js';
 import { tokenBonus } from './mayor.js';
 
@@ -144,7 +144,7 @@ export function challengeText(c) {
   const fish = c.fish_id && F().catches[c.fish_id].name, n = c.need;
   return {
     count: `Catch ${n} ${fish} in the town pond.`,
-    heavy: `Land a ${fish} over ${c.over} lb in the town pond.`,
+    heavy: `Land ${an(fish)} over ${c.over} lb in the town pond.`,
     rare: 'Catch any rare fish, anywhere.',
     junk: `Pull up ${n} pieces of junk. "Somebody's got to clean the pond."`,
     spot: `Catch ${n} things at a fishing spot in ${dungeonName(c.spot)}.`,

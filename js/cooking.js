@@ -3,7 +3,7 @@
 // with 'Keep it coming' she cooks it again on your way home, if you've got the
 // ingredients. One meal at a time, two once Tobin builds the kitchen.
 // Saves keep s.meals: [{ id, runs }], and s.mealKeep: { id: true }.
-import { D } from './data.js';
+import { D, an } from './data.js';
 import { mealBonus, nudge, reserveOf } from './mayor.js';
 
 const C = () => D.cooking;
@@ -93,7 +93,7 @@ export function whyNotSpecial(s) {
   const sp = special(s);
   if (!sp) return 'The tavern is shut.';
   if (sp.done) return 'You\'ve had this one. Hilde will think of something new.';
-  if (creelHas(s, sp.rare) < 0) { const c = D.fishing.catches[sp.rare]; return `You need ${c.proper ? c.name : `a ${c.name}`} in your creel.`; }
+  if (creelHas(s, sp.rare) < 0) { const c = D.fishing.catches[sp.rare]; return `You need ${c.proper ? c.name : an(c.name)} in your creel.`; }
   if (activeMeals(s).length >= mealSlots(s)) return 'Your table is full. Wait for a meal to run out.';
   if (!canPay(s, mealOf(sp.base).cost)) return 'You don\'t have the ingredients.';
   return null;

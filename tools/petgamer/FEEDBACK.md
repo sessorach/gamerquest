@@ -18,14 +18,14 @@ designer. **Ignore**: the pet's own mistake, or the text version's fault.
 
 ## Session 1, 2026-12-22 (level 4 to 19; every remark is in `remarks/`)
 
-"Checked" says what the log or the code showed. Nothing here is changed yet.
+"Checked" says what the log or the code showed. The four fixes were made the same day.
 
 | Remark | Sorted | Checked |
 |---|---|---|
-| "Where's the Idle or Auto option, since I want the game to play itself" | Fix | It never opened Tobin's workshop. It could have paid for the Trail map (4 Timber, 300 gold) with its 20 Timber and 590 gold. Tobin says to come by when you want something built, and a Build button appears at the same moment, so it pressed that, twice. The "Next:" line only ever said which dungeon to clear. |
-| "I can't tell if the press swapped anything" (Magic Missile onto a full bar) | Fix | Nothing happens and nothing says why. It played the rest of the session without the Mage. |
-| "The Maul went too even though the summary didn't list it" | Fix | True. Gear found and equipped on the same run is lost but isn't listed or counted. |
-| *(not said, from the log)* "You pick up a Escape Scroll." | Fix | Should be "an". |
+| "Where's the Idle or Auto option, since I want the game to play itself" | Fix, done | It never opened Tobin's workshop. It could have paid for the Trail map (4 Timber, 300 gold) with its 20 Timber and 590 gold. Tobin says to come by when you want something built, and a Build button appears at the same moment, so it pressed that, twice. The "Next:" line only ever said which dungeon to clear. |
+| "I can't tell if the press swapped anything" (Magic Missile onto a full bar) | Fix, done | Nothing happens and nothing says why. It played the rest of the session without the Mage. |
+| "The Maul went too even though the summary didn't list it" | Fix, done | True. Gear found and equipped on the same run is lost but isn't listed or counted. |
+| *(not said, from the log)* "You pick up a Escape Scroll." | Fix, done | Should be "an". |
 | "The bag won't tell me what's armour and what's junk", "I'd like to know which piece is best" | Think about | It took level 1 to 8 gear into Greyvein (level 16+), with no helmet or amulet, and left better pieces in a stash of 42. Probably why it fell. It reads a text list, so it doesn't see the comparison players get. |
 | "The storage category doesn't open" | Think about | It did open, but had nothing to build yet, only "+8 more later". It was after the Storage chest, which is Tobin's. |
 | "The Escape Scroll can't be read with enemies in sight, a problem I didn't know about" | Think about | True until Escape Artist. It never tried the scroll there, only read the talent. |

@@ -5,7 +5,7 @@
 // (a liar gives a small minus instead, and is found out after a few trips).
 // Like town business, applications wait for you and nothing expires.
 // Saves keep s.settlers: { queue: [{ id, lie, checked, since }], residents: [{ id, lie, since, found }], gone: { id: trip }, next }.
-import { D } from './data.js';
+import { D, an } from './data.js';
 import { opinion } from './mayor.js';
 
 const T = () => D.settlers;
@@ -30,7 +30,7 @@ export function settlersTrip(s, rnd = Math.random) {
     if (pool.length) {
       const a = pool[Math.floor(rnd() * pool.length)];
       S.queue.push({ id: a.id, lie: rnd() < T().lieChance, checked: null, since: t });
-      lines.push(`${a.name}, a ${a.trade}, has asked to move to Millbrook. The dossier's at the town hall.`);
+      lines.push(`${a.name}, ${an(a.trade)}, has asked to move to Millbrook. The dossier's at the town hall.`);
     }
     S.next = t + T().every;
   }

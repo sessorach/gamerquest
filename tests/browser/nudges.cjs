@@ -1,0 +1,31 @@
+// Next: points at Tobin when you can pay for something, a full ability bar says so, and a / an.
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 900 } }); const errs = [];
+  p.on('pageerror', e => errs.push(e.message)); const ok = (c, m) => console.log((c ? 'ok   ' : 'FAIL ') + m);
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('#title [data-new]');
+  await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save);
+  const bar = async patch => p.evaluate(async x => { const s = GQ.G.save; Object.assign(s, x); (await import('./js/save.js')).writeSave(s); GQ.showTown(); return document.getElementById('bar').innerText; }, patch);
+  const base = { clears: { warren: 4, briarwood: 1 }, quests: { warren: 'done', workshop: 'done', jobboard: 'done', captain: 'done' }, unlocked: ['warrior', 'mage'], active: ['warrior', 'mage'], totalXp: 9000, xp: { adventurer: 9000, warrior: 4000, mage: 100 } };
+  let t = await bar({ ...base, upgrades: ['workshop', 'board'], gold: 100, supplies: { timber: 20 } });
+  ok(/Next: clear Greyvein Mine/.test(t), 'short of gold: just the dungeon');
+  t = await bar({ gold: 590 }); ok(/Next: get Auto with a Trail map.*Then clear Greyvein Mine/.test(t), t.slice(0, 130));
+  ok(await p.evaluate(() => document.getElementById('log').innerText && document.getElementById('log').getBoundingClientRect().bottom <= document.getElementById('bar').getBoundingClientRect().top), 'the message above the bar is not covered by it');
+  await p.waitForTimeout(2500);
+  await p.screenshot({ path: process.env.S + '/next.png' });
+  t = await bar({ upgrades: ['workshop', 'board', 'auto'] }); ok(/Next: get a Practice dummy/.test(t), 'then what the Trail map leads to');
+  t = await bar({ upgrades: ['board'] }); ok(!/Tobin/.test(t), 'nothing before his workshop is up');
+  await p.evaluate(async () => { const { computeStats } = await import('./js/game.js'); GQ.G.save.bar = ['throw', 'bandage', 'breath', 'iron', 'warcry']; GQ.G.stats = computeStats(GQ.G.save); });
+  await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'hall')); });
+  await p.evaluate(() => [...document.querySelectorAll('#modal button')].find(x => /^Ability bar/.test(x.innerText))?.click()); await p.waitForTimeout(150);
+  const h0 = await p.evaluate(() => document.querySelector('[data-bar-add="missile"]').getBoundingClientRect().top);
+  await p.evaluate(() => document.querySelector('[data-bar-add="missile"]').click()); await p.waitForTimeout(150);
+  const n = await p.evaluate(() => document.querySelector('#modal .warnline')?.innerText || '');
+  ok(/bar's full.*Magic Missile/.test(n), n || 'no message'); await p.screenshot({ path: process.env.S + '/fullbar.png' });
+  ok(await p.evaluate(h => document.querySelector('[data-bar-add="missile"]').getBoundingClientRect().top === h, h0), 'and nothing moves');
+  await p.evaluate(() => document.querySelector('[data-bar-remove="throw"]').click()); await p.waitForTimeout(150);
+  await p.evaluate(() => document.querySelector('[data-bar-add="missile"]').click()); await p.waitForTimeout(150);
+  ok(await p.evaluate(() => GQ.G.save.bar.includes('missile') && !document.querySelector('#modal .warnline')), 'with a slot free it goes on');
+  const a = await p.evaluate(async () => { const { an } = await import('./js/data.js'); return an('Escape Scroll') + ', ' + an('Mace'); }); ok(a === 'an Escape Scroll, a Mace', a);
+  console.log('ERRORS', errs); await b.close();
+})();

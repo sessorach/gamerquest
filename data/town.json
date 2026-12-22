@@ -526,7 +526,7 @@
         ]
       },
       "handIns": {
-        "workshop": "That'll do nicely. Come by the workshop when you want something built. I can do you a chest for your cottage, for a start, so your best gear isn't living on the floor.",
+        "workshop": "That'll do nicely. Come into the workshop, above the tavern, when you want something built. I'd start with a trail map: a bit of timber and some gold, and you can stop doing all the walking yourself.",
         "jobboard": "There. One job board, right by the Captain, so he can watch people read it. Folk have already started nailing things to it."
       },
       "lines": [
@@ -1057,6 +1057,13 @@
     }
   ],
   "carpenter": {
+    "firsts": {
+      "auto": "get Auto with a Trail map from Tobin's workshop (Adventuring tab).",
+      "forge": "have Tobin light the forge at his workshop, so you can buy gear (In town tab).",
+      "autoab": "get a Practice dummy from Tobin's workshop, so Auto uses your abilities (Adventuring tab).",
+      "potrules": "get a Potion belt from Tobin's workshop, so Auto drinks your potions (Adventuring tab).",
+      "idle": "get Idle with Waymarkers from Tobin's workshop, and it'll play whole runs for you (Adventuring tab)."
+    },
     "groups": {
       "landmark": "In town",
       "adventure": "Adventuring",

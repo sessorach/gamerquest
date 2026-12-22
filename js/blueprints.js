@@ -3,7 +3,7 @@
 // doesn't match (a full refund, contents to your supplies) and puts up the rest,
 // all or nothing: if you're short, nothing changes and you're told what you lack.
 // Saves keep s.blueprints: [{ name, items: [{ id, x, y, dir, hold, only }] }].
-import { D } from './data.js';
+import { D, an } from './data.js';
 import { defOf, available, build, takeDown, costFor, whyNot, atMax, supplyName, aimed } from './buildings.js';
 
 export const MAX_BLUEPRINTS = 3;
@@ -33,7 +33,7 @@ export function planBlueprint(s, slot) {
   for (const it of items) {
     if (it._b) { const b = it._b; if (aimed(b.id)) b.dir = it.dir ?? b.dir; b.hold = !!it.hold; if (it.only) b.only = it.only; else delete b.only; delete it._b; continue; }
     const name = defOf(it.id).name;
-    if (!open.has(it.id)) { problems.push(`You can't build a ${name} yet.`); continue; }
+    if (!open.has(it.id)) { problems.push(`You can't build ${an(name)} yet.`); continue; }
     if (atMax(c, it.id)) { problems.push(`You've already got as many ${name}s as you can have.`); continue; }
     const why = whyNot(c, it.x, it.y, null, it.id);
     if (why) { problems.push(`${name}: ${why}`); continue; }

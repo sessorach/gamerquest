@@ -1,6 +1,6 @@
 // Game rules: a run through a dungeon, turn by turn. No DOM here, so the same
 // code can be driven by a test bot.
-import { D } from './data.js';
+import { D, an } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, makeCaves, makeGlades, makeMarsh, makeSewers, makeFortress, makeTower, makeVoid, fov, WALL, BUSH, FLOOR, WATER } from './map.js';
 import { writeSave } from './save.js';
@@ -416,7 +416,7 @@ export function cashIn(i) {
 // How a line names someone in town: "the Guard Captain", but just "Wren".
 export const folkName = f => f.proper ? f.name : `the ${f.name}`;
 export const handInLine = (who, getHome) => who?.needs && !globalThis.GQ_UNLOCK_ALL && !G.save.upgrades?.includes(who.needs)
-  ? `${folkName(who)[0].toUpperCase() + folkName(who).slice(1)} won't come to Millbrook until there's a ${D.town.carpenter.upgrades[who.needs]?.name.toLowerCase() || who.needs} to work at. Tobin can build one.`
+  ? `${folkName(who)[0].toUpperCase() + folkName(who).slice(1)} won't come to Millbrook until there's ${an(D.town.carpenter.upgrades[who.needs]?.name.toLowerCase() || who.needs)} to work at. Tobin can build one.`
   : !who && !globalThis.GQ_UNLOCK_ALL && !G.save.upgrades?.includes('board') ? `${getHome ? "Get home and you'll" : "You'll"} be paid once Millbrook has a job board.`
   : `${getHome ? 'Get home, then ' : ''}${who ? `report back to ${folkName(who)} in Millbrook` : 'hand it in at the job board'}.`
   .replace(/^./, c => c.toUpperCase());
@@ -750,7 +750,7 @@ function pickUp(it) {
   }
   else if (it.objective && (r.objective.count || 1) > 1 && (r.objective.have = (r.objective.have || 0) + 1) < r.objective.count) {
     const o = r.objective; emit(null, `${it.name} ${o.have}/${o.count}`, '#ff9a4a');
-    log(`You pick up a ${it.name}: ${o.have} of ${o.count}.`, 'loot');
+    log(`You pick up ${an(it.name)}: ${o.have} of ${o.count}.`, 'loot');
     if (o.kind === 'home' && o.have === 1 && !G.save.found?.[r.dungeonId]) { log(o.text, 'loot'); takeJob(o); }
   }
   else if (it.objective) {
@@ -772,7 +772,7 @@ function pickUp(it) {
   else {
     r.pack[it.id] = (r.pack[it.id] || 0) + 1;
     r.found[it.id] = (r.found[it.id] || 0) + 1;
-    log(`You pick up a ${D.items.consumables[it.id].name}.`, 'loot');
+    log(`You pick up ${an(D.items.consumables[it.id].name)}.`, 'loot');
   }
 }
 
@@ -1339,7 +1339,7 @@ export function useAbility(a, dir) {
   if (onceLeft(a) <= 0) { log(`${a.name} works ${a.twice ? 'twice' : 'once'} a floor. It's back on the next one.`); return false; }
   if (a.quaff && !(r.pack[a.quaff] > 0)) { log(`No ${D.items.consumables[a.quaff].name}s left.`); return false; }
   if (a.quaff) { (r.once ||= {})[a.id] = (r.once[a.id] || 0) + 1; r.pack[a.quaff]--; if (a.quaff === 'health' && r.freePots > 0) r.freePots--; r.potionsUsed++;
-    drink(a.quaff); log(`You knock back a ${D.items.consumables[a.quaff].name} without missing a step.`, 'good'); updateFov(); return true; }
+    drink(a.quaff); log(`You knock back ${an(D.items.consumables[a.quaff].name)} without missing a step.`, 'good'); updateFov(); return true; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   // The Esotericist's Reprise: this one's free, and doesn't go on cooldown.
   const free = r.reprise > 0 && a.id !== 'reprise', cost = free ? 0 : a.mana;
@@ -1617,7 +1617,7 @@ export function usePotion(id) {
   if (id === 'mana') r.manaPotions = (r.manaPotions || 0) + 1;
   if (c.escape) { log('You read the scroll and fade back to town.', 'big'); endRun('escape'); return true; }
   drink(id);
-  log(`You drink a ${c.name}.`, 'good');
+  log(`You drink ${an(c.name)}.`, 'good');
   return endTurn();
 }
 // What a potion does: Pack Mule's talent and the Apothecary's passive make it stronger,
@@ -1731,7 +1731,7 @@ function summon(a, spot = null, opts = {}) {
     for (const m of r.monsters) if (cheb(m, al) <= sm.taunt) { m.taunt = al.uid; wake(m); }
     emit(al, sm.name.toLowerCase(), a.cls === 'necromancer' ? '#a0e0c0' : '#7ec850');
   }
-  if (!opts.quiet) log(a.shape === 'corpse' ? `The corpse gets up as a ${sm.name}.` : n > 1 ? `${n === 2 ? 'Two' : 'Three'} ${D.monsters[sm.id]?.plural || `${sm.name}s`} answer your call.` : `A ${sm.name} answers your call.`, 'good');
+  if (!opts.quiet) log(a.shape === 'corpse' ? `The corpse gets up as ${an(sm.name)}.` : n > 1 ? `${n === 2 ? 'Two' : 'Three'} ${D.monsters[sm.id]?.plural || `${sm.name}s`} answer your call.` : `A ${sm.name} answers your call.`, 'good');
   return true;
 }
 // Army of the Dead: a Skeleton (as Raise Dead makes them) on every corpse in sight.
@@ -1988,6 +1988,8 @@ export function endRun(kind) {
   r.pack.health = Math.max(0, (r.pack.health || 0) - r.freePots); // Deep Pockets' potions stay behind
   if (kind === 'death') {
     // For now a death also undoes gear swaps made on the run (the real penalty is still open).
+    const own = new Set(Object.values(r.startEquip).filter(Boolean).map(it => it.uid));
+    r.lost = [...r.bag, ...Object.values(s.equip)].filter(it => it && !own.has(it.uid));
     s.equip = r.startEquip;
     for (const k in r.pack) s.potions[k] = (r.home?.[k] || 0) + Math.max(0, r.pack[k] - (r.found[k] || 0));
     const lost = [...r.claims.filter(c => c.objective).map(c => c.name),
