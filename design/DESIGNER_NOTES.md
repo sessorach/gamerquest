@@ -3234,3 +3234,6 @@ The designer's list, all done:
   Repeat on. Also fixed: since his fifth session, buying from Tobin wasn't
   saved until the next thing that saved. Still to think about: he has 10,000
   gold and nothing he wants to buy.
+- **The forge gets suggested early (designer, 2026-12-22).** Once the Trail map
+  is built, "Next:" says to save up for the forge, with what you're short of,
+  and holds back Tobin's other suggestions until it's lit.

@@ -16,6 +16,7 @@ declined" with a line on why.
   still lists each stat.
 - Inactive or new classes earn bonus XP until they reach your average.
 - Generic Adventurer abilities bought with gold; per-class purchases as gold sinks.
+  Mid-game gold drafts are in GOLD_PURCHASES.md.
 - Tech tidy-up, not needed yet: split each save slot in two. One part for
   what changes in town (character, stash, talents, quests), written when
   it changes; one for what changes in a run (positions, health, what's

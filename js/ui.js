@@ -375,9 +375,17 @@ const NEWS = [
 // The one thing to aim for next: the first dungeon you haven't cleared, or the road to it.
 // The first thing on Tobin's list of early must-haves (data/town.json, 'firsts') that you can pay for right now.
 function tobinCan(s) {
-  if (!s.upgrades?.includes('workshop')) return '';
+  if (!s.upgrades?.includes('workshop') || forgeNext(s)) return '';
   const C = D.town.carpenter, id = Object.keys(C.firsts).find(k => !hasUpgrade(s, k) && !(k === 'shelves' && s.stash.length < 25) && !(C.upgrades[k].requires && !hasUpgrade(s, C.upgrades[k].requires)) && canPayFor(s, C.upgrades[k].cost));
   return id ? C.firsts[id] : '';
+}
+// The forge comes straight after the Trail map, even before you can pay for it: the cheaper
+// things on Tobin's list would eat the gold otherwise.
+function forgeNext(s) {
+  if (!s.upgrades?.includes('workshop') || !hasUpgrade(s, 'auto') || hasUpgrade(s, 'forge')) return '';
+  const C = D.town.carpenter, cost = C.upgrades.forge.cost; if (canPayFor(s, cost)) return C.firsts.forge;
+  const short = Object.entries(cost).filter(([k, n]) => (k === 'gold' ? s.gold : s.supplies?.[k] || 0) < n).map(([k, n]) => `${n} ${k === 'gold' ? 'gold' : supplyName(k)} (you have ${k === 'gold' ? s.gold : s.supplies?.[k] || 0})`);
+  return `save up for the forge, so the smith can make you gear. Tobin needs ${short.join(' and ')}.`;
 }
 // Better gear left at home, for the Next: line and the dungeon list.
 const gearAtHome = s => { const n = stashUpgrades(s).length; return n ? `equip the better gear in your cottage (${n} piece${n > 1 ? 's' : ''}, at the gear stand).` : ''; };
@@ -392,7 +400,7 @@ const firstTower = s => s.ridge?.bought && !s.ridge.towers.length && Object.keys
 const folkJob = s => { const f = (G.town?.folk || []).find(f => f.gives && folkMark(f, s) === '!'); if (!f) return '';
   const by = f.needs && D.town.carpenter.upgrades[f.needs]?.name.toLowerCase();
   return `${/^(Guard|Hooded|Grove|Wandering|Pilgrim)/.test(f.name) ? 'the ' : ''}${f.name} has a job for you in town${by ? `, by the ${by}` : ''}.`; };
-const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && folkJob(s), !gateShut(s) && gearAtHome(s), tobinCan(s), firstBuild(s), firstTower(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
+const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && folkJob(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), firstBuild(s), firstTower(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return '';

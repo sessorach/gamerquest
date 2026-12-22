@@ -174,6 +174,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The forge comes up sooner.** "Next:" tells you to save for it as soon as you
+  have the Trail map.
 - **Potions don't take a turn.** Drink one mid-fight and nobody else gets a go.
   Peg at the market buys your spares for 5 gold each.
 - **Clearer next steps.** "Next:" names anyone in town with a job for you, a
