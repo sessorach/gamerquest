@@ -9,7 +9,8 @@
 // Workshops take what they need into their input; a Storage Crate holds goods; a
 // Storehouse sends them straight to your supplies; a Shipping Bin sells them. A Hopper
 // takes from the building behind it, holds a few, and puts them into the one in front,
-// so it can pull from a crate or a crab pot, or bridge a gap. A workshop that needs two
+// so it can pull from a crate or a crab pot, or bridge a gap. It only picks up what the
+// one in front has room for, so one hopper can feed a workshop that needs two things. A workshop that needs two
 // or three things is where chains meet. You can always walk in and do it by hand.
 import { D } from './data.js';
 import { defOf, workOf, supplyName, DIRS, dirOf } from './buildings.js';
@@ -155,7 +156,10 @@ export function factoryFloor(s) {
     if ((sd.makes || sd.converts || sd.thresher || sd.pot || sd.crate || sd.hopper || sd.belt) && !src.hold && total(src.out)) {
       for (const [k, n] of Object.entries(src.out)) {
         if (!carries(h, k)) continue;
-        const m = Math.min(n, room(s, h, k)); if (m <= 0) continue;
+        // Only what the building in front has room for: a workshop full of Stormglass and out of
+        // Herbs would otherwise leave the hopper holding Stormglass for good.
+        const to = front(s, h), space = to && takes(to) ? room(s, to, k) - (h.out?.[k] || 0) : Infinity;
+        const m = Math.min(n, room(s, h, k), space); if (m <= 0) continue;
         takeOut(src, k, m); put(h, 'out', k, m);
       }
     }

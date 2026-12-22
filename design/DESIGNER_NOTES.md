@@ -3289,3 +3289,15 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 - **Farming one dungeon for one supply is still his least favourite part,** three sessions running. This time it was about 20 Fen clears for 400 Peat, about two hours. He knew about the War drum and didn't think it was worth it for one road. The designer asked for this padding, so the costs stay for now.
 - **Gambling at the smith is long odds late on.** With level 72 rares on, about 1 try in 12 is better, at 300 gold a go. Ordering is the better buy, and he said so himself.
 - **tests/unit/names.mjs** runs the linter for names that don't exist. That's how the pet house button broke, and nothing caught it for four sessions.
+
+## Idle has to survive being left alone (2026-12-22)
+
+- **The designer's point:** late costs are padded because a player leaves the game idling
+  for a stretch. So anything that quietly ends an Idle chain is worse than it looks, and so
+  is anything that makes you come back to press buttons.
+- **Everything dies once.** `kill()` ignores a monster that's already off the floor, and
+  Judgment skips the one you're finishing off. Tested in tests/unit/onedeath.mjs.
+- **Hoppers only pick up what the building in front has room for**, as a Factorio inserter
+  does. One Crate and one Hopper can feed a workshop that takes two things. A Glassblower
+  went from 3 batches a trip to 16 with a second crate in front.
+- **Repeat off with the Signal bell bought** gets a line and a button on the results screen.

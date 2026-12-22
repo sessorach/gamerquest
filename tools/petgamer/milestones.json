@@ -46,5 +46,9 @@
   {"what":"level 70","hours":11.3,"runs":202,"level":70,"falls":23},
   {"what":"upgrade wayspire","hours":13.5,"runs":231,"level":76,"falls":23},
   {"what":"clear spire","hours":13.9,"runs":236,"level":77,"falls":27},
-  {"what":"upgrade rod","hours":13.9,"runs":236,"level":78,"falls":27}
+  {"what":"upgrade rod","hours":13.9,"runs":236,"level":78,"falls":27},
+  {"what":"level 80","hours":15.5,"runs":257,"level":83,"falls":27},
+  {"what":"upgrade wayfrost","hours":17,"runs":283,"level":87,"falls":27},
+  {"what":"clear frostfang","hours":17.1,"runs":284,"level":87,"falls":27},
+  {"what":"level 90","hours":20.3,"runs":325,"level":91,"falls":27}
 ]

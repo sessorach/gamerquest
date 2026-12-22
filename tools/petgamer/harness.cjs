@@ -222,9 +222,10 @@ if (a0 !== 'serve') {
   let busy = Promise.resolve();
   http.createServer((q, res) => { let c = ''; q.on('data', d => c += d); q.on('end', () => { busy = busy.then(async () => {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
-    n++; let halted = false; const notes = []; let t;
+    n++; let halted = false, did = 0; const notes = []; let t;
     try {
-      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|takedown|wait|say|remember|notes|fight|idle)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean).slice(0, 16)) {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|takedown|wait|say|remember|notes|fight|idle)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
+        if (++did > 16) { notes.push('(Only the first 16 actions in a call are played. The rest were skipped, so send them again.)'); break; }
         if (halted && !/^say\b/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;
         const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));

@@ -125,3 +125,12 @@ he's played about 11.3 hours in all, not 27.5, and the hours above are too high 
 Level 78, 13.9 hours in all. Stair irons and the fishing rod built. 1,933 gold.
 About 158,000 tokens. The notebook has three "fresh start" notes for the second
 playthrough.
+
+## Session 14, 2026-12-22
+90 of 90 calls, 99 of 150 runs. No falls.
+- The Spire on Idle for the Sledge and furs, with trips to the Briarwood for the Glassblower.
+- Frostfang Pass cleared on the first try, on Idle, with 92 of 204 Health at the lowest. Then about 50 more for Rime.
+- Four runs stalled on a finished last floor (see FEEDBACK.md).
+
+Level 92, 21.3 hours in all. 70,000 gold and 670 Rime saved for the Vault lift, short on
+Fittings and Cold Stores. About 155,000 tokens. Repeat was on for the first time since session 11.

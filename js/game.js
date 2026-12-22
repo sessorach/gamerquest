@@ -313,7 +313,7 @@ function healAbility(n) {
   heal(n);
   // The Priest's Judgment: the heal also lands on the nearest enemy in sight.
   if (tal().judgment && n > 0) {
-    const r = R(), seen = r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]);
+    const r = R(), seen = r.monsters.filter(m => m.hp > 0 && r.vis[m.y * r.map.w + m.x]); // not the one you're just finishing off
     const m = seen.sort((a, b) => Math.max(Math.abs(a.x - r.p.x), Math.abs(a.y - r.p.y)) - Math.max(Math.abs(b.x - r.p.x), Math.abs(b.y - r.p.y)))[0];
     if (m) hurt(m, n, '#ffe680');
   }
@@ -1006,8 +1006,10 @@ function hurt(m, d, color) {
 }
 
 function kill(m) {
-  const r = R();
-  r.monsters.splice(r.monsters.indexOf(m), 1);
+  // Once each: a heal or a burst set off by the killing blow can hit the same monster again on its way down.
+  const r = R(), i = r.monsters.indexOf(m);
+  if (i < 0) return;
+  r.monsters.splice(i, 1);
   // It stays on screen until the hit that killed it lands.
   r.fx.push({ dying: true, who: m, t0: 0, beat: r.beat });
   r.kills++;

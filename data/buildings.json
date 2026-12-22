@@ -95,7 +95,7 @@
       "icon": "px:eggs"
     },
     "wheat": { "name": "Wheat", "from": "Crop Plots", "color": "#e0c060", "icon": "px:wheat" },
-    "herbs": { "name": "Herbs", "from": "Crop Plots", "color": "#70b060", "icon": "px:herbs" },
+    "herbs": { "name": "Herbs", "from": "Wild Herbs in Crop Plots", "color": "#70b060", "icon": "px:herbs" },
     "flour": { "name": "Flour", "from": "the Mill", "color": "#efe6cf", "icon": "px:flour" },
     "bread": { "name": "Bread", "from": "the Bakery", "color": "#d8a860", "icon": "px:bread" },
     "tools": {"name": "Tools", "from": "the Toolworks", "color": "#b8c0c8", "icon": "px:tools"},

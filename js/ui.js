@@ -422,7 +422,9 @@ const firstTower = s => s.ridge?.bought && !s.ridge.towers.length && Object.keys
 const folkJob = s => { const f = (G.town?.folk || []).find(f => f.gives && folkMark(f, s) === '!'); if (!f) return '';
   const by = f.needs && D.town.carpenter.upgrades[f.needs]?.name.toLowerCase();
   return `${/^(Guard|Hooded|Grove|Wandering|Pilgrim)/.test(f.name) ? 'the ' : ''}${f.name} has a job for you in town${by ? `, by the ${by}` : ''}.`; };
-const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && folkJob(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
+// Finished jobs pile up over a long Idle, and the board's '?' looks the same for one as for thirty.
+const jobPile = s => { const n = boardReady(s).length + (s.claims || []).length; return n >= PILE ? `hand in your ${n} finished jobs at the job board.` : ''; };
+const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && folkJob(s), !gateShut(s) && jobPile(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return '';
@@ -867,14 +869,18 @@ function worksHtml() {
     : w.state === 'stopped' ? '<b class="warn">Stopped.</b> Something next to it is too noisy.'
     : `<b class="warn">Waiting.</b> It needs ${esc(listText(w.need))}${Object.keys(b.in || {}).some(k => b.in[k] > 0) ? ' more' : ''} to start a batch.`;
   const t = factoryFront(s, b), tc = t && defOf(t.id).converts, noUse = tc && !Object.keys(c.out).some(k => tc.in[k]);
+  // Nothing brings it goods, and you could build what would: worth knowing before a long Idle.
+  const feed = available(s).some(([k]) => k === 'hopper') && !(s.buildings || []).some(o => o !== b && takes(o) && factoryFront(s, o) === b);
   const next = noUse ? `It faces the ${esc(defOf(t.id).name)}, which has no use for ${esc(Object.keys(c.out).map(supplyName).join(' or '))}, so what it makes waits here until you take it.` : t && takes(t) ? `Each floor it passes what it makes to the ${esc(defOf(t.id).name)} it faces.` : 'What it makes waits here until you take it.';
   return `<p class="wstatus">${status}</p>
     <p class="muted small">Each batch turns ${esc(listText(c.in))} into ${esc(listText(c.out))}${every ? `, and takes about ${fl(every)} of dungeon` : ''}. It only works while you're in a dungeon.</p>
     <h3>Goes in</h3>${Object.entries(c.in).map(([k, n]) => { const x = b.in?.[k] || 0, cap = inputCap(b, k), can = have(k) > 0 && x < cap;
-      return line(k, `${x} of ${cap} · you have ${have(k)}`, chip('in', k, n, `Put in ${n}`, can) + chip('in', k, cap, 'Fill', can) + chip('back', k, x, 'Take back', x > 0)); }).join('')}
+      const src = !x && !have(k) && (D.buildings.supplies[k]?.from || D.dungeons[D.buildings.supplies[k]?.dungeon]?.name);
+      return line(k, `${x} of ${cap} · you have ${have(k)}${src ? `, from ${esc(src)}` : ''}`, chip('in', k, n, `Put in ${n}`, can) + chip('in', k, cap, 'Fill', can) + chip('back', k, x, 'Take back', x > 0)); }).join('')}
     <h3>Comes out</h3>${outs.map(k => { const x = b.out?.[k] || 0; return line(k, `${x} ready`, chip('out', k, x, 'Take', x > 0)); }).join('')}
     <p><button data-worksall="1">Take what's ready and fill it up</button></p>
-    <p class="muted small">${next} If you take the building down, everything in it comes back to you.</p>`;
+    <p class="muted small">${next} If you take the building down, everything in it comes back to you.</p>
+    ${feed ? '<p class="muted small">To keep it going through a long Idle: put a Hopper behind it with a Storage Crate of what it needs behind that, and an empty crate in front.</p>' : ''}`;
 }
 
 // The shipping bin: anything with a price goes in, and sells at the end of the next floor.
@@ -3081,6 +3087,8 @@ let homeSpawn = null;
 // Idle's Repeat: whether the run that just ended was on Idle with Repeat on,
 // how many runs in a row so far, and the countdown to the next one.
 // repeatFalls: falls the Watchtower has let the chain carry on past.
+// repeatHint: you own the Signal bell and just cleared a dungeon on Idle with Repeat off, so the summary offers it.
+let repeatHint = false;
 let repeatNext = false, repeatRuns = 0, repeatTimer = 0, repeatStart = false, repeatFalls = 0;
 function repeatStop() { clearTimeout(repeatTimer); repeatNext = false; repeatRuns = 0; repeatFalls = 0; }
 G.onEnd = kind => {
@@ -3089,6 +3097,7 @@ G.onEnd = kind => {
   if (!idleRun || settings.idleSound !== 'none') sfx(kind === 'death' ? 'fall' : 'chime');
   repeatNext = autoOn && idling() && opt('repeat') === 'on';
   if (repeatNext) repeatRuns++;
+  repeatHint = idleRun && kind === 'victory' && can('repeat') && opt('repeat') !== 'on';
   draw(); // plays the last turn back before the summary shows
   // Then the screen wipes out (a checkerboard for an Escape Scroll) and the summary shows.
   setTimeout(() => {
@@ -3121,8 +3130,9 @@ function showEnd(kind) {
     ${r.bag.length && !lost ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     ${repeatNext && !go ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
-    ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}</div>
-    <div class="row"><button class="big" id="home">Back to town</button>${go ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}</div></div>`;
+    ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}
+    ${repeatHint ? `<p class="note" id="rpthint">Your Signal bell can send you straight back in after each clear. Repeat is off right now.</p>` : ''}</div>
+    <div class="row"><button class="big" id="home">Back to town</button>${go ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}${repeatHint ? ' <button class="big" id="repeaton">Turn Repeat on</button>' : ''}</div></div>`;
   $('modal').hidden = false;
   $('home').focus();
   if (!go) { repeatStop(); return; }
@@ -3136,6 +3146,8 @@ function showEnd(kind) {
 };
 $('modal').addEventListener('click', e => {
   if (e.target.id === 'home') { repeatStop(); $('modal').hidden = true; showTown('', homeSpawn); }
+  // The button and the line stay where they are, so nothing on the card moves.
+  if (e.target.id === 'repeaton') { settings.repeat = 'on'; writeSettings(settings); e.target.disabled = true; e.target.textContent = 'Repeat is on'; const h = $('rpthint'); h.style.minHeight = `${h.offsetHeight}px`; h.textContent = 'Your next Idle run keeps going after each clear. Turn it off by the Auto button.'; $('home').focus(); return; }
   if (e.target.id === 'stoprepeat') { repeatStop(); e.target.remove(); $("rptnote")?.remove(); $('home').focus(); }
   const b = e.target.closest('button');
   if (!b || !G.run) return;

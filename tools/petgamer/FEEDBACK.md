@@ -227,3 +227,23 @@ He was sent to each gold purchase by name, so this says what he thinks of them, 
 | "Choosing slot and bonus feels far better than the gamble did" | Liked | |
 | "The clears estimate under each item is really useful" | Liked | New this session. |
 | "The panel told me straight out, nice" (the Sawmill and the Kiln) | Liked | New this session. |
+
+## Session 14, 2026-12-22 (level 78 to 92, Frostfang Pass cleared)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| "Third time the floor-cleared stall, and it kills Repeat. That is the worst bug I hit today" | Fix, done | Real, and worse than it looked. With the Priest's Judgment, a killing blow that also healed him killed the same monster twice, and the second time took some other monster off the floor. About 3 kills in 10. When that was the boss, no way home opened. |
+| "The Kiln and Glassblower only hold three batches, so most of those floors are wasted" | Fix, done | A Crate and a Hopper are meant to solve this, and couldn't: the Hopper jammed on any workshop that needs two things. It only picks up what there's room for now, and the card says how to set it up. |
+| "This restocking loop is the chore part. A Fill everything button would be nicer" | Watch | See above. Ask him to build the line and leave it. |
+| "WOW. Repeat on means one idle press did 10 runs. I thought the Signal bell did nothing" | Fix, done | He'd switched it off in session 11 and forgot, for 95 runs. The results screen offers to turn it on now. |
+| "The Glassblower wants Herbs and nothing says where they come from" | Fix, done | The card says so for anything you've none of. |
+| "28 quests had piled up on the Job board. I never looked" | Fix, done | "Next:" says so from five up. |
+| "A call with about 18 actions silently stops at the 16th" | Tool, done | It says so now. |
+| "The bills cascade: three dungeons and four buildings. I can follow it but it is homework" | Think about | The Vault lift. Try it again with a line that feeds itself first. |
+| "No wall at all after 3 hours of saving, a little anticlimactic" | Watch | He was level 87 in a level 77 to 87 dungeon, and the bug was taking monsters off the floor for him. |
+| "The lift bill is where I would take a break" | Watch | |
+| "Fine, because I set it and walked, but the middle restock loop was dull" | Liked | The idling, that is. |
+| "Five tries to beat it and now it is a nap" (the Spire) | Liked | |
+| "SLEDGE AND FURS BUILT. That felt great, three hours of saving in one click" | Liked | |
+| "Full refunds are the best thing in the building system" | Liked | |
+| "Hand in all. Lovely button" | Liked | |
