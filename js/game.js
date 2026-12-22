@@ -1098,7 +1098,10 @@ function kill(m) {
     r.bossRooted = !!m.root;
     // How the newer classes' trials check the boss's last moment.
     r.bossClose = cheb(m, r.p) <= 1; r.bossFar = cheb(m, r.p) >= 3; r.bossGuarded = r.ward > 0; r.bossAllies = (r.allies || []).length;
-    r.portal = { x: m.x, y: m.y };
+    // Never on top of a shrine: Enter there means pray, and Idle would stand praying instead of going home.
+    const taken = (x, y) => [r.altar, r.shrine].some(o => o && o.x === x && o.y === y);
+    const at0 = !taken(m.x, m.y) ? [0, 0] : DIRS.find(([dx, dy]) => walkable(m.x + dx, m.y + dy) && !taken(m.x + dx, m.y + dy) && !(m.x + dx === r.p.x && m.y + dy === r.p.y)) || [0, 0];
+    r.portal = { x: m.x + at0[0], y: m.y + at0[1] };
     // The boss drops its share of loot around where it fell: better than usual, sometimes its own unique.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y) && !(x === r.p.x && y === r.p.y));
     const loot = Array.from({ length: D.gear.bossDrops }, () => findGear(m.def.lvl + 2, 'magic'));

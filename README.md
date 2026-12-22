@@ -176,6 +176,7 @@ full blow-by-blow is in the git history).
 
 - **The last boss is yours the first time.** Idle goes as far as the Patron's floor and stops there. Once you've won, it can do the whole dungeon.
 - **Four late dungeons hit harder:** Sallow Fen, Frostfang Pass, the Deepvault and the Hollow Gate. Biscuit idled most of them on his first try, so monsters there have a bit more Health and do 15 to 30% more damage. XP and loot are the same.
+- **Idle no longer stands praying at the end of a run.** If a boss fell on a wayside shrine, the way home opened on the same spot, and Enter only ever prayed.
 - **Biscuit finished the game a second time,** with his notes from the first. 24.6 hours instead of 28.2, and 12 falls instead of 29. He wrote up [what changed](tools/petgamer/playthroughs/2/scrapbook/second-time.md), and drew [a few pictures](tools/petgamer/playthroughs/2/scrapbook/moments.md).
 - **Trials say why they didn't count.** If the Mire Mother wasn't Rooted at the end, the results card tells you.
 - **You can't get stuck behind your own buildings.** Leave build mode in a spot you've closed off and you climb out.

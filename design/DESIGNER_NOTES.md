@@ -3402,3 +3402,5 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
   a fair fight and walled everyone else out: 14% on Idle at level 100. The table's in BALANCE_BASELINE.md.
 - **The Bastion and the Spire didn't change.** A character arriving at either still loses more often than not.
 - **The Hollow Gate has the smallest margin** because level 100 is the cap. Nobody can out-level it, only out-gear it.
+- **Another Idle stall, about 1 run in 300.** A boss that fell on a wayside shrine put the way home under it, and Enter means
+  pray there. The way home opens beside it now. Found by replaying runs in bulk while tuning, so it's worth doing that now and then.
