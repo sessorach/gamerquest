@@ -1061,6 +1061,7 @@
       "auto": "get Auto with a Trail map from Tobin's workshop (Adventuring tab).",
       "forge": "have Tobin light the forge at his workshop, so you can buy gear (In town tab).",
       "autoab": "get a Practice dummy from Tobin's workshop, so Auto uses your abilities (Adventuring tab).",
+      "shelves": "get a loot bucket from Tobin's workshop, and sell your spare gear all at once (Your cottage tab).",
       "potrules": "get a Potion belt from Tobin's workshop, so Auto drinks your potions (Adventuring tab).",
       "idle": "get Idle with Waymarkers from Tobin's workshop, and it'll play whole runs for you (Adventuring tab)."
     },

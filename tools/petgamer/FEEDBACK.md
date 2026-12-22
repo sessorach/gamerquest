@@ -55,3 +55,16 @@ Warren at last, escaping with its loot, and how solid the Warrior felt.
 | "'On' and 'Careful' are a bit cryptic" | Think about | Both explain themselves in the menu and on hover, which he can't see. |
 | "Escape closed the whole hall, not just the panel" | Ignore | That's how every panel works. |
 | "'go Dungeons' dropped me straight into Greyvein" | Ignore | He strung actions together and lost his place. `enter` is the simpler way. |
+
+## Session 3, 2026-12-22 (level 23 to 27, Priest, Practice dummy, Potion belt)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| "Still says 4 pieces at the gear stand after I'd equipped the new gloves and ring" | Fix, done | The count was right, but nothing said which four. They now come first at the stand with a green mark. The chain shirt was one of them; with all four on he'd clear Greyvein 99% of the time. |
+| "The stash is full of Sharp Short Swords and Chain Shirts I'll never wear, so selling them would be nice" | Fix, done | 127 pieces worth 1,135 gold, while he farmed the Briarwood for 400. "Next:" now suggests the loot bucket once you have 25 spare pieces. |
+| "Only one of my three presses seems to go through" | Tool, done | The game holds one press while a turn plays out. The tool now waits for the turn. It also shows when an ability is waiting for a direction, and shows every log line since his last look. |
+| *(not said, from the sims)* `fight` spent his mana in bar order | Tool, done | 45% of Greyvein runs cleared that way, 84% in the order a person would use: heal when hurt, War Cry on a crowd, hit, rocks last. It now does that. |
+| "The screen should say which one to remove" (full bar) | Ignore | It's his choice. |
+| "The Scattered Coin Purses objective is still showing" | Ignore | He fell with them, so they still need finding. |
+| "That was fun and quick" (the Briarwood) | Liked | |
+| The new "You fell" screen, the "you only carry 3" line, Tobin's costs | Liked | |

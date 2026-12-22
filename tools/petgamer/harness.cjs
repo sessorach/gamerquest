@@ -23,7 +23,7 @@ if (a0 !== 'serve') {
   const stored = fs.existsSync(saveFile) ? JSON.parse(fs.readFileSync(saveFile, 'utf8')) : {};
   await p.addInitScript(o => { if (!localStorage.getItem('petgamer')) { localStorage.setItem('petgamer', '1'); for (const [k, v] of Object.entries(o)) localStorage.setItem(k, v); } }, stored);
   await p.goto(`http://127.0.0.1:${web.address().port}/`); await p.waitForTimeout(900);
-  await p.evaluate(async () => { window.PT = { pad: e => e.dataset.rgpad.includes(',') ? e.dataset.rgpad : (([w]) => `${e.dataset.rgpad % w},${Math.floor(e.dataset.rgpad / w)}`)(PT.D.ridge.maps.find(m => document.getElementById('modal').innerText.includes(m.name + ', level')).size), g: await import('./js/game.js'), a: await import('./js/auto.js'), t: await import('./js/town.js'), gear: await import('./js/gear.js'), sv: await import('./js/save.js'), b: await import('./js/buildings.js'), D: (await import('./js/data.js')).D }; });
+  await p.evaluate(async () => { window.PT = { pad: e => e.dataset.rgpad.includes(',') ? e.dataset.rgpad : (([w]) => `${e.dataset.rgpad % w},${Math.floor(e.dataset.rgpad / w)}`)(PT.D.ridge.maps.find(m => document.getElementById('modal').innerText.includes(m.name + ', level')).size), g: await import('./js/game.js'), a: await import('./js/auto.js'), r: await import('./js/render.js'), sc: await import('./js/scale.js'), t: await import('./js/town.js'), gear: await import('./js/gear.js'), sv: await import('./js/save.js'), b: await import('./js/buildings.js'), D: (await import('./js/data.js')).D }; });
 
   // What's on screen. Buttons are numbered so they can be pressed.
   const look = () => p.evaluate(() => {
@@ -47,7 +47,8 @@ if (a0 !== 'serve') {
     if (r) {
       const near = r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]).map(m => m.name || m.id);
       out.push(near.length ? 'Enemies in sight: ' + near.join(', ') : 'No enemies in sight.');
-      const L = r.log.slice(-5).map(l => l.msg); out.push('Log: ' + L.join(' / '));
+      const at = r.log.length, L = r.log.slice(-Math.min(12, PT.logRun === r ? Math.max(3, at - PT.logAt) : 5)).map(l => l.msg); PT.logRun = r; PT.logAt = at; out.push('Log: ' + L.join(' / '));
+      const pr = document.getElementById('prompt'); if (!pr.hidden && pr.innerText.trim()) out.push('WAITING FOR YOU: ' + clean(pr.innerText) + ' (key ArrowUp, ArrowDown, ArrowLeft or ArrowRight)');
       const tr = document.getElementById('track'); if (!tr.hidden) out.push('Objectives: ' + clean(tr.innerText).replace(/\n/g, ' | '));
     } else if (G.town) {
       const t = G.town, s = G.save;
@@ -71,6 +72,8 @@ if (a0 !== 'serve') {
 
   // Number the buttons again without counting it as the player having looked.
   const quiet = async () => { const was = await p.evaluate(() => [PT.lastText, PT.lastBar, PT.lastBan, PT.lots, PT.full, PT.shown]); await look(); await p.evaluate(w => { [PT.lastText, PT.lastBar, PT.lastBan, PT.lots, PT.full, PT.shown] = w; }, was); };
+  // Let the last turn finish playing out, so presses aren't lost on top of each other.
+  const settle = () => p.waitForFunction(() => performance.now() >= PT.r.anim.until, null, { timeout: 4000 }).catch(() => {});
   async function act(c) {
     const [verb, ...w] = c.trim().split(/\s+/), arg = w.join(' ');
     if (verb === 'look' || !verb) return '';
@@ -82,13 +85,13 @@ if (a0 !== 'serve') {
         const i = t.indexOf(n) >= 0 ? t.indexOf(n) : t.findIndex(x => x.startsWith(n)) >= 0 ? t.findIndex(x => x.startsWith(n)) : t.findIndex(x => x.includes(n)); return PT.btns[i]; }, arg), el = h.asElement();
       if (!el) return '!No such button.';
       if (await el.evaluate(e => e.tagName === 'SELECT')) return '!That is a dropdown: use  choose <number> <option>.';
-      try { await el.click({ timeout: 2500 }); } catch { return '!That button could not be pressed.'; }
+      await settle(); try { await el.click({ timeout: 2500 }); } catch { return '!That button could not be pressed.'; }
       await p.waitForTimeout(350); return '';
     }
     if (verb === 'type') { await p.evaluate(() => document.querySelector('#modal input, #title input')?.focus()); await p.keyboard.press('Control+A'); await p.keyboard.type(arg.slice(0, 40)); return ''; }
     if (verb === 'choose') { const h = await p.evaluateHandle(n => PT.btns[n - 1], w[0]); try { await h.asElement().selectOption({ label: w.slice(1).join(' ') }, { timeout: 1500 }); } catch { return '!No such option.'; } await p.waitForTimeout(300); return ''; }
     if (verb === 'key') { if (!/^[A-Za-z0-9]{1,12}$/.test(arg)) return '!Bad key.'; const on = await p.evaluate(k => { const r = GQ.G.run, h = o => o && r.p.x === o.x && r.p.y === o.y; return k === 'Enter' && r && !r.over && (h(r.stairs) || h(r.portal)) ? r.floor : -1; }, arg);
-      try { await p.keyboard.press(arg); } catch { return '!No such key.'; }
+      await settle(); try { await p.keyboard.press(arg); } catch { return '!No such key.'; }
       // The stairs: wait for the last fight to finish playing back, then for the new floor.
       const moved = () => p.waitForFunction(f => { const r = GQ.G.run; return !r || r.floor !== f || r.over && /Back to town/.test(document.getElementById('modal').innerText); }, on, { timeout: 2500 }).then(() => true, () => false);
       if (on >= 0) for (let i = 0; i < 3 && !await moved(); i++) await p.keyboard.press(arg); // the first press can go to skipping the last fight's playback
@@ -140,7 +143,7 @@ if (a0 !== 'serve') {
     if (verb === 'items' || verb === 'wear') return p.evaluate(([verb, n]) => {
       const G = GQ.G, s = G.save, r = G.run && !G.run.over ? G.run : null, list = r ? r.bag : s.stash, say = it => `${it.name} (${it.rarity}, level ${it.ilvl}, ${it.slot}): ${PT.gear.itemLines(it).join(', ')}`;
       // What it would change if you put it on, the way the gear stand and the bag show it.
-      const st = eq => { const c = PT.g.computeStats({ ...s, equip: eq }); return { damage: PT.g.avgWeapon(c), Health: c.maxHp, armor: c.armor, mana: c.maxMana, 'spell power': c.spellAll }; }, now = st(s.equip);
+      const st = eq => { const c = PT.g.computeStats({ ...s, equip: eq }); return { damage: PT.g.avgWeapon(c), Health: c.maxHp, armor: c.armor, mana: c.maxMana, 'spell power': c.spellAll, '% of a monster hit turned away': Math.round(100 * PT.sc.armorCut(c.armor, Math.max(1, PT.lv || 20))) }; }, now = st(s.equip);
       const vs = it => { const eq = { ...s.equip }; PT.gear.wear(eq, it, PT.gear.slotsFor(it).find(k => !eq[k] && !(k === 'offhand' && it.slot === 'weapon')) || it.slot); const a = st(eq), d = Object.keys(a).map(k => [k, Math.round((a[k] - now[k]) * 10) / 10]).filter(([, v]) => v); return d.length ? ` {if equipped: ${d.map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${k}`).join(', ')}}` : ''; };
       const empty = PT.D.gear.slots.map(x => x.id || x).filter(k => !s.equip[k] && !(k === 'offhand' && PT.gear.twoHanded(s.equip.weapon))), sorted = [...list].sort((a, b) => b.ilvl - a.ilvl), top = sorted.filter((it, i) => sorted.slice(0, i).filter(x => x.slot === it.slot).length < (it.slot === 'weapon' ? 4 : 2));
       if (verb === 'items') return `ON YOU: ${Object.entries(s.equip).filter(([, it]) => it).map(([k, it]) => `[${k}] ${say(it)}`).join(' | ') || 'nothing, bare hands'}${empty.length ? `\nEMPTY SLOTS: ${empty.join(', ')}` : ''}\n${r ? 'IN YOUR BAG' : 'IN YOUR STASH'}, highest level first: ${top.map(it => say(it) + vs(it)).join(' | ') || 'nothing'}${list.length > top.length ? ` (and ${list.length - top.length} more, lower level)` : ''}`;
@@ -156,8 +159,11 @@ if (a0 !== 'serve') {
         const G = GQ.G, r = G.run, g = PT.g, s = G.save, idle = verb === 'idle', has = k => PT.gear.hasUpgrade(s, k), set = PT.sv.loadSettings();
         if (!r || r.over) return '!You are not in a dungeon.'; if (!document.getElementById('modal').hidden) return '!A panel is open.';
         if (idle && !has('idle')) return `!You haven't unlocked Idle yet.${has('auto') ? ' (Auto is what "fight" does.)' : ''}`;
-        const bar = g.barAbilities(s, G.stats).filter(Boolean).map(a => a.id), ids = !idle ? bar : has('autoab') && set.autoAb === 'on' ? (s.autoAbilities || []).filter(x => bar.includes(x)) : null;
-        const o = idle && has('potrules') ? set : {}, conds = idle && has('autocond') ? s.autoConds || {} : {}, start = r.floor, k0 = r.kills, bag0 = r.bag.length; let n = 0, drank = 0, bad = 0;
+        const abs = g.barAbilities(s, G.stats).filter(Boolean), bar = abs.map(a => a.id);
+        const kind = a => a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.id === 'throw' ? 4 : 3, hand = [...abs].sort((a, b) => kind(a) - kind(b)).map(a => a.id);
+        const byHand = Object.fromEntries(abs.map(a => [a.id, [{ hp: 60 }, a.summon ? {} : { foes: 2 }, { mp: 50 }, {}, {}][kind(a)]]));
+        const ids = !idle ? hand : has('autoab') && set.autoAb === 'on' ? (s.autoAbilities || []).filter(x => bar.includes(x)) : null;
+        const o = idle && has('potrules') ? set : {}, conds = idle && has('autocond') ? s.autoConds || {} : idle ? {} : byHand, start = r.floor, k0 = r.kills, bag0 = r.bag.length; let n = 0, drank = 0, bad = 0;
         const found = () => { const names = r.bag.slice(bag0).map(it => it.name); return names.length ? ` Gear found: ${names.join(', ')}.` : ''; };
         while (n++ < (idle ? 60000 : 4000) && G.run === r && !r.over) {
           const low = r.hp < G.stats.maxHp * 0.4, foes = PT.a.enemyInSight();

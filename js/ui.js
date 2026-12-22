@@ -376,7 +376,7 @@ const NEWS = [
 // The first thing on Tobin's list of early must-haves (data/town.json, 'firsts') that you can pay for right now.
 function tobinCan(s) {
   if (!s.upgrades?.includes('workshop')) return '';
-  const C = D.town.carpenter, id = Object.keys(C.firsts).find(k => !hasUpgrade(s, k) && !(C.upgrades[k].requires && !hasUpgrade(s, C.upgrades[k].requires)) && canPayFor(s, C.upgrades[k].cost));
+  const C = D.town.carpenter, id = Object.keys(C.firsts).find(k => !hasUpgrade(s, k) && !(k === 'shelves' && s.stash.length < 25) && !(C.upgrades[k].requires && !hasUpgrade(s, C.upgrades[k].requires)) && canPayFor(s, C.upgrades[k].cost));
   return id ? C.firsts[id] : '';
 }
 // Better gear left at home, for the Next: line and the dungeon list.
@@ -994,8 +994,10 @@ function homeHtml() {
   if (panel !== 'bucket' || !rarities.includes(homeRarity)) homeRarity = 'all';
   if (!stats.includes(homeStat)) homeStat = '';
   const pick = l => sortGear(l.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (homeRarity === 'all' || i.rarity === homeRarity) && (!homeStat || i.stats?.[homeStat])), sorts ? homeSort : 'new');
-  const grid = pick(list).map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}${panel === 'bucket' && sellOut.has(it.uid) ? ' out' : ''}" draggable="${panel !== 'bucket'}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
-      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${setsWith(s, it.uid).length ? '<span class="lock" title="In a gear set">★</span>' : ''}</button>`).join('');
+  // Gear that beats what's equipped comes first at the stand, with a mark on it.
+  const ups = new Set(panel === 'gear' ? stashUpgrades(s).map(it => it.uid) : []), first = l => ups.size ? [...l.filter(it => ups.has(it.uid)), ...l.filter(it => !ups.has(it.uid))] : l;
+  const grid = first(pick(list)).map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}${panel === 'bucket' && sellOut.has(it.uid) ? ' out' : ''}" draggable="${panel !== 'bucket'}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
+      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${ups.has(it.uid) ? '<span class="better" title="Better than what you\'ve got on">▲</span>' : ''}${setsWith(s, it.uid).length ? '<span class="lock" title="In a gear set">★</span>' : ''}</button>`).join('');
   const tools = `${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
       ${panel === 'bucket' && rarities.length ? `<div class="chips">${['all', ...rarities].map(r => `<button class="chip ${homeRarity === r ? 'on' : ''}" data-hrarity="${r}">${r === 'all' ? 'Any rarity' : r === 'normal' ? 'Plain' : esc(r[0].toUpperCase() + r.slice(1))}</button>`).join('')}</div>` : ''}
       ${sorts || stats.length ? `<div class="row hsort">${sorts ? `<span class="muted small">Sort</span>${Object.entries(SORTS).map(([k, n]) => `<button class="chip ${homeSort === k ? 'on' : ''}" data-hsort="${k}">${n}</button>`).join('')}` : ''}
@@ -1007,6 +1009,7 @@ function homeHtml() {
       <div class="hworn">${dollHtml(homeSel, 'hsel')}<h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}</div>
       <div class="hstash">${detailBox(homeDetail())}${tools}
         ${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
+        ${ups.size ? '<p class="muted small"><span class="good">▲</span> is better than what you\'ve got on.</p>' : ''}
         ${s.stash.length > 5 && can('workshop') && !hasUpgrade(s, 'shelves') ? '<p class="muted small">Tobin can build you a loot bucket, for sorting your stash and selling it in bulk.</p>' : ''}</div></div>`,
     // The loot bucket: the sale on the left, where it stays put, and the stash with every filter on the right.
     bucket: () => `<div class="hcols home bucket"><div class="hworn">${bucketSaleHtml()}${bucketDetail()}</div>

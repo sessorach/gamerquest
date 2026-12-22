@@ -25,3 +25,13 @@ turns, on the general-purpose agent. The Bash-only one should be cheaper.
 
 Level 23, Warrior and Mage. Bought the Trail map, so he has Auto at last.
 134 gold. About 1.4 hours played in all. About 117,000 tokens.
+
+## Session 3, 2026-12-22
+75 of 90 calls, 8 of 40 runs.
+- The Briarwood: cleared four times. His favourite.
+- The Goblin Warren: cleared once.
+- Greyvein Mine: fell on floor 3, then floor 4. Found the pilgrim's shrine.
+
+Level 27, Warrior and Priest. Bought the Practice dummy and the Potion belt.
+148 gold and 127 pieces of gear he hadn't sold. About 2.2 hours played in all.
+About 120,000 tokens.

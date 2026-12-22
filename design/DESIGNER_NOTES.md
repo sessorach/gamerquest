@@ -3198,3 +3198,6 @@ The designer's list, all done:
   against 87% from the same save). So the game points out better gear at home and
   the mine stays as it was. `stashUpgrades` in `js/gear.js` is the rule: an empty
   slot, or as rare and 6 levels up. The recharge skull now reads "3 kills".
+- **Biscuit's third session (2026-12-22).** Better gear is marked and comes first
+  at the gear stand. The loot bucket joined Tobin's "Next:" suggestions once
+  you have 25 spare pieces, because a full stash is most of an early upgrade.

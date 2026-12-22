@@ -11,3 +11,9 @@
 - Only 3 Health Potions come into a dungeon, so buying more in town does nothing extra. Found potions count too.
 - Escape Scrolls can't be read with enemies in sight, so they're no help in a fight. Greyvein floor 3 killed me twice.
 - Briarwood is where the gold and XP are. Greyvein floor 3 (slingers, skeleton packs) is not for a Warrior at level 22-26 yet.
+- Greyvein floor 3 with no potions is a death trap, stock up before going down
+- the death screen is clean now
+- Potion belt built, Auto abilities on, Priest in slot 2 with Mend
+- Greyvein floor 4 ghouls beat me with 3 potions, so go down with a full belt
+- the Next line alternates between cottage gear and the dummy
+- the death screen reads well, keep it
