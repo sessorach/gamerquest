@@ -393,10 +393,12 @@
     "deed1": "Bridge is in. Mind the third plank. The meadow over the brook is yours."
   },
   "factory": {
-    "note": "Every farm building's store holds up to outCap things; a workshop's input holds up to inBatches batches of each input. Each floor a building puts up to push things into the building it faces.",
+    "note": "Every farm building's store holds up to outCap things; a workshop's input holds up to inBatches batches of each input. Each floor a building puts up to push things into the building it faces. A Handcart leaves you at least keep of anything that drops in a dungeon, and whatever Tobin's next road costs, unless you pick one of keepOptions.",
     "outCap": 12,
     "inBatches": 3,
-    "push": 6
+    "push": 6,
+    "keep": 50,
+    "keepOptions": [0, 25, 50, 100, 200, 300, 500, 1000]
   },
   "ship": {
     "wheat": 3,

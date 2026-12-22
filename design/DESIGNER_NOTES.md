@@ -3301,3 +3301,19 @@ The designer picked all six drafts. Numbers are in data/gold.json.
   does. One Crate and one Hopper can feed a workshop that takes two things. A Glassblower
   went from 3 batches a trip to 16 with a second crate in front.
 - **Repeat off with the Signal bell bought** gets a line and a button on the results screen.
+
+## The Handcart (2026-12-22)
+
+- **Designer's idea:** "automation for refilling workshops when you're above a certain
+  threshold?" It's a building in the fields, like the rest of the farm's automation.
+- It loads every workshop touching it, corners included, from your supplies, up to 6 things
+  a floor. Whichever workshop is lowest goes first. It's the Storehouse the other way round,
+  so a cart, a workshop and a Storehouse is a loop that runs until you're down to your level.
+- **You set how much of each thing it leaves you**, in its panel or in build mode. Auto keeps
+  what Tobin's next road costs and at least 50 of anything that drops in a dungeon. Farm goods
+  are used freely: a first version kept 50 of those too, and the Fitter never ran.
+- Opens after the Underways, for 12 Planks and 4 Tools, so you've loaded a few by hand first.
+- On Biscuit's save, ten Frostfang runs made 78 Cold Stores and 10 Fittings. Filled by hand
+  once, the same workshops made 6 of each.
+- **Not built:** a limit on what gets made ("stop at 45 Cold Stores"). Left alone, a cart keeps
+  turning spare Rime into Cold Stores you may not want. Worth adding if players trip on it.

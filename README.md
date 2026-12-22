@@ -174,6 +174,7 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The Handcart** loads the workshops touching it from your supplies while you're out, and never goes below the level you set for each thing. It opens after the Underways.
 - **Idle no longer stalls on a finished last floor.** With the Priest's Judgment, some kills counted twice and took another monster off the floor, sometimes the boss.
 - **Hoppers can feed workshops that need two things.** They only pick up what the building in front has room for. The workshop panel says how to set one up, and where to get anything you've none of.
 - **The results screen offers to turn Repeat on** when you own the Signal bell and it's off, and "Next:" says when finished jobs are piling up.

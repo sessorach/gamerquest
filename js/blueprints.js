@@ -2,14 +2,14 @@
 // A blueprint is a saved field layout. Using one, Tobin takes down whatever
 // doesn't match (a full refund, contents to your supplies) and puts up the rest,
 // all or nothing: if you're short, nothing changes and you're told what you lack.
-// Saves keep s.blueprints: [{ name, items: [{ id, x, y, dir, hold, only }] }].
+// Saves keep s.blueprints: [{ name, items: [{ id, x, y, dir, hold, only, keep }] }].
 import { D, an } from './data.js';
 import { defOf, available, build, takeDown, costFor, whyNot, atMax, supplyName, aimed } from './buildings.js';
 
 export const MAX_BLUEPRINTS = 3;
 export const canDraft = s => !!s.upgrades?.includes('drafting') || !!globalThis.GQ_UNLOCK_ALL;
 const built = s => s.buildings || [];
-const copyOf = b => ({ id: b.id, x: b.x, y: b.y, ...(b.dir != null ? { dir: b.dir } : {}), ...(b.hold ? { hold: true } : {}), ...(b.only ? { only: b.only } : {}) });
+const copyOf = b => ({ id: b.id, x: b.x, y: b.y, ...(b.dir != null ? { dir: b.dir } : {}), ...(b.hold ? { hold: true } : {}), ...(b.only ? { only: b.only } : {}), ...(b.keep ? { keep: { ...b.keep } } : {}) });
 
 export function saveBlueprint(s, slot, name) {
   if (!canDraft(s) || slot < 0 || slot >= MAX_BLUEPRINTS || !built(s).length) return false;
@@ -31,7 +31,7 @@ export function planBlueprint(s, slot) {
   for (const b of built(c).filter(b => !keep.has(b))) { takeDown(c, b.uid); down++; }
   const short = {}, problems = []; let up = 0;
   for (const it of items) {
-    if (it._b) { const b = it._b; if (aimed(b.id)) b.dir = it.dir ?? b.dir; b.hold = !!it.hold; if (it.only) b.only = it.only; else delete b.only; delete it._b; continue; }
+    if (it._b) { const b = it._b; if (aimed(b.id)) b.dir = it.dir ?? b.dir; b.hold = !!it.hold; if (it.only) b.only = it.only; else delete b.only; if (it.keep) b.keep = { ...it.keep }; else delete b.keep; delete it._b; continue; }
     const name = defOf(it.id).name;
     if (!open.has(it.id)) { problems.push(`You can't build ${an(name)} yet.`); continue; }
     if (atMax(c, it.id)) { problems.push(`You've already got as many ${name}s as you can have.`); continue; }
@@ -43,7 +43,7 @@ export function planBlueprint(s, slot) {
       if (have < n) { short[k] = (short[k] || 0) + n - have; if (k === 'gold') c.gold += n - have; else (c.supplies ||= {})[k] = n; }
     }
     if (!build(c, it.id, it.x, it.y, it.dir ?? 1)) { problems.push(`${name} won't go at ${it.x}, ${it.y}.`); continue; }
-    const b = built(c).at(-1); if (it.hold) b.hold = true; if (it.only) b.only = it.only;
+    const b = built(c).at(-1); if (it.hold) b.hold = true; if (it.only) b.only = it.only; if (it.keep) b.keep = { ...it.keep };
     up++;
   }
   return { ok: !problems.length && !Object.keys(short).length, save: c, kept: keep.size, down, up, short, problems };

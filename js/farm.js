@@ -58,7 +58,7 @@ export const potCount = b => (b.held?.fish ? b.held.fish / F().pot.fish : 0) + (
 export function farmTick(s, n, rnd = Math.random) {
   if (!n) return [];
   s.clock = (s.clock || 0) + n;
-  const P = F().pot; let ripened = 0, caught = 0, gold = 0; const made = {}, stored = {};
+  const P = F().pot; let ripened = 0, caught = 0, gold = 0; const made = {}, stored = {}, loaded = {};
   // One floor at a time, so plots ripen before a Thresher looks at them and a
   // Mill's Flour is there for the Hopper next to it on the following floor.
   for (let i = 0; i < n; i++) {
@@ -78,10 +78,12 @@ export function farmTick(s, n, rnd = Math.random) {
     const f = factoryFloor(s); gold += f.gold;
     for (const [k, m] of Object.entries(f.made)) made[k] = (made[k] || 0) + m;
     for (const [k, m] of Object.entries(f.stored)) stored[k] = (stored[k] || 0) + m;
+    for (const [k, m] of Object.entries(f.loaded)) loaded[k] = (loaded[k] || 0) + m;
   }
   const out = [];
   if (ripened) out.push(`${n} floor${n > 1 ? 's' : ''} passed in town. ${ripened} crop${ripened > 1 ? 's' : ''} ripened.`);
   if (caught) out.push(`Your crab pots caught ${caught} thing${caught > 1 ? 's' : ''}.`);
+  if (Object.keys(loaded).length) out.push(`Your handcart loaded ${listText(loaded)} into the workshops.`);
   if (Object.keys(made).length) out.push(`Your farm made ${listText(made)}.`);
   if (Object.keys(stored).length) out.push(`The storehouse sent ${listText(stored)} to your supplies.`);
   if (gold) out.push(`The shipping bin sold its load for ${gold} gold.`);

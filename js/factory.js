@@ -6,7 +6,8 @@
 //
 //   plots -> Thresher -> Mill -> Bakery -> Shipping Bin    (each facing the next)
 //
-// Workshops take what they need into their input; a Storage Crate holds goods; a
+// Workshops take what they need into their input; a Handcart loads the ones touching it from
+// your supplies, down to a level you set; a Storage Crate holds goods; a
 // Storehouse sends them straight to your supplies; a Shipping Bin sells them. A Hopper
 // takes from the building behind it, holds a few, and puts them into the one in front,
 // so it can pull from a crate or a crab pot, or bridge a gap. It only picks up what the
@@ -94,12 +95,44 @@ function splitFrom(s, src, cap, stored) {
   return moved;
 }
 
+// ---- the Handcart ----
+
+// Tobin's next road, and what it costs: the first dungeon you haven't cleared that still needs one.
+export function nextRoad(s) {
+  const d = Object.entries(D.dungeons).find(([id, d]) => d.way && !(s.clears?.[id] > 0) && !s.upgrades?.includes(d.way))?.[1];
+  return d ? D.town.carpenter.upgrades[d.way] : null;
+}
+// How much of k a Handcart leaves in your supplies: your own number (b.keep[k]), Infinity for 'none' (it never
+// takes any), or by default what the next road costs, and at least 50 of anything that drops in a dungeon.
+// Goods the farm makes are there to be used: nobody keeps 50 Ingots lying around.
+export const autoKeep = (s, k) => Math.max(D.buildings.supplies[k]?.dungeon ? F().factory?.keep ?? 50 : 0, nextRoad(s)?.cost[k] || 0);
+export const keepOf = (s, b, k) => { const v = b.keep?.[k]; return v == null ? autoKeep(s, k) : v === 'none' ? Infinity : v; };
+export function setKeep(b, k, v) { if (v === 'auto') { if (b.keep) delete b.keep[k]; } else (b.keep ||= {})[k] = v === 'none' ? v : +v; }
+// The workshops a cart can load, and everything they use.
+export const cartShops = (s, b) => neighbours(s, b).filter(o => defOf(o.id).converts);
+export const cartGoods = (s, b) => [...new Set(cartShops(s, b).flatMap(o => Object.keys(defOf(o.id).converts.in)))];
+const have = (s, k) => (isPotion(k) ? s.potions?.[k] : s.supplies?.[k]) || 0;
+// One floor: whichever workshop is lowest gets a batch's worth at a time, until the cart's done for the floor.
+function cartFloor(s, b, cap, loaded) {
+  let left = cap;
+  const low = o => Math.min(...Object.entries(defOf(o.id).converts.in).map(([k, n]) => (o.in?.[k] || 0) / n));
+  for (const shops = cartShops(s, b); left > 0 && shops.length;) {
+    const o = shops.sort((x, y) => low(x) - low(y))[0], c = defOf(o.id).converts.in; let moved = 0;
+    for (const k of Object.keys(c).sort((x, y) => (o.in?.[x] || 0) / c[x] - (o.in?.[y] || 0) / c[y])) {
+      const m = Math.min(c[k], room(s, o, k), left, Math.max(0, have(s, k) - keepOf(s, b, k)));
+      if (m > 0) { toSupplies(s, k, -m); put(o, 'in', k, m); left -= m; moved += m; if (loaded) loaded[k] = (loaded[k] || 0) + m; }
+    }
+    if (!moved) shops.shift(); // full, or nothing to spare for it
+  }
+}
+
 // ---- one floor passes ----
 
 // Returns { shipped gold, made: {k: n} } so the caller can sum the floors for the run summary.
 export function factoryFloor(s) {
-  const made = {}, used = {}; let gold = 0;
+  const made = {}, used = {}, loaded = {}; let gold = 0;
   const list = built(s);
+  for (const b of list) { const d = defOf(b.id); if (d.cart) cartFloor(s, b, d.cart, loaded); }
   // Makers (gardens, coops...) fill their own store.
   for (const b of list) {
     const d = defOf(b.id);
@@ -174,7 +207,7 @@ export function factoryFloor(s) {
   // The last 30 floors of making and using, for the Production tab.
   const log = ((s.farm ||= {}).prod ||= []);
   log.push({ made, used, gold }); if (log.length > 30) log.splice(0, log.length - 30);
-  return { gold, made, used, stored };
+  return { gold, made, used, stored, loaded };
 }
 
 // ---- you, walking in ----

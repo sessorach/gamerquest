@@ -93,7 +93,7 @@ export function whyNot(s, x, y, skip = null, id = skip?.id) {
 // every place, every townsperson, the gate and every building?
 // Movers (Threshers, Hoppers) and helpers like Wells and Lanterns never need you to walk up
 // to them, so they can sit in the middle of a block of plots or workshops.
-const handsOff = id => { const d = id && defOf(id); return !!d && !!(d.thresher || d.hopper || d.belt || (d.boosts && !d.makes && !d.converts && !d.plot && !d.run && !d.pot)); };
+const handsOff = id => { const d = id && defOf(id); return !!d && !!(d.thresher || d.hopper || d.belt || d.cart || (d.boosts && !d.makes && !d.converts && !d.plot && !d.run && !d.pot)); };
 // Everywhere you can walk from where you arrive, with these buildings up (and one more at nx, ny),
 // and how much open grass that leaves cut off.
 function flood(s, others, nx, ny) {
@@ -236,6 +236,7 @@ export function reachOf(id, x, y, dir = 1) {
   const d = defOf(id), ring8 = ring(x, y), [dx, dy] = DIRS[dir];
   if (d.thresher) return { pick: ring8.filter(([ax, ay]) => !(ax === x + dx && ay === y + dy)), to: [[x + dx, y + dy]] };
   if (d.hopper) { const r = d.reach || 1; return { from: [[x - dx * r, y - dy * r]], to: [[x + dx * r, y + dy * r]] }; }
+  if (d.cart) return { to: ring8 };
   if (d.split) return { to: [3, 1].map(t => { const [ax, ay] = DIRS[(dir + t) % 4]; return [x + ax, y + ay]; }) };
   if (d.belt) return { to: [[x + dx, y + dy]] };
   if (d.converts || d.makes) return { to: [[x + dx, y + dy]], ...(d.boosts ? { help: ring8 } : {}) };
