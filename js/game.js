@@ -288,6 +288,14 @@ const beam = (from, to, color) => R().fx.push({ beam: color, from: { x: from.x, 
 function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + Math.round(n)); r.manaThisTurn += r.mana - before; }
 // Potions: what you own splits into what you carry (up to the cap for each kind)
 // and what stays at home in the cottage. Deep Pockets' free ones come on top.
+// Peg buys back any potions past the ones you carry. (Always for less than she sells them.)
+export const spareOf = (s, id) => D.items.consumables[id].sell ? Math.max(0, (s.potions[id] || 0) - potionCap(id)) : 0;
+export function sellSpares(s, id, n = Infinity) {
+  const k = Math.min(n, spareOf(s, id)), gold = k * D.items.consumables[id].sell;
+  if (!k) return 0;
+  s.potions[id] -= k; s.gold += gold;
+  return gold;
+}
 export const potionCap = id => D.tuning.potionCap?.[id] ?? Infinity;
 function carryPotions(owned, free) {
   const pack = {}, home = {};
@@ -1625,17 +1633,25 @@ export function usePotion(id) {
   if (!(r.pack[id] > 0)) { log(`No ${c.name}s left.`); return false; }
   if (!c.escape && r.modes?.includes('dry')) { log("Not on a dry run. You left the potions at home on purpose."); return false; }
   if (c.escape && enemyInSight() && !tal().escapeArtist) { log("You can't read the scroll with enemies in sight. Lose them first."); return false; }
+  if (!c.escape && !wouldHelp(id)) { log(`You don't need ${an(c.name)} right now.`); return false; }
   r.pack[id]--;
   if (id === 'health' && r.freePots > 0) r.freePots--; // Deep Pockets' potions go first
   r.potionsUsed++;
   if (id === 'mana') r.manaPotions = (r.manaPotions || 0) + 1;
   if (c.escape) { log('You read the scroll and fade back to town.', 'big'); endRun('escape'); return true; }
+  // Drinking is free: nobody else gets a go.
   drink(id);
-  log(`You drink ${an(c.name)}.`, 'good');
-  return endTurn();
+  log(`You drink ${an(c.name)}. It doesn't take a turn.`, 'good');
+  updateFov();
+  return true;
 }
 // What a potion does: Pack Mule's talent and the Apothecary's passive make it stronger,
 // and Philosopher's Draught fills the other bar by the same share.
+// Drinking is instant, so a second tap on the key mustn't pour one away on a full bar.
+function wouldHelp(id) {
+  const r = R(), c = D.items.consumables[id], both = tal().philosopher;
+  return ((c.heal || both) && r.hp < G.stats.maxHp) || ((c.mana || both) && r.mana < G.stats.maxMana);
+}
 function drink(id) {
   const c = D.items.consumables[id], boost = 1 + (tal().potion || 0) + (G.stats.potionPower || 0);
   const hp = (c.heal || 0) + (tal().philosopher ? c.mana || 0 : 0), mp = (c.mana || 0) + (tal().philosopher ? c.heal || 0 : 0);

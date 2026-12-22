@@ -3,7 +3,7 @@ import { D, an, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
-  interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
+  interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
@@ -496,8 +496,10 @@ function shopHtml() {
   return `${Object.entries(cons).map(([id, c]) => `
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span>
       <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}, carry ${potionCap(id)}</span></span>
-      <button data-buy="${esc(id)}" ${s.gold < potionPrice(s, id) ? 'disabled' : ''}>Buy · ${potionPrice(s, id)}g</button></div>`).join('')}
-    <p class="muted small">You can carry ${Object.keys(cons).map(id => `${potionCap(id)} ${cons[id].name}${potionCap(id) === 1 ? '' : 's'}`).join(', ')} into a dungeon, and any more wait in your cottage to top you up each time you set out. Potions you bring along stay yours even if you fall. Anything you pick up on a run only counts once it's home, gold and gear and quest items alike, and an Escape Scroll gets you there early as long as nothing's looking at you when you read it. Gear is sold from the stash in your cottage.</p>`;
+      <span class="potbtns">${c.sell ? `<button data-sellpot="${esc(id)}" ${spareOf(s, id) ? '' : 'disabled'} title="Sells one you don't have room to carry">Sell one · ${c.sell}g</button>
+      <button data-sellpot="${esc(id)}" data-all="1" ${spareOf(s, id) ? '' : 'disabled'} title="Sells all but the ${potionCap(id)} you carry">Sell spares · ${spareOf(s, id) * c.sell}g</button>` : ''}
+      <button data-buy="${esc(id)}" ${s.gold < potionPrice(s, id) ? 'disabled' : ''}>Buy · ${potionPrice(s, id)}g</button></span></div>`).join('')}
+    <p class="muted small">You can carry ${Object.keys(cons).map(id => `${potionCap(id)} ${cons[id].name}${potionCap(id) === 1 ? '' : 's'}`).join(', ')} into a dungeon, and any more wait in your cottage to top you up each time you set out. Peg buys back potions you don't have room to carry. Drinking one doesn't take a turn, so you can do it in the middle of a fight. Potions you bring along stay yours even if you fall. Anything you pick up on a run only counts once it's home, gold and gear and quest items alike, and an Escape Scroll gets you there early as long as nothing's looking at you when you read it. Gear is sold from the stash in your cottage.</p>`;
 }
 
 // ---- your cottage: a full-screen page ----
@@ -953,7 +955,7 @@ function tavernHtml() {
   const ol = orders(s), oready = ol.filter((o, i) => !whyNotOrder(s, i)).length;
   const tabs = `<div class="tabs"><button class="chip ${tavernTab === 'table' ? 'on' : ''}" data-tvtab="table">Table and menu</button><button class="chip ${tavernTab === 'orders' ? 'on' : ''}" data-tvtab="orders">Order board <span class="muted">${ol.length}</span>${oready ? ` <span class="good">${oready} ready</span>` : ''}</button></div>`;
   if (tavernTab === 'orders') return tabs + ordersHtml(costLine);
-  return tabs + `<p class="small">In your supplies: ${supplies}. Fish come from the pond, and Vegetables, Eggs and Honey from patches, coops and hives in your fields. Monsters in the dungeons drop the rest, like Goblin Peppers in the Warren and Briar Mushrooms in the Briarwood.${more ? ` Your Smokehouse makes every meal last ${more} more run${more > 1 ? 's' : ''}.` : ''}</p>
+  return tabs + `<p class="small">In your supplies: ${supplies}. Fish come from the pond. For Vegetables, Eggs and Honey, press Build in town and put up a Vegetable Patch, a Chicken Coop or a Beehive (Farm and food tab). Monsters in the dungeons drop the rest, like Goblin Peppers in the Warren and Briar Mushrooms in the Briarwood.${more ? ` Your Smokehouse makes every meal last ${more} more run${more > 1 ? 's' : ''}.` : ''}</p>
     ${table}${hildeSpecialHtml()}<h3>Menu</h3><div class="quests">${menu(s).map(card).join('')}</div>
     ${later.length ? `<p class="qsep muted small">Later: with Tobin's tavern kitchen, Hilde can also make ${later.map(([, m]) => esc(m.name)).join(', ')}.</p>` : ''}`;
 }
@@ -1019,7 +1021,7 @@ function homeHtml() {
     gear: () => `<div class="hcols home">
       <div class="hworn">${dollHtml(homeSel, 'hsel')}<h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}</div>
       <div class="hstash">${detailBox(homeDetail())}${tools}
-        ${s.stash.length ? `<p class="muted small" ${ups.size ? '' : 'style="visibility:hidden"'}><span class="good">▲</span> is better than what you\'ve got on.</p>` : ''}
+        ${s.stash.length ? `<p class="muted small" ${ups.size ? '' : 'style="visibility:hidden"'}><span class="good">▲</span> is better than what you\'ve got on.</p>${s.stash.length >= 100 && hasUpgrade(s, 'shelves') ? '<p class="muted small">That\'s a lot of gear. Your loot bucket sells it in bulk.</p>' : ''}` : ''}
         ${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
         ${s.stash.length > 5 && can('workshop') && !hasUpgrade(s, 'shelves') ? '<p class="muted small">Tobin can build you a loot bucket, for sorting your stash and selling it in bulk.</p>' : ''}</div></div>`,
     // The loot bucket: the sale on the left, where it stays put, and the stash with every filter on the right.
@@ -1197,7 +1199,7 @@ function guideHtml() {
       `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`,
       `Each level takes about ${Math.round((D.tuning.xpGrowth.need - 1) * 100)}% more XP than the last, and stronger monsters pay more, so the fastest way to level is the deepest dungeon you can handle. Once you're more than ${D.tuning.xpGrowth.grace} levels above a monster, it pays ${Math.round((1 - D.tuning.xpGrowth.gap) * 100)}% less XP for each extra level, and the road out of town shows when a dungeon's kills are paying less. Old dungeons are still worth farming for supplies and gold.`])
     + sec('Town', [
-      `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time. What you find on a run is yours once you're home. Your stash has room for ${D.tuning.stashMax} pieces, and past that Peg buys whatever's worth least each time you get back. Walk into your cottage to go inside. Each piece of furniture does one job: the gear stand is where you look over your stash and equip things (drag one onto a slot, or double-click it), the mirror your name and look, the loot bucket sorts and filters your stash and sells it in bulk, the gear rack keeps your gear sets, the storage chest your Saved items, the shelf your potions and supplies, and the creel your fish. Press Esc or walk out of the door to leave.`,
+      `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time, or Peg at the market buys them back. Drinking a potion doesn't take a turn. What you find on a run is yours once you're home. Your stash has room for ${D.tuning.stashMax} pieces, and past that Peg buys whatever's worth least each time you get back. Walk into your cottage to go inside. Each piece of furniture does one job: the gear stand is where you look over your stash and equip things (drag one onto a slot, or double-click it), the mirror your name and look, the loot bucket sorts and filters your stash and sells it in bulk, the gear rack keeps your gear sets, the storage chest your Saved items, the shelf your potions and supplies, and the creel your fish. Press Esc or walk out of the door to leave.`,
       `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
       up('workshop') && `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done. Tobin can improve your rod, and at the creel in your cottage you can pick a dungeon ingredient as bait. When the float dips in the town pond, walk into it or press Space to strike for a heavier fish and a better shot at a rare one.`,
       up('rod') && `Once you have a rod, walking into the Fisher opens his page. He always has one challenge going, like five Bronze Bream, a Pike over a certain weight or a few catches at a dungeon spot. A finished challenge shows a ? over his head: hand it in for Fisher's Tokens, a little gold and some Fish, and he sets the next one straight away. If you leave a challenge, he swaps it for another after a few trips home. He spends tokens on crates of Fish, boxes of dungeon bait, a lucky float that doubles your rare odds for a while, extra trophy plaques and one ring he's very fond of.`,
@@ -1856,6 +1858,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.take) { const j = G.save.bounties.find(x => x.uid === b.dataset.take); if (j) j.taken = true; writeSave(G.save); refresh(); return; }
   if (b.dataset.btab) { boardTab = b.dataset.btab; renderPlace(); return; }
   if (b.dataset.accept) { accept(G.save, b.dataset.accept); writeSave(G.save); refresh(); return; }
+  if (b.dataset.sellpot) { if (sellSpares(G.save, b.dataset.sellpot, b.dataset.all ? Infinity : 1)) { sfx('coins'); writeSave(G.save); } refresh(); return; }
   if (b.dataset.buy) {
     const pr = potionPrice(G.save, b.dataset.buy);
     if (G.save.gold >= pr) { G.save.gold -= pr; G.save.potions[b.dataset.buy] = (G.save.potions[b.dataset.buy] || 0) + 1; writeSave(G.save); }
@@ -1910,7 +1913,10 @@ $('modal').addEventListener('click', e => {
     if (u && !hasUpgrade(s, b.dataset.upbuy) && canPayFor(s, u.cost)) {
       for (const [k, n] of Object.entries(u.cost)) if (k === 'gold') s.gold -= n; else s.supplies[k] -= n;
       s.upgrades.push(b.dataset.upbuy); checkSupplyQuests(s);
-      if (b.dataset.upbuy === 'autoab') { settings.autoAb = 'on'; writeSettings(settings); } // it does nothing switched off writeSave(s);
+      // These two do nothing switched off, so buying one turns it on.
+      const turnsOn = { autoab: 'autoAb', repeat: 'repeat' }[b.dataset.upbuy];
+      if (turnsOn) { settings[turnsOn] = 'on'; writeSettings(settings); }
+      writeSave(s);
       // A gadget: Tobin tells you what it does and where it is.
       const intro = D.farm.intros?.[b.dataset.upbuy];
       if (/^deed/.test(b.dataset.upbuy)) G.town = makeTown(G.town?.p, s);
@@ -2150,7 +2156,7 @@ function draw() {
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
       <small>${runSub(a)}</small>${onceLeft(a) <= 0 ? '<em title="Back on the next floor">0</em>' : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="Kills until it's ready again">${kc} kill${kc > 1 ? 's' : ''}</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
-    <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found, as long as no enemies are in sight."' : ''}><kbd>${esc(c.key)}</kbd>
+    <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found, as long as no enemies are in sight."' : 'title="Drinking doesn\'t take a turn."'}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item ${gearTip() ? 'nudge' : ''}" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
@@ -2341,7 +2347,7 @@ document.addEventListener('keydown', e => {
   if (e.code === 'KeyL') { e.preventDefault(); toggleLog(); return; }
   if (e.code === 'Space' || e.code === 'Period' || e.code === 'Numpad5') { e.preventDefault(); act(wait); return; }
   if (e.code === 'Enter' || e.code === 'NumpadEnter') { e.preventDefault(); act(interact); return; }
-  for (const [id, c] of Object.entries(D.items.consumables)) if (e.code === `Key${c.key}`) { e.preventDefault(); act(() => usePotion(id)); return; }
+  for (const [id, c] of Object.entries(D.items.consumables)) if (e.code === `Key${c.key}`) { e.preventDefault(); if (!e.repeat) act(() => usePotion(id)); return; }
 });
 
 document.addEventListener('keyup', e => { if (e.code === 'KeyF' && !idling()) autoStop(); });

@@ -211,6 +211,13 @@ if (a0 !== 'serve') {
         const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));
         const note = out ? `!You've had your ${runCap} runs for this session. Tidy up in town if you like, then write your report.` : await act(a);
         if (note) notes.push(note.replace(/^!/, ''));
+        // Repeat: the game's own Idle goes straight back in after a clear, so do the same (up to ten runs a call).
+        for (let k = 1; a === 'idle' && note?.[0] !== '!' && k < 10; k++) {
+          const again = await p.evaluate(() => PT.gear.hasUpgrade(GQ.G.save, 'repeat') && PT.sv.loadSettings().repeat === 'on' && /Dungeon cleared/.test(document.getElementById('modal').innerText) && GQ.G.run?.dungeon?.name), f2 = await facts();
+          if (!again || f2.trips - trips0 >= runCap) break;
+          await act('press Back to town'); const e = await act('enter ' + again); if (e?.[0] === '!') break;
+          notes.push(`Repeat sends you straight back in (run ${k + 1}). ${await act('idle')}`);
+        }
         if (note?.[0] === '!') { notes.push('(Stopped there; any later actions in this call were skipped, but remarks are kept.)'); halted = true; }
       }
       t = [...notes, await look()].join('\n'); await keep();

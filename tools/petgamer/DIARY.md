@@ -62,3 +62,13 @@ About 3.5 hours played in all. About 100,000 tokens.
 Level 37. Grew the Old oak, bought five towers and held Sheep Lane level 1.
 Handed in five jobs. 3,474 gold. About 3.8 hours played in all. About 113,000
 tokens.
+
+## Session 7, 2026-12-22
+64 of 90 calls, 55 of 100 runs, nearly all on Idle.
+- Farmed the Briarwood, Greyvein Mine and Thornwick Grove.
+- The Underways: cleared once.
+- Cinderdeep: tried, not cleared yet.
+
+Level 45. Unlocked the Druid. Built the Signal bell, Tactics board, tavern, pet
+house, a Sawmill and the footbridge. 9,783 gold. About 8.5 hours played in all,
+which was the goal. About 120,000 tokens.

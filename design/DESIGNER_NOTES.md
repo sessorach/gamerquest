@@ -3223,3 +3223,14 @@ The designer's list, all done:
   buildings show their bonus on the tile. The run summary has your lowest
   Health. Still to think about: potions pile up at home (130 and 110) with
   nothing to do.
+- **Potions are the free action (designer, 2026-12-22).** Drinking a potion
+  doesn't take a turn: nobody else gets a go. It won't pour one away on a full
+  bar, and holding the key drinks one. Peg buys back potions past the ones you
+  carry, for 5 gold (she sells them for 15). Scrolls aren't bought back.
+  Measured on Biscuit's saves, 60 runs each: Idle in a dungeon near his level
+  went from 33% cleared to 54%, and one above his level stayed at 0%, so idling
+  still isn't safe until you're ahead of the dungeon.
+- **Biscuit's seventh session (2026-12-22).** Buying the Signal bell turns
+  Repeat on. Also fixed: since his fifth session, buying from Tobin wasn't
+  saved until the next thing that saved. Still to think about: he has 10,000
+  gold and nothing he wants to buy.

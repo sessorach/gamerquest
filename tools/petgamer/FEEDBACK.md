@@ -112,3 +112,18 @@ Warren at last, escaping with its loot, and how solid the Warrior felt.
 | "This screen is a lot to take in at once" (the ridge) | Think about | |
 | "That's a real goal and I can see the next step, so this is the most fun I've had planning so far" (the Old oak) | Liked | |
 | "Idle cleared the whole Grove, floor 12, 165 kills, and it didn't die... it feels good to watch" | Liked | |
+
+## Session 7, 2026-12-22 (level 37 to 45, the Druid, the Underways, about 8.5 hours in all)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| "The bell did not send me straight back in" | Fix, done | Half his, half ours. Repeat works, but it came switched off after he paid 1,800 gold for it, and he pressed the other "On". Buying it turns it on now. His `idle` command also ignored Repeat, which is fixed in the tool. |
+| "I don't know where to get Eggs or Vegetables" (the tavern) | Fix, done | The menu names the buildings and the tab they're under now. |
+| "The gear stand's 500-item stash is unreadable" | Fix, done | He has the loot bucket and forgot it. The gear stand mentions it past 100 pieces. |
+| "I have 10,000 gold and nothing to spend it on yet" | Think about | Third time he's said it. |
+| *(not said, from the save)* 341 Health and 299 mana potions at home | Fix, done | Peg buys spares for 5 gold each. The designer's idea. |
+| "The Underways and Cinderdeep are cleared on idle" (his report) | Wrong | The save has the Underways once and no Cinderdeep. |
+| "Build mode opened by accident" | Ignore | The tool. |
+| "Grove cleared on idle with the Heartrot Seed on... Easy" | Liked | Lowest Health 86 of 107, from the new line on the summary. |
+| "Druid's a toolbox... I want to see it work" | Liked | |
+| "A pet house for strays, cute, I want one" | Liked | He built it, then a bigger one. |
