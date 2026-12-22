@@ -21,7 +21,9 @@ if (a0 !== 'serve') {
   const b = await chromium.launch({ handleSIGTERM: false }), p = await b.newPage({ viewport: { width: 1280, height: 900 } }), errs = [];
   p.on('pageerror', e => errs.push(e.message));
   const stored = fs.existsSync(saveFile) ? JSON.parse(fs.readFileSync(saveFile, 'utf8')) : {};
-  await p.addInitScript(o => { if (!localStorage.getItem('petgamer')) { localStorage.setItem('petgamer', '1'); for (const [k, v] of Object.entries(o)) localStorage.setItem(k, v); } }, stored);
+  await p.addInitScript(o => { if (!localStorage.getItem('petgamer')) { localStorage.setItem('petgamer', '1'); for (const [k, v] of Object.entries(o)) localStorage.setItem(k, v); }
+    // Every banner is kept until the next look: they fade in a few seconds, and a player at the screen would've read them.
+    window.PTban = []; addEventListener('DOMContentLoaded', () => { const b = document.getElementById('banner'); let last = ''; new MutationObserver(() => { const t = b.hidden ? '' : b.innerText.trim(); if (t && t !== last) window.PTban.push(t); last = t; }).observe(b, { attributes: true, childList: true, subtree: true }); }); }, stored);
   await p.goto(`http://127.0.0.1:${web.address().port}/`); await p.waitForTimeout(900);
   await p.evaluate(async () => { window.PT = { pad: e => e.dataset.rgpad.includes(',') ? e.dataset.rgpad : (([w]) => `${e.dataset.rgpad % w},${Math.floor(e.dataset.rgpad / w)}`)(PT.D.ridge.maps.find(m => document.getElementById('modal').innerText.includes(m.name + ', level')).size), g: await import('./js/game.js'), a: await import('./js/auto.js'), r: await import('./js/render.js'), sc: await import('./js/scale.js'), t: await import('./js/town.js'), gear: await import('./js/gear.js'), sv: await import('./js/save.js'), b: await import('./js/buildings.js'), D: (await import('./js/data.js')).D }; });
 
@@ -32,7 +34,7 @@ if (a0 !== 'serve') {
     const M = document.getElementById('modal'), T = document.getElementById('title'), out = [];
     const root = vis(M) || (!M.hidden && M.innerHTML) ? M : !T.hidden ? T : null;
     PT.btns = []; PT.labels = [];
-    const ban = document.getElementById('banner'); if (!ban.hidden && ban.innerText.trim() && PT.lastBan !== ban.innerText) PT.lastBan = ban.innerText, out.push('BANNER: ' + clean(ban.innerText).replace(/\n/g, ' - '));
+    for (const x of (window.PTban || []).splice(0)) out.push('BANNER: ' + clean(x).replace(/\n/g, ' - '));
     const number = (els, list) => { for (const e of els) { if (e.getClientRects().length === 0 || /^Save slots$/i.test((e.innerText || '').trim())) continue; if (e.disabled) { const x = clean(e.innerText).replace(/\n/g, ' ').slice(0, 30); if (x.length > 1 && list.length < 40) list.push(`(greyed: ${x})`); continue; } PT.btns.push(e); list.push(`[${PT.btns.length}] ${e.dataset.rgpad !== undefined ? `pad ${PT.pad(e)}${e.innerText.trim() || /take it back/.test(e.title) ? ' (tower on it)' : ''}` : clean(e.innerText || e.getAttribute('aria-label') || e.title || e.placeholder || e.type).replace(/\n/g, ' ').slice(0, 90)}${about(e)}${e.matches('.ab.short') ? ' (dimmed: you can\'t use it right now)' : ''}${/\b(on|sel)\b/.test(e.className) || e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true' || e.checked ? '*' : ''}${e.tagName === 'INPUT' && e.value && e.type === 'text' ? ` = "${e.value}"` : ''}${e.tagName === 'SELECT' ? ` = ${e.selectedOptions[0]?.label} of {${[...e.options].map(o => o.label).join(' / ').slice(0, 120)}}` : ''}`); PT.labels.push(list.at(-1)); } };
     if (root) {
       let text = clean(root.innerText).replace(/\n/g, ' | '); PT.full = text; if (text.length > 1400) text = text.slice(0, 1400) + ' ...("more" shows the rest)'; PT.shown = 1400;
@@ -47,7 +49,7 @@ if (a0 !== 'serve') {
     if (r) {
       const near = r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]).map(m => m.name || m.id);
       out.push(near.length ? 'Enemies in sight: ' + near.join(', ') : 'No enemies in sight.');
-      const at = r.log.length, L = r.log.slice(-Math.min(12, PT.logRun === r ? Math.max(3, at - PT.logAt) : 5)).map(l => l.msg); PT.logRun = r; PT.logAt = at; out.push('Log: ' + L.join(' / '));
+      const was = PT.logRun === r ? r.log.lastIndexOf(PT.logLast) : -1, L = r.log.slice(-Math.min(14, was >= 0 ? Math.max(3, r.log.length - 1 - was) : PT.logRun === r ? 14 : 5)).map(l => l.msg); PT.logRun = r; PT.logLast = r.log.at(-1); out.push('Log: ' + L.join(' / '));
       const pr = document.getElementById('prompt'); if (!pr.hidden && pr.innerText.trim()) out.push('WAITING FOR YOU: ' + clean(pr.innerText) + ' (key ArrowUp, ArrowDown, ArrowLeft or ArrowRight)');
       const tr = document.getElementById('track'); if (!tr.hidden) out.push('Objectives: ' + clean(tr.innerText).replace(/\n/g, ' | '));
     } else if (G.town) {
@@ -60,7 +62,7 @@ if (a0 !== 'serve') {
         const all = t.place.filter((x, i, a) => x && a.indexOf(x) === i), up = all.filter(x => PT.t.placeBuilt(x, s)), no = all.filter(x => !up.includes(x));
         out.push('Places: ' + up.map(x => x.name + q(PT.t.placeMark(x, s))).join(', '));
         if (!PT.lots) { PT.lots = 1; out.push('Empty lots (listed once): ' + no.map(x => x.name).join(', ')); }
-        out.push('People: ' + t.folk.map(f => f.name + q(PT.t.folkMark(f, s))).join(', '));
+        out.push('People: ' + t.folk.map(f => f.name + q(t.marks?.find(k => Math.floor(k.x) === f.x && k.y === f.y)?.m)).join(', '));
         if (s.buildings?.length) out.push('Your buildings: ' + Object.entries(s.buildings.reduce((o, x) => { const m = t.marks?.find(k => Math.floor(k.x) === x.x && k.y === x.y)?.m, k = PT.b.defOf(x.id).name + (m ? ` (${m})` : ''); o[k] = (o[k] || 0) + 1; return o; }, {})).map(([k, c]) => c > 1 ? `${c} ${k}` : k).join(', '));
       }
     }
@@ -71,7 +73,7 @@ if (a0 !== 'serve') {
   });
 
   // Number the buttons again without counting it as the player having looked.
-  const quiet = async () => { const was = await p.evaluate(() => [PT.lastText, PT.lastBar, PT.lastBan, PT.lots, PT.full, PT.shown]); await look(); await p.evaluate(w => { [PT.lastText, PT.lastBar, PT.lastBan, PT.lots, PT.full, PT.shown] = w; }, was); };
+  const quiet = async () => { await p.evaluate(() => { PT.kept = [PT.lastText, PT.lastBar, PT.lots, PT.full, PT.shown, PT.logRun, PT.logLast, [...window.PTban]]; }); await look(); await p.evaluate(() => { [PT.lastText, PT.lastBar, PT.lots, PT.full, PT.shown, PT.logRun, PT.logLast, window.PTban] = PT.kept; }); };
   // Let the last turn finish playing out, so presses aren't lost on top of each other.
   const settle = () => p.waitForFunction(() => performance.now() >= PT.r.anim.until, null, { timeout: 4000 }).catch(() => {});
   async function act(c) {
@@ -86,9 +88,9 @@ if (a0 !== 'serve') {
       if (!el) return '!No such button.';
       if (await el.evaluate(e => e.tagName === 'SELECT')) return '!That is a dropdown: use  choose <number> <option>.';
       await settle(); try { await el.click({ timeout: 2500 }); } catch { return '!That button could not be pressed.'; }
-      await p.waitForTimeout(350); return '';
+      await p.waitForTimeout(350); await p.waitForFunction(() => !PT.r.wiping(), null, { timeout: 4000 }).catch(() => {}); return ''; // setting out plays a wipe first
     }
-    if (verb === 'type') { await p.evaluate(() => document.querySelector('#modal input, #title input')?.focus()); await p.keyboard.press('Control+A'); await p.keyboard.type(arg.slice(0, 40)); return ''; }
+    if (verb === 'type') { await p.evaluate(() => document.querySelector('#modal input, #title input')?.focus()); await p.keyboard.press('Control+A'); await p.keyboard.type(arg.slice(0, 60)); return ''; }
     if (verb === 'choose') { const h = await p.evaluateHandle(n => PT.btns[n - 1], w[0]); try { await h.asElement().selectOption({ label: w.slice(1).join(' ') }, { timeout: 1500 }); } catch { return '!No such option.'; } await p.waitForTimeout(300); return ''; }
     if (verb === 'key') { if (!/^[A-Za-z0-9]{1,12}$/.test(arg)) return '!Bad key.'; const on = await p.evaluate(k => { const r = GQ.G.run, h = o => o && r.p.x === o.x && r.p.y === o.y; return k === 'Enter' && r && !r.over && (h(r.stairs) || h(r.portal)) ? r.floor : -1; }, arg);
       await settle(); try { await p.keyboard.press(arg); } catch { return '!No such key.'; }

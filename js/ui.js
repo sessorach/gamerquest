@@ -68,6 +68,7 @@ const KEYS = {
 
 // The town is a little map you walk around; each building, sign, person and
 // the road out opens what it offers in a pop-up (a "place").
+let potArmed = ''; // which potion's 'sell all' has been pressed once
 let place = null, placeNote = '', placeNoteAt = 0;
 
 function showTown(note = '', spawn = null) {
@@ -122,7 +123,7 @@ function drawTown() {
   t.gadgets = t.room ? [] : gadgetsInTown(s);
   // Quest markers: a ! over whoever or whatever has something for you.
   t.marks = [];
-  for (const f of t.folk) { const m = folkMark(f, s) || (f.fisher && fishOf(s).challenge?.done ? '?' : '') || (f.curator && anyToDonate(s) ? '?' : ''); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
+  for (const f of t.folk) { const m = folkMark(f, s) || (f.fisher && fishOf(s).challenge?.done ? '?' : '') || (f.curator && anyToDonate(s) ? '?' : '') || (f.name === 'Trader' && traderOpen(s) && !s.seen?.trader ? '!' : ''); if (m) t.marks.push({ x: f.x + 0.5, y: f.y, m }); }
   // Crop Plots: ! when something's ripe, + when one's empty. Farm buildings: ! goods to take, ? a workshop with nothing loaded.
   if (!t.room) for (const b of s.buildings || []) if (D.buildings.buildings[b.id]?.plot) {
     const m = b.crop ? (ripe(b) ? '!' : '') : '+';
@@ -256,7 +257,7 @@ function townMove(dx, dy) {
   if (p?.id === 'guildhall') { openPlace({ ...p, id: 'guild' }); return; }
   if (p?.landmark) { const pas = landmarkLine(p.id, G.save); t.say = { x, y, name: p.name, text: p.blurb + (pas ? ` (${pas}.)` : '') }; drawTown(); return; }
   if (p && ROOMS.has(p.id)) { enterRoom(p.id); return; }
-  if (p?.id === 'statue') { openPlace({ ...p, name: statueSize(G.save) ? 'Your statue' : p.name }); return; }
+  if (p?.id === 'statue') { if (!G.save.seen?.statue) { (G.save.seen ||= {}).statue = 1; writeSave(G.save); } openPlace({ ...p, name: statueSize(G.save) ? 'Your statue' : p.name }); return; }
   if (p) { openPlace(p); return; }
   if (b && defOf(b.id).plot && !b.crop) { openPlace({ id: 'plot', name: 'Crop Plot', uid: b.uid, blurb: 'Pick something to plant. It grows a little for every dungeon floor you clear.' }); return; }
   if (b && defOf(b.id).plot && ripe(b)) { const c = harvest(G.save, b); writeSave(G.save); sfx('loot'); t.say = { x, y, name: c.name, text: `You pick the ${c.name.toLowerCase()}: ${givesText(c.gives)}. Walk in again to plant something new.` }; drawTown(); return; }
@@ -291,7 +292,7 @@ function townMove(dx, dy) {
   else if (f?.fisher && hasRod(G.save)) { challenge(G.save); t.say = { x: f.x, y: f.y, name: f.name, text: fisherLine(t, f) }; openPlace({ id: 'fisher', name: 'The Fisher', blurb: 'An old man on an upturned bucket, who has been fishing this pond since before the town had a name.' }); }
   else if (f) {
     t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
-    if (f.name === 'Trader' && traderOpen(G.save)) { cart(G.save); writeSave(G.save); openPlace({ id: 'trader', name: 'The Trader', blurb: 'Sabine, and everything that fits on one cart.' }); }
+    if (f.name === 'Trader' && traderOpen(G.save)) { cart(G.save); (G.save.seen ||= {}).trader = 1; writeSave(G.save); openPlace({ id: 'trader', name: 'The Trader', blurb: 'Sabine, and everything that fits on one cart.' }); }
   }
   else if (t.rows[y]?.[x] === '~') castAt(t, x, y);
   else if (townWalkable(t, x, y)) { t.p = { x, y }; wander(t); }
@@ -398,6 +399,16 @@ function forgeNext(s) {
 }
 // Better gear left at home, for the Next: line and the dungeon list.
 const gearAtHome = s => { const n = stashUpgrades(s).length; return n ? `equip the better gear in your cottage (${n} piece${n > 1 ? 's' : ''}, at the gear stand).` : ''; };
+// A slot that's empty or far behind what the smith makes, with the gold to do something about it. Uniques are left alone: people keep those on purpose.
+const OLD_GEAR = 15;
+function oldGear(s) {
+  if (!hasUpgrade(s, 'forge') || s.gold < gamblePrice(s) * 5) return '';
+  const top = smithIlvl(s), slot = equipSlots().filter(k => !(k === 'offhand' && twoHanded(s.equip.weapon)) && s.equip[k]?.rarity !== 'unique' && top - (s.equip[k]?.ilvl || 0) >= OLD_GEAR)
+    .sort((a, b) => (s.equip[a]?.ilvl || 0) - (s.equip[b]?.ilvl || 0))[0];
+  if (!slot) return '';
+  const it = s.equip[slot];
+  return `${it ? `your ${it.name} is only item level ${it.ilvl}` : `your ${SLOT_NAMES[slot]} slot is empty`}. The smith makes level ${top} gear for ${gamblePrice(s)} gold a try.`;
+}
 // A class slot opens with each of the first three dungeons you clear; say so while one's empty and a class could fill it.
 const emptySlot = s => { const c = s.active.length < slotCount(s) && s.unlocked.find(k => !s.active.includes(k)); return c ? `you have an empty class slot. Put the ${D.classes[c].name} in it at the training hall.` : ''; };
 // Nothing built in the fields yet, though you could: name something worth starting with.
@@ -409,7 +420,7 @@ const firstTower = s => s.ridge?.bought && !s.ridge.towers.length && Object.keys
 const folkJob = s => { const f = (G.town?.folk || []).find(f => f.gives && folkMark(f, s) === '!'); if (!f) return '';
   const by = f.needs && D.town.carpenter.upgrades[f.needs]?.name.toLowerCase();
   return `${/^(Guard|Hooded|Grove|Wandering|Pilgrim)/.test(f.name) ? 'the ' : ''}${f.name} has a job for you in town${by ? `, by the ${by}` : ''}.`; };
-const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && folkJob(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), firstBuild(s), firstTower(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
+const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && folkJob(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return '';
@@ -437,7 +448,7 @@ globalThis.GQ_SAVE_FAILED = () => {
 };
 
 function openPlace(p) {
-  place = p; placeNote = ''; sellArmed = false; sellOut = new Set(p.only === 'bucket' ? stashUpgrades(G.save).map(i => i.uid) : []); homeFilter = homeRarity = 'all'; homeStat = ''; boardSlots = null;
+  place = p; placeNote = ''; potArmed = ''; sellArmed = false; sellOut = new Set(p.only === 'bucket' ? stashUpgrades(G.save).map(i => i.uid) : []); homeFilter = homeRarity = 'all'; homeStat = ''; boardSlots = null;
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
 }
@@ -517,7 +528,7 @@ function shopHtml() {
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span>
       <span class="grow">${esc(c.name)} <span class="muted">· you have ${s.potions[id] || 0}, carry ${potionCap(id)}</span></span>
       <span class="potbtns">${c.sell ? `<button data-sellpot="${esc(id)}" ${spareOf(s, id) ? '' : 'disabled'} title="Sells one you don't have room to carry">Sell one · ${c.sell}g</button>
-      <button data-sellpot="${esc(id)}" data-all="1" ${spareOf(s, id) ? '' : 'disabled'} title="Sells all but the ${potionCap(id)} you carry">Sell spares · ${spareOf(s, id) * c.sell}g</button>` : ''}
+      <button data-sellpot="${esc(id)}" data-all="1" ${spareOf(s, id) ? '' : 'disabled'} title="Sells all but the ${potionCap(id)} you carry">${potArmed === id ? 'Sure? Sell' : 'Sell'} all ${spareOf(s, id)} spare · ${spareOf(s, id) * c.sell}g</button>` : ''}
       <button data-buy="${esc(id)}" ${s.gold < potionPrice(s, id) ? 'disabled' : ''}>Buy · ${potionPrice(s, id)}g</button></span></div>`).join('')}
     <p class="muted small">You can carry ${Object.keys(cons).map(id => `${potionCap(id)} ${cons[id].name}${potionCap(id) === 1 ? '' : 's'}`).join(', ')} into a dungeon, and any more wait in your cottage to top you up each time you set out. Peg buys back potions you don't have room to carry. Drinking one doesn't take a turn, so you can do it in the middle of a fight. Potions you bring along stay yours even if you fall. Anything you pick up on a run only counts once it's home, gold and gear and quest items alike, and an Escape Scroll gets you there early as long as nothing's looking at you when you read it. Gear is sold from the stash in your cottage.</p>`;
 }
@@ -1943,6 +1954,8 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.take) { const j = G.save.bounties.find(x => x.uid === b.dataset.take); if (j) j.taken = true; writeSave(G.save); refresh(); return; }
   if (b.dataset.btab) { boardTab = b.dataset.btab; renderPlace(); return; }
   if (b.dataset.accept) { accept(G.save, b.dataset.accept); writeSave(G.save); refresh(); return; }
+  if (b.dataset.sellpot && b.dataset.all && potArmed !== b.dataset.sellpot && spareOf(G.save, b.dataset.sellpot) > 5) { potArmed = b.dataset.sellpot; refresh(`That's every one you don't carry. Press it again to sell all ${spareOf(G.save, potArmed)}.`); return; }
+  potArmed = '';
   if (b.dataset.sellpot) { if (sellSpares(G.save, b.dataset.sellpot, b.dataset.all ? Infinity : 1)) { sfx('coins'); writeSave(G.save); } refresh(); return; }
   if (b.dataset.buy) {
     const pr = potionPrice(G.save, b.dataset.buy);

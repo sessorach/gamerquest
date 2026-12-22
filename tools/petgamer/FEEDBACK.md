@@ -127,3 +127,19 @@ Warren at last, escaping with its loot, and how solid the Warrior felt.
 | "Grove cleared on idle with the Heartrot Seed on... Easy" | Liked | Lowest Health 86 of 107, from the new line on the summary. |
 | "Druid's a toolbox... I want to see it work" | Liked | |
 | "A pet house for strays, cute, I want one" | Liked | He built it, then a bigger one. |
+
+## Session 8, 2026-12-22 (level 45 to 46, Cinderdeep twice, sold everything)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| *(not said, from the log)* Asked to find the new gold purchases, he saw one of six and bought none | Fix, done | The banners played while the page was loading, before he looked. The Trader and the plinth have a ! until you've been to them. |
+| "Two deaths in Cinderdeep... needs a stock of potions or a stronger build" | Fix, done | It's his gear: a level 8 ring and a level 16 one, with 23,000 gold. In 60 simulated runs each, he clears it 0% as he is, 5% with seven commissions at level 46, and 42% with those at level 50. "Next:" points at the smith now when a slot is 15 levels behind and you can pay for five tries. |
+| "Sell spares... 342 potions gone in one press with no confirm" | Fix, done | It asks twice for more than five. |
+| "Mend does nothing when I press it, and mana stays at 19" | Tool, done | Mend healed about as much as he was hit for, and the Warrior got the mana back from the hits. The tool only showed the last three log lines once a run's log filled up. |
+| "The screen shows town after set out, so I can't tell if the run started" | Tool, done | It didn't wait for the wipe. |
+| "No button for the Escape Scroll in the bag" | Ignore | It's on the bar (T), and greyed while enemies are in sight. |
+| "Walking into the potion shelf bought one by accident" | Ignore | That's how the shelf works, and it's 15 gold. |
+| "My press 5 switched Auto to Idle by mistake" | Ignore | A number from an older screen. |
+| "499 items for 10,313g is a clear price, so I'll sell it all" | Watch | Selling loot is about 130 gold a run on top of what he finds, so he earns nearer 380 than 250. |
+| "War Cry plus fight pulled me out at 74 HP. Good fun, tense" | Liked | |
+| "The stat list is clear enough that I can compare it" (the smith) | Liked | |

@@ -174,6 +174,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **"Next:" points at the smith** when one of your slots is far behind what he makes and you have the gold.
+- **Easier to find, harder to regret.** The Trader and the empty plinth have a ! until you've been to them, and selling a whole pile of potions asks twice.
 - **Big things to spend gold on.** The Trader sells one named item at a time (she'll hold it for you) and crates of supplies, the smith makes rares to order, and the tavern can hold a town feast. You can also put a statue of yourself in the square and furnish a room upstairs in your cottage.
 - **"Next:" warns you about pricey roads.** While you're working on Cinderdeep, it says the Siege ladders after it cost 16,000 gold.
 - **The forge comes up sooner.** "Next:" tells you to save for it as soon as you

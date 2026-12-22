@@ -3249,3 +3249,5 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 - **The statue** opens after the Underways, on a plinth in the square. Eight townsfolk have a line for each size.
 - **Upstairs** costs 1,000 to open and 26,500 to fill. It does nothing, and says so.
 - **"Next:"** names the price of the road after the dungeon you're on, when you can't afford it yet.
+
+**After Biscuit's session 8:** he had 23,000 gold and kept dying in Cinderdeep in a level 8 ring. "Next:" now names a slot that's empty or 15 levels behind the smith, once you can pay for five tries. Uniques are left alone. Simulated on his save, seven commissions and four more levels take Cinderdeep from 0% to 42%.

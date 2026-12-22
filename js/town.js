@@ -68,6 +68,7 @@ export const placeBuilt = (p, s) => p.afterClear ? (s?.clears?.[p.afterClear] ||
 export function placeMark(p, s) {
   if (p.id === 'help' && !s?.readHelp) return '!';
   if (p.id === 'home' && !s?.name) return '!'; // until you've told the town your name
+  if (p.id === 'statue' && !s?.seen?.statue) return '!'; // until you've been to look at it
   if (p.id === 'townhall' && (s?.mayor?.queue?.length || s?.mayor?.event)) return '!'; // business waiting
   if (p.id === 'museum' && globalThis.GQ_MUSEUM_READY?.(s)) return '?'; // something's ready to donate (set by ui.js)
   return '';

@@ -72,3 +72,11 @@ tokens.
 Level 45. Unlocked the Druid. Built the Signal bell, Tactics board, tavern, pet
 house, a Sawmill and the footbridge. 9,783 gold. About 8.5 hours played in all,
 which was the goal. About 120,000 tokens.
+
+## Session 8, 2026-12-22
+77 of 90 calls, 2 of 100 runs, both by hand.
+- Cinderdeep: fell on floor 15, then on floor 14.
+
+Level 46. Sold 639 spare potions and 499 items, and has 22,984 gold. Didn't try
+the new gold purchases apart from one go at the smith. About 8.9 hours played in
+all. About 130,000 tokens.
