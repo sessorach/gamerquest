@@ -60,7 +60,7 @@ if (a0 !== 'serve') {
       else {
         const q = m => m === '!' ? ' (!)' : m === '?' ? ' (?)' : '';
         const all = t.place.filter((x, i, a) => x && a.indexOf(x) === i), up = all.filter(x => PT.t.placeBuilt(x, s)), no = all.filter(x => !up.includes(x));
-        out.push('Places: ' + up.map(x => x.name + q(PT.t.placeMark(x, s))).join(', '));
+        out.push('Places: ' + up.map(x => x.name + q(t.marks?.find(k => k.x === x.x + x.w / 2 && k.y === x.y)?.m)).join(', '));
         if (!PT.lots) { PT.lots = 1; out.push('Empty lots (listed once): ' + no.map(x => x.name).join(', ')); }
         out.push('People: ' + t.folk.map(f => f.name + q(t.marks?.find(k => Math.floor(k.x) === f.x && k.y === f.y)?.m)).join(', '));
         if (s.buildings?.length) out.push('Your buildings: ' + Object.entries(s.buildings.reduce((o, x) => { const m = t.marks?.find(k => Math.floor(k.x) === x.x && k.y === x.y)?.m, k = PT.b.defOf(x.id).name + (m ? ` (${m})` : ''); o[k] = (o[k] || 0) + 1; return o; }, {})).map(([k, c]) => c > 1 ? `${c} ${k}` : k).join(', '));
@@ -165,15 +165,16 @@ if (a0 !== 'serve') {
         const kind = a => a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.id === 'throw' ? 4 : 3, hand = [...abs].sort((a, b) => kind(a) - kind(b)).map(a => a.id);
         const byHand = Object.fromEntries(abs.map(a => [a.id, [{ hp: 60 }, a.summon ? {} : { foes: 2 }, { mana: 50 }, {}, {}][kind(a)]]));
         const ids = !idle ? hand : has('autoab') && set.autoAb === 'on' ? PT.a.autoList(s, abs, G.stats.abilities).filter(x => bar.includes(x)) : null;
-        const o = idle && has('potrules') ? set : {}, conds = idle && has('autocond') ? s.autoConds || {} : idle ? {} : byHand, start = r.floor, k0 = r.kills, bag0 = r.bag.length; let n = 0, drank = 0, bad = 0;
+        const o = idle && has('potrules') ? set : {}, conds = idle && has('autocond') ? s.autoConds || {} : idle ? {} : byHand, start = r.floor, k0 = r.kills, bag0 = r.bag.length; let n = 0, drank = 0, mana = 0, bad = 0;
         const found = () => { const names = r.bag.slice(bag0).map(it => it.name); return names.length ? ` Gear found: ${names.join(', ')}.` : ''; };
         while (n++ < (idle ? 60000 : 4000) && G.run === r && !r.over) {
           const low = r.hp < G.stats.maxHp * 0.4, foes = PT.a.enemyInSight();
           if (!idle && low && r.pack.health > 0) { r.acts = (r.acts || 0) + 1; g.usePotion('health'); drank++; continue; }
+          if (!idle && foes && r.mana < G.stats.maxMana * 0.25 && r.pack.mana > 0) { r.acts = (r.acts || 0) + 1; g.usePotion('mana'); mana++; continue; }
           if (!idle && low && foes && !PT.warned) { PT.warned = 1; return `!You stop: Health is low (${r.hp} of ${G.stats.maxHp}), no Health Potions left, enemies in sight. "fight" again carries on.${found()}`; }
           if (!low) PT.warned = 0;
           const c = PT.a.autoChoice(o, ids, conds, idle);
-          if (c.stop) return c.stop === 'explored' ? `Floor explored, ${r.kills - k0} kills${drank ? `, ${drank} Health Potions drunk` : ''}. You stand on the ${c.portal ? 'way home' : 'stairs'} (key Enter uses it).${found()}` : `!You see nothing left to do on this floor. (${c.stop})`;
+          if (c.stop) return c.stop === 'explored' ? `Floor explored, ${r.kills - k0} kills${drank ? `, ${drank} Health Potion${drank > 1 ? 's' : ''} drunk` : ''}${mana ? `, ${mana} Mana Potion${mana > 1 ? 's' : ''} drunk` : ''}. You stand on the ${c.portal ? 'way home' : 'stairs'} (key Enter uses it).${found()}` : `!You see nothing left to do on this floor. (${c.stop})`;
           PT.secs = (PT.secs || 0) + 0.25 * (idle ? 1 : has('auto') ? 1.3 : 2.2); r.acts = (r.acts || 0) + 1; if (idle) r.autoActs = (r.autoActs || 0) + 1;
           const step = st => st === 'enter' ? g.interact() : Array.isArray(st) && g.move(st[0], st[1]);
           let ok = c.potion ? g.usePotion(c.potion) : c.ability ? g.useAbility(c.ability, c.dir) : c.shot ? g.shootAt(c.shot) : step(c.step);

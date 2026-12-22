@@ -174,6 +174,9 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The log says when armor stops most of a hit,** like "You hit the Slag Golem for 1. Its armor stopped 6."
+- **Free milestone talents say so when you get one,** and when you lose one.
+- **Hilde's menu puts what you can make first.**
 - **The town feast gives better loot** instead of more gold: rare and unique gear turns up twice as often for five runs.
 - **The death screen says what got you**, like "An Ash Cultist got you".
 - **The way home stays on screen** after a run with a long list of loot. The list scrolls instead.

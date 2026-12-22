@@ -1,0 +1,34 @@
+// Things the game does without being asked, said out loud: armor, free milestones, what Hilde can make now. SHOTS=<dir> saves pictures.
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 900 } }); const errs = [];
+  p.on('pageerror', e => errs.push(e.message)); let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'ok' : 'FAIL', m); };
+  const shot = n => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/${n}.png` });
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('#title [data-new]');
+  await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save && GQ.G.town);
+  // Armor: said when it stops at least half the hit, and not otherwise.
+  await p.evaluate(() => { GQ.G.save.quests.warren = 'active'; GQ.enterDungeon('warren'); }); await p.waitForFunction(() => GQ.G.run && !GQ.G.run.over); await p.waitForTimeout(900);
+  const hits = await p.evaluate(async () => { const g = await import('./js/game.js'), { D } = await import('./js/data.js'), r = GQ.G.run, m = r.monsters[0]; r.monsters = [m]; GQ.G.stats.dodge = 0; GQ.G.stats.crit = 0; GQ.G.stats.offDmg = null;
+    const [dx, dy] = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([x, y]) => g.walkable ? g.walkable(r.p.x + x, r.p.y + y) : true); const out = [];
+    for (const armor of [50, 0]) { m.def = { ...D.monsters.slaggolem, name: 'Slag Golem', lvl: 1, hp: 9999, damage: [1, 1], armor }; m.hp = 9999; m.x = r.p.x + dx; m.y = r.p.y + dy; r.hp = GQ.G.stats.maxHp; const n = r.log.length; g.move(dx, dy); out.push(r.log.slice(n).map(l => l.msg).find(x => /You hit/.test(x))); }
+    return out; });
+  ok(/^You hit the Slag Golem for 1\. Its armor stopped \d+\.$/.test(hits[0]), hits[0]); ok(/^You hit the Slag Golem for \d+\.$/.test(hits[1]), hits[1]);
+  // A fall says nothing about mucking out the pet house; coming home does.
+  const ends = await p.evaluate(async () => { const pt = await import('./js/pets.js'), s = GQ.G.save; s.upgrades.push('pethouse'); pt.adopt(s, ['ratling']); s.petMess = 100; const a = pt.petTick(s, 1), z = pt.petTick(s, 1, false); s.upgrades.pop(); s.petMess = 0; s.pets = []; return [a.join(' '), z.join(' ')]; });
+  ok(/filthy/.test(ends[0]) && !/filthy/.test(ends[1]), 'no chores on the death screen');
+  // A milestone says so when it arrives, and when it goes.
+  await p.evaluate(async () => { const { showTown } = GQ, s = GQ.G.save, { D } = await import('./js/data.js'); GQ.G.run.over = true; GQ.G.run = null; document.getElementById('modal').hidden = true;
+    Object.assign(s, { unlocked: ['warrior'], active: ['warrior'], clears: { warren: 3, briarwood: 1 }, gold: 5000 }); s.totalXp = s.xp.adventurer = s.xp.warrior = 60000; s.talents = { warrior: { thickskin: 3, heavyblows: 3, ironskin: 2 } }; showTown(); GQ.openPlace(D.town.places.find(x => x.id === 'hall')); });
+  await p.evaluate(() => [...document.querySelectorAll('#modal button')].find(x => /^Talents/.test(x.innerText)).click()); await p.waitForTimeout(150); await p.evaluate(() => [...document.querySelectorAll('.talents .tabs [data-pick]')].find(x => x.dataset.pick === 'warrior')?.click()); await p.waitForTimeout(150);
+  const y = () => p.evaluate(() => document.querySelector('[data-tadd="warrior:ironskin"], [data-tsub="warrior:ironskin"]').getBoundingClientRect().top), y0 = await y();
+  await p.click('[data-tadd="warrior:ironskin"]'); await p.waitForTimeout(150); let t = await p.evaluate(() => document.body.innerText);
+  ok(/That opens a new tier, and Blood Price comes free with it: ./.test(t), (t.match(/That opens a new tier.*/) || ['nothing said'])[0]); ok(await y() === y0, 'and nothing moves'); await shot('milestone');
+  await p.click('[data-tsub="warrior:ironskin"]'); await p.waitForTimeout(150); t = await p.evaluate(() => document.body.innerText); ok(/That shuts a tier, so you lose Blood Price\./.test(t), 'and when you lose it');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+  // Hilde's menu: what you can make first, and it stays put while you order.
+  const menu = () => p.evaluate(() => [...document.querySelectorAll('#modal [data-cook]')].map(x => ({ id: x.dataset.cook, off: x.disabled, y: Math.round(x.getBoundingClientRect().top) })));
+  await p.evaluate(async () => { const { D } = await import('./js/data.js'), s = GQ.G.save; s.upgrades.push('tavern'); s.supplies = {}; const ids = Object.keys(D.cooking.meals).filter(id => !D.cooking.meals[id].needs), last = D.cooking.meals[ids.at(-1)]; for (const [k, n] of Object.entries(last.cost)) if (k !== 'gold') s.supplies[k] = n; window.lastMeal = ids.at(-1); GQ.openPlace(D.town.places.find(x => x.id === 'tavern')); }); await p.waitForTimeout(200);
+  const m0 = await menu(), want = await p.evaluate(() => window.lastMeal), cut = m0.findIndex(x => x.off); ok(m0.length > 3 && m0.some(x => x.id === want) && !m0[0].off && m0.slice(cut).every(x => x.off), `what you can make comes first: ${m0.map(x => x.id + (x.off ? '-' : '+')).join(' ')}`); ok(await p.evaluate(() => /You're short of something for these/i.test(document.getElementById('modal').innerText)), 'and the rest is set apart'); await shot('menu');
+  await p.click(`[data-cook="${want}"]`); await p.waitForTimeout(200); const m1 = await menu(); ok(m1.map(x => x.id).join() === m0.map(x => x.id).join() && m1[0].off, 'the order holds after you order one');
+  ok(!errs.length, 'no errors ' + errs); console.log(bad ? `${bad} FAIL` : 'all ok'); console.log('ERRORS', JSON.stringify(errs)); await b.close();
+})();

@@ -43,3 +43,6 @@
 - Next line flagged the Fox ring correctly
 - smith gamble button sits right above Order it, so pick slot and bonus carefully
 - Cinderdeep floor 11 death on Idle with no reason shown, and Grove idle is 5 clears this session
+- Cinderdeep reached floor 21 (boss) with rare smith gear, Crab Boil, Bar = Mend, Bandage, Iron Strike, Catch Breath, War Cry. Drink Mana Potions by hand with key m.
+- Keep Warrior talents at 8 points or less: 9 gives Blood Price, which makes abilities eat Health.
+- Try Cinderdeep again at level 52+ with Crab Boil or The Mayor special; beating it unlocks Pyromancer. Muck out the pet house; Little bell is Captain favourite.

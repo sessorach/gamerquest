@@ -19,7 +19,7 @@ String actions together with ; whenever you know what's next: the number of call
 - `go <name>`: in town or in a building, walk to a place, person, building or thing and use it. `key Escape` closes a panel or leaves a building.
 - `press <number or button text>`: numbers are the ones from the last screen you saw. * marks what's picked. `type <text>`, `choose <number> <option>`, `key <Key>`.
 - `enter <dungeon>`: set out for a dungeon from town.
-- `fight`: play this floor by hand. You use the abilities on your bar and drink Health Potions when it's going badly. `key Enter` takes the stairs or the way home.
+- `fight`: play this floor by hand. You use the abilities on your bar and drink Health Potions when it's going badly, and Mana Potions when you're nearly out in a fight. `key Enter` takes the stairs or the way home.
 - `idle`: let the game play the whole run by itself with your Auto settings. Only works once you've unlocked it in the game.
 - `items`: what you have equipped, which slots are empty, and what you've found, with what each would change. `wear <item name>` equips something.
 - `build <building>` or `build <building> next to <building>`: put up a building in the fields.

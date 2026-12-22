@@ -68,6 +68,7 @@ const KEYS = {
 
 // The town is a little map you walk around; each building, sign, person and
 // the road out opens what it offers in a pop-up (a "place").
+let menuOrder = null; // Hilde's menu, what you can afford first: sorted once a visit, so ordering never moves a button
 let potArmed = ''; // which potion's 'sell all' has been pressed once
 let place = null, placeNote = '', placeNoteAt = 0;
 
@@ -448,7 +449,7 @@ globalThis.GQ_SAVE_FAILED = () => {
 };
 
 function openPlace(p) {
-  place = p; placeNote = ''; potArmed = ''; sellArmed = false; sellOut = new Set(p.only === 'bucket' ? stashUpgrades(G.save).map(i => i.uid) : []); homeFilter = homeRarity = 'all'; homeStat = ''; boardSlots = null;
+  place = p; placeNote = ''; potArmed = ''; menuOrder = null; sellArmed = false; sellOut = new Set(p.only === 'bucket' ? stashUpgrades(G.save).map(i => i.uid) : []); homeFilter = homeRarity = 'all'; homeStat = ''; boardSlots = null;
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
 }
@@ -988,10 +989,16 @@ function tavernHtml() {
   if (tavernTab === 'orders') return tabs + ordersHtml(costLine);
   if (tavernTab === 'feast') return tabs + feastHtml();
   return tabs + `<p class="small">In your supplies: ${supplies}. Fish come from the pond. For Vegetables, Eggs and Honey, press Build in town and put up a Vegetable Patch, a Chicken Coop or a Beehive (Farm and food tab). Monsters in the dungeons drop the rest, like Goblin Peppers in the Warren and Briar Mushrooms in the Briarwood.${more ? ` Your Smokehouse makes every meal last ${more} more run${more > 1 ? 's' : ''}.` : ''}</p>
-    ${table}${hildeSpecialHtml()}<h3>Menu</h3><div class="quests">${menu(s).map(card).join('')}</div>
+    ${table}${hildeSpecialHtml()}<h3>Menu</h3>${menuHtml(s, card)}
     ${later.length ? `<p class="qsep muted small">Later: with Tobin's tavern kitchen, Hilde can also make ${later.map(([, m]) => esc(m.name)).join(', ')}.</p>` : ''}`;
 }
 
+function menuHtml(s, card) {
+  const list = menu(s);
+  if (!menuOrder || list.some(([id]) => !(id in menuOrder))) menuOrder = Object.fromEntries(list.map(([id]) => [id, !whyNotCook(s, id)]));
+  const now = list.filter(([id]) => menuOrder[id]), short = list.filter(([id]) => !menuOrder[id]), group = l => `<div class="quests">${l.map(card).join('')}</div>`;
+  return `${now.length ? group(now) : ''}${short.length ? `${now.length ? '<p class="qsep muted small">You\'re short of something for these.</p>' : ''}${group(short)}` : ''}`;
+}
 // The town feast: gold for goodwill and a few runs of better loot.
 function feastHtml() {
   const s = G.save, F = D.gold.feast, on = feastRuns(s), price = feastPrice(s);
@@ -2006,9 +2013,12 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.gamble) { marketTab = 'smith'; const m = gamble(s, b.dataset.gamble); writeSave(s); refresh(m ? esc(m) : ''); return; }
   if (b.dataset.tadd || b.dataset.tsub) {
     const [tree, id] = (b.dataset.tadd || b.dataset.tsub).split(':');
+    // A milestone comes free with its tier, so say when one arrives or goes.
+    const free = () => tiersOf(tree).flatMap((t, i) => tierOpen(s, tree, i) ? t.filter(x => x.milestone) : []), had = free();
     if (b.dataset.tadd && canAdd(s, tree, id, pointsTotal(s, levelFor(s.totalXp)))) addPoint(s, tree, id);
     if (b.dataset.tsub && canRemove(s, tree, id)) removePoint(s, tree, id);
-    writeSave(s); refresh(); return;
+    const has = free(), got = has.find(x => !had.includes(x)), lost = had.find(x => !has.includes(x));
+    writeSave(s); refresh(got ? `That opens a new tier, and ${esc(got.name)} comes free with it: ${esc(got.desc)}` : lost ? `That shuts a tier, so you lose ${esc(lost.name)}.` : ''); return;
   }
   if (b.dataset.treset) { resetTree(s, b.dataset.treset); writeSave(s); refresh(); return; }
   if (b.dataset.tresetall) { s.talents = {}; writeSave(s); refresh(); return; }

@@ -925,7 +925,9 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (crit) d = Math.round(d * D.tuning.critMult * (1 + (G.stats.critDmg || 0)));
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
   if (m.root && G.stats.rootedPct) d = Math.round(d * (1 + G.stats.rootedPct)); // the Druid's Rootbound
+  const raw = d;
   d = Math.max(1, d - (fx.ignoreArmor ? 0 : (m.def.armor || 0))); // Backstab finds the gaps in armor
+  const took = raw - d; // said in the log when armor ate at least half the hit
   m.hp -= d;
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, guardOf(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   if (fx.drain) healAbility(Math.round(d * fx.drain)); // Holy Strike
@@ -936,7 +938,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (!fixed && G.stats.lifeLeech) { const h = Math.round(d * G.stats.lifeLeech); if (h > 0) heal(h); } // a unique's life leech
   wake(m);
   emit(m, crit ? `${d}!` : `${d}`, crit ? '#ffb347' : '#ffffff', 'hit');
-  log(`${crit ? 'Critical! ' : ''}You hit ${the(m)} for ${d}.`, crit ? 'crit' : '');
+  log(`${crit ? 'Critical! ' : ''}You hit ${the(m)} for ${d}.${took >= 2 && took >= d ? ` Its armor stopped ${took}.` : ''}`, crit ? 'crit' : '');
   // The Mage's passive: mana back from every spell hit, paid once the spell's cost is.
   // A Thorns elite hurts you back for a weapon hit up close (it can't finish you off).
   if (!fixed && m.def.thorns && Math.max(Math.abs(m.x - R().p.x), Math.abs(m.y - R().p.y)) <= 1) {
@@ -2085,7 +2087,7 @@ export function endRun(kind) {
   // Time in town is counted in floors: every floor you cleared, even on a run that ended badly.
   r.townLines.push(...farmTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
   r.townLines.push(...ridgeTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
-  r.townLines.push(...petTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
+  r.townLines.push(...petTick(s, r.floor + (kind === 'victory' ? 1 : 0), kind !== 'death'));
   const better = it => betterThanEquipped(s, it);
   r.townLines.push(...runChores(s, { bag: kind === 'death' ? [] : r.bag, charLevel: levelFor(s.totalXp), price: sellPrice, better }));
   // This run's work is saved; finished bounties come off the board.

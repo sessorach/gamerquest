@@ -161,3 +161,21 @@ He was sent to each gold purchase by name, so this says what he thinks of them, 
 | "The first time the line has pointed at the right thing" (Next:, the level 16 ring) | Liked | |
 | "This is a unique ring with 20 percent more damage... I'm buying it" | Liked | |
 | "A thousand gold to mend stairs to a room nobody can reach. I'd buy it on curiosity alone" | Liked | |
+
+## Session 10, 2026-12-22 (level 47 to 52, six tries at Cinderdeep by hand, on a stronger model)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| "Nearly all my hits did 1 or 2 damage... nothing told me it was armoured" (Dreadhook) | Fix, done | His off-hand sword does 8 to 12, and golem armor comes off each hit. The log says so when armor stops at least half. |
+| "It was a free milestone I did not notice and it is quietly killing me" (Blood Price) | Half right | It arrives silently, which is fixed. It wasn't killing him: it takes his odds from about 50% up to 65%. Swapping Bandage for Cleave in the same run was the real damage. |
+| "The Hilde menu is a long wall... Cookable ones should be listed first" | Fix, done | They are. |
+| "The pet-house nag on the death screen is a bit odd there" | Fix, done | Only when you come home on your feet. |
+| "23 separate Hand in buttons wants a Hand in all" | Ask the designer | One click each was on purpose, from before Idle. |
+| "23 quests sat ready to hand in, and no (!) pointed me there" | Tool, done | The board has a (?) in the game. His tool didn't show it. |
+| "The hand fight never drinks my Mana potions for me" | Tool, done | It does now. |
+| "Old Locket shows as ready although every run I picked it up ended in death" | Fine | It's from the Briarwood, sessions ago. |
+| "The amulet was a weak buy: 1,488g for +2 Health and +3% crit over my unique" | Watch | Two of nine orders. One bonus is certain and the rest is luck. |
+| "215 XP a run, so levelling there is pure chore" (the Grove at 48) | Fine | On purpose. A failed Cinderdeep run paid 2,000 or more. |
+| "Know what to do differently... I went 12, 16, 18" | Liked | |
+| "The death screen naming him is great" (Bonetooth) | Liked | |
+| "Brushed Captain and the little sprite who is apparently also called Biscuit. That made me smile" | Liked | |

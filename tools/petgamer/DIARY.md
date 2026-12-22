@@ -89,3 +89,11 @@ all. About 130,000 tokens.
 Level 47. Bought the Executioner's Signet, a small statue, the stairs, a rug and
 two tries at the smith. 15,375 gold. About 9.7 hours played in all. About
 113,000 tokens.
+
+## Session 10, 2026-12-22
+87 calls by his count, 9 of 100 runs. Played on a stronger model than before.
+- Cinderdeep: six tries by hand. Floors 12, 16, 18, 20, 20 and 21 of 21.
+- Thornwick Grove: cleared three times on Idle.
+
+Level 52. Nine smith orders (13,392 gold), a Vegetable Patch and Crab Boil.
+4,491 gold. About 11.5 hours played in all. About 151,000 tokens.

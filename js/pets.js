@@ -63,7 +63,7 @@ export function petEffects(s) {
 }
 // Floors cleared: happiness drops; you can play and groom again. The pet sitter feeds
 // anyone below its line, if the food's there.
-export function petTick(s, n) {
+export function petTick(s, n, remind = true) {
   const ps = s.pets || []; if (!ps.length) return [];
   const lines = [];
   s.petProg = (s.petProg || 0) + n; const drop = Math.floor(s.petProg / P().decayPerFloors); s.petProg -= drop * P().decayPerFloors;
@@ -84,7 +84,7 @@ export function petTick(s, n) {
     }
     if (fed || groomed) lines.push(`The pet sitter groomed ${groomed} pet${groomed === 1 ? '' : 's'} and fed ${fed} meal${fed === 1 ? '' : 's'}.${hungry ? ` ${hungry} still want food you don't have.` : ''}`);
   }
-  if (messOf(s) >= M.bad) lines.push(messOf(s) >= M.full ? 'The pet house is filthy. No stray will move in until you muck it out.' : 'The pet house needs mucking out: the pets are getting glum twice as fast.');
+  if (remind && messOf(s) >= M.bad) lines.push(messOf(s) >= M.full ? 'The pet house is filthy. No stray will move in until you muck it out.' : 'The pet house needs mucking out: the pets are getting glum twice as fast.');
   const sad = ps.filter(p => p.joy < 25);
   if (sad.length) lines.push(`${sad.map(p => p.name).join(', ')} ${sad.length === 1 ? 'is' : 'are'} miserable in the pet house.`);
   return lines;

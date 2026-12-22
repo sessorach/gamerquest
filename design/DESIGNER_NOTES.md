@@ -3257,3 +3257,9 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 **The death screen names what killed you,** right under "You fell": "An Ash Cultist got you". Bosses get "The", and elites go by their own names. The designer's three lines follow as they were.
 
 **The town feast gives loot, not gold.** Rare and unique gear turns up twice as often for five runs, in place of 20% more gold. Plain magic find was too weak for the price: +20% is about one more rare in a hundred items. On Biscuit's save, five Grove clears bring home about 27 rares instead of 13, and 4.3 uniques instead of 3. The extras sell for a few hundred gold, so nobody can hold feasts for a profit.
+
+**After Biscuit's session 10 (Cinderdeep, six tries by hand: floors 12, 16, 18, 20, 20, 21):**
+- Cinderdeep looks about right. On his save at level 52 with ordered gear and three Health Potions, simulated runs clear it 43% of the time, and 63% with Blood Price. At level 47 in his old gear it was 0%.
+- He blamed Blood Price for a bad run and gave it up. It was swapping Bandage for Cleave that hurt: 63% down to 27%. Blood Price helped in all three pairs we ran (60 runs each), so Auto still pays Health for it above half. The game announces it now, since it arrives free with tier 4 and he never saw it come.
+- An off-hand weapon hits separately, so armor counts twice. His 8 to 12 short sword did 1 to a golem. The log says what armor stopped.
+- Job hand-ins are still one click each, on purpose. He had 23 waiting after a lot of idling, so it's worth asking again.
