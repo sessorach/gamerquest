@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
   await p.evaluate(async () => { const g = await import('./js/game.js'); const s = GQ.G.save; s.name = 'T';
     s.quests = { warren: 'done' }; s.clears = { warren: 1, briarwood: 1, mine: 1 }; s.unlocked = ['warrior', 'mage', 'priest']; s.active = ['mage', 'priest'];
     for (const c of s.active) s.xp[c] = g.xpFor(14); s.totalXp = g.xpFor(16); });
+  await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.G.save.autoSeen = Object.values(D.classes).flatMap(c => c.abilities.map(a => a.id)); }); // start from an empty Auto list
   await p.click('#tosettings'); await p.click('[data-setting="autoAb"][data-value="on"]'); await p.click('#openautoabs'); await p.waitForTimeout(100);
   await p.click('[data-abtoggle="mend"]'); await p.click('[data-abtoggle="missile"]');
   await p.click('[data-abwhen="mend"]');

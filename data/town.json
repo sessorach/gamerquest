@@ -1436,7 +1436,7 @@
       "autoab": {
         "group": "adventure",
         "name": "Practice dummy",
-        "desc": "Auto uses the abilities you pick, in the order you pick them.",
+        "desc": "Auto uses the abilities on your bar. Reorder them or switch any off in the Menu.",
         "cost": {
           "timber": 8,
           "gold": 400

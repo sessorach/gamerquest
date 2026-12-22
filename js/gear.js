@@ -40,6 +40,9 @@ export const twoHanded = it => !!(it && D.gear.bases[it.base]?.twoHanded);
 // Put an item on: equip[slot] = it. Returns whatever had to come off to make
 // room: the item in that slot, plus the offhand for a two-handed weapon, or a
 // two-handed weapon when something goes in the offhand.
+// Ask before wear(): a line for when equipping this empties your other hand too.
+export const handsNote = (equip, it, slot) => slot === 'weapon' && twoHanded(it) && equip.offhand ? `It needs both hands, so ${equip.offhand.name} has come off.`
+  : slot === 'offhand' && twoHanded(equip.weapon) ? `${equip.weapon.name} needs both hands, so it's come off and your main hand's empty.` : '';
 export function wear(equip, it, slot) {
   const off = [];
   if (equip[slot]) off.push(equip[slot]);

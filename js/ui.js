@@ -44,12 +44,12 @@ import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, floorsLeft, aimed as faces, dirOf, reachOf, DIR_NAMES, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename, petName, petColor, rareOf as petRare, messOf as petMess, muckOut as petMuck } from './pets.js';
-import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, stashUpgrades, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
+import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, stashUpgrades, equipSlots, wear, handsNote, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
 import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, gateOpen as rgGateOpen, gateText as rgGateText, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, prevHeld as rgPrevHeld, mapBought as rgMapBought, canBuyMap as rgCanBuyMap, buyMap as rgBuyMap, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays, setPath as rgSetPath, towerPath as rgPath } from './ridge.js';
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
 import { straightPath } from './path.js';
-import { autoChoice, autoStep, enemyInSight } from './auto.js';
+import { autoChoice, autoStep, autoList, enemyInSight } from './auto.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -383,7 +383,12 @@ function tobinCan(s) {
 const gearAtHome = s => { const n = stashUpgrades(s).length; return n ? `equip the better gear in your cottage (${n} piece${n > 1 ? 's' : ''}, at the gear stand).` : ''; };
 // A class slot opens with each of the first three dungeons you clear; say so while one's empty and a class could fill it.
 const emptySlot = s => { const c = s.active.length < slotCount(s) && s.unlocked.find(k => !s.active.includes(k)); return c ? `you have an empty class slot. Put the ${D.classes[c].name} in it at the training hall.` : ''; };
-const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && gearAtHome(s), tobinCan(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
+// Nothing built in the fields yet, though you could: name something worth starting with.
+const firstBuild = s => { if (!canBuild() || !hasUpgrade(s, 'auto') || tobinCan(s) || s.buildings?.length) return ''; const id = ['sawmill', 'garden'].find(k => available(s).some(([b]) => b === k) && canAfford(s, k));
+  return id ? `you can afford ${an(D.buildings.buildings[id].name)} for your fields, ${id === 'sawmill' ? 'and Tobin will want its Planks later' : 'and it grows Health Potions while you\'re out'}. Press Build.` : ''; };
+// A ridge map open with no towers to put on it.
+const firstTower = s => s.ridge?.bought && !s.ridge.towers.length && Object.keys(D.ridge.towers).some(t => canPayFor(s, D.ridge.towers[t].cost)) ? 'the Old Ridge is open and you can afford a tower. It\'s off the east road.' : '';
+const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && gearAtHome(s), tobinCan(s), firstBuild(s), firstTower(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return '';
@@ -1155,7 +1160,7 @@ function guideHtml() {
       `None of this is there at the start. Tobin builds each piece at his workshop, under Adventuring, and each one needs the one before it: the trail map gives you Auto, then the practice dummy, potion belt and waymarkers build on it, and the tactics board and signal bell come last.`,
       `Hold <kbd>F</kbd>, or the Auto button, and the game plays for you until you let go. It fights whatever it can see, explores, picks things up and heads for the stairs once the floor is done.`,
       `With the waymarkers built, switch Mode to Idle on the Auto row above your bar. Then one tap plays the whole dungeon, stairs and the way home included, until you fall or press a key. With the signal bell you can turn Repeat on too, and Idle goes straight back in after every clear.`,
-      `Left alone, Auto only swings your weapon. The practice dummy lets you give it a list of abilities to work through, and the tactics board adds conditions to each one, like only under half Health. With the potion belt, you choose when it drinks and when it reads an Escape Scroll. All of these settings are in the Menu, and the Auto row has the quick ones.`,
+      `Left alone, Auto only swings your weapon. The practice dummy has it use the abilities on your bar too, in an order you can change, and the tactics board adds conditions to each one, like only under half Health. With the potion belt, you choose when it drinks and when it reads an Escape Scroll. All of these settings are in the Menu, and the Auto row has the quick ones.`,
       `How safe Idle is depends on your level. Monsters above you hit harder and take longer to kill, so idling a dungeon you've only just cleared is a gamble. Once you're ${T.idleSafe ?? 5} levels past its top, you're safe there.`])
     + sec('Health and mana', [
       `Health doesn't come back while you stand around. Each flight of stairs gives back ${pct(T.stairsHeal)} of your Health and ${pct(T.stairsMana)} of your mana, the Pilgrim's shrine fills both, and the rest comes from potions, heals and a few talents.`,
@@ -1245,7 +1250,7 @@ function itemHtml(it, buttons = '', note = '') {
 const HAND = { weapon: 'Main hand', offhand: 'Off hand', ring: 'Left hand', ring2: 'Right hand' };
 const handWord = sl => sl.startsWith('ring') ? 'on' : 'in';
 // What an item would replace, shown next to it. A two-hander also takes off the offhand.
-const nowWorn = it => [...slotsFor(it), ...(twoHanded(it) ? ['offhand'] : [])].map(sl => worn(sl) ? `<div class="vs"><p class="muted small">${esc(nowIn(sl))}${twoHanded(it) && sl === 'offhand' ? ', which is unequipped too' : ''}</p>${itemHtml(worn(sl))}</div>` : '').join('');
+const nowWorn = it => [...slotsFor(it), ...(twoHanded(it) ? ['offhand'] : []), ...(it.slot === 'offhand' && twoHanded(worn('weapon')) ? ['weapon'] : [])].map(sl => worn(sl) ? `<div class="vs"><p class="muted small">${esc(nowIn(sl))}${twoHanded(it) && sl === 'offhand' || it.slot === 'offhand' && sl === 'weapon' ? ', which is unequipped too' : ''}</p>${itemHtml(worn(sl))}</div>` : '').join('');
 // Over what an item would replace: "Equipped in your main hand", "Equipped on your left hand", "Equipped in your chest slot".
 const nowIn = sl => HAND[sl] ? `Equipped ${handWord(sl)} your ${HAND[sl].toLowerCase()}` : `Equipped in your ${SLOT_NAMES[sl].toLowerCase()} slot`;
 function equipButtons(it, attr, label = 'Equip') {
@@ -1695,7 +1700,8 @@ function talentsHtml(charLvl, pick) {
   }).join('');
   const why = charLvl < D.talents.firstLevel ? `Your first point comes at character level ${D.talents.firstLevel}.` : `Points come steadily from character level ${D.talents.firstLevel}, up to ${D.talents.maxPoints} at level ${D.tuning.maxLevel}.`;
   return `<h3>Talents <span class="muted">· ${left} of ${total} points left</span>${spentAll(s) ? ' <button class="link" data-tresetall="1">Reset all</button>' : ''}</h3>
-    <p class="muted small">${why} Every tree draws on the same points. A tier opens once you've spent 3 points per tier above it in that tree, 3 for tier 2 and up to 18 for tier 7, and the class has reached the level it shows. The talent marked Milestone in each tier is free as soon as the tier opens. That's enough to take one tree to its capstone and another five tiers deep, but never two capstones. Changing your mind is free while you're in town.</p>
+    <p class="muted small">${why} Every tree shares them. Each 3 points you spend in a tree open its next tier, and a tier's Milestone is free once it opens. You can change your mind any time you're in town.</p>
+    ${tabsHtml(live.map(id => [id, `${esc(D.classes[id].name)}${canSpendIn(s, id, total) ? ' <span class="tag new">Points</span>' : ''}`]), shown, 'pick')}
     ${later}${idle ? `<p class="note small">Put ${esc(D.classes[shown].name)} in a slot to spend points here.</p>` : ''}${trees}`;
 }
 
@@ -1858,8 +1864,8 @@ $('modal').addEventListener('click', e => {
     const v = (s.vault || []).findIndex(i => i.uid === uid); return v >= 0 ? s.vault.splice(v, 1)[0] : null; };
   if (b.dataset.equip) {
     const it = take(b.dataset.equip), slot = b.dataset.hand || it.slot;
-    s.stash.push(...wear(s.equip, it, slot)); tidySets(s);
-    writeSave(s); refresh(); return;
+    const both = handsNote(s.equip, it, slot); s.stash.push(...wear(s.equip, it, slot)); tidySets(s);
+    writeSave(s); refresh(both ? `You equip ${esc(it.name)}. ${esc(both)}` : undefined); return;
   }
   if (b.dataset.unequip) { s.stash.push(s.equip[b.dataset.unequip]); delete s.equip[b.dataset.unequip]; tidySets(s); writeSave(s); refresh(); return; }
   if (b.dataset.tovault) { toVault(s, b.dataset.tovault); sellArmed = false; writeSave(s); refresh(); return; }
@@ -1899,7 +1905,8 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.upbuy) { const u = D.town.carpenter.upgrades[b.dataset.upbuy];
     if (u && !hasUpgrade(s, b.dataset.upbuy) && canPayFor(s, u.cost)) {
       for (const [k, n] of Object.entries(u.cost)) if (k === 'gold') s.gold -= n; else s.supplies[k] -= n;
-      s.upgrades.push(b.dataset.upbuy); checkSupplyQuests(s); writeSave(s);
+      s.upgrades.push(b.dataset.upbuy); checkSupplyQuests(s);
+      if (b.dataset.upbuy === 'autoab') { settings.autoAb = 'on'; writeSettings(settings); } // it does nothing switched off writeSave(s);
       // A gadget: Tobin tells you what it does and where it is.
       const intro = D.farm.intros?.[b.dataset.upbuy];
       if (/^deed/.test(b.dataset.upbuy)) G.town = makeTown(G.town?.p, s);
@@ -2593,7 +2600,7 @@ function autoLoop() {
   if (!playing()) {
     // Potions first, then the abilities on the Auto list if they're on (the first
     // one with something to do), then a bow shot, then a step (js/auto.js).
-    const ids = opt('autoAb') === 'on' ? (G.save.autoAbilities || []).filter(id => abilities().some(a => a?.id === id)) : null;
+    const ids = opt('autoAb') === 'on' ? autoList(G.save, abilities(), G.stats.abilities).filter(id => abilities().some(a => a?.id === id)) : null;
     const c = autoChoice(opts(), ids, can('autocond') ? G.save.autoConds || {} : {}, idling());
     if (c.stop) {
       const portal = c.portal ? 'Go home' : 'Descend';
@@ -3193,7 +3200,7 @@ function openSettings() {
 let guideOpen = false, abOpen = false, whenOpen = null, menuTab = null;
 // Auto's ability list, in priority order, kept with the character.
 function autoAbsHtml() {
-  const s = G.save, list = (s.autoAbilities ||= []);
+  const s = G.save, st = computeStats(s), list = autoList(s, barAbilities(s, st), st.abilities);
   const all = computeStats(s).abilities.filter(a => !a.locked && a.shape !== 'blink');
   const barIds = barAbilities(s, computeStats(s)).filter(Boolean).map(a => a.id), onBar = a => barIds.includes(a.id);
   // On your bar first: the ones Auto uses, in order, then the rest; below the line, everything else.

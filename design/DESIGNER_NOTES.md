@@ -3209,3 +3209,12 @@ The designer's list, all done:
   `js/game.js` keeps them out of one-tile gaps. Scripts that load the data
   themselves need `stretchDungeons()` from `js/scale.js`, or the Grove and later
   dungeons come out half their real length.
+- **Auto's list fills itself (2026-12-22).** It started empty, so anyone who
+  bought the Practice dummy got nothing until they found the Menu page. Now it
+  takes what's on the bar, heals first. A list made by hand is left alone.
+- **Nothing on Idle goes on for ever (2026-12-22).** With enemies in sight, Auto
+  gets one healing or buff turn before it has to fight, or three under half
+  Health. Regenerating and Vampiric elites stop healing after 50 hurt turns.
+- **Watch: Idle in the Grove (2026-12-22).** Level 35 with a Warrior, Priest and
+  Mage clears it 97% of the time. It's a level 26 to 37 dungeon, so that may be
+  safer than "a decent margin or a particularly good build".

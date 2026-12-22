@@ -8,6 +8,7 @@ const { chromium } = require('playwright');
     s.quests = { warren: 'done' }; s.clears = { warren: 1, briarwood: 1 }; s.unlocked = ['warrior', 'mage']; s.active = ['warrior', 'mage'];
     for (const c of s.active) s.xp[c] = g.classXpFor(c, 12); s.totalXp = g.xpFor(12); });
   // menu -> auto abilities: turn on, choose Magic Missile then Catch Breath
+  await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.G.save.autoSeen = Object.values(D.classes).flatMap(c => c.abilities.map(a => a.id)); }); // start from an empty Auto list
   await p.click('#tosettings'); await p.click('[data-setting="autoAb"][data-value="on"]'); await p.click('#openautoabs'); await p.waitForTimeout(100);
   await p.click('[data-abtoggle="breath"]'); await p.click('[data-abtoggle="missile"]'); await p.waitForTimeout(100);
   await p.screenshot({ path: `${process.env.S}/autoabs.png` });

@@ -4,7 +4,7 @@ import { D, an } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, makeCaves, makeGlades, makeMarsh, makeSewers, makeFortress, makeTower, makeVoid, fov, WALL, BUSH, FLOOR, WATER } from './map.js';
 import { writeSave } from './save.js';
-import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, hasUpgrade, sellPrice, betterThanEquipped } from './gear.js';
+import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, handsNote, hasUpgrade, sellPrice, betterThanEquipped } from './gear.js';
 import { farmTick, runChores, clerk } from './farm.js';
 import { ridgeTick } from './ridge.js';
 import { strayFor, adopt, petTick } from './pets.js';
@@ -1224,11 +1224,14 @@ export function autoCondsOk(c, foes) {
 }
 export function autoAbilityPick(ids, conds = {}) {
   const r = R(), st = G.stats, vis = m => r.vis[m.y * r.map.w + m.x];
+  // With enemies about, only so many turns in a row on heals and the like before it has to fight
+  // (autoChoice counts them). Else a heal your mana keeps up with would go on for ever.
+  const spent = (r.selfRun || 0) >= (r.hp < st.maxHp / 2 ? 3 : 1);
   const foes = r.monsters.filter(vis), near = d => foes.filter(m => Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= d);
   for (const id of ids || []) {
     const a = st.abilities.find(x => x.id === id);
     if (!a || a.locked || r.cds[a.id] > 0 || r.kcds[a.id] > 0 || !affordable(a)) continue;
-    if (!autoCondsOk(conds[id], foes.length)) continue;
+    if (!autoCondsOk(conds[id], foes.length) || (a.shape === 'self' && foes.length && spent)) continue;
     // Blood Price: pay Health only in a fight, never below half, and never for a heal
     // (paying Health to get it back would go round forever).
     if (r.mana < a.mana && (a.heal || !foes.length || r.hp - Math.ceil(a.mana - r.mana) * (tal().bloodPrice || 0) < st.maxHp / 2)) continue;
@@ -1596,12 +1599,12 @@ export function equipFromBag(uid, slot) {
   const r = R(), s = G.save, i = r.bag.findIndex(it => it.uid === uid);
   if (i < 0) return false;
   const it = r.bag[i];
-  slot = slotsFor(it).includes(slot) ? slot : it.slot;
+  slot = slotsFor(it).includes(slot) ? slot : it.slot; let both = '';
   restat(() => {
     r.bag.splice(i, 1);
-    r.bag.push(...wear(s.equip, it, slot));
+    both = handsNote(s.equip, it, slot); r.bag.push(...wear(s.equip, it, slot));
   });
-  log(`You equip ${it.name}.`, 'loot');
+  log(`You equip ${it.name}.${both ? ' ' + both : ''}`, 'loot');
   return true;
 }
 
@@ -1865,6 +1868,7 @@ function occupancy() {
   return occ;
 }
 
+const HEAL_TIRES = 50; // hurt turns before an elite's own healing gives out
 function monstersAct() {
   const r = R();
   let d = null; // built the first time a monster needs it: you don't move during their turn
@@ -1890,7 +1894,9 @@ function monstersAct() {
     if (m.mark && --m.mark.turns < 0) m.mark = null;
     // The Druid's Strangling Roots: a Rooted enemy loses Health, and you get it.
     if (m.root && tal().strangle) { hurt(m, tal().strangle, '#7ec850'); heal(tal().strangle); if (m.hp <= 0) continue; }
-    if (m.def.regen && m.hp < m.def.hp) m.hp = Math.min(m.def.hp, m.hp + Math.max(1, Math.round(m.def.hp * m.def.regen)));
+    // An elite that heals itself can only keep it up so long, or a fight with someone who heals as fast never ends.
+    if ((m.def.regen || m.def.lifesteal) && m.awake && m.hp < m.def.hp && (m.healT = (m.healT || 0) + 1) === HEAL_TIRES) log(`${name(m)} is worn out, and stops healing.`, 'good');
+    if (m.def.regen && m.hp < m.def.hp && !(m.healT >= HEAL_TIRES)) m.hp = Math.min(m.def.hp, m.hp + Math.max(1, Math.round(m.def.hp * m.def.regen)));
     if (!m.awake) continue;
     if (m.stun > 0) { m.stun--; continue; }
     const free = (x, y) => walkable(x, y) && !monHere(x, y) && !allyAt(x, y) && !(x === r.p.x && y === r.p.y);
@@ -1974,7 +1980,7 @@ function monsterAttack(m, shot = false) {
   if (tal().braceStand && r.hp < 1 && !r.once?.laststand) { r.hp = 1; (r.once ||= {}).laststand = 1; log('Last Stand: you stay on your feet with 1 Health.', 'big'); emit(null, 'Last Stand', '#e0a83a'); }
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true;
   // Elite powers that act on a hit.
-  if (m.def.lifesteal) { const h = Math.min(m.def.hp - m.hp, Math.ceil(dmg * m.def.lifesteal)); if (h > 0) { m.hp += h; emit(m, `+${h}`, '#7ee07a'); } }
+  if (m.def.lifesteal && !(m.healT >= HEAL_TIRES)) { const h = Math.min(m.def.hp - m.hp, Math.ceil(dmg * m.def.lifesteal)); if (h > 0) { m.hp += h; emit(m, `+${h}`, '#7ee07a'); } }
   if (m.def.manaBurn && r.mana >= 1) { const b = Math.min(Math.floor(r.mana), m.def.manaBurn); r.mana -= b; emit(null, `-${b} mana`, '#7fa8ff'); }
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
   if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = guardOf(G.stats.wardOnHurt); emit(null, `guard ${r.ward}`, '#bfe0ff'); }

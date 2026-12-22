@@ -174,6 +174,9 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Auto uses your abilities from the start.** Its list fills in from your bar
+  once you have the Practice dummy, and it can't get stuck healing for ever.
+- **Talent tabs.** One for each tree, marked when there are points to spend.
 - **Better gear at home.** The "Next:" line and the dungeon list tell you when
   something in your stash beats what you've got on, and it's marked at the gear
   stand. A full stash gets you a tip about the loot bucket, which won't sell

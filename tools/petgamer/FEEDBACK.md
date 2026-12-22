@@ -83,3 +83,16 @@ Warren at last, escaping with its loot, and how solid the Warrior felt.
 | "Idle played the whole Briarwood and walked me home with the loot, and I didn't touch a button" | Liked | |
 | "That's 1,895 gold for a stash that was costing me time to scroll through" | Liked | The loot bucket tip worked. |
 | *(not said, from the tests)* A quest-giver could stand in the only gap to the stairs | Fix, done | About 1 Grove floor in 3,000. It would have stranded an Idle run for good. |
+
+## Session 5, 2026-12-22 (level 33 to 35, five Greyvein and Warren runs on Idle, a fall in the Grove)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| "The Grove on idle is still too much for this Warrior" | Fix, done | His Auto ability list was empty, so every Idle run was plain attacks. It fills from the bar now. Idle in the Grove went from 0 in 30 to 97 in 100. |
+| *(not said, from the sims)* Idle could heal every turn for ever and never attack | Fix, done | 40 of 240 simulated Grove runs. Auto now has to fight between heals, and an elite that heals itself gives out after 50 turns. None in 330 since. |
+| "The Greataxe is two-handed, so the buckler knocked it off my hands" | Fix, done | The gear stand says so before and after. |
+| "The talent tree only shows Mage by default" | Fix, done | A tab for each tree, marked when it has points to spend. Shorter text above it. |
+| *(not said, from the save)* Never built in the fields or bought a tower | Fix, done | "Next:" now suggests a first building, and a first tower. |
+| "The list reorders after every hand-in" | Ignore | Button numbers are the tool's. Its labels are longer now. |
+| "The death screen is clear: I lost the items and gold from the run but kept 153 XP" | Liked | |
+| "Greyvein on idle is my farm now" | Liked | |

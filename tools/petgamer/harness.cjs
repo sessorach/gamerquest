@@ -27,13 +27,13 @@ if (a0 !== 'serve') {
 
   // What's on screen. Buttons are numbered so they can be pressed.
   const look = () => p.evaluate(() => {
-    const about = e => { const box = e.closest('.tal, .dungeon, .quest, .row, .upg, li, .lot, tr'), t = box && (box.querySelector('b, h3, h4')?.innerText || '').trim(); return t && !(e.innerText || '').includes(t) ? ` (${t.slice(0, 30)})` : ''; };
+    const about = e => { const box = e.closest('.tal, .dungeon, .quest, .row, .upg, li, .lot, tr'), t = box && (box.querySelector('b, h3, h4')?.innerText || '').trim(); return t && !(e.innerText || '').includes(t) ? ` (${t.slice(0, 50)})` : ''; };
     const vis = e => e && !e.hidden && e.offsetParent !== null, clean = s => (s || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
     const M = document.getElementById('modal'), T = document.getElementById('title'), out = [];
     const root = vis(M) || (!M.hidden && M.innerHTML) ? M : !T.hidden ? T : null;
     PT.btns = []; PT.labels = [];
     const ban = document.getElementById('banner'); if (!ban.hidden && ban.innerText.trim() && PT.lastBan !== ban.innerText) PT.lastBan = ban.innerText, out.push('BANNER: ' + clean(ban.innerText).replace(/\n/g, ' - '));
-    const number = (els, list) => { for (const e of els) { if (e.getClientRects().length === 0 || /^Save slots$/i.test((e.innerText || '').trim())) continue; if (e.disabled) { const x = clean(e.innerText).replace(/\n/g, ' ').slice(0, 30); if (x.length > 1 && list.length < 40) list.push(`(greyed: ${x})`); continue; } PT.btns.push(e); list.push(`[${PT.btns.length}] ${e.dataset.rgpad !== undefined ? `pad ${PT.pad(e)}${e.innerText.trim() || /take it back/.test(e.title) ? ' (tower on it)' : ''}` : clean(e.innerText || e.getAttribute('aria-label') || e.title || e.placeholder || e.type).replace(/\n/g, ' ').slice(0, 60)}${about(e)}${e.matches('.ab.short') ? ' (dimmed: you can\'t use it right now)' : ''}${/\b(on|sel)\b/.test(e.className) || e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true' || e.checked ? '*' : ''}${e.tagName === 'INPUT' && e.value && e.type === 'text' ? ` = "${e.value}"` : ''}${e.tagName === 'SELECT' ? ` = ${e.selectedOptions[0]?.label} of {${[...e.options].map(o => o.label).join(' / ').slice(0, 120)}}` : ''}`); PT.labels.push(list.at(-1)); } };
+    const number = (els, list) => { for (const e of els) { if (e.getClientRects().length === 0 || /^Save slots$/i.test((e.innerText || '').trim())) continue; if (e.disabled) { const x = clean(e.innerText).replace(/\n/g, ' ').slice(0, 30); if (x.length > 1 && list.length < 40) list.push(`(greyed: ${x})`); continue; } PT.btns.push(e); list.push(`[${PT.btns.length}] ${e.dataset.rgpad !== undefined ? `pad ${PT.pad(e)}${e.innerText.trim() || /take it back/.test(e.title) ? ' (tower on it)' : ''}` : clean(e.innerText || e.getAttribute('aria-label') || e.title || e.placeholder || e.type).replace(/\n/g, ' ').slice(0, 90)}${about(e)}${e.matches('.ab.short') ? ' (dimmed: you can\'t use it right now)' : ''}${/\b(on|sel)\b/.test(e.className) || e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true' || e.checked ? '*' : ''}${e.tagName === 'INPUT' && e.value && e.type === 'text' ? ` = "${e.value}"` : ''}${e.tagName === 'SELECT' ? ` = ${e.selectedOptions[0]?.label} of {${[...e.options].map(o => o.label).join(' / ').slice(0, 120)}}` : ''}`); PT.labels.push(list.at(-1)); } };
     if (root) {
       let text = clean(root.innerText).replace(/\n/g, ' | '); PT.full = text; if (text.length > 1400) text = text.slice(0, 1400) + ' ...("more" shows the rest)'; PT.shown = 1400;
       const same = PT.lastText === text; PT.lastText = text; if (same) text = '(The panel looks the same as last turn.)';
@@ -148,9 +148,9 @@ if (a0 !== 'serve') {
       const empty = PT.D.gear.slots.map(x => x.id || x).filter(k => !s.equip[k] && !(k === 'offhand' && PT.gear.twoHanded(s.equip.weapon))), sorted = [...list].sort((a, b) => b.ilvl - a.ilvl), top = sorted.filter((it, i) => sorted.slice(0, i).filter(x => x.slot === it.slot).length < (it.slot === 'weapon' ? 4 : 2));
       if (verb === 'items') return `ON YOU: ${Object.entries(s.equip).filter(([, it]) => it).map(([k, it]) => `[${k}] ${say(it)}`).join(' | ') || 'nothing, bare hands'}${empty.length ? `\nEMPTY SLOTS: ${empty.join(', ')}` : ''}\n${r ? 'IN YOUR BAG' : 'IN YOUR STASH'}, highest level first: ${top.map(it => say(it) + vs(it)).join(' | ') || 'nothing'}${list.length > top.length ? ` (and ${list.length - top.length} more, lower level)` : ''}`;
       const it = sorted.find(x => x.name.toLowerCase().includes(n.toLowerCase())); if (!it) return `!You have no "${n}" to equip.`;
-      const free = PT.gear.slotsFor(it).find(k => !s.equip[k] && !(k === 'offhand' && it.slot === 'weapon' && PT.gear.twoHanded(s.equip.weapon))) || it.slot, was = s.equip[free]?.name;
+      const free = PT.gear.slotsFor(it).find(k => !s.equip[k] && !(k === 'offhand' && it.slot === 'weapon' && PT.gear.twoHanded(s.equip.weapon))) || it.slot, was = s.equip[free]?.name, hands = PT.gear.handsNote(s.equip, it, free);
       if (r) PT.g.equipFromBag(it.uid, free); else { s.stash.splice(s.stash.indexOf(it), 1); s.stash.push(...PT.gear.wear(s.equip, it, free)); G.stats = PT.g.computeStats(s); PT.sv.writeSave(s); GQ.drawTown(); }
-      (s.seen ||= {}).bag = 1; return `You equip ${it.name}${was ? ` instead of ${was}` : ''}.`;
+      (s.seen ||= {}).bag = 1; return `You equip ${it.name}${was ? ` instead of ${was}` : ''}.${hands ? ' ' + hands : ''}`;
     }, [verb, arg]);
     if (verb === 'fight' || verb === 'idle') {
       // By hand: one floor at a time, using what's on the bar and drinking Health Potions when it's going badly.
@@ -161,8 +161,8 @@ if (a0 !== 'serve') {
         if (idle && !has('idle')) return `!You haven't unlocked Idle yet.${has('auto') ? ' (Auto is what "fight" does.)' : ''}`;
         const abs = g.barAbilities(s, G.stats).filter(Boolean), bar = abs.map(a => a.id);
         const kind = a => a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.id === 'throw' ? 4 : 3, hand = [...abs].sort((a, b) => kind(a) - kind(b)).map(a => a.id);
-        const byHand = Object.fromEntries(abs.map(a => [a.id, [{ hp: 60 }, a.summon ? {} : { foes: 2 }, { mp: 50 }, {}, {}][kind(a)]]));
-        const ids = !idle ? hand : has('autoab') && set.autoAb === 'on' ? (s.autoAbilities || []).filter(x => bar.includes(x)) : null;
+        const byHand = Object.fromEntries(abs.map(a => [a.id, [{ hp: 60 }, a.summon ? {} : { foes: 2 }, { mana: 50 }, {}, {}][kind(a)]]));
+        const ids = !idle ? hand : has('autoab') && set.autoAb === 'on' ? PT.a.autoList(s, abs, G.stats.abilities).filter(x => bar.includes(x)) : null;
         const o = idle && has('potrules') ? set : {}, conds = idle && has('autocond') ? s.autoConds || {} : idle ? {} : byHand, start = r.floor, k0 = r.kills, bag0 = r.bag.length; let n = 0, drank = 0, bad = 0;
         const found = () => { const names = r.bag.slice(bag0).map(it => it.name); return names.length ? ` Gear found: ${names.join(', ')}.` : ''; };
         while (n++ < (idle ? 60000 : 4000) && G.run === r && !r.over) {

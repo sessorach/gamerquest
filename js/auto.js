@@ -6,6 +6,22 @@ import { straightPath } from './path.js';
 const cheb = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 export const enemyInSight = () => { const r = G.run; return r.monsters.some(m => r.vis[m.y * r.map.w + m.x]); };
 
+// Auto's ability list starts out with everything on your bar switched on, in a sensible
+// order: heals, then help in a fight, mana, attacks, and Throw last. An ability you put
+// on the bar later joins it once, so switching one off sticks. A list you'd already made
+// by hand is left alone.
+const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : 3;
+export function autoList(s, onBar, all) {
+  const list = (s.autoAbilities ||= []), seen = (s.autoSeen ||= list.length ? all.map(a => a.id) : []);
+  for (const a of onBar) {
+    if (!a || a.locked || a.shape === 'blink' || seen.includes(a.id)) continue;
+    seen.push(a.id); if (list.includes(a.id)) continue;
+    const at = list.findIndex(id => { const b = all.find(x => x.id === id); return b && autoKind(b) > autoKind(a); });
+    list.splice(at < 0 ? list.length : at, 0, a.id);
+  }
+  return list;
+}
+
 // Potions and the Escape Scroll, at the thresholds set in the Menu.
 // o: the settings (potHp, potMp, escapeAt as percentages, or 'off').
 export function autoPotion(o) {
@@ -103,7 +119,8 @@ export function autoStep(idle) {
 export function autoChoice(o, ids, conds, idle) {
   const potion = autoPotion(o);
   if (potion) return { potion };
-  const pick = ids ? autoAbilityPick(ids, conds) : null;
+  const pick = ids ? autoAbilityPick(ids, conds) : null, r = G.run;
+  r.selfRun = pick?.a.shape === 'self' && enemyInSight() ? (r.selfRun || 0) + 1 : 0; // see autoAbilityPick
   if (pick) return { ability: pick.a, dir: pick.dir };
   // With a bow, shoot the nearest enemy in reach instead of walking up to it.
   const shot = bowTargets()[0];

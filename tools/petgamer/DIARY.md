@@ -44,3 +44,12 @@ About 120,000 tokens.
 Level 33, Warrior and Priest. Bought the forge, loot bucket, Waymarkers (Idle at
 last) and Travel journal, and opened Sheep Lane on the ridge. 1,357 gold.
 About 3.1 hours played in all. About 128,000 tokens.
+
+## Session 5, 2026-12-22
+39 of 90 calls, 7 of 100 runs, all on Idle.
+- Greyvein Mine: cleared five times.
+- Goblin Warren: cleared.
+- Thornwick Grove: fell on floor 7.
+
+Level 35, Warrior 36. Put the Mage in his third slot. 2,564 gold, 65 Ore.
+About 3.5 hours played in all. About 100,000 tokens.

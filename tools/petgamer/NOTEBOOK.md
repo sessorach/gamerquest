@@ -22,3 +22,8 @@
 - Thornwick floor 5 killed idle, so play it by hand
 - Thornwick Grove floor 10 killed me by hand with 0 potions; only 3 potions come in, so the Grove is too hard for this warrior right now
 - Idle works: go Dungeons, press Set out, then idle. The Waymarkers and Travel journal are built; the Forge smith is 114g a try and is a gamble; Sheep Lane is open at the Ridge, level 1 Market day; the Grove killed me by hand on floor 10 with no potions, so go back when I have a stash of potions
+- Grove idle died on floor 7 with Warrior 35, Health 75, Vigor gloves and boots
+- Death screen is clear and keeps XP
+- Grim Buckler is an offhand, but the Greataxe is two-handed, so wearing it empties the weapon slot. Check items after any offhand swap
+- Gear stand in the cottage lists slots that are empty
+- Greyvein on idle is the farm: about 65 kills and 250 XP a clear, 14 Ore
