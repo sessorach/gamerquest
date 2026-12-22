@@ -5,11 +5,25 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
-| [Third](#third-game) | 1 so far | Back to level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like |
+| [Third](#third-game) | 2 so far | Back to level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
 
 ## Third game
+
+### Session 2
+
+Level 70 to 91 in 109 runs, 16.9 hours in all. 88 of 90 calls, about 172,000 tokens. Two falls.
+
+- Started with six orders from the smith, about 12,400 gold. Both weapons came out two-handed, and he carries a buckler. "That felt bad."
+- Sallow Fen: floor 26 of 28, up from 14, and the screen reminded him about the Curse. "Now I know I want Guard."
+- Swapped Magic Missile for Iron Strike, which gives Guard, and put three points in the Warrior for a quarter more of it. Cleared on the next go.
+  "Falling on 26 first and then winning straight after felt great."
+- After that, ten out of ten, twice. "Sallow has gone from a wall to a farm in one session."
+- Galecrown Spire, first visit, ten out of ten. "It felt too easy after how hard Sallow was."
+- Forty more in there while he waited for Lenses. "The Spire itself got dull by the end."
+- Frostfang Pass, first visit, ten out of ten, about 1,600 kills a run. "Great fun to read."
+- Next: 45 Cold Stores for the Vault lift. They're made of fish, and he's never fished.
 
 ### Session 1
 

@@ -146,3 +146,6 @@ In the order you'll need it.
 - RUN 3: Causeway is built, Sallow Fen is open. First try fell to a Drowned on floor 14 of 28. Try smith gear (Health), more talents, meals. Repeat is On.
 - RUN 3: after ordering from the smith, check items and wear it yourself, or Sell all can sell it.
 - RUN 3: Signal bell Repeat is huge, and Storehouses facing workshops plus Handcart keep supplies flowing. Fitter needs Steel and Ingots.
+- RUN 3 s2 end: level 91. Sallow Fen, Galecrown Spire, Frostfang Pass all cleared on Idle, Repeat On (10 runs). Bar Mend, Guardian Spirit, Iron Strike, Catch Breath, Arcane Blast, plus free Bulwark talent. Iron Strike Guard stops the Sallow curse.
+- RUN 3 next: Vault lift needs only 45 Cold Stores (gold 72k and Rime 500 ready, do not spend). Icehouse is built, takes 3 Fish per batch from the town pond, so about 69 Fish.
+- RUN 3: Handcart loads Glassblower and likely Icehouse from supplies. Put a Storehouse facing each workshop. 16 actions max per call.

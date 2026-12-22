@@ -840,7 +840,7 @@ the gear they had on leaving that dungeon (arriving, for the Gate). Biscuit's ar
 
 ## Late dungeons as walls (2026-12-22)
 
-`node tools/walls.mjs` runs nine builds, each with gear and talents that suit it, on Idle at the top of a dungeon's level range. Clears out of
+`node tools/walls.mjs` runs nine builds (ten since the Priest check below), each with gear and talents that suit it, on Idle at the top of a dungeon's level range. Clears out of
 32 runs. Bold is where a build gets stopped.
 
 | dungeon | its trick | grinder (Iron Strike) | brawler (Cleave) | knives (Rogue) | blaster (Pyromancer) | sniper (Mage) | nightblade (Mage, Rogue) | scholar (Mage, Esotericist) | archer (bow) | summoner |
@@ -977,3 +977,50 @@ Equip everything the marks point at, then run it. 80 to 100 Idle runs a number, 
 | | Fen, 70 | 9% | 24% | 34% |
 
 His first-game Fen save loses in the Fen and Frostfang whatever it has on, and his second-game Pyromancer wins the Spire and Frostfang whatever it has on.
+
+## The Priest in the late dungeons (2026-12-22)
+
+**A Priest with its talents filled in first gets nearly any build through nearly any late dungeon.** `tools/walls.mjs` missed it, because every build in it spent its
+damage points first and none of them carried a shield. There's a tenth build now, `shield`, and `FIRST=priest` spends the Priest's 15 points before the others.
+
+Same classes, gear and bar, with only the order of the talent points changed. Clears out of 16 Idle runs at the top of each level range, Priest last and then Priest first:
+
+| build | Bastion | Fen | Spire | Frostfang |
+|---|---|---|---|---|
+| brawler (Cleave) | 75% to 100% | 38% to 100% | 13% to 100% | 31% to 100% |
+| knives (Rogue) | 44% to 100% | 38% to 100% | 44% to 100% | 13% to 38% |
+| blaster (Pyromancer) | 100% to 94% | 0% to 100% | 94% to 94% | 88% to 100% |
+| sniper (Mage) | 100% to 100% | 88% to 94% | 94% to 100% | 44% to 100% |
+
+**Three things do it.** Leave one out at a time, eight levels under the top (16 runs each, and in brackets how far down it got on average):
+
+| Priest first, but | Iron Strike, Spire | Cleave, Spire | Iron Strike, Frostfang | Cleave, Frostfang |
+|---|---|---|---|---|
+| with everything | 88% (99) | 94% (100) | 69% (95) | 69% (94) |
+| no Martyr | 25% (84) | 19% (88) | 19% (89) | 6% (80) |
+| no Judgment | 25% (96) | 31% (97) | 25% (89) | 13% (81) |
+| no Greater Mend or Deep Mend | 19% (95) | 13% (85) | 13% (83) | 19% (77) |
+| no Devotion | 94% (100) | 100% (100) | 63% (96) | 50% (94) |
+| no Renewal | 94% (99) | 94% (99) | 38% (90) | 75% (95) |
+| no Lifebond | 75% (99) | 94% (100) | 38% (83) | 50% (91) |
+| no Serenity | 88% (100) | 94% (100) | 75% (95) | 75% (98) |
+
+- **Martyr** pays every time you're hit with no Guard up, so the more things are hitting you, the more it gives. That's the wrong way round for a dungeon full of wolves.
+- **Judgment** makes Mend an attack as well. It reaches anything in sight and ignores plate, which answers the Bastion, the Spire and the swarm all at once.
+- **The two Mend talents** are the Priest doing its job.
+
+**The trim that was tried:** Martyr works once a turn, and Judgment does half of what you healed. 40 runs each:
+
+| build | Bastion | Fen | Spire | Frostfang | Deepvault | Gate | Spire, 8 levels under | Frostfang, 8 levels under |
+|---|---|---|---|---|---|---|---|---|
+| Iron Strike, Priest last | 13% | 90% | 50% | 78% | 65% | 20% | 0% | 0% |
+| Iron Strike, Priest first | 100% | 100% | 100% | 95% | 75% | 10% | 85% | 70% |
+| the same, trimmed | 100% | 90% | 100% | 75% | 40% | 0% | 15% | 25% |
+| shield and prayers | 100% | 100% | 100% | 100% | 78% | 95% | 98% | 93% |
+| the same, trimmed | 100% | 98% | 100% | 95% | 55% | 60% | 55% | 48% |
+
+- A Priest is still well worth having after it. It just doesn't replace levels and a plan.
+- In the Underways and Cinderdeep, eight of ten builds clear 94 to 100% with or without it. In the Underways, spells that crit go from 94% to 75%, and the summoner from 38% to 6%.
+- **A longer Mend cooldown** (2 or 3 turns) hardly changed anything on its own. **One less Mend per rank** hit the melee builds hardest, and they need it most.
+- **Tougher monsters in the Spire and Frostfang** were the wrong answer. Seven of the nine builds that put the Priest last fell under 40% in the Spire, and the ones that put it first
+  stayed at 50 to 100%, even trimmed. It'd only make everyone need a Priest more.

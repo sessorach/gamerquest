@@ -1,4 +1,4 @@
-// Which builds does each dungeon stop? Nine kinds of build, each with gear and talents to suit it,
+// Which builds does each dungeon stop? Ten kinds of build, each with gear and talents to suit it,
 // play every late dungeon on Idle at the top of its level range. A good set of dungeons has no
 // build that clears them all, and no dungeon that nothing clears.
 //
@@ -7,6 +7,7 @@
 // Every build is measured everywhere, even where a player couldn't have its classes yet: '*' marks those.
 // SET='monsters.crow.pack=5;dungeons.fen.tough=[1,1]' tries numbers without editing data/.
 // GEAR=8 is how many tries each slot gets at a good piece (higher is better gear). JSON=1 prints one JSON object.
+// FIRST=priest spends that class's talent points before the others. The builds put their damage first, and that hid how strong a deep Priest is.
 import fs from 'fs';
 const R = new URL('..', import.meta.url).pathname, E = process.env;
 const { D } = await import(R + 'js/data.js'); for (const f of fs.readdirSync(R + 'data')) if (f.endsWith('.json')) D[f.slice(0, -5)] = JSON.parse(fs.readFileSync(R + 'data/' + f));
@@ -30,6 +31,9 @@ export const BUILDS = {
     talents: { mage: 'focus deepreserves arcanemind studious wellspring attunement volatile resonance', priest: PRIEST }, points: { mage: 18, priest: 15 } },
   archer: { name: 'A bow', classes: ['ranger', 'warrior', 'paladin'], early: ['warrior', 'druid', 'priest'], bar: ['layonhands', 'bloodlust', 'warcry', 'aimed', 'breath'], barEarly: ['mend', 'blessing', 'entangle', 'callwolf', 'breath'], weapon: ['bow'], want: melee,
     talents: { ranger: 'steadyhand eagleeye leathers longshot barbed deadlyaim predator bodkin keenedge fieldcraft', paladin: 'fortitude righteous mercy deepwell devotion benevolence unyielding', priest: PRIEST, warrior: 'thickskin heavyblows battlerhythm ironskin weaponmaster secondwind' }, points: { ranger: 18, warrior: 15, priest: 15 } },
+  // What a careful player settles on: a shield, and the Priest's points first.
+  shield: { name: 'A shield and prayers', classes: ['warrior', 'priest', 'pyromancer'], bar: ['mend', 'guardian', 'iron', 'breath', 'firebolt'], weapon: ['mace', 'shortsword', 'axe'], offhand: ['buckler'], want: melee,
+    talents: { priest: PRIEST, warrior: 'thickskin heavyblows battlerhythm ironskin weaponmaster retaliate secondwind', pyromancer: 'hothands kindling pyre heatshield' }, points: { priest: 15, warrior: 12, pyromancer: 6 } },
   // The other two engines: a Rogue on its own blades, a Rogue's crits feeding a Mage, and an Esotericist's variety.
   knives: { name: 'Two blades, no shield', classes: ['rogue', 'paladin', 'priest'], early: ['rogue', 'druid', 'priest'], bar: ['mend', 'shadowstep', 'execute', 'backstab', 'breath'], weapon: ['shortsword', 'axe', 'mace'], offhand: ['shortsword', 'axe', 'mace'], want: { ...melee, armor: 9 },
     talents: { rogue: 'sharpedges opportunist ruthless keenblades exposed deepcuts nimble exploit serrated', priest: PRIEST }, points: { rogue: 18, priest: 15 } },
@@ -64,7 +68,7 @@ export function character(id, dungeon, lvl, n = 0) {
   Math.random = real;
   const total = T.pointsTotal(s, lvl), plan = b.talents; s.talents = {};
   const spend = (tree, cap) => { const want = (plan[tree] || '').split(' ').filter(Boolean); for (let more = true; more && T.spentIn(s, tree) < cap;) { more = false; for (const t of [...want, ...T.tiersOf(tree).flat().filter(x => !x.milestone).map(x => x.id)]) if (T.canAdd(s, tree, t, total)) { T.addPoint(s, tree, t); more = true; break; } } };
-  for (const tree of Object.keys(plan)) if (classes.includes(tree)) spend(tree, b.points[tree]);
+  for (const tree of Object.keys(plan).sort((x, y) => (y === E.FIRST) - (x === E.FIRST))) if (classes.includes(tree)) spend(tree, b.points[tree]);
   spend('adventurer', 33);
   return { s, late: !can && !early, early };
 }

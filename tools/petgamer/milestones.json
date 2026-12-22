@@ -32,5 +32,13 @@
   {"what":"clear bastion","hours":3.6,"runs":86,"level":60,"falls":13},
   {"what":"upgrade repeat","hours":3.6,"runs":88,"level":61,"falls":13},
   {"what":"upgrade wayfen","hours":7.9,"runs":159,"level":69,"falls":16},
-  {"what":"level 70","hours":7.9,"runs":159,"level":70,"falls":16}
+  {"what":"level 70","hours":7.9,"runs":159,"level":70,"falls":16},
+  {"what":"clear fen","hours":8.2,"runs":163,"level":73,"falls":18},
+  {"what":"upgrade wayspire","hours":10.5,"runs":188,"level":79,"falls":18},
+  {"what":"clear spire","hours":11.3,"runs":198,"level":79,"falls":18},
+  {"what":"level 80","hours":11.3,"runs":198,"level":82,"falls":18},
+  {"what":"upgrade wayfrost","hours":14.8,"runs":248,"level":88,"falls":18},
+  {"what":"clear frostfang","hours":15.9,"runs":258,"level":88,"falls":18},
+  {"what":"upgrade rod","hours":15.9,"runs":258,"level":89,"falls":18},
+  {"what":"level 90","hours":16.9,"runs":268,"level":91,"falls":18}
 ]
