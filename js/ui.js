@@ -468,7 +468,7 @@ globalThis.GQ_SAVE_FAILED = () => {
 };
 
 function openPlace(p) {
-  place = p; placeNote = ''; potArmed = ''; menuOrder = null; sellArmed = false; sellOut = new Set(p.only === 'bucket' ? stashUpgrades(G.save).map(i => i.uid) : []); homeFilter = homeRarity = 'all'; homeStat = ''; boardSlots = null;
+  place = p; placeNote = ''; potArmed = ''; menuOrder = null; sellArmed = false; sellOut = new Set(p.only === 'bucket' ? stashUpgrades(G.save).map(i => i.uid) : []); homeFilter = 'all'; homeStat = ''; boardSlots = null;
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
 }
@@ -556,7 +556,7 @@ function shopHtml() {
 // ---- your cottage: a full-screen page ----
 // What you're wearing and your stats on the left, the stash as a grid in the
 // middle, and the item you picked on the right, next to what it would replace.
-let homeSel = null, homeFilter = 'all', homeSort = 'new', homeStat = '', homeRarity = 'all';
+let homeSel = null, homeFilter = 'all', homeSort = 'new', homeStat = '';
 // A row of tabs over panels that are all drawn, the inactive ones hidden.
 const tabsHtml = (list, now, attr) => `<div class="chips tabs">${list.map(([id, name]) => `<button class="chip ${now === id ? 'on' : ''}" data-${attr}="${id}">${name}</button>`).join('')}</div>`;
 const tabPanel = (on, html) => `<div class="tabbody" ${on ? '' : 'hidden'}>${html}</div>`;
@@ -1092,16 +1092,16 @@ function homeHtml() {
   if (homeFilter !== 'all' && !slots.includes(homeFilter)) homeFilter = 'all';
   if (!hasUpgrade(s, 'shelves')) homeSort = 'new';
   const full = panel !== 'gear', sorts = full && hasUpgrade(s, 'shelves'), stats = full && hasUpgrade(s, 'lens') ? statsOn(list) : [];
-  const rarities = Object.keys(D.gear.rarity).filter(r => list.some(i => i.rarity === r));
-  if (panel !== 'bucket' || !rarities.includes(homeRarity)) homeRarity = 'all';
+  const bk = bucketRules(s), rarities = panel === 'bucket' ? Object.keys(D.gear.rarity).filter(r => list.some(i => i.rarity === r) || bk.rar.includes(r)) : [];
   if (!stats.includes(homeStat)) homeStat = '';
-  const pick = l => sortGear(l.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (homeRarity === 'all' || i.rarity === homeRarity) && (!homeStat || i.stats?.[homeStat])), sorts ? homeSort : 'new');
+  const pick = l => panel === 'bucket' ? bucketShown(s) : sortGear(l.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (!homeStat || i.stats?.[homeStat])), sorts ? homeSort : 'new');
   // Gear that beats what's equipped comes first at the stand, with a mark on it.
   const ups = new Set(panel === 'gear' ? betterAtHome(s).map(it => it.uid) : []), first = l => ups.size ? [...l.filter(it => ups.has(it.uid)), ...l.filter(it => !ups.has(it.uid))] : l;
   const grid = first(pick(list)).map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}${panel === 'bucket' && sellOut.has(it.uid) ? ' out' : ''}" draggable="${panel !== 'bucket'}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
       ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${ups.has(it.uid) ? '<span class="better" title="Better than what you\'ve got on">▲</span>' : ''}${setsWith(s, it.uid).length ? '<span class="lock" title="In a gear set">★</span>' : ''}</button>`).join('');
   const tools = `${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
-      ${panel === 'bucket' && rarities.length ? `<div class="chips">${['all', ...rarities].map(r => `<button class="chip ${homeRarity === r ? 'on' : ''}" data-hrarity="${r}">${r === 'all' ? 'Any rarity' : r === 'normal' ? 'Plain' : esc(r[0].toUpperCase() + r.slice(1))}</button>`).join('')}</div>` : ''}
+      ${rarities.length ? `<div class="chips">${['all', ...rarities].map(r => `<button class="chip ${(r === 'all' ? !bk.rar.length : bk.rar.includes(r)) ? 'on' : ''}" data-hrarity="${r}">${r === 'all' ? 'Any rarity' : r === 'normal' ? 'Plain' : esc(r[0].toUpperCase() + r.slice(1))}</button>`).join('')}</div>` : ''}
+      ${panel === 'bucket' && s.stash.length ? `<div class="row hsort"><span class="muted small">Only</span>${pickUnder('lvl', bk.lvl, 'Any level', n => `Under level ${n}`, levelSteps(s.stash))}${pickUnder('worth', bk.worth, 'Any price', n => `Worth under ${n}g`, [5, 10, 25, 50, 100, 250, 500])}</div>` : ''}
       ${sorts || stats.length ? `<div class="row hsort">${sorts ? `<span class="muted small">Sort</span>${Object.entries(SORTS).map(([k, n]) => `<button class="chip ${homeSort === k ? 'on' : ''}" data-hsort="${k}">${n}</button>`).join('')}` : ''}
         ${stats.length ? `<select id="hstat" aria-label="Only gear with this stat"><option value="">Any stat</option>${stats.map(k => `<option value="${k}" ${homeStat === k ? 'selected' : ''}>${esc(STAT_NAMES[k])}</option>`).join('')}</select>` : ''}</div>` : ''}`;
   const looks = D.sprites.looks || [D.sprites.player];
@@ -1110,9 +1110,9 @@ function homeHtml() {
     gear: () => `<div class="hcols home">
       <div class="hworn">${dollHtml(homeSel, 'hsel')}<h3>${esc(s.name || 'You')}, at character level ${L}</h3>${statFacts()}${xpFacts()}</div>
       <div class="hstash">${detailBox(homeDetail())}${tools}
-        ${s.stash.length ? `<p class="muted small" ${ups.size ? '' : 'style="visibility:hidden"'}><span class="good">▲</span> is better than what you\'ve got on.</p>${s.stash.length >= 100 && hasUpgrade(s, 'shelves') ? '<p class="muted small">That\'s a lot of gear. Your loot bucket sells it in bulk.</p>' : ''}` : ''}
+        ${s.stash.length ? `${standSaleHtml(ups.size)}${s.stash.length >= 100 && hasUpgrade(s, 'shelves') ? '<p class="muted small">That\'s a lot of gear. Your loot bucket can pick what to sell and what to keep.</p>' : ''}` : ''}
         ${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up here, unless you were carrying it when you fell.</p>'}
-        ${s.stash.length > 5 && can('workshop') && !hasUpgrade(s, 'shelves') ? '<p class="muted small">Tobin can build you a loot bucket, for sorting your stash and selling it in bulk.</p>' : ''}</div></div>`,
+        ${s.stash.length > 5 && can('workshop') && !hasUpgrade(s, 'shelves') ? '<p class="muted small">Tobin can build you a loot bucket, for picking what sells by rarity, slot, level or price.</p>' : ''}</div></div>`,
     // The loot bucket: the sale on the left, where it stays put, and the stash with every filter on the right.
     bucket: () => `<div class="hcols home bucket"><div class="hworn">${bucketSaleHtml()}${bucketDetail()}</div>
       <div class="hstash">${tools}${s.stash.length ? (grid ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing in your stash matches.</p>') : '<p class="muted small">Empty. Gear you carry home from a run ends up in here.</p>'}</div></div>`,
@@ -1165,14 +1165,32 @@ function homeDetail() {
 // The loot bucket: narrow your stash down with the filters, then sell what's showing in one go. Click an item
 // for a look at it, and leave it out if you want it kept. Saved items never show here. It asks once before it sells.
 let sellArmed = false, sellOut = new Set();
+// What the bucket's set to, kept in the save so it's the same next time: rarities (none means any), level under, price under.
+const bucketRules = s => ({ rar: [], lvl: 0, worth: 0, ...s.bucket });
+const levelSteps = list => { const top = Math.max(0, ...list.map(i => i.ilvl || 0)), step = top > 40 ? 10 : 5, out = []; for (let n = step; n < top + step; n += step) out.push(n); return out; };
+const pickUnder = (key, now, any, say, steps) => `<select data-under="${key}" aria-label="${any}"><option value="0">${any}</option>${[...new Set([...steps, ...(now ? [now] : [])])].sort((a, b) => a - b).map(n => `<option value="${n}" ${n === now ? 'selected' : ''}>${say(n)}</option>`).join('')}</select>`;
+
+// The gear stand has one plain sale: everything you haven't got equipped. It asks first, and the answer goes in the
+// line underneath, so nothing moves. Choosing what goes is the loot bucket's job.
+let armedAt = 0;
+const standSale = s => s.stash.filter(i => !setsWith(s, i.uid).length);
+function standSaleHtml(better) {
+  const s = G.save, list = standSale(s), n = list.length, gold = list.reduce((t, i) => t + sellPrice(i), 0), uniq = list.filter(i => i.rarity === 'unique').length;
+  const are = n => `${n} ${n === 1 ? 'is' : 'are'}`, also = [better && `${are(better)} better than what you've got on`, uniq && `${are(uniq)} unique`].filter(Boolean).join(', and ');
+  return `<div class="row standsell">${sellArmed && n ? `<button id="standyes" class="danger">Yes, sell ${n === 1 ? 'it' : `all ${n}`}</button><button id="sellcancel">Cancel</button>`
+    : `<button id="standsell" ${n ? '' : 'disabled'}>Sell all ${n} unequipped · ${gold.toLocaleString('en')}g</button>`}${touchy ? '' : '<span class="sellbox">Drop one here to sell it</span>'}</div>
+    <p class="muted small standline">${sellArmed && n ? `<span class="warnline">${also ? `Careful: ${also}.` : "That's everything you haven't got equipped."}</span>`
+    : `${touchy ? 'Hold an item to drag it, or tap it twice to equip it.' : ''}${better ? ' <span class="good">▲</span> is better than what you\'ve got on.' : ''}`}</p>`;
+}
 const bucketFor = () => bucketShown(G.save).filter(i => !sellOut.has(i.uid));
 function bucketShown(s) {
-  const stat = hasUpgrade(s, 'lens') ? homeStat : '';
-  return sortGear(s.stash.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (homeRarity === 'all' || i.rarity === homeRarity) && (!stat || i.stats?.[stat])), homeSort);
+  const stat = hasUpgrade(s, 'lens') ? homeStat : '', bk = bucketRules(s);
+  return sortGear(s.stash.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (!bk.rar.length || bk.rar.includes(i.rarity))
+    && (!bk.lvl || (i.ilvl || 0) < bk.lvl) && (!bk.worth || sellPrice(i) < bk.worth) && (!stat || i.stats?.[stat])), homeSort);
 }
 function bucketSaleHtml() {
   const list = bucketFor(), n = list.length, all = bucketShown(G.save).length, gold = list.reduce((t, i) => t + sellPrice(i), 0);
-  const better = stashUpgrades(G.save).filter(i => sellOut.has(i.uid)).length;
+  const shown = new Set(bucketShown(G.save).map(i => i.uid)), better = stashUpgrades(G.save).filter(i => sellOut.has(i.uid) && shown.has(i.uid)).length;
   const kinds = Object.keys(D.gear.rarity).map(r => [r, list.filter(i => i.rarity === r).length]).filter(([, k]) => k);
   return `<div class="sellrow"><h3>Sell what's showing</h3>
     <p>${n} item${n === 1 ? '' : 's'} for <b>${gold.toLocaleString('en')}g</b>${all > n ? ` <span class="muted small">· ${all - n} left out</span>` : ''}</p>
@@ -1337,7 +1355,7 @@ function guideHtml() {
       `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`,
       `Each level takes about ${Math.round((D.tuning.xpGrowth.need - 1) * 100)}% more XP than the last, and stronger monsters pay more, so the fastest way to level is the deepest dungeon you can handle. Once you're more than ${D.tuning.xpGrowth.grace} levels above a monster, it pays ${Math.round((1 - D.tuning.xpGrowth.gap) * 100)}% less XP for each extra level, and the road out of town shows when a dungeon's kills are paying less. Old dungeons are still worth farming for supplies and gold.`])
     + sec('Town', [
-      `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time, or Peg at the market buys them back. Drinking a potion doesn't take a turn. What you find on a run is yours once you're home. Your stash has room for ${D.tuning.stashMax} pieces, and past that Peg buys whatever's worth least each time you get back. Walk into your cottage to go inside. Each piece of furniture does one job: the gear stand is where you look over your stash and equip things (drag one onto a slot, or double-click it), the mirror your name and look, the loot bucket sorts and filters your stash and sells it in bulk, the gear rack keeps your gear sets, the storage chest your Saved items, the shelf your potions and supplies, and the creel your fish. Press Esc or walk out of the door to leave.`,
+      `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time, or Peg at the market buys them back. Drinking a potion doesn't take a turn. What you find on a run is yours once you're home. Your stash has room for ${D.tuning.stashMax} pieces, and past that Peg buys whatever's worth least each time you get back. Walk into your cottage to go inside. Each piece of furniture does one job: the gear stand is where you look over your stash and equip things (drag one onto a slot, or double-click it) or sell everything you haven't got equipped, the mirror your name and look, the loot bucket sells only what you pick, by rarity, slot, level or price, the gear rack keeps your gear sets, the storage chest your Saved items, the shelf your potions and supplies, and the creel your fish. Press Esc or walk out of the door to leave.`,
       `The training hall is where you set up your classes, your bar and your talents. The market sells potions. Once Tobin's put up the job board, it has hunts and clearing jobs for every dungeon you can reach, paying gold and XP.`,
       up('workshop') && `Tobin also sells a fishing rod. Walk into the pond in town to cast, and the catch comes in by itself: mostly junk at first, then perch, bream, pike and worse. Fish go into your supplies for the tavern. Now and then a rare fish bites, and it waits in your creel at home, where you can sell it to the Fisher or hang it on your trophy wall for a small bonus to every run. The Fisher keeps count, and every few dozen fish he gives you something, starting with a stool that keeps you casting until you move. Some dungeons with water have fishing spots too, marked by a fish in the water: walk into one with a rod to cast. Each cast takes a turn, the fish there are different, and what you catch comes home with you, unless you fall. Auto fishes a spot it can see once the fighting's done. Tobin can improve your rod, and at the creel in your cottage you can pick a dungeon ingredient as bait. When the float dips in the town pond, walk into it or press Space to strike for a heavier fish and a better shot at a rare one.`,
       up('rod') && `Once you have a rod, walking into the Fisher opens his page. He always has one challenge going, like five Bronze Bream, a Pike over a certain weight or a few catches at a dungeon spot. A finished challenge shows a ? over his head: hand it in for Fisher's Tokens, a little gold and some Fish, and he sets the next one straight away. If you leave a challenge, he swaps it for another after a few trips home. He spends tokens on crates of Fish, boxes of dungeon bait, a lucky float that doubles your rare odds for a while, extra trophy plaques and one ring he's very fond of.`,
@@ -1965,41 +1983,100 @@ function equipFromHome(uid, slot) {
   s.stash.push(...wear(s.equip, it, slot)); tidySets(s);
   homeSel = null; writeSave(s); renderPlace(); return true;
 }
+// Gear being dragged is known by its uid, or 'slot:helmet' for something equipped, with 'bag:' in front of either on a run.
+const GEAR = '.sitem[data-hsel][draggable=true], .dslot[data-hsel][draggable=true], .sitem[data-bsel][draggable=true], .dslot[data-bsel][draggable=true]';
+const gearUid = b => b.dataset.bsel ? 'bag:' + b.dataset.bsel : b.dataset.hsel;
 const clearDrop = () => document.querySelectorAll('.dropok, .dropping').forEach(e => e.classList.remove('dropok', 'dropping'));
+const draggedItem = uid => uid.startsWith('bag:') ? G.run?.bag.find(x => x.uid === uid.slice(4)) : findItem(uid)?.it;
+function lightDrops(uid) {
+  const inBag = uid.startsWith('bag:'), u = inBag ? uid.slice(4) : uid;
+  if (u.startsWith('slot:')) { document.querySelector('.hstash')?.classList.add('dropok'); return; }
+  const it = draggedItem(uid);
+  for (const sl of it ? slotsFor(it) : []) document.querySelector(`.dslot[data-${inBag ? 'bsel' : 'hsel'}="slot:${sl}"]`)?.classList.add('dropok');
+  if (!inBag && it) document.querySelector('.sellbox')?.classList.add('dropok');
+}
+const overDrop = t => { document.querySelectorAll('.dropping').forEach(x => x !== t && x.classList.remove('dropping')); t?.classList.add('dropping'); };
+// Let go of `uid` over `t`: a slot it fits, the stash or bag (to take something off), or a place that sells it.
+function dropGear(uid, t) {
+  const s = G.save, off = t.matches('.hstash, [data-off]');
+  if (uid.startsWith('bag:')) { // the bag on a run
+    const u = uid.slice(4);
+    if (u.startsWith('slot:')) { if (off && s.equip[u.slice(5)]) { unequipToBag(u.slice(5)); saveRun(); bagSel = null; renderBag(); } return; }
+    if (t.dataset.bsel?.startsWith('slot:')) { equipFromBag(u, t.dataset.bsel.slice(5)); saveRun(); bagSel = t.dataset.bsel; renderBag(); }
+    return;
+  }
+  sellArmed = false;
+  if (uid.startsWith('slot:')) {
+    const sl = uid.slice(5); if (!off || !s.equip[sl]) return;
+    s.stash.push(s.equip[sl]); delete s.equip[sl]; tidySets(s); homeSel = null; writeSave(s); renderPlace(); return;
+  }
+  if (t.matches('.sellbox')) {
+    const k = s.stash.findIndex(i => i.uid === uid); if (k < 0) return;
+    const [it] = s.stash.splice(k, 1), g = sellPrice(it); s.gold += g; sfx('coins'); writeSave(s); refresh(`Sold ${esc(it.name)} for ${g}g.`); return;
+  }
+  if (t.dataset.hsel?.startsWith('slot:')) equipFromHome(uid, t.dataset.hsel.slice(5));
+}
+// With a mouse it's the browser's own drag and drop.
 $('modal').addEventListener('dragstart', e => {
-  const b = e.target.closest?.('.sitem[data-hsel], .dslot[data-hsel], .sitem[data-bsel], .dslot[data-bsel]');
-  if (!b) return;
-  const inBag = !!b.dataset.bsel; dragUid = inBag ? 'bag:' + b.dataset.bsel : b.dataset.hsel; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragUid);
-  const key = inBag ? 'bsel' : 'hsel', uid = inBag ? b.dataset.bsel : dragUid;
-  if (uid.startsWith('slot:')) { document.querySelector('.hstash')?.classList.add('dropok'); return; }
-  const it = inBag ? G.run?.bag.find(x => x.uid === uid) : findItem(uid)?.it;
-  for (const sl of it ? slotsFor(it) : []) document.querySelector(`.dslot[data-${key}="slot:${sl}"]`)?.classList.add('dropok');
+  const b = e.target.closest?.(GEAR);
+  if (!b || carry) { if (carry) e.preventDefault(); return; }
+  dragUid = gearUid(b); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragUid); lightDrops(dragUid);
 });
 $('modal').addEventListener('dragend', () => { dragUid = null; clearDrop(); });
 $('modal').addEventListener('dragover', e => {
   const t = e.target.closest?.('.dropok');
   if (!t || !dragUid) return;
-  e.preventDefault(); e.dataTransfer.dropEffect = 'move';
-  document.querySelectorAll('.dropping').forEach(x => x !== t && x.classList.remove('dropping')); t.classList.add('dropping');
+  e.preventDefault(); e.dataTransfer.dropEffect = 'move'; overDrop(t);
 });
 $('modal').addEventListener('drop', e => {
   const t = e.target.closest?.('.dropok'), uid = dragUid;
   dragUid = null; clearDrop();
   if (!t || !uid) return;
-  e.preventDefault();
-  const s = G.save;
-  if (uid.startsWith('bag:')) { // the bag on a run
-    const u = uid.slice(4);
-    if (u.startsWith('slot:')) { if (t.classList.contains('hstash') && s.equip[u.slice(5)]) { unequipToBag(u.slice(5)); saveRun(); bagSel = null; renderBag(); } return; }
-    if (t.dataset.bsel?.startsWith('slot:')) { equipFromBag(u, t.dataset.bsel.slice(5)); saveRun(); bagSel = t.dataset.bsel; renderBag(); }
-    return;
-  }
-  if (uid.startsWith('slot:') && t.classList.contains('hstash')) {
-    const sl = uid.slice(5); if (!s.equip[sl]) return;
-    s.stash.push(s.equip[sl]); delete s.equip[sl]; tidySets(s); homeSel = null; writeSave(s); renderPlace(); return;
-  }
-  if (t.dataset.hsel?.startsWith('slot:')) equipFromHome(uid, t.dataset.hsel.slice(5));
+  e.preventDefault(); dropGear(uid, t);
 });
+// With a finger it's done here, because a phone's own version is slow, and the slots are often off the screen. Hold an item for a
+// moment to pick it up (a quick swipe still scrolls), and a tray slides in with everywhere it can go, so there's no scrolling to do.
+let carry = null;
+const HOLD = 200;
+function dropTray(uid, y) {
+  const inBag = uid.startsWith('bag:'), u = inBag ? uid.slice(4) : uid, it = draggedItem(uid), box = (attrs, name, note, cls = '') => `<div class="dropbox dropok ${cls}" ${attrs}><b>${name}</b><span>${note}</span></div>`;
+  const el = document.createElement('div'); el.id = 'droptray'; el.className = y > innerHeight * 0.55 ? 'top' : '';
+  el.innerHTML = u.startsWith('slot:') ? box('data-off="1"', 'Take it off', inBag ? 'Into your bag' : 'Into your stash')
+    : slotsFor(it).map(sl => box(`data-${inBag ? 'bsel' : 'hsel'}="slot:${esc(sl)}"`, esc(SLOT_NAMES[sl]), worn(sl) ? `Instead of ${esc(worn(sl).name)}` : 'Nothing there yet')).join('')
+      + (inBag ? '' : box('', 'Sell it', `${sellPrice(it)}g`, 'sellbox'));
+  document.body.append(el);
+}
+function putDown(t) {
+  const h = carry; carry = null; if (!h) return;
+  clearTimeout(h.timer); h.el.draggable = true; h.ghost?.remove(); h.el.classList.remove('dragging'); $('droptray')?.remove(); clearDrop();
+  if (h.moved) { dragClick = true; setTimeout(() => { dragClick = false; }, 60); }
+  if (t) dropGear(h.uid, t);
+}
+$('modal').addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse') return;
+  if (carry) { putDown(null); return; } // a second finger puts it back
+  const el = e.target.closest(GEAR); if (!el) return;
+  carry = { el, id: e.pointerId, x: e.clientX, y: e.clientY, uid: gearUid(el) }; el.draggable = false;
+  carry.timer = setTimeout(() => {
+    const h = carry; if (!h || !(h.uid.includes('slot:') || draggedItem(h.uid))) return;
+    const r = h.el.getBoundingClientRect(), g = h.ghost = h.el.cloneNode(true);
+    g.classList.add('ghost'); g.style.width = `${r.width}px`; g.style.height = `${r.height}px`; h.dx = h.x - r.left; h.dy = h.y - r.top + 14; // a little above the finger, so you can see it
+    g.style.left = `${h.x - h.dx}px`; g.style.top = `${h.y - h.dy}px`; document.body.append(g); h.el.classList.add('dragging'); showTip(null);
+    lightDrops(h.uid); dropTray(h.uid, h.y);
+  }, HOLD);
+});
+addEventListener('pointermove', e => {
+  if (!carry || e.pointerId !== carry.id) return;
+  const far = Math.hypot(e.clientX - carry.x, e.clientY - carry.y) > 8;
+  if (!carry.ghost) { if (far) putDown(null); return; } // it's a swipe, so let the page scroll
+  if (far) carry.moved = true;
+  carry.ghost.style.left = `${e.clientX - carry.dx}px`; carry.ghost.style.top = `${e.clientY - carry.dy}px`;
+  overDrop(document.elementFromPoint(e.clientX, e.clientY)?.closest('.dropok'));
+});
+addEventListener('pointerup', e => { if (carry && e.pointerId === carry.id) putDown(carry.moved ? document.elementFromPoint(e.clientX, e.clientY)?.closest('.dropok') : null); });
+addEventListener('pointercancel', e => { if (carry && e.pointerId === carry.id) putDown(null); });
+$('modal').addEventListener('touchmove', e => { if (carry?.ghost) e.preventDefault(); }, { passive: false }); // hold the page still while you drag
+$('modal').addEventListener('contextmenu', e => { if (carry) e.preventDefault(); });
 // A second click on the same stash item, quickly (a double-click), equips it.
 // Opening an item moves the list down, so the first click waits a moment
 // before it opens anything, in case a second one is on its way.
@@ -2012,7 +2089,7 @@ function stashClick(uid) {
     return;
   }
   clearTimeout(pickTimer); pickUid = uid;
-  pickTimer = setTimeout(() => { pickTimer = pickUid = null; if (place?.id !== 'home') return; homeSel = homeSel === uid ? null : uid; renderPlace(); }, 220);
+  pickTimer = setTimeout(() => { pickTimer = pickUid = null; if (place?.id !== 'home') return; homeSel = homeSel === uid ? null : uid; renderPlace(); if (homeSel) showBagDetail(); }, TWICE);
 }
 $('modal').addEventListener('click', e => {
   if (!place) return;
@@ -2057,7 +2134,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.fromvault) { fromVault(s, b.dataset.fromvault); writeSave(s); refresh(); return; }
   if (b.dataset.tostand) { openCottage('gear'); homeSel = b.dataset.tostand; renderPlace(); return; }
   if (b.dataset.sellout) { const u = b.dataset.sellout; if (!sellOut.delete(u)) sellOut.add(u); sellArmed = false; refresh(); return; }
-  if (b.dataset.hrarity) { homeRarity = b.dataset.hrarity; sellArmed = false; renderPlace(); return; }
+  if (b.dataset.hrarity) { const r = b.dataset.hrarity, bk = s.bucket = bucketRules(s); bk.rar = r === 'all' ? [] : bk.rar.includes(r) ? bk.rar.filter(x => x !== r) : [...bk.rar, r]; sellArmed = false; writeSave(s); renderPlace(); return; }
   if (b.dataset.hsort) { homeSort = b.dataset.hsort; renderPlace(); return; }
   if (b.dataset.sell) { s.gold += sellPrice(take(b.dataset.sell)); writeSave(s); refresh(); return; }
   if (b.dataset.gsetwear) { const r = equipGearSet(s, +b.dataset.gsetwear), set = s.gearSets[+b.dataset.gsetwear];
@@ -2066,11 +2143,13 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.gsetdel) { const [set] = s.gearSets.splice(+b.dataset.gsetdel, 1); writeSave(s); refresh(`Deleted the ${esc(set.name)} set. Its gear stays in Saved items.`); return; }
   if (b.id === 'sellarm') { sellArmed = true; refresh(); return; }
   if (b.id === 'sellcancel') { sellArmed = false; refresh(); return; }
-  if (b.id === 'sellall') {
+  if (b.id === 'standsell') { sellArmed = true; armedAt = Date.now(); renderPlace(); return; }
+  if (b.id === 'standyes' && Date.now() - armedAt < 350) return; // the second half of a double tap isn't a yes
+  if (b.id === 'sellall' || b.id === 'standyes') {
     let n = 0, g = 0;
-    for (const it of bucketFor()) { g += sellPrice(take(it.uid)); n++; }
-    s.gold += g; sellArmed = false;
-    writeSave(s); refresh(`Sold ${n} item${n === 1 ? '' : 's'} for ${g}g.`); return;
+    for (const it of b.id === 'standyes' ? standSale(s) : bucketFor()) { g += sellPrice(take(it.uid)); n++; }
+    s.gold += g; sellArmed = false; sfx('coins');
+    writeSave(s); refresh(`Sold ${n} item${n === 1 ? '' : 's'} for ${g.toLocaleString('en')}g.`); return;
   }
   if (b.dataset.enchant) { marketTab = 'smith'; const [sl, i] = b.dataset.enchant.split(':'), it = s.equip[sl]; const m = it && enchant(s, it, +i); if (m) writeSave(s); refresh(m ? esc(m) : ''); return; }
   if (b.dataset.comslot) { commSlot = b.dataset.comslot; renderPlace(); return; }
@@ -2159,6 +2238,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.depfriend) { toggleFriend(G.save, b.dataset.depfriend); writeSave(G.save); refresh(); return; }
   if (b.dataset.depmode) { G.save.mayor.deputy.mode = b.dataset.depmode; writeSave(G.save); refresh(); return; }
   if (b.dataset.hsel) {
+    if (place.only !== 'bucket') sellArmed = false;
     if (b.classList.contains('sitem') && place.only !== 'bucket') { stashClick(b.dataset.hsel); return; }
     homeSel = homeSel === b.dataset.hsel ? null : b.dataset.hsel; renderPlace();
     if (homeSel && innerWidth <= 700) document.querySelector('.hdetail')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -2231,6 +2311,7 @@ $('modal').addEventListener('change', e => {
   if (!place) return;
   if (e.target.dataset.grule) { const s = G.save, r = (s.gearRules = gearRules(s).map(x => ({ ...x }))), x = r[+e.target.dataset.grule], k = e.target.dataset.gk, v = e.target.value;
     x[k] = k === 'old' ? v === '1' : k === 'stat' ? (v || null) : v; writeSave(s); refresh(); return; }
+  if (e.target.dataset.under) { const s = G.save; s.bucket = { ...bucketRules(s), [e.target.dataset.under]: +e.target.value }; sellArmed = false; writeSave(s); renderPlace(); return; }
   if (e.target.id === 'hstat') { homeStat = e.target.value; sellArmed = false; renderPlace(); return; }
   if (e.target.dataset.mode) { const [id, k] = e.target.dataset.mode.split('|'), s = G.save;
     const set = k === 'hard' ? (s.hard ||= {}) : ((s.modes ||= {})[id] ||= {}), key = k === 'hard' ? id : k;
@@ -2554,6 +2635,7 @@ addEventListener('blur', () => { if (!idling()) autoStop(); }); // Idle keeps go
 $('track').addEventListener('click', () => { if (G.run) toggleTracker(); });
 // The objectives list starts hidden on narrow screens, where it covers the map, until you choose.
 const touchy = matchMedia('(pointer: coarse)').matches;
+const TWICE = touchy ? 320 : 220; // how long a first press on an item waits for a second one. Fingers are slower
 function trackerOn() { return G.save.showTracker ?? innerWidth >= 700; }
 function toggleTracker() { G.save.showTracker = !trackerOn(); saveRun(); draw(); }
 
@@ -3273,7 +3355,7 @@ function bagClick(uid) {
     return;
   }
   clearTimeout(bagTimer); bagUid = uid;
-  bagTimer = setTimeout(() => { bagTimer = bagUid = null; if (!G.run) return; bagSel = bagSel === uid ? null : uid; renderBag(); if (bagSel) showBagDetail(); }, 220);
+  bagTimer = setTimeout(() => { bagTimer = bagUid = null; if (!G.run) return; bagSel = bagSel === uid ? null : uid; renderBag(); if (bagSel) showBagDetail(); }, TWICE);
 }
 function renderBag() {
   (G.save.seen ||= {}).bag = 1; // they know where it is now: no more nudging
@@ -3287,8 +3369,9 @@ function renderBag() {
     <div class="place-head"><h2>Bag</h2><span class="muted">${esc(r.dungeon.name)} · floor ${r.floor + 1}</span><span class="purse"><b>${r.gold}</b> gold found</span><button id="closebag">Back to the dungeon${touchy ? '' : ' <kbd>B</kbd>'}</button></div>
     <p class="muted small">Take your time. Nothing moves while your bag is open, and changing gear is free. If you fall, everything you found on this run is lost and you're back to what you had equipped when you came in.</p>
     <div class="hcols home">
-      <div class="hworn"><h3>${esc(G.save.name || 'You')}</h3>${statFacts()}${xpFacts()}<h3>Equipped</h3>${dollHtml(bagSel, 'bsel')}</div>
+      <div class="hworn">${dollHtml(bagSel, 'bsel')}<h3>${esc(G.save.name || 'You')}</h3>${statFacts()}${xpFacts()}</div>
       <div class="hstash">${detailBox(bagDetail())}<h3>Found this run <span class="muted">· ${r.bag.length} item${r.bag.length === 1 ? '' : 's'}</span></h3>
+        ${touchy && r.bag.length ? '<p class="muted small">Hold an item to drag it, or tap it twice to equip it.</p>' : ''}
         ${r.bag.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing yet. Pick up some gear and it\'ll show up here.</p>'}
         <h3>Potions and scrolls</h3><div class="pots">${pots}</div></div>
     </div></div>`;

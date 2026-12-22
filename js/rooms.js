@@ -40,7 +40,7 @@ function cottage(s, outside) {
     F(5, 1, null, '#4fe3c1', 'Gear stand', 'gear', { you: true }),
     F(7, 1, [8, 9], '#a07850', 'Gear rack', 'sets', setLimit(s) ? {} : { ghost: "Tobin can build you a gear rack, to keep whole gear sets ready." }),
     F(6, 3, [2, 8], '#8a6a48', 'Table', null, { says: "Tobin's latest bill is pinned under a mug. It's itemised." }),
-    F(2, 5, [10, 8], '#b0a090', 'Loot bucket', 'bucket', s.upgrades?.includes('shelves') || globalThis.GQ_UNLOCK_ALL ? { heap: (s.stash || []).length } : { ghost: 'Tobin can build you a loot bucket, for sorting your stash and selling it in bulk.' }),
+    F(2, 5, [10, 8], '#b0a090', 'Loot bucket', 'bucket', s.upgrades?.includes('shelves') || globalThis.GQ_UNLOCK_ALL ? { heap: (s.stash || []).length } : { ghost: 'Tobin can build you a loot bucket, for picking what sells by rarity, slot, level or price.' }),
     F(4, 5, [9, 6], '#c0a060', 'Storage chest', 'saved', vaultSize(s) ? { heap: (s.vault || []).length } : { ghost: 'Tobin can build you a storage chest, for gear you want to keep for good.' }),
     F(11, 3, [3, 7], '#a07850', 'Shelf', 'shelf', { potions: true }),
   ];

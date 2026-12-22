@@ -1085,7 +1085,7 @@
       "auto": "get Auto with a Trail map from Tobin's workshop (Adventuring tab).",
       "forge": "have Tobin light the forge at his workshop, so you can buy gear (In town tab).",
       "autoab": "get a Practice dummy from Tobin's workshop, so Auto uses your abilities (Adventuring tab).",
-      "shelves": "get a loot bucket from Tobin's workshop, and sell your spare gear all at once (Your cottage tab).",
+      "shelves": "get a loot bucket from Tobin's workshop, and pick which spare gear to sell by rarity, slot, level or price (Your cottage tab).",
       "potrules": "get a Potion belt from Tobin's workshop, so Auto drinks your potions (Adventuring tab).",
       "idle": "get Idle with Waymarkers from Tobin's workshop, and it'll play whole runs for you (Adventuring tab).",
       "hoe": "get Farm tools from Tobin's workshop, so you can grow crops, and so your workshops can feed each other (Around town tab)."
@@ -1523,7 +1523,7 @@
       },
       "shelves": {
         "name": "Loot bucket",
-        "desc": "A big bucket to tip your stash into. Filter it by slot and rarity, and sell what's left showing in one go. It also sorts your stash and Saved items by level, slot or rarity.",
+        "desc": "A big bucket to tip your stash into. Your gear stand sells everything or nothing. This sells only what you pick, by rarity, slot, level or price, and remembers what you picked. It keeps back anything better than what you've got on, and it sorts your stash and Saved items too.",
         "cost": {"timber": 12, "gold": 300},
         "group": "cottage"
       },

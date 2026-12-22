@@ -174,6 +174,10 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Sell all at the gear stand.** One button sells everything you haven't got equipped. It asks first, and says if you're about to sell something better than what you've got on. You can also drop a piece on the box next to it to sell just that one.
+- **The loot bucket is pickier.** It can sell several rarities at once, only gear under a level, or only gear worth less than a price, and it remembers what you picked.
+- **Dragging gear works with a finger,** in the bag on a run and at the gear stand. Hold an item to pick it up, and a tray slides in with the slots it fits. Two quick taps equip it. On a phone, the bag opens on what you found.
+- **Town pages fit on a phone.** The market's Buy buttons ran off the side of the screen, and your gold was printed over some titles.
 - **You can always get home from the results screen.** On a phone, a long list of loot and finished jobs could push "Back to town" off the bottom, with no way to scroll to it. It's at the top now, and the list scrolls under it. Every pop-up fits the part of the screen you can see.
 - **Tapping the minimap walks you there by default.** To turn it off, open the menu, then Display, and set Minimap to Just a map.
 - **The last boss is yours the first time.** Idle goes as far as the Patron's floor and stops there. Once you've won, it can do the whole dungeon.

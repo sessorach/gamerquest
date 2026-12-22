@@ -216,8 +216,13 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .icon { width: 32px; height: 32px; flex: none; image-rendering: pixelated; display: inline-grid; place-items: center; } .icon.glyph { font-weight: 700; font-size: 20px; }
 .facts2 { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 14px; } .facts2 dt { color: var(--muted); } .facts2 dd { margin: 0; }
 .doll { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "amulet helmet gloves" "weapon you offhand" "ring chest ring2" ". boots ."; gap: 6px; max-width: 360px; }
-.dslot.dropok, .hstash.dropok { outline: 2px dashed #9fdc8a; outline-offset: 2px; }
-  .dslot.dropping, .hstash.dropping { outline-style: solid; background: rgba(159,220,138,.12); }
+/* Holding gear with a finger picks it up, so no text selection or picture menu. */
+.sitem, .dslot { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } .sitem.dragging, .dslot.dragging { opacity: .3; } .sitem.ghost, .dslot.ghost { position: fixed; background: #120f0c; }
+.standsell { align-items: center; margin: 4px 0; } .standsell > * { white-space: nowrap; } .sellbox { border: 1px dashed var(--line); border-radius: 6px; padding: 8px 14px; color: var(--muted); font-size: 13px; } .standline { min-height: 2.9em; margin: 4px 0; } .standline .good { color: #8fd08f; }
+#droptray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 59; display: flex; gap: 8px; padding: 10px; background: #0e0b08; border-top: 1px solid var(--amber); } #droptray.top { bottom: auto; top: 0; border-top: 0; border-bottom: 1px solid var(--amber); }
+.dropbox { flex: 1; min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; border: 2px dashed #9fdc8a; border-radius: 8px; padding: 6px; background: #120f0c; } .dropbox span { font-size: 12px; color: var(--muted); } .dropbox.sellbox { border-color: var(--amber); color: var(--ink); font-size: inherit; } #droptray .dropbox.dropping { background: #24341c; } #droptray .sellbox.dropping { background: #3a2c16; }
+.dslot.dropok, .hstash.dropok, .standsell .sellbox.dropok { outline: 2px dashed #9fdc8a; outline-offset: 2px; }
+  .dslot.dropping, .hstash.dropping, .sellbox.dropping, .dropbox.dropping { outline-style: solid; border-style: solid; background: rgba(159,220,138,.12); }
   .sitem[draggable=true], .dslot[draggable=true] { cursor: grab; }
   .dslot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; min-height: 84px; border-width: 2px; background: #120f0c; min-width: 0; }
 .dslot .icon { width: 36px; height: 36px; } .dslot.empty .icon { border: 1px dashed var(--line); border-radius: 6px; } .dslot.empty { opacity: .7; }
@@ -269,7 +274,9 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .hdetail .vs { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 4px; opacity: .85; }
 @media (max-width: 1000px) { .hcols.home { grid-template-columns: 1fr 1fr; } .hcols.home > :first-child { grid-column: auto; } }
 @media (max-width: 700px) { .hcols.home { grid-template-columns: 1fr; } .hstash { order: 1; } .hdetail { order: 2; } .hworn { order: 3; } }
-@media (max-width: 700px) { .bag .hworn { order: 0; } .bag .hstash { order: 1; } .bag .hdetail { order: 2; } .doll { max-width: none; } }
+/* A phone: long titles wrap instead of running under your gold, and there's no Esc key to mention. */
+@media (pointer: coarse) { .place-head button kbd { display: none; } }
+@media (max-width: 700px) { #modal .place-head h2 { flex: 1 0 auto; max-width: 100%; white-space: normal; } #modal .place-head { margin-bottom: 10px; } #modal #closeplace { margin-left: auto; } .row:has(> .potbtns) { flex-wrap: wrap; } .row > .grow:has(+ .potbtns) { flex: 1; } .row > .potbtns { flex: 1 1 100%; } .bucket .hworn { order: 0; } .doll { max-width: none; } }
 @media (max-width: 1000px) { .hcols { grid-template-columns: 1fr 1fr; } .hcols > :first-child { grid-column: 1 / -1; } .hlist { flex-direction: row; overflow-x: auto; } .hcls { flex: none; } }
 @media (max-width: 1000px) { .hcols.two, .hcols.two.talentsTab { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .hfacts { order: 9; flex-basis: 100%; } .hcols { grid-template-columns: 1fr; } .hslots { grid-template-columns: repeat(2, 1fr); } }

@@ -15,7 +15,9 @@ const { chromium } = require('playwright');
   const st = () => p.evaluate(() => ({ stash: GQ.G.save.stash.map(i => i.rarity), gold: GQ.G.save.gold, open: !document.getElementById('modal').hidden, title: document.querySelector('#modal h2')?.innerText }));
   await bump(); ok(await p.evaluate(() => /Tobin/.test(GQ.G.town.say?.text)) && !(await p.$('#sellarm')), 'locked: it says Tobin can build one');
   await p.evaluate(() => GQ.openCottage('gear')); await p.waitForTimeout(100);
-  ok(!(await p.$('#sellarm')) && !(await p.$('[data-hsort]')) && !!(await p.$('.doll')) && /loot bucket/.test(await p.innerText('.hstash')), 'the gear stand has no bulk selling, and points at the bucket');
+  ok(!(await p.$('#sellarm')) && !(await p.$('[data-hsort]')) && !(await p.$('[data-under]')) && !!(await p.$('.doll')) && /loot bucket/.test(await p.innerText('.hstash')) && /Sell all 12 unequipped/.test(await p.innerText('#standsell')), 'the gear stand sells everything or nothing, and points at the bucket');
+  { const n0 = (await st()).stash.length, uid = await p.evaluate(() => GQ.G.save.stash[0].uid); await p.dragAndDrop(`.sitem[data-hsel="${uid}"]`, '.sellbox'); await p.waitForTimeout(120); const x = await st(); ok(x.stash.length === n0 - 1 && x.gold > 0, 'with a mouse, dragging one onto the box sells it');
+    await p.evaluate(async () => { const g = await import('./js/gear.js'), s = GQ.G.save; s.gold = 0; s.stash.unshift(Object.assign(g.makeItem(10, 'normal', 0, 'boots'), { rarity: 'normal' })); }); }
   await p.screenshot({ path: process.env.S + '/stand.png' });
   await p.keyboard.press('Escape'); await p.evaluate(() => { GQ.G.save.upgrades.push('shelves'); GQ.drawTown(); }); await p.waitForTimeout(150);
   await p.evaluate(() => { const t = GQ.G.town; if (t.room !== 'home') throw new Error('left the room'); });
@@ -28,6 +30,14 @@ const { chromium } = require('playwright');
   await p.click('[data-hrarity="magic"]'); await p.click('#sellarm'); await p.click('#sellall'); await p.waitForTimeout(100);
   const a = await st(), n = r => a.stash.filter(x => x === r).length;
   ok(n('normal') === 4 && n('magic') === 1 && n('rare') === 4 && a.gold > 0, 'sold only what was showing: ' + JSON.stringify(a));
+  // Several rarities at once, and level and price limits, all still set the next time you open it.
+  await p.evaluate(async () => { const { makeItem } = await import('./js/gear.js'), s = GQ.G.save; window.keep = s.stash; s.stash = [[3, 'normal'], [3, 'magic'], [3, 'rare'], [30, 'normal'], [30, 'magic']].map(([l, r], i) => Object.assign(makeItem(l, r, 0, 'gloves'), { rarity: r, uid: 'f' + i })); s.equip.gloves = Object.assign(makeItem(40, 'rare', 0, 'gloves'), { rarity: 'rare' }); GQ.openCottage('bucket'); }); await p.waitForTimeout(120);
+  const left = () => p.$$eval('.sitem', l => l.map(e => e.dataset.hsel).sort().join()); await p.click('[data-hrarity="normal"]'); await p.waitForTimeout(60);
+  ok(await left() === 'f0,f1,f3,f4', 'plain and magic together: ' + await left()); await p.selectOption('[data-under="lvl"]', '10'); await p.waitForTimeout(60); ok(await left() === 'f0,f1', 'and only under level 10: ' + await left());
+  const cheap = await p.evaluate(async () => { const { sellPrice } = await import('./js/gear.js'); return GQ.G.save.stash.filter(i => sellPrice(i) < 5).map(i => i.uid).sort().join(); }); await p.click('[data-hrarity="all"]'); await p.selectOption('[data-under="lvl"]', '0'); await p.selectOption('[data-under="worth"]', '5'); await p.waitForTimeout(60); ok(await left() === cheap, 'or worth under 5g: ' + cheap);
+  await p.click('[data-hrarity="magic"]'); await p.keyboard.press('Escape'); await p.waitForTimeout(100); await p.evaluate(() => GQ.openCottage('bucket')); await p.waitForTimeout(100);
+  ok(await p.$eval('[data-under="worth"]', e => e.value) === '5' && !!(await p.$('[data-hrarity="magic"].on')), 'it remembers what you picked'); await p.screenshot({ path: process.env.S + '/bucketmore.png' });
+  await p.evaluate(() => { const s = GQ.G.save; s.stash = window.keep; delete s.equip.gloves; delete s.bucket; });
   // A piece that beats what's equipped is left out of the sale until you say otherwise.
   await p.evaluate(async () => { const g = await import('./js/gear.js'); GQ.G.save.stash.push(Object.assign(g.makeItem(25, 'rare', 0, 'boots'), { rarity: 'rare', name: 'Better Boots', uid: 'bb' })); GQ.openCottage('bucket'); }); await p.waitForTimeout(150);
   ok(/9 items/.test(await p.innerText('.sellrow')) && /Not selling 1 piece better than what you've got on/.test(await p.innerText('.sellrow')) && !!(await p.$('[data-hsel="bb"].out')), 'better gear is kept back'); await p.screenshot({ path: process.env.S + '/kept.png' });

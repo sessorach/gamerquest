@@ -3415,3 +3415,9 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **Tapping the minimap to walk is on by default.** People will go looking for it, and anyone who doesn't like it can turn it off.
   Settings saved before this change over once, because they hold 'off' whether or not anyone picked it.
 - **Holding a button to see what it does works well on a phone.** Keep it.
+- **Selling one piece at a time was too much friction.** The designer, after one Briarwood run: "actually incredibly frustrating". The gear
+  stand has a plain Sell all from the start, for everything not equipped, and the loot bucket is worth building because it can choose:
+  several rarities, under a level, under a price, and it remembers. Keep that split. The basic version of a chore is free, and picking and choosing is the unlock.
+- **Dragging gear with a finger is our own code now,** not the browser's drag and drop, which the designer couldn't get to work in the bag on
+  their phone. Hold for a fifth of a second to pick something up, so a swipe still scrolls. The tray brings the slots to your finger,
+  because on a phone they're usually off the screen.
