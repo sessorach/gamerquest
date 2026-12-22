@@ -16,7 +16,7 @@ against saving, not something everyone has to buy.
 | 1. The Trader's cart | One named item at a time, shown before you pay. It changes every few trips home. | 3,000 to 8,000 | Yes |
 | 2. Smith's commission | Pick the slot and one bonus. The rest is up to him. | 8 times his usual price (about 1,400 at level 42) | Yes |
 | 3. Your statue | You, in the square, on a plinth with a line you write. Three sizes. Townsfolk have opinions about it. | 2,500, 7,500, 20,000 | No |
-| 4. Town feast | Everyone's opinion goes up a little, and your next five runs find more gold. Costs more each time. | 5,000 and up | Yes |
+| 4. Town feast | Everyone's opinion goes up a little, and rare and unique gear turns up twice as often on your next five runs. Costs more each time. | 5,000 and up | Yes |
 | 5. The Trader's crates | Gold for supplies from dungeons you've cleared, at a poor rate, with a limit each trip home. | About 40 a piece, 20 a trip | Yes |
 | 6. Cottage upstairs | Another room, with rugs, paintings and a bath. Does nothing. | 1,000 to 10,000 | No |
 

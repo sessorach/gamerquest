@@ -155,7 +155,7 @@ export function givesAt(s, id, x, y, skip = null) {
 export const worksItself = id => { const d = defOf(id); return !!(d.makes || d.converts || d.plot || d.pot || d.mealRuns || d.benchXp || d.interest || d.salvage || d.forgive || d.run); };
 
 // What a run-changing building gives, as text: '+3.8% XP earned'.
-export const RUN_TEXT = { xpFind: 'XP earned', goldFind: 'gold found', magicFind: 'chance of magic or better gear', supplyFind: 'supplies', crowd: 'monsters on every floor', elite: 'more often for elite packs', hpPct: 'Health', crit: 'crit chance', dodge: 'dodge' };
+export const RUN_TEXT = { xpFind: 'XP earned', goldFind: 'gold found', magicFind: 'chance of magic or better gear', rareFind: 'chance of rare and unique gear', supplyFind: 'supplies', crowd: 'monsters on every floor', elite: 'more often for elite packs', hpPct: 'Health', crit: 'crit chance', dodge: 'dodge' };
 export const runText = (k, v) => k === 'elite' ? `${Math.round(v * 1000) / 10}% more often for elite packs` : `+${Math.round(v * 1000) / 10}% ${RUN_TEXT[k]}`;
 
 // What every building adds up to: read where each one acts.
@@ -172,7 +172,7 @@ export function townEffects(s) {
   // Meals at the tavern, rare fish on your cottage wall, and the museum.
   const add = run => { for (const [k, v] of Object.entries(run || {})) e.run[k] = (e.run[k] || 0) + v; };
   add(mealEffects(s));
-  add(feastEffects(s)); // the town feast's gold
+  add(feastEffects(s)); // the town feast's rares
   for (const f of s.fish?.wall || []) add(D.fishing?.catches[f.id]?.run);
   add(museumEffects(s)); // filled wings at the museum
   add(mayorStats(s)); // townsfolk who like their mayor

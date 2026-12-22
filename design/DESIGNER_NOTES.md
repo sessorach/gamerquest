@@ -3255,3 +3255,5 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 **After Biscuit's session 9:** shown each gold purchase by name, he bought the Trader's ring (3,900), the small statue (2,500), the stairs and the rug (1,000 each). He passed on the feast ("gold isn't what's holding me back") and the bath. The smith's tries and orders are on separate tabs now, because he paid for a try while picking a slot for an order.
 
 **The death screen names what killed you,** right under "You fell": "An Ash Cultist got you". Bosses get "The", and elites go by their own names. The designer's three lines follow as they were.
+
+**The town feast gives loot, not gold.** Rare and unique gear turns up twice as often for five runs, in place of 20% more gold. Plain magic find was too weak for the price: +20% is about one more rare in a hundred items. On Biscuit's save, five Grove clears bring home about 27 rares instead of 13, and 4.3 uniques instead of 3. The extras sell for a few hundred gold, so nobody can hold feasts for a profit.

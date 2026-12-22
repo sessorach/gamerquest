@@ -591,7 +591,7 @@ function statFacts() {
   const facts = [['Health', r ? `${r.hp} / ${st.maxHp}` : st.maxHp], ['Mana', r ? `${r.mana} / ${st.maxMana}` : st.maxMana], ['Weapon damage', dmgText(st)],
     ['Armor', `${st.armor} (${Math.round(100 * armorCut(st.armor, L))}% off hits from level ${L} foes)`], ['Crit', pct(st.crit)], ['Dodge', pct(st.dodge)],
     st.spellAll && ['Spell power', `+${st.spellAll}`], st.spellPct && ['Spell damage', `+${pct(st.spellPct)}`], st.burningPct && ['Against Burning enemies', `+${pct(st.burningPct)} damage`],
-    st.goldFind && ['Gold found', `+${pct(st.goldFind)}`], st.xpFind && ['XP earned', `+${pct(st.xpFind)}`], st.magicFind && ['Magic find', `+${pct(st.magicFind)}`]].filter(Boolean);
+    st.goldFind && ['Gold found', `+${pct(st.goldFind)}`], st.xpFind && ['XP earned', `+${pct(st.xpFind)}`], st.magicFind && ['Magic find', `+${pct(st.magicFind)}`], st.rareFind && ['Rare and unique gear', `+${pct(st.rareFind)}`]].filter(Boolean);
   return `<dl class="facts2">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 }
 
@@ -992,12 +992,12 @@ function tavernHtml() {
     ${later.length ? `<p class="qsep muted small">Later: with Tobin's tavern kitchen, Hilde can also make ${later.map(([, m]) => esc(m.name)).join(', ')}.</p>` : ''}`;
 }
 
-// The town feast: gold for goodwill and a few runs of better gold.
+// The town feast: gold for goodwill and a few runs of better loot.
 function feastHtml() {
   const s = G.save, F = D.gold.feast, on = feastRuns(s), price = feastPrice(s);
-  return `<p class="small">Pay for everyone's supper. Your next ${F.runs} runs find ${Math.round(F.goldFind * 100)}% more gold, because people will tell you anything after a good meal. ${s.mayor ? `Everyone in town also likes you a little more (+${F.opinion}).` : 'If you were ever mayor, it would do your standing some good too.'}</p>
+  return `<p class="small">Pay for everyone's supper. You'll find rare and unique gear twice as often on your next ${F.runs} runs, because people will tell you anything after a good meal. ${s.mayor ? `Everyone in town also likes you a little more (+${F.opinion}).` : 'If you were ever mayor, it would do your standing some good too.'}</p>
     <div class="quest ${!on && s.gold >= price ? 'ready' : ''}"><b>Feed the whole town</b> <span class="muted small">· ${big(price)} gold</span>
-      <p class="muted small">${on ? `They're still talking about the last one. Its bonus lasts ${on} more run${on === 1 ? '' : 's'}.` : 'Hilde will need a day, every table in town and the Miller\'s barn.'} It won't pay for itself, and each one costs more than the last.</p>
+      <p class="muted small">${on ? `They're still talking about the last one. Its bonus lasts ${on} more run${on === 1 ? '' : 's'}.` : 'Hilde will need a day, every table in town and the Miller\'s barn.'} Each one costs more than the last.</p>
       <button data-feast="1" ${on ? 'disabled title="Wait until people are hungry again"' : s.gold < price ? 'disabled title="You can\'t afford it"' : ''}>Hold a feast</button></div>`;
 }
 
@@ -1303,7 +1303,7 @@ function guideHtml() {
     + sec('Spending gold', [
       `The smith makes pieces to order as well: pick a slot and one bonus, and you get a rare with that bonus on it. It costs ${D.gold.commission.mult} times what a try does.`,
       `Once you've cleared ${esc(D.dungeons[D.gold.cart.after].name)}, the Trader by the east road sells one named item at a time, and you can see it before you pay. It changes every ${D.gold.cart.every} trips home, but she'll hold it for free if you ask. She also sells crates of supplies from dungeons you've cleared, up to ${D.gold.crates.perTrip} between trips. They cost a lot, so they're for when you're a few short.`,
-      up('tavern') && `At the tavern, you can pay for a town feast: ${Math.round(D.gold.feast.goldFind * 100)}% more gold found for ${D.gold.feast.runs} runs, and everyone likes you a little more if you're mayor. Each one costs more than the last.`,
+      up('tavern') && `At the tavern, you can pay for a town feast: rare and unique gear turns up twice as often for ${D.gold.feast.runs} runs, and everyone likes you a little more if you're mayor. Each one costs more than the last.`,
       `The rest is just for you: a statue in the square (after ${esc(D.dungeons[D.gold.statue.after].name)}), and a room upstairs in your cottage, once you've paid to have the stairs mended.`,
     ])
     + sec('Pets', [

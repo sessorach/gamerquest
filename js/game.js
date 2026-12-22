@@ -153,7 +153,7 @@ export function computeStats(s) {
   st.dodge = Math.min(t.dodgeCap, st.dodge);
   // Town buildings that change your runs.
   const tfx = townEffects(s).run;
-  for (const k of ['goldFind', 'xpFind', 'magicFind']) if (tfx[k]) st[k] = (st[k] || 0) + tfx[k];
+  for (const k of ['goldFind', 'xpFind', 'magicFind', 'rareFind']) if (tfx[k]) st[k] = (st[k] || 0) + tfx[k];
   st.supplyFind = tfx.supplyFind || 0; st.crowd = tfx.crowd || 0; st.eliteMore = tfx.elite || 0;
   if (tfx.hpPct) st.maxHp = Math.round(st.maxHp * (1 + tfx.hpPct));
   if (tfx.crit) st.crit = Math.min(t.critCap, st.crit + tfx.crit);
@@ -267,7 +267,7 @@ export function foeFor(id, lvl, r = G.run) {
   const sl = statLvl(r, lvl);
   return sl === lvl ? foeAt(id, lvl) : { ...foeAt(id, sl), lvl, xp: monsterAt(id, lvl).xp };
 }
-const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, (tal().luck || 0) + (G.stats.magicFind || 0));
+const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, (tal().luck || 0) + (G.stats.magicFind || 0), null, G.stats.rareFind || 0);
 export const needsDir = a => ['melee', 'line', 'charge', 'ball', 'blink', 'pierce', 'step'].includes(a.shape);
 
 // Visual feedback for the UI to animate: floating text and hit flashes on a

@@ -28,8 +28,12 @@ for (const [k, v] of Object.entries(val)) if (v > 0) ok(v > (D.farm.ship[k] || 0
 for (const slot of D.gear.slots) for (const [id, a] of g.commissionBonuses(slot)) { let good = true; for (let i = 0; i < 25; i++) { s.gold = 1e6; const x = g.commission(s, slot, id); good &&= x && x.slot === slot && x.rarity === 'rare' && x.affixes[0] === id && x.stats[a.stat] > 0 && new Set(x.affixes).size === x.affixes.length && x.affixes.length >= 2; } if (!good) ok(false, `commission ${slot} ${id}`); }
 s.gold = 10; ok(!g.commission(s, 'ring', 'vigor') && s.gold === 10, 'commissions cost gold'); s.gold = 1e6; ok(!g.commission(s, 'ring', 'sharp') && s.gold === 1e6, 'no bonus that slot can\'t have');
 // feast
-const p = g.feastPrice(s), was = b.townEffects(s).run.goldFind || 0; ok(p === 5000 && g.holdFeast(s) && !g.holdFeast(s) && s.gold === 1e6 - 5000, 'one feast at a time');
-ok(Math.abs(b.townEffects(s).run.goldFind - was - 0.2) < 1e-9, '+20% gold found'); let lines = []; for (let i = 0; i < 5; i++) lines = b.townTrip(s); ok(!b.townEffects(s).run.goldFind && lines.some(l => /feast/.test(l)) && g.feastPrice(s) > p, 'gone after 5 runs, and the next costs more');
+const p = g.feastPrice(s), run = () => b.townEffects(s).run; ok(p === 5000 && !run().rareFind && g.holdFeast(s) && !g.holdFeast(s) && s.gold === 1e6 - 5000, 'one feast at a time');
+ok(run().rareFind === 1 && !run().goldFind, 'rares twice as often, and no extra gold'); let lines = []; for (let i = 0; i < 5; i++) { ok(run().rareFind === 1, `run ${i + 1}`); lines = b.townTrip(s); } ok(!run().rareFind && lines.some(l => /feast/.test(l)) && g.feastPrice(s) > p, 'gone after 5 runs, and the next costs more');
+{ // 'Twice as often' has to be true, whatever else you have, and for the better drops from elites and bosses.
+  const share = (min, luck, rares) => { let n = 0; const N = 60000; for (let i = 0; i < N; i++) if (['rare', 'unique'].includes(gear.makeItem(44, min, luck, null, rares).rarity)) n++; return n / N; };
+  for (const [min, luck] of [['normal', 0], ['normal', 0.5], ['magic', 0]]) { const x = share(min, luck, 1) / share(min, luck, 0); ok(x > 1.88 && x < 2.12, `${min}, luck ${luck}: ${x.toFixed(2)} times as many`); }
+  ok(share('rare', 0, 1) === 1 && gear.makeItem(44, 'unique', 0, null, 1).rarity === 'unique', 'sure things stay sure'); }
 s.mayor = { opinion: {}, queue: [] }; g.holdFeast(s); ok(Object.values(s.mayor.opinion).every(n => n === 4), 'everyone likes the mayor more');
 // statue
 ok(!g.buyStatue(s), 'no statue before the Underways'); s.clears.underways = 1; ok(g.buyStatue(s).name === 'Small statue' && g.statueSize(s) === 1, 'a small one first'); g.carve(s, 'x'.repeat(99)); ok(s.statue.line.length === 60, 'the plaque has room for 60');

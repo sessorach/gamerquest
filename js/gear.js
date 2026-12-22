@@ -54,10 +54,15 @@ export function wear(equip, it, slot) {
 
 // luck (from talents) makes every rarity above normal that much more likely: 0.2 = 20%.
 // slot, if given, limits the roll to bases for that slot (the smith's one-per-slot stock).
-export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null) {
+// rares (from a town feast) makes rare and unique gear that much more common, and nothing else: 1 = twice as often.
+export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null, rares = 0) {
   const g = D.gear, order = Object.keys(g.rarity);
   const weights = Object.fromEntries(order.filter(k => order.indexOf(k) >= order.indexOf(minRarity))
     .map(k => [k, g.rarity[k].weight * (k === 'normal' ? 1 : 1 + luck)]));
+  if (rares) {
+    const good = Object.keys(weights).filter(k => k === 'rare' || k === 'unique'), sum = ks => ks.reduce((n, k) => n + weights[k], 0), p = sum(good) / sum(Object.keys(weights));
+    if (p < 1) { const want = Math.max(p, Math.min(0.9, p * (1 + rares))); for (const k of good) weights[k] *= want * (1 - p) / ((1 - want) * p); }
+  }
   let rarity = weighted(weights);
   // A boss's own unique (noRandom) only drops from that boss, and a unique with a minIlvl only drops that deep or deeper.
   const uniques = Object.keys(g.uniques).filter(id => !g.uniques[id].noDrop && !g.uniques[id].noRandom && ilvl >= (g.uniques[id].minIlvl || 0)).filter(id => !slot || g.bases[g.uniques[id].base].slot === slot);

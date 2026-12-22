@@ -80,12 +80,12 @@ export function holdFeast(s) {
   nudge(s, { all: F.opinion }); // only once you're mayor
   return F.toasts[n % F.toasts.length];
 }
-export const feastEffects = s => feastRuns(s) > 0 ? { goldFind: B().feast.goldFind } : {};
+export const feastEffects = s => feastRuns(s) > 0 ? { rareFind: B().feast.rareFind } : {};
 // Coming home: one run fewer. Returns lines for the summary.
 export function feastTrip(s) {
   if (!feastRuns(s)) return [];
   s.feast.runs--;
-  return s.feast.runs ? [] : ['People have stopped talking about your feast. Its gold bonus is over.'];
+  return s.feast.runs ? [] : ['People have stopped talking about your feast. You\'re back to finding the usual amount of rare gear.'];
 }
 
 // ---- your statue ----

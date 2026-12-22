@@ -174,6 +174,7 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The town feast gives better loot** instead of more gold: rare and unique gear turns up twice as often for five runs.
 - **The death screen says what got you**, like "An Ash Cultist got you".
 - **The way home stays on screen** after a run with a long list of loot. The list scrolls instead.
 - **The smith has two tabs**, one for taking a chance and one for ordering, so you can't pay for the wrong one.

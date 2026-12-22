@@ -155,7 +155,7 @@ He was sent to each gold purchase by name, so this says what he thinks of them, 
 | "The screen doesn't tell me why I died" (Cinderdeep) | Fix, done | The designer said yes to a line for it: "An Ash Cultist got you". |
 | "A spell book for a warrior" (an offhand from the smith) | Think about | He doesn't look at your classes. It's a gamble, so maybe that's fine. |
 | "The filter numbers keep shifting" (the gear stand) | Tool | Button numbers are only in his tool. |
-| "Gold isn't what's holding me back, so no" (the feast, 5,000) | Think about | It gives more gold, so it's worth least to whoever can afford it. |
+| "Gold isn't what's holding me back, so no" (the feast, 5,000) | Fix, done | It gave more gold, so it was worth least to whoever could afford it. It doubles rare and unique gear now. |
 | "A 10,000 bath is a lot for a bath" | Ignore | It's meant to be. |
 | "Cinderdeep is still a wall" | Watch | He never ordered gear, and idled it at level 46 and 47. Fell on floor 11 the first time. The save has no clear. |
 | "The first time the line has pointed at the right thing" (Next:, the level 16 ring) | Liked | |
