@@ -44,7 +44,7 @@ import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, floorsLeft, aimed as faces, dirOf, reachOf, DIR_NAMES, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename, petName, petColor, rareOf as petRare, messOf as petMess, muckOut as petMuck } from './pets.js';
-import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
+import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, stashUpgrades, equipSlots, wear, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
 import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, gateOpen as rgGateOpen, gateText as rgGateText, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, prevHeld as rgPrevHeld, mapBought as rgMapBought, canBuyMap as rgCanBuyMap, buyMap as rgBuyMap, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays, setPath as rgSetPath, towerPath as rgPath } from './ridge.js';
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
@@ -104,7 +104,7 @@ function drawTown() {
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
     <span class="hlinks">${canBuild() && !t.room ? `<button class="menubtn ${t.build ? 'on' : ''} ${s.seen?.build ? '' : 'nudge'}" id="tobuild">${t.build ? 'Done building' : 'Build'}${touchy ? '' : ' <kbd>B</kbd>'}</button>` : ''}<button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
   $('bar').innerHTML = t.build ? buildBarHtml() : t.room ? `<p class="hint">${t.room === 'museum' ? 'Walk into a case to see what goes there, or to donate. Ottilie has the full list.' : 'Walk into something to use it.'} The door's at the bottom${touchy ? '' : ', or press Esc to go out'}.</p>`
-    : `<p class="hint">${nextGoal(G.save) ? `<b>Next:</b> ${esc([tobinCan(G.save), nextGoal(G.save)].filter(Boolean).join(' Then '))} · ` : ''}Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town${placeBuilt(D.town.places.find(q => q.id === 'ridge') || {}, G.save) ? ', and the Old Ridge is off the east road' : ''}.</p>`;
+    : `<p class="hint">${nextUp(G.save) ? `<b>Next:</b> ${esc(nextUp(G.save))} · ` : ''}Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town${placeBuilt(D.town.places.find(q => q.id === 'ridge') || {}, G.save) ? ', and the Old Ridge is off the east road' : ''}.</p>`;
   $('bar').classList.toggle('building', !!t.build);
   $('game').classList.toggle('bmode', !!t.build);
   // Build mode: the panel sits across the top of the map at a fixed height, and the map
@@ -217,7 +217,7 @@ function buyOne(id) {
   const s = G.save, pr = potionPrice(s, id), have = s.potions[id] || 0;
   if (s.gold < pr) { sfx('error'); return `${pr} gold each, and you've got ${s.gold}. You have ${have}.`; }
   s.gold -= pr; s.potions[id] = have + 1; writeSave(s); sfx('coins');
-  return `Bought one for ${pr} gold. You have ${have + 1}, and you carry ${potionCap(id)} into a dungeon.`;
+  return have >= potionCap(id) ? `Bought one for ${pr} gold. You have ${have + 1} now, but you only carry ${potionCap(id)} into a dungeon. The rest wait at home for later runs.` : `Bought one for ${pr} gold. You have ${have + 1}, and you carry ${potionCap(id)} into a dungeon.`;
 }
 
 // Banners and a save after donating, from the museum page or a case.
@@ -379,6 +379,9 @@ function tobinCan(s) {
   const C = D.town.carpenter, id = Object.keys(C.firsts).find(k => !hasUpgrade(s, k) && !(C.upgrades[k].requires && !hasUpgrade(s, C.upgrades[k].requires)) && canPayFor(s, C.upgrades[k].cost));
   return id ? C.firsts[id] : '';
 }
+// Better gear left at home, for the Next: line and the dungeon list.
+const gearAtHome = s => { const n = stashUpgrades(s).length; return n ? `equip the better gear in your cottage (${n} piece${n > 1 ? 's' : ''}, at the gear stand).` : ''; };
+const nextUp = s => [!gateShut(s) && gearAtHome(s), tobinCan(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return '';
@@ -465,7 +468,9 @@ function dungeonsHtml() {
       <p class="muted small">${facts}</p>${modes.length ? `<p class="small modes">Challenges: ${modes.map(k => `<label class="hardsw" title="${esc(CH[k].desc)}"><input type="checkbox" data-mode="${esc(id)}|${k}" ${modeOn(s, id, k) ? 'checked' : ''}> ${esc(CH[k].name)}${won(k) ? ' <span class="good" title="Trophy won">✓</span>' : ''}</label>`).join('')}</p>` : ''}${on.filter(k => k !== 'hard').length ? `<p class="small bad">${on.filter(k => k !== 'hard').map(k => `${esc(CH[k].name)}: ${esc(CH[k].desc)}`).join(' ')}</p>` : ''}${hardOn ? `<p class="small bad">Hard: monsters are as tough as level ${Math.min(D.tuning.hard.cap, levelFor(s.totalXp) + D.tuning.hard.above)} ones on every floor. They keep their own level, XP and loot, and carry half again the supplies and a quarter more gold.</p>` : ''}${open ? `<p class="small">${esc(d.blurb)}</p>` : ''}</div>`;
   };
   const open = ids.filter(id => dungeonOpen(s, id)), shut = ids.filter(id => !dungeonOpen(s, id));
-  return open.map(card).join('') + (shut.length ? `<div class="qsep"><span>Later</span></div>${shut.map(card).join('')}` : '');
+  const spare = stashUpgrades(s).slice(0, 3).map(it => `<span style="color:${esc(rarityColor(it))}">${esc(it.name)}</span> (level ${it.ilvl})`);
+  const gear = spare.length ? `<p class="note small">There's better gear in your cottage than what you've got on: ${spare.join(', ')}.</p>` : '';
+  return gear + open.map(card).join('') + (shut.length ? `<div class="qsep"><span>Later</span></div>${shut.map(card).join('')}` : '');
 }
 
 // The market in two tabs: the potion stall, and the smith out back (once the forge is lit).
@@ -1361,6 +1366,7 @@ function jobsHtml(d) {
 // Talents and builds (the picked class's tree and your saved builds).
 const PAGES = new Set(['hall', 'home', 'board', 'market', 'guild', 'carpenter', 'museum', 'ridge']);
 let hallSel = null, hallTab = 'classes';
+const canSpendIn = (s, id, total) => D.talents.trees[id] && treeIds(s).includes(id) && tiersOf(id).some(t => t.some(x => !x.milestone && canAdd(s, id, x.id, total)));
 
 // The quest that gives a class, if any: how a locked class says where it comes from.
 const unlockQuest = id => Object.values(D.quests).find(q => q && q.reward?.classes?.includes(id));
@@ -1394,7 +1400,7 @@ function hallHtml() {
     : `<div class="hslot empty"><span class="muted small">Slot ${i + 1}</span><span class="muted">Empty. Pick a class from the list to fill it.</span></div>`)];
   const L0 = levelFor(s.totalXp), total = pointsTotal(s, L0), live = treeIds(s), bar = abilities().map(a => a?.id), mineAb = computeStats(s).abilities;
   // Cues on a class: a point you could spend in its tree, or abilities of its that aren't on your bar.
-  const canSpend = id => D.talents.trees[id] && live.includes(id) && tiersOf(id).some(t => t.some(x => !x.milestone && canAdd(s, id, x.id, total)));
+  const canSpend = id => canSpendIn(s, id, total);
   // Only worth a cue while the bar has an empty slot: with three classes there's always more than it holds.
   const gaps = BAR_SIZE - bar.filter(Boolean).length;
   const offBar = id => gaps > 0 ? mineAb.filter(a => a.cls === id && !a.locked && !bar.includes(a.id)).length : 0;
@@ -1896,7 +1902,12 @@ $('modal').addEventListener('click', e => {
       refresh(`Tobin builds you the ${esc(u.name.toLowerCase())}.${b.dataset.upbuy === 'enchanter' ? ' The smith can rework bonuses now, at the market.' : ''}${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.way ? ` ${D.dungeons[u.way].name} is open.` : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
     }
     return; }
-  if (b.dataset.htab) { hallTab = b.dataset.htab; renderPlace(); return; }
+  if (b.dataset.htab) {
+    hallTab = b.dataset.htab;
+    // Talents opens on a tree you can spend a point in, if the one you were on has nowhere to put it.
+    if (hallTab === 'talents') { const s = G.save, total = pointsTotal(s, levelFor(s.totalXp)), can = id => canSpendIn(s, id, total);
+      if (!can(hallSel)) hallSel = [...s.active, 'adventurer'].find(id => id && can(id)) || hallSel; }
+    renderPlace(); return; }
   if (b.dataset.ctab) { carpTab = b.dataset.ctab; renderPlace(); return; }
   if (b.dataset.mktab) { marketTab = b.dataset.mktab; renderPlace(); return; }
   if (b.dataset.rgtab) { ridgeStop(); rgTab = b.dataset.rgtab; rgFight = null; renderPlace(); return; }
@@ -2119,7 +2130,7 @@ function draw() {
     const stale = st.freshMind && a.mana > 0 && !a.locked && !isFresh(a);
     return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${stale ? 'stale' : ''} ${targeting === a || (a.toggle && r[a.toggle]) ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"${stale ? ' title="Used lately: no Fresh Mind mana"' : ''}
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
-      <small>${runSub(a)}</small>${onceLeft(a) <= 0 ? '<em title="Back on the next floor">0</em>' : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="kills to recharge">${kc}☠</em>` : ''}</button>`;
+      <small>${runSub(a)}</small>${onceLeft(a) <= 0 ? '<em title="Back on the next floor">0</em>' : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="Kills until it's ready again">${kc} kill${kc > 1 ? 's' : ''}</em>` : ''}</button>`;
   }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found, as long as no enemies are in sight."' : ''}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +

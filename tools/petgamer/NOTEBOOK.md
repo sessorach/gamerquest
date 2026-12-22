@@ -4,3 +4,10 @@
 - I went in with old gear and no helmet. Check items before a new dungeon.
 - I still want Auto and Idle. The Next: line at the bottom of town might know.
 - I can swap abilities on my bar at the training hall. A full bar needs something taken off first.
+- Trail map is built. Potion belt needs 400 gold, Waymarkers and Travel journal need Ore from Greyvein Mine.
+- Dungeons: go Dungeons then press The Briarwood. 'Set out' in the list is the label, and the Escape key leaves the whole hall.
+- Priest class is the reward for The Lost Pilgrim at Greyvein floor 3-4 shrine. Warrior died twice to floor 2-3 slingers with no potions.
+- Health potions cost 15 at the Market, walk into the shelf. Stock up to about 10 before a run.
+- Only 3 Health Potions come into a dungeon, so buying more in town does nothing extra. Found potions count too.
+- Escape Scrolls can't be read with enemies in sight, so they're no help in a fight. Greyvein floor 3 killed me twice.
+- Briarwood is where the gold and XP are. Greyvein floor 3 (slingers, skeleton packs) is not for a Warrior at level 22-26 yet.

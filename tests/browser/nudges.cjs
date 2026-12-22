@@ -26,6 +26,16 @@ const { chromium } = require('playwright');
   await p.evaluate(() => document.querySelector('[data-bar-remove="throw"]').click()); await p.waitForTimeout(150);
   await p.evaluate(() => document.querySelector('[data-bar-add="missile"]').click()); await p.waitForTimeout(150);
   ok(await p.evaluate(() => GQ.G.save.bar.includes('missile') && !document.querySelector('#modal .warnline')), 'with a slot free it goes on');
+  // Better gear at home: pointed out in the hint line and on the way out, and gone once it's equipped.
+  await p.evaluate(async () => { const { makeItem } = await import('./js/gear.js'), s = GQ.G.save, mk = (l, r, slot, name) => Object.assign(makeItem(l, r, 0, slot), { name, ilvl: l });
+    s.equip.chest = mk(3, 'magic', 'chest', 'Old Jerkin'); s.equip.boots = mk(12, 'magic', 'boots', 'Good Boots'); s.equip.helmet = null;
+    s.stash = [mk(16, 'rare', 'chest', 'Iron Chain Shirt'), mk(14, 'magic', 'boots', 'Near Enough Boots'), mk(20, 'normal', 'boots', 'Plain Boots'), mk(2, 'normal', 'helmet', 'Cap')]; });
+  t = await p.evaluate(() => { GQ.showTown(); return document.getElementById('bar').innerText; }); ok(/Next: equip the better gear in your cottage \(2 pieces, at the gear stand\)\. Then /.test(t), t.slice(0, 160));
+  await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'dungeons')); }); await p.waitForTimeout(200);
+  t = await p.evaluate(() => document.getElementById('modal').innerText); ok(/better gear in your cottage/.test(t) && /Iron Chain Shirt/.test(t) && /Cap/.test(t) && !/Boots/.test(t), 'named on the dungeon list, without the sidegrades');
+  await p.screenshot({ path: process.env.S + '/gearnote.png' });
+  t = await p.evaluate(async () => { const { wear } = await import('./js/gear.js'), s = GQ.G.save; for (const n of ['Iron Chain Shirt', 'Cap']) { const it = s.stash.find(x => x.name === n); s.stash.splice(s.stash.indexOf(it), 1); s.stash.push(...wear(s.equip, it, it.slot)); } GQ.showTown(); return document.getElementById('bar').innerText; });
+  ok(!/better gear/.test(t), 'and gone once equipped');
   const a = await p.evaluate(async () => { const { an } = await import('./js/data.js'); return an('Escape Scroll') + ', ' + an('Mace'); }); ok(a === 'an Escape Scroll, a Mace', a);
   console.log('ERRORS', errs); await b.close();
 })();

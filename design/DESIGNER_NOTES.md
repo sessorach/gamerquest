@@ -3193,3 +3193,8 @@ The designer's list, all done:
 - **"You fell" stays short (2026-12-22).** The designer finds a list of what you
   lost obnoxious. Three lines: floor X of Y, lost all items and gold, kept N
   experience. Quest news still shows under it.
+- **Biscuit's second session (2026-12-22).** Greyvein kept beating him because
+  good gear was sitting in his stash, not because the mine is too hard (44%
+  against 87% from the same save). So the game points out better gear at home and
+  the mine stays as it was. `stashUpgrades` in `js/gear.js` is the rule: an empty
+  slot, or as rare and 6 levels up. The recharge skull now reads "3 kills".

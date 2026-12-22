@@ -17,3 +17,11 @@ workshop and the job board. No Auto, no Idle: it never found where to buy them.
 
 About 145,000 new tokens (22,000 written) and 7.17 million cached, over 81
 turns, on the general-purpose agent. The Bash-only one should be cheaper.
+
+## Session 2, 2026-12-22
+67 of 90 calls, 6 of 25 runs. Stopped by choice.
+- Greyvein Mine: fell on floor 2 once and floor 3 three times.
+- The Briarwood: cleared twice, to get his nerve back.
+
+Level 23, Warrior and Mage. Bought the Trail map, so he has Auto at last.
+134 gold. About 1.4 hours played in all. About 117,000 tokens.

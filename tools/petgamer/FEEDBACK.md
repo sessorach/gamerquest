@@ -42,3 +42,16 @@ designer. **Ignore**: the pet's own mistake, or the text version's fault.
 
 **It liked:** the lost-items list, the job board's hand-ins, clearing the
 Warren at last, escaping with its loot, and how solid the Warrior felt.
+
+## Session 2, 2026-12-22 (level 19 to 23, found the Trail map)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| "Greyvein floor 3 is the wall right now" (five falls there so far) | Fix, done | The mine is fine. Replayed 120 times from his save: 44% cleared in the gear he had on, 87% in the best gear already in his stash. He had a level 3 jerkin on with a level 16 rare chain shirt at home. The "Next:" line and the dungeon list now point out better gear at home. |
+| "I don't know what that skull count means" (four times, both sessions) | Fix, done | It's kills until the ability is ready. It now says "3 kills". |
+| "Only three potions come with me, which is why I kept running dry" (33 at home by then) | Fix, done | The shelf said "you carry 3", but not that he had plenty. Buying past the limit now says the rest wait at home. |
+| "The talent tab opens on the Mage tree" | Fix, done | It kept the last class you'd looked at, even with nowhere to put a point. It now opens on a tree you can spend in. |
+| "Escape Scrolls can't be read with enemies in sight... the button should say that" | Tool | Players see it dimmed, and it says why when pressed. The tool now tells him what's dimmed. |
+| "'On' and 'Careful' are a bit cryptic" | Think about | Both explain themselves in the menu and on hover, which he can't see. |
+| "Escape closed the whole hall, not just the panel" | Ignore | That's how every panel works. |
+| "'go Dungeons' dropped me straight into Greyvein" | Ignore | He strung actions together and lost his place. `enter` is the simpler way. |
