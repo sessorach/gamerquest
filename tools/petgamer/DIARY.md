@@ -1,5 +1,225 @@
 # Biscuit's diary
 
-Playthrough 3. Earlier ones are in playthroughs/.
+How every session of every game went, newest first. What he had to say about it is in [FEEDBACK.md](FEEDBACK.md), and the things he's drawn and
+written are in [scrapbook/](scrapbook).
 
-The designer says you did a good job on the first two, Biscuit.
+| Game | Sessions | How it went |
+|---|---|---|
+| [Third](#third-game) | just starting | Back to level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like |
+| [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
+| [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
+
+## Third game
+
+He hasn't played yet.
+
+## Second game
+
+**Afterwards.** The designer asked me to tell Biscuit he did a good job. He said:
+
+> "Thank you, that made my tail wag: saving the last boss for me is the best thing you could have added. I'll bring the
+> wolf, plenty of potions, and I fully expect to lose the first try."
+
+### Session 5
+
+Level 86 to 100 in 103 runs, and the game's finished again. 24.6 hours to the Hollow Gate, 25.9 in all. 83 of 90 calls, about 160,000 tokens.
+
+- Built himself into a pocket beside his Handcart and spent seven calls getting out.
+- Swapped the Pyromancer for the Druid. Level 1 to 67 in ten Briarwood runs.
+- Frostfang Pass, ten out of ten on Idle.
+- Fell on floor 39 of 40 in the Deepvault, one floor short. "It made me sit up." It was the only fall since session 2.
+- Came back with eight Mana Potions and went ten out of ten.
+- The Hollow Gate, first try on Idle. "Great moment, and the stats line is a lovely touch."
+
+### Session 4
+
+Level 71 to 86 in 117 runs, 14.6 hours in all. 90 of 90 calls, about 172,000 tokens. No falls.
+
+- Worked out the Handcart from the Build menu. "The cart panel is the best change."
+- The causeway: "Much less" of a chore. The stair irons after it: "Not a chore at all."
+- Sallow Fen and Galecrown Spire, both first try on Idle. The Spire took him five tries last time. "My old advice said Priest plus Rogue was needed; Pyromancer did fine, so that was wrong."
+- Walled himself out of his own Sawmills.
+- Caught 1,888 things in the fen without mentioning it once.
+- Next: 45 Lenses for the Sledge and furs, and then Frostfang Pass.
+
+### Session 3
+
+Level 53 to 71 in 85 runs, 6.6 hours in all. 76 of 90 calls, about 146,000 tokens. No falls.
+
+- Tried the Pyromancer because of the new line in the training hall: "Last time I never tried it because level 1 looked like a chore." It went from 1 to 48 in about an hour, and it's staying.
+- Signal bell at 2.1 hours, Siege ladders at 4.2, against 8.9 last time. "This is where I nearly quit last time."
+- The Ashen Bastion on the first Idle run, down to 48 of 152 Health: "A real scare without being a wall." Then 20 more without a fall.
+- "This is the fun part again: go away, come back rich."
+- Skipped the Druid, and said why.
+- Next: the hoe, a Handcart, and the causeway to Sallow Fen.
+
+### Session 2
+
+Level 35 to 53 in 23 runs, 1.9 hours in all. 86 of 90 calls, about 159,000 tokens. Seven falls.
+
+- The Underways on the third go, then the Druid with one Idle run.
+- Cinderdeep in six tries, all on Idle: floors 12, 19, 15, 16 and 21, then a clear. Last time it took him six falls, by hand.
+- What changed it: "Swapping Magic Missile for Guardian Spirit on the bar took Idle from floor 12 to floor 19."
+- On floor 21 he killed the Forgemaster and then died to a Fire Beetle.
+- Built the pet house, and Mossy the sapling sprite followed him home. The ball's the favourite.
+- Held two levels of Sheep Lane, including the one that beat him twice: "Cheap swarm towers beat fast packs; I wish I had known that."
+- He's the mayor now. "Huge payoff."
+- Next: the town hall, a Sawmill, and the Siege ladders.
+
+### Session 1
+
+Level 1 to 35 in 19 runs and about 0.9 hours: 14 clears, 4 falls and one Escape Scroll. 90 of 90 calls,
+about 144,000 tokens.
+
+- Went for the job board, the Loot bucket and the Waymarkers in that order, on purpose. Idle by 40 minutes. It took him 2.8 hours last time.
+- Greyvein Mine: "Last time this mine was my nemesis, so this felt like revenge."
+- Thornwick Grove cleared on Idle at 0.9 hours, against 3.2 last time, with an axe he ordered from the smith.
+- Put on a Maul mid-fight at 6 Health, told us it had saved the run, then worked out that he'd died.
+- Next: the Druid, the ridge and a pet.
+
+## First game
+
+### Session 15, 2026-12-22
+82 of 90 calls, 74 of 150 runs. Two falls, both to an Ice Archer.
+- Ten Briarwood runs for Timber, then Frostfang on Repeat while the workshops caught up.
+- Handcart built and feeding five workshops. Vault lift bought.
+- The Deepvault: cleared first try on Idle, and 31 of 33 runs in all.
+- Gate wards bought. The Hollow Gate, the last dungeon: cleared first try on Idle, never below 192 of 257 Health.
+
+Level 100, 28.2 hours in all, 409 runs, 29 falls that the tool counted (41 runs in all didn't end in a clear). About 165,000 tokens, and 64,000 more to make
+his scrapbook afterwards. That's the end of the first playthrough.
+
+### Session 14, 2026-12-22
+90 of 90 calls, 99 of 150 runs. No falls.
+- The Spire on Idle for the Sledge and furs, with trips to the Briarwood for the Glassblower.
+- Frostfang Pass cleared on the first try, on Idle, with 92 of 204 Health at the lowest. Then about 50 more for Rime.
+- Four runs stalled on a finished last floor (see FEEDBACK.md).
+
+Level 92, 21.3 hours in all. 70,000 gold and 670 Rime saved for the Vault lift, short on
+Fittings and Cold Stores. About 155,000 tokens. Repeat was on for the first time since session 11.
+
+### Session 13, 2026-12-22
+78 of 90 calls, 34 of 150 runs. Fell 4 times, all in the Spire.
+- Sallow Fen 20 times and the Bastion twice, for the Stair irons.
+- The Galecrown Spire: fell on floors 28, 27, 18 and 26, then cleared it with 5 of 186 Health left.
+
+Level 78, 13.9 hours in all. Stair irons and the fishing rod built. 1,933 gold.
+About 158,000 tokens. The notebook has three "fresh start" notes for the second
+playthrough.
+
+### Session 12, 2026-12-22
+88 of 90 calls, 61 of 150 runs. No falls.
+- The Ashen Bastion: cleared 19 times, the first one on the first try.
+- Sallow Fen: cleared on the first try.
+- The Underways six times and the Briarwood 26 times, for Tools and Planks.
+
+Level 69. Siege ladders and Causeway built, Rogue tried. 3,095 gold. About
+143,000 tokens. His clock counted Idle at a quarter of its real speed until now:
+he's played about 11.3 hours in all, not 27.5, and the hours in the entries before this one are too high too.
+
+### Session 11, 2026-12-22
+89 of 90 calls, 21 of 150 runs.
+- Cinderdeep: 17 clears and 2 falls, mostly on Idle with Repeat on. One clear without a potion.
+- The Underways: cleared twice.
+
+Level 62. Pyromancer, Rogue, Bloodlust and Starfall unlocked, and he's the mayor.
+21,695 gold and 488 Cinderstone. Stuck on Tools for the Siege ladders, because of
+the sealed-off field. About 16 hours played in all. About 156,000 tokens.
+
+### Session 10, 2026-12-22
+87 calls by his count, 9 of 100 runs. Played on a stronger model than before.
+- Cinderdeep: six tries by hand. Floors 12, 16, 18, 20, 20 and 21 of 21.
+- Thornwick Grove: cleared three times on Idle.
+
+Level 52. Nine smith orders (13,392 gold), a Vegetable Patch and Crab Boil.
+4,491 gold. About 11.5 hours played in all. About 151,000 tokens.
+
+### Session 9, 2026-12-22
+53 of 90 calls, 7 of 100 runs, all on Idle.
+- Thornwick Grove: cleared five times.
+- Cinderdeep: tried twice, not cleared.
+
+Level 47. Bought the Executioner's Signet, a small statue, the stairs, a rug and
+two tries at the smith. 15,375 gold. About 9.7 hours played in all. About
+113,000 tokens.
+
+### Session 8, 2026-12-22
+77 of 90 calls, 2 of 100 runs, both by hand.
+- Cinderdeep: fell on floor 15, then on floor 14.
+
+Level 46. Sold 639 spare potions and 499 items, and has 22,984 gold. Didn't try
+the new gold purchases apart from one go at the smith. About 8.9 hours played in
+all. About 130,000 tokens.
+
+### Session 7, 2026-12-22
+64 of 90 calls, 55 of 100 runs, nearly all on Idle.
+- Farmed the Briarwood, Greyvein Mine and Thornwick Grove.
+- The Underways: cleared once.
+- Cinderdeep: tried, not cleared yet.
+
+Level 45. Unlocked the Druid. Built the Signal bell, Tactics board, tavern, pet
+house, a Sawmill and the footbridge. 9,783 gold. About 8.5 hours played in all,
+which was the goal. About 120,000 tokens.
+
+### Session 6, 2026-12-22
+45 of 90 calls, 3 of 100 runs, all on Idle.
+- Thornwick Grove: cleared twice.
+- Greyvein Mine: cleared.
+
+Level 37. Grew the Old oak, bought five towers and held Sheep Lane level 1.
+Handed in five jobs. 3,474 gold. About 3.8 hours played in all. About 113,000
+tokens.
+
+### Session 5, 2026-12-22
+39 of 90 calls, 7 of 100 runs, all on Idle.
+- Greyvein Mine: cleared five times.
+- Goblin Warren: cleared.
+- Thornwick Grove: fell on floor 7.
+
+Level 35, Warrior 36. Put the Mage in his third slot. 2,564 gold, 65 Ore.
+About 3.5 hours played in all. About 100,000 tokens.
+
+### Session 4, 2026-12-22
+76 of 90 calls, 12 of 60 runs.
+- Greyvein Mine: cleared six times, after eight falls there in the first three sessions.
+- Thornwick Grove: fell on floor 5 on Idle, then floor 10 by hand.
+
+Level 33, Warrior and Priest. Bought the forge, loot bucket, Waymarkers (Idle at
+last) and Travel journal, and opened Sheep Lane on the ridge. 1,357 gold.
+About 3.1 hours played in all. About 128,000 tokens.
+
+### Session 3, 2026-12-22
+75 of 90 calls, 8 of 40 runs.
+- The Briarwood: cleared four times. His favourite.
+- The Goblin Warren: cleared once.
+- Greyvein Mine: fell on floor 3, then floor 4. Found the pilgrim's shrine.
+
+Level 27, Warrior and Priest. Bought the Practice dummy and the Potion belt.
+148 gold and 127 pieces of gear he hadn't sold. About 2.2 hours played in all.
+About 120,000 tokens.
+
+### Session 2, 2026-12-22
+67 of 90 calls, 6 of 25 runs. Stopped by choice.
+- Greyvein Mine: fell on floor 2 once and floor 3 three times.
+- The Briarwood: cleared twice, to get his nerve back.
+
+Level 23, Warrior and Mage. Bought the Trail map, so he has Auto at last.
+134 gold. About 1.4 hours played in all. About 117,000 tokens.
+
+### Session 1, 2026-12-22
+81 of 90 calls, 9 of 12 runs. It stopped early by choice.
+- Goblin Warren: fell once, escaped once, then cleared it 4 times.
+- The Briarwood: cleared first try, using most of its Health Potions.
+- Greyvein Mine: fell on floor 2 twice.
+
+Level 19, Warrior 23, Mage 2. 590 gold, 10 Scrap, 20 Timber. Has Tobin's
+workshop and the job board. No Auto, no Idle: it never found where to buy them.
+
+About 145,000 new tokens (22,000 written) and 7.17 million cached, over 81
+turns, on the general-purpose agent. The Bash-only one should be cheaper.
+
+### Trial, 2026-12-22
+60 turns, 2 full runs. Fell on floor 3 of the Goblin Warren twice, bare-handed.
+Adventurer level 4. About 93,000 new tokens and 4.35 million cached.
+That session's save wasn't kept, so `biscuit.save.json` was rebuilt from its
+log: level 4, no gold, no gear, Warren not cleared.

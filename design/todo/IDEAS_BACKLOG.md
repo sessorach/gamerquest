@@ -279,7 +279,7 @@ Extensions of being mayor. Not to start until the ridge and mayor systems settle
   game, session 3)
 - **Sell spare rare fish in bulk.** The creel sells one at a time. An unlock that sells everything but the
   heaviest of each kind would suit anyone who idles Sallow Fen a lot. Could come with the Keepnet.
-- **From Biscuit's second review** (tools/petgamer/playthroughs/2/scrapbook/second-time.md):
+- **From Biscuit's second review** (tools/petgamer/scrapbook/game-2-second-time.md):
   - Staying alive late on depends a lot on the Priest tree, and Martyr most of all (one rank: 4% to 63% on Idle in the Spire).
     Worth giving the other trees something as good, or trimming Martyr. And after a few falls in one dungeon, the
     results card could mention that talents are free to move. (From tuning the late dungeons, 2026-12-22)

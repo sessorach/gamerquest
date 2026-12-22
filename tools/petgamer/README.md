@@ -1,8 +1,23 @@
 # Biscuit, our pet gamer
 
 Biscuit is a small, cheap agent that plays GamerQuest the way an average
-player would: lazy, wants the game to play itself, and complains. He finds
-confusing moments. For balance numbers, use `tools/bot.mjs`.
+player would: lazy, wants the game to play itself, and complains. He's good at
+finding confusing moments. For balance numbers, use `tools/bot.mjs` and
+`tools/walls.mjs`.
+
+## What he's said and done
+
+- **[Diary](DIARY.md):** how every session of every game went, newest first.
+- **[Feedback](FEEDBACK.md):** everything he's said that mattered, and what came of it. What's still waiting on a decision is at the top.
+- **[Scrapbook](scrapbook):** things he made himself.
+  - Drawings from [his first game](scrapbook/game-1-moments.md) and [his second](scrapbook/game-2-moments.md)
+  - [His review of the game](scrapbook/game-1-review.md), and [what was different the second time](scrapbook/game-2-second-time.md)
+  - [His advice to himself](scrapbook/game-1-starting-over.md) for starting over
+
+Those three cover every game and stay put. `playthroughs/` is what's left of each finished game: its saves, his notebook, what he was
+told, and every remark word for word.
+
+## How it works
 
 | File | What it is |
 |---|---|
@@ -10,30 +25,35 @@ confusing moments. For balance numbers, use `tools/bot.mjs`.
 | `start.sh [runs] [calls]` | Starts a session. Defaults to 12 dungeon runs and 90 calls. |
 | `play "action; action"` | One call. Biscuit uses this, and so can you. |
 | `stop.sh` | Ends the session. |
+| `archive.sh [keep-notes]` | Files a finished game in `playthroughs/` and starts a new one, with his notebook if you say so. |
+| `compare.py` | Puts two games' milestones side by side. |
+| `harness.cjs` | The game as text. |
+
+The game he's in the middle of keeps these beside them, until it's filed:
+
+| File | What it is |
+|---|---|
 | `biscuit.save.json` | His save, written after every call. The next session carries on from it. |
+| `NOTEBOOK.md` | What he wrote down for his next session. |
 | `remarks/` | Everything he said, one raw file per session. |
-| `FEEDBACK.md` | Those remarks sorted into fix, think about and ignore. |
-| `DIARY.md` | One entry per session: how far he got and what it cost. |
-| `NOTEBOOK.md` | What Biscuit wrote down for his next session. |
-| `playtime.json` | Roughly how long a person would have taken, by the rules in `tools/career.py`. |
-| `milestones.json` | When he first did each thing: dungeons, upgrades, classes, every tenth level. |
 | `prompts/` | What he was told at the start of each session. |
 | `saves/` | A copy of his save at each first clear and each new class, to go back to. |
-| `scrapbook/` | Files Biscuit made himself: drawings, a review, advice for next time. Ask him for these when a playthrough ends. |
-| `archive.sh [keep-notes]` | Files a finished playthrough in `playthroughs/` and starts a new game, with his notebook if you say so. |
-| `compare.py` | Puts two playthroughs' milestones side by side. |
-| `harness.cjs` | The game as text. |
+| `playtime.json` | Roughly how long a person would have taken, by the rules in `tools/career.py`. |
+| `milestones.json` | When he first did each thing: dungeons, upgrades, classes, every tenth level. |
 
 ## Running a session
 
 1. `tools/petgamer/start.sh 12 90`
 2. Start the `pet-gamer` agent. If a session doesn't list that type, use a
-   general-purpose agent on Haiku and paste in the body of `pet-gamer.md`.
-   That costs more, because it carries every other tool's description too.
-3. `tools/petgamer/stop.sh`, then sort `remarks/` into `FEEDBACK.md`, add to
-   `DIARY.md`, and commit the save.
+   general-purpose agent and have it read `pet-gamer.md` first. That costs
+   more, because it carries every other tool's description too. A bigger model
+   costs more again, but plays a lot more like a person.
+3. `tools/petgamer/stop.sh`, then sort `remarks/` into `FEEDBACK.md` and add to
+   `DIARY.md`, both at the top of the game he's playing. Commit those and the save.
+4. When a game's finished, ask him for something for the `scrapbook/`: drawings,
+   a review, advice for next time. Name it `game-N-what.md`, then run `archive.sh`.
 
-## Playthroughs
+## His games so far
 
 The first one was played while the game was still changing, and sessions 1 to
 9 used a smaller model than 10 on. So when a second one goes faster, part of
@@ -42,7 +62,7 @@ that is a better game and a better player, not only what he learned. Its
 exact, and hours are good to about a tenth.
 
 The second starts with everything he wrote down (`NOTEBOOK.md`, with his own
-advice from `scrapbook/start-over.md` on top). Two things about the game changed
+advice from `scrapbook/game-1-starting-over.md` on top). Two things about the game changed
 in between: the Handcart exists from the start, which helps him, and Idle no
 longer gets the 15% supply bonus for playing by hand, which costs him.
 
@@ -51,7 +71,7 @@ He finished that one in 24.6 hours, against 28.2, with 12 falls against 29.
 fish were cut to a quarter, to undo a bug that had been paying out too much.
 
 His clock counted Idle at a quarter of its real speed until session 13. Hours
-in earlier diary entries are too high. `milestones.json` has the right ones.
+in the first game's earlier diary entries are too high. `milestones.json` has the right ones.
 
 ## Which Biscuit to use
 

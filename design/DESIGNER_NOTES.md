@@ -3321,7 +3321,7 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 ## Biscuit finishes the game (2026-12-22)
 
 - **He cleared the Hollow Gate** at level 100, after about 28 hours and 409 runs. His review,
-  drawings and advice for next time are in `tools/petgamer/playthroughs/1/scrapbook/`.
+  drawings and advice for next time are in `tools/petgamer/scrapbook/`.
 - **Repeat adds itself up.** From the second run on, the results card opens with the whole
   stretch: clears, falls, gold, XP, levels, supplies gained and used, and which workshops have
   stopped (`js/away.js`). You come back to the total, not only the last run.

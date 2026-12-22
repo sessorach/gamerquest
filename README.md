@@ -49,6 +49,9 @@ and `design/todo/IDEAS_BACKLOG.md`. `tools/` has the balance bot
 (`bot.mjs`), the career simulation (`career.py`) and the early-game schedule
 (`early.py`).
 
+**Our playtester:** Biscuit, an agent that plays the game like a person would.
+His diary, feedback and drawings are in [`tools/petgamer/`](tools/petgamer).
+
 ## Update notes
 
 Grouped by part of the game, newest last in each group. They describe how
@@ -192,7 +195,7 @@ full blow-by-blow is in the git history).
 - **The last boss is yours the first time.** Idle goes as far as the Patron's floor and stops there. Once you've won, it can do the whole dungeon.
 - **Four late dungeons hit harder:** Sallow Fen, Frostfang Pass, the Deepvault and the Hollow Gate. Biscuit idled most of them on his first try, so monsters there have a bit more Health and do 15 to 30% more damage. XP and loot are the same.
 - **Idle no longer stands praying at the end of a run.** If a boss fell on a wayside shrine, the way home opened on the same spot, and Enter only ever prayed.
-- **Biscuit finished the game a second time,** with his notes from the first. 24.6 hours instead of 28.2, and 12 falls instead of 29. He wrote up [what changed](tools/petgamer/playthroughs/2/scrapbook/second-time.md), and drew [a few pictures](tools/petgamer/playthroughs/2/scrapbook/moments.md).
+- **Biscuit finished the game a second time,** with his notes from the first. 24.6 hours instead of 28.2, and 12 falls instead of 29. He wrote up [what changed](tools/petgamer/scrapbook/game-2-second-time.md), and drew [a few pictures](tools/petgamer/scrapbook/game-2-moments.md).
 - **Trials say why they didn't count.** If the Mire Mother wasn't Rooted at the end, the results card tells you.
 - **You can't get stuck behind your own buildings.** Leave build mode in a spot you've closed off and you climb out.
 - **Workshops say when your Handcart is saving something,** instead of telling you they've run out.
@@ -212,7 +215,7 @@ full blow-by-blow is in the git history).
 - **Repeat adds up the whole stretch.** Leave it running and the results card opens with the total: clears, gold, XP, supplies gained and used, and any workshop that's stopped.
 - **Fixed: Idle was getting the bonus for playing by hand**, 15% more supplies. Only runs you play yourself get it now.
 - **Replanting is one step.** Pick a crop and the planting list opens, with the same crop ready under Enter.
-- **Biscuit finished the game.** His drawings, review and advice are in [tools/petgamer/playthroughs/1/scrapbook](tools/petgamer/playthroughs/1/scrapbook/moments.md).
+- **Biscuit finished the game.** His drawings, review and advice are in [his scrapbook](tools/petgamer/scrapbook).
 - **The Handcart** loads the workshops touching it from your supplies while you're out, and never goes below the level you set for each thing. It opens after the Underways.
 - **Idle no longer stalls on a finished last floor.** With the Priest's Judgment, some kills counted twice and took another monster off the floor, sometimes the boss.
 - **Hoppers can feed workshops that need two things.** They only pick up what the building in front has room for. The workshop panel says how to set one up, and where to get anything you've none of.
