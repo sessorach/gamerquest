@@ -174,6 +174,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The Captain's stamp:** 8 Ore and 500 gold at Tobin's workshop, and the job board gets a Hand in all button. Quests still get their own click.
+- **The job board holds still** when you hand in a whole row.
 - **The log says when armor stops most of a hit,** like "You hit the Slag Golem for 1. Its armor stopped 6."
 - **Free milestone talents say so when you get one,** and when you lose one.
 - **Hilde's menu puts what you can make first.**

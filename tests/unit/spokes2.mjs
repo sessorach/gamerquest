@@ -26,9 +26,9 @@ s.upgrades = s.upgrades.filter(u => u !== 'rod'); lines = f.runChores(s, { charL
 // Clerk.
 const isOpen = g.dungeonOpen; q.refreshBounties(s, isOpen);
 s.claims = [{ name: 'A job', reward: { gold: 50, xp: 5000 } }, { name: 'B job', reward: { gold: 20 } }];
-let c = f.clerk(s, { isOpen, cash: g.cashIn, refresh: q.refreshBounties }); ok(!c.length && s.claims.length === 2, 'no spoke: clerk idle');
+let c = f.clerk(s, { isOpen, cashAll: g.cashAll, refresh: q.refreshBounties }); ok(!c.length && s.claims.length === 2, 'no spoke: clerk idle');
 s.upgrades.push('choreclerk'); const gold0 = s.gold, xp0 = s.totalXp;
-c = f.clerk(s, { isOpen, cash: g.cashIn, refresh: q.refreshBounties });
+c = f.clerk(s, { isOpen, cashAll: g.cashAll, refresh: q.refreshBounties });
 ok(!s.claims.length && s.gold === gold0 + 70 && c.length === 2 && s.totalXp > xp0 && s.bounties.length && s.bounties.every(b => b.taken), `clerk: ${c.join(' | ')}`);
 // Valet.
 {

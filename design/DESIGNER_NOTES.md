@@ -3263,3 +3263,9 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 - He blamed Blood Price for a bad run and gave it up. It was swapping Bandage for Cleave that hurt: 63% down to 27%. Blood Price helped in all three pairs we ran (60 runs each), so Auto still pays Health for it above half. The game announces it now, since it arrives free with tier 4 and he never saw it come.
 - An off-hand weapon hits separately, so armor counts twice. His 8 to 12 short sword did 1 to a golem. The log says what armor stopped.
 - Job hand-ins are still one click each, on purpose. He had 23 waiting after a lot of idling, so it's worth asking again.
+
+**Hand in all is bought, not free** (designer: "add it in as a paid feature, just because"):
+- It's the Captain's stamp, 8 Ore and 500 gold, on Tobin's Around town tab. The Ore means you've reached the mine, about when Idle starts piling jobs up.
+- It does jobs only. Quests keep their own click, since they give things like classes and abilities.
+- With five or more jobs waiting and no stamp, the board says Tobin can make one.
+- It's the step before the Pigeon post, which hands jobs in by itself for 30 Contraband, 4 Tools and 2,000 gold. Both pay through the same code now.

@@ -3,7 +3,7 @@ import { D, an, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
-  interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
+  interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, cashAll, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
@@ -1407,7 +1407,14 @@ function boardMark(s) {
 }
 
 // Handing in at the board: 'q:id' for a quest, 'c:i' for a claim. One click
-// each, on purpose: every finished job gets its own moment (no hand-in-all).
+// each, so every job gets its own moment, until you buy the Captain's stamp.
+// The stamp does jobs only: a quest still gets its own click.
+const PILE = 5; // jobs waiting before the board mentions the stamp
+function stampHtml() {
+  const n = (G.save.claims || []).length, all = boardSlots.filter(b => b.id.startsWith('c:')).length;
+  if (hasUpgrade(G.save, 'stamp')) return all > 1 ? `<button data-handall="1" ${n ? '' : 'disabled'}>${n ? `Hand in all (${n})` : 'All stamped'}</button>` : '';
+  return all >= PILE && hasUpgrade(G.save, 'workshop') ? '<span class="muted small">Tobin can make you a stamp that does these all at once (Around town tab).</span>' : '';
+}
 const boardHandIn = what => what.startsWith('q:') ? handIn(what.slice(2)) : cashIn(+what.slice(2));
 
 function handInHtml() {
@@ -1420,10 +1427,10 @@ function handInHtml() {
   boardSlots ||= [];
   for (const r of ready) if (!boardSlots.some(b => b.id === r.id)) boardSlots.push({ id: r.id, name: r.name, reward: r.reward });
   if (!boardSlots.length) return '';
-  return `<div class="handins"><h3>Ready to hand in</h3><div class="hgrid">
+  return `<div class="handins"><h3>Ready to hand in ${stampHtml()}</h3><div class="hgrid">
     ${boardSlots.map(b => { const r = ready.find(x => x.id === b.id);
       return r ? `<div class="quest done"><b>✓ ${esc(r.name)}</b><p class="muted small">Reward: ${esc(r.reward)}</p><button data-handin="${esc(r.key)}">Hand in</button></div>`
-        : `<div class="quest gone"><b>${esc(b.name)}</b><p class="muted small">Handed in</p></div>`; }).join('')}</div></div>`;
+        : `<div class="quest gone"><b>${esc(b.name)}</b><p class="muted small">Handed in</p><button disabled aria-hidden="true">Hand in</button></div>`; } /* the unseen button keeps the row its height */).join('')}</div></div>`;
 }
 
 // The board, a full-screen page: what's ready to hand in across the top (only
@@ -1570,6 +1577,8 @@ function lotBrings(id) {
   return { teacher: f.name, cls: q.reward.classes[0], dungeon: dn && D.dungeons[dn].name };
 }
 let carpTab = 'landmark';
+// "Build a pet house" as a thing you have: "pet house".
+const builtName = u => u.name.toLowerCase().replace(/^(re)?build (the|a) |^clear the /, '');
 function carpenterHtml() {
   const s = G.save, C = D.town.carpenter, U = C.upgrades, have = k => k === 'gold' ? s.gold : s.supplies?.[k] || 0, nm = k => k === 'gold' ? 'gold' : supplyName(k);
   const row = ([id, u]) => {
@@ -1583,7 +1592,7 @@ function carpenterHtml() {
     // Where a supply you've none of comes from.
     const from = Object.keys(u.cost).filter(k => k !== 'gold' && !have(k)).map(k => `${supplyName(k)} comes from ${D.buildings.supplies[k]?.from || D.dungeons[D.buildings.supplies[k]?.dungeon]?.name || 'a dungeon'}`);
     return `<div class="quest ${owned ? 'done' : can ? 'ready' : ''}"><b>${owned ? '✓ ' : ''}${esc(lvl > 1 ? u.name.split(',')[0] : u.name)}</b>${lvlNote}${brings}<p class="small">${esc(u.desc)}</p>${u.passive ? `<p class="small muted">${u.requires && U[u.requires]?.passive ? 'Adds' : 'While it stands'}: ${esc(landmarkLine(id))}.</p>` : ''}
-      ${owned ? '<p class="muted small">Built.</p>' : needs ? `<p class="muted small">Needs the ${esc(U[u.requires].name.toLowerCase())} first.</p>`
+      ${owned ? '<p class="muted small">Built.</p>' : needs ? `<p class="muted small">Needs the ${esc(builtName(U[u.requires]))} first.</p>`
         : `<p class="small">${cost} <span class="muted">(you have ${Object.keys(u.cost).map(k => `${have(k)} ${esc(nm(k))}`).join(', ')})</span></p>${from.length ? `<p class="small muted">${esc(from.join('. '))}.</p>` : ''}
         <button data-upbuy="${esc(id)}" ${can ? '' : 'disabled'}>Build it</button>`}</div>`;
   };
@@ -1642,7 +1651,7 @@ function carpenterHtml() {
       return rows.map((r, i) => {
         r.sort(([a, ua], [b, ub]) => prev.indexOf(parent(a)) - prev.indexOf(parent(b)) || kids(b) - kids(a));
         prev = r.map(([id]) => id);
-        const after = [...new Set(r.map(([id]) => parent(id)).filter(Boolean))].map(id => byId[id].name.toLowerCase());
+        const after = [...new Set(r.map(([id]) => parent(id)).filter(Boolean))].map(id => builtName(byId[id]));
         return `${i ? `<p class="muted small qafter">↓ After the ${esc(after.join(' or the '))}</p>` : ''}<div class="qgrid">${r.map(row).join('')}</div>`;
       }).join('');
   };
@@ -1952,6 +1961,12 @@ $('modal').addEventListener('click', e => {
   if (!b) return;
   if (b.id === 'closeplace') { closePlace(); return; }
   if (b.dataset.enter) { place = null; $('modal').hidden = true; enterDungeon(b.dataset.enter); return; }
+  if (b.dataset.handall) {
+    const { n, paid, ups } = cashAll();
+    sfx('coins'); refresh(esc([`${n} job${n > 1 ? 's' : ''} stamped DONE. ${paid ? `That's ${paid}.` : ''}`, ...ups].join(' ')));
+    for (const el of $('modal').querySelectorAll('.note, .purse')) el.classList.add('pop');
+    return;
+  }
   if (b.dataset.handin) {
     refresh(esc(boardHandIn(b.dataset.handin)));
     for (const el of $('modal').querySelectorAll('.note, .purse')) el.classList.add('pop'); // a little flourish per job
@@ -2041,7 +2056,7 @@ $('modal').addEventListener('click', e => {
       // Shown as a long toast over the page, so nothing on it moves.
       if (intro) { refresh(`<span class="long"></span>Tobin: "${esc(intro)}"`); return; }
       if (/^deed/.test(b.dataset.upbuy)) { G.town = makeTown(G.town?.p, s); refresh(D.farm.intros?.[b.dataset.upbuy] ? `<span class="long"></span>Tobin: "${esc(D.farm.intros[b.dataset.upbuy])}"` : 'Tobin\'s lads get to work, and the new field is yours to build on.'); return; }
-      refresh(`Tobin builds you the ${esc(u.name.toLowerCase())}.${b.dataset.upbuy === 'enchanter' ? ' The smith can rework bonuses now, at the market.' : ''}${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.way ? ` ${D.dungeons[u.way].name} is open.` : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
+      refresh(`Tobin ${/^(Clear|Drain) /.test(u.name) ? esc(u.name.toLowerCase().replace(/^\w+/, '$&s')) : `builds you the ${esc(builtName(u))}`}.${b.dataset.upbuy === 'stamp' ? ' Try it out at the job board.' : ''}${b.dataset.upbuy === 'enchanter' ? ' The smith can rework bonuses now, at the market.' : ''}${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.way ? ` ${D.dungeons[u.way].name} is open.` : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
     }
     return; }
   if (b.dataset.htab) {

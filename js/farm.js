@@ -212,18 +212,15 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
 
 // The job clerk: takes every job on the board and cashes in what you've finished.
 // Runs after the run's claims are banked, so it's called from endRun, not runChores.
-export function clerk(s, { isOpen, cash, refresh }) {
+export function clerk(s, { isOpen, cashAll, refresh }) {
   if (!choreOn(s, 'choreclerk') || !s.upgrades?.includes('board')) return [];
   refresh(s, isOpen);
   const took = (s.bounties || []).filter(b => !b.taken);
   for (const b of took) b.taken = true;
-  const n = s.claims?.length || 0, gold = (s.claims || []).reduce((a, c) => a + (c.reward.gold || 0), 0), xp = (s.claims || []).reduce((a, c) => a + (c.reward.xp || 0), 0);
-  // Keep the level-up lines; the jobs themselves are summed up in one line.
-  const ups = [];
-  while (s.claims?.length) { const name = s.claims[0].name, line = cash(0), i = line.indexOf('. ', name.length); if (i >= 0) ups.push(line.slice(i + 2)); }
+  // The jobs are summed up in one line, and any level-ups follow.
+  const { n, paid, ups } = s.claims?.length ? cashAll() : { n: 0, paid: '', ups: [] };
   if (!took.length && !n) return [];
-  const paid = [gold && `${gold.toLocaleString('en')} gold`, xp && `${xp.toLocaleString('en')} XP`].filter(Boolean).join(' and ');
-  return [`The pigeon post ${[n && `cashed in ${n} finished job${n > 1 ? 's' : ''}${paid ? ` for ${paid}` : ''}`, took.length && `took ${took.length} new one${took.length > 1 ? 's' : ''}`].filter(Boolean).join(', and ')}.`, ...ups];
+  return [`The pigeon post ${[n && `cashed in ${n} finished job${n > 1 ? 's' : ''}${paid ? ` for ${paid}` : ''}`, took.length && `took ${took.length} new one${took.length > 1 ? 's' : ''}`].filter(Boolean).join(', and ')}.`, ...(ups.length ? [ups.join(' ')] : [])];
 }
 
 // The valet. Out of the box it only fills empty slots. Tobin's add-ons let it

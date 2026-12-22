@@ -421,6 +421,15 @@ export function cashIn(i) {
   return [`${c.name}: ${bits.join(', ')}.`, ...ups.map(u => u[0])].join(' ');
 }
 
+// Every finished job at once, paid as one lump: the Captain's stamp and the pigeon post.
+export function cashAll() {
+  const s = G.save, cs = s.claims || [], sum = k => cs.reduce((a, c) => a + (c.reward[k] || 0), 0), gold = sum('gold'), xp = sum('xp');
+  s.claims = []; s.gold += gold;
+  const ups = xp ? addXp(s, xp) : [];
+  G.stats = computeStats(s); writeSave(s);
+  return { n: cs.length, paid: [gold && `${gold.toLocaleString('en')} gold`, xp && `${xp.toLocaleString('en')} XP`].filter(Boolean).join(' and '), ups: ups.map(u => u[0]) };
+}
+
 // Where a finished job goes, and, for the run's objective, that you have to get home first.
 // How a line names someone in town: "the Guard Captain", but just "Wren".
 export const folkName = f => f.proper ? f.name : `the ${f.name}`;
@@ -2095,7 +2104,7 @@ export function endRun(kind) {
   (s.claims ||= []).push(...r.claims);
   for (const b of s.bounties || []) b.progress += r.hunt[b.uid] || 0;
   s.bounties = (s.bounties || []).filter(b => !(b.progress >= b.count || (b.taken && b.kind === 'clear' && kind === 'victory' && b.dungeon === r.dungeonId)));
-  r.townLines.push(...clerk(s, { isOpen: dungeonOpen, cash: cashIn, refresh: refreshBounties }));
+  r.townLines.push(...clerk(s, { isOpen: dungeonOpen, cashAll, refresh: refreshBounties }));
   // A full stash: Peg buys whatever's worth least (never a unique) to make room.
   const over = s.stash.length - (D.tuning.stashMax || Infinity);
   if (over > 0) {

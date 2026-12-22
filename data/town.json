@@ -1478,6 +1478,12 @@
         "cost": {"heartwood": 30, "planks": 10, "gold": 1800},
         "requires": "idle"
       },
+      "stamp": {
+        "group": "town",
+        "name": "Captain's stamp",
+        "desc": "A big wooden stamp that says DONE. It puts a Hand in all button on the job board, for when you come home to a pile of finished jobs.",
+        "cost": {"ore": 8, "gold": 500}
+      },
       "ledger": {
         "group": "town",
         "name": "Build ledger",
