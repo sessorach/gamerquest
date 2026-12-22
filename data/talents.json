@@ -1942,7 +1942,7 @@
             "per": {
               "memory": -1
             },
-            "desc": "Only your last 2 abilities count as recent, not your last 3.",
+            "desc": "Only the last ability you used counts as recent, not the last 2.",
             "milestone": true
           }
         ],

@@ -104,8 +104,8 @@ itself: each kill up close leaves the enemies around you dazed for a
 turn. The class you pair with a Mage: the Mage softens things at range,
 the Rogue steps in and finishes them.
 
-- **Passive.** Gain 4 mana whenever an enemy dies next to you, and the other enemies next to you are dazed for a turn (bosses aren't). A dazed enemy isn't paying attention, so Backstab does double on it.
-- **Backstab** (L1, 2 mana). Hit an adjacent enemy for 140% weapon damage, or double that if it isn't paying attention to you: asleep, stunned, Rooted, or busy with one of your summons.
+- **Passive.** Cutthroat gives you 4 mana when an enemy dies next to you, and dazes the others next to you for a turn (but not bosses). A dazed enemy isn't paying attention, so Backstab does double on it. Critical hits give 3 mana too, from any distance (added 2026-12-22, so it can feed a caster).
+- **Backstab** (L1, 2 mana). Hit an adjacent enemy for 160% weapon damage (140% until 2026-12-22), or double that if it isn't paying attention to you: asleep, stunned, Rooted, or busy with one of your summons.
 - **Shadowstep** (L3, 3 mana, 8-turn cooldown). Step behind an enemy up to 5 tiles away. It loses track of you until your next hit, so a Backstab does double damage.
 - **Mark for Death** (L5, 3 mana, 10-turn cooldown). Mark an enemy up to 7 tiles away for 8 turns. It takes 25% more damage from you, and if it dies while marked, Cutthroat counts it wherever it is.
 - **Fan of Knives** (L8, 5 mana, 4-turn cooldown). Throw knives at every enemy you can see within 2 tiles, for 80% weapon damage each.
@@ -186,7 +186,7 @@ Harvest and Bone Prison.
 Mana from never doing the same thing twice. It rewards a full, varied
 bar, from every class you've got in a slot.
 
-- **Passive.** Using an ability that isn't one of the last 3 you used gives you 2 mana. Abilities that cost nothing don't count.
+- **Passive.** Fresh Mind gives you 2 mana for using an ability that isn't one of the last 2 you used (3 until 2026-12-22, when the bar had long since gone from 8 slots to 5). Abilities that cost nothing don't count.
 - **Recollection** (L1, 2 mana). Hit an enemy up to 6 tiles away. It does 1 more damage for every turn since you last used it, up to 8 more.
 - **Clean Slate** (L3, 1 mana, 10-turn cooldown). Forget the abilities you've used lately, so the next ones all count as fresh. Clean Slate itself gives no Fresh Mind mana.
 - **Reprise** (L5, 4 mana, 8-turn cooldown). Your next ability costs no mana and doesn't go on cooldown.
@@ -194,7 +194,7 @@ bar, from every class you've got in a slot.
 - **Forgotten Rite** (L12, 10 mana, 12-turn cooldown). Hit every enemy you can see. It does 1 more damage for each different ability you've used on this floor, up to 10 more.
 - **Quest ability: Perfect Recall** (6 mana, 30-turn cooldown). For 6 turns, every ability you use counts as fresh. From the trial "Empty Vessel": Clear the Deepvault as an Esotericist, without drinking a Mana Potion.
 - **Ranked talents (3 ranks each):** T1 Studious (+3 max mana a rank), Obscure Lore (+1 spell damage a rank); T2 Insight (Fresh Mind gives 1 more mana a rank), Long Recall (Recollection can build up 2 more damage a rank); T3 Palimpsest (Clean Slate comes back 2 turns sooner a rank), Refrain (Reprise comes back 1 turn sooner a rank); T4 Chorus (Litany's hits do 1 more damage a rank), Mnemonic Ward (Every fresh ability also gives you 1 Guard a rank); T5 Ritualist (Forgotten Rite can build up 3 more damage a rank), Eidetic (+5% spell damage a rank); T6 Deep Mind (+4 max mana a rank), Novelty (Fresh abilities do 5% more damage a rank).
-- **Milestones:** T2 Short Memory (Only your last 2 abilities count as recent, not your last 3). T3 Encore (Reprise covers your next two abilities, not just one). T4 Antiphon (Litany hits one more time). T5 Tabula Rasa (Clean Slate also brings every recharging ability 3 turns closer). T6 Flow (A fresh ability with a cooldown comes back 1 turn sooner).
+- **Milestones:** T2 Short Memory (Only the last ability you used counts as recent, not the last 2). T3 Encore (Reprise covers your next two abilities, not just one). T4 Antiphon (Litany hits one more time). T5 Tabula Rasa (Clean Slate also brings every recharging ability 3 turns closer). T6 Flow (A fresh ability with a cooldown comes back 1 turn sooner).
 - **Capstone: The Unrepeated.** Fresh Mind gives double mana, and fresh abilities do 20% more damage.
 
 **Unlock (a full clear, with a catch).** Ilse, the Wandering Scholar's

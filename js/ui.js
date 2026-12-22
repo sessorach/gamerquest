@@ -2,7 +2,7 @@
 import { D, an, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
-import { G, DIRS, gainsFrom, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
+import { G, DIRS, gainsFrom, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, recentAbilities, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
   interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, cashAll, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
@@ -1326,7 +1326,7 @@ function guideHtml() {
       `Idle leaves one fight to you. The first time you get to the bottom of the ${D.dungeons.gate.name}, it stops when it reaches the boss's floor.`])
     + sec('Health and mana', [
       `Health doesn't come back while you stand around. Each flight of stairs gives back ${pct(T.stairsHeal)} of your Health and ${pct(T.stairsMana)} of your mana, the Pilgrim's shrine fills both, and the rest comes from potions, heals and a few talents.`,
-      `Engine classes make mana. A Warrior gets it from being hit, a Rogue from killing things up close, and an Esotericist from using abilities it hasn't used lately. Staves and a few abilities give a little too. Waiting never does.`,
+      `Engine classes make mana. A Warrior gets it from being hit, a Rogue from kills up close and critical hits, and an Esotericist from using abilities it hasn't used lately. Staves and a few abilities give a little too. Waiting never does.`,
       `Guard takes hits before your Health does.`])
     + sec('Fighting', [
       `Armor knocks a share off every hit you take, up to ${pct(T.armorCap)}, and less against monsters above your level. Every hit does at least 1.`,
@@ -2387,7 +2387,7 @@ function statusMore(r) {
     r.reprise > 0 && `<span class="status mind">Reprise${r.reprise > 1 ? ` ×${r.reprise}` : ''}</span>`,
     r.perfect && `<span class="status mind">Perfect Recall ${r.perfect.turns - 1}</span>`,
     r.traps?.length && `<span class="status regen">Traps ${r.traps.length}</span>`,
-    G.stats.freshMind && r.recent?.length && `<span class="status mind" title="Using any of these again gives no Fresh Mind mana">Recent: ${r.recent.map(id => esc(named(id))).join(', ')}</span>`,
+    G.stats.freshMind && recentAbilities().length && `<span class="status mind" title="Using any of these again gives no Fresh Mind mana">Recent: ${recentAbilities().map(id => esc(named(id))).join(', ')}</span>`,
   ].filter(Boolean).join('');
 }
 // The Auto row over the ability bar: the Auto button, then quick toggles for
@@ -3567,7 +3567,11 @@ function autoAbsHtml() {
     ${list.includes(a.id) && can('autocond') ? `<br><button class="linkish small ${conds[a.id] && Object.values(conds[a.id]).some(Boolean) ? 'set' : ''}" data-abwhen="${esc(a.id)}">When: ${esc(when(a))}</button>` : ''}</span>
     ${i >= 0 ? `<button class="chip" data-abup="${esc(a.id)}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} up">↑</button><button class="chip" data-abdown="${esc(a.id)}" ${i === used.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} down">↓</button>` : ''}
     <button class="chip ${list.includes(a.id) ? 'on' : ''}" data-abtoggle="${esc(a.id)}">${list.includes(a.id) ? 'On' : 'Off'}</button></div>${list.includes(a.id) && whenOpen === a.id ? condRow(a) : ''}`;
+  // Where Auto bends your order for a class (see autoAbilityPick).
+  const bends = [st.falter && 'With a Rogue, it finishes off an enemy next to you before it heals, because the kill dazes the others.',
+    st.freshMind && "With an Esotericist, it goes for attacks you haven't used lately before the ones you have. Heals keep their place."].filter(Boolean);
   return `<p class="muted small">Auto works down the abilities that are on and uses the first one that's ready with a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. Tap When under any of them to add conditions. Health under 50% is a common one, or no enemies in sight for a heal you'd rather save for between fights. Auto skips the ability unless every condition holds. It only uses what's on your bar, moves like Blink aren't listed, and this list belongs to this character alone.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now, so switch them on in the Menu first.'}</p>
+    ${bends.map(t => `<p class="muted small">${t}</p>`).join('')}
     <h3>On your bar</h3>
     ${used.map((a, i) => row(a, i)).join('')}${used.length && barOff.length ? '<div class="abgap"></div>' : ''}${barOff.map(a => row(a, -1)).join('')}
     ${barIds.length ? '' : '<p class="muted small">Nothing on your bar yet.</p>'}

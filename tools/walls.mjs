@@ -1,4 +1,4 @@
-// Which builds does each dungeon stop? Six kinds of build, each with gear and talents to suit it,
+// Which builds does each dungeon stop? Nine kinds of build, each with gear and talents to suit it,
 // play every late dungeon on Idle at the top of its level range. A good set of dungeons has no
 // build that clears them all, and no dungeon that nothing clears.
 //
@@ -30,6 +30,13 @@ export const BUILDS = {
     talents: { mage: 'focus deepreserves arcanemind studious wellspring attunement volatile resonance', priest: PRIEST }, points: { mage: 18, priest: 15 } },
   archer: { name: 'A bow', classes: ['ranger', 'warrior', 'paladin'], early: ['warrior', 'druid', 'priest'], bar: ['layonhands', 'bloodlust', 'warcry', 'aimed', 'breath'], barEarly: ['mend', 'blessing', 'entangle', 'callwolf', 'breath'], weapon: ['bow'], want: melee,
     talents: { ranger: 'steadyhand eagleeye leathers longshot barbed deadlyaim predator bodkin keenedge fieldcraft', paladin: 'fortitude righteous mercy deepwell devotion benevolence unyielding', priest: PRIEST, warrior: 'thickskin heavyblows battlerhythm ironskin weaponmaster secondwind' }, points: { ranger: 18, warrior: 15, priest: 15 } },
+  // The other two engines: a Rogue on its own blades, a Rogue's crits feeding a Mage, and an Esotericist's variety.
+  knives: { name: 'Two blades, no shield', classes: ['rogue', 'paladin', 'priest'], early: ['rogue', 'druid', 'priest'], bar: ['mend', 'shadowstep', 'execute', 'backstab', 'breath'], weapon: ['shortsword', 'axe', 'mace'], offhand: ['shortsword', 'axe', 'mace'], want: { ...melee, armor: 9 },
+    talents: { rogue: 'sharpedges opportunist ruthless keenblades exposed deepcuts nimble exploit serrated', priest: PRIEST }, points: { rogue: 18, priest: 15 } },
+  nightblade: { name: 'Spells that crit', classes: ['mage', 'rogue', 'priest'], bar: ['mend', 'spree', 'arcaneblast', 'missile', 'breath'], weapon: ['staff'], want: cast,
+    talents: { mage: 'focus deepreserves arcanemind studious wellspring attunement volatile resonance', rogue: 'sharpedges opportunist nimble keenblades', priest: PRIEST }, points: { mage: 15, rogue: 6, priest: 12 } },
+  scholar: { name: 'Never the same spell twice', classes: ['mage', 'esotericist', 'priest'], bar: ['mend', 'litany', 'missile', 'recollection', 'breath'], weapon: ['staff'], want: cast,
+    talents: { mage: 'focus deepreserves arcanemind studious wellspring attunement volatile resonance', esotericist: 'insight studious obscurelore mnemonic eidetic novelty chorus cantor', priest: PRIEST }, points: { mage: 12, esotericist: 12, priest: 9 } },
   summoner: { name: 'Something else does the fighting', classes: ['necromancer', 'warrior', 'priest'], early: ['mage', 'druid', 'priest'], bar: ['mend', 'raise', 'explode', 'bonespear', 'breath'], barEarly: ['mend', 'callwolf', 'guardian_treant', 'missile', 'breath'], weapon: ['staff'], want: cast,
     talents: { necromancer: 'darkpact gravedust sturdybones soulharvest sharpbones splinter bonewall deathly unliving', druid: 'barkhide wildheart packhealth sharpfangs quickcall calloused', priest: PRIEST, mage: 'focus deepreserves arcanemind studious' }, points: { necromancer: 18, druid: 9, priest: 15, mage: 6 } },
 };
@@ -49,9 +56,9 @@ export function character(id, dungeon, lvl, n = 0) {
   seed = 1000 + 7919 * n; Math.random = rolled;
   const worth = it => Object.entries(gear.itemStats ? gear.itemStats(it) : it.stats || {}).reduce((t, [k, v]) => t + (b.want[k] || 0) * v, 0) + (it.damage ? (it.damage[0] + it.damage[1]) / 2 * (b.want.damage / 3) : 0);
   for (const slot of gear.equipSlots()) {
-    if (slot === 'offhand') continue; // every one of these is a two-handed build
-    let best = null;
-    for (let i = 0; i < +(E.GEAR || 8); i++) { let it; do it = gear.makeItem(Math.max(1, lvl - 3), 'magic', 0, slot === 'ring2' ? 'ring' : slot); while (slot === 'weapon' && !b.weapon.includes(it.base)); if (it.rarity !== 'unique' && (!best || worth(it) > worth(best))) best = it; }
+    if (slot === 'offhand' && !b.offhand) continue; // most of these are two-handed builds
+    let best = null; const bases = slot === 'weapon' ? b.weapon : slot === 'offhand' ? b.offhand : null, kind = slot === 'ring2' ? 'ring' : slot === 'offhand' && !['buckler', 'tome'].includes(b.offhand[0]) ? 'weapon' : slot;
+    for (let i = 0; i < +(E.GEAR || 8); i++) { let it; do it = gear.makeItem(Math.max(1, lvl - 3), 'magic', 0, kind); while (bases && !bases.includes(it.base)); if (it.rarity !== 'unique' && (!best || worth(it) > worth(best))) best = it; }
     if (best) s.equip[slot] = best;
   }
   Math.random = real;

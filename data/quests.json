@@ -126,7 +126,7 @@
     "text": "Clear the Hollow Gate as a Necromancer, with at least three of your summons standing when the Patron falls.",
     "goal": { "type": "clear", "dungeon": "gate", "bossAllies": 3 }, "reward": { "capstone": "necromancer", "xp": 3000 } },
   "esocap": { "name": "The Esotericist's Capstone", "source": "folk", "needsUpgrade": "observatory3", "needs": { "class": "esotericist" },
-    "text": "Clear the Hollow Gate as a Esotericist, without using the same ability twice in a row.",
+    "text": "Clear the Hollow Gate as an Esotericist, without using the same ability twice in a row.",
     "goal": { "type": "clear", "dungeon": "gate", "noRepeat": true }, "reward": { "capstone": "esotericist", "xp": 3000 } },
   "rangercap": { "name": "The Ranger's Capstone", "source": "folk", "needsUpgrade": "kennel3", "needs": { "class": "ranger" },
     "text": "Clear the Hollow Gate as a Ranger, and be at least 3 tiles from the Patron when it falls.",

@@ -3440,7 +3440,14 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **Five levels over is the other way through.** Every wrong build we tried clears its wall 64-100% of the time five levels up.
 - **Battle Rhythm trimmed.** The designer: the extra mana on hit "seems kinda busted". It adds to every other hit now, not all of them.
   The passive stays at 2 mana a hit: getting swarmed is meant to refill a Warrior.
-- **The Warrior is still far ahead as an engine,** and it's the passive that does it. The Rogue and the Esotericist can't fill in for it in the late
-  dungeons (3-48% clears where the Warrior gets 58-72%). Still to be settled with the designer: lift those two (what I'd do), or
-  cut the passive to 1 mana a hit. Numbers are in BALANCE_BASELINE.md.
+- **The Rogue and the Esotericist get lifted, the Warrior stays put.** The Warrior is well ahead as an engine, and it's the passive that does it.
+  The designer's pick: "yeah buff the rogue and esotericist". The Warrior keeps 2 mana a hit.
+  - **Rogue:** critical hits give 3 mana from any distance (mana back on a crit was always meant to be the Rogue's), and Backstab does 160%.
+    Kills still have to be next to you to pay, so it isn't mana per kill stapled to a class, and it still has nothing to stay alive with.
+  - **Esotericist:** it remembers two abilities, not three. The bar was cut from 8 to 5 after it was designed, and with a heal and
+    Catch Breath on there, that left too few buttons to stay fresh.
+  - **Auto bends your order for these two,** and says so on its page. A Rogue finishes something off before it heals. An Esotericist goes for what
+    it hasn't used lately. Both classes only work if you play them that way, and a list from top to bottom can't.
+  - Built around, each engine now does about as well as the Warrior: 36% against 40% up close, 83% and 86% against 79% with a Mage. They don't drop into a
+    build made for a Warrior, and a Rogue with a Necromancer is still the weak pairing. Numbers are in BALANCE_BASELINE.md.
 - **The Ranger is the thrifty one,** as settled in 2026-12-06, so Aimed Shot costs 2 mana.

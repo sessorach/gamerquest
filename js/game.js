@@ -93,8 +93,8 @@ export function computeStats(s) {
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, manaOnSpellHit: 0, spellAll: 0,
     wardOnHurt: 0, potionPower: 0, burningPct: 0, rootedPct: 0, healing: 0, spellPct: 0, fireHit: 0, manaOnKill: 0, abilities: [],
-    // The newer classes' passives: Cutthroat, Overflow, Gravecaller, Fresh Mind and Steady Aim.
-    cutthroat: 0, falter: 0, overflow: 0, gravecaller: 0, freshMind: 0, farPct: 0,
+    // The newer classes' passives: Cutthroat (and the Rogue's mana for a critical hit), Overflow, Gravecaller, Fresh Mind and Steady Aim.
+    cutthroat: 0, critMana: 0, falter: 0, overflow: 0, gravecaller: 0, freshMind: 0, farPct: 0,
     range: D.gear.bases[s.equip?.weapon?.base]?.range || 0 }; // a bow's reach for basic attacks
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
@@ -144,7 +144,6 @@ export function computeStats(s) {
     if (a.id === 'bandage') a.heal = Math.round(a.heal * P(charL));
     talentAbility(a, tal);
     if (a.healPct) a.heal = Math.round(st.maxHp * a.healPct / 100); // Lay on Hands: a share of your max Health
-    if (a.litany != null) a.memory = memorySize(tal); // Litany counts what the Esotericist remembers
     a.desc = abilityDesc(a);
   }
   st.armor = Math.floor(armor);
@@ -216,8 +215,10 @@ function talentAbility(a, tal) {
   if (a.id === 'callwolf' && tal.twoWolves) a.desc = a.desc.replace('A wolf comes', 'Two wolves come').replace(' of it, and anything it bites, go after it', ' of them, and anything they bite, go after them').replace("It's as strong", "They're as strong");
 }
 
-// The Esotericist's memory: how many of your last abilities count as recent (Short Memory makes it 2).
-export const memorySize = (t = G.stats?.tal || {}) => 3 + (t.memory || 0);
+// The Esotericist's memory: how many of your last abilities count as recent. Two, so that three buttons in
+// turn are always fresh on a bar of five (Short Memory makes it 1). recentAbilities() is which ones those are.
+export const memorySize = (t = G.stats?.tal || {}) => 2 + (t.memory || 0);
+export const recentAbilities = () => (R().recent || []).slice(-memorySize());
 
 // An ability's description with its numbers filled in: {range}, {heal} and the
 // like are read from the ability, and {more} is how much harder than a normal hit.
@@ -292,7 +293,9 @@ const ring = (at, radius, color) => R().fx.push({ ring: radius, at: { x: at.x, y
 const beam = (from, to, color) => R().fx.push({ beam: color, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t0: 0, beat: R().beat });
 
 // Mana gained during one turn is shown once, at the end of the turn, as one number.
-function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana, r.mana + Math.round(n)); r.manaThisTurn += r.mana - before; }
+// While an ability goes off, its cost (r.owed) hasn't come out yet. It counts as spent, or what a kill
+// gives you from full mana would be lost.
+function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana + (r.owed || 0), r.mana + Math.round(n)); r.manaThisTurn += r.mana - before; }
 // Potions: what you own splits into what you carry (up to the cap for each kind)
 // and what stays at home in the cottage. Deep Pockets' free ones come on top.
 // Peg buys back any potions past the ones you carry. (Always for less than she sells them.)
@@ -944,6 +947,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (r.sureCrit) { crit = true; r.sureCrit = false; } // Assassin: the first hit after a Shadowstep
   if (far && tal().deadeye && (r.farHits = (r.farHits || 0) + 1) % 3 === 0) crit = true; // Deadeye: every third far hit
   if (crit) d = Math.round(d * D.tuning.critMult * (1 + (G.stats.critDmg || 0)));
+  if (crit) gainMana(G.stats.critMana); // the Rogue's other half: a critical hit pays, from any distance
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
   if (m.root && G.stats.rootedPct) d = Math.round(d * (1 + G.stats.rootedPct)); // the Druid's Rootbound
   const raw = d;
@@ -1268,11 +1272,22 @@ export function autoAbilityPick(ids, conds = {}) {
   // With enemies about, only so many turns in a row on heals and the like before it has to fight
   // (autoChoice counts them). Else a heal your mana keeps up with would go on for ever.
   const spent = (r.selfRun || 0) >= (r.hp < st.maxHp / 2 ? 3 : 1);
+  // Shadowstep lands you behind its target, so it's for something on its own: never into the middle of a pack.
+  const lone = m => { const s = behind(m); return !!s && foes.filter(o => o !== m && cheb(o, s) <= 2).length <= 1; };
   const foes = r.monsters.filter(vis), near = d => foes.filter(m => Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= d);
-  for (const id of ids || []) {
-    const a = st.abilities.find(x => x.id === id);
-    if (!a || a.locked || r.cds[a.id] > 0 || r.kcds[a.id] > 0 || !affordable(a)) continue;
-    if (!autoCondsOk(conds[id], foes.length) || (quiet(a) && foes.length && spent)) continue;
+  // What an ability up close can hit, and whether it'd be the end of it.
+  const beside = a => DIRS.map(d => ({ d, m: abilityPath(a, d).target })).filter(o => o.m && (!a.execute || o.m.hp <= o.m.def.hp * a.execute / 100));
+  const dies = (a, m) => avgWeapon(st) * a.power * (a.unaware && unaware(m) ? a.unaware : 1) * (1 - (m.def.plate || 0)) - (m.def.armor || 0) >= m.hp;
+  const ready = a => a && !a.locked && !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && affordable(a) && autoCondsOk(conds[a.id], foes.length);
+  let list = (ids || []).map(id => st.abilities.find(x => x.id === id)).filter(Boolean);
+  // Two classes play differently enough that your order bends for them. An Esotericist lives on variety, so
+  // attacks it's used lately wait behind the ones it hasn't (heals and Guard keep their place). A Rogue's kill
+  // dazes everything else next to it, which is worth more than a heal, so finishing something off comes first.
+  if (st.freshMind) { const stale = a => a.mana > 0 && !quiet(a) && !isFresh(a); list = [...list.filter(a => !stale(a)), ...list.filter(stale)]; }
+  const finish = st.falter && list.find(a => a.shape === 'melee' && a.power && ready(a) && beside(a).some(o => dies(a, o.m)));
+  if (finish) list = [finish, ...list.filter(a => a !== finish)];
+  for (const a of list) {
+    if (!ready(a) || (quiet(a) && foes.length && spent)) continue;
     // Blood Price: pay Health only in a fight, never below half, and never for a heal
     // (paying Health to get it back would go round forever).
     if (r.mana < a.mana && (a.heal || !foes.length || r.hp - Math.ceil(a.mana - r.mana) * (tal().bloodPrice || 0) < st.maxHp / 2)) continue;
@@ -1281,11 +1296,15 @@ export function autoAbilityPick(ids, conds = {}) {
         // A root on its own (Entangle) holds back the second enemy coming, never the nearest: that one you fight.
         const nearest = foes.slice().sort((m, n) => cheb(m, r.p) - cheb(n, r.p))[0], rootOnly = a.root && !a.damage && !a.power;
         const t = targetsFor(a).filter(m => (!rootOnly || (foes.length >= 2 && m !== nearest && !m.root && cheb(m, r.p) > 1))
-          && (!a.mark || !m.mark) && (a.shape !== 'step' || cheb(m, r.p) >= 2))[0]; // a mark on something unmarked; Shadowstep to close a gap
+          && (!a.mark || !m.mark) && (a.shape !== 'step' || (cheb(m, r.p) >= 2 && lone(m))))[0]; // a mark on something unmarked; Shadowstep to close a gap
         if (t) return { a, dir: t }; break; }
-      case 'melee': case 'charge': case 'pierce':
-        for (const d of DIRS) { const t = abilityPath(a, d).target; if (t && (!a.execute || t.hp <= t.def.hp * a.execute / 100)) return { a, dir: d }; }
-        break;
+      case 'melee': case 'charge': case 'pierce': {
+        const at1 = beside(a);
+        // A Rogue goes for something it'll finish off (that's what feeds it), then for a Backstab whatever isn't looking, then the weakest.
+        if ((a.unaware || st.cutthroat) && at1.length > 1)
+          at1.sort((o, p) => dies(a, p.m) - dies(a, o.m) || (a.unaware ? unaware(p.m) - unaware(o.m) : 0) || o.m.hp - p.m.hp);
+        if (at1.length) return { a, dir: at1[0].d };
+        break; }
       case 'corpse': // Raise Dead up to its limit; Corpse Explosion where enemies stand around a corpse
         if (foes.length && corpsePick(a) && (!a.summon || (r.allies || []).filter(x => x.from === a.id).length < (a.summon.max || 1))) return { a };
         break;
@@ -1301,7 +1320,10 @@ export function autoAbilityPick(ids, conds = {}) {
         else if (a.divine) { if (r.hp < st.maxHp / 2 && near(1).length) return { a }; } // Divine Shield when it's going badly
         else if (a.army) { if (foes.length && corpsesFor({ range: D.tuning.viewRadius }).length >= 2) return { a }; }
         else if (a.forget) { if (foes.length && (r.recent || []).length >= 2) return { a }; }
-        else if (a.aura || a.spree || a.perfect || a.reprise) { if (foes.length && !r[a.aura ? 'aura' : a.spree ? 'spree' : a.perfect ? 'perfect' : 'reprise']) return { a }; }
+        else if (a.spree) { // Killing Spree for a pack, a boss or an elite, and only with mana left over for an attack
+          const next = Math.min(...list.filter(b => b.mana > 0 && (b.damage || b.power)).map(b => b.mana));
+          if (!r.spree && (foes.length >= 2 || foes.some(m => m.def.boss || m.def.elite)) && (next === Infinity || r.mana - a.mana >= next)) return { a }; }
+        else if (a.aura || a.perfect || a.reprise) { if (foes.length && !r[a.aura ? 'aura' : a.perfect ? 'perfect' : 'reprise']) return { a }; }
         else if (foes.length) return { a }; // Guard, Brace, Renew, Guardian Spirit and the like: once a fight's on
         break;
       case 'shout': case 'around': case 'nova': case 'ground':
@@ -1328,7 +1350,7 @@ export function affordable(a) {
   return !short || (blood > 0 && r.hp - blood >= 1);
 }
 // The Esotericist: an ability you haven't used lately (not one of your last few) is fresh.
-export const isFresh = a => !(R().recent || []).includes(a.id) || R().perfect?.turns > 0;
+export const isFresh = a => !recentAbilities().includes(a.id) || R().perfect?.turns > 0;
 
 // ---- the newer classes' helpers ----
 const freeTile = (x, y) => walkable(x, y) && !monAt(x, y) && !allyAt(x, y) && !(x === R().p.x && y === R().p.y);
@@ -1385,7 +1407,8 @@ function markIt(m, mk) {
   log(`${The(m)} is marked for death.`);
 }
 
-export function useAbility(a, dir) {
+export function useAbility(a, dir) { const ok = castAbility(a, dir); if (G.run) G.run.owed = 0; return ok; }
+function castAbility(a, dir) {
   const r = R();
   let aim = null;
   if (aimed(a) && dir) aim = Array.isArray(dir) ? targetToward(a, dir) : targetsFor(a).includes(dir) ? dir : null;
@@ -1404,6 +1427,7 @@ export function useAbility(a, dir) {
   if (a.toggle && r[a.toggle]) { r[a.toggle] = null; log(`You lower your ${a.name}.`); emit(null, 'shield down', '#7fa8ff'); return endTurn(); }
   if (!affordable(a)) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
   const fresh = isFresh(a);
+  r.owed = cost;
   const fx = { stun: a.stun, burn: a.burn, guard: a.guard, drain: a.drain, root: a.root, unaware: a.unaware, ignoreArmor: a.ignoreArmor, bonus: G.stats.spellAll, ability: true }, kills0 = r.kills;
   // The Esotericist: Novelty and The Unrepeated make a fresh ability hit harder; Recollection and Forgotten Rite build up.
   if (fresh && (tal().freshPct || tal().unrepeated)) fx.mult = 1 + (tal().freshPct || 0) + (tal().unrepeated ? 0.2 : 0);
@@ -1588,13 +1612,13 @@ export function useAbility(a, dir) {
     else if (!a.damage && !a.power) { ignite(target, burnWith(fx)); wake(target); emit(target, 'burning', '#ff8a3a'); log(`${The(target)} catches fire.`); }
     else {
       // Litany hits once for each different ability you remember using (and once more with Antiphon).
-      const n = a.litany != null ? Math.max(1, new Set(r.recent || []).size) + a.litany : 1;
+      const n = a.litany != null ? Math.max(1, new Set((r.recent || []).slice(-a.memory)).size) + a.litany : 1;
       for (let i = 0; i < n && r.monsters.includes(target); i++) { if (i) { r.beat++; shot(a.anim || 'magic', r.p, target); } strike(target, a.power, a.damage, fx); }
     }
     done = true;
   }
   if (!done) return false;
-  r.mana = Math.max(0, r.mana - cost);
+  r.mana = Math.max(0, r.mana - cost); r.owed = 0;
   if (short) { r.hp -= blood; emit(null, `-${blood}`, '#ff5a4a', 'hurt'); log(`${a.name} costs you ${blood} Health.`); }
   if (r.refund) { gainMana(r.refund); r.refund = 0; }
   if (executed && cost) { gainMana(cost); log(`${a.name}: the mana comes back.`, 'good'); }
@@ -1607,8 +1631,9 @@ export function useAbility(a, dir) {
     const cap = Math.round(G.stats.maxHp / 4);
     if (tal().freshWard && r.ward < cap) { r.ward = Math.min(cap, r.ward + guardOf(tal().freshWard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   }
-  // What you've used: the last few (memory), the last one (the Spire trial), this floor's, and when (Recollection).
-  if (!a.forget) { r.recent = [...(r.recent || []), a.id].slice(-memorySize()); }
+  // What you've used: the last three (Litany looks back that far, Fresh Mind less), the last one (the Spire trial),
+  // this floor's, and when (Recollection).
+  if (!a.forget) { r.recent = [...(r.recent || []), a.id].slice(-3); }
   if (r.lastAbility === a.id) r.repeated = true;
   r.lastAbility = a.id;
   if (!(r.floorUsed ||= []).includes(a.id)) r.floorUsed.push(a.id);

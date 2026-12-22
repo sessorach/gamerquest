@@ -174,6 +174,12 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The Rogue makes more mana.** A critical hit gives 3 now, from any distance, so it can keep a Mage or a Pyromancer going as well as fight up close. Backstab does 160% weapon damage, up from 140%.
+- **The Esotericist is easier to keep going.** Only the last 2 abilities you used count as recent, down from 3, so any three in turn always pay.
+- **Auto knows how to play them both.** With a Rogue, it finishes off an enemy next to you before it heals, because the kill dazes the others, and it doesn't Shadowstep into the middle of a pack. With an Esotericist, it goes for attacks you haven't used lately.
+- **A kill from full mana isn't wasted.** What it gives you goes toward the ability you just used.
+- **Idle doesn't get stuck across a chasm.** With a job to hand in and an enemy in sight that it couldn't get to, it could walk back and forth for ever.
+- **The Auto abilities list fits on a phone.** Every ability is on one row, not stacked up five lines tall.
 - **Battle Rhythm gives less mana.** The Warrior's talent added up to 3 mana to every hit you took. In a crowd that could be 10 to 18 mana a turn, more than you could spend. Now it adds to every other hit. The Warrior still gets 2 mana from each one without it.
 - **The last six dungeons are each hard in their own way.** The Bastion's knights shrug off weapons, the Fen's dead curse your healing, the Spire's casters blink away from you, Frostfang is one wolf pack after another, the Deepvault has a few enormous guards, and the Hollow Gate has some of everything. The dungeon list says what you're up against. No one build clears them all, so it pays to try your other classes. XP, gold, gear and supplies for a clear are about what they were.
 - **The Ranger's Aimed Shot is stronger and cheaper:** 180% weapon damage, up from 150%, for 2 mana instead of 3, and armor doesn't slow it down. It was a good bit behind the Mage's Magic Missile at the same cost.

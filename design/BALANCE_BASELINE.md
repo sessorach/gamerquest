@@ -840,21 +840,23 @@ the gear they had on leaving that dungeon (arriving, for the Gate). Biscuit's ar
 
 ## Late dungeons as walls (2026-12-22)
 
-`node tools/walls.mjs` runs six builds, each with gear and talents that suit it, on Idle at the top of a dungeon's level range. Clears out of
-16 runs. Bold is where a build gets stopped.
+`node tools/walls.mjs` runs nine builds, each with gear and talents that suit it, on Idle at the top of a dungeon's level range. Clears out of
+32 runs. Bold is where a build gets stopped.
 
-| dungeon | its trick | grinder (Iron Strike) | brawler (Cleave) | blaster (Pyromancer) | sniper (Mage) | archer (bow) | summoner |
-|---|---|---|---|---|---|---|---|
-| Ashen Bastion (62) | knights lose 65% of weapon damage to plate | **13%** | 63% | 100% | 100% | 100% | 50% |
-| Sallow Fen (72) | Cursed: healing does 70% less for 6 turns | 63% | **25%** | **6%** | 75% | 100% | 100% |
-| Galecrown Spire (80) | casters blink 3-4 tiles off, every 5 turns | **25%** | **31%** | 94% | 88% | 100% | 88% |
-| Frostfang Pass (87) | packs of 7 small wolves, 1,650 kills a run | 44% | 38% | 81% | **31%** | 100% | 88% |
-| The Deepvault (95) | 40% as many, 2.3x Health, heal 8% a turn | 38% | 56% | 88% | 94% | 44% | 44% |
-| The Hollow Gate (100) | some of each, by floor | **0%** | **6%** | 75% | 81% | 81% | 88% |
+| dungeon | its trick | grinder (Iron Strike) | brawler (Cleave) | knives (Rogue) | blaster (Pyromancer) | sniper (Mage) | nightblade (Mage, Rogue) | scholar (Mage, Esotericist) | archer (bow) | summoner |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Ashen Bastion (62) | knights lose 65% of weapon damage to plate | **13%** | 60% | **32%** | 100% | 97% | 100% | 100% | 100% | 38% |
+| Sallow Fen (72) | Cursed: healing does 70% less for 6 turns | 81% | 41% | 54% | **6%** | 79% | 100% | 100% | 100% | 100% |
+| Galecrown Spire (80) | casters blink 3-4 tiles off, every 5 turns | 41% | **7%** | 54% | 91% | 91% | 72% | 91% | 100% | 94% |
+| Frostfang Pass (87) | packs of 7 small wolves, 1,650 kills a run | 41% | 56% | **6%** | 85% | 38% | 97% | 57% | 97% | 79% |
+| The Deepvault (95) | 40% as many, 2.3x Health, heal 8% a turn | 56% | 56% | 63% | 81% | 79% | **32%** | 79% | 44% | **28%** |
+| The Hollow Gate (100) | some of each, by floor | **10%** | **16%** | **7%** | 79% | 94% | 100% | 91% | 91% | 97% |
+| average | | 40% | 39% | 36% | 73% | 79% | 83% | 86% | 89% | 73% |
 
-The grinder, brawler and archer were measured again after Battle Rhythm was trimmed (below). At 16 runs, a number can be 10 to 12 points off.
-Before any of this, the same builds cleared 63-100% nearly everywhere (Frostfang was the exception, at 13-88%). The archer and summoner use a
-Warrior/Druid/Priest and a Mage/Druid/Priest until the Ranger and Necromancer are unlocked.
+This is after Battle Rhythm was trimmed and the Rogue and Esotericist were lifted (both below). Two rounds of 16 runs came out up to 25 points
+apart, so don't read much into anything smaller from one round. Before the dungeons were turned into walls, the first six kinds of build cleared
+63-100% nearly everywhere (Frostfang was the exception, at 13-88%). The archer and summoner use a Warrior/Druid/Priest and a Mage/Druid/Priest until
+the Ranger and Necromancer are unlocked. The scholar can't be had before Frostfang.
 
 - **Five levels up:** grinder 86% in the Bastion and 64% in the Spire, brawler 71% in the Spire, and 100% for blaster in the Fen, sniper and grinder in Frostfang, and
   summoner and grinder in the Deepvault.
@@ -863,7 +865,8 @@ Warrior/Druid/Priest and a Mage/Druid/Priest until the Ranger and Necromancer ar
   Warrior/Priest/Pyromancer still clears Frostfang every time.
 - **What a clear pays** (nobody can be hurt, 10 to 24 runs, against before): XP 95-105%, supplies 84-108%, gold 80-109%, gear 87-106%. The low ones are
   all the Spire over 10 runs. Over 24 runs, before the last tuning, it had XP 99%, supplies 93%, gold 95% and gear 103%.
-- One run in about 2,000 never finished (a Mage in the Hollow Gate). It hasn't happened again in several hundred more tries at the same fight. `tools/idlerun.mjs` now prints the last few turns when a run gets stuck.
+- One run in about 2,000 never finished. Found and fixed: with an errand left on the floor and an awake enemy across a chasm, Idle skipped the errand wherever it
+  could see the enemy and turned back for it wherever it couldn't, two tiles apart, for ever. About 5,000 runs since, and none stuck. `tools/idlerun.mjs` prints the last few turns if one ever does.
 
 **Who carries whom.** The same builds with the Warrior or the Priest swapped for another class, with that class's own abilities on the bar and its own
 talents, 8 runs each, averaged over the builds that use them:
@@ -884,6 +887,8 @@ talents, 8 runs each, averaged over the builds that use them:
 | Necromancer (and Bandage) | 82% | 60% | 13% |
 | Druid (and Bandage) | 78% | 50% | 8% |
 
+(The Rogue and the Esotericist were lifted after this. See below.)
+
 The Priest is one good choice of several. The Warrior isn't: three of the five builds hardly use a Warrior ability, and still fall apart
 without the class, because its passive (mana when you're hit) pays for everyone else's.
 
@@ -902,3 +907,34 @@ without the class, because its passive (mana when you're hit) pays for everyone 
 - Early on it makes little difference. Eight characters idling from the Warren to the end of the Underways took 21 runs each instead of 19.
 - The archer leaned on it, and fell to 13% in both the Deepvault and the Hollow Gate. That's why Aimed Shot costs 2 mana now. At 95 it does 114 for 2 mana, against 92 for 3 from Magic Missile, both with full talents. The Ranger is meant to be the thrifty one, but keep an eye on it: this build clears four of the six every time.
 - **The passive is where the strength is,** not the talent. The five Warrior builds, in the Bastion, Spire and Deepvault: 72/60/58% as they are, 38/30/28% with 1 mana a hit instead of 2, and 10/0/5% with none. Taking away the Warrior's extra Health and armor changes nothing.
+
+**The Rogue and the Esotericist (2026-12-22).** The designer: "yeah buff the rogue and esotericist". The Rogue's critical hits give 3 mana from any
+distance and Backstab does 160% (it was 140%). The Esotericist remembers 2 abilities, not 3. A kill from full mana isn't wasted, for anyone. Auto finishes
+something off before it heals with a Rogue, stays out of packs with Shadowstep, and goes for fresh attacks first with an Esotericist.
+
+Over the six late dungeons, with gear and talents to suit:
+
+| build | before | after | the Warrior's version |
+|---|---|---|---|
+| Rogue, two blades | 7% | 36% | grinder 40%, brawler 39% |
+| Mage and Rogue | 76% | 83% | sniper 79% |
+| Mage and Esotericist | 80% | 86% | sniper 79% |
+
+The same three partners with each engine, 72 runs a number:
+
+| partner | Rogue, before | after | Esotericist, before | after | Warrior |
+|---|---|---|---|---|---|
+| Mage | 76% | 81% | 90% | 86% | 89% |
+| Pyromancer | 47% | 57% | 67% | 90% | 84% |
+| Necromancer | 26% | 43% | 57% | 58% | 74% |
+
+- **The melee Rogue used to die with a full mana bar.** Auto went down the list from the top, so it stood in a pack healing, or used Shadowstep to get into one.
+  Killing something dazes the rest for a turn, which beats a heal. That order is most of the gain. It still has walls: Frostfang and the Hollow Gate (6% each).
+- **The Esotericist was running dry.** With a Pyromancer or a Necromancer it was hurt and couldn't afford a heal a quarter to half of the time. Now it never is, so what stops it is Health.
+- **They still don't drop into a build made for a Warrior.** The first table above again, with the Rogue (38/4/17%) and the Esotericist (70/13/10%) after all this,
+  against 67/67/57% for the Warrior in the same 6 runs. Build around them and they're level.
+- **Critical hits aren't the next Battle Rhythm.** At 1, 2 or 3 mana each, a Rogue spends the same share of a fight at full mana: 12-17% with a Pyromancer, 33-34% with a Mage. The most
+  from one turn was 45, an Arcane Blast on a wolf pack during Killing Spree, and that was 48 before.
+- **What made no difference:** Backstab at 180%, a daze that lasts longer or reaches further, 6 mana for a kill or 4 for a critical hit, Fresh Mind at 3 mana. Kills counting from
+  2 tiles away was a bit better, but that's mana per kill, which the Rogue isn't meant to be.
+- **Early on:** the two-blade Rogue clears the Underways 100% and Cinderdeep 70% of the time at the top of their levels (10 runs each).

@@ -63,7 +63,10 @@ export function autoStep(idle) {
     // Every monster in view is a goal, so none of them is in the way of another.
     path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y), from, foes.map(o => [o.x, o.y]));
     if (path?.length) { const [x, y] = path.at(-1); r.lastFoe = { x, y, floor: r.floor }; }
-  } else if (!path?.length) {
+  }
+  // Nothing to fight, or only something you can't get to (seen across a chasm, say). The second
+  // counts too: skipping the errands there and not a step later had Idle walking back and forth for ever.
+  if (!path?.length) {
     // Quest errands on this floor come before exploring on, and so before the stairs:
     // hand what you've found to whoever's waiting on it (their '?'), pray at the
     // Pilgrim's shrine, and meet anyone with a quest to give. Walking into someone
