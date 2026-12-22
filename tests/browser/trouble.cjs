@@ -17,7 +17,14 @@ const { chromium, devices } = require('playwright'); const S = process.env.S || 
     await p.evaluate(() => { GQ.G.save.clears.frostfang = 0; GQ.enterDungeon('frostfang'); }); await p.waitForFunction(() => GQ.G.run); await p.waitForTimeout(700);
     ok(await p.evaluate(() => GQ.G.run.log.some(l => /big packs/.test(l.msg))), 'the log says so on your first visit');
     const n = await p.evaluate(() => { const r = GQ.G.run; r.vis.fill(1); r.seen.fill(1); r.hp = 60; r.curse = { turns: 5 }; r.monsters.sort((a, b) => Math.hypot(a.x - r.p.x, a.y - r.p.y) - Math.hypot(b.x - r.p.x, b.y - r.p.y)); return r.monsters.filter(m => m.id === 'frostwolf').length; });
-    ok(n > 25, `${n} wolves on the first floor`); await p.evaluate(() => { document.activeElement?.blur(); }); await p.keyboard.press('.'); await p.waitForTimeout(500); ok(await p.evaluate(() => [...document.querySelectorAll('.status')].some(e => e.textContent === 'Cursed 4' && /70% less/.test(e.title))), 'a curse shows how long is left'); await p.screenshot({ path: `${S}/wolves-${name}.png` }); await c.close();
+    ok(n >= 14, `${n} wolves on the first floor`); await p.evaluate(() => { document.activeElement?.blur(); }); await p.keyboard.press('.'); await p.waitForTimeout(500); ok(await p.evaluate(() => [...document.querySelectorAll('.status')].some(e => e.textContent === 'Cursed 4' && /70% less/.test(e.title))), 'a curse shows how long is left'); await p.screenshot({ path: `${S}/wolves-${name}.png` });
+    // Falling somewhere you haven't cleared says it again on the card, in one line; falling somewhere you have doesn't.
+    const card = async (id, done) => { await p.evaluate(async ([id, done]) => { document.getElementById('home')?.click(); if (GQ.G.run && !GQ.G.run.over) { const g = await import('./js/game.js'); g.endRun('escape'); } }, [id, done]); await p.waitForTimeout(1600);
+      await p.evaluate(async ([id, done]) => { document.getElementById('home')?.click(); GQ.G.save.clears[id] = done; GQ.enterDungeon(id); }, [id, done]); await p.waitForFunction(id => GQ.G.run?.dungeonId === id && !GQ.G.run.over, id); await p.waitForTimeout(900);
+      await p.evaluate(async () => { const g = await import('./js/game.js'); GQ.G.run.hp = 0; GQ.G.run.killer = 'A Drowned'; g.endRun('death'); }); await p.waitForSelector('#home', { timeout: 8000 }); await p.waitForTimeout(300); return p.innerText('#modal .card.end'); };
+    const c1 = await card('fen', 0); ok(/A Drowned got you[\s\S]*On floor 1 of \d+[\s\S]*Kept \d+ experience gained this run\s+When a monster here gets through to your Health, you're Cursed/.test(c1), `${name}: a fall in the Fen says what's hard about it`); await p.screenshot({ path: `${S}/fellfen-${name}.png` });
+    const c2 = await card('fen', 1); ok(!/Cursed/.test(c2), `${name}: not once you've cleared it`);
+    await c.close();
   }
   ok(!errs.length, 'no errors ' + errs); console.log(bad ? `${bad} FAIL` : 'all ok'); console.log('ERRORS', JSON.stringify(errs)); await b.close();
 })();

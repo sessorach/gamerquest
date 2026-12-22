@@ -39,7 +39,7 @@ if (a0 !== 'serve') {
   // A finished run wipes the screen before its results show, so wait for those before looking.
   const settled = () => p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {});
   const look = () => settled().then(lookNow), lookNow = () => p.evaluate(() => {
-    const about = e => { const g = e.closest('[role=group][aria-label]')?.getAttribute('aria-label'); if (g) return ` (${g})`; const box = e.closest('.tal, .dungeon, .quest, .row, .upg, li, .lot, tr'), t = box && (box.querySelector('b, h3, h4')?.innerText || '').trim(); return t && !(e.innerText || '').includes(t) ? ` (${t.slice(0, 50)})` : ''; };
+    const about = e => { const g = e.closest('[role=group][aria-label]')?.getAttribute('aria-label'); if (g) return ` (${g})`; const box = e.closest('.tal, .dungeon, .quest, .row, .upg, li, .lot, tr'), h = box?.querySelector('b, h3, h4'), t = h && [...h.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(', '); return t && !(e.innerText || '').includes(t) ? ` (${t.slice(0, 50)})` : ''; };
     const vis = e => e && !e.hidden && e.offsetParent !== null, clean = s => (s || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
     const M = document.getElementById('modal'), T = document.getElementById('title'), out = [];
     const root = vis(M) || (!M.hidden && M.innerHTML) ? M : !T.hidden ? T : null;
@@ -104,8 +104,9 @@ if (a0 !== 'serve') {
         const i = t.indexOf(n) >= 0 ? t.indexOf(n) : t.findIndex(x => x.startsWith(n)) >= 0 ? t.findIndex(x => x.startsWith(n)) : t.findIndex(x => x.includes(n)); return PT.btns[i]; }, arg), el = h.asElement();
       if (!el) { const v = await h.jsonValue().catch(() => null); return typeof v === 'string' ? v : '!No such button.'; }
       if (await el.evaluate(e => e.tagName === 'SELECT')) return '!That is a dropdown: use  choose <number> <option>.';
+      const told = await el.evaluate(e => /set out/i.test(e.innerText) && e.closest('.dungeon')?.querySelector('.trouble')?.innerText || '');
       await settle(); try { await el.click({ timeout: 2500 }); } catch { return '!That button could not be pressed.'; }
-      await p.waitForTimeout(350); await p.waitForFunction(() => !PT.r.wiping(), null, { timeout: 4000 }).catch(() => {}); return ''; // setting out plays a wipe first
+      await p.waitForTimeout(350); await p.waitForFunction(() => !PT.r.wiping(), null, { timeout: 4000 }).catch(() => {}); return told && `(The dungeon list says: ${told})`; // setting out plays a wipe first
     }
     if (verb === 'type') { await p.evaluate(() => document.querySelector('#modal input, #title input')?.focus()); await p.keyboard.press('Control+A'); await p.keyboard.type(arg.slice(0, 60)); return ''; }
     if (verb === 'choose') { await quiet(); const no = await same(w[0]); if (no[0] === '!') return no; const h = await p.evaluateHandle(n => PT.btns[n - 1], no), want = w.slice(1).join(' ').toLowerCase().replace(/^"|"$/g, '');
@@ -190,12 +191,13 @@ if (a0 !== 'serve') {
       // What it would change if you put it on, the way the gear stand and the bag show it.
       const st = eq => { const c = PT.g.computeStats({ ...s, equip: eq }); return { damage: PT.g.avgWeapon(c), Health: c.maxHp, armor: c.armor, mana: c.maxMana, 'spell power': c.spellAll, '% of a monster hit turned away': Math.round(100 * PT.sc.armorCut(c.armor, Math.max(1, PT.lv || 20))) }; }, now = st(s.equip);
       const vs = it => { const eq = { ...s.equip }; PT.gear.wear(eq, it, it.slot === 'weapon' ? 'weapon' : PT.gear.slotFor(eq, it)); const a = st(eq), d = Object.keys(a).map(k => [k, Math.round((a[k] - now[k]) * 10) / 10]).filter(([, v]) => v); return d.length ? ` {if equipped: ${d.map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${k}`).join(', ')}}` : ''; };
-      const empty = PT.D.gear.slots.map(x => x.id || x).filter(k => !s.equip[k] && !(k === 'offhand' && PT.gear.twoHanded(s.equip.weapon))), sorted = [...list].sort((a, b) => b.ilvl - a.ilvl), top = sorted.filter((it, i) => sorted.slice(0, i).filter(x => x.slot === it.slot).length < (it.slot === 'weapon' ? 4 : 2));
-      if (verb === 'items') return `ON YOU: ${Object.entries(s.equip).filter(([, it]) => it).map(([k, it]) => `[${k}] ${say(it)}`).join(' | ') || 'nothing, bare hands'}${empty.length ? `\nEMPTY SLOTS: ${empty.join(', ')}` : ''}\n${r ? 'IN YOUR BAG' : 'IN YOUR STASH'}, highest level first: ${top.map(it => say(it) + vs(it)).join(' | ') || 'nothing'}${list.length > top.length ? ` (and ${list.length - top.length} more, lower level)` : ''}`;
-      const it = sorted.find(x => x.name.toLowerCase().includes(n.toLowerCase())); if (!it) return `!You have no "${n}" to equip.`;
+      const empty = PT.D.gear.slots.map(x => x.id || x).filter(k => !s.equip[k] && !(k === 'offhand' && PT.gear.twoHanded(s.equip.weapon))), ups = new Set(PT.gear.stashUpgrades({ ...s, stash: list }, PT.g.gainsFrom(s)).map(it => it.uid)), sorted = [...list].sort((a, b) => ups.has(b.uid) - ups.has(a.uid) || b.ilvl - a.ilvl), top = sorted.filter((it, i) => sorted.slice(0, i).filter(x => x.slot === it.slot).length < (it.slot === 'weapon' ? 4 : 2));
+      if (verb === 'items') return `ON YOU: ${Object.entries(s.equip).filter(([, it]) => it).map(([k, it]) => `[${k}] ${say(it)}`).join(' | ') || 'nothing, bare hands'}${empty.length ? `\nEMPTY SLOTS: ${empty.join(', ')}` : ''}\n${r ? 'IN YOUR BAG' : 'IN YOUR STASH'}, ${ups.size ? 'what the game marks as better (▲) first, then ' : ''}highest level first: ${top.map(it => (ups.has(it.uid) ? '▲ ' : '') + say(it) + vs(it)).join(' | ') || 'nothing'}${list.length > top.length ? ` (and ${list.length - top.length} more, lower level)` : ''}`;
+      const lv = +(n.match(/(\d+)\)?$/)?.[1] || 0), nm = n.replace(/[\s,(]*(level|lvl|lv)?\s*\d+\)?$/i, '').toLowerCase(), same = sorted.filter(x => x.name.toLowerCase().includes(nm)), it = same.find(x => !lv || x.ilvl === lv); if (!it) return `!You have no "${n}" to equip.`;
+      const twin = !lv && same.filter(x => x !== it && x.name === it.name).map(x => x.ilvl);
       const open = PT.gear.slotFor(s.equip, it), free = open === 'offhand' && it.slot === 'weapon' && PT.gear.twoHanded(s.equip.weapon) ? 'weapon' : open, was = s.equip[free]?.name, hands = PT.gear.handsNote(s.equip, it, free);
       if (r) PT.g.equipFromBag(it.uid, free); else { s.stash.splice(s.stash.indexOf(it), 1); s.stash.push(...PT.gear.wear(s.equip, it, free)); G.stats = PT.g.computeStats(s); PT.sv.writeSave(s); GQ.drawTown(); }
-      (s.seen ||= {}).bag = 1; return `You equip ${it.name}${was ? ` instead of ${was}` : ''}.${hands ? ' ' + hands : ''}`;
+      (s.seen ||= {}).bag = 1; return `You equip ${it.name} (level ${it.ilvl})${was ? ` instead of ${was}` : ''}.${hands ? ' ' + hands : ''}${twin?.length ? ` You have another ${it.name} at level ${twin.join(' and ')}: say the level to pick that one.` : ''}`;
     }, [verb, arg]);
     if (verb === 'fight' || verb === 'idle') {
       // By hand: one floor at a time, using what's on the bar and drinking Health Potions when it's going badly.
@@ -227,7 +229,8 @@ if (a0 !== 'serve') {
           r.fx = []; if (r.boonPick) r.boonPick = null;
           if (!idle && r.floor !== start) break;
         }
-        return r.over ? `${{ death: 'You fell, so the run is over', victory: 'Dungeon cleared! The run is over', escape: 'You read an Escape Scroll, so the run is over' }[PT.ends?.at(-1)] || 'The run is over'}: ${r.kills} kills in all.` : `You fight and explore. ${r.kills - k0} kills.${found()}`;
+        const fell = `You fell on floor ${r.floor + 1} of ${r.dungeon.floors.length}${r.killer ? ` (${r.killer} got you)` : ''}, so the run is over`, hint = r.dungeon.trouble && !GQ.G.save.clears?.[r.dungeonId] ? ` The screen adds: ${r.dungeon.trouble}` : '';
+        return r.over ? `${{ death: fell, victory: 'Dungeon cleared! The run is over', escape: 'You read an Escape Scroll, so the run is over' }[PT.ends?.at(-1)] || 'The run is over'}: ${r.kills} kills in all.${PT.ends?.at(-1) === 'death' ? hint : ''}` : `You fight and explore. ${r.kills - k0} kills.${found()}`;
       }, verb);
       await p.keyboard.press('Shift'); await p.evaluate(() => dispatchEvent(new Event('resize')));
       await p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {}); return why;

@@ -26,6 +26,7 @@ for (let i = 0; i < 4; i++) for (const x of Object.values(D.buildings.buildings)
 for (const [k, v] of Object.entries(val)) if (v > 0) ok(v > (D.farm.ship[k] || 0), `${k}: ${Math.round(v)} to make from crates, sells for ${D.farm.ship[k]}`);
 // commissions
 for (const slot of D.gear.slots) for (const [id, a] of g.commissionBonuses(slot)) { let good = true; for (let i = 0; i < 25; i++) { s.gold = 1e6; const x = g.commission(s, slot, id); good &&= x && x.slot === slot && x.rarity === 'rare' && x.affixes[0] === id && x.stats[a.stat] > 0 && new Set(x.affixes).size === x.affixes.length && x.affixes.length >= 2; } if (!good) ok(false, `commission ${slot} ${id}`); }
+{ s.gold = 1e6; s.name = 'Tess'; const x = g.commission(s, 'helmet', 'vigor'); s.name = ''; const y = g.commission(s, 'helmet', 'vigor'); ok(x.name === "Tess's Leather Cap" && x.made && y.made && /Leather Cap$/.test(y.name) && !/'s Leather/.test(y.name.replace(/^(Widow|Hunter)'s/, '')), `made for you, with your name on: ${x.name}, or ${y.name} without one`); }
 s.gold = 10; ok(!g.commission(s, 'ring', 'vigor') && s.gold === 10, 'commissions cost gold'); s.gold = 1e6; ok(!g.commission(s, 'ring', 'sharp') && s.gold === 1e6, 'no bonus that slot can\'t have');
 // feast
 const p = g.feastPrice(s), run = () => b.townEffects(s).run; ok(p === 5000 && !run().rareFind && g.holdFeast(s) && !g.holdFeast(s) && s.gold === 1e6 - 5000, 'one feast at a time');

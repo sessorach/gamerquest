@@ -118,10 +118,10 @@ you already do by hand every trip home.
 |---|---|---|---|---|
 | Restock | C | 25 Ore, 600 gold | Peg tops your potions and scrolls back up to your carry caps, out of your gold. Never buys past the cap | ~2.8 h |
 | Job clerk | D | 30 Contraband, 2,000 gold | Takes every job on the board and cashes in finished ones as you get home, in one summary line plus any level-ups | ~4.0 h |
-| Valet | D | 25 Contraband, 1,500 gold | Fills any empty gear slot with the best piece in your stash (rarest, then highest item level). Never takes anything off, and leaves the offhand empty under a two-handed weapon | ~4.1 h |
+| Valet | D | 25 Contraband, 1,500 gold | Fills any empty gear slot with the best piece in your stash (whatever does the most for your build). Never takes anything off, and leaves the offhand empty under a two-handed weapon | ~4.1 h |
 | Valet's slot tags | D | 30 Contraband, 2,500 gold | Tag slots for the valet to skip; optionally leave a saved gear set alone | after the Valet |
-| Valet's ledger | E | 40 Cinderstone, 4,000 gold | The valet swaps in upgrades too: rarer, or the same rarity by an item-level margin (+1/+5/+10/+20). Uniques stay on unless you allow it | Cinderdeep |
-| Valet's eye | F | 40 Steel, 6,000 gold | Pick one stat; the valet ranks by it first, ahead of rarity | Bastion |
+| Valet's ledger | E | 40 Cinderstone, 4,000 gold | The valet swaps in upgrades too, by what they do for your build (the same as the ▲ marks), for any gain or at least 5/10/20% of your Health. Uniques stay on unless you allow it | Cinderdeep |
+| Valet's eye | F | 40 Steel, 6,000 gold | Pick one stat; the valet ranks by it first, ahead of everything else | Bastion |
 | Pond line | D | 40 Fish, 20 Timber, 1,200 gold | Three casts in the town pond per trip, always on worms so it never eats your bait, and hands in the Fisher's challenge when it's done. Needs the rod | ~4.6 h |
 
 ### Drafts (not built)

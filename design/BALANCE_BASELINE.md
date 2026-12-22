@@ -938,3 +938,42 @@ The same three partners with each engine, 72 runs a number:
 - **What made no difference:** Backstab at 180%, a daze that lasts longer or reaches further, 6 mana for a kill or 4 for a critical hit, Fresh Mind at 3 mana. Kills counting from
   2 tiles away was a bit better, but that's mana per kill, which the Rogue isn't meant to be.
 - **Early on:** the two-blade Rogue clears the Underways 100% and Cinderdeep 70% of the time at the top of their levels (10 runs each).
+
+## What a point of each stat is worth (2026-12-22)
+
+For the "better gear" marks. Take one of Biscuit's saves, add a quarter to one stat, run the dungeon on Idle 60 times, and see how much further it gets than the
+same character with a quarter more Health. In points of Health:
+
+| build | where | Health | damage | spell power | armor | +1 spell | +1 damage | +1 armor | +1% crit | +1% dodge | +1 mana |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mage, little spell power | Fen, 71 | 162 | 14.5 | 8 | 12 | 6.7 | 2.3 | 6.5 | 2.7 | 2.9 | about 0 |
+| the same | Spire, 82 | 164 | 14.5 | 8 | 12 | 12.7 | 4.4 | 5.4 | 1.2 | 3.6 | 1.4 |
+| Mage, a lot of spell power | Spire, 78 | 113 | 17 | 24 | 9 | 1.8 | 1.5 | 4.9 | 0.6 | 1.2 | about 0 |
+| weapon and spells | Bastion, 57 | 166 | 18 | 2 | 18 | 16.8 | 5.0 | 6.6 | 1.5 | 4.5 | 1.0 |
+| weapon and spells | Fen, 72 | 170 | 18 | 2 | 18 | 7.3 | 10.2 | 8.2 | about 0 | 4.9 | 0.4 |
+| weapon | Frostfang, 80 | 160 | 17 | 10 | 24 | 3.7 | 4.9 | 6.3 | 0.1 | 3.7 | about 0 |
+| weapon and spells | Grove, 30 | 98 | 11 | 6 | 5 | 10.7 | about 0 | 5.7 | 1.1 | 0.4 | 0.4 |
+| weapon and spells | Underways, 38 | 100 | 11 | 6 | 5 | 9.5 | 0.6 | 5.8 | 0.1 | 0.2 | 0.5 |
+
+Four more rows said nothing, because those characters won or lost no matter what they had on.
+
+- **More of the same is worth less.** The first point of spell power is worth 7 to 17 Health, and by 24 it's worth 2.
+- **Armor is worth 5 to 8 Health a point,** early and late.
+- **Mana on gear does next to nothing** for anyone here. They all have a Warrior.
+- `gearWorth` in js/game.js works these out from your own stats, and lands close to the table. It scores your whole set of stats before and after a swap. A straight
+  sum of the points was simpler and just as strong, but it overrates a big change from either side: 40 of 201 characters would have swapped the same two pieces for ever.
+
+Equip everything the marks point at, then run it. 80 to 100 Idle runs a number, so anything under 10 points apart could be luck:
+
+| save | dungeon | as it was | the old marks | the new marks |
+|---|---|---|---|---|
+| Mage, third game | Bastion, 60 | 71% | 62% | 81% |
+| | Fen, 70 | 20% | 12% | 14% |
+| | Fen, 74 | 21% | 17% | 23% |
+| | Spire, 78 | 1% | 5% | 38% |
+| weapon, first game | Underways, 37 | 45% | 63% | 96% |
+| | Cinderdeep, 44 | 0% | 0% | 4% |
+| weapon and spells, second game | Bastion, 58 | 6% | 73% | 100% |
+| | Fen, 70 | 9% | 24% | 34% |
+
+His first-game Fen save loses in the Fen and Frostfang whatever it has on, and his second-game Pyromancer wins the Spire and Frostfang whatever it has on.

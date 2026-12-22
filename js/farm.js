@@ -144,8 +144,8 @@ export function ruleFor(s, it, charLevel, better) {
 }
 export const sellsItem = (s, it, charLevel, better) => ruleFor(s, it, charLevel, better) === 'sell';
 // Runs when you get home. bag: what came home this run (already in the stash).
-// price(it) and better(it) come from the caller, so this file needn't know gear rules.
-export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better = null } = {}) {
+// price(it), better(it) and worth() (gearWorth in game.js) come from the caller, so this file needn't know gear rules.
+export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better = null, worth = null } = {}) {
   const out = [];
   if (!has(s, 'chorewheel')) return out;
   // Peg's standing order: top your potions back up to what you carry, out of your gold.
@@ -208,7 +208,7 @@ export function runChores(s, { bag = [], charLevel = 1, price = () => 0, better 
   // The valet: fills empty slots from your stash, best first. It never takes off
   // anything you have on, so a slot you've left empty on purpose (the offhand,
   // under a two-handed weapon) stays that way.
-  if (choreOn(s, 'chorevalet')) out.push(...valet(s));
+  if (choreOn(s, 'chorevalet')) out.push(...valet(s, worth));
   return out;
 }
 
@@ -227,7 +227,9 @@ export function clerk(s, { isOpen, cashAll, refresh }) {
 
 // The valet. Out of the box it only fills empty slots. Tobin's add-ons let it
 // swap in upgrades (with a margin, and sparing uniques), skip slots you've tagged,
-// leave a saved gear set alone, and rank pieces by one stat you care about.
+// leave a saved gear set alone, and rank pieces by one stat you care about. The best
+// piece is the one that does the most for your build (worth, which is gearWorth in
+// game.js), the same as the gear stand's marks, so the two never pull against each other.
 export function valetSettings(s) {
   const v = s.valet || {}, h = id => has(s, id);
   return {
@@ -237,25 +239,19 @@ export function valetSettings(s) {
   };
 }
 const statOf = (it, k) => it?.stats?.[k] || 0;
-// Is piece a better than piece b, by the valet's settings? With a stat picked,
-// more of that stat wins outright; a tie falls back to rarity, then item level.
-function valetBetter(a, b, o) {
-  if (!b) return true;
-  if (o.pref && statOf(a, o.pref) !== statOf(b, o.pref)) return statOf(a, o.pref) > statOf(b, o.pref);
-  return rarityRank(a) > rarityRank(b) || (rarityRank(a) === rarityRank(b) && (a.ilvl || 0) >= (b.ilvl || 0) + Math.max(1, o.margin));
-}
-export function valet(s) {
+export function valet(s, worth) {
   const o = valetSettings(s), put = [], swapped = [];
   if (o.leaveSets && wornSet(s) >= 0) return [];
-  const rank = (a, b) => (o.pref ? statOf(b, o.pref) - statOf(a, o.pref) : 0) || rarityRank(b) - rarityRank(a) || (b.ilvl || 0) - (a.ilvl || 0);
   for (const sl of equipSlots()) {
     if (o.locks.includes(sl) || (sl === 'ring2' && o.locks.includes('ring'))) continue;
     const cur = s.equip[sl];
     if (sl === 'offhand' && twoHanded(s.equip.weapon)) continue;
     if (cur && (!o.swap || (o.keepUniques && cur.rarity === 'unique'))) continue;
     const fits = it => slotsFor(it).includes(sl) && !(sl === 'weapon' && twoHanded(it) && s.equip.offhand);
-    const best = s.stash.filter(fits).sort(rank)[0];
-    if (!best || (cur && !valetBetter(best, cur, o))) continue;
+    // With a stat picked, more of it wins outright, and a tie goes to what suits your build. The margin's a share of your Health.
+    const w = worth(), more = (a, b) => o.pref ? statOf(a, o.pref) - statOf(b, o.pref) : 0, l = s.stash.filter(fits), gain = new Map(l.map(it => [it, w.gain(it, sl)]));
+    const best = l.sort((a, b) => more(b, a) || gain.get(b) - gain.get(a) || rarityRank(b) - rarityRank(a) || (b.ilvl || 0) - (a.ilvl || 0))[0];
+    if (!best || (cur && !(more(best, cur) > 0 || !more(best, cur) && gain.get(best) > Math.max(w.least, w.hp * o.margin / 100)))) continue;
     s.stash = s.stash.filter(it => it !== best);
     if (cur) { s.stash.push(cur); swapped.push(`${best.name} for ${cur.name}`); } else put.push(best.name);
     s.equip[sl] = best;

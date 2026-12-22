@@ -177,6 +177,11 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **"Better gear" means better for you.** The ▲ marks, the "Next:" line and the loot bucket went by rarity and item level, and following them could leave you weaker. Now they look at what your build gets out of a piece: spell power if you cast, damage if you swing, and less for more of something you've already got a lot of. The marks are in your bag on a run too.
+- **The clockwork valet and your gear rules go by the same thing.** The valet doesn't swap in something that does nothing for you, and the sorter doesn't sell something that does. The valet's margin is a share of your Health now, not item levels.
+- **Anything the smith makes for you has your name on it,** and selling in bulk leaves it alone.
+- **Rare gear has 36 names, up from 10,** so you don't end up with three different Old Leather Caps.
+- **Falling somewhere new says what's hard about it.** In a late dungeon you haven't cleared, there's one more line on the screen, the same one the dungeon list has.
 - **The next dungeon says what's hard about it while you're still saving for the way there,** so you can level the right class before you go. It used to say so only once the way was open.
 - **The Rogue makes more mana.** A critical hit gives 3 now, from any distance, so it can keep a Mage or a Pyromancer going as well as fight up close. Backstab does 160% weapon damage, up from 140%.
 - **The Esotericist is easier to keep going.** Only the last 2 abilities you used count as recent, down from 3, so any three in turn always pay.

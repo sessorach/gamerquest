@@ -21,7 +21,7 @@ String actions together with ; whenever you know what's next: the number of call
 - `enter <dungeon>`: set out for a dungeon from town.
 - `fight`: play this floor by hand. You use the abilities on your bar and drink Health Potions when it's going badly, and Mana Potions when you're nearly out in a fight. `key Enter` takes the stairs or the way home.
 - `idle`: let the game play the whole run by itself with your Auto settings. Only works once you've unlocked it in the game.
-- `items`: what you have equipped, which slots are empty, and what you've found, with what each would change. `wear <item name>` equips something.
+- `items`: what you have equipped, which slots are empty, and what you've found, with what each would change. A ▲ is what the game marks as better than what you've got on. `wear <item name>` equips something; add its level if two have the same name (`wear Old Leather Cap 54`).
 - `build <building>` or `build <building> next to <building>`: put up a building in the fields. `move <building>` (or `move <building> next to <building>`) shifts one for free, and `takedown <building>` removes it for a full refund. A workshop puts what it makes into the building it faces, so `build <building> in front of <building>` puts it right beside the other one and turns that one to face it (`move ... in front of ...` works too), and `face <building> to <building or up/right/down/left>` turns one.
 - `wait`: on the ridge, watch a tower defense fight to the end.
 - `remember <note>`: write something in your notebook for next time. `notes`: read it.

@@ -46,7 +46,7 @@ import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuildi
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { traderOpen, cart, cartPrice, cartLeft, holdCart, buyCart, crateKinds, cratePrice, cratesLeft, buyCrate, commissionPrice, commissionBonuses, commission, feastPrice, feastRuns, holdFeast, statueSize, nextStatue, buyStatue, carve, hasUp, buyUpstairs } from './gold.js';
 import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename, petName, petColor, rareOf as petRare, messOf as petMess, muckOut as petMuck } from './pets.js';
-import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, slotFor, stashUpgrades, equipSlots, wear, handsNote, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
+import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, slotFor, stashUpgrades, holdBack, wellAbove, equipSlots, wear, handsNote, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
 import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, gateOpen as rgGateOpen, gateText as rgGateText, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, prevHeld as rgPrevHeld, mapBought as rgMapBought, canBuyMap as rgCanBuyMap, buyMap as rgBuyMap, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays, setPath as rgSetPath, towerPath as rgPath } from './ridge.js';
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
@@ -404,8 +404,9 @@ function forgeNext(s) {
   const short = Object.entries(cost).filter(([k, n]) => (k === 'gold' ? s.gold : s.supplies?.[k] || 0) < n).map(([k, n]) => `${n} ${k === 'gold' ? 'gold' : supplyName(k)} (you have ${k === 'gold' ? s.gold : s.supplies?.[k] || 0})`);
   return `save up for the forge, so the smith can make you gear. Tobin needs ${short.join(' and ')}.`;
 }
-// Better gear left at home, for the Next: line and the dungeon list.
-const betterAtHome = s => stashUpgrades(s, 6, gainsFrom(s));
+// Better gear left at home: what the gear stand marks with a ▲. The Next: line and the dungeon list only bring up what's well above what you've got on.
+const BETTER = '<span class="better" title="Better than what you\'ve got on">▲</span>', BETTER_NOTE = ' <span class="good">▲</span> is better than what you\'ve got on.';
+const upgrades = s => stashUpgrades(s, gainsFrom(s)), betterAtHome = s => upgrades(s).filter(it => wellAbove(s, it));
 const gearAtHome = s => { const n = betterAtHome(s).length; return n ? `equip the better gear in your cottage (${n} piece${n > 1 ? 's' : ''}, at the gear stand).` : ''; };
 // A slot that's empty or far behind what the smith makes, with the gold to do something about it. Uniques are left alone: people keep those on purpose.
 const OLD_GEAR = 15;
@@ -468,7 +469,8 @@ globalThis.GQ_SAVE_FAILED = () => {
 };
 
 function openPlace(p) {
-  place = p; placeNote = ''; potArmed = ''; menuOrder = null; sellArmed = false; sellOut = new Set(p.only === 'bucket' ? stashUpgrades(G.save).map(i => i.uid) : []); homeFilter = 'all'; homeStat = ''; boardSlots = null;
+  place = p; placeNote = ''; potArmed = ''; menuOrder = null; sellArmed = false; kept = p.only === 'bucket' ? holdBack(G.save, gainsFrom(G.save)) : []; sellOut = new Set(kept.map(i => i.uid)); homeFilter = 'all'; homeStat = ''; boardSlots = null;
+  if (Object.values(G.save.equip).some(it => it && it.uid === G.save.smithLast)) G.save.smithLast = null; // you've got it on, so there's nothing on his counter
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
 }
@@ -944,12 +946,13 @@ function valetHtml() {
   const slotName = sl => sl === 'ring' ? 'Rings' : sl[0].toUpperCase() + sl.slice(1);
   return `<p class="small">Each time you get home, the valet equips the best piece from your stash in any slot you have nothing in.</p>
     ${block('valetswap', `<p class="small">Swaps: <span class="chips">${chip('swap', 0, 'Empty slots only', !o.swap)}${chip('swap', 1, 'Upgrades too', o.swap)}</span></p>
-      <p class="small">Same rarity: swap only when the new piece is this many item levels higher. <span class="chips">${[1, 5, 10, 20].map(n => chip('margin', n, `+${n}`, Math.max(1, o.margin) === n)).join('')}</span></p>
+      <p class="small">Swap for a gain of at least: <span class="chips">${[1, 5, 10, 20].map(n => chip('margin', n, n === 1 ? 'Anything' : `${n}%`, Math.max(1, o.margin) === n)).join('')}</span></p>
+      <p class="muted small">A gain is what the whole piece does for your build, counted as if it were all Health. It's what the ▲ goes by too.</p>
       <p class="small">Uniques you have equipped: <span class="chips">${chip('keepUniques', 1, 'Leave them on', o.keepUniques)}${chip('keepUniques', 0, 'Can be swapped', !o.keepUniques)}</span></p>`)}
     ${block('valettags', `<p class="small">Leave these slots alone:</p><div class="chips">${D.gear.slots.map(sl => `<button class="chip ${o.locks.includes(sl) ? 'on' : ''}" data-vlock="${sl}">${slotName(sl)}</button>`).join('')}</div>
       <p class="small">While you have a saved gear set equipped: <span class="chips">${chip('leaveSets', 0, 'Carry on', !o.leaveSets)}${chip('leaveSets', 1, 'Leave it alone', o.leaveSets)}</span></p>`)}
-    ${block('valeteye', `<p class="small">Rank gear by: <span class="chips">${chip('pref', '', 'Rarity, then item level', !o.pref)}${VALET_STATS.map(k => chip('pref', k, esc(STAT_NAMES[k]), o.pref === k)).join('')}</span></p>
-      <p class="muted small">With a stat picked, more of it wins whatever the rarity. Ties go to rarity, then item level.</p>`)}
+    ${block('valeteye', `<p class="small">Rank gear by: <span class="chips">${chip('pref', '', 'What suits your build', !o.pref)}${VALET_STATS.map(k => chip('pref', k, esc(STAT_NAMES[k]), o.pref === k)).join('')}</span></p>
+      <p class="muted small">With a stat picked, more of it wins, whatever else is on the piece. Ties go to what suits your build.</p>`)}
     ${more ? `<p class="muted small qlater">Tobin can teach the valet ${more} more trick${more > 1 ? 's' : ''}. See his workshop.</p>` : ''}`;
 }
 // Gear rules: one list, top to bottom, for what happens to gear you bring home.
@@ -1098,9 +1101,9 @@ function homeHtml() {
   if (!stats.includes(homeStat)) homeStat = '';
   const pick = l => panel === 'bucket' ? bucketShown(s) : sortGear(l.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (!homeStat || i.stats?.[homeStat])), sorts ? homeSort : 'new');
   // Gear that beats what's equipped comes first at the stand, with a mark on it.
-  const ups = new Set(panel === 'gear' ? betterAtHome(s).map(it => it.uid) : []), first = l => ups.size ? [...l.filter(it => ups.has(it.uid)), ...l.filter(it => !ups.has(it.uid))] : l;
+  const ups = new Set(panel === 'gear' ? upgrades(s).map(it => it.uid) : []), first = l => ups.size ? [...l.filter(it => ups.has(it.uid)), ...l.filter(it => !ups.has(it.uid))] : l;
   const grid = first(pick(list)).map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}${panel === 'bucket' && sellOut.has(it.uid) ? ' out' : ''}" draggable="${panel !== 'bucket'}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
-      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${ups.has(it.uid) ? '<span class="better" title="Better than what you\'ve got on">▲</span>' : ''}${setsWith(s, it.uid).length ? '<span class="lock" title="In a gear set">★</span>' : ''}</button>`).join('');
+      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${ups.has(it.uid) ? BETTER : ''}${setsWith(s, it.uid).length ? '<span class="lock" title="In a gear set">★</span>' : ''}</button>`).join('');
   const tools = `${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
       ${rarities.length ? `<div class="chips">${['all', ...rarities].map(r => `<button class="chip ${(r === 'all' ? !bk.rar.length : bk.rar.includes(r)) ? 'on' : ''}" data-hrarity="${r}">${r === 'all' ? 'Any rarity' : r === 'normal' ? 'Plain' : esc(r[0].toUpperCase() + r.slice(1))}</button>`).join('')}</div>` : ''}
       ${panel === 'bucket' && s.stash.length ? `<div class="row hsort"><span class="muted small">Only</span>${pickUnder('lvl', bk.lvl, 'Any level', n => `Under level ${n}`, levelSteps(s.stash))}${pickUnder('worth', bk.worth, 'Any price', n => `Worth under ${n}g`, [5, 10, 25, 50, 100, 250, 500])}</div>` : ''}
@@ -1166,7 +1169,7 @@ function homeDetail() {
 
 // The loot bucket: narrow your stash down with the filters, then sell what's showing in one go. Click an item
 // for a look at it, and leave it out if you want it kept. Saved items never show here. It asks once before it sells.
-let sellArmed = false, sellOut = new Set();
+let sellArmed = false, sellOut = new Set(), kept = []; // kept: what the bucket left out on its own when you opened it
 // What the bucket's set to, kept in the save so it's the same next time: rarities (none means any), level under, price under.
 const bucketRules = s => ({ rar: [], lvl: 0, worth: 0, ...s.bucket });
 const levelSteps = list => { const top = Math.max(0, ...list.map(i => i.ilvl || 0)), step = top > 40 ? 10 : 5, out = []; for (let n = step; n < top + step; n += step) out.push(n); return out; };
@@ -1175,14 +1178,15 @@ const pickUnder = (key, now, any, say, steps) => `<select data-under="${key}" ar
 // The gear stand has one plain sale: everything you haven't got equipped. It asks first, and the answer goes in the
 // line underneath, so nothing moves. Choosing what goes is the loot bucket's job.
 let armedAt = 0;
-const standSale = s => s.stash.filter(i => !setsWith(s, i.uid).length);
+const standSale = s => s.stash.filter(i => !i.made && !setsWith(s, i.uid).length); // what you had made and your gear sets stay
 function standSaleHtml(better) {
   const s = G.save, list = standSale(s), n = list.length, gold = list.reduce((t, i) => t + sellPrice(i), 0), uniq = list.filter(i => i.rarity === 'unique').length;
-  const are = n => `${n} ${n === 1 ? 'is' : 'are'}`, also = [better && `${are(better)} better than what you've got on`, uniq && `${are(uniq)} unique`].filter(Boolean).join(', and ');
+  const might = sellArmed ? holdBack(s, gainsFrom(s)).filter(i => i.rarity !== 'unique' && list.includes(i)).length : 0;
+  const also = [might && `${might} might beat what you've got on`, uniq && `${uniq} ${uniq === 1 ? 'is' : 'are'} unique`].filter(Boolean).join(', and ');
   return `<div class="row standsell">${sellArmed && n ? `<button id="standyes" class="danger">Yes, sell ${n === 1 ? 'it' : `all ${n}`}</button><button id="sellcancel">Cancel</button>`
     : `<button id="standsell" ${n ? '' : 'disabled'}>Sell all ${n} unequipped · ${gold.toLocaleString('en')}g</button>`}${touchy ? '' : '<span class="sellbox">Drop one here to sell it</span>'}</div>
-    <p class="muted small standline">${sellArmed && n ? `<span class="warnline">${also ? `Careful: ${also}.` : "That's everything you haven't got equipped."}</span>`
-    : `${touchy ? 'Hold an item to drag it, or tap it twice to equip it.' : ''}${better ? ' <span class="good">▲</span> is better than what you\'ve got on.' : ''}`}</p>`;
+    <p class="muted small standline">${sellArmed && n ? `<span class="warnline">${also ? `Careful: ${also}.` : `That's everything you haven't got equipped${s.stash.some(i => i.made) ? ', apart from what you had made' : ''}.`}</span>`
+    : `${touchy ? 'Hold an item to drag it, or tap it twice to equip it.' : ''}${better ? BETTER_NOTE : ''}`}</p>`;
 }
 const bucketFor = () => bucketShown(G.save).filter(i => !sellOut.has(i.uid));
 function bucketShown(s) {
@@ -1192,11 +1196,11 @@ function bucketShown(s) {
 }
 function bucketSaleHtml() {
   const list = bucketFor(), n = list.length, all = bucketShown(G.save).length, gold = list.reduce((t, i) => t + sellPrice(i), 0);
-  const shown = new Set(bucketShown(G.save).map(i => i.uid)), better = stashUpgrades(G.save).filter(i => sellOut.has(i.uid) && shown.has(i.uid)).length;
+  const shown = new Set(bucketShown(G.save).map(i => i.uid)), left = kept.filter(i => sellOut.has(i.uid) && shown.has(i.uid)), better = left.filter(i => !i.made).length;
   const kinds = Object.keys(D.gear.rarity).map(r => [r, list.filter(i => i.rarity === r).length]).filter(([, k]) => k);
   return `<div class="sellrow"><h3>Sell what's showing</h3>
     <p>${n} item${n === 1 ? '' : 's'} for <b>${gold.toLocaleString('en')}g</b>${all > n ? ` <span class="muted small">· ${all - n} left out</span>` : ''}</p>
-    ${better ? `<p class="muted small">Not selling ${better} piece${better > 1 ? 's' : ''} better than what you've got on. Click one to change that.</p>` : ''}
+    ${left.length ? `<p class="muted small">Not selling ${[better && `${better} piece${better > 1 ? 's' : ''} that might beat what you've got on`, left.length > better && 'what you had made'].filter(Boolean).join(', or ')}. Click one to change that.</p>` : ''}
     <p class="muted small">${kinds.length ? kinds.map(([r, k]) => `${k} ${r === 'normal' ? 'plain' : r}`).join(', ') : 'Nothing to sell.'}</p>
     ${sellArmed && n ? '<button id="sellall" class="danger">Yes, sell them</button> <button id="sellcancel">Cancel</button>' : `<button id="sellarm" ${n ? '' : 'disabled'}>Sell ${n === 1 ? 'it' : `all ${n}`}</button>`}</div>`;
 }
@@ -1284,8 +1288,8 @@ function enchantHtml(s) {
 // Once it's equipped it says so; anything it pushed off goes to the cottage.
 function smithLastHtml(s, last) {
   if (!last) {
-    const on = Object.entries(s.equip).find(([, it]) => it?.uid === s.smithLast);
-    return on ? `<p class="muted small">Equipped. Whatever it replaced is in your cottage.</p>` : '';
+    const on = Object.values(s.equip).find(it => it?.uid === s.smithLast);
+    return on ? `<p class="muted small">Equipped: ${esc(on.name)}. Whatever it replaced is in your cottage.</p>` : '';
   }
   return `<h3>He brings out</h3>${pair(itemHtml(last, `${equipButtons(last, 'equip')}<button data-sell="${esc(last.uid)}">Sell · ${sellPrice(last)}g</button>`, compares(last)), nowWorn(last))}`;
 }
@@ -1369,7 +1373,7 @@ function guideHtml() {
       up('workshop') && `Tobin's hoe lets you build Crop Plots in the fields. Walk into an empty plot to plant something, and it grows a little for every dungeon floor you clear, so a long run brings in more. Walk in again when it's ripe to pick it. Wheat, Wild Herbs and Turnips come first, and clearing dungeons opens more, from Briar Mushrooms to Healroot. Wells, Beehives, Scarecrows and Sprinklers next to a plot make it grow faster. A green + marks an empty plot, and a ! one that's ripe.`,
       up('hoe') && `Everything in the fields runs on the same clock: one tick for every dungeon floor you clear. Gardens, coops and workshops keep what they make in their own store, and a ! over a building means there's something to take. Walk in to take it.`,
       up('hoe') && `Workshops turn one supply into another: the Mill grinds Wheat into Flour, the Bakery bakes Flour into Bread, the Sawmill saws Timber into Planks, the Smelter melts Ore into Ingots, the Apothecary brews Herbs into Health Potions and the Still makes Mana Potions. After the Underways, the Mint strikes Ingots into Coin, which is only good for selling: point it at a Shipping Bin and ring it with Money Changers for a steady trickle of gold. Every building that handles goods has an input and an output, shown by the little bars along its bottom: blue for what's waiting to go in, orange for what's waiting to come out. A workshop only works on what's in its input, so walk in to open it up: you can put goods in, take them back out, collect what it made and see how long the next batch will take (a ? over it means it's short of something). Or let the farm do it. Anything that makes goods (a Thresher, a workshop, a garden or coop) faces a way, shown by its small orange arrow, and each floor it puts what it made into the building it faces, if that building takes it. Press R, or Turn, to aim one while you place it or after you've picked it. A Thresher picks ripe crops from the plots around it and replants them. A Hopper takes from the building behind it and puts into the one in front, a step a floor, so it can empty a crate or a crab pot. A Long Arm does the same over a gap of one tile. A Wooden Chute slides whatever's put into it along to the building it faces, so a line of chutes carries goods across the field. A Chute Fork sends what it gets out to its left and right in turn, so one line can feed two workshops. You can set a Hopper or Long Arm to carry one kind of thing only, and set any building that makes goods to hold its output, so you can keep a stack of Flour instead of baking it all. A Big Chest holds 150 things. After the Underways you can build a Handcart: put it touching some workshops and it loads them from your supplies, but only with what you can spare. Walk into it to say how much of each thing it leaves you. Some workshops need two or three things, so that's where chains meet: the Toolworks wants Planks and Ingots, and the Pie Oven wants Flour, Eggs and Preserves. The farm isn't optional for long. From the Grove on, Tobin's work needs something the farm makes as well as a dungeon supply: Planks, then Tools, then from the Bastion on a new good from each dungeon's own workshop (Fittings, Bricks, Lenses, Cold Stores, Restored Relics, Void Ingots). Each of those workshops opens when you clear its dungeon. The bigger plots of land come at the Grove, Cinderdeep and the Fen. A chain ends in a Storage Crate, for you to empty, a Storehouse, which sends goods straight to your supplies, or a Shipping Bin, which sells them. Plots round a Thresher facing a Mill, facing a Bakery, facing a Bin, makes gold while you're away. Take down a building with goods in it and they go to your supplies. Hold one, pick one or point at one in build mode and the tiles it reaches light up: blue for what it picks or takes from, orange for where it puts things, green for what a helper makes work better. Movers and helpers like Wells don't need you to reach them, and anything else can be reached on a corner, so you can pack a chain tight. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
-      up('workshop') && `Tobin builds you a switchboard in your cottage: one wall of levers for everything that works while you're out. Every gadget he makes gets a lever there, and so do your gear rules, the Auto and Idle settings and, once you're mayor, your deputy. Each gadget gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting hatches let you write gear rules: a list, read top to bottom, that sells or saves gear you bring home by rarity, level and stats. The first rule an item matches decides, and nothing better than what you have equipped is ever sold. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk up to the switchboard to pull the levers.`])
+      up('workshop') && `Tobin builds you a switchboard in your cottage: one wall of levers for everything that works while you're out. Every gadget he makes gets a lever there, and so do your gear rules, the Auto and Idle settings and, once you're mayor, your deputy. Each gadget gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in whatever suits your build better, by rules you set. Sorting hatches let you write gear rules: a list, read top to bottom, that sells or saves gear you bring home by rarity, level and stats. The first rule an item matches decides, and nothing better than what you have equipped is ever sold. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk up to the switchboard to pull the levers.`])
     + sec('Spending gold', [
       `The smith makes pieces to order as well: pick a slot and one bonus, and you get a rare with that bonus on it. It costs ${D.gold.commission.mult} times what a try does.`,
       `Once you've cleared ${esc(D.dungeons[D.gold.cart.after].name)}, the Trader by the east road sells one named item at a time, and you can see it before you pay. It changes every ${D.gold.cart.every} trips home, but she'll hold it for free if you ask. She also sells crates of supplies from dungeons you've cleared, up to ${D.gold.crates.perTrip} between trips. They cost a lot, so they're for when you're a few short.`,
@@ -1637,7 +1641,7 @@ function lotBrings(id) {
   const q = (f.gives || []).map(g => D.quests[g]).find(q => q?.reward?.classes);
   if (!q) return null;
   const dn = q.goal.dungeon || Object.keys(D.dungeons).find(k => D.dungeons[k].floors?.at(-1)?.boss === q.goal.monster);
-  return { teacher: f.name, cls: q.reward.classes[0], dungeon: dn && D.dungeons[dn].name };
+  return { teacher: f.name, cls: q.reward.classes[0], dungeon: dn && D.dungeons[dn].name.replace(/^The /, 'the '), shut: dn && !dungeonOpen(G.save, dn) };
 }
 let carpTab = 'landmark';
 // "Build a pet house" as a thing you have: "pet house".
@@ -1651,7 +1655,7 @@ function carpenterHtml() {
     const lvl = u.group === 'landmark' ? (/[23]$/.test(id) ? +id.at(-1) : 1) : 0;
     const lvlNote = lvl ? ` <span class="muted small">${owned ? `level ${lvl} of 3` : lvl > 1 ? `to level ${lvl}` : ''}</span>` : '';
     const br = lvl === 1 && !(u.teaser && !owned) && lotBrings(id), brings = !br ? '' : br.guild ? '<p class="small brings">Brings the town classes. You pay their teachers instead of doing a quest.</p>'
-      : `<p class="small brings">Brings ${/(Warden|Pyromancer|Captain|Scholar|Pilgrim)$/.test(br.teacher) ? 'the ' : ''}${esc(br.teacher)}, who teaches the <b>${esc(D.classes[br.cls].name)}</b>${br.dungeon ? `. The quest is in ${esc(br.dungeon)}` : ''}.</p>`;
+      : `<p class="small brings">Brings ${/(Warden|Pyromancer|Captain|Scholar|Pilgrim)$/.test(br.teacher) ? 'the ' : ''}${esc(br.teacher)}, who teaches the <b>${esc(D.classes[br.cls].name)}</b>${br.dungeon ? `. The quest is in ${esc(br.dungeon)}${br.shut ? ', once there\'s a way in' : ''}` : ''}.</p>`;
     // Where a supply you've none of comes from.
     const from = Object.keys(u.cost).filter(k => k !== 'gold' && !have(k)).map(k => `${supplyName(k)} ${/[^s]s$/.test(supplyName(k)) ? 'come' : 'comes'} from ${D.buildings.supplies[k]?.from || D.dungeons[D.buildings.supplies[k]?.dungeon]?.name || 'a dungeon'}`);
     // And for one you've been bringing home, about how many more clears it'll take.
@@ -3301,7 +3305,8 @@ function showEnd(kind) {
     ${lost ? `${r.killer ? `<p>${esc(r.killer)} got you</p>
     ` : ''}<p>On floor ${r.floor + 1} of ${r.dungeon.floors.length}</p>
     <p>Lost all items and gold found this run</p>
-    <p>Kept ${r.xp} experience gained this run</p>${r.portal ? `
+    <p>Kept ${r.xp} experience gained this run</p>${r.dungeon.trouble && !G.save.clears[r.dungeonId] ? `
+    <p class="muted small" id="troublenote">${esc(r.dungeon.trouble)}</p>` : ''}${r.portal ? `
     <p class="muted small">The boss was dead, but it only counts as a clear once you're out.</p>` : ''}` : `<p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
     <p>Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.</p>
     <p class="muted small">${r.minHp != null ? `Lowest Health: ${r.minHp} of ${G.stats.maxHp}` : 'Never got hit'}${drankText(r, kind) ? ` · ${drankText(r, kind)}` : ''}</p>`}
@@ -3366,8 +3371,9 @@ function renderBag() {
   const r = G.run, scroll = $('modal').firstElementChild?.scrollTop || 0;
   if (bagSel && !bagSel.startsWith('slot:') && !r.bag.some(it => it.uid === bagSel)) bagSel = null;
   const pots = Object.entries(D.items.consumables).map(([id, c]) => `<span class="pot"><span class="dot" style="background:${esc(c.color)}"></span>${r.pack[id] || 0} ${esc(c.name)}${(r.pack[id] || 0) === 1 ? '' : 's'}</span>`).join('');
+  const ups = new Set(upgrades({ ...G.save, stash: r.bag }).map(it => it.uid));
   const grid = r.bag.map(it => `<button class="sitem ${bagSel === it.uid ? 'sel' : ''}" draggable="true" data-bsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
-      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span></button>`).join('');
+      ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${ups.has(it.uid) ? BETTER : ''}</button>`).join('');
   $('modal').className = 'page';
   $('modal').innerHTML = `<div class="card place bag">
     <div class="place-head"><h2>Bag</h2><span class="muted">${esc(r.dungeon.name)} · floor ${r.floor + 1}</span><span class="purse"><b>${r.gold}</b> gold found</span><button id="closebag">Back to the dungeon${touchy ? '' : ' <kbd>B</kbd>'}</button></div>
@@ -3375,7 +3381,7 @@ function renderBag() {
     <div class="hcols home">
       <div class="hworn">${dollHtml(bagSel, 'bsel')}<h3>${esc(G.save.name || 'You')}</h3>${statFacts()}${xpFacts()}</div>
       <div class="hstash">${detailBox(bagDetail())}<h3>Found this run <span class="muted">· ${r.bag.length} item${r.bag.length === 1 ? '' : 's'}</span></h3>
-        ${touchy && r.bag.length ? '<p class="muted small">Hold an item to drag it, or tap it twice to equip it.</p>' : ''}
+        ${r.bag.length ? `<p class="muted small bagline">${touchy ? 'Hold an item to drag it, or tap it twice to equip it.' : ''}${ups.size ? BETTER_NOTE : ''}</p>` : ''}
         ${r.bag.length ? `<div class="sgrid">${grid}</div>` : '<p class="muted small">Nothing yet. Pick up some gear and it\'ll show up here.</p>'}
         <h3>Potions and scrolls</h3><div class="pots">${pots}</div></div>
     </div></div>`;

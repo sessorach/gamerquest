@@ -33,10 +33,10 @@ const { chromium } = require('playwright');
   ok(!/empty class slot/.test(t[0]) && /Next: you have an empty class slot\. Put the Priest in it at the training hall\./.test(t[1]), 'an empty class slot, once there is a class for it');
   // Better gear at home: pointed out in the hint line and on the way out, and gone once it's equipped.
   await p.evaluate(async () => { const { makeItem } = await import('./js/gear.js'), s = GQ.G.save, mk = (l, r, slot, name) => Object.assign(makeItem(l, r, 0, slot), { name, ilvl: l, rarity: r });
-    s.equip.chest = mk(3, 'magic', 'chest', 'Old Jerkin'); s.equip.boots = mk(12, 'magic', 'boots', 'Good Boots'); s.equip.helmet = null;
+    s.equip.chest = mk(3, 'magic', 'chest', 'Old Jerkin'); s.equip.boots = { ...mk(12, 'magic', 'boots', 'Good Boots'), stats: { maxHp: 40 } }; s.equip.helmet = null;
     // Rolled until it's a real gain: a rare one can still roll nothing you'd want, and the tip leaves those out.
     const { gainsFrom } = await import('./js/game.js'); let shirt; do shirt = mk(16, 'rare', 'chest', 'Iron Chain Shirt'); while (!gainsFrom(s)(shirt));
-    s.stash = [shirt, mk(14, 'magic', 'boots', 'Near Enough Boots'), mk(20, 'normal', 'boots', 'Plain Boots'), mk(2, 'normal', 'helmet', 'Cap')]; });
+    s.stash = [shirt, { ...s.equip.boots, uid: 'near', name: 'Near Enough Boots', ilvl: 14 }, mk(20, 'normal', 'boots', 'Plain Boots'), mk(2, 'normal', 'helmet', 'Cap')]; });
   t = await p.evaluate(() => { GQ.showTown(); return document.getElementById('bar').innerText; }); ok(/Next: equip the better gear in your cottage \(2 pieces, at the gear stand\)\. Then /.test(t), t.slice(0, 160));
   await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'dungeons')); }); await p.waitForTimeout(200);
   t = await p.evaluate(() => document.getElementById('modal').innerText); ok(/better gear in your cottage/.test(t) && /Iron Chain Shirt/.test(t) && /Cap/.test(t) && !/Boots/.test(t), 'named on the dungeon list, without the sidegrades');

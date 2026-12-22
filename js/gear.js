@@ -4,7 +4,9 @@ import { D } from './data.js';
 import { rint, pick, weighted } from './rng.js';
 import { statAt, statsAt, damageAt } from './scale.js';
 
-const RARE_WORDS = ['Grim', 'Bright', 'Old', 'Hollow', 'Bitter', 'Iron', 'Ashen', 'Lucky', 'Storm', 'Quiet'];
+const RARE_WORDS = ['Grim', 'Bright', 'Old', 'Hollow', 'Bitter', 'Iron', 'Ashen', 'Lucky', 'Storm', 'Quiet',
+  'Pale', 'Crooked', 'Weathered', 'Gallows', 'Raven', 'Winter', 'Harrow', 'Stubborn', 'Border', 'Dusk', 'Midnight', 'Sullen', 'Honest',
+  'Wayward', 'Moonlit', 'Solemn', 'Patient', 'Proud', 'Restless', 'Nameless', 'Borrowed', 'Faithful', 'Spiteful', 'Harvest', "Widow's", "Hunter's"];
 let counter = 0;
 const uid = () => `${Date.now().toString(36)}-${(counter++).toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
@@ -19,21 +21,24 @@ export const rarityRank = it => Object.keys(D.gear.rarity).indexOf(typeof it ===
 // A rough rule, for the sorting hatches and the wager box.
 export const betterThanEquipped = (s, it) => slotsFor(it).some(sl => { const e = s.equip[sl];
   return !e || rarityRank(it) > rarityRank(e) || (rarityRank(it) === rarityRank(e) && it.ilvl > (e.ilvl || 0)); });
-// Stash pieces clearly worth equipping: for an empty slot, or as rare or rarer and well above the level of
-// what's there. One per slot, the best first. For nudges, so it stays quiet about sidegrades, and with a
-// test (gainsFrom in game.js) about pieces that would leave you worse off for all their level.
-export function stashUpgrades(s, margin = 6, test = null) {
+// Stash pieces worth equipping, the best one for each slot. With a test (gainsFrom in game.js) that's whatever adds up to
+// the most over what you've got on, and a unique only gives way to another, as the sum can't see what makes it special.
+// Without one it goes by level: as rare or rarer, and well above what's there.
+const goesOver = (s, it) => s.equip[it.slot === 'ring' ? weakRing(s.equip) : it.slot]; // a ring is judged against the weaker of your two
+export const wellAbove = (s, it) => { const e = goesOver(s, it); return !e || it.ilvl >= (e.ilvl || 0) + 6; };
+export function stashUpgrades(s, test = null) {
   const two = twoHanded(s.equip.weapon), out = {};
   for (const it of s.stash) {
     if (it.slot === 'offhand' && two || it.slot === 'weapon' && twoHanded(it) !== !!two && s.equip.weapon) continue;
-    const sl = it.slot === 'ring' ? weakRing(s.equip) : it.slot;
-    const e = s.equip[sl], o = out[it.slot]; // a ring is judged against the weaker of your two
-    if (e && !(rarityRank(it) >= rarityRank(e) && it.ilvl >= (e.ilvl || 0) + margin)) continue;
-    if (e && test && !test(it, sl)) continue;
-    if (!o || rarityRank(it) > rarityRank(o) || (rarityRank(it) === rarityRank(o) && it.ilvl > o.ilvl)) out[it.slot] = it;
+    const e = goesOver(s, it), o = out[it.slot], gain = test ? test(it, it.slot === 'ring' ? weakRing(s.equip) : it.slot) : 0;
+    if (e && (test ? !gain || e.rarity === 'unique' && it.rarity !== 'unique' : rarityRank(it) < rarityRank(e) || !wellAbove(s, it))) continue;
+    if (!o || (gain - o.gain || rarityRank(it) - rarityRank(o.it) || it.ilvl - o.it.ilvl) > 0) out[it.slot] = { it, gain };
   }
-  return Object.values(out).sort((a, b) => b.ilvl - a.ilvl);
+  return Object.values(out).map(o => o.it).sort((a, b) => b.ilvl - a.ilvl);
 }
+// What selling everything at once leaves alone until you say otherwise: whatever might be better than what you've got on,
+// going by level or by what it adds up to (test, as above), and anything you had the smith make.
+export const holdBack = (s, test) => [...new Set([...stashUpgrades(s), ...stashUpgrades(s, test), ...s.stash.filter(it => it.made)])];
 export const slotsFor = it => it.slot === 'weapon' && !twoHanded(it) ? ['weapon', 'offhand'] : it.slot === 'ring' ? ['ring', 'ring2'] : [it.slot];
 // The weaker of your two rings (as rare counts first, then item level), or whichever finger's bare.
 export const weakRing = ({ ring, ring2 }) => !ring ? 'ring' : !ring2 || rarityRank(ring2) < rarityRank(ring) || (rarityRank(ring2) === rarityRank(ring) && (ring2.ilvl || 0) < (ring.ilvl || 0)) ? 'ring2' : 'ring';

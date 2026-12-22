@@ -4,7 +4,7 @@ import { D, An, an } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, makeCaves, makeGlades, makeMarsh, makeSewers, makeFortress, makeTower, makeVoid, fov, WALL, BUSH, FLOOR, WATER } from './map.js';
 import { writeSave } from './save.js';
-import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, handsNote, hasUpgrade, sellPrice, betterThanEquipped } from './gear.js';
+import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, handsNote, twoHanded, hasUpgrade, sellPrice, betterThanEquipped } from './gear.js';
 import { farmTick, runChores, clerk } from './farm.js';
 import { ridgeTick } from './ridge.js';
 import { strayFor, adopt, petTick } from './pets.js';
@@ -896,10 +896,39 @@ export function rollWeapon(st, hand) {
   return rint(st.dmg[0], st.dmg[1]);
 }
 // Average damage of one basic attack, both hands, before armor: for the bot and estimates.
-// Would putting this on leave you better off? A rough sum of what gear does for you, for the
-// "better gear" nudges: a higher level boot can still cost you Health and armor for bonuses you don't use.
-const gearWorth = c => c.maxHp + avgWeapon(c) * 8 + c.armor * 3 + c.maxMana * 0.7 + c.spellAll * 2 + (c.crit + c.dodge) * 100;
-export const gainsFrom = s => { const now = gearWorth(computeStats(s)); return (it, slot = it.slot) => { const equip = { ...s.equip }; wear(equip, it, slot); return gearWorth(computeStats({ ...s, equip })) > now + 6; }; }; // a clear gain, not a toss-up
+// Would putting this on leave you better off? For the "better gear" marks, the sorter and the valet. A higher level boot can
+// still cost you Health and armor for bonuses you don't use, so it's not about rarity or item level.
+// It scores your stats as they are and with the piece swapped in, and the gain is the difference, in points of Health.
+// Staying up and hitting hard both count for less the more of them you've got, and damage counts for whatever's on your bar:
+// your weapon, your spells, or some of each. The weights come from a few thousand Idle runs (BALANCE_BASELINE.md).
+// Because it's one score for the lot, swapping can only ever climb: two pieces can't each look better than the other.
+export function gearWorth(s) {
+  const t = D.tuning, c = computeStats(s), L = Math.max(1, levelFor(s.totalXp || 0)), on = c.abilities.filter(a => s.bar?.includes(a.id));
+  const mid = d => (d[0] + d[1]) / 2, mean = (l, f) => l.length ? l.reduce((n, a) => n + f(a), 0) / l.length : 0, ln = Math.log;
+  const spells = on.filter(a => a.damage), heals = on.filter(a => a.heal);
+  const lean = spells.length / (spells.length + on.filter(a => a.power).length + 0.5); // 0 is all weapon, near 1 is all spells
+  const cast = mean(spells, a => mid(a.damage)), mend = mean(heals, a => a.heal);
+  const score = x => ln(Math.max(1, x.maxHp)) + 0.12 * ln(Math.max(5, x.maxMana)) - 1.5 * ln(1 - armorCut(Math.max(0, x.armor), L))
+    + 1.5 * Math.min(t.dodgeCap, x.dodge) + 0.6 * Math.min(t.critCap, x.crit) + 0.8 * (1 - lean) * ln(Math.max(1, x.damage))
+    + (lean && 0.8 * lean * ln(Math.max(1, cast + x.spell) * (1 + x.spellPct))) + (mend && 0.3 * ln(Math.max(1, mend + x.spell)));
+  const now = { maxHp: c.maxHp, maxMana: c.maxMana, armor: c.armor, crit: c.crit, dodge: c.dodge, damage: avgWeapon(c), spell: c.spellAll, spellPct: c.spellPct }, was = score(now);
+  // Put a piece on (by = 1) or take it off (by = -1). An empty weapon slot is your bare hands.
+  const move = (x, it, slot, by) => {
+    const hand = slot === 'offhand' && it?.damage ? D.gear.offhandWeaponShare : 1, dmg = it?.damage || (slot === 'weapon' ? unarmedDamage() : null);
+    for (const [k, v] of Object.entries(it?.stats || {})) if (k in x) x[k] += by * v * (k === 'damage' ? hand : 1);
+    if (dmg) x.damage += by * mid(dmg) * hand; };
+  const gain = (it, slot = it.slot) => {
+    const x = { ...now }, swap = (sl, to) => { move(x, s.equip[sl], sl, -1); move(x, to, sl, 1); };
+    swap(slot, it);
+    if (slot === 'weapon' && twoHanded(it)) swap('offhand', null); else if (slot === 'offhand' && twoHanded(s.equip.weapon)) swap('weapon', null);
+    return c.maxHp * (score(x) - was); };
+  return { gain, hp: c.maxHp, least: Math.max(3, c.maxHp * 0.04) }; // least: a smaller gain than this is a toss-up
+}
+// How much better off an item would leave you, or 0 if it's no better or a toss-up.
+export function gainsFrom(s) {
+  const { gain, least } = gearWorth(s);
+  return (it, slot) => { const n = gain(it, slot); return n > least ? n : 0; };
+}
 export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear.offhandWeaponShare * (st.offDmg[0] + st.offDmg[1]) / 2 : 0);
 
 // Every hit on a monster goes through here. Attacks always hit unless the
@@ -2178,18 +2207,19 @@ export function endRun(kind) {
   r.townLines.push(...farmTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
   r.townLines.push(...ridgeTick(s, r.floor + (kind === 'victory' ? 1 : 0)));
   r.townLines.push(...petTick(s, r.floor + (kind === 'victory' ? 1 : 0), kind !== 'death'));
-  const better = it => betterThanEquipped(s, it);
-  r.townLines.push(...runChores(s, { bag: kind === 'death' ? [] : r.bag, charLevel: levelFor(s.totalXp), price: sellPrice, better }));
+  // Nothing that might be better than what you've got on is sold for you, whether it's by rarity and level or by what it adds up to.
+  const gains = gainsFrom(s), better = it => betterThanEquipped(s, it) || slotsFor(it).some(sl => gains(it, sl));
+  r.townLines.push(...runChores(s, { bag: kind === 'death' ? [] : r.bag, charLevel: levelFor(s.totalXp), price: sellPrice, better, worth: () => gearWorth(s) }));
   // This run's work is saved; finished bounties come off the board.
   for (const id of r.readied) s.quests[id] = 'ready';
   (s.claims ||= []).push(...r.claims);
   for (const b of s.bounties || []) b.progress += r.hunt[b.uid] || 0;
   s.bounties = (s.bounties || []).filter(b => !(b.progress >= b.count || (b.taken && b.kind === 'clear' && kind === 'victory' && b.dungeon === r.dungeonId)));
   r.townLines.push(...clerk(s, { isOpen: dungeonOpen, cashAll, refresh: refreshBounties }));
-  // A full stash: Peg buys whatever's worth least (never a unique) to make room.
+  // A full stash: Peg buys whatever's worth least (never a unique, or something you had made) to make room.
   const over = s.stash.length - (D.tuning.stashMax || Infinity);
   if (over > 0) {
-    const cheap = s.stash.filter(it => it.rarity !== 'unique').sort((a, b) => sellPrice(a) - sellPrice(b)).slice(0, over), ids = new Set(cheap.map(it => it.uid));
+    const cheap = s.stash.filter(it => it.rarity !== 'unique' && !it.made).sort((a, b) => sellPrice(a) - sellPrice(b)).slice(0, over), ids = new Set(cheap.map(it => it.uid));
     const gold = cheap.reduce((a, it) => a + sellPrice(it), 0);
     s.stash = s.stash.filter(it => !ids.has(it.uid)); s.gold += gold;
     r.townLines.push(`There's room for ${D.tuning.stashMax} pieces in your stash, so Peg bought the ${cheap.length} worth least for ${gold.toLocaleString('en')} gold.`);

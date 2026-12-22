@@ -171,7 +171,7 @@ select { font: inherit; color: var(--ink); background: #2a2219; border: 1px soli
 #modal.page { padding: 0; place-items: stretch; background: var(--bg); }
 #modal.page .card.place { max-width: none; max-height: none; height: 100%; border: 0; border-radius: 0; padding: 14px clamp(12px, 3vw, 28px) 28px; }
 #modal .card.place.hall .place-head { gap: 8px 16px; } .place-head h2 { white-space: nowrap; }
-.hfacts { display: flex; gap: 4px 16px; flex-wrap: wrap; } .hfacts .good { color: #9fdc8a; }
+.hfacts { display: flex; gap: 4px 16px; flex-wrap: wrap; } .hfacts .good, .hstash .good { color: #9fdc8a; }
 .dungeon .good { color: #9fdc8a; } .dungeon .bad { color: #ff8a7a; }
 .hslots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 4px; }
 .hslot { position: relative; border: 1px solid var(--line); border-radius: 8px; background: #120f0c; min-height: 72px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 8px 12px; }
@@ -219,7 +219,7 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .doll { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "amulet helmet gloves" "weapon you offhand" "ring chest ring2" ". boots ."; gap: 6px; max-width: 360px; }
 /* Holding gear with a finger picks it up, so no text selection or picture menu. */
 .sitem, .dslot { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } .sitem.dragging, .dslot.dragging { opacity: .3; } .sitem.ghost, .dslot.ghost { position: fixed; background: #120f0c; }
-.standsell { align-items: center; margin: 4px 0; } .standsell > * { white-space: nowrap; } .sellbox { border: 1px dashed var(--line); border-radius: 6px; padding: 8px 14px; color: var(--muted); font-size: 13px; } .standline { min-height: 2.9em; margin: 4px 0; } .standline .good { color: #8fd08f; }
+.standsell { align-items: center; margin: 4px 0; } .standsell > * { white-space: nowrap; } .sellbox { border: 1px dashed var(--line); border-radius: 6px; padding: 8px 14px; color: var(--muted); font-size: 13px; } .standline, .bagline { min-height: 2.9em; margin: 4px 0; } .standline .good { color: #8fd08f; }
 #droptray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 59; display: flex; gap: 8px; padding: 10px; background: #0e0b08; border-top: 1px solid var(--amber); } #droptray.top { bottom: auto; top: 0; border-top: 0; border-bottom: 1px solid var(--amber); }
 .dropbox { flex: 1; min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; border: 2px dashed #9fdc8a; border-radius: 8px; padding: 6px; background: #120f0c; } .dropbox span { font-size: 12px; color: var(--muted); } .dropbox.sellbox { border-color: var(--amber); color: var(--ink); font-size: inherit; } #droptray .dropbox.dropping { background: #24341c; } #droptray .sellbox.dropping { background: #3a2c16; }
 .dslot.dropok, .hstash.dropok, .standsell .sellbox.dropok { outline: 2px dashed #9fdc8a; outline-offset: 2px; }
@@ -258,7 +258,7 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .trophy .ficon, .ficon.big { width: 36px; height: 36px; }
 .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px; margin: 8px 0; }
 .sitem { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 0; border-width: 2px; background: #120f0c; }
-.sitem .better { position: absolute; right: 3px; top: 1px; font-size: 12px; line-height: 1.2; color: var(--good, #8fd08f); }
+.sitem .better { position: absolute; right: 3px; top: 1px; font-size: 12px; line-height: 1.2; color: #9fdc8a; }
 .sitem .lock { position: absolute; left: 3px; top: 1px; font-size: 12px; line-height: 1; }
 .sitem.out { opacity: .35; } .bucket .sellrow { min-height: 150px; } .sellrow { margin-top: 10px; } .sellrow .warn { color: #f0c070; margin: 6px 0; } button.danger { border-color: #c05040; background: #3a1d18; }
 .sitem .icon { width: 40px; height: 40px; } .sitem .ilvl { position: absolute; right: 4px; bottom: 2px; font-size: 11px; color: var(--muted); }

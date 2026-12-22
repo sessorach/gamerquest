@@ -66,6 +66,7 @@ export { commissionBonuses };
 export function commission(s, slot, affix) {
   if (!commissionBonuses(slot).some(([id]) => id === affix) || !pay(s, commissionPrice(s))) return null;
   const it = makeCommission(smithIlvl(s), slot, affix);
+  it.made = true; if (s.name) it.name = `${s.name}'s ${D.gear.bases[it.base].name}`; // selling everything at once leaves these alone
   s.stash.push(it); s.smithLast = it.uid;
   return it;
 }

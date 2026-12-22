@@ -3452,3 +3452,12 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
   - Built around, each engine now does about as well as the Warrior: 36% against 40% up close, 83% and 86% against 79% with a Mage. They don't drop into a
     build made for a Warrior, and a Rogue with a Necromancer is still the weak pairing. Numbers are in BALANCE_BASELINE.md.
 - **The Ranger is the thrifty one,** as settled in 2026-12-06, so Aimed Shot costs 2 mana.
+- **The Bastion works the way we wanted.** Biscuit came back at level 53, lost with the Iron Strike build that's finished the game twice, read the
+  dungeon card, moved his whole build to the Mage and cleared it on the third try. "A clean, fair-feeling wall." His old build goes 0 for 40 in there.
+- **One extra line when you fall, only in a late dungeon you haven't cleared.** The designer wants that screen short, and it is everywhere else.
+  But he asked four times what he should change, and the dungeon's own line answers it.
+- **"Better gear" goes by your build.** Rarity and item level were steering casters into weapons and shields. A piece is marked when your stats score higher
+  with it on (`gearWorth` in js/game.js), counted in Health. It's a hint, so a small gain isn't marked at all. The measurements are in BALANCE_BASELINE.md.
+- **Everything in the cottage uses that one score:** the marks, the "Next:" line, the loot bucket, the gear rules and the valet. If the valet went by rarity, it'd
+  keep taking off what the gear stand marks as better. Its margin is any gain, or 5, 10 or 20% of your Health, where it was +1, 5, 10 or 20 item levels.
+- **Nothing sells what you had made.** Not the gear stand's Sell all, not the loot bucket unless you pick it.

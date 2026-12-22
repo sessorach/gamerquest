@@ -11,8 +11,8 @@ const S = process.env.S;
       weapon: { uid: 'w1', base: 'axe', slot: 'weapon', rarity: 'unique', unique: 'cleaver', ilvl: 6, name: "Chief's Cleaver", damage: [6, 12], stats: { manaOnKill: 2, maxHp: 5 }, affixes: [] },
       gloves: { uid: 'g1', base: 'gloves', slot: 'gloves', rarity: 'rare', ilvl: 7, name: 'Grim Gloves', affixes: ['fury', 'mind'], stats: { manaOnHit: 0.6, maxMana: 4, armor: 1 } } },
     stash: [{ uid: 'k1', base: 'ring', slot: 'ring', rarity: 'unique', unique: 'kindling', ilvl: 5, name: 'Kindling Band', stats: { manaOnHitBurning: 2, crit: 0.03 }, affixes: [] }] })));
-  await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-play]').click()); await p.waitForTimeout(200);
+  await p.reload(); await p.waitForSelector('#title [data-play]');
+  await p.evaluate(() => document.querySelector('#title [data-play]').click()); await p.waitForFunction(() => window.GQ?.G.save?.equip.ring); await p.waitForTimeout(200);
   console.log(JSON.stringify(await p.evaluate(() => { const s = GQ.G.save; return { totalXp: s.totalXp, xp: s.xp, ring: [s.equip.ring.name, s.equip.ring.stats, s.equip.ring.affixes], cleaver: s.equip.weapon.stats, gloves: [s.equip.gloves.name, s.equip.gloves.stats], kindling: s.stash[0].stats }; })));
   await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'home')); }); await p.waitForTimeout(200);
   await p.locator('.sitem').first().click(); await p.waitForTimeout(150);
