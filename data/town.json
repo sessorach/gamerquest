@@ -42,6 +42,7 @@
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "places": [
+    { "id": "statue", "name": "Empty plinth", "x": 17, "y": 10, "w": 1, "h": 1, "sprite": "px:plinth", "color": "#a8a49c", "afterClear": "underways", "unbuilt": "An empty plinth. The council's been meaning to put someone on it for years, but nobody's earned it." },
     {
       "id": "pethouse",
       "name": "Pet house",

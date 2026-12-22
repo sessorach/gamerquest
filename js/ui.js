@@ -43,6 +43,7 @@ import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawM
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt, wander } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, floorsLeft, aimed as faces, dirOf, reachOf, DIR_NAMES, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
+import { traderOpen, cart, cartPrice, cartLeft, holdCart, buyCart, crateKinds, cratePrice, cratesLeft, buyCrate, commissionPrice, commissionBonuses, commission, feastPrice, feastRuns, holdFeast, statueSize, nextStatue, buyStatue, carve, hasUp, buyUpstairs } from './gold.js';
 import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename, petName, petColor, rareOf as petRare, messOf as petMess, muckOut as petMuck } from './pets.js';
 import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, stashUpgrades, equipSlots, wear, handsNote, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
@@ -158,7 +159,7 @@ function gadgetsInTown(s) {
 // ---- rooms you walk into (js/rooms.js): your cottage and the museum ----
 const COTTAGE_PANELS = { gear: 'Your gear', bucket: 'Loot bucket', look: 'Name and look', sets: 'Gear sets', saved: 'Saved items', shelf: 'Potions and supplies', fish: 'Creel and trophies' };
 globalThis.GQ_MUSEUM_READY = anyToDonate; // the ? over the museum, from town.js
-const ROOM_HELLO = { home: 'Home. Your gear is on the stand by the back wall.', museum: 'The museum. It smells of polish and pond water.', market: 'The market. Walk into a shelf to buy one.', tavern: 'The Leaky Kettle. It smells of fish stew and woodsmoke.' };
+const ROOM_HELLO = { home: 'Home. Your gear is on the stand by the back wall.', museum: 'The museum. It smells of polish and pond water.', market: 'The market. Walk into a shelf to buy one.', tavern: 'The Leaky Kettle. It smells of fish stew and woodsmoke.', upstairs: 'Upstairs. The catalogue by the wall has things to put in here.' };
 function enterRoom(id) {
   const out = G.town; out.msg = ''; out.say = null; townWalking = null;
   G.town = makeRoom(id, G.save, out);
@@ -174,7 +175,7 @@ function leaveRoom() {
 // What's in a room changes as you use it (the bucket fills, cases fill up): rebuild its contents, not where you stand.
 function refreshRoom(t) {
   const n = makeRoom(t.room, G.save, t.outside);
-  Object.assign(t, { objs: n.objs, cases: n.cases, labels: n.labels, block: n.block, folk: n.folk });
+  Object.assign(t, { objs: n.objs, cases: n.cases, labels: n.labels, block: n.block, folk: n.folk, rug: n.rug });
 }
 function roomMove(t, x, y) {
   const o = objAt(t, x, y), c = caseAt(t, x, y), f = folkAt(t, x, y), confirm = t.confirm;
@@ -191,6 +192,8 @@ function roomMove(t, x, y) {
     else if (o.buy) t.say = { x, y, name: o.name, text: buyOne(o.buy) };
     else if (o.mtab) market(o.mtab);
     else if (o.says) t.say = { x, y, name: o.name, text: o.says };
+    else if (o.picks) t.say = { x, y, name: o.name, text: o.picks[(t.said[o.name] = (t.said[o.name] || 0) + 1) % o.picks.length] };
+    else if (o.room) { enterRoom(o.room); return; }
     else if (o.page) openPlace(D.town.places.find(p => p.id === (o.page === true ? 'museum' : o.page)) || { id: o.page, name: o.name, blurb: '' });
     else if (o.tab) {
       // Each piece of furniture opens its own panel, and no two show the same thing.
@@ -253,6 +256,7 @@ function townMove(dx, dy) {
   if (p?.id === 'guildhall') { openPlace({ ...p, id: 'guild' }); return; }
   if (p?.landmark) { const pas = landmarkLine(p.id, G.save); t.say = { x, y, name: p.name, text: p.blurb + (pas ? ` (${pas}.)` : '') }; drawTown(); return; }
   if (p && ROOMS.has(p.id)) { enterRoom(p.id); return; }
+  if (p?.id === 'statue') { openPlace({ ...p, name: statueSize(G.save) ? 'Your statue' : p.name }); return; }
   if (p) { openPlace(p); return; }
   if (b && defOf(b.id).plot && !b.crop) { openPlace({ id: 'plot', name: 'Crop Plot', uid: b.uid, blurb: 'Pick something to plant. It grows a little for every dungeon floor you clear.' }); return; }
   if (b && defOf(b.id).plot && ripe(b)) { const c = harvest(G.save, b); writeSave(G.save); sfx('loot'); t.say = { x, y, name: c.name, text: `You pick the ${c.name.toLowerCase()}: ${givesText(c.gives)}. Walk in again to plant something new.` }; drawTown(); return; }
@@ -285,7 +289,10 @@ function townMove(dx, dy) {
   }
   else if (f?.curator) { const p = D.town.places.find(x => x.id === 'museum'); t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) }; openPlace(p); }
   else if (f?.fisher && hasRod(G.save)) { challenge(G.save); t.say = { x: f.x, y: f.y, name: f.name, text: fisherLine(t, f) }; openPlace({ id: 'fisher', name: 'The Fisher', blurb: 'An old man on an upturned bucket, who has been fishing this pond since before the town had a name.' }); }
-  else if (f) t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
+  else if (f) {
+    t.say = { x: f.x, y: f.y, name: f.name, text: nextLine(t, f, G.save) };
+    if (f.name === 'Trader' && traderOpen(G.save)) { cart(G.save); writeSave(G.save); openPlace({ id: 'trader', name: 'The Trader', blurb: 'Sabine, and everything that fits on one cart.' }); }
+  }
   else if (t.rows[y]?.[x] === '~') castAt(t, x, y);
   else if (townWalkable(t, x, y)) { t.p = { x, y }; wander(t); }
   drawTown();
@@ -369,6 +376,8 @@ const NEWS = [
   ['museum', s => placeBuilt(placeOf('museum'), s), 'The museum', 'Ottilie wants one of everything. Full wings and bundles pay out.'],
   ['pethouse', s => placeBuilt(placeOf('pethouse'), s), 'The pet house', 'Strays from the dungeons can follow you home now. Keep them happy for a small bonus.'],
   ['ridge', s => placeBuilt(placeOf('ridge'), s), 'The Old Ridge', 'Goblins on the ridge, off the east road. Hold it with towers for supplies, even while you\'re away.'],
+  ['trader', s => traderOpen(s), 'The Trader\'s cart', 'The Trader by the east road has a named item for sale, and crates of supplies. She changes the item every few trips.'],
+  ['statue', s => placeBuilt(placeOf('statue'), s), 'The empty plinth', 'The council thinks you\'ve earned the plinth in the square. You\'d be paying for the statue, of course.'],
   ['chorewheel', s => s.upgrades?.includes('chorewheel'), 'The Switchboard', 'Every gadget Tobin makes is switched and set from the lever wall in your cottage.'],
   ['mayor', s => !!s.mayor, 'You\'re mayor', 'The town hall has business waiting. The notice board and settlers are yours to deal with too. Nothing there goes off while you\'re away.'],
 ];
@@ -407,8 +416,11 @@ function nextGoal(s) {
   const d = D.dungeons[id];
   if (d.requires && !(s.clears?.[d.requires] > 0)) return '';
   if (d.way && !s.upgrades?.includes(d.way)) return `${D.town.carpenter.upgrades[d.way]?.name || 'a road'} from Tobin opens the way to ${d.name}.`;
-  return `clear ${d.name} (level ${d.levels[0]}+).`;
+  // The road after it can cost a lot of gold, so say so while there's time to save up.
+  const nd = Object.values(D.dungeons).find(x => x.requires === id && x.way && !hasUpgrade(s, x.way)), up = nd && D.town.carpenter.upgrades[nd.way], need = up?.cost.gold || 0;
+  return `clear ${d.name} (level ${d.levels[0]}+).${need > s.gold ? ` Save some gold too: the ${up.name} after it cost${/s$/.test(up.name) ? '' : 's'} ${big(need)}.` : ''}`;
 }
+const big = n => n.toLocaleString('en-US');
 const placeOf = id => D.town.places.find(p => p.id === id) || {};
 function newsCheck(s) {
   const seen = (s.seen ||= {}), fresh = NEWS.filter(([id, on]) => !seen['news_' + id] && on(s));
@@ -436,7 +448,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, pethouse: petHouseHtml, plot: plotHtml, chores: choresHtml, works: worksHtml, bin: binHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, pethouse: petHouseHtml, trader: traderHtml, statue: statueHtml, upstairs: upstairsHtml, plot: plotHtml, chores: choresHtml, works: worksHtml, bin: binHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) && !p.only ? 'page' : '';
@@ -961,11 +973,21 @@ function tavernHtml() {
   const ings = Object.entries(D.buildings.supplies).filter(([k, v]) => v.ingredient && s.supplies?.[k]).map(([k]) => k);
   const supplies = ['fish', 'veg', 'eggs', 'honey', ...ings].map(k => `${supplyName(k)} ${s.supplies?.[k] || 0}`).join(' · ');
   const ol = orders(s), oready = ol.filter((o, i) => !whyNotOrder(s, i)).length;
-  const tabs = `<div class="tabs"><button class="chip ${tavernTab === 'table' ? 'on' : ''}" data-tvtab="table">Table and menu</button><button class="chip ${tavernTab === 'orders' ? 'on' : ''}" data-tvtab="orders">Order board <span class="muted">${ol.length}</span>${oready ? ` <span class="good">${oready} ready</span>` : ''}</button></div>`;
+  const tabs = `<div class="tabs"><button class="chip ${tavernTab === 'table' ? 'on' : ''}" data-tvtab="table">Table and menu</button><button class="chip ${tavernTab === 'orders' ? 'on' : ''}" data-tvtab="orders">Order board <span class="muted">${ol.length}</span>${oready ? ` <span class="good">${oready} ready</span>` : ''}</button><button class="chip ${tavernTab === 'feast' ? 'on' : ''}" data-tvtab="feast">Town feast${feastRuns(s) ? ` <span class="muted">${feastRuns(s)}</span>` : ''}</button></div>`;
   if (tavernTab === 'orders') return tabs + ordersHtml(costLine);
+  if (tavernTab === 'feast') return tabs + feastHtml();
   return tabs + `<p class="small">In your supplies: ${supplies}. Fish come from the pond. For Vegetables, Eggs and Honey, press Build in town and put up a Vegetable Patch, a Chicken Coop or a Beehive (Farm and food tab). Monsters in the dungeons drop the rest, like Goblin Peppers in the Warren and Briar Mushrooms in the Briarwood.${more ? ` Your Smokehouse makes every meal last ${more} more run${more > 1 ? 's' : ''}.` : ''}</p>
     ${table}${hildeSpecialHtml()}<h3>Menu</h3><div class="quests">${menu(s).map(card).join('')}</div>
     ${later.length ? `<p class="qsep muted small">Later: with Tobin's tavern kitchen, Hilde can also make ${later.map(([, m]) => esc(m.name)).join(', ')}.</p>` : ''}`;
+}
+
+// The town feast: gold for goodwill and a few runs of better gold.
+function feastHtml() {
+  const s = G.save, F = D.gold.feast, on = feastRuns(s), price = feastPrice(s);
+  return `<p class="small">Pay for everyone's supper. Your next ${F.runs} runs find ${Math.round(F.goldFind * 100)}% more gold, because people will tell you anything after a good meal. ${s.mayor ? `Everyone in town also likes you a little more (+${F.opinion}).` : 'If you were ever mayor, it would do your standing some good too.'}</p>
+    <div class="quest ${!on && s.gold >= price ? 'ready' : ''}"><b>Feed the whole town</b> <span class="muted small">· ${big(price)} gold</span>
+      <p class="muted small">${on ? `They're still talking about the last one. Its bonus lasts ${on} more run${on === 1 ? '' : 's'}.` : 'Hilde will need a day, every table in town and the Miller\'s barn.'} It won't pay for itself, and each one costs more than the last.</p>
+      <button data-feast="1" ${on ? 'disabled title="Wait until people are hungry again"' : s.gold < price ? 'disabled title="You can\'t afford it"' : ''}>Hold a feast</button></div>`;
 }
 
 function potionShelf() {
@@ -1115,11 +1137,60 @@ function smithHtml() {
   return `<h3>The smith <span class="muted">· item level ${smithIlvl(s)} · ${price}g a try</span></h3>
     <p class="muted small">Pick a slot and pay, and he brings out something for it, sight unseen. It's always magic or better.</p>
     <div class="chips gamble">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${sl}" ${s.gold < price ? 'disabled' : ''}>${sl === "ring" ? "Ring" : SLOT_NAMES[sl]}</button>`).join('')}</div>
+    ${commissionHtml(s)}
     ${smithLastHtml(s, last)}
     ${enchantHtml(s)}
     <h3>What you have equipped</h3><ul class="wornlist">${D.gear.slots.flatMap(sl => sl === 'ring' ? ['ring', 'ring2'] : [sl]).map(sl => {
       const it = s.equip[sl];
       return `<li><span class="muted">${esc(SLOT_NAMES[sl])}</span> ${it ? `<b style="color:${esc(rarityColor(it))}">${esc(it.name)}</b> <span class="muted small">item level ${it.ilvl || '?'}</span>` : '<span class="muted">nothing</span>'}</li>`; }).join('')}</ul>`;
+}
+// A commission: a rare for the slot you pick, with one bonus you pick.
+let commSlot = 'weapon', commBonus = '';
+function commissionHtml(s) {
+  const price = commissionPrice(s), list = commissionBonuses(commSlot), ilvl = smithIlvl(s);
+  if (!list.some(([id]) => id === commBonus)) commBonus = '';
+  return `<h3>Order one made <span class="muted">· ${big(price)}g</span></h3>
+    <p class="muted small">Always a rare. You pick the slot and one bonus, and the rest is up to him.</p>
+    <div class="chips comm">${D.gear.slots.map(sl => `<button class="chip ${sl === commSlot ? 'on' : ''}" data-comslot="${sl}">${sl === 'ring' ? 'Ring' : SLOT_NAMES[sl]}</button>`).join('')}</div>
+    <div class="chips comm">${list.map(([id]) => `<button class="chip ${id === commBonus ? 'on' : ''}" data-combonus="${esc(id)}">${esc(affixLine({ affixes: [id], ilvl }, 0))}</button>`).join('')}</div>
+    <button data-comgo="1" ${!commBonus ? 'disabled title="Pick a bonus first"' : s.gold < price ? 'disabled title="You can\'t afford it"' : ''}>Order it · ${big(price)}g</button>`;
+}
+// The Trader: one named item at a time, and crates of supplies.
+let traderTab = 'cart';
+function traderHtml() {
+  const s = G.save, c = cart(s), left = cartLeft(s);
+  const tabs = `<div class="tabs"><button class="chip ${traderTab === 'cart' ? 'on' : ''}" data-trtab="cart">On the cart</button><button class="chip ${traderTab === 'crates' ? 'on' : ''}" data-trtab="crates">Crates</button></div>`;
+  if (traderTab === 'crates') {
+    const n = cratesLeft(s);
+    return `${tabs}<p class="small">Supplies from the dungeons you've cleared, for a lot more than they're worth. She has ${n} of ${D.gold.crates.perTrip} left until you've been out again.</p>
+      <ul class="wornlist crates">${crateKinds(s).map(id => { const p = cratePrice(id), can1 = n > 0 && s.gold >= p;
+        return `<li><span>${supIcon(id)} <b>${esc(supplyName(id))}</b> <span class="muted small">you have ${s.supplies?.[id] || 0} · ${p}g each</span></span><span class="potbtns"><button data-crate="${id}:1" ${can1 ? '' : 'disabled'}>Buy 1</button><button data-crate="${id}:5" ${can1 && s.gold >= p * Math.min(5, n) ? '' : 'disabled'}>Buy ${Math.min(5, Math.max(1, n))}</button></span></li>`; }).join('')}</ul>`;
+  }
+  const price = cartPrice(c.item), next = `${left} trip${left === 1 ? '' : 's'}`;
+  if (c.sold) {
+    const inStash = s.stash.find(it => it.uid === c.item.uid);
+    return `${tabs}<h3>Sold, to you</h3>${inStash ? pair(itemHtml(inStash, equipButtons(inStash, 'equip'), compares(inStash)), nowWorn(inStash)) : ''}<p class="muted small">She'll have something else in ${next} home.</p>`;
+  }
+  return `${tabs}<h3>${big(price)} gold <span class="muted">· ${c.held ? 'held for you' : `here for ${next} home`}</span></h3>
+    <p class="small">"${esc(D.gold.cart.lines[c.line] || D.gold.cart.lines[0])}"</p>
+    ${pair(itemHtml(c.item, `<button data-cartbuy="1" ${s.gold < price ? 'disabled title="You can\'t afford it"' : ''}>Buy · ${big(price)}g</button><button data-carthold="1">${c.held ? 'Let it go' : 'Hold it for me'}</button>`, compares(c.item)), nowWorn(c.item))}
+    <p class="muted small">Holding it is free, and she'll keep it until you decide.</p>`;
+}
+// The plinth in the square, and whoever's on it (you).
+function statueHtml() {
+  const s = G.save, n = nextStatue(s), size = statueSize(s), now = D.gold.statue.sizes[size - 1];
+  return `${now ? `<h3>${esc(now.name)}</h3><p class="plaque">${s.statue.line ? esc(s.statue.line) : '<span class="muted">The plaque is blank.</span>'}</p>
+      <form id="plaqueform"><input id="plaque" maxlength="${D.gold.statue.maxLine}" value="${esc(s.statue.line || '')}" placeholder="What should it say?" aria-label="What the plaque says"> <button>Carve it</button></form>` : '<p class="small">It\'s just a plinth, for now.</p>'}
+    ${n ? `<h3>${size ? 'Go bigger' : 'Put yourself on it'}</h3><div class="quests"><div class="quest ${s.gold >= n.gold ? 'ready' : ''}"><b>${esc(n.name)}</b> <span class="muted small">· ${big(n.gold)} gold</span><p class="muted small">${esc(n.desc)}</p><button data-statue="1" ${s.gold < n.gold ? 'disabled title="You can\'t afford it"' : ''}>Commission it</button></div></div>
+      <p class="muted small">It doesn't do anything, but people in town will have something to say about it.</p>` : '<p class="muted small">That\'s as big as they go. The council checked.</p>'}`;
+}
+// Upstairs: mend the stairs, then buy things for the room.
+function upstairsHtml() {
+  const s = G.save, U = D.gold.upstairs;
+  const card = (id, it) => { const got = hasUp(s, id); return `<div class="quest ${!got && s.gold >= it.gold ? 'ready' : ''}"><b>${esc(it.name)}</b> <span class="muted small">· ${got ? 'yours' : `${big(it.gold)} gold`}</span><p class="muted small">${esc(it.desc)}</p>${got ? '' : `<button data-upstairs="${esc(id)}" ${s.gold < it.gold ? 'disabled title="You can\'t afford it"' : ''}>Buy</button>`}</div>`; };
+  if (!hasUp(s, 'stairs')) return `<div class="quests">${card('stairs', U.stairs)}</div>`;
+  const list = U.rooms.map(r => [r.id, r]), done = list.filter(([id]) => hasUp(s, id)).length;
+  return `<p class="small">Things for the room upstairs. None of it does anything, it's just nice. You have ${done} of ${list.length}.</p><div class="quests">${list.map(([id, r]) => card(id, r)).join('')}</div>`;
 }
 // The enchanter's bench: rework one bonus on something you have equipped.
 function enchantHtml(s) {
@@ -1219,6 +1290,12 @@ function guideHtml() {
       up('hoe') && `Everything in the fields runs on the same clock: one tick for every dungeon floor you clear. Gardens, coops and workshops keep what they make in their own store, and a ! over a building means there's something to take. Walk in to take it.`,
       up('hoe') && `Workshops turn one supply into another: the Mill grinds Wheat into Flour, the Bakery bakes Flour into Bread, the Sawmill saws Timber into Planks, the Smelter melts Ore into Ingots, the Apothecary brews Herbs into Health Potions and the Still makes Mana Potions. After the Underways, the Mint strikes Ingots into Coin, which is only good for selling: point it at a Shipping Bin and ring it with Money Changers for a steady trickle of gold. Every building that handles goods has an input and an output, shown by the little bars along its bottom: blue for what's waiting to go in, orange for what's waiting to come out. A workshop only works on what's in its input, so walk in to open it up: you can put goods in, take them back out, collect what it made and see how long the next batch will take (a ? over it means it's short of something). Or let the farm do it. Anything that makes goods (a Thresher, a workshop, a garden or coop) faces a way, shown by its small orange arrow, and each floor it puts what it made into the building it faces, if that building takes it. Press R, or Turn, to aim one while you place it or after you've picked it. A Thresher picks ripe crops from the plots around it and replants them. A Hopper takes from the building behind it and puts into the one in front, a step a floor, so it can empty a crate or a crab pot. A Long Arm does the same over a gap of one tile. A Wooden Chute slides whatever's put into it along to the building it faces, so a line of chutes carries goods across the field. A Chute Fork sends what it gets out to its left and right in turn, so one line can feed two workshops. You can set a Hopper or Long Arm to carry one kind of thing only, and set any building that makes goods to hold its output, so you can keep a stack of Flour instead of baking it all. A Big Chest holds 150 things. Some workshops need two or three things, so that's where chains meet: the Toolworks wants Planks and Ingots, and the Pie Oven wants Flour, Eggs and Preserves. The farm isn't optional for long. From the Grove on, Tobin's work needs something the farm makes as well as a dungeon supply: Planks, then Tools, then from the Bastion on a new good from each dungeon's own workshop (Fittings, Bricks, Lenses, Cold Stores, Restored Relics, Void Ingots). Each of those workshops opens when you clear its dungeon. The bigger plots of land come at the Grove, Cinderdeep and the Fen. A chain ends in a Storage Crate, for you to empty, a Storehouse, which sends goods straight to your supplies, or a Shipping Bin, which sells them. Plots round a Thresher facing a Mill, facing a Bakery, facing a Bin, makes gold while you're away. Take down a building with goods in it and they go to your supplies. Hold one, pick one or point at one in build mode and the tiles it reaches light up: blue for what it picks or takes from, orange for where it puts things, green for what a helper makes work better. Movers and helpers like Wells don't need you to reach them, and anything else can be reached on a corner, so you can pack a chain tight. Crab pots go on the edge of the pond and catch fish and crabs while you're away.`,
       up('workshop') && `Tobin builds you a switchboard in your cottage: one wall of levers for everything that works while you're out. Every gadget he makes gets a lever there, and so do your gear rules, the Auto and Idle settings and, once you're mayor, your deputy. Each gadget gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in upgrades by rules you set. Sorting hatches let you write gear rules: a list, read top to bottom, that sells or saves gear you bring home by rarity, level and stats. The first rule an item matches decides, and nothing better than what you have equipped is ever sold. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk up to the switchboard to pull the levers.`])
+    + sec('Spending gold', [
+      `The smith makes pieces to order as well: pick a slot and one bonus, and you get a rare with that bonus on it. It costs ${D.gold.commission.mult} times what a try does.`,
+      `Once you've cleared ${esc(D.dungeons[D.gold.cart.after].name)}, the Trader by the east road sells one named item at a time, and you can see it before you pay. It changes every ${D.gold.cart.every} trips home, but she'll hold it for free if you ask. She also sells crates of supplies from dungeons you've cleared, up to ${D.gold.crates.perTrip} between trips. They cost a lot, so they're for when you're a few short.`,
+      up('tavern') && `At the tavern, you can pay for a town feast: ${Math.round(D.gold.feast.goldFind * 100)}% more gold found for ${D.gold.feast.runs} runs, and everyone likes you a little more if you're mayor. Each one costs more than the last.`,
+      `The rest is just for you: a statue in the square (after ${esc(D.dungeons[D.gold.statue.after].name)}), and a room upstairs in your cottage, once you've paid to have the stairs mended.`,
+    ])
     + sec('Pets', [
       "Tobin can build a pet house next to your cottage. Once it's up, a stray turns up on a dungeon floor now and then, marked with a little ♥. Walk into it and it follows you; get home and it moves in. If you fall, it bolts. Each dungeon has its own strays: ratlings in the Warren, wolf pups in the Briarwood, ember bats in the Cinderdeep, and so on.",
       'Each pet gives a tiny bonus to your runs, such as +1% gold found, scaled by how happy it is. Happiness drops as you clear floors. Each trip home you can feed them (each kind has its own food, from your supplies), brush them and play with them. Every pet has a favourite toy; find it and they love it, then they pick a new one.',
@@ -1903,6 +1980,16 @@ $('modal').addEventListener('click', e => {
     writeSave(s); refresh(`Sold ${n} item${n === 1 ? '' : 's'} for ${g}g.`); return;
   }
   if (b.dataset.enchant) { marketTab = 'smith'; const [sl, i] = b.dataset.enchant.split(':'), it = s.equip[sl]; const m = it && enchant(s, it, +i); if (m) writeSave(s); refresh(m ? esc(m) : ''); return; }
+  if (b.dataset.comslot) { commSlot = b.dataset.comslot; renderPlace(); return; }
+  if (b.dataset.combonus) { commBonus = b.dataset.combonus; renderPlace(); return; }
+  if (b.dataset.comgo) { const it = commission(s, commSlot, commBonus); if (it) { sfx('coins'); writeSave(s); refresh(`He hands you ${esc(it.name)}. It's in your cottage.`); } return; }
+  if (b.dataset.trtab) { traderTab = b.dataset.trtab; renderPlace(); return; }
+  if (b.dataset.cartbuy) { const it = buyCart(s); if (it) { sfx('coins'); writeSave(s); refresh(`${esc(it.name)} is yours. It's in your cottage.`); } return; }
+  if (b.dataset.carthold) { holdCart(s); writeSave(s); refresh(s.cart.held ? '"I\'ll keep it under the seat for you."' : '"Back on the cart it goes."'); return; }
+  if (b.dataset.crate) { const [id, k] = b.dataset.crate.split(':'), n = buyCrate(s, id, +k); if (n) { sfx('coins'); writeSave(s); refresh(`Bought ${n} ${esc(supplyName(id))}.`); } return; }
+  if (b.dataset.feast) { const line = holdFeast(s); if (line) { sfx('coins'); writeSave(s); refresh(esc(line)); } return; }
+  if (b.dataset.statue) { const n = buyStatue(s); if (n) { sfx('coins'); writeSave(s); place.name = 'Your statue'; refresh('That\'s you, in the square, for everyone to walk past.'); } return; }
+  if (b.dataset.upstairs) { const it = buyUpstairs(s, b.dataset.upstairs); if (it) { sfx('coins'); writeSave(s); refresh(b.dataset.upstairs === 'stairs' ? 'The stairs hold. Close this and walk into them to go up.' : `${esc(it.name)}: delivered, and carried up by someone else.`); } return; }
   if (b.dataset.gamble) { marketTab = 'smith'; const m = gamble(s, b.dataset.gamble); writeSave(s); refresh(m ? esc(m) : ''); return; }
   if (b.dataset.tadd || b.dataset.tsub) {
     const [tree, id] = (b.dataset.tadd || b.dataset.tsub).split(':');
@@ -2061,6 +2148,9 @@ $('modal').addEventListener('submit', e => {
     if (!name) { $('gsetname').focus(); return; }
     const s = G.save, i = (s.gearSets || []).findIndex(x => x.name.toLowerCase() === name.toLowerCase());
     saveGearSet(s, name, i); writeSave(s); refresh(`Saved what you have equipped as ${esc(name)}.`); return;
+  }
+  if (e.target.id === 'plaqueform') {
+    e.preventDefault(); carve(G.save, $('plaque').value); writeSave(G.save); refresh(G.save.statue.line ? 'Carved, for good. Or until you change it.' : 'You leave it blank. Mysterious.'); return;
   }
   if (e.target.id === 'youform') {
     e.preventDefault();

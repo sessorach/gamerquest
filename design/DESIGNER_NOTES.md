@@ -3237,3 +3237,15 @@ The designer's list, all done:
 - **The forge gets suggested early (designer, 2026-12-22).** Once the Trail map
   is built, "Next:" says to save up for the forge, with what you're short of,
   and holds back Tobin's other suggestions until it's lit.
+
+## Gold purchases (2026-12-22)
+
+The designer picked all six drafts. Numbers are in data/gold.json.
+
+- **The Trader's cart** opens after the Grove. One named item, 3,000 to 8,000 gold, changes every 4 trips home. She holds an item for free, so idling never loses you one you wanted. Boss items are never on it.
+- **Crates** are 40 to 128 gold a piece, more for deeper dungeons, 20 a trip across all kinds. A test checks that nothing made from crates sells for more than it cost.
+- **Commissions** cost 8 times a try and are always a rare with the bonus you picked.
+- **The feast** starts at 5,000 and goes up 30% each time, to 25,000 at most. +20% gold found for 5 runs, and +4 opinion with everyone once you're mayor. It doesn't pay for itself, on purpose.
+- **The statue** opens after the Underways, on a plinth in the square. Eight townsfolk have a line for each size.
+- **Upstairs** costs 1,000 to open and 26,500 to fill. It does nothing, and says so.
+- **"Next:"** names the price of the road after the dungeon you're on, when you can't afford it yet.

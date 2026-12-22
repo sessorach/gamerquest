@@ -8,8 +8,9 @@ import { entries as museumEntries } from './museum.js';
 import { vaultSize, setLimit } from './gear.js';
 import { hasRod, fishOf } from './fishing.js';
 import { special } from './cooking.js';
+import { hasUp } from './gold.js';
 
-export const ROOMS = new Set(['home', 'museum', 'market', 'tavern']);
+export const ROOMS = new Set(['home', 'museum', 'market', 'tavern', 'upstairs']);
 
 function shell(w, h, door) {
   const rows = [];
@@ -46,7 +47,19 @@ function cottage(s, outside) {
   if (hasRod(s)) objs.push(F(11, 1, D.fishing.fishIcon, '#a8e0f0', 'Creel and trophies', 'fish', { creel: fishOf(s).creel.length }));
   const wheel = !!s.upgrades?.includes('chorewheel') || globalThis.GQ_UNLOCK_ALL;
   objs.push(F(9, 5, 'px:gadgets', '#d0b070', 'Switchboard', null, wheel ? { page: 'chores' } : { ghost: "Tobin can build you a switchboard, for little machines that get chores done whenever you come home." }));
+  objs.push(F(11, 5, 'px:stairs', '#b08a60', 'Stairs', null, hasUp(s, 'stairs') ? { room: 'upstairs' } : { page: 'upstairs' }));
   return finish('home', rows, objs, [], [], outside);
+}
+
+// Upstairs: a room for whatever you've bought for it (data/gold.json), none of
+// which does anything. The catalogue is where you buy more.
+function upstairs(s, outside) {
+  const have = D.gold.upstairs.rooms.filter(r => hasUp(s, r.id));
+  const objs = have.filter(r => r.x != null).map(r => ({ x: r.x, y: r.y, cell: r.cell || null, color: r.color, name: r.name, you: r.you, picks: r.says }));
+  objs.push({ x: 1, y: 1, cell: [2, 10], color: '#c8a060', name: 'Catalogue', page: 'upstairs' });
+  const t = finish('upstairs', shell(13, 7, 6), objs, [], [], outside);
+  if (hasUp(s, 'rug')) t.rug = { x: 4, y: 2, w: 5, h: 3 };
+  return t;
 }
 
 // The museum: one long room, the wings in rows of glass cases with walkways
@@ -127,6 +140,6 @@ function tavern(s, outside) {
   return finish('tavern', rows, objs, [], folk, outside);
 }
 
-export function makeRoom(id, s, outside) { return id === 'home' ? cottage(s, outside) : id === 'market' ? market(s, outside) : id === 'tavern' ? tavern(s, outside) : museum(s, outside); }
+export function makeRoom(id, s, outside) { return id === 'home' ? cottage(s, outside) : id === 'market' ? market(s, outside) : id === 'tavern' ? tavern(s, outside) : id === 'upstairs' ? upstairs(s, outside) : museum(s, outside); }
 export const objAt = (t, x, y) => t.objs?.find(o => o.x === x && o.y === y);
 export const caseAt = (t, x, y) => t.cases?.find(c => c.x === x && c.y === y);

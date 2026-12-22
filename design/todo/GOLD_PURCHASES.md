@@ -1,6 +1,6 @@
-# Big gold purchases for the mid-game (drafts, 2026-12-22)
+# Big gold purchases for the mid-game (2026-12-22)
 
-Nothing here is built. The designer picks.
+**All six are built** (js/gold.js, data/gold.json). This is the draft they came from.
 
 **Why.** Biscuit had about 10,000 gold before Cinderdeep and nothing he wanted.
 He earned roughly 250 gold a run at level 40, five minutes a run on Idle, so

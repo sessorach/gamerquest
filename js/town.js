@@ -4,6 +4,7 @@
 import { D } from './data.js';
 import { rowsFor } from './buildings.js';
 import { residentsOf, applicant } from './settlers.js';
+import { statueLine } from './gold.js';
 
 // Who's in town: story characters turn up as soon as you take their quest,
 // and wait there for you.
@@ -29,6 +30,8 @@ export function nextLine(t, f, s) {
   const lines = f.after && done(s, f.after.quest) ? f.after.lines : wait || f.lines || [f.says];
   const k = f.id || `${f.x},${f.y}`, i = t.said[k] || 0;
   t.said[k] = i + 1;
+  const st = !wait && i % 3 === 1 && statueLine(s, f.name); // every third time, what they make of your statue
+  if (st) return st;
   return lines[i % lines.length];
 }
 

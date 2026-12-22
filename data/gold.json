@@ -1,0 +1,60 @@
+{
+  "note": "Big things to spend gold on, for once the early buying is done (js/gold.js). Prices are in gold. 'after' is the dungeon you clear to open each one.",
+  "cart": {
+    "note": "The Trader sells one named item at a time. It changes every 'every' trips home, unless you ask Sabine to hold it. Price = base + perIlvl x item level, between min and max.",
+    "after": "grove", "every": 4, "base": 1500, "perIlvl": 55, "min": 3000, "max": 8000,
+    "lines": [
+      "I know a man who knows a man. The second man is a bit dead.",
+      "This one fell off the back of a tomb.",
+      "Don't ask where I got it, and don't take it to the Underways.",
+      "Somebody very important wants this back, so I'd buy it today."
+    ]
+  },
+  "crates": {
+    "note": "Supplies from dungeons you've cleared, one at a time or in fives. Each costs base + step x how far down the road its dungeon is (the Warren is 0). perTrip is for all kinds together.",
+    "base": 40, "step": 8, "perTrip": 20
+  },
+  "commission": { "note": "The smith makes a rare for the slot you pick, with one bonus you pick. mult x his usual price.", "mult": 8 },
+  "feast": {
+    "note": "Hilde feeds the whole town. price x growth for each one you've had, up to max.",
+    "price": 5000, "growth": 1.3, "max": 25000, "runs": 5, "goldFind": 0.2, "opinion": 4,
+    "toasts": [
+      "Pip ate nine sausages and is now lying under a table, very happy.",
+      "Garrick made a speech about flour. It got a standing ovation, though most people were standing anyway.",
+      "The Guard Captain sang. Nobody is going to bring it up.",
+      "Agnes danced with the Fisher. He says he was reeling her in, and she says he was not.",
+      "Widow Fenwick told everyone who paid for it, twice, and then told them again on the way home."
+    ]
+  },
+  "statue": {
+    "after": "underways", "maxLine": 60,
+    "sizes": [
+      { "name": "Small statue", "gold": 2500, "desc": "You, in stone, about the size of a cat.", "scale": 0.7, "color": "#b0aca4" },
+      { "name": "Proper statue", "gold": 7500, "desc": "You, life-size. The birds will like it.", "scale": 1.15, "color": "#c8c4bc" },
+      { "name": "Enormous statue", "gold": 20000, "desc": "You, bigger than the job board, in bronze. The council would like you to reconsider.", "scale": 1.8, "color": "#e0a050" }
+    ],
+    "says": {
+      "Pip": ["Is that you? Why are you so small?", "I climbed it! Don't tell anyone I climbed it.", "I can see your statue from my bed. It looks right in."],
+      "Miller": ["Nice statue. I nearly tripped on it.", "It's a good likeness. The nose is generous.", "My flour's been in the shade since Tuesday, thanks to you."],
+      "Guard Captain": ["I've put a guard on your statue. He's very bored.", "People salute it. I've asked them to stop.", "If the goblins ever do come, we'll hide behind that."],
+      "Agnes Wick": ["I put a little hat on it when it's cold.", "I've measured it for a scarf. It'll take me a month.", "I've given up on the scarf."],
+      "Widow Fenwick": ["Some people would've spent that on the roof. I'm only saying what some people say.", "Life-size, is it? I'd have said it was taller than that. I did say that, to everyone.", "They're calling it modest. I made that up, but they'll be calling it that by Friday."],
+      "Fisher": ["A gull sat on your head all morning. Thought you'd like to know.", "It scares the fish. Good. They were getting smug.", "It's got its own reflection in my pond now. I'm charging it rent."],
+      "Tobin": ["Stonework. I'd have done you in oak.", "Good solid plinth, that. That's my plinth.", "I had to reinforce the ground. You don't want to know what it cost me in gravel."],
+      "Marla Tillwright": ["It's sweet. I thought it was a gnome.", "I say good morning to it by mistake.", "My cabbages lean towards it."]
+    }
+  },
+  "upstairs": {
+    "stairs": { "name": "Mend the stairs", "gold": 1000, "desc": "There's a whole room up there. Nobody's been able to get to it since the third step went." },
+    "rooms": [
+      { "id": "rug", "name": "A good rug", "gold": 1000, "desc": "Red, with a border. It really ties the room together." },
+      { "id": "window", "name": "Window seat", "gold": 1500, "desc": "Somewhere to sit and look at the weather.", "cell": "px:window", "color": "#a8d0e8", "x": 3, "y": 1, "says": ["You sit and look at the weather. There's some out there.", "You can see the pond from here. The Fisher waves, or he's swatting something."] },
+      { "id": "portrait", "name": "Portrait of you", "gold": 2500, "desc": "Painted by someone who's met you once.", "you": true, "color": "#e0b060", "x": 5, "y": 1, "says": ["It's you, but taller. You decide not to say anything.", "The eyes follow you around the room. You asked for that. It was extra."] },
+      { "id": "landscape", "name": "Landscape", "gold": 2000, "desc": "The Briarwood in autumn, with no bandits in it.", "cell": "px:painting", "color": "#d08040", "x": 7, "y": 1, "says": ["The Briarwood in autumn. If you look closely, there's a bandit.", "It's very peaceful. The painter must have been fast."] },
+      { "id": "plant", "name": "Very large plant", "gold": 1500, "desc": "It was a small plant when they delivered it.", "cell": [1, 2], "color": "#70b060", "x": 1, "y": 4, "says": ["You water the plant. It seems to have been expecting you.", "It's grown again. You leave it a bit more room."] },
+      { "id": "armchair", "name": "Armchair", "gold": 3000, "desc": "Deep enough to lose a potion in.", "cell": "px:armchair", "color": "#b06a5a", "x": 9, "y": 4, "says": ["You sink into the armchair and think about nothing at all.", "You find a Health Potion down the side. It's empty. You must have been here before."] },
+      { "id": "bed", "name": "Four-poster bed", "gold": 5000, "desc": "Four whole posts.", "cell": "px:canopy", "color": "#c070a0", "x": 11, "y": 1, "says": ["You lie down for a minute. It's a very good minute.", "Four posts. You count them again, to be sure."] },
+      { "id": "bath", "name": "A bath", "gold": 10000, "desc": "With hot water. Nobody in Millbrook has seen one before, and people may ask to look.", "cell": "px:bath", "color": "#a8e0f0", "x": 11, "y": 4, "says": ["You get in the bath. The Warren comes off in layers.", "The water's still hot. You don't know how, and you don't ask.", "You've been in here so long that a dungeon has probably reset."] }
+    ]
+  }
+}

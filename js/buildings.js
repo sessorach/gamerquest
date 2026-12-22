@@ -11,6 +11,7 @@ import { mayorStats, mayorTrip } from './mayor.js';
 import { boardTrip } from './board.js';
 import { settlersTrip, settlerEffects } from './settlers.js';
 import { petEffects } from './pets.js';
+import { feastTrip, feastEffects } from './gold.js';
 
 const B = () => D.buildings;
 export const defOf = id => B().buildings[id];
@@ -171,6 +172,7 @@ export function townEffects(s) {
   // Meals at the tavern, rare fish on your cottage wall, and the museum.
   const add = run => { for (const [k, v] of Object.entries(run || {})) e.run[k] = (e.run[k] || 0) + v; };
   add(mealEffects(s));
+  add(feastEffects(s)); // the town feast's gold
   for (const f of s.fish?.wall || []) add(D.fishing?.catches[f.id]?.run);
   add(museumEffects(s)); // filled wings at the museum
   add(mayorStats(s)); // townsfolk who like their mayor
@@ -260,6 +262,7 @@ export function townTrip(s) {
     }
   }
   lines.push(...mealTrip(s));
+  lines.push(...feastTrip(s));
   lines.push(...mayorTrip(s));
   lines.push(...boardTrip(s));
   lines.push(...settlersTrip(s));

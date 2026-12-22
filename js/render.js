@@ -521,8 +521,11 @@ export function renderTown(cv, t, now = performance.now()) {
     if (!up) ctx.globalAlpha = 0.25;
     sprite(p.sprite, p.color, p.x, p.y, ts * p.w, p.name[0]);
     ctx.globalAlpha = 1;
+    // Your statue stands on its plinth, feet on the top step, as big as you've paid for.
+    const st = p.id === 'statue' && D.gold.statue.sizes[(G.save?.statue?.size || 0) - 1];
+    if (st) sprite(playerCell(), st.color, p.x + (1 - st.scale) / 2, p.y + 0.45 - st.scale, ts * st.scale, '@');
     const below = p.y + p.h >= t.h;
-    label(p.name, (p.x + p.w / 2) * ts - ox, below ? (p.y - 0.42) * ts - oy : (p.y + p.h) * ts - oy + 2, !up);
+    label(st ? 'Your statue' : p.name, (p.x + p.w / 2) * ts - ox, below ? (p.y - 0.42) * ts - oy : (p.y + p.h) * ts - oy + 2, !up);
   }
   for (const l of t.locked || []) label(l.name, l.x * ts - ox, l.y * ts - oy, true);
   // Buildings you've put up, and in build mode where things can go.
@@ -649,6 +652,12 @@ function renderRoom(cv, t, now) {
     ctx.fillStyle = 'rgba(11,9,8,.7)'; ctx.fillRect(cx - w / 2, base === 'top' ? y : y - hgt, w, hgt);
     ctx.fillStyle = color; ctx.fillText(str, cx, base === 'top' ? y + 1 : y - 1);
   };
+  if (t.rug) { // the good rug, upstairs
+    const [px, py] = at(t.rug.x, t.rug.y), w = t.rug.w * ts, h = t.rug.h * ts, b = Math.max(2, ts * 0.1);
+    ctx.fillStyle = '#7a2a2a'; ctx.fillRect(px, py, w, h);
+    ctx.strokeStyle = '#d0a050'; ctx.lineWidth = b; ctx.strokeRect(px + b * 1.5, py + b * 1.5, w - b * 3, h - b * 3);
+    ctx.lineWidth = Math.max(1, b / 2); ctx.beginPath(); ctx.moveTo(px + w / 2, py + b * 3); ctx.lineTo(px + w - b * 4, py + h / 2); ctx.lineTo(px + w / 2, py + h - b * 3); ctx.lineTo(px + b * 4, py + h / 2); ctx.closePath(); ctx.stroke();
+  }
   // Museum cases: a glass frame, and what's in it.
   for (const c of t.cases || []) {
     const [px, py] = at(c.x, c.y), [cell, color, glyph] = c.sprite;

@@ -174,6 +174,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Big things to spend gold on.** The Trader sells one named item at a time (she'll hold it for you) and crates of supplies, the smith makes rares to order, and the tavern can hold a town feast. You can also put a statue of yourself in the square and furnish a room upstairs in your cottage.
+- **"Next:" warns you about pricey roads.** While you're working on Cinderdeep, it says the Siege ladders after it cost 16,000 gold.
 - **The forge comes up sooner.** "Next:" tells you to save for it as soon as you
   have the Trail map.
 - **Potions don't take a turn.** Drink one mid-fight and nobody else gets a go.

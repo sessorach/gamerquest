@@ -74,18 +74,32 @@ export function makeItem(ilvl, minRarity = 'normal', luck = 0, slot = null) {
 }
 
 // The base's own stats plus a fresh set of bonuses for the item's rarity.
-function rollAffixes(item) {
+// 'first', if given, is a bonus it has for certain (the smith's commissions).
+function rollAffixes(item, first = null) {
   const g = D.gear, b = g.bases[item.base];
   item.stats = statsAt(b.stats, item.ilvl);
   item.affixes = [];
   const pool = Object.entries(g.affixes).filter(([, a]) => (!a.slots || a.slots.includes(b.slot)) && !(b.unarmedDamage && a.stat === 'damage'));
   const [lo, hi] = g.rarity[item.rarity].affixes;
   for (let n = rint(lo, hi); n > 0 && pool.length; n--) {
-    const [id, a] = pool.splice(rint(0, pool.length - 1), 1)[0];
+    const k = first ? pool.findIndex(([id]) => id === first) : rint(0, pool.length - 1);
+    const [id, a] = pool.splice(Math.max(0, k), 1)[0]; first = null;
     item.affixes.push(id);
     item.stats[a.stat] = (item.stats[a.stat] || 0) + statAt(a.stat, a.value, item.ilvl);
   }
   item.name = nameFor(item);
+}
+
+// A commission: always a rare for that slot, with the bonus you asked for.
+export const commissionBonuses = slot => Object.entries(D.gear.affixes).filter(([, a]) => !a.slots || a.slots.includes(slot));
+export function makeCommission(ilvl, slot, affix) {
+  const g = D.gear, dmg = g.affixes[affix].stat === 'damage';
+  const baseId = pick(Object.keys(g.bases).filter(id => !g.bases[id].noDrop && g.bases[id].slot === slot && !(dmg && g.bases[id].unarmedDamage))), b = g.bases[baseId];
+  const item = { uid: uid(), base: baseId, slot: b.slot, rarity: 'rare', ilvl, stats: {}, affixes: [] };
+  if (b.damage) item.damage = damageAt(b.damage, ilvl);
+  if (b.unarmedDamage) item.damage = unarmedDamage();
+  rollAffixes(item, affix);
+  return item;
 }
 
 // Swap the item's i-th bonus for another its slot can roll and it doesn't
