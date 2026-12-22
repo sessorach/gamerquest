@@ -20,7 +20,7 @@ const S = process.env.S;
     const c = await b.newContext(ctx), p = await c.newPage();
     p.on('pageerror', e => errs.push(name + ': ' + e.message)); p.on('console', m => m.type() === 'error' && errs.push(name + ': ' + m.text()));
     await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-    await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForTimeout(100);
+    await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(100);
     await p.evaluate(async () => { const { makeItem } = await import('./js/gear.js'); const s = GQ.G.save; s.name = 'Mira';
       s.equip.chest = makeItem(3, 'magic', 0, 'chest'); s.equip.helmet = makeItem(3, 'rare', 0, 'helmet');
       GQ.enterDungeon('warren'); const r = GQ.G.run; r.bag.push(makeItem(4, 'rare', 0, 'chest'), makeItem(4, 'magic', 0, 'weapon'), makeItem(2, 'normal', 0, 'boots'));
@@ -67,7 +67,7 @@ const S = process.env.S;
   {
     const p = await b.newPage({ viewport: { width: 1366, height: 860 } }); p.on('pageerror', e => errs.push('home: ' + e.message));
     await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-    await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForTimeout(100);
+    await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(100);
     await p.evaluate(async () => { const { makeItem } = await import('./js/gear.js'); const { D } = await import('./js/data.js'); const s = GQ.G.save;
       s.equip.ring = makeItem(3, 'magic', 0, 'ring'); s.stash.push(makeItem(3, 'rare', 0, 'gloves')); GQ.openPlace(D.town.places.find(x => x.id === 'home')); });
     await p.waitForTimeout(200); await p.locator('.dslot[data-hsel="slot:ring"]').click(); await p.waitForTimeout(150);

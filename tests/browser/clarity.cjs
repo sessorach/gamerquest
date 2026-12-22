@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(e.message)); let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'ok' : 'FAIL', m); };
   const shot = n => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/${n}.png` });
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('#title [data-new]');
-  await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save && GQ.G.town);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForFunction(() => window.GQ?.G.save && GQ.G.town);
   // Armor: said when it stops at least half the hit, and not otherwise.
   await p.evaluate(() => { GQ.G.save.quests.warren = 'active'; GQ.enterDungeon('warren'); }); await p.waitForFunction(() => GQ.G.run && !GQ.G.run.over); await p.waitForTimeout(900);
   const hits = await p.evaluate(async () => { const g = await import('./js/game.js'), { D } = await import('./js/data.js'), r = GQ.G.run, m = r.monsters[0]; r.monsters = [m]; GQ.G.stats.dodge = 0; GQ.G.stats.crit = 0; GQ.G.stats.offDmg = null;

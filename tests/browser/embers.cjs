@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1100, height: 760 } }), errs = [];
   p.on('pageerror', e => errs.push(String(e)));
-  const fresh = async () => { await p.reload(); await p.waitForTimeout(800); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(200); };
+  const fresh = async () => { await p.reload(); await p.waitForTimeout(800); await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(200); };
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await fresh();
   await p.evaluate(async () => { const gear = await import('/js/gear.js'); const s = GQ.G.save; Object.assign(s.quests, { warren: 'done', captain: 'done' }); s.clears.warren = 1; s.clears.briarwood = 1; s.unlocked.push('warrior'); s.name = 'T'; s.readHelp = true; s.totalXp = 600;
     s.equip.offhand = gear.makeItem(7, 'magic', 0, 'offhand'); s.equip.weapon = gear.makeItem(7, 'normal', 0, 'weapon'); });

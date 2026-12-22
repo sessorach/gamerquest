@@ -174,6 +174,7 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Clearing the last dungeon means something.** The first time, the results card says what it took you, everyone in town has a line about it, and "Next:" points to the last talents and Hard mode. The game carries on after it.
 - **Repeat adds up the whole stretch.** Leave it running and the results card opens with the total: clears, gold, XP, supplies gained and used, and any workshop that's stopped.
 - **Fixed: Idle was getting the bonus for playing by hand**, 15% more supplies. Only runs you play yourself get it now.
 - **Replanting is one step.** Pick a crop and the planting list opens, with the same crop ready under Enter.

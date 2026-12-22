@@ -4,14 +4,14 @@ const S = process.env.S;
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1366, height: 860 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
-  await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(100);
+  await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000); await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(100);
   const k = c => p.evaluate(c => document.dispatchEvent(new KeyboardEvent('keydown', { code: c, bubbles: true })), c);
   const ev = (f, a) => p.evaluate(f, a);
   // Warren from the Captain, cleared, handed back (as before)
   await ev(() => { GQ.G.town.p = { x: 16, y: 6 }; }); await k('ArrowRight');
   await ev(async () => { const g = await import('./js/game.js'); g.startRun('warren'); const r = GQ.G.run; r.portal = { x: r.p.x, y: r.p.y }; GQ.G.onEnd = () => {}; g.interact(); });
   console.log('warren log:', JSON.stringify(await ev(() => GQ.G.run.questLog)), await ev(() => GQ.G.save.quests.warren));
-  await ev(() => { GQ.G.run = null; }); await p.reload(); await p.waitForTimeout(800); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(100);
+  await ev(() => { GQ.G.run = null; }); await p.reload(); await p.waitForTimeout(800); await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(100);
   await ev(() => { GQ.G.town.p = { x: 16, y: 6 }; }); await k('ArrowRight');
   console.log('captain:', JSON.stringify(await ev(() => ({ msg: GQ.G.town.msg, q: GQ.G.save.quests.warren, unlocked: GQ.G.save.unlocked }))));
   // Briarwood: pilgrim shrine mid-run, a clear bounty, then the exit
@@ -24,7 +24,7 @@ const S = process.env.S;
   console.log('briar log:', JSON.stringify(await ev(() => GQ.G.run.questLog)), 'claims', JSON.stringify(await ev(() => GQ.G.save.claims)), 'pilgrim', await ev(() => GQ.G.save.quests.pilgrim), 'gold', gold0, '->', await ev(() => GQ.G.save.gold));
   // a stored claim from an objective too
   await ev(() => { GQ.G.run = null; GQ.G.save.claims.push({ name: 'Helped the Lost Hunter', reward: { xp: 30, gold: 20 }, dungeon: 'briarwood' }); localStorage.setItem(Object.keys(localStorage)[0], JSON.stringify(GQ.G.save)); });
-  await p.reload(); await p.waitForTimeout(800); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(100);
+  await p.reload(); await p.waitForTimeout(800); await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(100);
   console.log('marks:', JSON.stringify(await ev(() => GQ.G.town.marks)));
   await ev(() => GQ.openPlace(GQ.G.town.places?.find?.(x => x.id === 'board') || null)).catch(() => {});
   await ev(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'board')); });
@@ -41,7 +41,7 @@ const S = process.env.S;
   console.log('marks after:', JSON.stringify(await ev(() => GQ.G.town.marks)));
   // Scholar: notebook handed over in the forest, he waits in town
   await ev(() => { GQ.G.save.quests.scholar = 'ready'; localStorage.setItem(Object.keys(localStorage)[0], JSON.stringify(GQ.G.save)); });
-  await p.reload(); await p.waitForTimeout(800); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(100);
+  await p.reload(); await p.waitForTimeout(800); await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(100);
   const sch = await ev(() => GQ.G.town.folk.find(f => f.name === 'Wandering Scholar'));
   console.log('scholar here:', !!sch, JSON.stringify(await ev(() => GQ.G.town.marks.filter(m => m.m === '?'))));
   for (const [dx, dy, key] of [[-1, 0, 'ArrowRight'], [0, 1, 'ArrowUp'], [0, -1, 'ArrowDown'], [1, 0, 'ArrowLeft']]) {

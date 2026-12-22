@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1000, height: 700 } }), errs = [];
   p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(100);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click());
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {});
   await p.waitForTimeout(250); await p.screenshot({ path: process.env.S + '/fade1.png' });
   await p.waitForTimeout(250); await p.screenshot({ path: process.env.S + '/fade2.png' });
   await p.waitForTimeout(700);

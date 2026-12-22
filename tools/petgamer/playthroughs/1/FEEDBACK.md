@@ -253,7 +253,7 @@ He was sent to each gold purchase by name, so this says what he thinks of them, 
 | Remark | Sorted | Checked |
 |---|---|---|
 | "I BEAT THE HOLLOW GATE. First try, on idle. Thrilled and also a bit cheated: the final boss died while I was making toast" | Think about | He was level 100 for a level 100 dungeon, in good gear. The designer's call: how hard should the last one be? |
-| "The end screen is the same as the Briarwood one" / "who do I tell that I beat the Gate?" | Think about | True. The designer wants the game to go on for good, so not an ending, but it could mark the moment. |
+| "The end screen is the same as the Briarwood one" / "who do I tell that I beat the Gate?" | Fix, done | True. The first clear has its own card now, the town talks about it, and "Next:" says what's left. The game goes on for good, so it isn't an ending. |
 | "The screen only tells me about the last run, so no idea what the other 9 earned" | Fix, done | Repeat adds it all up now, at the top of the card, and says which workshops have stopped. |
 | "It hoards Relics for the wards, so the Restorer starves unless I say use it all" | Fix, done | On Auto, a workshop making something the road needs gets all it wants until there's enough of it. |
 | "Herbs are the one chore: harvest, walk in again, replant, three times over" | Fix, done | Picking a crop goes straight to planting, and Enter plants the same again. A Thresher does it for you, and he never found it. |

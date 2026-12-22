@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(), p = await b.newPage(), errs = [];
   p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(200);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(200);
   const ev = (f, a) => p.evaluate(f, a);
   await ev(async () => { const gear = await import('/js/gear.js'); const s = GQ.G.save; Object.assign(s.quests, { warren: 'done', captain: 'done', embers: 'active' }); s.clears.briarwood = 1; s.name = 'T';
     s.equip.weapon = gear.makeItem(7, 'normal', 0, 'weapon'); s.stash = [gear.makeUnique('emberstaff', 7), gear.makeItem(7, 'magic', 0, 'offhand')]; });

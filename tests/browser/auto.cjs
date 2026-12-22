@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1100, height: 760 } }), errs = [];
   p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(200);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(200);
   await p.evaluate(() => { GQ.G.save.name = 'T'; GQ.G.save.quests.warren = 'active'; GQ.G.save.potions.health = 20; GQ.enterDungeon('warren'); }); await p.waitForTimeout(400);
   const st = () => p.evaluate(() => { const r = GQ.G.run; return { p: `${r.p.x},${r.p.y}`, hp: r.hp, seen: r.seen.reduce((a, v) => a + v, 0), mons: r.monsters.length, kills: r.kills, floor: r.floor, over: r.over }; });
   console.log('start', JSON.stringify(await st()));

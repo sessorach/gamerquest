@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(e.message));
   let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok', m); };
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(600);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(600);
   ok((await p.textContent('#bar')).includes('Next: the Guard Captain'), 'fresh save points at the Guard Captain');
   await p.evaluate(() => { const s = GQ.G.save; s.quests = { ...s.quests, [Object.keys(s.quests || {})[0] || 'x']: 'done' }; });
   await p.evaluate(async () => { const { D } = await import('./js/data.js'); const s = GQ.G.save; s.quests[D.town.gate.opens] = 'done'; s.clears = { warren: 1 }; GQ.showTown(); });

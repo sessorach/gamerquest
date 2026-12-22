@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
   await p.goto('http://localhost:8123/?unlockall');
   await p.evaluate(() => { localStorage.clear(); localStorage.setItem('gamerquest-settings', JSON.stringify({ auto: 'idle', autoAb: 'on', potHp: '40', repeat: 'on' })); });
   await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(800);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(800);
   await p.evaluate(async () => { const g = await import('./js/game.js'); const s = GQ.G.save; s.name = 'T';
     s.quests = { warren: 'done' }; s.clears = { warren: 1 }; s.unlocked = ['warrior']; s.active = ['warrior'];
     s.xp.warrior = g.xpFor(25); s.totalXp = g.xpFor(25); s.autoAbilities = ['iron']; });

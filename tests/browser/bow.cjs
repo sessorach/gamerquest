@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const S = process.env.S;
   const b = await chromium.launch(), errs = [];
   const p = await b.newPage({ viewport: { width: 1300, height: 850 } }); p.on('pageerror', e => errs.push(e.stack));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(700);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(1200);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(1200);
   const info = await p.evaluate(async () => { const g = await import('/js/game.js'); const gear = await import('/js/gear.js');
     const s = GQ.G.save; s.name = 'T'; s.clears.warren = 1; let it; do it = gear.makeItem(3, 'normal', 0, 'weapon'); while (it.base !== 'bow'); s.equip.weapon = it;
     GQ.enterDungeon('briarwood'); const r = GQ.G.run, m = r.map; r.monsters = r.monsters.slice(0, 2);

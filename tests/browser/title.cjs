@@ -7,6 +7,6 @@ const S = process.env.S;
   const a = await p.getAttribute('#portrait', 'src'); await p.waitForTimeout(1100); const c = await p.getAttribute('#portrait', 'src');
   console.log('changes:', a !== c, await p.evaluate(() => document.querySelector('.titlecard p').innerText));
   await p.screenshot({ path: `${S}/title.png` });
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(1200);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(1200);
   console.log('ERRORS', errs); await b.close();
 })();

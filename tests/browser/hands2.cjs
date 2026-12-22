@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(), p = await b.newPage(), errs = [];
   p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(200);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(200);
   const ev = (f, a) => p.evaluate(f, a);
   const mk = async (base, slot = 'weapon', ilvl = 8) => ev(async ({ base, ilvl, slot }) => { const gear = await import('/js/gear.js'); let it; do it = gear.makeItem(ilvl, 'normal', 0, slot); while (it.base !== base); return it; }, { base, ilvl, slot });
   const sword = await mk('shortsword'), axe = await mk('axe'), maul = await mk('maul'), ga = await mk('greataxe'), staff = await mk('staff'), tome = await mk('tome', 'offhand');

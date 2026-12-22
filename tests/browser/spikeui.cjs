@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(e.message));
   let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok', m); };
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(600);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(600);
   await p.evaluate(() => { const s = GQ.G.save; s.mayor = { opinion: {}, queue: [], next: 99 }; s.upgrades.push('workshop', 'tavern', 'chorewheel', 'choreboard', 'choreorders'); GQ.showTown(); });
   ok(await p.evaluate(() => GQ.G.town.gadgets.some(g => g.icon === 'px:notice') && GQ.G.town.gadgets.some(g => g.icon === 'px:letter')), 'both gadgets stand in town');
   await p.evaluate(() => GQ.openPlace({ id: 'chores', name: 'Switchboard', blurb: '' })); await p.waitForTimeout(300);

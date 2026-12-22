@@ -5,7 +5,7 @@ const S = process.env.S;
   const p = await b.newPage({ viewport: { width: 1366, height: 860 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(100);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(100);
   const ev = (f, a) => p.evaluate(f, a);
   const k = c => p.evaluate(c => document.dispatchEvent(new KeyboardEvent('keydown', { code: c, bubbles: true })), c);
   const info = await ev(async () => { const { D } = await import('./js/data.js'); D.elites.dungeons.mine.chance = 1; const s = GQ.G.save; s.quests = { warren: 'done', captain: 'done' }; s.clears = { warren: 1, briarwood: 1 };

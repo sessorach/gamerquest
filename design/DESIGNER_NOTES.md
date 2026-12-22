@@ -3332,6 +3332,11 @@ The designer picked all six drafts. Numbers are in data/gold.json.
   Relics and Restored Relics, the Restorer gets all the Relics it needs until there are enough
   restored ones, then the Relics are held back again.
 - Picking a crop goes straight to planting, and Enter plants the same again.
-- **For the designer:** the last dungeon fell first try on Idle, and looks like any other clear
-  when it does. How hard should it be, and how should the game mark it? It shouldn't end there
-  (it's meant to be playable for good).
+- **The last dungeon marks the moment, and the game goes on.** On the first Hollow Gate clear the
+  results card has its own title and counts up runs, floors, monsters and potions. Repeat stops
+  there, so you come back to it. Everyone in town has one line about it (`gate` in `town.json`,
+  first drafts, so change any of them). "Next:" used to go quiet at that point. It names a
+  class's last talent now, then the War drum.
+- **For the designer:** how hard should the last dungeon be? He beat it first try on Idle, at
+  level 100 with good gear, and never dropped below 192 of 257 Health. He wanted Idle to stop
+  at the door so he'd have to walk in himself.

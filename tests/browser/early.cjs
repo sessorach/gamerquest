@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1300, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(800);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(800);
   const setQ = async (q, clears, unlocked) => { await p.evaluate(async ([q, clears, unlocked]) => { const sv = await import('./js/save.js'); const s = GQ.G.save;
     s.name = 'T'; s.quests = q; s.clears = clears; s.unlocked = unlocked; s.active = unlocked.slice(0, 3); sv.writeSave(s); }, [q, clears, unlocked]);
     await p.reload(); await p.waitForTimeout(600); await p.evaluate(() => document.querySelector('#title [data-play]')?.click()); await p.waitForTimeout(900); };

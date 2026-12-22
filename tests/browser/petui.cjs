@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(String(e)));
   const ok = (c, m) => console.log(c ? 'ok  ' : 'FAIL', m);
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(300);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   await p.evaluate(() => { const s = GQ.G.save; s.name = 'T'; s.clears = { warren: 1, briarwood: 1, mine: 1 }; s.upgrades = ['workshop', 'pethouse', 'pethouse2']; s.supplies = { scrap: 5, fish: 4 };
     s.pets = [{ id: 'a', kind: 'ratling', name: 'Biscuit', joy: 40, fav: 'ball' }, { id: 'b', kind: 'wolfpup', name: 'Pickle', joy: 85, fav: 'bell' }]; GQ.showTown(); GQ.G.town.p = { x: 2, y: 13 }; GQ.drawTown(); });
   await p.waitForTimeout(300); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(300);

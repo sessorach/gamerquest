@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const errs = [];
   const p = await b.newPage({ viewport: { width: 1366, height: 900 } }); p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(600);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(600);
   const ev = f => p.evaluate(f);
   await ev(() => { const s = GQ.G.save; s.name = 'T'; s.quests = { warren: 'done', workshop: 'done' }; s.clears = { warren: 3, briarwood: 1 };
     s.unlocked = ['warrior']; s.active = ['warrior']; s.upgrades = ['workshop', 'board', 'barracks'];

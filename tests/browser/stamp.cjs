@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(e.message)); let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'ok' : 'FAIL', m); };
   const shot = n => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/${n}.png` });
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('#title [data-new]');
-  await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save && GQ.G.town);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForFunction(() => window.GQ?.G.save && GQ.G.town);
   const open = async id => { await p.evaluate(async id => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === id)); }, id); await p.waitForTimeout(150); };
   const st = () => p.evaluate(() => { const s = GQ.G.save, m = document.getElementById('modal'), a = m.querySelector('[data-handall]'); return { gold: s.gold, xp: s.totalXp, claims: s.claims.length, quest: s.quests.captain, all: a && !a.disabled ? a.innerText : a ? `(${a.innerText})` : '', text: m.innerText,
     ys: [...m.querySelectorAll('.hgrid .quest, .board h3')].map(x => Math.round(x.getBoundingClientRect().top)).join() }; });

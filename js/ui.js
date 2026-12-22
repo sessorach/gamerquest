@@ -41,7 +41,7 @@ import { queueOf as settlerQueue, residentsOf, applicant, claimsOf, canAsk, askA
 import { postsOf, postDef, nameOf as postBy, moderate, canAfford as canModerate, WARDEN_MODES } from './board.js';
 import { MAX_BLUEPRINTS, canDraft, saveBlueprint, deleteBlueprint, planBlueprint, useBlueprint, shortText, production, stuck } from './blueprints.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
-import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt, wander } from './town.js';
+import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt, wander, lastDungeon } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, floorsLeft, aimed as faces, dirOf, reachOf, DIR_NAMES, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { traderOpen, cart, cartPrice, cartLeft, holdCart, buyCart, crateKinds, cratePrice, cratesLeft, buyCrate, commissionPrice, commissionBonuses, commission, feastPrice, feastRuns, holdFeast, statueSize, nextStatue, buyStatue, carve, hasUp, buyUpstairs } from './gold.js';
@@ -429,7 +429,7 @@ const jobPile = s => { const n = boardReady(s).length + (s.claims || []).length;
 const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && folkJob(s), !gateShut(s) && jobPile(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
-  const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return '';
+  const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return afterAll(s);
   const d = D.dungeons[id];
   if (d.requires && !(s.clears?.[d.requires] > 0)) return '';
   if (d.way && !s.upgrades?.includes(d.way)) { const u = D.town.carpenter.upgrades[d.way]; return `${u.name} from Tobin (under ${D.town.carpenter.groups[u.group]}) opens the way to ${d.name}.`; }
@@ -438,6 +438,16 @@ function nextGoal(s) {
   return `clear ${d.name} (level ${d.levels[0]}+).${need > s.gold ? ` Save some gold too: the ${up.name} after it cost${/s$/.test(up.name) ? '' : 's'} ${big(need)}.` : ''}`;
 }
 const big = n => n.toLocaleString('en-US');
+// Every dungeon cleared: there's a last talent for each class (your active ones first), then Hard mode.
+function afterAll(s) {
+  const U = D.town.carpenter.upgrades, tab = u => D.town.carpenter.groups[u.group], act = s.active || [];
+  const caps = Object.entries(D.quests).filter(([id, q]) => q.reward?.capstone && s.quests?.[id] !== 'done' && s.unlocked?.includes(q.reward.capstone) && U[q.needsUpgrade]);
+  const [id, q] = caps.sort(([, a], [, b]) => act.includes(b.reward.capstone) - act.includes(a.reward.capstone) || (s.xp?.[b.reward.capstone] || 0) - (s.xp?.[a.reward.capstone] || 0))[0] || [];
+  if (q && s.quests?.[id] !== 'active') { const cls = D.classes[q.reward.capstone].name, lot = q.needsUpgrade.replace(/3$/, ''), next = [lot, lot + '2', lot + '3'].find(k => U[k] && !hasUpgrade(s, k));
+    return next ? `the ${cls}'s last talent. It starts with the ${U[next].name} from Tobin (under ${tab(U[next])}).` : `the ${cls}'s last talent. Someone in town has the quest for it.`; }
+  if (q) return `${q.text.replace(/^./, c => c.toLowerCase())}`;
+  return U.wardrum && !hasUpgrade(s, 'wardrum') ? `the ${U.wardrum.name} from Tobin (under ${tab(U.wardrum)}) makes the late dungeons harder, for more supplies.` : '';
+}
 const placeOf = id => D.town.places.find(p => p.id === id) || {};
 function newsCheck(s) {
   const seen = (s.seen ||= {}), fresh = NEWS.filter(([id, on]) => !seen['news_' + id] && on(s));
@@ -3131,6 +3141,13 @@ G.onEnd = kind => {
     startWipe(kind === 'escape' ? 'checker' : 'diamond', 'out', () => showEnd(kind)); paint();
   }, Math.max(0, anim.until - performance.now()) + 250);
 };
+// What it took, for the first clear of the last dungeon.
+function lastDoorHtml(s) {
+  const n = x => x.toLocaleString('en'), kills = Object.values(s.slain || {}).reduce((a, b) => a + b, 0), drunk = s.lifetime?.potions || 0;
+  return `<div class="away lastdoor"><p>That's the deepest there is. The Patron's dead, and Tobin's out of roads to build.</p>
+    <p>It took you ${n(s.trips || 1)} run${s.trips === 1 ? '' : 's'}, ${n(s.clock || 0)} floors, ${n(kills)} monsters and ${n(drunk)} potion${drunk === 1 ? '' : 's'}.</p>
+    <p>Millbrook's already heard. Go and say hello, then see what's left: every class still has one last talent to earn.</p></div>`;
+}
 function showEnd(kind) {
   const r = G.run;
   homeSpawn = spawnFor();
@@ -3139,12 +3156,16 @@ function showEnd(kind) {
   // The Watchtower lets an Idle Repeat chain carry on past a fall or two.
   const forgiven = lost && repeatNext && repeatFalls < townEffects(G.save).forgive;
   if (forgiven) repeatFalls++;
-  const go = repeatNext && (!lost || forgiven);
+  // The first time you clear the last dungeon there is. Repeat stops for it, so you come back to this card.
+  const last = kind === 'victory' && r.dungeonId === lastDungeon() && G.save.clears[r.dungeonId] === 1 && !G.save.seen?.lastDoor;
+  if (last) { (G.save.seen ||= {}).lastDoor = 1; writeSave(G.save); }
+  const go = repeatNext && (!lost || forgiven) && !last;
   const nextId = go ? routeNext(G.save, r.dungeonId) : r.dungeonId;
   const sum = repeatNext && away?.runs > 1 ? awayLines(G.save, away) : null; // from the second run on
   const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water` : ''].filter(Boolean).join(', ');
   $('modal').innerHTML = `<div class="card end">
-    <h2>${title}</h2><div class="endbody">
+    <h2>${last ? `You cleared ${esc(r.dungeon.name.replace(/^The /, 'the '))}` : title}</h2><div class="endbody">
+    ${last ? lastDoorHtml(G.save) : ''}
     ${sum ? `<div class="away"><h3>${esc(sum.title)}</h3>${sum.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>` : ''}
     ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}
     ${sum ? '<h3 class="lastrun">This last run</h3>' : ''}
@@ -3158,7 +3179,7 @@ function showEnd(kind) {
     ${(r.townLines || []).map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.bag.length && !lost ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
-    ${repeatNext && !go ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
+    ${repeatNext && !go && lost ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
     ${repeatHint ? `<p class="note" id="rpthint">Your Signal bell can send you straight back in after each clear. Repeat is off right now.</p>` : ''}</div>
     <div class="row"><button class="big" id="home">Back to town</button>${go ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}${repeatHint ? ' <button class="big" id="repeaton">Turn Repeat on</button>' : ''}</div></div>`;

@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(e.message));
   p.on('response', r => { if (r.url().includes('kenney-audio')) { got.add(r.url().split('/').pop()); if (r.status() !== 200) bad.push(r.url()); } });
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(300);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   await p.mouse.click(5, 5); // a click, which browsers want before sound
   const names = ['hit', 'crit', 'hurt', 'kill', 'throw', 'spell', 'burst', 'heal', 'loot', 'coins', 'stairs', 'level', 'good', 'fall', 'doorIn', 'doorOut', 'donate', 'build', 'takeDown', 'bite', 'catch', 'error', 'chime'];
   for (const n of names) { await p.evaluate(n => GQ_SFX(n), n); await p.waitForTimeout(90); }

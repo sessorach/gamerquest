@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 900 } }); const errs = [];
   p.on('pageerror', e => errs.push(e.message)); const ok = (c, m) => console.log((c ? 'ok   ' : 'FAIL ') + m);
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(900);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(400);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(400);
   await p.evaluate(async () => { window.g = await import('./js/game.js'); window.gear = await import('./js/gear.js'); GQ.G.save.quests.warren = 'active'; GQ.enterDungeon('warren'); });
   await p.waitForTimeout(900);
   const find = () => p.evaluate(() => { const r = GQ.G.run; for (const m of r.monsters) m.hp = 9999; r.bag.push(gear.makeItem(2)); r.hp = 30; }).then(() => p.keyboard.press('Space')).then(() => p.waitForTimeout(500));

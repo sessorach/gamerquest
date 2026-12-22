@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(), p = await b.newPage(), errs = [];
   p.on('pageerror', e => errs.push(String(e)));
-  const fresh = async () => { await p.reload(); await p.waitForTimeout(800); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(150); };
+  const fresh = async () => { await p.reload(); await p.waitForTimeout(800); await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(150); };
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await fresh();
   const board = () => p.evaluate(async () => { const pl = (await import("/js/data.js")).D.town.places.find(x => x.id === 'board'); return GQ.G.town.marks.filter(m => Math.abs(m.y - pl.y) < 0.01 && Math.abs(m.x - (pl.x + pl.w / 2)) < 0.01).map(m => m.m); });
   // Warren done: the pilgrim quest is up -> '!'

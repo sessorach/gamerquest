@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(String(e))); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m); };
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(300);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   await p.evaluate(() => { const s = GQ.G.save; s.name = 'T'; s.clears = { warren: 1, briarwood: 1, mine: 1 }; s.supplies = { scrap: 200, timber: 200, ore: 200, heartwood: 50, planks: 40, ingots: 40 }; s.gold = 5000; GQ.showTown(); });
   await p.waitForTimeout(300);
   const open = await p.evaluate(() => { GQ.G.town.p = { x: 28, y: 11 }; GQ.drawTown(); return true; });

@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(e.message));
   const ok = (c, m) => console.log((c ? 'ok   ' : 'FAIL ') + m);
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(600);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(600);
   await p.evaluate(async () => { const { xpFor } = await import('./js/game.js'); const s = GQ.G.save; s.name = 'Tess';
     s.clears = { warren: 1, briarwood: 1, mine: 1, grove: 1, underways: 1, cinderdeep: 1 }; s.quests = { warren: 'done', workshop: 'done' };
     s.upgrades = ['workshop', 'board', 'museum', 'waybastion', 'wardrum', 'challenges']; s.totalXp = xpFor(70); s.gold = 99999; GQ.showTown(); });

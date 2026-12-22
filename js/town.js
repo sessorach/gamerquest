@@ -22,6 +22,10 @@ const placed = (f, s) => f.greet && !s?.quests?.[f.greet.until] ? { ...f, x: f.g
 const present = s => D.town.folk.map(f => placed(f, s)).filter(f => !f.room && (!f.needs || !!globalThis.GQ_UNLOCK_ALL || !!s?.upgrades?.includes(f.needs)) && (!f.afterClear || s?.clears?.[f.afterClear] > 0) && (f.appears && f.only ? done(s, f.appears) || onlyMet(f, s)
   : (!f.appears || done(s, f.appears) || s?.clears?.[f.appearsClear] > 0 || (f.appearsClear && gives(f).some(q => s?.quests?.[q]))) && (!f.only || onlyMet(f, s))));
 
+// You've been to the bottom of everywhere.
+export const lastDungeon = () => Object.keys(D.dungeons).at(-1);
+export const allClear = s => s?.clears?.[lastDungeon()] > 0;
+
 // What someone says next. They take turns through their lines, use their
 // 'waiting' lines while their quest is underway, and swap to their 'after'
 // lines once that quest is done.
@@ -29,6 +33,11 @@ export function nextLine(t, f, s) {
   const g = givesNow(f, s), wait = s?.quests?.[g || f.takes] === 'active' && (f.waitings?.[g] || f.waiting);
   const lines = f.after && done(s, f.after.quest) ? f.after.lines : wait || f.lines || [f.says];
   const k = f.id || `${f.x},${f.y}`, i = t.said[k] || 0;
+  // The first time you talk to someone after the last dungeon, they've heard. After that it's one line among their others.
+  if (f.gate && allClear(s) && !wait) {
+    const seen = (s.seen ||= {}), key = 'gate_' + f.name; if (!seen[key]) { seen[key] = 1; return f.gate; }
+    if (i % (lines.length + 1) === lines.length) { t.said[k] = i + 1; return f.gate; }
+  }
   t.said[k] = i + 1;
   const st = !wait && i % 3 === 1 && statueLine(s, f.name); // every third time, what they make of your statue
   if (st) return st;

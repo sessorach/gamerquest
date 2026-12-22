@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(e.message));
   let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok', m); };
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(600);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(600);
   const heads = async () => p.evaluate(async () => { const box = document.createElement('div'); box.innerHTML = GQ.guideHtml ? GQ.guideHtml() : ''; return [...box.querySelectorAll('h3')].map(h => h.textContent); });
   let h = await heads();
   if (!h.length) { await p.keyboard.press('o'); await p.waitForTimeout(300); await p.evaluate(() => [...document.querySelectorAll('button')].find(b => /guide|how it works|how the game works/i.test(b.textContent))?.click()); await p.waitForTimeout(300);

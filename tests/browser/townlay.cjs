@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(e.message));
   const ok = (c, m) => console.log((c ? 'ok   ' : 'FAIL ') + m);
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(300);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   await p.evaluate(async () => { const b = await import('./js/buildings.js'); const s = GQ.G.save; s.name = 'Tess';
     s.clears = Object.fromEntries(Object.keys(GQ.G.save.clears || {}).concat(['warren','briarwood','mine','grove','underways','cinderdeep','bastion','fen','spire']).map(k => [k, 1]));
     b.townTrip(s); GQ.showTown(); });

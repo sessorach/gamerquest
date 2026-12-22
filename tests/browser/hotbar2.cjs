@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 860 } }), errs = [];
   p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(300);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   // an old-style packed bar from before gaps
   await p.evaluate(async () => { const g = await import('/js/game.js'); const s = GQ.G.save; s.name = 'T'; s.clears.warren = 1; s.clears.briarwood = 1; s.xp.warrior = 5000; s.totalXp = 5000; s.active = ['warrior']; s.unlocked = [...new Set([...(s.unlocked || []), 'warrior'])];
     s.bar = ['iron', 'throw', 'power']; s.barSeen = ['iron', 'throw', 'power', 'bandage', 'swing', 'breath', 'warcry', 'brace', 'charge', 'bloodlust']; GQ.G.stats = g.computeStats(s); });

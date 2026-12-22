@@ -4,7 +4,7 @@ const S = process.env.S;
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1366, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(300);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   const out = {};
   // Warren cleared, quest ready to hand in; stand right under the Captain
   await p.evaluate(() => { const s = GQ.G.save; s.name = 'Tess'; s.quests = { warren: 'ready' }; s.clears = { warren: 1 }; GQ.showTown('', { x: 17, y: 7 }); });

@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const S = process.env.S;
   const b = await chromium.launch(), errs = [];
   const p = await b.newPage({ viewport: { width: 1300, height: 850 } }); p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(700);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(1200);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(1200);
   const at = await p.evaluate(async () => { const { walkable } = await import('/js/game.js'); const { view } = await import('/js/render.js'); const cr = document.getElementById('cv').getBoundingClientRect(); const s = GQ.G.save; s.name = 'T'; s.clears.warren = 1; GQ.enterDungeon('briarwood');
     const r = GQ.G.run; r.monsters = []; const m = r.map; let best = null;
     for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const d = Math.max(Math.abs(x - r.p.x), Math.abs(y - r.p.y));

@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 900 } }); const errs = [];
   p.on('pageerror', e => errs.push(e.message)); const ok = (c, m) => console.log((c ? 'ok   ' : 'FAIL ') + m);
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('#title [data-new]');
-  await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForFunction(() => window.GQ?.G.save);
   const bar = async patch => p.evaluate(async x => { const s = GQ.G.save; Object.assign(s, x); (await import('./js/save.js')).writeSave(s); GQ.showTown(); return document.getElementById('bar').innerText; }, patch);
   const base = { clears: { warren: 4, briarwood: 1 }, quests: { warren: 'done', workshop: 'done', jobboard: 'done', captain: 'done', pilgrim: 'done' }, unlocked: ['warrior', 'mage'], active: ['warrior', 'mage'], totalXp: 9000, xp: { adventurer: 9000, warrior: 4000, mage: 100 } };
   let t = await bar({ ...base, upgrades: ['workshop', 'board'], gold: 100, supplies: { timber: 20 } });

@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const S = process.env.S;
   const b = await chromium.launch(), errs = [];
   const p = await b.newPage({ viewport: { width: 1300, height: 850 } }); p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(700);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(1200);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(1200);
   await p.click('#tosettings'); await p.waitForTimeout(200);
   await p.screenshot({ path: `${S}/set-town.png` });
   await p.click('[data-value="careful"]'); await p.waitForTimeout(100);

@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1366, height: 860 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(1000);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(100);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(100);
   const st = async (q) => p.evaluate(async q => { const t = await import('./js/town.js'); const { D } = await import('./js/data.js'); const s = GQ.G.save; s.quests = q;
     const f = D.town.folk.find(f => f.name === 'Hooded Pyromancer'); const tw = t.makeTown(null, s); const here = tw.folk.includes(f);
     return { here, mark: t.folkMark(f, s), takes: t.takesNow(f, s) }; }, q);

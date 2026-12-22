@@ -5,7 +5,7 @@ const S = process.env.S;
   for (const [w, h, name] of [[390, 760, 'm'], [1300, 850, 'd']]) {
     const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', e => errs.push(String(e)));
     await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(700);
-    await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(200);
+    await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(200);
     await p.evaluate(() => { const s = GQ.G.save; s.name = 'T'; s.clears.warren = 1; s.clears.briarwood = 1; s.totalXp = 900;
       s.active = ['warrior', 'mage']; s.xp.warrior = 300; s.xp.mage = 120; GQ.enterDungeon('briarwood'); });
     await p.waitForTimeout(300);

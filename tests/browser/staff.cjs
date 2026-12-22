@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 800 } }), errs = [];
   p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(200);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(200);
   const ev = (f, a) => p.evaluate(f, a);
   console.log(JSON.stringify(await ev(async () => { const gear = await import('/js/gear.js'); const out = { n: 0, dmg: new Set(), sharp: 0, pct: new Set() };
     for (let i = 0; i < 4000; i++) { const it = gear.makeItem(1 + (i % 30), 'normal', 0, 'weapon'); if (it.base !== 'staff') continue; out.n++; out.dmg.add(it.damage.join('-')); if (it.affixes.includes('sharp')) out.sharp++; out.pct.add(it.stats.spellPct); }

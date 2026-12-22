@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 2 }); const errs = [];
   p.on('pageerror', e => errs.push(e.message));
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(300);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   const out = {}, shot = n => p.screenshot({ path: `${process.env.S}/panel_${n}.png` });
   await p.evaluate(async () => { const gear = await import('./js/gear.js'), s = GQ.G.save; s.name = 'Tess'; s.gold = 500;
     s.upgrades = ['workshop', 'rod', 'museum', 'chest', 'shelves', 'rack', 'forge']; s.clears = { warren: 1, briarwood: 1 }; s.quests = { warren: 'done', workshop: 'done' };

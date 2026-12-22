@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(e.message)); let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'ok' : 'FAIL', m); };
   const shot = n => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/${n}.png` });
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('#title [data-new]');
-  await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save && GQ.G.town);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForFunction(() => window.GQ?.G.save && GQ.G.town);
   await p.evaluate(async () => { const { D } = await import('./js/data.js'), s = GQ.G.save, ks = Object.keys(D.dungeons); s.name = 'T'; s.quests = { warren: 'done', workshop: 'done', pilgrim: 'done' }; s.clears = Object.fromEntries(ks.slice(0, ks.indexOf('bastion') + 1).map(k => [k, 2])); s.upgrades = ['workshop', 'hoe', 'waybastion'];
     s.supplies = { steel: 340, ingots: 80, timber: 40 }; s.buildings = [{ uid: 1, id: 'handcart', x: 6, y: 19 }, { uid: 2, id: 'fitter', x: 7, y: 19, dir: 1 }, { uid: 3, id: 'sawmill', x: 7, y: 20, dir: 1 }, { uid: 4, id: 'storehouse', x: 8, y: 19 }];
     GQ.showTown(); GQ.G.town.p = { x: 6, y: 20 }; GQ.drawTown(); });

@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForTimeout(500);
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(500);
   const out = await p.evaluate(async () => { const g = await import('./js/game.js'); const Q = await import('./js/quests.js'); const s = GQ.G.save, res = {};
     s.quests = { warren: 'done' }; s.unlocked = ['warrior', 'mage', 'priest', 'pyromancer']; for (const c of s.unlocked) s.xp[c] = g.xpFor(9); s.totalXp = g.xpFor(20);
     s.clears = { warren: 1, briarwood: 1, mine: 1 };

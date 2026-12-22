@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 900 } }); const errs = [];
   p.on('pageerror', e => errs.push(e.message)); const ok = (c, m) => console.log((c ? 'ok   ' : 'FAIL ') + m);
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(900);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(300);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   await p.evaluate(() => { const s = GQ.G.save; s.name = 'T'; s.quests = { warren: 'done', workshop: 'done' }; s.clears = { warren: 1, briarwood: 1, mine: 1 }; s.upgrades = ['workshop', 'hoe'];
     s.supplies = { timber: 30, ore: 5 }; s.buildings = [{ uid: 'a', id: 'sawmill', x: 3, y: 20 }, { uid: 'b', id: 'crate', x: 6, y: 20 }];
     GQ.showTown(); GQ.G.town.p = { x: 3, y: 21 }; GQ.drawTown(); });

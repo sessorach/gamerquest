@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => errs.push(e.message));
   let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok', m); };
   await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(800);
-  await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForTimeout(600);
+  await p.waitForSelector('#title [data-play], #title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-play], #title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(600);
   await p.evaluate(() => { const s = GQ.G.save; s.mayor = { opinion: {}, queue: [], next: 99 }; s.gold = 1000; s.trips = 5;
     s.settlers = { queue: [{ id: 'bram', lie: false, checked: null, since: 4 }, { id: 'ysolde', lie: true, checked: null, since: 5 }], residents: [], gone: {}, next: 99 }; GQ.showTown(); });
   const ids = await p.evaluate(() => GQ.G.save.settlers.queue.map(x => x.id));

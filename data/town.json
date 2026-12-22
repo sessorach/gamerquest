@@ -434,6 +434,7 @@
       "sprite": "px:marla",
       "color": "#a0c070",
       "name": "Marla Tillwright",
+      "gate": "The crows left the day you got back. I'm not saying that was you. I'm not saying it wasn't.",
       "afterClear": "cinderdeep",
       "lines": ["The east fields grow turnips and complaints. Mostly turnips.", "If you're the mayor, you can tell the crows to leave. Nobody else has managed it."]
     },
@@ -443,6 +444,7 @@
       "sprite": "px:agnes",
       "color": "#e0c080",
       "name": "Agnes Wick",
+      "gate": "I lit every lamp in town the night you came home. Cost me a month of oil. Worth it.",
       "afterClear": "cinderdeep",
       "lines": ["Candles, lamp oil, wax for your boots. If it burns or shines, it's mine.", "The lamplighter is me. I also make the lamps. It's a small town."]
     },
@@ -452,6 +454,7 @@
       "sprite": "px:pip",
       "color": "#c0b0a0",
       "name": "Pip",
+      "gate": "I've been telling everyone I carried your bag. You don't mind, do you?",
       "afterClear": "cinderdeep",
       "lines": ["Need something carried? A copper a trip. Two if it's heavy. Three if it's alive.", "I'm not lazy, I'm between errands."]
     },
@@ -461,6 +464,7 @@
       "sprite": "px:fenwick",
       "color": "#b090b0",
       "name": "Widow Fenwick",
+      "gate": "I knew before you did, dear. I always do. Well done, though.",
       "afterClear": "cinderdeep",
       "lines": ["I don't gossip. I simply know things, and sometimes I mention them.", "Garrick owes Sabine eleven gold. You didn't hear it from me."]
     },
@@ -470,6 +474,7 @@
       "sprite": "px:folk_captain",
       "color": "#c8d4e8",
       "name": "Guard Captain",
+      "gate": "I stood at the north gate half the night waiting to hear. Then you strolled up like you'd been out for bread.",
       "gives": [
         "warren",
         "warcap"
@@ -506,6 +511,7 @@
       "sprite": "px:folk_tobin",
       "color": "#c89868",
       "name": "Tobin",
+      "gate": "I've run out of road to build you. Never thought I'd say that. I've still got ideas, mind.",
       "proper": true,
       "appears": "warren",
       "gives": [
@@ -553,6 +559,7 @@
       "sprite": "px:folk_miller",
       "color": "#c8b898",
       "name": "Miller",
+      "gate": "A whole month with nothing under the mill. I keep going down to check. I think I miss them.",
       "lines": [
         "Goblins got into the mill again, up through the floor like they own the place. Third time this month.",
         "They don't even want the grain, they've been going straight for the flour. Goblins bake, apparently."
@@ -571,6 +578,7 @@
       "sprite": "px:folk_trader",
       "color": "#d0a0b0",
       "name": "Trader",
+      "gate": "Everyone on the road's asking about you. I've started charging for the story.",
       "lines": [
         "Nobody takes the forest road alone anymore. Between the wolves and the bandits, I'd take the wolves.",
         "The bandits on the forest road have started charging a toll. They even give you a receipt."
@@ -590,6 +598,7 @@
       "sprite": "px:folk_fisher",
       "color": "#a8c0d0",
       "name": "Fisher",
+      "gate": "Heard about the Gate. Also, the fish are biting. Big week.",
       "lines": [
         "Fish haven't been biting since the goblins moved in under the mill. Can't say I blame them.",
         "Caught a boot yesterday, and a good one too, plenty of wear left in it. Not my size.",
@@ -605,6 +614,7 @@
       "sprite": "px:folk_pilgrim",
       "color": "#e8dca0",
       "name": "Pilgrim",
+      "gate": "I've prayed for you every morning, and today I couldn't think what to ask for. So I just said thanks.",
       "appears": "captain",
       "appearsClear": "briarwood",
       "handInUnmet": "You're the one who went down into Greyvein. We haven't met. I kept a shrine in the abbey under that mine, until the dead got up and stood around it, and I ran. This morning it went quiet, and I felt it all the way up here. That was you.\n\nKneel down a moment. Whatever's down there has been waiting a long time for someone to carry it, and I think it's picked you.",
@@ -646,6 +656,7 @@
       "sprite": "px:folk_pyromancer",
       "color": "#e07a40",
       "name": "Hooded Pyromancer",
+      "gate": "The Patron's gone? Good. I won't tell you how long I've waited to hear that.",
       "only": "embers",
       "onlyAt": [
         "ready",
@@ -695,6 +706,7 @@
       "sprite": "px:folk_warden",
       "color": "#7ec850",
       "name": "Grove Warden",
+      "gate": "The oak's leaning north again. It hasn't done that since I was small.",
       "appears": "greyvein",
       "gives": [
         "warden",
@@ -736,6 +748,7 @@
       "sprite": "px:folk_scholar",
       "color": "#a8a0e0",
       "name": "Wandering Scholar",
+      "gate": "What did it smell like down there? Sorry. It's for the book. Everything's for the book.",
       "only": "scholar",
       "takes": "scholar",
       "waiting": [
@@ -769,6 +782,7 @@
       "sprite": "px:folk_wren",
       "color": "#c06ad8",
       "name": "Wren",
+      "gate": "Whole town's leaving their doors unlocked tonight. You've ruined me.",
       "proper": true,
       "afterClear": "grove",
       "gives": [
@@ -811,6 +825,7 @@
       "sprite": "px:folk_aldric",
       "color": "#e8c050",
       "name": "Brother Aldric",
+      "gate": "It's done, then. Go home and sleep. That's an order, and I don't give many.",
       "proper": true,
       "afterClear": "cinderdeep",
       "gives": [
@@ -853,6 +868,7 @@
       "sprite": "px:folk_orrin",
       "color": "#a0e0c0",
       "name": "Orrin Gale",
+      "gate": "It's gone very quiet on the other side. They send their compliments.",
       "proper": true,
       "afterClear": "bastion",
       "gives": [
@@ -895,6 +911,7 @@
       "sprite": "px:folk_ilse",
       "color": "#e888c8",
       "name": "Ilse",
+      "gate": "All the way to the bottom. Nobody I taught ever got that far. So, what will you study next?",
       "proper": true,
       "afterClear": "fen",
       "gives": [
@@ -937,6 +954,7 @@
       "sprite": "px:folk_brenna",
       "color": "#5cc8c0",
       "name": "Brenna",
+      "gate": "The hounds all howled at once last night, about when you'd have been down there. I gave them extra supper.",
       "proper": true,
       "afterClear": "spire",
       "gives": [
@@ -979,6 +997,7 @@
       "sprite": "px:folk_wenna",
       "color": "#c8e0a0",
       "name": "Old Wenna",
+      "gate": "You drank a lot of potions getting there. I kept count. I'm very proud, and you owe me some bottles.",
       "proper": true,
       "needs": "guildhall3",
       "gives": [
@@ -1006,6 +1025,7 @@
       "sprite": "px:folk_hilde",
       "color": "#e8b080",
       "name": "Hilde",
+      "gate": "You eat free tonight. Tonight, mind.",
       "needs": "tavern",
       "lines": [
         "Bring me fish, Vegetables and Eggs, and I'll feed you properly. You look like you've been eating goblin.",
@@ -1020,6 +1040,7 @@
       "sprite": "px:folk_ottilie",
       "color": "#b0a0d0",
       "name": "Curator Ottilie",
+      "gate": "I've cleared a shelf for you. I don't know what goes on it yet. We'll think of something.",
       "curator": true,
       "needs": "museum",
       "lines": [
@@ -1035,6 +1056,7 @@
       "sprite": "px:folk_peg",
       "color": "#e0b060",
       "name": "Peg",
+      "gate": "Still fifteen gold a potion. But I'm smiling when I say it.",
       "room": "market",
       "lines": [
         "Fifteen gold a potion, forty for a scroll. I don't haggle, and I don't do refunds on things you've drunk.",
@@ -1048,6 +1070,7 @@
       "sprite": "px:folk_smith",
       "color": "#e07a3a",
       "name": "The smith",
+      "gate": "They're saying it was the gear. I'm letting them.",
       "room": "market",
       "needs": "forge",
       "lines": [

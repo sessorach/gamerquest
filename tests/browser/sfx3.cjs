@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
     const p = await b.newPage({ viewport: { width: 1200, height: 800 } }); p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(() => { window.played = 0; const st = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { window.played++; return st.apply(this, a); }; });
     await p.goto('http://localhost:8123/?unlockall'); await p.evaluate(s => { localStorage.clear(); localStorage.setItem('gamerquest-settings', JSON.stringify({ auto: 'idle', idleSound: s, sound: 'quiet' })); }, idleSound); await p.reload(); await p.waitForTimeout(800);
-    await p.evaluate(() => document.querySelector('#title [data-new], #title [data-play]')?.click()); await p.waitForTimeout(300);
+    await p.waitForSelector('#title [data-new], #title [data-play]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new], #title [data-play]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
     await p.mouse.click(5, 5);
     await p.evaluate(() => { GQ.G.save.name = 'T'; GQ.G.save.quests.warren = 'active'; GQ.enterDungeon('warren'); }); await p.waitForTimeout(1500);
     const p0 = await p.evaluate(() => window.played);
