@@ -885,6 +885,10 @@ export function rollWeapon(st, hand) {
   return rint(st.dmg[0], st.dmg[1]);
 }
 // Average damage of one basic attack, both hands, before armor: for the bot and estimates.
+// Would putting this on leave you better off? A rough sum of what gear does for you, for the
+// "better gear" nudges: a higher level boot can still cost you Health and armor for bonuses you don't use.
+const gearWorth = c => c.maxHp + avgWeapon(c) * 8 + c.armor * 3 + c.maxMana * 0.7 + c.spellAll * 2 + (c.crit + c.dodge) * 100;
+export const gainsFrom = s => { const now = gearWorth(computeStats(s)); return it => { const equip = { ...s.equip }; wear(equip, it, it.slot); return gearWorth(computeStats({ ...s, equip })) > now + 6; }; }; // a clear gain, not a toss-up
 export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear.offhandWeaponShare * (st.offDmg[0] + st.offDmg[1]) / 2 : 0);
 
 // Every hit on a monster goes through here. Attacks always hit unless the
@@ -2052,6 +2056,9 @@ export function endRun(kind) {
     if (r.salvage) { const [kept, n] = salvageBag(s, r.bag, r.salvage, r.dungeonId); r.salvaged = r.bag.length - kept.length; r.bag = kept; r.supply = (r.supply || 0) + n; }
     const sup = supplyOf(r.dungeonId);
     if (sup && r.supply) (s.supplies ||= {})[sup] = (s.supplies[sup] || 0) + r.supply;
+    // What a clear brings home lately, for "about 12 more clears" at the workshop.
+    // (Hard runs count for what they'd have been on Normal.)
+    if (sup && kind === 'victory') { const h = (s.hauls ||= {}), was = h[r.dungeonId], n = (r.supply || 0) / (r.hard ? D.tuning.hard.supply : 1); h[r.dungeonId] = Math.round((was ? was * 0.7 + n * 0.3 : n) * 10) / 10; }
     const ing = ingredientOf(r.dungeonId);
     if (ing && r.ingred) (s.supplies ||= {})[ing] = (s.supplies[ing] || 0) + r.ingred;
     // What you caught at a fishing spot: Fish, rare fish for the creel, and maybe a gift from the Fisher.

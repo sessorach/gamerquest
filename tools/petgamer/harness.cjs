@@ -105,7 +105,7 @@ if (a0 !== 'serve') {
         const has = o => (o.name || '').toLowerCase().includes(n) || o.id === n;
         let w, h, ok, me, goals;
         w = t.w; h = t.h; me = t.p; ok = (x, y) => PT.t.townWalkable(t, x, y); goals = new Set();
-        const f = t.folk.find(has), b = (t.buildings || []).find(x => PT.b.defOf(x.id).name.toLowerCase().includes(n)), o = (t.objs || []).find(has); let pl = null;
+        const f = t.folk.find(has), num = (n.match(/ (\d)$/) || [])[1], b = (t.buildings || []).filter(x => PT.b.defOf(x.id).name.toLowerCase().includes(num ? n.slice(0, -2) : n))[(num || 1) - 1], o = (t.objs || []).find(has); let pl = null;
         if (o && !f) goals.add(o.y * w + o.x); if (t.room && /door/.test(n)) t.rows.forEach((r, y) => [...r].forEach((c, x) => c === 'D' && goals.add(y * w + x)));
         if (f) goals.add(f.y * w + f.x); else { (t.place || []).forEach((x, i) => { if (x && has(x)) { pl = x; goals.add(i); } }); if (!pl && b) goals.add(b.y * w + b.x); if (!goals.size && /gate/.test(n) && t.gate) goals.add(t.gate.y * w + t.gate.x); if (!goals.size && /pond|water/.test(n)) t.rows.forEach((r, y) => [...r].forEach((c, x) => c === '~' && goals.add(y * w + x))); }
         if (!goals.size) return '!Nothing in town is called that.';
@@ -186,7 +186,7 @@ if (a0 !== 'serve') {
           if (!low) PT.warned = 0;
           const c = PT.a.autoChoice(o, ids, conds, idle);
           if (c.stop) return c.stop === 'explored' ? `Floor explored, ${r.kills - k0} kills${drank ? `, ${drank} Health Potion${drank > 1 ? 's' : ''} drunk` : ''}${mana ? `, ${mana} Mana Potion${mana > 1 ? 's' : ''} drunk` : ''}. You stand on the ${c.portal ? 'way home' : 'stairs'} (key Enter uses it).${found()}` : `!You see nothing left to do on this floor. (${c.stop})`;
-          PT.secs = (PT.secs || 0) + 0.25 * (idle ? 1 : has('auto') ? 1.3 : 2.2); r.acts = (r.acts || 0) + 1; if (idle) r.autoActs = (r.autoActs || 0) + 1;
+          PT.secs = (PT.secs || 0) + (idle ? 0.07 : 0.25 * (has('auto') ? 1.3 : 2.2)); /* the game's own Idle takes about 14 turns a second */ r.acts = (r.acts || 0) + 1; if (idle) r.autoActs = (r.autoActs || 0) + 1;
           const step = st => st === 'enter' ? g.interact() : Array.isArray(st) && g.move(st[0], st[1]);
           let ok = c.potion ? g.usePotion(c.potion) : c.ability ? g.useAbility(c.ability, c.dir) : c.shot ? g.shootAt(c.shot) : step(c.step);
           if (!ok && !c.step && !r.over) ok = step(PT.a.autoStep(idle));
@@ -211,6 +211,10 @@ if (a0 !== 'serve') {
   const remarks = path.join(__dirname, 'remarks', path.basename(file, '.log') + '.md'); fs.mkdirSync(path.dirname(remarks), { recursive: true });
   const notebook = path.join(__dirname, 'NOTEBOOK.md'), clockFile = path.join(__dirname, 'playtime.json'), clock = fs.existsSync(clockFile) ? JSON.parse(fs.readFileSync(clockFile, 'utf8')) : { minutes: 0 };
   let tripsSeen = null, ranIdle = false;
+  // Firsts, for comparing one playthrough with another: each dungeon cleared, upgrade bought, class unlocked and tenth level, with when.
+  const mileFile = path.join(path.dirname(saveFile), 'milestones.json'), miles = fs.existsSync(mileFile) ? JSON.parse(fs.readFileSync(mileFile, 'utf8')) : [], hit = new Set(miles.map(m => m.what));
+  const mark = (f, falls) => { if (!f) return; const now = [...Object.keys(f.clears || {}).filter(k => f.clears[k] > 0).map(k => 'clear ' + k), ...(f.ups || []).map(k => 'upgrade ' + k), ...(f.cls || []).map(k => 'class ' + k), ...Array.from({ length: Math.floor((+f.lv || 0) / 10) }, (_, i) => 'level ' + (i + 1) * 10)].filter(k => !hit.has(k));
+    for (const what of now) { hit.add(what); miles.push({ what, hours: Math.round(clock.minutes / 6) / 10, runs: f.trips, level: +f.lv || +lastLv || null, falls }); } if (now.length) fs.writeFileSync(mileFile, '[\n' + miles.map(m => '  ' + JSON.stringify(m)).join(',\n') + '\n]\n'); };
   let said = 0, lastLv = '?', n = 0, acts = 0, trips0 = (await facts())?.trips || 0; const save = t => fs.appendFileSync(file, t + '\n');
   const keep = async () => { const o = await p.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([k]) => k !== 'petgamer'))); fs.writeFileSync(saveFile + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(saveFile + '.tmp', saveFile); };
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
@@ -237,9 +241,10 @@ if (a0 !== 'serve') {
       t = [...notes, await look()].join('\n'); await keep();
     } catch (e) { t = [...notes, 'The tool hiccuped: ' + String(e.message).slice(0, 150)].join('\n'); }
     const f = await facts().catch(() => null); if (f?.lv) lastLv = f.lv;
+    clock.falls = (clock.falls || 0) + ((t || '').match(/You fell\b/g) ? 1 : 0);
     ranIdle ||= /(^|;)\s*idle\b/.test(c);
     const secs = await p.evaluate(() => { const v = PT.secs || 0; PT.secs = 0; return v; }).catch(() => 0), trips = f ? f.trips : tripsSeen; // plus time in town after each run
-    clock.minutes += secs / 60 + (tripsSeen === null ? 0 : (trips - tripsSeen) * (ranIdle ? 0.3 : 1)); if (trips !== tripsSeen) { tripsSeen = trips; ranIdle = false; } fs.writeFileSync(clockFile, JSON.stringify({ minutes: Math.round(clock.minutes * 10) / 10 }) + '\n');
+    clock.minutes += secs / 60 + (tripsSeen === null ? 0 : (trips - tripsSeen) * (ranIdle ? 0.1 : 1)); if (trips !== tripsSeen) { tripsSeen = trips; ranIdle = false; } fs.writeFileSync(clockFile, JSON.stringify({ minutes: Math.round(clock.minutes * 10) / 10, falls: clock.falls || 0 }) + '\n'); mark(f, clock.falls || 0);
     t = `Call ${n} of ${cap}${f ? `, run ${Math.min(runCap, f.trips - trips0 + (f.in ? 1 : 0))} of ${runCap}, about ${(clock.minutes / 60).toFixed(1)} hours played` : ''}\n${t}`;
     save(`\n>>> ${c}\n${t}${errs.length ? '\nPAGE ERRORS ' + errs.splice(0).join(' ; ') : ''}`); res.end(t + '\n');
   }); }); }).listen(port, '127.0.0.1', () => console.log('ready'));

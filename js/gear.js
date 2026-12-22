@@ -20,13 +20,15 @@ export const rarityRank = it => Object.keys(D.gear.rarity).indexOf(typeof it ===
 export const betterThanEquipped = (s, it) => slotsFor(it).some(sl => { const e = s.equip[sl];
   return !e || rarityRank(it) > rarityRank(e) || (rarityRank(it) === rarityRank(e) && it.ilvl > (e.ilvl || 0)); });
 // Stash pieces clearly worth equipping: for an empty slot, or as rare or rarer and well above the level of
-// what's there. One per slot, the best first. For nudges, so it stays quiet about sidegrades.
-export function stashUpgrades(s, margin = 6) {
+// what's there. One per slot, the best first. For nudges, so it stays quiet about sidegrades, and with a
+// test (gainsFrom in game.js) about pieces that would leave you worse off for all their level.
+export function stashUpgrades(s, margin = 6, test = null) {
   const two = twoHanded(s.equip.weapon), out = {};
   for (const it of s.stash) {
     if (it.slot === 'offhand' && two || it.slot === 'weapon' && twoHanded(it) !== !!two && s.equip.weapon) continue;
     const e = it.slot === 'ring' && !s.equip.ring2 && s.equip.ring ? null : s.equip[it.slot], o = out[it.slot];
     if (e && !(rarityRank(it) >= rarityRank(e) && it.ilvl >= (e.ilvl || 0) + margin)) continue;
+    if (e && test && !test(it)) continue;
     if (!o || rarityRank(it) > rarityRank(o) || (rarityRank(it) === rarityRank(o) && it.ilvl > o.ilvl)) out[it.slot] = it;
   }
   return Object.values(out).sort((a, b) => b.ilvl - a.ilvl);

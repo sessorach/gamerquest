@@ -2,7 +2,7 @@
 import { D, an, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
-import { G, DIRS, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
+import { G, DIRS, gainsFrom, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
   interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, cashAll, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
@@ -399,7 +399,8 @@ function forgeNext(s) {
   return `save up for the forge, so the smith can make you gear. Tobin needs ${short.join(' and ')}.`;
 }
 // Better gear left at home, for the Next: line and the dungeon list.
-const gearAtHome = s => { const n = stashUpgrades(s).length; return n ? `equip the better gear in your cottage (${n} piece${n > 1 ? 's' : ''}, at the gear stand).` : ''; };
+const betterAtHome = s => stashUpgrades(s, 6, gainsFrom(s));
+const gearAtHome = s => { const n = betterAtHome(s).length; return n ? `equip the better gear in your cottage (${n} piece${n > 1 ? 's' : ''}, at the gear stand).` : ''; };
 // A slot that's empty or far behind what the smith makes, with the gold to do something about it. Uniques are left alone: people keep those on purpose.
 const OLD_GEAR = 15;
 function oldGear(s) {
@@ -511,7 +512,7 @@ function dungeonsHtml() {
       <p class="muted small">${facts}</p>${modes.length ? `<p class="small modes">Challenges: ${modes.map(k => `<label class="hardsw" title="${esc(CH[k].desc)}"><input type="checkbox" data-mode="${esc(id)}|${k}" ${modeOn(s, id, k) ? 'checked' : ''}> ${esc(CH[k].name)}${won(k) ? ' <span class="good" title="Trophy won">✓</span>' : ''}</label>`).join('')}</p>` : ''}${on.filter(k => k !== 'hard').length ? `<p class="small bad">${on.filter(k => k !== 'hard').map(k => `${esc(CH[k].name)}: ${esc(CH[k].desc)}`).join(' ')}</p>` : ''}${hardOn ? `<p class="small bad">Hard: monsters are as tough as level ${Math.min(D.tuning.hard.cap, levelFor(s.totalXp) + D.tuning.hard.above)} ones on every floor. They keep their own level, XP and loot, and carry half again the supplies and a quarter more gold.</p>` : ''}${open ? `<p class="small">${esc(d.blurb)}</p>` : ''}</div>`;
   };
   const open = ids.filter(id => dungeonOpen(s, id)), shut = ids.filter(id => !dungeonOpen(s, id));
-  const spare = stashUpgrades(s).slice(0, 3).map(it => `<span style="color:${esc(rarityColor(it))}">${esc(it.name)}</span> (level ${it.ilvl})`);
+  const spare = betterAtHome(s).slice(0, 3).map(it => `<span style="color:${esc(rarityColor(it))}">${esc(it.name)}</span> (level ${it.ilvl})`);
   const gear = spare.length ? `<p class="note small">There's better gear in your cottage than what you've got on: ${spare.join(', ')}.</p>` : '';
   return gear + open.map(card).join('') + (shut.length ? `<div class="qsep"><span>Later</span></div>${shut.map(card).join('')}` : '');
 }
@@ -865,7 +866,8 @@ function worksHtml() {
     : w.state === 'full' ? '<b class="warn">Stopped: no room for what it makes.</b> Take some out below.'
     : w.state === 'stopped' ? '<b class="warn">Stopped.</b> Something next to it is too noisy.'
     : `<b class="warn">Waiting.</b> It needs ${esc(listText(w.need))}${Object.keys(b.in || {}).some(k => b.in[k] > 0) ? ' more' : ''} to start a batch.`;
-  const t = factoryFront(s, b), next = t && takes(t) ? `Each floor it passes what it makes to the ${esc(defOf(t.id).name)} it faces.` : 'What it makes waits here until you take it.';
+  const t = factoryFront(s, b), tc = t && defOf(t.id).converts, noUse = tc && !Object.keys(c.out).some(k => tc.in[k]);
+  const next = noUse ? `It faces the ${esc(defOf(t.id).name)}, which has no use for ${esc(Object.keys(c.out).map(supplyName).join(' or '))}, so what it makes waits here until you take it.` : t && takes(t) ? `Each floor it passes what it makes to the ${esc(defOf(t.id).name)} it faces.` : 'What it makes waits here until you take it.';
   return `<p class="wstatus">${status}</p>
     <p class="muted small">Each batch turns ${esc(listText(c.in))} into ${esc(listText(c.out))}${every ? `, and takes about ${fl(every)} of dungeon` : ''}. It only works while you're in a dungeon.</p>
     <h3>Goes in</h3>${Object.entries(c.in).map(([k, n]) => { const x = b.in?.[k] || 0, cap = inputCap(b, k), can = have(k) > 0 && x < cap;
@@ -1056,7 +1058,7 @@ function homeHtml() {
   if (!stats.includes(homeStat)) homeStat = '';
   const pick = l => sortGear(l.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (homeRarity === 'all' || i.rarity === homeRarity) && (!homeStat || i.stats?.[homeStat])), sorts ? homeSort : 'new');
   // Gear that beats what's equipped comes first at the stand, with a mark on it.
-  const ups = new Set(panel === 'gear' ? stashUpgrades(s).map(it => it.uid) : []), first = l => ups.size ? [...l.filter(it => ups.has(it.uid)), ...l.filter(it => !ups.has(it.uid))] : l;
+  const ups = new Set(panel === 'gear' ? betterAtHome(s).map(it => it.uid) : []), first = l => ups.size ? [...l.filter(it => ups.has(it.uid)), ...l.filter(it => !ups.has(it.uid))] : l;
   const grid = first(pick(list)).map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}${panel === 'bucket' && sellOut.has(it.uid) ? ' out' : ''}" draggable="${panel !== 'bucket'}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
       ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${ups.has(it.uid) ? '<span class="better" title="Better than what you\'ve got on">▲</span>' : ''}${setsWith(s, it.uid).length ? '<span class="lock" title="In a gear set">★</span>' : ''}</button>`).join('');
   const tools = `${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
@@ -1590,10 +1592,15 @@ function carpenterHtml() {
     const br = lvl === 1 && !(u.teaser && !owned) && lotBrings(id), brings = !br ? '' : br.guild ? '<p class="small brings">Brings the town classes. You pay their teachers instead of doing a quest.</p>'
       : `<p class="small brings">Brings ${/(Warden|Pyromancer|Captain|Scholar|Pilgrim)$/.test(br.teacher) ? 'the ' : ''}${esc(br.teacher)}, who teaches the <b>${esc(D.classes[br.cls].name)}</b>${br.dungeon ? `. The quest is in ${esc(br.dungeon)}` : ''}.</p>`;
     // Where a supply you've none of comes from.
-    const from = Object.keys(u.cost).filter(k => k !== 'gold' && !have(k)).map(k => `${supplyName(k)} comes from ${D.buildings.supplies[k]?.from || D.dungeons[D.buildings.supplies[k]?.dungeon]?.name || 'a dungeon'}`);
+    const from = Object.keys(u.cost).filter(k => k !== 'gold' && !have(k)).map(k => `${supplyName(k)} ${/[^s]s$/.test(supplyName(k)) ? 'come' : 'comes'} from ${D.buildings.supplies[k]?.from || D.dungeons[D.buildings.supplies[k]?.dungeon]?.name || 'a dungeon'}`);
+    // And for one you've been bringing home, about how many more clears it'll take.
+    const toGo = owned || needs ? [] : Object.entries(u.cost).flatMap(([k, n]) => { const d = D.buildings.supplies[k]?.dungeon, onHard = hardOK(s, d) && s.hard?.[d], h = (s.hauls?.[d] || 0) * (onHard ? D.tuning.hard.supply : 1), left = n - have(k), c = h > 0 && left > 0 ? Math.ceil(left / h) : 0;
+      return c > 1 ? [`${left} ${supplyName(k)} to go: about ${c} more clears of ${/^The /.test(D.dungeons[d].name) ? 't' + D.dungeons[d].name.slice(1) : D.dungeons[d].name}, going by your last few`,
+        // A long way off in a late dungeon: Hard mode is the quicker road, if they know about it.
+        ...(c >= 8 && D.dungeons[d].way && !onHard ? [hardOK(s, d) ? `If you can clear it on Hard, about ${Math.ceil(left / h / D.tuning.hard.supply)}` : U.wardrum && id !== 'wardrum' ? `With Tobin's ${U.wardrum.name} it's about ${Math.ceil(left / h / D.tuning.hard.supply)}, if you can clear it on Hard` : null].filter(Boolean) : [])] : []; });
     return `<div class="quest ${owned ? 'done' : can ? 'ready' : ''}"><b>${owned ? '✓ ' : ''}${esc(lvl > 1 ? u.name.split(',')[0] : u.name)}</b>${lvlNote}${brings}<p class="small">${esc(u.desc)}</p>${u.passive ? `<p class="small muted">${u.requires && U[u.requires]?.passive ? 'Adds' : 'While it stands'}: ${esc(landmarkLine(id))}.</p>` : ''}
       ${owned ? '<p class="muted small">Built.</p>' : needs ? `<p class="muted small">Needs the ${esc(builtName(U[u.requires]))} first.</p>`
-        : `<p class="small">${cost} <span class="muted">(you have ${Object.keys(u.cost).map(k => `${have(k)} ${esc(nm(k))}`).join(', ')})</span></p>${from.length ? `<p class="small muted">${esc(from.join('. '))}.</p>` : ''}
+        : `<p class="small">${cost} <span class="muted">(you have ${Object.keys(u.cost).map(k => `${have(k)} ${esc(nm(k))}`).join(', ')})</span></p>${from.length ? `<p class="small muted">${esc(from.join('. '))}.</p>` : ''}${toGo.length ? `<p class="small muted">${esc(toGo.join('. '))}.</p>` : ''}
         <button data-upbuy="${esc(id)}" ${can ? '' : 'disabled'}>Build it</button>`}</div>`;
   };
   // A lot shows as one card: its next level to build, or its last level once it's all built.

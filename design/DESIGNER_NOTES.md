@@ -3275,3 +3275,10 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 - Entangle counts as a "quiet" turn, like a heal: Auto takes one, or three when you're under half Health, then has to do something that moves the fight along. Idle through the Grove with Entangle on the bar went from 7% to 100% cleared. Builds without it are unchanged.
 - A building can't cut off more than 6 tiles of open grass. The first field's way in is two tiles wide, and two buildings there used to make every other tile say "That would wall something off".
 - Auto remembers the last place it saw an enemy and goes there before it explores. Without that, an enemy you could see from one tile and not the next had it stepping back and forth for ever (seen once in 8 Idle runs of the last dungeon, not in 52 since).
+
+**Session 12 (level 62 to 69, Bastion and Fen cleared):**
+- **Biscuit's clock was wrong.** His tool counted Idle at 4 turns a second and the game runs about 14 to 15 (measured in a browser). A Bastion clear takes about 6 minutes, not 24. By the right clock he cleared the Fen after about 11 hours, and tools/career.py says 9.4. The hours in earlier diary entries are too high for the same reason.
+- **Road costs stay as they are.** He wanted to quit during the Steel farm, but he was going by the wrong clock. Judge it again after a session with the right one.
+- **Farming a road levels you past the next dungeon's first half.** He idled the Bastion at 62 (levels 52 to 62) and the Fen at 69 (59 to 72) first try. The Spire pushes back: Idle clears 0% at level 74, 42% at 76 and 75% at 79.
+- **Hard mode was already the answer to "it's too easy and too slow",** and he never saw it. The workshop's "clears to go" line points at the War drum now. On Idle at level 67, Hard drops the Bastion from 100% to 42% cleared. In the Fen at 72 it's 83%, for a quarter more Peat a run.
+- **"Better gear"** compares a rough worth (Health, damage, armor, mana, spell power, crit, dodge) and wants a clear gain. Bulk selling still holds back anything rarer or higher level, to be safe.

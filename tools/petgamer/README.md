@@ -16,6 +16,10 @@ confusing moments. For balance numbers, use `tools/bot.mjs`.
 | `DIARY.md` | One entry per session: how far he got and what it cost. |
 | `NOTEBOOK.md` | What Biscuit wrote down for his next session. |
 | `playtime.json` | Roughly how long a person would have taken, by the rules in `tools/career.py`. |
+| `milestones.json` | When he first did each thing: dungeons, upgrades, classes, every tenth level. |
+| `prompts/` | What he was told at the start of each session. |
+| `archive.sh [keep-notes]` | Files a finished playthrough in `playthroughs/` and starts a new game, with his notebook if you say so. |
+| `compare.py` | Puts two playthroughs' milestones side by side. |
 | `harness.cjs` | The game as text. |
 
 ## Running a session
@@ -26,6 +30,17 @@ confusing moments. For balance numbers, use `tools/bot.mjs`.
    That costs more, because it carries every other tool's description too.
 3. `tools/petgamer/stop.sh`, then sort `remarks/` into `FEEDBACK.md`, add to
    `DIARY.md`, and commit the save.
+
+## Playthroughs
+
+The first one was played while the game was still changing, and sessions 1 to
+9 used a smaller model than 10 on. So when a second one goes faster, part of
+that is a better game and a better player, not only what he learned. Its
+`milestones.json` was rebuilt afterwards from the logs and saves. Runs are
+exact, and hours are good to about a tenth.
+
+His clock counted Idle at a quarter of its real speed until session 13. Hours
+in earlier diary entries are too high. `milestones.json` has the right ones.
 
 ## What's real and what isn't
 

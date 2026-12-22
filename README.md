@@ -174,6 +174,9 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Workshop:** for something you're farming towards, the card says about how many more clears it'll take, going by your last few. In the late dungeons it mentions the War drum, which opens Hard mode and half again as many supplies.
+- **Better gear tip:** it only names pieces that leave you better off. It used to go by rarity and level alone.
+- **Workshops in the fields** say when the building they face has no use for what they make.
 - **Auto and Idle** follow an enemy that slips round a corner. They could get stuck swapping between two tiles.
 - **Training hall:** it tells you a class's talent points come back when you take it out of its slot.
 - **Ashen Bastion and the last dungeon:** you can't start a floor inside a wall any more. Auto and Idle used to give up when it happened, about one floor in five in the Bastion.

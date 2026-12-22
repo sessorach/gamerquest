@@ -106,3 +106,13 @@ Level 52. Nine smith orders (13,392 gold), a Vegetable Patch and Crab Boil.
 Level 62. Pyromancer, Rogue, Bloodlust and Starfall unlocked, and he's the mayor.
 21,695 gold and 488 Cinderstone. Stuck on Tools for the Siege ladders, because of
 the sealed-off field. About 16 hours played in all. About 156,000 tokens.
+
+## Session 12, 2026-12-22
+88 of 90 calls, 61 of 150 runs. No falls.
+- The Ashen Bastion: cleared 19 times, the first one on the first try.
+- Sallow Fen: cleared on the first try.
+- The Underways six times and the Briarwood 26 times, for Tools and Planks.
+
+Level 69. Siege ladders and Causeway built, Rogue tried. 3,095 gold. About
+143,000 tokens. His clock counted Idle at a quarter of its real speed until now:
+he's played about 11.3 hours in all, not 27.5, and the hours above are too high too.

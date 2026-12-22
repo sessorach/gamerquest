@@ -194,3 +194,20 @@ He was sent to each gold purchase by name, so this says what he thinks of them, 
 | "WAIT. Idle cleared Cinderdeep, all 21 floors and the boss" | Liked | |
 | "Sold 185 items for 4083 gold in one click, very satisfying" | Liked | |
 | "Fenwick said Jory never built that clock, so I turned him away. I read it twice to get which claim was the fake one" | Liked | |
+
+## Session 12, 2026-12-22 (level 62 to 69, the Ashen Bastion and Sallow Fen cleared)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| "Fifteen Bastion clears in, I would have put the game down around the fifth" | Tool, done | His clock ran nearly four times fast on Idle. He was told 0.4 hours a clear, and it's about 6 minutes. Ask again now it's right. |
+| "A faster way to farm a cleared dungeon would keep me" | Fix, done | There is one: the War drum's Hard mode. Nothing pointed at it. The workshop does now. |
+| "After all that farming I wanted it to push back a little more" | Watch | Farming the ladders put him at the top of the Bastion's levels. The Spire after the Fen pushes back. |
+| "Quiet Boots cost me 12 Health and 3 armor. For an idle warrior that is not better" | Fix, done | He's right. The tip went by rarity and level alone. |
+| "Sawmill says it feeds the Smelter, which has no use for Planks" | Fix, done | It says there's no use for them now. |
+| "Which way a workshop faces is a mystery to me" | Watch | Build mode shows an arrow. He only gets words. |
+| "Two Toolworks, and go Toolworks only ever takes me to one" | Tool, done | `go Toolworks 2` works. |
+| "Walking between three panels for one chore. A Collect all button would be lovely" | Think about | Chutes, Hoppers and the Storehouse are meant to be that answer, and the designer chose them over buttons. He never built one. |
+| "Idle play hides what the Rogue and Bloodlust actually did" | Fine | |
+| "SIEGE LADDERS BUILT. That was the big goal and it felt great" | Liked | |
+| "CAUSEWAY BUILT. More relief than joy, but I am dying to see the Fen" | Liked | Mostly. |
+| "Free move and full-refund takedown made juggling workshops painless" | Liked | |
