@@ -48,6 +48,13 @@ const { chromium } = require('playwright');
   await p.keyboard.press('ArrowUp'); await p.waitForTimeout(400);
   out.room = await p.evaluate(() => ({ room: GQ.G.town.room, folk: (GQ.G.town.folk || []).map(f => f.name), objs: (GQ.G.town.objs || []).map(o => o.name) }));
   await p.screenshot({ path: process.env.S + '/farm_tavern.png' });
+  // Still replanting by hand? The page says there's a machine for it, once you can build one and until one's minding this plot.
+  out.hint = await p.evaluate(async () => { const s = GQ.G.save, bm = await import('./js/buildings.js'), plot = s.buildings.find(b => b.id === 'plot'), seen = []; plot.crop = null; s.supplies = { timber: 90, planks: 90, ingots: 90 };
+    const look = () => { GQ.openPlace({ id: 'plot', name: 'Crop Plot', uid: plot.uid, blurb: '' }); seen.push(/A Thresher next to it/.test(document.getElementById('modal').innerText)); };
+    look(); s.clears.grove = 1; look(); const spot = [[-1, -1], [0, -1], [1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1]].map(([x, y]) => [plot.x + x, plot.y + y]).find(([x, y]) => !bm.whyNot(s, x, y, null, 'thresher'));
+    for (let dir = 0; dir < 4 && !s.buildings.some(b => b.id === 'thresher'); dir++) if (bm.reachOf('thresher', ...spot, dir).pick.some(([x, y]) => x === plot.x && y === plot.y)) bm.build(s, 'thresher', ...spot, dir);
+    look(); return seen; });
+  console.log(out.hint.join() === 'false,true,false' ? 'ok' : 'FAIL', 'the plot page mentions the Thresher while it would help:', out.hint.join());
   console.log(/You pick the/.test(out.harvest.msg) && out.harvest.again === 'turnip' && out.again?.id === 'turnip' ? 'ok' : 'FAIL', 'picking a crop goes straight to planting, and Enter plants the same again');
   console.log(JSON.stringify(out, null, 1)); console.log('ERRORS', errs); await b.close();
 })();

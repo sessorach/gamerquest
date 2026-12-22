@@ -177,6 +177,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **You tell the smith what kind of piece to make,** as well as the bonus. It starts on the kind you've got equipped, so a build with a shield doesn't end up with a two-handed axe.
+- **Crop plots tell you about the Thresher** once you can build one, and the Icehouse says Crab Pots catch fish too.
 - **"Better gear" means better for you.** The ▲ marks, the "Next:" line and the loot bucket went by rarity and item level, and following them could leave you weaker. Now they look at what your build gets out of a piece: spell power if you cast, damage if you swing, and less for more of something you've already got a lot of. The marks are in your bag on a run too.
 - **The clockwork valet and your gear rules go by the same thing.** The valet doesn't swap in something that does nothing for you, and the sorter doesn't sell something that does. The valet's margin is a share of your Health now, not item levels.
 - **Anything the smith makes for you has your name on it,** and selling in bulk leaves it alone.

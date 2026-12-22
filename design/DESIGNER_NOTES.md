@@ -3461,3 +3461,5 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **Everything in the cottage uses that one score:** the marks, the "Next:" line, the loot bucket, the gear rules and the valet. If the valet went by rarity, it'd
   keep taking off what the gear stand marks as better. Its margin is any gain, or 5, 10 or 20% of your Health, where it was +1, 5, 10 or 20 item levels.
 - **Nothing sells what you had made.** Not the gear stand's Sell all, not the loot bucket unless you pick it.
+- **You choose the kind of piece the smith makes,** the slot and one bonus. Everything else is still luck, so the forge keeps its gamble. Biscuit ordered two
+  weapons for a build with a shield, and both came out as two-handed axes, at 2,064 gold each.

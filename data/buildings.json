@@ -78,7 +78,7 @@
     },
     "fish": {
       "name": "Fish",
-      "from": "the town pond",
+      "from": "the town pond, or Crab Pots beside it",
       "color": "#8ab8d0",
       "icon": "px:fishsup"
     },

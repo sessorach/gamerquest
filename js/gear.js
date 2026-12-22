@@ -107,12 +107,11 @@ function rollAffixes(item, first = null) {
   item.name = nameFor(item);
 }
 
-// A commission: always a rare for that slot, with the bonus you asked for.
-export const commissionBonuses = slot => Object.entries(D.gear.affixes).filter(([, a]) => !a.slots || a.slots.includes(slot));
-export function makeCommission(ilvl, slot, affix) {
-  const g = D.gear, dmg = g.affixes[affix].stat === 'damage';
-  const baseId = pick(Object.keys(g.bases).filter(id => !g.bases[id].noDrop && g.bases[id].slot === slot && !(dmg && g.bases[id].unarmedDamage))), b = g.bases[baseId];
-  const item = { uid: uid(), base: baseId, slot: b.slot, rarity: 'rare', ilvl, stats: {}, affixes: [] };
+// A commission: always a rare, of the kind and with the bonus you asked for.
+export const commissionKinds = slot => Object.keys(D.gear.bases).filter(id => D.gear.bases[id].slot === slot && !D.gear.bases[id].noDrop);
+export const commissionBonuses = kind => { const b = D.gear.bases[kind]; return Object.entries(D.gear.affixes).filter(([, a]) => (!a.slots || a.slots.includes(b.slot)) && !(b.unarmedDamage && a.stat === 'damage')); };
+export function makeCommission(ilvl, kind, affix) {
+  const b = D.gear.bases[kind], item = { uid: uid(), base: kind, slot: b.slot, rarity: 'rare', ilvl, stats: {}, affixes: [] };
   if (b.damage) item.damage = damageAt(b.damage, ilvl);
   if (b.unarmedDamage) item.damage = unarmedDamage();
   rollAffixes(item, affix);

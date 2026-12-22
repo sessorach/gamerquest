@@ -14,7 +14,7 @@
     "note": "Supplies from dungeons you've cleared, one at a time or in fives. Each costs base + step x how far down the road its dungeon is (the Warren is 0). perTrip is for all kinds together.",
     "base": 40, "step": 8, "perTrip": 20
   },
-  "commission": { "note": "The smith makes a rare for the slot you pick, with one bonus you pick. mult x his usual price.", "mult": 8 },
+  "commission": { "note": "The smith makes a rare of the kind you pick, with one bonus you pick. mult x his usual price.", "mult": 8 },
   "feast": {
     "note": "Hilde feeds the whole town. price x growth for each one you've had, up to max.",
     "price": 5000, "growth": 1.3, "max": 25000, "runs": 5, "rareFind": 1, "opinion": 4,

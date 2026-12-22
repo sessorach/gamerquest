@@ -6,7 +6,7 @@
 // Saves keep s.cart: { item, until, held, sold }, s.crates: { trip, n },
 // s.feast: { n, runs }, s.statue: { size, line } and s.upstairs: ['stairs', ...].
 import { D } from './data.js';
-import { makeUnique, makeCommission, commissionBonuses } from './gear.js';
+import { makeUnique, makeCommission, commissionKinds, commissionBonuses } from './gear.js';
 import { smithIlvl, gamblePrice } from './smith.js';
 import { nudge } from './mayor.js';
 
@@ -62,10 +62,10 @@ export function buyCrate(s, id, n = 1) {
 
 // ---- the smith's commissions ----
 export const commissionPrice = s => gamblePrice(s) * B().commission.mult;
-export { commissionBonuses };
-export function commission(s, slot, affix) {
-  if (!commissionBonuses(slot).some(([id]) => id === affix) || !pay(s, commissionPrice(s))) return null;
-  const it = makeCommission(smithIlvl(s), slot, affix);
+export { commissionKinds, commissionBonuses };
+export function commission(s, kind, affix) {
+  if (!commissionBonuses(kind).some(([id]) => id === affix) || !pay(s, commissionPrice(s))) return null;
+  const it = makeCommission(smithIlvl(s), kind, affix);
   it.made = true; if (s.name) it.name = `${s.name}'s ${D.gear.bases[it.base].name}`; // selling everything at once leaves these alone
   s.stash.push(it); s.smithLast = it.uid;
   return it;
