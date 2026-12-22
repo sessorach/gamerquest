@@ -51,12 +51,18 @@ export function autoStep(idle) {
   const inView = (x, y) => occ[idx(x, y)] === 1;
   const open = (x, y) => walkable(x, y) && seen(x, y) && !inView(x, y);
   let path;
+  // One that's just slipped out of view: carry on to where it was until you can see that spot.
+  // (Going back to exploring could take you to a tile where you see it again, and round and round.)
+  const h0 = r.lastFoe; if (h0 && (foes.length || r.vis[idx(h0.x, h0.y)] || h0.floor !== r.floor)) r.lastFoe = null;
+  if (!foes.length && r.lastFoe) path = straightPath(m.w, m.h, open, from, [[r.lastFoe.x, r.lastFoe.y]]);
+  if (!foes.length && !path?.length) r.lastFoe = null;
   if (foes.length) {
     const next = foes.find(o => cheb(o, r.p) === 1);
     if (next) return [next.x - r.p.x, next.y - r.p.y];
     // Every monster in view is a goal, so none of them is in the way of another.
     path = straightPath(m.w, m.h, (x, y) => walkable(x, y) && seen(x, y), from, foes.map(o => [o.x, o.y]));
-  } else {
+    if (path?.length) { const [x, y] = path.at(-1); r.lastFoe = { x, y, floor: r.floor }; }
+  } else if (!path?.length) {
     // Quest errands on this floor come before exploring on, and so before the stairs:
     // hand what you've found to whoever's waiting on it (their '?'), pray at the
     // Pilgrim's shrine, and meet anyone with a quest to give. Walking into someone

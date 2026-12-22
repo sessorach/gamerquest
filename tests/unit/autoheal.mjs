@@ -33,3 +33,10 @@ s.unlocked = ['warrior', 'priest', 'druid']; s.active = ['warrior', 'priest', 'd
   for (const share of [0.7, 1]) { let hits = 0, roots = 0; r.selfRun = 0;
     for (let i = 0; i < 40; i++) { r.hp = Math.ceil(g.G.stats.maxHp * share); r.mana = g.G.stats.maxMana; r.cds = {}; r.kcds = {}; two.root = 0; const c = au.autoChoice({}, ['mend', 'entangle', 'iron'], {}, true); if (c.ability?.id === 'entangle') roots++; if (!c.ability || !['mend', 'entangle'].includes(c.ability.id)) hits++; }
     ok(hits >= 10 && (share < 1 || roots > 0), `with two enemies, Entangle and ${share * 100}% Health, it still attacks ${hits} turns in 40 (${roots} roots)`); } }
+
+// An enemy that slips out of view: Auto carries on to where it was, instead of turning back to explore and seeing it again for ever.
+{ mon({}); const m = r.monsters[0], w = r.map.w, i = (x, y) => y * w + x; r.onpc = r.chest = r.shrine = r.npc = r.fishSpot = null; r.items = [];
+  let far = null; for (let y = 0; y < r.map.h && !far; y++) for (let x = 0; x < w; x++) if (g.walkable(x, y) && r.vis[i(x, y)] && Math.max(Math.abs(x - r.p.x), Math.abs(y - r.p.y)) >= 3) { far = [x, y]; break; }
+  [m.x, m.y] = far; const a = au.autoStep(true); r.vis[i(...far)] = 0; const b = au.autoStep(true);
+  ok(Array.isArray(a) && String(a) === String(b), `it keeps going the same way once the enemy is out of view (${a} then ${b})`);
+  r.monsters = []; r.vis[i(...far)] = 1; au.autoStep(true); ok(!r.lastFoe, 'and lets it go once it can see nobody is there'); }

@@ -3274,3 +3274,4 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 - Fortress floors could draw a hut over the spot you come in at (19% of Bastion floors, 9% of the last dungeon's). A map like that is now drawn again.
 - Entangle counts as a "quiet" turn, like a heal: Auto takes one, or three when you're under half Health, then has to do something that moves the fight along. Idle through the Grove with Entangle on the bar went from 7% to 100% cleared. Builds without it are unchanged.
 - A building can't cut off more than 6 tiles of open grass. The first field's way in is two tiles wide, and two buildings there used to make every other tile say "That would wall something off".
+- Auto remembers the last place it saw an enemy and goes there before it explores. Without that, an enemy you could see from one tile and not the next had it stepping back and forth for ever (seen once in 8 Idle runs of the last dungeon, not in 52 since).
