@@ -39,7 +39,7 @@ if (a0 !== 'serve') {
     if (root) {
       let text = clean(root.innerText).replace(/\n/g, ' | '); PT.full = text; if (text.length > 1400) text = text.slice(0, 1400) + ' ...("more" shows the rest)'; PT.shown = 1400;
       const same = PT.lastText === text; PT.lastText = text; if (same) text = '(The panel looks the same as last turn.)';
-      const bs = []; number(root.querySelectorAll('button, input, select, a[href], [role=button], [data-hsel]:not(button)'), bs);
+      const bs = []; number(root.querySelectorAll('button:not([aria-hidden]), input, select, a[href], [role=button], [data-hsel]:not(button)'), bs);
       const map = root.querySelector('[data-rgpad]') && PT.D.ridge.maps.find(m => root.innerText.includes(m.name + ', level'));
       out.push(text); if (map && !same) out.push(`Map ${map.size[0]} wide, ${map.size[1]} high, as x,y. The track runs ${map.routes.map(q => q.map(([x, y]) => `${x},${y}`).join(' to ')).join(' and also ')}, ending at your hut.`);
       out.push('BUTTONS: ' + bs.slice(0, 60).join(' ')); return out.join('\n');
