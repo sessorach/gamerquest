@@ -24,6 +24,11 @@ const { chromium } = require('playwright');
   await p.click('[data-tadd="warrior:ironskin"]'); await p.waitForTimeout(150); let t = await p.evaluate(() => document.body.innerText);
   ok(/That opens a new tier, and Blood Price comes free with it: ./.test(t), (t.match(/That opens a new tier.*/) || ['nothing said'])[0]); ok(await y() === y0, 'and nothing moves'); await shot('milestone');
   await p.click('[data-tsub="warrior:ironskin"]'); await p.waitForTimeout(150); t = await p.evaluate(() => document.body.innerText); ok(/That shuts a tier, so you lose Blood Price\./.test(t), 'and when you lose it');
+  // Swapping a class out gives its talent points back, and the hall says so before you do it.
+  await p.evaluate(async () => { const { D } = await import('./js/data.js'), s = GQ.G.save; s.unlocked = ['warrior', 'mage']; document.querySelector('#modal') && GQ.openPlace(D.town.places.find(x => x.id === 'hall')); }); await p.waitForTimeout(150);
+  await p.evaluate(() => [...document.querySelectorAll('#modal button')].find(x => /^Classes/.test(x.innerText))?.click()); await p.waitForTimeout(150);
+  await p.evaluate(() => document.querySelector('#modal [data-hall="warrior"], #modal [data-cls="warrior"], #modal [data-hsel="warrior"]')?.click()); await p.waitForTimeout(150);
+  t = await p.evaluate(() => document.getElementById('modal').innerText); ok(/Take Warrior out[\s\S]{0,20}Its talent points come back to you/.test(t), 'taking a class out says its points come back'); await shot('swapout');
   await p.keyboard.press('Escape'); await p.waitForTimeout(150);
   // Hilde's menu: what you can make first, and it stays put while you order.
   const menu = () => p.evaluate(() => [...document.querySelectorAll('#modal [data-cook]')].map(x => ({ id: x.dataset.cook, off: x.disabled, y: Math.round(x.getBoundingClientRect().top) })));

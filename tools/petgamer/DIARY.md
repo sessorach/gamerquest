@@ -97,3 +97,12 @@ two tries at the smith. 15,375 gold. About 9.7 hours played in all. About
 
 Level 52. Nine smith orders (13,392 gold), a Vegetable Patch and Crab Boil.
 4,491 gold. About 11.5 hours played in all. About 151,000 tokens.
+
+## Session 11, 2026-12-22
+89 of 90 calls, 21 of 150 runs.
+- Cinderdeep: 17 clears and 2 falls, mostly on Idle with Repeat on. One clear without a potion.
+- The Underways: cleared twice.
+
+Level 62. Pyromancer, Rogue, Bloodlust and Starfall unlocked, and he's the mayor.
+21,695 gold and 488 Cinderstone. Stuck on Tools for the Siege ladders, because of
+the sealed-off field. About 16 hours played in all. About 156,000 tokens.

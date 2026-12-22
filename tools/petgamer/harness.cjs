@@ -25,7 +25,7 @@ if (a0 !== 'serve') {
     // Every banner is kept until the next look: they fade in a few seconds, and a player at the screen would've read them.
     window.PTban = []; addEventListener('DOMContentLoaded', () => { const b = document.getElementById('banner'); let last = ''; new MutationObserver(() => { const t = b.hidden ? '' : b.innerText.trim(); if (t && t !== last) window.PTban.push(t); last = t; }).observe(b, { attributes: true, childList: true, subtree: true }); }); }, stored);
   await p.goto(`http://127.0.0.1:${web.address().port}/`); await p.waitForTimeout(900);
-  await p.evaluate(async () => { window.PT = { pad: e => e.dataset.rgpad.includes(',') ? e.dataset.rgpad : (([w]) => `${e.dataset.rgpad % w},${Math.floor(e.dataset.rgpad / w)}`)(PT.D.ridge.maps.find(m => document.getElementById('modal').innerText.includes(m.name + ', level')).size), g: await import('./js/game.js'), a: await import('./js/auto.js'), r: await import('./js/render.js'), sc: await import('./js/scale.js'), t: await import('./js/town.js'), gear: await import('./js/gear.js'), sv: await import('./js/save.js'), b: await import('./js/buildings.js'), D: (await import('./js/data.js')).D }; });
+  await p.evaluate(async () => { window.PT = { spots: t => { const o = []; for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) o.push([x, y]); return o.sort((a, b) => (a[1] < 18) - (b[1] < 18)); }, pad: e => e.dataset.rgpad.includes(',') ? e.dataset.rgpad : (([w]) => `${e.dataset.rgpad % w},${Math.floor(e.dataset.rgpad / w)}`)(PT.D.ridge.maps.find(m => document.getElementById('modal').innerText.includes(m.name + ', level')).size), g: await import('./js/game.js'), a: await import('./js/auto.js'), r: await import('./js/render.js'), sc: await import('./js/scale.js'), t: await import('./js/town.js'), gear: await import('./js/gear.js'), sv: await import('./js/save.js'), b: await import('./js/buildings.js'), D: (await import('./js/data.js')).D }; });
 
   // What's on screen. Buttons are numbered so they can be pressed.
   const look = () => p.evaluate(() => {
@@ -136,10 +136,20 @@ if (a0 !== 'serve') {
       const all = Object.keys(PT.D.buildings.buildings), id = all.find(k => PT.b.defOf(k).name.toLowerCase() === what) || all.find(k => PT.b.defOf(k).name.toLowerCase().includes(what)); if (!id) return '!Nothing you can build is called that. Look in build mode (key b).';
       const n = PT.b.defOf(id).name, near = by && t.buildings.filter(b => PT.b.defOf(b.id).name.toLowerCase().includes(by)); if (by && !near.length) return `!You have no "${by}" to put it next to.`;
       if (!PT.b.available(s).some(([k]) => k === id)) return `!You can't build a ${n} yet.`; if (!PT.b.canAfford(s, id)) return `!You can't afford a ${n}. It costs ${PT.b.costText(PT.b.costFor(s, id))}.`;
-      for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) { if (near && !near.some(b => Math.max(Math.abs(b.x - x), Math.abs(b.y - y)) === 1)) continue; if (PT.b.build(s, id, x, y)) { (s.seen ||= {}).build = 1; PT.sv.writeSave(s); GQ.showTown(); return `You put up a ${n}.`; } }
+      for (const [x, y] of PT.spots(t)) { if (near && !near.some(b => Math.max(Math.abs(b.x - x), Math.abs(b.y - y)) === 1)) continue; if (PT.b.build(s, id, x, y)) { (s.seen ||= {}).build = 1; PT.sv.writeSave(s); GQ.showTown(); return `You put up a ${n}.`; } }
       const whys = {}; for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) if (t.rows[y][x] === '.') { const why = PT.b.whyNot(s, x, y, null, id); if (why) whys[why] = (whys[why] || 0) + 1; }
       return `!There's no free spot for a ${n} there. The game says: ${Object.entries(whys).sort((a, b) => b[1] - a[1])[0]?.[0] || 'nothing'}`;
     }, arg);
+    if (verb === 'move' || verb === 'takedown') return p.evaluate(([verb, a]) => {
+      // What clicking a building in build mode offers: move it (free) or take it down (a full refund).
+      const G = GQ.G, s = G.save, t = G.town, [what, by] = a.toLowerCase().split(/ (?:next to|by) /); if (!t || t.room || G.run) return '!You have to be out in town for that.';
+      const all = s.buildings || [], hit = n => all.filter(b => PT.b.defOf(b.id).name.toLowerCase().includes(n)), b = hit(what)[0]; if (!b) return `!You have no "${what}" up. You have: ${all.map(x => PT.b.defOf(x.id).name).join(', ') || 'nothing yet'}.`;
+      const n = PT.b.defOf(b.id).name;
+      if (verb === 'takedown') { const back = PT.b.costText(PT.b.refundOf(s, b.uid)); PT.b.takeDown(s, b.uid); PT.sv.writeSave(s); GQ.showTown(); return `You took the ${n} down and got back ${back}.`; }
+      const near = by && hit(by).filter(x => x !== b); if (by && !near.length) return `!You have no "${by}" to put it next to.`;
+      for (const [x, y] of PT.spots(t)) { if (near && !near.some(o => Math.max(Math.abs(o.x - x), Math.abs(o.y - y)) === 1)) continue; if (PT.b.moveBuilding(s, b.uid, x, y)) { PT.sv.writeSave(s); GQ.showTown(); return `You moved the ${n}. It costs nothing.`; } }
+      return `!There's nowhere to move the ${n} to.`;
+    }, [verb, arg]);
     if (verb === 'wait') { // watch a fight on the ridge to its end
       await p.evaluate(() => { const f = document.querySelector('[data-rgfast]'); if (f && !f.classList.contains('on')) f.click(); });
       await p.waitForFunction(() => /Try again|Send them up/.test(document.getElementById('modal').innerText) || !document.querySelector('[data-rgfast]'), null, { timeout: 90000 }).catch(() => {}); return ''; }

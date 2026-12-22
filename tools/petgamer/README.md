@@ -37,5 +37,5 @@ confusing moments. For balance numbers, use `tools/bot.mjs`.
 - `idle` is the game's own Idle with Biscuit's own settings, and refuses
   until it's unlocked. Playing by hand really is more work for him, so he has
   a reason to want Idle.
-- `wear` and `build` are shortcuts past the drag-and-drop screens.
+- `wear`, `build`, `move` and `takedown` are shortcuts past the drag-and-drop screens.
 - He sees no pictures, so he can't comment on looks or layout.

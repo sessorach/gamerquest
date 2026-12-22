@@ -174,6 +174,7 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Training hall:** it tells you a class's talent points come back when you take it out of its slot.
 - **Ashen Bastion and the last dungeon:** you can't start a floor inside a wall any more. Auto and Idle used to give up when it happened, about one floor in five in the Bastion.
 - **Idle with Entangle on your bar** attacks between roots and heals. It used to swap between the two forever.
 - **You can't seal off your own field.** If you already have, the game names the building to move.

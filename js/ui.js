@@ -1692,11 +1692,12 @@ function hallActions(id) {
   if (id === 'adventurer') return '';
   if (!s.unlocked.includes(id)) { const q = unlockQuest(id);
     return `<div class="note small">Not yours yet. ${q ? `You'll get it from the quest "${esc(q.name)}".` : ''}</div>`; }
-  if (s.active.includes(id)) return `<div class="row"><button data-unslot="${esc(id)}">Take ${esc(c.name)} out</button></div>`;
+  const spent = cls => { const n = spentIn(s, cls); return n ? ` <span class="muted">(${n} point${n === 1 ? '' : 's'})</span>` : ''; };
+  if (s.active.includes(id)) return `<div class="row wrap"><button data-unslot="${esc(id)}">Take ${esc(c.name)} out</button>${spentIn(s, id) ? '<span class="muted small">Its talent points come back to you to spend again.</span>' : ''}</div>`;
   if (!open) return `<div class="note small">Your first slot opens after your first dungeon clear.</div>`;
   if (s.active.length < open) return `<div class="row"><button class="big" data-slotin="${esc(id)}">Put ${esc(c.name)} in slot ${s.active.length + 1}</button></div>`;
   return `<div class="row wrap"><span class="muted small">Your slots are full. Swap it in for</span>${s.active.map((a, i) =>
-    `<button data-swap="${esc(id)}:${i}">${esc(D.classes[a].name)}</button>`).join('')}</div>`;
+    `<button data-swap="${esc(id)}:${i}">${esc(D.classes[a].name)}${spent(a)}</button>`).join('')}</div>${s.active.some(a => spentIn(s, a)) ? '<p class="muted small">Whoever you take out, their talent points come back to you to spend again.</p>' : ''}`;
 }
 
 function setSlots(active, added) {

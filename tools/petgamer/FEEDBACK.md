@@ -179,3 +179,18 @@ He was sent to each gold purchase by name, so this says what he thinks of them, 
 | "Know what to do differently... I went 12, 16, 18" | Liked | |
 | "The death screen naming him is great" (Bonetooth) | Liked | |
 | "Brushed Captain and the little sprite who is apparently also called Biscuit. That made me smile" | Liked | |
+
+## Session 11, 2026-12-22 (level 52 to 62, Cinderdeep and the Underways cleared)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| "I need a Toolworks but the field has no free spot for one" | Fix, done | A real bug, and it stopped him cold. His Sawmill and Vegetable Patch filled the two-tile way in to the field, so every other tile said "That would wall something off". You can't do that any more, and a field that's already shut off names the building to move. |
+| "Taking a class out of its slot refunds its talents, which surprised me" | Fix, done | The training hall says so beside the swap buttons. |
+| "I cannot find how to take a building down" | Tool, done | You click it in build mode. His tool couldn't, so it has `move` and `takedown` now. |
+| "Show a field count, or a list of what I have built" | Tool | Build mode shows the field itself. He only gets words. |
+| "Cinderdeep has gone from wall to stroll in one session... now it is too easy" | Watch | He was level 61 in a dungeon for 42 to 54. That's when Idle is meant to be safe. |
+| "Health dropped 216 to 176 the moment the meals ran out" | Watch | True: Crab Boil and Stone Soup are a big share of his Health. He lost a run to it, then did without. |
+| "Gold is easy now" (21,695) | Watch | 16,000 of it goes on the Siege ladders. |
+| "WAIT. Idle cleared Cinderdeep, all 21 floors and the boss" | Liked | |
+| "Sold 185 items for 4083 gold in one click, very satisfying" | Liked | |
+| "Fenwick said Jory never built that clock, so I turned him away. I read it twice to get which claim was the fake one" | Liked | |
