@@ -17,3 +17,8 @@
 - Greyvein floor 4 ghouls beat me with 3 potions, so go down with a full belt
 - the Next line alternates between cottage gear and the dummy
 - the death screen reads well, keep it
+- Forge built at the workshop, 600 gold. Thick Skin talent taken, 3 of 3. Waymarkers need 12 Ore and 900 gold; Greyvein gives about 4 Ore a clear. Farm Greyvein for ore and gold, then build Waymarkers for Idle
+- Iron Chain Shirt and Storm Maul are equipped for armor and damage
+- Thornwick floor 5 killed idle, so play it by hand
+- Thornwick Grove floor 10 killed me by hand with 0 potions; only 3 potions come in, so the Grove is too hard for this warrior right now
+- Idle works: go Dungeons, press Set out, then idle. The Waymarkers and Travel journal are built; the Forge smith is 114g a try and is a gamble; Sheep Lane is open at the Ridge, level 1 Market day; the Grove killed me by hand on floor 10 with no potions, so go back when I have a stash of potions

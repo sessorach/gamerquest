@@ -26,6 +26,8 @@ const { chromium } = require('playwright');
   await p.evaluate(() => document.querySelector('[data-bar-remove="throw"]').click()); await p.waitForTimeout(150);
   await p.evaluate(() => document.querySelector('[data-bar-add="missile"]').click()); await p.waitForTimeout(150);
   ok(await p.evaluate(() => GQ.G.save.bar.includes('missile') && !document.querySelector('#modal .warnline')), 'with a slot free it goes on');
+  t = await p.evaluate(() => { const s = GQ.G.save; s.clears.mine = 1; GQ.showTown(); const none = document.getElementById('bar').innerText; s.unlocked.push('priest'); GQ.showTown(); const some = document.getElementById('bar').innerText; s.unlocked.pop(); delete s.clears.mine; return [none, some]; });
+  ok(!/empty class slot/.test(t[0]) && /Next: you have an empty class slot\. Put the Priest in it at the training hall\./.test(t[1]), 'an empty class slot, once there is a class for it');
   // Better gear at home: pointed out in the hint line and on the way out, and gone once it's equipped.
   await p.evaluate(async () => { const { makeItem } = await import('./js/gear.js'), s = GQ.G.save, mk = (l, r, slot, name) => Object.assign(makeItem(l, r, 0, slot), { name, ilvl: l, rarity: r });
     s.equip.chest = mk(3, 'magic', 'chest', 'Old Jerkin'); s.equip.boots = mk(12, 'magic', 'boots', 'Good Boots'); s.equip.helmet = null;

@@ -3201,3 +3201,11 @@ The designer's list, all done:
 - **Biscuit's third session (2026-12-22).** Better gear is marked and comes first
   at the gear stand. The loot bucket joined Tobin's "Next:" suggestions once
   you have 25 spare pieces, because a full stash is most of an early upgrade.
+- **Biscuit's fourth session (2026-12-22).** "Next:" points out an empty class
+  slot. The loot bucket keeps back gear better than what's equipped. The smith
+  never brings out plain gear; a plain roll comes out magic, and the odds of a
+  rare are unchanged.
+- **Quest-givers never block the way (2026-12-22).** `freeToStand` in
+  `js/game.js` keeps them out of one-tile gaps. Scripts that load the data
+  themselves need `stretchDungeons()` from `js/scale.js`, or the Grove and later
+  dungeons come out half their real length.

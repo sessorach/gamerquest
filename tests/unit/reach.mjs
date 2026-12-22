@@ -2,6 +2,7 @@
 const R = new URL('../../', import.meta.url).pathname, fs = await import('fs');
 const { D } = await import(R + 'js/data.js');
 for (const f of fs.readdirSync(R + 'data')) if (f.endsWith('.json')) D[f.slice(0, -5)] = JSON.parse(fs.readFileSync(R + 'data/' + f));
+(await import(R + 'js/scale.js')).stretchDungeons(); // the later dungeons at their real length
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 const sv = await import(R + 'js/save.js'), g = await import(R + 'js/game.js'), map = await import(R + 'js/map.js');
 
@@ -21,3 +22,16 @@ for (const dun of ['warren', 'briarwood', 'mine', 'grove']) for (let n = 0; n < 
   }
 }
 console.log(bad ? 'FAIL unreachable: ' + JSON.stringify(kinds) + ' ' + JSON.stringify(ex) : 'ok every item, chest and quest-giver can be reached, ' + tot + ' items');
+// Someone standing on the floor never blocks the only way to the stairs.
+let floors = 0, shut = 0;
+for (let n = 0; n < 800; n++) {
+  const s = sv.newSave(); s.clears = { warren: 1, briarwood: 1, mine: 1, grove: 1 }; s.upgrades = ['board']; g.G.save = s; g.startRun('grove'); const r = g.G.run;
+  for (let fl = 0; fl < r.dungeon.floors.length; fl++) {
+    if (fl) { r.p.x = r.stairs.x; r.p.y = r.stairs.y; r.monsters.length = 0; g.interact(); }
+    if (!r.stairs) continue;
+    const m = r.map, seen = new Uint8Array(m.w * m.h), q = [[r.p.x, r.p.y]]; seen[r.p.y * m.w + r.p.x] = 1; floors++;
+    while (q.length) { const [x, y] = q.pop(); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const a = x + dx, b = y + dy, i = b * m.w + a; if (a >= 0 && b >= 0 && a < m.w && b < m.h && !seen[i] && g.walkable(a, b)) { seen[i] = 1; q.push([a, b]); } } }
+    if (!seen[r.stairs.y * m.w + r.stairs.x]) shut++;
+  }
+}
+console.log(shut ? `FAIL the way to the stairs was blocked on ${shut} of ${floors} floors` : `ok the stairs can be reached on ${floors} Grove floors`);

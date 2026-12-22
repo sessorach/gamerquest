@@ -47,7 +47,7 @@ Warren at last, escaping with its loot, and how solid the Warrior felt.
 
 | Remark | Sorted | Checked |
 |---|---|---|
-| "Greyvein floor 3 is the wall right now" (five falls there so far) | Fix, done | The mine is fine. Replayed 120 times from his save: 44% cleared in the gear he had on, 87% in the best gear already in his stash. He had a level 3 jerkin on with a level 16 rare chain shirt at home. The "Next:" line and the dungeon list now point out better gear at home. |
+| "Greyvein floor 3 is the wall right now" (six falls there so far) | Fix, done | The mine is fine. Replayed 120 times from his save: 44% cleared in the gear he had on, 87% in the best gear already in his stash. He had a level 3 jerkin on with a level 16 rare chain shirt at home. The "Next:" line and the dungeon list now point out better gear at home. |
 | "I don't know what that skull count means" (four times, both sessions) | Fix, done | It's kills until the ability is ready. It now says "3 kills". |
 | "Only three potions come with me, which is why I kept running dry" (33 at home by then) | Fix, done | The shelf said "you carry 3", but not that he had plenty. Buying past the limit now says the rest wait at home. |
 | "The talent tab opens on the Mage tree" | Fix, done | It kept the last class you'd looked at, even with nowhere to put a point. It now opens on a tree you can spend in. |
@@ -68,3 +68,18 @@ Warren at last, escaping with its loot, and how solid the Warrior felt.
 | "The Scattered Coin Purses objective is still showing" | Ignore | He fell with them, so they still need finding. |
 | "That was fun and quick" (the Briarwood) | Liked | |
 | The new "You fell" screen, the "you only carry 3" line, Tobin's costs | Liked | |
+
+## Session 4, 2026-12-22 (level 27 to 33, forge, loot bucket, Idle, Travel journal)
+
+| Remark | Sorted | Checked |
+|---|---|---|
+| *(not said, from the save)* His third class slot has been empty since he cleared Greyvein | Fix, done | Nothing told him, with the Mage sitting on the bench. The "Next:" line now does. |
+| "I sold the spare gear in the bucket, and it turns out that included my offhand Tome" | Fix, done | It also sold a level 16 amulet while he had on a level 1. The bucket now keeps back anything better than what you've got on. |
+| "114 gold for boots with the same +2% dodge as the ones I had" | Fix, done | 44 in 100 tries came out plain. They come out magic now. The odds of a rare are the same. |
+| "The Grove is the wall right now" (floor 5 on Idle, floor 10 by hand) | Watch | 20 tries each: 0% from his save, 10% with the Mage in and level 26 magic gear, mostly falling on floors 10 to 12. A new dungeon is meant to take a few tries, so nothing changed yet. |
+| "Only three potions go into a dungeon" | Ignore | That's on purpose. |
+| "The talent list is a lot to take in at once" | Think about | Second time he's said it. |
+| "Set out only works from the open dungeon list" | Ignore | The tool. |
+| "Idle played the whole Briarwood and walked me home with the loot, and I didn't touch a button" | Liked | |
+| "That's 1,895 gold for a stash that was costing me time to scroll through" | Liked | The loot bucket tip worked. |
+| *(not said, from the tests)* A quest-giver could stand in the only gap to the stairs | Fix, done | About 1 Grove floor in 3,000. It would have stranded an Idle run for good. |

@@ -1,6 +1,6 @@
 // The smith at the market gambles: pick a slot, pay, and get whatever he
-// brings out for it, rolled at his item level with slightly better odds than a
-// drop. A fixed price per item level, so it's a steady way to burn gold on the
+// brings out for it, rolled at his item level, always magic or better, with
+// slightly better odds of a rare than a drop. A fixed price per item level, so it's a steady way to burn gold on the
 // slot you care about. Numbers live in data/town.json under "smith".
 import { D } from './data.js';
 import { priceMult } from './mayor.js';
@@ -25,7 +25,8 @@ export function gamble(s, slot) {
   const price = gamblePrice(s);
   if (!D.gear.slots.includes(slot) || s.gold < price) return null;
   s.gold -= price;
-  const it = makeItem(smithIlvl(s), 'normal', S().luck, slot);
+  let it = makeItem(smithIlvl(s), 'normal', S().luck, slot);
+  while (it.rarity === 'normal') { const m = makeItem(smithIlvl(s), 'magic', 0, slot); if (m.rarity === 'magic') it = m; } // what would have been plain comes out magic
   s.stash.push(it);
   s.smithLast = it.uid;
   return `You pay ${price}g and the smith brings out ${it.name}. It's in your cottage.`;

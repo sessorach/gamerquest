@@ -381,7 +381,9 @@ function tobinCan(s) {
 }
 // Better gear left at home, for the Next: line and the dungeon list.
 const gearAtHome = s => { const n = stashUpgrades(s).length; return n ? `equip the better gear in your cottage (${n} piece${n > 1 ? 's' : ''}, at the gear stand).` : ''; };
-const nextUp = s => [!gateShut(s) && gearAtHome(s), tobinCan(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
+// A class slot opens with each of the first three dungeons you clear; say so while one's empty and a class could fill it.
+const emptySlot = s => { const c = s.active.length < slotCount(s) && s.unlocked.find(k => !s.active.includes(k)); return c ? `you have an empty class slot. Put the ${D.classes[c].name} in it at the training hall.` : ''; };
+const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && gearAtHome(s), tobinCan(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return '';
@@ -406,7 +408,7 @@ globalThis.GQ_SAVE_FAILED = () => {
 };
 
 function openPlace(p) {
-  place = p; placeNote = ''; sellArmed = false; sellOut.clear(); homeFilter = homeRarity = 'all'; homeStat = ''; boardSlots = null;
+  place = p; placeNote = ''; sellArmed = false; sellOut = new Set(p.only === 'bucket' ? stashUpgrades(G.save).map(i => i.uid) : []); homeFilter = homeRarity = 'all'; homeStat = ''; boardSlots = null;
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
 }
@@ -1070,9 +1072,11 @@ function bucketShown(s) {
 }
 function bucketSaleHtml() {
   const list = bucketFor(), n = list.length, all = bucketShown(G.save).length, gold = list.reduce((t, i) => t + sellPrice(i), 0);
+  const better = stashUpgrades(G.save).filter(i => sellOut.has(i.uid)).length;
   const kinds = Object.keys(D.gear.rarity).map(r => [r, list.filter(i => i.rarity === r).length]).filter(([, k]) => k);
   return `<div class="sellrow"><h3>Sell what's showing</h3>
     <p>${n} item${n === 1 ? '' : 's'} for <b>${gold.toLocaleString('en')}g</b>${all > n ? ` <span class="muted small">· ${all - n} left out</span>` : ''}</p>
+    ${better ? `<p class="muted small">Not selling ${better} piece${better > 1 ? 's' : ''} better than what you've got on. Click one to change that.</p>` : ''}
     <p class="muted small">${kinds.length ? kinds.map(([r, k]) => `${k} ${r === 'normal' ? 'plain' : r}`).join(', ') : 'Nothing to sell.'}</p>
     ${sellArmed && n ? '<button id="sellall" class="danger">Yes, sell them</button> <button id="sellcancel">Cancel</button>' : `<button id="sellarm" ${n ? '' : 'disabled'}>Sell ${n === 1 ? 'it' : `all ${n}`}</button>`}</div>`;
 }
@@ -1090,7 +1094,7 @@ function smithHtml() {
   const s = G.save, price = gamblePrice(s), last = s.stash.find(it => it.uid === s.smithLast);
   if (!can('forge')) return `<h3>The forge</h3><p class="muted small">Cold, and has been since the smith left. ${can('workshop') ? 'Tobin could get it going again, and the smith would come back.' : 'Someone handy could get it going again.'}</p>`;
   return `<h3>The smith <span class="muted">· item level ${smithIlvl(s)} · ${price}g a try</span></h3>
-    <p class="muted small">Pick a slot and pay, and he brings out something for it, sight unseen. The odds of magic and rare are better than a drop's.</p>
+    <p class="muted small">Pick a slot and pay, and he brings out something for it, sight unseen. It's always magic or better.</p>
     <div class="chips gamble">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${sl}" ${s.gold < price ? 'disabled' : ''}>${sl === "ring" ? "Ring" : SLOT_NAMES[sl]}</button>`).join('')}</div>
     ${smithLastHtml(s, last)}
     ${enchantHtml(s)}

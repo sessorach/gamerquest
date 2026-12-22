@@ -35,3 +35,12 @@ Level 23, Warrior and Mage. Bought the Trail map, so he has Auto at last.
 Level 27, Warrior and Priest. Bought the Practice dummy and the Potion belt.
 148 gold and 127 pieces of gear he hadn't sold. About 2.2 hours played in all.
 About 120,000 tokens.
+
+## Session 4, 2026-12-22
+76 of 90 calls, 12 of 60 runs.
+- Greyvein Mine: cleared six times, after eight falls there in the first three sessions.
+- Thornwick Grove: fell on floor 5 on Idle, then floor 10 by hand.
+
+Level 33, Warrior and Priest. Bought the forge, loot bucket, Waymarkers (Idle at
+last) and Travel journal, and opened Sheep Lane on the ridge. 1,357 gold.
+About 3.1 hours played in all. About 128,000 tokens.

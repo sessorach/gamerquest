@@ -461,6 +461,17 @@ function newFloor() {
       if (walkable(x, y) && !(x === r.p.x && y === r.p.y) && !allyAt(x, y) && !monAt(x, y) && !itemAt(x, y) && !(r.stairs && r.stairs.x === x && r.stairs.y === y)) return { x, y };
     }
   };
+  // Someone who stands there all floor can't be walked through, so never in a gap that's the only way past:
+  // the open tiles around them have to join up without theirs.
+  const freeToStand = () => {
+    for (let i = 0; i < 60; i++) {
+      const t = free(); if (!t) return null;
+      const near = DIRS.map(([dx, dy]) => ({ x: t.x + dx, y: t.y + dy })).filter(n => walkable(n.x, n.y)), seen = near.slice(0, 1);
+      for (const a of seen) for (const b of near) if (!seen.includes(b) && cheb(a, b) === 1) seen.push(b);
+      if (near.length && seen.length === near.length) return t;
+    }
+    return null;
+  };
   // A Bait Pit in town crowds every floor.
   const crowd = f.monsters * ((G.stats.crowd || 0) + (r.modes?.includes('swarm') ? 1 : 0)), mons = f.monsters + Math.floor(crowd) + (chance(crowd % 1) ? 1 : 0);
   for (let i = 0; i < mons; i++) { const p = free(); if (p) spawnGroup(weighted(f.spawn), p.x, p.y); }
@@ -488,7 +499,7 @@ function newFloor() {
   const o = r.objective;
   if (o && o.floor === r.floor && !o.done) {
     // Whoever asks: a 'return', 'slay' or 'hunt' job has someone waiting on this floor.
-    if (o.npc) { const pn = free(); if (pn) r.onpc = { ...pn, ...o.npc }; }
+    if (o.npc) { const pn = freeToStand(); if (pn) r.onpc = { ...pn, ...o.npc }; }
     if (o.kind === 'return' || o.kind === 'home') { // one thing to find, or several pieces ('count')
       for (let i = (o.have || 0); i < (o.count || 1); i++) { const pi = free(); if (pi) r.items.push({ ...pi, objective: true, name: o.item }); }
     } else if (o.kind === 'slay' && !o.got) { // a named elite and its pack
@@ -512,7 +523,7 @@ function newFloor() {
   const qs = G.save.quests;
   for (const [id, fl] of Object.entries(r.questFloor)) {
     if (fl !== r.floor) continue;
-    const q = D.quests[id], p = free();
+    const q = D.quests[id], p = q.npc ? freeToStand() : free();
     if (!p) continue;
     if (q.npc && !qs[id]) r.npc = { ...p, id, ...q.npc };
     if (q.goal.type === 'shrine' && qs[id] === 'active') {

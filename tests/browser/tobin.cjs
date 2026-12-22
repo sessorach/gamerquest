@@ -68,6 +68,8 @@ const S = process.env.S;
   out.uids = uids.slice(0, 3);
   // sell the stash: the vault stays
   await p.evaluate(() => GQ.openCottage('bucket')); await p.waitForTimeout(80);
+  // Pieces better than what's on are kept back: put them in the sale too.
+  await p.evaluate(() => { for (let e; (e = document.querySelector('#modal .sitem.out')); ) { if (!e.matches('.sel')) e.click(); document.querySelector('[data-sellout]').click(); } });
   await p.evaluate(() => document.getElementById('sellarm').click()); await p.waitForTimeout(50);
   await p.evaluate(() => document.getElementById('sellall').click()); await p.waitForTimeout(80);
   out.afterSell = await p.evaluate(() => ({ stash: GQ.G.save.stash.length, vault: GQ.G.save.vault.length }));

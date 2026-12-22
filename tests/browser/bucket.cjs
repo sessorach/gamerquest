@@ -8,6 +8,7 @@ const { chromium } = require('playwright');
   await p.evaluate(async () => { const g = await import('./js/gear.js'), h = (await import('./js/data.js')).D.town.places.find(x => x.id === 'home'), s = GQ.G.save;
     s.name = 'Tess'; s.upgrades = ['workshop', 'chest']; s.quests = { warren: 'done' }; s.clears = { warren: 1 }; s.gold = 0;
     for (let i = 0; i < 4; i++) s.stash.push(...[['normal', 'boots'], ['magic', 'ring'], ['rare', 'helmet']].map(([r, sl]) => Object.assign(g.makeItem(10, r, 0, sl), { rarity: r })));
+    for (const sl of ['boots', 'ring', 'helmet']) s.equip[sl] = Object.assign(g.makeItem(10, 'rare', 0, sl), { rarity: 'rare' }); s.equip.ring2 = Object.assign(g.makeItem(10, 'rare', 0, 'ring'), { rarity: 'rare' });
     GQ.showTown(); GQ.G.town.p = { x: h.x + h.w, y: h.y }; GQ.drawTown(); });
   await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(300);
   const bump = async () => { await p.evaluate(() => { GQ.G.town.p = { x: 3, y: 5 }; GQ.drawTown(); }); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(250); };
@@ -27,6 +28,10 @@ const { chromium } = require('playwright');
   await p.click('[data-hrarity="magic"]'); await p.click('#sellarm'); await p.click('#sellall'); await p.waitForTimeout(100);
   const a = await st(), n = r => a.stash.filter(x => x === r).length;
   ok(n('normal') === 4 && n('magic') === 1 && n('rare') === 4 && a.gold > 0, 'sold only what was showing: ' + JSON.stringify(a));
+  // A piece that beats what's equipped is left out of the sale until you say otherwise.
+  await p.evaluate(async () => { const g = await import('./js/gear.js'); GQ.G.save.stash.push(Object.assign(g.makeItem(25, 'rare', 0, 'boots'), { rarity: 'rare', name: 'Better Boots', uid: 'bb' })); GQ.openCottage('bucket'); }); await p.waitForTimeout(150);
+  ok(/9 items/.test(await p.innerText('.sellrow')) && /Not selling 1 piece better than what you've got on/.test(await p.innerText('.sellrow')) && !!(await p.$('[data-hsel="bb"].out')), 'better gear is kept back'); await p.screenshot({ path: process.env.S + '/kept.png' });
+  await p.evaluate(() => { const s = GQ.G.save; s.stash = s.stash.filter(i => i.uid !== 'bb'); GQ.openCottage('bucket'); }); await p.waitForTimeout(100);
   await p.dblclick('.sitem'); await p.waitForTimeout(400); ok(await p.evaluate(() => GQ.G.save.stash.length === 9), 'double-click in the bucket equips nothing');
   if (!(await p.$('[data-tostand]'))) { await p.click('.sitem'); await p.waitForTimeout(80); }
   await p.click('[data-tostand]'); await p.waitForTimeout(100); ok(!!(await p.$('.doll')) && !!(await p.$('.hstash [data-equip]')), 'the gear stand opens with that item ready to equip');

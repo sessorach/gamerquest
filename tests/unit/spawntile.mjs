@@ -2,6 +2,7 @@
 const R = new URL('../../', import.meta.url).pathname, fs = await import('fs');
 const { D } = await import(R + 'js/data.js');
 for (const f of fs.readdirSync(R + 'data')) if (f.endsWith('.json')) D[f.slice(0, -5)] = JSON.parse(fs.readFileSync(R + 'data/' + f));
+(await import(R + 'js/scale.js')).stretchDungeons(); // the later dungeons at their real length
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 const sv = await import(R + 'js/save.js'), g = await import(R + 'js/game.js');
 const bad = {}; let floors = 0;

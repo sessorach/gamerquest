@@ -176,7 +176,8 @@ full blow-by-blow is in the git history).
 
 - **Better gear at home.** The "Next:" line and the dungeon list tell you when
   something in your stash beats what you've got on, and it's marked at the gear
-  stand. A full stash gets you a tip about the loot bucket. Recharging abilities say
+  stand. A full stash gets you a tip about the loot bucket, which won't sell
+  your upgrades by accident. An empty class slot gets a tip too. Recharging abilities say
   "3 kills" instead of a skull, and Talents opens on a tree you can spend in.
 - **Clearer pointers.** The "Next:" line in town says when Tobin can make an
   early must-have you can pay for, starting with the Trail map for Auto. A full
