@@ -80,7 +80,7 @@ export function stuck(s) {
     const lack = Object.entries(c.in).filter(([k, n]) => (b.in?.[k] || 0) < n).map(([k]) => k);
     const outN = Object.values(c.out).reduce((a, n) => a + n, 0);
     if (total(b.out) + outN > cap) out.push({ b, why: b.hold ? 'full, and holding its output' : 'full: nothing is taking what it makes' });
-    else if (lack.length) out.push({ b, why: `waiting for ${lack.map(supplyName).join(' and ')}` });
+    else if (lack.length) out.push({ b, why: `waiting for ${lack.map(k => supplyName(k)).join(' and ')}` });
   }
   return out;
 }

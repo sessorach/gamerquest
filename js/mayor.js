@@ -26,8 +26,8 @@ function add(s, k, n) {
   else if (isPotion(k)) s.potions[k] = (s.potions[k] || 0) + n;
   else s.supplies[k] = (s.supplies[k] || 0) + n;
 }
-export const thingName = k => k === 'gold' ? 'gold' : isPotion(k) ? D.items.consumables[k].name + 's' : supplyName(k);
-export const thingsText = o => Object.entries(o).map(([k, n]) => `${n} ${thingName(k)}`).join(', ');
+export const thingName = (k, n = 2) => k === 'gold' ? 'gold' : isPotion(k) ? D.items.consumables[k].name + (n === 1 ? '' : 's') : supplyName(k, n);
+export const thingsText = o => Object.entries(o).map(([k, n]) => `${n} ${thingName(k, n)}`).join(', ');
 
 export const opinion = (s, id) => s.mayor?.opinion?.[id] ?? 0;
 export function mood(o) {

@@ -25,3 +25,14 @@ Level 35 to 53 in 23 runs, 1.9 hours in all. 86 of 90 calls, about 159,000 token
 - Held two levels of Sheep Lane, including the one that beat him twice: "Cheap swarm towers beat fast packs; I wish I had known that."
 - He's the mayor now. "Huge payoff."
 - Next: the town hall, a Sawmill, and the Siege ladders.
+
+## Session 3
+
+Level 53 to 71 in 85 runs, 6.6 hours in all. 76 of 90 calls, about 146,000 tokens. No falls.
+
+- Tried the Pyromancer because of the new line in the training hall: "Last time I never tried it because level 1 looked like a chore." It went from 1 to 48 in about an hour, and it's staying.
+- Signal bell at 2.1 hours, Siege ladders at 4.2, against 8.9 last time. "This is where I nearly quit last time."
+- The Ashen Bastion on the first Idle run, down to 48 of 152 Health: "A real scare without being a wall." Then 20 more without a fall.
+- "This is the fun part again: go away, come back rich."
+- Skipped the Druid, and said why.
+- Next: the hoe, a Handcart, and the causeway to Sallow Fen.

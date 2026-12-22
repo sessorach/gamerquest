@@ -174,6 +174,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Build mode says what opens the rest.** Instead of "+9 more later", it names the job at Tobin's workshop that unlocks them and what it costs. "Next:" suggests the hoe once you've got Idle and a first workshop.
+- **Workshops that run dry** get a line on the results card, with what they're out of.
 - **New classes say how fast they catch up.** The training hall shows how far one more level's worth of XP would take a class that's well behind the others.
 - **Falling after the boss** tells you the boss was dead, and that it only counts once you're out.
 - **A new ring goes over your weaker one** when you double-click it.

@@ -3361,3 +3361,11 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
   enough, a new class could start partway up. Try the words first.
 - **Idea:** once the last boss is dead and you're hurt, Idle could head straight for the way home.
   It explores the rest of the floor first, and that cost him a clear.
+- **Session 3: the Ashen Bastion at 4.3 hours, against 9.0,** with no falls in 85 runs. Buying the
+  Signal bell and building Sawmills early made the Siege ladders "painless". He nearly stopped there
+  last time.
+- **The words were enough for new classes.** He read the catch-up line, put the Pyromancer in at
+  level 1, and it was 48 an hour later. No need to start them partway up.
+- **The hoe was hiding half the farm.** 19 buildings need it, and nothing said so. At level 71 he was
+  still filling six workshops by hand. Build mode and "Next:" both point at it now. Whether the
+  Causeway still feels like a chore with a Handcart is the thing to look at in session 4.

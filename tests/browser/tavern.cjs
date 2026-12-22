@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
   out.common = await p.evaluate(() => ({ log: document.getElementById('log').innerText, fish: GQ.G.save.supplies.fish, gold: GQ.G.save.gold }));
   // Force rare fish.
   await p.evaluate(async () => { const { D } = await import('./js/data.js'); for (const c of Object.values(D.fishing.catches)) if (c.kind === 'fish') c.chance = 0; else if (c.kind === 'rare') c.chance = 1; GQ.G.save.fish.got = ['stool', 'bait', 'wall']; GQ.G.save.fish.total = 30; });
-  await p.keyboard.press('ArrowDown'); await p.waitForTimeout(6500);
+  await p.keyboard.press('ArrowDown'); await p.waitForFunction(() => (GQ.G.save.fish?.creel?.length || 0) >= 2, null, { timeout: 40000 }); await p.waitForTimeout(300); // one to mount, one to sell
   await p.screenshot({ path: process.env.S + '/rare_town.png' });
   await p.keyboard.press('ArrowLeft');
   out.rare = await p.evaluate(() => ({ creel: GQ.G.save.fish.creel.length, log: document.getElementById('log').innerText.slice(0, 200) }));

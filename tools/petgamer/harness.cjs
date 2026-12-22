@@ -26,6 +26,8 @@ if (a0 !== 'serve') {
     window.PTban = []; addEventListener('DOMContentLoaded', () => { const b = document.getElementById('banner'); let last = ''; new MutationObserver(() => { const t = b.hidden ? '' : b.innerText.trim(); if (t && t !== last) window.PTban.push(t); last = t; }).observe(b, { attributes: true, childList: true, subtree: true }); }); }, stored);
   await p.goto(`http://127.0.0.1:${web.address().port}/`); await p.waitForTimeout(900);
   await p.evaluate(async () => { window.PT = {
+    // Which screen this is: the first line of whatever's open.
+    where: () => { const m = document.getElementById('modal'); return !m.hidden && m.innerText.trim() ? m.innerText.trim().split('\n')[0] : GQ.G.run ? 'dungeon' : 'town'; },
     // Your buildings by name ("icehouse 2" is the second), and turning one toward a tile right beside it.
     hit: (s, n) => { const m = /^(.*?) (\d+)$/.exec(n.trim()), all = (s.buildings || []).filter(b => PT.b.defOf(b.id).name.toLowerCase().includes(m ? m[1] : n.trim())); return m ? all.slice(m[2] - 1, m[2]) : all; },
     face: (b, to) => { const d = PT.b.DIRS.findIndex(([x, y]) => b.x + x === to.x && b.y + y === to.y); if (d < 0 || !PT.b.aimed(b.id)) return false; b.dir = d; return true; },
@@ -37,7 +39,7 @@ if (a0 !== 'serve') {
   // A finished run wipes the screen before its results show, so wait for those before looking.
   const settled = () => p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {});
   const look = () => settled().then(lookNow), lookNow = () => p.evaluate(() => {
-    const about = e => { const box = e.closest('.tal, .dungeon, .quest, .row, .upg, li, .lot, tr'), t = box && (box.querySelector('b, h3, h4')?.innerText || '').trim(); return t && !(e.innerText || '').includes(t) ? ` (${t.slice(0, 50)})` : ''; };
+    const about = e => { const g = e.closest('[role=group][aria-label]')?.getAttribute('aria-label'); if (g) return ` (${g})`; const box = e.closest('.tal, .dungeon, .quest, .row, .upg, li, .lot, tr'), t = box && (box.querySelector('b, h3, h4')?.innerText || '').trim(); return t && !(e.innerText || '').includes(t) ? ` (${t.slice(0, 50)})` : ''; };
     const vis = e => e && !e.hidden && e.offsetParent !== null, clean = s => (s || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
     const M = document.getElementById('modal'), T = document.getElementById('title'), out = [];
     const root = vis(M) || (!M.hidden && M.innerHTML) ? M : !T.hidden ? T : null;
@@ -86,10 +88,14 @@ if (a0 !== 'serve') {
   // The game ignores keys during a screen wipe and queues them during a fight's playback, so wait for both.
   const settle = () => p.waitForFunction(() => performance.now() >= PT.r.anim.until && !PT.r.wiping(), null, { timeout: 4000 }).catch(() => {});
   async function act(c) {
-    const [verb, ...w] = c.trim().split(/\s+/), arg = w.join(' ');
+    const [verb, ...w] = c.trim().split(/\s+/); let arg = w.join(' ');
     if (verb === 'look' || !verb) return '';
     if (verb === 'press') {
       await quiet();
+      // A number means the button that had it when the player last looked, even if a press since has moved it.
+      if (/^\d+$/.test(arg)) { const at = await p.evaluate(n => { const bare = x => (x || '').replace(/^\[\d+\] /, '').replace(/\*(?= =|$)/, ''), all = PT.labels.filter(x => x[0] === '['), want = bare(PT.told?.[n - 1]), now = all.map(bare), same = PT.where() === PT.toldAt;
+          if (!want || !same || now[n - 1] === want) return n; if (now.filter(x => x === want).length === 1) return now.indexOf(want) + 1; return now[n - 1]?.replace(/\d+/g, '') === want.replace(/\d+/g, '') ? n : { was: want, now: now[n - 1] || 'nothing' }; }, +arg);
+        if (at.was) return `!Button ${arg} was "${at.was}" when you last looked, and it's "${at.now}" now. Look again first.`; arg = String(at); }
       const h = await p.evaluateHandle(n => { if (/^\d+$/.test(n)) return PT.btns[n - 1];
         // By its text, as numbered on screen, "(which one)" included. An exact match first.
         const t = PT.labels.map(x => x.replace(/^\[\d+\] /, '').replace(/\*(?= =|$)/, '').toLowerCase()); n = n.toLowerCase().replace(/^"|"$/g, '');
@@ -148,7 +154,7 @@ if (a0 !== 'serve') {
       const G = GQ.G, s = G.save, t = G.town, [what, by] = a.toLowerCase().split(/ (?:next to|by|in front of) /), front = / in front of /i.test(a); if (!t || t.room || G.run) return '!You have to be out in town to build.'; if (!document.getElementById('modal').hidden) return '!Close what is open first (key Escape).'; if (t.build) document.querySelector('[data-bldexit]')?.click(), t.build && dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape', key: 'Escape' })), document.querySelector('[data-bldexit]')?.click();
       const all = Object.keys(PT.D.buildings.buildings), id = all.find(k => PT.b.defOf(k).name.toLowerCase() === what) || all.find(k => PT.b.defOf(k).name.toLowerCase().includes(what)); if (!id) return '!Nothing you can build is called that. Look in build mode (key b).';
       const n = PT.b.defOf(id).name, near = by && PT.hit(s, by); if (by && !near.length) return `!You have no "${by}" to put it next to.`;
-      if (!PT.b.available(s).some(([k]) => k === id)) return `!You can't build a ${n} yet.`; if (!PT.b.canAfford(s, id)) return `!You can't afford a ${n}. It costs ${PT.b.costText(PT.b.costFor(s, id))}.`;
+      if (!PT.b.available(s).some(([k]) => k === id)) { const d = PT.b.defOf(id), u = d.needs && !s.upgrades?.includes(d.needs) && (!d.requires || s.clears?.[d.requires]); return `!You can't build a ${n} yet.${u ? ' The Build menu says what you need from Tobin first.' : ' It comes with a later dungeon.'}`; } if (!PT.b.canAfford(s, id)) return `!You can't afford a ${n}. It costs ${PT.b.costText(PT.b.costFor(s, id))}.`;
       for (const [x, y] of PT.spots(t)) { const y0 = near && near.find(b => (front ? Math.abs(b.x - x) + Math.abs(b.y - y) : Math.max(Math.abs(b.x - x), Math.abs(b.y - y))) === 1); if (near && !y0) continue; if (PT.b.build(s, id, x, y)) { const turned = front && PT.face(y0, { x, y }); (s.seen ||= {}).build = 1; PT.sv.writeSave(s); GQ.showTown(); return `You put up a ${n}${turned ? `, and turned the ${PT.b.defOf(y0.id).name} to face it` : ''}.`; } }
       const whys = {}; for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) if (t.rows[y][x] === '.') { const why = PT.b.whyNot(s, x, y, null, id); if (why) whys[why] = (whys[why] || 0) + 1; }
       return `!There's no free spot for a ${n} there. The game says: ${Object.entries(whys).sort((a, b) => b[1] - a[1])[0]?.[0] || 'nothing'}`;
@@ -257,7 +263,7 @@ if (a0 !== 'serve') {
         }
         if (note?.[0] === '!') { notes.push('(Stopped there; any later actions in this call were skipped, but remarks are kept.)'); halted = true; }
       }
-      t = [...notes, await look()].join('\n'); await keep();
+      t = [...notes, await look()].join('\n'); await p.evaluate(() => { PT.told = PT.labels.filter(x => x[0] === '['); PT.toldAt = PT.where(); }); await keep();
     } catch (e) { t = [...notes, 'The tool hiccuped: ' + String(e.message).slice(0, 150)].join('\n'); }
     const f = await facts().catch(() => null); if (f?.lv) lastLv = f.lv;
     clock.falls = (clock.falls || 0) + await p.evaluate(() => { const n = (PT.ends || []).filter(k => k === 'death').length; PT.ends = []; return n; }).catch(() => 0);

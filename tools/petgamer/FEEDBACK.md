@@ -29,3 +29,15 @@ Escape Scrolls together, where the tool had 29 falls.
 | "The clear screens of three idle runs gave me no hint a pet had joined" | Not a bug | It's on the results card, but he only read the first few lines. |
 | "Bolt throwers want Timber I spent on the map and pet house." | Not a bug | That's the choice working. |
 | "I queued five towers but only one got placed, because button numbers move" | The tool | Players click the map. |
+
+## Session 3 (level 53 to 71)
+
+| What he said | What I did | Why |
+|---|---|---|
+| "The Handcart just says You can't build a Handcart yet, with no reason." | Fix, done | It needs Tobin's hoe, which costs 60 gold, and he'd got to level 71 without it. 19 buildings were waiting on it behind "+9 more later". Build mode names the job that opens them now, and "Next:" suggests the hoe once you've got Idle and a first workshop. |
+| "The Fitter starved because my one Smelter ran out of Ore without any warning I noticed." | Fix, done | The results card says when a workshop stopped during the run, and what it's out of. With Repeat on, the summary already did. |
+| "There are two buttons called On in the Menu, and I turned on the wrong one and lost a ten-run stretch." | Fix the tool, done | On screen they sit under their own headings. His tool left the headings off. Screen readers get the names now too. |
+| "My two talent presses before the run did nothing and nothing told me why." | Fix the tool, done | His first press worked, and that put a Reset button where the + had been. The second press hit it. A number sticks to its button now. |
+| "It needs 1 Ingots more" (in the log) | Fix, done | One of something is "1 Ingot" everywhere. |
+| "The Causeway is another long haul right after: Steel and gold just rain in, the Fittings and Planks are chores." | Wait and see | He was filling every workshop by hand, because he couldn't build the Handcart. Ask again once he has one. |
+| "A reason to try Druid on a given dungeon, like the Trial by Fire job gives, would get me to." | Idea | Jobs that ask for a class. It's in the backlog. |

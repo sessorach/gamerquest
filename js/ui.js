@@ -8,7 +8,7 @@ import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, mig
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
 import { front as factoryFront, takes, tend, collect, putIn, takeBack, inputCap, workshopState, ship, mark as factoryMark, storeText, itemName, listText, shipPrice, canHold, nextRoad, autoKeep, keepOf, setKeep, cartShops, cartGoods, roadPart } from './factory.js';
-import { markAway, tallyAway, awayLines } from './away.js';
+import { markAway, tallyAway, awayLines, stuckShops } from './away.js';
 import { crops, cropOf, ripe, ticksLeft, canSow, sow, harvest, emptyPot, potCount, givesText, choreOn, routeNext, valetSettings, gearRules, ruleLive, ruleNeeds, RULE_RARITIES } from './farm.js';
 
 // Your settings (save.js), shared by every save slot.
@@ -389,7 +389,7 @@ const NEWS = [
 // The first thing on Tobin's list of early must-haves (data/town.json, 'firsts') that you can pay for right now.
 function tobinCan(s) {
   if (!s.upgrades?.includes('workshop') || forgeNext(s)) return '';
-  const C = D.town.carpenter, id = Object.keys(C.firsts).find(k => !hasUpgrade(s, k) && !(k === 'shelves' && s.stash.length < 25) && !(C.upgrades[k].requires && !hasUpgrade(s, C.upgrades[k].requires)) && canPayFor(s, C.upgrades[k].cost));
+  const C = D.town.carpenter, id = Object.keys(C.firsts).find(k => !hasUpgrade(s, k) && !(k === 'shelves' && s.stash.length < 25) && !(k === 'hoe' && !s.buildings?.length) && !(C.upgrades[k].requires && !hasUpgrade(s, C.upgrades[k].requires)) && canPayFor(s, C.upgrades[k].cost));
   return id ? C.firsts[id] : '';
 }
 // The forge comes straight after the Trail map, even before you can pay for it: the cheaper
@@ -884,7 +884,7 @@ function worksHtml() {
   // Nothing brings it goods, and you could build what would: worth knowing before a long Idle.
   const feed = available(s).some(([k]) => k === 'hopper') && !(s.buildings || []).some(o => o !== b && (takes(o) && factoryFront(s, o) === b || defOf(o.id).cart && cartShops(s, o).includes(b)));
   const cartOk = available(s).some(([k]) => k === 'handcart');
-  const next = noUse ? `It faces the ${esc(defOf(t.id).name)}, which has no use for ${esc(Object.keys(c.out).map(supplyName).join(' or '))}, so what it makes waits here until you take it.` : t && takes(t) ? `Each floor it passes what it makes to the ${esc(defOf(t.id).name)} it faces.` : 'What it makes waits here until you take it.';
+  const next = noUse ? `It faces the ${esc(defOf(t.id).name)}, which has no use for ${esc(Object.keys(c.out).map(k => supplyName(k)).join(' or '))}, so what it makes waits here until you take it.` : t && takes(t) ? `Each floor it passes what it makes to the ${esc(defOf(t.id).name)} it faces.` : 'What it makes waits here until you take it.';
   return `<p class="wstatus">${status}</p>
     <p class="muted small">Each batch turns ${esc(listText(c.in))} into ${esc(listText(c.out))}${every ? `, and takes about ${fl(every)} of dungeon` : ''}. It only works while you're in a dungeon.</p>
     <h3>Goes in</h3>${Object.entries(c.in).map(([k, n]) => { const x = b.in?.[k] || 0, cap = inputCap(b, k), can = have(k) > 0 && x < cap;
@@ -2267,7 +2267,8 @@ $('modal').addEventListener('submit', e => {
 
 // Heading out: a diamond wipe closes over town, then opens on the dungeon.
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const enterNow = id => { if (!repeatRuns) away = markAway(G.save); startRun(id); saveRun(); showRun(); }; // no wipe (and the debug handle's version)
+let stoppedBefore = []; // workshops already stopped when this run set out
+const enterNow = id => { if (!repeatRuns) away = markAway(G.save); stoppedBefore = stuckShops(G.save); startRun(id); saveRun(); showRun(); }; // no wipe (and the debug handle's version)
 function enterDungeon(id) {
   const go = () => enterNow(id);
   if (calm()) { go(); return; }
@@ -2305,7 +2306,7 @@ function statusMore(r) {
 // whatever Auto settings Tobin has built (mode, Repeat, abilities).
 function autoRow() {
   if (!can('auto') || settings.auto === 'off') return '';
-  const chips = (key, list) => list.map(([v, label]) => `<button class="chip ${opt(key) === v ? 'on' : ''}" data-qset="${key}" data-value="${v}">${label}</button>`).join('');
+  const chips = (key, list) => list.map(([v, label]) => `<button class="chip ${opt(key) === v ? 'on' : ''}" data-qset="${key}" data-value="${v}" aria-label="${{ auto: 'Mode', repeat: 'Repeat', autoAb: 'Abilities' }[key]}: ${label}">${label}</button>`).join('');
   const modes = [['on', 'On'], ['careful', 'Careful'], ...(can('idle') ? [['idle', 'Idle']] : [])];
   return `<div class="autorow"><button class="ab item${autoOn ? ' on' : ''}" data-auto="1"><kbd>F</kbd><b>${idling() ? 'Idle' : 'Auto'}</b></button>
     <span class="lbl">Mode</span>${chips('auto', modes)}
@@ -3054,14 +3055,21 @@ function buildBarHtml() {
   const BLD_SHORT = (k, v) => `+${Math.round(v * 1000) / 10}% ${{ xpFind: 'XP', goldFind: 'gold', supplyFind: 'supplies', magicFind: 'magic finds', crowd: 'monsters', elite: 'elite packs' }[k] || runText(k, v)}`;
   const tile = ([id, d]) => {
     const pic = iconURL(d.sprite, d.color), img = pic ? `<img src="${pic}" alt="">` : `<span class="dot" style="background:${esc(d.color)}"></span>`;
-    if (!open.has(id)) return `<button class="bldtile later" disabled>${img}<b>${esc(d.name)}</b><span class="muted">${d.needs && !G.save.upgrades?.includes(d.needs) ? `Needs Tobin's ${esc(D.town.carpenter.upgrades[d.needs]?.name.toLowerCase() || d.needs)}` : `After ${esc(D.dungeons[d.requires]?.name || 'a later dungeon')}`}</span></button>`;
     const n = countOf(s, id), full = atMax(s, id), poor = !canAfford(s, id);
     return `<button class="bldtile ${full || poor ? '' : 'ready'}" data-bldsel="${esc(id)}" ${full || poor ? 'disabled' : ''}>${img}<b>${esc(d.name)}</b>
       <span class="muted">${full ? `built${d.max > 1 ? ` ${n}/${d.max}` : ''}` : `${esc(costText(costFor(s, id)))}${n && d.max == null ? ` · ${n} up` : ''}`}</span>${d.run ? `<span class="muted">${Object.entries(d.run).map(([k, v]) => esc(BLD_SHORT(k, v))).join(', ')}</span>` : ''}</button>`;
   };
   const mine = all.filter(([, d]) => bldGroup(d) === bldTab), now = mine.filter(([id]) => open.has(id)), later = mine.filter(([id]) => !open.has(id));
   return `${head}<div class="bldline"><span class="muted small grow">Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. ${tap} one you've built to move it or take it down. The town works for every dungeon floor you clear.</span><button class="chip" data-bldexit="1">Done <kbd>B</kbd></button></div>
-    ${tabs}<p class="muted small bldabout">${BLD_ABOUT[bldTab]}</p><div class="bldlist">${now.map(tile).join('')}${later.length ? `<span class="muted small bldmore">+${later.length} more later</span>` : ''}</div>`;
+    ${tabs}<p class="muted small bldabout">${BLD_ABOUT[bldTab]}</p><div class="bldlist">${now.map(tile).join('')}${moreToBuild(later.map(([, d]) => d))}</div>`;
+}
+
+// The end of a build tab: what one of Tobin's jobs would open right now, then what has to wait for a dungeon.
+function moreToBuild(later) {
+  const s = G.save, C = D.town.carpenter, by = {}; let rest = 0;
+  for (const d of later) if (d.needs && !hasUpgrade(s, d.needs) && (!d.requires || s.clears?.[d.requires] > 0)) by[d.needs] = (by[d.needs] || 0) + 1; else rest++;
+  return Object.entries(by).map(([u, n]) => `<span class="small bldmore">+${n} more after <b>${esc(C.upgrades[u].name)}</b><br><span class="muted">Tobin's workshop, ${esc(C.groups[C.upgrades[u].group])} tab: ${esc(costText(C.upgrades[u].cost))}</span></span>`).join('')
+    + (rest ? `<span class="muted small bldmore">+${rest} more later</span>` : '');
 }
 
 // Tobin's drafting table: saved field layouts he rebuilds for you.
@@ -3172,6 +3180,7 @@ function showEnd(kind) {
   const go = repeatNext && (!lost || forgiven) && !last;
   const nextId = go ? routeNext(G.save, r.dungeonId) : r.dungeonId;
   const sum = repeatNext && away?.runs > 1 ? awayLines(G.save, away) : null; // from the second run on
+  const stopped = sum ? [] : stuckShops(G.save).filter(t => !stoppedBefore.includes(t));
   const sup = supplyOf(r.dungeonId), ing = ingredientOf(r.dungeonId), supTxt = [sup && r.supply ? `${r.supply} ${supplyName(sup)}` : '', ing && r.ingred ? `${r.ingred} ${supplyName(ing)}` : '', r.catches?.length ? `${r.catches.length} catch${r.catches.length > 1 ? 'es' : ''} from the water` : ''].filter(Boolean).join(', ');
   $('modal').innerHTML = `<div class="card end">
     <h2>${last ? `You cleared ${esc(r.dungeon.name.replace(/^The /, 'the '))}` : title}</h2><div class="endbody">
@@ -3188,6 +3197,7 @@ function showEnd(kind) {
     <p class="muted small">${r.minHp != null ? `Lowest Health: ${r.minHp} of ${G.stats.maxHp}` : 'Never got hit'}${r.potionsUsed ? ` · ${r.potionsUsed} potion${r.potionsUsed > 1 ? 's' : ''} used` : ''}</p>`}
     ${r.salvaged ? `<p class="note">The Salvager broke ${r.salvaged} item${r.salvaged > 1 ? 's' : ''} down for ${esc(supplyName(sup))} on the way in.</p>` : ''}
     ${(r.townLines || []).map(m => `<p class="note">${esc(m)}</p>`).join('')}
+    ${stopped.length ? `<p class="note" id="stoppednote">Your workshops need you: ${esc(stopped.join(', '))}.</p>` : ''}
     ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${r.bag.length && !lost ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     ${repeatNext && !go && lost ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
@@ -3485,7 +3495,7 @@ function settingRows(list) {
   return list.map(st => {
       const shown = st.key === 'auto' && !can('idle') ? st.options.filter(o => o[0] !== 'idle') : st.options;
       const now = shown.find(o => o[0] === opt(st.key)) || shown[0];
-      return `<h3>${esc(st.name)}</h3><div class="chips">${shown.map(([v, label]) => `<button class="chip ${opt(st.key) === v ? 'on' : ''}" data-setting="${esc(st.key)}" data-value="${esc(v)}">${esc(label)}</button>`).join('')}</div>
+      return `<h3>${esc(st.name)}</h3><div class="chips" role="group" aria-label="${esc(st.name)}">${shown.map(([v, label]) => `<button class="chip ${opt(st.key) === v ? 'on' : ''}" data-setting="${esc(st.key)}" data-value="${esc(v)}">${esc(label)}</button>`).join('')}</div>
       <p class="muted small">${esc(now[2])}</p>${st.extra || ''}`; }).join('');
 }
 function closeSettings() {

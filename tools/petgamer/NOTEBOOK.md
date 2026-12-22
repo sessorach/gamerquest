@@ -132,3 +132,7 @@ In the order you'll need it.
 - RUN 2 s2: pet Mossy loves the BALL. Feed, brush, play each trip. A second pet room lets the ember bat stay.
 - RUN 2 s2: Sheep Lane 1 and 2 held with 6 plain slingers on the lower pads (y=6). Level 3 is armoured, get Bolt throwers. Place one tower per call or recheck the button numbers.
 - RUN 2 s2: smith rings and wear replace only the LEFT ring, so check after. Druid and Pyromancer are unlocked but still unused.
+- RUN 2 s3: Ashen Bastion idles safely (20 runs, no falls) with Mend, Guardian Spirit, Iron Strike, Catch Breath, Firebolt and Pyromancer in slot 3. Level 70.
+- RUN 2 s3: Next is Causeway (300 Steel done 422, gold done 31k). Need 36 Fittings and 120 Planks. Fitter needs Ingots: farm Greyvein Ore for the Smelter, Briarwood Timber for 3 Sawmills.
+- RUN 2 s3: Menu button number 10 is Repeat On
+- RUN 2 s3: in the Menu the second On button is Repeat (number 10), pressing the text On hits Mode instead. Also never put a semicolon inside a note. Still to do: Druid, Firestorm job, spend talent points.

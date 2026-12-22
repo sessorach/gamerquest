@@ -18,7 +18,9 @@ export const defOf = id => B().buildings[id];
 export const supplyOf = dungeonId => Object.entries(B().supplies).find(([, v]) => v.dungeon === dungeonId && !v.ingredient)?.[0] || null;
 // A dungeon's cooking ingredient, for the tavern: it only drops once the tavern is open.
 export const ingredientOf = dungeonId => Object.entries(B().supplies).find(([, v]) => v.dungeon === dungeonId && v.ingredient)?.[0] || null;
-export const supplyName = id => B().supplies[id]?.name || id;
+// supplyName('ingots') is 'Ingots', and supplyName('ingots', 1) is 'Ingot'.
+const single = w => (/berries$/.test(w) ? w.replace(/ies$/, 'y') : /nses$/.test(w) ? w.slice(0, -2) : w.replace(/([^s])s$/, '$1'));
+export const supplyName = (id, n = 2) => { const w = B().supplies[id]?.name || id; return n === 1 ? single(w) : w; };
 const built = s => s.buildings || [];
 export const countOf = (s, id) => built(s).filter(b => b.id === id).length;
 export const has = (s, id) => countOf(s, id) > 0;
@@ -34,7 +36,7 @@ export function canAfford(s, id) {
   return Object.entries(costFor(s, id)).every(([k, n]) => (k === 'gold' ? s.gold : s.supplies?.[k] || 0) >= n);
 }
 // "30 gold, 3 Timber"
-export const costText = cost => Object.entries(cost).map(([k, n]) => `${n} ${k === 'gold' ? 'gold' : supplyName(k)}`).join(', ');
+export const costText = cost => Object.entries(cost).map(([k, n]) => `${n} ${k === 'gold' ? 'gold' : supplyName(k, n)}`).join(', ');
 
 // ---- where a building can go ----
 

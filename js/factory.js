@@ -20,7 +20,7 @@ const F = () => D.farm;
 const built = s => s.buildings || [];
 const total = o => Object.values(o || {}).reduce((a, n) => a + n, 0);
 const isPotion = k => !!D.items.consumables[k];
-export const itemName = (k, n = 2) => isPotion(k) ? `${D.items.consumables[k].name}${n === 1 ? '' : 's'}` : supplyName(k);
+export const itemName = (k, n = 2) => isPotion(k) ? `${D.items.consumables[k].name}${n === 1 ? '' : 's'}` : supplyName(k, n);
 export const listText = o => Object.entries(o).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${itemName(k, n)}`).join(', ');
 const OUT_CAP = () => F().factory?.outCap ?? 12;
 const BATCHES = () => F().factory?.inBatches ?? 3;
