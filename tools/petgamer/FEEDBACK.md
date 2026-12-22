@@ -17,3 +17,15 @@ Playthrough 2, from level 1 with the notes from his first. Newest at the bottom.
 **Falls were undercounted.** The tool only counted a fall if he looked at the results card. It counts
 every one now. In the first playthrough, 41 of 409 runs didn't end in a clear: that's falls and
 Escape Scrolls together, where the tool had 29 falls.
+
+## Session 2 (level 35 to 53)
+
+| What he said | What I did | Why |
+|---|---|---|
+| "Druid is level 1 with only Entangle, so swapping it in before Cinderdeep would be a straight downgrade. It's a trophy for now." | Fix, done | It catches up fast, and nothing said so. The training hall does now, with the number: at his level, the XP for one Warrior level takes the Druid from 1 to 26. |
+| "The screen says I FELL on floor 21 (a Fire Beetle), and also that Cinderdeep is done... So did I beat the Forgemaster and then die to a beetle?" | Fix, done | He did. The card says the boss was dead, and that it only counts as a clear once you're out. |
+| "Ordering a ring from the smith replaced my good LEFT ring... and left the weak level-20 ring on the right." | Fix, done | Double-clicking a ring puts it on a bare finger, or over the weaker one. The smith still has a button for each hand. |
+| "A ember bat should be An, and the pet-full line showed twice." | Fix, done | Two bats, one line now. Three other lines had the same slip. |
+| "The clear screens of three idle runs gave me no hint a pet had joined" | Not a bug | It's on the results card, but he only read the first few lines. |
+| "Bolt throwers want Timber I spent on the map and pet house." | Not a bug | That's the choice working. |
+| "I queued five towers but only one got placed, because button numbers move" | The tool | Players click the map. |

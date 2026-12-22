@@ -15,4 +15,5 @@ export async function loadData() {
 }
 
 // "a Mace", "an Escape Scroll".
+export const An = name => an(name).replace(/^a/, 'A');
 export const an = name => `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;

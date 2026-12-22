@@ -4,7 +4,7 @@
 //
 // A save keeps them in s.buildings: [{ uid, id, x, y, prog }], where prog is
 // how far a maker has got towards its next thing. Supplies are in s.supplies.
-import { D } from './data.js';
+import { D, An } from './data.js';
 import { mealEffects, mealTrip } from './cooking.js';
 import { museumEffects } from './museum.js';
 import { mayorStats, mayorTrip } from './mayor.js';
@@ -323,7 +323,7 @@ export const townClassOf = id => B().townClasses?.[id];
 export function classNeeds(s, id) {
   const tc = townClassOf(id), out = [];
   for (const n of tc.needs || []) {
-    if (n.building) out.push({ text: `A ${defOf(n.building).name} standing in town`, ok: has(s, n.building) });
+    if (n.building) out.push({ text: `${An(defOf(n.building).name)} standing in town`, ok: has(s, n.building) });
     if (n.potions) { const k = s.lifetime?.potions || 0; out.push({ text: `Drink ${n.potions} potions on your runs (${Math.min(k, n.potions)} so far)`, ok: k >= n.potions }); }
     if (n.clear) out.push({ text: `Clear ${D.dungeons[n.clear].name}`, ok: s.clears?.[n.clear] > 0 });
   }

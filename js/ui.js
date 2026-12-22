@@ -46,7 +46,7 @@ import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuildi
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { traderOpen, cart, cartPrice, cartLeft, holdCart, buyCart, crateKinds, cratePrice, cratesLeft, buyCrate, commissionPrice, commissionBonuses, commission, feastPrice, feastRuns, holdFeast, statueSize, nextStatue, buyStatue, carve, hasUp, buyUpstairs } from './gold.js';
 import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename, petName, petColor, rareOf as petRare, messOf as petMess, muckOut as petMuck } from './pets.js';
-import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, stashUpgrades, equipSlots, wear, handsNote, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
+import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, slotFor, stashUpgrades, equipSlots, wear, handsNote, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
 import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, gateOpen as rgGateOpen, gateText as rgGateText, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, prevHeld as rgPrevHeld, mapBought as rgMapBought, canBuyMap as rgCanBuyMap, buyMap as rgBuyMap, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays, setPath as rgSetPath, towerPath as rgPath } from './ridge.js';
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
@@ -1912,6 +1912,13 @@ function abilityNumbers(a, st) {
 
 const recharge = a => a.killRecharge ? `recharges after ${a.killRecharge} kills` : a.cooldown ? `${a.cooldown} turn cooldown` : 'no cooldown';
 
+// A class well behind the ones you use looks like a downgrade, but early levels cost very little next to later ones.
+function catchUp(id) {
+  const s = G.save, L = classLevel(s, id), top = s.active.filter(a => a !== id).sort((a, b) => classLevel(s, b) - classLevel(s, a))[0], T = top ? classLevel(s, top) : 0;
+  if (id === 'adventurer' || !s.unlocked.includes(id) || T - L < 10 || T >= D.tuning.maxLevel) return '';
+  const xp = classXp(s, id) + classXpFor(top, T + 1) - classXpFor(top, T); let to = L; while (to < T && classXpFor(id, to + 1) <= xp) to++;
+  return to - L >= 3 ? `It'll catch up. The XP it takes your ${D.classes[top].name} to go up one level would take the ${D.classes[id].name} to level ${to}.` : '';
+}
 function classCard(id) {
   const c = D.classes[id], xp = classXp(G.save, id), L = classLevel(G.save, id);
   const gateL = id === 'adventurer' ? levelFor(G.save.totalXp) : L, locked = a => a.quest ? !G.save.qabilities.includes(a.id) : gateL < a.level;
@@ -1925,6 +1932,7 @@ function classCard(id) {
     <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}</b>
       <span class="muted small">${p.max ? 'Max level' : `${p.into.toLocaleString('en')} of ${p.need.toLocaleString('en')} XP`}</span></div>
     <div class="xpbar${maxCls(p)}" style="--tint:${esc(c.color)}"><i style="width:${pct}%"></i></div>
+    ${catchUp(id) ? `<p class="small good">${esc(catchUp(id))}</p>` : ''}
     <p class="muted small">${esc(c.role || '')}</p>
     ${c.passiveText ? `<p class="small"><b>Passive:</b> ${esc(c.passiveText)}</p>` : ''}
     <p class="small"><b>Stat growth</b></p><ul class="growth small">${statGrowth(c, L)}</ul>
@@ -1995,7 +2003,7 @@ function stashClick(uid) {
   if (pickTimer && pickUid === uid) {
     clearTimeout(pickTimer); pickTimer = pickUid = null;
     const it = findItem(uid)?.it;
-    if (it && !findItem(uid).slot) equipFromHome(uid, slotsFor(it).find(x => !G.save.equip[x]) || slotsFor(it)[0]); // an empty slot it fits first, say the second ring
+    if (it && !findItem(uid).slot) equipFromHome(uid, slotFor(G.save.equip, it));
     return;
   }
   clearTimeout(pickTimer); pickUid = uid;
@@ -3174,7 +3182,8 @@ function showEnd(kind) {
     ${lost ? `${r.killer ? `<p>${esc(r.killer)} got you</p>
     ` : ''}<p>On floor ${r.floor + 1} of ${r.dungeon.floors.length}</p>
     <p>Lost all items and gold found this run</p>
-    <p>Kept ${r.xp} experience gained this run</p>` : `<p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
+    <p>Kept ${r.xp} experience gained this run</p>${r.portal ? `
+    <p class="muted small">The boss was dead, but it only counts as a clear once you're out.</p>` : ''}` : `<p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
     <p>Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.</p>
     <p class="muted small">${r.minHp != null ? `Lowest Health: ${r.minHp} of ${G.stats.maxHp}` : 'Never got hit'}${r.potionsUsed ? ` · ${r.potionsUsed} potion${r.potionsUsed > 1 ? 's' : ''} used` : ''}</p>`}
     ${r.salvaged ? `<p class="note">The Salvager broke ${r.salvaged} item${r.salvaged > 1 ? 's' : ''} down for ${esc(supplyName(sup))} on the way in.</p>` : ''}
@@ -3227,7 +3236,7 @@ function bagClick(uid) {
   if (bagTimer && bagUid === uid) {
     clearTimeout(bagTimer); bagTimer = bagUid = null;
     const it = G.run?.bag.find(x => x.uid === uid);
-    if (it) { const sl = slotsFor(it).find(x => !G.save.equip[x]) || slotsFor(it)[0]; equipFromBag(uid, sl); saveRun(); bagSel = `slot:${sl}`; renderBag(); }
+    if (it) { const sl = slotFor(G.save.equip, it); equipFromBag(uid, sl); saveRun(); bagSel = `slot:${sl}`; renderBag(); }
     return;
   }
   clearTimeout(bagTimer); bagUid = uid;

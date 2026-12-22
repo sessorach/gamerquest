@@ -26,7 +26,7 @@ export function stashUpgrades(s, margin = 6, test = null) {
   const two = twoHanded(s.equip.weapon), out = {};
   for (const it of s.stash) {
     if (it.slot === 'offhand' && two || it.slot === 'weapon' && twoHanded(it) !== !!two && s.equip.weapon) continue;
-    const { ring, ring2 } = s.equip, sl = it.slot !== 'ring' || !ring ? it.slot : !ring2 || rarityRank(ring2) < rarityRank(ring) || (rarityRank(ring2) === rarityRank(ring) && ring2.ilvl < ring.ilvl) ? 'ring2' : 'ring';
+    const sl = it.slot === 'ring' ? weakRing(s.equip) : it.slot;
     const e = s.equip[sl], o = out[it.slot]; // a ring is judged against the weaker of your two
     if (e && !(rarityRank(it) >= rarityRank(e) && it.ilvl >= (e.ilvl || 0) + margin)) continue;
     if (e && test && !test(it, sl)) continue;
@@ -35,6 +35,10 @@ export function stashUpgrades(s, margin = 6, test = null) {
   return Object.values(out).sort((a, b) => b.ilvl - a.ilvl);
 }
 export const slotsFor = it => it.slot === 'weapon' && !twoHanded(it) ? ['weapon', 'offhand'] : it.slot === 'ring' ? ['ring', 'ring2'] : [it.slot];
+// The weaker of your two rings (as rare counts first, then item level), or whichever finger's bare.
+export const weakRing = ({ ring, ring2 }) => !ring ? 'ring' : !ring2 || rarityRank(ring2) < rarityRank(ring) || (rarityRank(ring2) === rarityRank(ring) && (ring2.ilvl || 0) < (ring.ilvl || 0)) ? 'ring2' : 'ring';
+// Where something goes when you haven't said: an empty slot it fits, or over the weaker ring.
+export const slotFor = (equip, it) => slotsFor(it).find(sl => !equip[sl]) || (it.slot === 'ring' ? weakRing(equip) : it.slot);
 // Every equipment slot: the item slots, plus a second ring.
 export const equipSlots = () => [...D.gear.slots, 'ring2'];
 // A two-handed weapon (a staff) needs the offhand slot empty.

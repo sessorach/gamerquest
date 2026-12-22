@@ -128,3 +128,7 @@ In the order you'll need it.
 - RUN 2 gear: the forge plus one ordered weapon (+1 damage) is what let Idle clear Thornwick Grove at level 32. Gloves of the Long Grudge and Ring of Spite are good.
 - RUN 2 next: build Old oak (40 Ore, 25 Timber) for the Druid, try the Old Ridge towers and pet house early, see the Hooded Pyromancer and the Trader (!), Card den needs 50 Heartwood and 10 Planks, so build the Sawmill.
 - RUN 2 warning: fight and idle only say The run is over, even when you died. Check the Job board or items. Only 16 actions per call.
+- RUN 2 s2: Cinderdeep is DONE (Idle, level 53). Bar Mend, Guardian Spirit, Iron Strike, Catch Breath, War Cry, Health gear. Next: mayor at the town hall, hand in the Coin Purse, then Siege ladders for Ashen Bastion (300 Cinderstone, 36 Tools, 90 Planks, 16000g), so start a Sawmill early.
+- RUN 2 s2: pet Mossy loves the BALL. Feed, brush, play each trip. A second pet room lets the ember bat stay.
+- RUN 2 s2: Sheep Lane 1 and 2 held with 6 plain slingers on the lower pads (y=6). Level 3 is armoured, get Bolt throwers. Place one tower per call or recheck the button numbers.
+- RUN 2 s2: smith rings and wear replace only the LEFT ring, so check after. Druid and Pyromancer are unlocked but still unused.

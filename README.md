@@ -174,6 +174,9 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **New classes say how fast they catch up.** The training hall shows how far one more level's worth of XP would take a class that's well behind the others.
+- **Falling after the boss** tells you the boss was dead, and that it only counts once you're out.
+- **A new ring goes over your weaker one** when you double-click it.
 - **The smith explains himself.** His page says what his item level goes by, and how ordering a rare compares with taking chances. "Next:" gives both prices.
 - **Tobin warns you about Idle.** The Waymarkers say what it won't do until you've got the Practice dummy and the Potion belt.
 - **Clearing the last dungeon means something.** The first time, the results card says what it took you, everyone in town has a line about it, and "Next:" points to the last talents and Hard mode. The game carries on after it.

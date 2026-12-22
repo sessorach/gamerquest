@@ -1,6 +1,6 @@
 // Pets: strays you bring home from the dungeons, kept in a pet house in town.
 // Each has a tiny bonus that scales with how happy it is. Mostly, they're for fun.
-import { D } from './data.js';
+import { D, An } from './data.js';
 
 const P = () => D.pets;
 export const petsOf = s => (s.pets ||= []);
@@ -25,16 +25,16 @@ const pickName = s => { const used = new Set(petsOf(s).map(p => p.name)), free =
 const newToy = () => P().toys[Math.floor(Math.random() * P().toys.length)];
 // Bring strays home. Any that don't fit wander off again.
 export function adopt(s, kinds) {
-  const lines = [];
+  const lines = []; // two of a kind that can't stay say it once
   for (const kind of kinds) {
     if (!P().species[kind]) continue;
-    if (messOf(s) >= P().mess.full) { lines.push(`A ${P().species[kind].name.toLowerCase()} followed you home, took one sniff at the pet house and left. It needs mucking out.`); continue; }
-    if (petsOf(s).length >= capacity(s)) { lines.push(`A ${P().species[kind].name.toLowerCase()} followed you home, but the pet house is full. It wandered off again.`); continue; }
+    if (messOf(s) >= P().mess.full) { lines.push(`${An(P().species[kind].name.toLowerCase())} followed you home, took one sniff at the pet house and left. It needs mucking out.`); continue; }
+    if (petsOf(s).length >= capacity(s)) { lines.push(`${An(P().species[kind].name.toLowerCase())} followed you home, but the pet house is full. It wandered off again.`); continue; }
     const p = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind, name: pickName(s), joy: P().start, fav: newToy(), groomed: false };
     if (Math.random() < P().rare.chance) { const ks = Object.keys(P().rare.kinds); p.rare = ks[Math.floor(Math.random() * ks.length)]; }
-    petsOf(s).push(p); lines.push(`${p.rare ? 'A rare one! ' : ''}A ${petName(p).toLowerCase()} followed you home. It's in the pet house now. You've called it ${p.name}.`);
+    petsOf(s).push(p); lines.push(`${p.rare ? 'A rare one! ' : ''}${An(petName(p).toLowerCase())} followed you home. It's in the pet house now. You've called it ${p.name}.`);
   }
-  return lines;
+  return [...new Set(lines)];
 }
 const clamp = n => Math.max(0, Math.min(100, Math.round(n)));
 // What a pet's food costs, and whether you have it.

@@ -38,4 +38,5 @@ m.upgrades.push('chorepetplay'); m.pets.forEach(q => q.joy = 40); pt.petTick(m, 
 D.pets.rare.chance = 1; const r = sv.newSave(); r.upgrades = ['pethouse']; const rl = pt.adopt(r, ['ratling']); const rp = r.pets[0];
 ok(rp.rare && /rare/i.test(rl[0]) && pt.petName(rp).startsWith(D.pets.rare.kinds[rp.rare].name) && pt.petColor(rp) === D.pets.rare.kinds[rp.rare].color, 'a rare stray: its own name and colour');
 ok(Math.abs((bl.townEffects(r).run.goldFind || 0) - 0.01 * rp.joy / 100 * D.pets.rare.mult) < 1e-9, 'a rare pet\'s bonus is multiplied');
+const two = pt.adopt(r, ['emberbat', 'emberbat']); ok(two.length === 1 && /^An ember bat followed/.test(two[0]), `two of a kind with no room say it once: ${two.join(' | ')}`);
 console.log(bad ? `${bad} FAIL` : 'all ok');

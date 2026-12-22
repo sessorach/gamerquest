@@ -22,4 +22,5 @@ ok(s.hauls.warren === 13, `two clears, 10 then 20 Scrap: ${s.hauls.warren}`); g.
 s.equip = {}; const ring = (n, ilvl, hp) => { let it; do it = gear.makeItem(ilvl, 'rare', 0, 'ring'); while (it.rarity !== 'rare' || (g.computeStats({ ...s, equip: { ring: it } }).maxHp - bare.maxHp > 0) !== hp); return Object.assign(it, { name: n, ilvl }); };
 s.equip.ring = ring('Good', 72, true); s.equip.ring2 = ring('Weak', 30, false); s.stash = [ring('Fair', 60, true)];
 ok(gear.stashUpgrades(s, 6, g.gainsFrom(s))[0]?.name === 'Fair', 'a ring better than your weaker one is worth a mention');
+ok(gear.slotFor(s.equip, s.stash[0]) === 'ring2' && gear.slotFor({ ring: s.equip.ring2, ring2: s.equip.ring }, s.stash[0]) === 'ring' && gear.slotFor({ ring: s.equip.ring }, s.stash[0]) === 'ring2', 'equipping a ring goes on a bare finger, or over the weaker one');
 s.equip.ring2 = ring('Fine', 72, true); ok(!gear.stashUpgrades(s, 6, g.gainsFrom(s)).length, "but not one that's worse than both");

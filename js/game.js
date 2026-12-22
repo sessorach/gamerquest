@@ -1,6 +1,6 @@
 // Game rules: a run through a dungeon, turn by turn. No DOM here, so the same
 // code can be driven by a test bot.
-import { D, an } from './data.js';
+import { D, An, an } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, makeCaves, makeGlades, makeMarsh, makeSewers, makeFortress, makeTower, makeVoid, fov, WALL, BUSH, FLOOR, WATER } from './map.js';
 import { writeSave } from './save.js';
@@ -763,7 +763,7 @@ function openChest() {
 function pickUp(it) {
   const r = R();
   r.items.splice(r.items.indexOf(it), 1);
-  if (it.pet) { (r.strays ||= []).push(it.pet); emit(null, '♥', '#f090b0'); log(`A ${D.pets.species[it.pet].name.toLowerCase()} sniffs your hand and decides to follow you. Get it home and it'll move into the pet house.`, 'loot'); return; }
+  if (it.pet) { (r.strays ||= []).push(it.pet); emit(null, '♥', '#f090b0'); log(`${An(D.pets.species[it.pet].name.toLowerCase())} sniffs your hand and decides to follow you. Get it home and it'll move into the pet house.`, 'loot'); return; }
   if (it.quest) {
     r.qitems[it.quest] = 1; emit(null, it.name, '#ff9a4a');
     const [id] = Object.entries(D.quests).find(([, q]) => q.goal.item === it.quest), who = handInTo(id);
@@ -1781,7 +1781,7 @@ function summon(a, spot = null, opts = {}) {
     for (const m of r.monsters) if (cheb(m, al) <= sm.taunt) { m.taunt = al.uid; wake(m); }
     emit(al, sm.name.toLowerCase(), a.cls === 'necromancer' ? '#a0e0c0' : '#7ec850');
   }
-  if (!opts.quiet) log(a.shape === 'corpse' ? `The corpse gets up as ${an(sm.name)}.` : n > 1 ? `${n === 2 ? 'Two' : 'Three'} ${D.monsters[sm.id]?.plural || `${sm.name}s`} answer your call.` : `A ${sm.name} answers your call.`, 'good');
+  if (!opts.quiet) log(a.shape === 'corpse' ? `The corpse gets up as ${an(sm.name)}.` : n > 1 ? `${n === 2 ? 'Two' : 'Three'} ${D.monsters[sm.id]?.plural || `${sm.name}s`} answer your call.` : `${An(sm.name)} answers your call.`, 'good');
   return true;
 }
 // Army of the Dead: a Skeleton (as Raise Dead makes them) on every corpse in sight.

@@ -3354,4 +3354,10 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
   Repeat costs 30 Heartwood and 10 Planks, so it can't come before the Grove. Left alone for now.
 - **Correction:** the tool only counted falls he looked at. 41 of the first game's 409 runs didn't
   end in a clear, falls and Escape Scrolls together. The 29 falls written down before is too low.
-
+- **Session 2: Cinderdeep at 1.9 hours, against 6.8,** and all on Idle. The biggest single change
+  was putting Guardian Spirit on the bar in place of an attack: floor 12 to floor 19.
+- **He unlocks classes and doesn't use them.** Three classes in, the Druid turned up at level 1 and
+  he called it a trophy. The training hall says how quickly a new one catches up now. If that isn't
+  enough, a new class could start partway up. Try the words first.
+- **Idea:** once the last boss is dead and you're hurt, Idle could head straight for the way home.
+  It explores the rest of the floor first, and that cost him a clear.
