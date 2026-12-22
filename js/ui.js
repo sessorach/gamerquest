@@ -411,7 +411,7 @@ function oldGear(s) {
     .sort((a, b) => (s.equip[a]?.ilvl || 0) - (s.equip[b]?.ilvl || 0))[0];
   if (!slot) return '';
   const it = s.equip[slot];
-  return `${it ? `your ${it.name} is only item level ${it.ilvl}` : `your ${SLOT_NAMES[slot]} slot is empty`}. The smith makes level ${top} gear for ${gamblePrice(s)} gold a try.`;
+  return `${it ? `your ${it.name} is only item level ${it.ilvl}` : `your ${SLOT_NAMES[slot]} slot is empty`}. The smith makes level ${top} gear for ${big(gamblePrice(s))} gold a try${s.gold >= commissionPrice(s) ? `, or ${big(commissionPrice(s))} for a rare with a bonus you pick` : ''}.`;
 }
 // A class slot opens with each of the first three dungeons you clear; say so while one's empty and a class could fill it.
 const emptySlot = s => { const c = s.active.length < slotCount(s) && s.unlocked.find(k => !s.active.includes(k)); return c ? `you have an empty class slot. Put the ${D.classes[c].name} in it at the training hall.` : ''; };
@@ -1189,7 +1189,7 @@ const KIND_NAMES = { ring: 'Ring' };
 function smithHtml() {
   const s = G.save, price = gamblePrice(s), last = s.stash.find(it => it.uid === s.smithLast);
   if (!can('forge')) return `<h3>The forge</h3><p class="muted small">Cold, and has been since the smith left. ${can('workshop') ? 'Tobin could get it going again, and the smith would come back.' : 'Someone handy could get it going again.'}</p>`;
-  return `<h3>The smith <span class="muted">· item level ${smithIlvl(s)}</span></h3>
+  return `<h3>The smith <span class="muted">· item level ${smithIlvl(s)}, going by the deepest dungeon you've cleared</span></h3>
     <div class="chips tabs"><button class="chip ${smithTab === 'try' ? 'on' : ''}" data-smtab="try">Take a chance · ${big(price)}g</button><button class="chip ${smithTab === 'order' ? 'on' : ''}" data-smtab="order">Order one made · ${big(commissionPrice(s))}g</button></div>
     ${smithTab === 'order' ? commissionHtml(s) : `<p class="muted small">Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better.</p>
     <div class="chips gamble">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${sl}" ${s.gold < price ? 'disabled' : ''}>${sl === "ring" ? "Ring" : SLOT_NAMES[sl]}</button>`).join('')}</div>`}
@@ -1204,7 +1204,7 @@ let smithTab = 'try', commSlot = 'weapon', commBonus = '';
 function commissionHtml(s) {
   const price = commissionPrice(s), list = commissionBonuses(commSlot), ilvl = smithIlvl(s);
   if (!list.some(([id]) => id === commBonus)) commBonus = '';
-  return `<p class="muted small">Always a rare. You pick the slot and one bonus, and the rest is up to him.</p>
+  return `<p class="muted small">Always a rare. You pick the slot and one bonus, and the rest is up to him. Taking chances until you get a rare costs about the same, but you don't get to pick.</p>
     <div class="chips comm">${D.gear.slots.map(sl => `<button class="chip ${sl === commSlot ? 'on' : ''}" data-comslot="${sl}">${sl === 'ring' ? 'Ring' : SLOT_NAMES[sl]}</button>`).join('')}</div>
     <div class="chips comm">${list.map(([id]) => `<button class="chip ${id === commBonus ? 'on' : ''}" data-combonus="${esc(id)}">${esc(affixLine({ affixes: [id], ilvl }, 0))}</button>`).join('')}</div>
     <button data-comgo="1" ${!commBonus ? 'disabled title="Pick a bonus first"' : s.gold < price ? 'disabled title="You can\'t afford it"' : ''}>Order it · ${big(price)}g</button>`;
@@ -1633,7 +1633,9 @@ function carpenterHtml() {
       return c > 1 ? [`${left} ${supplyName(k)} to go: about ${c} more clears of ${/^The /.test(D.dungeons[d].name) ? 't' + D.dungeons[d].name.slice(1) : D.dungeons[d].name}, going by your last few`,
         // A long way off in a late dungeon: Hard mode is the quicker road, if they know about it.
         ...(c >= 8 && D.dungeons[d].way && !onHard ? [hardOK(s, d) ? `If you can clear it on Hard, about ${Math.ceil(left / h / D.tuning.hard.supply)}` : U.wardrum && id !== 'wardrum' ? `With Tobin's ${U.wardrum.name} it's about ${Math.ceil(left / h / D.tuning.hard.supply)}, if you can clear it on Hard` : null].filter(Boolean) : [])] : []; });
-    return `<div class="quest ${owned ? 'done' : can ? 'ready' : ''}"><b>${owned ? '✓ ' : ''}${esc(lvl > 1 ? u.name.split(',')[0] : u.name)}</b>${lvlNote}${brings}<p class="small">${esc(u.desc)}</p>${u.passive ? `<p class="small muted">${u.requires && U[u.requires]?.passive ? 'Adds' : 'While it stands'}: ${esc(landmarkLine(id))}.</p>` : ''}
+    // Idle is only as good as Auto is: say what it won't do yet, before anyone sends it into a dungeon.
+    const bare = id === 'idle' && !owned ? [['autoab', 'it only swings your weapon'], ['potrules', 'it won\'t drink a potion']].filter(([k]) => !hasUpgrade(s, k)).map(([k, what]) => `Without the ${U[k].name}, ${what}.`).join(' ') : '';
+    return `<div class="quest ${owned ? 'done' : can ? 'ready' : ''}"><b>${owned ? '✓ ' : ''}${esc(lvl > 1 ? u.name.split(',')[0] : u.name)}</b>${lvlNote}${brings}<p class="small">${esc(u.desc)}</p>${bare ? `<p class="small muted">${esc(bare)}</p>` : ''}${u.passive ? `<p class="small muted">${u.requires && U[u.requires]?.passive ? 'Adds' : 'While it stands'}: ${esc(landmarkLine(id))}.</p>` : ''}
       ${owned ? '<p class="muted small">Built.</p>' : needs ? `<p class="muted small">Needs the ${esc(builtName(U[u.requires]))} first.</p>`
         : `<p class="small">${cost} <span class="muted">(you have ${Object.keys(u.cost).map(k => `${have(k)} ${esc(nm(k))}`).join(', ')})</span></p>${from.length ? `<p class="small muted">${esc(from.join('. '))}.</p>` : ''}${toGo.length ? `<p class="small muted">${esc(toGo.join('. '))}.</p>` : ''}
         <button data-upbuy="${esc(id)}" ${can ? '' : 'disabled'}>Build it</button>`}</div>`;

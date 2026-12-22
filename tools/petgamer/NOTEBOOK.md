@@ -124,3 +124,7 @@ In the order you'll need it.
 - SESSION 14 end: level 92, Frostfang cleared. Saved 70k gold, 670 Rime; Fittings 28/45, Cold Stores 34/45 at Fitter and 2 Icehouses. 2-3 more runs with take and fill, then buy Vault lift (Workshop, Adventuring) and try the Deepvault.
 - S15: Vault lift bought, Deepvault idles about 9 of 10. Handcart touching workshops feeds them all run
 - S15 END: beat the Hollow Gate at level 100, first try on idle. Handcart must touch the workshops (build X next to Handcart). Face workshops into a Storehouse (build Storehouse in front of X) or they seem to stop at about 12 made. Gate wards were 400 Relics, 40 Restored, 40 Lenses, 65000g. Turn Repeat off before a first clear. Left to try: Druid capstone, War drum Hard mode, Void Shards use unknown.
+- RUN 2 route that works: Job board first and take every job (they pay more XP than runs), Loot bucket then Sell all, Waymarkers, Practice dummy, Potion belt. Idle by about 45 minutes.
+- RUN 2 gear: the forge plus one ordered weapon (+1 damage) is what let Idle clear Thornwick Grove at level 32. Gloves of the Long Grudge and Ring of Spite are good.
+- RUN 2 next: build Old oak (40 Ore, 25 Timber) for the Druid, try the Old Ridge towers and pet house early, see the Hooded Pyromancer and the Trader (!), Card den needs 50 Heartwood and 10 Planks, so build the Sawmill.
+- RUN 2 warning: fight and idle only say The run is over, even when you died. Check the Job board or items. Only 16 actions per call.

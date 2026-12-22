@@ -3340,3 +3340,18 @@ The designer picked all six drafts. Numbers are in data/gold.json.
 - **For the designer:** how hard should the last dungeon be? He beat it first try on Idle, at
   level 100 with good gear, and never dropped below 192 of 257 Health. He wanted Idle to stop
   at the door so he'd have to walk in himself.
+
+## Biscuit's second game (2026-12-22)
+
+He starts from level 1 with his notebook and his own advice. First session: Thornwick Grove cleared
+at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came at 0.7 hours against 2.8.
+
+- **What knowing the game bought him:** the order. Job board, then the Loot bucket, then the
+  Waymarkers. He took every job before a run, which is most of the extra XP.
+- **Not a clean comparison.** His first game started on the smaller model and with a rougher tool,
+  and the game's been fixed since. Some of the gap is that.
+- **Same dull patch both times:** farming Greyvein Mine between unlocking Idle and unlocking Repeat.
+  Repeat costs 30 Heartwood and 10 Planks, so it can't come before the Grove. Left alone for now.
+- **Correction:** the tool only counted falls he looked at. 41 of the first game's 409 runs didn't
+  end in a clear, falls and Escape Scrolls together. The 29 falls written down before is too low.
+

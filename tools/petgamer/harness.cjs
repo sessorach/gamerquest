@@ -32,7 +32,11 @@ if (a0 !== 'serve') {
     spots: t => { const o = []; for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) o.push([x, y]); return o.sort((a, b) => (a[1] < 18) - (b[1] < 18)); }, pad: e => e.dataset.rgpad.includes(',') ? e.dataset.rgpad : (([w]) => `${e.dataset.rgpad % w},${Math.floor(e.dataset.rgpad / w)}`)(PT.D.ridge.maps.find(m => document.getElementById('modal').innerText.includes(m.name + ', level')).size), g: await import('./js/game.js'), a: await import('./js/auto.js'), r: await import('./js/render.js'), sc: await import('./js/scale.js'), t: await import('./js/town.js'), gear: await import('./js/gear.js'), sv: await import('./js/save.js'), b: await import('./js/buildings.js'), D: (await import('./js/data.js')).D }; });
 
   // What's on screen. Buttons are numbered so they can be pressed.
-  const look = () => p.evaluate(() => {
+  // How each run ends, for telling the pet and for counting falls.
+  await p.evaluate(() => { const was = GQ.G.onEnd; PT.ends = []; GQ.G.onEnd = k => { PT.ends.push(k); was(k); }; });
+  // A finished run wipes the screen before its results show, so wait for those before looking.
+  const settled = () => p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {});
+  const look = () => settled().then(lookNow), lookNow = () => p.evaluate(() => {
     const about = e => { const box = e.closest('.tal, .dungeon, .quest, .row, .upg, li, .lot, tr'), t = box && (box.querySelector('b, h3, h4')?.innerText || '').trim(); return t && !(e.innerText || '').includes(t) ? ` (${t.slice(0, 50)})` : ''; };
     const vis = e => e && !e.hidden && e.offsetParent !== null, clean = s => (s || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
     const M = document.getElementById('modal'), T = document.getElementById('title'), out = [];
@@ -79,7 +83,8 @@ if (a0 !== 'serve') {
   // Number the buttons again without counting it as the player having looked.
   const quiet = async () => { await p.evaluate(() => { PT.kept = [PT.lastText, PT.lastBar, PT.lots, PT.full, PT.shown, PT.logRun, PT.logLast, [...window.PTban]]; }); await look(); await p.evaluate(() => { [PT.lastText, PT.lastBar, PT.lots, PT.full, PT.shown, PT.logRun, PT.logLast, window.PTban] = PT.kept; }); };
   // Let the last turn finish playing out, so presses aren't lost on top of each other.
-  const settle = () => p.waitForFunction(() => performance.now() >= PT.r.anim.until, null, { timeout: 4000 }).catch(() => {});
+  // The game ignores keys during a screen wipe and queues them during a fight's playback, so wait for both.
+  const settle = () => p.waitForFunction(() => performance.now() >= PT.r.anim.until && !PT.r.wiping(), null, { timeout: 4000 }).catch(() => {});
   async function act(c) {
     const [verb, ...w] = c.trim().split(/\s+/), arg = w.join(' ');
     if (verb === 'look' || !verb) return '';
@@ -97,7 +102,10 @@ if (a0 !== 'serve') {
     if (verb === 'type') { await p.evaluate(() => document.querySelector('#modal input, #title input')?.focus()); await p.keyboard.press('Control+A'); await p.keyboard.type(arg.slice(0, 60)); return ''; }
     if (verb === 'choose') { const h = await p.evaluateHandle(n => PT.btns[n - 1], w[0]); try { await h.asElement().selectOption({ label: w.slice(1).join(' ') }, { timeout: 1500 }); } catch { return '!No such option.'; } await p.waitForTimeout(300); return ''; }
     if (verb === 'key') { if (!/^[A-Za-z0-9]{1,12}$/.test(arg)) return '!Bad key.'; const on = await p.evaluate(k => { const r = GQ.G.run, h = o => o && r.p.x === o.x && r.p.y === o.y; return k === 'Enter' && r && !r.over && (h(r.stairs) || h(r.portal)) ? r.floor : -1; }, arg);
+      // Potions and the scroll queue behind the last fight's playback, so give those a moment to happen.
+      const sig = () => { const r = GQ.G.run; return r ? JSON.stringify([r.pack, r.over]) : ''; }, was = /^[hmt]$/i.test(arg) && await p.evaluate(sig);
       await settle(); try { await p.keyboard.press(arg); } catch { return '!No such key.'; }
+      if (was) await p.waitForFunction(w => { const r = GQ.G.run; return (r ? JSON.stringify([r.pack, r.over]) : '') !== w; }, was, { timeout: 4000 }).catch(() => {});
       // The stairs: wait for the last fight to finish playing back, then for the new floor.
       const moved = () => p.waitForFunction(f => { const r = GQ.G.run; return !r || r.floor !== f || r.over && /Back to town/.test(document.getElementById('modal').innerText); }, on, { timeout: 2500 }).then(() => true, () => false);
       if (on >= 0) for (let i = 0; i < 3 && !await moved(); i++) await p.keyboard.press(arg); // the first press can go to skipping the last fight's playback
@@ -204,7 +212,7 @@ if (a0 !== 'serve') {
           r.fx = []; if (r.boonPick) r.boonPick = null;
           if (!idle && r.floor !== start) break;
         }
-        return r.over ? `The run is over: ${r.kills} kills in all.` : `You fight and explore. ${r.kills - k0} kills.${found()}`;
+        return r.over ? `${{ death: 'You fell, so the run is over', victory: 'Dungeon cleared! The run is over', escape: 'You read an Escape Scroll, so the run is over' }[PT.ends?.at(-1)] || 'The run is over'}: ${r.kills} kills in all.` : `You fight and explore. ${r.kills - k0} kills.${found()}`;
       }, verb);
       await p.keyboard.press('Shift'); await p.evaluate(() => dispatchEvent(new Event('resize')));
       await p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {}); return why;
@@ -252,7 +260,7 @@ if (a0 !== 'serve') {
       t = [...notes, await look()].join('\n'); await keep();
     } catch (e) { t = [...notes, 'The tool hiccuped: ' + String(e.message).slice(0, 150)].join('\n'); }
     const f = await facts().catch(() => null); if (f?.lv) lastLv = f.lv;
-    clock.falls = (clock.falls || 0) + ((t || '').match(/You fell\b/g) ? 1 : 0);
+    clock.falls = (clock.falls || 0) + await p.evaluate(() => { const n = (PT.ends || []).filter(k => k === 'death').length; PT.ends = []; return n; }).catch(() => 0);
     ranIdle ||= /(^|;)\s*idle\b/.test(c);
     const secs = await p.evaluate(() => { const v = PT.secs || 0; PT.secs = 0; return v; }).catch(() => 0), trips = f ? f.trips : tripsSeen; // plus time in town after each run
     clock.minutes += secs / 60 + (tripsSeen === null ? 0 : (trips - tripsSeen) * (ranIdle ? 0.1 : 1)); if (trips !== tripsSeen) { tripsSeen = trips; ranIdle = false; } fs.writeFileSync(clockFile, JSON.stringify({ minutes: Math.round(clock.minutes * 10) / 10, falls: clock.falls || 0 }) + '\n'); mark(f, clock.falls || 0);

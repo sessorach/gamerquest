@@ -174,6 +174,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The smith explains himself.** His page says what his item level goes by, and how ordering a rare compares with taking chances. "Next:" gives both prices.
+- **Tobin warns you about Idle.** The Waymarkers say what it won't do until you've got the Practice dummy and the Potion belt.
 - **Clearing the last dungeon means something.** The first time, the results card says what it took you, everyone in town has a line about it, and "Next:" points to the last talents and Hard mode. The game carries on after it.
 - **Repeat adds up the whole stretch.** Leave it running and the results card opens with the total: clears, gold, XP, supplies gained and used, and any workshop that's stopped.
 - **Fixed: Idle was getting the bonus for playing by hand**, 15% more supplies. Only runs you play yourself get it now.

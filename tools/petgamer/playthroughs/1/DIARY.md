@@ -142,5 +142,5 @@ Fittings and Cold Stores. About 155,000 tokens. Repeat was on for the first time
 - The Deepvault: cleared first try on Idle, and 31 of 33 runs in all.
 - Gate wards bought. The Hollow Gate, the last dungeon: cleared first try on Idle, never below 192 of 257 Health.
 
-Level 100, 28.2 hours in all, 409 runs, 29 falls. About 165,000 tokens, and 64,000 more to make
+Level 100, 28.2 hours in all, 409 runs, 29 falls that the tool counted (41 runs in all didn't end in a clear). About 165,000 tokens, and 64,000 more to make
 his scrapbook afterwards. That's the end of the first playthrough.
