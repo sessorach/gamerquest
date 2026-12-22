@@ -247,7 +247,10 @@ if (a0 !== 'serve') {
   // Firsts, for comparing one playthrough with another: each dungeon cleared, upgrade bought, class unlocked and tenth level, with when.
   const mileFile = path.join(path.dirname(saveFile), 'milestones.json'), miles = fs.existsSync(mileFile) ? JSON.parse(fs.readFileSync(mileFile, 'utf8')) : [], hit = new Set(miles.map(m => m.what));
   const mark = (f, falls) => { if (!f) return; const now = [...Object.keys(f.clears || {}).filter(k => f.clears[k] > 0).map(k => 'clear ' + k), ...(f.ups || []).map(k => 'upgrade ' + k), ...(f.cls || []).map(k => 'class ' + k), ...Array.from({ length: Math.floor((+f.lv || 0) / 10) }, (_, i) => 'level ' + (i + 1) * 10)].filter(k => !hit.has(k));
-    for (const what of now) { hit.add(what); miles.push({ what, hours: Math.round(clock.minutes / 6) / 10, runs: f.trips, level: +f.lv || +lastLv || null, falls }); } if (now.length) fs.writeFileSync(mileFile, '[\n' + miles.map(m => '  ' + JSON.stringify(m)).join(',\n') + '\n]\n'); };
+    for (const what of now) { hit.add(what); miles.push({ what, hours: Math.round(clock.minutes / 6) / 10, runs: f.trips, level: +f.lv || +lastLv || null, falls }); } if (now.length) fs.writeFileSync(mileFile, '[\n' + miles.map(m => '  ' + JSON.stringify(m)).join(',\n') + '\n]\n');
+    // The first clear of a dungeon and each new class also keep a copy of the save, to go back to (tools/replay.mjs, or play on from it).
+    const firsts = now.filter(k => /^(clear|class) /.test(k)), what = firsts.filter(k => k.startsWith('clear')).at(-1) || firsts.at(-1); if (!what || !fs.existsSync(saveFile)) return;
+    const dir = path.join(path.dirname(saveFile), 'saves'); fs.mkdirSync(dir, { recursive: true }); fs.copyFileSync(saveFile, path.join(dir, `${String(fs.readdirSync(dir).length + 1).padStart(2, '0')}-${what.replace(/ /g, '-')}.json`)); };
   let said = 0, lastLv = '?', n = 0, acts = 0, trips0 = (await facts())?.trips || 0; const save = t => fs.appendFileSync(file, t + '\n');
   const keep = async () => { const o = await p.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([k]) => k !== 'petgamer'))); fs.writeFileSync(saveFile + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(saveFile + '.tmp', saveFile); };
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));

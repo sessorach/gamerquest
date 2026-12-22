@@ -58,3 +58,8 @@ Level 86 to 100 in 103 runs, and the game's finished again. 24.6 hours to the Ho
 - Fell on floor 39 of 40 in the Deepvault, one floor short. "It made me sit up." It was the only fall since session 2.
 - Came back with eight Mana Potions and went ten out of ten.
 - The Hollow Gate, first try on Idle. "Great moment, and the stats line is a lovely touch."
+
+**After the second game.** The designer asked me to tell Biscuit he did a good job. He said:
+
+> "Thank you, that made my tail wag: saving the last boss for me is the best thing you could have added. I'll bring the
+> wolf, plenty of potions, and I fully expect to lose the first try."

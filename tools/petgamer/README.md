@@ -18,6 +18,7 @@ confusing moments. For balance numbers, use `tools/bot.mjs`.
 | `playtime.json` | Roughly how long a person would have taken, by the rules in `tools/career.py`. |
 | `milestones.json` | When he first did each thing: dungeons, upgrades, classes, every tenth level. |
 | `prompts/` | What he was told at the start of each session. |
+| `saves/` | A copy of his save at each first clear and each new class, to go back to. |
 | `scrapbook/` | Files Biscuit made himself: drawings, a review, advice for next time. Ask him for these when a playthrough ends. |
 | `archive.sh [keep-notes]` | Files a finished playthrough in `playthroughs/` and starts a new game, with his notebook if you say so. |
 | `compare.py` | Puts two playthroughs' milestones side by side. |
@@ -51,6 +52,23 @@ fish were cut to a quarter, to undo a bug that had been paying out too much.
 
 His clock counted Idle at a quarter of its real speed until session 13. Hours
 in earlier diary entries are too high. `milestones.json` has the right ones.
+
+## Going back to a point in a game
+
+`playthroughs/1/saves` has one save for the end of each session, and so does `playthroughs/2/saves`. They're named
+for the last dungeon he'd cleared. From the third game on there's one at every first clear and every new class.
+`milestones.json` says when each of those was, in hours, runs and level.
+
+- **Try a fight many times:** `node tools/replay.mjs tools/petgamer/playthroughs/2/saves/04-spire.json frostfang 87 40`
+  plays Frostfang Pass 40 times on Idle with that character at level 87, and says how often he clears it. It can
+  also try different numbers, abilities or classes. Run it with nothing after it for the options.
+- **Have him play on from there:** copy the file over `biscuit.save.json`, then start a session as usual. File the
+  game he's in the middle of first, or that save is gone.
+- **Ordinary builds:** `DUMP=path/name` with `tools/bot.mjs` in CAREER and PACE mode saves its characters as they reach each dungeon.
+
+A save has everything in town, the bags and the settings. It doesn't have the dungeon's layout, which is random every run, so a
+replay is the same character and not the same run. Every one of these is opened in `tests/browser/oldsaves.cjs`,
+so a change that breaks old saves shows up.
 
 ## What's real and what isn't
 
