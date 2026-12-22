@@ -261,10 +261,10 @@
             "name": "Battle Rhythm",
             "ranks": 3,
             "per": {
-              "manaOnHurt": 1
+              "rhythm": 1
             },
-            "desc": "+1 mana each time an attack hits you, per rank. Any class can spend it.",
-            "sum": "+{1} mana a hit total"
+            "desc": "Every other attack that hits you gives 1 more mana per rank. Any class can spend it.",
+            "sum": "+{1} mana total"
           },
           {
             "id": "sturdy",

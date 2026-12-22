@@ -214,7 +214,7 @@ from far away; the Ranger is steadier and has tools for keeping its
 distance.
 
 - **Passive.** Your hits do 15% more damage to enemies 3 or more tiles away.
-- **Aimed Shot** (L1, 3 mana). Shoot an enemy up to 6 tiles away for 150% weapon damage.
+- **Aimed Shot** (L1, 2 mana). Shoot an enemy up to 6 tiles away for 180% weapon damage. Armor and plate don't help them. (It was 3 mana and 150% until 2026-12-22.)
 - **Snare Trap** (L3, 3 mana, 3-turn cooldown). Set a trap on your tile. The first enemy to step on it takes 100% weapon damage and is Rooted for 3 turns. You can have 3 out at once.
 - **Volley** (L5, 5 mana, 6-turn cooldown). Arrows come down on an enemy up to 6 tiles away and everything in the 3x3 area around it, for 80% weapon damage each.
 - **Disengage** (L8, 3 mana, 10-turn cooldown). Jump up to 3 tiles away from the nearest enemy. Anything that was next to you is dazed for 1 turn.

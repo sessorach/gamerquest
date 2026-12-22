@@ -204,7 +204,7 @@
     "passiveText": "Your hits do 15% more damage to enemies 3 or more tiles away.",
     "role": "Kills things before they reach you, with aimed shots, traps and a jump back when they get close. Likes a bow, and a class that can take the hits that get through anyway.",
     "abilities": [
-      {"id": "aimed", "anim": "arrow", "name": "Aimed Shot", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 6, "power": 2, "ignoreArmor": true,
+      {"id": "aimed", "anim": "arrow", "name": "Aimed Shot", "level": 1, "mana": 2, "cooldown": 0, "shape": "line", "range": 6, "power": 1.8, "ignoreArmor": true,
         "desc": "Shoot an enemy up to {range} tiles away for {pct}% weapon damage. It finds the gaps in armor, so armor doesn't help them." },
       {"id": "snare", "name": "Snare Trap", "level": 10, "mana": 3, "cooldown": 3, "shape": "self", "power": 1, "trap": {"root": 3, "max": 3},
         "desc": "Set a trap on your tile. The first enemy to step on it takes {pct}% weapon damage and is Rooted for {trap.root} turns. You can have {trap.max} out at once." },

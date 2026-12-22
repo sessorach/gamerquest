@@ -39,4 +39,10 @@ ok(!D.dungeons.warren.trouble && !D.dungeons.cinderdeep.trouble, 'the early ones
   const count = id => { let t = 0; for (let k = 0; k < 6; k++) t += start(id).monsters.length; return t / 6; };
   const wolves = count('frostfang'), vault = count('deepvault'), spire = count('spire'); ok(wolves > spire * 1.8 && vault < spire * 0.8, `monsters on a first floor: Frostfang ${wolves.toFixed(0)}, Spire ${spire.toFixed(0)}, Deepvault ${vault.toFixed(0)}`);
   const L = 95, was = D.dungeons.deepvault.few; start('deepvault'); const big = g.foeFor('vaultguard', L); delete D.dungeons.deepvault.few; const small = g.foeFor('vaultguard', L); D.dungeons.deepvault.few = was; ok(big.hp > small.hp * 2 && big.xp === small.xp, `a Vault Guardian has ${big.hp} Health, not ${small.hp}`); }
+// Battle Rhythm: the Warrior's extra mana comes on every other hit, whether your Guard soaks it or not.
+{ const { r, m } = arena('bastion', 'knight', 1, 60); G.stats.dodge = 0; m.def.damage = [1, 1]; const per = G.stats.manaOnHurt, hit = () => { r.mana = 0; r.hp = 5000; m.stun = 0; g.wait(); return Math.floor(r.mana); };
+  const pts = G.save.talents.warrior.battlerhythm; ok(pts > 0 && G.stats.tal.rhythm === pts, `points in Battle Rhythm count (${pts} spent, ${G.stats.tal.rhythm} extra)`);
+  G.stats.tal.rhythm = 0; const plain = [hit(), hit(), hit()]; ok(plain.every(n => n === per), `a hit gives a Warrior ${per} mana without it (${plain})`);
+  G.stats.tal.rhythm = 3; r.rhythm = false; const four = [hit(), hit(), hit(), hit()]; ok(four.join() === [per + 3, per, per + 3, per].join(), `and ${four} with all three ranks`);
+  r.ward = 99; const soaked = [hit(), hit()]; ok(soaked.join() === [per + 3, per].join(), `the same when Guard takes it (${soaked})`); }
 console.log(bad ? `${bad} FAIL` : 'all ok'); process.exit(bad ? 1 : 0);

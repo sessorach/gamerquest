@@ -3438,4 +3438,9 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
   and that quietly shut the Ranger out. The Hollow Gate is the exception, and says so.
 - **What a clear pays doesn't change.** Swarm monsters pay a `share`, and a dungeon with `few` monsters pays more for each.
 - **Five levels over is the other way through.** Every wrong build we tried clears its wall 64-100% of the time five levels up.
-- **The Warrior is too good an engine,** still to be settled with the designer. Numbers are in BALANCE_BASELINE.md.
+- **Battle Rhythm trimmed.** The designer: the extra mana on hit "seems kinda busted". It adds to every other hit now, not all of them.
+  The passive stays at 2 mana a hit: getting swarmed is meant to refill a Warrior.
+- **The Warrior is still far ahead as an engine,** and it's the passive that does it. The Rogue and the Esotericist can't fill in for it in the late
+  dungeons (3-48% clears where the Warrior gets 58-72%). Still to be settled with the designer: lift those two (what I'd do), or
+  cut the passive to 1 mana a hit. Numbers are in BALANCE_BASELINE.md.
+- **The Ranger is the thrifty one,** as settled in 2026-12-06, so Aimed Shot costs 2 mana.

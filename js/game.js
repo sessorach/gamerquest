@@ -2015,6 +2015,12 @@ function monstersAct() {
 
 // What a ranged monster's attack is called: what you dodge, and what it does to you.
 const SHOT_WORDS = { arrow: ['arrow', 'shoots'], rock: ['stone', 'pelts'], magic: ['bolt', 'blasts'], fire: ['fire', 'scorches'] };
+// The Warrior's mana for being hit. Battle Rhythm adds to every other hit: on all of them, it kept your mana full by itself.
+function hitMana() {
+  const r = R(), more = tal().rhythm || 0;
+  if (more) r.rhythm = !r.rhythm;
+  gainMana(G.stats.manaOnHurt + (r.rhythm ? more : 0));
+}
 function monsterAttack(m, shot = false) {
   const r = R();
   if (chance(G.stats.dodge)) { log(`You dodge ${the(m)}'s ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][0] : 'attack'}.`, 'good'); emit(null, 'dodge', '#c8c0b0');
@@ -2038,7 +2044,7 @@ function monsterAttack(m, shot = false) {
     r.ward -= soak; dmg -= soak;
     emit(null, `guarded ${soak}`, '#bfe0ff');
     // A hit your Guard soaks still counts as a hit for the Warrior's mana.
-    if (!dmg) { gainMana(G.stats.manaOnHurt); log(`Your Guard soaks up ${the(m)}'s hit.`, 'good'); aura(); return; }
+    if (!dmg) { hitMana(); log(`Your Guard soaks up ${the(m)}'s hit.`, 'good'); aura(); return; }
   }
   // Mana Shield: mana soaks the hit first, 1 mana for every 'per' damage.
   const msPer = r.mshield?.per;
@@ -2061,7 +2067,7 @@ function monsterAttack(m, shot = false) {
   if (m.def.manaBurn && r.mana >= 1) { const b = Math.min(Math.floor(r.mana), m.def.manaBurn); r.mana -= b; emit(null, `-${b} mana`, '#7fa8ff'); }
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
   if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = guardOf(G.stats.wardOnHurt); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
-  gainMana(G.stats.manaOnHurt);
+  hitMana();
   aura();
   if (!shot && tal().retaliate && r.hp > 0) hurt(m, tal().retaliate, '#e8e0d0'); // Retaliate
   if (!shot && tal().burnOnHurt) ignite(m, { dmg: tal().burnOnHurt, turns: 3 }); // Heat Shield

@@ -846,13 +846,14 @@ the gear they had on leaving that dungeon (arriving, for the Gate). Biscuit's ar
 | dungeon | its trick | grinder (Iron Strike) | brawler (Cleave) | blaster (Pyromancer) | sniper (Mage) | archer (bow) | summoner |
 |---|---|---|---|---|---|---|---|
 | Ashen Bastion (62) | knights lose 65% of weapon damage to plate | **13%** | 63% | 100% | 100% | 100% | 50% |
-| Sallow Fen (72) | Cursed: healing does 70% less for 6 turns | 50% | 50% | **6%** | 75% | 100% | 100% |
-| Galecrown Spire (80) | casters blink 3-4 tiles off, every 5 turns | **13%** | **6%** | 94% | 88% | 100% | 88% |
-| Frostfang Pass (87) | packs of 7 small wolves, 1,650 kills a run | **25%** | 44% | 81% | **31%** | 100% | 88% |
-| The Deepvault (95) | 40% as many, 2.3x Health, heal 8% a turn | 44% | 63% | 88% | 94% | 63% | 44% |
-| The Hollow Gate (100) | some of each, by floor | **6%** | **31%** | 75% | 81% | 44% | 88% |
+| Sallow Fen (72) | Cursed: healing does 70% less for 6 turns | 63% | **25%** | **6%** | 75% | 100% | 100% |
+| Galecrown Spire (80) | casters blink 3-4 tiles off, every 5 turns | **25%** | **31%** | 94% | 88% | 100% | 88% |
+| Frostfang Pass (87) | packs of 7 small wolves, 1,650 kills a run | 44% | 38% | 81% | **31%** | 100% | 88% |
+| The Deepvault (95) | 40% as many, 2.3x Health, heal 8% a turn | 38% | 56% | 88% | 94% | 44% | 44% |
+| The Hollow Gate (100) | some of each, by floor | **0%** | **6%** | 75% | 81% | 81% | 88% |
 
-Before, the same builds cleared 63-100% nearly everywhere (Frostfang was the exception, at 13-88%). The archer and summoner use a
+The grinder, brawler and archer were measured again after Battle Rhythm was trimmed (below). At 16 runs, a number can be 10 to 12 points off.
+Before any of this, the same builds cleared 63-100% nearly everywhere (Frostfang was the exception, at 13-88%). The archer and summoner use a
 Warrior/Druid/Priest and a Mage/Druid/Priest until the Ranger and Necromancer are unlocked.
 
 - **Five levels up:** grinder 86% in the Bastion and 64% in the Spire, brawler 71% in the Spire, and 100% for blaster in the Fen, sniper and grinder in Frostfang, and
@@ -870,6 +871,7 @@ talents, 8 runs each, averaged over the builds that use them:
 | in the Warrior's place | Bastion | Spire | Deepvault |
 |---|---|---|---|
 | Warrior | 80% | 60% | 78% |
+| Warrior, after the Battle Rhythm trim (12 runs) | 72% | 60% | 58% |
 | Esotericist | 48% | 5% | 3% |
 | Paladin | 31% | 6% | 28% |
 | Rogue | 25% | 3% | 10% |
@@ -884,3 +886,19 @@ talents, 8 runs each, averaged over the builds that use them:
 
 The Priest is one good choice of several. The Warrior isn't: three of the five builds hardly use a Warrior ability, and still fall apart
 without the class, because its passive (mana when you're hit) pays for everyone else's.
+
+**Battle Rhythm (2026-12-22).** The designer: it "seems kinda busted". It was. Three ranks made every hit you took worth 5 mana. Per turn of fighting:
+
+| build | dungeon | mana spent | gained, on every hit | time spent full | gained, on every other hit | time spent full |
+|---|---|---|---|---|---|---|
+| grinder | Bastion | 2.2 | 3.5 | 56% | 2.4 | 36% |
+| brawler | Bastion | 2.6 | 3.4 | 42% | 2.3 | 17% |
+| grinder | Deepvault | 2.1 | 3.5 | 60% | 2.4 | 42% |
+| brawler | Deepvault | 3.1 | 3.6 | 31% | 2.6 | 9% |
+
+- In a crowd it could be far more: up to 10 mana a turn with three enemies next to you, and up to 18 with five or more, when the whole pool is 22 to 62.
+- **Every other hit** is what it does now. It's still worth the points: without it, the brawler goes from 43% to 7% in the Fen and 71% to 21% in the Deepvault (14 runs each).
+- **Only the first hit each turn** was the other idea. It hardly changed anything (still full 56-62% of the time as a grinder), because most turns you only get hit once. Every third hit worked too, but left 3 ranks worth 1 mana a hit.
+- Early on it makes little difference. Eight characters idling from the Warren to the end of the Underways took 21 runs each instead of 19.
+- The archer leaned on it, and fell to 13% in both the Deepvault and the Hollow Gate. That's why Aimed Shot costs 2 mana now. At 95 it does 114 for 2 mana, against 92 for 3 from Magic Missile, both with full talents. The Ranger is meant to be the thrifty one, but keep an eye on it: this build clears four of the six every time.
+- **The passive is where the strength is,** not the talent. The five Warrior builds, in the Bastion, Spire and Deepvault: 72/60/58% as they are, 38/30/28% with 1 mana a hit instead of 2, and 10/0/5% with none. Taking away the Warrior's extra Health and armor changes nothing.
