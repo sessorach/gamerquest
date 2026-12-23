@@ -6,9 +6,9 @@ what won't work - and let's draft up another dozen classes or so. We can figure
 out where to put the unlocks later on, have them ramp up in density over the
 course of the later game."
 
-**Built so far:** the Goose Herd, the Publican and the Cartographer (2026-12-23). Their
+**Built so far:** the Goose Herder, the Publican and the Cartographer (2026-12-23). Their
 sections are what we planned; how they came out is in
-[DESIGNER_NOTES.md](DESIGNER_NOTES.md#the-goose-herd-the-publican-and-the-cartographer-2026-12-23).
+[DESIGNER_NOTES.md](DESIGNER_NOTES.md#the-goose-herder-the-publican-and-the-cartographer-2026-12-23).
 
 The rest aren't. Numbers are guesses, apart from the
 [passives](#what-the-passives-are-worth), which the bots have tried.
@@ -34,7 +34,7 @@ a goose.
 |---|---|---|
 | **Angler**, both lists | Hooking an enemy and dragging it over to you. Nothing in the game moves an enemy yet, and his casters "get their packs served in a heap". Being paid mana for company makes it an engine that isn't the Warrior again. | One list had it as utility, with one kill in ten dropping a fish that heals. That's worth next to nothing as a passive, so it's a talent. |
 | **Tavern Cook** and **Publican** | A pot you stand next to, a round for you and your summons, and a big heal that leaves you wobbly. | "The meal you ate counts half again" is nothing at all on a trip without a meal, so it's a milestone. Ladle giving mana back is out, since making mana is for the engines. The passive's a new one: some of every hit goes on the tab. |
-| **Goose Wrangler** and **Goose Herd** | All of it. "It can't die, only get offended." | On Idle nobody's there to aim it, so Honk works by itself every few turns. |
+| **Goose Wrangler** and **Goose Herder** | All of it. "It can't die, only get offended." | On Idle nobody's there to aim it, so Honk works by itself every few turns. |
 | **Fletcher** | An engine for people who stand well back. The Warrior and the Rogue both want to be in the thick of it, and his Mage, Druid and Ranger made 84 mana in a whole trip. | Picking arrows up off the floor. Idle would wander off after them in the middle of a fight. |
 | **Hexbow** | "Your weapon shots use spell power if that's bigger." It's the fix for his staff Ranger, which did 0% one run and 13% the next. | It should go both ways, so a sword and a Magic Missile get along too. |
 | **Quartermaster** | Spending gold in a fight, and hired help. He had 200,000 gold "and nothing to want". | Damage for gold you're *holding* makes every purchase in town cost you damage. It takes a cut of what you find on the run instead. |
@@ -86,7 +86,7 @@ they'd turn up anyway when it's their class's turn.
 | Publican | Healer | Put it on the tab | Hilde | Biscuit, twice |
 | Beekeeper | Healer | The bees do the work | Maud Fairweather | us |
 | Lamplighter | Healer | A light saved up for when it gets dark | Agnes Wick | us |
-| Goose Herd | Utility | You have a goose | the goose | Biscuit, twice |
+| Goose Herder | Utility | You have a goose | the goose | Biscuit, twice |
 | Fieldhand | Utility | A scarecrow for a front line | Marla Tillwright | Biscuit |
 | Shepherd | Utility | Your summons go where you whistle | Wynn Gale | Biscuit |
 
@@ -324,7 +324,7 @@ The healer who makes you pay later. World of Warcraft's Brewmaster, behind a bar
 
 ### Utility
 
-#### Goose Herd
+#### Goose Herder
 
 - **Passive: You Have a Goose.** It can't be hurt, only offended. Every 3 turns it
   honks, and the nearest enemy turns round to argue with it and loses its turn.
@@ -408,7 +408,7 @@ passive's pulling its weight. Half a level either way is luck.
 | *The Ranger's, for comparison* | +1.1 |
 | Shepherd: one hit in six or seven doesn't land | +1.0 |
 | Paymaster: 15% more damage | +1.0 |
-| Goose Herd: a honk every 3 turns | +0.9 |
+| Goose Herder: a honk every 3 turns | +0.9 |
 | Angler: 2 mana when something comes up next to you | +0.8 |
 | *The Esotericist's, for comparison* | +0.8 |
 | *The Druid's, for comparison* | +0.4 |
@@ -459,7 +459,7 @@ With seven of the old ideas and these thirteen, there's enough to turn that roun
 | Sallow Fen | 3.1 | Necromancer, Angler | 1.6 hours |
 | Galecrown Spire | 4.6 | Esotericist, Stormcaller, Fieldhand, Cartographer | 1.2 hours |
 | Frostfang Pass | 3.7 | Ranger, Hexbow, Beastmaster | 1.2 hours |
-| The Deepvault | 8.0 | Mimic, Goose Herd, Gambler, Beekeeper, Ridge Captain, Lamplighter, Paymaster | 1.1 hours |
+| The Deepvault | 8.0 | Mimic, Goose Herder, Gambler, Beekeeper, Ridge Captain, Lamplighter, Paymaster | 1.1 hours |
 | The Hollow Gate, and on down the Delve | no end | Warlock, Fletcher, Shepherd, Hemomancer, Oracle, Bard | a ladder's worth each |
 
 - **The Deepvault stretch is the big one.** Saving up for the Gate wards is about 22
@@ -478,7 +478,7 @@ With seven of the old ideas and these thirteen, there's enough to turn that roun
 
 ## What to build first
 
-**The Goose Herd, the Publican and the Cartographer.** Both of Biscuit's lists had the
+**The Goose Herder, the Publican and the Cartographer.** Both of Biscuit's lists had the
 first two, and the Cartographer had the best passive of the lot in the role we're
 shortest of. That's a utility, a healer and an engine, and none of them need much
 that the game can't do already.

@@ -16,7 +16,7 @@ import { supplyOf, ingredientOf, supplyName, townTrip, townEffects, salvageBag }
 import { edge, shortWake } from './short.js';
 import { delveOf, delveStart, delveDungeon, nextDepth, depthOf, levelAt, landingAt, bossFloor, noteRun, paidTo, gearTo } from './delve.js';
 import { showTick, actMarks, actTurn, actRole, actHurt, actDown, actEnd, arenaTick } from './arena.js';
-import * as K from './kits.js'; // the Cartographer's map, the Publican's tab and the Goose Herd's goose
+import * as K from './kits.js'; // the Cartographer's map, the Publican's tab and the Goose Herder's goose
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
 export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];

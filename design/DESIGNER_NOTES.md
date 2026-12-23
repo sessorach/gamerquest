@@ -3665,11 +3665,11 @@ Designer: "I'd like to get some of Biscuit's ideas on what classes we could add 
 
 It's all in [CLASS_IDEAS.md](CLASS_IDEAS.md): what Biscuit came up with and what we'd use, thirteen drafts, which of the fifteen old ideas to keep, and a sketch of the unlocks. Nothing's built.
 
-## The Goose Herd, the Publican and the Cartographer (2026-12-23)
+## The Goose Herder, the Publican and the Cartographer (2026-12-23)
 
 Designer: "Build those three". They came out much like the drafts in [CLASS_IDEAS.md](CLASS_IDEAS.md). What changed on the way, and why:
 
-- **All three are taught at the Guild Hall,** spaced over the stretch where new classes used to dry up: the Publican after the Bastion, the Cartographer after the Spire, the Goose Herd after Frostfang.
+- **All three are taught at the Guild Hall,** spaced over the stretch where new classes used to dry up: the Publican after the Bastion, the Cartographer after the Spire, the Goose Herder after Frostfang.
   Each teacher wants something you'd be doing anyway (eat at the tavern, look in the corners), and it counts on Idle. Prices are set by what Biscuit had in his third game: 9,000 gold after the Fen, 14,000 after the Spire and 38,000 after Frostfang.
   They want something off the farm too, which he'd hardly touched.
 - **The goose comes from the chain letter.** The notice board has had a joke post about a goose for ages. After Frostfang it goes up and stays up, and it turns out it wasn't lying.

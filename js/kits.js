@@ -1,7 +1,7 @@
-// The three classes the Guild Hall teaches after the Apothecary: the Cartographer's map, the Publican's tab and the Goose Herd's goose.
+// The three classes the Guild Hall teaches after the Apothecary: the Cartographer's map, the Publican's tab and the Goose Herder's goose.
 // js/game.js calls these where a turn, a hit or a new floor needs them. Words and numbers are in data/classes.json and data/talents.json.
 // No DOM here. What they keep on the run: charted, finished, unmapped, terrain (Cartographer); tab, tabLeft, pot, wobble, lockin (Publican);
-// goose, gooseT, gooseTurns, flock, and goosed on a monster (Goose Herd).
+// goose, gooseT, gooseTurns, flock, and goosed on a monster (Goose Herder).
 import { G, DIRS, log, emit, shot, lunge, ring, cheb, walkable, monAt, allyAt, itemAt, onFoot, heal, hurt, healAbility, gainMana, daze, wake, strike, did,
   avgWeapon, stepToward, floorLvl, pileGold, findGear, gainGold, the, The } from './game.js';
 import { WALL, WATER } from './map.js';
@@ -149,7 +149,7 @@ export function potTurn() {
 // The capstone: with nobody left in sight, nobody remembers what you owed.
 export function forgetTab() { const r = G.run; if (tal().badDebt && r.tab?.length && !r.over && !r.monsters.some(inView)) { easeTab(1, 'Bad Debt'); emit(null, 'tab forgotten', ALE); } }
 
-// ---- the Goose Herd ----
+// ---- the Goose Herder ----
 
 const GOOSE = '#f4f0e0';
 // Bosses don't care, and nor does anyone with a part to play at the Showground.

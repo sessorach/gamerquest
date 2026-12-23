@@ -108,7 +108,7 @@
     "text": "Clear Frostfang Pass as a Cartographer, and see at least nine tenths of every floor on the way down.",
     "goal": { "type": "clear", "dungeon": "frostfang", "mapAll": true }, "reward": { "ability": "xmarks" } },
   "nuisance": { "name": "Public Nuisance", "source": "board", "needs": { "class": "gooseherd", "level": 20 },
-    "text": "Clear the Deepvault as a Goose Herd, with your goose wasting at least 200 of their turns.",
+    "text": "Clear the Deepvault as a Goose Herder, with your goose wasting at least 200 of their turns.",
     "goal": { "type": "clear", "dungeon": "deepvault", "gooseTurns": 200 }, "reward": { "ability": "restofthem" } },
   "warcap": { "name": "The Warrior's Capstone", "source": "folk", "needsUpgrade": "barracks3", "needs": { "class": "warrior" },
     "text": "Clear the Hollow Gate as a Warrior, without drinking a potion.",
@@ -149,7 +149,7 @@
   "mapcap": { "name": "The Cartographer's Capstone", "source": "folk", "needsUpgrade": "guildhall3", "needs": { "class": "cartographer" },
     "text": "Clear the Hollow Gate as a Cartographer, and finish off the Patron while it's marked by Here Be Monsters.",
     "goal": { "type": "clear", "dungeon": "gate", "bossMarked": true }, "reward": { "capstone": "cartographer", "xp": 3000 } },
-  "goosecap": { "name": "The Goose Herd's Capstone", "source": "folk", "needsUpgrade": "guildhall3", "needs": { "class": "gooseherd" },
-    "text": "Clear the Hollow Gate as a Goose Herd, having thrown the goose at the Patron at least once.",
+  "goosecap": { "name": "The Goose Herder's Capstone", "source": "folk", "needsUpgrade": "guildhall3", "needs": { "class": "gooseherd" },
+    "text": "Clear the Hollow Gate as a Goose Herder, having thrown the goose at the Patron at least once.",
     "goal": { "type": "clear", "dungeon": "gate", "bossThrown": true }, "reward": { "capstone": "gooseherd", "xp": 3000 } }
 }

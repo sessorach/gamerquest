@@ -1,4 +1,4 @@
-// The Guild Hall's three newer classes (js/kits.js): the Cartographer's map, the Publican's tab and the Goose Herd's goose.
+// The Guild Hall's three newer classes (js/kits.js): the Cartographer's map, the Publican's tab and the Goose Herder's goose.
 import * as g from '../../js/game.js';
 import * as K from '../../js/kits.js';
 import { autoStep, autoList } from '../../js/auto.js';
@@ -69,7 +69,7 @@ const idx = (r, x, y) => y * r.map.w + x;
 { const { r, foe } = start('publican', ['rounds'], { badDebt: 1 }); const m = foe(1, 0, { damage: [0, 0] }); r.tab = [{ n: 10, t: 5 }]; g.wait(); ok('Bad Debt waits for the last of them', K.tabOwed() > 0); r.monsters = []; g.wait(); ok('and then it is forgotten', K.tabOwed() === 0); }
 { const { s } = start('publican', ['rounds']); s.upgrades = [...new Set([...(s.upgrades || []), 'tavern'])]; s.meals = [{ id: 'stew', runs: 2 }]; const plain = mealEffects(s).xpFind; s.testTalents = true; ok('Well Fed: meals do half as much again', Math.abs(mealEffects(s).xpFind / plain - 1.5) < 0.01, `${plain} ${mealEffects(s).xpFind}`); }
 
-// ---- the Goose Herd ----
+// ---- the Goose Herder ----
 { const { r, foe } = start('gooseherd', ['honk']), m = foe(1, 0); let hits = 0, idle = 0; for (let i = 0; i < 12; i++) { const was = r.hp; g.wait(); if (r.hp < was) hits++; else idle++; } ok('one turn in two, the goose has it', idle === 6 && hits === 6, `${hits} ${idle}`); ok('and nips it', m.hp < 9999 && r.did.damage.Goose > 0); ok("and it's counted", r.gooseTurns === 6 && r.did.stopped.Goose > 0, String(r.gooseTurns)); }
 { const { r, foe } = start('gooseherd', ['honk']); foe(1, 0, { boss: true }); let hits = 0; for (let i = 0; i < 6; i++) { const was = r.hp; g.wait(); if (r.hp < was) hits++; } ok('a boss ignores it', hits === 6, String(hits)); }
 { const { r, use, foe } = start('gooseherd', ['honk']); foe(1, 0); foe(-1, 0); foe(0, 1); const far = foe(6, 0, { range: 0 }); r.gooseT = -99; use('honk'); ok('Honk keeps everything close busy', r.hp === 1000); ok('and they are not paying attention to you', r.monsters.filter(m => g.unaware(m)).length === 3); g.wait(); ok('for 2 turns', r.hp === 1000); g.wait(); ok('and no more', r.hp < 1000); }

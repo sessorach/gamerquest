@@ -153,7 +153,7 @@ these have been dropped since, and a newer order is in
 | Apothecary (built) | healer | Guild Hall | a Herbalist; drink 30 potions | 4,000 gold, 25 Contraband |
 | Publican (built) | healer | Guild Hall | clear the Ashen Bastion; eat 12 meals | 15,000 gold, 120 Steel, 30 Honey |
 | Cartographer (built) | engine | Guild Hall | clear Galecrown Spire; see nine tenths of 100 floors | 35,000 gold, 100 Stormglass, 12 Lenses |
-| Goose Herd (built) | utility | Guild Hall | clear Frostfang Pass; be found by a goose | 45,000 gold, 100 Rime, 60 Bread |
+| Goose Herder (built) | utility | Guild Hall | clear Frostfang Pass; be found by a goose | 45,000 gold, 100 Rime, 60 Bread |
 | Bard | utility | Tavern | 3 buildings next to the Tavern | 5,000 gold, 30 Contraband |
 | Beastmaster | utility | Kennel | clear Frostfang Pass | 8,000 gold, 40 Rime |
 | Alchemist | engine | Alchemy Lab | salvage 40 items | 6,000 gold, 30 Cinderstone |

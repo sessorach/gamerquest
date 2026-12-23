@@ -28,7 +28,7 @@ about 26–30 hours, most of it idling.
   found jobs, fishing spots and quest characters turn up on the way down.
 - **Classes:** 15 (Adventurer, Warrior, Mage, Priest, Druid, Rogue, Pyromancer,
   Paladin, Necromancer, Esotericist, Ranger, Apothecary, Publican, Cartographer,
-  Goose Herd). Each has 4 abilities
+  Goose Herder). Each has 4 abilities
   plus a quest ability, a passive, and a talent tree that ends in a capstone
   trial. Engine classes (Warrior, Rogue, Esotericist, Cartographer) are how you
   keep mana up.
@@ -182,7 +182,7 @@ full blow-by-blow is in the git history).
 - **Three new classes,** all taught at the Guild Hall. That makes fifteen.
   - **The Publican** puts half of every hit on a tab and pays it off over five turns. Hilde teaches it, after the Ashen Bastion, once you've eaten enough of her meals.
   - **The Cartographer** makes mana by seeing new ground, and can draw in the map through walls. Edda Quill teaches it, after Galecrown Spire, if you're the sort who checks the corners.
-  - **The Goose Herd** has a goose. It can't be hurt, and every other turn somebody has to deal with it instead of you. It turns up after Frostfang Pass, once you've answered that chain letter.
+  - **The Goose Herder** has a goose. It can't be hurt, and every other turn somebody has to deal with it instead of you. It turns up after Frostfang Pass, once you've answered that chain letter.
 - **Old Wenna's capstone trials** can be done in any order, and she only offers the ones for classes you've got.
 - **The guild's prices** have commas in them.
 - **Thirteen new classes, on paper.** Biscuit's ideas and ours, what would work and what wouldn't, and where they might unlock: [design/CLASS_IDEAS.md](design/CLASS_IDEAS.md). There's a goose.
