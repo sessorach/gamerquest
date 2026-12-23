@@ -1,8 +1,8 @@
 // How far down the Delve does each kind of build get on Idle, and what does it bring back?
 //
-//   node tools/delve.mjs [runs] [levels, like 50,70,100] [floors above your level to start from, 10]     BUILDS=grinder,blaster
+//   node tools/delve.mjs [runs] [levels, like 50,70,100] [levels under yours to start from, 10]     BUILDS=grinder,blaster
 //
-// Prints the floor each build falls on (lowest, middle, highest), and what a thousand turns pay next to Idling a dungeon of that level.
+// Prints the level each build falls at (lowest, middle, highest; there are data/delve.json's 'perLevel' floors to one), and what a thousand turns pay next to Idling a dungeon of that level.
 //
 //   node tools/delve.mjs pay [runs] [dungeon,dungeon,...]
 //
@@ -13,19 +13,20 @@ import { BUILDS, character } from './walls.mjs';
 import { idleRun } from './idlerun.mjs';
 import * as g from '../js/game.js';
 import { D } from '../js/data.js';
+import { levelAt } from '../js/delve.js';
 if (process.argv[2] === 'pay') { await pays(+process.argv[3] || 4, process.argv[4]?.split(',')); process.exit(); }
 const E = process.env, N = +process.argv[2] || 6, lvls = (process.argv[3] || '50,70,85,100').split(',').map(Number), up = +(process.argv[4] ?? 10), ids = E.BUILDS ? E.BUILDS.split(',') : Object.keys(BUILDS), order = Object.keys(D.dungeons);
 const mid = a => a.sort((x, y) => x - y)[a.length >> 1];
 const add = (t, r, s, was) => { t.turns += r.turn; t.xp += r.xp; t.gold += s.gold - was; t.gear += (r.delve?.sent.length || 0) + (r.kept?.length || r.bag.length); t.floors += r.floor; t.runs++; };
 const pay = t => { const k = 1000 / t.turns; return `${(t.floors * k).toFixed(1)} floors, ${Math.round(t.xp * k).toLocaleString('en')} XP, ${Math.round(t.gold * k)} gold, ${(t.gear * k).toFixed(1)} gear · ${Math.round(t.turns / t.runs)} turns a run`; };
 for (const L of lvls) {
-  const at = order.filter(d => D.dungeons[d].levels[0] <= L).at(-1), from = Math.max(1, Math.floor((L - up) / 10) * 10 + 1), D0 = () => ({ turns: 0, xp: 0, gold: 0, gear: 0, floors: 0, runs: 0 }), delve = D0(), dungeon = D0(), by = {}, src = {};
-  console.log(`\nLevel ${L}, from floor ${from}`);
+  const at = order.filter(d => D.dungeons[d].levels[0] <= L).at(-1), from = Math.max(0, Math.floor((L - up) / 10) * 10) * D.delve.perLevel + 1, D0 = () => ({ turns: 0, xp: 0, gold: 0, gear: 0, floors: 0, runs: 0 }), delve = D0(), dungeon = D0(), by = {}, src = {};
+  console.log(`\nLevel ${L}, from floor ${from}, which is level ${levelAt(from)}`);
   for (const id of ids) {
     const deep = [];
     for (let i = 0; i < N; i++) {
       const c = character(id, at, L, i % 4), s = c.s; s.delve = { best: 0, cleared: 0, ladder: from - 1, from, runs: 0, log: [] };
-      const was = s.gold, { r } = idleRun(s, 'delve', { potHp: '40', potMp: '20' }, { cap: 80000 }); deep.push(from + r.floor); add(delve, r, s, was); by[r.killer] = (by[r.killer] || 0) + 1; src[r.delve.src] = (src[r.delve.src] || 0) + 1;
+      const was = s.gold, { r } = idleRun(s, 'delve', { potHp: '40', potMp: '20' }, { cap: 80000 }); deep.push(levelAt(from + r.floor)); add(delve, r, s, was); by[r.killer] = (by[r.killer] || 0) + 1; src[r.delve.src] = (src[r.delve.src] || 0) + 1;
       if (!r.over) console.log(id, 'still going on floor', from + r.floor);
       if (i < 2 && !E.QUICK) { const c2 = character(id, at, L, i), w2 = c2.s.gold, o = idleRun(c2.s, at, { potHp: '40', potMp: '20' }).r; add(dungeon, o, c2.s, w2); }
     }
@@ -50,8 +51,8 @@ async function pays(n, only) {
         for (const b of mine) if (b.kind === 'hunt') { const k = Math.min(1, (r.hunt[b.uid] || 0) / b.count), rw = bountyReward(b); t.xp += k * rw.xp; t.gold += k * (rw.gold || 0); }
         sum(there, t);
       }
-      const v = character(id, d, L, i % 4).s; v.delve = { best: 0, cleared: 0, ladder: 999, from: lo, runs: 0, log: [] };
-      const w = v.gold, o = idleRun(v, 'delve', set, { until: r => r.floor > hi - lo }).r; if (o.hp > 0) { down++; sum(here, tot(o, v, w)); }
+      const v = character(id, d, L, i % 4).s; v.delve = { best: 0, cleared: 0, ladder: 999, from: (lo - 1) * D.delve.perLevel + 1, runs: 0, log: [] };
+      const w = v.gold, o = idleRun(v, 'delve', set, { until: r => r.floor >= (hi - lo + 1) * D.delve.perLevel }).r; if (o.hp > 0) { down++; sum(here, tot(o, v, w)); }
     }
     const per = (o, k) => o[k] * 1000 / o.t, line = o => ['xp', 'gold', 'gear', 'worth'].map(k => per(o, k) < 20 ? per(o, k).toFixed(1) : Math.round(per(o, k)).toLocaleString('en')).join(' / ');
     all[d] = ['xp', 'gold', 'gear', 'worth'].map(k => per(here, k) / per(there, k));

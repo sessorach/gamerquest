@@ -141,10 +141,17 @@ export function rerollAffix(item, i) {
   return LINES[a.stat] ? LINES[a.stat](v) : a.stat;
 }
 
+// A unique's stats: its own first, then its base's on top of them, so a unique jerkin has a jerkin's Health as well. (Until
+// 2026-12-23 its own replaced its base's, and a few of them came out with nothing a plain one didn't have.)
+export function uniqueStats(id, ilvl) {
+  const u = D.gear.uniques[id], out = statsAt(u.stats, ilvl);
+  for (const [k, v] of Object.entries(statsAt(D.gear.bases[u.base].stats, ilvl))) out[k] = Math.round(((out[k] || 0) + v) * 1000) / 1000;
+  return out;
+}
 export function makeUnique(id, ilvl) {
   const u = D.gear.uniques[id], b = D.gear.bases[u.base];
   return { uid: uid(), base: u.base, slot: b.slot, rarity: 'unique', unique: id, ilvl, name: u.name,
-    stats: statsAt({ ...(b.stats || {}), ...u.stats }, ilvl), affixes: [],
+    stats: uniqueStats(id, ilvl), affixes: [],
     // A unique's own damage wins (the Emberwood Staff hits like a real weapon, unlike other staves).
     damage: u.damage ? damageAt(u.damage, ilvl) : b.unarmedDamage ? unarmedDamage() : b.damage && damageAt(b.damage, ilvl) };
 }
@@ -171,7 +178,7 @@ const LINES = {
   farPct: v => `Your hits do ${pct(v)} more damage from 3 or more tiles away`,
   lifeLeech: v => `Your weapon hits heal you for ${pct(v)} of the damage`,
   thornsHit: v => `Anything that hits you up close takes ${v} damage`,
-  cleave: v => `${pct(v)} chance a weapon hit carries on into another enemy next to you, for half`,
+  cleave: v => `${v >= 1 ? 'Every weapon hit' : `${pct(v)} chance a weapon hit`} carries on into another enemy next to you, for half`,
   executePct: v => `Your hits do ${pct(v)} more damage to enemies under 30% Health`,
   freshPct: v => `Your hits do ${pct(v)} more damage to enemies that haven't been hurt yet`,
   rageLow: v => `Your hits do ${pct(v)} more damage while you're under half Health`,
@@ -182,6 +189,21 @@ const LINES = {
   guardOnKill: v => `Gain ${v} Guard each time you kill something`,
   burstOnKill: v => `Whatever you kill bursts, doing ${v} damage to everything next to it`,
   riposte: v => `When you dodge an attack up close, hit back for ${v}`,
+  bigPct: v => `Your hits do ${pct(v)} more damage to elites and bosses`,
+  duelPct: v => `Your hits do ${pct(v)} more damage while there's no more than one enemy next to you`,
+  crowdCut: v => `You take ${pct(v)} less damage for each enemy next to you after the first`,
+  dodgeCrit: () => 'When you dodge, your next hit is a critical one',
+  critBurn: v => `Your critical hits set enemies Burning for ${v} damage a turn`,
+  critSplash: v => `Your critical hits also hit everything next to the enemy, for ${pct(v)}`,
+  pierce: () => 'Your weapon hits go straight through armor and plate',
+  armorHit: v => `Your weapon hits do extra damage, ${pct(v)} of your armor`,
+  hitLeech: v => `Everything you hit, weapon or spell, heals you for ${pct(v)} of the damage`,
+  echo: v => `${pct(v)} chance a spell hits a second time`,
+  haste: v => `Your abilities come back ${v === 1 ? 'a turn' : `${v} turns`} sooner`,
+  lastFeet: v => `${v === 1 ? 'Once' : `${v} times`} a floor, a hit that would have killed you leaves you on 1 Health`,
+  floorHeal: v => `Taking the stairs heals you for another ${pct(v)} of your Health`,
+  overflow: v => `Healing past full Health becomes Guard, up to ${pct(v)} of your Health`,
+  flock: v => `Whatever you summon has ${pct(v)} more Health and hits ${pct(v)} harder`,
   goldFind: v => `+${pct(v)} gold found`, xpFind: v => `+${pct(v)} XP earned`, magicFind: v => `+${pct(v)} chance of magic or better gear`,
 };
 
@@ -205,16 +227,11 @@ export function fixOldGear(it) {
   // A unique always matches its entry in data/gear.json (the Emberwood Staff became a
   // hybrid on 2026-12-09: real weapon damage, and Spellblade).
   const u = it.unique && D.gear.uniques[it.unique];
-  if (u) { const b = D.gear.bases[u.base]; it.stats = statsAt({ ...(b.stats || {}), ...u.stats }, it.ilvl || 1);
+  if (u) { it.stats = uniqueStats(it.unique, it.ilvl || 1);
     if (u.damage) it.damage = damageAt(u.damage, it.ilvl || 1); return it; }
   const kill = D.gear.bases[it.base]?.stats?.manaOnKill;
   if (kill) { it.stats.manaOnKill = statAt('manaOnKill', kill, it.ilvl || 1); return it; }
   if (!OLD_REGEN.some(k => k in (it.stats || {}))) return it;
-  if (it.unique && D.gear.uniques[it.unique]) {
-    const u = D.gear.uniques[it.unique], b = D.gear.bases[u.base];
-    it.stats = statsAt({ ...(b.stats || {}), ...u.stats }, it.ilvl || 1);
-    return it;
-  }
   for (const k of OLD_REGEN) delete it.stats[k];
   const mind = D.gear.affixes.mind, had = (it.affixes || []).filter(id => !D.gear.affixes[id]).length;
   it.affixes = (it.affixes || []).filter(id => D.gear.affixes[id]);

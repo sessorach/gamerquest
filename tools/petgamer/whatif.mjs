@@ -6,7 +6,7 @@
 //                                  the save                  trained                        road to open  where to put it
 //
 // KEEP=1 keeps his own gear, stash, bar, talents and classes, and only trains the ones you name up to match. LADDER=60 opens the Delve with a ladder to
-// floor 60. PILE=60 is how many pieces of gear to put in the stash (24).
+// floor 60, which is level 30 (it goes in twenties). PILE=60 is how many pieces of gear to put in the stash (24).
 import fs from 'fs';
 const [src, trained, road, out] = process.argv.slice(2), HERE = new URL('.', import.meta.url).pathname, R = new URL('../..', import.meta.url).pathname;
 const { D } = await import(R + 'js/data.js'); await import(R + 'tools/walls.mjs');
@@ -24,6 +24,6 @@ if (gear.twoHanded(s.equip.weapon)) delete s.equip.offhand;
 }
 for (let i = 0; i < +(E.PILE || (keep ? 0 : 24)); i++) s.stash.push(gear.makeItem(Math.max(1, lvl - 1 - i % 5), i % 4 ? 'magic' : 'rare', 0, gear.equipSlots()[i % gear.equipSlots().length].replace('ring2', 'ring')));
 if (road && road !== '-') { const up = D.dungeons[road].way; if (!D.town.carpenter.upgrades[up]) throw new Error(`no road to ${road}`); if (!s.upgrades.includes(up)) s.upgrades.push(up); }
-if (E.LADDER) { const n = +E.LADDER; s.delve = { best: n, cleared: n, ladder: n, from: n + 1, runs: 0, log: [] }; }
+if (E.LADDER) { const n = +E.LADDER; s.delve = { v: 2, best: n, cleared: n, ladder: n, from: n + 1, runs: 0, log: [] }; }
 box['gamerquest-slot-1'] = typeof slot === 'string' ? JSON.stringify(s) : s; fs.writeFileSync(HERE + out, JSON.stringify(file));
 console.log(`level ${lvl}: ${want.join(', ')} at ${cl}, ${s.stash.length} pieces of gear to pick from. ${HERE + out}`);

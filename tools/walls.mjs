@@ -7,6 +7,7 @@
 // Every build is measured everywhere, even where a player couldn't have its classes yet: '*' marks those.
 // SET='monsters.crow.pack=5;dungeons.fen.tough=[1,1]' tries numbers without editing data/.
 // GEAR=8 is how many tries each slot gets at a good piece (higher is better gear). JSON=1 prints one JSON object.
+// UNIQ=3 swaps in the three uniques that do the most for the build, at the same item level, and UNIQ=3r three that do it any good, by luck; ILVL=5 makes all of its gear that much better or (-5) worse.
 // FIRST=priest spends that class's talent points before the others. The builds put their damage first, and that hid how strong a deep Priest is.
 import fs from 'fs';
 const R = new URL('..', import.meta.url).pathname, E = process.env;
@@ -58,12 +59,13 @@ export function character(id, dungeon, lvl, n = 0) {
   s.upgrades.push(...order.slice(0, order.indexOf(dungeon) + 1).map(d => D.dungeons[d].way).filter(Boolean)); // and the roads there, or the late dungeons don't count as open
   for (const c of classes) s.xp[c] = g.classXpFor ? g.classXpFor(c, Math.max(1, lvl - 6)) : g.xpFor(lvl - 6);
   s.bar = [...(early && b.barEarly || b.bar)]; s.autoAbilities = [...s.bar];
+  const ilvl = Math.max(1, lvl - 3 + +(E.ILVL || 0));
   seed = 1000 + 7919 * n; Math.random = rolled;
   const worth = it => Object.entries(gear.itemStats ? gear.itemStats(it) : it.stats || {}).reduce((t, [k, v]) => t + (b.want[k] || 0) * v, 0) + (it.damage ? (it.damage[0] + it.damage[1]) / 2 * (b.want.damage / 3) : 0);
   for (const slot of gear.equipSlots()) {
     if (slot === 'offhand' && !b.offhand) continue; // most of these are two-handed builds
     let best = null; const bases = slot === 'weapon' ? b.weapon : slot === 'offhand' ? b.offhand : null, kind = slot === 'ring2' ? 'ring' : slot === 'offhand' && !['buckler', 'tome'].includes(b.offhand[0]) ? 'weapon' : slot;
-    for (let i = 0; i < +(E.GEAR || 8); i++) { let it; do it = gear.makeItem(Math.max(1, lvl - 3), 'magic', 0, kind); while (bases && !bases.includes(it.base)); if (it.rarity !== 'unique' && (!best || worth(it) > worth(best))) best = it; }
+    for (let i = 0; i < +(E.GEAR || 8); i++) { let it; do it = gear.makeItem(ilvl, 'magic', 0, kind); while (bases && !bases.includes(it.base)); if (it.rarity !== 'unique' && (!best || worth(it) > worth(best))) best = it; }
     if (best) s.equip[slot] = best;
   }
   Math.random = real;
@@ -71,6 +73,16 @@ export function character(id, dungeon, lvl, n = 0) {
   const spend = (tree, cap) => { const want = (plan[tree] || '').split(' ').filter(Boolean); for (let more = true; more && T.spentIn(s, tree) < cap;) { more = false; for (const t of [...want, ...T.tiersOf(tree).flat().filter(x => !x.milestone).map(x => x.id)]) if (T.canAdd(s, tree, t, total)) { T.addPoint(s, tree, t); more = true; break; } } };
   for (const tree of Object.keys(plan).sort((x, y) => (y === E.FIRST) - (x === E.FIRST))) if (classes.includes(tree)) spend(tree, b.points[tree]);
   spend('adventurer', 33);
+  for (let i = 0; i < (parseInt(E.UNIQ) || 0); i++) {
+    const w = g.gearWorth(s), held = Object.values(s.equip).map(x => x?.unique), reach = x => D.gear.bases[x.base].range || 0, wp = s.equip.weapon; let best = null;
+    for (const [id, u] of Object.entries(D.gear.uniques)) {
+      if (u.noDrop || held.includes(id) || (u.minIlvl || 0) > ilvl) continue;
+      const it = gear.makeUnique(id, ilvl), sl = it.slot === 'ring' ? (s.equip.ring.unique ? 'ring2' : 'ring') : it.slot; // it keeps to the build's own kind of weapon
+      if (s.equip[sl]?.unique || !s.equip[sl] || it.slot === 'weapon' && (gear.twoHanded(it) !== gear.twoHanded(wp) || reach(it) !== reach(wp) || (it.base === 'staff') !== (wp.base === 'staff')) || it.slot === 'offhand' && !!it.damage !== !!s.equip.offhand.damage) continue;
+      const gain = w.gain(it, sl); if (gain <= 0) continue; const rank = /r/.test(E.UNIQ) ? rolled() : gain; if (rank > (best?.rank || 0)) best = { it, sl, rank };
+    }
+    if (best) s.equip[best.sl] = best.it;
+  }
   return { s, late: !can && !early, early };
 }
 

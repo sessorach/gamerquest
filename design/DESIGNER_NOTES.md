@@ -3560,4 +3560,21 @@ And his second go, with builds he'd never tried (levels 73 and 100, 30 trips, 8 
 - **One class on its own doesn't work,** and shouldn't. A Paladin got one floor, a Ranger four.
 - **A test that crashes counts as a failure now.** The runner only looked for the word FAIL, so two unit tests had been stopping partway and passing. Fixing that turned up
   elites in the Deepvault coming back from a mid-run save with twice their Health.
-- **Still open: uniques that lose to a good rare.** He found three past floor 100 and none was worth equipping. "A unique that loses 20 Health is not the thrill I wanted."
+- **Uniques that lose to a good rare.** He found three past floor 100 and none was worth equipping. "A unique that loses 20 Health is not the thrill I wanted." Reworked, below.
+
+## Uniques worth equipping, and the Delve as a slog (2026-12-23)
+
+Designer: "Rework uniques, I trust Biscuit's take on this." And on the Delve: "I want the delves to feel like a sort of 'epic slog'... you can push as high a level as
+possible and earn higher level gear that way."
+
+- **A unique does something no other gear does.** All 63 kept their name, kind and joke, and got a power: the Patron's Crown takes a turn off every cooldown, Gravel Choir always carries on
+  into the next one, Cobbler's Last Hope leaves you on 1 Health once a floor, Ram's Brow hits with your armor. The power comes first on the tooltip.
+- **They're as good as a rare before you count that.** They were losing because their stats replaced the plain item's instead of adding to it. The ones you already own get the new stats.
+- **No mana regen on them.** That's still for the engine classes and staves.
+- **The ▲ counts powers now,** so do the Valet and Sell all, or they'd have thrown out the best things you own.
+- **The Delve's a level every two floors, on bigger floors, with a boss every five.** The question was bigger floors or slower levels, and a slog wants both. A level takes three times as long
+  as it did, and a trip's about 12 minutes on Idle.
+- **Landings stay ten floors apart.** With one at every boss, a fall would hardly cost anything.
+- **Gear goes up to ten levels over yours,** from five. It still stops, because gear 15 levels over walks through the dungeons that are meant to stop you. At level 100 it doesn't.
+- **A boss's own unique drops at the level you met it.** That's the thing only the Delve gives: the one you liked at level 20, at level 90.
+- **Biscuit hasn't been down the new one yet.** The bots have.

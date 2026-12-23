@@ -61,7 +61,7 @@ His second go, after those changes: two games (levels 73 and 100), 30 trips, 8 s
 | 6,441 XP from one trip, 92,587 from the next | Fix, done | He didn't complain, but it was a bug: bosses and elites paid up to 30 times too much. |
 | "No end card told me what a landing had given" | Fix, done | It has a line of its own. |
 | "Show what stopped each set on How deep" | Fix, done | It's under each build. |
-| "A unique that loses 20 Health is not the thrill I wanted" | Think about | Three uniques past floor 100, and his level 80 rares beat them all. It's the same in the dungeons. |
+| "A unique that loses 20 Health is not the thrill I wanted" | Fix, done | He was right. Uniques were missing the stats a plain item has. All 63 are reworked, each with a power of its own. |
 | "Something to spend 53,000 gold on that helps down there" | Think about | The deeper ladder's the only thing so far. |
 | "Setting up one build is about a dozen clicks" | Ignore | That's what the build ledger's for. |
 | "Solo at 100 is just not a thing down here" | Nothing | One class on its own got one floor, and another got four. |

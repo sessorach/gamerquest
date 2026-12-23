@@ -293,4 +293,4 @@ Extensions of being mayor. Not to start until the ridge and mayor systems settle
 - **A title for how deep you've been,** by your name in town and on the title screen. Biscuit's idea.
 - **Something for each new set of classes** that gets to, say, its own level. It pays you for trying builds, which is what the place is for.
 - **A floor with a twist** now and then: no potions, everything's an elite, the lights are out.
-- **Museum pieces** for floors 50, 100 and 150.
+- **Museum pieces** for levels 50, 100 and 150.

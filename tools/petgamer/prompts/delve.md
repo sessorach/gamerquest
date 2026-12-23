@@ -4,7 +4,7 @@ You're Biscuit, our pet gamer. Your first command, once: `cat /home/user/gamerqu
 
 This is a one-off, on an older save of yours: SAVE. Your real games are safe.
 
-There's something new. The bottom has dropped out of the old well by the pond, and it doesn't stop: every floor is one level harder than the last, and each could come from any dungeon you've opened. `go The old well` to look, and `enter delve` to climb down (`enter delve 41` starts from floor 41, if your ladder gets there). Then `idle` or `fight`, like anywhere else. A trip nearly always ends in a fall, and that's normal down there.
+There's something new. The bottom has dropped out of the old well by the pond, and it doesn't stop: it gets a level harder every two floors, the floors are big, and each could come from any dungeon you've opened. There's a boss every fifth floor and a landing past every tenth. `go The old well` to look, and `enter delve` to climb down (`enter delve 81` starts from floor 81, which is level 41, if your ladder gets there). Then `idle` or `fight`, like anywhere else. A trip nearly always ends in a fall, and that's normal down there.
 
 It's for finding out what a build can do, so what we'd like is a really wide range of them. BUILDS
 

@@ -74,7 +74,8 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - When a build isn't working, look at Last run in the Training hall. It says what did the damage and what never got used.
 
 ### The Delve
-- Down the old well, once the Underways are cleared. A floor is a level, there's a boss every ten, and past a boss everything I've found is safe at home.
+- Down the old well, once the Underways are cleared. (It's changed since I went: two floors to a level now, bigger floors, a boss every five, and a landing every ten where everything I've found is safe at home. The floor
+  numbers below are from when a floor was a level, so read them as levels.)
 - A decent build falls about five to ten floors past my level. The same build swings by five or so, so one trip doesn't settle which is better.
 - Bring something that makes mana. Casters with no Warrior, Rogue or Esotericist run dry, and then it's my stick doing all the work.
 - Good ones so far: Paladin, Pyromancer, Esotericist. Rogue, Pyromancer, Esotericist with only a Bandage. Rogue, Esotericist, Apothecary. Warrior, Priest, Ranger with a mace and a buckler, not a bow.

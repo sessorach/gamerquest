@@ -179,6 +179,12 @@ export function loadSave(n = slot) {
         for (const d of Object.values(D.dungeons || {})) if (d.way && d.requires && m.clears?.[d.requires] > 0 && !m.upgrades.includes(d.way)) m.upgrades.push(d.way);
         m.roads = 1;
       }
+      // The Delve went from a level a floor to two floors a level (2026-12-23). How deep you've been is worth the same level it was.
+      if (m.delve && !m.delve.v) {
+        const d = m.delve, end = n => 2 * n, start = n => 2 * (n || 1) - 1; m.delve = { ...d, v: 2, best: end(d.best || 0), cleared: end(d.cleared || 0), ladder: end(d.ladder || 0), from: start(d.from),
+          log: (d.log || []).map(e => ({ ...e, floor: end(e.floor), from: start(e.from), ...(e.sum ? { sum: end(e.sum) } : {}) })) };
+        const r = m.run?.delve; if (r) { const n = r.from + m.run.floor; r.from = (n % 10 ? start(n) : end(n)) - m.run.floor; r.was = end(r.was || 0); for (const p of r.prizes || []) p.n = end(p.n); }
+      }
       delete m.testTalents; // the old testing switch for a full pool of talent points; extra points spent are trimmed when the town loads
       // Quest items used to be kept in the save; one brought home means its quest is finished.
       if (s.qitems?.notebook && m.quests.scholar === 'active') m.quests = { ...m.quests, scholar: 'ready' };
@@ -196,7 +202,7 @@ export function loadSave(n = slot) {
       }
       // Gear that regenerated mana becomes max-mana gear (see fixOldGear).
       const r = m.run;
-      const gear = [...Object.values(m.equip || {}), ...(m.stash || []), ...(m.smith?.stock || []), m.smithLast,
+      const gear = [...Object.values(m.equip || {}), ...(m.stash || []), ...(m.vault || []), ...(m.smith?.stock || []), m.smithLast,
         ...(r ? [...Object.values(r.equip || {}), ...Object.values(r.startEquip || {}), ...(r.bag || []), ...(r.items || []).map(i => i.gear)] : [])].filter(Boolean);
       if ((s.levelCap || 40) !== LEVEL_CAP) {
         for (const it of new Set(gear)) if (it.ilvl) it.ilvl = stretchLevel(it.ilvl);

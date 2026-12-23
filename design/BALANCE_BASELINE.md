@@ -1065,43 +1065,64 @@ Short Memory at tier 2, as it was, and at tier 6, as it is. 6 runs each, 12 poin
 | Esotericist, Warrior, Priest | 83% to 67% | 17% to 33% | 33% to 50% | 100% to 83% |
 | Mage, Esotericist, Priest | 100% to 100% | 67% to 50% | 67% to 83% | 100% to 100% |
 
+## Uniques (2026-12-23)
+
+How often the ten builds clear two late dungeons in good rares, and with uniques in place of some of them (`UNIQ=3 node tools/walls.mjs 2 bastion,gate`; `UNIQ=3r` is
+three random ones the build has a use for):
+
+| gear | Ashen Bastion | Hollow Gate |
+|---|---|---|
+| good rares | 65% | 45% |
+| one unique, whichever turned up | 80% | 60% |
+| three, whichever turned up | 80% | 60% |
+| the best three there are for the build | 100% | 65% |
+| rares six levels better | 90% | 40% |
+
+- **They used to lose because of a bug as much as their numbers.** A unique's stats replaced what a plain item of its kind has, where a rare's go on top. They go on top now.
+- Each has about a rare's worth of bonuses and a power of its own. tests/unit/uniqpowers.mjs checks both, and that every build has one worth having in every slot.
+- The first try was too strong: three of them cleared nearly everything. Health on them came down by a quarter, and Ram's Brow by more.
+- The builds the Hollow Gate's meant to stop still get stopped with the best three.
+
 ## The Delve (2026-12-23)
 
-How deep each build falls on Idle, starting from a landing a bit under its own level. One trip each at level 50, two at 75 and 100
-(`QUICK=1 node tools/delve.mjs 2 75`), so give or take five:
+Measured again after it went to two floors a level, bigger floors and a boss every five. The level each build falls at on Idle, starting from the ladder ten or so
+levels under its own: the lowest, middle and highest of three trips (`QUICK=1 node tools/delve.mjs 3 50,75,100`).
 
 | build | level 50, from 41 | level 75, from 61 | level 100, from 91 |
 |---|---|---|---|
-| grinder | 67 | 76 and 82 | 100 and 102 |
-| brawler | 58 | 77 and 80 | 98 and 105 |
-| blaster | 64 | 80 | 104 and 109 |
-| sniper | 61 | 80 | 100 and 107 |
-| archer | 60 | 80 and 82 | 100 and 102 |
-| shield | 60 | 80 and 88 | 102 and 108 |
-| knives | 52 | 75 and 80 | 100 and 105 |
-| nightblade | 58 | 83 and 90 | 110 |
-| scholar | 66 | 85 and 90 | 109 and 110 |
-| summoner | 50 | 74 and 76 | 103 and 107 |
-| **average** | 60 | 81 | 105 |
+| grinder | 55 58 60 | 73 75 80 | 94 100 102 |
+| brawler | 61 62 65 | 69 70 75 | 100 100 104 |
+| blaster | 58 60 62 | 73 75 76 | 100 102 104 |
+| sniper | 55 56 57 | 76 78 79 | 98 100 100 |
+| archer | 58 67 68 | 80 81 82 | 98 98 101 |
+| shield | 66 68 68 | 83 83 83 | 100 100 102 |
+| knives | 58 59 60 | 68 75 85 | 98 98 103 |
+| nightblade | 65 68 70 | 80 80 83 | 108 110 113 |
+| scholar | 69 73 73 | 80 83 86 | 98 102 103 |
+| summoner | 49 50 50 | 76 77 77 | 98 101 103 |
+| **average of the middles** | 62 | 78 | 101 |
 
-What it pays for the same time, as a share of the dungeon of that level with its jobs handed in every run (`node tools/delve.mjs pay`, four builds, one trip
+A trip's 10,000 or so turns at 50 and 75, 5,000 to 7,000 at 100, against 2,000 to 3,600 before and 6,000 to 7,000 for clearing a late dungeon. About 260 turns a floor.
+
+What it pays for the same time, as a share of the dungeon of that level with its jobs handed in every run (`node tools/delve.mjs pay 2`, four builds, two trips
 each, so give or take a fifth). The aim's two thirds:
 
 | levels of | XP | gold | gear |
 |---|---|---|---|
-| Greyvein Mine | 40% | 58% | 44% |
-| Thornwick Grove | 97% | 61% | 76% |
-| Underways | 63% | 65% | 94% |
-| Cinderdeep | 53% | 64% | 64% |
-| Ashen Bastion | 64% | 69% | 92% |
-| Sallow Fen | 81% | 66% | 64% |
-| Galecrown Spire | 76% | 57% | 82% |
-| Frostfang | 99% | 66% | 60% |
-| Deepvault | 94% | 77% | 116% |
-| Hollow Gate | 64% | 56% | 71% |
-| **average** | 73% | 64% | 76% |
+| Greyvein Mine | 43% | 55% | 50% |
+| Thornwick Grove | 122% | 75% | 58% |
+| Underways | 56% | 63% | 82% |
+| Cinderdeep | 66% | 66% | 48% |
+| Ashen Bastion | 66% | 77% | 89% |
+| Sallow Fen | 67% | 70% | 48% |
+| Galecrown Spire | 65% | 66% | 65% |
+| Frostfang | 70% | 71% | 46% |
+| Deepvault | 106% | 83% | 107% |
+| Hollow Gate | 74% | 61% | 49% |
+| **average** | 73% | 69% | 64% |
 
 - Gear includes the rare waiting at each landing the first time, so it settles lower than that.
+- Uniques come to 1.8 for every 10,000 turns, and 2.0 in the dungeons, with a boss's own at 10%. It went to 8% after.
 - **The first version of these tables was wrong.** The bots didn't have the roads to the last six dungeons, so they were only ever dealt floors from the first
   six, and the late dungeons they were compared to had no jobs on the board. tools/walls.mjs builds the roads now, and a test checks it.
 - **A boss used to pay up to 30 times what it should in XP,** and so did the elites. What drops is thinned out down there, the XP was raised to make up for it, and
@@ -1109,7 +1130,8 @@ each, so give or take a fifth). The aim's two thirds:
 - **XP goes by the floor's depth now, not by which dungeon it's from.** Each dungeon has its own XP rate so the whole game levels smoothly, and those rates made one
   floor pay six times another at the same depth. `even` in data/delve.json takes them out.
 
-Why gear stops five levels over yours: the Ashen Bastion at level 56, three runs each, with gear three levels under you, and with gear twelve over, the kind a deep trip used to bring home.
+Why gear stops ten levels over yours, and doesn't go on forever: the Ashen Bastion at level 56, three runs each, with gear three levels under you, and with gear twelve over, the kind a deep trip
+used to bring home. (With gear six levels better, the ten builds went from clearing it 65% of the time to 90%, and the Hollow Gate from 45% to 40%, which is to say no different.)
 
 | build | usual gear | 15 levels better |
 |---|---|---|

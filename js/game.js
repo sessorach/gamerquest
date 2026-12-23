@@ -14,7 +14,7 @@ import { P, floorLevel, damageAt, armorCut, SPOT_OF } from './scale.js';
 import { roll as fishRoll, record as fishRecord, rodMods } from './fishing.js';
 import { supplyOf, ingredientOf, supplyName, townTrip, townEffects, salvageBag } from './buildings.js';
 import { edge, shortWake } from './short.js';
-import { delveOf, delveStart, delveDungeon, nextDepth, depthOf, bossFloor, noteRun, paidTo } from './delve.js';
+import { delveOf, delveStart, delveDungeon, nextDepth, depthOf, levelAt, landingAt, bossFloor, noteRun, paidTo, gearTo } from './delve.js';
 import { showTick, actMarks, actTurn, actRole, actHurt, actDown, actEnd, arenaTick } from './arena.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
@@ -89,6 +89,7 @@ export function barAbilities(s, st) {
   return s.bar.map(id => id && st.abilities.find(a => a.id === id) || null);
 }
 
+const GEAR_ONLY = new Set(['healOnKill', 'freshPct', 'echo']); // names a talent and a unique both use, for different things
 export function computeStats(s) {
   const t = D.tuning;
   const weapon = s.equip?.weapon || { damage: unarmedDamage() }; // bare hands
@@ -138,6 +139,7 @@ export function computeStats(s) {
   // ability, and the rest are read where they act (G.stats.tal).
   const tal = st.tal = talentEffects(s);
   for (const [k, v] of Object.entries(tal)) {
+    if (GEAR_ONLY.has(k)) continue; // the talent's read from tal, and the unique's power is its own thing
     if (k === 'armor') armor += v;
     else if (k === 'damage') st.dmg = [st.dmg[0] + v, st.dmg[1] + v];
     else if (typeof st[k] === 'number' && k !== 'range') st[k] += v;
@@ -146,6 +148,7 @@ export function computeStats(s) {
     // Bandage grows with character level, like the monsters it's patching you up after.
     if (a.id === 'bandage') a.heal = Math.round(a.heal * P(charL));
     talentAbility(a, tal);
+    if (st.haste && a.cooldown) a.cooldown = Math.max(1, a.cooldown - st.haste);
     if (a.healPct) a.heal = Math.round(st.maxHp * a.healPct / 100); // Lay on Hands: a share of your max Health
     a.desc = abilityDesc(a);
   }
@@ -258,7 +261,7 @@ export const The = m => m.def.elite ? m.def.name : `The ${m.def.name}`;
 const A = m => { const s = an(m.def.name); return s[0].toUpperCase() + s.slice(1); };
 const tal = () => G.stats.tal;
 // Gear found on a run, with the Treasure Hunter and Keen Eye talents applied.
-export const floorLvl = () => R().delve ? depthOf(R()) : floorLevel(R().dungeon, R().floor);
+export const floorLvl = () => R().delve ? levelAt(depthOf(R())) : floorLevel(R().dungeon, R().floor);
 // Whose monsters, supplies and strays these are: the dungeon you're in, or in the Delve the one this floor's built like.
 const homeOf = r => r.delve?.src || r.dungeonId;
 // Hard (the war drum): monsters keep their level (and their XP and loot), but every floor
@@ -283,7 +286,7 @@ export function foeFor(id, lvl, r = G.run, plain = false) {
 // How much of an ordinary monster this one counts for when it pays out (XP, supplies, drops). One of a
 // big swarm has a small 'share', and one of a few giants a large one, so a run pays the same either way.
 export const shareOf = (def, d) => (def.share ?? 1) * (!def.boss && !def.elite && d?.few ? 1 / d.few.count : 1);
-const findGear = (ilvl, minRarity) => makeItem(Math.min(ilvl, G.run?.delve ? paidTo(G.save) : ilvl) + (tal().ilvl || 0), minRarity, (tal().luck || 0) + (G.stats.magicFind || 0), null, G.stats.rareFind || 0);
+const findGear = (ilvl, minRarity) => makeItem(Math.min(ilvl, G.run?.delve ? gearTo(G.save) : ilvl) + (tal().ilvl || 0), minRarity, (tal().luck || 0) + (G.stats.magicFind || 0), null, G.stats.rareFind || 0);
 export const needsDir = a => ['melee', 'line', 'charge', 'ball', 'blink', 'pierce', 'step'].includes(a.shape);
 
 // Visual feedback for the UI to animate: floating text and hit flashes on a
@@ -945,16 +948,27 @@ export function rollWeapon(st, hand) {
 // Staying up and hitting hard both count for less the more of them you've got, and damage counts for whatever's on your bar:
 // your weapon, your spells, or some of each. The weights come from a few thousand Idle runs (BALANCE_BASELINE.md).
 // Because it's one score for the lot, swapping can only ever climb: two pieces can't each look better than the other.
+const POWERS = ['executePct', 'freshPct', 'rageLow', 'bigPct', 'duelPct', 'farPct', 'burningPct', 'rootedPct', 'critDmg', 'fireHit', 'critBurn', 'armorHit', 'burstOnKill', 'cleave', 'pierce', 'critSplash', 'lifeLeech', 'hitLeech',
+  'healOnKill', 'guardOnKill', 'wardOnHurt', 'thornsHit', 'riposte', 'echo', 'lastFeet', 'crowdCut', 'stunHit', 'rootHit', 'haste', 'healing', 'overflow', 'potionPower', 'floorHeal', 'flock', 'dodgeCrit'];
 export function gearWorth(s) {
   const t = D.tuning, c = computeStats(s), L = Math.max(1, levelFor(s.totalXp || 0)), on = c.abilities.filter(a => s.bar?.includes(a.id));
   const mid = d => (d[0] + d[1]) / 2, mean = (l, f) => l.length ? l.reduce((n, a) => n + f(a), 0) / l.length : 0, ln = Math.log;
   const spells = on.filter(a => a.damage), heals = on.filter(a => a.heal);
   const lean = spells.length / (spells.length + on.filter(a => a.power).length + 0.5); // 0 is all weapon, near 1 is all spells
   const cast = mean(spells, a => mid(a.damage)), mend = mean(heals, a => a.heal);
-  const score = x => ln(Math.max(1, x.maxHp)) + 0.12 * ln(Math.max(5, x.maxMana)) - 1.5 * ln(1 - armorCut(Math.max(0, x.armor), L))
-    + 1.5 * Math.min(t.dodgeCap, x.dodge) + 0.6 * Math.min(t.critCap, x.crit) + 0.8 * (1 - lean) * ln(Math.max(1, x.damage))
+  // A unique's powers, put into the same terms: a share more damage, damage on top of each weapon hit, or Health back. Only for what's on your bar
+  // (Burning's no use to somebody with nothing that burns). They're estimates, on the careful side.
+  const fire = on.some(a => a.burn), roots = on.some(a => a.root), calls = on.some(a => a.summon), short = on.filter(a => a.cooldown > 1 && a.cooldown < 9).length;
+  const hits = x => (1 + 0.25 * x.executePct + 0.1 * x.freshPct + 0.25 * x.rageLow + 0.25 * x.bigPct + 0.4 * x.duelPct + (c.range || lean > 0.6 ? 0.5 : 0.1) * x.farPct)
+    * (1 + (fire || x.fireHit || x.critBurn ? 0.6 : 0) * x.burningPct) * (1 + (roots ? 0.4 : x.rootHit) * x.rootedPct) * (1 + 0.5 * Math.min(t.critCap, x.crit) * x.critDmg);
+  const swing = x => (x.damage + 0.8 * x.fireHit + x.armorHit * x.armor + 0.25 * x.burstOnKill) * (1 + (c.range ? 0 : 0.2 * Math.min(1, x.cleave)) + 0.12 * x.pierce + 0.4 * Math.min(t.critCap, x.crit) * x.critSplash);
+  const back = x => (x.lifeLeech * x.damage * (1 - lean) + x.hitLeech * Math.max(x.damage, cast) + 0.3 * (x.healOnKill + x.guardOnKill) + 0.4 * x.wardOnHurt + 0.25 * x.thornsHit + 0.2 * x.riposte) / Math.max(1, x.maxHp);
+  const extras = x => 0.8 * ln(hits(x)) + 0.8 * lean * ln(1 + x.echo) + 1.2 * back(x) + 0.12 * Math.min(2, x.lastFeet) + 0.5 * x.crowdCut + 0.6 * x.stunHit + 0.2 * x.rootHit + 0.02 * short * x.haste
+    + (mend ? 0.3 * ln(1 + x.healing) + 0.3 * x.overflow : 0) + 0.1 * x.potionPower + 0.15 * x.floorHeal + (calls ? 0.4 * x.flock : 0) + (x.dodgeCrit ? 0.3 * Math.min(t.dodgeCap, x.dodge) : 0);
+  const score = x => extras(x) + ln(Math.max(1, x.maxHp)) + 0.12 * ln(Math.max(5, x.maxMana)) - 1.5 * ln(1 - armorCut(Math.max(0, x.armor), L))
+    + 1.5 * Math.min(t.dodgeCap, x.dodge) + 0.6 * Math.min(t.critCap, x.crit) + 0.8 * (1 - lean) * ln(Math.max(1, swing(x)))
     + (lean && 0.8 * lean * ln(Math.max(1, cast + x.spell) * (1 + x.spellPct))) + (mend && 0.3 * ln(Math.max(1, mend + x.spell)));
-  const now = { maxHp: c.maxHp, maxMana: c.maxMana, armor: c.armor, crit: c.crit, dodge: c.dodge, damage: avgWeapon(c), spell: c.spellAll, spellPct: c.spellPct }, was = score(now);
+  const now = { maxHp: c.maxHp, maxMana: c.maxMana, armor: c.armor, crit: c.crit, dodge: c.dodge, damage: avgWeapon(c), spell: c.spellAll, spellPct: c.spellPct, ...Object.fromEntries(POWERS.map(k => [k, c[k] || 0])) }, was = score(now);
   // Put a piece on (by = 1) or take it off (by = -1). An empty weapon slot is your bare hands.
   const move = (x, it, slot, by) => {
     const hand = slot === 'offhand' && it?.damage ? D.gear.offhandWeaponShare : 1, dmg = it?.damage || (slot === 'weapon' ? unarmedDamage() : null);
@@ -988,6 +1002,7 @@ function strike(m, power, fixed, fx = {}, lungeOff = false) {
   return strikeOnce(m, power, null, { ...fx, hand: 'off' }) || hit;
 }
 
+const beside = () => R().monsters.filter(o => cheb(o, R().p) <= 1).length; // how many are next to you
 // An enemy that isn't paying attention to you: asleep, stunned, Rooted, busy
 // with one of your summons, or just Shadowstepped behind. Backstab doubles on it.
 export const unaware = m => !m.awake || m.stun > 0 || m.root > 0 || !!m.exposed || !!m.open || (m.taunt != null && (R().allies || []).some(a => a.uid === m.taunt));
@@ -1009,7 +1024,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   // The Mage's Spellblade (a talent, or carried by the Emberwood Staff): weapon hits count as spells.
   const blade = !!(tal().spellblade || G.stats.spellblade), spell = !!fixed || blade;
   // fx.extra: flat damage on top (Shield Slam's spent Guard).
-  let d = (fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats, fx.hand) * power) + (blade ? G.stats.spellAll : 0)) + (fx.extra || 0);
+  let d = (fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats, fx.hand) * power) + (blade ? G.stats.spellAll : 0) + Math.round((G.stats.armorHit || 0) * G.stats.armor)) + (fx.extra || 0);
   if (spell && G.stats.spellPct) d = Math.round(d * (1 + G.stats.spellPct));
   // The Warrior's Berserker: harder hits the more Health you're missing.
   if (tal().berserk) d = Math.round(d * (1 + tal().berserk * Math.max(0, 1 - r.hp / G.stats.maxHp)));
@@ -1026,6 +1041,8 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (G.stats.executePct && m.hp < m.def.hp * 0.3) d = Math.round(d * (1 + G.stats.executePct));
   if (G.stats.freshPct && m.hp >= m.def.hp) d = Math.round(d * (1 + G.stats.freshPct));
   if (G.stats.rageLow && r.hp < G.stats.maxHp / 2) d = Math.round(d * (1 + G.stats.rageLow));
+  if (G.stats.bigPct && (m.def.elite || m.def.boss)) d = Math.round(d * (1 + G.stats.bigPct));
+  if (G.stats.duelPct && beside() <= 1) d = Math.round(d * (1 + G.stats.duelPct));
   m.lastSpell = spell;
   let crit = chance(G.stats.crit);
   if (r.sureCrit) { crit = true; r.sureCrit = false; } // Assassin: the first hit after a Shadowstep
@@ -1036,9 +1053,9 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (m.root && G.stats.rootedPct) d = Math.round(d * (1 + G.stats.rootedPct)); // the Druid's Rootbound
   const raw = d;
   // Plate (the Bastion's knights): weapon hits lose a share, and magic goes through as if no armor were there.
-  const plate = m.def.plate && !fx.ignoreArmor;
+  const through = fx.ignoreArmor || (!fixed && G.stats.pierce), plate = m.def.plate && !through;
   if (plate && !spell) d = Math.round(d * (1 - m.def.plate));
-  d = Math.max(1, d - (fx.ignoreArmor || (plate && spell) ? 0 : (m.def.armor || 0))); // Aimed Shot finds the gaps in armor
+  d = Math.max(1, d - (through || (plate && spell) ? 0 : (m.def.armor || 0))); // Aimed Shot finds the gaps in armor
   const took = raw - d; // said in the log when armor ate at least half the hit
   d = takes(m, d);
   did('damage', Math.min(d, m.hp));
@@ -1051,6 +1068,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (bl) { healAbility(bl.heal, 'bloodlust'); gainMana(bl.mana, 'bloodlust'); }
   if (r.aura) healAbility(r.aura.heal, 'Aura of Devotion'); // the Paladin's Aura of Devotion
   if (!fixed && G.stats.lifeLeech) { const h = Math.round(d * G.stats.lifeLeech); if (h > 0) heal(h, true, 'Gear'); } // a unique's life leech
+  if (G.stats.hitLeech) { const h = Math.round(d * G.stats.hitLeech); if (h > 0) heal(h, true, 'Gear'); }
   wake(m);
   emit(m, crit ? `${d}!` : `${d}`, crit ? '#ffb347' : '#ffffff', 'hit');
   log(`${crit ? 'Critical! ' : ''}You hit ${the(m)} for ${d}.${took >= 2 && took >= d ? ` Its armor stopped ${took}.` : ''}`, crit ? 'crit' : '');
@@ -1063,10 +1081,12 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (fixed) R().refund = (R().refund || 0) + G.stats.manaOnSpellHit;
   else if (spell) gainMana(G.stats.manaOnSpellHit, 'Spell hits'); // Spellblade
   // The Mage's Spell Echo: a spell hit may land again, once.
-  if (spell && m.hp > 0 && tal().echo && chance(tal().echo)) {
+  const again = (tal().echo || 0) + (G.stats.echo || 0);
+  if (spell && m.hp > 0 && again && chance(again)) {
     const e = Math.max(1, Math.min(m.hp, d)); did('damage', e, 'Spell Echo'); m.hp -= e; emit(m, `echo ${e}`, '#b49cff', 'hit'); log(`Echo! ${The(m)} takes ${e} more.`);
   }
   else if (tal().manaOnWeaponHit) gainMana(tal().manaOnWeaponHit, 'Weapon hits'); // the Priest's Zeal
+  if (crit && G.stats.critSplash) for (const o of r.monsters.filter(o => o !== m && cheb(o, m) <= 1)) hurt(o, Math.max(1, Math.round(d * G.stats.critSplash)), '#ffb347', 'Gear');
   if (m.hp <= 0) { if (fx.burn) m.burnedDown = true; kill(m); return true; } // a fire ability's killing blow counts as Burning
   if (fx.stun) daze(m, fx.stun, 'stunned');
   if (fx.root) root(m, fx.root); // Pin Down, Bone Prison
@@ -1075,6 +1095,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (fx.ability && tal().firebrand) ignite(m, { dmg: tal().firebrand, turns: 3 }); // the Pyromancer's Firebrand
   // A fire weapon (the Emberwood Staff) sets whatever it hits Burning.
   if (!fixed && G.stats.fireHit) ignite(m, { dmg: G.stats.fireHit, turns: 3 });
+  if (crit && G.stats.critBurn) ignite(m, { dmg: G.stats.critBurn, turns: 3 });
   // Unique powers on a weapon hit: a chance to Root or stun it, and a chance to cleave into a second enemy next to you.
   if (!fixed && G.stats.rootHit && chance(G.stats.rootHit)) root(m, 2);
   if (!fixed && G.stats.stunHit && chance(G.stats.stunHit)) daze(m, 1, 'stunned');
@@ -1218,9 +1239,9 @@ function kill(m) {
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y) && !(x === r.p.x && y === r.p.y));
     const loot = Array.from({ length: D.gear.bossDrops }, () => findGear(m.def.lvl + 2, 'magic'));
     if (tal().fortune) loot.push(findGear(m.def.lvl + 2, 'rare'));
-    if (r.delve && floorLvl() >= D.delve.prize.unique) loot.push(findGear(m.def.lvl + 2, 'rare')); // that deep, always a good one
+    if (r.delve && floorLvl() >= D.delve.rareBoss) loot.push(findGear(m.def.lvl + 2, 'rare')); // that deep, always a good one
     const u = m.def.unique;
-    if (u && chance(u.chance)) loot.push(makeUnique(u.id, m.def.lvl + 2 + (tal().ilvl || 0)));
+    if (u && chance(r.delve ? D.delve.bossUnique : u.chance)) loot.push(makeUnique(u.id, Math.min(m.def.lvl + 2, r.delve ? gearTo(G.save) : Infinity) + (tal().ilvl || 0)));
     loot.forEach((g, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], gear: g }));
     if (r.delve) delveLanding(r); else log(`A way home opens where ${the(m)} fell.`, 'big');
   } else if (m.def.elite) {
@@ -1819,16 +1840,18 @@ function drink(id) {
   if (mp) gainMana(Math.round(G.stats.maxMana * mp * boost), 'Potions');
 }
 
-// A boss in the Delve: the stairs were behind it, and there's a way back up if you've had enough.
+// A boss in the Delve: the stairs were behind it. Past every second one there's a landing, with the bucket, and a way back up if you've had enough.
 function delveLanding(r) {
-  const d = delveOf(G.save), n = depthOf(r), first = n > d.cleared, spots = [r.map.end, ...DIRS.map(([dx, dy]) => ({ x: r.map.end.x + dx, y: r.map.end.y + dy }))];
-  const free = p => walkable(p.x, p.y) && !itemAt(p.x, p.y) && !(p.x === r.portal.x && p.y === r.portal.y) && !(p.x === r.stairs?.x && p.y === r.stairs?.y);
+  const d = delveOf(G.save), n = depthOf(r), land = landingAt(n), first = n > d.cleared, spots = [r.map.end, ...DIRS.map(([dx, dy]) => ({ x: r.map.end.x + dx, y: r.map.end.y + dy }))];
+  const free = p => walkable(p.x, p.y) && !itemAt(p.x, p.y) && !(p.x === r.portal?.x && p.y === r.portal?.y) && !(p.x === r.stairs?.x && p.y === r.stairs?.y);
+  if (!land) r.portal = null;
+  r.stairs = null; r.stairs = { ...(spots.find(free) || r.map.end) }; r.seen[at(r.stairs.x, r.stairs.y)] = 1;
+  if (!land) { log(`The stairs were behind it. There's a landing past the next one.`, 'big'); return; }
   d.cleared = Math.max(d.cleared, n);
-  r.stairs = null; r.stairs = { ...(spots.find(free) || r.map.end) };
-  // The first time you get to a landing there's something waiting: a rare, and further down a unique.
+  // The first time you get to a landing there's something waiting: a rare, and every so often a unique.
   const at0 = first && n >= D.delve.prize.from && spots.find(free);
-  if (at0) { const gear = findGear(n + 2, n >= D.delve.prize.unique ? 'unique' : 'rare'); r.items.push({ ...at0, gear }); (r.delve.prizes ||= []).push({ n, gear }); r.seen[at(at0.x, at0.y)] = 1; log("You've never been this deep. There's something shiny by the stairs.", 'good'); }
-  r.seen[at(r.stairs.x, r.stairs.y)] = r.seen[at(r.portal.x, r.portal.y)] = 1;
+  if (at0) { const gear = findGear(floorLvl() + 2, n % D.delve.prize.uniqueEvery ? 'rare' : 'unique'); r.items.push({ ...at0, gear }); (r.delve.prizes ||= []).push({ n, gear }); r.seen[at(at0.x, at0.y)] = 1; log("You've never been this deep. There's something shiny by the stairs.", 'good'); }
+  r.seen[at(r.portal.x, r.portal.y)] = 1;
   log("There's a landing past here. Take the stairs and what you've found goes up in the bucket, or the way up takes you home.", 'big');
 }
 // Everything you've found so far goes up to town, where a fall can't touch it.
@@ -1844,18 +1867,18 @@ function sendUp() {
 export function interact() {
   const r = R();
   if (r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y) {
-    const up = r.delve && bossFloor(depthOf(r)); if (up) sendUp();
+    const up = r.delve && landingAt(depthOf(r)); if (up) sendUp();
     r.floor++; r.miracle = false; globalThis.GQ_SFX?.('stairs'); // Miracle comes back each floor
     const hp = r.hp, mana = r.mana;
     const extra = tal().stairs || 0;
-    heal(Math.round(G.stats.maxHp * (D.tuning.stairsHeal + extra)), true, 'Stairs');
+    heal(Math.round(G.stats.maxHp * (D.tuning.stairsHeal + extra + (G.stats.floorHeal || 0))), true, 'Stairs');
     gainMana(Math.round(G.stats.maxMana * (D.tuning.stairsMana + extra)), 'Stairs');
     newFloor();
     // Feedback belongs on the new floor, at the new spot.
     r.fx = []; r.manaThisTurn = 0;
     if (r.hp > hp) emit(null, `+${r.hp - hp}`, '#7ee07a');
     if (r.mana - mana >= 1) emit(null, `+${Math.floor(r.mana - mana)} mana`, '#7fa8ff');
-    log(r.delve ? `Floor ${depthOf(r)}, and it looks like ${D.dungeons[r.delve.src].name.replace(/^The /, 'the ')} down here.${bossFloor(depthOf(r)) ? ` ${D.delve.bosses}` : ''}` : `Floor ${r.floor + 1}. You catch your breath.`, 'big');
+    log(r.delve ? `Floor ${depthOf(r)}, and it looks like ${D.dungeons[r.delve.src].name.replace(/^The /, 'the ')} down here.${depthOf(r) % D.delve.perLevel === 1 ? ` Everything's level ${floorLvl()} now.` : ''}${bossFloor(depthOf(r)) ? ` ${D.delve.bosses}` : ''}` : `Floor ${r.floor + 1}. You catch your breath.`, 'big');
     if (up) log("The bucket's gone up with everything you'd found.", 'good');
     if (r.delve && depthOf(r) === r.delve.was + 1 && r.delve.was) log("You've never been this deep.", 'good');
     saveRun();
@@ -1954,9 +1977,9 @@ function summon(a, spot = null, opts = {}) {
   if (sm.max) { const mine = r.allies.filter(x => x.from === from); while (mine.length >= sm.max) { const old = mine.shift(); r.allies.splice(r.allies.indexOf(old), 1); allyGone(old); } }
   else if (!opts.keep) r.allies = r.allies.filter(x => x.from !== from); // calling again replaces the old ones
   for (let i = 0; i < n && spots[i]; i++) {
-    const hp = Math.round(base.hp * sm.hp);
+    const more = 1 + (G.stats.flock || 0), hp = Math.round(base.hp * sm.hp * more);
     const al = { uid: ++allyIds, id: sm.id, name: sm.name, from, x: spots[i].x, y: spots[i].y, hp, max: hp,
-      dmg: base.damage.map(d => Math.max(1, Math.round(d * sm.dmg))), armor: base.armor || 0,
+      dmg: base.damage.map(d => Math.max(1, Math.round(d * sm.dmg * more))), armor: base.armor || 0,
       turns: opts.turns ?? (sm.forever ? null : sm.turns), slow: !!sm.slow,
       range: sm.id === 'skeleton' ? tal().boneArchers || 0 : 0 }; // the Necromancer's Bone Archers
     r.allies.push(al);
@@ -2184,6 +2207,7 @@ function hitMana() {
 export function monsterAttack(m, shot = false, o = {}) {
   const r = R(), noun = o.noun || (shot ? SHOT_WORDS[m.def.shot || 'arrow'][0] : 'attack');
   if (!o.sure && chance(G.stats.dodge)) { log(`You dodge ${the(m)}'s ${noun}.`, 'good'); emit(null, 'dodge', '#c8c0b0');
+    if (G.stats.dodgeCrit) r.sureCrit = true;
     if (!shot && G.stats.riposte) hurt(m, G.stats.riposte, '#e8e0d0', 'Gear'); // a unique's riposte
     return; }
   // The Paladin's Divine Shield: nothing gets through.
@@ -2199,6 +2223,7 @@ export function monsterAttack(m, shot = false, o = {}) {
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
   if (r.arena?.short && edge('drummer')) dmg = Math.round(dmg * edge('drummer').k);
   dmg = Math.max(1, Math.round(dmg * (1 - armorCut(G.stats.armor, m.def.lvl))));
+  if (G.stats.crowdCut) dmg = Math.max(1, Math.round(dmg * (1 - Math.min(0.5, G.stats.crowdCut * Math.max(0, beside() - 1)))));
   if (r.brace) { dmg = Math.max(1, Math.round(dmg * r.brace.mult)); gainMana(r.brace.mana, 'Getting hit'); }
   if (r.ward) {
     const soak = Math.min(r.ward, dmg);
@@ -2222,6 +2247,7 @@ export function monsterAttack(m, shot = false, o = {}) {
   if (m.def.curse && r.hp > 0) { if (!r.curse) { log(`${The(m)}'s ${shot ? 'bolt' : 'touch'} curses you. Your healing won't do as much for a while.`, 'bad'); emit(null, 'cursed', '#b070d0'); } r.curse = { turns: m.def.curse + 1 }; }
   // The Warrior's Last Stand: once a floor, a killing hit leaves you on 1 Health.
   if (tal().braceStand && r.hp < 1 && !r.once?.laststand) { r.hp = 1; (r.once ||= {}).laststand = 1; log('Last Stand: you stay on your feet with 1 Health.', 'big'); emit(null, 'Last Stand', '#e0a83a'); }
+  if (r.hp < 1 && G.stats.lastFeet > (r.once?.feet || 0)) { r.hp = 1; (r.once ||= {}).feet = (r.once.feet || 0) + 1; log("That should have finished you, but you're still on your feet.", 'big'); emit(null, 'still standing', '#e0a83a'); }
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true;
   r.minHp = Math.min(r.minHp ?? r.hp, Math.max(0, r.hp)); // for the run's summary
   // Elite powers that act on a hit.

@@ -244,7 +244,7 @@ const trail = (t, w, h, a, b, width = 1, v = FLOOR, wobble = 0.35) => {
 export function makeGlades(w, h) {
   for (;;) {
     const t = new Uint8Array(w * h); // all trees
-    const cols = 5, glades = [];
+    const cols = Math.round(w / 9.2), glades = [];
     for (let c = 0; c < cols; c++) for (let k = 0, n = rint(1, 2); k < n; k++) {
       const r = rint(3, 5), cx = Math.round(4 + (w - 8) * (c + 0.5) / cols + rint(-2, 2)), cy = n === 1 ? rint(r + 3, h - r - 4) : k === 0 ? rint(r + 3, (h >> 1) - 1) : rint((h >> 1) + 1, h - r - 4);
       glades.push({ x: cx, y: cy, r, c });
@@ -274,7 +274,7 @@ export function makeMarsh(w, h) {
     const t = new Uint8Array(w * h).fill(WATER);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (x < 2 || y < 2 || x >= w - 2 || y >= h - 2) t[y * w + x] = WALL;
     const isles = [];
-    const n = rint(9, 12);
+    const n = rint(9, 12) + Math.max(0, Math.round((w - 46) / 4));
     for (let i = 0; i < n; i++) {
       const cx = Math.round(5 + (w - 10) * (i + 0.5) / n + rint(-1, 1)), cy = rint(5, h - 6);
       isles.push({ x: cx, y: cy });
@@ -393,7 +393,7 @@ export function makeVoid(w, h) {
     const t = new Uint8Array(w * h).fill(WATER);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (x < 2 || y < 2 || x >= w - 2 || y >= h - 2) t[y * w + x] = WALL;
     const plats = [];
-    for (let i = 0, n = rint(7, 8); i < n; i++) {
+    for (let i = 0, n = rint(7, 8) + Math.max(0, Math.round((w - 50) / 7)); i < n; i++) {
       const pw = rint(4, 6), ph = rint(3, 5), x = Math.round(3 + (w - 6 - pw) * i / (n - 1)), y = i % 2 ? rint(3, (h >> 1) - ph) : rint((h >> 1) + 1, h - ph - 4);
       for (let yy = y; yy < y + ph; yy++) for (let xx = x; xx < x + pw; xx++) if (Math.random() < 0.93) t[yy * w + xx] = FLOOR;
       plats.push({ x: x + (pw >> 1), y: y + (ph >> 1) });
