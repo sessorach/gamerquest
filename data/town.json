@@ -89,6 +89,19 @@
       "blurb": "Ambrose Pike's travelling show. He puts on what you did in the dungeons, only bigger, with you in it. You get whatever the crowd throws in."
     },
     {
+      "id": "delve",
+      "name": "The old well",
+      "x": 13,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "sprite": "px:well",
+      "color": "#9fb0c0",
+      "afterClear": "underways",
+      "unbuilt": "The old well. It's been dry for years, and the council keeps meaning to fill it in.",
+      "blurb": "The bottom dropped out of it, and there's something under there that doesn't end. People are calling it the Delve."
+    },
+    {
       "id": "townhall",
       "name": "Town Hall",
       "x": 13,
@@ -1519,6 +1532,8 @@
         "cost": {"heartwood": 30, "planks": 10, "gold": 1800},
         "requires": "idle"
       },
+      "pocket": {"name": "Hidden pocket", "cost": {"contraband": 30, "tools": 4, "gold": 3000}, "group": "adventure", "desc": "A pocket in your coat that nobody thinks to check. If you fall, you keep the best two things you found and 65% of the gold, up from one and half."},
+      "pocket2": {"name": "False-bottomed bag", "cost": {"steel": 60, "fittings": 10, "gold": 12000}, "requires": "pocket", "group": "adventure", "desc": "There's room under the bottom of it for one more. If you fall, you keep the best three things you found and 75% of the gold. That's as good as it gets."},
       "stamp": {
         "group": "town",
         "name": "Captain's stamp",

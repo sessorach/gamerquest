@@ -8,6 +8,12 @@ Everything he's said that mattered, newest first, and what came of it. His exact
 - **Tool:** the text version he plays was at fault, and players never saw it.
 - **Ignore:** his own mistake, or it's like that on purpose.
 
+## His top request, done
+
+| What he said | Where | What came of it |
+|---|---|---|
+| "Let a fall keep some of the run's loot. Losing everything on floor 39 stings." | His third review | **Done** (2026-12-23), by the designer. You keep your best find and half the gold, and two upgrades from Tobin make it three finds and 75%. The designer said to tell him his feedback is appreciated and being acted on, so it's at the top of what he reads. |
+
 ## Still open
 
 The ones waiting on a decision, so they don't get lost in the tables.
@@ -18,10 +24,9 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | "It plays itself fine but there's nothing for me to do while it does" | First game, sessions 11 to 13 | Farming, fishing, the ridge and the mayor's business are meant to be that. He mostly forgets them. |
 | The ridge is "a lot to take in at once", and dungeons pay for everything anyway | First game, session 6 and his review | He held two levels of Sheep Lane in the second game, then never went back. |
 | The talent trees are "a lot to take in at once" | First game, sessions 1 and 4 | Each tree has its own tab now, with less text. He hasn't said it since. |
-| "Let a fall keep some of the run's loot. Losing everything on floor 39 stings." | His third review | For the designer. It's on purpose so far, and it's what makes an Escape Scroll worth carrying. |
 | A new wrinkle with each late road, not just bigger numbers | His second review | In the backlog. |
 | Jobs that ask for a class. "A reason to try Druid on a given dungeon... would get me to" | Second game, session 3 | In the backlog. |
-| Something dangerous at level 100. "I'd keep playing for Hard mode, if it can actually hurt me" | Second game, session 5 | The Showground's a start. The endless delve is still in the backlog. |
+| Something dangerous at level 100. "I'd keep playing for Hard mode, if it can actually hurt me" | Second game, session 5 | **The Delve is in now** (2026-12-23). It doesn't stop getting harder, so it can. |
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
 

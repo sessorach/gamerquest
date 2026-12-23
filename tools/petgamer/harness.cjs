@@ -153,13 +153,18 @@ if (a0 !== 'serve') {
     }
     if (verb === 'enter') {
       if (await p.evaluate(() => !!GQ.G.run && !GQ.G.run.over)) return '!You are already in a dungeon.';
+      if (/\b(delve|well)\b/i.test(arg)) { // down the old well, from a floor the ladder gets to: 'enter delve 41'
+        const e = await act('go The old well'); if (e) return e; const from = arg.match(/\d+/)?.[0];
+        const no = await p.evaluate(async from => { const tab = document.querySelector('#modal [data-dvtab="down"]'); if (!tab) return '!The old well isn\'t open yet.'; tab.click(); if (from) { const b = document.querySelector(`#modal [data-dvfrom="${from}"]`); if (!b && from !== '1') return `!You can't start from floor ${from}. The ladder tab says how far it goes.`; b?.click(); } document.querySelector('#modal [data-enter="delve"]').click(); }, from); if (no) return no;
+        const inside = await p.waitForFunction(() => GQ.G.run?.delve && !GQ.G.run.over, null, { timeout: 4000 }).catch(() => 0); await p.waitForTimeout(500); return inside ? '' : '!You are not down there yet. Look at the screen.';
+      }
       if (!await p.evaluate(() => !!document.querySelector('#modal .place.dungeons'))) { const e = await act('go dungeons'); if (e) return e; }
       const e = await p.evaluate(async n => { const d = [...document.querySelectorAll('#modal .dungeon')].find(x => x.innerText.toLowerCase().includes(n.toLowerCase())), b = d && [...d.querySelectorAll('button')].find(x => /set out/i.test(x.innerText)); if (!d) return '!No dungeon is called that.'; if (!b || b.disabled) return '!You can\'t go there yet.'; const t = d.querySelector('.trouble')?.innerText; b.click(); return t ? `(The dungeon list says: ${t})` : ''; }, arg); if (e?.[0] === '!') return e;
       const inside = await p.waitForFunction(() => GQ.G.run && !GQ.G.run.over, null, { timeout: 4000 }).catch(() => 0); await p.waitForTimeout(500);
       return inside ? e : '!Set out was pressed, but you are not in a dungeon yet. Look at the screen: it may be asking you something.';
     }
     if (verb === 'say') { // a remark for the designer, filed with where the pet was when it said it
-      const f = await facts(), at = await p.evaluate(() => { const r = GQ.G.run; return r?.arena ? (PT.D.arena.acts[r.arena.id] || PT.D.arena.shorts[r.arena.id]).name : r && !r.over ? `${r.dungeon.name}, floor ${r.floor + 1}` : document.querySelector('#modal .place h2')?.innerText || (GQ.G.town?.room ? `inside: ${GQ.G.town.room}` : 'in town'); });
+      const f = await facts(), at = await p.evaluate(() => { const r = GQ.G.run; return r?.arena ? (PT.D.arena.acts[r.arena.id] || PT.D.arena.shorts[r.arena.id]).name : r && !r.over ? `${r.dungeon.name}, floor ${(r.delve?.from ?? 1) + r.floor}` : document.querySelector('#modal .place h2')?.innerText || (GQ.G.town?.room ? `inside: ${GQ.G.town.room}` : 'in town'); });
       if (arg) { said++; fs.appendFileSync(remarks, `- (call ${n}, run ${f.trips - trips0 + (f.in ? 1 : 0)}, level ${f.lv || lastLv}, ${at.replace(/\s+/g, ' ')}) ${arg}\n`); } return 'Noted.'; }
     if (verb === 'remember') { fs.appendFileSync(notebook, `- ${arg}\n`); return 'Written in your notebook.'; }
     if (verb === 'notes') { // what he knows from every game, unless this one was started without memories, then this game's notebook
@@ -242,8 +247,8 @@ if (a0 !== 'serve') {
           r.fx = []; if (r.boonPick) r.boonPick = null;
           if (!idle && r.floor !== start) break;
         }
-        const fell = `You fell on floor ${r.floor + 1} of ${r.dungeon.floors.length}${r.killer ? ` (${r.killer} got you)` : ''}, so the run is over`, hint = r.dungeon.trouble && !GQ.G.save.clears?.[r.dungeonId] ? ` The screen adds: ${r.dungeon.trouble}` : '';
-        return r.over ? `${{ death: fell, victory: 'Dungeon cleared! The run is over', escape: 'You read an Escape Scroll, so the run is over' }[PT.ends?.at(-1)] || 'The run is over'}: ${r.kills} kills in all.${PT.ends?.at(-1) === 'death' ? hint : ''}` : `You fight and explore. ${r.kills - k0} kills.${found()}`;
+        const fell = `You fell on floor ${r.delve ? `${r.delve.from + r.floor} of the Delve` : `${r.floor + 1} of ${r.dungeon.floors.length}`}${r.killer ? ` (${r.killer} got you)` : ''}, so the run is over`, hint = r.dungeon.trouble && !GQ.G.save.clears?.[r.dungeonId] ? ` The screen adds: ${r.dungeon.trouble}` : '';
+        return r.over ? `${{ death: fell, victory: 'Dungeon cleared! The run is over', escape: 'You read an Escape Scroll, so the run is over', climb: 'You climb back up to town. The run is over' }[PT.ends?.at(-1)] || 'The run is over'}: ${r.kills} kills in all.${PT.ends?.at(-1) === 'death' ? hint : ''}` : `You fight and explore. ${r.kills - k0} kills.${found()}`;
       }, verb);
       await p.keyboard.press('Shift'); await p.evaluate(() => dispatchEvent(new Event('resize')));
       await p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {}); return why;
@@ -282,7 +287,7 @@ if (a0 !== 'serve') {
         if (halted && !/^say\b/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;
         if (f && !f.in) await p.evaluate(async () => { if (!GQ.G.save) return; PT.away ||= await import('./js/away.js'); PT.awayMark = PT.away.markAway(GQ.G.save); });
-        const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));
+        const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out|Climb down/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons, #modal .place.delve')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));
         const note = out ? `!You've had your ${runCap} runs for this session. Tidy up in town if you like, then write your report.` : await act(a);
         if (note?.startsWith('STOP')) { if (note.length > 5) notes.push(note.slice(5)); halted = true; continue; }
         if (note) notes.push(note.replace(/^!/, ''));
@@ -290,8 +295,8 @@ if (a0 !== 'serve') {
         // The game's own summary of the whole stretch goes last, as it does on screen.
         const tally = async first => p.evaluate(first => { const r = GQ.G.run; if (first) { PT.sum = PT.awayMark; PT.awayMark = null; } if (PT.sum && r?.over) PT.away.tallyAway(PT.sum, r, PT.ends.at(-1)); }, first);
         if (a === 'idle' && note?.[0] !== '!') await tally(true);
-        for (let k = 1; a === 'idle' && note?.[0] !== '!' && k < 10; k++) {
-          const again = await p.evaluate(() => PT.gear.hasUpgrade(GQ.G.save, 'repeat') && PT.sv.loadSettings().repeat === 'on' && /Dungeon cleared/.test(document.getElementById('modal').innerText) && GQ.G.run?.dungeon?.name), f2 = await facts();
+        for (let k = 1; a === 'idle' && note?.[0] !== '!' && k < (/^delve/i.test(await p.evaluate(() => GQ.G.run?.dungeonId || '')) ? 3 : 10); k++) { // three trips down the Delve, because they're long
+          const again = await p.evaluate(() => PT.gear.hasUpgrade(GQ.G.save, 'repeat') && PT.sv.loadSettings().repeat === 'on' && (GQ.G.run?.delve ? /You fell/ : /Dungeon cleared/).test(document.getElementById('modal').innerText) && GQ.G.run?.dungeon?.name), f2 = await facts();
           if (!again || f2.trips - trips0 >= runCap) break;
           await act('press Back to town'); const e = await act('enter ' + again); if (e?.[0] === '!') break;
           notes.push(`Repeat sends you straight back in (run ${k + 1}). ${await act('idle')}`); await tally(false);

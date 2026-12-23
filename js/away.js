@@ -9,7 +9,9 @@ export const markAway = s => ({ gold: s.gold, xp: s.totalXp, sup: { ...s.supplie
 export function tallyAway(a, r, kind) {
   a.runs++; a.where[r.dungeon.name] = (a.where[r.dungeon.name] || 0) + 1;
   if (kind === 'victory') a.clears++;
-  if (kind === 'death') a.falls++; else a.items += r.bag.length;
+  if (kind === 'death') a.falls++;
+  a.items += (kind === 'death' ? r.kept : r.bag).length + (r.delve?.sent.length || 0);
+  if (r.deep) a.deep = Math.max(a.deep || 0, r.deep.floor);
 }
 const num = n => n.toLocaleString('en'), and = l => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
 // Workshops that aren't getting anything done, and why.
@@ -29,6 +31,6 @@ export function awayLines(s, a) {
   for (const k of Object.keys(D.buildings.supplies)) { const n = (s.supplies?.[k] || 0) - (a.sup[k] || 0); if (n) (n > 0 ? up : down).push([k, Math.abs(n)]); }
   const list = l => l.sort((x, y) => y[1] - x[1]).map(([k, n]) => `${num(n)} ${itemName(k, n)}`).join(', '), stuck = stuckShops(s);
   return { title: `${a.runs} runs${names.length === 1 ? ` of ${names[0]}` : ''}`, lines: [
-    `${a.clears} cleared${a.falls ? `, fell ${a.falls === 1 ? 'once' : `${a.falls} times`}` : ''}. ${gold >= 0 ? `${num(gold)} gold` : `${num(-gold)} gold spent`}, ${num(s.totalXp - a.xp)} XP${now > was ? ` (level ${was} to ${now})` : ''}${a.items ? ` and ${num(a.items)} item${a.items === 1 ? '' : 's'}` : ''}.`,
+    `${a.deep ? `Got as deep as floor ${a.deep}` : `${a.clears} cleared${a.falls ? `, fell ${a.falls === 1 ? 'once' : `${a.falls} times`}` : ''}`}. ${gold >= 0 ? `${num(gold)} gold` : `${num(-gold)} gold spent`}, ${num(s.totalXp - a.xp)} XP${now > was ? ` (level ${was} to ${now})` : ''}${a.items ? ` and ${num(a.items)} item${a.items === 1 ? '' : 's'}` : ''}.`,
     up.length ? `Gained ${list(up)}.` : '', down.length ? `Used ${list(down)}.` : '', stuck.length ? `Stopped: ${stuck.join(', ')}.` : ''].filter(Boolean) };
 }

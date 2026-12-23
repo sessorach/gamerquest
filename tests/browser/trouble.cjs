@@ -22,7 +22,7 @@ const { chromium, devices } = require('playwright'); const S = process.env.S || 
     const card = async (id, done) => { await p.evaluate(async ([id, done]) => { document.getElementById('home')?.click(); if (GQ.G.run && !GQ.G.run.over) { const g = await import('./js/game.js'); g.endRun('escape'); } }, [id, done]); await p.waitForTimeout(1600);
       await p.evaluate(async ([id, done]) => { document.getElementById('home')?.click(); GQ.G.save.clears[id] = done; GQ.enterDungeon(id); }, [id, done]); await p.waitForFunction(id => GQ.G.run?.dungeonId === id && !GQ.G.run.over, id); await p.waitForTimeout(900);
       await p.evaluate(async () => { const g = await import('./js/game.js'); GQ.G.run.hp = 0; GQ.G.run.killer = 'A Drowned'; g.endRun('death'); }); await p.waitForSelector('#home', { timeout: 8000 }); await p.waitForTimeout(300); return p.innerText('#modal .card.end'); };
-    const c1 = await card('fen', 0); ok(/A Drowned got you[\s\S]*On floor 1 of \d+[\s\S]*Kept \d+ experience gained this run\s+When a monster here gets through to your Health, you're Cursed/.test(c1), `${name}: a fall in the Fen says what's hard about it`); await p.screenshot({ path: `${S}/fellfen-${name}.png` });
+    const c1 = await card('fen', 0); ok(/A Drowned got you[\s\S]*On floor 1 of \d+[\s\S]*Kept \d+ experience[\s\S]*?\s+When a monster here gets through to your Health, you're Cursed/.test(c1), `${name}: a fall in the Fen says what's hard about it`); await p.screenshot({ path: `${S}/fellfen-${name}.png` });
     const c2 = await card('fen', 1); ok(!/Cursed/.test(c2), `${name}: not once you've cleared it`);
     await c.close();
   }

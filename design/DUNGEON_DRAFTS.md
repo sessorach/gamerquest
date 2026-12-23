@@ -1140,15 +1140,11 @@ afterwards.
 
 The designer, 2026-12-09: no set ending, the game should be playable
 indefinitely. The story's last dungeon is a high point, and after it:
-- **A battle arena** (the path south from the market, already penciled
-  in): waves or set fights, with its own rewards. It may still unlock a
-  class.
-- **An infinitely scaling delve:** floors that keep going down, each a
-  little harder than the last, with no bottom. Your deepest floor is the
-  score.
-- Open: how characters keep growing past max level 40 (gear alone, a
-  points system that keeps going, or raising the cap), and what the delve
-  pays that's worth chasing.
+- **A battle arena.** Built 2026-12-23 as the Showground: see ARENA.md.
+- **An infinitely scaling delve.** Built 2026-12-23, down the old well:
+  see DELVE.md. Your deepest floor with each set of classes is the score.
+- Past the level cap it's gear alone that keeps growing: the Delve's floors
+  go over 100, and so does what drops on them.
 
 ## The third engine: ideas (picked: the Esotericist, from "Never repeat yourself")
 

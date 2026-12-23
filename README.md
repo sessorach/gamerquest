@@ -39,7 +39,7 @@ about 26–30 hours, most of it idling.
 - **Side systems:** fishing (pond, dungeon spots, rare fish, the Fisher's
   challenges), the tavern (meals that buff your next runs), and the museum
   (six wings to fill, each paying a bonus).
-- **Endgame:** Hard and challenge modes on the late dungeons, boss trophies for
+- **Endgame:** the Delve (an endless dungeon for testing builds), Hard and challenge modes on the late dungeons, boss trophies for
   the museum, capstone trials, land deeds and gold sinks.
 
 **Where the design lives:** `design/DESIGNER_NOTES.md` (decisions),
@@ -177,6 +177,12 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The Delve.** Once you've cleared the Underways, the bottom drops out of the old well by the pond, and it doesn't stop. Every floor is a level
+  harder, and each one could come from any dungeon you've opened. There's a boss every ten floors, and past it everything you've found goes up to
+  town in the bucket. Tobin can build a ladder down so you don't start from the top. It pays about two thirds of a dungeon, with no supplies, and
+  it keeps a list of how deep each of your builds has got. Idle and Repeat both work.
+- **Falling costs less.** You keep half the gold you found and your best find: the rarest, then the highest level. Two new upgrades from Tobin, the
+  Hidden pocket and the False-bottomed bag, bring that up to three finds and 75%. An Escape Scroll still saves the lot.
 - **What did the work.** After a run, the summary says where your damage, healing and mana came from, who took the hits, and what never got used. The
   Training hall has the numbers, under Last run.
 - **Save for the boss.** A new setting for the potion belt: Auto leaves your last one or two of each potion alone until the bottom floor.

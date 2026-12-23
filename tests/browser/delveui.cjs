@@ -1,0 +1,39 @@
+// The Delve on the page: the well opens after the Underways, you pick a floor and climb down, the HUD counts by depth, a landing sends
+// everything up, the end card says how far you got, the ladder gets built and the list of builds fills in. On a PC and a phone.
+const { chromium, devices } = require('playwright');
+(async () => {
+  const b = await chromium.launch(), errs = []; let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'ok' : 'FAIL', m); };
+  const shot = async (p, n) => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/delve-${n}.png` });
+  for (const [name, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], ['phone', { ...devices['iPhone 13'] }]]) {
+    const c = await b.newContext(opts), p = await c.newPage(); p.on('pageerror', e => errs.push(e.message));
+    await p.goto('http://localhost:8123/'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('gamerquest-settings', JSON.stringify({ wipes: 'off', motion: 'calm' })); }); await p.reload(); await p.waitForSelector('#title [data-new]');
+    await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save);
+    await p.evaluate(async () => { const { D } = await import('./js/data.js'), g = await import('./js/game.js'), s = GQ.G.save; s.name = 'Tester'; const ids = Object.keys(D.dungeons);
+      s.unlocked = Object.keys(D.classes); s.active = ['warrior', 'priest', 'mage']; s.totalXp = g.xpFor(45); s.quests.warren = 'done'; s.upgrades = ['auto', 'idle', 'repeat']; for (const d of ids.slice(0, 4)) s.clears[d] = 1;
+      Object.assign(s.supplies ||= {}, { timber: 40, scrap: 40 }); s.gold = 900; GQ.showTown(''); });
+    ok(await p.evaluate(async () => { const { placeBuilt } = await import('./js/town.js'), { D } = await import('./js/data.js'); return !placeBuilt(D.town.places.find(x => x.id === 'delve'), GQ.G.save); }), `${name}: the well's shut before the Underways`);
+    await p.evaluate(() => { GQ.G.save.clears.underways = 1; GQ.showTown(''); }); await p.waitForTimeout(300); if (process.env.SHOTS) { await p.waitForTimeout(6000); await shot(p, name + '-town'); }
+    const open = () => p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'delve')); });
+    await open(); await p.waitForSelector('[data-enter="delve"]'); ok(await p.locator('[data-dvfrom]').count() === 0, 'one place to start from at first'); await shot(p, name + '-down');
+    await p.click('[data-dvtab="ladder"]'); ok(await p.locator('[data-dvladder]').isDisabled(), 'no ladder yet'); await p.click('[data-dvtab="log"]'); ok(/haven't been down/.test(await p.innerText('#modal')), 'and nothing in the list');
+    await p.click('[data-dvtab="down"]'); await p.click('[data-enter="delve"]'); await p.waitForFunction(() => GQ.G.run?.delve);
+    ok(/The Delve · floor 1\b/.test(await p.innerText('#game')), 'the bar says floor 1'); ok(await p.evaluate(() => GQ.G.run.delve.src) === 'warren', 'and it looks like the Warren');
+    // Straight to floor 10 and past its boss.
+    const left = await p.evaluate(async () => { const g = await import('./js/game.js'), { makeItem } = await import('./js/gear.js'), r = GQ.G.run; r.floor = 8; r.stairs = { x: r.p.x, y: r.p.y }; r.items = []; g.interact(); const boss = GQ.G.run.monsters.find(m => m.def.boss);
+      GQ.G.run.bag.push(makeItem(10, 'rare', 0)); GQ.G.run.gold = 120; const was = GQ.G.save.gold; const lvl = boss.def.lvl; GQ.G.run.monsters = GQ.G.run.monsters.filter(m => m === boss); boss.hp = 1; boss.x = GQ.G.run.p.x + 1; boss.y = GQ.G.run.p.y; GQ.G.run.map.t[boss.y * GQ.G.run.map.w + boss.x] = GQ.G.run.map.t[GQ.G.run.p.y * GQ.G.run.map.w + GQ.G.run.p.x];
+      for (let i = 0; i < 60 && !GQ.G.run.portal; i++) { GQ.G.run.hp = 9999; g.move(1, 0); } const q = GQ.G.run; if (!q.portal) return null; const out = { lvl, stairs: !!q.stairs, portal: !!q.portal, cleared: GQ.G.save.delve.cleared };
+      q.p.x = q.stairs.x; q.p.y = q.stairs.y; q.monsters = []; const bag = q.bag.length; g.interact(); return { ...out, gold: GQ.G.save.gold - was, bag: q.bag.length, sent: q.delve.sent.length, had: bag, depth: q.floor + 1 }; });
+    ok(left && left.lvl === 10 && left.stairs && left.portal && left.cleared === 10, 'floor 10 has a level 10 boss, and beating it opens the stairs and a way home ' + JSON.stringify(left));
+    ok(left && left.gold >= 120 && left.bag === 0 && left.sent === left.had && left.depth === 11, 'the landing sends the lot up, and you go on down');
+    await p.waitForTimeout(400); await shot(p, name + '-floor');
+    await p.evaluate(async () => { const g = await import('./js/game.js'), { makeItem } = await import('./js/gear.js'); GQ.G.run.bag.push(makeItem(11, 'magic', 0), makeItem(11, 'normal', 0)); GQ.G.run.gold = 30; GQ.G.run.killer = 'A Slag Golem'; g.endRun('death'); });
+    await p.waitForSelector('#home', { timeout: 8000 }); await p.waitForTimeout(200); const end = await p.innerText('#modal'); await shot(p, name + '-end');
+    ok(/You fell/.test(end) && /floor 11/.test(end) && /Already up in the bucket/.test(end) && /15 of 30 gold/.test(end), 'the end card says how deep, what you kept and what was already safe'); ok(!/of 1\b|undefined|NaN/.test(end), 'and nothing odd');
+    await p.click('#home'); await p.waitForFunction(() => GQ.G.town); await open(); await p.click('[data-dvtab="ladder"]'); await shot(p, name + '-ladder'); await p.click('[data-dvladder]');
+    ok(await p.evaluate(() => GQ.G.save.delve.ladder) === 10, 'Tobin builds the ladder'); await p.click('[data-dvtab="down"]'); ok(await p.locator('[data-dvfrom]').count() === 2 && /to floor 11/.test(await p.innerText('#modal')), 'and you can start from floor 11');
+    const y = async () => (await p.locator('[data-enter="delve"]').boundingBox()).y, y0 = await y(); await p.click('[data-dvfrom="1"]'); ok(await y() === y0 && /to floor 1,/.test(await p.innerText('#modal')), 'or floor 1, and the button stays put'); await shot(p, name + '-starts');
+    await p.click('[data-dvtab="log"]'); ok(/11/.test(await p.innerText('.delvelog')) && /Warrior, Priest, Mage/.test(await p.innerText('.delvelog')), "and the list has this build's floor"); await shot(p, name + '-log');
+    await c.close();
+  }
+  ok(!errs.length, 'no errors ' + errs); console.log(bad ? `${bad} FAIL` : 'all ok'); console.log('ERRORS', JSON.stringify(errs)); await b.close();
+})();

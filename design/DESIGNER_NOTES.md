@@ -3523,3 +3523,19 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **Save for the boss.** Idle drank everything on the way to the Patron, and that's the one fight it hands back to you.
 - **Playing by hand shouldn't pay off a whole bill.** A short version's worth a bit under two clears of its dungeon now.
 - **Biscuit beat the Patron at no mana, with the echo of his last Arcane Blast.** "Best moment of the whole game." Making the last boss yours to fight was the right call.
+
+## Kinder falls, and the Delve (2026-12-23)
+
+- **A fall leaves you your best find and half the gold.** The designer's call, after Biscuit asked: "if you go on a run and you lose and you found a unique on that
+  run, that feels bad". Rarest first, then highest level. The rest is still lost, along with the supplies and anything a traveller gave you.
+- **Two upgrades raise it, and that's the ceiling:** the Hidden pocket (two finds, 65%), then the False-bottomed bag (three, 75%). "I don't think that there should be
+  like no consequences to falling. There should be a reason to use an escape scroll."
+- **The Delve is for finding out what a build can't do.** Every floor is a dungeon you know, in an order you don't, a level harder each time. The well's list is by set of
+  classes, because that's the question it answers.
+- **It pays about two thirds of a dungeon, jobs included, and no supplies.** The designer's numbers. Idling a dungeon is still the way to get on, and the ladder is somewhere
+  for all those old supplies to go.
+- **The bucket is what makes an endless dungeon fair.** A trip only ever ends in a fall or in giving up, so what you've found has to be safe before that. Every ten floors it is.
+- **XP counts a floor as five levels over you at most.** Riding one lucky trip twenty floors past your level paid better than any dungeon.
+- **Bosses you haven't met stay out of it.** The Patron shouldn't turn up on floor 30 before you've seen his door.
+- **The Showground's the hands-on one, the dungeons are the idle one, and the Delve is the yardstick.** The designer's split. How much playing by hand should count for is
+  still to work out.

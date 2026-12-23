@@ -3,7 +3,7 @@ import { D, an, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, gainsFrom, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, recentAbilities, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
-  interact, xpFalloff, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, cashAll, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
+  interact, xpFalloff, fallKeeps, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, cashAll, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
@@ -41,6 +41,8 @@ import { queueOf as settlerQueue, residentsOf, applicant, claimsOf, canAsk, askA
 import { postsOf, postDef, nameOf as postBy, moderate, canAfford as canModerate, WARDEN_MODES } from './board.js';
 import { MAX_BLUEPRINTS, canDraft, saveBlueprint, deleteBlueprint, planBlueprint, useBlueprint, shortText, production, stuck } from './blueprints.js';
 import { render, renderTown, view, loadSprites, anim, iconURL, playerCell, drawMinimap, startWipe, clearWipe, wiping } from './render.js';
+import { delveOf, depthOf, buildLadder, whereName } from './delve.js';
+import { delveHtml, delveTrack, delveEnd } from './delveui.js';
 import { makeTown, townWalkable, placeAt, folkAt, buildingAt, spawnFor, nextLine, gateShut, folkMark, placeMark, takesNow, givesNow, placeBuilt, wander, lastDungeon } from './town.js';
 import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuilding, whyNot, wayOut, workAt, givesAt, worksItself, build as putUp, moveBuilding, takeDown, refundOf, floorsLeft, aimed as faces, dirOf, reachOf, DIR_NAMES, townEffects, supplyOf, ingredientOf, supplyName, townClassIds, townClassOf, classNeeds, canPayFor, canLearn, learnClass, fixOverlaps, runText, costFor } from './buildings.js';
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
@@ -387,6 +389,7 @@ const NEWS = [
   ['museum', s => placeBuilt(placeOf('museum'), s), 'The museum', 'Ottilie wants one of everything. Full wings and bundles pay out.'],
   ['pethouse', s => placeBuilt(placeOf('pethouse'), s), 'The pet house', 'Strays from the dungeons can follow you home now. Keep them happy for a small bonus.'],
   ['ridge', s => placeBuilt(placeOf('ridge'), s), 'The Old Ridge', 'Goblins on the ridge, off the east road. Hold it with towers for supplies, even while you\'re away.'],
+  ['delve', s => placeBuilt(placeOf('delve'), s), 'The old well', 'The bottom has dropped out of the well by the pond, and it goes a long way down. See how deep your build gets.'],
   ['showground', s => placeBuilt(placeOf('showground'), s), 'The Showground', 'A travelling show has set up off the west road. Short boss fights you play by hand, for supplies and gold.'],
   ['trader', s => traderOpen(s), 'The Trader\'s cart', 'The Trader by the east road has a named item for sale, and crates of supplies. She changes the item every few trips.'],
   ['statue', s => placeBuilt(placeOf('statue'), s), 'The empty plinth', 'The council thinks you\'ve earned the plinth in the square. You\'d be paying for the statue, of course.'],
@@ -455,7 +458,7 @@ function afterAll(s) {
   if (q && s.quests?.[id] !== 'active') { const cls = D.classes[q.reward.capstone].name, lot = q.needsUpgrade.replace(/3$/, ''), next = [lot, lot + '2', lot + '3'].find(k => U[k] && !hasUpgrade(s, k));
     return next ? `the ${cls}'s last talent. It starts with the ${U[next].name} from Tobin (under ${tab(U[next])}).` : `the ${cls}'s last talent. Someone in town has the quest for it.`; }
   if (q) return `${q.text.replace(/^./, c => c.toLowerCase())}`;
-  return U.wardrum && !hasUpgrade(s, 'wardrum') ? `the ${U.wardrum.name} from Tobin (under ${tab(U.wardrum)}) makes the late dungeons harder, for more supplies.` : '';
+  return U.wardrum && !hasUpgrade(s, 'wardrum') ? `the ${U.wardrum.name} from Tobin (under ${tab(U.wardrum)}) makes the late dungeons harder, for more supplies.` : `see how deep you can get down the old well.${s.delve?.best ? ` Your best is floor ${s.delve.best}.` : ''}`;
 }
 const placeOf = id => D.town.places.find(p => p.id === id) || {};
 function newsCheck(s) {
@@ -485,7 +488,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, showground: () => showgroundHtml(G.save, actPick[showTab] ||= (showTab === 'short' ? firstShort : firstAct)(G.save), showTab === 'short'), pethouse: petHouseHtml, trader: traderHtml, statue: statueHtml, upstairs: upstairsHtml, plot: plotHtml, chores: choresHtml, works: worksHtml, bin: binHtml, cart: cartHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, showground: () => showgroundHtml(G.save, actPick[showTab] ||= (showTab === 'short' ? firstShort : firstAct)(G.save), showTab === 'short'), delve: () => delveHtml(G.save, delveTab), pethouse: petHouseHtml, trader: traderHtml, statue: statueHtml, upstairs: upstairsHtml, plot: plotHtml, chores: choresHtml, works: worksHtml, bin: binHtml, cart: cartHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) && !p.only ? 'page' : '';
@@ -1369,7 +1372,7 @@ function guideHtml() {
       `The first three dungeons are a few floors each. After that they get much longer, which is where Idle earns its keep. There's a boss at the bottom of each one, and beating it clears the dungeon and opens the next. From the Ashen Bastion on, the road in is blocked too: Tobin has to build a way through first, like siege ladders or a causeway. They're big jobs, so plan on idling for the supplies and keeping your workshops busy. Once you're past the Bastion, Tobin's war drum gives those dungeons a Hard switch in the dungeon list: the monsters get as tough as ones a level above you, and they carry half again the supplies and a quarter more gold. Tobin's challenge board adds three more switches: a dry run (no potions), lights out (you see 3 tiles) and a swarm (twice the monsters). Clear a late dungeon with any of them on and you win its boss's trophy for that challenge, for the Feats wing at the museum. Every trophy you donate gives a small bonus.`,
       `From the Ashen Bastion on, each dungeon is hard in its own way, and the dungeon list tells you how. One is full of plate armor, another is one wolf after another. No single build is good at all of them, so when you keep falling, try a different class or two before you go looking for more levels. A gear set for each build makes that quick.`,
       `When a run's going badly, read an Escape Scroll and go home with what you've found. It works as long as no enemy can see you. If it keeps going badly, run an earlier dungeon a few times for levels and gear.`,
-      `If you fall, you lose the gold, gear, supplies and quest items from that run. You keep your XP, and quests and jobs keep their progress.`,
+      `If you fall, you keep your XP, ${fallText(G.save)}. The rest is lost: other gear, supplies, quest items, the lot.${up('pocket2') ? '' : ` Tobin can sew you somewhere to hide a bit more.`} Quests and jobs keep their progress.`,
       `Each level takes about ${Math.round((D.tuning.xpGrowth.need - 1) * 100)}% more XP than the last, and stronger monsters pay more, so the fastest way to level is the deepest dungeon you can handle. Once you're more than ${D.tuning.xpGrowth.grace} levels above a monster, it pays ${Math.round((1 - D.tuning.xpGrowth.gap) * 100)}% less XP for each extra level, and the road out of town shows when a dungeon's kills are paying less. Old dungeons are still worth farming for supplies and gold.`])
     + sec('Town', [
       `You keep your gear and spare potions in your cottage. You carry at most ${cap.health ?? 3} Health Potions, ${cap.mana ?? 2} Mana Potions and ${cap.escape ?? 1} Escape Scroll into a dungeon, and the rest stay on the shelf to top you up next time, or Peg at the market buys them back. Drinking a potion doesn't take a turn. What you find on a run is yours once you're home. Your stash has room for ${D.tuning.stashMax} pieces, and past that Peg buys whatever's worth least each time you get back. Walk into your cottage to go inside. Each piece of furniture does one job: the gear stand is where you look over your stash and equip things (drag one onto a slot, or double-click it) or sell everything you haven't got equipped, the mirror your name and look, the loot bucket sells only what you pick, by rarity, slot, level or price, the gear rack keeps your gear sets, the storage chest your Saved items, the shelf your potions and supplies, and the creel your fish. Press Esc or walk out of the door to leave.`,
@@ -1406,6 +1409,10 @@ function guideHtml() {
       `Anything big gets marked on the floor first. Amber means you've got a turn to spare, and red means it goes off after your next move, so get off it. Dodge chance won't save you there, though Guard and armor help. What's coming next is written over the boss's head. Each boss is on guard, so most of what you do doesn't get through, until you work out how to throw them off balance. If you lose, ${esc(D.arena.who)} tells you how he'd do it.`,
       `Getting out of the way in time gets you a cheer: some mana, a little Health, and it counts as a kill for anything that recharges on kills. A win pays that dungeon's supplies and some gold, double the first time. That empties the purse, and it fills back up over your next ${D.arena.purse.floors} floors in any dungeon. Once you're ${D.arena.purse.tallFrom} levels past an act you've won, you can ask for the tall story: just the second half of it, above your level, for double.`,
       `There's a short version of each dungeon too, on the other tab: one packed floor with three ringleaders on it. Each one gives everything there an edge until you beat them, and once all three are down you've won, so you can leave the rest. Nothing notices you until you're within ${D.arena.short.notice} squares or you hit it, so look at the map, decide who goes first, and take the packs one at a time. Finishing one off gets you a big cheer.`], !!globalThis.GQ_UNLOCK_ALL || g.clears?.[D.arena.opens] > 0)
+    + sec('The Delve', [
+      `Once you've cleared ${esc(D.dungeons[D.delve.opens].name)}, the bottom drops out of the old well by the pond, and it doesn't stop. Floor 1 is level 1, floor 2 is level 2, and so on for as long as you last. The first floor is always ${esc(D.dungeons[D.delve.first].name.replace(/^The /, 'the '))}, and after that it could be a floor from any dungeon you've opened up. It's a good way to find out what your build can't handle.`,
+      `Every ${D.delve.bossEvery} floors there's a boss. Past it there's a landing, where everything you've found goes up to town in the bucket. If you fall you only lose what you've found since the last one, and you can also climb out from there. Tobin can run a ladder down to any landing you've reached, for supplies and gold, and then you can start from the floor below it.`,
+      `Monsters down there don't drop supplies, and there are no jobs. XP, gold and gear come to about two thirds of what a dungeon that level gives you. XP stops going up ${D.delve.over} levels above your own. Auto, Idle and Repeat all work, and there's a list at the well of how deep each set of classes has got.`], !!globalThis.GQ_UNLOCK_ALL || g.clears?.[D.delve.opens] > 0)
     + sec('Being mayor', [
       `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
       `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is drawn at random, but what's going on in town tips the draw: people who are sore with you make more trouble, a glum town brings town-wide business, a full purse brings people asking for money, and a pile of any supply brings people who've heard you have it. The clerk says why each piece turned up. Business comes round again, and some choices come back later as follow-ups (the town hall marks which, and lists what's brewing), and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
@@ -1416,7 +1423,7 @@ function guideHtml() {
       `<b>Settlers.</b> Newcomers apply to move in every few trips home. Read their dossier on the town hall's Settlers tab, ask Widow Fenwick if their story checks out, then let them in or turn them away. Each brings a small bonus, unless they lied. Nothing expires, and anyone you send off can apply again.`,
     ], !!globalThis.GQ_UNLOCK_ALL || !!g.mayor)
     + sec('Building', [
-      `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home with you like gold, so a fall loses them too.`,
+      `Every dungeon drops a supply of its own: Scrap from the Goblin Warren, Timber from the Briarwood, Ore from Greyvein and so on. The road out of town lists which. Ordinary monsters drop a little now and then, and elites and bosses carry a bundle each. Supplies come home when you do, so a fall loses them too.`,
       `Tobin's workshop has four tabs of things to build. In town has the class buildings, in the order you'll reach them. Adventuring has the Auto and Idle tools, Around town has new fields and the like, and Your cottage has storage, sorting, gear sets and gadgets. Each tab only shows what you can get the supplies for now; a line at the bottom says how many more ideas he has for later. A green edge marks anything you can afford right now, and once something's built it moves to the Built tab.`,
       `For everything else, press Build${touchy ? '' : ' (<kbd>B</kbd>)'} in town. Build mode drops a panel across the top of the screen, with the fields below it. Your buildings go in the fields south of town. You start with one field, and a brook, a hedgerow and a bog split off three more. Tobin opens each one up in turn, from his Around town tab: a footbridge, a gap in the hedge, then drains.`,
       `Most field buildings give every run a small bonus. Each Training Dummy adds 0.5% XP, each Money Changer 0.5% gold, each Scavenger's Shed 1% supplies and each Charm Seller 0.5% magic find. With Bait Pits you meet more monsters on every floor, and with Trophy Walls more elite packs. Gardens and the Herbalist brew potions every few trips home. A few one-of-a-kind buildings change how you play, like the Training Yard, which gives your benched classes some XP.`,
@@ -1573,7 +1580,7 @@ function jobsHtml(d) {
 // Your build along the top (Adventurer plus three slots), then three tabs:
 // Classes (the ones you have, and the picked one's card), Ability bar, and
 // Talents and builds (the picked class's tree and your saved builds).
-const PAGES = new Set(['hall', 'home', 'board', 'market', 'guild', 'carpenter', 'museum', 'ridge', 'showground']);
+const PAGES = new Set(['hall', 'home', 'board', 'market', 'guild', 'carpenter', 'museum', 'ridge', 'showground', 'delve']);
 let hallSel = null, hallTab = 'classes';
 const canSpendIn = (s, id, total) => D.talents.trees[id] && treeIds(s).includes(id) && tiersOf(id).some(t => t.some(x => !x.milestone && canAdd(s, id, x.id, total)));
 
@@ -1631,7 +1638,7 @@ function hallHtml() {
       <div>${hallActions(hallSel)}${classCard(hallSel)}</div></div>`,
     bar: `<div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().filter(Boolean).length} / ${BAR_SIZE}</span></h3>${barHtml()}</div>`,
     talents: `<div class="hcols two talentsTab"><div class="talents">${talentsHtml(L, hallSel)}</div><div class="hbuilds">${buildsHtml()}</div></div>`,
-    last: s.lastRun ? `<div><h3>Your last run</h3><p class="muted small">${esc(D.dungeons[s.lastRun.id]?.name || '')}, floor ${s.lastRun.floor} of ${D.dungeons[s.lastRun.id]?.floors.length}. ${{ death: 'You fell.', victory: 'You cleared it.' }[s.lastRun.kind] || 'You came home early.'}</p>${tallyTable(s.lastRun.did, s.lastRun.bar)}</div>` : '',
+    last: s.lastRun ? `<div><h3>Your last run</h3><p class="muted small">${esc(whereName(s.lastRun.id))}, floor ${s.lastRun.floor}${D.dungeons[s.lastRun.id] ? ` of ${D.dungeons[s.lastRun.id].floors.length}` : ''}. ${{ death: 'You fell.', victory: 'You cleared it.', climb: 'You climbed back up.' }[s.lastRun.kind] || 'You came home early.'}</p>${tallyTable(s.lastRun.did, s.lastRun.bar)}</div>` : '',
   }[hallTab];
   return `<div class="hslots">${slots.join('')}</div>
     <div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${hallTab === id ? 'on' : ''}" data-htab="${id}">${name}</button>`).join('')}</div>
@@ -2122,6 +2129,9 @@ $('modal').addEventListener('click', e => {
   if (b.id === 'closeplace') { closePlace(); return; }
   if (b.dataset.enter) { place = null; $('modal').hidden = true; enterDungeon(b.dataset.enter); return; }
   if (b.dataset.poster) { actPick[showTab] = b.dataset.poster; renderPlace(); return; }
+  if (b.dataset.dvtab) { delveTab = b.dataset.dvtab; renderPlace(); return; }
+  if (b.dataset.dvfrom) { delveOf(G.save).from = +b.dataset.dvfrom; writeSave(G.save); renderPlace(); return; }
+  if (b.dataset.dvladder) { const n = buildLadder(G.save); if (n) { sfx('build'); writeSave(G.save); refresh(`The ladder goes down to floor ${n} now. You can start from floor ${n + 1}.`); } return; }
   if (b.dataset.showtab) { showTab = b.dataset.showtab; renderPlace(); return; }
   if (b.dataset.act) { place = null; $('modal').hidden = true; enterAct(b.dataset.act, !!b.dataset.tall); return; }
   if (b.dataset.handall) {
@@ -2392,6 +2402,7 @@ function enterDungeon(id) {
 }
 
 // The Showground: an act starts and ends with the same wipe, and you come out where you went in.
+let delveTab = 'down';
 let actPick = {}, showTab = 'acts', actFrom = null; // the poster you're looking at on each tab, and where in town you were standing
 function enterAct(id, tall = false) {
   if (G.town) actFrom = { ...G.town.p };
@@ -2467,7 +2478,7 @@ function draw() {
     <div class="hmid"><div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
     <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => { const p = xpProg(id); return `<span class="${maxCls(p).trim()}" style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * p.frac}%"></i></span>`; }).join('')}</div></div>
-    <div class="facts"><span>${esc(r.dungeon.name)}${act ? '' : `${(r.modes || []).map(k => ` <b style="color:${esc(D.museum.challenges[k].color)}">${esc(D.museum.challenges[k].name)}</b>`).join('')} · floor ${r.floor + 1} / ${r.dungeon.floors.length}`}</span>
+    <div class="facts"><span>${esc(r.dungeon.name)}${act ? '' : `${(r.modes || []).map(k => ` <b style="color:${esc(D.museum.challenges[k].color)}">${esc(D.museum.challenges[k].name)}</b>`).join('')} · floor ${r.delve ? depthOf(r) : `${r.floor + 1} / ${r.dungeon.floors.length}`}`}</span>
       <button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button></div>`;
   if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date
   // Enter's slot is always on the bar, lit up when there's something here to use.
@@ -2549,6 +2560,7 @@ function trackHtml() {
     // Not met or found yet: just a placeholder, so the list stays short.
     rows.push(line ? `<li class="obj">${line.replace(/<span.*$/, m => '\u0000' + m).split('\u0000').map((t, i) => i ? t : esc(t)).join('')}</li>` : '<li class="obj"><i>Undiscovered</i></li>');
   }
+  if (r.delve) rows.push(...delveTrack(r));
   return rows.length ? `<h4>Objectives ▾${touchy ? '' : ' <kbd>J</kbd>'}</h4><ul>${rows.join('')}</ul>` : '';
 }
 
@@ -3328,19 +3340,28 @@ function drankText(r, kind) {
   const list = [[health, 'Health'], [mana, 'Mana']].filter(([n]) => n > 0).map(([n, w]) => `${n} ${w} Potion${n > 1 ? 's' : ''}`);
   return list.length ? `${list.join(' and ')} used` : '';
 }
+// What a fall leaves you, in words: "the best thing you found and half the gold".
+const fallText = s => { const f = fallKeeps(s); return `the best ${f.items > 1 ? `${f.items === 2 ? 'two' : 'three'} things` : 'thing'} you found and ${f.gold === 0.5 ? 'half' : `${Math.round(f.gold * 100)}%`} ${f.gold === 0.5 ? '' : 'of '}the gold`; };
+// What you kept when you fell: "Kept 340 experience, 62 of 125 gold" and your best find, by name.
+function keptHtml(r) {
+  const names = (r.kept || []).map(it => `<b style="color:${esc(rarityColor(it))}">${esc(it.name)}</b>`);
+  return `<p>Kept ${big(r.xp)} experience${r.gold ? ` and ${big(r.keptGold)} of ${big(r.gold)} gold` : ''}</p>${names.length ? `
+    <p>Kept your best ${names.length > 1 ? `${names.length} finds` : 'find'}: ${names.join(', ')}</p>` : ''}`;
+}
 function showEnd(kind) {
   const r = G.run;
   homeSpawn = spawnFor();
-  const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared' }[kind];
+  const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared', climb: 'Back in town' }[kind], deep = r.delve && delveEnd(r);
+  const got = r.delve ? { gold: r.delve.sentGold, bag: r.delve.sent } : r; // what came home (in the Delve it goes up as you go)
   const lost = kind === 'death';
   // The Watchtower lets an Idle Repeat chain carry on past a fall or two.
-  const forgiven = lost && repeatNext && repeatFalls < townEffects(G.save).forgive;
+  const forgiven = lost && !deep && repeatNext && repeatFalls < townEffects(G.save).forgive;
   if (forgiven) repeatFalls++;
   // The first time you clear the last dungeon there is. Repeat stops for it, so you come back to this card.
   const last = kind === 'victory' && r.dungeonId === lastDungeon() && G.save.clears[r.dungeonId] === 1 && !G.save.seen?.lastDoor;
   if (last) { (G.save.seen ||= {}).lastDoor = 1; writeSave(G.save); }
-  const go = repeatNext && (!lost || forgiven) && !last;
-  const nextId = go ? routeNext(G.save, r.dungeonId) : r.dungeonId;
+  const go = repeatNext && (!lost || forgiven || deep) && !last; // a fall is how a trip down the Delve ends
+  const nextId = go && !deep ? routeNext(G.save, r.dungeonId) : r.dungeonId;
   const sum = repeatNext && away?.runs > 1 ? awayLines(G.save, away) : null; // from the second run on
   const stopped = sum ? [] : stuckShops(G.save, true).filter(t => !stoppedBefore.includes(t));
   const rare = (r.catches || []).filter(c => D.fishing.catches[c.id]?.kind === 'rare').length;
@@ -3350,21 +3371,21 @@ function showEnd(kind) {
     <div class="row"><button class="big" id="home">Back to town</button>${go ? ' <button class="big" id="stoprepeat">Stop repeating</button>' : ''}${repeatHint ? ' <button class="big" id="repeaton">Turn Repeat on</button>' : ''}</div><div class="endbody">
     ${last ? lastDoorHtml(G.save) : ''}
     ${sum ? `<div class="away"><h3>${esc(sum.title)}</h3>${sum.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>` : ''}
-    ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(D.dungeons[nextId].name)}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}
+    ${go ? `<p class="note" id="rptnote">Repeat, run ${repeatRuns}. ${nextId === r.dungeonId ? `Back into ${esc(r.dungeon.name)}` : `On to ${esc(whereName(nextId))}, next on your route,`} in <b id="rptn">3</b>.</p>` : ''}
     ${sum ? '<h3 class="lastrun">This last run</h3>' : ''}
     ${lost ? `${r.killer ? `<p>${esc(r.killer)} got you</p>
-    ` : ''}<p>On floor ${r.floor + 1} of ${r.dungeon.floors.length}</p>
-    <p>Lost all items and gold found this run</p>
-    <p>Kept ${r.xp} experience gained this run</p>${r.dungeon.trouble && !G.save.clears[r.dungeonId] ? `
-    <p class="muted small" id="troublenote">${esc(r.dungeon.trouble)}</p>` : ''}${r.portal ? `
-    <p class="muted small">The boss was dead, but it only counts as a clear once you're out.</p>` : ''}` : `<p>Reached floor ${r.floor + 1} · ${r.kills} kills · ${r.xp} XP earned (kept)</p>
-    <p>Banked ${r.gold} gold${supTxt ? `, ${supTxt}` : ''}${r.bag.length ? ` and brought home ${r.bag.length} item${r.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.</p>
+    ` : ''}${deep ? deep.floor + deep.note : `<p>On floor ${r.floor + 1} of ${r.dungeon.floors.length}</p>`}
+    ${keptHtml(r)}
+${r.gold || r.bag.length || r.supply ? `    <p>Lost everything else you found${deep?.sent ? ' since the last landing' : ''}</p>` : ''}${deep ? deep.sent : ''}${r.dungeon.trouble && !G.save.clears[r.dungeonId] ? `
+    <p class="muted small" id="troublenote">${esc(r.dungeon.trouble)}</p>` : ''}${r.portal && !deep ? `
+    <p class="muted small">The boss was dead, but it only counts as a clear once you're out.</p>` : ''}` : `${deep ? deep.floor + deep.note : ''}<p>${deep ? '' : `Reached floor ${r.floor + 1} · `}${r.kills} kills · ${r.xp} XP earned (kept)</p>
+    <p>Banked ${got.gold} gold${supTxt ? `, ${supTxt}` : ''}${got.bag.length ? ` and brought home ${got.bag.length} item${got.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.</p>
     <p class="muted small">${r.minHp != null ? `Lowest Health: ${r.minHp} of ${G.stats.maxHp}` : 'Never got hit'}${drankText(r, kind) ? ` · ${drankText(r, kind)}` : ''}</p>`}
     ${r.salvaged ? `<p class="note">The Salvager broke ${r.salvaged} item${r.salvaged > 1 ? 's' : ''} down for ${esc(supplyName(sup))} on the way in.</p>` : ''}
     ${(r.townLines || []).map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${stopped.length ? `<p class="note" id="stoppednote">Your workshops need you: ${esc(stopped.join(', '))}.</p>` : ''}
     ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
-    ${r.bag.length && !lost ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
+    ${got.bag.length && (deep || !lost) ? `<ul class="found">${got.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     ${repeatNext && !go && lost ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
     ${tallyLines(r.did, G.save.bar)}
@@ -3429,8 +3450,8 @@ function renderBag() {
       ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${ups.has(it.uid) ? BETTER : ''}</button>`).join('');
   $('modal').className = 'page';
   $('modal').innerHTML = `<div class="card place bag">
-    <div class="place-head"><h2>Bag</h2><span class="muted">${esc(r.dungeon.name)} · floor ${r.floor + 1}</span><span class="purse"><b>${r.gold}</b> gold found</span><button id="closebag">Back to the dungeon${touchy ? '' : ' <kbd>B</kbd>'}</button></div>
-    <p class="muted small">Take your time. Nothing moves while your bag is open, and changing gear is free. If you fall, everything you found on this run is lost and you're back to what you had equipped when you came in.</p>
+    <div class="place-head"><h2>Bag</h2><span class="muted">${esc(r.dungeon.name)} · floor ${r.delve ? depthOf(r) : r.floor + 1}</span><span class="purse"><b>${r.gold}</b> gold found</span><button id="closebag">Back to the dungeon${touchy ? '' : ' <kbd>B</kbd>'}</button></div>
+    <p class="muted small">Take your time. Nothing moves while your bag is open, and changing gear is free. If you fall, you keep ${fallText(G.save)}, and you're back in what you had equipped when you came in.</p>
     <div class="hcols home">
       <div class="hworn">${dollHtml(bagSel, 'bsel')}<h3>${esc(G.save.name || 'You')}</h3>${statFacts()}${xpFacts()}</div>
       <div class="hstash">${detailBox(bagDetail())}<h3>Found this run <span class="muted">· ${r.bag.length} item${r.bag.length === 1 ? '' : 's'}</span></h3>
@@ -3474,7 +3495,7 @@ function showTitle() {
     if (!s) return `<div class="slot empty"><span class="who muted">Empty slot</span><button data-new="${n}">New game</button></div>`;
     const img = iconURL(playerCell(s.look), '#4fe3c1'), L = levelFor(s.totalXp || 0);
     const classes = s.active.map(c => D.classes[c]?.name).filter(Boolean).join(', ') || 'Adventurer';
-    const where = s.run && D.dungeons[s.run.dungeonId] ? ` · in ${D.dungeons[s.run.dungeonId].name}, floor ${s.run.floor + 1}` : '';
+    const where = s.run && whereName(s.run.dungeonId) ? ` · in ${whereName(s.run.dungeonId)}, floor ${s.run.delve ? depthOf(s.run) : s.run.floor + 1}` : '';
     const when = s.savedAt ? new Date(s.savedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
     return `<div class="slot">${img ? `<img src="${img}" alt="">` : ''}
       <span class="who"><b>${esc(s.name || 'Unnamed adventurer')}</b><br><span class="muted small">Character level ${L} · ${esc(classes)}${esc(where)}${when ? ` · played ${esc(when)}` : ''}</span></span>

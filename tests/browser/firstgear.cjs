@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
   ok(/paid once Millbrook has a job board/.test(line[0]) && /^Get home and you'll/.test(line[1]) && /Hand it in at the job board/.test(line[2]), line.join(' / '));
   await p.evaluate(() => { GQ.G.run.hp = 0; g.endRun ? g.endRun('death') : 0; }); await p.waitForTimeout(2500);
   const fell = await p.evaluate(() => document.getElementById('modal').innerText);
-  ok(/On floor 1 of 3\s+Lost all items and gold found this run\s+Kept \d+ experience gained this run/.test(fell) && !await p.evaluate(() => document.querySelector('#modal .found')), 'a fall is short, with no list of what was lost');
+  ok(/On floor 1 of 3\s+Kept \d+ experience( and \d+ of \d+ gold)?\s+Kept your best find: \S.*\s+Lost everything else you found/.test(fell) && !await p.evaluate(() => document.querySelector('#modal .found')), 'a fall is short, with no list of what was lost');
   await p.screenshot({ path: process.env.S + '/fell.png' });
   // What got you: a regular monster, a boss, and an elite by its own name.
   for (const [id, kind, want] of [['cultist', '', /^An Ash Cultist got you$/m], ['wolf', '', /^A Wolf got you$/m], ['forgemaster', '', /^The Forgemaster got you$/m], ['goblin', 'elite', /^Rotmaw the Goblin got you$/m]]) {

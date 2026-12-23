@@ -3,6 +3,7 @@
 import { G, DIRS, walkable, monAt, autoAbilityPick, quiet, bowTargets } from './game.js';
 import { straightPath } from './path.js';
 import { lastDungeon, allClear } from './town.js';
+import { bossFloor, depthOf } from './delve.js';
 
 const cheb = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 export const enemyInSight = () => { const r = G.run; return r.monsters.some(m => r.vis[m.y * r.map.w + m.x]); };
@@ -30,7 +31,7 @@ export function autoPotion(o) {
   const r = G.run, st = G.stats, hp = 100 * r.hp / st.maxHp, mp = 100 * r.mana / st.maxMana, fight = enemyInSight();
   const esc = +o.escapeAt || 0, ph = +o.potHp || 0, pm = +o.potMp || 0;
   if (esc && hp < esc && r.pack.escape > 0 && !fight) return 'escape';
-  const keep = r.floor < r.dungeon.floors.length - 1 ? +o.potSave || 0 : 0;
+  const last = r.delve ? bossFloor(depthOf(r)) : r.floor >= r.dungeon.floors.length - 1, keep = last ? 0 : +o.potSave || 0; // in the Delve, every boss floor counts as the bottom
   if ((ph && hp < ph || esc && hp < esc) && r.pack.health > keep) return 'health';
   if (pm && mp < pm && fight && r.pack.mana > keep) return 'mana';
   return null;

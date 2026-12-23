@@ -23,6 +23,11 @@ down to play, unless it's a game with no memories. The last part is his to write
 The late dungeons were reworked on 2026-12-22, between his second game and his third, so what the first two say about them is out of date.
 
 <!-- he reads from here -->
+## A note from the designer
+
+They read everything you say, they really appreciate it, and they want you to have a good time. You asked for a fall to keep some of what you'd found, and now it does. That one was yours. You also
+said you'd keep playing at level 100 for something that could actually hurt you, so have a look down the old well.
+
 ## What I know
 
 ### Getting the game to play itself
@@ -33,6 +38,10 @@ The late dungeons were reworked on 2026-12-22, between his second game and his t
 - The "Next:" line at the bottom of town is usually right.
 - Tactics board: tell Mend to wait until I'm missing some Health, and set when to drink potions.
 - "Save for the boss" in the Menu keeps my last potions for the bottom floor. Idle drank them all on the way to the Patron.
+
+### Falling
+- A fall leaves me the best thing I found (rarest, then highest level) and half the gold. Tobin's Hidden pocket makes that two finds and 65%, and the False-bottomed bag three and 75%.
+- An Escape Scroll still brings home everything, so it's worth reading with a full bag.
 
 ### Dungeon by dungeon
 | Dungeon | Levels | What's hard | What got me through |

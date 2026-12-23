@@ -1,0 +1,77 @@
+// The Delve (design/DELVE.md): down the old well, with no bottom to it. Floor n is level n, and past the first (always the Goblin
+// Warren) each is built like a random floor of some dungeon you can get into, so a build gets tried on everything. Every tenth
+// floor has a boss, and past it a landing where all you've found goes up in the bucket: a fall only costs you what you've found since.
+// Tobin runs a ladder down to the landings you've reached, a stretch at a time, and you can start from any of them.
+// The numbers are in data/delve.json. The page is in delveui.js. No DOM here.
+import { D } from './data.js';
+import { dungeonOpen, levelFor } from './game.js';
+import { pick } from './rng.js';
+import { canPayFor } from './buildings.js';
+
+const V = () => D.delve;
+export const delveOf = s => (s.delve ||= { best: 0, cleared: 0, ladder: 0, from: 1, runs: 0, log: [] });
+// What a run's place is called: a dungeon, or the Delve.
+export const whereName = id => (id === 'delve' ? V().name : D.dungeons[id]?.name || '');
+
+// ---- the floors ----
+
+// How deep you are: the floor's number, which is also its level.
+export const depthOf = r => r.delve.from + r.floor;
+export const bossFloor = n => n % V().bossEvery === 0;
+// Its Health and damage on top of the level: read off between the points, then compounding past the last.
+export const toughAt = n => read(V().tough, n).map((x, k) => x * V().past[k] ** Math.max(0, n - V().tough.at(-1)[0]));
+// A table of [floor, number, number...], read off for floor n: straight lines between the rows, level past either end.
+function read(T, n) {
+  const i = T.findIndex(t => n < t[0]), a = T[i - 1], b = T[i];
+  return i > 0 ? b.slice(1).map((x, k) => a[k + 1] + (x - a[k + 1]) * (n - a[0]) / (b[0] - a[0])) : (i ? T.at(-1) : T[0]).slice(1);
+}
+// Which dungeon each floor is built like: { src, i }, i one of its floors. Never the same dungeon twice running.
+function plan(s, r) {
+  const n = depthOf(r), was = r.delve.plan.at(-1)?.src, open = Object.keys(D.dungeons).filter(id => dungeonOpen(s, id) && !(bossFloor(n) && !s.clears[id])); // a boss you haven't met stays where it is
+  const src = n === 1 || !open.length ? V().first : pick(open.length > 1 ? open.filter(id => id !== was) : open), fl = D.dungeons[src].floors;
+  return { src, i: bossFloor(n) ? fl.length - 1 : pick(fl.map((f, i) => i).filter(i => !fl[i].boss)) };
+}
+// r.dungeon for the floor you're on: the dungeon it's built like, at this depth, paying what the Delve pays there.
+// XP is 'paid' as if the floor was no more than a few levels over you, or over 100, where there's no dungeon to go by. Gear keeps up with the floor.
+export function delveDungeon(r) {
+  const { src } = r.delve.plan.at(-1), d = D.dungeons[src], n = depthOf(r), [xp, gear, gold] = read(V().pay, n);
+  return { ...d, name: V().name, floors: r.delve.plan.map(p => D.dungeons[p.src].floors[p.i]), levels: [n, n], tough: toughAt(n), trouble: null, way: null,
+    thin: gear, goldRate: gold, potionRate: V().potions / gear, xp: xp * (d.xp ?? 1) * (d.thin ?? 1) / gear * D.tuning.xpGrowth.monster ** (r.delve.paid - n) };
+}
+// Down a floor (newFloor in game.js asks for this first).
+export function nextDepth(s, r) {
+  while (r.delve.plan.length <= r.floor) r.delve.plan.push(plan(s, r));
+  r.delve.src = r.delve.plan.at(-1).src; r.delve.paid = Math.min(depthOf(r), 100, levelFor(s.totalXp || 0) + V().over); r.dungeon = delveDungeon(r);
+  const d = delveOf(s); d.best = Math.max(d.best, depthOf(r));
+}
+// The start of a run: from which floor.
+export const delveStart = s => ({ was: delveOf(s).best, from: delveOf(s).from <= s.delve.ladder + 1 ? s.delve.from : 1, plan: [], sent: [], sentGold: 0 });
+
+// ---- the ladder ----
+
+// Floors you can start on: the first, and the one under each landing the ladder gets to.
+export const startsOf = s => Array.from({ length: 1 + (delveOf(s).ladder / V().bossEvery) }, (_, i) => 1 + i * V().bossEvery);
+export const nextLanding = s => delveOf(s).ladder + V().bossEvery;
+export function ladderCost(n) {
+  const L = V().ladder, i = n / V().bossEvery - 1, k = V().grow ** Math.max(0, i - L.length + 1);
+  return Object.fromEntries(Object.entries(L[Math.min(i, L.length - 1)]).map(([id, c]) => [id, k === 1 ? c : id === 'gold' ? Math.round(c * k / 500) * 500 : Math.round(c * k)]));
+}
+export const canLadder = s => delveOf(s).cleared >= nextLanding(s) && canPayFor(s, ladderCost(nextLanding(s)));
+export function buildLadder(s) {
+  if (!canLadder(s)) return null;
+  const n = nextLanding(s); for (const [k, c] of Object.entries(ladderCost(n))) if (k === 'gold') s.gold -= c; else s.supplies[k] -= c;
+  s.delve.ladder = n; s.delve.from = n + 1;
+  return n;
+}
+
+// ---- how it went ----
+
+// The best each set of classes has done, because trying builds is what it's for. One line a set, deepest first.
+export function noteRun(s, r) {
+  const d = delveOf(s), floor = depthOf(r), classes = [...s.active], same = x => x.classes.length === classes.length && x.classes.every(c => classes.includes(c));
+  const old = d.log.find(same), runs = (old?.runs || 0) + 1, better = !old || floor > old.floor;
+  d.runs++;
+  d.log = [...d.log.filter(x => x !== old), better ? { classes, floor, from: r.delve.from, level: levelFor(s.totalXp || 0), runs } : { ...old, runs }]
+    .sort((a, b) => b.floor - a.floor).slice(0, V().keep);
+  return { floor, best: floor > r.delve.was, build: better && !!old };
+}

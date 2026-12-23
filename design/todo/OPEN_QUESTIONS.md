@@ -68,7 +68,7 @@ DESIGNER_NOTES.md once it's decided and delete it here.
   from finishing things), the bounty kinds, and whether death should
   void anything.
 - What the gold-sink abilities and per-class purchases are.
-- The arena (the path south from the market): what it is, and which classes it unlocks.
-- Playing on forever (designer, 2026-12-09: no set ending): how a
-  character keeps growing past level 40, and what an endlessly scaling
-  delve pays that's worth chasing.
+- Playing on forever (designer, 2026-12-09: no set ending): the Showground and
+  the Delve are both in now. Still open: whether playing by hand should pay
+  differently from idling, and whether depth in the Delve wins you anything
+  besides better gear.
