@@ -296,7 +296,7 @@ if (a0 !== 'serve') {
         const tally = async first => p.evaluate(first => { const r = GQ.G.run; if (first) { PT.sum = PT.awayMark; PT.awayMark = null; } if (PT.sum && r?.over) PT.away.tallyAway(PT.sum, r, PT.ends.at(-1)); }, first);
         if (a === 'idle' && note?.[0] !== '!') await tally(true);
         for (let k = 1; a === 'idle' && note?.[0] !== '!' && k < (/^delve/i.test(await p.evaluate(() => GQ.G.run?.dungeonId || '')) ? 3 : 10); k++) { // three trips down the Delve, because they're long
-          const again = await p.evaluate(() => PT.gear.hasUpgrade(GQ.G.save, 'repeat') && PT.sv.loadSettings().repeat === 'on' && (GQ.G.run?.delve ? /You fell/ : /Dungeon cleared/).test(document.getElementById('modal').innerText) && GQ.G.run?.dungeon?.name), f2 = await facts();
+          const again = await p.evaluate(() => PT.gear.hasUpgrade(GQ.G.save, 'repeat') && PT.sv.loadSettings().repeat === 'on' && (GQ.G.run?.delve ? /You fell|Back in town/ : /Dungeon cleared/).test(document.getElementById('modal').innerText) && GQ.G.run?.dungeon?.name), f2 = await facts();
           if (!again || f2.trips - trips0 >= runCap) break;
           await act('press Back to town'); const e = await act('enter ' + again); if (e?.[0] === '!') break;
           notes.push(`Repeat sends you straight back in (run ${k + 1}). ${await act('idle')}`); await tally(false);
