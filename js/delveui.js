@@ -23,12 +23,14 @@ function down(s, note, again) {
   const d = delveOf(s), lvl = levelFor(s.totalXp || 0), starts = startsOf(s), from = starts.includes(d.from) ? d.from : 1, V = D.delve;
   return `<div class="row"><button class="big" data-enter="delve">Climb down</button><span>to floor ${from}. It's ${against(s, from)}</span></div>
     ${starts.length > 1 ? `<div class="chips starts" role="group" aria-label="Start from">${starts.map(n => `<button class="chip ${n === from ? 'on' : ''}" data-dvfrom="${n}" aria-pressed="${n === from}">Floor ${n}</button>`).join('')}</div>` : ''}
-    <p>${d.best ? `The deepest you've been is floor <b>${d.best}</b>.` : "Nobody's found the bottom yet."}</p>
+    <p>${d.best ? `The deepest you've been is floor <b>${d.best}</b>.${ladderNote(s)}` : "Nobody's found the bottom yet."}</p>
     <p>It's a long way between levels. It gets a level harder every ${V.perLevel} floors, and the floors are bigger than the ones you're used to. Each could be from any dungeon you've opened up. There's a boss every ${V.bossEvery}, and past every ${V.landEvery}th floor there's a landing, where everything you've found goes up to town in the bucket. A fall only costs you what you've found since.</p>
     <p>The gear's what you go down for. It's the level of the floor you found it on, ${lvl < 100 ? `up to ${V.overGear} over your own` : 'however deep that is'}, and any boss can drop its own unique. ${d.best < V.prize.from ? `From floor ${V.prize.from}, there's` : "There's"} a rare waiting the first time you get to each landing, and every ${V.prize.uniqueEvery} floors it's a unique.</p>
-    <p>There are no supplies, and you get about two thirds of the XP and gold you'd get from a dungeon in the same time.${lvl < 100 ? ' Once the floors get past the level you were when you climbed down, those stop going up.' : ''}</p>
+    <p>Nothing down there drops supplies to build with, and you get about two thirds of the XP and gold you'd get from a dungeon in the same time.${lvl < 100 ? ' Once the floors get past the level you were when you climbed down, those stop going up.' : ''}</p>
     <p class="muted small">Auto and Idle work down here. ${again ? "Repeat's on, so on Idle you'll go straight back down after a fall." : "So does Repeat, and it carries on when you fall, because that's how most trips end."}</p>${note}`;
 }
+// When you've been past where the ladder could go to next: that it could, and whether you've got what it takes.
+const ladderNote = s => { const n = nextLanding(s); return delveOf(s).cleared < n ? '' : canLadder(s) ? ` You've got what Tobin needs to take the ladder down to floor ${n}.` : ` The ladder could go down to floor ${n}, once you've got what Tobin needs for it.`; };
 function ladder(s) {
   const d = delveOf(s), B = D.delve.ladderEvery, n = nextLanding(s), c = ladderCost(n), there = d.cleared >= n, on = canLadder(s);
   const row = k => `<li>Floor ${k}<span class="muted"> · ${cost(s, ladderCost(k))}</span></li>`;
@@ -52,10 +54,10 @@ export function delveTrack(r) {
     boss === land && bossFloor(n) ? '' : `<li><b>Next landing</b> past floor ${land}</li>`, r.delve.was ? `<li>${n > r.delve.was ? "Deeper than you've ever been" : `Your deepest is floor ${r.delve.was}`}</li>` : ''];
 }
 // On the end card: how far you got and what's already safe at home.
-export function delveEnd(r) {
-  const v = r.delve, { floor, best, build } = r.deep || { floor: depthOf(r) }, up = [v.sentGold ? `${big(v.sentGold)} gold` : '', v.sent.length ? `${v.sent.length} item${v.sent.length === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ');
+export function delveEnd(r, s) {
+  const v = r.delve, close = v.bosses?.length > 6 ? [...v.bosses].sort((a, b) => a[2] - b[2]).slice(0, 4).sort((a, b) => a[0] - b[0]) : v.bosses, { floor, best, build } = r.deep || { floor: depthOf(r) }, up = [v.sentGold ? `${big(v.sentGold)} gold` : '', v.sent.length ? `${v.sent.length} item${v.sent.length === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ');
   return { floor: `<p>${floor > v.from ? `From floor ${v.from} down to <b>floor ${floor}</b>` : `On floor ${floor}`}, which is level ${levelAt(floor)}</p>`,
     note: best ? `<p class="note good">${v.was ? `That's the deepest you've been. It was floor ${v.was}.` : "That's your mark to beat."}</p>` : build ? '<p class="note good">That\'s the deepest these classes have got together.</p>' : `<p class="muted small">Your deepest is floor ${v.was}.</p>`,
-    bosses: v.bosses?.length ? `<p class="small">${v.bosses.length > 1 ? `${v.bosses.length} bosses beaten` : 'One boss beaten'}, and the Health you had left${v.bosses.length > 6 ? ' after the last six' : ''}: <span class="muted">${v.bosses.slice(-6).map(([n, who, hp]) => `${esc(who)} on ${n}, ${hp}%`).join(' · ')}</span></p>` : '',
+    bosses: (v.bosses?.length ? `<p class="small">${v.bosses.length > 1 ? `${v.bosses.length} bosses beaten` : 'One boss beaten'}, and the Health you had left${close !== v.bosses ? ' after the closest ones' : ''}: <span class="muted">${close.map(([n, who, hp]) => `${esc(who)} on ${n}, ${hp}%`).join(' · ')}</span></p>` : '') + (ladderNote(s) ? `<p class="small">${ladderNote(s)}</p>` : ''),
     sent: (v.prizes || []).filter(p => [...v.sent, ...r.bag, ...(r.kept || [])].some(i => i.uid === p.gear.uid)).map(p => `<p>Waiting for you past floor ${p.n}: <b style="color:${rarityColor(p.gear)}">${esc(p.gear.name)}</b></p>`).join('') + (up ? `<p>Already up in the bucket: ${up}</p>` : '') };
 }

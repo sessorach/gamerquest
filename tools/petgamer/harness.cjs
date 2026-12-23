@@ -228,7 +228,7 @@ if (a0 !== 'serve') {
         const kind = a => a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.id === 'throw' ? 4 : 3, hand = [...abs].sort((a, b) => kind(a) - kind(b)).map(a => a.id);
         const byHand = Object.fromEntries(abs.map(a => [a.id, [{ hp: 60 }, a.summon ? {} : { foes: 2 }, { mana: 50 }, {}, {}][kind(a)]]));
         const ids = !idle ? hand : has('autoab') && set.autoAb === 'on' ? PT.a.autoList(s, abs, G.stats.abilities).filter(x => bar.includes(x)) : null;
-        const o = idle && has('potrules') ? set : {}, conds = idle && has('autocond') ? s.autoConds || {} : idle ? {} : byHand, start = r.floor, k0 = r.kills, bag0 = r.bag.length; let n = 0, drank = 0, mana = 0, bad = 0;
+        const o = !idle ? {} : has('potrules') ? set : { delveStop: set.delveStop }, conds = idle && has('autocond') ? s.autoConds || {} : idle ? {} : byHand, start = r.floor, k0 = r.kills, bag0 = r.bag.length; let n = 0, drank = 0, mana = 0, bad = 0;
         const found = () => { const names = r.bag.slice(bag0).map(it => it.name); return names.length ? ` Gear found: ${names.join(', ')}.` : ''; };
         while (n++ < (idle ? 60000 : 4000) && G.run === r && !r.over) {
           const low = r.hp < G.stats.maxHp * 0.4, foes = PT.a.enemyInSight();
@@ -238,6 +238,7 @@ if (a0 !== 'serve') {
           if (!low) PT.warned = 0;
           const c = PT.a.autoChoice(o, ids, conds, idle);
           if (c.stop === 'boss') return `Idle stops here: the Patron is on this floor, and the first time you have to fight them yourself (by hand, or with "fight"). Floor ${r.floor + 1}, ${r.hp} of ${G.stats.maxHp} Health.`;
+          if (c.stop === 'yours') return `Idle stops here and gives it back to you, as you asked it to ("Down the well" in the Menu): floor ${r.delve.from + r.floor}, ${r.hp} of ${G.stats.maxHp} Health. Play on with "fight" and "go", or "idle" carries on.`;
           if (c.stop) return c.stop === 'explored' ? `Floor explored, ${r.kills - k0} kills${drank ? `, ${drank} Health Potion${drank > 1 ? 's' : ''} drunk` : ''}${mana ? `, ${mana} Mana Potion${mana > 1 ? 's' : ''} drunk` : ''}. You stand on the ${c.portal ? 'way home' : 'stairs'} (key Enter uses it).${found()}` : `!You see nothing left to do on this floor. (${c.stop})`;
           PT.secs = (PT.secs || 0) + (idle ? 0.07 : 0.25 * (has('auto') ? 1.3 : 2.2)); /* the game's own Idle takes about 14 turns a second */ r.acts = (r.acts || 0) + 1; if (idle) r.autoActs = (r.autoActs || 0) + 1;
           const step = st => st === 'enter' ? g.interact() : Array.isArray(st) && g.move(st[0], st[1]);

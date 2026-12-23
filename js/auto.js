@@ -3,7 +3,7 @@
 import { G, DIRS, walkable, monAt, autoAbilityPick, autoCondsOk, affordable, quiet, bowTargets } from './game.js';
 import { straightPath } from './path.js';
 import { lastDungeon, allClear } from './town.js';
-import { bossFloor, depthOf } from './delve.js';
+import { bossFloor, depthOf, handOver } from './delve.js';
 
 const cheb = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 export const enemyInSight = () => { const r = G.run; return r.monsters.some(m => r.vis[m.y * r.map.w + m.x]); };
@@ -152,6 +152,8 @@ function noteMissed(ids, conds, pick) {
 }
 export function autoChoice(o, ids, conds, idle) {
   if (idle && bossIsYours()) return { stop: 'boss' };
+  const yours = how => idle && G.run.delve && o.delveStop === how && handOver(G.run, how);
+  if (yours('near')) return { stop: 'yours' };
   const potion = autoPotion(o);
   if (potion) return { potion };
   const pick = ids ? autoAbilityPick(ids, conds) : null, r = G.run;
@@ -162,5 +164,6 @@ export function autoChoice(o, ids, conds, idle) {
   const shot = bowTargets()[0];
   if (shot) return { shot };
   const step = autoStep(idle);
+  if (step === 'enter' && yours('land')) return { stop: 'yours' };
   return step?.stop ? step : { step };
 }

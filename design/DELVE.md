@@ -27,6 +27,9 @@ what you get for it is gear from as deep as you can push. Rules in `js/delve.js`
 - **How deep:** there's a list at the well with the deepest floor each set of classes has got to and its level, the level you were, where you started, what got you, and
   the floor they usually get to. The same build swings by about five levels from one trip to the next, depending on what it draws.
 - **Idle and Repeat work.** Repeat carries on after a fall, because that's how a trip ends. "Save for the boss" counts every boss floor.
+- **Idle can give it back to you:** ten floors short of the deepest you've been, or on the stairs at every landing ("Down the well" in the Menu). Biscuit played one by hand and it was a hundred floors at
+  full Health, then "properly tense" at the bottom, so now Idle can do the hundred.
+- **The ladder gets a mention** at the well and on the end card once you've been past where it could go next. Biscuit walked fifty floors he could have paid to skip, on two saves, because he'd never looked at that tab.
 - **Nothing in town's business happens down there:** no jobs, found quests, class quests or challenges, even against the same boss.
 
 ## What it pays

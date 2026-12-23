@@ -1,0 +1,5 @@
+- (call 19, run 2, level 100, in town) Change 3 works: the end card lists each boss with the Health I had left (30% after the Mire Mother on 205). Also my Escape Scroll setting ended trip 1, so I set it to Never.
+- (call 47, run 9, level 100, The Delve, floor 227) Hand trip: floors 181 to 227 were calm (full Health almost every floor), then six potions went on one floor around 225. Now on 227 with one Health Potion left, going for the landing past 230.
+- (call 62, run 10, level 100, in town) Who did the work: Druid Rogue Necro was skeletons, Bone Spear and my weapon, with the Rogue only feeding mana. Druid Pyro Eso was weapon, wolf and fire, Eso along for the ride. Priest Druid Rogue was Backstab and Mend, Druid along. Paladin Rogue Ranger was Aimed Shot and Holy Strike.
+- (call 62, run 10, level 100, in town) Different from last time: Paladin Rogue Ranger reached 230, my new deepest. Priest Druid Rogue fell shorter, 205 twice. Boss Health is on the end card now.
+- (call 62, run 10, level 100, in town) The gear stand Uniques filter shows me only levels on the tiles, so I click each one to learn its name.

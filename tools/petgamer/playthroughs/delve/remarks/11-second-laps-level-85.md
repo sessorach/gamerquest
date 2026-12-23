@@ -1,0 +1,8 @@
+- (call 19, run 1, level 81, in town) WMP fell at 185 from 81, a Cutpurse got me, not a boss: six bosses left me 93-100 percent Health. Hedgehog Hauberk did the most damage (26), Arcane Blast 22, Lifebond 30 of healing.
+- (call 24, run 1, level 81, Training hall) Overgrowth now says 2 Health a turn plus spell power, a clear number. Druid Mage Apothecary: Salve, Overgrowth and wolf on the bar this time.
+- (call 25, run 2, level 81, in town) Druid Mage Apothecary fell at 168 to an Ash Cultist (last time 173, same ballpark). Now it heals: Salve 49, Overgrowth 16. Boss Health slid 95 down to 48-51, I noticed! My weapon and the Hauberk still did 71 percent; Mage barely blasted.
+- (call 30, run 3, level 82, in town) Warrior Pyromancer Apothecary got to floor 192, a new deepest. A Slag Golem got me on the way, not a boss. Hauberk 30, weapon 21, Iron Strike 18.
+- (call 37, run 4, level 83, in town) Priest Esotericist Apothecary: floor 195, a new deepest, bosses mostly left me at 100 percent. Recollection 32, Acid Flask 30. And a Hedge Knights Buckler dropped!
+- (call 43, run 4, level 83, Training hall) Trying a new three: Warrior, Paladin, Rogue with Ossuary Coat, Gravediggers Gloves, Hedge Knights Buckler and Briar Hook.
+- (call 44, run 5, level 84, in town) Warrior Paladin Rogue fell on floor 201, deepest yet, to a Crossbowman. Every boss left me at 100 percent. Guard soaked 87 percent.
+- (call 60, run 7, level 85, in town) By hand with Warrior Paladin Rogue I sat at 207 of 207 Health for a hundred floors and then fell on 191 (idle got 201 and 205). Slow for a long while, and then it was over before I saw it coming.

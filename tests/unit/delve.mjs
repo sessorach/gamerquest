@@ -4,7 +4,7 @@ import * as g from '../../js/game.js';
 import * as dv from '../../js/delve.js';
 import { D } from '../../js/data.js';
 import { makeItem } from '../../js/gear.js';
-import { autoPotion } from '../../js/auto.js';
+import { autoPotion, autoChoice } from '../../js/auto.js';
 import { markAway, tallyAway, awayLines } from '../../js/away.js';
 import { character } from '../../tools/walls.mjs';
 import { idleRun } from '../../tools/idlerun.mjs';
@@ -96,6 +96,12 @@ ok(Object.keys(D.dungeons).every(id => g.dungeonOpen(character('blaster', 'gate'
 { const odd = new Set(), look = () => G.run.monsters.map(m => [m.def.name, m.def.hp, m.def.damage?.join('-'), m.def.plate, m.def.xp].join()).join(';'); let elites = 0;
   for (const id of Object.keys(D.dungeons)) for (let i = 0; i < 12; i++) { const s = save(100, 'gate'); G.save = s; g.startRun(id); G.run.floor = i % (D.dungeons[id].floors.length - 1); g.newFloor(); elites += G.run.monsters.filter(m => m.elite).length; const was = look(); g.resumeRun(JSON.parse(JSON.stringify(g.runSnapshot()))); if (look() !== was) odd.add(id); }
   ok(!odd.size && elites > 5, 'coming back to a run leaves the monsters alone, elites as well', `${[...odd]} ${elites}`); }
+
+// Idle can give it back to you: ten floors short of your deepest, once a trip, or on the stairs at each landing.
+{ const go = (best, from, how) => { const s = save(80, 'gate'); s.delve = { v: 2, best, cleared: best, ladder: 100, from, runs: 1, log: [] }; const r = start(s); r.monsters = []; return n => { r.floor = n - from; return autoChoice({ delveStop: how }, null, {}, true).stop === 'yours'; }; };
+  let at = go(140, 101, 'near'); ok(!at(129) && at(130), 'Idle stops ten floors short of the deepest you\'ve been'); ok(!at(130) && !at(131), 'the once, so starting it again carries on'); at = go(140, 101, 'near'); ok(at(133), 'or as soon as it can after that');
+  at = go(110, 101, 'near'); ok(![101, 102, 105, 111].some(at), "and not at all when you start that close to it"); at = go(140, 101, 'off'); ok(!at(130), "nor when you haven't asked"); at = go(140, 101, 'near'); G.run.floor = 29; ok(!autoChoice({ delveStop: 'near' }, null, {}, false).stop, 'only Idle does it');
+  at = go(140, 101, 'land'); const r = G.run; r.floor = 8; r.stairs = { x: r.p.x, y: r.p.y }; r.items = []; g.interact(); r.monsters = []; r.items = []; r.altar = r.shrine = r.npc = r.onpc = r.chest = r.fishSpot = null; r.seen.fill(1); r.stairs = { x: r.p.x, y: r.p.y }; r.portal = { x: r.p.x + 1, y: r.p.y }; ok(dv.depthOf(r) === 110 && at(110), 'or it stops on the stairs at a landing'); ok(!at(110), 'the once there, too'); }
 
 // A save from when every floor was a level keeps its depth in levels, mid-run as well.
 { const { loadSave } = await import('../../js/save.js'), old = { ...save(80, 'gate'), delve: { best: 74, cleared: 70, ladder: 50, from: 51, runs: 3, log: [{ classes: ['mage'], floor: 74, from: 51, level: 80, runs: 2, sum: 140 }] } }, was = globalThis.localStorage;

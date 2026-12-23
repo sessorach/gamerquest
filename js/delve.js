@@ -63,6 +63,14 @@ export function nextDepth(s, r) {
 // The start of a run: from which floor.
 export const delveStart = s => ({ was: delveOf(s).best, lvl: lvlOf(s), from: delveOf(s).from <= s.delve.ladder + 1 ? s.delve.from : 1, plan: [], sent: [], sentGold: 0 });
 
+// Whether Idle should stop here and give it back to you ('delveStop' in the settings): 'near' is once a trip, 'handOver' floors short of the
+// deepest you've been, so you play the part that's any trouble. 'land' is on the stairs at every landing, where you could still go home.
+export function handOver(r, how) {
+  const n = depthOf(r), near = r.delve.was - V().handOver;
+  if (how === 'near' ? near > r.delve.from && n >= near && !r.delve.handed : how === 'land' && landingAt(n) && r.portal && r.stairs && r.p.x === r.stairs.x && r.p.y === r.stairs.y && r.delve.handed !== n) return r.delve.handed = n;
+  return 0;
+}
+
 // ---- the ladder ----
 
 // Floors you can start on: the first, and the one under each stretch of the ladder.

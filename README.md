@@ -177,6 +177,8 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Idle can hand you the hard part.** In the Delve it can stop ten floors short of the deepest you've been, or at every landing, and give it back to you. It's "Down the well" in the Menu, under Auto and Idle.
+- **You'll know when the ladder can go further.** The well and the end card say so once you've been deep enough, and whether you've got what Tobin needs.
 - **See what Auto will do.** The Ability bar tab in the Training hall shows the order Auto goes through your abilities, with a button that sorts it for you. It also says if nothing on your bar heals
   you or makes mana, and what would.
 - **Overgrowth heals you** while you're standing in it, and the Druid's wolf bites harder.

@@ -163,6 +163,14 @@ What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
 
+### Trial: laps2-100, level 100
+
+Took the old level 100 save back down the well with five classes mixes and one more built on Gravel Choir and the Gravedigger's Gloves. Paladin, Rogue and Ranger got to 230, so I was right and the bots were not. The last floor by hand, one potion left against the Ashen Marshal, was properly tense. The forty quiet floors before it were not.
+
+### Trial: laps2-80, level 85
+
+Did my laps of the Delve again from floor 81, and Warrior, Paladin and Rogue with an Ossuary Coat went deepest, 205. The Druid finally heals in its own bushes and I felt it. Bosses now tell me what Health I had left, and only the Druid build really sweated. Playing a hundred floors by hand was mostly stairs; next time the game should let Idle hand me the reins near the end.
+
 ### Trial: laps-100, level 100
 
 Did laps of the Delve with six class mixes at level 100. Healing and mana decide it: a Rogue or a Warrior to make mana, and something that heals, even just Bandage. Priest, Rogue and Apothecary went deepest of the new mixes. Pilgrim's Crook made a starved Mage mix work and wrecked a Backstab one, so read a unique against the build. Best moment was losing Saint Ursel's Rod on floor 219, one floor short of the landing.

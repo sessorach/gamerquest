@@ -1414,7 +1414,7 @@ function guideHtml() {
     + sec('The Delve', [
       `Once you've cleared ${esc(D.dungeons[D.delve.opens].name)}, the bottom drops out of the old well by the pond, and it doesn't stop. It's a long way down, too. It only gets a level harder every ${D.delve.perLevel} floors, and the floors are bigger than a dungeon's. The first floor is always ${esc(D.dungeons[D.delve.first].name.replace(/^The /, 'the '))}, and after that it could be a floor from any dungeon you've opened up. It's a good way to find out what your build can't handle.`,
       `There's a boss every ${D.delve.bossEvery} floors. Past every ${D.delve.landEvery}th floor there's a landing, where everything you've found goes up to town in the bucket. If you fall you only lose what you've found since the last one, and you can also climb out from there. Tobin can run a ladder down past the landings you've reached, ${D.delve.ladderEvery} floors at a time, for supplies and gold. Then you can start from the bottom of it.`,
-      `You go down for the gear. It's the level of the floor you found it on, up to ${D.delve.overGear} levels over your own, or as deep as you can get once you're level 100. Any boss can drop its own unique, too. The first time you get to a landing from floor ${D.delve.prize.from} on, there's a rare waiting by the stairs, and every ${D.delve.prize.uniqueEvery} floors it's a unique. Monsters down there don't drop supplies, there are no jobs, and the XP and gold come to about two thirds of what a dungeon pays for the same time, up to ${D.delve.over} levels over your own. Auto, Idle and Repeat all work, and there's a list at the well of how deep each set of classes has got.`], !!globalThis.GQ_UNLOCK_ALL || g.clears?.[D.delve.opens] > 0)
+      `You go down for the gear. It's the level of the floor you found it on, up to ${D.delve.overGear} levels over your own, or as deep as you can get once you're level 100. Any boss can drop its own unique, too. The first time you get to a landing from floor ${D.delve.prize.from} on, there's a rare waiting by the stairs, and every ${D.delve.prize.uniqueEvery} floors it's a unique. Monsters down there don't drop supplies, there are no jobs, and the XP and gold come to about two thirds of what a dungeon pays for the same time. They stop going up at the level you were when you climbed down. Auto, Idle and Repeat all work, and under Auto and Idle in the Menu you can have Idle stop near the deepest you\'ve been and leave the hard part to you. There's a list at the well of how deep each set of classes has got.`], !!globalThis.GQ_UNLOCK_ALL || g.clears?.[D.delve.opens] > 0)
     + sec('Being mayor', [
       `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
       `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is drawn at random, but what's going on in town tips the draw: people who are sore with you make more trouble, a glum town brings town-wide business, a full purse brings people asking for money, and a pile of any supply brings people who've heard you have it. The clerk says why each piece turned up. Business comes round again, and some choices come back later as follow-ups (the town hall marks which, and lists what's brewing), and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
@@ -2979,6 +2979,9 @@ function autoLoop() {
       else if (c.stop === 'boss') {
         log("The Patron's on this floor, and Idle won't fight this one for you. The first time, it's yours. Set Mode to On if you want Auto's help.", 'big');
         sfx('chime');
+      } else if (c.stop === 'yours') {
+        const r = G.run, n = depthOf(r); sfx('chime');
+        log(r.portal ? `You're at the landing past floor ${n}, so Idle's giving it back to you. Take the stairs to send everything up, or the way up to go home.` : `Floor ${n}. The deepest you've been is ${r.delve.was}, so Idle's giving it back to you. Start it again if you'd sooner watch.`, 'big');
       }
       draw(); autoStop(); return;
     }
@@ -3372,7 +3375,7 @@ function foundList(bag, most = 12) {
 function showEnd(kind) {
   const r = G.run;
   homeSpawn = spawnFor();
-  const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared', climb: 'Back in town' }[kind], deep = r.delve && delveEnd(r);
+  const title = { death: 'You fell', escape: 'Back in town', victory: 'Dungeon cleared', climb: 'Back in town' }[kind], deep = r.delve && delveEnd(r, G.save);
   const got = r.delve ? { gold: r.delve.sentGold, bag: r.delve.sent } : r; // what came home (in the Delve it goes up as you go)
   const lost = kind === 'death';
   // The Watchtower lets an Idle Repeat chain carry on past a fall or two.
@@ -3620,6 +3623,10 @@ const SETTINGS = [
     ['off', 'None', 'Auto drinks what you\'re carrying whenever it needs to.'],
     ['1', '1 of each', 'Auto leaves your last Health Potion and your last Mana Potion alone until you\'re on the bottom floor.'],
     ['2', '2 of each', 'Auto leaves your last 2 Health Potions and your last 2 Mana Potions alone until you\'re on the bottom floor.']] },
+  { key: 'delveStop', name: 'Down the well', needs: 'idle', show: s => placeBuilt(placeOf('delve'), s), options: [
+    ['off', 'Keep going', 'In the Delve, Idle carries on until you fall.'],
+    ['near', 'Stop near the bottom', 'Idle stops ten floors short of the deepest you\'ve been, with a chime, so you can play the hard part yourself. Start it again any time and it goes the rest of the way.'],
+    ['land', 'Stop at landings', 'Idle stops on the stairs at every landing, with a chime, so you can go home or carry on.']] },
   { key: 'escapeAt', name: 'Escape Scroll', needs: 'potrules', options: under([15, 25], 'Auto never reads one.', 'Once your Health drops under this, Auto reads an Escape Scroll the first moment nothing can see you, drinking Health Potions until then.') },
   { key: 'sound', name: 'Sound', tab: 'display', options: [
     ['on', 'On', 'Quiet sound effects for fights, pickups, the stairs and the town, and a chime when a run ends.'],

@@ -89,6 +89,23 @@ The laps (2026-12-23), on the slow version with the reworked uniques: four games
 | "A go on or bank it choice" at landings | Ignore | There is one, by hand: the way up's right next to the stairs. Idle always goes on. |
 | By hand, "floors 181 to 216 were a dull stroll" | Watch | He started 10 levels under what the build could do. |
 
+### The laps, second go (2026-12-23)
+
+Two games (levels 85 and 100), 17 trips, after the changes above. His deepest ever: floor 230, by hand, with Paladin, Rogue and Ranger.
+
+| What he said | What I did | Why |
+|---|---|---|
+| Auto's order and "Sort it for me": "better", both games. "Heals went first, and it warned when nothing healed" | Keep | |
+| "The Druid finally heals in its own bushes and I felt it." Overgrowth did 16% of the healing in one mix and up to 40% in others | Keep | The wolf's still 5% of the damage. It's there to be bitten. |
+| Bosses: "noticed." One beat him, two left him on 21% and 30%. But builds that stand and take it "stayed near 100%" | Keep | They're meant to sort one kind of build from another. |
+| "I sat at 207 of 207 Health for a hundred floors and then fell on 191." "Floor 230, no potions, was properly tense." "Let Idle hand me the reins near the end" | Fix, done | "Down the well" in the Menu: Idle can stop ten floors short of your deepest, or at every landing, and give it back to you. |
+| "Let the ladder start nearer where I fall; the first thirty-odd floors are a formality" | Fix, done | It could have. He'd been past where it could go next in both games and hadn't looked at that tab. The well and the end card tell you now. |
+| "Long trips list only the last six" bosses | Fix, done | Past six it lists the four that came closest instead. |
+| "The well says 'no supplies', yet I drank potions" | Wording, done | It says there's nothing to build with. |
+| The Uniques filter "shows only levels until I click" | Ignore | That's how his harness reads the page. The tiles have pictures, and the name's on the tooltip. |
+| "My new deepest: you're right, the bots aren't" about the Paladin | Watch | The bots have that set level with Warrior, Mage and Priest at 75, and his best with it is three floors past his best with those three. They're not that far apart. |
+| Buckler and gloves: "no different that I noticed", and "better" for the gloves in the other game | Watch | A stun doesn't show on the end card. |
+
 ## Which classes
 
 Four games' worth of laps, 20 sets he'd never tried, next to every one of the 165 possible sets played by bots (`tools/classes.mjs`; the numbers are in `design/BALANCE_BASELINE.md`). The bots' column is how many levels deeper a set gets for having that class in it.
