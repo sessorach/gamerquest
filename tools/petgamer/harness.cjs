@@ -35,7 +35,7 @@ if (a0 !== 'serve') {
     // The goose, the stew pot and any crosses on the map. The page only draws them.
     about: r => { const d = o => Math.max(Math.abs(o.x - r.p.x), Math.abs(o.y - r.p.y)), far = o => d(o) <= 1 ? 'beside you' : `${d(o)} tiles off`, q = r.goose, on = r.monsters.filter(m => m.goosed && r.vis[m.y * r.map.w + m.x]).map(m => m.name || m.id);
       const digs = r.items.filter(i => i.kind === 'dig').length;
-      return [q && `Your goose is ${far(q)}${on.length ? `, seeing to ${on.join(' and ')}` : ''}${q.bread ? ', eating bread' : ''}.`, r.pot && `The stew pot is ${far(r.pot)}.`, digs && `Crosses on your map: ${digs}.`].filter(Boolean).join(' '); },
+      return [q && `Your goose is ${far(q)}${on.length ? `, seeing to ${on.join(' and ')}` : ''}${q.bread ? ', eating bread' : ''}.`, r.pot && `The stew pot is ${far(r.pot)}.`, digs && `Crosses on your map: ${digs}.`, (r.zones || []).some(z => z.kind === 'smoke' && d(z) <= z.radius) && "You're standing in your smoke.", ...(r.zones || []).filter(z => z.kind === 'bramble').map(z => `Brambles ${far(z)}.`), ...r.monsters.filter(m => m.swarmed > 0).map(m => `Bees all over ${m.name || m.def?.name || m.id}.`)].filter(Boolean).join(' '); },
     // Your buildings by name ("icehouse 2" is the second), and turning one toward a tile right beside it.
     hit: (s, n) => { const m = /^(.*?) (\d+)$/.exec(n.trim()), all = (s.buildings || []).filter(b => PT.b.defOf(b.id).name.toLowerCase().includes(m ? m[1] : n.trim())); return m ? all.slice(m[2] - 1, m[2]) : all; },
     face: (b, to) => { const d = PT.b.DIRS.findIndex(([x, y]) => b.x + x === to.x && b.y + y === to.y); if (d < 0 || !PT.b.aimed(b.id)) return false; b.dir = d; return true; },
@@ -232,8 +232,8 @@ if (a0 !== 'serve') {
         if (!r || r.over) return '!You are not in a dungeon.'; if (!document.getElementById('modal').hidden) return '!A panel is open.';
         if (idle && !has('idle')) return `!You haven't unlocked Idle yet.${has('auto') ? ' (Auto is what "fight" does.)' : ''}`;
         const abs = g.barAbilities(s, G.stats).filter(Boolean), bar = abs.map(a => a.id);
-        const kind = a => a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.id === 'throw' ? 4 : a.cooldown ? 3 : 3.5, hand = abs.filter(a => !PT.a.BY_HAND.has(a.shape)).sort((a, b) => kind(a) - kind(b)).map(a => a.id);
-        const byHand = Object.fromEntries(abs.map(a => [a.id, [{ hp: 60 }, a.summon ? {} : { foes: 2 }, { mana: 50 }, {}, {}][Math.floor(kind(a))]]));
+        const kind = PT.a.autoKind, hand = abs.filter(a => !PT.a.BY_HAND.has(a.shape)).sort((a, b) => kind(a) - kind(b)).map(a => a.id);
+        const byHand = Object.fromEntries(abs.map(a => [a.id, a.kit ? {} : [{ hp: 60 }, a.summon ? {} : { foes: 2 }, { mana: 50 }, {}, {}][Math.floor(kind(a))]]));
         const ids = !idle ? hand : has('autoab') && set.autoAb === 'on' ? PT.a.autoList(s, abs, G.stats.abilities).filter(x => bar.includes(x)) : null;
         const o = !idle ? {} : has('potrules') ? set : { delveStop: set.delveStop }, conds = idle && has('autocond') ? s.autoConds || {} : idle ? {} : byHand, start = r.floor, k0 = r.kills, bag0 = r.bag.length; let n = 0, drank = 0, mana = 0, bad = 0;
         const found = () => { const names = r.bag.slice(bag0).map(it => it.name); return names.length ? ` Gear found: ${names.join(', ')}.` : ''; };

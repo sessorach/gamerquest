@@ -30,6 +30,22 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
 
+## The rod, and a Warrior without Iron Strike
+
+A new game from nothing with the reworked Warrior, up to level 21, and the Angler and the last batch at level 100, down the Delve and at the Showground (2026-12-23). 13 runs. Every remark is in
+[playthroughs/angler](playthroughs/angler/remarks).
+
+| What he said | Verdict | What came of it |
+|---|---|---|
+| "What is missing from the rod: I want to see it." The drag flashes by | Fix, done | It slides over more slowly now, and slower still the further it has to come. |
+| "Payback was never used because Magic Missile always goes first" | Tool | That was his own fight button. Auto in the game already puts a charged Payback first, and now his does as well. |
+| "I never put Shortcut in the damage list because it does none, but it is not a waste" | Fix, done | The end card has a line for it: "Also used: Shortcut 12 times." |
+| "Needed one more potion." "I needed a real healer or two more potions" | Good | That's the point of taking Iron Strike's Guard away. Bandage did 69% of his healing in the Warren and up to half in Greyvein, and he went looking for a Priest. |
+| Briarwood first try with the Warrior alone, Greyvein on the third with a Priest | Good | About how it went with Iron Strike, but he had to think about it this time. |
+| "The Publican is my healer now" | Good | Last time he didn't miss it. A Round was half his healing and Stew Pot a quarter. |
+| "A build with no healing got only 5 floors less than my sensible Mage one. That is a bit much" | Watch | Angler, Mage and Warrior, floor 205. Five floors is two and a half levels, and one trip swings by more than that. |
+| "He does not budge, so I went flying to him, 4 tiles, straight under the club" | Nothing | Working as intended. "YOU are the fish." |
+
 ## The goose, the barman and the man with the map
 
 The Goose Herder, the Publican and the Cartographer: level 89 in Frostfang and Galecrown, and level 100 down the Delve and in the Hollow Gate (2026-12-23). About 40 runs, ten of them by accident. Every remark is in

@@ -5,7 +5,7 @@ down to play, unless it's a game with no memories. The last part is his to write
 
 - How each session went: [DIARY.md](DIARY.md)
 - What he said, and what came of it: [FEEDBACK.md](FEEDBACK.md)
-- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks), [with other classes](playthroughs/whatif/remarks), [down the Delve](playthroughs/delve/remarks) and [with the Guild Hall's three classes](playthroughs/hall/remarks)
+- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks), [with other classes](playthroughs/whatif/remarks), [down the Delve](playthroughs/delve/remarks), [with the Guild Hall's first three classes](playthroughs/hall/remarks) and [with the Angler and the new Warrior](playthroughs/angler/remarks)
 
 ## His games
 
@@ -53,11 +53,11 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 | The Underways | 34 to 44 | Nothing in particular | Three tries in my second game, one in my first |
 | Cinderdeep | 42 to 54 | Six tries, both times | Guardian Spirit on the bar took Idle from floor 12 to 19. A cooked meal helps |
 | Ashen Bastion | 52 to 62 | Plate armor. Weapons barely dent the knights | Spells: Magic Missile and Arcane Blast, talents in the Mage. Third try |
-| Sallow Fen | 59 to 72 | Getting hit through to my Health curses me, and then healing does very little | Guard: Iron Strike, Guardian Spirit, and three points in the Warrior for Bulwark. Third try |
+| Sallow Fen | 59 to 72 | Getting hit through to my Health curses me, and then healing does very little | Guard: Guardian Spirit, and a Paladin's Holy Strike. (I did it with Iron Strike, which is gone.) Third try |
 | Galecrown Spire | 70 to 80 | Archers and casters that blink away | Arcane Blast reaches them. Five tries in my first game, one in each since |
 | Frostfang Pass | 77 to 87 | Hundreds and hundreds of wolves | Arcane Blast again. About 1,600 kills a run |
 | The Deepvault | 85 to 95 | Not many guards, but each one is huge and heals itself. Fifteen tries, and I fell on floor 40 three times first | One big hit instead of area damage: Ranger for Aimed Shot, and War Cry so they hit softer |
-| The Hollow Gate | 92 to 100 | A bit of everything, and I have to fight the Patron myself | Mage for packs, plate and blinkers, Iron Strike's Guard for the curse. Idle walks 39 floors, then stops at his door. First try, with no potions left and no mana |
+| The Hollow Gate | 92 to 100 | A bit of everything, and I have to fight the Patron myself | Mage for packs, plate and blinkers, and somebody with Guard for the curse. (I used Iron Strike, which is gone. The Paladin has the Guard now.) Idle walks 39 floors, then stops at his door. First try, with no potions left and no mana |
 
 ### Builds
 - Mend, Guardian Spirit and Catch Breath go in everything. The other two are for the dungeon I'm in.
@@ -71,6 +71,9 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - The Esotericist never runs out of mana as long as I keep changing buttons.
 - The Goose Herder's worth it. Nothing can hurt the goose, it soaks a third to a half of the hits, and it hardly needs a button. Good with a Rogue and a Druid (floor 223 of the Delve), and it makes a calm run of Frostfang.
 - A Cartographer keeps two casters in mana just by walking about, but somebody has to stand in front. The Publican needs mana from someone else.
+- Iron Strike's gone. The Warrior has Payback, which hits harder for every time I've been hit since the last one, and gives no Guard. Early on I need Bandage and potions until the Priest turns up. The Paladin's Holy Strike has the Guard.
+- The Angler hooks things and drags them over, and gets mana for it. It did about half the damage from level 1. A boss doesn't move, I do. Good with a Paladin and a Ranger (floor 224).
+- The Publican heals more than it looks. With an Angler and a Rogue paying for it, A Round was half my healing.
 - When I put a new ability on the bar, have a look at Auto's order in the Training hall. An attack that's always ready never lets anything under it have a turn.
 - A summon that does 5% of the damage can still be taking most of the hits.
 - A build for a dungeon doesn't always work at the Showground. Read the poster and rebuild. It's free.
@@ -88,7 +91,7 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - Fallen Knights ended most of my trips. Their armor eats small hits, so bring one big one, or spells. It's been eased since.
 - No supplies down there, ever. Dungeons for supplies, the well for finding out what a build can do.
 - Repeat works in there too, so check whether it's on before I press Idle, or it's three trips.
-- If something on my bar never gets used, the end card says why now. "Auto off" on the ability bar means Idle won't press it.
+- The end card says what else got used, too, for things that don't do damage or heal. If something on my bar never gets used, the end card says why now. "Auto off" on the ability bar means Idle won't press it.
 
 ### Gear and gold
 - The ▲ goes by my build now, so trust it.
@@ -165,6 +168,14 @@ He's drawn most of these: [first game](scrapbook/game-1-moments.md), [second gam
 What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
+
+### Trial: angler-100, level 100
+
+I finally got my fishing rod and it caught more than fish: from level 1 the Angler was doing most of the damage within one trip down the old well. My favourite moment was hooking a twelve foot goblin who would not budge, so I went to him instead, and then he swung past me and fell over. I also learned that a team with no healing at all can still reach floor 205, which I am not sure it should. The goose was marvellous and useless without friends who hit.
+
+### Trial: fresh-w, level 21
+
+Fresh game on the side with the new Warrior. Warrior alone was sturdy early and cleared the Briarwood first try, and Warrior with a Priest cleared Greyvein first time I took them together. Payback only got used once I moved it above Magic Missile on the bar. A level 1 Mage did most of the damage straight away, and I still fell beside it when the potions ran out.
 
 ### Trial: hall-100, level 100
 

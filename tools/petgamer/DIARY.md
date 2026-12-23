@@ -5,6 +5,7 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
+| [The Angler and the new Warrior](#the-angler-and-the-new-warrior) | 2 one-offs | A brand new game to see how a Warrior does without Iron Strike, and a fishing rod at level 100 |
 | [The Guild Hall classes](#the-guild-hall-classes) | 2 one-offs | A goose of his own at last. He tried all three new classes with other people and then with no attacks at all |
 | [The new Druid](#the-new-druid) | 2 one-offs | A class he used to leave at home, rebuilt. Cinderdeep first try at level 45, and his deepest Delve yet at level 100 |
 | [The Delve](#the-delve) | 6 one-offs | Down the old well with 27 different sets of classes and two on their own, from level 53 to level 100 |
@@ -13,6 +14,24 @@ written are in [scrapbook/](scrapbook).
 | [Third](#third-game) | 4 | From level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like. Finished at 27.6 hours, and he beat the last boss by hand |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
+
+## The Angler and the new Warrior
+
+One new game and one old save (2026-12-23). His notes are in [playthroughs/angler](playthroughs/angler/remarks).
+
+**From nothing, with Payback instead of Iron Strike.** Seven runs, about 40 minutes, two falls, level 21. The Warren, the Briarwood first try with only the Warrior (never under 24 of 65), and Greyvein on the third go, once the Priest came along.
+
+**At level 100, with the rod:**
+
+| Where | Who | How far |
+|---|---|---|
+| The Delve | Angler, Mage, Priest | 210 |
+| The Delve | Angler, Paladin, Ranger | 224 |
+| The Delve | Angler, Publican, Rogue | 215 |
+| The Delve | Cartographer, Warrior, Priest | 210 |
+| The Delve | *Everyone Come Here:* Angler, Mage, Warrior, no heals at all | 205 |
+| The Delve | *Goose and Bait:* Angler, Cartographer, Goose Herder | 195. "Best goose ever, worst team." |
+| The Showground | The Goblin Chief, twelve feet tall | Won. He hooked the Chief, and it was Biscuit who moved |
 
 ## The Guild Hall classes
 
