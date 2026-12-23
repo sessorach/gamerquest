@@ -9,7 +9,7 @@
 // from a browser (localStorage, as one JSON object), or from tools/bot.mjs with DUMP=path/name.
 //
 // SET='dungeons.gate.tough=[1.2,1.6];tuning.monsterDamage=1' tries different numbers without editing data/.
-// BAR=iron,mend,... and ACTIVE=warrior,priest,druid swap abilities and classes; CLASSLV=80 lifts class levels to match.
+// BAR=payback,mend,... and ACTIVE=warrior,priest,druid swap abilities and classes; CLASSLV=80 lifts class levels to match.
 // JSON=1 prints one JSON object instead, for a script to read.
 import fs from 'fs';
 const R = new URL('..', import.meta.url).pathname, E = process.env, [file, dungeon, level = 0, runs = 40] = process.argv.slice(2);

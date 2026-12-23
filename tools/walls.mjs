@@ -22,9 +22,9 @@ const g = await import(R + 'js/game.js'), T = await import(R + 'js/talents.js'),
 const melee = { maxHp: 1, armor: 4, damage: 9, crit: 90, dodge: 90, maxMana: 0.4, spell: 0, spellPct: 0 }, cast = { maxHp: 1, armor: 3, damage: 0, crit: 60, dodge: 80, maxMana: 0.8, spell: 7, spellPct: 60, manaOnKill: 8 };
 const PRIEST = 'greatermend devotion renewal deepmend martyr sanctity faithful';
 export const BUILDS = {
-  grinder: { name: 'One at a time, up close', classes: ['warrior', 'rogue', 'priest'], bar: ['mend', 'guardian', 'bloodlust', 'breath', 'iron'], weapon: ['maul', 'greataxe'], want: melee,
+  grinder: { name: 'One at a time, up close', classes: ['warrior', 'rogue', 'priest'], bar: ['mend', 'guardian', 'bloodlust', 'breath', 'payback'], weapon: ['maul', 'greataxe'], want: melee,
     talents: { warrior: 'heavyblows thickskin ironskin weaponmaster battlerhythm retaliate secondwind', priest: PRIEST }, points: { warrior: 18, priest: 15 } },
-  brawler: { name: 'Everything next to you', classes: ['warrior', 'paladin', 'priest'], early: ['warrior', 'rogue', 'priest'], bar: ['mend', 'warcry', 'cleave', 'wrath', 'iron'], barEarly: ['mend', 'warcry', 'cleave', 'bloodlust', 'iron'], weapon: ['maul', 'greataxe'], want: melee,
+  brawler: { name: 'Everything next to you', classes: ['warrior', 'paladin', 'priest'], early: ['warrior', 'rogue', 'priest'], bar: ['mend', 'warcry', 'cleave', 'wrath', 'payback'], barEarly: ['mend', 'warcry', 'cleave', 'bloodlust', 'payback'], weapon: ['maul', 'greataxe'], want: melee,
     talents: { warrior: 'heavyblows thickskin widecleave battlerhythm weaponmaster widearc retaliate secondwind', priest: PRIEST }, points: { warrior: 18, priest: 15 } },
   blaster: { name: 'Area spells', classes: ['pyromancer', 'warrior', 'priest'], bar: ['mend', 'fireball', 'flashfire', 'warcry', 'breath'], weapon: ['staff'], want: cast,
     talents: { pyromancer: 'kindling pyre heatshield combustion embersoul kindledmind ashenskin', priest: PRIEST }, points: { pyromancer: 18, priest: 15 } },
@@ -33,7 +33,7 @@ export const BUILDS = {
   archer: { name: 'A bow', classes: ['ranger', 'warrior', 'paladin'], early: ['warrior', 'druid', 'priest'], bar: ['layonhands', 'bloodlust', 'warcry', 'aimed', 'breath'], barEarly: ['mend', 'blessing', 'entangle', 'callwolf', 'breath'], weapon: ['bow'], want: melee,
     talents: { ranger: 'steadyhand eagleeye leathers longshot barbed deadlyaim predator bodkin keenedge fieldcraft', paladin: 'fortitude righteous mercy deepwell devotion benevolence unyielding', priest: PRIEST, warrior: 'thickskin heavyblows battlerhythm ironskin weaponmaster secondwind' }, points: { ranger: 18, warrior: 15, priest: 15 } },
   // What a careful player settles on: a shield, and the Priest's points first.
-  shield: { name: 'A shield and prayers', classes: ['warrior', 'priest', 'pyromancer'], bar: ['mend', 'guardian', 'iron', 'breath', 'firebolt'], weapon: ['mace', 'shortsword', 'axe'], offhand: ['buckler'], want: melee,
+  shield: { name: 'A shield and prayers', classes: ['warrior', 'priest', 'pyromancer'], bar: ['mend', 'guardian', 'payback', 'breath', 'firebolt'], weapon: ['mace', 'shortsword', 'axe'], offhand: ['buckler'], want: melee,
     talents: { priest: PRIEST, warrior: 'thickskin heavyblows battlerhythm ironskin weaponmaster retaliate secondwind', pyromancer: 'hothands kindling pyre heatshield' }, points: { priest: 15, warrior: 12, pyromancer: 6 } },
   // The other two engines: a Rogue on its own blades, a Rogue's crits feeding a Mage, and an Esotericist's variety.
   knives: { name: 'Two blades, no shield', classes: ['rogue', 'paladin', 'priest'], early: ['rogue', 'druid', 'priest'], bar: ['mend', 'shadowstep', 'execute', 'backstab', 'breath'], weapon: ['shortsword', 'axe', 'mace'], offhand: ['shortsword', 'axe', 'mace'], want: { ...melee, armor: 9 },

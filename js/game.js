@@ -99,7 +99,7 @@ export function computeStats(s) {
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, manaOnSpellHit: 0, spellAll: 0,
     wardOnHurt: 0, potionPower: 0, burningPct: 0, rootedPct: 0, healing: 0, spellPct: 0, fireHit: 0, manaOnKill: 0, abilities: [],
     // The newer classes' passives: Cutthroat (and the Rogue's mana for a critical hit), Overflow, Gravecaller, Fresh Mind, Steady Aim and Regrowth.
-    cutthroat: 0, critMana: 0, falter: 0, overflow: 0, gravecaller: 0, freshMind: 0, farPct: 0, farCut: 0, regrowth: 0,
+    cutthroat: 0, critMana: 0, falter: 0, overflow: 0, crowdCut: 0, gravecaller: 0, freshMind: 0, farPct: 0, farCut: 0, regrowth: 0,
     // Uncharted (mana for so many new tiles), the tab, and how often the goose has a go (js/kits.js).
     mapMana: 0, mapTiles: 0, tab: 0, goose: 0,
     range: D.gear.bases[s.equip?.weapon?.base]?.range || 0 }; // a bow's reach for basic attacks
@@ -377,10 +377,13 @@ export function heal(n, spill = true, who, quiet = false) {
   did('healing', r.hp - before, who);
   // The Paladin's Overflow: healing past full Health becomes Guard, up to a share of max Health (all of it with Unbreakable).
   const over = before + n - max;
-  if (spill && over > 0 && G.stats.overflow) {
-    const cap = Math.round(max * (tal().unbreakable ? 1 : G.stats.overflow));
-    if (r.ward < cap) { const was = r.ward; r.ward = Math.min(cap, r.ward + guardOf(over)); did('healing', r.ward - was, who); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
-  }
+  if (spill && over > 0 && G.stats.overflow) did('healing', pileGuard(over), who);
+}
+// Guard that adds up, where most only tops you up to its own size: as far as the Paladin's Overflow goes. Returns how much of it fitted.
+const guardCap = () => Math.round(G.stats.maxHp * (tal().unbreakable ? 1 : G.stats.overflow));
+function pileGuard(n) {
+  const r = R(), was = r.ward; if (was >= guardCap()) return 0;
+  r.ward = Math.min(guardCap(), was + guardOf(n)); emit(null, `guard ${r.ward}`, '#bfe0ff'); return r.ward - was;
 }
 
 // ---- starting a run and building floors ----
@@ -1016,6 +1019,8 @@ export function gainsFrom(s) {
   const { gain, least } = gearWorth(s);
   return (it, slot) => { const n = gain(it, slot); return n > least ? n : 0; };
 }
+// How hard an ability hits right now. The Warrior's Payback goes up with every hit you've taken since the last one (r.grudge).
+export const hitPower = a => a.power + (a.payback ? a.payback.per / 100 * Math.min(a.payback.max, R()?.grudge || 0) : 0);
 // Which one an 'either' ability uses.
 export const asSpell = st => st.spellAll > avgWeapon(st);
 export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear.offhandWeaponShare * (st.offDmg[0] + st.offDmg[1]) / 2 : 0);
@@ -1098,7 +1103,8 @@ function strikeOnce(m, power, fixed, fx = {}) {
   m.hp -= d;
   if (m.act) actHurt(m, d);
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, guardOf(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
-  if (fx.drain) healAbility(Math.round(d * fx.drain)); // Holy Strike
+  if (fx.pile) pileGuard(d * fx.pile); // Holy Strike
+  if (fx.drain) healAbility(Math.round(d * fx.drain)); // and with Zealot
   if (spell && tal().spellLeech) healAbility(Math.round(d * tal().spellLeech), 'Lifebond'); // the Priest's Lifebond
   const bl = R().blood;
   if (bl) { healAbility(bl.heal, 'bloodlust'); gainMana(bl.mana, 'bloodlust'); }
@@ -1436,7 +1442,7 @@ export function autoAbilityPick(ids, conds = {}) {
   const foes = r.monsters.filter(vis), near = d => foes.filter(m => Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= d);
   // What an ability up close can hit, and whether it'd be the end of it.
   const beside = a => DIRS.map(d => ({ d, m: abilityPath(a, d).target })).filter(o => o.m && (!a.execute || o.m.hp <= o.m.def.hp * a.execute / 100));
-  const dies = (a, m) => avgWeapon(st) * a.power * (a.unaware && unaware(m) ? a.unaware : 1) * (1 - (m.def.plate || 0)) - (m.def.armor || 0) >= m.hp;
+  const dies = (a, m) => avgWeapon(st) * hitPower(a) * (a.unaware && unaware(m) ? a.unaware : 1) * (1 - (m.def.plate || 0)) - (m.def.armor || 0) >= m.hp;
   const ready = a => a && !a.locked && !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && affordable(a) && autoCondsOk(conds[a.id], foes.length);
   let list = (ids || []).map(id => st.abilities.find(x => x.id === id)).filter(Boolean);
   // Two classes play differently enough that your order bends for them. An Esotericist lives on variety, so
@@ -1446,7 +1452,7 @@ export function autoAbilityPick(ids, conds = {}) {
   const finish = st.falter && list.find(a => a.shape === 'melee' && a.power && ready(a) && beside(a).some(o => dies(a, o.m)));
   if (finish) list = [finish, ...list.filter(a => a !== finish)];
   // An area attack that's only going to catch one enemy waits, if there's something else ready that would hit that one harder.
-  const one = a => a.either && asSpell(st) ? st.spellAll * a.power * (1 + st.spellPct) : a.power ? avgWeapon(st) * a.power : a.damage ? ((a.damage[0] + a.damage[1]) / 2 + st.spellAll) * (1 + st.spellPct) : 0;
+  const one = a => a.either && asSpell(st) ? st.spellAll * a.power * (1 + st.spellPct) : a.power ? avgWeapon(st) * hitPower(a) : a.damage ? ((a.damage[0] + a.damage[1]) / 2 + st.spellAll) * (1 + st.spellPct) : 0;
   const wasted = (a, t) => a.shape === 'ball' && blast(a, t).hits.length < 2 && list.some(b => b !== a && b.shape === 'line' && one(b) > one(a) && ready(b) && r.mana >= b.mana && targetsFor(b).includes(t));
   // The goose goes at a boss first of all, or the mana's gone on something else by the time you think of it.
   const goose = !r.bossThrown && foes.some(m => m.def.boss) && list.find(a => a.thrown && ready(a)), big = goose && targetsFor(goose).find(m => m.def.boss);
@@ -1609,7 +1615,7 @@ function castAbility(a, dir) {
   if (!affordable(a)) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
   const fresh = isFresh(a);
   r.owed = cost;
-  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, drain: a.drain, root: a.root, unaware: a.unaware, ignoreArmor: a.ignoreArmor, bonus: G.stats.spellAll, ability: true }, kills0 = r.kills;
+  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, pile: a.pile, drain: a.drain, root: a.root, unaware: a.unaware, ignoreArmor: a.ignoreArmor, bonus: G.stats.spellAll, ability: true }, kills0 = r.kills;
   // Works with your weapon damage or your spell power, whichever's bigger. On spell power it's a spell.
   if (a.either && asSpell(G.stats)) { fx.bonus = Math.round(G.stats.spellAll * a.power); a = { ...a, power: 0, damage: [0, 0] }; }
   // The Esotericist: Novelty and The Unrepeated make a fresh ability hit harder; Recollection and Forgotten Rite build up.
@@ -1693,8 +1699,8 @@ function castAbility(a, dir) {
     log(`${a.name}!`, 'good');
     ring(r.p, a.radius, '#c8a0ff');
     for (const m of hits) { m.weak = { ...a.weaken }; wake(m); emit(m, 'weakened', '#c8a0ff'); }
-    // Warlord: Guard for each enemy the cry reaches.
-    if (tal().cryGuard) { r.ward = Math.max(r.ward, guardOf(tal().cryGuard * hits.length)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
+    // Warlord: mana for each enemy the cry reaches, and Payback's ready to go.
+    if (tal().cryMana) { gainMana(tal().cryMana * hits.length); r.grudge = 5; }
     done = true;
   } else if (a.shape === 'nova') {
     // A burst around you: every enemy you can see within the radius (Radiance).
@@ -1738,6 +1744,7 @@ function castAbility(a, dir) {
     if (!hits.length) { log('No enemies next to you.'); return false; }
     ring(r.p, 1, '#e8e0d0');
     for (const m of hits) strike(m, a.power, a.damage, fx);
+    if (a.manaPer) gainMana(a.manaPer * hits.length); // Cleave
     done = true;
   } else if (a.shape === 'sight') {
     const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)]);
@@ -1806,7 +1813,9 @@ function castAbility(a, dir) {
     // Shield Slam spends some of your Guard and hits with it.
     if (a.slam) { const spend = Math.floor(r.ward * a.slam / 100); r.ward -= spend; fx.extra = spend; if (spend) emit(null, `-${spend} guard`, '#bfe0ff'); }
     lunge(r.p, m);
-    strike(m, a.power, a.damage, fx);
+    strike(m, hitPower(a), a.damage, fx);
+    if (a.sweep) for (const o of r.monsters.filter(o => o !== m && cheb(o, r.p) <= 1)) strike(o, hitPower(a) * a.sweep, null, fx); // Wide Arc
+    if (a.payback) r.grudge = 0;
     executed = !!a.execute && !r.monsters.includes(m);
     done = true;
   } else if (a.shape === 'line' || a.shape === 'charge') {
@@ -2323,9 +2332,9 @@ function monstersAct() {
 
 // What a ranged monster's attack is called: what you dodge, and what it does to you.
 const SHOT_WORDS = { arrow: ['arrow', 'shoots'], rock: ['stone', 'pelts'], magic: ['bolt', 'blasts'], fire: ['fire', 'scorches'] };
-// The Warrior's mana for being hit. Battle Rhythm adds to every other hit: on all of them, it kept your mana full by itself.
+// What the Warrior gets for being hit: mana, and a harder Payback. Battle Rhythm adds to every other hit: on all of them, it kept your mana full by itself.
 function hitMana() {
-  const r = R(), more = tal().rhythm || 0;
+  const r = R(), more = tal().rhythm || 0; r.grudge = Math.min(5, (r.grudge || 0) + 1);
   if (more) r.rhythm = !r.rhythm;
   gainMana(G.stats.manaOnHurt + (r.rhythm ? more : 0), 'Getting hit');
 }

@@ -29,9 +29,9 @@ s.equip.ring2 = { ...s.stash[0], uid: 'fine', name: 'Fine', ilvl: 71 }; ok(!gear
   const put = (b, base, stats, o = {}) => ({ uid: base + Math.random(), base, slot: D.gear.bases[base].slot, rarity: 'rare', ilvl: 40, name: b, stats, affixes: [], ...o });
   c.equip = { weapon: put('Wand hand', 'shortsword', { spell: 4 }, { damage: [8, 12] }), offhand: put('Tome', 'tome', { spellPct: 0.1, spell: 4 }) };
   c.stash = [put('Bigger Sword', 'shortsword', {}, { ilvl: 60, damage: [12, 17] }), put('Buckler', 'buckler', { armor: 1 }, { ilvl: 60 })];
-  const cast = ['missile', 'arcaneblast', 'breath', null, null], swing = ['iron', 'cleave', 'breath', null, null], marks = () => gear.stashUpgrades(c, g.gainsFrom(c)).map(i => i.name).join();
+  const cast = ['missile', 'arcaneblast', 'breath', null, null], swing = ['payback', 'cleave', 'breath', null, null], marks = () => gear.stashUpgrades(c, g.gainsFrom(c)).map(i => i.name).join();
   c.bar = cast; ok(marks() === '', `with spells on the bar, neither a sword nor a buckler is worth losing spell power for (${marks() || 'none'})`);
-  c.unlocked = c.active = ['warrior']; c.xp.warrior = c.xp.mage; c.bar = swing; ok(marks().includes('Bigger Sword'), `with Iron Strike and Cleave on it, the sword is (${marks()})`);
+  c.unlocked = c.active = ['warrior']; c.xp.warrior = c.xp.mage; c.bar = swing; ok(marks().includes('Bigger Sword'), `with Payback and Cleave on it, the sword is (${marks()})`);
   // The more of something you've got, the less another point of it is worth.
   c.unlocked = c.active = ['mage']; c.bar = cast; const gain = stats => g.gearWorth(c).gain(put('x', 'ring', stats), 'ring'), a = gain({ spell: 1 }); c.equip.amulet = put('Heap', 'amulet', { spell: 20 }); const b = gain({ spell: 1 }); ok(b < a * 0.6, `a point of spell power is worth ${a.toFixed(1)} Health, and ${b.toFixed(1)} once you've stacked it`);
   c.equip.amulet = put('Dodgy', 'amulet', { dodge: 0.5 }); ok(gain({ dodge: 0.05 }) === 0, 'and dodge past the cap is worth nothing'); delete c.equip.amulet;

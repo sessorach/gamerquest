@@ -114,7 +114,7 @@ for (const kind of ['wolf', 'crow', 'treant']) { const r = hoods(), b = r.arena.
 const LOOK = new Set(['abbot', 'miremother']);
 for (const id of ar.actIds()) {
   // The fights are dice, and Heartrot's about two in three: six can come up short by luck, so a bad six gets 40 to show it's luck.
-  const how = LOOK.has(id) ? 'look' : 'trick', play = (from, to) => { let w = 0; for (let k = from; k < to; k++) w += fight(id, k % 2 ? 'grinder' : 'brawler', how, { n: k }).won ? 1 : 0; return w; };
+  const how = LOOK.has(id) ? 'look' : 'trick', play = (from, to) => { let w = 0; for (let k = from; k < to; k++) w += fight(id, k % 2 ? 'grinder' : 'shield', how, { n: k }).won ? 1 : 0; return w; };
   let n = how === 'look' ? 2 : 6, won = play(0, n); if (won < n / 2 && how !== 'look') { won += play(n, 40); n = 40; }
   ok(`${id}: playing to the trick wins more than it loses`, won >= n / 2, `${won} of ${n}`);
 }

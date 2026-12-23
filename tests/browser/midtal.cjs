@@ -22,8 +22,8 @@ const { chromium } = require('playwright');
     let r = setup(['warrior', 'pyromancer'], {}); const tal = GQ.G.stats.tal;
     res.wp = ['bloodPrice', 'berserk', 'fireEater', 'firebrand'].map(k => `${k}=${tal[k]}`).join(' ');
     r.mana = 0; r.hp = 50; r.cds = {}; const m0 = r.monsters[0];
-    res.affordFirebolt = g.affordable(ab('firebolt')); const hp0 = r.hp; g.useAbility(ab('iron'), [m0.x - r.p.x, m0.y - r.p.y]);
-    res.ironPaidHp = hp0 - r.hp + ' (iron costs ' + ab('iron').mana + ')'; res.firebrandBurn = JSON.stringify(m0.burn);
+    res.affordFirebolt = g.affordable(ab('firebolt')); const hp0 = r.hp; g.useAbility(ab('payback'), [m0.x - r.p.x, m0.y - r.p.y]);
+    res.ironPaidHp = hp0 - r.hp + ' (iron costs ' + ab('payback').mana + ')'; res.firebrandBurn = JSON.stringify(m0.burn);
     for (const m of r.monsters) m.burn = { dmg: 1, turns: 5 }; r.mana = 0; g.wait(); res.fireEaterMana = r.mana;
     // Berserker: compare hits at full and 10% Health
     const avgHit = hpFrac => { let t = 0; for (let i = 0; i < 200; i++) { const m = r.monsters[1] || r.monsters[0]; m.hp = 400; r.hp = Math.round(GQ.G.stats.maxHp * hpFrac); const h = m.hp; GQ.strikeTest ? 0 : 0; g.move(m.x - r.p.x, m.y - r.p.y); t += h - m.hp; } return Math.round(t / 2) / 100; };

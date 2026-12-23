@@ -41,7 +41,7 @@ function bfs(r, from, goal) { // first step toward nearest tile satisfying goal,
 // explore, then the stairs. It spends mana whenever it can, so a build that
 // runs dry shows up as "starved" turns.
 const SKIP = (process.env.SKIP || '').split(',').filter(Boolean); // SKIP=entangle,thornskin: abilities the bot never uses
-// The bar holds 5 abilities, and a player can only use those. BAR=iron,mend,...
+// The bar holds 5 abilities, and a player can only use those. BAR=payback,mend,...
 // picks them; otherwise the Idle list's first five learned, or the game's own default fill.
 const BARSIZE = 5;
 function barIds(st) {
@@ -193,7 +193,7 @@ function turn() {
   if (r.stairs) { if (p.x === r.stairs.x && p.y === r.stairs.y) return g.interact(); const s2 = bfs(r, p, (x, y) => x === r.stairs.x && y === r.stairs.y); if (s2) return g.move(...s2); }
   return g.wait();
 }
-// IDLE=iron (the abilities on the Auto list, in order; IDLE=none for none) plays every
+// IDLE=payback (the abilities on the Auto list, in order; IDLE=none for none) plays every
 // run the way Idle mode does in the game, with js/auto.js: potions at POTHP (default 40)
 // and POTMP / ESCAPEAT (default off), the list, a bow shot, then a step. Where Idle would
 // stop (nothing it knows to do), the bot plays that turn itself and counts it.

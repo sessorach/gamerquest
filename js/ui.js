@@ -1976,7 +1976,7 @@ function abilityNumbers(a, st) {
   }
   // Weapon damage or spell power, whichever's bigger.
   if (a.either && st && asSpell(st)) { const sp = st.spellPct || 0; out.push(`Damage ${Math.round(Math.round(bonus * a.power) * (1 + sp))} (${Math.round(a.power * 100)}% of your ${bonus} spell power${sp ? `, +${Math.round(sp * 100)}% spell damage` : ''})`); }
-  else if (a.power && st) out.push(`Damage ${range(st.dmg.map(d => Math.round(d * a.power)))} (${Math.round(a.power * 100)}% of your weapon's ${range(st.dmg)})`);
+  else if (a.power && st) out.push(`Damage ${range(st.dmg.map(d => Math.round(d * a.power)))} (${Math.round(a.power * 100)}% of your weapon's ${range(st.dmg)})${a.payback ? `, up to ${range(st.dmg.map(d => Math.round(d * (a.power + a.payback.per * a.payback.max / 100))))} after ${a.payback.max} hits` : ''}`);
   if (a.burn) out.push(`Burning ${a.burn.dmg + Math.round(bonus / 3)} a turn for ${a.burn.turns} turns${bonus >= 2 ? ` (${a.burn.dmg} base, +a third of your spell power)` : ''}`);
   if (a.heal) { const h = Math.round((a.heal + bonus) * (1 + (st?.healing || 0))); out.push(st && h !== a.heal ? `Heals ${h} (${a.heal} base${bonus ? `, +${bonus} spell power` : ''}${st.healing ? `, +${Math.round(st.healing * 100)}% healing` : ''})` : `Heals ${a.heal}`); }
   if (a.summon && st) {
@@ -2470,6 +2470,7 @@ function statusMore(r) {
     r.spree && `<span class="status blood">Killing Spree ${r.spree.turns - 1}</span>`,
     r.reprise > 0 && `<span class="status mind">Reprise${r.reprise > 1 ? ` ×${r.reprise}` : ''}</span>`,
     r.perfect && `<span class="status mind">Perfect Recall ${r.perfect.turns - 1}</span>`,
+    r.grudge > 0 && G.save.bar?.includes('payback') && `<span class="status blood" title="How much harder your next Payback hits, for the hits you've taken.">Payback +${(st0.abilities.find(a => a.payback)?.payback.per || 0) * r.grudge}%</span>`,
     r.terrain && `<span class="status regen">Know the Ground ${r.terrain.turns - 1}</span>`,
     r.lockin && `<span class="status ward">Lock-in ${r.lockin.turns}</span>`,
     r.wobble && `<span class="status blood" title="You hit ${r.wobble.soft}% softer and dodge ${r.wobble.pct}% more often.">Wobbly ${r.wobble.turns - 1}</span>`,

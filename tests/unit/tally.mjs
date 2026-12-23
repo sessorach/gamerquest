@@ -19,8 +19,8 @@ for (const [b, dungeon] of [['brawler', 'fen'], ['blaster', 'cinderdeep'], ['nig
 ok('what never got used', idleOnBar({ uses: { mend: 2 } }, ['mend', 'cleave', null]).join() === 'Cleave'); ok('nothing to say about a run where nothing happened', tallyLines({}, []) === '' && tally(undefined).length === 0);
 
 // Why something on the bar never got used: Auto counts what kept it from each one, and the usual reason goes after the name.
-{ const did = { uses: { iron: 3 }, damage: { iron: 5 }, missed: { mend: { off: 9 }, missile: { mana: 7, 'after iron': 2 }, breath: { cond: 4 }, warcry: { 'after iron': 6 } } }, l = idleOnBar(did, ['iron', 'mend', 'missile', 'breath', 'warcry']).join('; ');
-  ok('says why each one never got used', l === "Mend (it's not on your Auto list); Magic Missile (not enough mana); Catch Breath (waiting on the conditions you set); War Cry (Iron Strike always goes first)", l); }
+{ const did = { uses: { payback: 3 }, damage: { payback: 5 }, missed: { mend: { off: 9 }, missile: { mana: 7, 'after payback': 2 }, breath: { cond: 4 }, warcry: { 'after payback': 6 } } }, l = idleOnBar(did, ['payback', 'mend', 'missile', 'breath', 'warcry']).join('; ');
+  ok('says why each one never got used', l === "Mend (it's not on your Auto list); Magic Missile (not enough mana); Catch Breath (waiting on the conditions you set); War Cry (Payback always goes first)", l); }
 { const l = idleOnBar({ missed: { mend: { cond: 429, mana: 12 } } }, ['mend']).join(); ok('waiting on Health is only the answer if nothing else stopped it', l === 'Mend (not enough mana)', l); }
 { const { s } = character('shield', 'fen', 72, 1); s.autoSeen = [...s.bar]; s.autoAbilities = [...s.bar]; s.autoConds = { mend: { hp: 1 } }; idleRun(s, 'fen'); const m = s.lastRun.did.missed?.mend || {}; ok("and no mana doesn't count while it's waiting", m.cond > 0 && !m.mana, JSON.stringify(m)); }
 { const { s } = character('archer', 'fen', 70, 1); s.autoSeen = [...s.bar]; s.autoAbilities = s.bar.filter(x => x !== 'mend'); idleRun(s, 'fen'); const l = idleOnBar(s.lastRun.did, s.bar).join(); ok('and Auto counts it as it goes', /Mend \(it's not on your Auto list\)/.test(l), l); }

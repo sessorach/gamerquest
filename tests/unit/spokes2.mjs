@@ -79,7 +79,7 @@ ok(!s.claims.length && s.gold === gold0 + 70 && c.length === 2 && s.totalXp > xp
   v.valet = {}; v.equip = {}; v.stash = [helmB, helmC]; f.valet(v, worth(v)); ok(v.equip.helmet === helmB, 'no stat picked: what suits your build');
   // Big piles, every kind of bar: a few trips and it's done. Two pieces that each look better than the other would swap for ever.
   // (A better unique than the one you've got on is still marked, because he's been told to leave uniques to you.)
-  const bars = { mage: ['missile', 'arcaneblast', 'breath', null, null], warrior: ['iron', 'cleave', 'breath', null, null], pyromancer: ['iron', 'firebolt', 'breath', null, null] }; let restless = 0, marked = 0;
+  const bars = { mage: ['missile', 'arcaneblast', 'breath', null, null], warrior: ['payback', 'cleave', 'breath', null, null], pyromancer: ['payback', 'firebolt', 'breath', null, null] }; let restless = 0, marked = 0;
   for (const [id, bar] of Object.entries(bars)) for (let L = 20; L < 80; L += 3) {
     const c = sv.newSave(); c.unlocked = c.active = [id]; c.xp[id] = g.classXpFor(id, L); c.totalXp = g.xpFor(L); c.bar = bar; c.upgrades = ['chorewheel', 'chorevalet', 'valetswap']; c.valet = { swap: true }; c.equip = {};
     c.stash = Array.from({ length: 120 }, () => gear.makeItem(L, 'normal', 1)); let last = 1; for (let i = 0; i < 6; i++) last = f.valet(c, worth(c)).length;

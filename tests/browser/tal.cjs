@@ -19,7 +19,7 @@ const S = process.env.S;
   await p.waitForTimeout(100);
   console.log((await ev(() => document.getElementById('modal').innerText)).slice(0, 900));
   // add points: a tier-1 talent, a tier-3 one (warrior 8 >= 7), and try tier 4 (shut)
-  for (const k of ['warrior:heavyblows', 'warrior:bulwark', 'warrior:bloodprice']) { const btn = await p.$(`[data-tadd="${k}"]`); console.log(k, 'enabled', btn && await btn.isEnabled()); if (btn && await btn.isEnabled()) await btn.click(); await p.waitForTimeout(50); }
+  for (const k of ['warrior:heavyblows', 'warrior:outnumbered', 'warrior:bloodprice']) { const btn = await p.$(`[data-tadd="${k}"]`); console.log(k, 'enabled', btn && await btn.isEnabled()); if (btn && await btn.isEnabled()) await btn.click(); await p.waitForTimeout(50); }
   console.log('talents', JSON.stringify(await ev(() => GQ.G.save.talents)), 'shut titles', JSON.stringify(await ev(() => [...document.querySelectorAll('.tier.shut')].map(t => t.title))));
   await p.screenshot({ path: `${S}/talents.png`, fullPage: true });
   console.log('ERRORS', errs);

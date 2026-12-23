@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
   await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(800);
   await p.evaluate(async () => { const g = await import('./js/game.js'); const s = GQ.G.save; s.name = 'T';
     s.quests = { warren: 'done' }; s.clears = { warren: 1 }; s.unlocked = ['warrior']; s.active = ['warrior'];
-    s.xp.warrior = g.xpFor(25); s.totalXp = g.xpFor(25); s.autoAbilities = ['iron']; });
+    s.xp.warrior = g.xpFor(25); s.totalXp = g.xpFor(25); s.autoAbilities = ['payback']; });
   await p.evaluate(() => GQ.enterDungeon('warren')); await p.waitForTimeout(600);
   await p.keyboard.press('KeyF');
   const seen = []; let shot = false, sum = null, first = null, mine = -1;

@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
     for (let i = 0; i < 18; i++) { let done = false; for (const tier of [...T.tiersOf('warrior')].reverse()) for (const t of tier) if (!done && T.canAdd(s, 'warrior', t.id, total)) { T.addPoint(s, 'warrior', t.id); done = true; } }
     res.warSpent = T.spentIn(s, 'warrior'); res.warOpen = T.tiersOf('warrior').map((_, i) => T.tierOpen(s, 'warrior', i) ? 1 : 0).join('');
     spend('mage'); res.mageSpent = T.spentIn(s, 'mage'); res.mageOpen = T.tiersOf('mage').map((_, i) => T.tierOpen(s, 'mage', i) ? 1 : 0).join('');
-    const tal = g.computeStats(s).tal; res.milestones = ['warlord', 'laststand', 'cryGuard', 'braceStand', 'bloodPrice', 'berserk', 'manaShield', 'spellblade', 'guardPct', 'manaOnSpellHit'].map(k => `${k}=${tal[k] ?? '-'}`).join(' ');
+    const tal = g.computeStats(s).tal; res.milestones = ['warlord', 'laststand', 'cryMana', 'braceStand', 'bloodPrice', 'berserk', 'manaShield', 'spellblade', 'crowdCut', 'manaOnSpellHit'].map(k => `${k}=${tal[k] ?? '-'}`).join(' ');
     // can't pull a tier-1 point that holds tier 2+ open
     const t1 = T.tiersOf('warrior')[0].find(t => s.talents.warrior[t.id]); res.canRemoveT1 = T.canRemove(s, 'warrior', t1.id);
     const t7 = T.tiersOf('warrior')[6].find(t => s.talents.warrior[t.id]); res.canRemoveT7 = t7 ? T.canRemove(s, 'warrior', t7.id) : 'none';

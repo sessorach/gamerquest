@@ -106,8 +106,8 @@ export function deleteSlot(n) { try { localStorage.removeItem(key(n)); } catch (
 // localStorage can be missing or throw (sandboxed frames), so fall back quietly.
 export function loadSave(n = slot) {
   try {
-    // Fighter was renamed Warrior; old saves still say "fighter".
-    const s = JSON.parse((localStorage.getItem(key(n)) || 'null').replaceAll('"fighter"', '"warrior"'));
+    // Fighter was renamed Warrior; old saves still say "fighter". And the Warrior's first ability used to be Iron Strike.
+    const s = JSON.parse((localStorage.getItem(key(n)) || 'null').replaceAll('"fighter"', '"warrior"').replaceAll('"iron"', '"payback"'));
     if (s) {
       const n = newSave();
       const m = { ...n, ...s, unlocked: [...new Set([...n.unlocked, ...(s.unlocked || [])])] };

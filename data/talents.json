@@ -229,9 +229,9 @@
             "name": "Heavy Blows",
             "ranks": 3,
             "per": {
-              "iron.power": 0.1
+              "payback.power": 0.1
             },
-            "desc": "Iron Strike hits 10% harder per rank.",
+            "desc": "Payback hits 10% harder per rank.",
             "sum": "{10}% harder total"
           },
           {
@@ -299,14 +299,14 @@
             "sum": "+{1} armor total"
           },
           {
-            "id": "bulwark",
-            "name": "Bulwark",
+            "id": "outnumbered",
+            "name": "Outnumbered",
             "ranks": 1,
             "milestone": true,
             "per": {
-              "guardPct": 0.25
+              "crowdCut": 0.08
             },
-            "desc": "All Guard you gain is 25% bigger, from any class."
+            "desc": "You take 8% less damage for each enemy next to you after the first, up to half."
           }
         ],
         [
@@ -347,11 +347,10 @@
             "name": "Wide Arc",
             "ranks": 3,
             "per": {
-              "cleave.power": 0.1,
-              "cleave.guard": 0.1
+              "payback.sweep": 0.15
             },
-            "desc": "Per rank, Cleave hits 10% harder and keeps 10% more of its damage as Guard.",
-            "sum": "{10}% harder and {10}% more Guard total"
+            "desc": "Payback also hits everything else next to you, for 15% of the damage per rank.",
+            "sum": "{15}% of the damage total"
           },
           {
             "id": "momentum",
@@ -414,10 +413,10 @@
             "ranks": 1,
             "milestone": true,
             "per": {
-              "cryGuard": 6,
+              "cryMana": 2,
               "maxHp": 15
             },
-            "desc": "Capstone. War Cry gives you 6 Guard for every enemy it reaches, and you have 15 more max Health."
+            "desc": "Capstone. War Cry gives you 2 mana for every enemy it reaches and winds Payback all the way up, and you have 15 more max Health."
           }
         ]
       ]
@@ -1591,9 +1590,9 @@
             "name": "Zealot",
             "ranks": 1,
             "per": {
-              "holystrike.mana": -2
+              "holystrike.drain": 0.25
             },
-            "desc": "Holy Strike costs 2 less mana.",
+            "desc": "Holy Strike also heals you for a quarter of the damage.",
             "milestone": true
           }
         ],

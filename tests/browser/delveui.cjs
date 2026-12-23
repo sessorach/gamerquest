@@ -42,7 +42,7 @@ const { chromium, devices } = require('playwright');
     await menu(); await set('auto', 'on'); await set('delveStop', 'off'); await p.click('#closesettings'); await p.evaluate(() => { GQ.G.run = null; GQ.showTown(''); });
     // No classes on: it says so before you go. And an ability you've switched off for Auto is marked on the bar.
     await p.evaluate(() => { const s = GQ.G.save; s.kept = s.active; s.active = []; }); await p.keyboard.press('Escape'); await open(); await p.click('[data-dvtab="down"]'); ok(/You've got no classes on/.test(await p.innerText('#modal')), 'with no classes on, it says so');
-    await p.evaluate(async () => { const s = GQ.G.save; s.active = s.kept; s.upgrades.push('auto', 'autoab'); s.autoAbilities = ['iron']; s.bar = ['iron', 'mend', 'missile']; s.autoSeen = ['iron', 'mend']; document.getElementById('modal').hidden = true; const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(p => p.id === 'hall')); });
+    await p.evaluate(async () => { const s = GQ.G.save; s.active = s.kept; s.upgrades.push('auto', 'autoab'); s.autoAbilities = ['payback']; s.bar = ['payback', 'mend', 'missile']; s.autoSeen = ['payback', 'mend']; document.getElementById('modal').hidden = true; const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(p => p.id === 'hall')); });
     await p.click('[data-htab="bar"]'); const bar = await p.innerText('.hotbar'); ok((bar.match(/Auto off/g) || []).length === 1, "an ability Auto won't use is marked on the bar", bar); await shot(p, name + '-bar');
     await c.close();
   }

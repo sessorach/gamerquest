@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   await p.waitForSelector('#title [data-new]', { timeout: 15000 }).catch(() => {}); await p.evaluate(() => document.querySelector('#title [data-new]')?.click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   // an old-style packed bar from before gaps
   await p.evaluate(async () => { const g = await import('/js/game.js'); const s = GQ.G.save; s.name = 'T'; s.clears.warren = 1; s.clears.briarwood = 1; s.xp.warrior = 5000; s.totalXp = 5000; s.active = ['warrior']; s.unlocked = [...new Set([...(s.unlocked || []), 'warrior'])];
-    s.bar = ['iron', 'throw', 'power']; s.barSeen = ['iron', 'throw', 'power', 'bandage', 'swing', 'breath', 'warcry', 'brace', 'charge', 'bloodlust']; GQ.G.stats = g.computeStats(s); });
+    s.bar = ['payback', 'throw', 'power']; s.barSeen = ['payback', 'throw', 'power', 'bandage', 'swing', 'breath', 'warcry', 'brace', 'charge', 'bloodlust']; GQ.G.stats = g.computeStats(s); });
   const open = () => p.evaluate(async () => { const { D } = await import('/js/data.js'); GQ.openPlace(D.town.places.find(p => p.id === 'hall')); });
   await open(); await p.waitForTimeout(300); await p.click('[data-htab="bar"]'); await p.waitForTimeout(150);
   const bar = () => p.evaluate(() => GQ.G.save.bar.map(x => x || '_').join(','));
@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
   await dragTo('.hab[data-slot="1"]', '.hab[data-slot="4"]'); console.log('slot2 -> empty slot5 (gap)', await bar());
   await dragTo('.chip[data-bar-add="charge"]', '.hab[data-slot="3"]'); console.log('charge onto 4', await bar());
   await p.locator('.chip[data-bar-add="bandage"]').click(); await p.waitForTimeout(100); console.log('click bandage adds after last', await bar());
-  await p.locator('.chip[data-bar-remove="iron"]').click(); await p.waitForTimeout(100); console.log('click on-bar chip takes off', await bar());
+  await p.locator('.chip[data-bar-remove="payback"]').click(); await p.waitForTimeout(100); console.log('click on-bar chip takes off', await bar());
   await dragTo('.chip[data-bar-remove="charge"]', '.hab[data-slot="0"]'); console.log('on-bar chip moves', await bar());
   console.log('rows', await p.evaluate(() => [...document.querySelectorAll('.abrow .abcls')].map(e => e.textContent.trim()).join(' / ')));
   await p.screenshot({ path: process.env.S + '/hall-gaps.png' });
