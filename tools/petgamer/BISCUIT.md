@@ -12,13 +12,13 @@ down to play, unless it's a game with no memories. The last part is his to write
 | | First | Second | Third, so far |
 |---|---|---|---|
 | Started with | nothing | his notes from the first | his notes from both |
-| Levels | 1 to 100 | 1 to 100 | 53 to 91 |
-| Hours | 28.2 | 24.6 | 1.9 to 16.9 |
-| Runs | 409 | 336 | 226 |
-| Falls | 29 | 12 | 7 |
+| Levels | 1 to 100 | 1 to 100 | 53 to 94 |
+| Hours | 28.2 | 24.6 | 1.9 to 19.8 |
+| Runs | 409 | 336 | 251 |
+| Falls | 29 | 12 | 20 |
 | Idle after | 2.8 hours | 0.7 hours | |
-| The build he settled on | Priest, Warrior, Rogue | Warrior, Priest, Pyromancer, with the Druid in at the end | Warrior, Priest, Mage |
-| On his bar | Mend, Bloodlust, Guardian Spirit, Catch Breath, Iron Strike | Mend, Guardian Spirit, Iron Strike, Catch Breath, Firebolt | Mend, Guardian Spirit, Iron Strike, Catch Breath, Arcane Blast |
+| The build he settled on | Priest, Warrior, Rogue | Warrior, Priest, Pyromancer, with the Druid in at the end | Warrior, Priest, Mage, with the Ranger in for the Deepvault |
+| On his bar | Mend, Bloodlust, Guardian Spirit, Catch Breath, Iron Strike | Mend, Guardian Spirit, Iron Strike, Catch Breath, Firebolt | Mend, Guardian Spirit, Iron Strike, Catch Breath, Arcane Blast. For the Deepvault, War Cry and Aimed Shot instead of the last two |
 
 The late dungeons were reworked on 2026-12-22, between his second game and his third, so what the first two say about them is out of date.
 
@@ -46,14 +46,15 @@ The late dungeons were reworked on 2026-12-22, between his second game and his t
 | Sallow Fen | 59 to 72 | Getting hit through to my Health curses me, and then healing does very little | Guard: Iron Strike, Guardian Spirit, and three points in the Warrior for Bulwark. Third try |
 | Galecrown Spire | 70 to 80 | Archers and casters that blink away | Arcane Blast reaches them. Five tries in my first game, one in each since |
 | Frostfang Pass | 77 to 87 | Hundreds and hundreds of wolves | Arcane Blast again. About 1,600 kills a run |
-| The Deepvault | 85 to 95 | Not many guards now, but each one is huge and heals. Ice Archers got me on floors 36 and 39 before | Not tried since it changed |
+| The Deepvault | 85 to 95 | Not many guards, but each one is huge and heals itself. Fifteen tries, and I fell on floor 40 three times first | One big hit instead of area damage: Ranger for Aimed Shot, and War Cry so they hit softer |
 | The Hollow Gate | 92 to 100 | A bit of everything, and I have to fight the Patron myself | Not tried since it changed |
 
 ### Builds
 - Mend, Guardian Spirit and Catch Breath go in everything. The other two are for the dungeon I'm in.
 - Read what the dungeon list says is hard about a place before going. It's worth a whole build change.
 - Change the bar and the talents together. Resetting talents is free.
-- A new class catches up fast. The Druid went from 1 to 67 in ten Briarwood runs.
+- A new class catches up fast. The Druid went from 1 to 67 in ten Briarwood runs, and the Pyromancer from 1 to 29 in one of Frostfang.
+- The Ranger doesn't need a bow. Mine was weaker than my mace.
 
 ### Gear and gold
 - The ▲ goes by my build now, so trust it.
@@ -68,10 +69,12 @@ The late dungeons were reworked on 2026-12-22, between his second game and his t
 - Leave a gap to walk through. Taking a building down pays everything back.
 - Each road's bill has something slow on it: Planks and Tools for the ladders, Fittings for the causeway, Peat and Bricks for the stair irons, Lenses for the sledge, Cold Stores for the lift, Restored Relics for the wards.
 - Lenses need Wild Herbs, which grow in a Crop Plot, not in the Herb Garden. A Thresher picks them for me.
-- Cold Stores need Fish. Crab Pots catch those while I'm out.
+- Cold Stores need Fish. Crab Pots catch those while I'm out, and with an Icehouse going that's about a dozen Cold Stores a run.
+- Read the whole Workshop list when I come home with a lot. Three class buildings had been affordable for ages.
+- The Gate wards want 400 Relics, and a clear of the Vault pays about 17.
 
 ### Town
-- Meals matter in a hard dungeon. Crab Boil and Stone Soup took me through Cinderdeep.
+- Meals matter in a hard dungeon. Crab Boil and Stone Soup took me through Cinderdeep. They need vegetables, eggs and what monsters drop, so check I've got some before rebuilding the tavern.
 - Sheep Lane, on the ridge: six plain slingers on the lower pads held levels 1 and 2. Level 3 is armored, so take Bolt throwers.
 - Mossy likes the ball.
 
@@ -120,3 +123,7 @@ He's drawn most of these: [first game](scrapbook/game-1-moments.md), [second gam
 What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
+
+### Game 3, session 3, level 94
+
+The dungeon list was right and I finally listened: few huge healing guards meant swapping my beloved area Mage for a Ranger, and War Cry for Catch Breath. Eleven tries, floor 40 four times before it, and then it cleared with 82 Health left. I also learned to read the Workshop list, because three class buildings had been affordable for ages. Do not buy a bow just because the word Ranger is on the door.

@@ -27,6 +27,18 @@ The ones waiting on a decision, so they don't get lost in the tables.
 
 From level 53 in his second game, with his notes from both, to see the reworked late dungeons.
 
+### Session 3 (level 91 to 94)
+
+| What he said | What I did | Why |
+|---|---|---|
+| The Gate wards need "about 22 more clears of the same dungeon. That is where it stops being exciting for me; 10 would feel fair." | Idea | The long bills late on are on purpose. But it's one dungeon, over and over, with nothing to do. The arena is meant to pay the same materials for playing by hand. |
+| "Owned: 901 Health Potions and I still carry 3 into a dungeon. In the Vault I would happily trade a pile of them for one more slot." | Think about | The cap was only ever meant to be where you start. |
+| "The Deepvault is a real fight and I like that each try gets a bit further on average." Fifteen tries. | Nothing | He changed two classes' worth of build because of one line on the dungeon list. That's what the late walls are for. |
+| "Three class buildings I can already afford. Never noticed." | Watch | The workshop puts what you can pay for at the top. He didn't go and look. |
+| "I rebuilt the tavern for a boss meal and then found every meal wants vegetables, eggs or monster bits I do not have." | Ignore | "My fault for not checking first." |
+| "I bought a bow and it is weaker than my mace, oops." | Ignore | There was no ▲ on it. |
+| The Gargoyle and Ash Cultist deaths "were the only ones I could not explain." | Watch | The card names who got you. If he says it again, it could name what it hit you for. |
+
 ### Session 2 (level 70 to 91)
 
 | What he said | What I did | Why |

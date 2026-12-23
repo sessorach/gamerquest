@@ -5,11 +5,25 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
-| [Third](#third-game) | 2 so far | Back to level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like |
+| [Third](#third-game) | 3 so far | Back to level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
 
 ## Third game
+
+### Session 3
+
+Level 91 to 94 in 25 runs, 19.8 hours in all. 90 of 90 calls, about 168,000 tokens. Thirteen falls, all of them in the Deepvault.
+
+- Read the whole workshop list and found three class buildings he could already pay for. "Never noticed."
+- 45 Cold Stores for the Vault lift, which he'd been dreading. Crab Pots and the Icehouse made 62 in six runs. "I was ready for a long fish grind."
+- The Deepvault. The dungeon list says few guards, each one huge, so he left his Mage at home for a Ranger at level 1.
+- Floor 40 of 40 on the first try. "So close!" Then floors 16, 20 and 37, where an Escape Scroll got him out with 19 Health. "That felt great."
+- Swapped Catch Breath for War Cry. "Huge guards hit hard and are few, so making them 30% softer should matter more than a small heal."
+- Rebuilt the tavern for a boss meal, then found he had nothing to cook. "My fault for not checking first."
+- Cleared on the fifteenth try, with 82 Health left. "Best moment of the session."
+- The Gate wards want 400 Relics, and a clear pays 17. "That is where it stops being exciting for me; 10 would feel fair."
+- Next: that bill, and then the Gate.
 
 ### Session 2
 

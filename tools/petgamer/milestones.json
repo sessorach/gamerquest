@@ -40,5 +40,14 @@
   {"what":"upgrade wayfrost","hours":14.8,"runs":248,"level":88,"falls":18},
   {"what":"clear frostfang","hours":15.9,"runs":258,"level":88,"falls":18},
   {"what":"upgrade rod","hours":15.9,"runs":258,"level":89,"falls":18},
-  {"what":"level 90","hours":16.9,"runs":268,"level":91,"falls":18}
+  {"what":"level 90","hours":16.9,"runs":268,"level":91,"falls":18},
+  {"what":"upgrade kennel","hours":16.9,"runs":268,"level":91,"falls":18},
+  {"what":"upgrade observatory","hours":16.9,"runs":268,"level":91,"falls":18},
+  {"what":"upgrade graveyard","hours":16.9,"runs":268,"level":91,"falls":18},
+  {"what":"class ranger","hours":17.2,"runs":271,"level":91,"falls":18},
+  {"what":"class necromancer","hours":17.2,"runs":271,"level":91,"falls":18},
+  {"what":"upgrade wayvault","hours":17.6,"runs":275,"level":91,"falls":18},
+  {"what":"upgrade ledger","hours":17.6,"runs":275,"level":91,"falls":18},
+  {"what":"upgrade tavern","hours":19.1,"runs":289,"level":93,"falls":29},
+  {"what":"clear deepvault","hours":19.6,"runs":292,"level":94,"falls":31}
 ]
