@@ -1186,6 +1186,23 @@ apart, give or take 0.35. The points below are from before the Ranger was fixed.
 - Bots don't pick gear for its uniques and can't be clever with traps, so a class that wants looking after does better in good hands. Biscuit rated the Paladin best and the bots have it third from bottom. What
   he made of each class is in `tools/petgamer/FEEDBACK.md`.
 
+**The three from the Guild Hall (2026-12-23).** Every set of three out of fourteen classes is 364, so the new ones each went down with the same 18 pairs of older classes instead, 12 builds a set (the old sets had 14). The number is how
+much deeper the pair got than with its average older partner. The older classes are worked out on the same pairs, which is why they aren't quite the same as above.
+
+| class | level 75, 18 pairs | level 100, 7 pairs |
+|---|---|---|
+| Cartographer | -0.6 | -1.4 |
+| Publican | -0.6 | -1.0 |
+| Goose Herd | -1.1 | -1.7 (when it was every 3 turns) |
+| to compare: Apothecary, best of the old ones here | +2.9 | |
+| to compare: Druid | -0.6 | |
+| to compare: Priest, last of the old ones here | -3.0 | |
+
+- **The goose every 3 turns** was -1.9. On the same 18 builds: more Health for the class did nothing, a reach of 5 or 8 tiles instead of 3 was worth 0.1 or 0.2, and every 2 turns was worth 1.2.
+- **The goose does 1 to 5% of the damage.** What it's for is the turns it wastes: about 200 in a trip through the Deepvault with Honk on the bar.
+- **Best sets:** Mage, Apothecary and Goose Herd (88.6), Necromancer, Esotericist and Publican (87.1), Paladin, Apothecary and Cartographer (84.9).
+- **X Marks the Spot** is worth about half as much again in gold off the floor in a dungeon, a fifth more in the Delve, and a piece of gear every several floors. Most of what a run pays is in the gear you sell, so that's fine.
+
 **The Ranger.** What it was short of, tried one thing at a time on all 45 Ranger sets at level 75, each playing the same build throughout. Half a level either way is luck.
 
 | | average level it fell at |

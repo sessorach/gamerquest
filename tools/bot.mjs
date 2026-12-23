@@ -144,7 +144,7 @@ function turn() {
     }
     for (const d of DIRS) {
       let n = 0;
-      if (a.shape === 'blink') continue;
+      if (a.shape === 'blink' || a.shape === 'route') continue;
       else if (a.shape === 'pierce') n = g.abilityPath(a, d).tiles.filter(([x, y]) => g.monAt(x, y)).length;
       else { const t = g.abilityPath(a, d).target; n = t ? 1 : 0; if (t && a.burn && t.burn) n *= 0.5;
         if (t && a.unaware && g.unaware(t)) n *= a.unaware; // Backstab on something that isn't looking

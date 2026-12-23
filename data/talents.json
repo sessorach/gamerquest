@@ -2262,7 +2262,7 @@
               "damage": 2
             },
             "desc": "+2 weapon damage per rank.",
-            "sum": "+{1} weapon damage total"
+            "sum": "+{2} weapon damage total"
           },
           {
             "id": "fieldcraft",
@@ -2503,6 +2503,632 @@
               "philosopher": 1
             },
             "desc": "Capstone. Every potion you drink fills the other bar by the same share: Health Potions give mana, Mana Potions give Health.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "cartographer": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "finegrid",
+            "name": "Fine Grid",
+            "ranks": 3,
+            "per": {
+              "mapTiles": -2
+            },
+            "desc": "Uncharted pays out 2 tiles sooner per rank.",
+            "sum": "{2 tile} sooner total"
+          },
+          {
+            "id": "goodboots",
+            "name": "Good Boots",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "redink",
+            "name": "Red Ink",
+            "ranks": 3,
+            "per": {
+              "herebe.power": 0.1
+            },
+            "desc": "Here Be Monsters hits 10% harder per rank.",
+            "sum": "{10}% harder total"
+          },
+          {
+            "id": "deepsatchel",
+            "name": "Deep Satchel",
+            "ranks": 3,
+            "per": {
+              "maxMana": 3
+            },
+            "desc": "+3 max mana per rank.",
+            "sum": "+{3} max mana total"
+          },
+          {
+            "id": "freshair",
+            "name": "Fresh Air",
+            "ranks": 1,
+            "per": {
+              "mapHeal": 0.01
+            },
+            "desc": "Uncharted heals you too, for 1% of your max Health each time it pays out.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "quicksketch",
+            "name": "Quick Sketch",
+            "ranks": 3,
+            "per": {
+              "survey.cooldown": -3
+            },
+            "desc": "Survey comes back 3 turns sooner per rank.",
+            "sum": "{3 turn} sooner total"
+          },
+          {
+            "id": "sidestep",
+            "name": "Sidestep",
+            "ranks": 3,
+            "per": {
+              "dodge": 0.02
+            },
+            "desc": "+2% dodge chance per rank.",
+            "sum": "+{2}% dodge chance total"
+          },
+          {
+            "id": "truenorth",
+            "name": "True North",
+            "ranks": 1,
+            "per": {
+              "survey.survey": 4,
+              "freeSurvey": 1
+            },
+            "desc": "Survey reaches 4 tiles farther and doesn't take a turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "dangerareas",
+            "name": "Danger Areas",
+            "ranks": 3,
+            "per": {
+              "herebe.mark.pct": 5
+            },
+            "desc": "Enemies hit by Here Be Monsters take 5% more damage from you per rank.",
+            "sum": "{5}% more total"
+          },
+          {
+            "id": "steadyhand",
+            "name": "Steady Hand",
+            "ranks": 3,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} weapon damage and +{1} spell power total"
+          },
+          {
+            "id": "highground",
+            "name": "High Ground",
+            "ranks": 1,
+            "per": {
+              "highGround": 0.25
+            },
+            "desc": "While you Know the Ground, you hit 25% harder.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "longstrides",
+            "name": "Long Strides",
+            "ranks": 3,
+            "per": {
+              "shortcut.range": 1,
+              "shortcut.cooldown": -1
+            },
+            "desc": "Shortcut goes 1 step farther and comes back 1 turn sooner per rank.",
+            "sum": "{1 step} farther and {1 turn} sooner total"
+          },
+          {
+            "id": "oilskins",
+            "name": "Oilskins",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "nodetours",
+            "name": "No Detours",
+            "ranks": 1,
+            "per": {
+              "freeRoute": 1
+            },
+            "desc": "Shortcut doesn't take a turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "localknowledge",
+            "name": "Local Knowledge",
+            "ranks": 3,
+            "per": {
+              "knowground.terrain.turns": 1
+            },
+            "desc": "Know the Ground lasts 1 turn longer per rank.",
+            "sum": "{1 turn} longer total"
+          },
+          {
+            "id": "practisedeye",
+            "name": "Practised Eye",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% crit chance per rank.",
+            "sum": "+{2}% crit chance total"
+          },
+          {
+            "id": "firstdraft",
+            "name": "First Draft",
+            "ranks": 1,
+            "per": {
+              "firstFree": 2
+            },
+            "desc": "The first two abilities you use on each floor cost no mana.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "finishedmap",
+            "name": "Finished Map",
+            "ranks": 1,
+            "per": {
+              "finishedMap": 0.2
+            },
+            "desc": "Capstone. Once you've seen three quarters of a floor, your mana fills up, and everything on that floor takes 20% more damage from you.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "publican": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "generous",
+            "name": "Generous Measures",
+            "ranks": 3,
+            "per": {
+              "rounds.healPct": 2
+            },
+            "desc": "A Round heals 2% more of your max Health per rank.",
+            "sum": "{2}% more of your max Health total"
+          },
+          {
+            "id": "barrelchest",
+            "name": "Barrel Chest",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "longcredit",
+            "name": "Long Credit",
+            "ranks": 3,
+            "per": {
+              "tabTurns": 1
+            },
+            "desc": "The tab comes out of your Health over 1 more turn per rank.",
+            "sum": "{1 more turn} total"
+          },
+          {
+            "id": "cellar",
+            "name": "Deep Cellar",
+            "ranks": 3,
+            "per": {
+              "maxMana": 3
+            },
+            "desc": "+3 max mana per rank.",
+            "sum": "+{3} max mana total"
+          },
+          {
+            "id": "hairofthedog",
+            "name": "Hair of the Dog",
+            "ranks": 1,
+            "per": {
+              "roundTab": 0.25
+            },
+            "desc": "A Round knocks a quarter off the tab.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "biggerpot",
+            "name": "Bigger Pot",
+            "ranks": 3,
+            "per": {
+              "stewpot.pot.turns": 2
+            },
+            "desc": "Stew Pot lasts 2 turns longer per rank.",
+            "sum": "{2 turn} longer total"
+          },
+          {
+            "id": "thickapron",
+            "name": "Thick Apron",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "barfight",
+            "name": "Bar Fight",
+            "ranks": 1,
+            "per": {
+              "barFight": 0.15
+            },
+            "desc": "You hit 15% harder while there's anything on the tab.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "firmbutfair",
+            "name": "Firm but Fair",
+            "ranks": 3,
+            "per": {
+              "settleup.cooldown": -2
+            },
+            "desc": "Settle Up comes back 2 turns sooner per rank.",
+            "sum": "{2 turn} sooner total"
+          },
+          {
+            "id": "houserecipe",
+            "name": "House Recipe",
+            "ranks": 3,
+            "per": {
+              "spellAll": 1
+            },
+            "desc": "+1 spell power per rank.",
+            "sum": "+{1} spell power total"
+          },
+          {
+            "id": "onthehouse",
+            "name": "On the House",
+            "ranks": 1,
+            "per": {
+              "onTheHouse": 1
+            },
+            "desc": "The first potion you drink on each floor doesn't get used up.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "onefortheroad",
+            "name": "One for the Road",
+            "ranks": 3,
+            "per": {
+              "lastorders.healPct": 5
+            },
+            "desc": "Last Orders heals 5% more of your max Health per rank.",
+            "sum": "{5}% more of your max Health total"
+          },
+          {
+            "id": "bedside",
+            "name": "Bedside Manner",
+            "ranks": 3,
+            "per": {
+              "healing": 0.05
+            },
+            "desc": "Healing from any class's abilities is 5% stronger per rank.",
+            "sum": "{5}% stronger total"
+          },
+          {
+            "id": "boilingover",
+            "name": "Boiling Over",
+            "ranks": 1,
+            "per": {
+              "scald": 1
+            },
+            "desc": "Enemies near the Stew Pot get scalded every turn, for as much as it heals you.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "anotherround",
+            "name": "Another Round",
+            "ranks": 3,
+            "per": {
+              "rounds.cooldown": -1
+            },
+            "desc": "A Round comes back 1 turn sooner per rank.",
+            "sum": "{1 turn} sooner total"
+          },
+          {
+            "id": "sealegs",
+            "name": "Sea Legs",
+            "ranks": 3,
+            "per": {
+              "dodge": 0.02
+            },
+            "desc": "+2% dodge chance per rank.",
+            "sum": "+{2}% dodge chance total"
+          },
+          {
+            "id": "wellfed",
+            "name": "Well Fed",
+            "ranks": 1,
+            "per": {
+              "wellFed": 0.5
+            },
+            "desc": "The meals you've got on from the tavern do half as much again.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "baddebt",
+            "name": "Bad Debt",
+            "ranks": 1,
+            "per": {
+              "badDebt": 1
+            },
+            "desc": "Capstone. When there are no enemies left in sight, whatever's still on the tab is forgotten.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "gooseherd": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "shortfuse",
+            "name": "Short Fuse",
+            "ranks": 3,
+            "per": {
+              "honk.cooldown": -1
+            },
+            "desc": "Honk comes back 1 turn sooner per rank.",
+            "sum": "{1 turn} sooner total"
+          },
+          {
+            "id": "farmliving",
+            "name": "Farm Living",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "firmgrip",
+            "name": "Firm Grip",
+            "ranks": 3,
+            "per": {
+              "pinch.weaken.turns": 2
+            },
+            "desc": "Pinch lasts 2 turns longer per rank.",
+            "sum": "{2 turn} longer total"
+          },
+          {
+            "id": "quickfeet",
+            "name": "Quick Feet",
+            "ranks": 3,
+            "per": {
+              "dodge": 0.02
+            },
+            "desc": "+2% dodge chance per rank.",
+            "sum": "+{2}% dodge chance total"
+          },
+          {
+            "id": "shinythings",
+            "name": "Shiny Things",
+            "ranks": 1,
+            "per": {
+              "shiny": 1
+            },
+            "desc": "Every other floor, your goose turns up with something it found. Usually gold, sometimes a potion.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "sharpbeak",
+            "name": "Sharp Beak",
+            "ranks": 3,
+            "per": {
+              "nip": 0.1
+            },
+            "desc": "The goose's nip does 10% more of your weapon damage or your spell power per rank, whichever's bigger.",
+            "sum": "{10}% more total"
+          },
+          {
+            "id": "packedlunch",
+            "name": "Packed Lunch",
+            "ranks": 3,
+            "per": {
+              "maxMana": 3
+            },
+            "desc": "+3 max mana per rank.",
+            "sum": "+{3} max mana total"
+          },
+          {
+            "id": "twoatatime",
+            "name": "Two at a Time",
+            "ranks": 1,
+            "per": {
+              "gooseTwo": 1
+            },
+            "desc": "When the goose has a go by itself, it takes on two enemies instead of one.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "dayold",
+            "name": "Day-old Loaves",
+            "ranks": 3,
+            "per": {
+              "bread.cooldown": -1,
+              "bread.range": 1
+            },
+            "desc": "Bread goes 1 tile farther and comes back 1 turn sooner per rank.",
+            "sum": "{1 tile} farther and {1 turn} sooner total"
+          },
+          {
+            "id": "waxedcoat",
+            "name": "Waxed Coat",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "norespect",
+            "name": "No Respect",
+            "ranks": 1,
+            "per": {
+              "gooseBoss": 2
+            },
+            "desc": "Once a floor, the goose has a go at a boss as well. It loses 2 turns.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "goodarm",
+            "name": "Good Arm",
+            "ranks": 3,
+            "per": {
+              "throwgoose.power": 0.2
+            },
+            "desc": "Throw Goose hits 20% harder per rank.",
+            "sum": "{20}% harder total"
+          },
+          {
+            "id": "farmstrong",
+            "name": "Farm Strong",
+            "ranks": 3,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} weapon damage and +{1} spell power total"
+          },
+          {
+            "id": "splashlanding",
+            "name": "Splash Landing",
+            "ranks": 1,
+            "per": {
+              "splash": 1
+            },
+            "desc": "Throw Goose dazes everything next to the enemy it hits too, for 1 turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "badinfluence",
+            "name": "Bad Influence",
+            "ranks": 3,
+            "per": {
+              "busyPct": 0.05
+            },
+            "desc": "Enemies that are busy with a goose take 5% more damage from you per rank.",
+            "sum": "{5}% more total"
+          },
+          {
+            "id": "keeneye",
+            "name": "Keen Eye",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% crit chance per rank.",
+            "sum": "+{2}% crit chance total"
+          },
+          {
+            "id": "atlarge",
+            "name": "Goose at Large",
+            "ranks": 1,
+            "per": {
+              "gooseReach": 3, "nipMore": 1
+            },
+            "desc": "The goose goes for anything within 6 tiles by itself, archers included, and its nip does twice as much.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "offended",
+            "name": "Deeply Offended",
+            "ranks": 1,
+            "per": {
+              "offended": 0.25
+            },
+            "desc": "Capstone. The goose doesn't like being ignored. Anything it isn't busy with takes 25% more damage from you, bosses included.",
             "milestone": true
           }
         ]

@@ -5,6 +5,9 @@
 // Saves keep s.meals: [{ id, runs }], and s.mealKeep: { id: true }.
 import { D, an } from './data.js';
 import { mealBonus, nudge, reserveOf } from './mayor.js';
+import { talentEffects } from './talents.js';
+
+const ate = s => { (s.lifetime ||= {}).meals = (s.lifetime.meals || 0) + 1; }; // Hilde counts them, before she'll teach you anything
 
 const C = () => D.cooking;
 const has = (s, id) => !!s.upgrades?.includes(id);
@@ -33,7 +36,7 @@ export function whyNotCook(s, id) {
 // Order a meal. Ordering one that's already going tops it up.
 export function cook(s, id) {
   if (whyNotCook(s, id)) return false;
-  const m = mealOf(id); pay(s, m.cost);
+  const m = mealOf(id); pay(s, m.cost); ate(s);
   s.meals = activeMeals(s);
   const on = s.meals.find(x => x.id === id);
   if (on) on.runs += m.runs + extraRuns(s); else s.meals.push({ id, runs: m.runs + extraRuns(s) });
@@ -50,7 +53,7 @@ export function mealTrip(s) {
     m.runs--;
     if (m.runs > 0) continue;
     const def = defOf(m);
-    if (!m.run && s.mealKeep?.[m.id] && keeps(s) && def && canPay(s, def.cost)) { pay(s, def.cost); m.runs = def.runs + extraRuns(s); lines.push(`Hilde cooked another ${def.name} for you.`); }
+    if (!m.run && s.mealKeep?.[m.id] && keeps(s) && def && canPay(s, def.cost)) { pay(s, def.cost); ate(s); m.runs = def.runs + extraRuns(s); lines.push(`Hilde cooked another ${def.name} for you.`); }
     else if (def) lines.push(`Your ${def.name} has worn off.${s.mealKeep?.[m.id] && keeps(s) ? ' You were short of ingredients for another.' : ''}`);
   }
   s.meals = activeMeals(s);
@@ -59,8 +62,8 @@ export function mealTrip(s) {
 
 // What your meals add to your runs, keyed like a building's 'run'.
 export function mealEffects(s) {
-  const e = {};
-  for (const m of activeMeals(s)) for (const [k, v] of Object.entries(defOf(m).run)) e[k] = (e[k] || 0) + v;
+  const e = {}, more = 1 + (talentEffects(s).wellFed || 0); // the Publican's Well Fed
+  for (const m of activeMeals(s)) for (const [k, v] of Object.entries(defOf(m).run)) e[k] = (e[k] || 0) + v * more;
   return e;
 }
 
@@ -101,7 +104,7 @@ export function whyNotSpecial(s) {
 export function cookSpecial(s) {
   if (whyNotSpecial(s)) return false;
   const sp = s.special, m = specialMeal(s);
-  pay(s, m.cost); s.fish.creel.splice(creelHas(s, sp.rare), 1);
+  pay(s, m.cost); ate(s); s.fish.creel.splice(creelHas(s, sp.rare), 1);
   s.meals = activeMeals(s);
   s.meals.push({ id: 'special', name: m.name, run: m.run, runs: m.runs + extraRuns(s) });
   sp.done = true;

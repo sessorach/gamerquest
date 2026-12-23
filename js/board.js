@@ -25,7 +25,10 @@ export function boardTrip(s, rnd = Math.random) {
     if (p.q) { p.stage = Math.min((p.stage || 0) + 1, d.stages.length - 1); continue; }
     if (d.kind === 'notice' && t - p.since >= d.lasts) b.posts.splice(b.posts.indexOf(p), 1);
   }
-  if (b.posts.length < B().max && rnd() < B().chance) {
+  // Once you've been through Frostfang, the chain letter goes up and stays up until it's dealt with. It wasn't lying about the goose.
+  const due = !s.goose && s.clears?.frostfang > 0;
+  if (due && !b.posts.some(p => p.id === 'chain')) { b.posts.push({ id: 'chain', since: t }); b.last = 'chain'; lines.push(`${nameOf(postDef({ id: 'chain' }).by)} pinned something about a goose on the notice board.`); }
+  else if (b.posts.length < B().max && rnd() < B().chance) {
     const up = new Set(b.posts.map(p => p.id));
     const quarrel = rnd() < B().quarrelChance;
     const pool = (quarrel ? B().quarrels : B().posts).filter(x => !up.has(x.id) && x.id !== b.last);
@@ -42,6 +45,7 @@ export function boardTrip(s, rnd = Math.random) {
   return lines;
 }
 
+const gooseLine = s => `That night, a goose finds you. ${s.upgrades?.includes('guildhall') ? "It's in the Guild Hall now, and it won't leave." : "It's sitting where a Guild Hall would go, looking at Tobin."}`;
 export const canAfford = (s, c) => !c.cost || Object.entries(c.cost).every(([k, n]) => k === 'gold' ? s.gold >= n : (s.supplies?.[k] || 0) >= n);
 // Act on a post: a choice from its list. Leaving a post up keeps it there.
 export function moderate(s, i, ci) {
@@ -49,10 +53,12 @@ export function moderate(s, i, ci) {
   if (!c || !canAfford(s, c)) return null;
   for (const [k, n] of Object.entries(c.cost || {})) { if (k === 'gold') s.gold -= n; else s.supplies[k] -= n; }
   shift(s, c.opinion);
-  const leave = !p.q && ci === 0 && !Object.keys(c.opinion || {}).length;
+  const goose = p.id === 'chain' && !s.goose && s.clears?.frostfang > 0;
+  if (goose) s.goose = true;
+  const leave = !goose && !p.q && ci === 0 && !Object.keys(c.opinion || {}).length;
   if (!leave) { s.board.posts.splice(s.board.posts.indexOf(p), 1); s.board.done = (s.board.done || 0) + 1; }
   else p.left = true;
-  return { ...c, leave };
+  return { ...c, leave, ...(goose ? { result: `${c.result} ${gooseLine(s)}` } : {}) };
 }
 
 // The board warden: deals with what's waiting, on its setting.
@@ -74,10 +80,10 @@ export function wardenPick(s, p, mode) {
 export function wardenTrip(s) {
   const on = (s.upgrades || []).includes('choreboard') && s.chores?.choreboard !== false, mode = s.warden || 'tidy';
   if (!on || mode === 'off' || !boardOpen(s)) return [];
-  let n = 0;
+  let n = 0; const had = s.goose;
   for (let i = postsOf(s).length - 1; i >= 0; i--) {
     const ci = wardenPick(s, postsOf(s)[i], mode);
     if (ci >= 0 && moderate(s, i, ci)) n++;
   }
-  return n ? [`The board warden dealt with ${n} thing${n === 1 ? '' : 's'} on the notice board.`] : [];
+  return n ? [`The board warden dealt with ${n} thing${n === 1 ? '' : 's'} on the notice board.${s.goose && !had ? ` ${gooseLine(s)}` : ''}`] : [];
 }

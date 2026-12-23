@@ -1031,18 +1031,37 @@
       "proper": true,
       "needs": "guildhall3",
       "gives": [
-        "apocap"
+        "apocap",
+        "pubcap",
+        "mapcap",
+        "goosecap"
       ],
+      "anyOrder": true,
       "offers": {
-        "apocap": "You've drunk more of my potions than anyone alive. Now go and clear the Hollow Gate without ever dropping below half your Health. Drink as much as you like."
+        "apocap": "You've drunk more of my potions than anyone alive. Now go and clear the Hollow Gate without ever dropping below half your Health. Drink as much as you like.",
+        "pubcap": "Hilde can't leave the kitchen, so you get me. Clear the Hollow Gate, and don't owe anybody a thing when the Patron goes down. She was very firm about that.",
+        "mapcap": "Edda wants the Patron on her map, and she won't go and look herself. Hit it with your Here Be Monsters, and finish it off while it's still marked.",
+        "goosecap": "The goose wants to meet the Patron. I don't know how I know that, it just stared at me until I did. Clear the Hollow Gate, and throw it at the Patron once on the way."
       },
       "waitings": {
         "apocap": [
           "Above half, the whole way. That's what the potions are for."
+        ],
+        "pubcap": [
+          "Nothing on the tab when the Patron falls. Settle up first."
+        ],
+        "mapcap": [
+          "Marked when it falls, or Edda says it doesn't count."
+        ],
+        "goosecap": [
+          "Once is enough. The Patron will remember it."
         ]
       },
       "handIns": {
-        "apocap": "Not a scratch worth mentioning. Here's the recipe I don't write down."
+        "apocap": "Not a scratch worth mentioning. Here's the recipe I don't write down.",
+        "pubcap": "All square, Hilde says. She's crossed your name out of the book, and she doesn't do that.",
+        "mapcap": "Edda's put a little drawing of the Patron in the corner of the map. It's not very good. She's delighted.",
+        "goosecap": "The goose came home before you did. It looked pleased with itself, but it always does."
       },
       "lines": [
         "The Guild Hall's got a proper roof now. Leaks less than my last one.",
@@ -1351,7 +1370,7 @@
         },
         "requires": "guildhall2",
         "group": "landmark",
-        "desc": "Its bonus triples, and Old Wenna offers the Apothecary's capstone trial. Finish it to open the Apothecary's last talent tier."
+        "desc": "Its bonus triples, and Old Wenna moves in with the capstone trials for every class that's taught here. Finish one to open that class's last talent tier."
       },
       "chapterhouse": {
         "name": "Chapterhouse",

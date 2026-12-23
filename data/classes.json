@@ -233,5 +233,65 @@
       {"id": "panacea", "name": "Panacea", "level": 40, "mana": 8, "cooldown": 20, "shape": "self", "healPct": 30, "heal": 0, "manaPct": 15,
         "desc": "Heal {heal} Health ({healPct}% of your max Health), plus your spell power, and get back {manaPct}% of your max mana."}
     ]
+  },
+  "cartographer": {
+    "name": "Cartographer", "color": "#d8c08a",
+    "perLevel": {"hp": 0.041363, "mana": 0.01379, "damage": 0.027573, "spell": 0.011032},
+    "passive": {"mapMana": 2, "mapTiles": 30},
+    "passiveText": "Uncharted gives you 2 mana for every 30 tiles you see for the first time.",
+    "town": true,
+    "role": "Makes mana out of places you haven't been, so it's never short on the way somewhere. It gets nothing for standing still, and a long fight with a boss will dry it up. You learn it at the Guild Hall, not in a dungeon.",
+    "abilities": [
+      {"id": "herebe", "anim": "magic", "name": "Here Be Monsters", "level": 1, "mana": 3, "cooldown": 4, "shape": "line", "range": 6, "power": 1.5, "either": true, "mark": {"pct": 15, "turns": 4},
+        "desc": "Hit an enemy up to {range} tiles away for {pct}% of your weapon damage or your spell power, whichever's bigger. Then it takes {mark.pct}% more damage from you for {mark.turns} turns."},
+      {"id": "survey", "name": "Survey", "level": 10, "mana": 0, "cooldown": 25, "shape": "self", "survey": 12,
+        "desc": "Sketch in everything within {survey} tiles, through the walls. It pays out as if you'd walked there. You won't see what's living in it."},
+      {"id": "shortcut", "name": "Shortcut", "level": 25, "mana": 3, "cooldown": 12, "shape": "route", "range": 8,
+        "desc": "Pick a direction and go up to {range} steps that way in one turn, around corners and past enemies, over any ground that's on your map."},
+      {"id": "knowground", "name": "Know the Ground", "level": 40, "mana": 5, "cooldown": 15, "shape": "self", "terrain": {"turns": 5, "dodge": 0.2, "pct": 20},
+        "desc": "For {terrain.turns} turns, you dodge {terrain.pct}% more often and take two steps a turn."},
+      {"id": "xmarks", "name": "X Marks the Spot", "level": 20, "quest": true, "mana": 0, "cooldown": 0, "floorOnce": true, "shape": "self", "dig": {"piles": 2, "gear": 0.2, "mana": 25},
+        "desc": "Once a floor, work out where something's buried and mark it on your map. Dig it up for gold, {dig.mana}% of your max mana, and sometimes a piece of gear."}
+    ]
+  },
+  "publican": {
+    "name": "Publican", "color": "#d89a58",
+    "perLevel": {"hp": 0.055153, "mana": 0.016548, "spell": 0.011032},
+    "passive": {"tab": 0.5},
+    "passiveText": "Half of every hit that gets past your Guard goes on the tab, and comes out of your Health over the next 5 turns instead. The tab can't kill you, but it'll leave you on 1.",
+    "town": true,
+    "role": "Turns big hits into small ones you've got time to heal. It looks after your summons too, and it can clear the tab by making somebody else pay it. Hilde teaches it at the Guild Hall.",
+    "abilities": [
+      {"id": "rounds", "name": "A Round", "level": 1, "mana": 5, "cooldown": 4, "shape": "self", "healPct": 10, "heal": 0, "allHeal": true,
+        "desc": "Heal {heal} Health ({healPct}% of your max Health), plus your spell power. Every summon you've got is healed for the same."},
+      {"id": "stewpot", "name": "Stew Pot", "level": 10, "mana": 6, "cooldown": 15, "shape": "self", "pot": {"pct": 3, "turns": 8, "radius": 2},
+        "desc": "Put a pot down where you stand for {pot.turns} turns. You and your summons heal {pot.pct}% of your max Health a turn within {pot.radius} tiles of it, plus an eighth of your spell power."},
+      {"id": "settleup", "name": "Settle Up", "level": 25, "mana": 4, "cooldown": 12, "shape": "self", "settle": true,
+        "desc": "Clear the whole tab, and hit everything next to you for what was on it, plus your spell power."},
+      {"id": "lastorders", "name": "Last Orders", "level": 40, "mana": 8, "cooldown": 20, "shape": "self", "healPct": 40, "heal": 0, "wobble": {"turns": 3, "soft": 25, "dodge": 0.15, "pct": 15},
+        "desc": "Heal {heal} Health ({healPct}% of your max Health), plus your spell power. For {wobble.turns} turns after, you're a bit wobbly, so you hit {wobble.soft}% softer but dodge {wobble.pct}% more often."},
+      {"id": "lockin", "name": "Lock-in", "level": 20, "quest": true, "mana": 10, "cooldown": 35, "shape": "self", "lockin": {"turns": 5},
+        "desc": "For {lockin.turns} turns, everything that hits you goes on the tab in full, and nobody asks for any of it until you're done."}
+    ]
+  },
+  "gooseherd": {
+    "name": "Goose Herd", "color": "#e8e4d8",
+    "perLevel": {"hp": 0.041363, "mana": 0.01379, "damage": 0.01379, "spell": 0.011032},
+    "passive": {"goose": 2},
+    "passiveText": "You have a goose. Every 2 turns it nips the nearest enemy within 3 tiles for 10% of your weapon damage or your spell power, whichever's bigger, and that enemy loses its next turn to it. Bosses ignore it. Nothing can hurt it, though plenty of things will try.",
+    "town": true,
+    "role": "Keeps enemies busy with a goose. An enemy that's busy isn't paying attention to you, which a Rogue will like. It has one attack and nothing to heal with, so bring it along for the goose.",
+    "abilities": [
+      {"id": "honk", "name": "Honk", "level": 1, "mana": 3, "cooldown": 10, "shape": "shout", "radius": 4, "goosed": 2,
+        "desc": "The goose has a go at everything within {radius} tiles of you. They're busy with it for {goosed} turns."},
+      {"id": "pinch", "anim": "goose", "name": "Pinch", "level": 10, "mana": 3, "cooldown": 8, "shape": "line", "range": 5, "weaken": {"mult": 0.5, "turns": 6},
+        "desc": "The goose gets hold of an enemy up to {range} tiles away and won't let go. It does half damage for {weaken.turns} turns. This one works on bosses."},
+      {"id": "bread", "anim": "bread", "name": "Bread", "level": 25, "mana": 2, "cooldown": 8, "shape": "ball", "range": 5, "radius": 3, "bread": 3,
+        "desc": "Throw bread at an enemy up to {range} tiles away. The goose goes for it, and everything within {radius} tiles goes for the goose, for {bread} turns. They end up in a nice tight group."},
+      {"id": "throwgoose", "anim": "goose", "name": "Throw Goose", "level": 40, "mana": 5, "cooldown": 8, "shape": "line", "range": 5, "power": 2, "either": true, "stun": 2,
+        "desc": "Throw the goose at an enemy up to {range} tiles away, for {pct}% of your weapon damage or your spell power, whichever's bigger. It's dazed for {stun} turns. The goose is fine."},
+      {"id": "restofthem", "name": "The Rest of Them", "level": 20, "quest": true, "mana": 10, "cooldown": 35, "shape": "self", "flock": {"turns": 6, "count": 4},
+        "desc": "Your goose has friends. For {flock.turns} turns, the {flock.count} enemies nearest you are busy with a goose each. Bosses still ignore them."}
+    ]
   }
 }

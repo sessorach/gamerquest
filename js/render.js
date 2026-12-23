@@ -302,6 +302,8 @@ export function render(cv, aim, now = performance.now()) {
   }
   if (r.ground) { const g = r.ground; ctx.fillStyle = 'rgba(255,230,120,.16)';
     ctx.fillRect((g.x - g.radius) * ts - ox, (g.y - g.radius) * ts - oy, (2 * g.radius + 1) * ts, (2 * g.radius + 1) * ts); }
+  // The Publican's Stew Pot, and how far it reaches.
+  if (r.pot) { const g = r.pot; ctx.fillStyle = 'rgba(224,168,96,.14)'; ctx.fillRect((g.x - g.radius) * ts - ox, (g.y - g.radius) * ts - oy, (2 * g.radius + 1) * ts, (2 * g.radius + 1) * ts); thing(g.x, g.y, S.pot, '#e0a860', 'u', 0.7); }
   if (r.warn?.length) ringMarks(ctx, r, ts, ox, oy);
   if (act) {
     const prop = D.arena.props[D.arena.acts[r.arena.as || r.arena.id].prop];
@@ -319,6 +321,7 @@ export function render(cv, aim, now = performance.now()) {
   if (r.chest && seenAt(r.chest.x, r.chest.y)) thing(r.chest.x, r.chest.y, S.questItem, '#e0a83a', '■', 0.85, '#3a2a00');
   if (r.portal) thing(r.portal.x, r.portal.y, S.portal, '#b48cff', 'O', 0.95, '#fff');
   for (const it of r.items) {
+    if (it.dig && seenAt(it.x, it.y)) { thing(it.x, it.y, S.dig, '#e05a3a', 'X', 0.65); continue; } // X Marks the Spot: on the map from the start
     if (!visAt(it.x, it.y)) continue;
     if (it.quest || it.objective) thing(it.x, it.y, S.questItem, '#ff7a3a', '*', 0.6, '#fff');
     else if (it.pet) { const sp = D.pets.species[it.pet]; thing(it.x, it.y, S.monsters[sp.sprite], sp.color, '♥', 0.55); }
@@ -361,9 +364,10 @@ export function render(cv, aim, now = performance.now()) {
     if (mo.burn) { ctx.fillStyle = '#ff7a2a'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('*', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.25); }
     if (mo.weak) { ctx.fillStyle = '#c8a0ff'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('v', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.95); }
     if (mo.stun > 0) { ctx.fillStyle = '#ffe680'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('z', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.2); }
+    if (mo.goosed > 0) { ctx.fillStyle = '#f4f0e0'; ctx.font = `bold ${Math.round(ts * 0.4)}px system-ui`; ctx.fillText('!', mo.x * ts - ox + ts * 0.5, mo.y * ts - oy + ts * 0.1); } // busy with a goose
     // Bleeding (the Rogue's Serrated): a red drop. Marked for Death: purple brackets around it.
     if (mo.bleed) { ctx.fillStyle = '#e05050'; ctx.font = `bold ${Math.round(ts * 0.4)}px system-ui`; ctx.fillText('•', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.9); }
-    if (mo.mark) { if (sheet.img) ctx.drawImage(tinted(S.mark, '#d890f0'), mo.x * ts - ox, mo.y * ts - oy, ts, ts);
+    if (mo.mark) { if (sheet.img) ctx.drawImage(tinted(S.mark, mo.mark.map ? '#e8c880' : '#d890f0'), mo.x * ts - ox, mo.y * ts - oy, ts, ts);
       else { ctx.strokeStyle = '#d890f0'; ctx.strokeRect(mo.x * ts - ox + 2, mo.y * ts - oy + 2, ts - 4, ts - 4); } }
     // Rooted: green vines around its feet.
     if (mo.root > 0) { const cx = mo.x * ts - ox + ts / 2, cy = mo.y * ts - oy + ts * 0.86; ctx.strokeStyle = '#7ec850'; ctx.lineWidth = 2;
@@ -386,6 +390,10 @@ export function render(cv, aim, now = performance.now()) {
     ctx.fillStyle = '#132a10'; ctx.fillRect(px, py, ts * 0.7, 4);
     ctx.fillStyle = '#7ec850'; ctx.fillRect(px, py, ts * 0.7 * Math.max(0, al.hp) / al.max, 4);
   }
+  // The goose. It doesn't take up a tile, so it stands a bit low and to one side, in front of whoever's there.
+  if (r.goose && visAt(r.goose.x, r.goose.y)) { const g = r.goose, [lx, ly] = lungeOffset(r, g, now), mine = g.x === r.p.x && g.y === r.p.y;
+    thing(g.x + lx + (mine ? 0.3 : 0), g.y + ly + 0.1, S.goose, '#f4f0e0', 'g', 0.62);
+    if (g.bread) thing(g.bread.x + 0.3, g.bread.y + 0.3, 'px:loaf', '#d8b070', 'o', 0.35); }
   // Elites' names go on top of everything around them.
   for (const mo of r.monsters) if (mo.elite && visAt(mo.x, mo.y)) {
     const [lx, ly] = lungeOffset(r, mo, now), cx = (mo.x + lx) * ts - ox + ts / 2, top = (mo.y + ly) * ts - oy - 2;
@@ -830,6 +838,7 @@ export function drawMinimap(cv, r) {
   if (seen(r.npc)) dot(r.npc.x, r.npc.y, r.npc.color);
   if (seen(r.onpc)) dot(r.onpc.x, r.onpc.y, r.onpc.color);
   if (seen(r.chest)) dot(r.chest.x, r.chest.y, '#e0a83a');
+  for (const it of r.items) if (it.dig) dot(it.x, it.y, '#e05a3a', 2);
   // A short version's ringleaders are on the map from the start.
   for (const l of r.arena?.leaders || []) if (!l.down) dot(l.m.x, l.m.y, D.arena.edges[l.edge].color, 3);
   for (const mo of r.monsters) if (!mo.lead && r.vis[mo.y * m.w + mo.x]) dot(mo.x, mo.y, mo.elite ? '#ffcf4a' : '#ff5a4a', mo.def.boss || mo.elite ? 2.2 : 1.4);
@@ -844,7 +853,7 @@ function drawAim(ctx, { a, hover, at }, ts, ox, oy) {
   for (const d of DIRS) {
     const { tiles, target } = abilityPath(a, d), on = hover && hover[0] === d[0] && hover[1] === d[1];
     for (const [x, y] of tiles) {
-      const hit = a.shape === 'pierce' ? !!monAt(x, y) : a.shape !== 'blink' && target && target.x === x && target.y === y;
+      const hit = a.shape === 'pierce' ? !!monAt(x, y) : target && a.shape !== 'blink' && target.x === x && target.y === y;
       ctx.fillStyle = hit ? (on ? 'rgba(255,80,60,.55)' : 'rgba(255,80,60,.25)') : (on ? 'rgba(255,210,90,.45)' : 'rgba(255,210,90,.13)');
       ctx.fillRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4);
       if (on) { ctx.strokeStyle = hit ? '#ff6a50' : '#ffd25a'; ctx.lineWidth = 2; ctx.strokeRect(x * ts - ox + 2, y * ts - oy + 2, ts - 4, ts - 4); ctx.lineWidth = 1; }

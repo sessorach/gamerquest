@@ -14,11 +14,12 @@ export const enemyInSight = () => { const r = G.run; return r.monsters.some(m =>
 // on the bar later joins it once, so switching one off sticks. A list you'd already made
 // by hand is left alone.
 // An attack with something extra on it is still an attack: Pin Down Roots what Aimed Shot hits, and counting that as help put it ahead of Volley for good.
-const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.summon || a.ground || (a.weaken || a.root) && !a.power && !a.damage ? 1 : a.manaGain ? 2 : a.cooldown || a.killRecharge ? 3 : 3.5;
+const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.pot || a.settle || a.lockin ? 0 : a.summon || a.ground || a.goosed || a.bread || a.flock || a.terrain || (a.weaken || a.root) && !a.power && !a.damage ? 1 : a.manaGain || a.survey || a.dig ? 2 : a.cooldown || a.killRecharge ? 3 : 3.5;
+export const BY_HAND = new Set(['blink', 'route']); // going somewhere is up to you
 export function autoList(s, onBar, all) {
   const list = (s.autoAbilities ||= []), seen = (s.autoSeen ||= list.length ? all.map(a => a.id) : []);
   for (const a of onBar) {
-    if (!a || a.locked || a.shape === 'blink' || seen.includes(a.id)) continue;
+    if (!a || a.locked || BY_HAND.has(a.shape) || seen.includes(a.id)) continue;
     seen.push(a.id); if (!list.includes(a.id)) autoPut(s, a.id, all);
   }
   return list;
@@ -110,13 +111,13 @@ export function autoStep(idle) {
     // nothing left to explore.
     const here = (x, y) => x === r.p.x && y === r.p.y;
     const edge = r.items.filter(o => seen(o.x, o.y) && !here(o.x, o.y)).map(o => [o.x, o.y]);
-    const sn = r.seen, w = m.w, h = m.h;
+    const sn = r.seen, w = m.w, h = m.h; // (2 is ground a Survey drew in: it's on the map, but it still wants looking at)
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const i = y * w + x;
       if (!sn[i]) continue;
       // An unseen neighbour first (cheap, and rarely true), then whether you can stand here.
-      let fringe = false;
-      for (let k = 0; k < 8 && !fringe; k++) { const nx = x + DIRS[k][0], ny = y + DIRS[k][1]; fringe = nx >= 0 && ny >= 0 && nx < w && ny < h && !sn[ny * w + nx]; }
+      let fringe = sn[i] === 2;
+      for (let k = 0; k < 8 && !fringe; k++) { const nx = x + DIRS[k][0], ny = y + DIRS[k][1]; fringe = nx >= 0 && ny >= 0 && nx < w && ny < h && sn[ny * w + nx] !== 1; }
       if (fringe && !here(x, y) && walkable(x, y)) edge.push([x, y]);
     }
     if (edge.length) path = straightPath(m.w, m.h, open, from, edge);

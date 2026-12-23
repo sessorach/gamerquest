@@ -3664,3 +3664,23 @@ Designer: "Send Biscuit to test". Three old saves, about 25 runs. He'd called it
 Designer: "I'd like to get some of Biscuit's ideas on what classes we could add into the game. Take those, add your thoughts and feedback - what we can use, what won't work - and let's draft up another dozen classes or so. We can figure out where to put the unlocks later on, have them ramp up in density over the course of the later game so that it doesn't get too dull while you're working on unlocking new dungeons".
 
 It's all in [CLASS_IDEAS.md](CLASS_IDEAS.md): what Biscuit came up with and what we'd use, thirteen drafts, which of the fifteen old ideas to keep, and a sketch of the unlocks. Nothing's built.
+
+## The Goose Herd, the Publican and the Cartographer (2026-12-23)
+
+Designer: "Build those three". They came out much like the drafts in [CLASS_IDEAS.md](CLASS_IDEAS.md). What changed on the way, and why:
+
+- **All three are taught at the Guild Hall,** spaced over the stretch where new classes used to dry up: the Publican after the Bastion, the Cartographer after the Spire, the Goose Herd after Frostfang.
+  Each teacher wants something you'd be doing anyway (eat at the tavern, look in the corners), and it counts on Idle. Prices are set by what Biscuit had in his third game: 9,000 gold after the Fen, 14,000 after the Spire and 38,000 after Frostfang.
+  They want something off the farm too, which he'd hardly touched.
+- **The goose comes from the chain letter.** The notice board has had a joke post about a goose for ages. After Frostfang it goes up and stays up, and it turns out it wasn't lying.
+- **The tab is half of what gets past your Guard, over five turns.** It can't kill you, but it'll leave you on 1. It's on your Health bar as a striped bit at the end, so you can see what you've got once it's all come out.
+- **Settle Up counts the whole tab,** so Lock-in and then Settle Up is the big combination: five turns of taking it all for free, and then somebody else pays.
+- **Uncharted pays 2 mana for every 30 new tiles.** At 25 it was the best passive in the game. It gives nothing for standing still, so a long boss fight still runs it dry.
+- **Survey draws ground in as "not looked at yet".** Auto still goes and looks, so nothing gets skipped on Idle.
+- **Shortcut is yours to press.** Auto doesn't use it, same as Blink.
+- **The goose has a go every two turns.** It was every three, and that left the class near the bottom. The talent that used to do that is now Goose at Large: it goes for anything within six tiles, archers included.
+- **Bosses ignore it,** apart from once a floor with a talent.
+- **Attacks that use whichever's bigger,** your weapon or your spell power (Here Be Monsters, Throw Goose), so neither class cares what you're holding.
+- **Old Wenna has a trial for each,** in any order. The quest abilities come from the job board: Lock-in for clearing the Spire without a potion, X Marks the Spot for seeing all of Frostfang, and The Rest of Them for 200 wasted turns in the Deepvault.
+- **On the bots:** all three are in the middle, half a level to a level under the average partner at level 75, and a bit further under at 100. Numbers in BALANCE_BASELINE.
+- **Fixed on the way:** the Paladin's Beacon went off on any heal worked out from max Health, and it's meant to be Lay on Hands. Keen Edge's running total was still adding up the old +1.

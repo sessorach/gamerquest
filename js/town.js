@@ -62,11 +62,11 @@ export function folkMark(f, s) {
 // waits until the quest before it is.
 export const gives = f => [].concat(f.gives || []);
 export function givesNow(f, s) {
-  const id = gives(f).find(id => !done(s, id));
+  const has = id => { const c = D.quests[id]?.needs?.class; return !c || !!s?.unlocked?.includes(c); };
+  const open = gives(f).filter(id => !done(s, id) && has(id)), id = (f.anyOrder && open.find(id => !s?.quests?.[id])) || open[0];
   const q = id && D.quests[id], after = q?.after;
-  // A capstone trial waits for its lot's third level, and for you to have the class.
+  // A capstone trial waits for its lot's third level. (Ones for classes you haven't got are left out above. Old Wenna has several, in any order.)
   if (q?.needsUpgrade && !globalThis.GQ_UNLOCK_ALL && !s?.upgrades?.includes(q.needsUpgrade)) return null;
-  if (q?.needs?.class && !s?.unlocked?.includes(q.needs.class)) return null;
   return id && (!after || done(s, after)) ? id : null;
 }
 // Whose quest is waiting on them: the one they take, or the ones they gave.

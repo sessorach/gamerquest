@@ -6,7 +6,11 @@ what won't work - and let's draft up another dozen classes or so. We can figure
 out where to put the unlocks later on, have them ramp up in density over the
 course of the later game."
 
-None of these are built. Numbers are guesses, apart from the
+**Built so far:** the Goose Herd, the Publican and the Cartographer (2026-12-23). Their
+sections are what we planned; how they came out is in
+[DESIGNER_NOTES.md](DESIGNER_NOTES.md#the-goose-herd-the-publican-and-the-cartographer-2026-12-23).
+
+The rest aren't. Numbers are guesses, apart from the
 [passives](#what-the-passives-are-worth), which the bots have tried.
 
 - [What Biscuit came up with](#what-biscuit-came-up-with)
@@ -479,5 +483,7 @@ first two, and the Cartographer had the best passive of the lot in the role we'r
 shortest of. That's a utility, a healer and an engine, and none of them need much
 that the game can't do already.
 
-**Then the Angler,** which was on both lists too. It brings dragging, and the
+All three are in the game now.
+
+**Next, the Angler,** which was on both lists too. It brings dragging, and the
 Shepherd, the Fieldhand and the Fletcher are waiting for that.

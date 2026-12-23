@@ -646,6 +646,60 @@
         "contraband": 65
       },
       "pitch": "\"You drink them like water and couldn't brew one if your life hung on it. Which it does. Bring me what the Underways smugglers keep in their crates and I'll show you.\""
+    },
+    "publican": {
+      "at": "guildhall",
+      "teacher": "Hilde",
+      "needs": [
+        {
+          "clear": "bastion"
+        },
+        {
+          "meals": 12
+        }
+      ],
+      "cost": {
+        "gold": 15000,
+        "steel": 120,
+        "honey": 30
+      },
+      "pitch": "\"Anybody can take a punch. The trick's not paying for it all at once. I've run a tab for this whole town for thirty years and I've never lost a customer, so sit down and I'll show you how it's done.\""
+    },
+    "cartographer": {
+      "at": "guildhall",
+      "teacher": "Edda Quill",
+      "needs": [
+        {
+          "clear": "spire"
+        },
+        {
+          "mapped": 100
+        }
+      ],
+      "cost": {
+        "gold": 35000,
+        "stormglass": 100,
+        "lenses": 12
+      },
+      "pitch": "\"I make maps, and I've never set foot in one of those places. People come back from them and tell me there was a door. That's no use to me. You actually look in the corners, so I'll teach you what I know, and you can tell me what's down there.\""
+    },
+    "gooseherd": {
+      "at": "guildhall",
+      "teacher": "The goose",
+      "needs": [
+        {
+          "clear": "frostfang"
+        },
+        {
+          "goose": true
+        }
+      ],
+      "cost": {
+        "gold": 45000,
+        "rime": 100,
+        "bread": 60
+      },
+      "pitch": "The goose looks at you. It's been in the Guild Hall for a while now and nobody's been able to get it out. The gold's for the damage. The bread's for the goose. The Rime's for the bite."
     }
   },
   "ingredientChance": 0.1,

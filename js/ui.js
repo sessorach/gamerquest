@@ -2,7 +2,7 @@
 import { D, an, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
-import { G, DIRS, gainsFrom, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, recentAbilities, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel, summonMore, summonSpell,
+import { G, DIRS, gainsFrom, asSpell, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, recentAbilities, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel, summonMore, summonSpell,
   interact, xpFalloff, fallKeeps, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, cashAll, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
@@ -53,7 +53,8 @@ import { armorCut } from './scale.js';
 import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, gateOpen as rgGateOpen, gateText as rgGateText, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, prevHeld as rgPrevHeld, mapBought as rgMapBought, canBuyMap as rgCanBuyMap, buyMap as rgBuyMap, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays, setPath as rgSetPath, towerPath as rgPath } from './ridge.js';
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
 import { straightPath } from './path.js';
-import { autoChoice, autoStep, autoList, autoPut, autoSort, autoSorted, enemyInSight } from './auto.js';
+import { tabOwed, mapShare, potHeal, nipDamage } from './kits.js';
+import { BY_HAND, autoChoice, autoStep, autoList, autoPut, autoSort, autoSorted, enemyInSight } from './auto.js';
 import { esc } from './html.js';
 import { startAct, leaveAct } from './arena.js';
 import { tally, tallyLines, tallyTable } from './tally.js';
@@ -380,9 +381,15 @@ function showBanner(title, sub, color) {
 }
 
 // The first time each part of town opens up, say where it is and what it's for. Once per save.
+// Someone at the Guild Hall with a class to teach, once you've cleared the dungeon they're waiting on.
+const teaching = (s, id, after) => s.upgrades?.includes('guildhall') && s.clears?.[after] > 0 && !s.unlocked.includes(id);
 const NEWS = [
   ['pilgrim', s => s.quests.pilgrim !== 'done' && G.town?.folk?.some(f => f.name === 'Pilgrim'), 'The Pilgrim', 'Someone new is in town, by your cottage. The Pilgrim ran from a shrine under Greyvein Mine, and could use your help.'],
   ['board', s => placeBuilt(placeOf('board'), s), 'Job board', 'Pick up jobs by the market. They pay for things you\'d do in the dungeons anyway.'],
+  ['publican', s => teaching(s, 'publican', 'bastion'), 'A teacher at the Guild Hall', 'Hilde has started teaching at the Guild Hall, on her nights off. She\'ll make you a Publican if you eat at the tavern enough.'],
+  ['needhall', s => s.clears?.bastion > 0 && !s.upgrades?.includes('guildhall') && !!s.upgrades?.includes('tavern'), 'Hilde wants a word', 'She\'d teach you to be a Publican, if there was anywhere to do it. Tobin could put up a Guild Hall.'],
+  ['cartographer', s => teaching(s, 'cartographer', 'spire'), 'A teacher at the Guild Hall', 'A mapmaker called Edda Quill has taken a room in the Guild Hall. She\'s looking for somebody who checks the corners.'],
+  ['gooseherd', s => !!s.goose && teaching(s, 'gooseherd', 'frostfang'), 'A goose at the Guild Hall', 'There\'s a goose in the Guild Hall, and it was asking for you.'],
   ['forge', s => placeBuilt(placeOf('forge'), s), 'The forge', 'The forge behind the market is lit again, and the smith is back. Pay him and he\'ll bring out something for whichever slot you pick.'],
   ['rod', s => s.upgrades?.includes('rod'), 'Fishing', 'Walk into the pond by the tavern to cast. The Fisher has challenges once you\'ve caught a few.'],
   ['tavern', s => placeBuilt(placeOf('tavern'), s), 'The tavern', 'Hilde cooks meals for buffs on your next runs, and pins orders on her board for gold.'],
@@ -1776,12 +1783,12 @@ function guildHtml() {
   const id = guildSel, tc = townClassOf(id), c = D.classes[id], known = s.unlocked.includes(id);
   const have = k => k === 'gold' ? s.gold : s.supplies?.[k] || 0;
   const needs = classNeeds(s, id).map(n => `<li class="${n.ok ? 'good' : ''}">${n.ok ? '✓' : '·'} ${esc(n.text)}</li>`).join('');
-  const cost = Object.entries(tc.cost).map(([k, n]) => `<li class="${have(k) >= n ? 'good' : ''}">${have(k) >= n ? '✓' : '·'} ${n} ${esc(k === 'gold' ? 'gold' : supplyName(k))} <span class="muted">(you have ${have(k)})</span></li>`).join('');
+  const cost = Object.entries(tc.cost).map(([k, n]) => `<li class="${have(k) >= n ? 'good' : ''}">${have(k) >= n ? '✓' : '·'} ${n.toLocaleString('en')} ${esc(k === 'gold' ? 'gold' : supplyName(k))} <span class="muted">(you have ${have(k).toLocaleString('en')})</span></li>`).join('');
   const act = known ? `<div class="note small">You know this one. Put it in a slot at the training hall.</div>`
     : `<div class="row"><button class="big" data-learn="${esc(id)}" ${canLearn(s, id) ? '' : 'disabled'}>Learn the ${esc(c.name)}</button>
       <span class="muted small">You don't get the payment back.</span></div>`;
   return `<div class="hcols two"><div><h3>Teachers</h3><div class="hlist">${list}</div>
-      <p class="muted small">More teachers will come as the town grows.</p></div>
+      <p class="muted small">They turn up once you've got far enough to be worth teaching.</p></div>
     <div><h3>${esc(tc.teacher)} <span class="muted">· ${esc(c.name)}</span></h3><p>${esc(tc.pitch)}</p>
       ${known ? '' : `<p class="small"><b>First</b></p><ul class="needs small">${needs}</ul><p class="small"><b>Payment</b></p><ul class="needs small">${cost}</ul>`}
       ${act}${classCard(id)}</div></div>`;
@@ -1855,7 +1862,7 @@ const abSub = a => a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana}
 function barHtml() {
   const on = abilities();
   // An ability you've switched off for Auto looks like any other on the bar, so it gets a mark.
-  const auto = opt('autoAb') === 'on' ? autoList(G.save, on, G.stats.abilities) : null, off = a => auto && !a.locked && a.shape !== 'blink' && !auto.includes(a.id);
+  const auto = opt('autoAb') === 'on' ? autoList(G.save, on, G.stats.abilities) : null, off = a => auto && !a.locked && !BY_HAND.has(a.shape) && !auto.includes(a.id);
   const tiles = on.map((a, i) => !a ? `<div class="ab hab empty" data-slot="${i}"><kbd>${i + 1}</kbd><small>Empty</small></div>`
     : `<div class="ab hab tinted ${a.locked ? 'locked' : ''}" data-slot="${i}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
       <kbd>${i + 1}</kbd><b>${esc(a.name)}</b><small>${abSub(a)}${off(a) ? ' · <span class="bad" title="Auto and Idle won\'t use this. Switch it on under Auto\'s order.">Auto off</span>' : ''}</small><button class="hx" data-bar-remove="${esc(a.id)}" aria-label="Take ${esc(a.name)} off the bar">✕</button></div>`).join('');
@@ -1967,13 +1974,18 @@ function abilityNumbers(a, st) {
     const parts = [`${range(a.damage)} base`, bonus && `+${bonus} spell power`, k > 1 && `+${Math.round((k - 1) * 100)}% spell damage`].filter(Boolean);
     out.push(st ? `Damage ${range(now)}${parts.length > 1 ? ` (${parts.join(', ')})` : ''}` : `Damage ${range(a.damage)}, plus your spell power`);
   }
-  if (a.power && st) out.push(`Damage ${range(st.dmg.map(d => Math.round(d * a.power)))} (${Math.round(a.power * 100)}% of your weapon's ${range(st.dmg)})`);
+  // Weapon damage or spell power, whichever's bigger.
+  if (a.either && st && asSpell(st)) { const sp = st.spellPct || 0; out.push(`Damage ${Math.round(Math.round(bonus * a.power) * (1 + sp))} (${Math.round(a.power * 100)}% of your ${bonus} spell power${sp ? `, +${Math.round(sp * 100)}% spell damage` : ''})`); }
+  else if (a.power && st) out.push(`Damage ${range(st.dmg.map(d => Math.round(d * a.power)))} (${Math.round(a.power * 100)}% of your weapon's ${range(st.dmg)})`);
   if (a.burn) out.push(`Burning ${a.burn.dmg + Math.round(bonus / 3)} a turn for ${a.burn.turns} turns${bonus >= 2 ? ` (${a.burn.dmg} base, +a third of your spell power)` : ''}`);
   if (a.heal) { const h = Math.round((a.heal + bonus) * (1 + (st?.healing || 0))); out.push(st && h !== a.heal ? `Heals ${h} (${a.heal} base${bonus ? `, +${bonus} spell power` : ''}${st.healing ? `, +${Math.round(st.healing * 100)}% healing` : ''})` : `Heals ${a.heal}`); }
   if (a.summon && st) {
     const L = summonLevel(a), m = monsterAt(a.summon.id, L), add = summonSpell(a.summon.fly, st), more = summonMore(st);
     out.push(`${a.summon.name}: ${a.summon.fly ? 'pecks' : `${Math.round(m.hp * a.summon.hp * more.hp)} Health, bites`} for ${range(m.damage.map(d => Math.max(1, Math.round(d * a.summon.dmg * more.dmg)) + add))}`);
   }
+  if (a.pot && st) out.push(`Heals ${Math.round(potHeal(a.pot, st.maxHp, st) * (1 + st.healing))} a turn`);
+  if (a.settle && st) out.push(`Damage: your tab, plus ${bonus} spell power${st.spellPct ? `, +${Math.round(st.spellPct * 100)}% spell damage` : ''}`);
+  if (a.id === 'honk' && st) out.push(`The goose nips for ${nipDamage(st)} when it has a go by itself`);
   if (a.thorns) out.push(`Thorns ${a.thorns.dmg + bonus}${bonus ? ` (${a.thorns.dmg} base, +${bonus} spell power)` : ''}`);
   if (a.ward) { const w = Math.round((a.ward + bonus) * (1 + (st?.tal?.guardPct || 0))); out.push((st && w !== a.ward ? `Guard ${w} (${a.ward} base${bonus ? `, +${bonus} spell power` : ''}${st.tal?.guardPct ? `, +${Math.round(st.tal.guardPct * 100)}% Guard` : ''})` : `Guard ${a.ward}`) + (a.wardPer ? `, +${a.wardPer} per summon` : '')); }
   return out.join(' · ');
@@ -2451,13 +2463,20 @@ function abilities() { return barAbilities(G.save, G.stats); }
 // The newer classes' effects in the HUD: the Paladin's Aura and Divine Shield,
 // the Rogue's Killing Spree, the Ranger's traps, and what the Esotericist remembers using.
 function statusMore(r) {
-  const named = id => G.stats.abilities.find(a => a.id === id)?.name || id;
+  const st0 = G.stats, named = id => st0.abilities.find(a => a.id === id)?.name || id;
   return [r.curse && `<span class="status blood" title="Healing does ${Math.round(D.tuning.curseCut * 100)}% less until this wears off. A Health Potion lifts it.">Cursed ${r.curse.turns}</span>`,
     r.aura && `<span class="status regen">Aura ${r.aura.turns - 1}</span>`,
     r.divine && `<span class="status ward">Divine Shield ${r.divine.turns - 1}</span>`,
     r.spree && `<span class="status blood">Killing Spree ${r.spree.turns - 1}</span>`,
     r.reprise > 0 && `<span class="status mind">Reprise${r.reprise > 1 ? ` ×${r.reprise}` : ''}</span>`,
     r.perfect && `<span class="status mind">Perfect Recall ${r.perfect.turns - 1}</span>`,
+    r.terrain && `<span class="status regen">Know the Ground ${r.terrain.turns - 1}</span>`,
+    r.lockin && `<span class="status ward">Lock-in ${r.lockin.turns}</span>`,
+    r.wobble && `<span class="status blood" title="You hit ${r.wobble.soft}% softer and dodge ${r.wobble.pct}% more often.">Wobbly ${r.wobble.turns - 1}</span>`,
+    r.pot && `<span class="status regen">Stew Pot ${r.pot.turns}</span>`,
+    r.flock && `<span class="status regen">Geese ${r.flock.turns}</span>`,
+    tabOwed(r) >= 1 && `<span class="status blood" title="Still to come out of your Health, a bit every turn. It can't kill you.">Tab ${tabOwed(r)}</span>`,
+    st0.mapTiles > 0 && !r.map.ring && `<span class="status mind" title="How much of this floor you've seen. ${st0.mapMana} mana for every ${st0.mapTiles} new tiles.">Map ${Math.floor(100 * mapShare(r))}%${r.finished ? ', finished' : ''}</span>`,
     r.traps?.length && `<span class="status regen">Traps ${r.traps.length}</span>`,
     G.stats.freshMind && recentAbilities().length && `<span class="status mind" title="Using any of these again gives no Fresh Mind mana">Recent: ${recentAbilities().map(id => esc(named(id))).join(', ')}</span>`,
   ].filter(Boolean).join('');
@@ -2499,7 +2518,7 @@ function draw() {
   $('game').classList.toggle('act', act); $('game').classList.toggle('short', !!r.arena?.short);
   $('hud').innerHTML = `
     <div class="hleft"><div class="hstat">${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${statusMore(r)}${companyTags(r)}</div><span class="gslot">${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}</span></div>
-    <div class="hmid"><div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
+    <div class="hmid"><div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i>${tabOwed(r) >= 1 ? `<i class="tab" style="left:${100 * Math.max(0, r.hp - tabOwed(r)) / st.maxHp}%;width:${100 * Math.min(r.hp, tabOwed(r)) / st.maxHp}%"></i>` : ''}<span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
     <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => { const p = xpProg(id); return `<span class="${maxCls(p).trim()}" style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * p.frac}%"></i></span>`; }).join('')}</div></div>
     <div class="facts"><span class="where"><span>${esc(r.dungeon.name)}</span>${act ? '' : `${(r.modes || []).map(k => ` <b style="color:${esc(D.museum.challenges[k].color)}">${esc(D.museum.challenges[k].name)}</b>`).join('')}<span> · floor ${r.delve ? `${depthOf(r)}, level ${r.dungeon.levels[0]}` : `${r.floor + 1} / ${r.dungeon.floors.length}`}</span>`}</span>
@@ -2608,6 +2627,7 @@ function reach(a) {
     ball: `Explodes on any enemy you can see within ${a.range} tiles, hitting a ${a.radius * 2 + 1}x${a.radius * 2 + 1} area`,
     pierce: `Every enemy in a straight line, up to ${a.range} tiles`,
     blink: `Up to ${a.range} tiles in a straight line, past enemies`,
+    route: `Up to ${a.range} steps over ground on your map, in the direction you pick`,
     sight: 'Every enemy you can see' }[a.shape];
 }
 
@@ -3674,7 +3694,7 @@ let guideOpen = false, abOpen = false, whenOpen = null, menuTab = null;
 // bar: only what's on your bar, for the Training hall.
 function autoAbsHtml(bar = false) {
   const s = G.save, st = computeStats(s), list = autoList(s, barAbilities(s, st), st.abilities);
-  const all = computeStats(s).abilities.filter(a => !a.locked && a.shape !== 'blink');
+  const all = computeStats(s).abilities.filter(a => !a.locked && !BY_HAND.has(a.shape));
   const barIds = barAbilities(s, computeStats(s)).filter(Boolean).map(a => a.id), onBar = a => barIds.includes(a.id);
   // On your bar first: the ones Auto uses, in order, then the rest; below the line, everything else.
   const used = list.map(id => all.find(a => a.id === id)).filter(a => a && onBar(a));
@@ -3933,7 +3953,7 @@ function ridgeHtml() {
 // For the test bot and debugging in the console.
 // For tests: open one of the cottage's panels as its furniture would.
 const openCottage = only => openPlace({ ...D.town.places.find(p => p.id === 'home'), name: COTTAGE_PANELS[only], blurb: '', only });
-window.GQ = { G, log, openPlace, useBuilding, openCottage, enterDungeon: enterNow, enterAct, view, drawTown, showTown };
+window.GQ = { G, log, draw, openPlace, useBuilding, openCottage, enterDungeon: enterNow, enterAct, view, drawTown, showTown };
 
 // With the travel journal, closing or hiding the tab saves the run where it stands.
 addEventListener('pagehide', () => saveRun());
