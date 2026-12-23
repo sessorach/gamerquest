@@ -70,7 +70,7 @@ if (what === 'run') {
 } else if (what === 'again') {
   // The builds in a file that have this ability on the bar, played again just as they were: what a change to it does, without picking new builds.
   const lvl = +x3 || 75, rows = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => !x4 || r.bar.includes(x4)).slice(0, +(process.env.MOST || 12)), out = [];
-  for (const r of rows) { const tally = { turns: 0, did: {}, by: {} }, got = [0, 1, 2, 3].map(n => trip(r, r.set.split('+'), lvl, n + 4, tally)), sum = Object.values(tally.did).reduce((a, b) => a + b, 0) || 1; out.push(mean(got)); console.log(`  ${mean(got).toFixed(1).padStart(5)}  ${r.set.padEnd(38)} ${r.bar.join(' ').padEnd(56)} ${Object.entries(tally.did).sort((p, q) => q[1] - p[1]).slice(0, 4).map(([k, n]) => `${k} ${Math.round(100 * n / sum)}%`).join(', ')}`); }
+  for (const r of rows) { const tally = { turns: 0, did: {}, by: {} }, got = [...Array(+(process.env.TRIPS || 4)).keys()].map(n => trip(r, r.set.split('+'), lvl, n + 4, tally)), sum = Object.values(tally.did).reduce((a, b) => a + b, 0) || 1; out.push(mean(got)); console.log(`  ${mean(got).toFixed(1).padStart(5)}  ${r.set.padEnd(38)} ${r.bar.join(' ').padEnd(56)} ${Object.entries(tally.did).sort((p, q) => q[1] - p[1]).slice(0, 4).map(([k, n]) => `${k} ${Math.round(100 * n / sum)}%`).join(', ')}`); }
   console.log(`${rows.length} builds, ${mean(out).toFixed(1)} on average`);
 } else if (what === 'report') {
   const load = f => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)), rows = load(file), older = x3 && Object.fromEntries(load(x3).map(r => [r.set, r.deep])), avg = mean(rows.map(r => r.deep));

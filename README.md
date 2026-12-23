@@ -177,6 +177,11 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The Ranger's harder to hit from range.** Anything three or more tiles away does 30% less to you, on top of taking 15% more from you. It works with any build, bow or not.
+- **Bows hit about a third harder,** and that goes for the ones you've already got.
+- **Volley's worth its mana.** It does 120% weapon damage, so it beats Aimed Shot as soon as it's hitting two things.
+- **Call the Hounds:** they run two tiles a turn now, like the wolf.
+- **Fixed:** Auto never used Volley once you had the Pin Down talent, and "Sort it for me" put Aimed Shot first. An area attack also waits on Auto when it'd only catch one enemy and something else you've got hits that one harder.
 - **Grove Guardian earns its mana.** Everything within four tiles goes after it for as long as it's up, where it used to be only whoever was close when you called it, and it hits everything next to it at once.
   Auto waits for a crowd, or something big, before planting it.
 - **The crow does less of the damage** and the wolf more. It still makes what it's pecking hit you softer, which is what it's for.

@@ -3634,3 +3634,17 @@ Designer: "Send Biscuit". Two old saves, level 45 and level 100, most mixes with
 - **Left alone:** no mana from summons' kills, since that's what the engine classes are for. Two casters and a Druid still struggle, and the class page says so.
 - **The bots never had the quest abilities.** Grove Guardian, Divine Shield, Bloodlust and the other seven were locked for every class test before this, so a build with one on its bar was a slot short. They have the ones
   they'd have earned by their level now. The class table in BALANCE_BASELINE is from after that. It came out much the same: about six levels between the best class and the worst, and nothing that needs cutting down. The Druid's fifth of eleven.
+
+## The Ranger, harder to pin down (2026-12-23)
+
+Designer: "Fix the Ranger". It came last of the eleven classes, and its quest ability did next to nothing.
+
+- **Steady Aim goes both ways.** Three tiles off, things take 15% more from you and do 30% less to you. The Ranger didn't need more damage (we tried five kinds), it needed to live longer, and this does it the way a Ranger would. It's as good for a caster as
+  for a bow, so the class is worth bringing for the passive alone.
+- **Quarry was tried and dropped:** each hit on the same enemy stronger than the last. A nice idea for a hunter, and it got nobody any deeper. It's in the backlog.
+- **Bows do 4 to 8, up from 3 to 6.** Biscuit: "Mine was weaker than my mace." Bows in old saves are brought up to match when they load.
+- **Volley does 120%.** At 80% it needed three targets to be worth pressing, and it usually finds one.
+- **Auto had Volley behind Aimed Shot for good,** because Pin Down puts a Root on Aimed Shot, and Auto files anything that Roots under help, ahead of attacks. Bone Prison did the same to the Necromancer's Bone Spear. An attack is an attack now, whatever's on it.
+- **An area attack waits for two on Auto,** if something else that's ready would hit the one harder. That's Volley, mostly. Arcane Blast and Fireball hit one enemy harder than the cheap spell does, so they go off like before.
+- **The hounds are quick,** like the wolf.
+- **Left alone:** Execute, which does as little on the bots as the hounds did.

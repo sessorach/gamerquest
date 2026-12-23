@@ -134,17 +134,17 @@ Four games' worth of laps, 20 sets he'd never tried, next to every one of the 16
 
 | Class | What Biscuit made of it | Bots | What came of it |
 |---|---|---|---|
-| Esotericist | "Fresh Mind paid for everything, never dry." In both of his favorite surprises | +3.5 | Left alone. |
-| Mage | Does the hitting, as long as somebody makes the mana | +0.9 | Left alone. |
-| Apothecary | "Mostly a passive for potions," then in the deepest of his new mixes | +1.4 | Left alone. Much better than it looks. |
+| Esotericist | "Fresh Mind paid for everything, never dry." In both of his favorite surprises | +2.8 | Left alone. |
+| Mage | Does the hitting, as long as somebody makes the mana | +1.4 | Left alone. |
+| Apothecary | "Mostly a passive for potions," then in the deepest of his new mixes | +1.5 | Left alone. Much better than it looks. |
 | Warrior | "The glue." Makes the mana and the Guard | +1.5 | Left alone. |
-| Pyromancer | "Along for the ride," until there was a Warrior: "Fireball 25 percent the moment a Warrior was there to make mana" | -0.8 | Left alone. It wants an engine next to it, and the Ability bar tab says so now. |
-| Rogue | "Did the work." His strongest at level 100, for mana from crits | +0.2 | Left alone. |
-| Ranger | Carried two mixes, "dead weight" in a third | -2.3 | Left alone. |
-| Priest | "A fine supporting act" | -1.9 | Left alone. |
-| Necromancer | Skeletons take a quarter to half of the hits, "which is the Necromancer's real job" | -0.8 | Left alone. |
-| Paladin | Top of his list in three games out of four. "Far stronger than the others" | -1.8 | **Left alone.** The bots don't see it, even with the same mix that got him to 210, where they put it four levels up on Warrior, Mage and Priest. That's a good set, not a broken class. Watch it. |
-| Druid | "The wolf is fine but nothing heals." "3 percent of the damage but soaked a quarter of the hits." Bottom or near it in three games | +0.2 | **Changed.** It's a summoner now: a crow, a quick wolf and the treant, and it heals you a little every turn. "I'd take it now." What he said about the new one is [above](#the-new-druid). |
+| Pyromancer | "Along for the ride," until there was a Warrior: "Fireball 25 percent the moment a Warrior was there to make mana" | -0.4 | Left alone. It wants an engine next to it, and the Ability bar tab says so now. |
+| Rogue | "Did the work." His strongest at level 100, for mana from crits | -0.6 | Left alone. |
+| Ranger | Carried two mixes, "dead weight" in a third | +0.6 | **Changed.** Things three tiles off do 30% less to you, bows hit harder ("mine was weaker than my mace"), and Auto uses Volley. He hasn't played it yet. |
+| Priest | "A fine supporting act" | -2.4 | Left alone. |
+| Necromancer | Skeletons take a quarter to half of the hits, "which is the Necromancer's real job" | -2.4 | Left alone. |
+| Paladin | Top of his list in three games out of four. "Far stronger than the others" | -2.0 | **Left alone.** The bots don't see it, even with the same mix that got him to 210, where they put it four levels up on Warrior, Mage and Priest. That's a good set, not a broken class. Watch it. |
+| Druid | "The wolf is fine but nothing heals." "3 percent of the damage but soaked a quarter of the hits." Bottom or near it in three games | 0.0 | **Changed.** It's a summoner now: a crow, a quick wolf and the treant, and it heals you a little every turn. "I'd take it now." What he said about the new one is [above](#the-new-druid). |
 
 - **What decides it is mana and healing, not the class.** Every mix of his that fell well short was missing one or the other, and one cheap button (Bandage, Catch Breath) usually fixed it. "The Adventurer button was the healer."
 - **His pairs:** Litany and Mend. Skeletons and a Rogue. Fireball and a Warrior. Caustic and Cinderlash. The bots' best pair by some way is Priest and Esotericist.

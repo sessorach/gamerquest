@@ -224,6 +224,7 @@ export function itemLines(item) {
 const OLD_REGEN = ['manaOnKill', 'manaOnHit', 'manaOnHitBurning'];
 export function fixOldGear(it) {
   if (!it) return it;
+  if (it.base === 'bow') it.damage = damageAt(D.gear.bases.bow.damage, it.ilvl || 1); // bows hit harder from 2026-12-23
   // A unique always matches its entry in data/gear.json (the Emberwood Staff became a
   // hybrid on 2026-12-09: real weapon damage, and Spellblade).
   const u = it.unique && D.gear.uniques[it.unique];

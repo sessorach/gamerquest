@@ -1154,22 +1154,25 @@ used to bring home. (With gear six levels better, the ten builds went from clear
 All 165 sets, down the Delve on Idle at level 75 from floor 141 (`node tools/classes.mjs run <file> 75`, then `report <file>`). Each set gets 14 builds worked out at random, a trip each,
 the best four get two more, and the one that did best goes down four times fresh, which is what counts. They fell at level 79.4 on average, from 71 to 91. A class's number is how much deeper a set gets for having it, with the other two evened out.
 
-These are from the second time round, after the Druid was rebuilt. The first time, the ten quest abilities were locked for the bots, so a build with one on its bar was a slot short. Now they have the ones
+The middle column is from the second time round, after the Druid was rebuilt. The first time of all, the ten quest abilities were locked for the bots, so a build with one on its bar was a slot short. Now they have the ones
 they'd have earned by their level, which at 75 is Starfall, Bloodlust, Firestorm, Consecrate and Grove Guardian.
 
-| class | levels it adds | first time | its deepest set |
+| class | levels it adds | before the Ranger was fixed | its deepest set |
 |---|---|---|---|
-| Esotericist | +3.5 | +2.9 | 91.3 with Mage and Druid |
-| Warrior | +1.5 | +1.8 | 87.9 with Pyromancer and Apothecary |
-| Apothecary | +1.4 | +2.1 | 87.9 with Warrior and Pyromancer |
-| Mage | +0.9 | +2.2 | 91.3 with Druid and Esotericist |
-| Druid | +0.2 | -2.7 | 91.3 with Mage and Esotericist |
-| Rogue | +0.2 | -0.2 | 86.6 with Necromancer and Esotericist |
-| Necromancer | -0.8 | -1.6 | 89.4 with Druid and Esotericist |
-| Pyromancer | -0.8 | 0.0 | 87.9 with Warrior and Apothecary |
-| Paladin | -1.8 | -1.8 | 86.1 with Mage and Esotericist |
-| Priest | -1.9 | -1.4 | 87.1 with Warrior and Esotericist |
-| Ranger | -2.3 | -1.3 | 87.8 with Warrior and Apothecary |
+| Esotericist | +2.8 | +3.5 | 91.3 with Mage and Druid |
+| Apothecary | +1.5 | +1.4 | 89.8 with Warrior and Ranger |
+| Warrior | +1.5 | +1.5 | 89.8 with Ranger and Apothecary |
+| Mage | +1.4 | +0.9 | 91.3 with Druid and Esotericist |
+| **Ranger** | +0.6 | -2.3 | 89.8 with Warrior and Apothecary |
+| Druid | 0.0 | +0.2 | 91.3 with Mage and Esotericist |
+| Pyromancer | -0.4 | -0.8 | 87.9 with Warrior and Apothecary |
+| Rogue | -0.6 | +0.2 | 89.4 with Ranger and Apothecary |
+| Paladin | -2.0 | -1.8 | 86.1 with Mage and Esotericist |
+| Priest | -2.4 | -1.9 | 87.1 with Warrior and Esotericist |
+| Necromancer | -2.4 | -0.8 | 86.4 with Druid and Rogue |
+
+Only the 81 sets with a Ranger or a Necromancer were played again for the first column; the rest are the same runs. The Necromancer's drop is the draw: 31 of its builds, played the same under the old code and the new, came out 0.4 levels
+apart, give or take 0.35. The points below are from before the Ranger was fixed.
 
 - **Better together:** Priest and Esotericist, by 3.4 levels more than the two are worth apart, then Rogue and Apothecary (+2.3).
 - **Worse together:** Warrior and Esotericist (-3.2), Priest and Druid (-1.8), Warrior and Rogue (-1.7). Two engines, or two healers, is one too many.
@@ -1182,6 +1185,26 @@ they'd have earned by their level, which at 75 is Starfall, Bloodlust, Firestorm
   Execute did 0 to 1% of the damage and the hounds 0 to 7%, so those two could do with a look.
 - Bots don't pick gear for its uniques and can't be clever with traps, so a class that wants looking after does better in good hands. Biscuit rated the Paladin best and the bots have it third from bottom. What
   he made of each class is in `tools/petgamer/FEEDBACK.md`.
+
+**The Ranger.** What it was short of, tried one thing at a time on all 45 Ranger sets at level 75, each playing the same build throughout. Half a level either way is luck.
+
+| | average level it fell at |
+|---|---|
+| as it was, with Auto's order fixed | 77.7 to 78.1 |
+| each hit on an enemy makes the next one 5% stronger, up to 50% | 78.4 |
+| the first hit on anything dazes it | 78.1 |
+| anything you've hit does 15% less to you, or 25% | 78.1, 78.7 |
+| Aimed Shot for 1 mana | 78.3 |
+| the Druid's 1% a turn, to compare | 78.5 |
+| **30% less from anything not next to you** | 79.0 |
+| **30% less from three tiles or more, and a bow that does 4 to 8 (in the game)** | 79.6 |
+
+- **Damage hardly shows.** Twice the bonus from far off, or half as much again on a boss, was worth nothing you could measure. Most of these builds were falling to bosses, and on Auto a boss walks right up to you, so a bonus from range had stopped counting.
+- **Everything likes the new passive:** bows, casters and blades all gained about the same.
+- **The bow** does 4 to 8, up from 3 to 6. A bow averaged 23 at level 100 next to 39 for a two-hander. Bow builds fall at 80.4 now, up from about 77.5.
+- **Volley** at 120% and at 80% get equally deep. It's 120% so that two targets beats one Aimed Shot.
+- **Call the Hounds** in place of another button at level 100 costs 0.6 of a level. It was 2.9. Making them bite half as hard again, or Root what they bite, did nothing for the depth.
+- **The walls still stand.** The bow build in the six late dungeons, 14 runs each: only the Deepvault changed by much at the top of its levels, 36% to 71%, and big single hits are what it's asking for. Three levels under, it clears that 14% of the time.
 
 **The Druid.** Three times the damage on the wolf only got four fixed Druid builds 0.7 of a level deeper, so it isn't that. What those builds didn't have was healing. Overgrowth heals now while you're
 standing in it, 2 Health a turn with your spell power spread over the ten, about what Bandage gives you:

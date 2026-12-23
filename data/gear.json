@@ -63,8 +63,8 @@
       "name": "Bow",
       "slot": "weapon",
       "damage": [
-        3,
-        6
+        4,
+        8
       ],
       "twoHanded": true,
       "range": 5,

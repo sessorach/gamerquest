@@ -300,5 +300,5 @@ Extensions of being mayor. Not to start until the ridge and mayor systems settle
 - **Something for each new set of classes** that gets to, say, its own level. It pays you for trying builds, which is what the place is for.
 - **A floor with a twist** now and then: no potions, everything's an elite, the lights are out.
 - **Museum pieces** for levels 50, 100 and 150.
-- **Call the Hounds and Execute do next to nothing on the bots** (level 100, December 2026). The hounds have the trouble the wolf had: they're a tile a turn, and it's over before they get there. Two tiles a turn
-  fixed the wolf. Execute only comes up when something's under 30% Health and next to you, and by then one more of anything kills it. The Ranger's the shallowest class of the eleven now, so start there.
+- **Execute does next to nothing on the bots** (level 100, December 2026). It only comes up when something's under 30% Health and next to you, and by then one more of anything kills it.
+- **Quarry** (Ranger passive, tried and dropped): every hit you land on an enemy makes your next one on it 5% stronger, up to 50%. Good fun on a boss, no deeper in the Delve. Could be a talent or a unique.

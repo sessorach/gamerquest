@@ -98,7 +98,7 @@ export function computeStats(s) {
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, manaOnSpellHit: 0, spellAll: 0,
     wardOnHurt: 0, potionPower: 0, burningPct: 0, rootedPct: 0, healing: 0, spellPct: 0, fireHit: 0, manaOnKill: 0, abilities: [],
     // The newer classes' passives: Cutthroat (and the Rogue's mana for a critical hit), Overflow, Gravecaller, Fresh Mind, Steady Aim and Regrowth.
-    cutthroat: 0, critMana: 0, falter: 0, overflow: 0, gravecaller: 0, freshMind: 0, farPct: 0, regrowth: 0,
+    cutthroat: 0, critMana: 0, falter: 0, overflow: 0, gravecaller: 0, freshMind: 0, farPct: 0, farCut: 0, regrowth: 0,
     range: D.gear.bases[s.equip?.weapon?.base]?.range || 0 }; // a bow's reach for basic attacks
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
@@ -1034,6 +1034,7 @@ function daze(m, n, word = 'dazed') {
 }
 // Burning and Bleeding, a turn at a time.
 const tick = (m, d, color, who) => { d = takes(m, d); did('damage', Math.min(d, m.hp), who); m.hp -= d; emit(m, `${d}`, color); if (m.act) actHurt(m, d); };
+const FAR = 3; // tiles off that count as far, for the Ranger's Steady Aim and Deadeye
 function strikeOnce(m, power, fixed, fx = {}) {
   const r = R();
   if (m.def.dodge && chance(m.def.dodge)) { log(`${The(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
@@ -1050,8 +1051,8 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (m.mark) d = Math.round(d * (1 + m.mark.pct / 100));
   if (r.spree) d = Math.round(d * (1 + r.spree.pct / 100));
   if (fx.mult) d = Math.round(d * fx.mult); // the Esotericist's bonus for a fresh ability
-  // The Ranger's Steady Aim: harder hits on anything 3 or more tiles away.
-  const far = cheb(m, r.p) >= 3;
+  // The Ranger's Steady Aim: harder hits on anything far off (and softer ones back, in monsterAttack).
+  const far = cheb(m, r.p) >= FAR;
   if (far && G.stats.farPct) d = Math.round(d * (1 + G.stats.farPct));
   // Unique powers: more against the nearly dead, the untouched, and while you're badly hurt yourself.
   if (G.stats.executePct && m.hp < m.def.hp * 0.3) d = Math.round(d * (1 + G.stats.executePct));
@@ -1423,6 +1424,9 @@ export function autoAbilityPick(ids, conds = {}) {
   if (st.freshMind) { const stale = a => a.mana > 0 && !quiet(a) && !isFresh(a); list = [...list.filter(a => !stale(a)), ...list.filter(stale)]; }
   const finish = st.falter && list.find(a => a.shape === 'melee' && a.power && ready(a) && beside(a).some(o => dies(a, o.m)));
   if (finish) list = [finish, ...list.filter(a => a !== finish)];
+  // An area attack that's only going to catch one enemy waits, if there's something else ready that would hit that one harder.
+  const one = a => a.power ? avgWeapon(st) * a.power : a.damage ? ((a.damage[0] + a.damage[1]) / 2 + st.spellAll) * (1 + st.spellPct) : 0;
+  const wasted = (a, t) => a.shape === 'ball' && blast(a, t).hits.length < 2 && list.some(b => b !== a && b.shape === 'line' && one(b) > one(a) && ready(b) && r.mana >= b.mana && targetsFor(b).includes(t));
   for (const a of list) {
     if (!ready(a) || (quiet(a) && foes.length && spent)) continue;
     // Blood Price: pay Health only in a fight, never below half, and never for a heal
@@ -1434,7 +1438,7 @@ export function autoAbilityPick(ids, conds = {}) {
         const nearest = foes.slice().sort((m, n) => cheb(m, r.p) - cheb(n, r.p))[0], rootOnly = a.root && !a.damage && !a.power;
         const t = targetsFor(a).filter(m => (!rootOnly || (foes.length >= 2 && m !== nearest && !m.root && cheb(m, r.p) > 1))
           && (!a.mark || !m.mark) && (a.shape !== 'step' || (cheb(m, r.p) >= 2 && lone(m))))[0]; // a mark on something unmarked; Shadowstep to close a gap
-        if (t) return { a, dir: t }; break; }
+        if (t && !wasted(a, t)) return { a, dir: t }; break; }
       case 'melee': case 'charge': case 'pierce': {
         const at1 = beside(a);
         // A Rogue goes for something it'll finish off (that's what feeds it), then for a Backstab whatever isn't looking, then the weakest.
@@ -2258,6 +2262,7 @@ export function monsterAttack(m, shot = false, o = {}) {
   if (!shot && G.stats.thornsHit) { hurt(m, G.stats.thornsHit, '#c8a070', from('thornsHit')); if (m.hp <= 0) return; } // a unique's thorns
   let dmg = o.dmg ? rint(o.dmg[0], o.dmg[1]) : rint(m.def.damage[0], m.def.damage[1]);
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
+  if (G.stats.farCut && cheb(m, r.p) >= FAR) dmg = Math.round(dmg * (1 - G.stats.farCut)); // the other half of the Ranger's Steady Aim
   if (r.arena?.short && edge('drummer')) dmg = Math.round(dmg * edge('drummer').k);
   dmg = Math.max(1, Math.round(dmg * (1 - armorCut(G.stats.armor, m.def.lvl))));
   if (G.stats.crowdCut) dmg = Math.max(1, Math.round(dmg * (1 - Math.min(0.5, G.stats.crowdCut * Math.max(0, beside() - 1)))));
