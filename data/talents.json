@@ -3132,6 +3132,215 @@
           }
         ]
       ]
+    },
+    "angler": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "sharphook",
+            "name": "Sharp Hook",
+            "ranks": 3,
+            "per": {
+              "cast.power": 0.1
+            },
+            "desc": "Cast hits 10% harder per rank.",
+            "sum": "{10}% harder total"
+          },
+          {
+            "id": "sealegs",
+            "name": "Good Boots",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "longline",
+            "name": "Long Line",
+            "ranks": 2,
+            "per": {
+              "cast.range": 1,
+              "castnet.range": 1
+            },
+            "desc": "Cast and Net reach 1 tile farther per rank.",
+            "sum": "{1 tile} farther total"
+          },
+          {
+            "id": "fishpie",
+            "name": "Packed Lunch",
+            "ranks": 4,
+            "per": {
+              "maxMana": 2
+            },
+            "desc": "+2 max mana per rank.",
+            "sum": "+{2} max mana total"
+          },
+          {
+            "id": "bitingtoday",
+            "name": "They're Biting",
+            "ranks": 1,
+            "per": {
+              "biteFree": 1
+            },
+            "desc": "After a kill, your next Cast costs nothing.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "finemesh",
+            "name": "Fine Mesh",
+            "ranks": 3,
+            "per": {
+              "castnet.cooldown": -1
+            },
+            "desc": "Net recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "oilskinned",
+            "name": "Oilskins",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "dragnet",
+            "name": "Dragnet",
+            "ranks": 1,
+            "per": {
+              "dragnet": 2
+            },
+            "desc": "Net hauls everything it catches 2 tiles closer to you before it Roots them.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "fishsupper",
+            "name": "Fish Supper",
+            "ranks": 3,
+            "per": {
+              "landedHeal": 0.01
+            },
+            "desc": "Anything you've hooked heals you for 1% of your max Health per rank when it dies.",
+            "sum": "{1}% of your max Health total"
+          },
+          {
+            "id": "strongarms",
+            "name": "Strong Arms",
+            "ranks": 3,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} of each total"
+          },
+          {
+            "id": "barrel",
+            "name": "Fish in a Barrel",
+            "ranks": 1,
+            "per": {
+              "barrel": 0.25
+            },
+            "desc": "With three or more enemies next to you, everything you do hits 25% harder.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "longgaff",
+            "name": "Heavy Gaff",
+            "ranks": 3,
+            "per": {
+              "gaff.power": 0.15
+            },
+            "desc": "Gaff hits 15% harder per rank.",
+            "sum": "{15}% harder total"
+          },
+          {
+            "id": "keeneyed",
+            "name": "Keen Eye",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% critical hit chance per rank.",
+            "sum": "+{2}% critical hit chance total"
+          },
+          {
+            "id": "offbalance",
+            "name": "Off Balance",
+            "ranks": 1,
+            "per": {
+              "dragDaze": 1
+            },
+            "desc": "Anything you drag is dazed for a turn when it gets there.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "goodspot",
+            "name": "Good Spot",
+            "ranks": 2,
+            "per": {
+              "hookMana": 1
+            },
+            "desc": "On the Hook gives you 1 more mana per rank.",
+            "sum": "{1} more mana total"
+          },
+          {
+            "id": "barnacled",
+            "name": "Barnacles",
+            "ranks": 4,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "throwback",
+            "name": "Too Small",
+            "ranks": 1,
+            "per": {
+              "throwBack": 4
+            },
+            "desc": "Cast on something that's already next to you throws it back, up to 4 tiles. When it comes back, On the Hook pays again.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "twoontheline",
+            "name": "Two on the Line",
+            "ranks": 1,
+            "per": {
+              "twoLines": 1
+            },
+            "desc": "Capstone. Cast hooks a second enemy as well, wherever it's standing.",
+            "milestone": true
+          }
+        ]
+      ]
     }
   },
   "perTier": 3

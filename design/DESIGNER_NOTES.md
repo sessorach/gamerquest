@@ -3701,3 +3701,26 @@ He loves the goose. The other two he didn't miss when he swapped them out.
 - **Auto's order knows about benched classes.** An ability used to be put in order against the classes you had on at the time, so Here Be Monsters went on the list behind Magic Missile and never got pressed.
 - **Tried and left out:** Guard for new ground. No difference on the bots.
 - **Left alone:** the goose's damage. It did about half for him with every goose talent, but the class as a whole is about a level over average at 100 and a level under at 75.
+
+## The Warrior and the Paladin, and the road to 24 classes (2026-12-23)
+
+- **The plan is about 24 classes, six of each kind:** engines, damage, utility and resilient. Resilient is anyone who keeps you alive, either by healing or by building up a lot of Guard.
+- **Every class has to bring something nobody else does,** so that putting three together feels like a build. Biscuit's opinion counts, but not when he's being silly.
+- **Iron Strike had taken over.** You got it at level 1 and never needed anything else: it hit hard, it came back every turn or two, and it gave you Guard. On Idle in the Briarwood, a Warrior with nothing but Iron Strike did better than one with
+  Bandage as well (1.5 runs to a clear against 2.0), so there was no reason to find a healer.
+- **Payback is in its place.** 120% weapon damage, and 25% more for each hit you've taken since the last one, up to five. It wants you in the middle of things, and it doesn't keep you alive, so Bandage, potions and a healer are worth having. Now
+  it's 3.8 runs with Payback alone and 2.2 with Bandage.
+- **Cleave gives back 1 mana for everyone it hits,** and the mana when you're hurt stays, so the Warrior's still an engine.
+- **Outnumbered** (was Bulwark): each enemy next to you after the first takes 8% off what hits you, up to half.
+- **Holy Strike puts half its damage into Guard,** and it piles up, to 40% of your Health. That's the Paladin's thing now, and it came out about three levels better in the Delve for it.
+- **Old saves** get Payback wherever they had Iron Strike.
+
+## The Angler (2026-12-23)
+
+- **What it's for:** nobody else moves enemies. Every other class waits for them to come over or runs away from them.
+- **On the Hook pays 4 mana for company:** once for each enemy that gets next to you, and every time you reel one in. It started at 3, which left the class about a level under the other Guild Hall ones on the bots.
+- **An enemy only pays for walking up once.** Otherwise you could step back and forth all day. Dragging it over again does pay, because that costs you a Cast.
+- **Bosses don't budge, so Cast drags you to them,** and a boss next to you is worth 1 mana a turn. Boss fights are where engines run dry.
+- **Attacks use your weapon or your spell power,** whichever's bigger, like the other Guild Hall classes.
+- **Dragged enemies set off traps,** so it goes with the Ranger.
+- **On Auto,** Cast goes for whoever's shooting at you first, Chum waits for two or more and half your Health, and The Big One waits for three or a boss.

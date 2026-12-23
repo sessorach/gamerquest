@@ -6,7 +6,7 @@ what won't work - and let's draft up another dozen classes or so. We can figure
 out where to put the unlocks later on, have them ramp up in density over the
 course of the later game."
 
-**Built so far:** the Goose Herder, the Publican and the Cartographer (2026-12-23). Their
+**Built so far:** the Goose Herder, the Publican, the Cartographer and the Angler (2026-12-23). Their
 sections are what we planned; how they came out is in
 [DESIGNER_NOTES.md](DESIGNER_NOTES.md#the-goose-herder-the-publican-and-the-cartographer-2026-12-23).
 

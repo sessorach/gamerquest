@@ -17,6 +17,7 @@ import { edge, shortWake } from './short.js';
 import { delveOf, delveStart, delveDungeon, nextDepth, depthOf, levelAt, landingAt, bossFloor, noteRun, paidTo, gearTo } from './delve.js';
 import { showTick, actMarks, actTurn, actRole, actHurt, actDown, actEnd, arenaTick } from './arena.js';
 import * as K from './kits.js'; // the Cartographer's map, the Publican's tab and the Goose Herder's goose
+import * as K2 from './kits2.js'; // and the classes after those
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
 export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
@@ -102,6 +103,8 @@ export function computeStats(s) {
     cutthroat: 0, critMana: 0, falter: 0, overflow: 0, crowdCut: 0, gravecaller: 0, freshMind: 0, farPct: 0, farCut: 0, regrowth: 0,
     // Uncharted (mana for so many new tiles), the tab, and how often the goose has a go (js/kits.js).
     mapMana: 0, mapTiles: 0, tab: 0, goose: 0,
+    // And what an enemy turning up next to you is worth (js/kits2.js).
+    hookMana: 0,
     range: D.gear.bases[s.equip?.weapon?.base]?.range || 0 }; // a bow's reach for basic attacks
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
@@ -356,7 +359,7 @@ function carryPotions(owned, free) {
 }
 
 // Heals are flat numbers, capped at full Health. Heals from abilities (not potions or the stairs) grow with the Priest's passive.
-// Guard gained, with the Bulwark talent.
+// Guard gained, with any talent that adds to it.
 const guardOf = n => Math.round(n * (1 + (tal().guardPct || 0)));
 export function healAbility(n, who) {
   n = Math.round(n * (1 + G.stats.healing));
@@ -808,7 +811,7 @@ export function move(dx, dy) {
   return stepped();
 }
 
-function stepTo(x, y) {
+export function stepTo(x, y) {
   const r = R();
   r.trail = r.p; r.moved = true; r.p = { x, y }; // (the goose walks where you've just been)
   const it = itemAt(x, y);
@@ -1072,7 +1075,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (m.mark) d = Math.round(d * (1 + m.mark.pct / 100));
   if (r.spree) d = Math.round(d * (1 + r.spree.pct / 100));
   // The Guild Hall's classes: High Ground, Finished Map, Last Orders (softer), Bar Fight, and the goose's Bad Influence and Deeply Offended.
-  const kit = (r.terrain && tal().highGround || 0) + (r.finished && tal().finishedMap || 0) - (r.wobble ? r.wobble.soft / 100 : 0) + (tal().barFight && K.tabOwed() >= 1 ? tal().barFight : 0) + (m.goosed > 0 ? tal().busyPct || 0 : tal().offended || 0);
+  const kit = (r.terrain && tal().highGround || 0) + (r.finished && tal().finishedMap || 0) - (r.wobble ? r.wobble.soft / 100 : 0) + (tal().barFight && K.tabOwed() >= 1 ? tal().barFight : 0) + (m.goosed > 0 ? tal().busyPct || 0 : tal().offended || 0) + (tal().barrel && beside() >= 3 ? tal().barrel : 0);
   if (kit) d = Math.round(d * (1 + kit));
   if (fx.mult) d = Math.round(d * fx.mult); // the Esotericist's bonus for a fresh ability
   // The Ranger's Steady Aim: harder hits on anything far off (and softer ones back, in monsterAttack).
@@ -1191,6 +1194,7 @@ function onKill(m) {
   // classes and staves to add.
   gainMana(D.tuning.manaPerKill + (m.burn ? tal().manaOnBurnKill || 0 : 0), 'Kills'); if (G.stats.manaOnKill) gainMana(G.stats.manaOnKill, from('manaOnKill'));
   if (tal().healOnKill) heal(tal().healOnKill, true, 'Kills');
+  K2.landed(m);
 }
 
 function kill(m) {
@@ -1351,7 +1355,8 @@ function gainXp(xp) {
   r.xp += boosted(xp);
   const ups = addXp(s, xp);
   for (const [line, float] of ups) { log(line, 'big'); if (float) emit(null, float, '#e0a83a'); }
-  if (ups.length) globalThis.GQ_SFX?.('level', 250);
+  if (!ups.length) return; // nothing about you changes between levels
+  globalThis.GQ_SFX?.('level', 250);
   G.stats = computeStats(s);
   r.hp += G.stats.maxHp - before.maxHp;
   r.mana += G.stats.maxMana - before.maxMana;
@@ -1440,6 +1445,7 @@ export function autoAbilityPick(ids, conds = {}) {
   // Shadowstep lands you behind its target, so it's for something on its own: never into the middle of a pack.
   const lone = m => { const s = behind(m); return !!s && foes.filter(o => o !== m && cheb(o, s) <= 2).length <= 1; };
   const foes = r.monsters.filter(vis), near = d => foes.filter(m => Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= d);
+  const big1 = m => m.def.boss || m.def.elite;
   // What an ability up close can hit, and whether it'd be the end of it.
   const beside = a => DIRS.map(d => ({ d, m: abilityPath(a, d).target })).filter(o => o.m && (!a.execute || o.m.hp <= o.m.def.hp * a.execute / 100));
   const dies = (a, m) => avgWeapon(st) * hitPower(a) * (a.unaware && unaware(m) ? a.unaware : 1) * (1 - (m.def.plate || 0)) - (m.def.armor || 0) >= m.hp;
@@ -1470,6 +1476,8 @@ export function autoAbilityPick(ids, conds = {}) {
         const crowd = m => blast(a, m).hits.filter(K.minds).length, sore = m => m.def.damage[0] + m.def.damage[1];
         if (a.bread) { const b = targetsFor(a).sort((m, n) => crowd(n) - crowd(m))[0]; if (b && crowd(b) >= 3) return { a, dir: b }; break; }
         if (a.weaken && !a.power) { const p = targetsFor(a).filter(m => !(m.weak && m.weak.mult <= a.weaken.mult) && (foes.length > 1 || m.def.boss || m.def.elite || m.hp > 2 * avgWeapon(st))).sort((m, n) => sore(n) - sore(m))[0]; if (p) return { a, dir: p }; break; }
+        if (a.hook) { const t = K2.castAt(a, targetsFor(a)); if (t) return { a, dir: t }; break; }
+        if (a.net) { const loose = m => blast(a, m).hits.filter(o => !(o.root > 0)), t = targetsFor(a).sort((m, n) => loose(n).length - loose(m).length)[0]; if (t && (loose(t).length >= 2 || loose(t).some(big1))) return { a, dir: t }; break; }
         const t = targetsFor(a).filter(m => (!rootOnly || (foes.length >= 2 && m !== nearest && !m.root && cheb(m, r.p) > 1))
           && (!a.mark || a.power || !m.mark) && (a.shape !== 'step' || (cheb(m, r.p) >= 2 && lone(m))))[0]; // a mark on something unmarked; Shadowstep to close a gap
         if (t && !wasted(a, t)) return { a, dir: t }; break; }
@@ -1488,6 +1496,7 @@ export function autoAbilityPick(ids, conds = {}) {
         if (a.heal) { if (r.hp <= st.maxHp - a.heal) return { a }; }
         else if (a.survey) { const n = K.surveyMana(a); if (n >= 4 && st.maxMana - r.mana >= Math.min(n, st.maxMana / 2)) return { a }; } // when it'd pay, and there's room for it
         else if (a.dig) { if (!foes.length && !r.arena) return { a }; }
+        else if (a.chum) { if (K2.hungry().length >= 2 && r.hp >= st.maxHp / 2) return { a }; }
         else if (a.settle) { const owed = K.tabOwed(); if (owed >= r.hp * 0.6 || (owed >= st.maxHp * 0.2 && near(1).length)) return { a }; }
         else if (a.lockin) { if (r.hp < st.maxHp * 0.6 && near(1).length && !r.lockin) return { a }; }
         else if (a.pot) { if (foes.length && !r.pot && r.hp < st.maxHp * 0.85) return { a }; }
@@ -1511,6 +1520,8 @@ export function autoAbilityPick(ids, conds = {}) {
         break;
       case 'shout': case 'around': case 'nova': case 'ground':
         if (a.goosed) { const n = near(a.radius).filter(K.minds).length; if (n >= 2 || (n && r.hp < st.maxHp / 2)) return { a }; break; } // Honk
+        // The Big One's a long time coming back, so it waits for a crowd or something big.
+        if (a.anim === 'gnash') { const l = near(a.radius); if (l.length >= 3 || l.some(big1)) return { a }; break; }
         if (near(a.radius || 1).length) return { a };
         if (a.shape === 'nova' && a.heal && r.hp <= st.maxHp - a.heal) return { a };
         break;
@@ -1525,7 +1536,7 @@ export function autoAbilityPick(ids, conds = {}) {
 // (a direction then picks the nearest target that way).
 // Whether you can pay for an ability now: in mana, or with Blood Price in Health for what you're short.
 // What an ability costs right now: nothing under the Esotericist's Reprise.
-export const costOf = a => (R().reprise > 0 && a.id !== 'reprise') || onDraft(a) ? 0 : a.mana;
+export const costOf = a => (R().reprise > 0 && a.id !== 'reprise') || onDraft(a) || (a.hook && R().biting) ? 0 : a.mana;
 // The Cartographer's First Draft: the first couple of abilities you use on a floor are free.
 const onDraft = a => a.mana > 0 && (tal().firstFree || 0) > (R().once?.draft || 0);
 // The Apothecary's Field Brew and Quick Draught: so many uses a floor (Steady Pour makes it two).
@@ -1576,7 +1587,7 @@ export function corpsePick(a) {
 const useCorpse = c => { const r = R(); r.corpses = r.corpses.filter(x => x !== c); };
 export const trapAt = (x, y) => (R().traps || []).find(t => t.x === x && t.y === y);
 // A monster stepping onto one of your Snare Traps.
-function sprung(m) {
+export function sprung(m) {
   const r = R(), t = trapAt(m.x, m.y);
   if (!t) return false;
   r.traps.splice(r.traps.indexOf(t), 1);
@@ -1632,6 +1643,7 @@ function castAbility(a, dir) {
     if (a.survey && !K.survey(a)) return false;
     if (a.dig && !K.bury(a)) return false;
     if (a.settle && !K.settleUp(a, fx)) return false;
+    if (a.chum && !K2.chum(a)) return false;
     if (a.heal) healAbility(a.heal + fx.bonus);
     if (a.allHeal) { K.healAll((a.heal + fx.bonus) * (1 + G.stats.healing)); if (a.easeTab) K.easeTab(a.easeTab / 100, a.id); }
     if (a.id === 'layonhands' && tal().layMana) gainMana(G.stats.maxMana * tal().layMana); // the Paladin's Beacon
@@ -1707,7 +1719,8 @@ function castAbility(a, dir) {
     const hits = r.monsters.filter(m => r.vis[at(m.x, m.y)] && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= a.radius);
     if (!hits.length && !a.heal) { log('No enemies close enough.'); return false; }
     log(`${a.name}!`, 'good');
-    ring(r.p, a.radius, a.anim === 'holy' ? '#ffe680' : a.anim === 'vine' ? '#7ec850' : a.anim === 'knife' ? '#e0d8f0' : a.anim === 'fire' ? '#ff8a3a' : '#a8e0ff');
+    if (a.anim === 'gnash') shot('gnash', { x: r.p.x, y: r.p.y + 2 }, r.p);
+    ring(r.p, a.radius, a.anim === 'gnash' ? '#5aa8d8' : a.anim === 'holy' ? '#ffe680' : a.anim === 'vine' ? '#7ec850' : a.anim === 'knife' ? '#e0d8f0' : a.anim === 'fire' ? '#ff8a3a' : '#a8e0ff');
     // Radiance only heals and dazes; a nova with damage hits as well.
     for (const m of [...hits]) if (a.damage || a.power) strike(m, a.power, a.damage, fx); else {
       if (fx.stun) daze(m, fx.stun);
@@ -1732,6 +1745,7 @@ function castAbility(a, dir) {
     const { hits, center } = blast(a, aim);
     if (!aim) { log(dir && !Array.isArray(dir) ? 'No clear shot at that.' : 'No target that way.'); return false; }
     if (a.bread) { if (!K.throwBread(a, center, hits)) return false; }
+    else if (a.net) K2.castNet(a, center, hits);
     else {
     log(`${a.name} explodes!`);
     shot(a.anim || 'magic', r.p, center);
@@ -1812,6 +1826,7 @@ function castAbility(a, dir) {
     if (a.execute && m.hp > m.def.hp * a.execute / 100) { log(`${The(m)} isn't weak enough for that yet.`); return false; }
     // Shield Slam spends some of your Guard and hits with it.
     if (a.slam) { const spend = Math.floor(r.ward * a.slam / 100); r.ward -= spend; fx.extra = spend; if (spend) emit(null, `-${spend} guard`, '#bfe0ff'); }
+    if (a.landed && (m.landed || m.root > 0)) fx.mult = (fx.mult || 1) * a.landed; // Gaff
     lunge(r.p, m);
     strike(m, hitPower(a), a.damage, fx);
     if (a.sweep) for (const o of r.monsters.filter(o => o !== m && cheb(o, r.p) <= 1)) strike(o, hitPower(a) * a.sweep, null, fx); // Wide Arc
@@ -1822,9 +1837,10 @@ function castAbility(a, dir) {
     const { tiles, target } = a.shape === 'charge' ? abilityPath(a, dir) : { tiles: [], target: aim };
     if (!target) { log(a.shape === 'line' && dir && !Array.isArray(dir) ? 'No clear shot at that.' : 'No target that way.'); return false; }
     if (a.shape === 'charge') { for (let i = 0; i < tiles.length - 1; i++) stepTo(r.p.x + dx, r.p.y + dy); lunge(r.p, target); }
-    else shot(a.anim || 'magic', r.p, target);
+    else if (!a.hook) shot(a.anim || 'magic', r.p, target);
     // An ability with no hit only roots (Entangle), marks (Mark for Death) or sets its target alight (Immolate).
-    if (!a.damage && !a.power && a.weaken) K.pinch(target, a);
+    if (a.hook) K2.cast(a, target, fx);
+    else if (!a.damage && !a.power && a.weaken) K.pinch(target, a);
     else if (!a.damage && !a.power && a.root) root(target, a.root);
     else if (!a.damage && !a.power && a.mark) markIt(target, a.mark);
     else if (!a.damage && !a.power) { ignite(target, burnWith(fx)); wake(target); emit(target, 'burning', '#ff8a3a'); log(`${The(target)} catches fire.`); }
@@ -2026,7 +2042,7 @@ function endTurn() {
   }
   K.potTurn();
   alliesAct();
-  if (!r.arena?.won) { K.gooseTurn(); monstersAct(); K.gooseFollow(); }
+  if (!r.arena?.won) { K.gooseTurn(); monstersAct(); K.gooseFollow(); K2.onTheHook(); }
   r.moved = false;
   for (const al of r.allies || []) if (al.fly) perch(al); // over whatever it's on, wherever that's got to
   if (r.arena && !r.over) { if (r.arena.won) { endRun('victory'); return true; } showTick(); if (r.over) return true; }
@@ -2055,14 +2071,15 @@ const TRIALS = [
   ['bossAllies', (r, n) => (r.bossAllies || 0) >= n, (b, r, n) => `you had ${r.bossAllies || 0} of ${n} summons standing at the end`],
   ['bossMarked', r => r.bossMarked, b => `${b} wasn't on your map at the end. Hit it with Here Be Monsters first`], ['bossPaid', r => r.bossPaid, () => 'you still had a tab at the end'],
   ['bossThrown', r => r.bossThrown, b => `you never threw the goose at ${b}`], ['gooseTurns', (r, n) => (r.gooseTurns || 0) >= n, (b, r, n) => `your goose wasted ${r.gooseTurns || 0} of ${n} turns`],
-  ['mapAll', r => !r.unmapped, () => 'you left a floor before you\'d mapped it']];
+  ['mapAll', r => !r.unmapped, () => 'you left a floor before you\'d mapped it'],
+  ['dragged', (r, n) => (r.dragged || 0) >= n, (b, r, n) => `you only dragged in ${r.dragged || 0} of ${n}`], ['bossHooked', r => r.bossHooked, b => `you never got a hook in ${b}`]];
 export function trialMiss(r, q) {
   const t = TRIALS.find(([k, met]) => q.goal[k] && !met(r, q.goal[k]));
   return t ? t[2](r.bossName || 'the boss', r, q.goal[t[0]]) : '';
 }
 
 // ---- the Druid: roots, summons, thorns and brush ----
-function root(m, n) {
+export function root(m, n) {
   if (m.act && m.steady > 0) { emit(m, 'shrugs it off', '#c8c0b0'); return; }
   if (m.act) m.steady = n + D.arena.steady;
   m.root = Math.max(m.root || 0, n); wake(m);

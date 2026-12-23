@@ -1034,14 +1034,16 @@
         "apocap",
         "pubcap",
         "mapcap",
-        "goosecap"
+        "goosecap",
+        "anglercap"
       ],
       "anyOrder": true,
       "offers": {
         "apocap": "You've drunk more of my potions than anyone alive. Now go and clear the Hollow Gate without ever dropping below half your Health. Drink as much as you like.",
         "pubcap": "Hilde can't leave the kitchen, so you get me. Clear the Hollow Gate, and don't owe anybody a thing when the Patron goes down. She was very firm about that.",
         "mapcap": "Edda wants the Patron on her map, and she won't go and look herself. Hit it with your Here Be Monsters, and finish it off while it's still marked.",
-        "goosecap": "The goose wants to meet the Patron. I don't know how I know that, it just stared at me until I did. Clear the Hollow Gate, and throw it at the Patron once on the way."
+        "goosecap": "The goose wants to meet the Patron. I don't know how I know that, it just stared at me until I did. Clear the Hollow Gate, and throw it at the Patron once on the way.",
+        "anglercap": "The Fisher wants to know how much the Patron weighs. Nobody's asked it. Clear the Hollow Gate, and get your hook in it once while you're there."
       },
       "waitings": {
         "apocap": [
@@ -1055,13 +1057,17 @@
         ],
         "goosecap": [
           "Once is enough. The Patron will remember it."
+        ],
+        "anglercap": [
+          "One good Cast at the Patron. It won't budge, and that's fine."
         ]
       },
       "handIns": {
         "apocap": "Not a scratch worth mentioning. Here's the recipe I don't write down.",
         "pubcap": "All square, Hilde says. She's crossed your name out of the book, and she doesn't do that.",
         "mapcap": "Edda's put a little drawing of the Patron in the corner of the map. It's not very good. She's delighted.",
-        "goosecap": "The goose came home before you did. It looked pleased with itself, but it always does."
+        "goosecap": "The goose came home before you did. It looked pleased with itself, but it always does.",
+        "anglercap": "The Fisher's put it down as \"didn't get a look at the scales\", which is the highest mark there is."
       },
       "lines": [
         "The Guild Hall's got a proper roof now. Leaks less than my last one.",

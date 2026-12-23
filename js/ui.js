@@ -403,6 +403,8 @@ const NEWS = [
   ['chorewheel', s => s.upgrades?.includes('chorewheel'), 'The Switchboard', 'Every gadget Tobin makes is switched and set from the lever wall in your cottage.'],
   ['mayor', s => !!s.mayor, 'You\'re mayor', 'The town hall has business waiting. The notice board and settlers are yours to deal with too. Nothing there goes off while you\'re away.'],
 ];
+// And the Guild Hall's later teachers, each with a line of their own (data/buildings.json, townClasses: 'news').
+const teacherNews = () => Object.entries(D.buildings.townClasses).filter(([, t]) => t.news).map(([id, t]) => [id, s => teaching(s, id, t.needs.find(n => n.clear)?.clear) && (!t.needs.some(n => n.goose) || !!s.goose), 'A teacher at the Guild Hall', t.news]);
 // The one thing to aim for next: the first dungeon you haven't cleared, or the road to it.
 // The first thing on Tobin's list of early must-haves (data/town.json, 'firsts') that you can pay for right now.
 function tobinCan(s) {
@@ -470,7 +472,7 @@ function afterAll(s) {
 }
 const placeOf = id => D.town.places.find(p => p.id === id) || {};
 function newsCheck(s) {
-  const seen = (s.seen ||= {}), fresh = NEWS.filter(([id, on]) => !seen['news_' + id] && on(s));
+  const seen = (s.seen ||= {}), fresh = [...NEWS, ...teacherNews()].filter(([id, on]) => !seen['news_' + id] && on(s));
   // A save that already had these before this pointer existed skips them quietly.
   if (!seen.newsInit) { seen.newsInit = 1; for (const [id] of fresh) seen['news_' + id] = 1; return; }
   for (const [id, , title, sub] of fresh) { seen['news_' + id] = 1; banner('New: ' + title, sub); }
@@ -2475,6 +2477,7 @@ function statusMore(r) {
     r.lockin && `<span class="status ward">Lock-in ${r.lockin.turns}</span>`,
     r.wobble && `<span class="status blood" title="You hit ${r.wobble.soft}% softer and dodge ${r.wobble.pct}% more often.">Wobbly ${r.wobble.turns - 1}</span>`,
     r.pot && `<span class="status regen">Stew Pot ${r.pot.turns}</span>`,
+    r.biting && G.save.bar?.includes('cast') && `<span class="status mind" title="Your next Cast costs nothing.">They're Biting</span>`,
     r.flock && `<span class="status regen">Geese ${r.flock.turns}</span>`,
     tabOwed(r) >= 1 && `<span class="status blood" title="Still to come out of your Health, a bit every turn. It can't kill you.">Tab ${tabOwed(r)}</span>`,
     st0.mapTiles > 0 && !r.map.ring && `<span class="status mind" title="How much of this floor you've seen. ${st0.mapMana} mana for every ${st0.mapTiles} new tiles.">Map ${Math.floor(100 * mapShare(r))}%${r.finished ? ', finished' : ''}</span>`,

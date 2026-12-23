@@ -346,6 +346,7 @@ export function classNeeds(s, id) {
     if (n.potions) { const k = s.lifetime?.potions || 0; out.push({ text: `Drink ${n.potions} potions on your runs (${Math.min(k, n.potions)} so far)`, ok: k >= n.potions }); }
     if (n.meals) { const k = s.lifetime?.meals || 0; out.push({ text: `Eat ${n.meals} meals at the tavern (${Math.min(k, n.meals)} so far)`, ok: k >= n.meals }); }
     if (n.mapped) { const k = s.lifetime?.mapped || 0; out.push({ text: `See at least nine tenths of a floor before you leave it, ${n.mapped} times (${Math.min(k, n.mapped)} so far)`, ok: k >= n.mapped }); }
+    if (n.fish) { const k = s.fish?.total || 0; out.push({ text: `Catch ${n.fish} fish (${Math.min(k, n.fish)} so far)`, ok: k >= n.fish }); }
     if (n.goose) out.push({ text: s.goose ? 'Be found by a goose' : "Be found by a goose (keep an eye on the notice board)", ok: !!s.goose });
     if (n.clear) out.push({ text: `Clear ${D.dungeons[n.clear].name}`, ok: s.clears?.[n.clear] > 0 });
   }

@@ -110,6 +110,9 @@
   "nuisance": { "name": "Public Nuisance", "source": "board", "needs": { "class": "gooseherd", "level": 20 },
     "text": "Clear the Deepvault as a Goose Herder, with your goose wasting at least 200 of their turns.",
     "goal": { "type": "clear", "dungeon": "deepvault", "gooseTurns": 200 }, "reward": { "ability": "restofthem" } },
+  "bycatch": { "name": "The One That Didn't Get Away", "source": "board", "needs": { "class": "angler", "level": 20 },
+    "text": "Clear Galecrown Spire as an Angler, dragging in at least 60 enemies on the way.",
+    "goal": { "type": "clear", "dungeon": "spire", "dragged": 60 }, "reward": { "ability": "bigone" } },
   "warcap": { "name": "The Warrior's Capstone", "source": "folk", "needsUpgrade": "barracks3", "needs": { "class": "warrior" },
     "text": "Clear the Hollow Gate as a Warrior, without drinking a potion.",
     "goal": { "type": "clear", "dungeon": "gate", "noPotions": true }, "reward": { "capstone": "warrior", "xp": 3000 } },
@@ -151,5 +154,8 @@
     "goal": { "type": "clear", "dungeon": "gate", "bossMarked": true }, "reward": { "capstone": "cartographer", "xp": 3000 } },
   "goosecap": { "name": "The Goose Herder's Capstone", "source": "folk", "needsUpgrade": "guildhall3", "needs": { "class": "gooseherd" },
     "text": "Clear the Hollow Gate as a Goose Herder, having thrown the goose at the Patron at least once.",
-    "goal": { "type": "clear", "dungeon": "gate", "bossThrown": true }, "reward": { "capstone": "gooseherd", "xp": 3000 } }
+    "goal": { "type": "clear", "dungeon": "gate", "bossThrown": true }, "reward": { "capstone": "gooseherd", "xp": 3000 } },
+  "anglercap": { "name": "The Angler's Capstone", "source": "folk", "needsUpgrade": "guildhall3", "needs": { "class": "angler" },
+    "text": "Clear the Hollow Gate as an Angler, having hooked the Patron at least once.",
+    "goal": { "type": "clear", "dungeon": "gate", "bossHooked": true }, "reward": { "capstone": "angler", "xp": 3000 } }
 }

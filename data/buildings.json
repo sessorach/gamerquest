@@ -700,6 +700,25 @@
         "bread": 60
       },
       "pitch": "The goose looks at you. It's been in the Guild Hall for a while now and nobody's been able to get it out. The gold's for the damage. The bread's for the goose. The Rime's for the bite."
+    },
+    "angler": {
+      "at": "guildhall",
+      "teacher": "The Fisher",
+      "needs": [
+        {
+          "clear": "fen"
+        },
+        {
+          "fish": 45
+        }
+      ],
+      "cost": {
+        "gold": 25000,
+        "peat": 100,
+        "fish": 60
+      },
+      "pitch": "\"It's all the same, really. Fish, bog witches. You put something out there that they want, and you wait, and then you don't wait. I'll teach you the not waiting part. The waiting you'll have to pick up on your own.\"",
+      "news": "The Fisher's giving lessons at the Guild Hall, and not in fishing. Bring your own hook."
     }
   },
   "ingredientChance": 0.1,

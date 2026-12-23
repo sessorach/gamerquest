@@ -25,7 +25,7 @@ const STYLE = {
   spell: { hits: a => spell(a) || a.either, weapon: ['staff'], want: { maxHp: 1, armor: 3, damage: 0, crit: 60, dodge: 80, maxMana: 0.8, spell: 7, spellPct: 60, manaOnKill: 8 }, stat: { spell: 2.6, spellPct: 2.6, echo: 2.2, crit: 1.5, dodge: 1.4, armor: 1.8, maxHp: 1.7, maxMana: 1.2 } },
   bow: { hits: a => bow(a) || a.trap || a.either, weapon: ['bow'], want: { maxHp: 1, armor: 4, damage: 9, crit: 90, dodge: 90, maxMana: 0.4, spell: 0.5, spellPct: 0 }, stat: { damage: 2.5, crit: 2, farPct: 2.4, dodge: 1.5, armor: 2.2, maxHp: 1.8, spell: 0.6, maxMana: 0.8 } },
 };
-const heals = a => a.heal || a.healPct || a.ward || a.regen || a.guardian || a.drain || a.brew || a.divine || a.pot || a.lockin || a.goosed || a.flock, GOOD = { healing: 1.6, killHeal: 1.6, healOnKill: 1.6, insight: 2, freshMind: 2, opportunist: 2, rhythm: 2, regrowth: 2, summonHp: 0.9, summonDmg: 1.2, callCd: 1, mapTiles: 1.6, highGround: 1.3, tabTurns: 1.5, goose: 2, busyPct: 1.3 };
+const heals = a => a.heal || a.healPct || a.ward || a.regen || a.guardian || a.drain || a.brew || a.divine || a.pot || a.lockin || a.goosed || a.flock, GOOD = { healing: 1.6, killHeal: 1.6, healOnKill: 1.6, insight: 2, freshMind: 2, opportunist: 2, rhythm: 2, regrowth: 2, summonHp: 0.9, summonDmg: 1.2, callCd: 1, mapTiles: 1.6, highGround: 1.3, tabTurns: 1.5, goose: 2, busyPct: 1.3, hookMana: 2, landedHeal: 1.6 };
 
 let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, pick = l => l[Math.floor(rnd() * l.length)], shuffle = l => l.map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 // What a point of a talent is worth to a build: a lot if it's for something on the bar, nothing if it's for something that isn't.

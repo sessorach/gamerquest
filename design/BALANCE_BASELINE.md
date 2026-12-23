@@ -1279,3 +1279,31 @@ unique on over their usual rare (`node tools/uniques.mjs 80 3 hedgehog`). With o
   The least of them is the Fisher's Hat, which is for finding gold and gear, and you give nothing up for it.
 - **Martyr's Shroud was the odd one out** at 86.9. Biscuit had said it too: "the armor uniques do not beat the Guard from Martyr's Shroud." The Guard it gives you is down by a third, for 84.8.
 - **Hedge Knight's Buckler** came out no better than a rare in its first go at stunning (83.9 with a 10% chance, next to 83.6, on the two builds that carry one). It's 15% now, for 84.3.
+
+## The Warrior without Iron Strike, and the Angler (2026-12-23)
+
+**Runs to a first clear,** 20 campaigns each (`tools/bot.mjs`), Iron Strike and then Payback at 20% a hit. It's 25% now.
+
+| | Iron Strike | Payback |
+|---|---|---|
+| Briarwood, Warrior | 2.90 | 2.85 |
+| Briarwood, Warrior and Mage | 2.65 | 3.40 |
+| Greyvein, Warrior and Mage | 4.90 | 5.10 |
+| Greyvein, Warrior, Mage and Priest | 5.80 | 5.25 |
+| Thornwick, Warrior, Mage and Priest | 10.7 | 13.6 |
+
+**On Idle,** 16 campaigns each. What we were after is that Bandage helps, and now it does.
+
+| | Iron Strike | Payback |
+|---|---|---|
+| Briarwood, that and nothing else | 1.50 | 3.81 |
+| Briarwood, with Bandage | 2.00 | 2.19 |
+| Greyvein with a Mage, that and nothing else | 4.38 | 5.88 |
+| Greyvein with a Mage, Bandage and Magic Missile | 4.88 | 5.00 |
+
+**In the Delve at 75,** 24 sets with a Warrior or a Paladin: Warrior sets 80.0 → 80.4, Paladin sets 77.9 → 81.1.
+
+**At the Showground,** eight builds playing the tricks, 16 fights each: Warden 86% → 70%, Heartrot 73% → 73%, Forgemaster 88% → 88%, the Abbot 54% → 37%. That was before the last bit of Payback's damage went on.
+
+**The Angler,** in the 18 pairs the other Guild Hall classes were tried with, at 75: 78.0 with On the Hook at 3 mana, where the Cartographer gets 78.8, the Publican 78.7 and the Goose Herder 78.3. The same builds again with only that
+number changed: nothing 75.8, 3 mana 77.3, **4 mana 77.7**, 6 mana 78.6. Cast did 40 to 75% of the damage in most of them.

@@ -179,6 +179,9 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The Angler,** the sixteenth class and the fifth engine. Cast hooks an enemy and drags it to you, or drags you to it if it's a boss. It makes mana from company: 4 for everyone who gets next to you, and 4 again for everyone you reel in. The Fisher teaches it at the Guild Hall, once you've cleared the Sallow Fen and caught 45 fish.
+- **The Warrior's a front-line fighter now.** Iron Strike is gone. Payback hits harder for every hit you've taken since the last one, Cleave gives mana back for everyone it hits, and the new Outnumbered talent means a crowd around you hurts less. The mana when you're hurt stays.
+- **The Paladin has the Guard.** Half of what Holy Strike does goes into it, and it piles up.
 - **The Goose Herder can throw the goose properly now.** It wasn't counting as a throw, so the Splash Landing talent did nothing and the capstone couldn't be finished. Auto throws it at a boss first thing.
 - **The Publican's A Round** knocks a quarter off the tab from the start, and Stew Pot costs 5 mana. A new talent, Put It on His, lets an enemy that dies next to you take a fifth of the tab with it.
 - **The Cartographer's Shortcut works on Auto.** It takes one along the way it was going anyway, when there's nobody about and mana to spare.
