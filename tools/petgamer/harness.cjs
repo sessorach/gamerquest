@@ -29,6 +29,9 @@ if (a0 !== 'serve') {
   await p.evaluate(async () => { window.PT = {
     // Which screen this is: the first line of whatever's open.
     where: () => { const m = document.getElementById('modal'); return !m.hidden && m.innerText.trim() ? m.innerText.trim().split('\n')[0] : GQ.G.run ? 'dungeon' : 'town'; },
+    // Who you've summoned, and what each of them is up to. The page only draws this, over their heads.
+    company: r => { const near = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)), name = m => m.name || m.def?.name || m.id; return 'With you: ' + r.allies.map(a => { const on = r.monsters.filter(m => near(m, a) <= (a.fly ? 0 : 1)).map(name), left = a.turns == null ? '' : `, ${a.turns} turns left`;
+      return a.fly ? `Crow ${on.length ? `pecking ${on[0]}` : 'on your shoulder'}${left}` : `${a.name} (+ on a map), ${a.hp}/${a.max} Health${left}, ${on.length ? `up against ${on.join(' and ')}` : near(a, r.p) <= 2 ? 'beside you' : `${near(a, r.p)} tiles off`}`; }).join('; ') + '.'; },
     // Your buildings by name ("icehouse 2" is the second), and turning one toward a tile right beside it.
     hit: (s, n) => { const m = /^(.*?) (\d+)$/.exec(n.trim()), all = (s.buildings || []).filter(b => PT.b.defOf(b.id).name.toLowerCase().includes(m ? m[1] : n.trim())); return m ? all.slice(m[2] - 1, m[2]) : all; },
     face: (b, to) => { const d = PT.b.DIRS.findIndex(([x, y]) => b.x + x === to.x && b.y + y === to.y); if (d < 0 || !PT.b.aimed(b.id)) return false; b.dir = d; return true; },
@@ -60,7 +63,7 @@ if (a0 !== 'serve') {
     out.push(clean(document.getElementById('hud').innerText).replace(/\n/g, ' | ').slice(0, 260));
     if (r) {
       const near = r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]).map(m => m.name || m.id);
-      out.push(near.length ? 'Enemies in sight: ' + near.join(', ') : 'No enemies in sight.');
+      out.push(near.length ? 'Enemies in sight: ' + near.join(', ') : 'No enemies in sight.'); if (r.allies?.length) out.push(PT.company(r));
       const was = PT.logRun === r ? r.log.lastIndexOf(PT.logLast) : -1, L = r.log.slice(-Math.min(14, was >= 0 ? Math.max(3, r.log.length - 1 - was) : PT.logRun === r ? 14 : 5)).map(l => l.msg); PT.logRun = r; PT.logLast = r.log.at(-1); out.push('Log: ' + L.join(' / '));
       const pr = document.getElementById('prompt'); if (!pr.hidden && pr.innerText.trim()) out.push('WAITING FOR YOU: ' + clean(pr.innerText) + ' (key ArrowUp, ArrowDown, ArrowLeft or ArrowRight)');
       const tr = document.getElementById('track'); if (!tr.hidden) out.push('Objectives: ' + clean(tr.innerText).replace(/\n/g, ' | '));

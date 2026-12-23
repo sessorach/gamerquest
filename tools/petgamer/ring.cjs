@@ -17,6 +17,7 @@ function ringLook() {
   if (m.props.length) key.push('# something solid'); if (vents.size) key.push('= a vent'); out.push(key.join('. ') + '.');
   if (r.warn.some(w => !w.line)) out.push("Marked floor: 1 is red and goes off after your next action, 2 and up are amber and that many actions away." + (r.warn.some(w => !w.line && w.tiles.includes(at(r.p.x, r.p.y))) ? " YOU'RE STANDING ON SOME." : ''));
   for (const w of r.warn) if (w.line) out.push(w.blocked ? 'A line of aim follows you, but something solid is in the way of it.' : `A line of aim follows you and goes off in ${w.t} action${w.t === 1 ? '' : 's'}. Nothing's in the way of it.`);
+  if (r.allies?.length) out.push(PT.company(r));
   out.push(`You: ${r.hp}/${st.maxHp} Health, ${Math.floor(r.mana)}/${st.maxMana} mana${r.ward > 0 ? `, ${r.ward} Guard` : ''}${st.range ? ', a ranged weapon (shoot)' : ''}. Your bar: ${PT.g.barAbilities(G.save, st).filter(Boolean).map(a => `${a.name} (${r.cds[a.id] > 0 ? (sh.sealed === a.id ? 'locked ' : 'ready in ') + r.cds[a.id] : r.kcds[a.id] > 0 ? r.kcds[a.id] + ' kills off' : a.mana > r.mana ? 'not enough mana' : 'ready'}, ${a.mana} mana)`).join(', ')}.`);
   const was = PT.logRun === r ? r.log.lastIndexOf(PT.logLast) : -1; const L = r.log.slice(was + 1).slice(-14).map(l => l.msg); PT.logRun = r; PT.logLast = r.log.at(-1); if (L.length) out.push('Log: ' + L.join(' / '));
   out.push('Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave');
@@ -37,6 +38,7 @@ function floorLook() {
   out.push('Ringleaders: ' + sh.leaders.map((l, i) => `${i + 1} ${l.who}${l.down ? ' (down)' : ` at ${l.m.x},${l.m.y}, ${PT.D.arena.edges[l.edge].does.toLowerCase()}`}`).join(' ; '));
   const up = seen.filter(o => o.awake).sort((a, b) => far(a) - far(b)); if (up.length) out.push('After you: ' + up.slice(0, 12).map(o => `${nameOf(o)} at ${o.x},${o.y} (${Math.ceil(100 * o.hp / o.def.hp)}%${o.def.range ? ', shoots' : ''})`).join(', '));
   const zz = {}; for (const o of seen) if (!o.awake) (zz[o.pack || 0] ||= []).push(o); for (const l of Object.values(zz)) out.push(`Asleep: ${l.length} (${[...new Set(l.map(nameOf))].join(', ')}), nearest at ${l.sort((a, b) => far(a) - far(b))[0].x},${l[0].y}, ${far(l[0])} squares off`);
+  if (r.allies?.length) out.push(PT.company(r));
   out.push(`You: ${r.hp}/${st.maxHp} Health, ${Math.floor(r.mana)}/${st.maxMana} mana${r.ward > 0 ? `, ${r.ward} Guard` : ''}${st.range ? ', a ranged weapon (shoot)' : ''}. Your bar: ${PT.g.barAbilities(G.save, st).filter(Boolean).map(a => `${a.name} (${r.cds[a.id] > 0 ? 'ready in ' + r.cds[a.id] : r.kcds[a.id] > 0 ? r.kcds[a.id] + ' kills off' : a.mana > r.mana ? 'not enough mana' : 'ready'}, ${a.mana} mana)`).join(', ')}.`);
   const was = PT.logRun === r ? r.log.lastIndexOf(PT.logLast) : -1; const L = r.log.slice(was + 1).slice(-18).map(l => l.msg); PT.logRun = r; PT.logLast = r.log.at(-1); if (L.length) out.push('Log: ' + L.join(' / '));
   out.push('Actions: walk <x,y> (stops when something wakes up or comes into view) ; step <direction> ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave');
