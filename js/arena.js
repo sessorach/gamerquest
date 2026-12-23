@@ -6,9 +6,10 @@ import { D } from './data.js';
 import { G, DIRS, barAbilities, beginRun, levelFor, levelEdge, log, emit, shot, lunge, ring, cheb, walkable, monAt, allyAt, clearShot, shotLine,
   the, The, stepToward, spawnMonster, monsterAttack, hitAlly, gainMana, heal, hurt, updateFov, endRun } from './game.js';
 import { WALL, FLOOR } from './map.js';
-import { pick } from './rng.js';
+import { chance, pick } from './rng.js';
 import { writeSave } from './save.js';
 import { supplyOf } from './buildings.js';
+import { isShort, startShort, shortDown, shortTick } from './short.js';
 
 const A = () => D.arena, R = () => G.run;
 const at = (x, y) => y * R().map.w + x;
@@ -16,7 +17,7 @@ const at = (x, y) => y * R().map.w + x;
 // ---- what's open, and what it pays ----
 
 export const actIds = () => Object.keys(A().acts);
-export const actDef = id => A().acts[id];
+export const actDef = id => A().acts[id] || A().shorts[id]; // an act, or a short version (short.js): they're paid the same way
 export const showOpen = s => (s.clears?.[A().opens] || 0) > 0;
 export const actOpen = (s, id) => (s.clears?.[actDef(id).dungeon] || 0) > 0;
 export const arenaOf = s => (s.arena ||= { wins: {}, tries: {}, tall: {}, purse: {} });
@@ -59,6 +60,7 @@ function makeRing(rows) {
   return { w: n, h: n, t, start: spots.P[0], end: spots.B[0], rooms: [], ring: { x: PAD, y: PAD, w: rows[0].length, h: rows.length }, spots, props };
 }
 export function startAct(id, { tall = false } = {}) {
+  if (isShort(id)) { startShort(id, { tall }); return; }
   const s = G.save, a = actDef(id), lvl = tall ? Math.max(actLevel(id), tallLevel(s)) : actLevel(id), m = makeRing(a.ring);
   beginRun(a.dungeon, { name: 'The Showground', levels: [lvl, lvl], floors: [{ monsters: 0, spawn: {} }], size: [m.w, m.h] }, {
     hard: 0, modes: [], pack: {}, home: {}, freePots: 0, objective: null, questFloor: {},
@@ -67,7 +69,7 @@ export function startAct(id, { tall = false } = {}) {
     arena: { id, lvl, tall, turns: 0, cheers: 0, clean: true, won: false, theirs: false, next: null, fallen: [] },
   });
   const r = R(), b = spawnMonster(a.boss, m.end.x, m.end.y), hit = hitFor(a.hit);
-  b.def = { ...b.def, hp: Math.round(b.def.hp * a.hp), damage: hit, armor: a.armor || 0, range: a.range, shot: a.shot || b.def.shot, summon: null, escort: null, unique: null, curse: 0, dodge: 0 };
+  b.def = { ...b.def, hp: Math.round(b.def.hp * a.hp * (tall ? A().tallHp : 1)), damage: hit, armor: a.armor || 0, range: a.range, shot: a.shot || b.def.shot, summon: null, escort: null, unique: null, curse: 0, dodge: 0 };
   Object.assign(b, { hp: b.def.hp, act: id, awake: true, n: 0, size: a.size || 1.5, steady: 0, take: a.guard ?? 1 });
   r.arena.boss = b;
   arenaOf(s).tries[id] = triesOf(s, id) + 1;
@@ -130,7 +132,7 @@ function tracks() {
 }
 // The crowd likes it when you get out of the way: some mana and a little Health, and it counts as a kill for anything that
 // recharges on kills. big: they love it when you work out the trick.
-function cheer(big = false) {
+export function cheer(big = false) {
   const r = R(), c = A().cheer;
   r.arena.cheers++;
   gainMana(Math.max(c.least, Math.round(G.stats.maxMana * (big ? c.bigMana : c.mana))));
@@ -208,7 +210,7 @@ function still(name, at, hp, cell, color, role = 'still') {
 
 // The start of the monsters' turn: whoever's off balance gets a turn closer to finding their feet, then the marks go off.
 export function actMarks() {
-  const r = R(), S = script();
+  const r = R(), S = script(); if (r.arena.short) return;
   r.arena.theirs = true; r.arena.turns++;
   for (const m of r.monsters) if (m.open) {
     const enough = m.open.got >= (a().cap ?? A().cap) * m.def.hp;
@@ -242,7 +244,7 @@ function land(w) {
 export function actTurn(b, rooted) {
   if (ACTS[R().arena.id].phase?.(b)) return;
   const S = script();
-  if (!R().arena.as && !b.halved && b.hp <= b.def.hp / 2) { b.halved = true; S.half?.(b); }
+  if (!R().arena.as && !b.halved && (b.hp <= b.def.hp / 2 || R().arena.tall)) { b.halved = true; S.half?.(b); }
   if (b.open) { S.opened?.(b, rooted); return; }
   if (winding(b)) return;
   b.n++;
@@ -254,17 +256,18 @@ export function actRole(m, rooted) { script().role?.(m, rooted); }
 export function actHurt(m, d) { if (m.open) m.open.got += d; script().hurt?.(m, d); }
 // Something's dead. Once it's the boss, that's the act.
 export function actDown(m) {
-  const r = R();
+  const r = R(); if (r.arena.short) { shortDown(m); return; }
   if (m.act) { r.arena.won = true; r.warn = []; log('The crowd goes wild.', 'big'); return; }
   script().gone?.(m);
 }
 // After the monsters have moved: what's following you catches up.
-export function showTick() { R().arena.theirs = false; tracks(); }
+export function showTick() { if (R().arena.short) { shortTick(); return; } R().arena.theirs = false; tracks(); }
 
 // It's over: won, lost or walked out. Only a win pays, and nothing's lost either way.
 export function actEnd(kind) {
   if (R().sim) return; // a bot thinking ahead on a copy (tools/arena.mjs)
   const r = R(), s = G.save, sh = r.arena, ar = arenaOf(s), id = sh.id, sup = supplyOf(actDef(id).dungeon);
+  if (sh.short) sh.clean = sh.turns <= actDef(id).par; // for a short version, the quarter more is for being quick
   sh.end = { kind, first: kind === 'victory' && !winsOf(s, id), full: purseOf(s, id) };
   if (kind === 'victory') {
     const pay = payFor(s, id, sh);
@@ -283,6 +286,7 @@ export function actEnd(kind) {
 // turns while off balance), shut (it's found its feet), stopped (a stun broke its wind-up), hurt, gone (something else died), role, tick.
 const ACTS = {
   // He's all club. The swing covers everything in front of him two tiles out, so back is no good, and his side is.
+  // From half Health he also brings it straight down on everything next to him: then his side's no good, and back is.
   chief: {
     start() { tell('Walking up to you'); },
     turn(b, rooted) {
@@ -290,6 +294,11 @@ const ACTS = {
       if (b.n >= every && cheb(b, r.p) <= 2) {
         const [dx, dy] = dirTo(b, r.p), far = dx && dy ? 2 : 1;
         b.n = 0;
+        if (b.halved && cheb(b, r.p) <= 1 && (b.slam = b.slam === undefined || (!b.slam && chance(0.6)))) {
+          mark(b, square(b, 1).filter(i => i !== at(b.x, b.y)), 1, { wind: true, slam: true, share: a().big, noun: 'club', hits: 'The club comes straight down on you' });
+          log(`${The(b)} takes the club in both hands and lifts it straight up.`, 'bad'); tell('Straight down', true);
+          return;
+        }
         mark(b, tilesWhere((x, y) => cheb({ x, y }, b) <= 2 && (x - b.x) * dx + (y - b.y) * dy >= far), 1, { wind: true, share: a().big, noun: 'club', hits: 'The club comes down on you' });
         log(`${The(b)} heaves the club up over his head.`, 'bad'); tell('Swinging the club', true);
         return;
@@ -297,9 +306,9 @@ const ACTS = {
       if (!poke(b) && !rooted) walk(b);
       tell(every - b.n > 0 ? `Big swing in ${every - b.n + 1}` : 'Big swing next');
     },
-    land(b, w, caught) { if (!caught) { openUp(b, a().open, 'The club goes past you and takes him with it.'); tell('Off balance'); } },
+    land(b, w, caught) { if (!caught) { openUp(b, a().open, w.slam ? "The club goes into the ground up to the handle, and it won't come out." : 'The club goes past you and takes him with it.'); tell('Off balance'); } },
     stopped() { tell('Getting the club back up'); },
-    half() { company('rat', 2, '"Boys!" Two rats come in under the fence.'); },
+    half() { company('rat', 2, '"Boys!" Two rats come in under the fence.'); log('He gets a second grip on the club. Now it can come down two ways.', 'bad'); },
   },
   // He never misses, so be behind something. Then he has to come and get his arrow back.
   captain: {
@@ -428,7 +437,6 @@ const ACTS = {
       log(`Smoke. ${The(b)} stops ${['on the left', 'in the middle', 'on the right'][him]}, tips his hat, and pulls his hood up.`, 'bad'); tell('Keep your eye on him');
       return true;
     },
-    where(i, l = R().extras) { return ['left', 'middle', 'right'][[...l].sort((p, q) => p.x - q.x).indexOf(l[i])]; },
     tick(b) {
       const r = R(), h = r.arena.hoods; if (!h) return;
       if (h.pick) {
@@ -437,7 +445,7 @@ const ACTS = {
         log("Too slow. He's behind you.", 'bad'); punish(b, a().big, 'knife', 'He gets you in the back'); tell('Throwing whatever he has');
         return;
       }
-      const [i, j] = pick([[0, 1], [1, 2], [0, 2]]), names = [this.where(i), this.where(j)];
+      const [i, j] = pick([[0, 1], [1, 2], [0, 2]]);
       if (--h.swaps <= 0) { // the last one: now they'll stand still
         const l = r.extras; r.extras = null;
         h.list = l.map((e, k) => { if (k !== h.him) return still('Empty Hood', e, 1, 'px:arhood', '#a890b8', 'hood'); Object.assign(b, { x: e.x, y: e.y, cell: 'px:arhood', was: b.def }); b.def = { ...b.def, color: '#a890b8' }; r.monsters.push(b); return b; });
@@ -445,7 +453,7 @@ const ACTS = {
       } else for (const e of r.extras) Object.assign(e, { cell: 'px:arhood', color: '#a890b8' });
       const l = h.list || r.extras, [p, q] = [l[i], l[j]].map(o => ({ x: o.x, y: o.y }));
       glide([[l[i], q, 0.8], [l[j], p, 0.8]], b.halved ? 420 : 560);
-      log(`The ${names[0]} one swaps with the ${names[1]} one.`); tell(h.pick ? `Which one is he? ${h.pick} more` : 'Keep your eye on him');
+      log('Two of them swap.'); tell(h.pick ? `Which one is he? ${h.pick} more` : 'Keep your eye on him');
     },
     reveal(b) {
       const r = R(); r.arena.hoods = null; b.cell = null; b.def = b.was || b.def; b.n = 0;
@@ -628,7 +636,7 @@ const ACTS = {
     land(b, w) {
       const r = R(), end = [...w.tiles].reverse().map(i => ({ x: i % r.map.w, y: Math.floor(i / r.map.w) })).find(t => free(t.x, t.y));
       if (end) jump(b, end, 160);
-      if (w.crash) { this.melt(w.crash); openUp(b, a().open, 'Headfirst into the ice. That rang.'); cheer(true); tell('Seeing stars'); if (r.map.props.length <= 1) this.grow(); return; }
+      if (w.crash) { this.melt(w.crash); openUp(b, a().open, 'Headfirst into the ice. That rang.'); cheer(true); tell('Seeing stars'); if (r.map.props.length <= 1) { this.grow(); log('More ice comes up out of the ground.'); } return; }
       if (b.again && !r.over && cheb(b, r.p) >= 2) { b.again = false; if (this.aim(b)) return; }
       tell('Circling');
     },
@@ -681,7 +689,7 @@ const ACTS = {
       for (const o of [r.p, ...r.monsters, ...(r.allies || [])]) if (edge.has(at(o.x, o.y))) { const to = inside(o); if (to) [o.x, o.y] = [to.x, to.y]; } // pushed in
       for (const i of w.tiles) { m.t[i] = WALL; m.props.push([i % m.w, Math.floor(i / m.w)]); }
     },
-    state(b) { const r = R(), n = r.arena.streak; return b.ready ? `Ready for ${this.word(b.ready)}. ${n} surprise${n === 1 ? '' : 's'} of ${a().need} running` : `He isn't ready for anything yet. 0 surprises of ${a().need}`; },
+    state(b) { const r = R(), n = r.arena.streak; return `Ready for ${b.ready ? this.word(b.ready) : 'nothing yet'}. Different hits in a row: ${n} of ${a().need}`; },
     half() { log('"I have seen every trick there is," he says, and rolls up his sleeves.', 'bad'); },
   },
   // Everyone else, a quarter of his Health at a time.

@@ -15,7 +15,7 @@ why nobody dies.
 - A road runs out of the **west side of town**, like the ones to the dungeons and the ridge. It opens once you've cleared **Thornwick
   Grove**, which is about when Repeat arrives and the dungeons start playing themselves.
 - One **act** for each dungeon, open once you've cleared it.
-- One **short version** of each dungeon: a single floor, packed.
+- One **short version** of each dungeon: a single packed floor with three ringleaders to beat.
 - By hand only. No Auto, no Idle, no potions, no scrolls. You start each one with full Health and mana.
 - Losing costs nothing, and there's a button to go again.
 
@@ -60,7 +60,32 @@ at the Warren's 6. From the Underways on, an act is the level of the dungeon's l
 | The Deepvault | The Keeper of the Keys | He's ready for whatever hit him last. Five surprises running and he drops his keys. He locks your abilities, and the doors close in. |
 | The Hollow Gate | The Patron, and Everyone Else | He's the Chief, the Warden, the Fence and the Stag, a quarter of his Health each. |
 
-## What it pays
+## The short versions
+
+A dungeon cut down to one floor, with a lot more on it than a floor usually has. Three **ringleaders** hold it between them, and each one
+gives everything on the floor an edge for as long as they're up. Put all three down and you're done. You don't have to clear the rest.
+
+| Ringleader | While they're up |
+|---|---|
+| The Drummer | Everything hits a quarter harder |
+| The Armorer | Everything takes a quarter less damage |
+| The Cook | Anything you've hurt heals a bit every turn |
+| The Hexer | Healing only does half as much for you |
+| The Lookout | Wake one pack and the ones near it come too |
+| The Crier | Another pack turns up every 25 turns |
+| The Miser | Finishing off a pack doesn't get you a cheer, so no mana back |
+
+Each dungeon has its own three, and the poster says which.
+
+- **Who goes first is the puzzle.** The Drummer might be next door and the Hexer behind two packs, and which one hurts you more depends on
+  your build. You see the whole layout and all three ringleaders on the minimap from the first turn. What's in between is the surprise.
+- **Nothing notices you until you're within 4 squares**, or you hit it. In a dungeon everything comes the moment it sees you. Here the floor's
+  too full for that, so you get to look, and pick your fights one pack at a time. Anything asleep has a "zz" over it.
+- **Finishing off a pack gets you a roar**: a fifth of your mana, some Health, and a kill's worth of recharge. So does a ringleader.
+- The dungeon's own map shapes and monsters, so Frostfang is still a lot of wolves and the Deepvault is still a few enormous guards.
+- It pays about one and a half times what the act does, out of its own purse. A quarter more if you're quick (every one has its own
+  number of turns).
+
 
 The crowd pays in whatever the matching dungeon drops, and a little gold.
 
@@ -71,7 +96,8 @@ The crowd pays in whatever the matching dungeon drops, and a little gold.
 - Not getting caught by anything marked pays a quarter more.
 - No XP and no gear. The dungeons stay the place for those.
 
-**The tall story.** Once you're well above an act's level, he'll tell it bigger: a few levels above you, for double the pay. It keeps the
+**The tall story.** Once you're well above an act's level, he'll tell it bigger: a few levels above you, for double the pay. An act's tall story
+starts in the second half, with a quarter less Health, so it's the hard bit and not the whole thing over again. It keeps the
 old acts worth doing, and gives you somewhere to get old materials without going back to idle for them.
 
 ## If you're stuck
@@ -84,6 +110,9 @@ the poster from then on. Nobody should have to look it up.
 `tools/arena.mjs` sends the ten builds from `tools/walls.mjs` in at each act's level, four ways: standing there swinging, dodging marks but
 missing the trick, knowing the trick, and thinking a few turns ahead (about what somebody paying attention manages). Standing there should
 lose nearly always, dodging should be touch and go, and paying attention should win nine times in ten, in 20 to 50 turns.
+
+`tools/short.mjs` does the short versions, with a bot that heads for the nearest ringleader and fights whatever wakes up. It should win
+about a third of the time, with the builds that suit the dungeon doing much better than the ones that don't.
 
 ## Still to decide
 

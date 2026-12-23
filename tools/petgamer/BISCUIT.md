@@ -124,6 +124,30 @@ What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
 
+### Trial: short-late, level 100
+
+Tried the Showground short versions on an old level 100 save: no wins in Frostfang, the Spire or the Hollow Gate, but two Lookouts down and a lot of fun doing it. Fireball from five squares pulls one pack at a time, and that was the trick. A pure Warrior just grinds through a queue, and the Gate Seers took me from 163 to 26 in one string of moves, so send short chains when things shoot.
+
+### Trial: acts-two, level 86
+
+Tried the Showground on an old save: Marshal, Mire Mother, Fence and Abbot, first go each, plus tall stories for the Marshal and the Fence. The Fence was my favourite, because following the right hood was my own eyes doing the work. The Marshal saluting made me grin, but his tall story showed that a good joke wears thin on the fifth telling. Nothing came close to killing me, so the fun was all in working out the trick.
+
+### Trial: short-early, level 35
+
+Tried the Showground short versions. Beat The Briarwood first go by taking the Lookout first, and somebody threw a hat. Thornwick ate me in 12 turns because Sap Sprites do not care about my Iron Strike. Who you go for first really does matter, which is more than I can say for most of my button pressing.
+
+### Trial: arena-cinder, level 53
+
+Tried Ambrose Pike's Showground on an old Cinderdeep save. Beat the Fence, the Forgemaster and the Heartrot each on the first go. The Forgemaster was the one I will remember: walking him onto a lit vent, then finishing him with 5 Health and two beetles chewing my ankles. The Fence's tall story got me when I saw which hood he was in and was too far away to reach it.
+
+### Trial: arena-vault, level 94
+
+Tried the Showground on my old Vault save: beat the White Stag and its tall story, beat the Storm Warden first go, and left the Keeper of the Keys at 453 of 1980 when my time ran out. My favourite moment was rooting the Warden under his own lightning and watching the storm go out. The Keeper is the one I want back: five hits, never the same twice running, and he drops his keys. Acts that make me think beat idling the dungeon, but I changed no gear or talents, because nothing made me need to.
+
+### Trial: arena-grove, level 35
+
+Went to Ambrose Pike's Showground and fought four acts by hand. Beat the goblin, the bandit and the abbot; the Heartrot got me twice, mostly because I walked onto red floor. The abbot kneeling to pray while I swung at him was the best moment. The wagons catching the arrow was a close second.
+
 ### Game 3, session 3, level 94
 
 The dungeon list was right and I finally listened: few huge healing guards meant swapping my beloved area Mage for a Ranger, and War Cry for Catch Breath. Eleven tries, floor 40 four times before it, and then it cleared with 82 Health left. I also learned to read the Workshop list, because three class buildings had been affordable for ages. Do not buy a bow just because the word Ranger is on the door.

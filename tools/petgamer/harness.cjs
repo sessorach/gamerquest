@@ -4,7 +4,7 @@
 // and prints what a player would see. See README.md in this folder.
 //   node harness.cjs serve <port> <run cap> <call cap> <save file> <log file>
 //   node harness.cjs <port> <action; action; ...>
-const http = require('http'), fs = require('fs');
+const http = require('http'), fs = require('fs'), ring = require('./ring.cjs');
 const [, , a0, ...rest] = process.argv;
 if (a0 !== 'serve') {
   const r = http.request({ host: '127.0.0.1', port: +a0, method: 'POST' }, res => { res.setEncoding('utf8'); res.on('data', d => process.stdout.write(d)); });
@@ -38,8 +38,9 @@ if (a0 !== 'serve') {
   // How each run ends, for telling the pet and for counting falls.
   await p.evaluate(() => { const was = GQ.G.onEnd; PT.ends = []; GQ.G.onEnd = k => { PT.ends.push(k); was(k); }; });
   // A finished run wipes the screen before its results show, so wait for those before looking.
-  const settled = () => p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {});
-  const look = () => settled().then(lookNow), lookNow = () => p.evaluate(() => {
+  const settled = () => p.waitForFunction(() => !GQ.G.run?.over || /Back to town|Leave the ring|Showground/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {});
+  const inRing = () => p.evaluate(() => !!GQ.G.run?.arena && !GQ.G.run.over && document.getElementById('modal').hidden);
+  const look = async () => { await settled(); return await inRing() ? p.evaluate(await p.evaluate(() => !!GQ.G.run.arena.short) ? ring.floorLook : ring.ringLook) : lookNow(); }, lookNow = () => p.evaluate(() => {
     const about = e => { const g = e.closest('[role=group][aria-label]')?.getAttribute('aria-label'); if (g) return ` (${g})`; const box = e.closest('.tal, .dungeon, .quest, .row, .upg, li, .lot, tr'), h = box?.querySelector('b, h3, h4'), t = h && [...h.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(', '); return t && !(e.innerText || '').includes(t) ? ` (${t.slice(0, 50)})` : ''; };
     const vis = e => e && !e.hidden && e.offsetParent !== null, clean = s => (s || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
     const M = document.getElementById('modal'), T = document.getElementById('title'), out = [];
@@ -95,6 +96,10 @@ if (a0 !== 'serve') {
   async function act(c) {
     const [verb, ...w] = c.trim().split(/\s+/); let arg = w.join(' ');
     if (verb === 'look' || !verb) return '';
+    // The Showground's ring (ring.cjs): a turn at a time, and he stops to look when the floor lights up under him.
+    if (['walk', 'step', 'use', 'shoot', 'rest', 'leave'].includes(verb)) {
+      if (verb === 'leave') { if (!await inRing()) return "!You aren't in the ring."; await settle(); await p.click('[data-leave]'); await p.waitForFunction(() => !GQ.G.run?.arena || !document.getElementById('modal').hidden, null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(300); return 'You walk out.'; }
+      const o = await p.evaluate(ring.ringAct, [verb, arg, ring.DIRS]); if (await p.evaluate(() => !!GQ.G.run?.over)) await p.waitForFunction(() => /Leave the ring/.test(document.getElementById('modal').innerText), null, { timeout: 5000 }).catch(() => {}); return o; }
     if (verb === 'press') {
       await quiet();
       if (/^\d+$/.test(arg)) { arg = await same(arg); if (arg[0] === '!') return arg; }
@@ -154,7 +159,7 @@ if (a0 !== 'serve') {
       return inside ? e : '!Set out was pressed, but you are not in a dungeon yet. Look at the screen: it may be asking you something.';
     }
     if (verb === 'say') { // a remark for the designer, filed with where the pet was when it said it
-      const f = await facts(), at = await p.evaluate(() => { const r = GQ.G.run; return r && !r.over ? `${r.dungeon.name}, floor ${r.floor + 1}` : document.querySelector('#modal .place h2')?.innerText || (GQ.G.town?.room ? `inside: ${GQ.G.town.room}` : 'in town'); });
+      const f = await facts(), at = await p.evaluate(() => { const r = GQ.G.run; return r?.arena ? (PT.D.arena.acts[r.arena.id] || PT.D.arena.shorts[r.arena.id]).name : r && !r.over ? `${r.dungeon.name}, floor ${r.floor + 1}` : document.querySelector('#modal .place h2')?.innerText || (GQ.G.town?.room ? `inside: ${GQ.G.town.room}` : 'in town'); });
       if (arg) { said++; fs.appendFileSync(remarks, `- (call ${n}, run ${f.trips - trips0 + (f.in ? 1 : 0)}, level ${f.lv || lastLv}, ${at.replace(/\s+/g, ' ')}) ${arg}\n`); } return 'Noted.'; }
     if (verb === 'remember') { fs.appendFileSync(notebook, `- ${arg}\n`); return 'Written in your notebook.'; }
     if (verb === 'notes') { // what he knows from every game, unless this one was started without memories, then this game's notebook
@@ -207,6 +212,7 @@ if (a0 !== 'serve') {
       (s.seen ||= {}).bag = 1; return `You equip ${it.name} (level ${it.ilvl})${was ? ` instead of ${was}` : ''}.${hands ? ' ' + hands : ''}${twin?.length ? ` You have another ${it.name} at level ${twin.join(' and ')}: say the level to pick that one.` : ''}`;
     }, [verb, arg]);
     if (verb === 'fight' || verb === 'idle') {
+      if (await inRing()) return '!You fight every act by hand: step, use, shoot, rest.';
       // By hand: one floor at a time, using what's on the bar and drinking Health Potions when it's going badly.
       // Idle: the game's own Idle, with the player's own settings, and only once it's unlocked.
       const why = await p.evaluate(async verb => {
@@ -242,7 +248,7 @@ if (a0 !== 'serve') {
       await p.keyboard.press('Shift'); await p.evaluate(() => dispatchEvent(new Event('resize')));
       await p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {}); return why;
     }
-    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, journal, notes, fight, idle.';
+    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, journal, notes, fight, idle. In the Showground\'s ring: step, use, shoot, rest, leave.';
   }
 
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
@@ -271,13 +277,14 @@ if (a0 !== 'serve') {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
     n++; let halted = false, did = 0; const notes = []; let t;
     try {
-      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|walk|step|use|shoot|rest|leave)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
         if (++did > 16) { notes.push('(Only the first 16 actions in a call are played. The rest were skipped, so send them again.)'); break; }
         if (halted && !/^say\b/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;
         if (f && !f.in) await p.evaluate(async () => { if (!GQ.G.save) return; PT.away ||= await import('./js/away.js'); PT.awayMark = PT.away.markAway(GQ.G.save); });
         const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));
         const note = out ? `!You've had your ${runCap} runs for this session. Tidy up in town if you like, then write your report.` : await act(a);
+        if (note?.startsWith('STOP')) { if (note.length > 5) notes.push(note.slice(5)); halted = true; continue; }
         if (note) notes.push(note.replace(/^!/, ''));
         // Repeat: the game's own Idle goes straight back in after a clear, so do the same (up to ten runs a call).
         // The game's own summary of the whole stretch goes last, as it does on screen.

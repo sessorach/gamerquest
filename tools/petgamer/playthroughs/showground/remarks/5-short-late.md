@@ -1,0 +1,5 @@
+- (call 2, run 0, level 100, The Showground) First look at Short versions: love that it says up front what each ringleader does and that losing costs nothing. Healing halved by the Hexer sounds like the one I will hate. Double pay for a first win and a turn bonus are a nice carrot.
+- (call 7, run 0, level 100, The Showground) Frostfang card: the Crier spawns a pack every 25 turns, the Lookout chains packs, the Drummer hits harder. It reads clearly and I can already plan from it.
+- (call 44, run 0, level 100, The Showground) Leaving Frostfang at turn 50: Lookout dead, never in danger, but twelve wolves in a queue at two hits each is a chore. Crier and Drummer were still across the map.
+- (call 107, run 0, level 100, The Showground) Pay: Gate offers 160 Void Shards and 1800 gold on a first win, and I hold 25 Shards and 83k gold. Shards are tempting, gold means nothing to me. I cannot see what idling pays from here.
+- (call 107, run 0, level 100, The Showground) Want: a counter of how many ringleader followers or packs are left, and a note on the death card of what actually hit me. Also long pack queues and the tool crashing on some moves made it slow.

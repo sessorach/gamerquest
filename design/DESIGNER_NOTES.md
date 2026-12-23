@@ -3486,3 +3486,18 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **It only tells you how once you've lost.** The clue's on the poster. The answer turns up after your first loss.
 - **The last act is an exam.** The Patron turns into four of the others, one after another, and each goes down the way it did before. No new rules at the end, only
   whether you remember.
+
+## Short versions, and Biscuit's first look at the Showground (2026-12-23)
+
+- **A short version is a dungeon on one packed floor.** The designer's idea was "a one-level shrunken down version of a dungeon, but it's very dense with
+  enemies that are much more challenging, come in bigger packs". The first try was only that, and there was nothing to decide: everything woke up at once and
+  you lived or you didn't.
+- **Three ringleaders, each giving the floor an edge until they're down.** That's the decision. You can see all three on the map from the first turn, and
+  Biscuit's plan was different with every build. "Who you go for first really does matter, which is more than I can say for most of my button pressing."
+- **Nothing notices you until you're within four squares.** Only in here. A dungeon floor's the way it was.
+- **They go down fast and hit hard.** With normal Health, a pack of wolves was a queue. Everything has 30% less now, and does 10% more.
+- **A tall story is the second half of an act.** It used to be the whole fight again with bigger numbers, and by the third time round "I know the fight is won and
+  there are still three to go". The half people haven't seen much of is the harder and funnier one.
+- **He found nearly every trick from the poster, first go.** So the clues are clear enough. Any more work on the acts should go on what happens after you've worked
+  it out, not on hiding it better.
+- **Not done:** an act you're 30 levels past is over in two openings. That's fine, the designer said so, and the tall story's there for it.

@@ -1,0 +1,50 @@
+- (call 2, run 0, level 94, The Showground) Fresh road out west. Having a look before touching anything.
+- (call 3, run 0, level 94, The Showground) First impression: eleven acts in a plain list, all New, no levels on the buttons, so I have to click each to know which I can handle. Though the travelling-show idea is fun.
+- (call 3, run 0, level 94, The Showground) The line He is ready for whatever you did last sounds like the Keeper trick. So he probably counters repeating yourself.
+- (call 4, run 0, level 94, The Showground) Stag poster: It never looks where it is going. My guess before I see it: it charges, and I make it run into a wall.
+- (call 6, run 1, level 94, The White Stag) It is On guard, only 15 percent gets through, and Charge in 2. Very readable. I am stood with a pillar between us, so I wait.
+- (call 8, run 1, level 94, The White Stag) Floor lights up red and the game stops me and says YOU ARE STANDING ON SOME. Clearest warning in the whole game. Stepping off.
+- (call 11, run 1, level 94, The White Stag) It runs straight on past me to the edge. So the walls do nothing; I bet it has to hit one of those pillars. I will try to put a pillar on its line.
+- (call 12, run 1, level 94, The White Stag) It is right above the pillar at 3,7. Stepping in behind that pillar so it has to go through it to reach me.
+- (call 15, run 1, level 94, The White Stag) It sits on Charge next and wanders until it is lined up. I cannot tell from the screen what lines it up: straight only, or diagonals too.
+- (call 17, run 1, level 94, The White Stag) Diagonals count too. Its path is locked once the floor lights, which is fair. No pillar on this line so I just get out of the way.
+- (call 18, run 1, level 94, The White Stag) Plan: stand between two pillars on a diagonal, at 4,6, so whichever way it comes it runs through me into one. Then step off at the last second.
+- (call 20, run 1, level 94, The White Stag) Lines are not just straight or diagonal, it charges at any angle. The red squares stop right beside the pillar at 7,7. That is it, that is the moment.
+- (call 21, run 1, level 94, The White Stag) SEEING STARS, 175 percent, a hat gets thrown. Delighted. That is the trick: bait it into the pillar.
+- (call 22, run 1, level 94, The White Stag) Two Aimed Shots, 384 of 810. It got up after two turns. Now I have a pillar right beside me on its side, so I just stand here.
+- (call 26, run 1, level 94, The White Stag) The pillar is gone, smashed. So there is a supply of them and they run out. Good twist.
+- (call 27, run 1, level 94, The White Stag) Phase two, three wolves and it charges twice. My Guard from War Cry and Iron Strike is up, so I keep hitting while it is seeing stars.
+- (call 28, run 0, level 94, The White Stag) Won the Stag first try, 33 turns, lowest 240 of 248. Too easy: it never really touched me. 80 Rime and 900 gold for two minutes is lovely.
+- (call 28, run 0, level 94, The White Stag) Aimed Shot did the work: 256 crit off one stun. Two good stuns and it is over, so phase two barely happened.
+- (call 29, run 1, level 94, The White Stag) Honestly, Go again on the Stag: I do not want to. I know the answer and it is the same two shots.
+- (call 30, run 0, level 94, The Showground) Now there is a Tall story button: same act at level 96. That is what I wanted after an easy win. But the purse is 0 percent so it pays 16 Rime. I will do it anyway, out of pride.
+- (call 36, run 1, level 94, The White Stag) Spotted it: the red line heads straight for the pillar at 7,3. Stepping up.
+- (call 42, run 1, level 94, The White Stag) The wolves arrive just as two pillars are used up. The level 96 one gets to phase two with real health left, so now it is a fight.
+- (call 49, run 1, level 94, The White Stag) Wolves gone, two easy hits each. Now back down among the three pillars I have left.
+- (call 53, run 1, level 94, The White Stag) It has said Charge next for four turns and just stands there. I do not know what it is waiting for. A clear line, I suppose.
+- (call 58, run 1, level 94, The White Stag) 99 left, and two pillars. My heart is in it now. The level 96 version is the one that should be the default.
+- (call 67, run 1, level 94, The White Stag) With two pillars left, lining up a hit is slow: most charges go to the edge and I step off each one. The first stun is fun, the seventh sidestep is waiting.
+- (call 70, run 0, level 94, The White Stag) Won the tall Stag: 70 turns, never got hit, 20 Rime. I enjoyed it, and it was about 25 turns too long. Also all the pillars were standing again at the end, which the screen never announced.
+- (call 71, run 0, level 94, The Showground) Storm Warden guess from the poster: stand so its own lightning lands on it. Probably a lit square I walk next to it and lure onto it.
+- (call 74, run 1, level 94, The Warden in the Storm) A 3 by 3 marked around where I am, two actions of warning. So next time I want to be right beside him when he calls it, and walk away.
+- (call 76, run 1, level 94, The Warden in the Storm) He blinks away, so I have to chase him and be next to him when the sky goes white.
+- (call 78, run 1, level 94, The Warden in the Storm) Aimed Shot roots things. My idea: get beside him when he calls it, pin him there, then walk out.
+- (call 81, run 1, level 94, The Warden in the Storm) He is in the square with me. But I am in the middle of it, so leaving takes both steps. I will pin him and eat the bolt to find out if it hurts him.
+- (call 82, run 1, level 94, The Warden in the Storm) IT WORKED. It comes down on both of you and the storm goes out. 25 damage to me, which is nothing. Best moment so far.
+- (call 84, run 1, level 94, The Warden in the Storm) Beside him again, he is in the square. Same move.
+- (call 86, run 1, level 94, The Warden in the Storm) 45 left. One good window from two shots and a stab took him from 339 to 45.
+- (call 89, run 0, level 94, The Warden in the Storm) Storm Warden won first try, 36 turns. The trick was on the poster and the poster was enough. But rooting him costs me the quarter bonus, because the square is centred on me and I cannot get out in one step.
+- (call 90, run 0, level 94, The Showground) Keeper poster: ready for whatever you did last. My guess: never do the same thing twice running. Also the button says Patron's Keeper with a greyed Clear The Hollow Gate under it, which I took to mean this act was locked.
+- (call 92, run 1, level 94, The Keeper of the Keys) Ready for Aimed Shot, 0 surprises of 5 running. So I chain five things, each unlike the one before.
+- (call 94, run 1, level 94, The Keeper of the Keys) Guardian Spirit and a step did not count as a surprise; he stayed Ready for Aimed Shot. So it is about my attacks. I will alternate Iron Strike and Aimed Shot.
+- (call 95, run 1, level 94, The Keeper of the Keys) Keys thrown along my row and column. Two actions, so one hit then one diagonal step off.
+- (call 96, run 1, level 94, The Keeper of the Keys) One surprise. Iron Strike after Aimed Shot counted. Now ping-pong them.
+- (call 97, run 1, level 94, The Keeper of the Keys) FOUR surprises of five. Fifth coming: War Cry, something he has not seen.
+- (call 98, run 1, level 94, The Keeper of the Keys) War Cry did not count either. Only hits count. The screen never says that.
+- (call 99, run 1, level 94, The Keeper of the Keys) He drops his keys, 175 percent. Found it on my own: five hits, never the same twice in a row. Lovely.
+- (call 102, run 1, level 94, The Keeper of the Keys) Window shut and he forgets everything. Go again, same ping-pong.
+- (call 103, run 1, level 94, The Keeper of the Keys) The doors shut: a ring of red round the edge AND the keys. Still readable: one diagonal step and I am off both.
+- (call 104, run 1, level 94, The Keeper of the Keys) Down again at 1252. Dump everything.
+- (call 107, run 1, level 94, The Keeper of the Keys) He locked Iron Strike, the move I was leaning on. Good villain. Plain swings with my weapon should count as different from Aimed Shot.
+- (call 108, run 1, level 94, The Keeper of the Keys) Plain swings count. Third time he drops the keys.
+- (call 110, run 1, level 94, The Keeper of the Keys) Out of calls with the Keeper at 453 of 1980, the doors closing and his keys in the air. I want to finish this one, badly.

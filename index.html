@@ -81,6 +81,11 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
 .acttop { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; } .acttop b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .acttop span { flex: none; }
 .meter.bosshp { width: 100%; height: 18px; margin: 3px 0 2px; } .meter.bosshp i { background: #a8452f; } .meter.bosshp.open i { background: #d8a020; } .meter.bosshp span { line-height: 18px; font-size: 12px; }
 #actcard p { margin: 0; line-height: 1.3; color: var(--muted); } #actcard p.open { color: #ffe680; font-weight: 600; }
+/* A short version is a dungeon floor, so it keeps the minimap and the log, under the card. */
+#game.act.short #side { display: flex; top: 92px; } #game.act.short #track { display: none; }
+.leaders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; } .leaders div { position: relative; padding: 2px 4px 6px; border-radius: 5px; background: rgba(255,255,255,.05); overflow: hidden; line-height: 1.2; }
+.leaders b, .leaders small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .leaders b { color: var(--tint); font-size: 13px; } .leaders small { color: var(--muted); font-size: 11.5px; } .leaders i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--tint); } .leaders .down { opacity: .45; } .leaders .down b { text-decoration: line-through; }
+ul.edges { margin: 6px 0; padding-left: 18px; } ul.edges li { margin: 3px 0; } .poster { position: relative; } .plv { position: absolute; top: 4px; left: 6px; font-style: normal; font-size: 11px; color: var(--muted); }
 #game.run.act #logbox { top: auto; bottom: 6px; right: auto; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 12px); background: rgba(11,9,8,.72); padding: 3px 10px; text-align: center; } #game.act #log:empty { display: none; }
 #minibox { background: rgba(11,9,8,.82); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px 6px; }
 #mini { display: block; margin-top: 4px; image-rendering: pixelated; }

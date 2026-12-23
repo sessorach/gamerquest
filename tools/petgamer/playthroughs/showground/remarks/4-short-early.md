@@ -1,0 +1,2 @@
+- (call 2, run 0, level 35, The Showground) First look: one floor, three named ringleaders, each with its buff written out plainly. I like that. No potions and no Auto is scary. Double pay for the first win is tasty. Thornwick is 3 levels over me though.
+- (call 2, run 0, level 35, The Showground) Briarwood now

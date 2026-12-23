@@ -54,7 +54,7 @@ import { straightPath } from './path.js';
 import { autoChoice, autoStep, autoList, enemyInSight } from './auto.js';
 import { esc } from './html.js';
 import { startAct, leaveAct } from './arena.js';
-import { showgroundHtml, firstAct, actCard, actOver } from './arenaui.js';
+import { showgroundHtml, firstAct, firstShort, actCard, actOver } from './arenaui.js';
 
 const $ = id => document.getElementById(id);
 let targeting = null, aimAt = null, hoverDir = null, walking = null, raf = 0, lastHp = null;
@@ -484,7 +484,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, showground: () => showgroundHtml(G.save, actPick ||= firstAct(G.save)), pethouse: petHouseHtml, trader: traderHtml, statue: statueHtml, upstairs: upstairsHtml, plot: plotHtml, chores: choresHtml, works: worksHtml, bin: binHtml, cart: cartHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, showground: () => showgroundHtml(G.save, actPick[showTab] ||= (showTab === 'short' ? firstShort : firstAct)(G.save), showTab === 'short'), pethouse: petHouseHtml, trader: traderHtml, statue: statueHtml, upstairs: upstairsHtml, plot: plotHtml, chores: choresHtml, works: worksHtml, bin: binHtml, cart: cartHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) && !p.only ? 'page' : '';
@@ -1403,7 +1403,8 @@ function guideHtml() {
     + sec('The Showground', [
       `Once you've cleared ${esc(D.dungeons[D.arena.opens].name)}, a travelling show sets up off the west road. It has an act for each dungeon you've cleared: the boss from the bottom of it, only bigger, one short fight at a time. You play them by hand, with no Auto, potions or scrolls. You start with full Health and mana, and losing costs nothing.`,
       `Anything big gets marked on the floor first. Amber means you've got a turn to spare, and red means it goes off after your next move, so get off it. Dodge chance won't save you there, though Guard and armor help. What's coming next is written over the boss's head. Each boss is on guard, so most of what you do doesn't get through, until you work out how to throw them off balance. If you lose, ${esc(D.arena.who)} tells you how he'd do it.`,
-      `Getting out of the way in time gets you a cheer: some mana, a little Health, and it counts as a kill for anything that recharges on kills. A win pays that dungeon's supplies and some gold, double the first time. That empties the purse, and it fills back up over your next ${D.arena.purse.floors} floors in any dungeon. Once you're ${D.arena.purse.tallFrom} levels past an act you've won, you can ask for the tall story: the same act above your level, for double.`], !!globalThis.GQ_UNLOCK_ALL || g.clears?.[D.arena.opens] > 0)
+      `Getting out of the way in time gets you a cheer: some mana, a little Health, and it counts as a kill for anything that recharges on kills. A win pays that dungeon's supplies and some gold, double the first time. That empties the purse, and it fills back up over your next ${D.arena.purse.floors} floors in any dungeon. Once you're ${D.arena.purse.tallFrom} levels past an act you've won, you can ask for the tall story: just the second half of it, above your level, for double.`,
+      `There's a short version of each dungeon too, on the other tab: one packed floor with three ringleaders on it. Each one gives everything there an edge until you beat them, and once all three are down you've won, so you can leave the rest. Nothing notices you until you're within ${D.arena.short.notice} squares or you hit it, so look at the map, decide who goes first, and take the packs one at a time. Finishing one off gets you a big cheer.`], !!globalThis.GQ_UNLOCK_ALL || g.clears?.[D.arena.opens] > 0)
     + sec('Being mayor', [
       `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
       `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is drawn at random, but what's going on in town tips the draw: people who are sore with you make more trouble, a glum town brings town-wide business, a full purse brings people asking for money, and a pile of any supply brings people who've heard you have it. The clerk says why each piece turned up. Business comes round again, and some choices come back later as follow-ups (the town hall marks which, and lists what's brewing), and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
@@ -2117,7 +2118,8 @@ $('modal').addEventListener('click', e => {
   if (!b) return;
   if (b.id === 'closeplace') { closePlace(); return; }
   if (b.dataset.enter) { place = null; $('modal').hidden = true; enterDungeon(b.dataset.enter); return; }
-  if (b.dataset.poster) { actPick = b.dataset.poster; renderPlace(); return; }
+  if (b.dataset.poster) { actPick[showTab] = b.dataset.poster; renderPlace(); return; }
+  if (b.dataset.showtab) { showTab = b.dataset.showtab; renderPlace(); return; }
   if (b.dataset.act) { place = null; $('modal').hidden = true; enterAct(b.dataset.act, !!b.dataset.tall); return; }
   if (b.dataset.handall) {
     const { n, paid, ups } = cashAll();
@@ -2387,7 +2389,7 @@ function enterDungeon(id) {
 }
 
 // The Showground: an act starts and ends with the same wipe, and you come out where you went in.
-let actPick = null, actFrom = null; // the poster you're looking at, and where in town you were standing
+let actPick = {}, showTab = 'acts', actFrom = null; // the poster you're looking at on each tab, and where in town you were standing
 function enterAct(id, tall = false) {
   if (G.town) actFrom = { ...G.town.p };
   const go = () => { startAct(id, { tall }); showRun(); };
@@ -2456,7 +2458,7 @@ function draw() {
   const r = G.run;
   if (!r) { if (G.town) drawTown(); return; }
   const st = G.stats, act = !!r.arena;
-  $('game').classList.toggle('act', act);
+  $('game').classList.toggle('act', act); $('game').classList.toggle('short', !!r.arena?.short);
   $('hud').innerHTML = `
     <div class="hleft"><div class="hstat">${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${statusMore(r)}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}</div><span class="gslot">${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}</span></div>
     <div class="hmid"><div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
@@ -2497,7 +2499,7 @@ function draw() {
   $('logbtn').innerHTML = `Log ${logOn ? '▾' : '▸'}${k('L')}`; $('logbtn').setAttribute('aria-expanded', logOn);
   $('logbox').classList.toggle('shut', !logOn);
   if (act) { $('actcard').innerHTML = actCard(); view.top = $('actcard').offsetHeight + 8; } else view.top = 0;
-  $('log').innerHTML = logOn || act ? r.log.slice(act ? ($('cv').clientHeight - view.top - 11 * view.ts) / 2 + view.ts < 60 ? -1 : -2 : -6).map(l => `<div class="${l.cls}">${esc(l.msg)}</div>`).join('') : '';
+  $('log').innerHTML = logOn || act ? r.log.slice(r.arena?.short ? -3 : act ? ($('cv').clientHeight - view.top - 11 * view.ts) / 2 + view.ts < 60 ? -1 : -2 : -6).map(l => `<div class="${l.cls}">${esc(l.msg)}</div>`).join('') : '';
   const tr = act ? '' : trackHtml();
   $('track').innerHTML = tr; $('track').hidden = !tr;
   if (lastHp !== null && r.hp < lastHp) { const m = $('hud').querySelector('.hp'); m.classList.add('hurt'); }
@@ -2732,7 +2734,7 @@ $('cv').addEventListener('click', e => {
     return;
   }
   const path = findPath(tx, ty);
-  if (path && r.arena) { direction([path[0][0] - r.p.x, path[0][1] - r.p.y]); return; } // one step at a time: the floor changes under you
+  if (path && r.arena && !r.arena.short) { direction([path[0][0] - r.p.x, path[0][1] - r.p.y]); return; } // one step at a time: the floor changes under you
   if (path) { walking = path; walkStep(); }
 });
 

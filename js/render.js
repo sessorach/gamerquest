@@ -344,6 +344,8 @@ export function render(cv, aim, now = performance.now()) {
     }
     if (mo.act && !mo.open && !mo.cell) { ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect((mo.x + lx) * ts - ox + 2, (mo.y + ly) * ts - oy + 2, ts - 4, ts - 4); } // which tile a big one's really on
     thing(mo.x + lx, mo.y + ly, mo.cell || S.monsters[mo.id], mo.def.color, mo.def.glyph || mo.def.name[0], mo.cell ? 0.95 : mo.size || (mo.def.boss ? 1 : mo.elite ? 0.92 : 0.8), '#111', mo.open ? 0.28 : 0);
+    // In a short version, one that hasn't noticed you yet.
+    if (r.arena?.short && !mo.awake) { ctx.globalAlpha = 0.75 + 0.25 * Math.sin(now / 500 + mo.x); ctx.fillStyle = '#c8d0e8'; ctx.font = `bold ${Math.round(ts * 0.36)}px system-ui`; ctx.lineWidth = 3; ctx.strokeStyle = '#0b0908'; for (const f of ['strokeText', 'fillText']) ctx[f]('zz', mo.x * ts - ox + ts * 0.8, mo.y * ts - oy + ts * 0.18); ctx.lineWidth = 1; ctx.globalAlpha = 1; }
     // Treasure Sense: a monster carrying gear glints.
     if (r.sense && mo.carry?.some(it => it.gear) && Math.floor(now / 400) % 3 === 0) {
       ctx.fillStyle = '#ffe680'; const gx = (mo.x + lx) * ts - ox + ts * 0.82, gy = (mo.y + ly) * ts - oy + ts * 0.18, k = ts * 0.09;
@@ -799,7 +801,7 @@ function fadeIn(ctx, t, ts, ox, oy, now) {
 // The minimap, in its own little canvas in the top-left panel: what you've
 // explored, landmarks you've seen, enemies in sight right now, and you.
 export function drawMinimap(cv, r) {
-  const m = r.map, c = innerWidth < 700 ? 2 : 3, w = m.w * c, h = m.h * c, dpr = window.devicePixelRatio || 1;
+  const m = r.map, c = innerWidth < 700 && m.w > 36 ? 2 : 3, w = m.w * c, h = m.h * c, dpr = window.devicePixelRatio || 1;
   if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; cv.style.width = `${w}px`; cv.style.height = `${h}px`; }
   const ctx = cv.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -822,7 +824,9 @@ export function drawMinimap(cv, r) {
   if (seen(r.npc)) dot(r.npc.x, r.npc.y, r.npc.color);
   if (seen(r.onpc)) dot(r.onpc.x, r.onpc.y, r.onpc.color);
   if (seen(r.chest)) dot(r.chest.x, r.chest.y, '#e0a83a');
-  for (const mo of r.monsters) if (r.vis[mo.y * m.w + mo.x]) dot(mo.x, mo.y, mo.elite ? '#ffcf4a' : '#ff5a4a', mo.def.boss || mo.elite ? 2.2 : 1.4);
+  // A short version's ringleaders are on the map from the start.
+  for (const l of r.arena?.leaders || []) if (!l.down) dot(l.m.x, l.m.y, D.arena.edges[l.edge].color, 3);
+  for (const mo of r.monsters) if (!mo.lead && r.vis[mo.y * m.w + mo.x]) dot(mo.x, mo.y, mo.elite ? '#ffcf4a' : '#ff5a4a', mo.def.boss || mo.elite ? 2.2 : 1.4);
   for (const al of r.allies || []) dot(al.x, al.y, '#7ec850', 1.4);
   dot(r.p.x, r.p.y, '#4fe3c1', 2);
 }

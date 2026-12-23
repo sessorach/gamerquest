@@ -21,7 +21,45 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | "After a run, say which abilities did the work" | His first review | |
 | A new wrinkle with each late road, not just bigger numbers | His second review | In the backlog. |
 | Jobs that ask for a class. "A reason to try Druid on a given dungeon... would get me to" | Second game, session 3 | In the backlog. |
-| Something dangerous at level 100. "I'd keep playing for Hard mode, if it can actually hurt me" | Second game, session 5 | The arena and the endless delve are both in the backlog. |
+| Something dangerous at level 100. "I'd keep playing for Hard mode, if it can actually hurt me" | Second game, session 5 | The Showground's a start. The endless delve is still in the backlog. |
+| An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
+| Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
+
+## The Showground
+
+Six one-offs from older saves, to try the boss acts and then the short versions while they were being made.
+
+### Second round: the short versions, and four more acts
+
+| What he said | What I did | Why |
+|---|---|---|
+| Frostfang's short version: "never in danger, but twelve wolves in a queue at two hits each is a chore." | Fix, done | Everything on a short version has 30% less Health now, and hits 10% harder. |
+| "What killed me: not clear. The card said the Hexer; Hollow Seers bolting for 20-odd did it." | Fix, done | The end screen says what your last three turns cost you, and who did it. |
+| The Marshal's tall story: "every parade is the same four presses... By the third one I know the fight is won and there are still three to go." | Fix, done | A tall story starts in the second half now, with a quarter less Health. "Double file with the gaps moving is the best bit... Wish the whole tall story was that busy." |
+| "Who you go for first really does matter, which is more than I can say for most of my button pressing." | Nothing | It's the whole idea of them. |
+| Greyvein: "Ghouls came in a tidy file and War Cry plus Iron Strike ate them." Then a Pyromancer at 100: "Fireball from five squares pulls one pack at a time, and that was the trick." | Nothing | Two builds, two ways through. |
+| The Spire: Lookout down by turn 16 with two Fireballs. "My favourite moment." | Nothing | |
+| Thornwick, three levels over him: dead in 12 turns. "Sap Sprites do not care about my Iron Strike." | Watch | Sap Sprites shoot, and he walked at them. The bots win it half the time. |
+| The Fence "ends after one correct pick. Force at least two." | Nothing | He was 42 levels over it. At its own level it takes three or four. |
+| The Mire Mother: "something to chase down, then a big payoff I set up myself." | Nothing | |
+| The Marshal "stops dead and salutes. That made me grin." | Nothing | |
+| 160 Void Shards "looks nice against my 25. 83k gold makes gold pointless." | Nothing | That's the level 100 save. The Gate wards cost 65,000. |
+| "Something's after you" stopped him walking, and several calls crashed. | Tool, done | |
+
+### First round: nine acts
+
+| What he said | What I did | Why |
+|---|---|---|
+| He worked out nearly every trick from the poster, first go, and then there wasn't enough left to do. | Fix, done | The Chief gets a second kind of swing at half Health, the Captain draws more often, and the Stag, the Warden and the Forgemaster hit harder or take longer. |
+| The Chief is the "same four moves." He'd cut it. | Fix, done | See above. It's also the first one you'd play, so it stays simple. |
+| Kneeling Abbot, down on his second try: "winning felt great." | Nothing | |
+| "The Fence, I tracked it by reading the log, not watching." | Fix, done | The log doesn't say where he goes any more. Next time round, "following the right hood was my own eyes doing the work." |
+| The Forgemaster, won with 5 Health left. His favourite, but "waiting between vents drags," and the opening's too short. | Fix, done | The opening's a turn longer. |
+| Heartrot got him twice at its own level, both times for stepping onto red squares. | Tool, done | He was queueing up moves. The tool stops him on a red square now. |
+| The Keeper: he wasn't sure if only hits counted. | Wording, done | The card counts them: "Different hits in a row: 2 of 5." |
+| No idea how hard an act would be from the poster. | Fix, done | They've got their level on. |
+| "Double for the first win" was confusing. | Wording, done | |
+| 80 Rime and 900 gold "felt great", and 40 Relics for the Keeper against about 17 for a Deepvault clear is "very worth it." | Nothing | It's what the place is for. |
 
 ## Third game
 

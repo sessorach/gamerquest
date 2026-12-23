@@ -13,6 +13,7 @@ import { talentEffects } from './talents.js';
 import { P, floorLevel, damageAt, armorCut, SPOT_OF } from './scale.js';
 import { roll as fishRoll, record as fishRecord, rodMods } from './fishing.js';
 import { supplyOf, ingredientOf, supplyName, townTrip, townEffects, salvageBag } from './buildings.js';
+import { edge, shortWake } from './short.js';
 import { showTick, actMarks, actTurn, actRole, actHurt, actDown, actEnd, arenaTick } from './arena.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
@@ -269,8 +270,9 @@ export function foeFor(id, lvl, r = G.run, plain = false) {
   const sl = statLvl(r, lvl), f = sl === lvl ? foeAt(id, lvl) : { ...foeAt(id, sl), lvl, xp: monsterAt(id, lvl).xp }, t = r?.dungeon?.tough;
   // A dungeon's 'tough' ([Health, damage]) is for the late ones, where gear and talents have outgrown the levels.
   // Its 'few' (the Deepvault) is for one with fewer, bigger monsters: { count: 0.4, hp: 2.4, damage: 1, regen: 0.04 }. Not its boss, or its elites, which are big enough ('plain').
-  const w = !f.boss && !plain && r?.dungeon?.few, kh = (t?.[0] ?? 1) * (w ? w.hp : 1), kd = (t?.[1] ?? 1) * (w ? w.damage : 1);
-  return t || w ? { ...f, hp: Math.round(f.hp * kh), damage: f.damage.map(d => Math.round(d * kd)), ...(w?.regen ? { regen: Math.max(f.regen || 0, w.regen) } : {}) } : f;
+  // 'quick' ([Health, damage] again) is a Showground short version's: they go down faster and hit a bit harder.
+  const w = !f.boss && !plain && r?.dungeon?.few, q = !plain && r?.dungeon?.quick, kh = (t?.[0] ?? 1) * (w ? w.hp : 1) * (q ? q[0] : 1), kd = (t?.[1] ?? 1) * (w ? w.damage : 1) * (q ? q[1] : 1);
+  return t || w || q ? { ...f, hp: Math.round(f.hp * kh), damage: f.damage.map(d => Math.round(d * kd)), ...(w?.regen ? { regen: Math.max(f.regen || 0, w.regen) } : {}) } : f;
 }
 // How much of an ordinary monster this one counts for when it pays out (XP, supplies, drops). One of a
 // big swarm has a small 'share', and one of a few giants a large one, so a run pays the same either way.
@@ -331,6 +333,7 @@ function healAbility(n) {
 export function heal(n, spill = true) {
   const r = R(), before = r.hp, max = G.stats.maxHp;
   if (r.curse && n > 0) n = Math.max(1, Math.round(n * (1 - D.tuning.curseCut))); // Cursed (Sallow Fen)
+  if (r.arena?.short && n > 0 && edge('hexer')) n = Math.max(1, Math.round(n * edge('hexer').k));
   r.hp = Math.min(max, r.hp + n);
   if (r.hp > before) emit(null, `+${r.hp - before}`, '#7ee07a');
   // The Paladin's Overflow: healing past full Health becomes Guard, up to a share of max Health (all of it with Unbreakable).
@@ -697,7 +700,7 @@ function spawnGroup(id, x, y) {
 }
 
 // Put up to n monsters on free tiles near m, spreading outward.
-function placeAround(m, id, n, pack = 0) {
+export function placeAround(m, id, n, pack = 0) {
   const r = R(), out = [];
   for (let rad = 1; rad <= 3 && out.length < n; rad++)
     for (let dy = -rad; dy <= rad && out.length < n; dy++) for (let dx = -rad; dx <= rad && out.length < n; dx++) {
@@ -710,6 +713,7 @@ function placeAround(m, id, n, pack = 0) {
 function wake(m) {
   if (m.awake) return;
   for (const o of R().monsters) if (o === m || (m.pack && o.pack === m.pack)) o.awake = true;
+  if (R().arena?.short) shortWake(m);
 }
 
 export function updateFov() {
@@ -726,7 +730,9 @@ export function updateFov() {
     mo.met = true;
     log(`${mo.def.name} is here. ${elitePowers(mo).map(p => `${p.name}: ${p.desc}.`).join(' ')}`, 'bad');
   }
-  for (const m of r.monsters) if (r.vis[at(m.x, m.y)]) wake(m);
+  // Whatever can see you comes for you. In one of the Showground's short versions you have to get close first (short.js).
+  const near = r.arena?.short ? D.arena.short.notice : 99;
+  for (const m of r.monsters) if (r.vis[at(m.x, m.y)] && cheb(m, r.p) <= near) wake(m);
 }
 
 // ---- player actions; each returns true if it took a turn ----
@@ -966,7 +972,8 @@ function strike(m, power, fixed, fx = {}, lungeOff = false) {
 export const unaware = m => !m.awake || m.stun > 0 || m.root > 0 || !!m.exposed || !!m.open || (m.taunt != null && (R().allies || []).some(a => a.uid === m.taunt));
 // At the Showground a boss can be wide open ('open'), behind something ('take' is the share that gets through),
 // or ready for what you did last ('ready').
-const takes = (m, d) => { const k = (m.open ? m.open.take : m.take ?? 1) * (m.ready && m.ready === R().using ? D.arena.ready : 1); return k === 1 ? d : Math.max(1, Math.round(d * k)); };
+// (and in a short version, the Armorer's edge is on all of them).
+const takes = (m, d) => { const k = (m.open ? m.open.take : m.take ?? 1) * (m.ready && m.ready === R().using ? D.arena.ready : 1) * (R().arena?.short ? edge('armorer')?.k ?? 1 : 1); return k === 1 ? d : Math.max(1, Math.round(d * k)); };
 // Stun something. A Showground boss shrugs off the next one for a few turns, so nobody's held still for a whole act.
 function daze(m, n, word = 'dazed') {
   if (m.act && m.steady > 0) { emit(m, 'shrugs it off', '#c8c0b0'); return; }
@@ -2008,7 +2015,7 @@ function unGrow() {
 
 // Distance from the player to every reachable tile, for monsters to path by.
 // Only reaches 30 steps out: nothing further away moves by it anyway.
-function distMap() {
+export function distMap() {
   const r = R(), m = r.map, w = m.w, d = new Int16Array(w * m.h).fill(-1), q = new Int32Array(w * m.h);
   let tail = 0; q[tail++] = at(r.p.x, r.p.y); d[q[0]] = 0;
   for (let h = 0; h < tail; h++) {
@@ -2140,6 +2147,7 @@ export function monsterAttack(m, shot = false, o = {}) {
   if (!shot && G.stats.thornsHit) { hurt(m, G.stats.thornsHit, '#c8a070'); if (m.hp <= 0) return; } // a unique's thorns
   let dmg = o.dmg ? rint(o.dmg[0], o.dmg[1]) : rint(m.def.damage[0], m.def.damage[1]);
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
+  if (r.arena?.short && edge('drummer')) dmg = Math.round(dmg * edge('drummer').k);
   dmg = Math.max(1, Math.round(dmg * (1 - armorCut(G.stats.armor, m.def.lvl))));
   if (r.brace) { dmg = Math.max(1, Math.round(dmg * r.brace.mult)); gainMana(r.brace.mana); }
   if (r.ward) {
@@ -2159,6 +2167,7 @@ export function monsterAttack(m, shot = false, o = {}) {
     if (!dmg) { log(`Your Mana Shield soaks up ${the(m)}'s hit.`, 'good'); return; }
   }
   r.hp -= dmg;
+  if (r.arena) (r.arena.took ||= []).push([r.arena.turns, m.def.elite ? m.def.name : D.monsters[m.id]?.name || m.def.name, dmg]); // for the end card
   // The Fen's dead curse you when they get through to your Health: healing does less for a while. Guard keeps it off.
   if (m.def.curse && r.hp > 0) { if (!r.curse) { log(`${The(m)}'s ${shot ? 'bolt' : 'touch'} curses you. Your healing won't do as much for a while.`, 'bad'); emit(null, 'cursed', '#b070d0'); } r.curse = { turns: m.def.curse + 1 }; }
   // The Warrior's Last Stand: once a floor, a killing hit leaves you on 1 Health.

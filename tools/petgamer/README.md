@@ -26,8 +26,10 @@ told, and every remark word for word.
 | `start.sh [runs] [calls]` | Starts a session. Defaults to 12 dungeon runs and 90 calls. |
 | `play "action; action"` | One call. Biscuit uses this, and so can you. |
 | `stop.sh` | Ends the session. |
+| `ring.cjs` | How he sees the Showground's ring, and the turns he can take in it. |
 | `archive.sh [no-memories]` | Files a finished game in `playthroughs/` and starts a new one. He starts it knowing what's in `BISCUIT.md`, unless you say `no-memories`. |
 | `trial.sh <name> <save>` | A one-off from an older save, off to the side of the game he's playing. It keeps its own save, remarks and notebook in `trials/<name>`, and several can run at once. |
+| `whatif.mjs <save> <classes> <dungeon> <out>` | Makes a save where he'd trained other classes: same town, those classes at the level he'd have them, the rest back at 1, points unspent, ordinary gear. For seeing a dungeon through a build he'd never pick. |
 | `compare.py` | Puts two games' milestones side by side. |
 | `harness.cjs` | The game as text. It plays a copy made when the session starts, so you can go on changing the game. |
 

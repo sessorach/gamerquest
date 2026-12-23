@@ -5,9 +5,28 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
+| [The Showground](#the-showground) | 6 one-offs | Boss fights and short versions, from older saves, while they were being made |
 | [Third](#third-game) | 3 so far | Back to level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
+
+## The Showground
+
+Six one-offs from older saves, with the game he's in the middle of left alone. His notes are in
+[playthroughs/showground](playthroughs/showground/remarks).
+
+**The first round** was the boss acts, nine of them between three saves, at levels 35, 53 and 94.
+
+- At 35 he beat the Chief and the Captain first go and the Abbot on the second. Heartrot got him twice.
+- At 53, the Fence, the Forgemaster and Heartrot, first go each. The Forgemaster with 5 Health left "and two beetles chewing my ankles."
+- At 94, the White Stag and its tall story, and the Storm Warden, by rooting it under its own lightning. The Keeper had 453 of 1,980 left when he
+  ran out of calls. "The one I want back."
+
+**The second round** was the short versions, and the acts he hadn't seen.
+
+- At 35, Briarwood's short version first go, in 126 turns. "Somebody threw a hat. Ha." Then Thornwick, for 12 turns.
+- At 100, no wins out of four in Frostfang, the Spire and the Gate. "Two Lookouts down and a lot of fun doing it."
+- At 86, six acts and six wins. The Fence is the one he'd show a friend. "A good joke wears thin on the fifth telling," on the Marshal's tall story.
 
 ## Third game
 

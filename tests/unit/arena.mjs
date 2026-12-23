@@ -31,6 +31,11 @@ for (const id of ar.actIds()) { const a = ar.actDef(id);
   ok(`${id}'s ring is 9 by 9, with you and the boss in it`, a.ring.length === 9 && a.ring.every(r => r.length === 9) && a.ring.join('').split('P').length === 2 && a.ring.join('').split('B').length === 2);
   ok(`${id}'s props have a sprite`, !a.ring.join('').includes('#') || (D.arena.props[a.prop] && D.pixels.sprites[D.arena.props[a.prop][0].slice(3)])); }
 
+// ---- a tall story's the second half, with less Health ----
+{ const r = begin('marshal'), hp = r.arena.boss.def.hp, lvl = r.arena.lvl; ok('an act starts with the first half', !r.arena.boss.halved); r.arena.boss.n = 0; g.wait(); ok('and stays there', !r.arena.boss.halved);
+  const t = begin('marshal', { tall: true }); g.wait(); ok('a tall story starts with the second', t.arena.boss.halved && t.arena.boss.hp > t.arena.boss.def.hp / 2);
+  const p = begin('patron', { tall: true }); for (let i = 0; i < 3; i++) g.wait(); ok('the Patron still goes through everybody', !p.arena.boss.halved, p.arena.boss.def?.name); }
+
 // ---- losing costs nothing, and nor does walking out ----
 { let ended = null; G.onEnd = k => { ended = k; };
   const r = begin('chief'), s = G.save, was = JSON.stringify([s.gold, s.totalXp, s.xp, s.supplies, s.inventory, s.potions, s.clears]);
