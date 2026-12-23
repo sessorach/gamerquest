@@ -183,6 +183,7 @@ full blow-by-blow is in the git history).
   you or makes mana, and what would.
 - **Overgrowth heals you** while you're standing in it, and the Druid's wolf bites harder.
 - **Delve bosses are tougher,** and the end card says how much Health you had left after each one. The Delve pays less XP than it did, about two thirds of what a dungeon would.
+- **Martyr's Shroud gives a third less Guard.** It was well ahead of every other unique you can put on.
 - **Three uniques do something new:** Hedge Knight's Buckler can stun, Gravedigger's Gloves carry a hit on into the next enemy, and Gambler's Knucklebone makes your next hit a crit after you dodge.
 - **The gear lists have a Uniques filter.**
 - **Uniques are worth finding.** All 63 are reworked, and each does something no other gear does: hit with your armor, set a crit Burning, leave you on 1 Health instead

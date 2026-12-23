@@ -3596,5 +3596,6 @@ Four of his saves (levels 53, 73, 89 and 100), 20 sets of classes he'd never tri
 - **Bosses in the Delve are tougher,** and the end card says how each one went. He'd never noticed them.
 - **The Delve pays about two thirds of a dungeon's XP now.** It was paying more than the dungeon in places. See DELVE.md.
 - **Three uniques changed** that were near-copies or only numbers: Hedge Knight's Buckler, Gravedigger's Gloves, Gambler's Knucklebone.
+- **Martyr's Shroud gives a third less Guard.** It was worth more than five levels over a good rare, and the other uniques are worth up to about three. tools/uniques.mjs measures one.
 - **Second go (levels 85 and 100).** Everything above came back "better" or "no different". Two things he asked for went in: Idle can stop near your deepest floor and hand it to you, and the well tells you when the
   ladder could go further.

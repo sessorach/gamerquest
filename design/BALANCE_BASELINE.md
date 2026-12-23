@@ -1188,3 +1188,14 @@ standing in it, 2 Health a turn with your spell power spread over the ten, about
 
 **It didn't move the class, though.** All 45 sets with a Druid went again with the healing in. Overgrowth was on 34 of the best bars, up from 7, and they fell at 77.4, the same as before. When a build
 can pick anything, it already had its healing from somewhere. So it's a real button now, and one more way to put a set together, but the Druid's still the shallowest of the eleven at -2.7.
+
+## What each unique's worth (2026-12-23)
+
+Biscuit's Hedgehog Hauberk did about 30% of the damage in three different builds, so all the armor and jewelry ones got measured: the ten builds at level 80, three trips each down the Delve with that one
+unique on over their usual rare (`node tools/uniques.mjs 80 3 hedgehog`). With only rares they fall at 81.3. It's good to about a level either way.
+
+- **The Hauberk's fine.** 84.2 (two trips each). Thorns do a lot of damage because they're always doing it, and it gets you as far as the Ossuary Coat does (84.0). All three thorns pieces at once get to 87.3.
+- **They all hold their own.** 37 of the 38 that anybody can put on landed between 80.5 and 84.5, and the seven offhands between 81.8 and 85.3, next to 83.6 for the two builds that carry one.
+  The least of them is the Fisher's Hat, which is for finding gold and gear, and you give nothing up for it.
+- **Martyr's Shroud was the odd one out** at 86.9. Biscuit had said it too: "the armor uniques do not beat the Guard from Martyr's Shroud." The Guard it gives you is down by a third, for 84.8.
+- **Hedge Knight's Buckler** came out no better than a rare in its first go at stunning (83.9 with a 10% chance, next to 83.6, on the two builds that carry one). It's 15% now, for 84.3.
