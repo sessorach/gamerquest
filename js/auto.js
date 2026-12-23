@@ -16,7 +16,8 @@ export const enemyInSight = () => { const r = G.run; return r.monsters.some(m =>
 // on the bar later joins it once, so switching one off sticks. A list you'd already made
 // by hand is left alone.
 // An attack with something extra on it is still an attack: Pin Down Roots what Aimed Shot hits, and counting that as help put it ahead of Volley for good.
-const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.pot || a.settle || a.lockin ? 0 : a.summon || a.ground || a.goosed || a.bread || a.flock || a.terrain || a.chum || (a.weaken || a.root) && !a.power && !a.damage ? 1 : a.manaGain || a.survey || a.dig ? 2 : a.cooldown || a.killRecharge ? 3 : 3.5;
+const HELP = new Set(['bones', 'cutlosses', 'hotstreak', 'twinstring', 'mortar', 'buttress', 'keystone', 'sow', 'muck', 'bumper', 'harvest']); // js/kits2.js
+const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.pot || a.settle || a.lockin ? 0 : a.summon || a.ground || a.goosed || a.bread || a.flock || a.terrain || a.chum || HELP.has(a.id) || (a.weaken || a.root) && !a.power && !a.damage ? 1 : a.manaGain || a.survey || a.dig ? 2 : a.cooldown || a.killRecharge ? 3 : 3.5;
 export const BY_HAND = new Set(['blink']); // going somewhere is up to you. (Shortcut only takes you along the way Auto was going anyway.)
 export function autoList(s, onBar, all) {
   const list = (s.autoAbilities ||= []), seen = (s.autoSeen ||= list.length ? all.map(a => a.id) : []);

@@ -24,7 +24,7 @@ export const gamblePrice = s => Math.round((S().base + S().perIlvl * smithIlvl(s
 export function gamble(s, slot) {
   const price = gamblePrice(s);
   if (!D.gear.slots.includes(slot) || s.gold < price) return null;
-  s.gold -= price;
+  s.gold -= price; (s.lifetime ||= {}).gambles = (s.lifetime.gambles || 0) + 1; // the Gambler's teacher counts these
   let it = makeItem(smithIlvl(s), 'normal', S().luck, slot);
   while (it.rarity === 'normal') { const m = makeItem(smithIlvl(s), 'magic', 0, slot); if (m.rarity === 'magic') it = m; } // what would have been plain comes out magic
   s.stash.push(it);

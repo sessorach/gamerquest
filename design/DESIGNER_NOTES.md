@@ -3724,3 +3724,19 @@ He loves the goose. The other two he didn't miss when he swapped them out.
 - **Attacks use your weapon or your spell power,** whichever's bigger, like the other Guild Hall classes.
 - **Dragged enemies set off traps,** so it goes with the Ranger.
 - **On Auto,** Cast goes for whoever's shooting at you first, Chum waits for two or more and half your Health, and The Big One waits for three or a boss.
+
+## The Gambler, the Hexbow, the Mason and the Fieldhand (2026-12-23)
+
+- **What each one's for.** The Gambler pays for expensive abilities, the Hexbow makes mismatched gear and classes work together, the Mason keeps you alive without healing, and the Fieldhand gives them something else to hit.
+- **The Gambler's luck comes out of a bag of four,** one winner in each, so there's never a long dry spell. Plain attacks draw from it too, or an empty mana bar would be a dead end. It started at one in three and that was too good (80.0 in the Delve, against
+  78 or so for the other engines).
+- **On the house waits for you.** It covers the next ability you use, whatever it costs, so the skill is having something expensive ready.
+- **Roll the Bones never rolls a dud.** It skips anything that wouldn't do something right now. A turn spent on nothing isn't funny twice.
+- **The Hexbow's passive goes for every class's attacks.** That's what makes it worth bringing with a Mage and a Warrior. An off-hand weapon doesn't get the bonus.
+- **Loose Everything takes all your mana, up to 40.** Auto saves it for a boss, an elite or a nearly full bar.
+- **The Mason's wall only goes up when you stand still** with an enemy in sight, so it isn't free armor for walking around.
+- **Brick doesn't cost you any Guard,** and Bring the House Down costs all of it. That's the choice the class is about.
+- **Brambles only catch each enemy once a patch,** or two Sows would hold a boss for good.
+- **Scarecrows are allies that don't move.** Everything within 4 tiles goes for them. They count as summons for everything else.
+- **Enemies take the straightest of the shortest ways to you now.** They used to pick the first of several equal steps, which was nearly always down and to the side, so they'd walk round a bramble patch by accident.
+- **Teachers.** Fitch counts what you've bought from the smith, Marla counts harvests, and Ilse and Brenna want you to have both of their classes already.

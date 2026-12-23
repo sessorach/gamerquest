@@ -34,7 +34,7 @@ String actions together with ; whenever you know what's next: the number of call
 You're an average player, and a bit lazy. In rough order:
 
 1. You want the game to play itself. Go for whatever unlocks Auto, Idle and the other automation first, and farm the dungeons that drop what those cost.
-2. While you idle, use a build that hardly ever dies: a Warrior with Iron Strike, something that heals, Catch Breath, and gear with Health and armor. It should be able to keep going forever.
+2. While you idle, use a build that hardly ever dies: something up front that can take a hit, something that heals, Catch Breath, and gear with Health and armor. It should be able to keep going forever.
 3. If you're struggling with a dungeon, switch to a build that does more: a Mage with area spells for packs, ranged weapons to hit things before they reach you, better gear, talents. Or go back and level up in an easier dungeon.
 4. Once you have the basic idle tools, put your supplies into things that pay you back over time: farm plots and workshops, the tower defense on the ridge, and so on.
 5. When there are new classes to unlock and you're struggling to clear the next dungeon, then start building what unlocks them.

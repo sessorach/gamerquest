@@ -3341,6 +3341,841 @@
           }
         ]
       ]
+    },
+    "gambler": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "weighted",
+            "name": "Weighted Dice",
+            "ranks": 3,
+            "per": {
+              "loadeddice.power": 0.1
+            },
+            "desc": "Loaded Dice hits 10% harder per rank.",
+            "sum": "{10}% harder total"
+          },
+          {
+            "id": "luckycoat",
+            "name": "Lucky Coat",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "quickwrist",
+            "name": "Quick Wrists",
+            "ranks": 2,
+            "per": {
+              "bones.cooldown": -1
+            },
+            "desc": "Roll the Bones recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "sparechange",
+            "name": "Spare Change",
+            "ranks": 4,
+            "per": {
+              "maxMana": 2
+            },
+            "desc": "+2 max mana per rank.",
+            "sum": "+{2} max mana total"
+          },
+          {
+            "id": "onaroll",
+            "name": "On a Roll",
+            "ranks": 1,
+            "per": {
+              "critCd": 1
+            },
+            "desc": "A critical hit takes a turn off everything that's recharging. Once a turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "raisestakes",
+            "name": "Raise the Stakes",
+            "ranks": 3,
+            "per": {
+              "doubledown.power": 0.15
+            },
+            "desc": "Double or Nothing hits 15% harder per rank when it's heads.",
+            "sum": "{15}% harder total"
+          },
+          {
+            "id": "pokerface",
+            "name": "Poker Face",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "twodice",
+            "name": "Two Dice",
+            "ranks": 1,
+            "per": {
+              "twoDice": 1
+            },
+            "desc": "Roll the Bones rolls two dice, and you get both.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "softlanding",
+            "name": "Soft Landing",
+            "ranks": 3,
+            "per": {
+              "cutlosses.backPct": 5
+            },
+            "desc": "Cut Your Losses gets back 5% more per rank.",
+            "sum": "{5}% more total"
+          },
+          {
+            "id": "cardsharp",
+            "name": "Card Sharp",
+            "ranks": 3,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} of each total"
+          },
+          {
+            "id": "luckyseven",
+            "name": "Lucky Seven",
+            "ranks": 1,
+            "per": {
+              "lucky7": 7
+            },
+            "desc": "Every seventh hit you land does three times the damage.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "goodeye",
+            "name": "An Eye for It",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% critical hit chance per rank.",
+            "sum": "+{2}% critical hit chance total"
+          },
+          {
+            "id": "bigwin",
+            "name": "Big Win",
+            "ranks": 3,
+            "per": {
+              "critDmg": 0.05
+            },
+            "desc": "Critical hits do 5% more damage per rank.",
+            "sum": "{5}% more damage total"
+          },
+          {
+            "id": "sidebet",
+            "name": "Side Bet",
+            "ranks": 1,
+            "per": {
+              "sideBet": 0.04
+            },
+            "desc": "Every ability you get for free heals you for 4% of your max Health.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "sleight",
+            "name": "Sleight of Hand",
+            "ranks": 2,
+            "per": {
+              "loadeddice.cooldown": -1
+            },
+            "desc": "Loaded Dice recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "thickwallet",
+            "name": "Thick Wallet",
+            "ranks": 4,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "housewins",
+            "name": "The House Always Wins",
+            "ranks": 1,
+            "per": {
+              "sixth": 6
+            },
+            "desc": "Every sixth attack that comes at you misses.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "neverfold",
+            "name": "Never Fold",
+            "ranks": 1,
+            "per": {
+              "neverFold": 1
+            },
+            "desc": "Capstone. Once a floor, a hit that should have finished you is a coin toss. Heads, it didn't, and you're back at half Health.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "hexbow": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "brighterspark",
+            "name": "Brighter Sparks",
+            "ranks": 3,
+            "per": {
+              "sparkarrow.power": 0.1
+            },
+            "desc": "Spark Arrow hits 10% harder per rank.",
+            "sum": "{10}% harder total"
+          },
+          {
+            "id": "padded",
+            "name": "Padded Sleeve",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "quickrune",
+            "name": "Quick Runes",
+            "ranks": 2,
+            "per": {
+              "pinrune.cooldown": -1
+            },
+            "desc": "Pinning Rune recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "charmedquiver",
+            "name": "Charmed Quiver",
+            "ranks": 4,
+            "per": {
+              "maxMana": 2
+            },
+            "desc": "+2 max mana per rank.",
+            "sum": "+{2} max mana total"
+          },
+          {
+            "id": "forked",
+            "name": "Forked",
+            "ranks": 1,
+            "per": {
+              "sparkarrow.jump": 1
+            },
+            "desc": "Spark Arrow jumps to two more enemies instead of one.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "trickshot",
+            "name": "Trick Shot",
+            "ranks": 3,
+            "per": {
+              "ricochet.power": 0.1
+            },
+            "desc": "Ricochet hits 10% harder per rank.",
+            "sum": "{10}% harder total"
+          },
+          {
+            "id": "leathers",
+            "name": "Oiled Leathers",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "sittingducks",
+            "name": "Sitting Ducks",
+            "ranks": 1,
+            "per": {
+              "rootedPct": 0.15,
+              "burningPct": 0.15
+            },
+            "desc": "You hit Rooted enemies 15% harder, and Burning ones too. Pinning Rune does both.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "fulldraw",
+            "name": "Full Draw",
+            "ranks": 3,
+            "per": {
+              "looseall.perMana": 1
+            },
+            "desc": "Loose Everything does 1% more for each point of mana per rank.",
+            "sum": "{1}% more total"
+          },
+          {
+            "id": "twotrades",
+            "name": "Two Trades",
+            "ranks": 3,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} of each total"
+          },
+          {
+            "id": "strayspark",
+            "name": "Stray Sparks",
+            "ranks": 1,
+            "per": {
+              "critJump": 0.5
+            },
+            "desc": "A critical hit jumps to another enemy within 3 tiles, for half as much.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "sharpeyes",
+            "name": "Sharp Eyes",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% critical hit chance per rank.",
+            "sum": "+{2}% critical hit chance total"
+          },
+          {
+            "id": "wickedpoint",
+            "name": "Wicked Point",
+            "ranks": 3,
+            "per": {
+              "critDmg": 0.05
+            },
+            "desc": "Critical hits do 5% more damage per rank.",
+            "sum": "{5}% more damage total"
+          },
+          {
+            "id": "deeprune",
+            "name": "Deep Rune",
+            "ranks": 1,
+            "per": {
+              "pinrune.power": 0.8
+            },
+            "desc": "Pinning Rune hits for 80% more of your weapon damage.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "longerstring",
+            "name": "Longer String",
+            "ranks": 2,
+            "per": {
+              "sparkarrow.range": 1,
+              "pinrune.range": 1,
+              "ricochet.range": 1
+            },
+            "desc": "Spark Arrow, Pinning Rune and Ricochet reach 1 tile farther per rank.",
+            "sum": "{1 tile} farther total"
+          },
+          {
+            "id": "stubborn",
+            "name": "Stubborn",
+            "ranks": 4,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "boomerang",
+            "name": "Boomerang",
+            "ranks": 1,
+            "per": {
+              "boomerang": 1
+            },
+            "desc": "Ricochet can come back round to something it's already hit, so it always gets all its bounces.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "bothhands",
+            "name": "Both Hands",
+            "ranks": 1,
+            "per": {
+              "hexbow": 0.3
+            },
+            "desc": "Capstone. You get half of the smaller one, instead of a fifth.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "mason": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "heavybricks",
+            "name": "Heavier Bricks",
+            "ranks": 3,
+            "per": {
+              "brick.power": 0.1
+            },
+            "desc": "Brick hits 10% harder per rank.",
+            "sum": "{10}% harder total"
+          },
+          {
+            "id": "hardhat",
+            "name": "Hard Hat",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          }
+        ],
+        [
+          {
+            "id": "thickmortar",
+            "name": "Thick Mortar",
+            "ranks": 3,
+            "per": {
+              "mortar.mortar": 1
+            },
+            "desc": "Mortar puts up another 1% of your max Health per rank.",
+            "sum": "{1}% more total"
+          },
+          {
+            "id": "stoutboots",
+            "name": "Stout Boots",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "foundations",
+            "name": "Foundations",
+            "ranks": 1,
+            "per": {
+              "foundations": 0.15
+            },
+            "desc": "You start every floor with Guard worth 15% of your max Health.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "quickset",
+            "name": "Quick-setting",
+            "ranks": 2,
+            "per": {
+              "mortar.cooldown": -1
+            },
+            "desc": "Mortar recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "teabreak",
+            "name": "Tea Break",
+            "ranks": 4,
+            "per": {
+              "maxMana": 2
+            },
+            "desc": "+2 max mana per rank.",
+            "sum": "+{2} max mana total"
+          },
+          {
+            "id": "goodstone",
+            "name": "Good Stone",
+            "ranks": 1,
+            "per": {
+              "guardPct": 0.25
+            },
+            "desc": "All the Guard you get is worth 25% more.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "scaffolding",
+            "name": "Scaffolding",
+            "ranks": 2,
+            "per": {
+              "buttress.buttress": 1
+            },
+            "desc": "Buttress lasts 1 turn longer per rank.",
+            "sum": "{1 turn} longer total"
+          },
+          {
+            "id": "trowelarm",
+            "name": "Trowel Arm",
+            "ranks": 4,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} of each total"
+          },
+          {
+            "id": "fallingmasonry",
+            "name": "Falling Masonry",
+            "ranks": 1,
+            "per": {
+              "masonry": 2
+            },
+            "desc": "When your Guard's knocked down, everything next to you is dazed for 2 turns. Once every 8 turns.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "demolition",
+            "name": "Demolition",
+            "ranks": 3,
+            "per": {
+              "bringdown.downPct": 15
+            },
+            "desc": "Bring the House Down does 15% more of your Guard per rank.",
+            "sum": "{15}% more total"
+          },
+          {
+            "id": "bedrock",
+            "name": "Bedrock",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "snug",
+            "name": "Snug",
+            "ranks": 1,
+            "per": {
+              "snug": 0.01
+            },
+            "desc": "While you've got any Guard, you heal 1% of your max Health a turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "tallerwalls",
+            "name": "Taller Walls",
+            "ranks": 3,
+            "per": {
+              "wallCap": 0.02
+            },
+            "desc": "Your Guard piles up another 2% of your max Health per rank.",
+            "sum": "{2}% higher total"
+          },
+          {
+            "id": "stonework",
+            "name": "Stonework",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "roughedges",
+            "name": "Rough Edges",
+            "ranks": 1,
+            "per": {
+              "rough": 0.5
+            },
+            "desc": "Half of what your Guard soaks up goes back to whoever hit you, if they're next to you.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "loadbearing",
+            "name": "Load-bearing",
+            "ranks": 1,
+            "per": {
+              "loadBearing": 1
+            },
+            "desc": "Capstone. Once a floor, a hit that should have finished you leaves you on 1 Health, behind a full wall of Guard.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "fieldhand": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "sharptines",
+            "name": "Sharp Tines",
+            "ranks": 3,
+            "per": {
+              "pitchfork.power": 0.1
+            },
+            "desc": "Pitchfork hits 10% harder per rank.",
+            "sum": "{10}% harder total"
+          },
+          {
+            "id": "bigbreakfast",
+            "name": "Big Breakfast",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "morestraw",
+            "name": "More Straw",
+            "ranks": 3,
+            "per": {
+              "scare": 0.04
+            },
+            "desc": "Your scarecrows have another 4% of your max Health per rank.",
+            "sum": "{4}% more total"
+          },
+          {
+            "id": "flask",
+            "name": "Flask of Tea",
+            "ranks": 3,
+            "per": {
+              "maxMana": 2
+            },
+            "desc": "+2 max mana per rank.",
+            "sum": "+{2} max mana total"
+          },
+          {
+            "id": "pointystraw",
+            "name": "Pointy Straw",
+            "ranks": 1,
+            "per": {
+              "pointy": 0.4
+            },
+            "desc": "Anything that hits a scarecrow takes 40% of your weapon damage or spell power, whichever's bigger.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "goodsoil",
+            "name": "Good Soil",
+            "ranks": 3,
+            "per": {
+              "sow.cooldown": -1
+            },
+            "desc": "Sow recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "leatherapron",
+            "name": "Leather Apron",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "nettles",
+            "name": "Nettles",
+            "ranks": 1,
+            "per": {
+              "nettles": 0.3
+            },
+            "desc": "Brambles sting. Anything standing in them takes 30% of your weapon damage or spell power, whichever's bigger, every turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "ripemuck",
+            "name": "Ripe Muck",
+            "ranks": 2,
+            "per": {
+              "muck.cooldown": -1
+            },
+            "desc": "Muck recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "strongback",
+            "name": "Strong Back",
+            "ranks": 4,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} of each total"
+          },
+          {
+            "id": "greenfingers",
+            "name": "Green Fingers",
+            "ranks": 1,
+            "per": {
+              "rootedPct": 0.2
+            },
+            "desc": "You hit Rooted enemies 20% harder.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "sharpscythe",
+            "name": "Sharp Scythe",
+            "ranks": 3,
+            "per": {
+              "harvest.power": 0.15
+            },
+            "desc": "Harvest hits 15% harder per rank.",
+            "sum": "{15}% harder total"
+          },
+          {
+            "id": "goodharvest",
+            "name": "Eye for the Weather",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% critical hit chance per rank.",
+            "sum": "+{2}% critical hit chance total"
+          },
+          {
+            "id": "secondcrop",
+            "name": "Second Crop",
+            "ranks": 1,
+            "per": {
+              "secondCrop": 1
+            },
+            "desc": "When a scarecrow goes down, brambles come up where it stood.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "earlystart",
+            "name": "Early Start",
+            "ranks": 3,
+            "per": {
+              "scareEvery": -1
+            },
+            "desc": "A new scarecrow goes up 1 turn sooner per rank.",
+            "sum": "{1 turn} sooner total"
+          },
+          {
+            "id": "fieldlunch",
+            "name": "Ploughman's Lunch",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "wellrotted",
+            "name": "Well Rotted",
+            "ranks": 1,
+            "per": {
+              "muckSow": 1
+            },
+            "desc": "Muck leaves brambles behind as well.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "harvesthome",
+            "name": "Harvest Home",
+            "ranks": 1,
+            "per": {
+              "twoStraw": 1
+            },
+            "desc": "Capstone. Scarecrows go up two at a time.",
+            "milestone": true
+          }
+        ]
+      ]
     }
   },
   "perTier": 3

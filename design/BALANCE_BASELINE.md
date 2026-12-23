@@ -1307,3 +1307,14 @@ unique on over their usual rare (`node tools/uniques.mjs 80 3 hedgehog`). With o
 
 **The Angler,** in the 18 pairs the other Guild Hall classes were tried with, at 75: 78.0 with On the Hook at 3 mana, where the Cartographer gets 78.8, the Publican 78.7 and the Goose Herder 78.3. The same builds again with only that
 number changed: nothing 75.8, 3 mana 77.3, **4 mana 77.7**, 6 mana 78.6. Cast did 40 to 75% of the damage in most of them.
+
+**The Gambler, Hexbow, Mason and Fieldhand,** same 18 pairs at 75, then the same builds with one number changed:
+
+| | As built | Without the passive | Tried |
+|---|---|---|---|
+| Gambler | 79.4 | 76.7 | One in three free 80.0, Loaded Dice at 90% 79.3 |
+| Hexbow | 77.7 | 74.7 | 15% of the other 77.5, 25% 78.3, Spark Arrow at 150% 77.4 |
+| Mason | 78 | 75.3 | 2.5% a turn 77.6, 4% 78.4, a cap of 60% 77.0 |
+| Fieldhand | 77.4 | 75.2 | Tougher scarecrows 77.2, one every 9 turns 77.5 |
+
+Enemies walking straight at you made no difference to speak of (Angler builds 77.7 → 77.2).

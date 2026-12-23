@@ -347,6 +347,8 @@ export function classNeeds(s, id) {
     if (n.meals) { const k = s.lifetime?.meals || 0; out.push({ text: `Eat ${n.meals} meals at the tavern (${Math.min(k, n.meals)} so far)`, ok: k >= n.meals }); }
     if (n.mapped) { const k = s.lifetime?.mapped || 0; out.push({ text: `See at least nine tenths of a floor before you leave it, ${n.mapped} times (${Math.min(k, n.mapped)} so far)`, ok: k >= n.mapped }); }
     if (n.fish) { const k = s.fish?.total || 0; out.push({ text: `Catch ${n.fish} fish (${Math.min(k, n.fish)} so far)`, ok: k >= n.fish }); }
+    if (n.count) { const k = n.count === 'harvests' ? s.farm?.harvests || 0 : s.lifetime?.[n.count] || 0; out.push({ text: `${n.say.replace('{n}', n.n)} (${Math.min(k, n.n)} so far)`, ok: k >= n.n }); }
+    if (n.classes) out.push({ text: `Know ${n.classes.map(c => `the ${D.classes[c].name}`).join(' and ')}`, ok: n.classes.every(c => s.unlocked.includes(c)) });
     if (n.goose) out.push({ text: s.goose ? 'Be found by a goose' : "Be found by a goose (keep an eye on the notice board)", ok: !!s.goose });
     if (n.clear) out.push({ text: `Clear ${D.dungeons[n.clear].name}`, ok: s.clears?.[n.clear] > 0 });
   }

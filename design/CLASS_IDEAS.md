@@ -6,7 +6,7 @@ what won't work - and let's draft up another dozen classes or so. We can figure
 out where to put the unlocks later on, have them ramp up in density over the
 course of the later game."
 
-**Built so far:** the Goose Herder, the Publican, the Cartographer and the Angler (2026-12-23). Their
+**Built so far:** the Goose Herder, the Publican, the Cartographer, the Angler, the Gambler, the Hexbow, the Mason and the Fieldhand (2026-12-23). Their
 sections are what we planned; how they came out is in
 [DESIGNER_NOTES.md](DESIGNER_NOTES.md#the-goose-herder-the-publican-and-the-cartographer-2026-12-23).
 
@@ -78,7 +78,7 @@ they'd turn up anyway when it's their class's turn.
 |---|---|---|---|---|
 | Angler | Engine | Mana when they come to you, so go and get them | the Fisher | Biscuit, twice |
 | Cartographer | Engine | Mana for every bit of floor you haven't seen | Rosalind Vane | us |
-| Gambler | Engine | One ability in three is on the house | Odo Pell, at the Card den | us |
+| Gambler | Engine | One ability in three is on the house | Fitch, at the Guild Hall | us |
 | Fletcher | Engine | Mana for every hit from well back | Brenna | Biscuit |
 | Hexbow | Damage | Weapon damage or spell power, whichever's bigger | Ilse, at the Observatory | Biscuit |
 | Paymaster | Damage | Gold hits harder than you do | Sabine | Biscuit |

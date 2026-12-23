@@ -7,7 +7,7 @@
   "monsters": {
     "rat": [31, 8], "bat": [26, 8], "goblin": [29, 2], "skeleton": [29, 6], "chief": [27, 2],
     "wolf": [31, 7], "thug": [28, 1], "archer": [31, 2], "captain": [28, 4],
-    "kobold": [26, 2], "slinger": [25, 2], "spider": [29, 5], "ghoul": [24, 7], "spirit": [27, 8], "abbot": [26, 6], "crawler": [28,5], "stag": [28,7], "sapsprite": [27,6], "treant": [31,6], "heartrot": [30,8], "cutpurse": [24,9], "sewerrat": "px:sewerrat", "crossbow": [31,9], "leech": [28,8], "bodyguard": [30,9], "fence": [27,9], "firebeetle": [26,5], "cultist": [24,6], "slaggolem": [30,6], "emberbat": "px:emberbat", "forgemaster": [25,9], "knight": [29,9], "bearer": [27,4], "siege": [26,4], "hound": [27,7], "marshal": [30,4], "drowned": [24, 2], "bogwitch": [26,9], "lurker": [29,8], "crow": [26,7], "miremother": [25,8], "stormling": [25,6], "armor": [29,3], "gargoyle": [30,7], "initiate": [27,1], "warden": [28,3], "frostwolf": "px:frostwolf", "harpy": [25,7], "troll": [24,8], "icearcher": [24,3], "whitestag": "px:whitestag", "vaultguard": [27, 3], "keeper": [28, 6], "hknight": [25,4], "hseer": [30, 1], "wraith": "px:wraith", "voidling": [31, 5], "patron": [24,1], "bonegolem": "px:bonegolem" },
+    "scarecrow": "px:scarecrow", "kobold": [26, 2], "slinger": [25, 2], "spider": [29, 5], "ghoul": [24, 7], "spirit": [27, 8], "abbot": [26, 6], "crawler": [28,5], "stag": [28,7], "sapsprite": [27,6], "treant": [31,6], "heartrot": [30,8], "cutpurse": [24,9], "sewerrat": "px:sewerrat", "crossbow": [31,9], "leech": [28,8], "bodyguard": [30,9], "fence": [27,9], "firebeetle": [26,5], "cultist": [24,6], "slaggolem": [30,6], "emberbat": "px:emberbat", "forgemaster": [25,9], "knight": [29,9], "bearer": [27,4], "siege": [26,4], "hound": [27,7], "marshal": [30,4], "drowned": [24, 2], "bogwitch": [26,9], "lurker": [29,8], "crow": [26,7], "miremother": [25,8], "stormling": [25,6], "armor": [29,3], "gargoyle": [30,7], "initiate": [27,1], "warden": [28,3], "frostwolf": "px:frostwolf", "harpy": [25,7], "troll": [24,8], "icearcher": [24,3], "whitestag": "px:whitestag", "vaultguard": [27, 3], "keeper": [28, 6], "hknight": [25,4], "hseer": [30, 1], "wraith": "px:wraith", "voidling": [31, 5], "patron": [24,1], "bonegolem": "px:bonegolem" },
   "npcs": { "hermit": [24, 1], "scholar": [24, 1], "warden": [25, 1], "traveller": [25, 0] },
   "consumables": { "health": [33, 13], "mana": [33, 13], "escape": [33, 15] },
   "gear": {
@@ -17,9 +17,9 @@
   },
   "gold": [41, 4],
   "questItem": [34, 10],
-  "shots": { "arrow": [40, 5], "knife": [32, 9], "bone": [32, 12], "rock": [27, 20], "fire": [28, 11], "magic": [36, 11], "holy": [36, 11], "vine": [36, 11], "poison": [28, 11], "goose": "px:goose", "bread": "px:loaf", "hook": "px:fishhook", "net": "px:net", "gnash": "px:gnasher" },
-  "shotSizes": { "arrow": 0.45, "knife": 0.5, "bone": 0.5, "rock": 0.8, "fire": 0.5, "magic": 0.5, "holy": 0.5, "vine": 0.5, "goose": 0.75, "bread": 0.5, "hook": 0.55, "net": 0.9, "gnash": 1.6 },
-  "shotColors": { "arrow": "#d8c8a0", "knife": "#e0d8f0", "bone": "#e8e4d0", "rock": "#b0a090", "fire": "#ff8a3a", "magic": "#a8c0ff", "holy": "#fff0a0", "vine": "#7ec850", "poison": "#9ee050", "goose": "#f4f0e0", "bread": "#d8b070", "hook": "#c8d8e0", "net": "#c8d8e0", "gnash": "#7ec8a8" },
+  "shots": { "arrow": [40, 5], "knife": [32, 9], "bone": [32, 12], "rock": [27, 20], "fire": [28, 11], "magic": [36, 11], "holy": [36, 11], "vine": [36, 11], "poison": [28, 11], "goose": "px:goose", "bread": "px:loaf", "hook": "px:fishhook", "net": "px:net", "gnash": "px:gnasher", "dice": "px:die", "spark": "px:spark", "brick": "px:brick", "muck": "px:muck" },
+  "shotSizes": { "arrow": 0.45, "knife": 0.5, "bone": 0.5, "rock": 0.8, "fire": 0.5, "magic": 0.5, "holy": 0.5, "vine": 0.5, "goose": 0.75, "bread": 0.5, "hook": 0.55, "net": 0.9, "gnash": 1.6, "dice": 0.5, "spark": 0.5, "brick": 0.5, "muck": 0.6 },
+  "shotColors": { "arrow": "#d8c8a0", "knife": "#e0d8f0", "bone": "#e8e4d0", "rock": "#b0a090", "fire": "#ff8a3a", "magic": "#a8c0ff", "holy": "#fff0a0", "vine": "#7ec850", "poison": "#9ee050", "goose": "#f4f0e0", "bread": "#d8b070", "hook": "#c8d8e0", "net": "#c8d8e0", "gnash": "#7ec8a8", "dice": "#f4f0e0", "spark": "#c8a8ff", "brick": "#c8704a", "muck": "#8a7040" },
   "stairs": [2, 6],
   "portal": [37, 11],
   "corpse": [32, 12],

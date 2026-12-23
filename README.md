@@ -179,6 +179,13 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Four more classes, which makes twenty.** The Guild Hall teaches all of them, later on in the game.
+  - **The Gambler** (engine) gets an ability for free every so often, and never knows when. Fitch wants to see that you've bought 80 things off the smith without knowing what they were.
+  - **The Hexbow** (damage) uses your weapon damage or your spell power for everything, whichever's bigger, and its shots jump from one enemy to the next. Ilse and Brenna teach it together.
+  - **The Mason** (resilient) builds a wall of Guard by standing still, throws bricks off it, and then drops it on everyone. Tobin's cousin Hob teaches it.
+  - **The Fieldhand** (utility) puts up scarecrows for them to hit instead of you, and grows brambles where they're trying to walk. Marla Tillwright teaches it.
+- **Enemies come straight at you** instead of drifting off to one side on the way, so your traps and brambles catch what you'd expect.
+- **The end card says what else you used,** for abilities that don't do damage or healing. "Also used: Shortcut 12 times."
 - **The Angler,** the sixteenth class and the fifth engine. Cast hooks an enemy and drags it to you, or drags you to it if it's a boss. It makes mana from company: 4 for everyone who gets next to you, and 4 again for everyone you reel in. The Fisher teaches it at the Guild Hall, once you've cleared the Sallow Fen and caught 45 fish.
 - **The Warrior's a front-line fighter now.** Iron Strike is gone. Payback hits harder for every hit you've taken since the last one, Cleave gives mana back for everyone it hits, and the new Outnumbered talent means a crowd around you hurts less. The mana when you're hurt stays.
 - **The Paladin has the Guard.** Half of what Holy Strike does goes into it, and it piles up.

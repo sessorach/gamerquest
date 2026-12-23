@@ -232,8 +232,8 @@ if (a0 !== 'serve') {
         if (!r || r.over) return '!You are not in a dungeon.'; if (!document.getElementById('modal').hidden) return '!A panel is open.';
         if (idle && !has('idle')) return `!You haven't unlocked Idle yet.${has('auto') ? ' (Auto is what "fight" does.)' : ''}`;
         const abs = g.barAbilities(s, G.stats).filter(Boolean), bar = abs.map(a => a.id);
-        const kind = a => a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.id === 'throw' ? 4 : 3, hand = abs.filter(a => !PT.a.BY_HAND.has(a.shape)).sort((a, b) => kind(a) - kind(b)).map(a => a.id);
-        const byHand = Object.fromEntries(abs.map(a => [a.id, [{ hp: 60 }, a.summon ? {} : { foes: 2 }, { mana: 50 }, {}, {}][kind(a)]]));
+        const kind = a => a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.id === 'throw' ? 4 : a.cooldown ? 3 : 3.5, hand = abs.filter(a => !PT.a.BY_HAND.has(a.shape)).sort((a, b) => kind(a) - kind(b)).map(a => a.id);
+        const byHand = Object.fromEntries(abs.map(a => [a.id, [{ hp: 60 }, a.summon ? {} : { foes: 2 }, { mana: 50 }, {}, {}][Math.floor(kind(a))]]));
         const ids = !idle ? hand : has('autoab') && set.autoAb === 'on' ? PT.a.autoList(s, abs, G.stats.abilities).filter(x => bar.includes(x)) : null;
         const o = !idle ? {} : has('potrules') ? set : { delveStop: set.delveStop }, conds = idle && has('autocond') ? s.autoConds || {} : idle ? {} : byHand, start = r.floor, k0 = r.kills, bag0 = r.bag.length; let n = 0, drank = 0, mana = 0, bad = 0;
         const found = () => { const names = r.bag.slice(bag0).map(it => it.name); return names.length ? ` Gear found: ${names.join(', ')}.` : ''; };

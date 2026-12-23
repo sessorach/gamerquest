@@ -104,7 +104,7 @@ export function computeStats(s) {
     // Uncharted (mana for so many new tiles), the tab, and how often the goose has a go (js/kits.js).
     mapMana: 0, mapTiles: 0, tab: 0, goose: 0,
     // And what an enemy turning up next to you is worth (js/kits2.js).
-    hookMana: 0,
+    hookMana: 0, house: 0, hexbow: 0, brickwork: 0, wallCap: 0, scare: 0, scareEvery: 0,
     range: D.gear.bases[s.equip?.weapon?.base]?.range || 0 }; // a bow's reach for basic attacks
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
@@ -323,7 +323,7 @@ export const shot = (kind, from, to) => R().fx.push({ shot: kind, from: { x: fro
 export const lunge = (who, to) => R().fx.push({ lunge: [Math.sign(to.x - who.x), Math.sign(to.y - who.y)], who: who === R().p ? null : who, t0: 0, beat: R().beat });
 // A ring spreading out from a tile (explosions, shouts), or a beam along a line.
 export const ring = (at, radius, color) => R().fx.push({ ring: radius, at: { x: at.x, y: at.y }, color, t0: 0, beat: R().beat });
-const beam = (from, to, color) => R().fx.push({ beam: color, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t0: 0, beat: R().beat });
+export const beam = (from, to, color) => R().fx.push({ beam: color, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t0: 0, beat: R().beat });
 
 // Mana gained during one turn is shown once, at the end of the turn, as one number.
 // While an ability goes off, its cost (r.owed) hasn't come out yet. It counts as spent, or what a kill
@@ -360,7 +360,7 @@ function carryPotions(owned, free) {
 
 // Heals are flat numbers, capped at full Health. Heals from abilities (not potions or the stairs) grow with the Priest's passive.
 // Guard gained, with any talent that adds to it.
-const guardOf = n => Math.round(n * (1 + (tal().guardPct || 0)));
+export const guardOf = n => Math.round(n * (1 + (tal().guardPct || 0)));
 export function healAbility(n, who) {
   n = Math.round(n * (1 + G.stats.healing));
   heal(n, true, who);
@@ -383,10 +383,10 @@ export function heal(n, spill = true, who, quiet = false) {
   if (spill && over > 0 && G.stats.overflow) did('healing', pileGuard(over), who);
 }
 // Guard that adds up, where most only tops you up to its own size: as far as the Paladin's Overflow goes. Returns how much of it fitted.
-const guardCap = () => Math.round(G.stats.maxHp * (tal().unbreakable ? 1 : G.stats.overflow));
-function pileGuard(n) {
+export const guardCap = () => Math.round(G.stats.maxHp * (tal().unbreakable ? 1 : Math.max(G.stats.overflow, G.stats.wallCap)) * (G.run?.keystone ? 2 : 1));
+export function pileGuard(n, quiet) {
   const r = R(), was = r.ward; if (was >= guardCap()) return 0;
-  r.ward = Math.min(guardCap(), was + guardOf(n)); emit(null, `guard ${r.ward}`, '#bfe0ff'); return r.ward - was;
+  r.ward = Math.min(guardCap(), was + guardOf(n)); if (!quiet) emit(null, `guard ${r.ward}`, '#bfe0ff'); return r.ward - was;
 }
 
 // ---- starting a run and building floors ----
@@ -642,7 +642,7 @@ export function newFloor() {
   r.altar = null;
   if (D.boons && !r.shrine && Math.random() < D.boons.chance) { const p = free();
     if (p) { const ids = Object.keys(D.boons.boons).sort(() => Math.random() - 0.5).slice(0, D.boons.offer); r.altar = { ...p, offer: ids }; } }
-  K.gooseFinds();
+  K.gooseFinds(); K2.newFloor();
   updateFov();
   if (tal().scout && r.stairs) { r.seen[at(r.stairs.x, r.stairs.y)] = 1; log('You know where the stairs are.'); }
   r.sense = !!tal().treasureSense;
@@ -958,7 +958,7 @@ function talk(npc) {
 function basicAttack(m) {
   R().using = 'attack';
   lunge(R().p, m);
-  strike(m, 1, null, {}, true);
+  strike(m, 1, null, {}, true); K2.acted();
 }
 
 // With a bow, your basic attack is a shot: anyone a shot could reach, nearest first.
@@ -967,7 +967,7 @@ export function shootAt(m) {
   if (!bowTargets().includes(m)) return false;
   R().using = 'attack';
   shot('arrow', R().p, m);
-  strike(m, 1, null, {}, true);
+  strike(m, 1, null, {}, true); K2.acted();
   return endTurn();
 }
 
@@ -1034,6 +1034,12 @@ export const avgWeapon = st => (st.dmg[0] + st.dmg[1]) / 2 + (st.offDmg ? D.gear
 // A weapon hit while dual wielding is two hits, main hand then off hand; the
 // second only lands if the first left the monster standing. Spells are one hit.
 export function strike(m, power, fixed, fx = {}, lungeOff = false) {
+  const hit = strikeAll(m, power, fixed, fx, lungeOff), r = R();
+  if (r.stray) K2.stray(m, power, fixed, fx);
+  if (r.twin && !fx.again && !r.over && r.monsters.includes(m)) { r.beat++; strikeAll(m, power, fixed, { ...fx, again: true, jumped: true, mult: (fx.mult || 1) * 0.5 }); } // the Hexbow's Twin String
+  return hit;
+}
+function strikeAll(m, power, fixed, fx, lungeOff) {
   if (fixed || !G.stats.offDmg) return strikeOnce(m, power, fixed, fx);
   const hit = strikeOnce(m, power, null, { ...fx, hand: 'main' });
   if (m.hp <= 0 || !R().monsters.includes(m)) return hit;
@@ -1063,9 +1069,10 @@ function strikeOnce(m, power, fixed, fx = {}) {
   const r = R();
   if (m.def.dodge && chance(m.def.dodge)) { log(`${The(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
   // The Mage's Spellblade (a talent, or carried by the Emberwood Staff): weapon hits count as spells.
-  const blade = !!(tal().spellblade || G.stats.spellblade), spell = !!fixed || blade;
+  const blade = !!(tal().spellblade || G.stats.spellblade), weapon = fixed && !G.stats.hexbow ? 0 : rollWeapon(G.stats, fx.hand);
+  const mix = K2.mixed(weapon, fx.hand === 'off'), spell = !!fixed || blade || !!mix?.spell; // the Hexbow: whichever's bigger, and some of the other
   // fx.extra: flat damage on top (Shield Slam's spent Guard).
-  let d = (fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) : Math.round(rollWeapon(G.stats, fx.hand) * power) + (blade ? G.stats.spellAll : 0) + Math.round((G.stats.armorHit || 0) * G.stats.armor)) + (fx.extra || 0);
+  let d = (fixed ? rint(fixed[0], fixed[1]) + (fx.bonus || 0) + (mix && fx.ability && fx.bonus >= G.stats.spellAll ? Math.round((mix.d - G.stats.spellAll) * (fx.share || 1)) : 0) : Math.round((mix ? mix.d : weapon) * power) + (blade && !mix?.spell ? G.stats.spellAll : 0) + Math.round((G.stats.armorHit || 0) * G.stats.armor)) + (fx.extra || 0);
   if (spell && G.stats.spellPct) d = Math.round(d * (1 + G.stats.spellPct));
   // The Warrior's Berserker: harder hits the more Health you're missing.
   if (tal().berserk) d = Math.round(d * (1 + tal().berserk * Math.max(0, 1 - r.hp / G.stats.maxHp)));
@@ -1075,9 +1082,10 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (m.mark) d = Math.round(d * (1 + m.mark.pct / 100));
   if (r.spree) d = Math.round(d * (1 + r.spree.pct / 100));
   // The Guild Hall's classes: High Ground, Finished Map, Last Orders (softer), Bar Fight, and the goose's Bad Influence and Deeply Offended.
-  const kit = (r.terrain && tal().highGround || 0) + (r.finished && tal().finishedMap || 0) - (r.wobble ? r.wobble.soft / 100 : 0) + (tal().barFight && K.tabOwed() >= 1 ? tal().barFight : 0) + (m.goosed > 0 ? tal().busyPct || 0 : tal().offended || 0) + (tal().barrel && beside() >= 3 ? tal().barrel : 0);
+  const kit = (r.terrain && tal().highGround || 0) + (r.finished && tal().finishedMap || 0) - (r.wobble ? r.wobble.soft / 100 : 0) + (tal().barFight && K.tabOwed() >= 1 ? tal().barFight : 0) + (m.goosed > 0 ? tal().busyPct || 0 : tal().offended || 0) + K2.harder(m);
   if (kit) d = Math.round(d * (1 + kit));
-  if (fx.mult) d = Math.round(d * fx.mult); // the Esotericist's bonus for a fresh ability
+  if (fx.mult) d = Math.round(d * fx.mult); // the Esotericist's bonus for a fresh ability, and a jump's share
+  if (!fx.jumped) d *= K2.lucky7();
   // The Ranger's Steady Aim: harder hits on anything far off (and softer ones back, in monsterAttack).
   const far = cheb(m, r.p) >= FAR;
   if (far && G.stats.farPct) d = Math.round(d * (1 + G.stats.farPct));
@@ -1089,9 +1097,11 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (G.stats.duelPct && beside() <= 1) d = Math.round(d * (1 + G.stats.duelPct));
   m.lastSpell = spell;
   let crit = chance(G.stats.crit);
+  if (fx.sureCrit) crit = true; // Loaded Dice
   if (r.sureCrit) { crit = true; r.sureCrit = false; } // Assassin: the first hit after a Shadowstep
   if (far && tal().deadeye && (r.farHits = (r.farHits || 0) + 1) % 3 === 0) crit = true; // Deadeye: every third far hit
   if (crit) d = Math.round(d * D.tuning.critMult * (1 + (G.stats.critDmg || 0)));
+  m.lastCrit = crit; if (crit) K2.critted(m, fx);
   if (crit) gainMana(G.stats.critMana, 'Critical hits'); // the Rogue's other half: a critical hit pays, from any distance
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
   if (m.root && G.stats.rootedPct) d = Math.round(d * (1 + G.stats.rootedPct)); // the Druid's Creeping Roots, and a few uniques
@@ -1276,7 +1286,7 @@ function kill(m) {
     if (r.delve) (r.delve.bosses ||= []).push([depthOf(r), The(m), Math.max(1, Math.round(100 * r.hp / G.stats.maxHp))]); // for the end card
     r.bossName = the(m); r.bossBurning = !!(m.burn || m.burnedDown);
     r.bossSpell = !!m.lastSpell;
-    r.bossRooted = !!m.root; r.bossMarked = !!m.mark?.map; r.bossPaid = K.tabOwed() < 1;
+    r.bossRooted = !!m.root; r.bossCrit = !!m.lastCrit; r.bossBy = r.using; r.bossMarked = !!m.mark?.map; r.bossPaid = K.tabOwed() < 1;
     // How the newer classes' trials check the boss's last moment.
     r.bossClose = cheb(m, r.p) <= 1; r.bossFar = cheb(m, r.p) >= 3; r.bossGuarded = r.ward > 0; r.bossAllies = (r.allies || []).length;
     // Never on top of a shrine: Enter there means pray, and Idle would stand praying instead of going home.
@@ -1468,6 +1478,9 @@ export function autoAbilityPick(ids, conds = {}) {
     // Blood Price: pay Health only in a fight, never below half, and never for a heal
     // (paying Health to get it back would go round forever).
     if (r.mana < costOf(a) && (a.heal || !foes.length || r.hp - Math.ceil(a.mana - r.mana) * (tal().bloodPrice || 0) < st.maxHp / 2)) continue;
+    if (a.kit) { const o = K2.auto(a, { beside, targets: targetsFor, blast }); if (o) return { a, ...o }; continue; }
+    if (a.perMana && !foes.some(big1) && r.mana < st.maxMana * 0.85) continue; // Loose Everything's for something big, or for mana you've nowhere to put
+    if (a.jump > 2 && foes.length < 2 && list.some(b => b !== a && b.shape === 'line' && ready(b))) continue; // and Ricochet wants somebody to bounce off
     switch (a.shape) {
       case 'line': case 'ball': case 'step': {
         // A root on its own (Entangle) holds back the second enemy coming, never the nearest: that one you fight.
@@ -1536,7 +1549,7 @@ export function autoAbilityPick(ids, conds = {}) {
 // (a direction then picks the nearest target that way).
 // Whether you can pay for an ability now: in mana, or with Blood Price in Health for what you're short.
 // What an ability costs right now: nothing under the Esotericist's Reprise.
-export const costOf = a => (R().reprise > 0 && a.id !== 'reprise') || onDraft(a) || (a.hook && R().biting) ? 0 : a.mana;
+export const costOf = a => (R().reprise > 0 && a.id !== 'reprise') || onDraft(a) || K2.free(a) ? 0 : a.all ? Math.max(a.mana, Math.min(a.all, Math.floor(R().mana))) : a.mana; // (Loose Everything takes whatever you've got)
 // The Cartographer's First Draft: the first couple of abilities you use on a floor are free.
 const onDraft = a => a.mana > 0 && (tal().firstFree || 0) > (R().once?.draft || 0);
 // The Apothecary's Field Brew and Quick Draught: so many uses a floor (Steady Pour makes it two).
@@ -1589,7 +1602,7 @@ export const trapAt = (x, y) => (R().traps || []).find(t => t.x === x && t.y ===
 // A monster stepping onto one of your Snare Traps.
 export function sprung(m) {
   const r = R(), t = trapAt(m.x, m.y);
-  if (!t) return false;
+  if (!t) return r.zones?.length ? K2.tread(m) : false; // the Fieldhand's brambles
   r.traps.splice(r.traps.indexOf(t), 1);
   r.beat++;
   log(`${The(m)} steps in your trap.`, 'good');
@@ -1618,7 +1631,7 @@ function castAbility(a, dir) {
     did('uses', 1, a.id); drink(a.quaff); log(`You knock back ${an(D.items.consumables[a.quaff].name)} without missing a step.`, 'good'); updateFov(); return true; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   // The Esotericist's Reprise: this one's free, and doesn't go on cooldown.
-  const free = r.reprise > 0 && a.id !== 'reprise', draft = !free && onDraft(a), cost = costOf(a);
+  const free = r.reprise > 0 && a.id !== 'reprise', draft = !free && onDraft(a), gratis = !free && !draft && K2.free(a), cost = costOf(a);
   // The Warrior's Blood Price: Health for the mana you're short.
   const short = Math.max(0, Math.ceil(cost - r.mana)), blood = short * (tal().bloodPrice || 0);
   // Mana Shield and the like: using it again lowers it, for free.
@@ -1626,9 +1639,12 @@ function castAbility(a, dir) {
   if (!affordable(a)) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
   const fresh = isFresh(a);
   r.owed = cost;
-  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, pile: a.pile, drain: a.drain, root: a.root, unaware: a.unaware, ignoreArmor: a.ignoreArmor, bonus: G.stats.spellAll, ability: true }, kills0 = r.kills;
+  const fx = { stun: a.stun, burn: a.burn, guard: a.guard, pile: a.pile, drain: a.drain, root: a.root, unaware: a.unaware, ignoreArmor: a.ignoreArmor, sureCrit: a.sureCrit, bonus: G.stats.spellAll, ability: true }, kills0 = r.kills;
   // Works with your weapon damage or your spell power, whichever's bigger. On spell power it's a spell.
-  if (a.either && asSpell(G.stats)) { fx.bonus = Math.round(G.stats.spellAll * a.power); a = { ...a, power: 0, damage: [0, 0] }; }
+  if (a.tails && chance(0.5)) { a = { ...a, power: a.tails / 100 }; emit(null, 'tails', '#c8c0b0'); } else if (a.tails) emit(null, 'heads', '#e0a83a'); // Double or Nothing
+  if (a.perMana) a = { ...a, power: a.perMana / 100 * (cost || Math.max(a.mana, Math.min(a.all, Math.floor(r.mana)))) };
+  if (a.brickPct) fx.extra = Math.round(r.ward * a.brickPct / 100);
+  if (a.either && asSpell(G.stats) && !G.stats.hexbow) { fx.bonus = Math.round(G.stats.spellAll * a.power); a = { ...a, power: 0, damage: [0, 0] }; }
   // The Esotericist: Novelty and The Unrepeated make a fresh ability hit harder; Recollection and Forgotten Rite build up.
   if (fresh && (tal().freshPct || tal().unrepeated)) fx.mult = 1 + (tal().freshPct || 0) + (tal().unrepeated ? 0.2 : 0);
   if (a.recall) fx.bonus += Math.min(a.recall.max, (r.turn || 0) - (r.lastUse?.[a.id] ?? -999));
@@ -1637,7 +1653,8 @@ function castAbility(a, dir) {
   if (tal().bleed && (a.id === 'backstab' || a.id === 'fan')) fx.bleed = tal().bleed;
   const [dx, dy] = Array.isArray(dir) ? dir : [0, 0];
   let done = false, executed = false;
-  if (a.shape === 'self') {
+  if (a.kit) { if (!K2.use(a, { aim, dx, dy, fx, blast: a.shape === 'ball' && aim ? blast(a, aim) : null })) return false; done = true; }
+  else if (a.shape === 'self') {
     if (a.trap && trapAt(r.p.x, r.p.y)) { log("There's already a trap here."); return false; }
     if (a.army && !corpsesFor({ range: D.tuning.viewRadius }).some(roomAt)) { log('No corpses in sight to raise.'); return false; }
     if (a.survey && !K.survey(a)) return false;
@@ -1850,6 +1867,7 @@ function castAbility(a, dir) {
       for (let i = 0; i < n && r.monsters.includes(target); i++) { if (i) { r.beat++; shot(a.anim || 'magic', r.p, target); } strike(target, a.power, a.damage, fx); }
       if (a.mark && target.hp > 0) markIt(target, a.mark, true); // Here Be Monsters
       if (a.thrown) K.thrownAt(target);
+      if (a.jump) K2.bounce(a, target, fx);
     }
     done = true;
   }
@@ -1871,6 +1889,7 @@ function castAbility(a, dir) {
   // this floor's, and when (Recollection).
   if (!a.forget) { r.recent = [...(r.recent || []), a.id].slice(-3); }
   did('uses', 1, a.id);
+  K2.acted(a, gratis);
   if (r.lastAbility === a.id) r.repeated = true;
   r.lastAbility = a.id;
   if (!(r.floorUsed ||= []).includes(a.id)) r.floorUsed.push(a.id);
@@ -2042,7 +2061,7 @@ function endTurn() {
   }
   K.potTurn();
   alliesAct();
-  if (!r.arena?.won) { K.gooseTurn(); monstersAct(); K.gooseFollow(); K2.onTheHook(); }
+  if (!r.arena?.won) { K2.myTurn(); K.gooseTurn(); monstersAct(); K.gooseFollow(); K2.pokes(); K2.turnDone(); }
   r.moved = false;
   for (const al of r.allies || []) if (al.fly) perch(al); // over whatever it's on, wherever that's got to
   if (r.arena && !r.over) { if (r.arena.won) { endRun('victory'); return true; } showTick(); if (r.over) return true; }
@@ -2072,7 +2091,11 @@ const TRIALS = [
   ['bossMarked', r => r.bossMarked, b => `${b} wasn't on your map at the end. Hit it with Here Be Monsters first`], ['bossPaid', r => r.bossPaid, () => 'you still had a tab at the end'],
   ['bossThrown', r => r.bossThrown, b => `you never threw the goose at ${b}`], ['gooseTurns', (r, n) => (r.gooseTurns || 0) >= n, (b, r, n) => `your goose wasted ${r.gooseTurns || 0} of ${n} turns`],
   ['mapAll', r => !r.unmapped, () => 'you left a floor before you\'d mapped it'],
-  ['dragged', (r, n) => (r.dragged || 0) >= n, (b, r, n) => `you only dragged in ${r.dragged || 0} of ${n}`], ['bossHooked', r => r.bossHooked, b => `you never got a hook in ${b}`]];
+  ['dragged', (r, n) => (r.dragged || 0) >= n, (b, r, n) => `you only dragged in ${r.dragged || 0} of ${n}`], ['bossHooked', r => r.bossHooked, b => `you never got a hook in ${b}`],
+  ['onHouse', (r, n) => (r.onHouse || 0) >= n, (b, r, n) => `only ${r.onHouse || 0} of ${n} were on the house`], ['bossCrit', r => r.bossCrit, b => `it wasn't a critical hit that finished off ${b}`],
+  ['jumps', (r, n) => (r.jumps || 0) >= n, (b, r, n) => `only ${r.jumps || 0} of ${n} arrows jumped`], ['soaks', (r, n) => (r.soaks || 0) >= n, (b, r, n) => `your Guard took ${r.soaks || 0} of ${n} hits`],
+  ['bossBy', (r, id) => r.bossBy === id, (b, r, id) => `${b} wasn't finished off with ${Object.values(D.classes).flatMap(c => c.abilities).find(a => a.id === id)?.name || 'the right thing'}`],
+  ['strawHits', (r, n) => (r.strawHits || 0) >= n, (b, r, n) => `your scarecrows took ${r.strawHits || 0} of ${n} hits`], ['bossStraw', r => r.bossStraw, b => `${b} never went for a scarecrow`]];
 export function trialMiss(r, q) {
   const t = TRIALS.find(([k, met]) => q.goal[k] && !met(r, q.goal[k]));
   return t ? t[2](r.bossName || 'the boss', r, q.goal[t[0]]) : '';
@@ -2087,6 +2110,7 @@ export function root(m, n) {
   log(`${The(m)} is Rooted.`);
 }
 let allyIds = 0;
+export function newAlly(o) { const r = R(), al = { uid: ++allyIds, ...o }; (r.allies ||= []).push(al); return al; }
 // Summon an ally (a.summon) next to you. Its Health and bite are a monster of
 // that kind at the floor's level (or your level in the class, if that's higher),
 // times the summon's multipliers. A class you picked up late still calls
@@ -2174,6 +2198,7 @@ function alliesAct() {
 // One thing a summon does. True if all it did was move.
 function allyStep(al) {
   const r = R();
+  if (al.still) { for (const m of r.monsters) if (m.awake && cheb(m, al) <= al.pull) m.taunt = al.uid; return false; } // a scarecrow only stands there
   // The treant goes on drawing them in for as long as it stands there, not only when it comes up.
   if (al.pull) for (const m of r.monsters) if (m.awake && cheb(m, al) <= al.pull) m.taunt = al.uid;
   const near = r.monsters.filter(m => cheb(m, al) <= 1).sort((m, n) => (n.taunt === al.uid) - (m.taunt === al.uid) || m.hp - n.hp);
@@ -2210,7 +2235,7 @@ function allyHurt(m, al, dmg, shot) {
   const r = R();
   did('stopped', Math.min(dmg, al.hp), al.name);
   al.hp -= dmg;
-  emit(al, `-${dmg}`, '#ff5a4a', 'hit');
+  emit(al, `-${dmg}`, '#ff5a4a', 'hit'); K2.allyHitBy(m, al, al.hp <= 0);
   if (al.hp <= 0) { r.allies.splice(r.allies.indexOf(al), 1); log(`${The(m)} ${shot ? 'shoots' : 'kills'} your ${al.name}.`, 'bad'); allyGone(al); }
 }
 // The Druid's Regrowth: a share of your max Health every turn, twice as much with company (Good Company). It's too little to say so
@@ -2335,10 +2360,12 @@ function monstersAct() {
     for (let step = 0; step < (m.def.swift ? 2 : 1); step++) {
       if (step && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= 1) break;
       d ||= distMap();
-      let best = null, bestD = d[at(m.x, m.y)];
+      // The straightest of the shortest ways, so it comes through your brambles and traps, and doesn't wander off to one side.
+      let best = null, bestD = d[at(m.x, m.y)], bestF = 0;
       for (const [dx, dy] of DIRS) {
-        const x = m.x + dx, y = m.y + dy, v = d[at(x, y)];
-        if (free(x, y) && v >= 0 && (bestD < 0 || v < bestD)) { best = [x, y]; bestD = v; }
+        const x = m.x + dx, y = m.y + dy, v = d[at(x, y)]; if (!(v >= 0) || (bestD >= 0 && v > bestD) || !free(x, y)) continue;
+        const f = (x - r.p.x) ** 2 + (y - r.p.y) ** 2;
+        if (bestD < 0 || v < bestD || (best && f < bestF)) { best = [x, y]; bestD = v; bestF = f; }
       }
       if (!best) break;
       [m.x, m.y] = best; occ[at(m.x, m.y)] = 1;
@@ -2362,6 +2389,7 @@ export function monsterAttack(m, shot = false, o = {}) {
     if (G.stats.dodgeCrit) r.sureCrit = true;
     if (!shot && G.stats.riposte) hurt(m, G.stats.riposte, '#e8e0d0', from('riposte')); // a unique's riposte
     return; }
+  if (!o.sure && K2.misses(m, noun)) return; // The House Always Wins
   // The Paladin's Divine Shield: nothing gets through.
   if (r.divine) { emit(null, 'shielded', '#ffe680'); log(`${The(m)}'s ${noun} can't touch you.`, 'good'); return; }
   // The Paladin's Retribution: while the Aura's up, a hit up close costs the attacker.
@@ -2382,10 +2410,10 @@ export function monsterAttack(m, shot = false, o = {}) {
   if (r.brace) { dmg = Math.max(1, Math.round(dmg * r.brace.mult)); gainMana(r.brace.mana, 'Getting hit'); }
   if (r.ward) {
     const soak = Math.min(r.ward, dmg);
-    r.ward -= soak; dmg -= soak; did('stopped', soak, 'Guard');
+    r.ward -= K2.soaked(m, soak, shot); dmg -= soak; did('stopped', soak, 'Guard');
     emit(null, `guarded ${soak}`, '#bfe0ff');
     // A hit your Guard soaks still counts as a hit for the Warrior's mana.
-    if (!dmg) { hitMana(); log(`Your Guard soaks up ${the(m)}'s hit.`, 'good'); aura(); return; }
+    if (!dmg) { hitMana(); log(`Your Guard soaks up ${the(m)}'s hit.`, 'good'); aura(); K2.afterHit(); return; }
   }
   // Mana Shield: mana soaks the hit first, 1 mana for every 'per' damage.
   const msPer = r.mshield?.per;
@@ -2400,13 +2428,14 @@ export function monsterAttack(m, shot = false, o = {}) {
   const whole = dmg; dmg = K.onTheTab(dmg, D.monsters[m.id]?.name || m.def.name);
   const tabbed = whole - dmg; if (tabbed && !dmg) emit(null, `${tabbed} on the tab`, '#e0a860'); // the chip and your Health bar show the usual half
   if (!dmg) { log(`${The(m)} ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][1] : 'hits'} you for ${whole}, and it all goes on the tab.`, 'bad'); hitMana(); aura(); return; }
-  r.hp -= dmg; did('stopped', dmg, 'You'); did('hurt', dmg, D.monsters[m.id]?.name || m.def.name);
+  r.hp -= dmg; K2.lostHealth(dmg); did('stopped', dmg, 'You'); did('hurt', dmg, D.monsters[m.id]?.name || m.def.name);
   if (r.arena) (r.arena.took ||= []).push([r.arena.turns, m.def.elite ? m.def.name : D.monsters[m.id]?.name || m.def.name, dmg]); // for the end card
   // The Fen's dead curse you when they get through to your Health: healing does less for a while. Guard keeps it off.
   if (m.def.curse && r.hp > 0) { if (!r.curse) { log(`${The(m)}'s ${shot ? 'bolt' : 'touch'} curses you. Your healing won't do as much for a while.`, 'bad'); emit(null, 'cursed', '#b070d0'); } r.curse = { turns: m.def.curse + 1 }; }
   // The Warrior's Last Stand: once a floor, a killing hit leaves you on 1 Health.
   if (tal().braceStand && r.hp < 1 && !r.once?.laststand) { r.hp = 1; (r.once ||= {}).laststand = 1; log('Last Stand: you stay on your feet with 1 Health.', 'big'); emit(null, 'Last Stand', '#e0a83a'); }
   if (r.hp < 1 && G.stats.lastFeet > (r.once?.feet || 0)) { r.hp = 1; (r.once ||= {}).feet = (r.once.feet || 0) + 1; log("That should have finished you, but you're still on your feet.", 'big'); emit(null, 'still standing', '#e0a83a'); }
+  if (r.hp < 1 && !(r.guardian || tal().miracle && !r.miracle)) K2.saved();
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true;
   r.minHp = Math.min(r.minHp ?? r.hp, Math.max(0, r.hp)); // for the run's summary
   // Elite powers that act on a hit.
@@ -2416,7 +2445,7 @@ export function monsterAttack(m, shot = false, o = {}) {
   // Martyr, once a turn: paying out on every hit, it was worth the most to whoever had the most enemies on them.
   if (G.stats.wardOnHurt && !r.ward && r.hp > 0 && r.martyrT !== r.turn) { r.martyrT = r.turn; r.ward = guardOf(G.stats.wardOnHurt); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   hitMana();
-  aura();
+  aura(); K2.afterHit();
   if (!shot && tal().retaliate && r.hp > 0) hurt(m, tal().retaliate, '#e8e0d0', 'Retaliate'); // Retaliate
   if (!shot && tal().burnOnHurt) ignite(m, { dmg: tal().burnOnHurt, turns: 3 }); // Heat Shield
   log(`${o.hits || `${The(m)} ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][1] : 'hits'} you`} for ${dmg}${tabbed ? `, and ${tabbed} more on the tab` : ''}.`, 'bad');

@@ -1985,6 +1985,10 @@ function abilityNumbers(a, st) {
     const L = summonLevel(a), m = monsterAt(a.summon.id, L), add = summonSpell(a.summon.fly, st), more = summonMore(st);
     out.push(`${a.summon.name}: ${a.summon.fly ? 'pecks' : `${Math.round(m.hp * a.summon.hp * more.hp)} Health, bites`} for ${range(m.damage.map(d => Math.max(1, Math.round(d * a.summon.dmg * more.dmg)) + add))}`);
   }
+  if (a.mortar && st) out.push(`Guard ${Math.round(st.maxHp * a.mortar / 100 * (1 + (st.tal?.guardPct || 0)))}`);
+  if (a.brickPct && G.run?.ward && st) out.push(`+${Math.round(G.run.ward * a.brickPct / 100)} for the Guard you've got`);
+  if (a.downPct && G.run && st) out.push(`Damage ${Math.round(G.run.ward * a.downPct / 100)} right now, with ${G.run.ward} Guard`);
+  if (a.perMana && G.run && st) { const n = Math.max(a.mana, Math.min(a.all, Math.floor(G.run.mana))); out.push(`${n * a.perMana}% right now, for ${n} mana`); }
   if (a.pot && st) out.push(`Heals ${Math.round(potHeal(a.pot, st.maxHp, st) * (1 + st.healing))} a turn`);
   if (a.settle && st) out.push(`Damage: your tab, plus ${bonus} spell power${st.spellPct ? `, +${Math.round(st.spellPct * 100)}% spell damage` : ''}`);
   if (a.id === 'honk' && st) out.push(`The goose nips for ${nipDamage(st)} when it has a go by itself`);
@@ -2478,6 +2482,12 @@ function statusMore(r) {
     r.wobble && `<span class="status blood" title="You hit ${r.wobble.soft}% softer and dodge ${r.wobble.pct}% more often.">Wobbly ${r.wobble.turns - 1}</span>`,
     r.pot && `<span class="status regen">Stew Pot ${r.pot.turns}</span>`,
     r.biting && G.save.bar?.includes('cast') && `<span class="status mind" title="Your next Cast costs nothing.">They're Biting</span>`,
+    r.house && `<span class="status mind" title="Your next ability costs nothing. It waits until you use one.">On the house</span>`,
+    r.streak && `<span class="status mind">Hot Streak ${r.streak.turns - 1}</span>`,
+    r.lucky && `<span class="status blood" title="You hit 25% harder.">Lucky ${r.lucky.turns - 1}</span>`,
+    r.twin && `<span class="status blood">Twin String ${r.twin.turns - 1}</span>`,
+    r.keystone && `<span class="status ward">Keystone ${r.keystone.turns - 1}</span>`,
+    r.buttress && `<span class="status ward">Buttress ${r.buttress.turns - 1}</span>`,
     r.flock && `<span class="status regen">Geese ${r.flock.turns}</span>`,
     tabOwed(r) >= 1 && `<span class="status blood" title="Still to come out of your Health, a bit every turn. It can't kill you.">Tab ${tabOwed(r)}</span>`,
     st0.mapTiles > 0 && !r.map.ring && `<span class="status mind" title="How much of this floor you've seen. ${st0.mapMana} mana for every ${st0.mapTiles} new tiles.">Map ${Math.floor(100 * mapShare(r))}%${r.finished ? ', finished' : ''}</span>`,

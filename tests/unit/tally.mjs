@@ -3,7 +3,7 @@ import { BUILDS, character } from '../../tools/walls.mjs';
 import { idleRun } from '../../tools/idlerun.mjs';
 import * as g from '../../js/game.js';
 import { D } from '../../js/data.js';
-import { tally, idleOnBar, tallyLines, tallyTable } from '../../js/tally.js';
+import { tally, alsoUsed, idleOnBar, tallyLines, tallyTable } from '../../js/tally.js';
 const { G } = g, ok = (n, c, x = '') => console.log(`${c ? 'ok' : 'FAIL'} ${n}${c ? '' : ' ' + x}`), sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
 const known = new Set(['attack', 'You', 'Guard', ...Object.values(D.classes).flatMap(c => c.abilities.map(a => a.id))]);
 for (const [b, dungeon] of [['brawler', 'fen'], ['blaster', 'cinderdeep'], ['nightblade', 'spire'], ['summoner', 'deepvault'], ['scholar', 'deepvault'], ['archer', 'bastion'], ['shield', 'grove']]) {
@@ -16,6 +16,7 @@ for (const [b, dungeon] of [['brawler', 'fen'], ['blaster', 'cinderdeep'], ['nig
 // Damage counted is Health lost: no credit for overkill.
 { const { s } = character('brawler', 'warren', 20, 0); G.save = s; G.stats = g.computeStats(s); G.onEnd = () => {}; g.startRun('warren'); const r = G.run, m = r.monsters.find(m => !m.def.boss); r.did = {}; const hp = m.hp; r.using = 'cleave'; g.hurt(m, 9999); ok('no credit for overkill', r.did.damage.cleave === hp, JSON.stringify(r.did)); r.using = null;
   r.hp = 1; r.curse = null; g.heal(5, true, 'mend'); ok('a heal counts what it healed', r.did.healing.mend === 5); r.hp = G.stats.maxHp; const was = sum(r.did.healing); g.heal(5, false, 'mend'); ok('and nothing when you were full', sum(r.did.healing) === was); }
+ok('what got used without a number to show for it', JSON.stringify(alsoUsed({ uses: { shortcut: 12, cleave: 3, muck: 1 }, damage: { cleave: 9 } }, ['shortcut', 'cleave', 'muck', 'mend', null])) === '[["Shortcut",12],["Muck",1]]'); ok('and how many times', /Also used<\/b> Shortcut 12 times, Muck once/.test(tallyLines({ uses: { shortcut: 12, muck: 1 }, damage: { attack: 9 } }, ['shortcut', 'muck'])));
 ok('what never got used', idleOnBar({ uses: { mend: 2 } }, ['mend', 'cleave', null]).join() === 'Cleave'); ok('nothing to say about a run where nothing happened', tallyLines({}, []) === '' && tally(undefined).length === 0);
 
 // Why something on the bar never got used: Auto counts what kept it from each one, and the usual reason goes after the name.

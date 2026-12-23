@@ -719,6 +719,88 @@
       },
       "pitch": "\"It's all the same, really. Fish, bog witches. You put something out there that they want, and you wait, and then you don't wait. I'll teach you the not waiting part. The waiting you'll have to pick up on your own.\"",
       "news": "The Fisher's giving lessons at the Guild Hall, and not in fishing. Bring your own hook."
+    },
+    "gambler": {
+      "at": "guildhall",
+      "teacher": "Fitch",
+      "needs": [
+        {
+          "clear": "deepvault"
+        },
+        {
+          "count": "gambles",
+          "n": 80,
+          "say": "Buy {n} pieces of gear from the smith without knowing what you'll get"
+        }
+      ],
+      "cost": {
+        "gold": 77777,
+        "relics": 60
+      },
+      "pitch": "\"Eighty times you've paid that smith for something you couldn't see, and you're still going back. I've been looking for somebody like you. The fee's seventy-seven thousand, seven hundred and seventy-seven. No, I won't toss you for it. I'd win.\"",
+      "news": "Fitch has set up a table at the Guild Hall. Word's got round about you and the smith."
+    },
+    "hexbow": {
+      "at": "guildhall",
+      "teacher": "Ilse and Brenna",
+      "needs": [
+        {
+          "clear": "deepvault"
+        },
+        {
+          "classes": [
+            "esotericist",
+            "ranger"
+          ]
+        }
+      ],
+      "cost": {
+        "gold": 60000,
+        "relics": 80,
+        "lenses": 15
+      },
+      "pitch": "\"It was her idea,\" says Ilse. \"It was not,\" says Brenna. \"It works, though.\" They've got a bow on the table between them, and it's humming. \"You've had lessons off both of us,\" says Ilse, \"so you're the only one who'll be able to string it.\"",
+      "news": "Ilse and Brenna have been shut in a room at the Guild Hall all week. Something in there is humming."
+    },
+    "mason": {
+      "at": "guildhall",
+      "teacher": "Hob",
+      "needs": [
+        {
+          "clear": "bastion"
+        },
+        {
+          "building": "kiln"
+        }
+      ],
+      "cost": {
+        "gold": 20000,
+        "steel": 80,
+        "bricks": 30
+      },
+      "pitch": "\"Tobin's my cousin. Lovely with a plank. He thinks wood's the answer to everything, and I've told him, wood's a phase. You've got a kiln, so you're halfway to being sensible. Bring the bricks and I'll show you what they're for.\"",
+      "news": "Tobin's cousin Hob has turned up at the Guild Hall with a hod of bricks and some opinions about wood."
+    },
+    "fieldhand": {
+      "at": "guildhall",
+      "teacher": "Marla Tillwright",
+      "needs": [
+        {
+          "clear": "spire"
+        },
+        {
+          "count": "harvests",
+          "n": 150,
+          "say": "Bring in {n} harvests from your farm, by hand or by Thresher"
+        }
+      ],
+      "cost": {
+        "gold": 35000,
+        "stormglass": 90,
+        "wheat": 60
+      },
+      "pitch": "\"I've seen your rows. They're straight enough. You'd be amazed what won't cross a field if you put a coat on a stick, and that goes for more than birds. Bring me the wheat, for the stuffing, and I'll show you how to stand one up so it stays up.\"",
+      "news": "Marla Tillwright's giving lessons at the Guild Hall, now the weeding's done. She says to bring boots."
     }
   },
   "ingredientChance": 0.1,

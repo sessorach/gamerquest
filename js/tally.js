@@ -22,14 +22,19 @@ function whyNot(m) {
   return { off: "it's not on your Auto list", mana: 'not enough mana', cond: 'waiting on the conditions you set' }[w] || `${abilityName(w.slice(6))} always goes first`;
 }
 
+// What got used and has nothing to show for it in the numbers: a Shortcut, some muck, a scarecrow. [['Shortcut', 12], ...]
+export const alsoUsed = (did, bar) => { const shown = new Set(ROWS.flatMap(([k]) => Object.entries(did?.[k] || {}).filter(([, n]) => n > 0).map(([id]) => id)));
+  return (bar || []).filter(id => id && did?.uses?.[id] > 0 && !shown.has(id) && abilityName(id)).map(id => [abilityName(id), did.uses[id]]); };
+const times = n => n === 1 ? 'once' : n === 2 ? 'twice' : `${n.toLocaleString('en')} times`;
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Short, for the end card: 'Damage: Holy Strike 54%, Fireball 31%, Wolf 4%'. At most 'most' names on a line.
 export function tallyLines(did, bar, most = 5) {
-  const rows = tally(did), idle = idleOnBar(did, bar); if (!rows.length) return '';
-  return `<div class="tally"><h3>What did the work</h3>${rows.map(r => `<p><b>${r.label}</b> ${r.list.slice(0, r.id === 'hurt' ? 3 : most).map(x => `${esc(x.name)} ${x.pct}%`).join(', ')}</p>`).join('')}${idle.length ? `<p><b>Never used</b> ${esc(idle.join(', '))}</p>` : ''}</div>`;
+  const rows = tally(did), idle = idleOnBar(did, bar), also = alsoUsed(did, bar); if (!rows.length) return '';
+  return `<div class="tally"><h3>What did the work</h3>${rows.map(r => `<p><b>${r.label}</b> ${r.list.slice(0, r.id === 'hurt' ? 3 : most).map(x => `${esc(x.name)} ${x.pct}%`).join(', ')}</p>`).join('')}${also.length ? `<p><b>Also used</b> ${also.map(([n, k]) => `${esc(n)} ${times(k)}`).join(', ')}</p>` : ''}${idle.length ? `<p><b>Never used</b> ${esc(idle.join(', '))}</p>` : ''}</div>`;
 }
 // With bars and numbers, for the Training hall.
 export function tallyTable(did, bar) {
-  const idle = idleOnBar(did, bar);
-  return `<div class="tallies">${tally(did).map(r => `<div class="tallybox"><h4>${r.label} <span class="muted">${r.total.toLocaleString('en')}</span></h4>${r.list.map(x => `<div class="tl"><i style="width:${x.pct}%"></i><span>${esc(x.name[0].toUpperCase() + x.name.slice(1))}</span><span class="muted">${x.n.toLocaleString('en')} · ${x.pct}%</span></div>`).join('')}</div>`).join('')}</div>${idle.length ? `<p class="small">Never used: ${esc(idle.join(', '))}.</p>` : ''}`;
+  const idle = idleOnBar(did, bar), also = alsoUsed(did, bar);
+  return `<div class="tallies">${tally(did).map(r => `<div class="tallybox"><h4>${r.label} <span class="muted">${r.total.toLocaleString('en')}</span></h4>${r.list.map(x => `<div class="tl"><i style="width:${x.pct}%"></i><span>${esc(x.name[0].toUpperCase() + x.name.slice(1))}</span><span class="muted">${x.n.toLocaleString('en')} · ${x.pct}%</span></div>`).join('')}</div>`).join('')}</div>${also.length ? `<p class="small">Also used: ${also.map(([n, k]) => `${esc(n)} ${times(k)}`).join(', ')}.</p>` : ''}${idle.length ? `<p class="small">Never used: ${esc(idle.join(', '))}.</p>` : ''}`;
 }
