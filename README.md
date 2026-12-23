@@ -177,6 +177,11 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Grove Guardian earns its mana.** Everything within four tiles goes after it for as long as it's up, where it used to be only whoever was close when you called it, and it hits everything next to it at once.
+  Auto waits for a crowd, or something big, before planting it.
+- **The crow does less of the damage** and the wolf more. It still makes what it's pecking hit you softer, which is what it's for.
+- **Your summons leave the hoods to you.** In the Showground, a wolf could pick the wrong one of the three and get you the knives.
+- **Fixed:** the end card said a heal you never used was "waiting on the conditions you set" when it was really out of mana on the turns you needed it.
 - **The Druid's a summoner now.** It starts with Summon Crow, a bird nothing can hit that makes whatever it's pecking hit you softer, archers first. Then Entangle at 10, Call Wolf at 25 and Thornskin at 40,
   with Grove Guardian from its quest. It heals you a little every turn too, whatever's on your bar. The talents are new, and points you had in the old ones come back to you.
 - **The wolf's quick.** It runs two tiles a turn, so it gets to the fight before it's over.

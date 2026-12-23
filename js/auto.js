@@ -146,7 +146,7 @@ function noteMissed(ids, conds, pick) {
   for (const id of G.save.bar || []) {
     if (!id || r.did.uses?.[id]) continue;
     const a = G.stats.abilities.find(x => x.id === id); if (!a || a.locked) continue;
-    const why = !ids.includes(id) ? 'off' : !affordable(a) ? 'mana' : !autoCondsOk(conds?.[id], foes) ? 'cond' : pick && ids.indexOf(pick.a.id) < ids.indexOf(id) ? `after ${pick.a.id}` : '';
+    const why = !ids.includes(id) ? 'off' : !autoCondsOk(conds?.[id], foes) ? 'cond' : !affordable(a) ? 'mana' : pick && ids.indexOf(pick.a.id) < ids.indexOf(id) ? `after ${pick.a.id}` : '';
     if (why) { const m = ((r.did.missed ||= {})[id] ||= {}); m[why] = (m[why] || 0) + 1; }
   }
 }

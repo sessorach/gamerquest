@@ -1,0 +1,15 @@
+- (call 7, run 0, level 100, Training hall) Druid page: want Call Wolf, Grove Guardian and a passive heal that costs no button; Pack Bond and Two by Two look huge. Would not take Thornskin (3 plus spell power, on a level 100?) or Wild Stride. Read twice: Shared Hide wants a summon that can be hit, so the crow doesn't count, and the wolf is as strong as the floor or my Druid level, whichever is higher.
+- (call 15, run 1, level 100, in town) Two wolves took 60% of the hits and two crows did 43% of the damage. My Paladin was a spectator with a hammer.
+- (call 23, run 3, level 100, in town) Paladin Rogue Ranger, my favourite, made floor 220. With the Druid it was 223 and 235.
+- (call 24, run 4, level 100, in town) Without the Druid the same trio stopped at 220 both times, and the hits went to Guard and me instead of the wolves. Yes, I missed it, mostly the second pair of teeth.
+- (call 31, run 5, level 100, in town) Warrior Priest Druid: floor 205 only. Crows did 57% of the damage and my stick 23%. The Druid carried and it still wasn't enough, the Paladin stuff was much better.
+- (call 34, run 6, level 100, in town) Swapping the Druid for the Ranger in that one: floor 209 against 205. Did not miss it there.
+- (call 42, run 7, level 100, in town) Zoo (Mage, Necromancer, Druid): floor 210. Crows did 57%, wolves 23%, my stick 13%, skeletons 7%. Mage and Necromancer were along for the ride, with Catch Breath for a mana supply.
+- (call 46, run 8, level 100, in town) Esotericist in the Druid slot: floor 215 against 210. Not missed. A caster pair wants a mana engine more than it wants pets.
+- (call 49, run 9, level 100, in town) Pack (Rogue, Esotericist, Druid): 210. Wolves took 59% of the hits, but Litany and Recollection did 59% of the damage and the pets 41%. Potions did 45% of the healing.
+- (call 52, run 10, level 100, in town) Apothecary in that slot: fell on 198 to an Animated Armor, against 210 with the Druid. Missed it that time.
+- (call 56, run 10, level 100, The Showground) Showground with Paladin, Rogue, Druid, my best (floor 235). Patron first: I think the wolves will help with his crowd.
+- (call 59, run 11, level 100, The Patron, and Everyone Else) Two wolves walked up and started on the Patron while I stood at the back doing nothing. 2430 to 2094 without me lifting a finger.
+- (call 70, run 11, level 100, The Patron, and Everyone Else) The hood trick: followed him to the middle of it, one Holy Strike, everybody cheered. Grove Guardian has 1262 Health, five times mine. That is a lovely big tree.
+- (call 73, run 11, level 100, The Patron, and Everyone Else) Patron: 287 of 2430 left and three calls to go, so I'm walking out. The pets got him there, I mostly stepped off lit floor.
+- (call 75, run 11, level 100, The Marshal's Last Parade) Marshal was my pick for the fight pets would not help. Wrong: they took him from 350 to 110 while I stood still.

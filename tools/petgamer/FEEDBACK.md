@@ -30,6 +30,28 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
 
+## The new Druid
+
+One game at level 45, where it was all he had besides the usual three, and one at level 100 with everything (2026-12-23). 21 runs, seven mixes, most of them again without the Druid. Every remark is
+in [playthroughs/druid](playthroughs/druid/remarks).
+
+| What he said | Verdict | What came of it |
+|---|---|---|
+| Warrior, Priest, Druid cleared Cinderdeep first try at level 45. With the Mage in its place he fell on floor 19. "Yes, I missed it, mostly the wolf" | Nothing | It took him six tries in both his old games. |
+| Floor 235 with Paladin, Rogue and Druid, a record, against 220 twice with the Ranger. "I'd take it now" | Nothing | |
+| "Right now two unhittable birds are the build." Crows did 39 to 57% of the damage at level 100 | Fix, done | A crow does three tenths of a crow's damage, down from half. On the bots that puts the wolf in front of it, and costs about a level. |
+| "Make Grove Guardian matter more." It did 1% of the damage the one time he saw its share | Fix, done | Auto was planting it as soon as anything came into view, and it only drew in what was close at that moment, so it was next to an enemy one turn in thirty. It draws them in the whole time now, hits everything next to it, and Auto waits for a crowd. |
+| "Briars improves Thornskin, which I cannot have until Druid 40, so at 29 it is a dead talent" | Fix, done | It's swapped places with Calloused, two tiers down. |
+| "As strong as the floor monsters OR my Druid level, so which number do I watch." Both games had to read it twice | Fix, done | Reworded. So is Shared Hide, which made him work out that a crow doesn't count. |
+| "Mend was never used, waiting on the conditions you set", on a run where he'd been down to 61% and it was set to go under 75% | Fix, done | It gave the commonest reason, and a heal is waiting for low Health most of the time. Now it says what stopped it on the turns it was wanted. |
+| Two wolves and two crows in the Fence's and the Patron's hood trick | Fix, done | He got away with it, but a summon could hit the wrong hood for you, and you took the knives. They stand back while you choose. |
+| Mage, Priest, Druid never cleared Cinderdeep in five tries. "It has no front line and runs on potions" | On purpose | Nothing in it makes mana, and the wolf's alone up front. The Ability bar tab warns about the mana. |
+| "Give the Druid some mana back when its summons kill" | Ignore | Making mana is for the Warrior, the Rogue and the Esotericist. |
+| Wild Heart's +1 spell power "looks too small to bother with" | Ignore | At his level all three ranks are about 13% more for a caster. |
+| Thornskin: "3 plus spell power looks tiny". He never played it | Watch | |
+| "The crow sits on my shoulder between fights and the wolf walks down the stairs with me, still hurt at 31 of 80. I liked that they come along" | Nothing | |
+| "Grove Guardian has 1262 Health, five times mine. That is a lovely big tree" | Nothing | |
+
 ## The Delve
 
 Four games at once on the first version (levels 53, 73, 89 and 100, 44 trips, 19 sets of classes), every remark in [playthroughs/delve](playthroughs/delve/remarks).
@@ -112,17 +134,17 @@ Four games' worth of laps, 20 sets he'd never tried, next to every one of the 16
 
 | Class | What Biscuit made of it | Bots | What came of it |
 |---|---|---|---|
-| Esotericist | "Fresh Mind paid for everything, never dry." In both of his favorite surprises | +2.9 | Left alone. |
-| Mage | Does the hitting, as long as somebody makes the mana | +2.2 | Left alone. |
-| Apothecary | "Mostly a passive for potions," then in the deepest of his new mixes | +2.1 | Left alone. Much better than it looks. |
-| Warrior | "The glue." Makes the mana and the Guard | +1.8 | Left alone. |
-| Pyromancer | "Along for the ride," until there was a Warrior: "Fireball 25 percent the moment a Warrior was there to make mana" | 0.0 | Left alone. It wants an engine next to it, and the Ability bar tab says so now. |
-| Rogue | "Did the work." His strongest at level 100, for mana from crits | -0.2 | Left alone. |
-| Ranger | Carried two mixes, "dead weight" in a third | -1.3 | Left alone. |
-| Priest | "A fine supporting act" | -1.4 | Left alone. |
-| Necromancer | Skeletons take a quarter to half of the hits, "which is the Necromancer's real job" | -1.6 | Left alone. |
+| Esotericist | "Fresh Mind paid for everything, never dry." In both of his favorite surprises | +3.5 | Left alone. |
+| Mage | Does the hitting, as long as somebody makes the mana | +0.9 | Left alone. |
+| Apothecary | "Mostly a passive for potions," then in the deepest of his new mixes | +1.4 | Left alone. Much better than it looks. |
+| Warrior | "The glue." Makes the mana and the Guard | +1.5 | Left alone. |
+| Pyromancer | "Along for the ride," until there was a Warrior: "Fireball 25 percent the moment a Warrior was there to make mana" | -0.8 | Left alone. It wants an engine next to it, and the Ability bar tab says so now. |
+| Rogue | "Did the work." His strongest at level 100, for mana from crits | +0.2 | Left alone. |
+| Ranger | Carried two mixes, "dead weight" in a third | -2.3 | Left alone. |
+| Priest | "A fine supporting act" | -1.9 | Left alone. |
+| Necromancer | Skeletons take a quarter to half of the hits, "which is the Necromancer's real job" | -0.8 | Left alone. |
 | Paladin | Top of his list in three games out of four. "Far stronger than the others" | -1.8 | **Left alone.** The bots don't see it, even with the same mix that got him to 210, where they put it four levels up on Warrior, Mage and Priest. That's a good set, not a broken class. Watch it. |
-| Druid | "The wolf is fine but nothing heals." "3 percent of the damage but soaked a quarter of the hits." Bottom or near it in three games | -2.7 | **Changed.** It's a summoner now: a crow, a quick wolf and the treant, and it heals you a little every turn. The bots get two levels deeper with it. He hasn't played this one yet. |
+| Druid | "The wolf is fine but nothing heals." "3 percent of the damage but soaked a quarter of the hits." Bottom or near it in three games | +0.2 | **Changed.** It's a summoner now: a crow, a quick wolf and the treant, and it heals you a little every turn. "I'd take it now." What he said about the new one is [above](#the-new-druid). |
 
 - **What decides it is mana and healing, not the class.** Every mix of his that fell well short was missing one or the other, and one cheap button (Bandage, Catch Breath) usually fixed it. "The Adventurer button was the healer."
 - **His pairs:** Litany and Mend. Skeletons and a Rogue. Fireball and a Warrior. Caustic and Cinderlash. The bots' best pair by some way is Priest and Esotericist.

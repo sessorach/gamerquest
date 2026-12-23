@@ -1449,7 +1449,9 @@ export function autoAbilityPick(ids, conds = {}) {
       case 'self':
         if (a.heal) { if (r.hp <= st.maxHp - a.heal) return { a }; }
         else if (a.manaGain) { if (r.mana <= st.maxMana - a.manaGain) return { a }; }
-        else if (a.summon) { if (foes.length && !(r.allies || []).some(x => x.from === a.id)) return { a }; }
+        else if (a.summon) { // the slow one waits until there's a crowd close enough for it to draw in, or something big
+          const close = a.summon.slow ? near(a.summon.taunt) : foes;
+          if (close.length && (!a.summon.slow || close.length > 1 || close.some(m => m.def.boss || m.def.elite)) && !(r.allies || []).some(x => x.from === a.id)) return { a }; }
         else if (a.thorns) { if (near(1).length && !r.thorns) return { a }; }
         else if (a.toggle) { if (!r[a.toggle] && foes.length) return { a }; } // raise Mana Shield for a fight, never lower it
         else if (a.trap) { if (foes.length && !near(1).length && !trapAt(r.p.x, r.p.y)) return { a }; } // set traps before they arrive
@@ -1995,7 +1997,7 @@ function summon(a, spot = null, opts = {}) {
     const more = summonMore(), hp = Math.round(base.hp * sm.hp * more.hp);
     const al = { uid: ++allyIds, id: sm.id, name: sm.name, from, x: spots[i].x, y: spots[i].y, hp, max: hp,
       dmg: base.damage.map(d => Math.max(1, Math.round(d * sm.dmg * more.dmg))), armor: base.armor || 0,
-      turns: opts.turns ?? (sm.forever ? null : sm.turns), slow: !!sm.slow, ...(sm.quick ? { quick: true } : {}), ...(sm.fly ? { fly: true, soften: sm.soften } : {}),
+      turns: opts.turns ?? (sm.forever ? null : sm.turns), slow: !!sm.slow, ...(sm.quick ? { quick: true } : {}), ...(sm.sweep ? { sweep: true, pull: sm.taunt } : {}), ...(sm.fly ? { fly: true, soften: sm.soften } : {}),
       range: sm.id === 'skeleton' ? tal().boneArchers || 0 : 0 }; // the Necromancer's Bone Archers
     r.allies.push(al);
     if (!sm.fly) for (const m of r.monsters) if (cheb(m, al) <= sm.taunt) { m.taunt = al.uid; wake(m); }
@@ -2049,6 +2051,7 @@ function alliesAct() {
   for (const al of [...(r.allies || [])]) {
     if (r.over || !r.allies.includes(al)) continue;
     if (al.turns != null && --al.turns < 0) { r.allies.splice(r.allies.indexOf(al), 1); emit(al, 'gone', '#7ec850'); log(al.id === 'skeleton' ? `Your ${al.name} falls apart.` : al.fly ? 'Your Crow flies off.' : `Your ${al.name} slips away.`); allyGone(al); continue; }
+    if (r.arena?.hoods?.pick) continue; // three hoods, and only you were watching: they leave the choosing to you
     if (al.fly) { peck(al); continue; }
     // A wolf's quick: it gets two goes at moving, and bites if that gets it there.
     for (let n = al.quick ? 2 : 1; n > 0 && allyStep(al); n--);
@@ -2057,12 +2060,13 @@ function alliesAct() {
 // One thing a summon does. True if all it did was move.
 function allyStep(al) {
   const r = R();
-  const next = r.monsters.filter(m => cheb(m, al) <= 1).sort((m, n) => (n.taunt === al.uid) - (m.taunt === al.uid) || m.hp - n.hp)[0];
-  if (next) {
-    const d = allyHit(al, next);
-    r.beat++; lunge(al, next);
-    next.taunt = al.uid;
-    hurt(next, d, '#7ec850', al.name);
+  // The treant goes on drawing them in for as long as it stands there, not only when it comes up.
+  if (al.pull) for (const m of r.monsters) if (m.awake && cheb(m, al) <= al.pull) m.taunt = al.uid;
+  const near = r.monsters.filter(m => cheb(m, al) <= 1).sort((m, n) => (n.taunt === al.uid) - (m.taunt === al.uid) || m.hp - n.hp);
+  if (near.length) {
+    r.beat++; lunge(al, near[0]);
+    // The treant's arms reach all the way round: everything next to it gets hit.
+    for (const m of al.sweep ? near : near.slice(0, 1)) { if (m.hp <= 0) continue; const d = allyHit(al, m); m.taunt = al.uid; hurt(m, d, '#7ec850', al.name); }
     return false;
   }
   // Bone Archers: with nothing next to it, a Skeleton shoots what it can see.

@@ -1125,15 +1125,14 @@
             "sum": "{15}% harder total"
           },
           {
-            "id": "briars",
-            "name": "Briars",
+            "id": "calloused",
+            "name": "Calloused",
             "ranks": 3,
             "per": {
-              "thornskin.thorns.dmg": 2,
-              "thornskin.thorns.turns": 1
+              "armor": 1
             },
-            "desc": "Thornskin does 2 more damage and lasts a turn longer per rank.",
-            "sum": "+{2} damage and {1 turn} longer total"
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
           },
           {
             "id": "packbond",
@@ -1182,14 +1181,15 @@
         ],
         [
           {
-            "id": "calloused",
-            "name": "Calloused",
+            "id": "briars",
+            "name": "Briars",
             "ranks": 3,
             "per": {
-              "armor": 1
+              "thornskin.thorns.dmg": 2,
+              "thornskin.thorns.turns": 1
             },
-            "desc": "+1 armor per rank.",
-            "sum": "+{1} armor total"
+            "desc": "Thornskin does 2 more damage and lasts a turn longer per rank.",
+            "sum": "+{2} damage and {1 turn} longer total"
           },
           {
             "id": "quickcall",
@@ -1241,7 +1241,7 @@
             "per": {
               "sharedHide": 0.25
             },
-            "desc": "While you've got a summon that can be hit, it takes a quarter of every hit meant for you.",
+            "desc": "Your wolf or your treant takes a quarter of every hit meant for you.",
             "milestone": true
           }
         ],

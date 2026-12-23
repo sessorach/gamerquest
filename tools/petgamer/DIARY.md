@@ -5,12 +5,30 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
+| [The new Druid](#the-new-druid) | 2 one-offs | A class he used to leave at home, rebuilt. Cinderdeep first try at level 45, and his deepest Delve yet at level 100 |
 | [The Delve](#the-delve) | 6 one-offs | Down the old well with 27 different sets of classes and two on their own, from level 53 to level 100 |
 | [Other classes](#other-classes) | 3 one-offs | The late dungeons without the Warrior, Priest or Mage he always picks, all the way to the Patron |
 | [The Showground](#the-showground) | 6 one-offs | Boss fights and short versions, from older saves, while they were being made |
 | [Third](#third-game) | 4 | From level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like. Finished at 27.6 hours, and he beat the last boss by hand |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
+
+## The new Druid
+
+Two old saves, with and without it (2026-12-23). His notes are in [playthroughs/druid](playthroughs/druid/remarks).
+
+| Level | Where | With the Druid | With someone else there |
+|---|---|---|---|
+| 45 | Cinderdeep | Warrior, Priest: cleared, twice | Mage: fell on floor 19 |
+| 45 | Cinderdeep | Mage, Priest: five tries, floor 20 at best | Warrior: cleared, at level 50 |
+| 45 | Cinderdeep | Warrior, Mage: cleared | Priest: cleared |
+| 100 | The Delve | Paladin, Rogue: floors 223 and 235 | Ranger: 220 and 220 |
+| 100 | The Delve | Warrior, Priest: 205 | Ranger: 209 |
+| 100 | The Delve | Mage, Necromancer: 210 | Esotericist: 215 |
+| 100 | The Delve | Rogue, Esotericist: 210 | Apothecary: 198 |
+
+Then the Showground, where the wolves held the Patron while he followed the hoods: "one Holy Strike, everybody cheered". He ran out of calls with the Patron on 287 of 2430. The Ashen Marshal, his pick for a
+fight where pets wouldn't help, was over in 7 turns. "Wrong." About 160,000 tokens a session.
 
 ## The Delve
 

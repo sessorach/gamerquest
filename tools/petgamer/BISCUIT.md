@@ -66,7 +66,7 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - A new class catches up fast. The Druid went from 1 to 67 in ten Briarwood runs, and the Pyromancer from 1 to 29 in one of Frostfang.
 - The Ranger doesn't need a bow. Mine was weaker than my mace.
 - You can do without the Warrior, the Priest and the Mage. A Paladin's Holy Strike heals like Mend does, and a Rogue pays for it with mana from kills, even with no Rogue buttons on the bar. A Pyromancer's Fireball clears packs. That cleared the Fen and Frostfang. A Necromancer, an Esotericist and a Ranger beat the Patron.
-- A Druid's wolf is wasted next to a Paladin, who wants to be the one getting hit.
+- The Druid's a summoner now, and worth bringing if somebody's up front. Warrior, Priest, Druid cleared Cinderdeep first try at level 45. Paladin, Rogue, Druid got to floor 235 of the Delve. Pack Bond and Two by Two are the talents to aim for.
 - Skeletons for crowds, wolves for giants. The Necromancer needs corpses, so it's good at the Gate, Patron and all, and bad in the Deepvault. Two wolves did the Deepvault.
 - The Esotericist never runs out of mana as long as I keep changing buttons.
 - A summon that does 5% of the damage can still be taking most of the hits.
@@ -162,6 +162,14 @@ He's drawn most of these: [first game](scrapbook/game-1-moments.md), [second gam
 What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
+
+### Trial: druid-100, level 100
+
+The Druid is a summoner now and I would take it. Two wolves and two crows took the Delve from 220 to 235 next to my Paladin and Rogue, which I did not see coming from the class I left at home. It does not carry everyone: with casters or a Warrior and Priest it made no real difference. My favourite moment was following the Patron under his hoods while the wolves waited.
+
+### Trial: druid-45, level 51
+
+The rebuilt Druid is not the one I would leave at home any more, if there is a Warrior. A wolf out front with Pack Bond cleared Cinderdeep first try, after six tries in each of my old games. With a Mage and a Priest it never got past floor 20 for me: nothing in that lot makes mana and the wolf was not enough of a wall.
 
 ### Trial: laps2-100, level 100
 

@@ -8,7 +8,7 @@
 //
 // The bots don't pick gear for uniques, and Idle isn't as clever as a person, so a class that wants looking after (traps, Reprise) does better in good hands than it does here.
 import fs from 'fs';
-import { BUILDS, character } from './walls.mjs';
+import { BUILDS, character, earned } from './walls.mjs';
 import { idleRun } from './idlerun.mjs';
 import * as g from '../js/game.js';
 import { D } from '../js/data.js';
@@ -31,10 +31,13 @@ let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 214748364
 // What a point of a talent is worth to a build: a lot if it's for something on the bar, nothing if it's for something that isn't.
 const talentWorth = (t, bar, st) => Object.keys(t.per || {}).reduce((n, k) => { const [a, prop] = k.split('.'); return n + (prop ? (bar.includes(a) ? 2.1 : 0) : st.stat[k] ?? GOOD[k] ?? 0.9); }, 0);
 
+// Quest abilities count once you're past the level of the dungeon their quest is in.
+const mineBy = lvl => earned(d => D.dungeons[d].levels[1] <= lvl), can = lvl => { const q = mineBy(lvl); return a => (a.quest ? q.includes(a.id) : a.level <= lvl); };
+
 // A build for these three classes: a way of fighting one of them has attacks for, something to stay alive with, one or two attacks that recharge
 // next to one that doesn't, and whatever else.
 function draw(classes, lvl) {
-  const mine = Object.values(abs).filter(a => classes.includes(a.cls) && a.shape !== 'blink' && !a.toggle), ways = Object.keys(STYLE).filter(k => mine.some(a => a.damage || a.power ? STYLE[k].hits(a) : false)), way = pick(ways), st = STYLE[way];
+  const mine = Object.values(abs).filter(a => classes.includes(a.cls) && a.shape !== 'blink' && !a.toggle && can(lvl)(a)), ways = Object.keys(STYLE).filter(k => mine.some(a => a.damage || a.power ? STYLE[k].hits(a) : false)), way = pick(ways), st = STYLE[way];
   const hits = shuffle(mine.filter(a => st.hits(a) && attack(a))), bar = [], put = a => { if (a && bar.length < 5 && !bar.includes(a.id)) bar.push(a.id); };
   put(hits.find(a => !a.cooldown && a.shape !== 'corpse')); const safe = shuffle(mine.filter(heals)); put(safe[0] || abs.bandage); if (rnd() < 0.55) put(safe[1]); put(hits.find(a => a.cooldown || a.radius)); if (rnd() < 0.7) put(abs.breath);
   for (const a of shuffle([...mine.filter(a => !attack(a) || st.hits(a)), abs.bandage, abs.breath])) put(a);
@@ -44,7 +47,7 @@ function draw(classes, lvl) {
 function trip(b, classes, lvl, n, tally) {
   const st = STYLE[b.way]; BUILDS.auto = { name: 'auto', classes, bar: b.bar, weapon: st.weapon, offhand: st.offhand, want: st.want, points: Object.fromEntries(b.order.map((c, i) => [c, b.split[i]])),
     talents: Object.fromEntries(classes.map(c => [c, D.talents.trees[c].tiers.flat().filter(t => !t.milestone).map(t => [talentWorth(t, b.bar, st), t.id]).sort((p, q) => q[0] - p[0]).map(p => p[1]).join(' ')])) };
-  const at = Object.keys(D.dungeons).filter(d => D.dungeons[d].levels[0] <= lvl).at(-1), from = Math.max(0, lvl - 5) * D.delve.perLevel + 1, s = character('auto', at, lvl, n).s;
+  const at = Object.keys(D.dungeons).filter(d => D.dungeons[d].levels[0] <= lvl).at(-1), from = Math.max(0, lvl - 5) * D.delve.perLevel + 1, s = character('auto', at, lvl, n).s; s.qabilities = mineBy(lvl);
   // Auto's own order: heals, help, mana, attacks that recharge, and the one that's always ready last.
   const all = g.computeStats(s).abilities; s.autoAbilities = []; s.autoSeen = []; autoList(s, b.bar.map(id => all.find(a => a.id === id)), all);
   s.unlocked = Object.keys(D.classes); s.delve = { v: 2, best: 0, cleared: 0, ladder: 9999, from, runs: 0, log: [] };

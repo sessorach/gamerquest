@@ -1152,29 +1152,35 @@ used to bring home. (With gear six levels better, the ten builds went from clear
 ## Every set of three classes (2026-12-23)
 
 All 165 sets, down the Delve on Idle at level 75 from floor 141 (`node tools/classes.mjs run <file> 75`, then `report <file>`). Each set gets 14 builds worked out at random, a trip each,
-the best four get two more, and the one that did best goes down four times fresh, which is what counts. They fell at level 79.6 on average, from 71 to 92. A class's number is how much deeper a set gets for having it, with the other two evened out.
+the best four get two more, and the one that did best goes down four times fresh, which is what counts. They fell at level 79.4 on average, from 71 to 91. A class's number is how much deeper a set gets for having it, with the other two evened out.
 
-| class | levels it adds | its deepest set |
-|---|---|---|
-| Esotericist | +2.9 | 91.6 with Priest and Apothecary |
-| Mage | +2.2 | 89.3 with Ranger and Apothecary |
-| Apothecary | +2.1 | 92.3 with Warrior and Pyromancer |
-| Warrior | +1.8 | 92.3 with Pyromancer and Apothecary |
-| Pyromancer | 0.0 | 92.3 with Warrior and Apothecary |
-| Rogue | -0.2 | 87.6 with Warrior and Apothecary |
-| Ranger | -1.3 | 89.3 with Warrior and Apothecary |
-| Priest | -1.4 | 91.6 with Esotericist and Apothecary |
-| Necromancer | -1.6 | 86.4 with Mage and Esotericist |
-| Paladin | -1.8 | 84.9 with Warrior and Apothecary |
-| Druid | -2.7 | 85.5 with Pyromancer and Esotericist |
+These are from the second time round, after the Druid was rebuilt. The first time, the ten quest abilities were locked for the bots, so a build with one on its bar was a slot short. Now they have the ones
+they'd have earned by their level, which at 75 is Starfall, Bloodlust, Firestorm, Consecrate and Grove Guardian.
 
-- **Better together:** Priest and Esotericist, by 4.3 levels more than the two are worth apart. Then Pyromancer and Apothecary (+2.3), and Warrior and Apothecary (+1.9).
-- **Worse together:** Warrior and Esotericist (-2.3) and Priest and Apothecary (-2.2). Two engines, or two healers, is one too many.
-- **Warrior, Mage and Priest** gets to 80.6, which is a level over the average. It's still a fair thing to measure by.
-- **It's closer than it felt.** The best and worst class are five and a half levels apart, and the same build swings by about five from one trip to the next.
-- **An engine matters more than any one class.** The 109 sets with a Warrior, a Rogue or an Esotericist fell at 80.8, the 56 without one at 77.2, and not one of the 14 shallowest sets had one. That's
+| class | levels it adds | first time | its deepest set |
+|---|---|---|---|
+| Esotericist | +3.5 | +2.9 | 91.3 with Mage and Druid |
+| Warrior | +1.5 | +1.8 | 87.9 with Pyromancer and Apothecary |
+| Apothecary | +1.4 | +2.1 | 87.9 with Warrior and Pyromancer |
+| Mage | +0.9 | +2.2 | 91.3 with Druid and Esotericist |
+| Druid | +0.2 | -2.7 | 91.3 with Mage and Esotericist |
+| Rogue | +0.2 | -0.2 | 86.6 with Necromancer and Esotericist |
+| Necromancer | -0.8 | -1.6 | 89.4 with Druid and Esotericist |
+| Pyromancer | -0.8 | 0.0 | 87.9 with Warrior and Apothecary |
+| Paladin | -1.8 | -1.8 | 86.1 with Mage and Esotericist |
+| Priest | -1.9 | -1.4 | 87.1 with Warrior and Esotericist |
+| Ranger | -2.3 | -1.3 | 87.8 with Warrior and Apothecary |
+
+- **Better together:** Priest and Esotericist, by 3.4 levels more than the two are worth apart, then Rogue and Apothecary (+2.3).
+- **Worse together:** Warrior and Esotericist (-3.2), Priest and Druid (-1.8), Warrior and Rogue (-1.7). Two engines, or two healers, is one too many.
+- **Warrior, Mage and Priest** gets to 81.6, two levels over the average. It's still a fair thing to measure by.
+- **It's closer than it felt.** The best and worst class are about six levels apart, and the same build swings by about five from one trip to the next. Anything under a level and a half between the two columns is that.
+- **An engine matters more than any one class.** The 109 sets with a Warrior, a Rogue or an Esotericist fell at 80.8, the 56 without one at 76.5, and only two of the 14 shallowest sets had one. That's
   how it's meant to be, and the Ability bar tab warns you now.
-- Bots don't pick gear for its uniques and can't be clever with traps, so a class that wants looking after does better in good hands. Biscuit rated the Paladin best and the bots have it second from bottom. What
+- **No quest ability stands out.** Builds that chose one fell between 77.8 (Consecrate) and 81.1 (Bloodlust), next to 79.4 for everybody. The other five come later, so
+  four good builds each went down at level 100 with one of them swapped in for something else: Divine Shield +0.6, Perfect Recall +0.2, Bone Golem -1.0, Execute -1.4, Call the Hounds -2.9.
+  Execute did 0 to 1% of the damage and the hounds 0 to 7%, so those two could do with a look.
+- Bots don't pick gear for its uniques and can't be clever with traps, so a class that wants looking after does better in good hands. Biscuit rated the Paladin best and the bots have it third from bottom. What
   he made of each class is in `tools/petgamer/FEEDBACK.md`.
 
 **The Druid.** Three times the damage on the wolf only got four fixed Druid builds 0.7 of a level deeper, so it isn't that. What those builds didn't have was healing. Overgrowth heals now while you're
@@ -1203,6 +1209,16 @@ can pick anything, it already had its healing from somewhere. So it's a real but
 - **The capstone was far too good on crows.** At level 100 it got three builds ten levels deeper (104.8 to 114.6), with the crow doing up to 69% of the damage, since a pair of them never misses a turn. A crow
   gets a quarter of your spell power now, and it's worth about three levels (107.5).
 
+- **Then Biscuit had it,** and the crow went down to three tenths while the treant started doing its job. Four mixes at level 100 with a crow and a wolf:
+
+| | how deep, four mixes | crow's share | wolf's share |
+|---|---|---|---|
+| crow at half | 106.7 | 24 to 48% | 7 to 31% |
+| **three tenths (in the game)** | 105.6 | 17 to 35% | 10 to 39% |
+| a fifth | 103.7 | 10 to 25% | 11 to 43% |
+
+- **Grove Guardian** was next to an enemy on 3% of its turns. Drawing them in the whole time, and planted for a crowd, it does 2 to 12% of the damage. One fixed build, where it took about a third of the hits, went from
+  floors 14, 19 and 19 to 41, 33 and 24, but across eleven builds that had it, they're as deep as without. It's worth its 12 mana now, and no more than that.
 - **It's no worse off early,** with the wolf at 25 instead of 10. Six sets at level 24 average 45.4, up from 43.8.
 
 To play the best builds from a file again with one number changed: `SET='...' node tools/classes.mjs again <file> 75 callcrow`.

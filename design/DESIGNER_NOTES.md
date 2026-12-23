@@ -3620,3 +3620,17 @@ The old passive was 15% more damage to Rooted enemies, and only one of its own b
 - Points in talents that are gone come back, and the crow takes Overgrowth's place on the bar.
 - **On the bots:** it went from the last class to eighth, two levels deeper on average. Still in the lower half, which suits the utility one.
 - **A tag for each kind of summon,** so two crows and two wolves don't push the bar up on a phone. The floor and the Menu button share that line now, and a long dungeon name gets cut short before anything moves.
+
+## The Druid, after Biscuit had it (2026-12-23)
+
+Designer: "Send Biscuit". Two old saves, level 45 and level 100, most mixes with the Druid and then without. He'd take it now, and set his Delve record with it. What changed:
+
+- **The crow's at three tenths of a crow, down from half.** "Two unhittable birds are the build." They were doing 39 to 57% of the damage at level 100. The softer hits are what it's for.
+- **Grove Guardian draws everything in for as long as it's up,** like its description always said, and hits everything next to it at once. It only caught what was close when it came up before, and Auto was planting
+  it with everyone still eight tiles off. Auto waits for two enemies within four tiles now, or a boss or an elite.
+- **Briars and Calloused swapped tiers.** Briars needs Thornskin, at 40, and it was in the third tier.
+- **Summons don't touch the hoods** in the Showground while you're picking. They went for the lowest Health, which is always an empty one.
+- **"Never used" says what got in the way when it mattered.** A heal that's set to wait for low Health is waiting most of the time, so that was always the answer, even when the real one was no mana.
+- **Left alone:** no mana from summons' kills, since that's what the engine classes are for. Two casters and a Druid still struggle, and the class page says so.
+- **The bots never had the quest abilities.** Grove Guardian, Divine Shield, Bloodlust and the other seven were locked for every class test before this, so a build with one on its bar was a slot short. They have the ones
+  they'd have earned by their level now. The class table in BALANCE_BASELINE is from after that. It came out much the same: about six levels between the best class and the worst, and nothing that needs cutting down. The Druid's fifth of eleven.

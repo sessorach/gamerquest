@@ -53,11 +53,15 @@ const has = (list, d) => list.every(c => order.indexOf(d) >= (from[c] ?? 0));
 
 // The same rolls for every build and every version of the numbers, so a change in the table is the dungeon's doing.
 let seed = 1; const real = Math.random, rolled = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
+// The quest abilities someone would have by then: the ones whose quest sends you to a dungeon that's behind you.
+export const earned = done => Object.values(D.quests).filter(q => q.reward?.ability && done(q.goal.dungeon)).map(q => q.reward.ability);
+
 export function character(id, dungeon, lvl, n = 0) {
   const b = BUILDS[id], can = has(b.classes, dungeon), early = !can && b.early, classes = early ? b.early : b.classes;
   const s = sv.newSave(); s.name = b.name; s.totalXp = g.xpFor(lvl); s.active = classes; s.unlocked = Object.keys(D.classes); s.clears = Object.fromEntries(order.slice(0, order.indexOf(dungeon) + 1).map(d => [d, 1]));
   s.upgrades.push(...order.slice(0, order.indexOf(dungeon) + 1).map(d => D.dungeons[d].way).filter(Boolean)); // and the roads there, or the late dungeons don't count as open
   for (const c of classes) s.xp[c] = g.classXpFor ? g.classXpFor(c, Math.max(1, lvl - 6)) : g.xpFor(lvl - 6);
+  s.qabilities = earned(d => order.indexOf(d) < order.indexOf(dungeon));
   s.bar = [...(early && b.barEarly || b.bar)]; s.autoAbilities = [...s.bar];
   const ilvl = Math.max(1, lvl - 3 + +(E.ILVL || 0));
   seed = 1000 + 7919 * n; Math.random = rolled;

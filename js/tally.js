@@ -14,10 +14,11 @@ export function tally(did) {
   }).filter(r => r.total > 0);
 }
 // What was on your bar and never got used.
-// Auto counts what kept it from each one (noteMissed in auto.js), and the usual reason goes after the name.
+// Auto counts what kept it from each one (noteMissed in auto.js), and the usual reason goes after the name. A heal that waits for
+// low Health is waiting most of the time, so that's only the answer if nothing else stopped it on the turns it was wanted.
 export const idleOnBar = (did, bar) => (bar || []).filter(id => id && !did?.uses?.[id]).map(id => { const n = abilityName(id), w = n && whyNot(did?.missed?.[id]); return w ? `${n} (${w})` : n; }).filter(Boolean);
 function whyNot(m) {
-  const w = Object.entries(m || {}).sort((a, b) => b[1] - a[1])[0]?.[0]; if (!w) return '';
+  const w = Object.entries(m || {}).sort((a, b) => (a[0] === 'cond') - (b[0] === 'cond') || b[1] - a[1])[0]?.[0]; if (!w) return '';
   return { off: "it's not on your Auto list", mana: 'not enough mana', cond: 'waiting on the conditions you set' }[w] || `${abilityName(w.slice(6))} always goes first`;
 }
 
