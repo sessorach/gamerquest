@@ -2773,13 +2773,13 @@
             "sum": "+{3} max mana total"
           },
           {
-            "id": "hairofthedog",
-            "name": "Hair of the Dog",
+            "id": "putitonhis",
+            "name": "Put It on His",
             "ranks": 1,
             "per": {
-              "roundTab": 0.25
+              "tabKill": 0.2
             },
-            "desc": "A Round knocks a quarter off the tab.",
+            "desc": "An enemy that dies next to you takes a fifth of your tab with it.",
             "milestone": true
           }
         ],

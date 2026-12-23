@@ -1197,6 +1197,7 @@ function kill(m) {
   r.kills++;
   if (m.id && D.monsters[m.id] && !r.arena) { const sl = (G.save.slain ||= {}); sl[m.id] = (sl[m.id] || 0) + 1; } // for the museum's Beasts wing
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
+  if (tal().tabKill && r.tab?.length && cheb(m, r.p) <= 1) K.easeTab(tal().tabKill, 'Put It on His');
   // Unique powers on a kill: Health back, Guard, and a burst that hurts everything next to the body (it can chain).
   if (G.stats.healOnKill && r.hp > 0) heal(G.stats.healOnKill, true, from('healOnKill'));
   if (G.stats.guardOnKill && r.hp > 0) { r.ward = Math.max(r.ward || 0, guardOf(G.stats.guardOnKill)); }
@@ -1447,6 +1448,9 @@ export function autoAbilityPick(ids, conds = {}) {
   // An area attack that's only going to catch one enemy waits, if there's something else ready that would hit that one harder.
   const one = a => a.either && asSpell(st) ? st.spellAll * a.power * (1 + st.spellPct) : a.power ? avgWeapon(st) * a.power : a.damage ? ((a.damage[0] + a.damage[1]) / 2 + st.spellAll) * (1 + st.spellPct) : 0;
   const wasted = (a, t) => a.shape === 'ball' && blast(a, t).hits.length < 2 && list.some(b => b !== a && b.shape === 'line' && one(b) > one(a) && ready(b) && r.mana >= b.mana && targetsFor(b).includes(t));
+  // The goose goes at a boss first of all, or the mana's gone on something else by the time you think of it.
+  const goose = !r.bossThrown && foes.some(m => m.def.boss) && list.find(a => a.thrown && ready(a)), big = goose && targetsFor(goose).find(m => m.def.boss);
+  if (big) return { a: goose, dir: big };
   for (const a of list) {
     if (!ready(a) || (quiet(a) && foes.length && spent)) continue;
     // Blood Price: pay Health only in a fight, never below half, and never for a heal
@@ -1623,7 +1627,7 @@ function castAbility(a, dir) {
     if (a.dig && !K.bury(a)) return false;
     if (a.settle && !K.settleUp(a, fx)) return false;
     if (a.heal) healAbility(a.heal + fx.bonus);
-    if (a.allHeal) { K.healAll((a.heal + fx.bonus) * (1 + G.stats.healing)); if (tal().roundTab) K.easeTab(tal().roundTab, a.id); } // Hair of the Dog
+    if (a.allHeal) { K.healAll((a.heal + fx.bonus) * (1 + G.stats.healing)); if (a.easeTab) K.easeTab(a.easeTab / 100, a.id); }
     if (a.id === 'layonhands' && tal().layMana) gainMana(G.stats.maxMana * tal().layMana); // the Paladin's Beacon
     if (a.ward) { r.ward = Math.max(r.ward, guardOf(a.ward + fx.bonus + (a.wardPer || 0) * (r.allies || []).length)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
     if (a.regen) { r.regen = { ...a.regen, who: a.id, amount: a.regen.amount + Math.round(fx.bonus / a.regen.turns) }; emit(null, 'renew', '#7ee07a'); }
@@ -2367,7 +2371,7 @@ export function monsterAttack(m, shot = false, o = {}) {
     if (!dmg) { log(`Your Mana Shield soaks up ${the(m)}'s hit.`, 'good'); return; }
   }
   // The Publican: part of it goes on the tab, for later.
-  const whole = dmg; dmg = K.onTheTab(dmg);
+  const whole = dmg; dmg = K.onTheTab(dmg, D.monsters[m.id]?.name || m.def.name);
   const tabbed = whole - dmg; if (tabbed && !dmg) emit(null, `${tabbed} on the tab`, '#e0a860'); // the chip and your Health bar show the usual half
   if (!dmg) { log(`${The(m)} ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][1] : 'hits'} you for ${whole}, and it all goes on the tab.`, 'bad'); hitMana(); aura(); return; }
   r.hp -= dmg; did('stopped', dmg, 'You'); did('hurt', dmg, D.monsters[m.id]?.name || m.def.name);

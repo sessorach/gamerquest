@@ -1,0 +1,24 @@
+- (call 6, run 0, level 100, Training hall) Goose page: clear and short, and I did not have to read anything twice. But the goose nips for 3? My weapon or spell power must be tiny with what I have on, I expected more at level 100.
+- (call 16, run 1, level 100, The Delve, floor 181) The goose is beside me. Good. First date, down a well.
+- (call 17, run 1, level 100, in town) Ha. The goose did 58 percent of my damage and took a third of the hits, on a Mage. I brought it as decoration. Also Arcane Blast never fired for mana, my fault, no mana maker.
+- (call 19, run 2, level 100, in town) Floor 203 with a goose against 190 before I fixed my mana. It soaked half the hits. I am attached to it already. Now trying without it.
+- (call 22, run 2, level 100, Training hall) Training hall: pressing the word Paladin in the talents tab loaded my saved Wild build instead of showing the Paladin tree. My fault for typing loosely, but it swapped two classes without asking.
+- (call 27, run 3, level 100, in town) Goose verdict after a swap: yes, I missed it. Paladin in its seat got me 190, goose got me 203, same Mage and Apothecary. Also the Paladin Retribution did 46 percent, so he worked too.
+- (call 29, run 4, level 100, in town) Rogue, Druid, Goose got floor 223. Goose plus crows plus wolf soaked three quarters of the hits and the goose never loses health. This is silly good.
+- (call 34, run 4, level 100, Training hall) Publican page reads well. Settle Up and the tab took me one reread: tab is half of each hit, paid over 5 turns. Lock-in sounds like the one I would forget about.
+- (call 35, run 5, level 100, in town) Floor 219 but the Publican barely did anything: Holy Strike did 86 percent of the healing and the pot and round 9 between them. A tavern cook who keeps you going, riding on the Paladin.
+- (call 36, run 6, level 100, in town) Without the Publican, Ranger got 221 against his 219. I did not miss him on that one.
+- (call 42, run 7, level 100, in town) 24 mana on a Necromancer, Esotericist, Publican. Fell on floor 184 and my own tab was the biggest thing hurting me, 44 percent. My mistake on mana, fixing it.
+- (call 46, run 8, level 100, in town) Five kills and dead on floor 181, the first floor. Plate armour, a stick, and 24 mana. That is the worst this party could be, so changing the bar and jewellery.
+- (call 47, run 9, level 100, in town) Third mix after fixing mana reached 195, with Recollection doing 70 percent. The pot never got lit and the tab itself was the thing hurting me most.
+- (call 49, run 9, level 100, Training hall) Cartographer page: readable. I would want Here Be Monsters and X Marks. Survey costing 0 and paying mana sounds good, Shortcut I will probably never press on idle.
+- (call 54, run 10, level 100, in town) I fumbled the bar and ran the Cartographer without Here Be Monsters, so he was only a mana pipe. Still floor 205, with 90 percent of mana from new ground. Again with his attack.
+- (call 56, run 11, level 100, in town) With Here Be Monsters it was 202 against 205 without it, so his attack is not what carried that party. The mana from new ground is.
+- (call 59, run 12, level 100, in town) Magic Missile is always ready, so Here Be Monsters sat on my bar all run and was never pressed. The end card told me, which I liked. Cartographer still did the fuel.
+- (call 62, run 13, level 100, in town) Swapping the Cartographer for a Paladin got 207 against 205. Did not miss him. Now the goose goes to see the Patron.
+- (call 64, run 14, level 100, in town) Idle walked the whole Gate and killed the Patron on its own, so I never got my throw. Goose did 1 percent there and Throw Goose was never pressed for lack of mana. Going again by hand.
+- (call 70, run 15, level 100, The Hollow Gate, floor 36) Floor 36 by hand: out of potions, 2 mana, and Throw Goose is greyed. The goose is just standing next to me.
+- (call 77, run 15, level 100, Training hall) Running short of calls, so the second by-hand Patron trip is off. I never got my throw: first trip idle did it all, second I fell on floor 36. Silly time.
+- (call 81, run 15, level 100, Training hall) Silly one: all three new classes, not one attack on the bar. Survey, Shortcut, Know the Ground, Catch Breath, A Round. A goose, a barman and a man with a map walk into a well.
+- (call 82, run 16, level 100, in town) No attack on the bar and it reached floor 200. I laughed. Goose took half the hits, my stick did 94 percent, and the only thing really hurting me was my own bar tab.
+- (call 84, run 17, level 100, in town) Everything that summons plus the goose, no attack: floor 205, crows 55 percent. The goose took a third of the hits. Summoners plus goose is a real build.

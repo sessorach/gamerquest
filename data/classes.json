@@ -262,9 +262,9 @@
     "town": true,
     "role": "Turns big hits into small ones you've got time to heal. It looks after your summons too, and it can clear the tab by making somebody else pay it. Hilde teaches it at the Guild Hall.",
     "abilities": [
-      {"id": "rounds", "name": "A Round", "level": 1, "mana": 5, "cooldown": 4, "shape": "self", "healPct": 10, "heal": 0, "allHeal": true,
-        "desc": "Heal {heal} Health ({healPct}% of your max Health), plus your spell power. Every summon you've got is healed for the same."},
-      {"id": "stewpot", "name": "Stew Pot", "level": 10, "mana": 6, "cooldown": 15, "shape": "self", "pot": {"pct": 3, "turns": 8, "radius": 2},
+      {"id": "rounds", "name": "A Round", "level": 1, "mana": 5, "cooldown": 4, "shape": "self", "healPct": 10, "heal": 0, "allHeal": true, "easeTab": 25,
+        "desc": "Heal {heal} Health ({healPct}% of your max Health), plus your spell power, and knock {easeTab}% off the tab. Every summon you've got is healed for the same."},
+      {"id": "stewpot", "name": "Stew Pot", "level": 10, "mana": 5, "cooldown": 15, "shape": "self", "pot": {"pct": 3, "turns": 8, "radius": 2},
         "desc": "Put a pot down where you stand for {pot.turns} turns. You and your summons heal {pot.pct}% of your max Health a turn within {pot.radius} tiles of it, plus an eighth of your spell power."},
       {"id": "settleup", "name": "Settle Up", "level": 25, "mana": 4, "cooldown": 12, "shape": "self", "settle": true,
         "desc": "Clear the whole tab, and hit everything next to you for what was on it, plus your spell power."},
@@ -288,7 +288,7 @@
         "desc": "The goose gets hold of an enemy up to {range} tiles away and won't let go. It does half damage for {weaken.turns} turns. This one works on bosses."},
       {"id": "bread", "anim": "bread", "name": "Bread", "level": 25, "mana": 2, "cooldown": 8, "shape": "ball", "range": 5, "radius": 3, "bread": 3,
         "desc": "Throw bread at an enemy up to {range} tiles away. The goose goes for it, and everything within {radius} tiles goes for the goose, for {bread} turns. They end up in a nice tight group."},
-      {"id": "throwgoose", "anim": "goose", "name": "Throw Goose", "level": 40, "mana": 5, "cooldown": 8, "shape": "line", "range": 5, "power": 2, "either": true, "stun": 2,
+      {"id": "throwgoose", "anim": "goose", "name": "Throw Goose", "level": 40, "mana": 5, "cooldown": 8, "shape": "line", "range": 5, "power": 2, "either": true, "stun": 2, "thrown": true,
         "desc": "Throw the goose at an enemy up to {range} tiles away, for {pct}% of your weapon damage or your spell power, whichever's bigger. It's dazed for {stun} turns. The goose is fine."},
       {"id": "restofthem", "name": "The Rest of Them", "level": 20, "quest": true, "mana": 10, "cooldown": 35, "shape": "self", "flock": {"turns": 6, "count": 4},
         "desc": "Your goose has friends. For {flock.turns} turns, the {flock.count} enemies nearest you are busy with a goose each. Bosses still ignore them."}

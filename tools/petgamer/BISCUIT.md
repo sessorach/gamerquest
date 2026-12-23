@@ -5,7 +5,7 @@ down to play, unless it's a game with no memories. The last part is his to write
 
 - How each session went: [DIARY.md](DIARY.md)
 - What he said, and what came of it: [FEEDBACK.md](FEEDBACK.md)
-- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks), [with other classes](playthroughs/whatif/remarks) and [down the Delve](playthroughs/delve/remarks)
+- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks), [with other classes](playthroughs/whatif/remarks), [down the Delve](playthroughs/delve/remarks) and [with the Guild Hall's three classes](playthroughs/hall/remarks)
 
 ## His games
 
@@ -69,6 +69,9 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - The Druid's a summoner now, and worth bringing if somebody's up front. Warrior, Priest, Druid cleared Cinderdeep first try at level 45. Paladin, Rogue, Druid got to floor 235 of the Delve. Pack Bond and Two by Two are the talents to aim for.
 - Skeletons for crowds, wolves for giants. The Necromancer needs corpses, so it's good at the Gate, Patron and all, and bad in the Deepvault. Two wolves did the Deepvault.
 - The Esotericist never runs out of mana as long as I keep changing buttons.
+- The Goose Herder's worth it. Nothing can hurt the goose, it soaks a third to a half of the hits, and it hardly needs a button. Good with a Rogue and a Druid (floor 223 of the Delve), and it makes a calm run of Frostfang.
+- A Cartographer keeps two casters in mana just by walking about, but somebody has to stand in front. The Publican needs mana from someone else.
+- When I put a new ability on the bar, have a look at Auto's order in the Training hall. An attack that's always ready never lets anything under it have a turn.
 - A summon that does 5% of the damage can still be taking most of the hits.
 - A build for a dungeon doesn't always work at the Showground. Read the poster and rebuild. It's free.
 - When a build isn't working, look at Last run in the Training hall. It says what did the damage and what never got used.
@@ -162,6 +165,14 @@ He's drawn most of these: [first game](scrapbook/game-1-moments.md), [second gam
 What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
+
+### Trial: hall-100, level 100
+
+Three new classes on an old level 100 save, down the well from floor 181. I got attached to the goose: Rogue, Druid, Goose Herder reached 223 and it cannot be hurt, so it just keeps taking the hits. The Publican and Cartographer were pleasant but I did not miss them when I swapped them out. A Goose, Publican and Cartographer with no attack at all got to floor 200. I never did get to throw the goose at the Patron by hand.
+
+### Trial: hall-88, level 91
+
+Hall day: the goose found me because I binned a chain letter, which is the best way anything has ever found me. A Galecrown run with no damage button at all - a goose, a stew pot, a pint and my own mace - cleared with 121 health left, and the goose ate 69 percent of the hits. The Cartographer got me eaten twice by wolves with nobody in front, and the Publican hurt me mostly with my own tab. I still left talents unspent in my hurry, and Idle on Repeat ate ten runs before I looked.
 
 ### Trial: ranger-100, level 100
 

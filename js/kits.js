@@ -108,18 +108,20 @@ const ALE = '#e0a860';
 // What's still to come out of your Health.
 export const tabOwed = (r = G.run) => Math.round((r.tab || []).reduce((n, x) => n + x.n * x.t, r.tabLeft || 0));
 // A hit that got past your Guard: part of it goes on the tab (all of it during a Lock-in). Returns what you take now.
-export function onTheTab(dmg) {
+export function onTheTab(dmg, who) {
   const r = G.run, share = r.lockin ? 1 : G.stats.tab, p = share ? Math.floor(dmg * share) : 0; if (p < 1) return dmg;
-  const t = 5 + (tal().tabTurns || 0); (r.tab ||= []).push({ n: p / t, t });
+  const t = 5 + (tal().tabTurns || 0); (r.tab ||= []).push({ n: p / t, t, who });
   return dmg - p;
 }
 // Your turn's share of it. It never takes your last Health.
 export function payTab() {
   const r = G.run; if (!r.tab?.length || r.lockin || r.over || r.hp <= 0) return;
-  let n = r.tabLeft || 0; for (const x of r.tab) { n += x.n; x.t--; }
+  const due = r.tab.map(x => [x.who, x.n]), all = due.reduce((s, [, k]) => s + k, 0) || 1;
+  let n = r.tabLeft || 0; for (const [, k] of due) n += k; for (const x of r.tab) x.t--;
   r.tab = r.tab.filter(x => x.t > 0); r.tabLeft = r.tab.length ? n % 1 : 0; n = r.tab.length ? Math.floor(n) : Math.round(n);
   const paid = Math.min(n, r.hp - 1); if (!(paid > 0)) return;
-  r.hp -= paid; did('stopped', paid, 'You'); did('hurt', paid, 'Your tab'); emit(null, `-${paid} tab`, ALE);
+  r.hp -= paid; did('stopped', paid, 'You'); emit(null, `-${paid} tab`, ALE);
+  for (const [who, k] of due) did('hurt', paid * k / all, who || 'Your tab'); // the end card says who hit you, not when you paid for it
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true; r.minHp = Math.min(r.minHp ?? r.hp, r.hp);
 }
 // Knock a share off the tab. Returns how much that was.

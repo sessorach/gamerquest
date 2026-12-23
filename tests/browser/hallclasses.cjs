@@ -34,7 +34,7 @@ const ok = (n, c, x = '') => console.log(`${c ? 'ok' : 'FAIL'} ${n}${c ? '' : ' 
   await p.evaluate(() => { GQ.G.run.monsters = []; GQ.G.run.cds = {}; GQ.G.run.mana = 50; GQ.draw(); }); await p.keyboard.press('Digit3'); await p.waitForTimeout(200); await p.screenshot({ path: `${S}/hc_map3.png` }); await p.keyboard.press('Escape'); await home();
   // the Publican
   await run('publican', ['rounds', 'stewpot', 'settleup', 'lastorders', 'lockin'], 'briarwood'); await scene([[1, 0], [0, 1], [3, 3]]); await use('stewpot');
-  await p.evaluate(async () => { const g = await import('/js/game.js'), r = GQ.G.run; r.ward = 0; for (let i = 0; i < 3; i++) g.monsterAttack(r.monsters[0]); r.tab.push({ n: 6, t: 5 }); GQ.draw(); }); await p.waitForTimeout(500);
+  await p.evaluate(async () => { const g = await import('/js/game.js'), r = GQ.G.run; r.ward = 0; for (let i = 0; i < 3; i++) g.monsterAttack(r.monsters[0]); (r.tab ||= []).push({ n: 6, t: 5 }); GQ.draw(); }); await p.waitForTimeout(500);
   const c2 = await chips(); ok('the tab and the pot have chips', /Tab \d+/.test(c2) && /Stew Pot \d/.test(c2), c2); ok('and the tab shows on your Health bar', await p.evaluate(() => { const t = document.querySelector('.meter.hp i.tab'); return !!t && t.getBoundingClientRect().width > 2; })); await p.screenshot({ path: `${S}/hc_pub1.png` });
   await use('settleup'); ok('Settle Up clears it', !/Tab/.test(await chips()), await chips()); await use('lockin'); await use('lastorders'); await p.waitForTimeout(400); const c3 = await chips(); ok('Lock-in and Last Orders too', /Lock-in/.test(c3) && /Wobbly/.test(c3), c3); await p.screenshot({ path: `${S}/hc_pub2.png` }); await home();
   // the Goose Herder

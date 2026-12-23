@@ -179,6 +179,11 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The Goose Herder can throw the goose properly now.** It wasn't counting as a throw, so the Splash Landing talent did nothing and the capstone couldn't be finished. Auto throws it at a boss first thing.
+- **The Publican's A Round** knocks a quarter off the tab from the start, and Stew Pot costs 5 mana. A new talent, Put It on His, lets an enemy that dies next to you take a fifth of the tab with it.
+- **The Cartographer's Shortcut works on Auto.** It takes one along the way it was going anyway, when there's nobody about and mana to spare.
+- **Fixed:** an ability you put on the bar while another class was on the bench could end up behind that class's always-ready attack, and then Auto never used it.
+- **Fixed:** the end card says who hit you, not "Your tab".
 - **Three new classes,** all taught at the Guild Hall. That makes fifteen.
   - **The Publican** puts half of every hit on a tab and pays it off over five turns. Hilde teaches it, after the Ashen Bastion, once you've eaten enough of her meals.
   - **The Cartographer** makes mana by seeing new ground, and can draw in the map through walls. Edda Quill teaches it, after Galecrown Spire, if you're the sort who checks the corners.

@@ -30,6 +30,26 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
 
+## The goose, the barman and the man with the map
+
+The Goose Herder, the Publican and the Cartographer: level 89 in Frostfang and Galecrown, and level 100 down the Delve and in the Hollow Gate (2026-12-23). About 40 runs, ten of them by accident. Every remark is in
+[playthroughs/hall](playthroughs/hall/remarks).
+
+| What he said | Verdict | What came of it |
+|---|---|---|
+| Never got to throw the goose at the Patron. Idle never pressed it for lack of mana, and by hand he fell on floor 36 | Fix, done | Auto throws it at a boss before it does anything else. Looking into that turned up something worse: Throw Goose wasn't marked as a throw, so Splash Landing did nothing and the capstone couldn't be finished. Both work now. |
+| "My own tab was the thing that hurt me most (46 percent). Funny, and a bit rude." In four runs out of five | Fix, done | The end card blames whoever hit you now, not the tab. |
+| Didn't miss the Publican in any mix. "Pleasant, hasn't earned it yet." Always take Hair of the Dog, "from the start" | Fix, done | Hair of the Dog comes with A Round now. In its place there's Put It on His: an enemy that dies next to you takes a fifth of the tab with it. Stew Pot costs 5 mana, down from 6, because it "never got lit". |
+| Here Be Monsters "sat on my bar all run and was never pressed", behind Magic Missile | Fix, done | It'd been put on Auto's list while the Mage was on the bench, so it didn't know to go ahead of it. New abilities look at every class on the list now. |
+| "Shortcut (Idle won't press it)" | Fix, done | Auto takes one along the way it was going anyway, with nobody about and at least half your mana. |
+| "The goose did 44% of the damage and soaked 51% of the hits. That is not a passenger, that is the whole bus." Is that too much? | Watch | That's with all the goose talents. The bots have the class about a level over average at 100 and a level under at 75, so it's been left alone. |
+| "A little Guard for new ground", so the Cartographer gets nearer to safe | Tried it | It made no difference on the bots at 2% or 3% of max Health. His two falls were a Mage, a Priest and a Cartographer, with nobody in front. |
+| The chain letter: "I took it down out of spite, and one did." "It happened to me rather than me solving it" | For the designer | He liked it. "The best way anything has ever found me." |
+| "No attack on the bar and it reached floor 200. I laughed" | Nothing | All three new classes at once. |
+| "Summoners plus goose is a real build": Goose Herder, Necromancer and Druid got to floor 205 with no attacks | Nothing | |
+| Spending 30 points is a fiddle, because the buttons renumber after each one | Tool | Only in his text version. |
+| Repeat was on, and it took him through Frostfang ten times | Ignore | "My notes literally warn me." |
+
 ## The new Ranger
 
 Level 94 in the Deepvault and Frostfang, level 100 down the Delve, and a short go at the Hollow Gate (2026-12-23). About 25 runs, most mixes with the Ranger and then without. Every remark is in

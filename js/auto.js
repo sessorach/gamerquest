@@ -1,6 +1,8 @@
 // Auto and Idle: what to do with this turn. No DOM here, so the test bot
 // (tools/bot.mjs, IDLE=...) plays exactly the way Idle does in the game.
 import { G, DIRS, walkable, monAt, autoAbilityPick, autoCondsOk, affordable, quiet, bowTargets } from './game.js';
+import { D } from './data.js';
+import { route } from './kits.js';
 import { straightPath } from './path.js';
 import { lastDungeon, allClear } from './town.js';
 import { bossFloor, depthOf, handOver } from './delve.js';
@@ -15,7 +17,7 @@ export const enemyInSight = () => { const r = G.run; return r.monsters.some(m =>
 // by hand is left alone.
 // An attack with something extra on it is still an attack: Pin Down Roots what Aimed Shot hits, and counting that as help put it ahead of Volley for good.
 const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.pot || a.settle || a.lockin ? 0 : a.summon || a.ground || a.goosed || a.bread || a.flock || a.terrain || (a.weaken || a.root) && !a.power && !a.damage ? 1 : a.manaGain || a.survey || a.dig ? 2 : a.cooldown || a.killRecharge ? 3 : 3.5;
-export const BY_HAND = new Set(['blink', 'route']); // going somewhere is up to you
+export const BY_HAND = new Set(['blink']); // going somewhere is up to you. (Shortcut only takes you along the way Auto was going anyway.)
 export function autoList(s, onBar, all) {
   const list = (s.autoAbilities ||= []), seen = (s.autoSeen ||= list.length ? all.map(a => a.id) : []);
   for (const a of onBar) {
@@ -24,9 +26,11 @@ export function autoList(s, onBar, all) {
   }
   return list;
 }
-// Put one on the list where it'd go in that order.
+const known = (id, all) => all.find(x => x.id === id) || Object.values(D.classes).flatMap(c => c.abilities).find(x => x.id === id);
+// Put one on the list where it'd go in that order. Classes on the bench count too, or an attack you add now ends up behind
+// one that's always ready as soon as its class is back.
 export function autoPut(s, id, all) {
-  const list = (s.autoAbilities ||= []), a = all.find(x => x.id === id), at = list.findIndex(id => { const b = all.find(x => x.id === id); return a && b && autoKind(b) > autoKind(a); });
+  const list = (s.autoAbilities ||= []), a = known(id, all), at = list.findIndex(id => { const b = known(id, all); return a && b && autoKind(b) > autoKind(a); });
   list.splice(at < 0 ? list.length : at, 0, id);
 }
 // Sort the ones you've got into that order. The rest of the list, for classes you haven't got on, stays where it is.
@@ -55,6 +59,7 @@ export function autoPotion(o) {
 // and walked away from (asleep in a doorway, say) isn't known to be there any
 // more, so Auto heads that way and fights it once it comes into view, instead
 // of deciding the rest of the floor can't be reached.
+let way = null; // the way autoStep was going, for a Shortcut
 export function autoStep(idle) {
   const r = G.run, m = r.map, idx = (x, y) => y * m.w + x;
   const seen = (x, y) => r.seen[idx(x, y)], from = [r.p.x, r.p.y];
@@ -63,7 +68,7 @@ export function autoStep(idle) {
   const occ = new Uint8Array(m.w * m.h); for (const o of foes) occ[idx(o.x, o.y)] = 1; // the monsters in view, by tile
   const inView = (x, y) => occ[idx(x, y)] === 1;
   const open = (x, y) => walkable(x, y) && seen(x, y) && !inView(x, y);
-  let path;
+  let path; way = null;
   // One that's just slipped out of view: carry on to where it was until you can see that spot.
   // (Going back to exploring could take you to a tile where you see it again, and round and round.)
   const h0 = r.lastFoe; if (h0 && (foes.length || r.vis[idx(h0.x, h0.y)] || h0.floor !== r.floor)) r.lastFoe = null;
@@ -132,6 +137,7 @@ export function autoStep(idle) {
     }
   }
   if (!path?.length) return { stop: 'blocked' };
+  way = path;
   return [path[0][0] - r.p.x, path[0][1] - r.p.y];
 }
 
@@ -147,7 +153,7 @@ function noteMissed(ids, conds, pick) {
   const r = G.run, foes = r.did && enemyInSight() ? r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]).length : 0; if (!foes) return;
   for (const id of G.save.bar || []) {
     if (!id || r.did.uses?.[id]) continue;
-    const a = G.stats.abilities.find(x => x.id === id); if (!a || a.locked) continue;
+    const a = G.stats.abilities.find(x => x.id === id); if (!a || a.locked || a.shape === 'route') continue;
     const why = !ids.includes(id) ? 'off' : !autoCondsOk(conds?.[id], foes) ? 'cond' : !affordable(a) ? 'mana' : pick && ids.indexOf(pick.a.id) < ids.indexOf(id) ? `after ${pick.a.id}` : '';
     if (why) { const m = ((r.did.missed ||= {})[id] ||= {}); m[why] = (m[why] || 0) + 1; }
   }
@@ -167,5 +173,18 @@ export function autoChoice(o, ids, conds, idle) {
   if (shot) return { shot };
   const step = autoStep(idle);
   if (step === 'enter' && yours('land')) return { stop: 'yours' };
-  return step?.stop ? step : { step };
+  if (step?.stop) return step;
+  const cut = ids && Array.isArray(step) && shortcut(ids, conds || {});
+  return cut ? { ability: cut.a, dir: cut.dir } : { step };
+}
+// Shortcut, with nobody about and mana to spare: whichever direction ends farthest along the way you were already going, if it saves a few turns.
+function shortcut(ids, conds) {
+  const r = G.run, st = G.stats, a = st.abilities.find(a => a.shape === 'route' && ids.includes(a.id)); let best = null;
+  if (!a || a.locked || !(way?.length > 3) || r.cds[a.id] > 0 || enemyInSight() || !autoCondsOk(conds[a.id], 0)) return null;
+  if (r.mana - a.mana < st.maxMana / 2) { if (r.did && !r.did.uses?.[a.id]) { const m = ((r.did.missed ||= {})[a.id] ||= {}); m.mana = (m.mana || 0) + 1; } return null; }
+  for (const dir of DIRS) {
+    const end = route(a, dir).at(-1), k = end ? way.findIndex(([x, y]) => x === end[0] && y === end[1]) : -1;
+    if (k > 2 && !(best?.k >= k)) best = { a, dir, k };
+  }
+  return best;
 }

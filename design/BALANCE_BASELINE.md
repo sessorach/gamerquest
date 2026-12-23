@@ -1191,15 +1191,19 @@ much deeper the pair got than with its average older partner. The older classes 
 
 | class | level 75, 18 pairs | level 100, 7 pairs |
 |---|---|---|
-| Cartographer | -0.6 | -1.4 |
-| Publican | -0.6 | -1.0 |
-| Goose Herder | -1.1 | -1.7 (when it was every 3 turns) |
+| Cartographer | -0.6 | -1.4, then about +0.3 |
+| Publican | -0.6, then about 0 | -1.0, then about +0.2 |
+| Goose Herder | -1.1 | -1.7 at every 3 turns, +1.0 at every 2 |
 | to compare: Apothecary, best of the old ones here | +2.9 | |
 | to compare: Druid | -0.6 | |
 | to compare: Priest, last of the old ones here | -3.0 | |
 
 - **The goose every 3 turns** was -1.9. On the same 18 builds: more Health for the class did nothing, a reach of 5 or 8 tiles instead of 3 was worth 0.1 or 0.2, and every 2 turns was worth 1.2.
-- **The goose does 1 to 5% of the damage.** What it's for is the turns it wastes: about 200 in a trip through the Deepvault with Honk on the bar.
+- **The goose does 1 to 5% of the damage** without its talents. What it's for is the turns it wastes: about 200 in a trip through the Deepvault with Honk on the bar. Biscuit went all the way down the tree and it did 44 to 58% of his, so keep
+  an eye on it. The class as a whole is still about average.
+- **The numbers after "then"** are after Biscuit's go: a quarter off the tab with A Round, a cheaper Stew Pot, Put It on His, and Auto's order counting classes on the bench. Seven sets at level 100, 8 builds each, so a level either way is luck.
+- **Guard for new ground,** 2% or 3% of max Health each time Uncharted pays: 79.5 and 79.5 on 18 Cartographer builds at level 75, against 79.8 without. Left out.
+- **Shortcut on Idle** saves about 17 turns a floor (113 against 130, over 305 floors of Greyvein, the Fen and the Spire). It didn't get stuck once.
 - **Best sets:** Mage, Apothecary and Goose Herder (88.6), Necromancer, Esotericist and Publican (87.1), Paladin, Apothecary and Cartographer (84.9).
 - **X Marks the Spot** is worth about half as much again in gold off the floor in a dungeon, a fifth more in the Delve, and a piece of gear every several floors. Most of what a run pays is in the gear you sell, so that's fine.
 

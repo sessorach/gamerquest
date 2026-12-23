@@ -302,3 +302,4 @@ Extensions of being mayor. Not to start until the ridge and mayor systems settle
 - **Museum pieces** for levels 50, 100 and 150.
 - **Execute does next to nothing on the bots** (level 100, December 2026). It only comes up when something's under 30% Health and next to you, and by then one more of anything kills it.
 - **Quarry** (Ranger passive, tried and dropped): every hit you land on an enemy makes your next one on it 5% stronger, up to 50%. Good fun on a boss, no deeper in the Delve. Could be a talent or a unique.
+- **Guard for new ground** (Cartographer, tried and dropped): a little Guard every time Uncharted pays out. No difference on the bots, but Biscuit asked for it, and it'd suit a unique.

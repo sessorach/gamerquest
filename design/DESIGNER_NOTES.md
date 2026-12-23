@@ -3677,10 +3677,27 @@ Designer: "Build those three". They came out much like the drafts in [CLASS_IDEA
 - **Settle Up counts the whole tab,** so Lock-in and then Settle Up is the big combination: five turns of taking it all for free, and then somebody else pays.
 - **Uncharted pays 2 mana for every 30 new tiles.** At 25 it was the best passive in the game. It gives nothing for standing still, so a long boss fight still runs it dry.
 - **Survey draws ground in as "not looked at yet".** Auto still goes and looks, so nothing gets skipped on Idle.
-- **Shortcut is yours to press.** Auto doesn't use it, same as Blink.
+- **Shortcut was yours to press at first,** like Blink. Auto takes one now, but only along the way it was already going, with nobody about and at least half your mana. A button that's dead on Idle isn't worth a slot.
 - **The goose has a go every two turns.** It was every three, and that left the class near the bottom. The talent that used to do that is now Goose at Large: it goes for anything within six tiles, archers included.
 - **Bosses ignore it,** apart from once a floor with a talent.
 - **Attacks that use whichever's bigger,** your weapon or your spell power (Here Be Monsters, Throw Goose), so neither class cares what you're holding.
 - **Old Wenna has a trial for each,** in any order. The quest abilities come from the job board: Lock-in for clearing the Spire without a potion, X Marks the Spot for seeing all of Frostfang, and The Rest of Them for 200 wasted turns in the Deepvault.
 - **On the bots:** all three are in the middle, half a level to a level under the average partner at level 75, and a bit further under at 100. Numbers in BALANCE_BASELINE.
 - **Fixed on the way:** the Paladin's Beacon went off on any heal worked out from max Health, and it's meant to be Lay on Hands. Keen Edge's running total was still adding up the old +1.
+
+## The Goose Herder, the Publican and the Cartographer, after Biscuit had them (2026-12-23)
+
+He earned the goose himself at level 89, by taking the chain letter down out of spite, then took all three classes into Frostfang, Galecrown, the Delve and the Hollow Gate with other partners and with none of their attacks.
+He loves the goose. The other two he didn't miss when he swapped them out.
+
+- **It's the Goose Herder,** not the Goose Herd. It's the person, not the flock.
+- **Throw Goose was broken.** It wasn't marked as a throw, so Splash Landing did nothing and the Patron could never have the goose thrown at him. The test for it couldn't fail, which is how it got out. There's a test now that meets each
+  of the three capstones by doing it.
+- **Auto throws the goose at a boss first.** Otherwise the mana's gone on something else, and Biscuit never got his throw in.
+- **Hair of the Dog is part of A Round,** a quarter off the tab every time. It was the talent he'd always take, and it's what makes the class feel like it's helping you.
+- **Put It on His** is in its place: an enemy that dies next to you takes a fifth of the tab with it.
+- **Stew Pot costs 5 mana,** down from 6.
+- **The end card blames whoever hit you.** "Hurt most by: your tab" made the class look like it was hurting you, when it's the monsters' damage turning up late.
+- **Auto's order knows about benched classes.** An ability used to be put in order against the classes you had on at the time, so Here Be Monsters went on the list behind Magic Missile and never got pressed.
+- **Tried and left out:** Guard for new ground. No difference on the bots.
+- **Left alone:** the goose's damage. It did about half for him with every goose talent, but the class as a whole is about a level over average at 100 and a level under at 75.

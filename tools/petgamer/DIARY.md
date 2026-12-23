@@ -5,6 +5,7 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
+| [The Guild Hall classes](#the-guild-hall-classes) | 2 one-offs | A goose of his own at last. He tried all three new classes with other people and then with no attacks at all |
 | [The new Druid](#the-new-druid) | 2 one-offs | A class he used to leave at home, rebuilt. Cinderdeep first try at level 45, and his deepest Delve yet at level 100 |
 | [The Delve](#the-delve) | 6 one-offs | Down the old well with 27 different sets of classes and two on their own, from level 53 to level 100 |
 | [Other classes](#other-classes) | 3 one-offs | The late dungeons without the Warrior, Priest or Mage he always picks, all the way to the Patron |
@@ -12,6 +13,32 @@ written are in [scrapbook/](scrapbook).
 | [Third](#third-game) | 4 | From level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like. Finished at 27.6 hours, and he beat the last boss by hand |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
+
+## The Guild Hall classes
+
+The Goose Herder, the Publican and the Cartographer, on two old saves (2026-12-23). His notes are in [playthroughs/hall](playthroughs/hall/remarks).
+
+| Level | Where | With the new class | With someone else there |
+|---|---|---|---|
+| 89 | Frostfang Pass | Warrior, Priest, Goose Herder: cleared, never under 177 Health | Mage: cleared, never under 145 |
+| 89 | Frostfang Pass | Rogue, Paladin, Goose Herder: cleared, never under 226 | Mage: cleared, never under 219 |
+| 89 | Frostfang Pass | Warrior, Mage, Publican: cleared, down to 80 | Priest: cleared |
+| 89 | Frostfang Pass | Mage, Priest, Cartographer: fell on 29 and 22 | Warrior: cleared |
+| 100 | The Delve | Mage, Apothecary, Goose Herder: floor 203 | Paladin: 190 |
+| 100 | The Delve | Rogue, Druid, Goose Herder: 223 | |
+| 100 | The Delve | Paladin, Rogue, Publican: 219 | Ranger: 221 |
+| 100 | The Delve | Necromancer, Esotericist, Publican: 184, 181 and 195 | |
+| 100 | The Delve | Paladin, Apothecary, Cartographer: 205 and 202 | |
+| 100 | The Delve | Mage, Ranger, Cartographer: 205 | Paladin: 207 |
+
+Then the silly ones, with no attack on the bar:
+
+- **A goose, a stew pot and a pint** cleared Galecrown with 121 Health to spare. "It is offended and unstoppable, as ordered."
+- **The petting zoo,** a goose, a crow, a wolf and a stew pot, fell to a Snow Troll on floor 30 of Frostfang.
+- **All three new classes** got to floor 200 of the Delve. "A goose, a barman and a man with a map walk into a well."
+- **Goose, Necromancer and Druid** got to 205.
+
+About 350,000 tokens for the two.
 
 ## The new Druid
 
