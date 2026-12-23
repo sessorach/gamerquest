@@ -1189,6 +1189,24 @@ standing in it, 2 Health a turn with your spell power spread over the ten, about
 **It didn't move the class, though.** All 45 sets with a Druid went again with the healing in. Overgrowth was on 34 of the best bars, up from 7, and they fell at 77.4, the same as before. When a build
 can pick anything, it already had its healing from somewhere. So it's a real button now, and one more way to put a set together, but the Druid's still the shallowest of the eleven at -2.7.
 
+**The Druid as a summoner (later the same day).** New kit, new passive, new talents (DESIGNER_NOTES, "The Druid's a summoner"). The same 45 sets, builds worked out afresh for the old kit and the new:
+
+| | the old Druid | the summoner |
+|---|---|---|
+| average of its 45 sets | 77.0 | 79.0 |
+| what the class adds, out of all 165 sets | -3.1 (last) | -1.3 (eighth of eleven, level with the Ranger) |
+| on the best bars | Overgrowth 31, Wolf 12, Thornskin 7, Guardian 4, Entangle 1 | Crow 13, Wolf 13, Guardian 7, Thornskin 5, Entangle 2 |
+
+- **31 of the 45 got deeper.** Beside the Necromancer it's four levels better, beside the Priest about the same.
+- **The crow's pecks don't matter much.** Eight builds with it: 83.6 with a whole crow's damage, 81.7 with half, 82.6 with a third, which is all inside the wobble. Half's in the game.
+- **The wolf bites two to three times as much** for running two tiles a turn.
+- **The capstone was far too good on crows.** At level 100 it got three builds ten levels deeper (104.8 to 114.6), with the crow doing up to 69% of the damage, since a pair of them never misses a turn. A crow
+  gets a quarter of your spell power now, and it's worth about three levels (107.5).
+
+- **It's no worse off early,** with the wolf at 25 instead of 10. Six sets at level 24 average 45.4, up from 43.8.
+
+To play the best builds from a file again with one number changed: `SET='...' node tools/classes.mjs again <file> 75 callcrow`.
+
 ## What each unique's worth (2026-12-23)
 
 Biscuit's Hedgehog Hauberk did about 30% of the damage in three different builds, so all the armor and jewelry ones got measured: the ten builds at level 80, three trips each down the Delve with that one

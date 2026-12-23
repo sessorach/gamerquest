@@ -122,7 +122,7 @@ Four games' worth of laps, 20 sets he'd never tried, next to every one of the 16
 | Priest | "A fine supporting act" | -1.4 | Left alone. |
 | Necromancer | Skeletons take a quarter to half of the hits, "which is the Necromancer's real job" | -1.6 | Left alone. |
 | Paladin | Top of his list in three games out of four. "Far stronger than the others" | -1.8 | **Left alone.** The bots don't see it, even with the same mix that got him to 210, where they put it four levels up on Warrior, Mage and Priest. That's a good set, not a broken class. Watch it. |
-| Druid | "The wolf is fine but nothing heals." "3 percent of the damage but soaked a quarter of the hits." Bottom or near it in three games | -2.7 | **Changed.** Overgrowth heals you while you stand in it, and the wolf bites a bit harder. The bots put Overgrowth on 34 of their best 45 Druid bars now, up from 7, but don't get any deeper. |
+| Druid | "The wolf is fine but nothing heals." "3 percent of the damage but soaked a quarter of the hits." Bottom or near it in three games | -2.7 | **Changed.** It's a summoner now: a crow, a quick wolf and the treant, and it heals you a little every turn. The bots get two levels deeper with it. He hasn't played this one yet. |
 
 - **What decides it is mana and healing, not the class.** Every mix of his that fell well short was missing one or the other, and one cheap button (Bandage, Catch Breath) usually fixed it. "The Adventurer button was the healer."
 - **His pairs:** Litany and Mend. Skeletons and a Rogue. Fireball and a Warrior. Caustic and Cinderlash. The bots' best pair by some way is Priest and Esotericist.

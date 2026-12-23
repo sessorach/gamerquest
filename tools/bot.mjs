@@ -106,7 +106,6 @@ function turn() {
   if (vis.length && (r.recent || []).length >= 3) { const cs = self(a => a.forget); if (cs) return g.useAbility(cs); }
   if (adj.length && !r.thorns) { const t = self(a => a.thorns); if (t) return g.useAbility(t); }
   if (adj.length >= 2) { const wg = abs.find(a => a.shape === 'nova' && a.root && ready(a)); if (wg && adj.some(m => !m.root)) return g.useAbility(wg); }
-  if (vis.some(m => m.def.range) && r.hp < st.maxHp * 0.6 && !r.growth) { const o = self(a => a.growth); if (o) return g.useAbility(o); }
   { const en = abs.find(a => a.shape === 'line' && a.root && ready(a));
     const d = m => Math.max(Math.abs(m.x - p.x), Math.abs(m.y - p.y)), nearest = vis.slice().sort((a, b) => d(a) - d(b))[0];
     const t = en && vis.length >= 2 && r.mana > st.maxMana * 0.4 && g.targetsFor(en).find(m => m !== nearest && !m.root && d(m) >= 2);

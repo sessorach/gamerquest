@@ -17,7 +17,7 @@ const { chromium, devices } = require('playwright');
     await open(); await p.waitForSelector('[data-enter="delve"]'); ok(await p.locator('[data-dvfrom]').count() === 0, 'one place to start from at first'); await shot(p, name + '-down');
     await p.click('[data-dvtab="ladder"]'); ok(await p.locator('[data-dvladder]').isDisabled(), 'no ladder yet'); await p.click('[data-dvtab="log"]'); ok(/haven't been down/.test(await p.innerText('#modal')), 'and nothing in the list');
     await p.click('[data-dvtab="down"]'); await p.click('[data-enter="delve"]'); await p.waitForFunction(() => GQ.G.run?.delve);
-    ok(/The Delve · floor 1, level 1\b/.test(await p.innerText('#game')), 'the bar says floor 1, and its level'); ok(await p.evaluate(() => GQ.G.run.delve.src) === 'warren', 'and it looks like the Warren');
+    ok(/The Delve · floor 1, level 1\b/.test(await p.textContent('#hud .where')), 'the bar says floor 1, and its level'); ok(await p.evaluate(() => GQ.G.run.delve.src) === 'warren', 'and it looks like the Warren');
     // Straight to floor 10 and past its boss.
     const left = await p.evaluate(async () => { const g = await import('./js/game.js'), { makeItem } = await import('./js/gear.js'), r = GQ.G.run; r.floor = 8; r.stairs = { x: r.p.x, y: r.p.y }; r.items = []; g.interact(); const boss = GQ.G.run.monsters.find(m => m.def.boss);
       GQ.G.run.bag.push(makeItem(10, 'rare', 0)); GQ.G.run.gold = 120; const was = GQ.G.save.gold; const lvl = boss.def.lvl; GQ.G.run.monsters = GQ.G.run.monsters.filter(m => m === boss); boss.hp = 1; boss.x = GQ.G.run.p.x + 1; boss.y = GQ.G.run.p.y; GQ.G.run.map.t[boss.y * GQ.G.run.map.w + boss.x] = GQ.G.run.map.t[GQ.G.run.p.y * GQ.G.run.map.w + GQ.G.run.p.x];

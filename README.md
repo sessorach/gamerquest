@@ -177,11 +177,15 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The Druid's a summoner now.** It starts with Summon Crow, a bird nothing can hit that makes whatever it's pecking hit you softer, archers first. Then Entangle at 10, Call Wolf at 25 and Thornskin at 40,
+  with Grove Guardian from its quest. It heals you a little every turn too, whatever's on your bar. The talents are new, and points you had in the old ones come back to you.
+- **The wolf's quick.** It runs two tiles a turn, so it gets to the fight before it's over.
+- **On a phone, the bar stays put** when you've got company. Summons of a kind share a tag, next to the floor.
+- **Fixed:** the class pages show the mana and cooldown you'd really get, with your talents counted.
 - **Idle can hand you the hard part.** In the Delve it can stop ten floors short of the deepest you've been, or at every landing, and give it back to you. It's "Down the well" in the Menu, under Auto and Idle.
 - **You'll know when the ladder can go further.** The well and the end card say so once you've been deep enough, and whether you've got what Tobin needs.
 - **See what Auto will do.** The Ability bar tab in the Training hall shows the order Auto goes through your abilities, with a button that sorts it for you. It also says if nothing on your bar heals
   you or makes mana, and what would.
-- **Overgrowth heals you** while you're standing in it, and the Druid's wolf bites harder.
 - **Delve bosses are tougher,** and the end card says how much Health you had left after each one. The Delve pays less XP than it did, about two thirds of what a dungeon would.
 - **Martyr's Shroud gives a third less Guard.** It was well ahead of every other unique you can put on.
 - **Three uniques do something new:** Hedge Knight's Buckler can stun, Gravedigger's Gloves carry a hit on into the next enemy, and Gambler's Knucklebone makes your next hit a crit after you dodge.

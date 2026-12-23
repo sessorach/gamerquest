@@ -372,6 +372,12 @@ export function render(cv, aim, now = performance.now()) {
   // Your summons: a green ring under them, and a green Health bar.
   for (const al of r.allies || []) {
     if (!visAt(al.x, al.y)) continue;
+    // A crow flaps about over the head of whatever it's pecking, or sits by your shoulder. A second one keeps to the other side.
+    if (al.fly) {
+      const side = r.allies.filter(o => o.fly).indexOf(al) % 2 ? -1 : 1, mine = al.x === r.p.x && al.y === r.p.y;
+      thing(al.x + side * (mine ? 0.42 : 0.26), al.y - (mine ? 0.3 : 0.42) + (mine ? 0 : 0.05 * Math.sin(now / 160 + side)), S.monsters[al.id], '#a8d888', 'v', 0.5);
+      continue;
+    }
     const [lx, ly] = lungeOffset(r, al, now), cx = (al.x + lx) * ts - ox + ts / 2, cy = (al.y + ly) * ts - oy + ts / 2;
     ctx.strokeStyle = '#7ec850'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy + ts * 0.34, ts * 0.4, ts * 0.13, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
     const bony = al.id === 'skeleton' || al.id === 'bonegolem'; // the Necromancer's dead are pale green
@@ -827,7 +833,7 @@ export function drawMinimap(cv, r) {
   // A short version's ringleaders are on the map from the start.
   for (const l of r.arena?.leaders || []) if (!l.down) dot(l.m.x, l.m.y, D.arena.edges[l.edge].color, 3);
   for (const mo of r.monsters) if (!mo.lead && r.vis[mo.y * m.w + mo.x]) dot(mo.x, mo.y, mo.elite ? '#ffcf4a' : '#ff5a4a', mo.def.boss || mo.elite ? 2.2 : 1.4);
-  for (const al of r.allies || []) dot(al.x, al.y, '#7ec850', 1.4);
+  for (const al of r.allies || []) if (!al.fly) dot(al.x, al.y, '#7ec850', 1.4);
   dot(r.p.x, r.p.y, '#4fe3c1', 2);
 }
 

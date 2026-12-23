@@ -570,7 +570,12 @@ clearing a new dungeon).
 - The Druid's kit is below, under "The Druid's kit". Call Wolf, its
   summon, needs allies with their own turn (see "New tech" below).
 
-**The Druid's kit (built 2026-12-09; this is the draft it was built
+**The Druid's kit.** Since 2026-12-23 it's a summoner: Summon Crow, Entangle,
+Call Wolf, Thornskin and Grove Guardian, with a passive that heals you a
+little every turn (DESIGNER_NOTES, "The Druid's a summoner"). What follows is
+the first version, kept for the reasoning.
+
+**The first kit (built 2026-12-09; this is the draft it was built
 from, with what changed in the notes after it).** A utility class: you bring
 it for one or two specific tools, not the whole kit. Each ability is the
 answer to a different problem, so different builds want different parts

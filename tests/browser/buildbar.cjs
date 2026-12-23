@@ -16,7 +16,7 @@ const { chromium, devices } = require('playwright');
     await open(await p.evaluate(async () => { const { D } = await import('./js/data.js'); return D.town.places.find(x => /Training hall/i.test(x.name)).id; })); await p.click('[data-htab="bar"]');
     const list = () => p.evaluate(() => [...document.querySelectorAll('.autoorder .abrow b')].map(x => x.textContent).join()), auto = () => p.evaluate(() => GQ.G.save.autoAbilities.join());
     ok(await list() === 'Magic Missile,Arcane Blast,Fireball', `${name}: what Auto uses in order, then what's off`, await list()); await shot(p, name);
-    ok(/Nothing on your bar heals you\. Bandage or Overgrowth would/.test(await p.innerText('.missing')) && /makes mana.*Catch Breath would help/.test(await p.innerText('.missing')), "it says what's missing, and what would do it", await p.innerText('.missing'));
+    ok(/Nothing on your bar heals you\. Bandage would/.test(await p.innerText('.missing')) && /makes mana.*Catch Breath would help/.test(await p.innerText('.missing')), "it says what's missing, and what would do it", await p.innerText('.missing'));
     const y0 = await below();
     await p.click('.autoorder [data-abtoggle="fireball"]'); ok(await auto() === 'missile,arcaneblast,fireball' || await auto() === 'arcaneblast,fireball,missile' || (await auto()).includes('fireball'), 'Fireball on', await auto());
     await p.click('.autoorder [data-absort]'); const l = (await auto()).split(','); ok(l.at(-1) === 'missile' && l.length === 3, 'sorted: Magic Missile, which is always ready, goes last', l.join());

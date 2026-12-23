@@ -1,0 +1,15 @@
+// A Druid with everything out on a phone: the tags for them share a line with the floor, so the bar never moves and the map keeps its room.
+const { chromium, devices } = require('playwright');
+(async () => { const b = await chromium.launch(), errs = [], ok = (n, c, x = '') => console.log(`${c ? 'ok' : 'FAIL'} ${n}${c ? '' : ' ' + x}`), hud = () => p.evaluate(() => [document.getElementById('hud').offsetHeight, document.querySelector('.hstat').textContent]); let p;
+  const c = await b.newContext({ ...devices['iPhone 13'] }), _ = (p = await c.newPage()); p.setDefaultTimeout(5000); p.on('pageerror', e => errs.push(e.message));
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('gamerquest-settings', JSON.stringify({ wipes: 'off', motion: 'calm' })); }); await p.reload(); await p.waitForSelector('#title [data-new]');
+  await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save);
+  await p.evaluate(async () => { const { D } = await import('./js/data.js'), g = await import('./js/game.js'), s = GQ.G.save; s.name = 'Tester'; s.unlocked = Object.keys(D.classes); s.active = ['druid', 'mage', 'priest']; s.totalXp = g.xpFor(80);
+    for (const c of s.unlocked) s.xp[c] = g.classXpFor(c, 78); s.quests.warren = 'done'; for (const d of ['warren', 'briarwood', 'mine', 'grove']) s.clears[d] = 1; s.talents = { druid: { barkhide: 3, packhealth: 3, sharpfangs: 3, evergreen: 3, quickcall: 3, oldgrowth: 2 } }; s.bar = ['callcrow', 'entangle', 'callwolf', 'thornskin', 'missile'];
+    GQ.enterDungeon('briarwood'); const r = GQ.G.run; r.monsters = []; r.mana = 99; g.useAbility(GQ.G.stats.abilities.find(a => a.id === 'callcrow')); });
+  await p.waitForTimeout(500); await p.keyboard.press('Space'); await p.waitForTimeout(500); const one = await hud(); ok('crows that are staying need no tag', one[1] === '', one[1]);
+  if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/company-crows.png' });
+  await p.evaluate(async () => { const g = await import('./js/game.js'), r = GQ.G.run, st = GQ.G.stats, spots = []; for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) if (Math.max(Math.abs(x), Math.abs(y)) === 2 && g.walkable(r.p.x + x, r.p.y + y)) spots.push({ x: r.p.x + x, y: r.p.y + y });
+    for (const [t, id] of [[spots[0], 'goblin'], [spots.at(-1), 'archer']]) { const def = { ...g.foeFor(id, 20), damage: [1, 1], hp: 900 }; r.monsters.push({ id, def, ...t, hp: 900, awake: true, stun: 0, cd: 0 }); } r.mana = 99; g.updateFov(); g.useAbility(st.abilities.find(a => a.id === 'callwolf')); });
+  await p.waitForTimeout(300); await p.keyboard.press('Space'); await p.waitForTimeout(700); const two = await hud(); ok('two wolves share one', /^2 Wolves \d+$/.test(two[1]), two[1]); ok('and nothing moved', two[0] === one[0], `${one[0]} ${two[0]}`);
+  if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/company-wolves.png' }); console.log('ERRORS', errs); await b.close(); })();

@@ -13,7 +13,7 @@ export const enemyInSight = () => { const r = G.run; return r.monsters.some(m =>
 // one that doesn't, which would always be ready first and never leave it a turn.) An ability you put
 // on the bar later joins it once, so switching one off sticks. A list you'd already made
 // by hand is left alone.
-const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.growth ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.cooldown || a.killRecharge ? 3 : 3.5;
+const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.cooldown || a.killRecharge ? 3 : 3.5;
 export function autoList(s, onBar, all) {
   const list = (s.autoAbilities ||= []), seen = (s.autoSeen ||= list.length ? all.map(a => a.id) : []);
   for (const a of onBar) {

@@ -3599,3 +3599,24 @@ Four of his saves (levels 53, 73, 89 and 100), 20 sets of classes he'd never tri
 - **Martyr's Shroud gives a third less Guard.** It was worth more than five levels over a good rare, and the other uniques are worth up to about three. tools/uniques.mjs measures one.
 - **Second go (levels 85 and 100).** Everything above came back "better" or "no different". Two things he asked for went in: Idle can stop near your deepest floor and hand it to you, and the well tells you when the
   ladder could go further.
+
+## The Druid's a summoner (2026-12-23)
+
+Designer, after seeing the kit laid out: "Make it soemthing like Summon Crow, Entangle, Call Wolf, Thornskin, Grove Guardian - the class can be sort of a summoner, with the heal over time passive."
+
+The old passive was 15% more damage to Rooted enemies, and only one of its own buttons roots anything, so most builds got nothing from it. All seven milestones needed one particular button too.
+
+- **Regrowth is the passive:** 1% of your max Health every turn, in a fight or out of one. It works with anything on the bar, which is what a utility class is for. It counts in tenths, so a
+  small Health bar still gets something, and it isn't written over your head every turn. The end card has the total.
+- **Summon Crow is the level 1 ability.** It goes for archers first, then whatever's closest, and what it's pecking hits 20% softer. Nothing can hit it, it doesn't pull anything off you, and you can walk
+  under it. It's there to make a fight easier. The wolf's there to be hit, and the treant for when it's all gone wrong.
+- **The crow pecks at half a crow's strength.** At full strength a pair of them did up to 45% of a build's damage, and it didn't get anybody deeper. The softer hits do that.
+- **The capstone gives a crow a quarter of your spell power.** All of it on every peck was worth ten levels.
+- **The wolf runs two tiles a turn.** It was out for nearly every fight and biting in about one turn in a hundred, because everything was dead before it got there.
+- **Order:** Crow 1, Entangle 10, Wolf 25, Thornskin 40, and the treant from Roots and Teeth like before. Overgrowth is in the ideas backlog with its numbers.
+- **The talents are about company now.** Thick Fur, Sharp Fangs and Quick Call work on everything you summon. The milestones: Good Company (Regrowth doubles with a summon out), Pack Bond (the crow stays all
+  run, the wolf until it dies), Strangling Roots, Two by Two (two crows, two wolves) and Shared Hide (a summon takes a quarter of every hit on you). Six of the twelve you spend points on are good for any build.
+- **Two talents had been lying.** Thick Fur and Sharp Fangs said 50% and 20% and gave 10%, left over from when a wolf's numbers were smaller. They're worked out as a share now, so they can't drift.
+- Points in talents that are gone come back, and the crow takes Overgrowth's place on the bar.
+- **On the bots:** it went from the last class to eighth, two levels deeper on average. Still in the lower half, which suits the utility one.
+- **A tag for each kind of summon,** so two crows and two wolves don't push the bar up on a phone. The floor and the Menu button share that line now, and a long dungeon name gets cut short before anything moves.

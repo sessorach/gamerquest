@@ -97,8 +97,8 @@ export function computeStats(s) {
   const st = { maxHp: t.baseHp, maxMana: t.baseMana, dmg: [...weapon.damage], offDmg: off ? [...off.damage] : null, armor: 0,
     crit: t.baseCrit, dodge: t.baseDodge, manaOnHurt: 0, manaOnSpellHit: 0, spellAll: 0,
     wardOnHurt: 0, potionPower: 0, burningPct: 0, rootedPct: 0, healing: 0, spellPct: 0, fireHit: 0, manaOnKill: 0, abilities: [],
-    // The newer classes' passives: Cutthroat (and the Rogue's mana for a critical hit), Overflow, Gravecaller, Fresh Mind and Steady Aim.
-    cutthroat: 0, critMana: 0, falter: 0, overflow: 0, gravecaller: 0, freshMind: 0, farPct: 0,
+    // The newer classes' passives: Cutthroat (and the Rogue's mana for a critical hit), Overflow, Gravecaller, Fresh Mind, Steady Aim and Regrowth.
+    cutthroat: 0, critMana: 0, falter: 0, overflow: 0, gravecaller: 0, freshMind: 0, farPct: 0, regrowth: 0,
     range: D.gear.bases[s.equip?.weapon?.base]?.range || 0 }; // a bow's reach for basic attacks
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
@@ -216,9 +216,12 @@ function talentAbility(a, tal) {
   if (a.id === 'acid' && a.burn) a.desc = a.desc.replace(' gets hit.', ' gets hit and starts Burning.');
   if (a.floorOnce && a.twice) a.desc = a.desc.replace('Once a floor', 'Twice a floor');
   if (a.id === 'fieldbrew' && tal.bottledMana) a.desc = a.desc.replace(' It goes', ', and a Mana Potion. They go');
-  // The Druid's Pack Bond: the wolf stays until it dies.
-  if (a.summon && a.summon.turns > 500) { a.summon = { ...a.summon, forever: true }; a.desc = a.desc.replace(' for {summon.turns} turns, or until it dies', ' until it dies, even down the stairs'); }
-  if (a.id === 'callwolf' && tal.twoWolves) a.desc = a.desc.replace('A wolf comes', 'Two wolves come').replace(' of it, and anything it bites, go after it', ' of them, and anything they bite, go after them').replace("It's as strong", "They're as strong");
+  // The Druid's Pack Bond: the wolf stays until it dies, and the crow for good.
+  if (a.summon && a.summon.turns > 500) { a.summon = { ...a.summon, forever: true }; a.desc = a.desc.replace(' for {summon.turns} turns, or until it dies', ' until it dies, even down the stairs').replace(' for {summon.turns} turns', ' for the rest of the run'); }
+  // Two by Two: a second crow, and a second wolf.
+  if (a.id === 'callwolf' && tal.pairs) a.desc = a.desc.replace('A wolf comes', 'Two wolves come').replace(' until it dies', ' until they die').replace(' of it, and anything it bites, go after it', ' of them, and anything they bite, go after them').replace("It's quick", "They're quick").replace("It's as strong", "They're as strong");
+  if (a.id === 'callcrow' && tal.pairs) a.desc = a.desc.replace('A crow comes and bothers', 'Two crows come and bother').replace('It goes for', 'They go for').replace("whatever it's pecking hits", 'whatever they peck hits').replace('hit it.', 'hit them.');
+  if (a.summon && a.cooldown && tal.callCd) a.cooldown = Math.max(3, a.cooldown - tal.callCd); // Quick Call
 }
 
 // The Esotericist's memory: how many of your last abilities count as recent. Two, so that three buttons in
@@ -250,8 +253,10 @@ const at = (x, y) => y * R().map.w + x;
 // A quest character stands on a tile like a wall: you bump into it to talk.
 export const walkable = (x, y) => { const r = R(), m = r.map; return x >= 0 && y >= 0 && x < m.w && y < m.h && m.t[y * m.w + x] !== WALL && m.t[y * m.w + x] !== WATER && !(r.npc && r.npc.x === x && r.npc.y === y) && !(r.onpc && r.onpc.x === x && r.onpc.y === y) && !(r.extras && r.extras.some(e => !e.off && e.x === x && e.y === y)); };
 export const monAt = (x, y) => R().monsters.find(m => m.x === x && m.y === y);
-// Your summons (the Druid's wolf): plain data in r.allies, with their own turn.
-export const allyAt = (x, y) => (R().allies || []).find(a => a.x === x && a.y === y);
+// Your summons (the Druid's wolf): plain data in r.allies, with their own turn. A crow's up in the air, over whatever it's
+// pecking or over you: it doesn't take up a tile, and nothing can hit it. onFoot() is the rest of them.
+export const onFoot = (r = R()) => (r.allies || []).filter(a => !a.fly);
+export const allyAt = (x, y) => (R().allies || []).find(a => !a.fly && a.x === x && a.y === y);
 export const cheb = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 const itemAt = (x, y) => R().items.find(i => i.x === x && i.y === y);
 const name = m => m.def.name;
@@ -353,12 +358,12 @@ function healAbility(n, who) {
     if (m) hurt(m, Math.max(1, Math.round(n * tal().judgment)), '#ffe680', 'Judgment');
   }
 }
-export function heal(n, spill = true, who) {
+export function heal(n, spill = true, who, quiet = false) {
   const r = R(), before = r.hp, max = G.stats.maxHp;
   if (r.curse && n > 0) n = Math.max(1, Math.round(n * (1 - D.tuning.curseCut))); // Cursed (Sallow Fen)
   if (r.arena?.short && n > 0 && edge('hexer')) n = Math.max(1, Math.round(n * edge('hexer').k));
   r.hp = Math.min(max, r.hp + n);
-  if (r.hp > before) emit(null, `+${r.hp - before}`, '#7ee07a');
+  if (r.hp > before && !quiet) emit(null, `+${r.hp - before}`, '#7ee07a');
   did('healing', r.hp - before, who);
   // The Paladin's Overflow: healing past full Health becomes Guard, up to a share of max Health (all of it with Unbreakable).
   const over = before + n - max;
@@ -518,14 +523,14 @@ export function newFloor() {
   Object.assign(r, { map: m, seen: new Uint8Array(w * h), vis: new Uint8Array(w * h),
     monsters: [], items: [], stairs: null, portal: null, npc: null, onpc: null, chest: null, altar: null, shrine: null, fishSpot: null });
   r.p = { ...m.start };
-  r.growth = null; r.thorns = null; r.curse = null;
+  r.thorns = null; r.curse = null;
   r.corpses = []; r.traps = []; r.floorUsed = []; r.once = {};
   // The Paladin's Watchful: some Guard to start each floor with.
   if (tal().floorGuard) r.ward = Math.max(r.ward, guardOf(G.stats.maxHp * tal().floorGuard));
   // Summons come down the stairs with you, onto the tiles around you.
   if (r.allies?.length) {
     const spots = DIRS.map(([dx, dy]) => ({ x: r.p.x + dx, y: r.p.y + dy })).filter(t => walkable(t.x, t.y));
-    r.allies = r.allies.filter((al, i) => spots[i] && Object.assign(al, spots[i]));
+    let i = 0; r.allies = r.allies.filter(al => al.fly ? Object.assign(al, { x: r.p.x, y: r.p.y }) : spots[i] && Object.assign(al, spots[i++]));
   }
   if (f.boss) spawnGroup(f.boss, m.end.x, m.end.y);
   else r.stairs = { ...m.end };
@@ -1061,7 +1066,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (crit) d = Math.round(d * D.tuning.critMult * (1 + (G.stats.critDmg || 0)));
   if (crit) gainMana(G.stats.critMana, 'Critical hits'); // the Rogue's other half: a critical hit pays, from any distance
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
-  if (m.root && G.stats.rootedPct) d = Math.round(d * (1 + G.stats.rootedPct)); // the Druid's Rootbound
+  if (m.root && G.stats.rootedPct) d = Math.round(d * (1 + G.stats.rootedPct)); // the Druid's Creeping Roots, and a few uniques
   const raw = d;
   // Plate (the Bastion's knights): weapon hits lose a share, and magic goes through as if no armor were there.
   const through = fx.ignoreArmor || (!fixed && G.stats.pierce), plate = m.def.plate && !through;
@@ -1446,7 +1451,6 @@ export function autoAbilityPick(ids, conds = {}) {
         else if (a.manaGain) { if (r.mana <= st.maxMana - a.manaGain) return { a }; }
         else if (a.summon) { if (foes.length && !(r.allies || []).some(x => x.from === a.id)) return { a }; }
         else if (a.thorns) { if (near(1).length && !r.thorns) return { a }; }
-        else if (a.growth) { if (foes.length && !inGrowth() && (foes.some(m => m.def.range) || r.hp <= st.maxHp - a.growth.heal * a.growth.turns - st.spellAll)) return { a }; }
         else if (a.toggle) { if (!r[a.toggle] && foes.length) return { a }; } // raise Mana Shield for a fight, never lower it
         else if (a.trap) { if (foes.length && !near(1).length && !trapAt(r.p.x, r.p.y)) return { a }; } // set traps before they arrive
         else if (a.divine) { if (r.hp < st.maxHp / 2 && near(1).length) return { a }; } // Divine Shield when it's going badly
@@ -1588,7 +1592,6 @@ function castAbility(a, dir) {
     if (a.guardian) { r.guardian = { ...a.guardian, turns: a.guardian.turns + 1 }; emit(null, 'guardian', '#ffe680'); }
     if (a.summon && !summon(a)) return false;
     if (a.thorns) { r.thorns = { dmg: a.thorns.dmg + fx.bonus, turns: a.thorns.turns + 1 }; emit(null, 'thornskin', '#7ec850'); }
-    if (a.growth) overgrow(a, fx.bonus);
     // The Paladin's auras and shield, the Rogue's spree, the Esotericist's tricks.
     if (a.aura) { r.aura = { heal: a.aura.heal, turns: a.aura.turns + 1 }; emit(null, 'aura', '#e8c050'); }
     if (a.divine) { r.divine = { turns: a.divine.turns + 1 }; emit(null, 'divine shield', '#ffe680'); }
@@ -1921,6 +1924,7 @@ function endTurn() {
   r.turn = (r.turn || 0) + 1;
   for (const k in r.cds) if (r.cds[k] > 0) r.cds[k]--;
   if (r.regen) { healAbility(r.regen.amount, r.regen.who); if (--r.regen.turns <= 0) r.regen = null; }
+  regrow();
   const gr = r.ground;
   if (gr) {
     for (const m of [...r.monsters]) if (Math.max(Math.abs(m.x - gr.x), Math.abs(m.y - gr.y)) <= gr.radius) hurt(m, gr.dmg, '#ffe680', gr.who);
@@ -1928,6 +1932,7 @@ function endTurn() {
   }
   alliesAct();
   if (!r.arena?.won) monstersAct();
+  for (const al of r.allies || []) if (al.fly) perch(al); // over whatever it's on, wherever that's got to
   if (r.arena && !r.over) { if (r.arena.won) { endRun('victory'); return true; } showTick(); if (r.over) return true; }
   // After the monsters, so Brace covers 3 of their turns and Bloodlust 6 of yours.
   if (r.brace && --r.brace.turns <= 0) r.brace = null;
@@ -1936,16 +1941,11 @@ function endTurn() {
   if (r.corpses?.length) r.corpses = r.corpses.filter(c => --c.turns > 0);
   // Unbreakable: holding Guard, you heal 1 Health a turn (it doesn't spill into more Guard).
   if (tal().unbreakable && r.ward > 0 && !r.over) heal(1, false, 'Unbreakable');
-  if (r.growth && --r.growth.turns <= 0) unGrow();
-  else if (inGrowth() && !r.over) healAbility(r.growth.heal, 'overgrowth');
   // The Pyromancer's Fire Eater: mana from the fires around you.
   if (tal().fireEater && !r.over) gainMana(tal().fireEater * r.monsters.filter(m => m.burn && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= 3).length, 'Fire Eater');
   if (r.manaThisTurn >= 1) emit(null, `+${Math.floor(r.manaThisTurn)} mana`, '#7fa8ff');
   r.manaThisTurn = 0;
   if (!r.over) updateFov();
-  // The Druid's Hidden Paths: standing in your own Overgrowth, anything that can't see you loses you.
-  if (!r.over && tal().hiddenPaths && r.growth?.tiles.includes(at(r.p.x, r.p.y)))
-    for (const m of r.monsters) if (!r.vis[at(m.x, m.y)] && cheb(m, r.p) > 1 && !m.def.boss) { m.awake = false; m.taunt = null; }
   return true;
 }
 
@@ -1979,24 +1979,26 @@ export const summonLevel = a => Math.max(1, classLevel(G.save, a.cls), G.run && 
 // spot: where it appears (a corpse, for Raise Dead), else next to you. sm.count
 // calls several (Brenna's hounds); sm.max keeps that many from one ability,
 // letting the oldest go, where most summons replace the last one.
+// What makes your summons tougher and what makes them hit harder: the Shepherd's Bell, and the Druid's talents.
+export const summonMore = (st = G.stats) => ({ hp: 1 + (st.flock || 0) + (st.tal?.summonHp || 0), dmg: 1 + (st.flock || 0) + (st.tal?.summonDmg || 0) });
 function summon(a, spot = null, opts = {}) {
   const r = R(), sm = a.summon, L = summonLevel(a);
-  const n = sm.count || (a.id === 'callwolf' && tal().twoWolves ? 2 : 1);
+  const n = sm.count || (['callwolf', 'callcrow'].includes(a.id) && tal().pairs ? 2 : 1);
   const from = opts.from || a.id;
-  const spots = spot ? [spot] : DIRS.map(([dx, dy]) => ({ x: r.p.x + dx, y: r.p.y + dy })).filter(t => freeTile(t.x, t.y));
+  const spots = spot ? [spot] : sm.fly ? Array(n).fill(r.p) : DIRS.map(([dx, dy]) => ({ x: r.p.x + dx, y: r.p.y + dy })).filter(t => freeTile(t.x, t.y));
   if (!spots.length) { log('There\'s no room for it next to you.'); return false; }
   const base = monsterAt(sm.id, L);
   r.allies ||= [];
   if (sm.max) { const mine = r.allies.filter(x => x.from === from); while (mine.length >= sm.max) { const old = mine.shift(); r.allies.splice(r.allies.indexOf(old), 1); allyGone(old); } }
   else if (!opts.keep) r.allies = r.allies.filter(x => x.from !== from); // calling again replaces the old ones
   for (let i = 0; i < n && spots[i]; i++) {
-    const more = 1 + (G.stats.flock || 0), hp = Math.round(base.hp * sm.hp * more);
+    const more = summonMore(), hp = Math.round(base.hp * sm.hp * more.hp);
     const al = { uid: ++allyIds, id: sm.id, name: sm.name, from, x: spots[i].x, y: spots[i].y, hp, max: hp,
-      dmg: base.damage.map(d => Math.max(1, Math.round(d * sm.dmg * more))), armor: base.armor || 0,
-      turns: opts.turns ?? (sm.forever ? null : sm.turns), slow: !!sm.slow,
+      dmg: base.damage.map(d => Math.max(1, Math.round(d * sm.dmg * more.dmg))), armor: base.armor || 0,
+      turns: opts.turns ?? (sm.forever ? null : sm.turns), slow: !!sm.slow, ...(sm.quick ? { quick: true } : {}), ...(sm.fly ? { fly: true, soften: sm.soften } : {}),
       range: sm.id === 'skeleton' ? tal().boneArchers || 0 : 0 }; // the Necromancer's Bone Archers
     r.allies.push(al);
-    for (const m of r.monsters) if (cheb(m, al) <= sm.taunt) { m.taunt = al.uid; wake(m); }
+    if (!sm.fly) for (const m of r.monsters) if (cheb(m, al) <= sm.taunt) { m.taunt = al.uid; wake(m); }
     emit(al, sm.name.toLowerCase(), a.cls === 'necromancer' ? '#a0e0c0' : '#7ec850');
   }
   if (!opts.quiet) log(a.shape === 'corpse' ? `The corpse gets up as ${an(sm.name)}.` : n > 1 ? `${n === 2 ? 'Two' : 'Three'} ${D.monsters[sm.id]?.plural || `${sm.name}s`} answer your call.` : `${An(sm.name)} answers your call.`, 'good');
@@ -2039,65 +2041,82 @@ export function stepToward(from, goal, blocked) {
   }
   return null;
 }
+// Heart of the Grove (and the Necromancer's): your spell power on every hit a summon makes. A crow gets a quarter, since it never misses a turn.
+export const summonSpell = (fly, st = G.stats) => st.tal?.summonSpell ? Math.round(st.spellAll * (fly ? 0.25 : 1)) : 0;
+const allyHit = (al, m) => Math.max(1, rint(al.dmg[0], al.dmg[1]) + summonSpell(al.fly) - (m.def.armor || 0));
 function alliesAct() {
   const r = R();
   for (const al of [...(r.allies || [])]) {
     if (r.over || !r.allies.includes(al)) continue;
-    if (al.turns != null && --al.turns < 0) { r.allies.splice(r.allies.indexOf(al), 1); emit(al, 'gone', '#7ec850'); log(al.id === 'skeleton' ? `Your ${al.name} falls apart.` : `Your ${al.name} slips away.`); allyGone(al); continue; }
-    const next = r.monsters.filter(m => cheb(m, al) <= 1).sort((m, n) => (n.taunt === al.uid) - (m.taunt === al.uid) || m.hp - n.hp)[0];
-    if (next) {
-      let d = rint(al.dmg[0], al.dmg[1]) + (tal().summonSpell ? G.stats.spellAll : 0);
-      d = Math.max(1, d - (next.def.armor || 0));
-      r.beat++; lunge(al, next);
-      next.taunt = al.uid;
-      hurt(next, d, '#7ec850', al.name);
-      continue;
-    }
-    // Bone Archers: with nothing next to it, a Skeleton shoots what it can see.
-    const mark = al.range && r.monsters.filter(m => r.vis[at(m.x, m.y)] && cheb(m, al) <= al.range && clearShot(al, m)).sort((m, n) => cheb(m, al) - cheb(n, al))[0];
-    if (mark) {
-      const d = Math.max(1, rint(al.dmg[0], al.dmg[1]) + (tal().summonSpell ? G.stats.spellAll : 0) - (mark.def.armor || 0));
-      r.beat++; shot('bone', al, mark); mark.taunt = al.uid;
-      hurt(mark, d, '#a0e0c0', al.name);
-      continue;
-    }
-    if (al.slow && (al.rest = !al.rest)) continue; // a treant moves every other turn
-    const busy = (x, y) => !!monAt(x, y) || !!allyAt(x, y) || (x === r.p.x && y === r.p.y);
-    const foe = r.monsters.filter(m => r.vis[at(m.x, m.y)] && cheb(m, al) <= 8).sort((m, n) => cheb(m, al) - cheb(n, al))[0];
-    const step = foe ? stepToward(al, (x, y) => Math.max(Math.abs(x - foe.x), Math.abs(y - foe.y)) <= 1 && !busy(x, y), busy)
-      : cheb(al, r.p) > 2 ? stepToward(al, (x, y) => Math.max(Math.abs(x - r.p.x), Math.abs(y - r.p.y)) <= 1 && !busy(x, y), busy) : null;
-    if (step) [al.x, al.y] = step;
+    if (al.turns != null && --al.turns < 0) { r.allies.splice(r.allies.indexOf(al), 1); emit(al, 'gone', '#7ec850'); log(al.id === 'skeleton' ? `Your ${al.name} falls apart.` : al.fly ? 'Your Crow flies off.' : `Your ${al.name} slips away.`); allyGone(al); continue; }
+    if (al.fly) { peck(al); continue; }
+    // A wolf's quick: it gets two goes at moving, and bites if that gets it there.
+    for (let n = al.quick ? 2 : 1; n > 0 && allyStep(al); n--);
   }
+}
+// One thing a summon does. True if all it did was move.
+function allyStep(al) {
+  const r = R();
+  const next = r.monsters.filter(m => cheb(m, al) <= 1).sort((m, n) => (n.taunt === al.uid) - (m.taunt === al.uid) || m.hp - n.hp)[0];
+  if (next) {
+    const d = allyHit(al, next);
+    r.beat++; lunge(al, next);
+    next.taunt = al.uid;
+    hurt(next, d, '#7ec850', al.name);
+    return false;
+  }
+  // Bone Archers: with nothing next to it, a Skeleton shoots what it can see.
+  const mark = al.range && r.monsters.filter(m => r.vis[at(m.x, m.y)] && cheb(m, al) <= al.range && clearShot(al, m)).sort((m, n) => cheb(m, al) - cheb(n, al))[0];
+  if (mark) {
+    const d = allyHit(al, mark);
+    r.beat++; shot('bone', al, mark); mark.taunt = al.uid;
+    hurt(mark, d, '#a0e0c0', al.name);
+    return false;
+  }
+  if (al.slow && (al.rest = !al.rest)) return false; // a treant moves every other turn
+  const busy = (x, y) => !!monAt(x, y) || !!allyAt(x, y) || (x === r.p.x && y === r.p.y);
+  const foe = r.monsters.filter(m => r.vis[at(m.x, m.y)] && cheb(m, al) <= 8).sort((m, n) => cheb(m, al) - cheb(n, al))[0];
+  const step = foe ? stepToward(al, (x, y) => Math.max(Math.abs(x - foe.x), Math.abs(y - foe.y)) <= 1 && !busy(x, y), busy)
+    : cheb(al, r.p) > 2 ? stepToward(al, (x, y) => Math.max(Math.abs(x - r.p.x), Math.abs(y - r.p.y)) <= 1 && !busy(x, y), busy) : null;
+  if (!step) return false;
+  [al.x, al.y] = step; return true;
 }
 // A monster's hit on one of your summons.
 export function hitAlly(m, al, shot) {
   const r = R();
   let dmg = rint(m.def.damage[0], m.def.damage[1]);
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
-  dmg = Math.max(1, dmg - al.armor);
+  allyHurt(m, al, Math.max(1, dmg - al.armor), shot);
+}
+function allyHurt(m, al, dmg, shot) {
+  const r = R();
   did('stopped', Math.min(dmg, al.hp), al.name);
   al.hp -= dmg;
   emit(al, `-${dmg}`, '#ff5a4a', 'hit');
   if (al.hp <= 0) { r.allies.splice(r.allies.indexOf(al), 1); log(`${The(m)} ${shot ? 'shoots' : 'kills'} your ${al.name}.`, 'bad'); allyGone(al); }
 }
-// Overgrowth: brush over the open ground around you, for a while. You heal for as long as you're standing in it.
-function overgrow(a, bonus = 0) {
-  const r = R(), m = r.map;
-  if (r.growth) unGrow();
-  const keep = [r.stairs, r.portal, r.npc, r.onpc, r.shrine].filter(Boolean), tiles = [];
-  for (let dy = -a.radius; dy <= a.radius; dy++) for (let dx = -a.radius; dx <= a.radius; dx++) {
-    const x = r.p.x + dx, y = r.p.y + dy;
-    if (x < 0 || y < 0 || x >= m.w || y >= m.h || m.t[at(x, y)] !== FLOOR || keep.some(k => k.x === x && k.y === y)) continue;
-    m.t[at(x, y)] = BUSH; tiles.push(at(x, y));
-  }
-  r.growth = { tiles, turns: a.growth.turns + 1, heal: a.growth.heal + Math.round(bonus / a.growth.turns), x: r.p.x, y: r.p.y, radius: a.radius };
-  ring(r.p, a.radius, '#7ec850');
+// The Druid's Regrowth: a share of your max Health every turn, twice as much with company (Good Company). It's too little to say so
+// each time, so it goes up without a number, and it doesn't spill into Guard.
+function regrow() {
+  const r = R(); if (!G.stats.regrowth || r.over || r.hp <= 0) return;
+  if (r.hp >= G.stats.maxHp) { r.sap = 0; return; }
+  r.sap = (r.sap || 0) + G.stats.maxHp * G.stats.regrowth * (tal().goodCompany && r.allies?.length ? 2 : 1);
+  const n = Math.floor(r.sap + 1e-6); if (n > 0) { r.sap -= n; heal(n, false, 'Regrowth', true); }
 }
-const inGrowth = (r = R()) => r.growth?.heal && cheb(r.p, r.growth) <= r.growth.radius;
-function unGrow() {
-  const r = R();
-  for (const i of r.growth.tiles) if (r.map.t[i] === BUSH) r.map.t[i] = FLOOR;
-  r.growth = null;
+// What each crow's pecking. Not kept on the crow, or a saved run would come back with its own copy of the monster.
+const marks = new WeakMap();
+// Where a crow is: over its mark, or over you.
+function perch(al) { const r = R(), m = marks.get(al), on = r.monsters.includes(m) ? m : r.p; [al.x, al.y] = [on.x, on.y]; }
+// The crow's turn: it goes for something with a bow first, then whatever's nearest to you, and a second crow finds its own. Whatever it's
+// pecking hits softer until its next turn. It never wakes anything up, and it doesn't draw anyone off you.
+function peck(al) {
+  const r = R(), taken = new Set(r.allies.filter(o => o !== al && o.fly).map(o => marks.get(o)));
+  const m = r.monsters.filter(m => m.awake && m.hp > 0 && r.vis[at(m.x, m.y)] && cheb(m, r.p) <= 8)
+    .sort((m, n) => taken.has(m) - taken.has(n) || !!n.def.range - !!m.def.range || cheb(m, r.p) - cheb(n, r.p))[0];
+  marks.set(al, m); perch(al);
+  if (!m) return;
+  if (!m.weak || m.weak.mult >= al.soften) m.weak = { mult: al.soften, turns: 1 };
+  hurt(m, allyHit(al, m), '#b0b8d8', al.name);
 }
 
 // Distance from the player to every reachable tile, for monsters to path by.
@@ -2159,7 +2178,7 @@ function monstersAct() {
     if (m.weak && --m.weak.turns < 0) m.weak = null;
     if (m.mark && --m.mark.turns < 0) m.mark = null;
     // The Druid's Strangling Roots: a Rooted enemy loses Health, and you get it.
-    if (m.root && tal().strangle) { hurt(m, tal().strangle, '#7ec850', 'Strangling Roots'); heal(tal().strangle, true, 'Strangling Roots'); if (m.hp <= 0) continue; }
+    if (m.root && tal().strangle) { const n = tal().strangle + Math.round(G.stats.spellAll / 10); hurt(m, n, '#7ec850', 'Strangling Roots'); heal(n, true, 'Strangling Roots'); if (m.hp <= 0) continue; }
     // An elite that heals itself can only keep it up so long, or a fight with someone who heals as fast never ends.
     if ((m.def.regen || m.def.lifesteal) && m.awake && m.hp < m.def.hp && (m.healT = (m.healT || 0) + 1) === HEAL_TIRES) log(`${name(m)} is worn out, and stops healing.`, 'good');
     if (m.def.regen && m.hp < m.def.hp && !(m.healT >= HEAL_TIRES)) m.hp = Math.min(m.def.hp, m.hp + Math.max(1, Math.round(m.def.hp * m.def.regen)));
@@ -2172,7 +2191,7 @@ function monstersAct() {
     if (m.act || m.role) { (m.act ? actTurn : actRole)(m, rooted); if (r.monsters.includes(m)) occ[at(m.x, m.y)] = 1; continue; }
     // Who it's after: a summon that's drawn it (and is still around), then you if
     // you're next to it, then a summon in its way, then you.
-    const al = (r.allies || []).find(a => a.uid === m.taunt) || (cheb(m, r.p) > 1 && (r.allies || []).find(a => cheb(a, m) <= 1));
+    const al = r.allies?.length ? onFoot().find(a => a.uid === m.taunt) || (cheb(m, r.p) > 1 && onFoot().find(a => cheb(a, m) <= 1)) : null;
     if (al) {
       if (cheb(m, al) <= 1) { r.beat++; lunge(m, al); hitAlly(m, al); continue; }
       if (m.def.range && cheb(m, al) <= m.def.range && r.vis[at(al.x, al.y)] && clearShot(m, al)) { r.beat++; shot(m.def.shot || 'arrow', m, al); hitAlly(m, al, true); continue; }
@@ -2238,6 +2257,8 @@ export function monsterAttack(m, shot = false, o = {}) {
   if (r.arena?.short && edge('drummer')) dmg = Math.round(dmg * edge('drummer').k);
   dmg = Math.max(1, Math.round(dmg * (1 - armorCut(G.stats.armor, m.def.lvl))));
   if (G.stats.crowdCut) dmg = Math.max(1, Math.round(dmg * (1 - Math.min(0.5, G.stats.crowdCut * Math.max(0, beside() - 1)))));
+  // The Druid's Shared Hide: whichever summon's nearest takes a share of it.
+  if (tal().sharedHide && dmg > 3) { const al = onFoot().sort((a, b) => cheb(a, r.p) - cheb(b, r.p))[0], n = al ? Math.round(dmg * tal().sharedHide) : 0; if (n) { dmg -= n; allyHurt(m, al, n, shot); } }
   if (r.brace) { dmg = Math.max(1, Math.round(dmg * r.brace.mult)); gainMana(r.brace.mana, 'Getting hit'); }
   if (r.ward) {
     const soak = Math.min(r.ward, dmg);

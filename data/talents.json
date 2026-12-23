@@ -1087,29 +1087,29 @@
             "name": "Thick Fur",
             "ranks": 3,
             "per": {
-              "callwolf.summon.hp": 0.5
+              "summonHp": 0.15
             },
-            "desc": "Your wolf has 50% more Health per rank.",
-            "sum": "{50}% more total"
+            "desc": "Your summons have 15% more Health per rank.",
+            "sum": "{15}% more total"
           },
           {
             "id": "wildstride",
             "name": "Wild Stride",
+            "ranks": 3,
             "per": {
               "dodge": 0.02
             },
             "desc": "+2% dodge chance per rank.",
-            "ranks": 3,
             "sum": "+{2}% dodge total"
           },
           {
-            "id": "deeproots",
-            "name": "Deep Roots",
+            "id": "goodcompany",
+            "name": "Good Company",
             "ranks": 1,
             "per": {
-              "entangle.root": 1
+              "goodCompany": 1
             },
-            "desc": "Entangle lasts a turn longer.",
+            "desc": "Regrowth heals you twice as much while you've got a summon out.",
             "milestone": true
           }
         ],
@@ -1119,52 +1119,55 @@
             "name": "Sharp Fangs",
             "ranks": 3,
             "per": {
-              "callwolf.summon.dmg": 0.2
+              "summonDmg": 0.15
             },
-            "desc": "Your wolf bites 20% harder per rank.",
-            "sum": "{20}% harder total"
+            "desc": "Your summons hit 15% harder per rank.",
+            "sum": "{15}% harder total"
           },
           {
             "id": "briars",
             "name": "Briars",
             "ranks": 3,
             "per": {
-              "thornskin.thorns.dmg": 2
+              "thornskin.thorns.dmg": 2,
+              "thornskin.thorns.turns": 1
             },
-            "desc": "Thornskin does 2 more damage per rank.",
-            "sum": "+{2} damage total"
+            "desc": "Thornskin does 2 more damage and lasts a turn longer per rank.",
+            "sum": "+{2} damage and {1 turn} longer total"
           },
           {
             "id": "packbond",
             "name": "Pack Bond",
             "ranks": 1,
             "per": {
+              "callcrow.summon.turns": 1000,
               "callwolf.summon.turns": 1000
             },
-            "desc": "Your wolf stays until it dies, even down the stairs.",
+            "desc": "Your crow stays for the rest of the run, and your wolf stays until it dies. Both follow you down the stairs.",
             "milestone": true
           }
         ],
         [
           {
-            "id": "thicket",
-            "name": "Thicket",
+            "id": "evergreen",
+            "name": "Evergreen",
             "ranks": 3,
             "per": {
-              "overgrowth.growth.turns": 3
+              "regrowth": 0.002
             },
-            "desc": "Overgrowth lasts 3 turns longer per rank.",
-            "sum": "{3 turn} longer total"
+            "desc": "Regrowth heals another 0.2% of your max Health a turn, per rank.",
+            "sum": "+{0.2}% a turn total"
           },
           {
-            "id": "rootwise",
-            "name": "Rootwise",
+            "id": "overrun",
+            "name": "Creeping Roots",
             "ranks": 3,
             "per": {
+              "entangle.root": 1,
               "rootedPct": 0.05
             },
-            "desc": "Rooted enemies take 5% more damage from you per rank.",
-            "sum": "{5}% more total"
+            "desc": "Entangle holds for a turn longer, and Rooted enemies take 5% more damage from you, per rank.",
+            "sum": "{1 turn} longer and {5}% more damage total"
           },
           {
             "id": "strangle",
@@ -1173,7 +1176,7 @@
             "per": {
               "strangle": 2
             },
-            "desc": "Rooted enemies lose 2 Health a turn, and you heal that much.",
+            "desc": "Rooted enemies lose 2 Health a turn, plus a tenth of your spell power, and you heal that much.",
             "milestone": true
           }
         ],
@@ -1193,33 +1196,23 @@
             "name": "Quick Call",
             "ranks": 3,
             "per": {
-              "callwolf.cooldown": -3
+              "callCd": 2
             },
-            "desc": "Call Wolf comes back 3 turns sooner per rank.",
-            "sum": "{3 turn} sooner total"
+            "desc": "Abilities that summon something come back 2 turns sooner per rank.",
+            "sum": "{2 turn} sooner total"
           },
           {
             "id": "alpha",
-            "name": "Alpha",
+            "name": "Two by Two",
             "ranks": 1,
             "per": {
-              "twoWolves": 1
+              "pairs": 1
             },
-            "desc": "Call Wolf brings two wolves.",
+            "desc": "Summon Crow brings two crows, and Call Wolf brings two wolves.",
             "milestone": true
           }
         ],
         [
-          {
-            "id": "overrun",
-            "name": "Creeping Roots",
-            "ranks": 3,
-            "per": {
-              "entangle.root": 1
-            },
-            "desc": "Entangle's roots hold 1 turn longer per rank.",
-            "sum": "{1 turn} longer total"
-          },
           {
             "id": "verdant",
             "name": "Verdant",
@@ -1232,13 +1225,23 @@
             "sum": "+{5} max Health and +{3} max mana total"
           },
           {
-            "id": "hiddenpaths",
-            "name": "Hidden Paths",
+            "id": "oldgrowth",
+            "name": "Old Growth",
+            "ranks": 3,
+            "per": {
+              "guardian_treant.summon.turns": 3
+            },
+            "desc": "Grove Guardian stays 3 turns longer per rank.",
+            "sum": "{3 turn} longer total"
+          },
+          {
+            "id": "sharedhide",
+            "name": "Shared Hide",
             "ranks": 1,
             "per": {
-              "hiddenPaths": 1
+              "sharedHide": 0.25
             },
-            "desc": "While you stand in Overgrowth, enemies that can't see you lose track of you.",
+            "desc": "While you've got a summon that can be hit, it takes a quarter of every hit meant for you.",
             "milestone": true
           }
         ],
@@ -1251,7 +1254,7 @@
               "summonSpell": 1,
               "callwolf.cooldown": -8
             },
-            "desc": "Capstone. Your summons add your spell power to every hit, and Call Wolf comes back 8 turns sooner.",
+            "desc": "Capstone. Your summons add your spell power to every hit, or a quarter of it for a crow, and Call Wolf comes back 8 turns sooner.",
             "milestone": true
           }
         ]

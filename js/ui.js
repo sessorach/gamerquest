@@ -2,7 +2,7 @@
 import { D, an, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
-import { G, DIRS, gainsFrom, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, recentAbilities, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel,
+import { G, DIRS, gainsFrom, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, recentAbilities, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel, summonMore, summonSpell,
   interact, xpFalloff, fallKeeps, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, cashAll, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
@@ -1872,7 +1872,7 @@ function barHtml() {
 // Gear and talents count. Nothing's said if there's nothing you could do about it here.
 function missing(on) {
   const st = G.stats, tal = st.tal || {}, off = st.abilities.filter(a => !a.locked && !on.includes(a)), or = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} or ${l.at(-1)}` : l[0], name = l => or(l.slice(0, 3).map(a => a.name));
-  const heals = a => a.heal || a.healPct || a.regen || a.drain || a.guardian || a.growth || a.id === 'fieldbrew', mana = a => a.manaGain || a.manaPct || a.id === 'bloodlust', out = [];
+  const heals = a => a.heal || a.healPct || a.regen || a.drain || a.guardian || a.id === 'fieldbrew', mana = a => a.manaGain || a.manaPct || a.id === 'bloodlust', out = [];
   const healed = on.some(heals) || st.lifeLeech || st.hitLeech || st.healOnKill || tal.healOnKill || tal.killHeal || tal.spellLeech && on.some(a => a.damage), fed = on.some(mana) || st.manaOnHurt || st.critMana || st.cutthroat || st.freshMind || st.manaOnKill || tal.manaOnBurnKill || tal.manaOnWeaponHit;
   if (!healed && off.some(heals)) out.push(`Nothing on your bar heals you. ${name(off.filter(heals))} would.`);
   if (!fed && on.reduce((n, a) => n + (a.mana || 0), 0) > 0 && off.some(mana)) out.push(`Nothing you've got makes mana, so you'll run dry. ${name(off.filter(mana))} would help.`);
@@ -1971,8 +1971,8 @@ function abilityNumbers(a, st) {
   if (a.burn) out.push(`Burning ${a.burn.dmg + Math.round(bonus / 3)} a turn for ${a.burn.turns} turns${bonus >= 2 ? ` (${a.burn.dmg} base, +a third of your spell power)` : ''}`);
   if (a.heal) { const h = Math.round((a.heal + bonus) * (1 + (st?.healing || 0))); out.push(st && h !== a.heal ? `Heals ${h} (${a.heal} base${bonus ? `, +${bonus} spell power` : ''}${st.healing ? `, +${Math.round(st.healing * 100)}% healing` : ''})` : `Heals ${a.heal}`); }
   if (a.summon && st) {
-    const L = summonLevel(a), m = monsterAt(a.summon.id, L), add = st.tal?.summonSpell ? bonus : 0;
-    out.push(`${a.summon.name}: ${Math.round(m.hp * a.summon.hp)} Health, bites for ${range(m.damage.map(d => Math.max(1, Math.round(d * a.summon.dmg)) + add))}`);
+    const L = summonLevel(a), m = monsterAt(a.summon.id, L), add = summonSpell(a.summon.fly, st), more = summonMore(st);
+    out.push(`${a.summon.name}: ${a.summon.fly ? 'pecks' : `${Math.round(m.hp * a.summon.hp * more.hp)} Health, bites`} for ${range(m.damage.map(d => Math.max(1, Math.round(d * a.summon.dmg * more.dmg)) + add))}`);
   }
   if (a.thorns) out.push(`Thorns ${a.thorns.dmg + bonus}${bonus ? ` (${a.thorns.dmg} base, +${bonus} spell power)` : ''}`);
   if (a.ward) { const w = Math.round((a.ward + bonus) * (1 + (st?.tal?.guardPct || 0))); out.push((st && w !== a.ward ? `Guard ${w} (${a.ward} base${bonus ? `, +${bonus} spell power` : ''}${st.tal?.guardPct ? `, +${Math.round(st.tal.guardPct * 100)}% Guard` : ''})` : `Guard ${a.ward}`) + (a.wardPer ? `, +${a.wardPer} per summon` : '')); }
@@ -2009,7 +2009,7 @@ function classCard(id) {
       const have = c.abilities.filter(a => !locked(a)), soon = c.abilities.filter(locked), bar = abilities().map(a => a?.id);
       // Which of these are on your bar right now.
       const off = a => mine(a) && bar.includes(a.id) ? ' <span class="tag">On your bar</span>' : '';
-      return `<ul class="abil">${have.map(a => `<li><b>${esc(a.name)}</b>${spellTag(a)}${off(a)} <span class="muted">${a.mana} mana · ${recharge(a)}</span><br>${esc(desc(a))}${nums(a) ? `<br><span class="nums">${esc(nums(a))}</span>` : ''}</li>`).join('')}</ul>
+      return `<ul class="abil">${have.map(a => `<li><b>${esc(a.name)}</b>${spellTag(a)}${off(a)} <span class="muted">${(mine(a) || a).mana} mana · ${recharge(mine(a) || a)}</span><br>${esc(desc(a))}${nums(a) ? `<br><span class="nums">${esc(nums(a))}</span>` : ''}</li>`).join('')}</ul>
         ${soon.length ? `<div class="qsep"><span>Still to come</span></div><ul class="abil">${soon.map(a =>
           // Abilities still to come: greyed out, details on hover or tap.
           `<li class="locked" title="${esc(desc(a))}"><details><summary><b>${esc(a.name)}</b>${spellTag(a)}
@@ -2484,17 +2484,25 @@ function gearTip() {
   if (!seen.gear) { seen.gear = 1; banner('You found some gear', `${touchy ? 'Tap Bag' : 'Press B'} to open your bag and equip it.`, '#e0b060'); }
   return true;
 }
+// Who's with you, a tag for each kind so a crowd doesn't push the bar about. The bar over its head says what its Health is out of.
+// A crow has none to show, and one that's staying needs no tag.
+function companyTags(r) {
+  const kinds = {}; for (const al of r.allies || []) (kinds[al.id] ||= []).push(al);
+  return Object.entries(kinds).map(([id, l]) => {
+    const turns = l[0].turns == null ? '' : ` · ${Math.min(...l.map(al => al.turns))}`; if (l[0].fly && !turns) return '';
+    return `<span class="status regen">${l.length > 1 ? `${l.length} ${esc(D.monsters[id]?.plural || `${l[0].name}s`)}` : esc(l[0].name)}${l[0].fly ? '' : ` ${l.reduce((n, al) => n + al.hp, 0)}`}${turns}</span>`; }).join('');
+}
 function draw() {
   const r = G.run;
   if (!r) { if (G.town) drawTown(); return; }
   const st = G.stats, act = !!r.arena;
   $('game').classList.toggle('act', act); $('game').classList.toggle('short', !!r.arena?.short);
   $('hud').innerHTML = `
-    <div class="hleft"><div class="hstat">${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${r.growth?.heal ? `<span class="status regen">Brush ${r.growth.turns - 1}</span>` : ''}${statusMore(r)}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}</div><span class="gslot">${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}</span></div>
+    <div class="hleft"><div class="hstat">${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${statusMore(r)}${companyTags(r)}</div><span class="gslot">${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}</span></div>
     <div class="hmid"><div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
     <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => { const p = xpProg(id); return `<span class="${maxCls(p).trim()}" style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * p.frac}%"></i></span>`; }).join('')}</div></div>
-    <div class="facts"><span>${esc(r.dungeon.name)}${act ? '' : `${(r.modes || []).map(k => ` <b style="color:${esc(D.museum.challenges[k].color)}">${esc(D.museum.challenges[k].name)}</b>`).join('')} · floor ${r.delve ? `${depthOf(r)}, level ${r.dungeon.levels[0]}` : `${r.floor + 1} / ${r.dungeon.floors.length}`}`}</span>
+    <div class="facts"><span class="where"><span>${esc(r.dungeon.name)}</span>${act ? '' : `${(r.modes || []).map(k => ` <b style="color:${esc(D.museum.challenges[k].color)}">${esc(D.museum.challenges[k].name)}</b>`).join('')}<span> · floor ${r.delve ? `${depthOf(r)}, level ${r.dungeon.levels[0]}` : `${r.floor + 1} / ${r.dungeon.floors.length}`}</span>`}</span>
       <button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button></div>`;
   if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date
   // Enter's slot is always on the bar, lit up when there's something here to use.

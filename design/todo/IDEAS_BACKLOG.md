@@ -105,6 +105,8 @@ The bar went to 5 slots, so each class kept 4 abilities plus its quest ability. 
   `{"id": "renew", "name": "Renew", "level": 20, "mana": 6, "cooldown": 6, "shape": "self", "regen": {"amount": 2, "turns": 6}, "desc": "Heal {regen.amount} Health a turn for {regen.turns} turns. Your spell damage adds to the total, spread over those turns."}`
 - **Wild Growth** (druid, was level 50): Root every enemy within {radius} tiles of you for {root} turns.
   `{"id": "wildgrowth", "anim": "vine", "name": "Wild Growth", "level": 50, "mana": 7, "cooldown": 10, "shape": "nova", "radius": 2, "root": 2, "desc": "Root every enemy within {radius} tiles of you for {root} turns."}`
+- **Overgrowth** (druid, was level 40, cut 2026-12-23 for Summon Crow): brush over the open ground around you that nobody can see through, and you heal for as long as you're standing in it. The code for it is in the history just before the crow (`overgrow` in js/game.js).
+  `{"id": "overgrowth", "name": "Overgrowth", "level": 40, "mana": 6, "cooldown": 15, "shape": "self", "radius": 2, "growth": {"turns": 10, "heal": 2}, "desc": "Brush grows over the open ground around you, {size}x{size}, for {growth.turns} turns. Nobody can see through it, archers included, but anyone can walk through. You heal {growth.heal} Health for each turn you're standing in it. Your spell power adds to the total, spread over those turns."}`
 - **Fan of Knives** (rogue, was level 35): Throw knives at every enemy you can see within {radius} tiles, for {pct}% weapon damage each.
   `{"id": "fan", "anim": "knife", "name": "Fan of Knives", "level": 35, "mana": 5, "cooldown": 4, "shape": "nova", "radius": 2, "power": 0.8, "desc": "Throw knives at every enemy you can see within {radius} tiles, for {pct}% weapon damage each."}`
 - **Aura of Devotion** (paladin, was level 20): For {aura.turns} turns, every hit you land or take heals you {aura.heal} Health.
@@ -128,6 +130,10 @@ The bar went to 5 slots, so each class kept 4 abilities plus its quest ability. 
 - **Quick Prayers** (priest): Renew and Radiance come back 1 turn sooner per rank.
 - **Slow Burn** (pyromancer): Immolate Burns 2 turns longer per rank.
 - **Creeping Roots** (druid): Wild Growth's roots hold 1 turn longer per rank.
+- **Thicket** (druid): Overgrowth lasts 3 turns longer per rank.
+- **Hidden Paths** (druid): While you stand in Overgrowth, enemies that can't see you lose track of you.
+- **Deep Roots** (druid): Entangle lasts a turn longer. It was a milestone; Creeping Roots covers it.
+- **Rootwise** (druid): Rooted enemies take 5% more damage from you per rank. Part of Creeping Roots now. The old passive was the same thing at 15%.
 - **Deep Cuts** (rogue): Fan of Knives hits 15% harder per rank.
 - **Devotion** (paladin): Aura of Devotion heals 1 more per rank.
 - **Retribution** (paladin): While Aura of Devotion is up, anything that hits you up close takes 3 damage, plus your spell damage.

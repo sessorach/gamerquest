@@ -4,6 +4,7 @@
 //   node tools/classes.mjs run <out file> [level 75] [part/parts, like 1/4]     adds a line to the file for each set, so it can be stopped and carried on.
 //                                    About a quarter of an hour for all of them with 4 parts side by side. SETS='mage+priest+rogue;...' for a few. SET= as in walls.mjs
 //   node tools/classes.mjs report <file> [older file to compare to]
+//   node tools/classes.mjs again <file> [level 75] [ability]        the best builds in that file with this ability on the bar, played again as they were, for trying SET= on
 //
 // The bots don't pick gear for uniques, and Idle isn't as clever as a person, so a class that wants looking after (traps, Reprise) does better in good hands than it does here.
 import fs from 'fs';
@@ -24,7 +25,7 @@ const STYLE = {
   spell: { hits: spell, weapon: ['staff'], want: { maxHp: 1, armor: 3, damage: 0, crit: 60, dodge: 80, maxMana: 0.8, spell: 7, spellPct: 60, manaOnKill: 8 }, stat: { spell: 2.6, spellPct: 2.6, echo: 2.2, crit: 1.5, dodge: 1.4, armor: 1.8, maxHp: 1.7, maxMana: 1.2 } },
   bow: { hits: a => bow(a) || a.trap, weapon: ['bow'], want: { maxHp: 1, armor: 4, damage: 9, crit: 90, dodge: 90, maxMana: 0.4, spell: 0.5, spellPct: 0 }, stat: { damage: 2.5, crit: 2, farPct: 2.4, dodge: 1.5, armor: 2.2, maxHp: 1.8, spell: 0.6, maxMana: 0.8 } },
 };
-const heals = a => a.heal || a.healPct || a.ward || a.regen || a.guardian || a.growth || a.drain || a.brew || a.divine, GOOD = { healing: 1.6, killHeal: 1.6, healOnKill: 1.6, insight: 2, freshMind: 2, opportunist: 2, rhythm: 2, summonPct: 1.5 };
+const heals = a => a.heal || a.healPct || a.ward || a.regen || a.guardian || a.drain || a.brew || a.divine, GOOD = { healing: 1.6, killHeal: 1.6, healOnKill: 1.6, insight: 2, freshMind: 2, opportunist: 2, rhythm: 2, regrowth: 2, summonHp: 0.9, summonDmg: 1.2, callCd: 1 };
 
 let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, pick = l => l[Math.floor(rnd() * l.length)], shuffle = l => l.map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 // What a point of a talent is worth to a build: a lot if it's for something on the bar, nothing if it's for something that isn't.
@@ -63,6 +64,11 @@ if (what === 'run') {
     const tally = { turns: 0, did: {}, by: {} }, won = tries[0].b, fresh = [0, 1, 2, 3].map(n => trip(won, classes, lvl, n + 4, tally)), sum = Object.values(tally.did).reduce((a, b) => a + b, 0) || 1;
     fs.appendFileSync(file, JSON.stringify({ set, deep: +mean(fresh).toFixed(2), got: fresh, way: won.way, bar: won.bar, order: won.order, split: won.split, auto: won.auto, turns: Math.round(tally.turns / 4), did: Object.fromEntries(Object.entries(tally.did).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => [k, Math.round(100 * n / sum)])), by: tally.by, second: tries[1].b.bar }) + '\n');
   });
+} else if (what === 'again') {
+  // The builds in a file that have this ability on the bar, played again just as they were: what a change to it does, without picking new builds.
+  const lvl = +x3 || 75, rows = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => !x4 || r.bar.includes(x4)).slice(0, +(process.env.MOST || 12)), out = [];
+  for (const r of rows) { const tally = { turns: 0, did: {}, by: {} }, got = [0, 1, 2, 3].map(n => trip(r, r.set.split('+'), lvl, n + 4, tally)), sum = Object.values(tally.did).reduce((a, b) => a + b, 0) || 1; out.push(mean(got)); console.log(`  ${mean(got).toFixed(1).padStart(5)}  ${r.set.padEnd(38)} ${r.bar.join(' ').padEnd(56)} ${Object.entries(tally.did).sort((p, q) => q[1] - p[1]).slice(0, 4).map(([k, n]) => `${k} ${Math.round(100 * n / sum)}%`).join(', ')}`); }
+  console.log(`${rows.length} builds, ${mean(out).toFixed(1)} on average`);
 } else if (what === 'report') {
   const load = f => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)), rows = load(file), older = x3 && Object.fromEntries(load(x3).map(r => [r.set, r.deep])), avg = mean(rows.map(r => r.deep));
   // Every set is the average, plus what each of its classes is worth, plus what each pair adds: classes first, then the pairs from what's left over.

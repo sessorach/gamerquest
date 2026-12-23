@@ -3,7 +3,7 @@
 // The rules every act shares come first (marked tiles, the crowd, being off balance, pay), then each act's script. The words and
 // numbers are in data/arena.json. No DOM here, like game.js, which calls the hooks at the top of ACTS.
 import { D } from './data.js';
-import { G, DIRS, barAbilities, beginRun, levelFor, levelEdge, log, emit, shot, lunge, ring, cheb, walkable, monAt, allyAt, clearShot, shotLine,
+import { G, DIRS, barAbilities, beginRun, levelFor, levelEdge, log, emit, shot, lunge, ring, cheb, walkable, monAt, allyAt, onFoot, clearShot, shotLine,
   the, The, stepToward, spawnMonster, monsterAttack, hitAlly, gainMana, heal, hurt, updateFov, endRun } from './game.js';
 import { WALL, FLOOR } from './map.js';
 import { chance, pick } from './rng.js';
@@ -153,7 +153,7 @@ function openUp(b, [turns, take], why) {
 }
 // The ordinary hit: whoever's next to it, or you across the ring if it has something to throw. True if there was anyone to hit.
 function poke(b) {
-  const r = R(), als = r.allies || [], reach = b.def.range || 1;
+  const r = R(), als = onFoot(r), reach = b.def.range || 1;
   const can = t => cheb(b, t) <= 1 || (reach > 1 && cheb(b, t) <= reach && clearShot(b, t));
   const al = als.find(x => x.uid === b.taunt && can(x)) || (cheb(b, r.p) > 1 && als.find(x => cheb(x, b) <= 1)), to = al || (can(r.p) ? r.p : null);
   if (!to) return false;
@@ -237,7 +237,7 @@ function land(w) {
   if (caught) { r.arena.clean = false; monsterAttack(b, true, { dmg: hitFor(w.share), sure: true, noun: w.noun, hits: w.hits }); }
   else if (w.had && !w.quiet) cheer();
   if (r.over) return;
-  for (const al of [...(r.allies || [])]) if (w.tiles.includes(at(al.x, al.y))) hitAlly({ ...b, def: { ...b.def, damage: hitFor(w.share) } }, al, true);
+  for (const al of onFoot(r)) if (w.tiles.includes(at(al.x, al.y))) hitAlly({ ...b, def: { ...b.def, damage: hitFor(w.share) } }, al, true);
   S.land?.(b, w, caught);
 }
 // The boss's turn (when it isn't stunned).
@@ -686,7 +686,7 @@ const ACTS = {
       const r = R(), m = r.map; if (!w.doors) return;
       const edge = new Set(w.tiles), pos = i => ({ x: i % m.w, y: Math.floor(i / m.w) });
       const inside = o => pick([...DIRS].map(([dx, dy]) => ({ x: o.x + dx, y: o.y + dy })).concat(tilesWhere((x, y) => !edge.has(at(x, y))).map(pos).sort((p, q) => cheb(p, o) - cheb(q, o)).slice(0, 1)).filter(t => inRing(t.x, t.y) && !edge.has(at(t.x, t.y)) && free(t.x, t.y)).slice(0, 1)) || spotNear(o, (x, y) => !edge.has(at(x, y)));
-      for (const o of [r.p, ...r.monsters, ...(r.allies || [])]) if (edge.has(at(o.x, o.y))) { const to = inside(o); if (to) [o.x, o.y] = [to.x, to.y]; } // pushed in
+      for (const o of [r.p, ...r.monsters, ...onFoot(r)]) if (edge.has(at(o.x, o.y))) { const to = inside(o); if (to) [o.x, o.y] = [to.x, to.y]; } // pushed in
       for (const i of w.tiles) { m.t[i] = WALL; m.props.push([i % m.w, Math.floor(i / m.w)]); }
     },
     state(b) { const r = R(), n = r.arena.streak; return `Ready for ${b.ready ? this.word(b.ready) : 'nothing yet'}. Different hits in a row: ${n} of ${a().need}`; },
