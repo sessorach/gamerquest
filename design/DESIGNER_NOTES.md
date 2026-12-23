@@ -1813,7 +1813,7 @@ The designer's list, all done:
   |---|---|---|
   | Warrior | Blood Price: short on mana, pay 2 Health per mana instead (not below 1) | Berserker: +1% damage per 2% Health missing, all attacks and spells |
   | Mage | Mana Shield: always on; hits take mana before Health, 1 for 1, after Guard | Spellblade: weapon hits count as spells (spell damage, boosts, mana back) |
-  | Priest | Lifebond: spells heal you for 20% of their damage | Judgment: whenever an ability heals you, the nearest enemy in sight takes the same |
+  | Priest | Lifebond: spells heal you for 20% of their damage | Judgment: whenever an ability heals you, the nearest enemy in sight takes the same (half since 2026-12-23) |
   | Pyromancer | Fire Eater: 1 mana a turn per Burning enemy within 3 tiles | Firebrand: every ability hit sets the target Burning for 2 a turn |
 
   Unstoppable, Concussive, Blink's Mana Shield, Glacial Reach, Eternal
@@ -3463,3 +3463,10 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **Nothing sells what you had made.** Not the gear stand's Sell all, not the loot bucket unless you pick it.
 - **You choose the kind of piece the smith makes,** the slot and one bonus. Everything else is still luck, so the forge keeps its gamble. Biscuit ordered two
   weapons for a build with a shield, and both came out as two-handed axes, at 2,064 gold each.
+
+## The Priest trim (2026-12-23)
+
+- **Martyr works once a turn, and Judgment does half.** With its talents filled in first, a Priest got almost any build through almost any late dungeon, which
+  made the walls pointless. Martyr paid out on every hit, so a swarm made it stronger, and Judgment turned a heal into an attack that ignores plate and
+  reaches anything in sight. The Mend talents stay as they were, since healing is the Priest's job.
+- It bites hardest a few levels under a dungeon's top. Before the Bastion it hardly shows. Numbers are in BALANCE_BASELINE.md.

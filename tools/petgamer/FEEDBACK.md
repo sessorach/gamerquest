@@ -21,7 +21,6 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | "After a run, say which abilities did the work" | His first review | |
 | A new wrinkle with each late road, not just bigger numbers | His second review | In the backlog. |
 | Jobs that ask for a class. "A reason to try Druid on a given dungeon... would get me to" | Second game, session 3 | In the backlog. |
-| A Priest with all its healing talents clears nearly every late dungeon | Third game, session 2 | He didn't say it. His builds showed it. There's a trim ready in `design/BALANCE_BASELINE.md`. |
 | Something dangerous at level 100. "I'd keep playing for Hard mode, if it can actually hurt me" | Second game, session 5 | The arena and the endless delve are both in the backlog. |
 
 ## Third game
@@ -36,7 +35,7 @@ From level 53 in his second game, with his notes from both, to see the reworked 
 | "Herbs mean walking to each Crop Plot and replanting by hand, which is a chore next to everything else being automatic." | Wording, done | A Thresher does all of that. A crop plot tells you so, once you can build one. |
 | "45 Cold Stores means about 69 fish, and I have never fished. A big new chore right at the gate felt steep." | Wording, done. Watch | Crab Pots catch fish while you're in a dungeon, and the Icehouse says so now. You still empty them by hand. If he finds it steep after that, 45 is the number to look at. |
 | Galecrown Spire "felt too easy after how hard Sallow was" and "got dull by the end", and Frostfang went ten out of ten on the first visit. | Nothing yet | He'd brought the right answer to both, which is Arcane Blast. And the road to Frostfang took 50 runs of the Spire, so he was past the top of its levels when he got there. |
-| Nothing, but it's why I went looking: a Priest with all its healing talents clears nearly every late dungeon, whatever else is in the build. | For the designer | The numbers are in `design/BALANCE_BASELINE.md`. |
+| Nothing, but it's why I went looking: a Priest with all its healing talents clears nearly every late dungeon, whatever else is in the build. | Fix, done | Martyr works once a turn and Judgment does half, after asking the designer. The numbers are in `design/BALANCE_BASELINE.md`. |
 | "The Cursed reminder is really useful... Now I know I want Guard." | Nothing | He read it, changed two things and cleared the Fen on the next go. It's what that line is for. |
 | "The Handcart reads my mind." | Nothing | |
 | "It read an Escape Scroll on the fifth at 17 of 198 Health, so I kept the loot. Good autopilot." | Nothing | |

@@ -177,6 +177,7 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The Priest doesn't carry everything on its own.** Martyr gives you Guard once a turn now, not on every hit, and Judgment does half of what you healed as damage. Healing is as good as ever, but a late dungeon still wants a plan.
 - **You tell the smith what kind of piece to make,** as well as the bonus. It starts on the kind you've got equipped, so a build with a shield doesn't end up with a two-handed axe.
 - **Crop plots tell you about the Thresher** once you can build one, and the Icehouse says Crab Pots catch fish too.
 - **"Better gear" means better for you.** The ▲ marks, the "Next:" line and the loot bucket went by rarity and item level, and following them could leave you weaker. Now they look at what your build gets out of a piece: spell power if you cast, damage if you swing, and less for more of something you've already got a lot of. The marks are in your bag on a run too.

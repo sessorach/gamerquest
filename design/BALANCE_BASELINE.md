@@ -1009,7 +1009,7 @@ Same classes, gear and bar, with only the order of the talent points changed. Cl
 - **Judgment** makes Mend an attack as well. It reaches anything in sight and ignores plate, which answers the Bastion, the Spire and the swarm all at once.
 - **The two Mend talents** are the Priest doing its job.
 
-**The trim that was tried:** Martyr works once a turn, and Judgment does half of what you healed. 40 runs each:
+**The trim, in the game since 2026-12-23:** Martyr works once a turn, and Judgment does half of what you healed. 40 runs each:
 
 | build | Bastion | Fen | Spire | Frostfang | Deepvault | Gate | Spire, 8 levels under | Frostfang, 8 levels under |
 |---|---|---|---|---|---|---|---|---|

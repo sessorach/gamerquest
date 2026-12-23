@@ -320,11 +320,11 @@ const guardOf = n => Math.round(n * (1 + (tal().guardPct || 0)));
 function healAbility(n) {
   n = Math.round(n * (1 + G.stats.healing));
   heal(n);
-  // The Priest's Judgment: the heal also lands on the nearest enemy in sight.
+  // The Priest's Judgment: a share of the heal also lands on the nearest enemy in sight.
   if (tal().judgment && n > 0) {
     const r = R(), seen = r.monsters.filter(m => m.hp > 0 && r.vis[m.y * r.map.w + m.x]); // not the one you're just finishing off
     const m = seen.sort((a, b) => Math.max(Math.abs(a.x - r.p.x), Math.abs(a.y - r.p.y)) - Math.max(Math.abs(b.x - r.p.x), Math.abs(b.y - r.p.y)))[0];
-    if (m) hurt(m, n, '#ffe680');
+    if (m) hurt(m, Math.max(1, Math.round(n * tal().judgment)), '#ffe680');
   }
 }
 function heal(n, spill = true) {
@@ -2120,7 +2120,8 @@ function monsterAttack(m, shot = false) {
   if (m.def.lifesteal && !(m.healT >= HEAL_TIRES)) { const h = Math.min(m.def.hp - m.hp, Math.ceil(dmg * m.def.lifesteal)); if (h > 0) { m.hp += h; emit(m, `+${h}`, '#7ee07a'); } }
   if (m.def.manaBurn && r.mana >= 1) { const b = Math.min(Math.floor(r.mana), m.def.manaBurn); r.mana -= b; emit(null, `-${b} mana`, '#7fa8ff'); }
   emit(null, `-${dmg}`, '#ff5a4a', 'hurt');
-  if (G.stats.wardOnHurt && !r.ward && r.hp > 0) { r.ward = guardOf(G.stats.wardOnHurt); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
+  // Martyr, once a turn: paying out on every hit, it was worth the most to whoever had the most enemies on them.
+  if (G.stats.wardOnHurt && !r.ward && r.hp > 0 && r.martyrT !== r.turn) { r.martyrT = r.turn; r.ward = guardOf(G.stats.wardOnHurt); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   hitMana();
   aura();
   if (!shot && tal().retaliate && r.hp > 0) hurt(m, tal().retaliate, '#e8e0d0'); // Retaliate

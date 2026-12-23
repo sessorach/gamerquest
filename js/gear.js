@@ -161,7 +161,7 @@ const LINES = {
   maxHp: v => `+${v} Health`, maxMana: v => `+${v} mana`, armor: v => `+${v} armor`,
   crit: v => `+${pct(v)} crit chance`, dodge: v => `+${pct(v)} dodge`, damage: v => `+${v} weapon damage`,
   spell: v => `+${v} spell power`, burningPct: v => `Your hits do ${pct(v)} more damage to Burning enemies`,
-  wardOnHurt: v => `When hit without Guard, gain ${v} Guard`,
+  wardOnHurt: v => `Once a turn, gain ${v} Guard when you're hit without any`,
   fireHit: v => `Your weapon hits set enemies Burning for ${v} damage a turn`,
   spellPct: v => `+${pct(v)} spell damage`,
   manaOnKill: v => `+${v} mana each time you kill something`,

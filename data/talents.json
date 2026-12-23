@@ -714,7 +714,7 @@
             "per": {
               "wardOnHurt": 2
             },
-            "desc": "Each time you're hit with no Guard up, gain 2 Guard per rank.",
+            "desc": "Once a turn, when you're hit with no Guard up, gain 2 Guard per rank.",
             "sum": "{2} Guard total"
           },
           {
@@ -787,9 +787,9 @@
             "id": "judgment",
             "name": "Judgment",
             "per": {
-              "judgment": 1
+              "judgment": 0.5
             },
-            "desc": "Whenever an ability heals you, the nearest enemy in sight takes that much damage, even if you were already at full Health.",
+            "desc": "Whenever an ability heals you, the nearest enemy in sight takes half that much damage, even if you were already at full Health.",
             "ranks": 1,
             "milestone": true
           }

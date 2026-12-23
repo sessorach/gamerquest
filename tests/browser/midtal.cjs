@@ -7,10 +7,10 @@ const { chromium } = require('playwright');
   const out = await p.evaluate(async () => { const g = await import('./js/game.js'); const T = await import('./js/talents.js'); const s = GQ.G.save, res = {};
     s.quests = { warren: 'done' }; s.clears = { warren: 1, briarwood: 1, mine: 1, cinderdeep: 1 }; s.unlocked = ['warrior', 'mage', 'priest', 'pyromancer'];
     const setup = (active, tals) => {
-      s.active = active; for (const c of active) s.xp[c] = g.xpFor(23); s.totalXp = g.xpFor(40); s.testTalents = false;
-      // open tiers 1-5 in each tree: spend 12 points down the ranked talents
+      s.active = active; for (const c of active) s.xp[c] = g.xpFor(90); s.totalXp = g.xpFor(95);
+      // open tiers 1-6 in each tree: spend 15 points down the ranked talents
       s.talents = {};
-      for (const tree of active) for (let i = 0; i < 12; i++) { let done = false; for (const tier of T.tiersOf(tree)) for (const t of tier) if (!done && T.canAdd(s, tree, t.id, 99)) { T.addPoint(s, tree, t.id); done = true; } }
+      for (const tree of active) for (let i = 0; i < 15; i++) { let done = false; for (const tier of T.tiersOf(tree)) for (const t of tier) if (!done && T.canAdd(s, tree, t.id, 99)) { T.addPoint(s, tree, t.id); done = true; } }
       g.startRun('mine'); GQ.G.onEnd = () => {}; const r = GQ.G.run;
       const spots = [[1,0],[0,1],[-1,0]].map(([dx,dy]) => ({ x: r.p.x + dx, y: r.p.y + dy })).filter(t => g.walkable(t.x, t.y));
       r.monsters = spots.map(t => ({ id: 'skeleton', def: { ...g.monsterAt('skeleton', 9), hp: 400 }, x: t.x, y: t.y, hp: 400, awake: true, stun: 0, summoned: false, pack: 0 }));
@@ -36,5 +36,9 @@ const { chromium } = require('playwright');
     r.hp = 10; r.mana = 100; r.cds = {}; const others = r.monsters.map(m => m.hp); g.useAbility(ab('mend')); res.judgment = r.monsters.map((m, i) => others[i] - m.hp).join('/'); res.mendHp = r.hp;
     res.log = r.log.slice(-6).map(l => l.msg);
     return res; });
-  console.log(JSON.stringify(out, null, 1)); console.log('ERRORS', errs); await b.close();
+  console.log(JSON.stringify(out, null, 1)); const ok = (c, m) => console.log(c ? 'ok' : 'FAIL', m);
+  ok(/bloodPrice=2 berserk=0.5 fireEater=1 firebrand=2/.test(out.wp) && /spellblade=1 spellLeech=0.2 judgment=0.5/.test(out.mp), 'the milestones are switched on');
+  ok(out.affordFirebolt && +out.ironPaidHp.split(' ')[0] >= 8, 'Blood Price pays with Health'); ok(out.berserkLow > out.berserkFull, 'Berserker hits harder when you are hurt'); ok(out.spellbladeHit > 5, 'Spellblade');
+  ok(+out.judgment.split('/')[0] > 5 && /^\d+\/0/.test(out.judgment), 'Judgment lands on one enemy'); ok(out.fireEaterMana > 0 && /dmg/.test(out.firebrandBurn), 'Fire Eater and Firebrand');
+  console.log('ERRORS', errs); await b.close();
 })();
