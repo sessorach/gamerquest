@@ -10,8 +10,9 @@ if (a0 !== 'serve') {
   const r = http.request({ host: '127.0.0.1', port: +a0, method: 'POST' }, res => { res.setEncoding('utf8'); res.on('data', d => process.stdout.write(d)); });
   r.on('error', e => console.log('The game is not running: ' + e.message)); r.end(rest.join(' '));
 } else (async () => {
-  const [port, runCap, cap] = rest.slice(0, 3).map(Number), [saveFile, file] = rest.slice(3), path = require('path'), ROOT = path.resolve(__dirname, '../..');
-  // Serve the game straight from the repo.
+  const [port, runCap, cap] = rest.slice(0, 3).map(Number), [saveFile, file] = rest.slice(3), path = require('path'), REPO = path.resolve(__dirname, '../..');
+  // Serve a copy of the game as it is right now, so the repo can be worked on while a session is running.
+  const ROOT = fs.mkdtempSync(path.join(require('os').tmpdir(), 'petgamer-')); for (const k of ['index.html', 'js', 'data', 'assets']) fs.cpSync(path.join(REPO, k), path.join(ROOT, k), { recursive: true }); process.on('exit', () => fs.rmSync(ROOT, { recursive: true, force: true }));
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.css': 'text/css', '.woff2': 'font/woff2' };
   const web = http.createServer((q, res) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
     if (!f.startsWith(ROOT + path.sep)) { res.writeHead(403); res.end(); return; }
@@ -156,7 +157,13 @@ if (a0 !== 'serve') {
       const f = await facts(), at = await p.evaluate(() => { const r = GQ.G.run; return r && !r.over ? `${r.dungeon.name}, floor ${r.floor + 1}` : document.querySelector('#modal .place h2')?.innerText || (GQ.G.town?.room ? `inside: ${GQ.G.town.room}` : 'in town'); });
       if (arg) { said++; fs.appendFileSync(remarks, `- (call ${n}, run ${f.trips - trips0 + (f.in ? 1 : 0)}, level ${f.lv || lastLv}, ${at.replace(/\s+/g, ' ')}) ${arg}\n`); } return 'Noted.'; }
     if (verb === 'remember') { fs.appendFileSync(notebook, `- ${arg}\n`); return 'Written in your notebook.'; }
-    if (verb === 'notes') return fs.existsSync(notebook) ? fs.readFileSync(notebook, 'utf8').trim() : 'Your notebook is empty.';
+    if (verb === 'notes') { // what he knows from every game, unless this one was started without memories, then this game's notebook
+      const all = !fresh && fs.existsSync(book) && fs.readFileSync(book, 'utf8').split('<!-- he reads from here -->')[1]?.split('<!-- to here -->')[0].trim(), own = fs.existsSync(notebook) && fs.readFileSync(notebook, 'utf8').trim();
+      return [all, own && `${all ? '## From this game\n\n' : ''}${own.replace(/^# .*\n+/, '')}`].filter(Boolean).join('\n\n') || 'Your notebook is empty.'; }
+    if (verb === 'journal') { // an entry for the page that covers every game, newest first
+      const f = await facts(), at = '<!-- his entries go here -->\n', s = fs.existsSync(book) ? fs.readFileSync(book, 'utf8') : ''; if (!arg) return '!Write something after "journal".'; if (!s.includes(at)) return '!Your journal is missing.';
+      const head = `### ${label}`, entry = `${arg}\n`; wrote = wrote || new RegExp(`^${head.replace(/[()]/g, '\\$&')}`, 'm').test(s);
+      fs.writeFileSync(book, wrote ? s.replace(new RegExp(`(${head.replace(/[()]/g, '\\$&')}.*\n\n)`), (m, h) => `${h}${entry}\n`) : s.replace(at, () => `${at}\n${head}, level ${f?.lv || lastLv}\n\n${entry}`)); wrote = true; return 'Written in your journal.'; }
     if (verb === 'more') return p.evaluate(() => { const t = (PT.full || '').slice(PT.shown, PT.shown + 1800); PT.shown += 1800; return t ? '...' + t : 'That was all of it.'; });
     if (verb === 'build') return p.evaluate(a => {
       // Put one up on the first free tile, or beside a building you name, the way you'd click it in build mode.
@@ -235,7 +242,7 @@ if (a0 !== 'serve') {
       await p.keyboard.press('Shift'); await p.evaluate(() => dispatchEvent(new Event('resize')));
       await p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {}); return why;
     }
-    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, notes, fight, idle.';
+    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, journal, notes, fight, idle.';
   }
 
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
@@ -245,7 +252,9 @@ if (a0 !== 'serve') {
   // Dungeon runs this session, counted from the save, and the diary line for each.
   const facts = () => p.evaluate(() => { const s = GQ.G.save, r = GQ.G.run; return s && { trips: s.trips || 0, in: !!r && !r.over, dungeon: r?.dungeon?.name, gold: s.gold, lv: PT.t && document.getElementById('hud').innerText.match(/Character level (\d+)/)?.[1], clears: s.clears, ups: s.upgrades, blds: (s.buildings || []).length, cls: s.unlocked }; });
   const remarks = path.join(path.dirname(saveFile), 'remarks', path.basename(file, '.log') + '.md'); fs.mkdirSync(path.dirname(remarks), { recursive: true });
-  const HOME = path.dirname(saveFile), notebook = path.join(HOME, 'NOTEBOOK.md'), clockFile = path.join(HOME, 'playtime.json'), clock = fs.existsSync(clockFile) ? JSON.parse(fs.readFileSync(clockFile, 'utf8')) : { minutes: 0 };
+  const HOME = path.dirname(saveFile), notebook = path.join(HOME, 'NOTEBOOK.md'), book = path.join(__dirname, 'BISCUIT.md'), fresh = fs.existsSync(path.join(HOME, 'FRESH')),
+    // Which game and session this is, for his journal: finished games are filed by number, and every session has its prompt.
+    count = d => fs.existsSync(d) ? fs.readdirSync(d).length : 0, label = process.env.LABEL || `Game ${count(path.join(__dirname, 'playthroughs')) + 1}, session ${Math.max(1, count(path.join(HOME, 'prompts')))}`, clockFile = path.join(HOME, 'playtime.json'), clock = fs.existsSync(clockFile) ? JSON.parse(fs.readFileSync(clockFile, 'utf8')) : { minutes: 0 };
   let tripsSeen = null, ranIdle = false;
   // Firsts, for comparing one playthrough with another: each dungeon cleared, upgrade bought, class unlocked and tenth level, with when.
   const mileFile = path.join(path.dirname(saveFile), 'milestones.json'), miles = fs.existsSync(mileFile) ? JSON.parse(fs.readFileSync(mileFile, 'utf8')) : [], hit = new Set(miles.map(m => m.what));
@@ -254,7 +263,7 @@ if (a0 !== 'serve') {
     // The first clear of a dungeon and each new class also keep a copy of the save, to go back to (tools/replay.mjs, or play on from it).
     const firsts = now.filter(k => /^(clear|class) /.test(k)), what = firsts.filter(k => k.startsWith('clear')).at(-1) || firsts.at(-1); if (!what || !fs.existsSync(saveFile)) return;
     const dir = path.join(path.dirname(saveFile), 'saves'); fs.mkdirSync(dir, { recursive: true }); fs.copyFileSync(saveFile, path.join(dir, `${String(fs.readdirSync(dir).length + 1).padStart(2, '0')}-${what.replace(/ /g, '-')}.json`)); };
-  let said = 0, lastLv = '?', n = 0, acts = 0, trips0 = (await facts())?.trips || 0; const save = t => fs.appendFileSync(file, t + '\n');
+  let wrote = false, said = 0, lastLv = '?', n = 0, acts = 0, trips0 = (await facts())?.trips || 0; const save = t => fs.appendFileSync(file, t + '\n');
   const keep = async () => { const o = await p.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([k]) => k !== 'petgamer'))); fs.writeFileSync(saveFile + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(saveFile + '.tmp', saveFile); };
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
   let busy = Promise.resolve();
@@ -262,7 +271,7 @@ if (a0 !== 'serve') {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
     n++; let halted = false, did = 0; const notes = []; let t;
     try {
-      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|notes|fight|idle)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
         if (++did > 16) { notes.push('(Only the first 16 actions in a call are played. The rest were skipped, so send them again.)'); break; }
         if (halted && !/^say\b/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;

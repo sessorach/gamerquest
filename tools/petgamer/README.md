@@ -7,6 +7,7 @@ finding confusing moments. For balance numbers, use `tools/bot.mjs` and
 
 ## What he's said and done
 
+- **[Everything Biscuit knows](BISCUIT.md):** the one to read first. What he's learned, what he thinks and what he remembers from all his games, and pages he writes himself.
 - **[Diary](DIARY.md):** how every session of every game went, newest first.
 - **[Feedback](FEEDBACK.md):** everything he's said that mattered, and what came of it. What's still waiting on a decision is at the top.
 - **[Scrapbook](scrapbook):** things he made himself.
@@ -14,7 +15,7 @@ finding confusing moments. For balance numbers, use `tools/bot.mjs` and
   - [His review of the game](scrapbook/game-1-review.md), and [what was different the second time](scrapbook/game-2-second-time.md)
   - [His advice to himself](scrapbook/game-1-starting-over.md) for starting over
 
-Those three cover every game and stay put. `playthroughs/` is what's left of each finished game: its saves, his notebook, what he was
+Those cover every game and stay put. `playthroughs/` is what's left of each finished game: its saves, his notebook, what he was
 told, and every remark word for word.
 
 ## How it works
@@ -25,16 +26,18 @@ told, and every remark word for word.
 | `start.sh [runs] [calls]` | Starts a session. Defaults to 12 dungeon runs and 90 calls. |
 | `play "action; action"` | One call. Biscuit uses this, and so can you. |
 | `stop.sh` | Ends the session. |
-| `archive.sh [keep-notes]` | Files a finished game in `playthroughs/` and starts a new one, with his notebook if you say so. |
+| `archive.sh [no-memories]` | Files a finished game in `playthroughs/` and starts a new one. He starts it knowing what's in `BISCUIT.md`, unless you say `no-memories`. |
+| `trial.sh <name> <save>` | A one-off from an older save, off to the side of the game he's playing. It keeps its own save, remarks and notebook in `trials/<name>`, and several can run at once. |
 | `compare.py` | Puts two games' milestones side by side. |
-| `harness.cjs` | The game as text. |
+| `harness.cjs` | The game as text. It plays a copy made when the session starts, so you can go on changing the game. |
 
 The game he's in the middle of keeps these beside them, until it's filed:
 
 | File | What it is |
 |---|---|
 | `biscuit.save.json` | His save, written after every call. The next session carries on from it. |
-| `NOTEBOOK.md` | What he wrote down for his next session. |
+| `NOTEBOOK.md` | What he wrote down for his next session of this game. |
+| `FRESH` | Only there if he started this game with no memories. |
 | `remarks/` | Everything he said, one raw file per session. |
 | `prompts/` | What he was told at the start of each session. |
 | `saves/` | A copy of his save at each first clear and each new class, to go back to. |
@@ -49,7 +52,8 @@ The game he's in the middle of keeps these beside them, until it's filed:
    more, because it carries every other tool's description too. A bigger model
    costs more again, but plays a lot more like a person.
 3. `tools/petgamer/stop.sh`, then sort `remarks/` into `FEEDBACK.md` and add to
-   `DIARY.md`, both at the top of the game he's playing. Commit those and the save.
+   `DIARY.md`, both at the top of the game he's playing. Bring `BISCUIT.md` up to date
+   with what he's learned, and leave his own entries alone. Commit those and the save.
 4. When a game's finished, ask him for something for the `scrapbook/`: drawings,
    a review, advice for next time. Name it `game-N-what.md`, then run `archive.sh`.
 
@@ -61,8 +65,8 @@ that is a better game and a better player, not only what he learned. Its
 `milestones.json` was rebuilt afterwards from the logs and saves. Runs are
 exact, and hours are good to about a tenth.
 
-The second starts with everything he wrote down (`NOTEBOOK.md`, with his own
-advice from `scrapbook/game-1-starting-over.md` on top). Two things about the game changed
+The second starts with everything he wrote down in the first, with his own
+advice from `scrapbook/game-1-starting-over.md` on top. Two things about the game changed
 in between: the Handcart exists from the start, which helps him, and Idle no
 longer gets the 15% supply bonus for playing by hand, which costs him.
 
@@ -76,8 +80,8 @@ in the first game's earlier diary entries are too high. `milestones.json` has th
 ## Which Biscuit to use
 
 Use the one who's finished the game before. The designer's call: he plays like someone who's played games like this, tries another
-build when he's stuck, and backs into a hallway when a fight's going badly. Give him his "Dear Biscuit, starting over" notes.
-A Biscuit with no notes is for one question only: does the game explain this well enough the first time?
+build when he's stuck, and backs into a hallway when a fight's going badly. `notes` gives him everything in `BISCUIT.md`.
+A Biscuit with no memories (`archive.sh no-memories`) is for one question only: does the game explain this well enough the first time?
 
 ## Going back to a point in a game
 
@@ -88,8 +92,8 @@ for the last dungeon he'd cleared. From the third game on there's one at every f
 - **Try a fight many times:** `node tools/replay.mjs tools/petgamer/playthroughs/2/saves/04-spire.json frostfang 87 40`
   plays Frostfang Pass 40 times on Idle with that character at level 87, and says how often he clears it. It can
   also try different numbers, abilities or classes. Run it with nothing after it for the options.
-- **Have him play on from there:** copy the file over `biscuit.save.json`, then start a session as usual. File the
-  game he's in the middle of first, or that save is gone.
+- **Have him try something from there:** `tools/petgamer/trial.sh fen tools/petgamer/playthroughs/2/saves/03-bastion.json`, then point
+  him at `tools/petgamer/trials/fen/play`. The game he's in the middle of isn't touched.
 - **Ordinary builds:** `DUMP=path/name` with `tools/bot.mjs` in CAREER and PACE mode saves its characters as they reach each dungeon.
 
 A save has everything in town, the bags and the settings. It doesn't have the dungeon's layout, which is random every run, so a
