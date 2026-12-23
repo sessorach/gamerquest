@@ -12,7 +12,8 @@ what you get for it is gear from as deep as you can push. Rules in `js/delve.js`
   from any dungeon you've opened, never the same dungeon twice running, with that dungeon's map, monsters and habits (Frostfang's packs, the Deepvault's few big ones).
 - **They're big:** a quarter wider and a quarter taller than the dungeon's own, with 40% more monsters, gold and gear in them. That's about 260 turns a floor on Idle
   and 520 a level. It used to be 175 a level.
-- **Every fifth floor has a boss**, one you've already beaten in its own dungeon. The stairs are behind it.
+- **Every fifth floor has a boss**, one you've already beaten in its own dungeon. The stairs are behind it. It has half as much Health again as it would at that level and hits a tenth harder
+  ('boss'), because Biscuit went past dozens and never noticed one. The end card names each one you beat and says how much Health you had left. About half of all trips end on a boss floor.
 - **Every tenth floor there's a landing** past the boss. Halfway bosses don't have one, so a fall still costs something.
 - **The bucket:** at a landing, all the gold and gear you've found goes up to town. A fall costs you what you've found since the last one, and
   the usual keepsakes come out of that: your best find and half the gold. You can also go home from a landing.
@@ -32,12 +33,13 @@ what you get for it is gear from as deep as you can push. Rules in `js/delve.js`
 
 Designer, 2026-12-23: "about 2/3 xp/gold/loot compared to a dungeon of the same level, including what you'd get from quests, but with no materials."
 
-- `node tools/delve.mjs pay` plays the same levels in a dungeon and in the Delve and compares a thousand turns of each, with the dungeon's found
+- `node tools/delve.mjs pay` plays the same levels in a dungeon and in the Delve, at the dungeon's top level, and compares a thousand turns of each, with the dungeon's found
   job, hunt and clear handed in. `pay` in the data file is set from that, by depth.
 - **Gear is what you go for.** It keeps going up until it's ten levels over yours. The first version stopped at five, which made pushing on pointless just
   when it got interesting. It does still stop: with pieces 15 levels over what they should have, builds the Ashen Bastion stops half the time or more mostly
   walked through it (tools/walls.mjs). At level 100 there's nothing left to skip, so it keeps up with the floor.
-- XP and gold stop going up five levels past yours. Without that, a level 40 build that got lucky down to level 60 was the best XP in the game.
+- XP and gold stop going up at the level you were when you climbed down. At five levels past yours, and going by your level as you gained them, one trip at 45 was worth eleven
+  levels, and the Delve paid about a third more XP than the best dungeon you could idle. Biscuit gained 27 levels in 11 trips. Now it's about three quarters of that dungeon on average, and level with it at worst.
 - XP stops at level 100 for good, where there's no dungeon to compare to. Gold carries on.
 - No supplies or ingredients, so it's never how you pay for the next road. It's a place to spend them.
 

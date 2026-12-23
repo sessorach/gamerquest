@@ -32,7 +32,7 @@ const setup = (unique, n = 1, o = {}) => {
   return { r, s, m: r.monsters }; };
 const plainCrit = 0.99, hit = () => { roll = plainCrit; const m = G.run.monsters[0], was = m.hp; g.move(1, 0); return was - m.hp; }; // a roll of 0.99 never crits or dodges
 const G0 = () => G.stats;
-{ const a = setup('diggergloves', 1, { weapon: 1 }), n = hit(), b = setup('diggergloves', 1, { weapon: 1, def: { elite: true } }), e = hit(); ok(Math.abs(e / n - 1.15) < 0.02, "Gravedigger's Gloves hit elites harder", `${n} ${e}`); }
+{ const a = setup('cleaver', 1), n = hit(), b = setup('cleaver', 1, { def: { elite: true } }), e = hit(); ok(Math.abs(e / n - 1.2) < 0.03, "the Chief's Cleaver hits elites harder", `${n} ${e}`); }
 { setup('duellist', 1, { weapon: 1 }); const one = hit(); setup('duellist', 2, { weapon: 1 }); const two = hit(); ok(Math.abs(one / two - 1.25) < 0.02, "the Duellist's Guard likes a fair fight", `${one} ${two}`); }
 { const { m } = setup('gravelchoir', 2); const h = hit(); ok(m[1].hp < 5000 && Math.abs((5000 - m[1].hp) * 2 - h) <= 1, 'Gravel Choir always carries on into the next one', `${h} ${5000 - m[1].hp}`); }
 { setup('oldmolar', 1, { def: { armor: 30, plate: 0.5 } }); const h = hit(); setup('oldmolar'); ok(Math.abs(h - hit()) <= 1, 'Old Molar goes through armor and plate'); }

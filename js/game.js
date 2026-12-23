@@ -258,6 +258,8 @@ const name = m => m.def.name;
 // How a log line names a monster: "the Kobold", or an elite's own name ("Rotmaw the Kobold").
 export const the = m => m.def.elite ? m.def.name : `the ${m.def.name}`;
 export const The = m => m.def.elite ? m.def.name : `The ${m.def.name}`;
+// The boss on this floor, for the line when you get there.
+const bossHere = r => { const m = r.monsters.find(m => m.def.boss); return m ? The(m) : 'Something big'; };
 const A = m => { const s = an(m.def.name); return s[0].toUpperCase() + s.slice(1); };
 const tal = () => G.stats.tal;
 // Gear found on a run, with the Treasure Hunter and Keen Eye talents applied.
@@ -279,9 +281,10 @@ export function foeFor(id, lvl, r = G.run, plain = false) {
   // A dungeon's 'tough' ([Health, damage]) is for the late ones, where gear and talents have outgrown the levels.
   // Its 'few' (the Deepvault) is for one with fewer, bigger monsters: { count: 0.4, hp: 2.4, damage: 1, regen: 0.04 }. Not its boss, or its elites, which are big enough ('plain').
   // 'quick' ([Health, damage] again) is a Showground short version's: they go down faster and hit a bit harder.
-  const w = !f.boss && !plain && r?.dungeon?.few, q = !plain && r?.dungeon?.quick, kh = (t?.[0] ?? 1) * (w ? w.hp : 1) * (q ? q[0] : 1), kd = (t?.[1] ?? 1) * (w ? w.damage : 1) * (q ? q[1] : 1);
+  // The Delve's bosses get data/delve.json's 'boss' (Health, damage) on top.
+  const w = !f.boss && !plain && r?.dungeon?.few, q = !plain && r?.dungeon?.quick, big = f.boss && r?.delve ? D.delve.boss : null, kh = (t?.[0] ?? 1) * (w ? w.hp : 1) * (q ? q[0] : 1) * (big?.[0] ?? 1), kd = (t?.[1] ?? 1) * (w ? w.damage : 1) * (q ? q[1] : 1) * (big?.[1] ?? 1);
   const ease = r?.dungeon?.plate; // the Delve's: armor plate stops less there, because you can't see it coming
-  return t || w || q || ease ? { ...f, ...(ease && f.plate ? { plate: f.plate * ease } : {}), hp: Math.round(f.hp * kh), damage: f.damage.map(d => Math.round(d * kd)), ...(w?.regen ? { regen: Math.max(f.regen || 0, w.regen) } : {}) } : f;
+  return t || w || q || ease || big ? { ...f, ...(ease && f.plate ? { plate: f.plate * ease } : {}), hp: Math.round(f.hp * kh), damage: f.damage.map(d => Math.round(d * kd)), ...(w?.regen ? { regen: Math.max(f.regen || 0, w.regen) } : {}) } : f;
 }
 // How much of an ordinary monster this one counts for when it pays out (XP, supplies, drops). One of a
 // big swarm has a small 'share', and one of a few giants a large one, so a run pays the same either way.
@@ -310,7 +313,15 @@ const beam = (from, to, color) => R().fx.push({ beam: color, from: { x: from.x, 
 export function gainMana(n, who) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana + (r.owed || 0), r.mana + Math.round(n)); r.manaThisTurn += r.mana - before; did('mana', r.mana - before, who); }
 // What did the work this run, for the end card: r.did.damage, .healing, .mana and .stopped, each by an ability's id or by a name that says it
 // ('Getting hit', 'Potions'). Whatever you're using gets the credit unless 'who' says otherwise. js/tally.js reads it out.
-function did(kind, n, who) { const r = R(); if (!r.did || !(n > 0)) return; const o = (r.did[kind] ||= {}); who ||= r.using || 'Talents and gear'; o[who] = (o[who] || 0) + n; }
+// who can be a name, or shares between a few, like { 'Porcupine Targe': 0.6, 'Hedgehog Hauberk': 0.4 }.
+function did(kind, n, who) { const r = R(); if (!r.did || !(n > 0)) return; const o = (r.did[kind] ||= {}); who ||= r.using || 'Talents and gear';
+  for (const [k, part] of typeof who === 'string' ? [[who, 1]] : Object.entries(who)) o[k] = (o[k] || 0) + n * part; }
+// Which of the uniques you have equipped a stat comes from, for the count above. Anything that isn't a unique is just 'Gear'.
+function from(stat) {
+  const by = {}; let all = 0;
+  for (const it of Object.values(G.save.equip || {})) { const v = it?.stats?.[stat]; if (v > 0) { const k = D.gear.uniques[it.unique]?.name || 'Gear'; by[k] = (by[k] || 0) + v; all += v; } }
+  if (!all) return 'Gear'; for (const k in by) by[k] /= all; return by;
+}
 // Potions: what you own splits into what you carry (up to the cap for each kind)
 // and what stays at home in the cottage. Deep Pockets' free ones come on top.
 // Peg buys back any potions past the ones you carry. (Always for less than she sells them.)
@@ -546,7 +557,7 @@ export function newFloor() {
   if (ec && r.floor > 0 && !f.boss && chance(Math.min(1, ec.chance * (1 + (G.stats.eliteMore || 0))))) { const p = free(); if (p) spawnElite(weighted(f.spawn), p.x, p.y, ec.powers); }
   huntTopUp(free);
   const gp = D.items.goldPile;
-  const thin = dn.thin ?? 1, depth = r.delve ? Math.min(floorLvl(), paidTo(G.save)) * D.delve.goldPerLevel : Math.floor(r.floor * thin);
+  const thin = dn.thin ?? 1, depth = r.delve ? Math.min(floorLvl(), paidTo(G.save, r)) * D.delve.goldPerLevel : Math.floor(r.floor * thin);
   for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: Math.max(1, Math.round((rint(gp[0], gp[1]) + D.items.goldPerFloor * depth) * (dn.goldRate ?? 1) * (r.delve ? 1 : thin))) }); }
   // A floor's potions, scrolls and gear are carried by its monsters and drop when
   // they die, rather than lying about. A dungeon's 'potionRate' thins out the
@@ -1067,8 +1078,8 @@ function strikeOnce(m, power, fixed, fx = {}) {
   const bl = R().blood;
   if (bl) { healAbility(bl.heal, 'bloodlust'); gainMana(bl.mana, 'bloodlust'); }
   if (r.aura) healAbility(r.aura.heal, 'Aura of Devotion'); // the Paladin's Aura of Devotion
-  if (!fixed && G.stats.lifeLeech) { const h = Math.round(d * G.stats.lifeLeech); if (h > 0) heal(h, true, 'Gear'); } // a unique's life leech
-  if (G.stats.hitLeech) { const h = Math.round(d * G.stats.hitLeech); if (h > 0) heal(h, true, 'Gear'); }
+  if (!fixed && G.stats.lifeLeech) { const h = Math.round(d * G.stats.lifeLeech); if (h > 0) heal(h, true, from('lifeLeech')); } // a unique's life leech
+  if (G.stats.hitLeech) { const h = Math.round(d * G.stats.hitLeech); if (h > 0) heal(h, true, from('hitLeech')); }
   wake(m);
   emit(m, crit ? `${d}!` : `${d}`, crit ? '#ffb347' : '#ffffff', 'hit');
   log(`${crit ? 'Critical! ' : ''}You hit ${the(m)} for ${d}.${took >= 2 && took >= d ? ` Its armor stopped ${took}.` : ''}`, crit ? 'crit' : '');
@@ -1086,7 +1097,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
     const e = Math.max(1, Math.min(m.hp, d)); did('damage', e, 'Spell Echo'); m.hp -= e; emit(m, `echo ${e}`, '#b49cff', 'hit'); log(`Echo! ${The(m)} takes ${e} more.`);
   }
   else if (tal().manaOnWeaponHit) gainMana(tal().manaOnWeaponHit, 'Weapon hits'); // the Priest's Zeal
-  if (crit && G.stats.critSplash) for (const o of r.monsters.filter(o => o !== m && cheb(o, m) <= 1)) hurt(o, Math.max(1, Math.round(d * G.stats.critSplash)), '#ffb347', 'Gear');
+  if (crit && G.stats.critSplash) for (const o of r.monsters.filter(o => o !== m && cheb(o, m) <= 1)) hurt(o, Math.max(1, Math.round(d * G.stats.critSplash)), '#ffb347', from('critSplash'));
   if (m.hp <= 0) { if (fx.burn) m.burnedDown = true; kill(m); return true; } // a fire ability's killing blow counts as Burning
   if (fx.stun) daze(m, fx.stun, 'stunned');
   if (fx.root) root(m, fx.root); // Pin Down, Bone Prison
@@ -1147,7 +1158,7 @@ function onKill(m) {
   }
   // Kills give no mana by themselves (tuning.manaPerKill is 0): that's for
   // classes and staves to add.
-  gainMana(D.tuning.manaPerKill + (G.stats.manaOnKill || 0) + (m.burn ? tal().manaOnBurnKill || 0 : 0), 'Kills');
+  gainMana(D.tuning.manaPerKill + (m.burn ? tal().manaOnBurnKill || 0 : 0), 'Kills'); if (G.stats.manaOnKill) gainMana(G.stats.manaOnKill, from('manaOnKill'));
   if (tal().healOnKill) heal(tal().healOnKill, true, 'Kills');
 }
 
@@ -1162,10 +1173,10 @@ function kill(m) {
   if (m.id && D.monsters[m.id] && !r.arena) { const sl = (G.save.slain ||= {}); sl[m.id] = (sl[m.id] || 0) + 1; } // for the museum's Beasts wing
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
   // Unique powers on a kill: Health back, Guard, and a burst that hurts everything next to the body (it can chain).
-  if (G.stats.healOnKill && r.hp > 0) heal(G.stats.healOnKill, true, 'Gear');
+  if (G.stats.healOnKill && r.hp > 0) heal(G.stats.healOnKill, true, from('healOnKill'));
   if (G.stats.guardOnKill && r.hp > 0) { r.ward = Math.max(r.ward || 0, guardOf(G.stats.guardOnKill)); }
   if (G.stats.burstOnKill) { emit(m, 'burst', '#ff9a5a');
-    for (const o of r.monsters.filter(o => cheb(o, m) <= 1)) hurt(o, G.stats.burstOnKill, '#ff9a5a', 'Gear'); }
+    for (const o of r.monsters.filter(o => cheb(o, m) <= 1)) hurt(o, G.stats.burstOnKill, '#ff9a5a', from('burstOnKill')); }
   // Living Flame: a Burning enemy's fire jumps to whatever's next to it when it dies.
   if (m.burn && tal().spreadOnDeath) for (const o of r.monsters) if (!o.burn && Math.max(Math.abs(o.x - m.x), Math.abs(o.y - m.y)) <= 1) { ignite(o, m.burn); wake(o); emit(o, 'burning', '#ff8a3a'); }
   // The Showground pays when the act's over, not by the kill.
@@ -1226,6 +1237,7 @@ function kill(m) {
       r.items.push({ x: m.x, y: m.y, quest: g.item, name: g.itemName });
   }
   if (m.def.boss) {
+    if (r.delve) (r.delve.bosses ||= []).push([depthOf(r), The(m), Math.max(1, Math.round(100 * r.hp / G.stats.maxHp))]); // for the end card
     r.bossName = the(m); r.bossBurning = !!(m.burn || m.burnedDown);
     r.bossSpell = !!m.lastSpell;
     r.bossRooted = !!m.root;
@@ -1250,7 +1262,7 @@ function kill(m) {
     // Never on your own tile: you pick things up by stepping onto them.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.p.x && y === r.p.y));
     const loot = [...Array.from({ length: L.gear }, () => ({ gear: findGear(m.def.lvl + 2, L.minRarity) })),
-      { gold: Math.round(L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * (r.delve ? Math.min(floorLvl(), paidTo(G.save)) * D.delve.goldPerLevel : Math.floor(r.floor * (r.dungeon.thin ?? 1)))) * (r.dungeon.goldRate ?? 1)) }];
+      { gold: Math.round(L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * (r.delve ? Math.min(floorLvl(), paidTo(G.save, r)) * D.delve.goldPerLevel : Math.floor(r.floor * (r.dungeon.thin ?? 1)))) * (r.dungeon.goldRate ?? 1)) }];
     // Now and then an elite carries a unique, any one that can drop at its level.
     if (L.uniqueChance && chance(L.uniqueChance)) loot.unshift({ gear: findGear(m.def.lvl + 2, 'unique') });
     loot.forEach((it, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], ...it }));
@@ -1434,7 +1446,7 @@ export function autoAbilityPick(ids, conds = {}) {
         else if (a.manaGain) { if (r.mana <= st.maxMana - a.manaGain) return { a }; }
         else if (a.summon) { if (foes.length && !(r.allies || []).some(x => x.from === a.id)) return { a }; }
         else if (a.thorns) { if (near(1).length && !r.thorns) return { a }; }
-        else if (a.growth) { if (foes.some(m => m.def.range) && !r.growth) return { a }; }
+        else if (a.growth) { if (foes.length && !inGrowth() && (foes.some(m => m.def.range) || r.hp <= st.maxHp - a.growth.heal * a.growth.turns - st.spellAll)) return { a }; }
         else if (a.toggle) { if (!r[a.toggle] && foes.length) return { a }; } // raise Mana Shield for a fight, never lower it
         else if (a.trap) { if (foes.length && !near(1).length && !trapAt(r.p.x, r.p.y)) return { a }; } // set traps before they arrive
         else if (a.divine) { if (r.hp < st.maxHp / 2 && near(1).length) return { a }; } // Divine Shield when it's going badly
@@ -1576,7 +1588,7 @@ function castAbility(a, dir) {
     if (a.guardian) { r.guardian = { ...a.guardian, turns: a.guardian.turns + 1 }; emit(null, 'guardian', '#ffe680'); }
     if (a.summon && !summon(a)) return false;
     if (a.thorns) { r.thorns = { dmg: a.thorns.dmg + fx.bonus, turns: a.thorns.turns + 1 }; emit(null, 'thornskin', '#7ec850'); }
-    if (a.growth) overgrow(a);
+    if (a.growth) overgrow(a, fx.bonus);
     // The Paladin's auras and shield, the Rogue's spree, the Esotericist's tricks.
     if (a.aura) { r.aura = { heal: a.aura.heal, turns: a.aura.turns + 1 }; emit(null, 'aura', '#e8c050'); }
     if (a.divine) { r.divine = { turns: a.divine.turns + 1 }; emit(null, 'divine shield', '#ffe680'); }
@@ -1878,7 +1890,7 @@ export function interact() {
     r.fx = []; r.manaThisTurn = 0;
     if (r.hp > hp) emit(null, `+${r.hp - hp}`, '#7ee07a');
     if (r.mana - mana >= 1) emit(null, `+${Math.floor(r.mana - mana)} mana`, '#7fa8ff');
-    log(r.delve ? `Floor ${depthOf(r)}, and it looks like ${D.dungeons[r.delve.src].name.replace(/^The /, 'the ')} down here.${depthOf(r) % D.delve.perLevel === 1 ? ` Everything's level ${floorLvl()} now.` : ''}${bossFloor(depthOf(r)) ? ` ${D.delve.bosses}` : ''}` : `Floor ${r.floor + 1}. You catch your breath.`, 'big');
+    log(r.delve ? `Floor ${depthOf(r)}, and it looks like ${D.dungeons[r.delve.src].name.replace(/^The /, 'the ')} down here.${depthOf(r) % D.delve.perLevel === 1 ? ` Everything's level ${floorLvl()} now.` : ''}${bossFloor(depthOf(r)) ? ` ${bossHere(r)} has this floor to itself.` : ''}` : `Floor ${r.floor + 1}. You catch your breath.`, 'big');
     if (up) log("The bucket's gone up with everything you'd found.", 'good');
     if (r.delve && depthOf(r) === r.delve.was + 1 && r.delve.was) log("You've never been this deep.", 'good');
     saveRun();
@@ -1925,6 +1937,7 @@ function endTurn() {
   // Unbreakable: holding Guard, you heal 1 Health a turn (it doesn't spill into more Guard).
   if (tal().unbreakable && r.ward > 0 && !r.over) heal(1, false, 'Unbreakable');
   if (r.growth && --r.growth.turns <= 0) unGrow();
+  else if (inGrowth() && !r.over) healAbility(r.growth.heal, 'overgrowth');
   // The Pyromancer's Fire Eater: mana from the fires around you.
   if (tal().fireEater && !r.over) gainMana(tal().fireEater * r.monsters.filter(m => m.burn && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= 3).length, 'Fire Eater');
   if (r.manaThisTurn >= 1) emit(null, `+${Math.floor(r.manaThisTurn)} mana`, '#7fa8ff');
@@ -2067,8 +2080,8 @@ export function hitAlly(m, al, shot) {
   emit(al, `-${dmg}`, '#ff5a4a', 'hit');
   if (al.hp <= 0) { r.allies.splice(r.allies.indexOf(al), 1); log(`${The(m)} ${shot ? 'shoots' : 'kills'} your ${al.name}.`, 'bad'); allyGone(al); }
 }
-// Overgrowth: brush over the open ground around you, for a while.
-function overgrow(a) {
+// Overgrowth: brush over the open ground around you, for a while. You heal for as long as you're standing in it.
+function overgrow(a, bonus = 0) {
   const r = R(), m = r.map;
   if (r.growth) unGrow();
   const keep = [r.stairs, r.portal, r.npc, r.onpc, r.shrine].filter(Boolean), tiles = [];
@@ -2077,9 +2090,10 @@ function overgrow(a) {
     if (x < 0 || y < 0 || x >= m.w || y >= m.h || m.t[at(x, y)] !== FLOOR || keep.some(k => k.x === x && k.y === y)) continue;
     m.t[at(x, y)] = BUSH; tiles.push(at(x, y));
   }
-  r.growth = { tiles, turns: a.growth.turns + 1 };
+  r.growth = { tiles, turns: a.growth.turns + 1, heal: a.growth.heal + Math.round(bonus / a.growth.turns), x: r.p.x, y: r.p.y, radius: a.radius };
   ring(r.p, a.radius, '#7ec850');
 }
+const inGrowth = (r = R()) => r.growth?.heal && cheb(r.p, r.growth) <= r.growth.radius;
 function unGrow() {
   const r = R();
   for (const i of r.growth.tiles) if (r.map.t[i] === BUSH) r.map.t[i] = FLOOR;
@@ -2208,7 +2222,7 @@ export function monsterAttack(m, shot = false, o = {}) {
   const r = R(), noun = o.noun || (shot ? SHOT_WORDS[m.def.shot || 'arrow'][0] : 'attack');
   if (!o.sure && chance(G.stats.dodge)) { log(`You dodge ${the(m)}'s ${noun}.`, 'good'); emit(null, 'dodge', '#c8c0b0');
     if (G.stats.dodgeCrit) r.sureCrit = true;
-    if (!shot && G.stats.riposte) hurt(m, G.stats.riposte, '#e8e0d0', 'Gear'); // a unique's riposte
+    if (!shot && G.stats.riposte) hurt(m, G.stats.riposte, '#e8e0d0', from('riposte')); // a unique's riposte
     return; }
   // The Paladin's Divine Shield: nothing gets through.
   if (r.divine) { emit(null, 'shielded', '#ffe680'); log(`${The(m)}'s ${noun} can't touch you.`, 'good'); return; }
@@ -2218,7 +2232,7 @@ export function monsterAttack(m, shot = false, o = {}) {
   const aura = () => { if (r.aura && r.hp > 0) healAbility(r.aura.heal, 'Aura of Devotion'); };
   // The Druid's Thornskin: a hit up close costs the attacker first.
   if (!shot && r.thorns) { hurt(m, r.thorns.dmg, '#7ec850', 'thornskin'); if (m.hp <= 0) return; }
-  if (!shot && G.stats.thornsHit) { hurt(m, G.stats.thornsHit, '#c8a070', 'Gear'); if (m.hp <= 0) return; } // a unique's thorns
+  if (!shot && G.stats.thornsHit) { hurt(m, G.stats.thornsHit, '#c8a070', from('thornsHit')); if (m.hp <= 0) return; } // a unique's thorns
   let dmg = o.dmg ? rint(o.dmg[0], o.dmg[1]) : rint(m.def.damage[0], m.def.damage[1]);
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
   if (r.arena?.short && edge('drummer')) dmg = Math.round(dmg * edge('drummer').k);

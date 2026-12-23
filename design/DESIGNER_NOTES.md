@@ -3577,4 +3577,22 @@ possible and earn higher level gear that way."
 - **Landings stay ten floors apart.** With one at every boss, a fall would hardly cost anything.
 - **Gear goes up to ten levels over yours,** from five. It still stops, because gear 15 levels over walks through the dungeons that are meant to stop you. At level 100 it doesn't.
 - **A boss's own unique drops at the level you met it.** That's the thing only the Delve gives: the one you liked at level 20, at level 90.
-- **Biscuit hasn't been down the new one yet.** The bots have.
+- Biscuit's laps of it are the next section.
+
+## Biscuit's laps of the Delve, and which classes hold up (2026-12-23)
+
+Designer: "Send Biscuit to do some laps, give feedback, and you can iterate on it... have him try out the Delve and how items and the system in general works, but also have him try a range of
+classes and try to get a sense of balance for them and how they work together."
+
+Four of his saves (levels 53, 73, 89 and 100), 20 sets of classes he'd never tried, and bots on all 165 sets. What he said and what came of it is in tools/petgamer/FEEDBACK.md ("The laps" and
+"Which classes"), the numbers are in BALANCE_BASELINE.md.
+
+- **No class needed cutting down.** The best and the worst are five and a half levels apart at 75, and what a set gets out of mana and healing matters more than which classes they come from.
+- **The Paladin stays as it is.** Biscuit put it first in three games out of four, the bots put it second from last. It fits how he plays, which is Idle with a shield up.
+- **The Druid got a heal.** Every Druid mix Biscuit took down ran out of Health, not damage. Overgrowth heals you while you're standing in it now. It gets used, but the class is still last for depth. It's the utility
+  one, so that might be fine. Wait for the designer's own feel for it before pushing further.
+- **The Ability bar tab shows Auto's order and what's missing.** Auto goes down its own list, not the bar, and that was only visible in the Auto menu. "Sort it for me" puts heals first, then things on
+  a cooldown, then what's always ready. Under it, a line says if nothing on your bar heals you or makes mana, and what would.
+- **Bosses in the Delve are tougher,** and the end card says how each one went. He'd never noticed them.
+- **The Delve pays about two thirds of a dungeon's XP now.** It was paying more than the dungeon in places. See DELVE.md.
+- **Three uniques changed** that were near-copies or only numbers: Hedge Knight's Buckler, Gravedigger's Gloves, Gambler's Knucklebone.

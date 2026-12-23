@@ -1104,23 +1104,26 @@ levels under its own: the lowest, middle and highest of three trips (`QUICK=1 no
 
 A trip's 10,000 or so turns at 50 and 75, 5,000 to 7,000 at 100, against 2,000 to 3,600 before and 6,000 to 7,000 for clearing a late dungeon. About 260 turns a floor.
 
-What it pays for the same time, as a share of the dungeon of that level with its jobs handed in every run (`node tools/delve.mjs pay 2`, four builds, two trips
-each, so give or take a fifth). The aim's two thirds:
+What it pays for the same time, as a share of the dungeon of that level with its jobs handed in every run (`node tools/delve.mjs pay 1`, four builds at the
+dungeon's top level, so give or take a fifth). The aim's two thirds:
 
 | levels of | XP | gold | gear |
 |---|---|---|---|
-| Greyvein Mine | 43% | 55% | 50% |
-| Thornwick Grove | 122% | 75% | 58% |
-| Underways | 56% | 63% | 82% |
-| Cinderdeep | 66% | 66% | 48% |
-| Ashen Bastion | 66% | 77% | 89% |
-| Sallow Fen | 67% | 70% | 48% |
-| Galecrown Spire | 65% | 66% | 65% |
-| Frostfang | 70% | 71% | 46% |
-| Deepvault | 106% | 83% | 107% |
-| Hollow Gate | 74% | 61% | 49% |
-| **average** | 73% | 69% | 64% |
+| Greyvein Mine | 66% | 56% | 54% |
+| Thornwick Grove | 68% | 64% | 43% |
+| Underways | 60% | 64% | 80% |
+| Cinderdeep | 66% | 66% | 57% |
+| Ashen Bastion | 63% | 67% | 74% |
+| Sallow Fen | 65% | 62% | 44% |
+| Galecrown Spire | 60% | 69% | 72% |
+| Frostfang | 71% | 64% | 53% |
+| Deepvault | 57% | 58% | 73% |
+| Hollow Gate | 61% | 65% | 58% |
+| **average** | 64% | 64% | 61% |
 
+- **It used to be measured four levels over the dungeon,** where the dungeon's own kills have started paying less and the Delve's haven't. That said 73% XP. At the dungeon's own
+  level it was 94%, and 140% at Frostfang's.
+- **Next to the best dungeon you can idle at your level** (four builds, a trip each), it pays 54% of the XP at 45, 79% at 53, 103% at 60, 70% at 68, 99% at 75, 72% at 82, 65% at 90 and 48% at 97.
 - Gear includes the rare waiting at each landing the first time, so it settles lower than that.
 - Uniques come to 1.8 for every 10,000 turns, and 2.0 in the dungeons, with a boss's own at 10%. It went to 8% after.
 - **The first version of these tables was wrong.** The bots didn't have the roads to the last six dungeons, so they were only ever dealt floors from the first
@@ -1145,3 +1148,43 @@ used to bring home. (With gear six levels better, the ten builds went from clear
 | nightblade | 67% | 100% |
 | scholar | 100% | 100% |
 | summoner | 0% | 67% |
+
+## Every set of three classes (2026-12-23)
+
+All 165 sets, down the Delve on Idle at level 75 from floor 141 (`node tools/classes.mjs run <file> 75`, then `report <file>`). Each set gets 14 builds worked out at random, a trip each,
+the best four get two more, and the one that did best goes down four times fresh, which is what counts. They fell at level 79.6 on average, from 71 to 92. A class's number is how much deeper a set gets for having it, with the other two evened out.
+
+| class | levels it adds | its deepest set |
+|---|---|---|
+| Esotericist | +2.9 | 91.6 with Priest and Apothecary |
+| Mage | +2.2 | 89.3 with Ranger and Apothecary |
+| Apothecary | +2.1 | 92.3 with Warrior and Pyromancer |
+| Warrior | +1.8 | 92.3 with Pyromancer and Apothecary |
+| Pyromancer | 0.0 | 92.3 with Warrior and Apothecary |
+| Rogue | -0.2 | 87.6 with Warrior and Apothecary |
+| Ranger | -1.3 | 89.3 with Warrior and Apothecary |
+| Priest | -1.4 | 91.6 with Esotericist and Apothecary |
+| Necromancer | -1.6 | 86.4 with Mage and Esotericist |
+| Paladin | -1.8 | 84.9 with Warrior and Apothecary |
+| Druid | -2.7 | 85.5 with Pyromancer and Esotericist |
+
+- **Better together:** Priest and Esotericist, by 4.3 levels more than the two are worth apart. Then Pyromancer and Apothecary (+2.3), and Warrior and Apothecary (+1.9).
+- **Worse together:** Warrior and Esotericist (-2.3) and Priest and Apothecary (-2.2). Two engines, or two healers, is one too many.
+- **Warrior, Mage and Priest** gets to 80.6, which is a level over the average. It's still a fair thing to measure by.
+- **It's closer than it felt.** The best and worst class are five and a half levels apart, and the same build swings by about five from one trip to the next.
+- **An engine matters more than any one class.** The 109 sets with a Warrior, a Rogue or an Esotericist fell at 80.8, the 56 without one at 77.2, and not one of the 14 shallowest sets had one. That's
+  how it's meant to be, and the Ability bar tab warns you now.
+- Bots don't pick gear for its uniques and can't be clever with traps, so a class that wants looking after does better in good hands. Biscuit rated the Paladin best and the bots have it second from bottom. What
+  he made of each class is in `tools/petgamer/FEEDBACK.md`.
+
+**The Druid.** Three times the damage on the wolf only got four fixed Druid builds 0.7 of a level deeper, so it isn't that. What those builds didn't have was healing. Overgrowth heals now while you're
+standing in it, 2 Health a turn with your spell power spread over the ten, about what Bandage gives you:
+
+| Overgrowth heals | average of four builds that use it, four trips each |
+|---|---|
+| nothing | 73.4 |
+| **2 a turn (in the game)** | 76.8 |
+| 4 a turn | 77.1 |
+
+**It didn't move the class, though.** All 45 sets with a Druid went again with the healing in. Overgrowth was on 34 of the best bars, up from 7, and they fell at 77.4, the same as before. When a build
+can pick anything, it already had its healing from somewhere. So it's a real button now, and one more way to put a set together, but the Druid's still the shallowest of the eleven at -2.7.

@@ -163,6 +163,22 @@ What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
 
+### Trial: laps-100, level 100
+
+Did laps of the Delve with six class mixes at level 100. Healing and mana decide it: a Rogue or a Warrior to make mana, and something that heals, even just Bandage. Priest, Rogue and Apothecary went deepest of the new mixes. Pilgrim's Crook made a starved Mage mix work and wrecked a Backstab one, so read a unique against the build. Best moment was losing Saint Ursel's Rod on floor 219, one floor short of the landing.
+
+### Trial: laps-50, level 80
+
+Took six mixes down the old well from floor 81. Paladin with Necromancer and Esotericist went deepest at 180, and Litany plus Recollection made it feel like a different game. Warrior Priest Mage, run again at the same level, got 178, so the old measure is still strong; my early numbers were low only because I was smaller then. Saint Ursels Rod and Cinderlash made me change a whole build. Priest Pyromancer Necromancer stayed thirsty.
+
+### Trial: laps-70, level 91
+
+Took six class mixes down the Delve on an older save. Warrior with Paladin and Apothecary went furthest, floor 210, mostly by being hit and letting Guard and Retribution answer. Casters with nobody making mana just stood there. Saint Ursel's Rod was the unique that changed how a build played. I got to 210 without ever being nervous, because I was never watching anything but the end card.
+
+### Trial: laps-90, level 96
+
+Ran six class mixes down the old well from floor 161 on an older save. Warrior, Mage and Paladin went deepest at 211, the usual Warrior Mage Priest 200, Mage Ranger Esotericist 200 too. Anything with no healing or no mana stopped in the 170s to 190s. Saint Ursel's Rod was the thing that made a caster trio work.
+
 ### Trial: delve2-100, level 100
 
 Took six kinds of build down the Delve from floor 91. Paladin, Rogue and Ranger reached 114, but Aimed Shot did over 90 percent of the damage, and Warrior, Mage and Rogue with no healer got to 110, which I did not expect. Solo classes barely got off the stairs. The record list is what made me want one more go; the loot never did, except a floor 112 Maul that steadied me at 110 and 111. Read Never used on the end card.

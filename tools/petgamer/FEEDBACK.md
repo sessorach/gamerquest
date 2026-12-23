@@ -68,6 +68,49 @@ His second go, after those changes: two games (levels 73 and 100), 30 trips, 8 s
 | "▲ never flagged" the maul that took him to 110 three times running | Think about | The arrow counts the Health it costs. For a build that's all Aimed Shot it's wrong. |
 | "The record list made me want one more go" | Nothing | |
 
+The laps (2026-12-23), on the slow version with the reworked uniques: four games (levels 53, 73, 89 and 100), 59 trips, 20 sets of classes he'd never taken down, with Warrior, Mage and Priest first in each game to measure the rest by. What he made of the classes is under [Which classes](#which-classes).
+
+| What he said | Verdict | What came of it |
+|---|---|---|
+| All four games: "The end card lumps uniques into Gear, so I can't tell which one is working" | Fix, done | Each one's on the card by name. |
+| "Two buttons of ordering was worth 10 floors. That should not be so hidden" | Fix, done | Auto's order is under your bar in the Training hall, with a button that sorts it for you. (The bots can't find the ten floors. Catch Breath, which he put on at the same time, was probably most of it.) |
+| "Arcane Blast still never fired, even with it first on the bar" | Fix, done | The bar's order was never Auto's order, and nothing said so. My bots had the same problem. |
+| "Warn when a build has no healing or mana source." Three games out of four | Fix, done | The Ability bar tab says what's missing and names something you've got that would do it. |
+| "A way to see only uniques" in a stash of 500 | Fix, done | There's a Uniques chip at the gear stand. |
+| "Bosses every fifth never registered" | Fix, done | Their floors were already ending about half of all trips, but it was the guards that got you, so the boss never got the credit. The boss itself is tougher now, and the end card names each one you beat and how much Health you had left. |
+| "I was never nervous, because I was never watching anything but the end card" | Fix, partly | The Health you had left after each boss is on the end card, so you can see how close it got. |
+| "27 levels in 11 trips" | Fix, done | On the way up it paid more XP than the best dungeon he could idle, because it always has a floor at your level. It stops at your own level now, where it was five over. |
+| "Losing Saint Ursel's Rod on 219, one floor short of the landing, was the best moment" | Nothing | That's what landings are for. |
+| Saint Ursel's Rod and Cinderlash "changed a whole build." "That is a unique that changes how the build plays and it is a good one" | Nothing | All four games rebuilt around at least one, where the old ones went straight in the stash. |
+| "Read a unique against the build." Pilgrim's Crook fixed a Mage and wrecked a Backstab build | Nothing | On purpose. |
+| "Hedge Knight's Buckler and Marshal's Plate: near-identical effect, boring together" | Fix, done | The buckler has a chance to stun now. |
+| Gravedigger's Gloves, Gambler's Knucklebone: "mostly numbers" | Fix, done | The gloves have a chance to carry a hit on into the next enemy, and the Knucklebone makes your next hit a crit after you dodge. |
+| Mudlark Waders, Keeper's Ring: the same | Ignore | They're for going after gold and gear in, so numbers are the point. |
+| "A go on or bank it choice" at landings | Ignore | There is one, by hand: the way up's right next to the stairs. Idle always goes on. |
+| By hand, "floors 181 to 216 were a dull stroll" | Watch | He started 10 levels under what the build could do. |
+
+## Which classes
+
+Four games' worth of laps, 20 sets he'd never tried, next to every one of the 165 possible sets played by bots (`tools/classes.mjs`; the numbers are in `design/BALANCE_BASELINE.md`). The bots' column is how many levels deeper a set gets for having that class in it.
+
+| Class | What Biscuit made of it | Bots | What came of it |
+|---|---|---|---|
+| Esotericist | "Fresh Mind paid for everything, never dry." In both of his favorite surprises | +2.9 | Left alone. |
+| Mage | Does the hitting, as long as somebody makes the mana | +2.2 | Left alone. |
+| Apothecary | "Mostly a passive for potions," then in the deepest of his new mixes | +2.1 | Left alone. Much better than it looks. |
+| Warrior | "The glue." Makes the mana and the Guard | +1.8 | Left alone. |
+| Pyromancer | "Along for the ride," until there was a Warrior: "Fireball 25 percent the moment a Warrior was there to make mana" | 0.0 | Left alone. It wants an engine next to it, and the Ability bar tab says so now. |
+| Rogue | "Did the work." His strongest at level 100, for mana from crits | -0.2 | Left alone. |
+| Ranger | Carried two mixes, "dead weight" in a third | -1.3 | Left alone. |
+| Priest | "A fine supporting act" | -1.4 | Left alone. |
+| Necromancer | Skeletons take a quarter to half of the hits, "which is the Necromancer's real job" | -1.6 | Left alone. |
+| Paladin | Top of his list in three games out of four. "Far stronger than the others" | -1.8 | **Left alone.** The bots don't see it, even with the same mix that got him to 210, where they put it four levels up on Warrior, Mage and Priest. That's a good set, not a broken class. Watch it. |
+| Druid | "The wolf is fine but nothing heals." "3 percent of the damage but soaked a quarter of the hits." Bottom or near it in three games | -2.7 | **Changed.** Overgrowth heals you while you stand in it, and the wolf bites a bit harder. The bots put Overgrowth on 34 of their best 45 Druid bars now, up from 7, but don't get any deeper. |
+
+- **What decides it is mana and healing, not the class.** Every mix of his that fell well short was missing one or the other, and one cheap button (Bandage, Catch Breath) usually fixed it. "The Adventurer button was the healer."
+- **His pairs:** Litany and Mend. Skeletons and a Rogue. Fireball and a Warrior. Caustic and Cinderlash. The bots' best pair by some way is Priest and Esotericist.
+- **Favorites, one a game:** Paladin, Necromancer and Esotericist ("the one"); Priest, Esotericist and Ranger; Warrior, Mage and Paladin; Priest, Rogue and Apothecary.
+
 ## Other classes
 
 Three one-offs in late dungeons with none of the classes he always picks. The bots' numbers for all of this are in `design/BALANCE_BASELINE.md`.

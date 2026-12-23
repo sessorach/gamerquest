@@ -13,17 +13,24 @@ export const enemyInSight = () => { const r = G.run; return r.monsters.some(m =>
 // one that doesn't, which would always be ready first and never leave it a turn.) An ability you put
 // on the bar later joins it once, so switching one off sticks. A list you'd already made
 // by hand is left alone.
-const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.cooldown || a.killRecharge ? 3 : 3.5;
+const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.growth ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.cooldown || a.killRecharge ? 3 : 3.5;
 export function autoList(s, onBar, all) {
   const list = (s.autoAbilities ||= []), seen = (s.autoSeen ||= list.length ? all.map(a => a.id) : []);
   for (const a of onBar) {
     if (!a || a.locked || a.shape === 'blink' || seen.includes(a.id)) continue;
-    seen.push(a.id); if (list.includes(a.id)) continue;
-    const at = list.findIndex(id => { const b = all.find(x => x.id === id); return b && autoKind(b) > autoKind(a); });
-    list.splice(at < 0 ? list.length : at, 0, a.id);
+    seen.push(a.id); if (!list.includes(a.id)) autoPut(s, a.id, all);
   }
   return list;
 }
+// Put one on the list where it'd go in that order.
+export function autoPut(s, id, all) {
+  const list = (s.autoAbilities ||= []), a = all.find(x => x.id === id), at = list.findIndex(id => { const b = all.find(x => x.id === id); return a && b && autoKind(b) > autoKind(a); });
+  list.splice(at < 0 ? list.length : at, 0, id);
+}
+// Sort the ones you've got into that order. The rest of the list, for classes you haven't got on, stays where it is.
+const sorted = (s, all) => { const kind = Object.fromEntries(all.map(a => [a.id, autoKind(a)])), mine = (s.autoAbilities || []).filter(id => id in kind).map((id, i) => [kind[id], i, id]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); return s.autoAbilities.map(id => id in kind ? mine.shift() : id); };
+export function autoSort(s, all) { s.autoAbilities ||= []; s.autoAbilities = sorted(s, all); }
+export const autoSorted = (s, all) => { s.autoAbilities ||= []; return sorted(s, all).join() === s.autoAbilities.join(); };
 
 // Potions and the Escape Scroll, at the thresholds set in the Menu.
 // o: the settings (potHp, potMp, escapeAt as percentages, or 'off'; potSave: how many of each to keep for the bottom floor).

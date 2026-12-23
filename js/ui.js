@@ -53,7 +53,7 @@ import { armorCut } from './scale.js';
 import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, gateOpen as rgGateOpen, gateText as rgGateText, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, prevHeld as rgPrevHeld, mapBought as rgMapBought, canBuyMap as rgCanBuyMap, buyMap as rgBuyMap, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays, setPath as rgSetPath, towerPath as rgPath } from './ridge.js';
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
 import { straightPath } from './path.js';
-import { autoChoice, autoStep, autoList, enemyInSight } from './auto.js';
+import { autoChoice, autoStep, autoList, autoPut, autoSort, autoSorted, enemyInSight } from './auto.js';
 import { esc } from './html.js';
 import { startAct, leaveAct } from './arena.js';
 import { tally, tallyLines, tallyTable } from './tally.js';
@@ -1105,17 +1105,18 @@ function homeHtml() {
   // (Tobin's lens) are for the bucket and the storage chest; the rarity chips are the bucket's own.
   const list = panel === 'saved' ? vault : s.stash;
   const slots = D.gear.slots.filter(sl => list.some(i => i.slot === sl));
-  if (homeFilter !== 'all' && !slots.includes(homeFilter)) homeFilter = 'all';
+  const uniq = panel !== 'bucket' && list.length > 12 && list.some(i => i.unique); // the bucket has rarity chips of its own
+  if (homeFilter !== 'all' && !slots.includes(homeFilter) && !(uniq && homeFilter === 'unique')) homeFilter = 'all';
   if (!hasUpgrade(s, 'shelves')) homeSort = 'new';
   const full = panel !== 'gear', sorts = full && hasUpgrade(s, 'shelves'), stats = full && hasUpgrade(s, 'lens') ? statsOn(list) : [];
   const bk = bucketRules(s), rarities = panel === 'bucket' ? Object.keys(D.gear.rarity).filter(r => list.some(i => i.rarity === r) || bk.rar.includes(r)) : [];
   if (!stats.includes(homeStat)) homeStat = '';
-  const pick = l => panel === 'bucket' ? bucketShown(s) : sortGear(l.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (!homeStat || i.stats?.[homeStat])), sorts ? homeSort : 'new');
+  const pick = l => panel === 'bucket' ? bucketShown(s) : sortGear(l.filter(i => (homeFilter === 'all' || homeFilter === 'unique' && i.unique || i.slot === homeFilter) && (!homeStat || i.stats?.[homeStat])), sorts ? homeSort : 'new');
   // Gear that beats what's equipped comes first at the stand, with a mark on it.
   const ups = new Set(panel === 'gear' ? upgrades(s).map(it => it.uid) : []), first = l => ups.size ? [...l.filter(it => ups.has(it.uid)), ...l.filter(it => !ups.has(it.uid))] : l;
   const grid = first(pick(list)).map(it => `<button class="sitem ${homeSel === it.uid ? 'sel' : ''}${panel === 'bucket' && sellOut.has(it.uid) ? ' out' : ''}" draggable="${panel !== 'bucket'}" data-hsel="${esc(it.uid)}" title="${esc(it.name)}" style="border-color:${esc(rarityColor(it))}">
       ${icon(it)}<span class="ilvl">${it.ilvl || ''}</span>${ups.has(it.uid) ? BETTER : ''}${setsWith(s, it.uid).length ? '<span class="lock" title="In a gear set">★</span>' : ''}</button>`).join('');
-  const tools = `${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}</div>` : ''}
+  const tools = `${slots.length > 1 ? `<div class="chips">${['all', ...slots].map(sl => `<button class="chip ${homeFilter === sl ? 'on' : ''}" data-hfilter="${esc(sl)}">${sl === 'all' ? 'All' : esc(KIND_NAMES[sl] || SLOT_NAMES[sl])}</button>`).join('')}${uniq ? `<button class="chip ${homeFilter === 'unique' ? 'on' : ''}" data-hfilter="unique">Uniques</button>` : ''}</div>` : ''}
       ${rarities.length ? `<div class="chips">${['all', ...rarities].map(r => `<button class="chip ${(r === 'all' ? !bk.rar.length : bk.rar.includes(r)) ? 'on' : ''}" data-hrarity="${r}">${r === 'all' ? 'Any rarity' : r === 'normal' ? 'Plain' : esc(r[0].toUpperCase() + r.slice(1))}</button>`).join('')}</div>` : ''}
       ${panel === 'bucket' && s.stash.length ? `<div class="row hsort"><span class="muted small">Only</span>${pickUnder('lvl', bk.lvl, 'Any level', n => `Under level ${n}`, levelSteps(s.stash))}${pickUnder('worth', bk.worth, 'Any price', n => `Worth under ${n}g`, [5, 10, 25, 50, 100, 250, 500])}</div>` : ''}
       ${sorts || stats.length ? `<div class="row hsort">${sorts ? `<span class="muted small">Sort</span>${Object.entries(SORTS).map(([k, n]) => `<button class="chip ${homeSort === k ? 'on' : ''}" data-hsort="${k}">${n}</button>`).join('')}` : ''}
@@ -1341,7 +1342,7 @@ function guideHtml() {
       `None of this is there at the start. Tobin builds each piece at his workshop, under Adventuring, and each one needs the one before it: the trail map gives you Auto, then the practice dummy, potion belt and waymarkers build on it, and the tactics board and signal bell come last.`,
       `Hold <kbd>F</kbd>, or the Auto button, and the game plays for you until you let go. It fights whatever it can see, explores, picks things up and heads for the stairs once the floor is done.`,
       `With the waymarkers built, switch Mode to Idle on the Auto row above your bar. Then one tap plays the whole dungeon, stairs and the way home included, until you fall or press a key. With the signal bell you can turn Repeat on too, and Idle goes straight back in after every clear.`,
-      `Left alone, Auto only swings your weapon. The practice dummy has it use the abilities on your bar too, in an order you can change, and the tactics board adds conditions to each one, like only under half Health. With the potion belt, you choose when it drinks and when it reads an Escape Scroll. All of these settings are in the Menu, and the Auto row has the quick ones.`,
+      `Left alone, Auto only swings your weapon. The practice dummy has it use the abilities on your bar too, in the order under your bar in the Training hall, and the tactics board adds conditions to each one, like only under half Health. With the potion belt, you choose when it drinks and when it reads an Escape Scroll. All of these are in the Menu as well, and the Auto row has the quick ones.`,
       `How safe Idle is depends on your level. Monsters above you hit harder and take longer to kill, so idling a dungeon you've only just cleared is a gamble. Once you're ${T.idleSafe ?? 5} levels past its top, you're usually safe there. Some of the late dungeons are tougher than their level suggests, so your gear and talents count for a lot there.`,
       `Idle leaves one fight to you. The first time you get to the bottom of the ${D.dungeons.gate.name}, it stops when it reaches the boss's floor.`])
     + sec('Health and mana', [
@@ -1637,7 +1638,7 @@ function hallHtml() {
   const body = {
     classes: `<div class="hcols two"><div><h3>Classes</h3><div class="hlist">${list}</div><p class="muted small">${hint}</p></div>
       <div>${hallActions(hallSel)}${classCard(hallSel)}</div></div>`,
-    bar: `<div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().filter(Boolean).length} / ${BAR_SIZE}</span></h3>${barHtml()}</div>`,
+    bar: `<div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().filter(Boolean).length} / ${BAR_SIZE}</span></h3>${barHtml()}${opt('autoAb') === 'on' ? autoAbsHtml(true) : ''}</div>`,
     talents: `<div class="hcols two talentsTab"><div class="talents">${talentsHtml(L, hallSel)}</div><div class="hbuilds">${buildsHtml()}</div></div>`,
     last: s.lastRun ? `<div><h3>Your last run</h3><p class="muted small">${esc(whereName(s.lastRun.id))}, floor ${s.lastRun.floor}${D.dungeons[s.lastRun.id] ? ` of ${D.dungeons[s.lastRun.id].floors.length}` : ''}. ${{ death: 'You fell.', victory: 'You cleared it.', climb: 'You climbed back up.' }[s.lastRun.kind] || 'You came home early.'}</p>${tallyTable(s.lastRun.did, s.lastRun.bar)}</div>` : '',
   }[hallTab];
@@ -1857,14 +1858,25 @@ function barHtml() {
   const auto = opt('autoAb') === 'on' ? autoList(G.save, on, G.stats.abilities) : null, off = a => auto && !a.locked && a.shape !== 'blink' && !auto.includes(a.id);
   const tiles = on.map((a, i) => !a ? `<div class="ab hab empty" data-slot="${i}"><kbd>${i + 1}</kbd><small>Empty</small></div>`
     : `<div class="ab hab tinted ${a.locked ? 'locked' : ''}" data-slot="${i}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
-      <kbd>${i + 1}</kbd><b>${esc(a.name)}</b><small>${abSub(a)}${off(a) ? ' · <span class="bad" title="Auto and Idle won\'t use this. Switch it on under Choose abilities in the Menu.">Auto off</span>' : ''}</small><button class="hx" data-bar-remove="${esc(a.id)}" aria-label="Take ${esc(a.name)} off the bar">✕</button></div>`).join('');
+      <kbd>${i + 1}</kbd><b>${esc(a.name)}</b><small>${abSub(a)}${off(a) ? ' · <span class="bad" title="Auto and Idle won\'t use this. Switch it on under Auto\'s order.">Auto off</span>' : ''}</small><button class="hx" data-bar-remove="${esc(a.id)}" aria-label="Take ${esc(a.name)} off the bar">✕</button></div>`).join('');
   const chip = a => { const k = on.indexOf(a);
     return `<button class="chip tinted ${a.locked ? 'locked' : ''} ${k >= 0 ? 'onbar' : ''}" data-bar-${k >= 0 ? 'remove' : 'add'}="${esc(a.id)}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
     ${k >= 0 ? `<kbd>${k + 1}</kbd>` : '+'} ${esc(a.name)} <span class="muted">${abSub(a)}</span></button>`; };
   const rows = classList(G.save).map(id => { const c = D.classes[id], list = G.stats.abilities.filter(a => a.cls === id && !a.locked);
     return `<div class="abrow"><span class="abcls"><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.name)}</span><div class="chips">${list.map(chip).join('') || '<span class="muted small">Nothing learned yet.</span>'}</div></div>`; }).join('');
   return `<div class="hotbar">${tiles}</div>${rows}
-    <p class="${barNote ? 'warnline' : 'muted'} small" role="status">${barNote ? esc(barNote) : "Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there."}</p>`;
+    <p class="${barNote ? 'warnline' : 'muted'} small" role="status">${barNote ? esc(barNote) : "Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there."}</p>
+    ${on.some(Boolean) ? `<p class="small missing">${missing(on.filter(a => a && !a.locked)).map(esc).join(' ')}</p>` : ''}`;
+}
+// What this build hasn't got, when you know something that would do it: a way to heal, or to make mana once what's on your bar costs any.
+// Gear and talents count. Nothing's said if there's nothing you could do about it here.
+function missing(on) {
+  const st = G.stats, tal = st.tal || {}, off = st.abilities.filter(a => !a.locked && !on.includes(a)), or = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} or ${l.at(-1)}` : l[0], name = l => or(l.slice(0, 3).map(a => a.name));
+  const heals = a => a.heal || a.healPct || a.regen || a.drain || a.guardian || a.growth || a.id === 'fieldbrew', mana = a => a.manaGain || a.manaPct || a.id === 'bloodlust', out = [];
+  const healed = on.some(heals) || st.lifeLeech || st.hitLeech || st.healOnKill || tal.healOnKill || tal.killHeal || tal.spellLeech && on.some(a => a.damage), fed = on.some(mana) || st.manaOnHurt || st.critMana || st.cutthroat || st.freshMind || st.manaOnKill || tal.manaOnBurnKill || tal.manaOnWeaponHit;
+  if (!healed && off.some(heals)) out.push(`Nothing on your bar heals you. ${name(off.filter(heals))} would.`);
+  if (!fed && on.reduce((n, a) => n + (a.mana || 0), 0) > 0 && off.some(mana)) out.push(`Nothing you've got makes mana, so you'll run dry. ${name(off.filter(mana))} would help.`);
+  return out;
 }
 
 // Put ability id into bar slot i: if it was already on the bar it swaps with
@@ -2342,6 +2354,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.unslot) { setSlots(s.active.filter(id => id !== b.dataset.unslot)); writeSave(s); refresh(''); return; }
   if (b.dataset.bload) { const m = loadBuild(s.builds[+b.dataset.bload]); writeSave(s); refresh(esc(m)); return; }
   if (b.dataset.bdel) { const [gone] = s.builds.splice(+b.dataset.bdel, 1); writeSave(s); refresh(`Deleted ${esc(gone.name)}.`); return; }
+  if (autoOrderClick(b)) { refresh(); return; }
   if (b.dataset.barRemove) { barTakeOff(b.dataset.barRemove); return; }
   if (b.dataset.barAdd) { barAdd(b.dataset.barAdd); return; }
   if (b.dataset.look) { G.save.look = +b.dataset.look; writeSave(G.save); refresh(); return; }
@@ -2477,7 +2490,7 @@ function draw() {
   const st = G.stats, act = !!r.arena;
   $('game').classList.toggle('act', act); $('game').classList.toggle('short', !!r.arena?.short);
   $('hud').innerHTML = `
-    <div class="hleft"><div class="hstat">${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${statusMore(r)}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}</div><span class="gslot">${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}</span></div>
+    <div class="hleft"><div class="hstat">${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${r.growth?.heal ? `<span class="status regen">Brush ${r.growth.turns - 1}</span>` : ''}${statusMore(r)}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}</div><span class="gslot">${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}</span></div>
     <div class="hmid"><div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
     <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => { const p = xpProg(id); return `<span class="${maxCls(p).trim()}" style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * p.frac}%"></i></span>`; }).join('')}</div></div>
@@ -3384,11 +3397,11 @@ function showEnd(kind) {
     ${lost ? `${r.killer ? `<p>${esc(r.killer)} got you</p>
     ` : ''}${deep ? deep.floor + deep.note : `<p>On floor ${r.floor + 1} of ${r.dungeon.floors.length}</p>`}
     ${keptHtml(r)}
-${r.gold || r.bag.length || r.supply ? `    <p>Lost everything else you found${deep?.sent ? ' since the last landing' : ''}</p>` : ''}${deep ? deep.sent : ''}${r.dungeon.trouble && !G.save.clears[r.dungeonId] ? `
+${r.gold || r.bag.length || r.supply ? `    <p>Lost everything else you found${deep?.sent ? ' since the last landing' : ''}</p>` : ''}${deep ? deep.sent + deep.bosses : ''}${r.dungeon.trouble && !G.save.clears[r.dungeonId] ? `
     <p class="muted small" id="troublenote">${esc(r.dungeon.trouble)}</p>` : ''}${r.portal && !deep ? `
     <p class="muted small">The boss was dead, but it only counts as a clear once you're out.</p>` : ''}` : `${deep ? deep.floor + deep.note : ''}<p>${deep ? '' : `Reached floor ${r.floor + 1} · `}${r.kills} kills · ${r.xp} XP earned (kept)</p>
     <p>Banked ${got.gold} gold${supTxt ? `, ${supTxt}` : ''}${got.bag.length ? ` and brought home ${got.bag.length} item${got.bag.length > 1 ? 's' : ''} (see your cottage)` : ''}.</p>
-    <p class="muted small">${r.minHp != null ? `Lowest Health: ${r.minHp} of ${G.stats.maxHp}` : 'Never got hit'}${drankText(r, kind) ? ` · ${drankText(r, kind)}` : ''}</p>`}
+    <p class="muted small">${r.minHp != null ? `Lowest Health: ${r.minHp} of ${G.stats.maxHp}` : 'Never got hit'}${drankText(r, kind) ? ` · ${drankText(r, kind)}` : ''}</p>${deep ? deep.bosses : ''}`}
     ${r.salvaged ? `<p class="note">The Salvager broke ${r.salvaged} item${r.salvaged > 1 ? 's' : ''} down for ${esc(supplyName(sup))} on the way in.</p>` : ''}
     ${(r.townLines || []).map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${stopped.length ? `<p class="note" id="stoppednote">Your workshops need you: ${esc(stopped.join(', '))}.</p>` : ''}
@@ -3643,7 +3656,8 @@ function openSettings() {
 }
 let guideOpen = false, abOpen = false, whenOpen = null, menuTab = null;
 // Auto's ability list, in priority order, kept with the character.
-function autoAbsHtml() {
+// bar: only what's on your bar, for the Training hall.
+function autoAbsHtml(bar = false) {
   const s = G.save, st = computeStats(s), list = autoList(s, barAbilities(s, st), st.abilities);
   const all = computeStats(s).abilities.filter(a => !a.locked && a.shape !== 'blink');
   const barIds = barAbilities(s, computeStats(s)).filter(Boolean).map(a => a.id), onBar = a => barIds.includes(a.id);
@@ -3661,15 +3675,33 @@ function autoAbsHtml() {
     ${list.includes(a.id) && can('autocond') ? `<br><button class="linkish small ${conds[a.id] && Object.values(conds[a.id]).some(Boolean) ? 'set' : ''}" data-abwhen="${esc(a.id)}">When: ${esc(when(a))}</button>` : ''}</span>
     ${i >= 0 ? `<button class="chip" data-abup="${esc(a.id)}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} up">↑</button><button class="chip" data-abdown="${esc(a.id)}" ${i === used.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} down">↓</button>` : ''}
     <button class="chip ${list.includes(a.id) ? 'on' : ''}" data-abtoggle="${esc(a.id)}">${list.includes(a.id) ? 'On' : 'Off'}</button></div>${list.includes(a.id) && whenOpen === a.id ? condRow(a) : ''}`;
+  const mine = `${used.map((a, i) => row(a, i)).join('')}${used.length && barOff.length ? '<div class="abgap"></div>' : ''}${barOff.map(a => row(a, -1)).join('')}`, sort = used.length > 1 ? `<button class="chip" data-absort="1" ${autoSorted(s, st.abilities) ? 'disabled' : ''} title="Heals, then help in a fight, mana, attacks that have to recharge, and the ones that are always ready last">Sort it for me</button>` : '';
+  if (bar) return `<div class="autoorder"><h3>Auto's order ${sort}</h3><p class="muted small">Auto and Idle use the first one that's ready, so anything under an attack that's always ready won't get a turn.</p>${mine || '<p class="muted small">Nothing on your bar yet.</p>'}</div>`;
   // Where Auto bends your order for a class (see autoAbilityPick).
   const bends = [st.falter && 'With a Rogue, it finishes off an enemy next to you before it heals, because the kill dazes the others.',
     st.freshMind && "With an Esotericist, it goes for attacks you haven't used lately before the ones you have. Heals keep their place."].filter(Boolean);
   return `<p class="muted small">Auto works down the abilities that are on and uses the first one that's ready with a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. Tap When under any of them to add conditions. Health under 50% is a common one, or no enemies in sight for a heal you'd rather save for between fights. Auto skips the ability unless every condition holds. It only uses what's on your bar, moves like Blink aren't listed, and this list belongs to this character alone.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now, so switch them on in the Menu first.'}</p>
     ${bends.map(t => `<p class="muted small">${t}</p>`).join('')}
-    <h3>On your bar</h3>
-    ${used.map((a, i) => row(a, i)).join('')}${used.length && barOff.length ? '<div class="abgap"></div>' : ''}${barOff.map(a => row(a, -1)).join('')}
+    <h3>On your bar ${sort}</h3>
+    ${mine}
     ${barIds.length ? '' : '<p class="muted small">Nothing on your bar yet.</p>'}
     ${rest.length ? `<hr class="abdiv"><h3>Not on your bar</h3>${rest.map(a => row(a, -1)).join('')}` : ''}`;
+}
+// A press on Auto's order: on or off, up or down, When, or Sort it for me. In the Menu and on the Ability bar tab. True if it was one of them.
+function autoOrderClick(b) {
+  if (b?.dataset.abwhen) { whenOpen = whenOpen === b.dataset.abwhen ? null : b.dataset.abwhen; return true; }
+  const s = G.save, list = (s.autoAbilities ||= []), id = b?.dataset.abtoggle || b?.dataset.abup || b?.dataset.abdown;
+  if (b?.dataset.absort) { autoSort(s, computeStats(s).abilities); writeSave(s); return true; }
+  if (!id) return false;
+  const i = list.indexOf(id);
+  if (b.dataset.abtoggle) { if (i >= 0) list.splice(i, 1); else autoPut(s, id, computeStats(s).abilities); }
+  else {
+    // Swap with the next one up or down that's also on your bar.
+    const st = computeStats(s), bar = barAbilities(s, st).filter(Boolean).map(a => a.id), step = b.dataset.abup ? -1 : 1;
+    let j = i + step; while (j >= 0 && j < list.length && !bar.includes(list[j])) j += step;
+    if (i >= 0 && j >= 0 && j < list.length) [list[i], list[j]] = [list[j], list[i]];
+  }
+  writeSave(s); return true;
 }
 function renderSettings() {
   $('modal').className = '';
@@ -3718,20 +3750,7 @@ $('modal').addEventListener('click', e => {
   if (b?.dataset.mtab) { menuTab = b.dataset.mtab; guideOpen = false; renderSettings(); $('modal').scrollTop = 0; return; }
   if (b?.id === 'backmenu') { guideOpen = false; abOpen = false; menuTab = 'auto'; renderSettings(); return; }
   if (b?.id === 'openautoabs') { abOpen = true; renderSettings(); return; }
-  if (b?.dataset.abwhen) { whenOpen = whenOpen === b.dataset.abwhen ? null : b.dataset.abwhen; renderSettings(); return; }
-  const list = (G.save.autoAbilities ||= []), id = b?.dataset.abtoggle || b?.dataset.abup || b?.dataset.abdown;
-  if (id) {
-    const i = list.indexOf(id);
-    if (b.dataset.abtoggle) { if (i >= 0) list.splice(i, 1); else list.push(id); }
-    else {
-      // Swap with the next one up or down that's also on your bar.
-      const st = computeStats(G.save), bar = barAbilities(G.save, st).filter(Boolean).map(a => a.id);
-      const step = b.dataset.abup ? -1 : 1;
-      let j = i + step; while (j >= 0 && j < list.length && !bar.includes(list[j])) j += step;
-      if (i >= 0 && j >= 0 && j < list.length) [list[i], list[j]] = [list[j], list[i]];
-    }
-    writeSave(G.save); renderSettings(); return;
-  }
+  if (autoOrderClick(b)) { renderSettings(); return; }
   if (b?.dataset.setting) { settings[b.dataset.setting] = b.dataset.value; writeSettings(settings); if (b.dataset.setting === 'sound') { setVolume(b.dataset.value); sfx('good'); } if (place) refresh(); else renderSettings(); }
 });
 // An Auto condition picked: stored per ability, any (0) clears it.
@@ -3740,7 +3759,7 @@ $('modal').addEventListener('change', e => {
   const c = ((G.save.autoConds ||= {})[sel.dataset.cond] ||= {}), v = +sel.value;
   if (v) c[sel.dataset.key] = v; else delete c[sel.dataset.key];
   if (!Object.keys(c).length) delete G.save.autoConds[sel.dataset.cond];
-  writeSave(G.save); renderSettings();
+  writeSave(G.save); if (settingsOpen) renderSettings(); else refresh();
 });
 
 // The deputy's settings at the town hall.

@@ -38,6 +38,7 @@ decision record; my habits go here.
     `D.dungeons`; `r.dungeon` is rebuilt each floor from the dungeon it copies (`r.delve.src`), and `depthOf(r)` is the floor and `levelAt(n)` its level (two floors to one). `tools/delve.mjs` says how deep the ten builds get, and with `pay`, how it compares to a dungeon.
   - `js/tally.js` reads out what did the work on a run (`r.did`, counted by `did()` in game.js), for the end card and the Training hall.
   - `js/rooms.js` walk-in rooms; `js/auto.js` Auto and Idle decisions (`bossIsYours`: Idle stops at the last boss until you've beaten it once); `js/smith.js` gambling; `js/gold.js` + `data/gold.json` big gold purchases (Trader's cart and crates, commissions, feast, statue, upstairs).
+- `tools/classes.mjs`: every set of three classes down the Delve, for what each class is worth (`run <file> <level> <part/parts>`, then `report <file>`). A quarter of an hour in four parts.
 - `tools/walls.mjs`: which of ten kinds of build get through each late dungeon on Idle, and what a clear pays. Run it after touching late monsters or classes, and again with `FIRST=priest`. `tools/idlerun.mjs` is the run itself, shared with replay.
 - `tools/arena.mjs`: sends the same ten builds into the Showground's acts, standing there, dodging, knowing the trick or thinking ahead (`HOW=look`). `SHOW=1` prints a fight turn by turn.
 - `tools/replay.mjs`: replays a dungeon from any save, many times (Biscuit's saves are in `tools/petgamer/playthroughs/*/saves`).

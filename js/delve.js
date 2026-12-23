@@ -36,11 +36,12 @@ function plan(s, r) {
   return { src, i: bossFloor(n) ? fl.length - 1 : pick(fl.map((f, i) => i).filter(i => !fl[i].boss)) };
 }
 // r.dungeon for the floor you're on: the dungeon it's built like, at this depth, paying what the Delve pays there.
-// XP and gold are paid as if the floor was no more than 'over' levels past you (and XP as if it was no deeper than 100, where there's no dungeon
-// to go by). Gear goes further, 'overGear', because getting to better gear than you should have is what the climb down's for. It stops
+// XP and gold are paid as if the floor was no more than 'over' levels past the level you were when you climbed down (a trip can be worth ten levels,
+// and if it went by your level now it'd be the best XP in the game). XP stops at 100 for good, where there's no
+// dungeon to go by. Gear goes further, 'overGear', because getting to better gear than you should have is what the climb down's for. It stops
 // somewhere so a lucky trip can't get you past the next three dungeons' walls. At level 100 there's nothing left to skip and both keep up with the floor.
-const cap = (s, by) => { const lvl = levelFor(s.totalXp || 0); return lvl >= 100 ? Infinity : lvl + by; };
-export const paidTo = s => cap(s, V().over), gearTo = s => cap(s, V().overGear);
+const cap = (lvl, by) => lvl >= 100 ? Infinity : lvl + by, lvlOf = s => levelFor(s.totalXp || 0);
+export const paidTo = (s, r = null) => cap(r?.delve.lvl ?? lvlOf(s), V().over), gearTo = s => cap(lvlOf(s), V().overGear);
 // A floor of a dungeon, made bigger: 'size' times as wide and as high, with more in it to match (a bit less than the area, because tunnels don't
 // get wider, only longer). A boss keeps its own floor as it is.
 function bigger(d, f) {
@@ -56,11 +57,11 @@ export function delveDungeon(r) {
 // Down a floor (newFloor in game.js asks for this first).
 export function nextDepth(s, r) {
   while (r.delve.plan.length <= r.floor) r.delve.plan.push(plan(s, r));
-  r.delve.src = r.delve.plan.at(-1).src; r.delve.paid = Math.min(levelAt(depthOf(r)), 100, levelFor(s.totalXp || 0) + V().over); r.dungeon = delveDungeon(r);
+  r.delve.src = r.delve.plan.at(-1).src; r.delve.paid = Math.min(levelAt(depthOf(r)), 100, paidTo(s, r)); r.dungeon = delveDungeon(r);
   const d = delveOf(s); d.best = Math.max(d.best, depthOf(r));
 }
 // The start of a run: from which floor.
-export const delveStart = s => ({ was: delveOf(s).best, from: delveOf(s).from <= s.delve.ladder + 1 ? s.delve.from : 1, plan: [], sent: [], sentGold: 0 });
+export const delveStart = s => ({ was: delveOf(s).best, lvl: lvlOf(s), from: delveOf(s).from <= s.delve.ladder + 1 ? s.delve.from : 1, plan: [], sent: [], sentGold: 0 });
 
 // ---- the ladder ----
 
