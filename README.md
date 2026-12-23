@@ -177,6 +177,9 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Thirteen new classes, on paper.** Biscuit's ideas and ours, what would work and what wouldn't, and where they might unlock: [design/CLASS_IDEAS.md](design/CLASS_IDEAS.md). There's a goose.
+- **Call the Hounds costs 6 mana,** down from 10, and its trial moved from the Hollow Gate to the Deepvault. Keen Edge gives +2 weapon damage a rank.
+- **Weapons group by type** at the gear stand when you pick the Weapon filter, so your bows are all in one place.
 - **The Ranger's harder to hit from range.** Anything three or more tiles away does 30% less to you, on top of taking 15% more from you. It works with any build, bow or not.
 - **Bows hit about a third harder,** and that goes for the ones you've already got.
 - **Volley's worth its mana.** It does 120% weapon damage, so it beats Aimed Shot as soon as it's hitting two things.

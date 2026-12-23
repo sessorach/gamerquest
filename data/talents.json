@@ -2259,9 +2259,9 @@
             "name": "Keen Edge",
             "ranks": 3,
             "per": {
-              "damage": 1
+              "damage": 2
             },
-            "desc": "+1 weapon damage per rank.",
+            "desc": "+2 weapon damage per rank.",
             "sum": "+{1} weapon damage total"
           },
           {

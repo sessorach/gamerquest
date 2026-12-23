@@ -163,6 +163,14 @@ What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
 
+### Trial: ranger-100, level 100
+
+The Ranger came off the bench today. With the Paladin or my Rogue and Druid it did half or more of the damage and got me to floor 229 of the Delve, the best of the day, with a wolf out front. With Mage and Druid it starved and a Warrior did that job better, so it still needs somebody making mana. The Keeper of the Keys went down while I stood four tiles off and never dropped below 272 Health. I have changed my mind about calling it dead weight.
+
+### Trial: ranger-94, level 95
+
+Took the reworked Ranger back to my level 94 save. With my mace beside a Warrior and Mage it cleared the Deepvault with no healer at all, Aimed Shot doing three quarters of the damage, and I did not expect that. With a staff or my old bow it still fell short, and the Hollow Gate was locked so I never met the hounds. I no longer leave it home by habit, I bring it when I have a real weapon.
+
 ### Trial: druid-100, level 100
 
 The Druid is a summoner now and I would take it. Two wolves and two crows took the Delve from 220 to 235 next to my Paladin and Rogue, which I did not see coming from the class I left at home. It does not carry everyone: with casters or a Warrior and Priest it made no real difference. My favourite moment was following the Patron under his hoods while the wolves waited.

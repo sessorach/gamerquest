@@ -3648,3 +3648,19 @@ Designer: "Fix the Ranger". It came last of the eleven classes, and its quest ab
 - **An area attack waits for two on Auto,** if something else that's ready would hit the one harder. That's Volley, mostly. Arcane Blast and Fireball hit one enemy harder than the cheap spell does, so they go off like before.
 - **The hounds are quick,** like the wolf.
 - **Left alone:** Execute, which does as little on the bots as the hounds did.
+
+## The Ranger, after Biscuit had it (2026-12-23)
+
+Designer: "Send Biscuit to test". Three old saves, about 25 runs. He'd called it dead weight, and he's changed his mind, "given mana". His Rogue, Druid and Ranger got to floor 229 of the Delve, his best of the day.
+
+- **Call the Hounds costs 6 mana,** down from 10. "They so rarely come out." Auto uses whatever it can afford first, so with 19 mana at most it hardly ever had 10 to spare. On 15 builds with the hounds that's worth about a level.
+- **Its trial is in the Deepvault,** at the Patron's Keeper. It was at the Hollow Gate, the end of the game, so you'd have had the hounds for the Delve and nothing else.
+- **Keen Edge is +2 weapon damage a rank.** "+1 weapon damage a rank is nothing", he said, and it was: about 3% a rank, at the sixth tier.
+- **Weapons group by type** at the gear stand once you pick the Weapon filter.
+- **Left alone:** he wants the Ranger to make its own mana, and that's for the engines. He wants it to do something with a staff, and that turned into the Hexbow in CLASS_IDEAS.md.
+
+## Thirteen new classes, drafted (2026-12-23)
+
+Designer: "I'd like to get some of Biscuit's ideas on what classes we could add into the game. Take those, add your thoughts and feedback - what we can use, what won't work - and let's draft up another dozen classes or so. We can figure out where to put the unlocks later on, have them ramp up in density over the course of the later game so that it doesn't get too dull while you're working on unlocking new dungeons".
+
+It's all in [CLASS_IDEAS.md](CLASS_IDEAS.md): what Biscuit came up with and what we'd use, thirteen drafts, which of the fifteen old ideas to keep, and a sketch of the unlocks. Nothing's built.

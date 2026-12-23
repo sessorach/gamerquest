@@ -8,6 +8,7 @@ decision record; my habits go here.
 ## Where things are
 
 - `design/DESIGNER_NOTES.md`: every decision, most important first, dated.
+- `design/CLASS_IDEAS.md`: classes that aren't built yet, thirteen drafts and which old ideas to keep.
 - `design/todo/OPEN_QUESTIONS.md`: what's still undecided.
 - `design/todo/IDEAS_BACKLOG.md`: loose ideas, plus "Reviewed and
   declined" for things we turned down.

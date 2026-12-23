@@ -219,8 +219,8 @@ distance.
 - **Volley** (L5, 5 mana, 6-turn cooldown). Arrows come down on an enemy up to 6 tiles away and everything in the 3x3 area around it, for 80% weapon damage each.
 - **Disengage** (L8, 3 mana, 10-turn cooldown). Jump up to 3 tiles away from the nearest enemy. Anything that was next to you is dazed for 1 turn.
 - **Piercing Shot** (L12, 6 mana, 6-turn cooldown). An arrow that goes through every enemy in a line, up to 7 tiles, for 130% weapon damage each.
-- **Quest ability: Call the Hounds** (10 mana, 30-turn cooldown). Brenna's three hounds come running and fight beside you for 15 turns, or until they die. From the trial "The Long Shot": Clear the Hollow Gate as a Ranger, and be at least 3 tiles from the Patron when it falls.
-- **Ranked talents (3 ranks each):** T1 Eagle Eye (Aimed Shot reaches 1 tile farther a rank), Steady Hand (+2% crit chance a rank); T2 Strong Snares (Snare Trap holds 1 turn longer a rank), Trapper (You can have 1 more trap out a rank); T3 Long Shot (Your hits do 5% more damage to enemies 3 or more tiles away, a rank), Barbed Arrows (Volley hits 10% harder a rank); T4 Deadly Aim (Aimed Shot hits 15% harder a rank), Fleet (Disengage comes back 2 turns sooner a rank); T5 Bodkin Points (Piercing Shot hits 15% harder a rank), Predator (+2% dodge chance a rank); T6 Keen Edge (+1 weapon damage a rank), Fieldcraft (+4 max Health a rank).
+- **Quest ability: Call the Hounds** (6 mana, 30-turn cooldown). Brenna's three hounds come running and fight beside you for 15 turns, or until they die. From the trial "The Long Shot": Clear the Deepvault as a Ranger, and be at least 3 tiles from the Patron's Keeper when it falls.
+- **Ranked talents (3 ranks each):** T1 Eagle Eye (Aimed Shot reaches 1 tile farther a rank), Steady Hand (+2% crit chance a rank); T2 Strong Snares (Snare Trap holds 1 turn longer a rank), Trapper (You can have 1 more trap out a rank); T3 Long Shot (Your hits do 5% more damage to enemies 3 or more tiles away, a rank), Barbed Arrows (Volley hits 10% harder a rank); T4 Deadly Aim (Aimed Shot hits 15% harder a rank), Fleet (Disengage comes back 2 turns sooner a rank); T5 Bodkin Points (Piercing Shot hits 15% harder a rank), Predator (+2% dodge chance a rank); T6 Keen Edge (+2 weapon damage a rank), Fieldcraft (+4 max Health a rank).
 - **Milestones:** T2 Hair Trigger (Snare Trap costs no mana and comes back 2 turns sooner). T3 Pin Down (Aimed Shot Roots what it hits for 1 turn). T4 Rain of Arrows (Volley covers a 5x5 area). T5 Blast Trap (Snare Trap also hits everything next to the enemy that sets it off). T6 Wind Runner (Disengage jumps 2 tiles farther and costs no mana).
 - **Capstone: Deadeye.** Every third hit you land on an enemy 3 or more tiles away is a critical hit.
 
@@ -235,6 +235,9 @@ that was next to you. Deadeye's every-third hit is a crit instead of
 double damage.
 
 ## More class ideas (2026-12-09)
+
+(Newer: [CLASS_IDEAS.md](CLASS_IDEAS.md) has thirteen more, Biscuit's ideas
+among them, and says which of these to keep.)
 
 Sixteen more classes that would fit the mold, four for each role. Each
 starts from a class in another game and gets a hook of its own, built

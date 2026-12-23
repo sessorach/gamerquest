@@ -1203,6 +1203,8 @@ apart, give or take 0.35. The points below are from before the Ranger was fixed.
 - **Everything likes the new passive:** bows, casters and blades all gained about the same.
 - **The bow** does 4 to 8, up from 3 to 6. A bow averaged 23 at level 100 next to 39 for a two-hander. Bow builds fall at 80.4 now, up from about 77.5.
 - **Volley** at 120% and at 80% get equally deep. It's 120% so that two targets beats one Aimed Shot.
+- **Call the Hounds** at 6 mana (2026-12-23, it was 10): 15 builds with it at level 100 went from 100.9 to 101.8. At 5 mana it's the same again.
+- **Keen Edge** at +2 a rank (it was +1), bow build, 24 runs each at the top of the range: Deepvault 63% to 75%, Frostfang 79% to 71%, Gate 71% to 63%. That's luck in both directions.
 - **Call the Hounds** in place of another button at level 100 costs 0.6 of a level. It was 2.9. Making them bite half as hard again, or Root what they bite, did nothing for the depth.
 - **The walls still stand.** The bow build in the six late dungeons, 14 runs each: only the Deepvault changed by much at the top of its levels, 36% to 71%, and big single hits are what it's asking for. Three levels under, it clears that 14% of the time.
 

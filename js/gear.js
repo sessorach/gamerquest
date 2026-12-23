@@ -281,6 +281,8 @@ export function sortGear(list, how) {
     slot: (a, b) => D.gear.slots.indexOf(a.slot) - D.gear.slots.indexOf(b.slot) || b.ilvl - a.ilvl }[how];
   return by ? [...list].sort(by) : [...list].reverse(); // 'new': most recent first
 }
+// The same kind of weapon together, best level first, for when the weapon filter's on: a few bows are hard to spot in a hundred maces.
+export const byKind = list => { const kinds = Object.keys(D.gear.bases); return [...list].sort((a, b) => kinds.indexOf(a.base) - kinds.indexOf(b.base) || b.ilvl - a.ilvl); };
 export const STAT_NAMES = { maxHp: 'Health', maxMana: 'Mana', armor: 'Armor', damage: 'Weapon damage', crit: 'Crit chance', dodge: 'Dodge',
   spell: 'Spell power', spellPct: 'Spell damage %', burningPct: 'Damage to Burning', wardOnHurt: 'Guard when hit', fireHit: 'Burning hits',
   manaOnKill: 'Mana per kill', goldFind: 'Gold found', xpFind: 'XP earned', magicFind: 'Magic find' };

@@ -41,3 +41,6 @@ s.equip.ring2 = { ...s.stash[0], uid: 'fine', name: 'Fine', ilvl: 71 }; ok(!gear
   ok(held.includes(low) && held.includes(made) && !held.includes(worse), `kept back: ${held.map(i => i.name).join(', ')}`); g.G.save = s; }
 // Plenty of names, so three rare caps in your stash aren't all called the same thing.
 { const names = new Set(); for (let i = 0; i < 4000; i++) { const it = gear.makeItem(50, 'rare', 0, 'helmet'); if (it.rarity === 'rare') names.add(it.name); } ok(names.size >= 30, `${names.size} names for a rare cap`); }
+// With the weapon filter on, weapons are grouped by type, best level first in each.
+{ const w = (base, ilvl) => ({ base, ilvl }), l = gear.byKind([w('bow', 40), w('mace', 60), w('bow', 90), w('shortsword', 5), w('mace', 100)]).map(x => x.base + x.ilvl).join(' ');
+  ok(/bow90 bow40/.test(l) && /mace100 mace60/.test(l), `weapons by type: ${l}`); }

@@ -30,6 +30,27 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
 
+## The new Ranger
+
+Level 94 in the Deepvault and Frostfang, level 100 down the Delve, and a short go at the Hollow Gate (2026-12-23). About 25 runs, most mixes with the Ranger and then without. Every remark is in
+[playthroughs/ranger](playthroughs/ranger/remarks).
+
+| What he said | Verdict | What came of it |
+|---|---|---|
+| Floor 229 with Rogue, Druid and Ranger, his best of the day, against 225 with a Paladin in its seat. It isn't dead weight any more, "given mana" | Nothing | |
+| Warrior, Mage and Ranger cleared the Deepvault with no healer, and never went under 158 Health. "I did not expect that" | Nothing | "Far-away rule is very nice on wolves." |
+| Hounds took a third of the hits, "which is the real gift", when they came at all. "They so rarely come out" | Fix, done | 6 mana, down from 10. Auto spends mana as it gets it, so it never had 10. |
+| The hounds' trial is at the bottom of the Hollow Gate. Six tries, floor 20 at best. "The nuisance is that the whole Gate comes first" | Fix, done | It's at the bottom of the Deepvault now. |
+| Keen Edge: "+1 weapon damage a rank is nothing" | Fix, done | +2. |
+| With a staff the Ranger did 0% one run and 13% the next. "I leave the Ranger home, its shot is weapon damage" | Idea | He's right. His answer was a class of its own, the Hexbow, and it's drafted in `design/CLASS_IDEAS.md`. |
+| Mage, Druid and Ranger made 84 mana in a whole trip. He'd like the Ranger to make some | Ignore | Making mana is for the engines. The Fletcher's drafted for people who want one that stands well back. |
+| "I cannot find the bows I already own among 500 things" | Fix, done | The Weapon filter groups them by type. His text version of the stand only gave him numbers, so `items bow` works now as well. |
+| The smith's level 100 bow was well behind Gravel Choir. A level 110 one he found was "only half a point under my big sword" | Nothing | Gravel Choir's a unique greataxe, the biggest hitter there is, so it ought to be in front of what the smith had that day. |
+| Took all three classes out by mistake: he thought the crosses were for the ability bar | Watch | His slip, though they're a tap away from each other. |
+| Beat the Keeper of the Keys from four tiles off and never went under 272 Health. "Great moment, the whole crowd stood up" | Nothing | |
+
+**His class ideas** are in [list 1](playthroughs/ranger/class-ideas-1.md) and [list 2](playthroughs/ranger/class-ideas-2.md).
+
 ## The new Druid
 
 One game at level 45, where it was all he had besides the usual three, and one at level 100 with everything (2026-12-23). 21 runs, seven mixes, most of them again without the Druid. Every remark is
@@ -140,7 +161,7 @@ Four games' worth of laps, 20 sets he'd never tried, next to every one of the 16
 | Warrior | "The glue." Makes the mana and the Guard | +1.5 | Left alone. |
 | Pyromancer | "Along for the ride," until there was a Warrior: "Fireball 25 percent the moment a Warrior was there to make mana" | -0.4 | Left alone. It wants an engine next to it, and the Ability bar tab says so now. |
 | Rogue | "Did the work." His strongest at level 100, for mana from crits | -0.6 | Left alone. |
-| Ranger | Carried two mixes, "dead weight" in a third | +0.6 | **Changed.** Things three tiles off do 30% less to you, bows hit harder ("mine was weaker than my mace"), and Auto uses Volley. He hasn't played it yet. |
+| Ranger | Carried two mixes, "dead weight" in a third | +0.6 | **Changed.** Things three tiles off do 30% less to you, bows hit harder ("mine was weaker than my mace"), and Auto uses Volley. "I have changed my mind about calling it dead weight." What he said about the new one is [below](#the-new-ranger). |
 | Priest | "A fine supporting act" | -2.4 | Left alone. |
 | Necromancer | Skeletons take a quarter to half of the hits, "which is the Necromancer's real job" | -2.4 | Left alone. |
 | Paladin | Top of his list in three games out of four. "Far stronger than the others" | -2.0 | **Left alone.** The bots don't see it, even with the same mix that got him to 210, where they put it four levels up on Warrior, Mage and Priest. That's a good set, not a broken class. Watch it. |

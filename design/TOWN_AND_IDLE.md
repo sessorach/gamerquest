@@ -144,7 +144,9 @@ Briarwood 128, Greyvein 223, Grove 353, Underways 405, Cinderdeep 533,
 Bastion 592, Fen 737, Spire 868, Frostfang 996, Deepvault 1137, Gate 1239
 (before the gold rates).
 
-Draft for the rest, each with the building that houses its teacher:
+Draft for the rest, each with the building that houses its teacher (some of
+these have been dropped since, and a newer order is in
+[CLASS_IDEAS.md](CLASS_IDEAS.md#where-they-might-unlock)):
 
 | class | role | taught at | first | payment |
 |---|---|---|---|---|

@@ -212,7 +212,7 @@
         "desc": "Arrows come down on an enemy up to {range} tiles away and everything in the {size}x{size} area around it, for {pct}% weapon damage each." },
       {"id": "disengage", "name": "Disengage", "level": 40, "mana": 3, "cooldown": 10, "shape": "leap", "range": 3, "stun": 1,
         "desc": "Jump up to {range} tiles away from the nearest enemy. Anything that was next to you is dazed for {stun} {stun:turn}." },
-      {"id": "hounds", "name": "Call the Hounds", "level": 20, "quest": true, "mana": 10, "cooldown": 30, "shape": "self", "summon": {"id": "hound", "name": "Hound", "count": 3, "turns": 15, "hp": 2, "dmg": 0.8, "taunt": 2, "quick": true},
+      {"id": "hounds", "name": "Call the Hounds", "level": 20, "quest": true, "mana": 6, "cooldown": 30, "shape": "self", "summon": {"id": "hound", "name": "Hound", "count": 3, "turns": 15, "hp": 2, "dmg": 0.8, "taunt": 2, "quick": true},
         "desc": "Brenna's three hounds come running and fight beside you for {summon.turns} turns, or until they die." }
     ]
   },

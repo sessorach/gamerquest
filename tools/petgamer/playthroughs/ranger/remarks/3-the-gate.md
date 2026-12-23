@@ -1,0 +1,1 @@
+- (call 2, run 0, level 95, Job board) The Long Shot is clear: beat the Gate with a Ranger in the party and be 3 or more tiles from the Patron when he dies, and I get Call the Hounds. My only question is whether a hound or Volley or a trap landing the last hit counts. I think it does since only my distance is named
