@@ -49,5 +49,8 @@
   {"what":"upgrade wayvault","hours":17.6,"runs":275,"level":91,"falls":18},
   {"what":"upgrade ledger","hours":17.6,"runs":275,"level":91,"falls":18},
   {"what":"upgrade tavern","hours":19.1,"runs":289,"level":93,"falls":29},
-  {"what":"clear deepvault","hours":19.6,"runs":292,"level":94,"falls":31}
+  {"what":"clear deepvault","hours":19.6,"runs":292,"level":94,"falls":31},
+  {"what":"level 100","hours":27.2,"runs":352,"level":100,"falls":41},
+  {"what":"upgrade waygate","hours":27.4,"runs":362,"level":100,"falls":41},
+  {"what":"clear gate","hours":27.6,"runs":363,"level":100,"falls":41}
 ]

@@ -3501,3 +3501,25 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **He found nearly every trick from the poster, first go.** So the clues are clear enough. Any more work on the acts should go on what happens after you've worked
   it out, not on hiding it better.
 - **Not done:** an act you're 30 levels past is over in two openings. That's fine, the designer said so, and the tall story's there for it.
+
+## What did the work, and playing without the usual three (2026-12-23)
+
+- **The end of a run says what did the work.** Where the damage, healing and mana came from, who took the hits, and what on your bar never got used. Biscuit
+  asked for it after his first game. With a dozen classes and a bar of five, he was guessing which button mattered. The numbers are in the Training hall, on
+  Last run, next to the things you'd change.
+- **Damage counts what the enemy lost, not what you rolled.** No credit for overkill, or a big hit looks better than it is.
+- **You don't need a Warrior, a Priest or a Mage.** Biscuit cleared the Fen and Frostfang with a Paladin, a Pyromancer and a Rogue he never pressed a button of.
+  "I missed Mend less than expected, and this was more fun."
+- **Holy Strike costs 1 mana with Zealot, not 0.** A free attack that also heals never runs dry, and mana's meant to come from the engine classes. Next to a
+  Warrior or a Rogue it hardly notices. Without one, it does.
+- **The Druid's wolf was in the wrong company, not too weak.** A Paladin wants to be hit, so a wolf that takes the hits is in the way. Cheaper, tougher and
+  permanent wolves all made no difference there. Beside a Mage and a Priest it clears the Fen every time. The class page says who it suits now.
+- **Every class but the Apothecary has helped him clear a late dungeon now.** The Necromancer, the Esotericist and the Ranger did the Gate, and the Druid did the Deepvault. "Skeletons for
+  crowds, wolves for giants."
+- **Short Memory moved to the bottom of the Esotericist's tree.** With it at three points, two cheap attacks taking turns paid for themselves, and the class is meant to
+  be about not repeating yourself. Flow took its place. In the bots' hands it's as strong as it was.
+- **Auto puts an attack that recharges ahead of one that doesn't.** The other way round, the second one's always ready first and the new button never fires.
+- **Every talent gets tried by a test.** Devotion (Lay on Hands heals more) had never done anything, because the heal's worked out from your Health afterwards.
+- **Save for the boss.** Idle drank everything on the way to the Patron, and that's the one fight it hands back to you.
+- **Playing by hand shouldn't pay off a whole bill.** A short version's worth a bit under two clears of its dungeon now.
+- **Biscuit beat the Patron at no mana, with the echo of his last Arcane Blast.** "Best moment of the whole game." Making the last boss yours to fight was the right call.

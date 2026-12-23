@@ -8,10 +8,11 @@ const cheb = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 export const enemyInSight = () => { const r = G.run; return r.monsters.some(m => r.vis[m.y * r.map.w + m.x]); };
 
 // Auto's ability list starts out with everything on your bar switched on, in a sensible
-// order: heals, then help in a fight, mana, attacks, and Throw last. An ability you put
+// order: heals, then help in a fight, mana, attacks, and Throw last. (An attack that has to recharge goes before
+// one that doesn't, which would always be ready first and never leave it a turn.) An ability you put
 // on the bar later joins it once, so switching one off sticks. A list you'd already made
 // by hand is left alone.
-const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : 3;
+const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward ? 0 : a.weaken || a.root || a.summon || a.ground ? 1 : a.manaGain ? 2 : a.cooldown || a.killRecharge ? 3 : 3.5;
 export function autoList(s, onBar, all) {
   const list = (s.autoAbilities ||= []), seen = (s.autoSeen ||= list.length ? all.map(a => a.id) : []);
   for (const a of onBar) {
@@ -24,13 +25,14 @@ export function autoList(s, onBar, all) {
 }
 
 // Potions and the Escape Scroll, at the thresholds set in the Menu.
-// o: the settings (potHp, potMp, escapeAt as percentages, or 'off').
+// o: the settings (potHp, potMp, escapeAt as percentages, or 'off'; potSave: how many of each to keep for the bottom floor).
 export function autoPotion(o) {
   const r = G.run, st = G.stats, hp = 100 * r.hp / st.maxHp, mp = 100 * r.mana / st.maxMana, fight = enemyInSight();
   const esc = +o.escapeAt || 0, ph = +o.potHp || 0, pm = +o.potMp || 0;
   if (esc && hp < esc && r.pack.escape > 0 && !fight) return 'escape';
-  if ((ph && hp < ph || esc && hp < esc) && r.pack.health > 0) return 'health';
-  if (pm && mp < pm && fight && r.pack.mana > 0) return 'mana';
+  const keep = r.floor < r.dungeon.floors.length - 1 ? +o.potSave || 0 : 0;
+  if ((ph && hp < ph || esc && hp < esc) && r.pack.health > keep) return 'health';
+  if (pm && mp < pm && fight && r.pack.mana > keep) return 'mana';
   return null;
 }
 

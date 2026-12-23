@@ -1,0 +1,11 @@
+- (call 20, run 0, level 81, Training hall) Building from scratch: Paladin to stay alive, Pyromancer to kill, Druid for the wolf. Bar is only 5 slots, which hurts with four classes of toys to read.
+- (call 34, run 1, level 81, Frostfang Pass, floor 7) Six floors of wolves, not scratched once through my Guard. Paladin overheal is doing Mend's job. 5x5 Fireball is very good.
+- (call 36, run 1, level 81, Frostfang Pass, floor 15) Floor 15: ice archers. Out of mana at 2 of 30, and the potions went fast. My new gear cost me mana and I did not notice.
+- (call 37, run 1, level 81, Frostfang Pass, floor 21) Floors 16 to 21 cleared on 3 mana: a free Holy Strike with a two-handed maul just kills wolves and heals me. So far the Paladin IS the build.
+- (call 39, run 1, level 81, in town) Fell on floor 25 of 36 to archers, harpies and wolves. The wolf pet was never the thing, and I was dry from floor 7. Swapping Druid for Rogue: Cutthroat pays 4 mana when something dies next to me, and everything dies next to me.
+- (call 5, run 0, level 81, Training hall) Back after a restart. Bar is Holy Strike, Lay on Hands, Fireball, Wildfire, Killing Spree. Two mana potions bought.
+- (call 7, run 1, level 81, Frostfang Pass, floor 7) Rogue swap: floor 7 with 29 of 29 mana, where the Druid version had 10 of 30 and worse later. Cutthroat is the whole difference.
+- (call 10, run 1, level 81, Frostfang Pass, floor 30) Floor 30, 6 to go, 25 things in the bag. Ice archers are the only thing that hurts: nothing on my bar reaches them except Fireball.
+- (call 11, run 1, level 81, in town) Died on floor 36 of 36 after 1662 wolves. One floor! Trading Wildfire for Holy Wrath: it heals per wolf and Hallowed dazes them.
+- (call 17, run 2, level 81, Frostfang Pass, floor 36) CLEARED Frostfang, second try with Rogue, first with Holy Wrath. White Stag down, 7 potions spare, full mana. That was a great feeling.
+- (call 37, run 3, level 81, Every Wolf in Frostfang) Drummer down on turn 28 at full Health. One 5x5 Fireball kills a whole pack, and the mana comes straight back.

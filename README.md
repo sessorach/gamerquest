@@ -177,6 +177,15 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **What did the work.** After a run, the summary says where your damage, healing and mana came from, who took the hits, and what never got used. The
+  Training hall has the numbers, under Last run.
+- **Save for the boss.** A new setting for the potion belt: Auto leaves your last one or two of each potion alone until the bottom floor.
+- **The Paladin.** Zealot makes Holy Strike cost 1 mana, not nothing. Devotion works now (it never had), and Ready Shield brings Shield Slam back sooner.
+- **The Esotericist.** Short Memory moved from near the top of the tree to near the bottom, and Flow took its place. Changing buttons matters again.
+- **Auto's starting order.** A new attack that recharges goes ahead of ones that don't, so it gets used.
+- **Short versions pay a bit less late on.** One win in the Deepvault's used to cover a third of the Gate's bill.
+- **Biscuit finished a third game,** and beat the last boss by hand. His [drawings](tools/petgamer/scrapbook/game-3-moments.md) and his
+  [review of the late game](tools/petgamer/scrapbook/game-3-review.md) are in the scrapbook.
 - **Short versions, on the Showground's other tab.** Each dungeon squeezed onto one packed floor, with three ringleaders on it. The Drummer makes everything hit harder, the Hexer halves your healing, the Crier keeps sending for more, and so on, until you beat them. Beat all three and you've won. Nothing wakes up until you're close, so look at the map and decide who goes first.
 - **The boss acts had a round with Biscuit.** Posters show an act's level, the Goblin Chief has a second swing, and a tall story skips straight to the second half of a fight, the hard bit. If you lose, the end card says what hit you over your last three turns.
 - **The Showground is open, off the west road,** once you've cleared Thornwick Grove. It's a travelling show that puts on the dungeon bosses, only bigger, and you fight them by hand: short fights where the floor shows you what's coming and there's a trick to each one. There's one for every dungeon. Losing costs nothing, and a win pays that dungeon's supplies. The design is in [ARENA.md](design/ARENA.md).

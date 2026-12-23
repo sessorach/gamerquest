@@ -18,12 +18,33 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | "It plays itself fine but there's nothing for me to do while it does" | First game, sessions 11 to 13 | Farming, fishing, the ridge and the mayor's business are meant to be that. He mostly forgets them. |
 | The ridge is "a lot to take in at once", and dungeons pay for everything anyway | First game, session 6 and his review | He held two levels of Sheep Lane in the second game, then never went back. |
 | The talent trees are "a lot to take in at once" | First game, sessions 1 and 4 | Each tree has its own tab now, with less text. He hasn't said it since. |
-| "After a run, say which abilities did the work" | His first review | |
+| "Let a fall keep some of the run's loot. Losing everything on floor 39 stings." | His third review | For the designer. It's on purpose so far, and it's what makes an Escape Scroll worth carrying. |
 | A new wrinkle with each late road, not just bigger numbers | His second review | In the backlog. |
 | Jobs that ask for a class. "A reason to try Druid on a given dungeon... would get me to" | Second game, session 3 | In the backlog. |
 | Something dangerous at level 100. "I'd keep playing for Hard mode, if it can actually hurt me" | Second game, session 5 | The Showground's a start. The endless delve is still in the backlog. |
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
+
+## Other classes
+
+Three one-offs in late dungeons with none of the classes he always picks. The bots' numbers for all of this are in `design/BALANCE_BASELINE.md`.
+
+| What he said | What I did | Why |
+|---|---|---|
+| The Paladin "IS the build." "Holy Strike is free with Zealot and does everything." | Fix, done | Zealot takes 2 mana off Holy Strike now, not all 3. Free healing on every swing broke the rule that mana comes from the engine classes. |
+| "Two talents are both called Heavy Shield." | Fix, done | The second one's Ready Shield now, and brings Shield Slam back sooner. A test checks for doubles. |
+| Lay on Hands says "Heal 0 Health" until you've got a Paladin. | Fix, done | It says the share. While I was in there: the talent for making it heal more did nothing at all. It does now, and a test tries every talent in the game. |
+| "The wolf pet was never the thing, and I was dry from floor 7." | Wording, done | The wolf's fine beside a Mage and a Priest, where it clears the Fen every time. A Paladin wants to be hit, so it's in the way. The Druid's page says who it suits now. |
+| "My new gear cost me mana and I did not notice." "New item-level-74 gear made me WORSE... The level number oversells it." | Watch | The ▲ goes by your build. If he says it again, the arrow should count for more than the level. |
+| Which of his buttons mattered, he had to guess, both times. "Call Wolf, Shield Slam and Backstab: pointless or unused." | Fix, done | The end of a run says what did the work, and what never got used. There's more in the Training hall, on Last run. |
+| "Never used Litany in the summary is what told me. Very useful line." He moved it up in Auto's order, and it did 38% of his damage. | Fix, done | Auto put a new attack behind the ones that never need to recharge, so it never got a turn. It goes in front of them now. |
+| The Esotericist's "mana is so easy it stops mattering." Short Memory let him swap between two cheap attacks for free, all day. | Fix, done | It came with three points, and it skips the whole idea of the class. It's swapped places with Flow, near the bottom of the tree. The bots do about as well either way. |
+| The Patron's dead knights became his skeletons. "What clicked." | Nothing | Lovely. Nobody planned that. |
+| "The little damage share of a summon lies: look at who took the hits." | Nothing | The summary says that as well, and he read it. |
+| The wolves "didn't seem to stop the Patron's bolts. Say whether they can." | Watch | They don't. A bolt goes for whoever it's aimed at. |
+| Traps and Disengage "never tempted me." | Watch | He had one Ranger ability on his bar, and it did most of the work. |
+| Wants cheaper Fireballs, and mana for a Pyromancer without a Rogue. | Nothing | That's what an engine class is for, and it's why he found the Rogue. |
+| "I missed Mend less than expected, and this was more fun." | Nothing | Good. |
 
 ## The Showground
 
@@ -64,6 +85,19 @@ Six one-offs from older saves, to try the boss acts and then the short versions 
 ## Third game
 
 From level 53 in his second game, with his notes from both, to see the reworked late dungeons.
+
+### Session 4 (level 94 to 100, and the end)
+
+| What he said | What I did | Why |
+|---|---|---|
+| "Idle burned all my potions on the way and gave no chance to restock before the boss." | Fix, done | "Save for the boss" in the Menu, once you've got the potion belt. Auto leaves your last one or two of each alone until the bottom floor. |
+| The Front Room paid "150 Relics in one hand-fought floor, nine Vault clears worth... it shrinks the bill a lot." | Fix, done | He's right. The late short versions paid up to three clears before the first-win double and the speed bonus. It's under two now. |
+| "I kept filling the Restorer by hand, partly because I couldn't fit it beside the Handcart." | Wording, done | He could have built a second Handcart, and never thought to. It says so on the first one now. |
+| "Fighting is the fun part. Now ten Idle Vault runs while I do nothing." | Nothing | That's the plan: Idle for the bulk of it, and something to do by hand when you feel like it. |
+| "Two tweaks (Bright Mace, Gallows Buckler) turned the Vault from coin flip into ten clears in a row. That swing felt great." | Nothing | |
+| The Gate card's list told him what to build, and he cleared it first go. | Nothing | He was level 100 by then, after all those Vault runs. The bots clear it 0 to 28% of the time a few levels lower. |
+| "THE PATRON IS DOWN... Best moment of the whole game." | Nothing | He'd told us after his second game he expected to lose the first try. |
+| "Showground moves in one call often stop partway, which is costly with limited calls." | Tool | It stops when something new shows up, on purpose. |
 
 ### Session 3 (level 91 to 94)
 

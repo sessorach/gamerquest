@@ -83,13 +83,14 @@ Each dungeon has its own three, and the poster says which.
   too full for that, so you get to look, and pick your fights one pack at a time. Anything asleep has a "zz" over it.
 - **Finishing off a pack gets you a roar**: a fifth of your mana, some Health, and a kill's worth of recharge. So does a ringleader.
 - The dungeon's own map shapes and monsters, so Frostfang is still a lot of wolves and the Deepvault is still a few enormous guards.
-- It pays about one and a half times what the act does, out of its own purse. A quarter more if you're quick (every one has its own
+- It pays a half to three quarters more than the act does, out of its own purse. (The late ones started at up to three clears. With the first-win double and
+  the speed bonus, one win in the Vault's was nine clears' worth of Relics, by Biscuit's count, which takes the point out of a long bill.) A quarter more if you're quick (every one has its own
   number of turns).
 
 
 The crowd pays in whatever the matching dungeon drops, and a little gold.
 
-- A **full purse** is about a clear and a half of that dungeon. An empty one still pays a quarter of that, so a win is never for nothing.
+- A **full purse** is about a clear of that dungeon for an act, and a bit under two for a short version. An empty one still pays a quarter of that, so a win is never for nothing.
 - The purse fills back up over your next **30 floors**, in any dungeon. So Idle fills it and you empty it, and a player who does both is
   roughly twice as fast as one who only idles.
 - The first win of an act pays double.

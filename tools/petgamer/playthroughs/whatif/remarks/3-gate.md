@@ -1,0 +1,5 @@
+- (call 34, run 2, level 94, The Hollow Gate, floor 40) Walked 39 Gate floors on idle first try with Necro, Esotericist, Ranger. Then the Patron ate 6 potions in seconds: he blasts for 40 to 63 and I only have 168 Health.
+- (call 45, run 2, level 94, Training hall) Swapping Necromancer for Druid: the Patron needs something in the way and there are no corpses at his door. Pack Bond plus Alpha reads like two permanent wolves.
+- (call 59, run 5, level 95, in town) Wolves took 74% of the hits and I still died to Hollow Knights twice. Necromancer walked the same 39 floors at full health. Going back, the skeletons and Soul Harvest were doing more than the damage share showed.
+- (call 63, run 6, level 95, in town) THE PATRON IS DOWN, no Warrior, Priest or Mage. Full health and both potions still in my pocket. What clicked: his knights and adds die, leave corpses, and Raise Dead turns his own help against him.
+- (call 76, run 9, level 96, in town) The Vault fell too: Druid for Necromancer, Litany for Forgotten Rite. Litany sat unused until I moved it above Recollection, then did 38%. Never used Litany in the summary is what told me. Very useful line.

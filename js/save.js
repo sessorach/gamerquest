@@ -34,10 +34,11 @@ export const useSlot = n => { slot = n; };
 // set for every save slot. auto: 'on' (hold to play), 'careful' (one turn
 // per press once an enemy is in sight), 'idle' (tap to start and stop; it takes
 // the stairs and the way home itself) or 'off' (no Auto button). potHp, potMp,
-// escapeAt: the Health or mana % under which Auto drinks or reads ('off': never). arrow:
+// escapeAt: the Health or mana % under which Auto drinks or reads ('off': never). potSave:
+// how many of each potion it leaves alone until the bottom floor. arrow:
 // 'on' marks the enemy Auto would go for next. repeat: 'on' sends Idle back into the
 // same dungeon after a clear or an Escape Scroll, until you stop it or fall.
-const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', miniWalk: 'on', autoAb: 'off', potHp: '40', potMp: 'off', escapeAt: 'off', repeat: 'off', salvage: 'off', sound: 'on', idleSound: 'chime' };
+const SETTINGS_KEY = 'gamerquest-settings', SETTINGS_DEFAULT = { auto: 'on', arrow: 'off', miniWalk: 'on', autoAb: 'off', potHp: '40', potMp: 'off', potSave: 'off', escapeAt: 'off', repeat: 'off', salvage: 'off', sound: 'on', idleSound: 'chime' };
 export function loadSettings() {
   try {
     const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');

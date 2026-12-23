@@ -130,6 +130,8 @@ ul.edges { margin: 6px 0; padding-left: 18px; } ul.edges li { margin: 3px 0; } .
 #modal .card { background: var(--panel); border: 1px solid var(--amber); border-radius: 12px; padding: 22px 26px; max-width: 420px; max-height: 100%; overflow: auto; text-align: center; }
 #modal h2 { margin: 0 0 8px; color: var(--amber); }
 /* The results: the way home is at the top, and a long list scrolls under it. */
+.tally { margin: 14px auto 0; padding-top: 10px; border-top: 1px solid var(--line); max-width: 560px; text-align: left; } .tally h3 { margin: 0 0 4px; font-size: 14px; } .tally p { margin: 3px 0; font-size: 13px; color: var(--muted); } .tally b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.tallies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px 24px; } .tallybox h4 { margin: 8px 0 4px; } .tl { position: relative; display: flex; justify-content: space-between; gap: 8px; padding: 4px 8px; margin: 3px 0; font-size: 13px; border-radius: 4px; overflow: hidden; background: rgba(255,255,255,.03); } .tl i { position: absolute; inset: 0 auto 0 0; background: rgba(224,168,58,.18); } .tl span { position: relative; }
 #modal .card.end { display: flex; flex-direction: column; overflow: hidden; } .endbody { overflow: auto; min-height: 0; } .card.end > .row { flex: none; margin: 4px 0 8px; justify-content: center; }
 #modal .card.bag { text-align: left; max-height: min(85vh, 100%); overflow: auto; } #modal .card.bag > .big { display: block; margin: 8px auto 0; }
 select { font: inherit; color: var(--ink); background: #2a2219; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 36px; }

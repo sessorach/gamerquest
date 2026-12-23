@@ -11,8 +11,8 @@ finding confusing moments. For balance numbers, use `tools/bot.mjs` and
 - **[Diary](DIARY.md):** how every session of every game went, newest first.
 - **[Feedback](FEEDBACK.md):** everything he's said that mattered, and what came of it. What's still waiting on a decision is at the top.
 - **[Scrapbook](scrapbook):** things he made himself.
-  - Drawings from [his first game](scrapbook/game-1-moments.md) and [his second](scrapbook/game-2-moments.md)
-  - [His review of the game](scrapbook/game-1-review.md), and [what was different the second time](scrapbook/game-2-second-time.md)
+  - Drawings from [his first game](scrapbook/game-1-moments.md), [his second](scrapbook/game-2-moments.md) and [his third](scrapbook/game-3-moments.md)
+  - [His review of the game](scrapbook/game-1-review.md), [what was different the second time](scrapbook/game-2-second-time.md), and [the late game after it was reworked](scrapbook/game-3-review.md)
   - [His advice to himself](scrapbook/game-1-starting-over.md) for starting over
 
 Those cover every game and stay put. `playthroughs/` is what's left of each finished game: its saves, his notebook, what he was

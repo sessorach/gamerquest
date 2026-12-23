@@ -5,10 +5,41 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
+| [Other classes](#other-classes) | 3 one-offs | The late dungeons without the Warrior, Priest or Mage he always picks, all the way to the Patron |
 | [The Showground](#the-showground) | 6 one-offs | Boss fights and short versions, from older saves, while they were being made |
-| [Third](#third-game) | 3 so far | Back to level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like |
+| [Third](#third-game) | 4 | From level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like. Finished at 27.6 hours, and he beat the last boss by hand |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
+
+## Other classes
+
+What if he'd never touched the Warrior, the Priest or the Mage? Three saves with his town and four other classes trained instead, with ordinary gear. The
+first two had the Rogue, the Druid, the Pyromancer and the Paladin. His notes are in [playthroughs/whatif](playthroughs/whatif/remarks).
+
+**Frostfang Pass, level 81.**
+
+- Paladin, Pyromancer and Druid first. "Six floors of wolves, not scratched once through my Guard." Then out of mana by floor 15, and down on 25 of 36.
+- Swapped the Druid for a Rogue: "Cutthroat pays 4 mana when something dies next to me, and everything dies next to me." Floor 36 of 36. "One floor!"
+- Traded Wildfire for Holy Wrath and cleared it, with 7 potions spare. "That was a great feeling."
+- Then "Every Wolf in Frostfang" at the Showground. "One 5x5 Fireball kills a whole pack." Two of the three ringleaders down when he ran out of calls.
+
+**Sallow Fen, level 61.**
+
+- Floor 27 of 28 first go. "This is absurd: Paladin keeps a Guard shield at 83 and I have not been cursed once on 22 floors."
+- Benched the Druid for a Rogue with no Rogue buttons, "a silent mana battery", and cleared it on the second run, then again on Idle.
+- Tried it without the Paladin: floors 23, 19 and 26. Without the Pyromancer: 27.
+- The Showground's short Fen "flattened me: three archers, halved healing, no potions." Ten turns.
+
+**The Hollow Gate and the Deepvault, level 94,** with the Necromancer, the Esotericist, the Ranger and the Druid.
+
+- Necromancer, Esotericist and Ranger. Idle walked all 39 floors of the Gate first go, and then "the Patron ate 6 potions in seconds."
+- Swapped the Necromancer for the Druid, to put wolves in the way. They took 74% of the hits, and he fell on floors 23 and 25.
+- Back to the Necromancer, and "THE PATRON IS DOWN, no Warrior, Priest or Mage. Full health and both potions still in my pocket." The Patron's own knights die,
+  leave corpses, and Raise Dead "turns his own help against him."
+- The Deepvault hardly leaves any corpses, so the Necromancer fell on 18. With the Druid and Litany he got to floor 40, and cleared it on the next go.
+- "Skeletons for crowds, wolves for giants."
+
+"I missed Mend less than expected, and this was more fun." And at the Gate: "I missed Mend a bit, but I did not miss counting mana."
 
 ## The Showground
 
@@ -29,6 +60,20 @@ Six one-offs from older saves, with the game he's in the middle of left alone. H
 - At 86, six acts and six wins. The Fence is the one he'd show a friend. "A good joke wears thin on the fifth telling," on the Marshal's tall story.
 
 ## Third game
+
+**Afterwards.** He drew [three things he'll remember](scrapbook/game-3-moments.md) and wrote [a short review of the late game](scrapbook/game-3-review.md).
+
+### Session 4
+
+Level 94 to 100 in 71 runs, and the game's finished: 27.6 hours, every dungeon cleared. About 190,000 tokens. Ten falls.
+
+- The 400 Relics for the Gate wards. "Some of each... fighting is the fun part." The Deepvault's Front Room, by hand, paid 150 of them.
+- His Vault build was wrong for it, so he swapped the Ranger for the Mage. "Wider Blast through a crowd is the most fun I have had in this game."
+- The rest on Idle, ten runs a button. A coin flip each time, until a better mace and buckler made it ten clears out of ten. "The Relic bill evaporated while I watched."
+- Read what the Gate throws at you and built for it: Arcane Blast for packs and plate, Magic Missile for blinkers, Iron Strike's Guard for the curse.
+- Idle walked 39 floors and "politely stopped at the Patron at full Health", with 8 mana and no potions left.
+- "THE PATRON IS DOWN. Mana 0, last Arcane Blast echoed him for the kill. Best moment of the whole game."
+- Next: the last class talents, or a whole game without a Priest or a Warrior.
 
 ### Session 3
 

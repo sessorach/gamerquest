@@ -260,7 +260,7 @@ if (a0 !== 'serve') {
   const remarks = path.join(path.dirname(saveFile), 'remarks', path.basename(file, '.log') + '.md'); fs.mkdirSync(path.dirname(remarks), { recursive: true });
   const HOME = path.dirname(saveFile), notebook = path.join(HOME, 'NOTEBOOK.md'), book = path.join(__dirname, 'BISCUIT.md'), fresh = fs.existsSync(path.join(HOME, 'FRESH')),
     // Which game and session this is, for his journal: finished games are filed by number, and every session has its prompt.
-    count = d => fs.existsSync(d) ? fs.readdirSync(d).length : 0, label = process.env.LABEL || `Game ${count(path.join(__dirname, 'playthroughs')) + 1}, session ${Math.max(1, count(path.join(HOME, 'prompts')))}`, clockFile = path.join(HOME, 'playtime.json'), clock = fs.existsSync(clockFile) ? JSON.parse(fs.readFileSync(clockFile, 'utf8')) : { minutes: 0 };
+    count = d => fs.existsSync(d) ? fs.readdirSync(d).length : 0, label = process.env.LABEL || `Game ${fs.readdirSync(path.join(__dirname, 'playthroughs')).filter(d => /^\d+$/.test(d)).length + 1}, session ${Math.max(1, count(path.join(HOME, 'prompts')))}`, clockFile = path.join(HOME, 'playtime.json'), clock = fs.existsSync(clockFile) ? JSON.parse(fs.readFileSync(clockFile, 'utf8')) : { minutes: 0 };
   let tripsSeen = null, ranIdle = false;
   // Firsts, for comparing one playthrough with another: each dungeon cleared, upgrade bought, class unlocked and tenth level, with when.
   const mileFile = path.join(path.dirname(saveFile), 'milestones.json'), miles = fs.existsSync(mileFile) ? JSON.parse(fs.readFileSync(mileFile, 'utf8')) : [], hit = new Set(miles.map(m => m.what));

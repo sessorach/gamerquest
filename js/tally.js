@@ -1,0 +1,29 @@
+// What did the work on a run, read out from r.did (js/game.js keeps the count): the damage, the healing, the mana, and who took the hits.
+// On the end card, and in the Training hall for your last run, where you can do something about it.
+import { D } from './data.js';
+
+const ROWS = [['damage', 'Damage'], ['healing', 'Healing'], ['mana', 'Mana'], ['stopped', 'Hits taken by']];
+const abilityName = id => { for (const c of Object.values(D.classes)) { const a = c.abilities.find(a => a.id === id); if (a) return a.name; } return null; };
+const nameOf = (id, kind) => id === 'attack' ? 'Your weapon' : id === 'You' ? (kind === 'stopped' ? 'you' : 'You') : abilityName(id) || id;
+
+// [{ id, label, total, list: [{ name, n, pct }] }], most first. Anything under 1% is left out.
+export function tally(did) {
+  return ROWS.map(([id, label]) => {
+    const all = Object.entries(did?.[id] || {}).filter(([, n]) => n > 0), total = Math.round(all.reduce((t, [, n]) => t + n, 0));
+    return { id, label, total, list: all.map(([k, n]) => ({ name: nameOf(k, id), n: Math.round(n), pct: Math.round(100 * n / total) })).filter(x => x.pct >= 1).sort((a, b) => b.n - a.n) };
+  }).filter(r => r.total > 0);
+}
+// What was on your bar and never got used.
+export const idleOnBar = (did, bar) => (bar || []).filter(id => id && !did?.uses?.[id]).map(id => abilityName(id)).filter(Boolean);
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Short, for the end card: 'Damage: Holy Strike 54%, Fireball 31%, Wolf 4%'. At most 'most' names on a line.
+export function tallyLines(did, bar, most = 5) {
+  const rows = tally(did), idle = idleOnBar(did, bar); if (!rows.length) return '';
+  return `<div class="tally"><h3>What did the work</h3>${rows.map(r => `<p><b>${r.label}</b> ${r.list.slice(0, most).map(x => `${esc(x.name)} ${x.pct}%`).join(', ')}</p>`).join('')}${idle.length ? `<p><b>Never used</b> ${esc(idle.join(', '))}</p>` : ''}</div>`;
+}
+// With bars and numbers, for the Training hall.
+export function tallyTable(did, bar) {
+  const idle = idleOnBar(did, bar);
+  return `<div class="tallies">${tally(did).map(r => `<div class="tallybox"><h4>${r.label} <span class="muted">${r.total.toLocaleString('en')}</span></h4>${r.list.map(x => `<div class="tl"><i style="width:${x.pct}%"></i><span>${esc(x.name[0].toUpperCase() + x.name.slice(1))}</span><span class="muted">${x.n.toLocaleString('en')} · ${x.pct}%</span></div>`).join('')}</div>`).join('')}</div>${idle.length ? `<p class="small">Never used: ${esc(idle.join(', '))}.</p>` : ''}`;
+}

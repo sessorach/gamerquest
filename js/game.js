@@ -230,7 +230,9 @@ export function abilityDesc(a) {
   // {burn.dmg} reads a nested number; {size} is an area's width (3 for radius 1);
   // {stun:turn} is the word for {stun}'s number ("turn" or "turns").
   const get = k => k.split('.').reduce((o, p) => o?.[p], a);
-  return a.desc.replace(/\{([\w.]+)(?::(\w+))?\}/g, (_, k, word) => {
+  // A heal that's a share of your Health has no number until the class is yours to use: then it's just the share.
+  const text = a.healPct && !a.heal ? a.desc.replace('{heal} Health ({healPct}% of your max Health)', '{healPct}% of your max Health') : a.desc;
+  return text.replace(/\{([\w.]+)(?::(\w+))?\}/g, (_, k, word) => {
     if (word) return get(k) === 1 ? word : `${word}s`;
     return k === 'pct' ? pct : k === 'more' ? pct - 100 : k === 'size' ? 2 * a.radius + 1 : get(k) ?? `{${k}}`;
   });
@@ -298,7 +300,10 @@ const beam = (from, to, color) => R().fx.push({ beam: color, from: { x: from.x, 
 // Mana gained during one turn is shown once, at the end of the turn, as one number.
 // While an ability goes off, its cost (r.owed) hasn't come out yet. It counts as spent, or what a kill
 // gives you from full mana would be lost.
-export function gainMana(n) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana + (r.owed || 0), r.mana + Math.round(n)); r.manaThisTurn += r.mana - before; }
+export function gainMana(n, who) { const r = R(), before = r.mana; r.mana = Math.min(G.stats.maxMana + (r.owed || 0), r.mana + Math.round(n)); r.manaThisTurn += r.mana - before; did('mana', r.mana - before, who); }
+// What did the work this run, for the end card: r.did.damage, .healing, .mana and .stopped, each by an ability's id or by a name that says it
+// ('Getting hit', 'Potions'). Whatever you're using gets the credit unless 'who' says otherwise. js/tally.js reads it out.
+function did(kind, n, who) { const r = R(); if (!r.did || !(n > 0)) return; const o = (r.did[kind] ||= {}); who ||= r.using || 'Talents and gear'; o[who] = (o[who] || 0) + n; }
 // Potions: what you own splits into what you carry (up to the cap for each kind)
 // and what stays at home in the cottage. Deep Pockets' free ones come on top.
 // Peg buys back any potions past the ones you carry. (Always for less than she sells them.)
@@ -320,27 +325,28 @@ function carryPotions(owned, free) {
 // Heals are flat numbers, capped at full Health. Heals from abilities (not potions or the stairs) grow with the Priest's passive.
 // Guard gained, with the Bulwark talent.
 const guardOf = n => Math.round(n * (1 + (tal().guardPct || 0)));
-function healAbility(n) {
+function healAbility(n, who) {
   n = Math.round(n * (1 + G.stats.healing));
-  heal(n);
+  heal(n, true, who);
   // The Priest's Judgment: a share of the heal also lands on the nearest enemy in sight.
   if (tal().judgment && n > 0) {
     const r = R(), seen = r.monsters.filter(m => m.hp > 0 && r.vis[m.y * r.map.w + m.x]); // not the one you're just finishing off
     const m = seen.sort((a, b) => Math.max(Math.abs(a.x - r.p.x), Math.abs(a.y - r.p.y)) - Math.max(Math.abs(b.x - r.p.x), Math.abs(b.y - r.p.y)))[0];
-    if (m) hurt(m, Math.max(1, Math.round(n * tal().judgment)), '#ffe680');
+    if (m) hurt(m, Math.max(1, Math.round(n * tal().judgment)), '#ffe680', 'Judgment');
   }
 }
-export function heal(n, spill = true) {
+export function heal(n, spill = true, who) {
   const r = R(), before = r.hp, max = G.stats.maxHp;
   if (r.curse && n > 0) n = Math.max(1, Math.round(n * (1 - D.tuning.curseCut))); // Cursed (Sallow Fen)
   if (r.arena?.short && n > 0 && edge('hexer')) n = Math.max(1, Math.round(n * edge('hexer').k));
   r.hp = Math.min(max, r.hp + n);
   if (r.hp > before) emit(null, `+${r.hp - before}`, '#7ee07a');
+  did('healing', r.hp - before, who);
   // The Paladin's Overflow: healing past full Health becomes Guard, up to a share of max Health (all of it with Unbreakable).
   const over = before + n - max;
   if (spill && over > 0 && G.stats.overflow) {
     const cap = Math.round(max * (tal().unbreakable ? 1 : G.stats.overflow));
-    if (r.ward < cap) { r.ward = Math.min(cap, r.ward + guardOf(over)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
+    if (r.ward < cap) { const was = r.ward; r.ward = Math.min(cap, r.ward + guardOf(over)); did('healing', r.ward - was, who); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   }
 }
 
@@ -358,7 +364,7 @@ export function beginRun(dungeonId, dungeon = D.dungeons[dungeonId], more = {}) 
     hp: G.stats.maxHp, mana: G.stats.maxMana, manaThisTurn: 0, cds: {}, kcds: {},
     ward: 0, regen: null, ground: null, brace: null, blood: null, // your active effects
     // You carry at most tuning.potionCap of each potion; the rest wait in the cottage ('home').
-    ...carryPotions(s.potions, G.stats.tal.freePotions || 0), freePots: G.stats.tal.freePotions || 0, found: {}, gold: 0, supply: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0,
+    ...carryPotions(s.potions, G.stats.tal.freePotions || 0), freePots: G.stats.tal.freePotions || 0, found: {}, gold: 0, supply: 0, bag: [], startEquip: { ...s.equip }, xp: 0, kills: 0, did: {},
     // Quest bookkeeping: items carried, where quest things appear, and how the run went (for trials).
     beat: 0, objective: pickObjective(dungeonId, s), onpc: null, qitems: {},
     // Work finished on this run, saved when it ends. A death keeps it, except
@@ -981,7 +987,7 @@ function daze(m, n, word = 'dazed') {
   if (m.act) m.steady = n + D.arena.steady;
 }
 // Burning and Bleeding, a turn at a time.
-const tick = (m, d, color) => { d = takes(m, d); m.hp -= d; emit(m, `${d}`, color); if (m.act) actHurt(m, d); };
+const tick = (m, d, color, who) => { d = takes(m, d); did('damage', Math.min(d, m.hp), who); m.hp -= d; emit(m, `${d}`, color); if (m.act) actHurt(m, d); };
 function strikeOnce(m, power, fixed, fx = {}) {
   const r = R();
   if (m.def.dodge && chance(m.def.dodge)) { log(`${The(m)} dodges.`); emit(m, 'dodge', '#c8c0b0'); return false; }
@@ -1010,7 +1016,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (r.sureCrit) { crit = true; r.sureCrit = false; } // Assassin: the first hit after a Shadowstep
   if (far && tal().deadeye && (r.farHits = (r.farHits || 0) + 1) % 3 === 0) crit = true; // Deadeye: every third far hit
   if (crit) d = Math.round(d * D.tuning.critMult * (1 + (G.stats.critDmg || 0)));
-  if (crit) gainMana(G.stats.critMana); // the Rogue's other half: a critical hit pays, from any distance
+  if (crit) gainMana(G.stats.critMana, 'Critical hits'); // the Rogue's other half: a critical hit pays, from any distance
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
   if (m.root && G.stats.rootedPct) d = Math.round(d * (1 + G.stats.rootedPct)); // the Druid's Rootbound
   const raw = d;
@@ -1020,15 +1026,16 @@ function strikeOnce(m, power, fixed, fx = {}) {
   d = Math.max(1, d - (fx.ignoreArmor || (plate && spell) ? 0 : (m.def.armor || 0))); // Aimed Shot finds the gaps in armor
   const took = raw - d; // said in the log when armor ate at least half the hit
   d = takes(m, d);
+  did('damage', Math.min(d, m.hp));
   m.hp -= d;
   if (m.act) actHurt(m, d);
   if (fx.guard) { const r = R(); r.ward = Math.max(r.ward, guardOf(d * fx.guard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   if (fx.drain) healAbility(Math.round(d * fx.drain)); // Holy Strike
-  if (spell && tal().spellLeech) healAbility(Math.round(d * tal().spellLeech)); // the Priest's Lifebond
+  if (spell && tal().spellLeech) healAbility(Math.round(d * tal().spellLeech), 'Lifebond'); // the Priest's Lifebond
   const bl = R().blood;
-  if (bl) { healAbility(bl.heal); gainMana(bl.mana); }
-  if (r.aura) healAbility(r.aura.heal); // the Paladin's Aura of Devotion
-  if (!fixed && G.stats.lifeLeech) { const h = Math.round(d * G.stats.lifeLeech); if (h > 0) heal(h); } // a unique's life leech
+  if (bl) { healAbility(bl.heal, 'bloodlust'); gainMana(bl.mana, 'bloodlust'); }
+  if (r.aura) healAbility(r.aura.heal, 'Aura of Devotion'); // the Paladin's Aura of Devotion
+  if (!fixed && G.stats.lifeLeech) { const h = Math.round(d * G.stats.lifeLeech); if (h > 0) heal(h, true, 'Gear'); } // a unique's life leech
   wake(m);
   emit(m, crit ? `${d}!` : `${d}`, crit ? '#ffb347' : '#ffffff', 'hit');
   log(`${crit ? 'Critical! ' : ''}You hit ${the(m)} for ${d}.${took >= 2 && took >= d ? ` Its armor stopped ${took}.` : ''}`, crit ? 'crit' : '');
@@ -1039,12 +1046,12 @@ function strikeOnce(m, power, fixed, fx = {}) {
     if (t > 0) { r.hp -= t; emit(null, `-${t}`, '#ff5a4a'); }
   }
   if (fixed) R().refund = (R().refund || 0) + G.stats.manaOnSpellHit;
-  else if (spell) gainMana(G.stats.manaOnSpellHit); // Spellblade
+  else if (spell) gainMana(G.stats.manaOnSpellHit, 'Spell hits'); // Spellblade
   // The Mage's Spell Echo: a spell hit may land again, once.
   if (spell && m.hp > 0 && tal().echo && chance(tal().echo)) {
-    const e = Math.max(1, Math.min(m.hp, d)); m.hp -= e; emit(m, `echo ${e}`, '#b49cff', 'hit'); log(`Echo! ${The(m)} takes ${e} more.`);
+    const e = Math.max(1, Math.min(m.hp, d)); did('damage', e, 'Spell Echo'); m.hp -= e; emit(m, `echo ${e}`, '#b49cff', 'hit'); log(`Echo! ${The(m)} takes ${e} more.`);
   }
-  else if (tal().manaOnWeaponHit) gainMana(tal().manaOnWeaponHit); // the Priest's Zeal
+  else if (tal().manaOnWeaponHit) gainMana(tal().manaOnWeaponHit, 'Weapon hits'); // the Priest's Zeal
   if (m.hp <= 0) { if (fx.burn) m.burnedDown = true; kill(m); return true; } // a fire ability's killing blow counts as Burning
   if (fx.stun) daze(m, fx.stun, 'stunned');
   if (fx.root) root(m, fx.root); // Pin Down, Bone Prison
@@ -1078,8 +1085,9 @@ function ignite(m, burn) {
 }
 
 // Damage that skips crits and bonuses (Wildfire's burst, for example).
-export function hurt(m, d, color) {
+export function hurt(m, d, color, who) {
   d = takes(m, d);
+  did('damage', Math.min(d, m.hp), who);
   m.hp -= d;
   if (m.act) actHurt(m, d);
   wake(m);
@@ -1091,7 +1099,7 @@ export function hurt(m, d, color) {
 function onKill(m) {
   const r = R();
   // The Rogue's Cutthroat: mana when something dies next to you (or marked, Bleeding with Bloodletting, or on a Killing Spree).
-  if (G.stats.cutthroat && (cheb(m, r.p) <= 1 || m.mark || r.spree || (m.bleed && tal().bleedCounts))) gainMana(G.stats.cutthroat * (tal().assassin ? 2 : 1));
+  if (G.stats.cutthroat && (cheb(m, r.p) <= 1 || m.mark || r.spree || (m.bleed && tal().bleedCounts))) gainMana(G.stats.cutthroat * (tal().assassin ? 2 : 1), 'Kills');
   if (r.spree && r.cds.shadowstep) r.cds.shadowstep = 0; // Killing Spree brings Shadowstep back
   // The Rogue's Falter: a kill up close leaves the other enemies next to you dazed for a turn,
   // and they lose track of you until your next hit (a Backstab on one does double).
@@ -1103,8 +1111,8 @@ function onKill(m) {
   }
   // Kills give no mana by themselves (tuning.manaPerKill is 0): that's for
   // classes and staves to add.
-  gainMana(D.tuning.manaPerKill + (G.stats.manaOnKill || 0) + (m.burn ? tal().manaOnBurnKill || 0 : 0));
-  if (tal().healOnKill) heal(tal().healOnKill);
+  gainMana(D.tuning.manaPerKill + (G.stats.manaOnKill || 0) + (m.burn ? tal().manaOnBurnKill || 0 : 0), 'Kills');
+  if (tal().healOnKill) heal(tal().healOnKill, true, 'Kills');
 }
 
 function kill(m) {
@@ -1118,10 +1126,10 @@ function kill(m) {
   if (m.id && D.monsters[m.id] && !r.arena) { const sl = (G.save.slain ||= {}); sl[m.id] = (sl[m.id] || 0) + 1; } // for the museum's Beasts wing
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
   // Unique powers on a kill: Health back, Guard, and a burst that hurts everything next to the body (it can chain).
-  if (G.stats.healOnKill && r.hp > 0) heal(G.stats.healOnKill);
+  if (G.stats.healOnKill && r.hp > 0) heal(G.stats.healOnKill, true, 'Gear');
   if (G.stats.guardOnKill && r.hp > 0) { r.ward = Math.max(r.ward || 0, guardOf(G.stats.guardOnKill)); }
   if (G.stats.burstOnKill) { emit(m, 'burst', '#ff9a5a');
-    for (const o of r.monsters.filter(o => cheb(o, m) <= 1)) hurt(o, G.stats.burstOnKill, '#ff9a5a'); }
+    for (const o of r.monsters.filter(o => cheb(o, m) <= 1)) hurt(o, G.stats.burstOnKill, '#ff9a5a', 'Gear'); }
   // Living Flame: a Burning enemy's fire jumps to whatever's next to it when it dies.
   if (m.burn && tal().spreadOnDeath) for (const o of r.monsters) if (!o.burn && Math.max(Math.abs(o.x - m.x), Math.abs(o.y - m.y)) <= 1) { ignite(o, m.burn); wake(o); emit(o, 'burning', '#ff8a3a'); }
   // The Showground pays when the act's over, not by the kill.
@@ -1492,7 +1500,7 @@ function castAbility(a, dir) {
   if (onceLeft(a) <= 0) { log(`${a.name} works ${a.twice ? 'twice' : 'once'} a floor. It's back on the next one.`); return false; }
   if (a.quaff && !(r.pack[a.quaff] > 0)) { log(`No ${D.items.consumables[a.quaff].name}s left.`); return false; }
   if (a.quaff) { (r.once ||= {})[a.id] = (r.once[a.id] || 0) + 1; r.pack[a.quaff]--; if (a.quaff === 'health' && r.freePots > 0) r.freePots--; r.potionsUsed++; if (a.quaff === 'mana') r.manaPotions = (r.manaPotions || 0) + 1;
-    drink(a.quaff); log(`You knock back ${an(D.items.consumables[a.quaff].name)} without missing a step.`, 'good'); updateFov(); return true; }
+    did('uses', 1, a.id); drink(a.quaff); log(`You knock back ${an(D.items.consumables[a.quaff].name)} without missing a step.`, 'good'); updateFov(); return true; }
   if (r.kcds[a.id] > 0) { log(`${a.name} recharges after ${r.kcds[a.id]} more kill${r.kcds[a.id] > 1 ? 's' : ''}.`); return false; }
   // The Esotericist's Reprise: this one's free, and doesn't go on cooldown.
   const free = r.reprise > 0 && a.id !== 'reprise', cost = free ? 0 : a.mana;
@@ -1518,7 +1526,7 @@ function castAbility(a, dir) {
     if (a.heal) healAbility(a.heal + fx.bonus);
     if (a.healPct && tal().layMana) gainMana(G.stats.maxMana * tal().layMana); // the Paladin's Beacon
     if (a.ward) { r.ward = Math.max(r.ward, guardOf(a.ward + fx.bonus + (a.wardPer || 0) * (r.allies || []).length)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
-    if (a.regen) { r.regen = { ...a.regen, amount: a.regen.amount + Math.round(fx.bonus / a.regen.turns) }; emit(null, 'renew', '#7ee07a'); }
+    if (a.regen) { r.regen = { ...a.regen, who: a.id, amount: a.regen.amount + Math.round(fx.bonus / a.regen.turns) }; emit(null, 'renew', '#7ee07a'); }
     if (a.manaGain) gainMana(a.manaGain);
     if (a.manaPct) gainMana(Math.round(G.stats.maxMana * a.manaPct / 100));
     // Brewed potions count as found: a fall loses them, like ones picked up.
@@ -1590,7 +1598,7 @@ function castAbility(a, dir) {
     if (a.heal || a.healPer) healAbility((a.heal ? a.heal + fx.bonus : 0) + (a.healPer || 0) * hits.length);
     done = true;
   } else if (a.shape === 'ground') {
-    r.ground = { x: r.p.x, y: r.p.y, radius: a.radius, dmg: a.ground.dmg + fx.bonus, turns: a.ground.turns };
+    r.ground = { who: a.id, x: r.p.x, y: r.p.y, radius: a.radius, dmg: a.ground.dmg + fx.bonus, turns: a.ground.turns };
     ring(r.p, a.radius, '#ffe680');
     log(`${a.name}.`, 'good');
     done = true;
@@ -1695,20 +1703,21 @@ function castAbility(a, dir) {
   if (!done) return false;
   r.mana = Math.max(0, r.mana - cost); r.owed = 0;
   if (short) { r.hp -= blood; emit(null, `-${blood}`, '#ff5a4a', 'hurt'); log(`${a.name} costs you ${blood} Health.`); }
-  if (r.refund) { gainMana(r.refund); r.refund = 0; }
+  if (r.refund) { gainMana(r.refund, 'Spell hits'); r.refund = 0; }
   if (executed && cost) { gainMana(cost); log(`${a.name}: the mana comes back.`, 'good'); }
   // The Mage's Arcane Feedback: a spell that kills 2 or more at once gives half its cost back.
-  if (a.damage && tal().killRefund && r.kills - kills0 >= 2) { const back = Math.floor(cost * tal().killRefund); if (back) { gainMana(back); log(`Arcane Feedback: ${back} mana back.`, 'good'); } }
+  if (a.damage && tal().killRefund && r.kills - kills0 >= 2) { const back = Math.floor(cost * tal().killRefund); if (back) { gainMana(back, 'Arcane Feedback'); log(`Arcane Feedback: ${back} mana back.`, 'good'); } }
   // The Esotericist's Fresh Mind (and Mnemonic Ward): a fresh ability you paid mana for pays you back.
   // Not Clean Slate itself, and not an ability Reprise made free.
   if (fresh && cost > 0 && !a.forget && G.stats.freshMind) {
-    gainMana(G.stats.freshMind * (tal().unrepeated ? 2 : 1));
+    gainMana(G.stats.freshMind * (tal().unrepeated ? 2 : 1), 'Not repeating yourself');
     const cap = Math.round(G.stats.maxHp / 4);
     if (tal().freshWard && r.ward < cap) { r.ward = Math.min(cap, r.ward + guardOf(tal().freshWard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   }
   // What you've used: the last three (Litany looks back that far, Fresh Mind less), the last one (the Spire trial),
   // this floor's, and when (Recollection).
   if (!a.forget) { r.recent = [...(r.recent || []), a.id].slice(-3); }
+  did('uses', 1, a.id);
   if (r.lastAbility === a.id) r.repeated = true;
   r.lastAbility = a.id;
   if (!(r.floorUsed ||= []).includes(a.id)) r.floorUsed.push(a.id);
@@ -1790,8 +1799,8 @@ function drink(id) {
   const r = R(), c = D.items.consumables[id], boost = 1 + (tal().potion || 0) + (G.stats.potionPower || 0);
   const hp = (c.heal || 0) + (tal().philosopher ? c.mana || 0 : 0), mp = (c.mana || 0) + (tal().philosopher ? c.heal || 0 : 0);
   if (hp && r.curse) { r.curse = null; log('The potion lifts the curse.', 'good'); }
-  if (hp) heal(Math.round(G.stats.maxHp * hp * boost));
-  if (mp) gainMana(Math.round(G.stats.maxMana * mp * boost));
+  if (hp) heal(Math.round(G.stats.maxHp * hp * boost), true, 'Potions');
+  if (mp) gainMana(Math.round(G.stats.maxMana * mp * boost), 'Potions');
 }
 
 // Enter on the stairs or the portal.
@@ -1801,8 +1810,8 @@ export function interact() {
     r.floor++; r.miracle = false; globalThis.GQ_SFX?.('stairs'); // Miracle comes back each floor
     const hp = r.hp, mana = r.mana;
     const extra = tal().stairs || 0;
-    heal(Math.round(G.stats.maxHp * (D.tuning.stairsHeal + extra)));
-    gainMana(Math.round(G.stats.maxMana * (D.tuning.stairsMana + extra)));
+    heal(Math.round(G.stats.maxHp * (D.tuning.stairsHeal + extra)), true, 'Stairs');
+    gainMana(Math.round(G.stats.maxMana * (D.tuning.stairsMana + extra)), 'Stairs');
     newFloor();
     // Feedback belongs on the new floor, at the new spot.
     r.fx = []; r.manaThisTurn = 0;
@@ -1836,10 +1845,10 @@ function endTurn() {
   r.beat++; // what happens from here on (ground, regen, monsters) plays after your action
   r.turn = (r.turn || 0) + 1;
   for (const k in r.cds) if (r.cds[k] > 0) r.cds[k]--;
-  if (r.regen) { healAbility(r.regen.amount); if (--r.regen.turns <= 0) r.regen = null; }
+  if (r.regen) { healAbility(r.regen.amount, r.regen.who); if (--r.regen.turns <= 0) r.regen = null; }
   const gr = r.ground;
   if (gr) {
-    for (const m of [...r.monsters]) if (Math.max(Math.abs(m.x - gr.x), Math.abs(m.y - gr.y)) <= gr.radius) hurt(m, gr.dmg, '#ffe680');
+    for (const m of [...r.monsters]) if (Math.max(Math.abs(m.x - gr.x), Math.abs(m.y - gr.y)) <= gr.radius) hurt(m, gr.dmg, '#ffe680', gr.who);
     if (--gr.turns <= 0) r.ground = null;
   }
   alliesAct();
@@ -1851,10 +1860,10 @@ function endTurn() {
   for (const k of ['mshield', 'guardian', 'thorns', 'aura', 'divine', 'spree', 'perfect', 'curse']) if (r[k] && --r[k].turns <= 0) r[k] = null;
   if (r.corpses?.length) r.corpses = r.corpses.filter(c => --c.turns > 0);
   // Unbreakable: holding Guard, you heal 1 Health a turn (it doesn't spill into more Guard).
-  if (tal().unbreakable && r.ward > 0 && !r.over) heal(1, false);
+  if (tal().unbreakable && r.ward > 0 && !r.over) heal(1, false, 'Unbreakable');
   if (r.growth && --r.growth.turns <= 0) unGrow();
   // The Pyromancer's Fire Eater: mana from the fires around you.
-  if (tal().fireEater && !r.over) gainMana(tal().fireEater * r.monsters.filter(m => m.burn && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= 3).length);
+  if (tal().fireEater && !r.over) gainMana(tal().fireEater * r.monsters.filter(m => m.burn && Math.max(Math.abs(m.x - r.p.x), Math.abs(m.y - r.p.y)) <= 3).length, 'Fire Eater');
   if (r.manaThisTurn >= 1) emit(null, `+${Math.floor(r.manaThisTurn)} mana`, '#7fa8ff');
   r.manaThisTurn = 0;
   if (!r.over) updateFov();
@@ -1937,7 +1946,7 @@ function allyGone(al) {
   if (al.id !== 'skeleton' || !tal().finalGift) return;
   const d = tal().finalGift + G.stats.spellAll;
   ring(al, 1, '#a0e0c0');
-  for (const m of r.monsters.filter(m => cheb(m, al) <= 1)) hurt(m, d, '#a0e0c0');
+  for (const m of r.monsters.filter(m => cheb(m, al) <= 1)) hurt(m, d, '#a0e0c0', al.name);
 }
 // One step for whoever is at 'from' toward the nearest tile where goal(x, y) holds.
 export function stepToward(from, goal, blocked) {
@@ -1965,7 +1974,7 @@ function alliesAct() {
       d = Math.max(1, d - (next.def.armor || 0));
       r.beat++; lunge(al, next);
       next.taunt = al.uid;
-      hurt(next, d, '#7ec850');
+      hurt(next, d, '#7ec850', al.name);
       continue;
     }
     // Bone Archers: with nothing next to it, a Skeleton shoots what it can see.
@@ -1973,7 +1982,7 @@ function alliesAct() {
     if (mark) {
       const d = Math.max(1, rint(al.dmg[0], al.dmg[1]) + (tal().summonSpell ? G.stats.spellAll : 0) - (mark.def.armor || 0));
       r.beat++; shot('bone', al, mark); mark.taunt = al.uid;
-      hurt(mark, d, '#a0e0c0');
+      hurt(mark, d, '#a0e0c0', al.name);
       continue;
     }
     if (al.slow && (al.rest = !al.rest)) continue; // a treant moves every other turn
@@ -1990,6 +1999,7 @@ export function hitAlly(m, al, shot) {
   let dmg = rint(m.def.damage[0], m.def.damage[1]);
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
   dmg = Math.max(1, dmg - al.armor);
+  did('stopped', Math.min(dmg, al.hp), al.name);
   al.hp -= dmg;
   emit(al, `-${dmg}`, '#ff5a4a', 'hit');
   if (al.hp <= 0) { r.allies.splice(r.allies.indexOf(al), 1); log(`${The(m)} ${shot ? 'shoots' : 'kills'} your ${al.name}.`, 'bad'); allyGone(al); }
@@ -2059,20 +2069,20 @@ function monstersAct() {
     if (!r.monsters.includes(m)) continue;
     if (m.steady > 0) m.steady--;
     if (m.burn) {
-      tick(m, m.burn.dmg, '#ff8a3a');
+      tick(m, m.burn.dmg, '#ff8a3a', 'Burning');
       if (--m.burn.turns <= 0) m.burn = null;
       if (m.hp <= 0) { log(`${The(m)} burns up.`); kill(m); continue; }
     }
     // The Rogue's Serrated: Bleeding, which (with Bloodletting) still counts for Cutthroat when it finishes something off.
     if (m.bleed) {
-      tick(m, m.bleed.dmg, '#e05050');
+      tick(m, m.bleed.dmg, '#e05050', 'Bleeding');
       if (m.hp <= 0) { log(`${The(m)} bleeds out.`); kill(m); continue; }
       if (--m.bleed.turns <= 0) m.bleed = null;
     }
     if (m.weak && --m.weak.turns < 0) m.weak = null;
     if (m.mark && --m.mark.turns < 0) m.mark = null;
     // The Druid's Strangling Roots: a Rooted enemy loses Health, and you get it.
-    if (m.root && tal().strangle) { hurt(m, tal().strangle, '#7ec850'); heal(tal().strangle); if (m.hp <= 0) continue; }
+    if (m.root && tal().strangle) { hurt(m, tal().strangle, '#7ec850', 'Strangling Roots'); heal(tal().strangle, true, 'Strangling Roots'); if (m.hp <= 0) continue; }
     // An elite that heals itself can only keep it up so long, or a fight with someone who heals as fast never ends.
     if ((m.def.regen || m.def.lifesteal) && m.awake && m.hp < m.def.hp && (m.healT = (m.healT || 0) + 1) === HEAL_TIRES) log(`${name(m)} is worn out, and stops healing.`, 'good');
     if (m.def.regen && m.hp < m.def.hp && !(m.healT >= HEAL_TIRES)) m.hp = Math.min(m.def.hp, m.hp + Math.max(1, Math.round(m.def.hp * m.def.regen)));
@@ -2128,31 +2138,31 @@ const SHOT_WORDS = { arrow: ['arrow', 'shoots'], rock: ['stone', 'pelts'], magic
 function hitMana() {
   const r = R(), more = tal().rhythm || 0;
   if (more) r.rhythm = !r.rhythm;
-  gainMana(G.stats.manaOnHurt + (r.rhythm ? more : 0));
+  gainMana(G.stats.manaOnHurt + (r.rhythm ? more : 0), 'Getting hit');
 }
 // o is for the Showground's big moves: { dmg: [lo, hi], noun, hits: the words for the log, sure: no dodging it by luck }.
 export function monsterAttack(m, shot = false, o = {}) {
   const r = R(), noun = o.noun || (shot ? SHOT_WORDS[m.def.shot || 'arrow'][0] : 'attack');
   if (!o.sure && chance(G.stats.dodge)) { log(`You dodge ${the(m)}'s ${noun}.`, 'good'); emit(null, 'dodge', '#c8c0b0');
-    if (!shot && G.stats.riposte) hurt(m, G.stats.riposte, '#e8e0d0'); // a unique's riposte
+    if (!shot && G.stats.riposte) hurt(m, G.stats.riposte, '#e8e0d0', 'Gear'); // a unique's riposte
     return; }
   // The Paladin's Divine Shield: nothing gets through.
   if (r.divine) { emit(null, 'shielded', '#ffe680'); log(`${The(m)}'s ${noun} can't touch you.`, 'good'); return; }
   // The Paladin's Retribution: while the Aura's up, a hit up close costs the attacker.
-  if (!shot && r.ward > 0 && tal().retribution) { hurt(m, tal().retribution + G.stats.spellAll, '#ffe680'); if (m.hp <= 0) return; }
+  if (!shot && r.ward > 0 && tal().retribution) { hurt(m, tal().retribution + G.stats.spellAll, '#ffe680', 'Retribution'); if (m.hp <= 0) return; }
   // Aura of Devotion heals on every hit you take, Guard-soaked or not.
-  const aura = () => { if (r.aura && r.hp > 0) healAbility(r.aura.heal); };
+  const aura = () => { if (r.aura && r.hp > 0) healAbility(r.aura.heal, 'Aura of Devotion'); };
   // The Druid's Thornskin: a hit up close costs the attacker first.
-  if (!shot && r.thorns) { hurt(m, r.thorns.dmg, '#7ec850'); if (m.hp <= 0) return; }
-  if (!shot && G.stats.thornsHit) { hurt(m, G.stats.thornsHit, '#c8a070'); if (m.hp <= 0) return; } // a unique's thorns
+  if (!shot && r.thorns) { hurt(m, r.thorns.dmg, '#7ec850', 'thornskin'); if (m.hp <= 0) return; }
+  if (!shot && G.stats.thornsHit) { hurt(m, G.stats.thornsHit, '#c8a070', 'Gear'); if (m.hp <= 0) return; } // a unique's thorns
   let dmg = o.dmg ? rint(o.dmg[0], o.dmg[1]) : rint(m.def.damage[0], m.def.damage[1]);
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
   if (r.arena?.short && edge('drummer')) dmg = Math.round(dmg * edge('drummer').k);
   dmg = Math.max(1, Math.round(dmg * (1 - armorCut(G.stats.armor, m.def.lvl))));
-  if (r.brace) { dmg = Math.max(1, Math.round(dmg * r.brace.mult)); gainMana(r.brace.mana); }
+  if (r.brace) { dmg = Math.max(1, Math.round(dmg * r.brace.mult)); gainMana(r.brace.mana, 'Getting hit'); }
   if (r.ward) {
     const soak = Math.min(r.ward, dmg);
-    r.ward -= soak; dmg -= soak;
+    r.ward -= soak; dmg -= soak; did('stopped', soak, 'Guard');
     emit(null, `guarded ${soak}`, '#bfe0ff');
     // A hit your Guard soaks still counts as a hit for the Warrior's mana.
     if (!dmg) { hitMana(); log(`Your Guard soaks up ${the(m)}'s hit.`, 'good'); aura(); return; }
@@ -2161,12 +2171,12 @@ export function monsterAttack(m, shot = false, o = {}) {
   const msPer = r.mshield?.per;
   if (msPer && r.mana >= 1) {
     const soak = Math.min(dmg, Math.floor(Math.floor(r.mana) * msPer));
-    r.mana = Math.max(0, r.mana - Math.ceil(soak / msPer)); dmg -= soak;
+    r.mana = Math.max(0, r.mana - Math.ceil(soak / msPer)); dmg -= soak; did('stopped', soak, 'manashield');
     if (r.mana < 1) { r.mshield = null; log('Your Mana Shield fails.', 'bad'); }
     emit(null, `shield ${soak}`, '#7fa8ff');
     if (!dmg) { log(`Your Mana Shield soaks up ${the(m)}'s hit.`, 'good'); return; }
   }
-  r.hp -= dmg;
+  r.hp -= dmg; did('stopped', dmg, 'You');
   if (r.arena) (r.arena.took ||= []).push([r.arena.turns, m.def.elite ? m.def.name : D.monsters[m.id]?.name || m.def.name, dmg]); // for the end card
   // The Fen's dead curse you when they get through to your Health: healing does less for a while. Guard keeps it off.
   if (m.def.curse && r.hp > 0) { if (!r.curse) { log(`${The(m)}'s ${shot ? 'bolt' : 'touch'} curses you. Your healing won't do as much for a while.`, 'bad'); emit(null, 'cursed', '#b070d0'); } r.curse = { turns: m.def.curse + 1 }; }
@@ -2182,11 +2192,11 @@ export function monsterAttack(m, shot = false, o = {}) {
   if (G.stats.wardOnHurt && !r.ward && r.hp > 0 && r.martyrT !== r.turn) { r.martyrT = r.turn; r.ward = guardOf(G.stats.wardOnHurt); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   hitMana();
   aura();
-  if (!shot && tal().retaliate && r.hp > 0) hurt(m, tal().retaliate, '#e8e0d0'); // Retaliate
+  if (!shot && tal().retaliate && r.hp > 0) hurt(m, tal().retaliate, '#e8e0d0', 'Retaliate'); // Retaliate
   if (!shot && tal().burnOnHurt) ignite(m, { dmg: tal().burnOnHurt, turns: 3 }); // Heat Shield
   log(`${o.hits || `${The(m)} ${shot ? SHOT_WORDS[m.def.shot || 'arrow'][1] : 'hits'} you`} for ${dmg}.`, 'bad');
   // Guardian Spirit: while it lasts, a killing hit heals you to half instead (once).
-  if (r.hp <= 0 && r.guardian) { r.hp = Math.max(1, Math.round(G.stats.maxHp * r.guardian.heal)); r.guardian = null; log('Your Guardian Spirit catches you.', 'good'); emit(null, 'saved', '#ffe680'); }
+  if (r.hp <= 0 && r.guardian) { r.hp = Math.max(1, Math.round(G.stats.maxHp * r.guardian.heal)); did('healing', r.hp, 'guardian'); r.guardian = null; log('Your Guardian Spirit catches you.', 'good'); emit(null, 'saved', '#ffe680'); }
   // Miracle: once per floor (it's reset on the stairs), a killing hit leaves you at 30% Health.
   if (r.hp <= 0 && tal().miracle && !r.miracle) { r.miracle = true; r.hp = Math.max(1, Math.round(G.stats.maxHp * tal().miracle)); log('A miracle! You get back up.', 'good'); emit(null, 'miracle', '#ffe680'); }
   if (r.hp <= 0) { r.hp = 0; r.killer = m.def.elite ? m.def.name : m.def.boss ? The(m) : A(m); log('You fall...', 'bad'); endRun('death'); }
@@ -2198,6 +2208,7 @@ export function endRun(kind) {
   const r = R(), s = G.save;
   r.over = true;
   if (r.arena) { actEnd(kind); return; }
+  s.lastRun = { id: r.dungeonId, kind, floor: r.floor + 1, did: r.did, bar: [...(s.bar || [])] }; // for the Training hall
   if (kind !== 'death' && (r.acts || 0) >= (D.boons?.hand?.minActs || 0) && handPlayed(r)) r.questLog.push(`Played by hand: monsters dropped supplies ${Math.round(D.boons.hand.bonus * 100)}% more often this run.`);
   r.pack.health = Math.max(0, (r.pack.health || 0) - r.freePots); // Deep Pockets' potions stay behind
   if (kind === 'death') {

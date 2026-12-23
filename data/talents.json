@@ -1536,10 +1536,10 @@
             "name": "Devotion",
             "ranks": 3,
             "per": {
-              "layonhands.heal": 2
+              "layonhands.healPct": 3
             },
-            "desc": "Lay on Hands heals 2 more per rank.",
-            "sum": "+{2} total"
+            "desc": "Lay on Hands heals 3% more of your max Health per rank.",
+            "sum": "{3}% more total"
           },
           {
             "id": "benevolence",
@@ -1588,9 +1588,9 @@
             "name": "Zealot",
             "ranks": 1,
             "per": {
-              "holystrike.mana": -3
+              "holystrike.mana": -2
             },
-            "desc": "Holy Strike costs no mana.",
+            "desc": "Holy Strike costs 2 less mana.",
             "milestone": true
           }
         ],
@@ -1639,13 +1639,13 @@
           },
           {
             "id": "everdevoted",
-            "name": "Heavy Shield",
+            "name": "Ready Shield",
             "ranks": 3,
             "per": {
-              "shieldslam.power": 0.15
+              "shieldslam.cooldown": -1
             },
-            "desc": "Shield Slam hits 15% harder per rank.",
-            "sum": "{15}% harder total"
+            "desc": "Shield Slam comes back 1 turn sooner per rank.",
+            "sum": "{1 turn} sooner total"
           },
           {
             "id": "hallowed",
@@ -1936,13 +1936,13 @@
             "sum": "+{2} total"
           },
           {
-            "id": "shortmemory",
-            "name": "Short Memory",
+            "id": "flow",
+            "name": "Flow",
             "ranks": 1,
             "per": {
-              "memory": -1
+              "freshCd": 1
             },
-            "desc": "Only the last ability you used counts as recent, not the last 2.",
+            "desc": "A fresh ability with a cooldown comes back 1 turn sooner.",
             "milestone": true
           }
         ],
@@ -2064,13 +2064,13 @@
             "sum": "{5}% more total"
           },
           {
-            "id": "flow",
-            "name": "Flow",
+            "id": "shortmemory",
+            "name": "Short Memory",
             "ranks": 1,
             "per": {
-              "freshCd": 1
+              "memory": -1
             },
-            "desc": "A fresh ability with a cooldown comes back 1 turn sooner.",
+            "desc": "Only the last ability you used counts as recent, not the last 2.",
             "milestone": true
           }
         ],

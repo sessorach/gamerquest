@@ -1,0 +1,12 @@
+- (call 21, run 0, level 61, Training hall) Reading it cold: Paladin looks like my only healer, Pyromancer my damage, Druid wolf my stand-in for a tank. Rogue admits it cannot protect itself, so it waits.
+- (call 28, run 1, level 61, Sallow Fen, floor 27) This is absurd: Paladin keeps a Guard shield at 83 and I have not been cursed once on 22 floors. Holy Strike is free with Zealot and does everything.
+- (call 30, run 1, level 61, in town) Fell on floor 27 to Bog Witches: no potions left, curse on, 4 mana so Lay on Hands was greyed out. Mana is the thing, not damage.
+- (call 31, run 1, level 61, Training hall) Change: benching the Druid for the Rogue with NO Rogue buttons, purely for its mana on kills and crits. Wolf cost 6 of my 16 mana.
+- (call 36, run 2, level 62, in town) CLEARED the Fen on run two, all 28 floors, lowest Health 41. Flashfire in, Rogue in as a silent mana battery. Did not expect that without a Priest.
+- (call 2, run 0, level 63, Training hall) Experiment: Paladin out, Druid in. Can a wolf, roots that drain (Strangling Roots) and Catch Breath keep me alive in the Fen?
+- (call 5, run 1, level 63, in town) No Paladin, same gear, on Idle: floor 23 of 28, Lowest Health 7, then an Escape Scroll. Closer than I expected.
+- (call 6, run 2, level 63, in town) New item-level-74 gear made me WORSE (floor 19 vs 23): 14 less Health. The level number oversells it. Reverting.
+- (call 17, run 3, level 63, Training hall) No Pyromancer now: Rogue for real (Backstab while the wolf keeps them busy), Paladin keeping me up, Druid for the wolf only.
+- (call 19, run 4, level 64, in town) No Pyromancer on Idle: floor 27 of 28, Lowest 14. So Paladin plus anything nearly clears it; the Pyromancer is the difference between nearly and done.
+- (call 29, run 5, level 64, The Sallow Fen, Without the Walk) The ring wants line of sight and reach; my Paladin has to walk to every archer.
+- (call 33, run 4, level 64, The Showground) Ring: my Paladin walked into three witches with a Hexer halving my heals and fell in 10 turns. The dungeon build does not travel to the ring.

@@ -34,6 +34,7 @@ decision record; my habits go here.
   - The Showground (design/ARENA.md), short boss fights played by hand: `js/arena.js` the rules and each act's script (hooks called from `game.js`: actMarks, actTurn, actHurt...), words and
     numbers in `data/arena.json`, `js/ringview.js` how the ring is drawn, `js/arenaui.js` its pages, `tools/arena.mjs` bots that check whether the trick matters.
     `js/short.js` is the short versions (a dungeon as one packed floor, with three ringleaders), and `tools/short.mjs` has the ten builds play them.
+    `js/tally.js` reads out what did the work on a run (`r.did`, counted by `did()` in game.js), for the end card and the Training hall.
   - `js/rooms.js` walk-in rooms; `js/auto.js` Auto and Idle decisions (`bossIsYours`: Idle stops at the last boss until you've beaten it once); `js/smith.js` gambling; `js/gold.js` + `data/gold.json` big gold purchases (Trader's cart and crates, commissions, feast, statue, upstairs).
 - `tools/walls.mjs`: which of ten kinds of build get through each late dungeon on Idle, and what a clear pays. Run it after touching late monsters or classes, and again with `FIRST=priest`. `tools/idlerun.mjs` is the run itself, shared with replay.
 - `tools/arena.mjs`: sends the same ten builds into the Showground's acts, standing there, dodging, knowing the trick or thinking ahead (`HOW=look`). `SHOW=1` prints a fight turn by turn.

@@ -1024,3 +1024,43 @@ Same classes, gear and bar, with only the order of the talent points changed. Cl
 - **A longer Mend cooldown** (2 or 3 turns) hardly changed anything on its own. **One less Mend per rank** hit the melee builds hardest, and they need it most.
 - **Tougher monsters in the Spire and Frostfang** were the wrong answer. Seven of the nine builds that put the Priest last fell under 40% in the Spire, and the ones that put it first
   stayed at 50 to 100%, even trimmed. It'd only make everyone need a Priest more.
+
+## The Paladin and the Druid, late (2026-12-23)
+
+After Biscuit's two games without a Warrior, Priest or Mage. Top of each dungeon's levels, on Idle, 8 runs each, with Zealot making Holy Strike free (as it was):
+
+| build | Bastion | Fen | Spire | Frostfang | Deepvault | Gate |
+|---|---|---|---|---|---|---|
+| Paladin, Rogue, Pyromancer | 0% | 75% | 50 to 75% | 63 to 75% | 75% | 0% |
+| Paladin, Warrior, Rogue | 0% | 75 to 100% | 88 to 100% | 100% | 100% | 0% |
+| Paladin, Warrior, Priest | 100% | 50 to 63% | 13 to 25% | 63 to 75% | 63 to 88% | 0% |
+
+Holy Strike's cost, everywhere but the walls:
+
+| Zealot | Paladin, Rogue, Pyromancer (Fen, Spire, Frostfang, Deepvault) | Paladin, Warrior, Rogue | Paladin, Warrior, Priest |
+|---|---|---|---|
+| free | 75, 63, 69, 75% | 88, 94, 100, 100% | 56, 19, 69, 75% |
+| **1 mana (in the game)** | 75, 38, 88, 63% | 100, 100, 100, 100% | 38, 25, 63, 88% |
+| 2 mana | -, 50, 88, 13% | -, 88, 100, 100% | -, 38, 38, 50% |
+
+- Free was too good for what it is, but it isn't what makes a Paladin strong. Healing past full turns into Guard, and that's the class.
+- The Bastion and the Gate stop two of the three either way, so it isn't a way round the walls.
+
+The Druid, 6 runs each:
+
+| build | Fen | Spire | Frostfang |
+|---|---|---|---|
+| Paladin, Pyromancer, Rogue | 83% | 17% | 100% |
+| Paladin, Pyromancer, Druid, with the wolf | 17% | 17% | 33% |
+| Mage, Priest, Druid, with the wolf and the treant | 100% | 67% | 0% |
+
+- A cheaper wolf (4 mana, not 6), a tougher one and one that stays till it dies made no real difference beside the Paladin.
+
+Short Memory at tier 2, as it was, and at tier 6, as it is. 6 runs each, 12 points in the Esotericist, so none of these have it any more:
+
+| build | Fen | Frostfang | Deepvault | Gate |
+|---|---|---|---|---|
+| Necromancer, Esotericist, Ranger | 100% to 83% | 100% to 83% | 0% to 0% | 17% to 17% |
+| Druid, Esotericist, Ranger | 100% to 83% | 67% to 83% | 0% to 50% | 17% to 83% |
+| Esotericist, Warrior, Priest | 83% to 67% | 17% to 33% | 33% to 50% | 100% to 83% |
+| Mage, Esotericist, Priest | 100% to 100% | 67% to 50% | 67% to 83% | 100% to 100% |

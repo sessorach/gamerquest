@@ -135,7 +135,7 @@ function tracks() {
 export function cheer(big = false) {
   const r = R(), c = A().cheer;
   r.arena.cheers++;
-  gainMana(Math.max(c.least, Math.round(G.stats.maxMana * (big ? c.bigMana : c.mana))));
+  gainMana(Math.max(c.least, Math.round(G.stats.maxMana * (big ? c.bigMana : c.mana))), 'The crowd');
   heal(Math.max(1, Math.round(G.stats.maxHp * (big ? c.bigHealth : c.health))), false);
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
   emit(null, big ? 'a roar!' : 'a cheer', '#ffd870');

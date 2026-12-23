@@ -70,19 +70,19 @@
       "edges": ["armorer", "drummer", "lookout"], "packs": 6, "pack": [3, 4], "escort": 2, "par": 120, "pay": { "supply": 45, "gold": 360 } },
     "s_fen": { "dungeon": "fen", "level": 72, "name": "The Sallow Fen, Without the Walk",
       "patter": "It's all here: the crows, the witches, the smell. I cut the walk.",
-      "edges": ["hexer", "cook", "crier"], "packs": 6, "pack": [2, 4], "escort": 1, "par": 90, "leaderHp": 1.4, "pay": { "supply": 60, "gold": 420 } },
+      "edges": ["hexer", "cook", "crier"], "packs": 6, "pack": [2, 4], "escort": 1, "par": 90, "leaderHp": 1.4, "pay": { "supply": 42, "gold": 420 } },
     "s_spire": { "dungeon": "spire", "level": 80, "name": "One Flight of the Spire",
       "patter": "There's twenty-eight flights in the real one. My knees gave out at one.",
-      "edges": ["drummer", "lookout", "miser"], "packs": 6, "pack": [2, 3], "escort": 1, "par": 90, "leaderHp": 1.4, "pay": { "supply": 54, "gold": 560 } },
+      "edges": ["drummer", "lookout", "miser"], "packs": 6, "pack": [2, 3], "escort": 1, "par": 90, "leaderHp": 1.4, "pay": { "supply": 30, "gold": 560 } },
     "s_frostfang": { "dungeon": "frostfang", "level": 87, "name": "Every Wolf in Frostfang",
       "patter": "I asked for some wolves. Nobody told me how many was some.",
-      "edges": ["crier", "lookout", "drummer"], "spawn": { "frostwolf": 7, "troll": 1, "icearcher": 1 }, "packs": 7, "pack": [4, 7], "escort": 3, "par": 100, "leaderHp": 1.4, "pay": { "supply": 80, "gold": 800 } },
+      "edges": ["crier", "lookout", "drummer"], "spawn": { "frostwolf": 7, "troll": 1, "icearcher": 1 }, "packs": 7, "pack": [4, 7], "escort": 3, "par": 100, "leaderHp": 1.4, "pay": { "supply": 60, "gold": 800 } },
     "s_deepvault": { "dungeon": "deepvault", "level": 95, "name": "The Deepvault's Front Room",
       "patter": "It's the same door, and the same fellas standing in front of it.",
-      "edges": ["lookout", "armorer", "hexer"], "packs": 5, "pack": [1, 2], "escort": 1, "par": 140, "leaderHp": 1.0, "pay": { "supply": 60, "gold": 1100 } },
+      "edges": ["lookout", "armorer", "hexer"], "packs": 5, "pack": [1, 2], "escort": 1, "par": 140, "leaderHp": 1.0, "pay": { "supply": 36, "gold": 1100 } },
     "s_gate": { "dungeon": "gate", "level": 100, "name": "Just Inside the Hollow Gate",
       "patter": "Don't look at the sky in there. Don't ask me why there's a sky in there.",
-      "edges": ["drummer", "armorer", "hexer"], "packs": 6, "pack": [2, 4], "escort": 1, "par": 100, "leaderHp": 1.4, "pay": { "supply": 80, "gold": 900 } }
+      "edges": ["drummer", "armorer", "hexer"], "packs": 6, "pack": [2, 4], "escort": 1, "par": 100, "leaderHp": 1.4, "pay": { "supply": 52, "gold": 900 } }
   },
   "acts": {
     "chief": {

@@ -1,0 +1,19 @@
+// What did the work: everything that deals damage, heals, makes mana or takes a hit gets counted once, under the right name.
+import { BUILDS, character } from '../../tools/walls.mjs';
+import { idleRun } from '../../tools/idlerun.mjs';
+import * as g from '../../js/game.js';
+import { D } from '../../js/data.js';
+import { tally, idleOnBar, tallyLines, tallyTable } from '../../js/tally.js';
+const { G } = g, ok = (n, c, x = '') => console.log(`${c ? 'ok' : 'FAIL'} ${n}${c ? '' : ' ' + x}`), sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
+const known = new Set(['attack', 'You', 'Guard', ...Object.values(D.classes).flatMap(c => c.abilities.map(a => a.id))]);
+for (const [b, dungeon] of [['brawler', 'fen'], ['blaster', 'cinderdeep'], ['nightblade', 'spire'], ['summoner', 'deepvault'], ['scholar', 'deepvault'], ['archer', 'bastion'], ['shield', 'grove']]) {
+  const { s } = character(b, dungeon, D.dungeons[dungeon].levels[1], 1); s.potions = { health: 3, mana: 2 }; idleRun(s, dungeon); const did = s.lastRun?.did, rows = tally(did);
+  ok(`${b}: every row's there and adds up`, rows.length === 4 && rows.every(r => r.list.length && Math.abs(r.list.reduce((t, x) => t + x.pct, 0) - 100) <= 6), JSON.stringify(rows.map(r => [r.id, r.list.reduce((t, x) => t + x.pct, 0)])));
+  const odd = [...new Set(Object.entries(did).filter(([k]) => k !== 'uses').flatMap(([, o]) => Object.keys(o)))].filter(k => !known.has(k) && !/^[A-Z]/.test(k)); ok(`${b}: names a person can read`, !odd.length, odd.join());
+  ok(`${b}: the mystery pile is small`, (did.damage['Talents and gear'] || 0) < sum(did.damage) * 0.05 && (did.healing['Talents and gear'] || 0) < sum(did.healing) * 0.05 && (did.mana['Talents and gear'] || 0) < sum(did.mana) * 0.05, JSON.stringify([did.damage['Talents and gear'], did.healing['Talents and gear'], did.mana['Talents and gear']]));
+  ok(`${b}: it's saved with the run it came from`, s.lastRun.id === dungeon && s.lastRun.floor >= 1 && s.lastRun.bar.length === 5); ok(`${b}: no NaN`, !/NaN|undefined/.test(tallyLines(did, s.bar) + tallyTable(did, s.bar)));
+}
+// Damage counted is Health lost: no credit for overkill.
+{ const { s } = character('brawler', 'warren', 20, 0); G.save = s; G.stats = g.computeStats(s); G.onEnd = () => {}; g.startRun('warren'); const r = G.run, m = r.monsters.find(m => !m.def.boss); r.did = {}; const hp = m.hp; r.using = 'cleave'; g.hurt(m, 9999); ok('no credit for overkill', r.did.damage.cleave === hp, JSON.stringify(r.did)); r.using = null;
+  r.hp = 1; r.curse = null; g.heal(5, true, 'mend'); ok('a heal counts what it healed', r.did.healing.mend === 5); r.hp = G.stats.maxHp; const was = sum(r.did.healing); g.heal(5, false, 'mend'); ok('and nothing when you were full', sum(r.did.healing) === was); }
+ok('what never got used', idleOnBar({ uses: { mend: 2 } }, ['mend', 'cleave', null]).join() === 'Cleave'); ok('nothing to say about a run where nothing happened', tallyLines({}, []) === '' && tally(undefined).length === 0);

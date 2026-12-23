@@ -28,7 +28,7 @@ function opt(key) {
   if (key === 'arrow') return can('auto') ? v : 'off';
   if (key === 'autoAb') return can('autoab') ? v : 'off';
   if (key === 'repeat') return can('repeat') ? v : 'off';
-  if (key === 'potHp' || key === 'potMp' || key === 'escapeAt') return can('potrules') ? v : 'off';
+  if (key === 'potHp' || key === 'potMp' || key === 'potSave' || key === 'escapeAt') return can('potrules') ? v : 'off';
   return v;
 }
 const opts = () => Object.fromEntries(Object.keys(settings).map(k => [k, opt(k)]));
@@ -54,6 +54,7 @@ import { straightPath } from './path.js';
 import { autoChoice, autoStep, autoList, enemyInSight } from './auto.js';
 import { esc } from './html.js';
 import { startAct, leaveAct } from './arena.js';
+import { tally, tallyLines, tallyTable } from './tally.js';
 import { showgroundHtml, firstAct, firstShort, actCard, actOver } from './arenaui.js';
 
 const $ = id => document.getElementById(id);
@@ -1623,12 +1624,14 @@ function hallHtml() {
     : "For now you're just an Adventurer. Clear the Goblin Warren and you'll get your first proper class.";
   const L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
   const spare = mineAb.filter(a => !a.locked && !bar.includes(a.id)).length, openBar = BAR_SIZE - bar.filter(Boolean).length;
-  const tabs = [['classes', 'Classes'], ['bar', `Ability bar${spare && openBar ? ` <span class="good">${Math.min(spare, openBar)}</span>` : ''}`], ['talents', `Talents and builds${left > 0 ? ` <span class="good">${left}</span>` : ''}`]];
+  const tabs = [['classes', 'Classes'], ['bar', `Ability bar${spare && openBar ? ` <span class="good">${Math.min(spare, openBar)}</span>` : ''}`], ['talents', `Talents and builds${left > 0 ? ` <span class="good">${left}</span>` : ''}`], ...(tally(s.lastRun?.did).length ? [['last', 'Last run']] : [])];
+  if (!tabs.some(([id]) => id === hallTab)) hallTab = 'classes';
   const body = {
     classes: `<div class="hcols two"><div><h3>Classes</h3><div class="hlist">${list}</div><p class="muted small">${hint}</p></div>
       <div>${hallActions(hallSel)}${classCard(hallSel)}</div></div>`,
     bar: `<div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().filter(Boolean).length} / ${BAR_SIZE}</span></h3>${barHtml()}</div>`,
     talents: `<div class="hcols two talentsTab"><div class="talents">${talentsHtml(L, hallSel)}</div><div class="hbuilds">${buildsHtml()}</div></div>`,
+    last: s.lastRun ? `<div><h3>Your last run</h3><p class="muted small">${esc(D.dungeons[s.lastRun.id]?.name || '')}, floor ${s.lastRun.floor} of ${D.dungeons[s.lastRun.id]?.floors.length}. ${{ death: 'You fell.', victory: 'You cleared it.' }[s.lastRun.kind] || 'You came home early.'}</p>${tallyTable(s.lastRun.did, s.lastRun.bar)}</div>` : '',
   }[hallTab];
   return `<div class="hslots">${slots.join('')}</div>
     <div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${hallTab === id ? 'on' : ''}" data-htab="${id}">${name}</button>`).join('')}</div>
@@ -3364,6 +3367,7 @@ function showEnd(kind) {
     ${r.bag.length && !lost ? `<ul class="found">${r.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
     ${repeatNext && !go && lost ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
+    ${tallyLines(r.did, G.save.bar)}
     ${repeatHint ? `<p class="note" id="rpthint">Your Signal bell can send you straight back in after each clear. Repeat is off right now.</p>` : ''}</div></div>`;
   $('modal').hidden = false;
   $('home').focus();
@@ -3570,6 +3574,10 @@ const SETTINGS = [
     ['on', 'On', 'On Idle, a run that ends in a clear or an Escape Scroll heads home and goes straight back into the same dungeon. It keeps that up until you stop it or fall, and whatever you find waits in your cottage.']] },
   { key: 'potHp', name: 'Health Potion', needs: 'potrules', options: under([25, 40, 60], 'Auto never drinks one.', 'Auto drinks a Health Potion once your Health drops under this.') },
   { key: 'potMp', name: 'Mana Potion', needs: 'potrules', options: under([10, 25, 50], 'Auto never drinks one.', 'In a fight, Auto drinks a Mana Potion once your mana drops under this.') },
+  { key: 'potSave', name: 'Save for the boss', needs: 'potrules', options: [
+    ['off', 'None', 'Auto drinks what you\'re carrying whenever it needs to.'],
+    ['1', '1 of each', 'Auto leaves your last Health Potion and your last Mana Potion alone until you\'re on the bottom floor.'],
+    ['2', '2 of each', 'Auto leaves your last 2 Health Potions and your last 2 Mana Potions alone until you\'re on the bottom floor.']] },
   { key: 'escapeAt', name: 'Escape Scroll', needs: 'potrules', options: under([15, 25], 'Auto never reads one.', 'Once your Health drops under this, Auto reads an Escape Scroll the first moment nothing can see you, drinking Health Potions until then.') },
   { key: 'sound', name: 'Sound', tab: 'display', options: [
     ['on', 'On', 'Quiet sound effects for fights, pickups, the stairs and the town, and a chime when a run ends.'],

@@ -102,7 +102,7 @@
     "perLevel": {"hp": 0.068936, "mana": 0.022064, "spell": 0.01379},
     "passive": {"rootedPct": 0.15},
     "passiveText": "Rooted enemies take 15% more damage from you.",
-    "role": "It's a toolbox: roots to hold enemies in place, a wolf to pull them off you, thorns for standing in melee, and brush to hide in. You bring it for one or two of those, not all of them.",
+    "role": "It's a toolbox: roots to hold enemies in place, a wolf to pull them off you, thorns for standing in melee, and brush to hide in. You bring it for one or two of those, not all of them. It suits anyone who fights from a distance. A Paladin wants to get hit, so the wolf only gets in the way.",
     "abilities": [
       {"id": "entangle", "anim": "vine", "name": "Entangle", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 5, "root": 3,
         "desc": "Root an enemy up to {range} tiles away for {root} turns. It can't move, but it can still hit anything next to it, and an archer can still shoot." },
