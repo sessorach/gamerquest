@@ -23,7 +23,7 @@ s.equip = {}; const ring = (n, ilvl, hp) => { let it; do it = gear.makeItem(ilvl
 s.equip.ring = ring('Good', 72, true); s.equip.ring2 = ring('Weak', 30, false); s.stash = [ring('Fair', 60, true)];
 ok(gear.stashUpgrades(s, g.gainsFrom(s))[0]?.name === 'Fair', 'a ring better than your weaker one is worth a mention');
 ok(gear.slotFor(s.equip, s.stash[0]) === 'ring2' && gear.slotFor({ ring: s.equip.ring2, ring2: s.equip.ring }, s.stash[0]) === 'ring' && gear.slotFor({ ring: s.equip.ring }, s.stash[0]) === 'ring2', 'equipping a ring goes on a bare finger, or over the weaker one');
-s.equip.ring2 = ring('Fine', 72, true); ok(!gear.stashUpgrades(s, g.gainsFrom(s)).length, "but not one that's worse than both");
+s.equip.ring2 = { ...s.stash[0], uid: 'fine', name: 'Fine', ilvl: 71 }; ok(!gear.stashUpgrades(s, g.gainsFrom(s)).length, "but not one that's no better than the weaker of them"); // the same rolls, so luck can't make it better
 // What counts as better follows what's on your bar: a sword's no good to someone who throws Magic Missiles.
 { const c = sv.newSave(); c.unlocked = c.active = ['mage']; c.xp.mage = g.classXpFor('mage', 40); c.totalXp = g.xpFor(40); g.G.save = c; g.barAbilities(c, g.computeStats(c));
   const put = (b, base, stats, o = {}) => ({ uid: base + Math.random(), base, slot: D.gear.bases[base].slot, rarity: 'rare', ilvl: 40, name: b, stats, affixes: [], ...o });

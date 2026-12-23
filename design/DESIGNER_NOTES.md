@@ -3470,3 +3470,19 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
   made the walls pointless. Martyr paid out on every hit, so a swarm made it stronger, and Judgment turned a heal into an attack that ignores plate and
   reaches anything in sight. The Mend talents stay as they were, since healing is the Priest's job.
 - It bites hardest a few levels under a dungeon's top. Before the Bastion it hardly shows. Numbers are in BALANCE_BASELINE.md.
+
+## The Showground (2026-12-23)
+
+- **The arena is a travelling show off the west road,** open after Thornwick Grove. The designer asked for "some kind of more active play type of content" with
+  "very specific mechanics sort of required", as "an alternate source, rather than idling a dungeon for a bunch of materials". The full design is in ARENA.md.
+- **One act per dungeon, and the boss is a tall story.** The ringmaster has heard what you did and tells it bigger, which is why his Goblin Chief is twelve feet
+  tall, and why nobody dies in there. Losing costs nothing.
+- **The floor tells you, and there's one trick to each.** Every trick uses the ring, so any class can do it. A stun, Root or Burning is a shortcut where it fits.
+- **Bosses are on guard until the trick works.** The first try had normal bosses with more Health, and strong builds ignored the trick. Now 40% gets
+  through on guard, 150 to 175% off balance, and one opening can't cost a boss more than about a fifth of its Health.
+- **No Auto, and no potions.** Mana comes from the crowd: get out of the way of something and you get a cheer.
+- **It fills while you idle and pays when you play.** A win empties an act's purse, and 30 floors in any dungeon fill it again. A full one is about a clear and a
+  half of that dungeon in supplies, and it never pays XP or gear, so the dungeons keep their job.
+- **It only tells you how once you've lost.** The clue's on the poster. The answer turns up after your first loss.
+- **The last act is an exam.** The Patron turns into four of the others, one after another, and each goes down the way it did before. No new rules at the end, only
+  whether you remember.

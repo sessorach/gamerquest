@@ -14,9 +14,9 @@
     "T___TT_______T_________,,___TT",
     "T____T_________________,___T_T",
     "TT_______________,,,,,,,_____T",
-    "TT_____________,,,_____,____TT",
-    "T______________,______,,_____T",
-    "T###_##__,,,,,,,___TT_,___TT_T",
+    "T______________,,,_____,____TT",
+    ",,,,,,,,,______,______,,_____T",
+    "T###_##_,,,,,,,,___TT_,___TT_T",
     "T_____#,,,_____,______,,,,,,,,",
     "T_____#,_______,,,,___,______T",
     "T___,,,,_________~~~__,,,,,,,T",
@@ -69,7 +69,24 @@
       "sprite": "px:ridge",
       "color": "#b0a080",
       "afterClear": "mine",
+      "unbuilt": "The road over the old ridge. There's nothing out there for you yet.",
       "blurb": "A goblin track comes down the hill here. Tobin's towers go on the old stone pads, and the goblins don't get past."
+    },
+    {
+      "id": "showground",
+      "name": "The Showground",
+      "x": 0,
+      "y": 9,
+      "exit": 3,
+      "sign": [1, 8],
+      "signLabel": [1, -1],
+      "w": 1,
+      "h": 1,
+      "sprite": "px:artent",
+      "color": "#d08070",
+      "afterClear": "grove",
+      "unbuilt": "The west road. Somebody's cleared the big field at the end of it and paced out a ring.",
+      "blurb": "Ambrose Pike's travelling show. He puts on what you did in the dungeons, only bigger, with you in it. You get whatever the crowd throws in."
     },
     {
       "id": "townhall",
@@ -609,8 +626,8 @@
       "fisher": true
     },
     {
-      "x": 4,
-      "y": 9,
+      "x": 5,
+      "y": 8,
       "sprite": "px:folk_pilgrim",
       "color": "#e8dca0",
       "name": "Pilgrim",

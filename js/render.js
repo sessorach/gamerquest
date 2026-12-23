@@ -7,8 +7,10 @@ import { G, DIRS, abilityPath, monAt, aimed, targetsFor, shotLine } from './game
 import { WALL, BUSH, WATER } from './map.js';
 import { ripe, potCount, cropOf } from './farm.js';
 import { fill as storeFill } from './factory.js';
+import { ringView, ringGround, ringMarks, ringBlast, ringNext } from './ringview.js';
 
-export const view = { ts: 32, ox: 0, oy: 0 };
+// ts: a tile's size in pixels. ox, oy: the camera. top: how much of the canvas the boss's card covers, at the Showground.
+export const view = { ts: 32, ox: 0, oy: 0, top: 0 };
 
 // ---- sprites ----
 
@@ -49,7 +51,7 @@ const MAGIC_SHOTS = new Set(['fire', 'magic', 'holy', 'vine', 'poison']);
 function fxSound(f, now) {
   const sfx = globalThis.GQ_SFX; if (!sfx) return;
   const name = f.flash === 'hit' ? (/!$/.test(f.text || '') ? 'crit' : 'hit') : f.flash === 'hurt' ? 'hurt'
-    : f.shot ? (MAGIC_SHOTS.has(f.shot) ? 'spell' : 'throw') : f.beam ? 'spell' : f.ring != null ? 'burst' : f.dying ? 'kill'
+    : f.blast ? 'slam' : f.crowd ? 'good' : f.shot ? (MAGIC_SHOTS.has(f.shot) ? 'spell' : 'throw') : f.beam ? 'spell' : f.ring != null ? 'burst' : f.dying ? 'kill'
     : f.text && f.color === '#7ee07a' ? 'heal' : null;
   if (name) sfx(name, Math.max(0, (f.t0 || now) - now));
 }
@@ -87,7 +89,7 @@ function tinted(cell, color) {
 }
 
 // A whole tile's worth of sprite, for terrain.
-function tileSprite(ctx, cell, color, px, py, ts) {
+export function tileSprite(ctx, cell, color, px, py, ts) {
   if (sheet.img && cell) ctx.drawImage(tinted(cell, color), px, py, ts, ts);
 }
 
@@ -184,7 +186,7 @@ function caveTile(ctx, m, i, x, y, px, py, ts, lit, wall) {
 const FX_MS = 900, FLASH_MS = 320;
 // Playback of a turn: projectiles fly at TILE_MS a tile (FLY_MIN..FLY_MAX), a lunge
 // connects at LUNGE_HIT, and each beat leaves BEAT_GAP before the next starts.
-const TILE_MS = 45, FLY_MIN = 120, FLY_MAX = 300, LUNGE_MS = 180, LUNGE_HIT = 90, BEAT_GAP = 110, RING_MS = 320, BEAM_MS = 260;
+const TILE_MS = 45, FLY_MIN = 120, FLY_MAX = 300, LUNGE_MS = 180, LUNGE_HIT = 90, BEAT_GAP = 110, RING_MS = 320, BEAM_MS = 260, BLAST_MS = 380, SLIDE_MS = 200;
 // anim.until: when the current turn's playback is done; input waits until then.
 export const anim = { until: 0 };
 const flyMs = f => Math.min(FLY_MAX, Math.max(FLY_MIN, TILE_MS * Math.hypot(f.to.x - f.from.x, f.to.y - f.from.y)));
@@ -198,24 +200,31 @@ function schedule(fx, now) {
   let t = Math.max(now, anim.until);
   for (const b of beats) {
     const inBeat = fresh.filter(f => (f.beat || 0) === b);
-    const fly = Math.max(0, ...inBeat.filter(f => f.shot).map(flyMs), ...inBeat.filter(f => f.lunge).map(() => LUNGE_HIT));
+    const fly = Math.max(0, ...inBeat.filter(f => f.shot).map(flyMs), ...inBeat.filter(f => f.lunge).map(() => LUNGE_HIT), ...inBeat.filter(f => f.slide).map(slideMs));
     const queued = new Map();
     for (const f of inBeat) {
-      if (f.shot || f.lunge || f.beam) { f.t0 = t; fxSound(f, now); continue; }
+      if (f.shot || f.lunge || f.beam || f.slide) { f.t0 = t; fxSound(f, now); continue; }
       // Texts on the same tile start a little apart, so they stack instead of overlapping.
       const n = (queued.get(f.who) ?? -1) + 1; queued.set(f.who, n);
       f.t0 = t + fly + (f.text ? 140 * n : 0);
       fxSound(f, now);
     }
-    const busy = inBeat.some(f => f.shot || f.lunge || f.beam || f.ring != null || f.flash);
+    const busy = inBeat.some(f => f.shot || f.lunge || f.beam || f.slide || f.blast || f.ring != null || f.flash);
     if (busy) t += fly + BEAT_GAP;
   }
   anim.until = t;
 }
-const lifeOf = f => f.dying ? 160 : f.shot ? flyMs(f) : f.lunge ? LUNGE_MS : f.ring != null ? RING_MS : f.beam ? BEAM_MS : FX_MS;
+const slideMs = f => f.ms || SLIDE_MS;
+const lifeOf = f => f.dying ? 160 : f.blast ? BLAST_MS : f.slide ? slideMs(f) : f.shot ? flyMs(f) : f.lunge ? LUNGE_MS : f.ring != null ? RING_MS : f.beam ? BEAM_MS : FX_MS;
 
-// How far a lunging attacker is leaning right now, in tiles.
+// How far from its tile something's drawn right now, in tiles: a lunging attacker leans, and a Showground boss that jumps or
+// charges slides from where it was ('slide': [[from x, y], [to x, y]], one after another if there are several).
 export function lungeOffset(r, who, now) {
+  if (who?.act || who?.slides) for (const f of r.fx) if (f.slide && f.who === who && (!f.t0 || now - f.t0 < slideMs(f))) {
+    const k = f.t0 && now > f.t0 ? (now - f.t0) / slideMs(f) : 0, [[x0, y0], [x1, y1]] = f.slide;
+    const len = Math.hypot(x1 - x0, y1 - y0) || 1, out = (f.bow || 0) * Math.sin(k * Math.PI); // swinging out sideways, so two of them can pass
+    return [x0 + (x1 - x0) * k + out * (y1 - y0) / len - who.x, y0 + (y1 - y0) * k - out * (x1 - x0) / len - who.y];
+  }
   for (const f of r.fx) if (f.lunge && f.who === who && f.t0 && now >= f.t0 && now - f.t0 < LUNGE_MS) {
     const k = 0.3 * Math.sin(Math.PI * (now - f.t0) / LUNGE_MS);
     return [f.lunge[0] * k, f.lunge[1] * k];
@@ -233,9 +242,10 @@ export function render(cv, aim, now = performance.now()) {
   ctx.imageSmoothingEnabled = false; // keep pixel art crisp
   // Show about 23x15 tiles on a wide screen, fewer on a narrow one so tiles stay tappable.
   const cols = W < 700 ? 11 : 23, rows = 15;
-  const ts = Math.max(16, Math.floor(Math.min(W / cols, H / rows)));
+  const act = m.ring && ringView(r, W, H, view.top); // the whole ring, always in the same place
+  const ts = act ? act.ts : Math.max(16, Math.floor(Math.min(W / cols, H / rows)));
   // Camera keeps the player centred; tile (x, y) is drawn at x*ts - ox.
-  const ox = r.p.x * ts + ts / 2 - W / 2, oy = r.p.y * ts + ts / 2 - H / 2;
+  const ox = act ? act.ox : r.p.x * ts + ts / 2 - W / 2, oy = act ? act.oy : r.p.y * ts + ts / 2 - H / 2;
   Object.assign(view, { ts, ox, oy });
   ctx.fillStyle = '#0b0908';
   ctx.fillRect(0, 0, W, H);
@@ -244,7 +254,8 @@ export function render(cv, aim, now = performance.now()) {
 
   const x0 = Math.max(0, Math.floor(ox / ts)), y0 = Math.max(0, Math.floor(oy / ts));
   const x1 = Math.min(m.w - 1, Math.ceil((ox + W) / ts)), y1 = Math.min(m.h - 1, Math.ceil((oy + H) / ts));
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+  if (act) ringGround(ctx, r, ts, ox, oy, W, H, now);
+  else for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
     const i = y * m.w + x;
     if (!r.seen[i]) continue;
     const lit = r.vis[i], wall = m.t[i] === WALL, px = x * ts - ox, py = y * ts - oy;
@@ -266,14 +277,17 @@ export function render(cv, aim, now = performance.now()) {
   };
   // A sprite standing on a tile: a shadow, a dark outline so it reads on any
   // ground, then the sprite in its colour. Falls back to a lettered disc.
-  const thing = (x, y, cell, color, ch, scale, ink = '#111') => {
-    if (!sheet.img || !cell) return glyph(x, y, ch, color, ink, scale * 0.48);
-    const n = Math.round(ts * scale), px = Math.round(x * ts - ox + (ts - n) / 2), py = Math.round(y * ts - oy + (ts - n) / 2);
+  // Anything bigger than a tile stands on its own tile and sticks up out of it. lean: tipped over, off balance.
+  const thing = (x, y, cell, color, ch, scale, ink = '#111', lean = 0) => {
+    if (!sheet.img || !cell) return glyph(x, y, ch, color, ink, Math.min(1, scale) * 0.48);
+    const n = Math.round(ts * scale), px = Math.round(x * ts - ox + (ts - n) / 2), py = Math.round(y * ts - oy + (scale > 1 ? ts - n : (ts - n) / 2));
+    if (lean) { const cx = px + n / 2, cy = py + n; ctx.save(); ctx.translate(cx, cy); ctx.rotate(lean); ctx.translate(-cx, -cy); }
     ctx.fillStyle = 'rgba(0,0,0,.35)';
     ctx.beginPath(); ctx.ellipse(px + n / 2, py + n * 0.92, n * 0.36, n * 0.1, 0, 0, 7); ctx.fill();
     const dark = tinted(cell, '#0b0908'), o = Math.max(1, Math.round(n / 24));
     for (const [dx, dy] of [[-o, 0], [o, 0], [0, -o], [0, o]]) ctx.drawImage(dark, px + dx, py + dy, n, n);
     ctx.drawImage(tinted(cell, color), px, py, n, n);
+    if (lean) ctx.restore();
   };
   const S = D.sprites;
   const seenAt = (x, y) => r.seen[y * m.w + x], visAt = (x, y) => r.vis[y * m.w + x];
@@ -288,6 +302,12 @@ export function render(cv, aim, now = performance.now()) {
   }
   if (r.ground) { const g = r.ground; ctx.fillStyle = 'rgba(255,230,120,.16)';
     ctx.fillRect((g.x - g.radius) * ts - ox, (g.y - g.radius) * ts - oy, (2 * g.radius + 1) * ts, (2 * g.radius + 1) * ts); }
+  if (r.warn?.length) ringMarks(ctx, r, ts, ox, oy);
+  if (act) {
+    const prop = D.arena.props[D.arena.acts[r.arena.as || r.arena.id].prop];
+    if (prop) for (const [x, y] of m.props) thing(x, y, prop[0], prop[1], '#', 1);
+    for (const f of r.arena.fallen) thing(f.x, f.y, S.corpse, '#b8b4a0', '%', 0.6);
+  }
   // The Necromancer's corpses (fading as they run out) and the Ranger's traps.
   for (const c of r.corpses || []) if (visAt(c.x, c.y)) { ctx.globalAlpha = Math.min(1, 0.35 + c.turns / 10); thing(c.x, c.y, S.corpse, '#b8b4a0', '%', 0.6); ctx.globalAlpha = 1; }
   for (const t of r.traps || []) if (seenAt(t.x, t.y)) thing(t.x, t.y, S.trap, '#5cc8c0', '^', 0.55);
@@ -312,6 +332,8 @@ export function render(cv, aim, now = performance.now()) {
     thing(f.who.x, f.who.y, S.monsters[f.who.id], f.who.def.color, f.who.def.glyph, f.who.def.boss ? 1 : 0.8);
     ctx.globalAlpha = 1;
   }
+  // Showground company that only takes up room: hoods on the move, a line of knights.
+  for (const e of r.extras || []) if (!e.off) { const [lx, ly] = lungeOffset(r, e, now); thing(e.x + lx, e.y + ly, e.cell, e.color, '?', 0.95); }
   for (const mo of r.monsters) {
     if (!visAt(mo.x, mo.y)) continue;
     const [lx, ly] = lungeOffset(r, mo, now);
@@ -320,7 +342,8 @@ export function render(cv, aim, now = performance.now()) {
       const cx = (mo.x + lx) * ts - ox + ts / 2, cy = (mo.y + ly) * ts - oy + ts / 2;
       ctx.strokeStyle = '#ffcf4a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy + ts * 0.34, ts * 0.4, ts * 0.13, 0, 0, 7); ctx.stroke();
     }
-    thing(mo.x + lx, mo.y + ly, S.monsters[mo.id], mo.def.color, mo.def.glyph, mo.def.boss ? 1 : mo.elite ? 0.92 : 0.8);
+    if (mo.act && !mo.open && !mo.cell) { ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect((mo.x + lx) * ts - ox + 2, (mo.y + ly) * ts - oy + 2, ts - 4, ts - 4); } // which tile a big one's really on
+    thing(mo.x + lx, mo.y + ly, mo.cell || S.monsters[mo.id], mo.def.color, mo.def.glyph || mo.def.name[0], mo.cell ? 0.95 : mo.size || (mo.def.boss ? 1 : mo.elite ? 0.92 : 0.8), '#111', mo.open ? 0.28 : 0);
     // Treasure Sense: a monster carrying gear glints.
     if (r.sense && mo.carry?.some(it => it.gear) && Math.floor(now / 400) % 3 === 0) {
       ctx.fillStyle = '#ffe680'; const gx = (mo.x + lx) * ts - ox + ts * 0.82, gy = (mo.y + ly) * ts - oy + ts * 0.18, k = ts * 0.09;
@@ -328,7 +351,7 @@ export function render(cv, aim, now = performance.now()) {
       ctx.lineTo(gx, gy + 2 * k); ctx.lineTo(gx - k / 2, gy + k / 2); ctx.lineTo(gx - 2 * k, gy); ctx.lineTo(gx - k / 2, gy - k / 2); ctx.fill();
     }
 
-    if (mo.hp < mo.def.hp) {
+    if (mo.hp < mo.def.hp && !mo.act) { // a Showground boss has its card
       const px = mo.x * ts - ox + ts * 0.15, py = mo.y * ts - oy + 2;
       ctx.fillStyle = '#300'; ctx.fillRect(px, py, ts * 0.7, 4);
       ctx.fillStyle = '#e04848'; ctx.fillRect(px, py, ts * 0.7 * mo.hp / mo.def.hp, 4);
@@ -373,6 +396,7 @@ export function render(cv, aim, now = performance.now()) {
   const [plx, ply] = lungeOffset(r, null, now);
   thing(r.p.x + plx, r.p.y + ply, playerCell(), '#4fe3c1', '@', 0.84, '#04121f'); // teal: no item or monster uses it
 
+  if (act) { const [lx, ly] = lungeOffset(r, r.arena.boss, now); ringNext(ctx, r, r.arena.boss.x + lx, r.arena.boss.y + ly, ts, ox, oy, W, view.top); }
   if (aim) drawAim(ctx, aim, ts, ox, oy);
   const busy = drawFx(ctx, r, ts, ox, oy, W, H, now);
   // Quest markers: someone with a job for you, or waiting on what you've found.
@@ -851,7 +875,8 @@ function drawFx(ctx, r, ts, ox, oy, W, H, now) {
       ctx.restore();
       continue;
     }
-    if (f.lunge || f.dying) continue; // drawn with the attacker / the monsters
+    if (f.lunge || f.slide || f.dying) continue; // drawn with the attacker / the monsters
+    if (f.blast) { ringBlast(ctx, f, age / BLAST_MS, r.map.w, ts, ox, oy); continue; }
     if (f.ring != null) { // a ring spreading out to cover the area
       const k = age / RING_MS, [cx, cy] = tile(f.at);
       ctx.globalAlpha = 1 - k; ctx.strokeStyle = f.color; ctx.lineWidth = Math.max(2, ts * 0.08);

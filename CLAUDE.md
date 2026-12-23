@@ -31,8 +31,11 @@ decision record; my habits go here.
     `js/farm.js` crops, crab pots and Tobin's gadgets, `js/blueprints.js` field plans and the Output tab.
   - `js/mayor.js` business, opinions and the deputy; `js/board.js` the notice board; `js/settlers.js` dossiers and residents.
   - `js/cooking.js` meals and Hilde's orders; `js/fishing.js`; `js/museum.js` wings and bundles; `js/pets.js`; `js/ridge.js` the tower defense.
+  - The Showground (design/ARENA.md), short boss fights played by hand: `js/arena.js` the rules and each act's script (hooks called from `game.js`: actMarks, actTurn, actHurt...), words and
+    numbers in `data/arena.json`, `js/ringview.js` how the ring is drawn, `js/arenaui.js` its pages, `tools/arena.mjs` bots that check whether the trick matters.
   - `js/rooms.js` walk-in rooms; `js/auto.js` Auto and Idle decisions (`bossIsYours`: Idle stops at the last boss until you've beaten it once); `js/smith.js` gambling; `js/gold.js` + `data/gold.json` big gold purchases (Trader's cart and crates, commissions, feast, statue, upstairs).
 - `tools/walls.mjs`: which of ten kinds of build get through each late dungeon on Idle, and what a clear pays. Run it after touching late monsters or classes, and again with `FIRST=priest`. `tools/idlerun.mjs` is the run itself, shared with replay.
+- `tools/arena.mjs`: sends the same ten builds into the Showground's acts, standing there, dodging, knowing the trick or thinking ahead (`HOW=look`). `SHOW=1` prints a fight turn by turn.
 - `tools/replay.mjs`: replays a dungeon from any save, many times (Biscuit's saves are in `tools/petgamer/playthroughs/*/saves`).
 - `tests/`: `tests/run.sh` runs everything (unit tests in `tests/unit/*.mjs`, then browser tests in
   `tests/browser/*.cjs` on a local server at port 8123, two at a time, failures retried once alone).

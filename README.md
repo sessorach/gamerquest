@@ -177,6 +177,7 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The Showground is open, off the west road,** once you've cleared Thornwick Grove. It's a travelling show that puts on the dungeon bosses, only bigger, and you fight them by hand: short fights where the floor shows you what's coming and there's a trick to each one. There's one for every dungeon. Losing costs nothing, and a win pays that dungeon's supplies. The design is in [ARENA.md](design/ARENA.md).
 - **Biscuit has a book of his own:** [everything he knows](tools/petgamer/BISCUIT.md), from every game he's played, with pages he writes himself. He reads it before he plays, or doesn't, if we want to see the game through fresh eyes.
 - **The Priest doesn't carry everything on its own.** Martyr gives you Guard once a turn now, not on every hit, and Judgment does half of what you healed as damage. Healing is as good as ever, but a late dungeon still wants a plan.
 - **You tell the smith what kind of piece to make,** as well as the bonus. It starts on the kind you've got equipped, so a build with a shield doesn't end up with a two-handed axe.

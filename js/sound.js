@@ -20,6 +20,7 @@ const CLIPS = {
   good: n('confirmation_00', [1, 2, 3]),
   chime: ['confirmation_004'],
   fall: ['impactBell_heavy_000'],
+  slam: n('impactWood_medium_00', [0, 1]),
   doorIn: ['doorOpen_1'],
   doorOut: ['doorClose_1'],
   donate: ['bookPlace1'],
@@ -31,7 +32,7 @@ const CLIPS = {
 };
 // How loud each one sits next to the others, before the volume setting.
 const MIX = { hit: 0.5, crit: 0.7, hurt: 0.55, kill: 0.45, throw: 0.4, spell: 0.35, burst: 0.4, heal: 0.4, loot: 0.6, coins: 0.6, stairs: 0.5,
-  level: 0.7, good: 0.5, chime: 0.7, fall: 0.6, doorIn: 0.5, doorOut: 0.5, donate: 0.6, build: 0.6, takeDown: 0.5, bite: 0.5, catch: 0.55, error: 0.4 };
+  level: 0.7, good: 0.5, chime: 0.7, fall: 0.6, slam: 0.6, doorIn: 0.5, doorOut: 0.5, donate: 0.6, build: 0.6, takeDown: 0.5, bite: 0.5, catch: 0.55, error: 0.4 };
 const ON = 0.4; // one comfortable level: the setting is just on or off
 
 let ctx = null, gain = null, volume = ON;

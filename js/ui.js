@@ -52,9 +52,11 @@ import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgM
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
 import { straightPath } from './path.js';
 import { autoChoice, autoStep, autoList, enemyInSight } from './auto.js';
+import { esc } from './html.js';
+import { startAct, leaveAct } from './arena.js';
+import { showgroundHtml, firstAct, actCard, actOver } from './arenaui.js';
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 let targeting = null, aimAt = null, hoverDir = null, walking = null, raf = 0, lastHp = null;
 
 const KEYS = {
@@ -98,7 +100,7 @@ function showTown(note = '', spawn = null) {
 }
 
 function drawTown() {
-  $('game').classList.remove('run');
+  $('game').classList.remove('run', 'act');
   if (G.town?.room) refreshRoom(G.town);
   const s = G.save, t = G.town, L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
   checkSupplyQuests(s);
@@ -108,7 +110,7 @@ function drawTown() {
     ${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend at the Training hall</span>` : ''}
     <span class="hlinks">${canBuild() && !t.room ? `<button class="menubtn ${t.build ? 'on' : ''} ${s.seen?.build ? '' : 'nudge'}" id="tobuild">${t.build ? 'Done building' : 'Build'}${touchy ? '' : ' <kbd>B</kbd>'}</button>` : ''}<button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button><button class="link toslots" id="toslots">Save slots</button></span></div>`;
   $('bar').innerHTML = t.build ? buildBarHtml() : t.room ? `<p class="hint">${t.room === 'museum' ? 'Walk into a case to see what goes there, or to donate. Ottilie has the full list.' : 'Walk into something to use it.'} The door's at the bottom${touchy ? '' : ', or press Esc to go out'}.</p>`
-    : `<p class="hint">${nextUp(G.save) ? `<b>Next:</b> ${esc(nextUp(G.save))} · ` : ''}Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town${placeBuilt(D.town.places.find(q => q.id === 'ridge') || {}, G.save) ? ', and the Old Ridge is off the east road' : ''}.</p>`;
+    : `<p class="hint">${nextUp(G.save) ? `<b>Next:</b> ${esc(nextUp(G.save))} · ` : ''}Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town${placeBuilt(D.town.places.find(q => q.id === 'ridge') || {}, G.save) ? ', and the Old Ridge is off the east road' : ''}.${placeBuilt(placeOf('showground'), G.save) ? ' The Showground is out west.' : ''}</p>`;
   $('bar').classList.toggle('building', !!t.build);
   $('game').classList.toggle('bmode', !!t.build);
   // Build mode: the panel sits across the top of the map at a fixed height, and the map
@@ -384,6 +386,7 @@ const NEWS = [
   ['museum', s => placeBuilt(placeOf('museum'), s), 'The museum', 'Ottilie wants one of everything. Full wings and bundles pay out.'],
   ['pethouse', s => placeBuilt(placeOf('pethouse'), s), 'The pet house', 'Strays from the dungeons can follow you home now. Keep them happy for a small bonus.'],
   ['ridge', s => placeBuilt(placeOf('ridge'), s), 'The Old Ridge', 'Goblins on the ridge, off the east road. Hold it with towers for supplies, even while you\'re away.'],
+  ['showground', s => placeBuilt(placeOf('showground'), s), 'The Showground', 'A travelling show has set up off the west road. Short boss fights you play by hand, for supplies and gold.'],
   ['trader', s => traderOpen(s), 'The Trader\'s cart', 'The Trader by the east road has a named item for sale, and crates of supplies. She changes the item every few trips.'],
   ['statue', s => placeBuilt(placeOf('statue'), s), 'The empty plinth', 'The council thinks you\'ve earned the plinth in the square. You\'d be paying for the statue, of course.'],
   ['chorewheel', s => s.upgrades?.includes('chorewheel'), 'The Switchboard', 'Every gadget Tobin makes is switched and set from the lever wall in your cottage.'],
@@ -481,7 +484,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, pethouse: petHouseHtml, trader: traderHtml, statue: statueHtml, upstairs: upstairsHtml, plot: plotHtml, chores: choresHtml, works: worksHtml, bin: binHtml, cart: cartHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, showground: () => showgroundHtml(G.save, actPick ||= firstAct(G.save)), pethouse: petHouseHtml, trader: traderHtml, statue: statueHtml, upstairs: upstairsHtml, plot: plotHtml, chores: choresHtml, works: worksHtml, bin: binHtml, cart: cartHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) && !p.only ? 'page' : '';
@@ -1397,6 +1400,10 @@ function guideHtml() {
       `Once you've cleared Greyvein Mine, the Old Ridge opens on the east edge of town. Goblins come down a track, and you stop them with towers on the stone pads. Towers are bought once with dungeon supplies and kept for good, and every copy costs the same. You upgrade each copy on its own, and each level costs more. Goblins come in kinds (armoured, sneaky, flying, healing), so later maps need a mix of towers. The Fast button speeds a fight up.`,
       `There are four maps, with room for 6, 10, 15 and 20 towers, and each has forty levels: ten open with each dungeon you clear further on, and each map has its own ten raids: armour, sneaks, flyers, healers, a stampede packed nose to tail, a level with fewer pads to use, one where only a few can get through. You hold them in order, and only the tenth pays the new supply, so you can't stumble into it with one lucky layout. Higher levels and need towers upgraded with supplies from much later dungeons. Losing costs nothing, and every wave you survive pays a little. Holding a level, and holding it with nothing through, each pay a bonus the first time. Each map's last level ends with a boss (marked ☠) that only certain towers can deal with, and letting it through loses the fight. Tobin's Ridge horn, a gadget for your switchboard, sends a lookout to hold one map at your best level for you, paying out every 10 floors you clear.`,
       `Every kind of tower has two paths, such as the archer's Longbow (more reach, a little slower) or Volley (two arrows a shot, each weaker). Each copy can take one path or stay plain, and you can switch it for free any time you're not in a fight: on the Towers tab, or under each tower while you're placing them. Paths are trades, so the right one depends on the level.`], !!globalThis.GQ_UNLOCK_ALL || g.clears?.mine > 0)
+    + sec('The Showground', [
+      `Once you've cleared ${esc(D.dungeons[D.arena.opens].name)}, a travelling show sets up off the west road. It has an act for each dungeon you've cleared: the boss from the bottom of it, only bigger, one short fight at a time. You play them by hand, with no Auto, potions or scrolls. You start with full Health and mana, and losing costs nothing.`,
+      `Anything big gets marked on the floor first. Amber means you've got a turn to spare, and red means it goes off after your next move, so get off it. Dodge chance won't save you there, though Guard and armor help. What's coming next is written over the boss's head. Each boss is on guard, so most of what you do doesn't get through, until you work out how to throw them off balance. If you lose, ${esc(D.arena.who)} tells you how he'd do it.`,
+      `Getting out of the way in time gets you a cheer: some mana, a little Health, and it counts as a kill for anything that recharges on kills. A win pays that dungeon's supplies and some gold, double the first time. That empties the purse, and it fills back up over your next ${D.arena.purse.floors} floors in any dungeon. Once you're ${D.arena.purse.tallFrom} levels past an act you've won, you can ask for the tall story: the same act above your level, for double.`], !!globalThis.GQ_UNLOCK_ALL || g.clears?.[D.arena.opens] > 0)
     + sec('Being mayor', [
       `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
       `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is drawn at random, but what's going on in town tips the draw: people who are sore with you make more trouble, a glum town brings town-wide business, a full purse brings people asking for money, and a pile of any supply brings people who've heard you have it. The clerk says why each piece turned up. Business comes round again, and some choices come back later as follow-ups (the town hall marks which, and lists what's brewing), and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
@@ -1564,7 +1571,7 @@ function jobsHtml(d) {
 // Your build along the top (Adventurer plus three slots), then three tabs:
 // Classes (the ones you have, and the picked one's card), Ability bar, and
 // Talents and builds (the picked class's tree and your saved builds).
-const PAGES = new Set(['hall', 'home', 'board', 'market', 'guild', 'carpenter', 'museum', 'ridge']);
+const PAGES = new Set(['hall', 'home', 'board', 'market', 'guild', 'carpenter', 'museum', 'ridge', 'showground']);
 let hallSel = null, hallTab = 'classes';
 const canSpendIn = (s, id, total) => D.talents.trees[id] && treeIds(s).includes(id) && tiersOf(id).some(t => t.some(x => !x.milestone && canAdd(s, id, x.id, total)));
 
@@ -2110,6 +2117,8 @@ $('modal').addEventListener('click', e => {
   if (!b) return;
   if (b.id === 'closeplace') { closePlace(); return; }
   if (b.dataset.enter) { place = null; $('modal').hidden = true; enterDungeon(b.dataset.enter); return; }
+  if (b.dataset.poster) { actPick = b.dataset.poster; renderPlace(); return; }
+  if (b.dataset.act) { place = null; $('modal').hidden = true; enterAct(b.dataset.act, !!b.dataset.tall); return; }
   if (b.dataset.handall) {
     const { n, paid, ups } = cashAll();
     sfx('coins'); refresh(esc([`${n} job${n > 1 ? 's' : ''} stamped DONE. ${paid ? `That's ${paid}.` : ''}`, ...ups].join(' ')));
@@ -2377,6 +2386,24 @@ function enterDungeon(id) {
   paint();
 }
 
+// The Showground: an act starts and ends with the same wipe, and you come out where you went in.
+let actPick = null, actFrom = null; // the poster you're looking at, and where in town you were standing
+function enterAct(id, tall = false) {
+  if (G.town) actFrom = { ...G.town.p };
+  const go = () => { startAct(id, { tall }); showRun(); };
+  autoStop(); walking = null;
+  if (calm()) { go(); return; }
+  startWipe('diamond', 'out', () => { go(); startWipe('diamond', 'in'); paint(); });
+  paint();
+}
+function showActEnd(kind) {
+  if (kind === 'left') { backToShow(); return; }
+  $('modal').className = '';
+  $('modal').innerHTML = actOver(kind);
+  $('modal').hidden = false; $('modal').querySelector('button').focus();
+}
+function backToShow() { $('modal').hidden = true; showTown('', actFrom); openPlace(placeOf('showground')); }
+
 function showRun() {
   lastHp = null; targeting = null; walking = null; place = null;
   $('title').hidden = true;
@@ -2428,33 +2455,34 @@ function gearTip() {
 function draw() {
   const r = G.run;
   if (!r) { if (G.town) drawTown(); return; }
-  const st = G.stats;
+  const st = G.stats, act = !!r.arena;
+  $('game').classList.toggle('act', act);
   $('hud').innerHTML = `
     <div class="hleft"><div class="hstat">${r.regen ? `<span class="status regen">Renew ${r.regen.turns}</span>` : ''}${r.brace ? `<span class="status ward">Brace ${r.brace.turns}</span>` : ''}${r.blood ? `<span class="status blood">Bloodlust ${r.blood.turns}</span>` : ''}${r.thorns ? `<span class="status regen">Thornskin ${r.thorns.turns - 1}</span>` : ''}${statusMore(r)}${(r.allies || []).map(al => `<span class="status regen">${esc(al.name)} ${al.hp}/${al.max}${al.turns != null ? ` · ${al.turns}` : ''}</span>`).join('')}</div><span class="gslot">${r.ward ? `<span class="status ward">Guard ${r.ward}</span>` : ''}</span></div>
     <div class="hmid"><div class="meter hp"><i style="width:${100 * r.hp / st.maxHp}%"></i><span>Health ${r.hp} / ${st.maxHp}</span></div>
     <div class="meter mp"><i style="width:${100 * r.mana / st.maxMana}%"></i><span>Mana ${Math.floor(r.mana)} / ${st.maxMana}</span></div>
     <div class="xpbars" data-xptip="1" tabindex="0" aria-label="XP for each class">${classList(G.save).map(id => { const p = xpProg(id); return `<span class="${maxCls(p).trim()}" style="--tint:${esc(D.classes[id].color)}"><i style="width:${100 * p.frac}%"></i></span>`; }).join('')}</div></div>
-    <div class="facts"><span>${esc(r.dungeon.name)}${(r.modes || []).map(k => ` <b style="color:${esc(D.museum.challenges[k].color)}">${esc(D.museum.challenges[k].name)}</b>`).join('')} · floor ${r.floor + 1} / ${r.dungeon.floors.length}</span>
+    <div class="facts"><span>${esc(r.dungeon.name)}${act ? '' : `${(r.modes || []).map(k => ` <b style="color:${esc(D.museum.challenges[k].color)}">${esc(D.museum.challenges[k].name)}</b>`).join('')} · floor ${r.floor + 1} / ${r.dungeon.floors.length}`}</span>
       <button class="menubtn" id="tosettings">Menu${touchy ? '' : ' <kbd>O</kbd>'}</button></div>`;
   if (xpTipOn) showTip($('hud').querySelector('[data-xptip]')); // keep an open XP tip up to date
   // Enter's slot is always on the bar, lit up when there's something here to use.
   const here = o => o && r.p.x === o.x && r.p.y === o.y;
   const use = here(r.portal) ? 'Go home' : here(r.stairs) ? 'Descend' : here(r.shrine) || here(r.altar) ? 'Pray' : '';
   const bar = abilities(), last = bar.findLastIndex(Boolean);
-  $('bar').innerHTML = autoRow() + bar.slice(0, last + 1).map((a, i) => {
+  $('bar').innerHTML = (act ? '' : autoRow()) + bar.slice(0, last + 1).map((a, i) => {
     if (!a) return `<span class="ab gap"><kbd>${i + 1}</kbd></span>`;
     const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = !affordable(a);
     // The Esotericist: an ability used lately gives no Fresh Mind mana, so it's marked stale.
     const stale = st.freshMind && a.mana > 0 && !a.locked && !isFresh(a);
     return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${stale ? 'stale' : ''} ${targeting === a || (a.toggle && r[a.toggle]) ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"${stale ? ' title="Used lately: no Fresh Mind mana"' : ''}
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
-      <small>${runSub(a)}</small>${onceLeft(a) <= 0 ? '<em title="Back on the next floor">0</em>' : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="Kills until it's ready again">${kc} kill${kc > 1 ? 's' : ''}</em>` : ''}</button>`;
-  }).join('') + Object.entries(D.items.consumables).map(([id, c]) => `
+      <small>${act && cd > 0 && r.arena.sealed === a.id ? 'Locked' : runSub(a)}</small>${onceLeft(a) <= 0 ? '<em title="Back on the next floor">0</em>' : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="Kills until it's ready again">${kc} kill${kc > 1 ? 's' : ''}</em>` : ''}</button>`;
+  }).join('') + (act ? '<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button><button class="ab item" data-leave="1"><b>Walk out</b></button>' : Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found, as long as no enemies are in sight."' : 'title="Drinking doesn\'t take a turn."'}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item ${gearTip() ? 'nudge' : ''}" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
     `<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button>` +
-    `<button class="ab ${use ? 'go' : 'item idle'}" data-go="1" ${use ? '' : 'disabled title="Nothing here to use. Stand on the stairs, the way home or a shrine."'}><kbd>Enter</kbd><b>${use || 'Use'}</b></button>`;
+    `<button class="ab ${use ? 'go' : 'item idle'}" data-go="1" ${use ? '' : 'disabled title="Nothing here to use. Stand on the stairs, the way home or a shrine."'}><kbd>Enter</kbd><b>${use || 'Use'}</b></button>`);
   const key = targeting && abilities().indexOf(targeting) + 1;
   $('prompt').textContent = !targeting ? '' : aimed(targeting)
     ? `${targeting.name}: ${touchy ? 'tap an enemy to aim at it' : `click an enemy, or press ${key ? `${key} or ` : ''}Enter for the marked one (Tab for the next)`}. Esc to cancel.`
@@ -2468,8 +2496,9 @@ function draw() {
   if (mapOn) drawMinimap($('mini'), r);
   $('logbtn').innerHTML = `Log ${logOn ? '▾' : '▸'}${k('L')}`; $('logbtn').setAttribute('aria-expanded', logOn);
   $('logbox').classList.toggle('shut', !logOn);
-  $('log').innerHTML = logOn ? r.log.slice(-6).map(l => `<div class="${l.cls}">${esc(l.msg)}</div>`).join('') : '';
-  const tr = trackHtml();
+  if (act) { $('actcard').innerHTML = actCard(); view.top = $('actcard').offsetHeight + 8; } else view.top = 0;
+  $('log').innerHTML = logOn || act ? r.log.slice(act ? ($('cv').clientHeight - view.top - 11 * view.ts) / 2 + view.ts < 60 ? -1 : -2 : -6).map(l => `<div class="${l.cls}">${esc(l.msg)}</div>`).join('') : '';
+  const tr = act ? '' : trackHtml();
   $('track').innerHTML = tr; $('track').hidden = !tr;
   if (lastHp !== null && r.hp < lastHp) { const m = $('hud').querySelector('.hp'); m.classList.add('hurt'); }
   lastHp = r.hp;
@@ -2623,6 +2652,7 @@ document.addEventListener('keydown', e => {
   }
   if (!G.run || G.run.over) return;
   if (!$('modal').hidden) { if (e.code === 'Escape' || e.code === 'KeyB') { e.preventDefault(); closeBag(); } return; }
+  if (G.run.arena && /^Key[FBNJL]$/.test(e.code)) return; // no Auto, no bag, no panels in the ring
   if (e.code === 'KeyF') { e.preventDefault(); if (!e.repeat && !targeting && opt('auto') !== 'off') idling() ? autoToggle() : autoStart(); return; }
   if (autoOn && idling() && !/^(Shift|Control|Alt|Meta)/.test(e.code)) { autoStop(); e.preventDefault(); return; } // any key stops Idle
   walking = null;
@@ -2662,6 +2692,7 @@ $('bar').addEventListener('click', e => {
   if (b.dataset.ab) pickAbility(+b.dataset.ab);
   else if (b.dataset.item) act(() => usePotion(b.dataset.item));
   else if (b.dataset.wait) act(wait);
+  else if (b.dataset.leave) { leaveAct(); return; }
   else if (b.dataset.bag) { openBag(); return; }
   else if (b.dataset.map) toggleMap();
   else if (b.dataset.go) act(interact);
@@ -2701,6 +2732,7 @@ $('cv').addEventListener('click', e => {
     return;
   }
   const path = findPath(tx, ty);
+  if (path && r.arena) { direction([path[0][0] - r.p.x, path[0][1] - r.p.y]); return; } // one step at a time: the floor changes under you
   if (path) { walking = path; walkStep(); }
 });
 
@@ -3259,6 +3291,12 @@ let away = null;
 let repeatNext = false, repeatRuns = 0, repeatTimer = 0, repeatStart = false, repeatFalls = 0;
 function repeatStop() { clearTimeout(repeatTimer); repeatNext = false; repeatRuns = 0; repeatFalls = 0; away = null; }
 G.onEnd = kind => {
+  if (G.run.arena) { // an act's over
+    if (kind !== 'left') sfx(kind === 'death' ? 'fall' : 'chime');
+    draw();
+    setTimeout(() => { if (calm()) { showActEnd(kind); return; } startWipe('diamond', 'out', () => showActEnd(kind)); paint(); }, kind === 'left' ? 0 : Math.max(0, anim.until - performance.now()) + 350);
+    return;
+  }
   const idleRun = autoOn && idling();
   // A chime when a run ends; on Idle it's the one sound, unless you've asked for all or none.
   if (!idleRun || settings.idleSound !== 'none') sfx(kind === 'death' ? 'fall' : 'chime');
@@ -3337,6 +3375,8 @@ function showEnd(kind) {
   repeatTimer = setTimeout(tick, 1000);
 };
 $('modal').addEventListener('click', e => {
+  if (e.target.id === 'showback') { backToShow(); return; }
+  if (e.target.dataset?.again) { $('modal').hidden = true; enterAct(G.run.arena.id, G.run.arena.tall); return; }
   if (e.target.id === 'home') { repeatStop(); $('modal').hidden = true; showTown('', homeSpawn); }
   // The button and the line stay where they are, so nothing on the card moves.
   if (e.target.id === 'repeaton') { settings.repeat = 'on'; writeSettings(settings); e.target.disabled = true; e.target.textContent = 'Repeat is on'; const h = $('rpthint'); h.style.minHeight = `${h.offsetHeight}px`; h.textContent = 'Your next Idle run keeps going after each clear. Turn it off by the Auto button.'; $('home').focus(); return; }
@@ -3820,7 +3860,7 @@ function ridgeHtml() {
 // For the test bot and debugging in the console.
 // For tests: open one of the cottage's panels as its furniture would.
 const openCottage = only => openPlace({ ...D.town.places.find(p => p.id === 'home'), name: COTTAGE_PANELS[only], blurb: '', only });
-window.GQ = { G, log, openPlace, useBuilding, openCottage, enterDungeon: enterNow, view, drawTown, showTown };
+window.GQ = { G, log, openPlace, useBuilding, openCottage, enterDungeon: enterNow, enterAct, view, drawTown, showTown };
 
 // With the travel journal, closing or hiding the tab saves the run where it stands.
 addEventListener('pagehide', () => saveRun());

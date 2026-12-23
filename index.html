@@ -75,6 +75,13 @@ kbd { font: 11px/1 ui-monospace, monospace; background: #0004; border: 1px solid
 #game.run #logbox { left: auto; bottom: auto; right: 10px; top: 10px; width: min(400px, 46%); background: rgba(11,9,8,.78); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px 6px; }
 #game.run #logbtn { display: block; pointer-events: auto; }
 #game.run #log { font-size: 13px; } #logbox.shut, #minibox.shut { width: auto; padding-bottom: 4px; }
+/* An act at the Showground: the boss's card over the ring, and the last couple of things that happened under it. No panels. */
+#actcard { display: none; } #game.act #side, #game.act #logbtn { display: none; }
+#game.act #actcard { display: block; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 12px)); height: 78px; overflow: hidden; background: rgba(11,9,8,.9); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; pointer-events: none; }
+.acttop { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; } .acttop b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .acttop span { flex: none; }
+.meter.bosshp { width: 100%; height: 18px; margin: 3px 0 2px; } .meter.bosshp i { background: #a8452f; } .meter.bosshp.open i { background: #d8a020; } .meter.bosshp span { line-height: 18px; font-size: 12px; }
+#actcard p { margin: 0; line-height: 1.3; color: var(--muted); } #actcard p.open { color: #ffe680; font-weight: 600; }
+#game.run.act #logbox { top: auto; bottom: 6px; right: auto; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 12px); background: rgba(11,9,8,.72); padding: 3px 10px; text-align: center; } #game.act #log:empty { display: none; }
 #minibox { background: rgba(11,9,8,.82); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px 6px; }
 #mini { display: block; margin-top: 4px; image-rendering: pixelated; }
 .panelbtn { background: none; border: 0; padding: 0 2px; font-size: 12px; font-weight: 600; color: var(--amber); } .panelbtn kbd { font-size: 10px; }
@@ -341,6 +348,14 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
 .settings.guide h3 { margin: 14px 0 4px; } .guidetext p { margin: 0 0 8px; line-height: 1.5; }
 /* A note after something you did floats at the bottom of the page and fades, so nothing moves. */
 .card.place { position: relative; }
+/* The Showground's page: the posters, then whichever act you've picked. */
+.actbox { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; background: #1c1712; max-width: 900px; margin: 12px 0; } .actbox p { margin: 7px 0; }
+.acthead { display: flex; gap: 14px; align-items: center; height: 56px; } .acthead img, .poster img { image-rendering: pixelated; flex: none; } #modal .acthead h3 { margin: 0; font-size: 19px; line-height: 1.2; } .patter { font-style: italic; color: #d9c79a; }
+.clue { border-left: 2px solid #6b5a35; padding-left: 9px; color: #d9bd7e; } .actgo { margin: 10px 0; flex-wrap: nowrap; } .gold { color: var(--amber); }
+.posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; max-width: 900px; margin: 12px 0; }
+.poster { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; background: #211a12; height: 92px; overflow: hidden; } .poster b { font-size: 12.5px; line-height: 1.1; } .poster small { color: var(--muted); font-size: 11.5px; line-height: 1.1; }
+.poster.on { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); } .poster.shut { justify-content: center; }
+@media (max-width: 600px) { .posters { grid-template-columns: repeat(4, 1fr); gap: 6px; } .actbox { padding: 10px 12px; } }
 .note.toast { position: sticky; bottom: 12px; margin: 12px auto 0; max-width: 640px; z-index: 5; box-shadow: 0 6px 24px #000c; animation: toast 7s ease-out forwards; pointer-events: none; }
 .note.toast:has(.long) { animation-duration: 14s; }
 @keyframes toast { 0% { opacity: 0; transform: translateY(8px); } 6% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; } }
@@ -378,7 +393,7 @@ ul.wornlist { list-style: none; padding: 0; margin: 4px 0; columns: 2; font-size
   <main id="stage"><canvas id="cv" tabindex="0" aria-label="Dungeon map"></canvas>
     <div id="side"><div id="minibox"><button class="panelbtn" id="mapbtn" aria-expanded="true">Map</button><canvas id="mini" aria-label="Minimap"></canvas></div><div id="track" hidden></div></div>
     <div id="logbox"><button class="panelbtn" id="logbtn" aria-expanded="true">Log</button><div id="log"></div></div>
-    <div id="prompt" hidden></div><div id="banner" hidden></div></main>
+    <div id="actcard"></div><div id="prompt" hidden></div><div id="banner" hidden></div></main>
   <footer id="bar"></footer>
 </section>
 <div id="modal" hidden></div>
