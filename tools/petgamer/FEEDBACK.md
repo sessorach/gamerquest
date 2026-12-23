@@ -30,6 +30,44 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
 
+## The Delve
+
+Four games at once on the first version (levels 53, 73, 89 and 100, 44 trips, 19 sets of classes), every remark in [playthroughs/delve](playthroughs/delve/remarks).
+
+| What he said | Verdict | What came of it |
+|---|---|---|
+| "I wanted one rare or unique past 100 that made me change something." "Something only the well gives" | Fix, done | The first time you get to a landing there's a rare waiting, or a unique from floor 100, and bosses that deep always drop a rare. |
+| "Level 72 gear on a level 56 character." A cleaver with twice the damage of his mace: "the best thing I have found all game" | Fix, done | It would have carried him past the next dungeon's wall. Gear and gold stop five levels over yours, as XP did already, until level 100. |
+| Level 75 and on floor 104. "I expected it to be good, not this good" | Fix, done | The middle floors were too soft. A build falls about ten floors past its level now. |
+| The first stretch of ladder "does not tempt me at all" | Fix, done | It goes straight to floor 30, and the deeper ones cost less gold. |
+| "Panacea NEVER got used in three falls, and the card doesn't say why" | Fix, done | The card says why: he never had the 8 mana for it. |
+| Arcane Blast was switched off for Auto and looked like any other button. "This switch is a trap" | Fix, done | It says "Auto off" on the ability bar. On this save it was my tool that had switched it off. |
+| "The game let me go without a word", with no classes on | Fix, done | The dungeon list and the well both say so. |
+| "'A Wolf got you' doesn't teach me what to change" | Fix, done | The end card has a "Hurt most by" line. |
+| "One setup swings 67 to 70, and the gap between my top three builds may just be the floor draw. The well list cannot tell me that" | Fix, done | The list says where a build usually gets to as well as its best. |
+| One press of Idle ran three trips, because Repeat was on | Fix, done | The well says so when it is. |
+| 95 names on the end card | Fix, done | It lists the best dozen and counts the rest. |
+| "I want saved builds without paying Tobin extra" | Ignore | It's an upgrade on purpose, and a cheap one by the time the well opens. |
+| "Supplies from the well" | Ignore | None, on purpose. |
+| A title for his deepest floor, or something for bringing a new set of classes down | Think about | Both in the backlog. |
+| "How deep is the best thing down there. It makes me want to beat my own rows" | Nothing | That's what it's for. |
+| "The glass one tied the tank." "A Rat ended it. That made me laugh" | Nothing | |
+
+His second go, after those changes: two games (levels 73 and 100), 30 trips, 8 sets of classes he'd never taken down and two on their own.
+
+| What he said | Verdict | What came of it |
+|---|---|---|
+| "Fallen Knights end nearly everything. Vary the killer" | Fix, done | 11 of his 13 falls on one save. Armor plate stops less down there now, because you can't pack for it. |
+| 6,441 XP from one trip, 92,587 from the next | Fix, done | He didn't complain, but it was a bug: bosses and elites paid up to 30 times too much. |
+| "No end card told me what a landing had given" | Fix, done | It has a line of its own. |
+| "Show what stopped each set on How deep" | Fix, done | It's under each build. |
+| "A unique that loses 20 Health is not the thrill I wanted" | Think about | Three uniques past floor 100, and his level 80 rares beat them all. It's the same in the dungeons. |
+| "Something to spend 53,000 gold on that helps down there" | Think about | The deeper ladder's the only thing so far. |
+| "Setting up one build is about a dozen clicks" | Ignore | That's what the build ledger's for. |
+| "Solo at 100 is just not a thing down here" | Nothing | One class on its own got one floor, and another got four. |
+| "▲ never flagged" the maul that took him to 110 three times running | Think about | The arrow counts the Health it costs. For a build that's all Aimed Shot it's wrong. |
+| "The record list made me want one more go" | Nothing | |
+
 ## Other classes
 
 Three one-offs in late dungeons with none of the classes he always picks. The bots' numbers for all of this are in `design/BALANCE_BASELINE.md`.

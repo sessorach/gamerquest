@@ -17,7 +17,7 @@ const lvl = g.levelFor(s.totalXp), cl = Math.max(...Object.keys(s.xp).filter(c =
 const E = process.env, keep = !!E.KEEP, was = { ...s.xp };
 s.unlocked = [...new Set([...s.unlocked, ...want])]; s.xp = Object.fromEntries(s.unlocked.map(c => [c, want.includes(c) ? Math.max(keep && was[c] || 0, g.classXpFor(c, cl)) : keep ? was[c] || 0 : 0]));
 if (!keep) {
-s.active = want.slice(0, 3); s.talents = {}; s.bar = []; s.autoAbilities = []; s.builds = []; s.gearSets = []; s.vault = []; s.stash = []; delete s.run;
+s.active = want.slice(0, 3); s.talents = {}; s.bar = []; s.autoAbilities = []; s.autoSeen = []; s.builds = []; s.gearSets = []; s.vault = []; s.stash = []; delete s.run;
 s.equip = {};
 for (const sl of gear.equipSlots()) { const kind = sl === 'ring2' ? 'ring' : sl; const it = gear.makeItem(Math.max(1, lvl - 3), 'magic', 0, kind); s.equip[sl] = it; }
 if (gear.twoHanded(s.equip.weapon)) delete s.equip.offhand;

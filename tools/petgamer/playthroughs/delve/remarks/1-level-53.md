@@ -1,0 +1,13 @@
+- (call 2, run 0, level 53, The old well) The well panel is clear: ten floors to a boss, a boss banks the bag, two thirds of the rewards. Good.
+- (call 15, run 1, level 53, in town) W/Priest/Pyro reached floor 72 from floor 1 on idle, killed by a kobold slinger. Surprised: I expected to stall in the 50s. 2501 gold and 95 items banked, that is a lot.
+- (call 23, run 1, level 56, Training hall) Loot from one trip: 270+ items, mostly magic, some level 72 on a level 56 character. Sorting it is a chore. The ▲ list only had 2 upgrades for Ranger/Druid/Paladin.
+- (call 24, run 1, level 56, The old well) Ladder to floor 10 wants 15 Timber and I have none. Floors 1 to 10 are free XP and quick, so this rung does not tempt me at all.
+- (call 25, run 2, level 56, in town) Ranger/Druid/Paladin fell at 67 (Ember Bat). Not a shock; less area damage. Kept Cinderlash: the fall keeping a unique felt great.
+- (call 34, run 3, level 58, in town) Necro/Mage/Rogue: 75, my deepest, with zero healing on the bar. A Rotwood Treant ended it. That one did surprise me. Three trips: 72, 67, 75. Builds look close.
+- (call 36, run 4, level 58, in town) My mistake: I pulled all three classes out and walked into Cinderdeep with none. The game let me go without a word. An empty-slot warning would have saved me.
+- (call 38, run 5, level 58, in town) Cinderdeep for comparison: 426 gold, 3,088 XP, 31 Cinderstone, 20 items. A delve trip pays about 2,500 gold and 7k to 19k XP but no Cinderstone at all. Delve for levels and gold, dungeons for supplies.
+- (call 44, run 6, level 59, in town) Pyro/Esotericist/Apothecary: floor 60, a Cutpurse, my shallowest. Not surprised, three half-trees glued together. Also the stash hit 500 and Peg auto-sold 22 pieces.
+- (call 46, run 6, level 59, The old well) Chief's Cleaver, 15 to 30 damage at level 72, against my 12 to 14 mace. That is the best thing I have found all game and it made me grin.
+- (call 54, run 7, level 59, in town) Warrior/Priest/Pyro again, with a 15-30 Cleaver this time: floor 67, worse than 72 with the old mace. A Crossbowman. That surprised me. Is it the floor draw? Going again with nothing changed.
+- (call 55, run 8, level 60, in town) Same build, same gear, again: 70. So one setup swings 67 to 70, and the gap between my top three builds may just be the floor draw. The well list cannot tell me that.
+- (call 55, run 8, level 60, in town) What I wanted and did not get: supplies, a reason to care about item 40 of 70, a way to sell the junk in one go, and a first ladder rung I can actually pay for.

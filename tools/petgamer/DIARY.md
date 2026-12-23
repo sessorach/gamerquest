@@ -5,11 +5,29 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
+| [The Delve](#the-delve) | 6 one-offs | Down the old well with 27 different sets of classes and two on their own, from level 53 to level 100 |
 | [Other classes](#other-classes) | 3 one-offs | The late dungeons without the Warrior, Priest or Mage he always picks, all the way to the Patron |
 | [The Showground](#the-showground) | 6 one-offs | Boss fights and short versions, from older saves, while they were being made |
 | [Third](#third-game) | 4 | From level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like. Finished at 27.6 hours, and he beat the last boss by hand |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
+
+## The Delve
+
+Which build gets deepest? Four saves on the first version, then two more once what he said had been dealt with. He was told to try ones he'd never used. His
+notes are in [playthroughs/delve](playthroughs/delve/remarks).
+
+| Level | Best | Worst |
+|---|---|---|
+| 53 | Necromancer, Mage, Rogue, floor 75 with no healing on the bar | Pyromancer, Esotericist, Apothecary, floor 60: "three half-trees glued together" |
+| 73 | Paladin, Pyromancer, Esotericist, floor 104. "I expected it to be good, not this good" | Druid, Mage, Priest, floor 59: "my stick did 89% of the damage" |
+| 89 | Warrior, Paladin, Druid and Rogue, Pyromancer, Esotericist, both floor 99 | Esotericist, Mage, Apothecary, floor 85, or 90 once he'd found the switch |
+| 100 | Warrior, Priest, Ranger, floor 112 and home by scroll on 14 Health | Apothecary, Druid, Esotericist, floor 89: "it deserved it" |
+| 73 again | Warrior, Pyromancer, Apothecary, floor 85 | Mage, Necromancer, Paladin, floor 79, three Fallen Knights running |
+| 100 again | Paladin, Rogue, Ranger, floor 114, the record | A Paladin on its own, floor 92 |
+
+He liked the list of how deep each build's been more than anything he found: "a scoreboard against myself". The finds were "mostly filler". About 135,000 tokens
+a session.
 
 ## Other classes
 

@@ -2,8 +2,8 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const errs = [];
   const p = await b.newPage({ viewport: { width: 1366, height: 900 } }); p.on('pageerror', e => errs.push(String(e)));
-  await p.goto('http://localhost:8123/?unlockall'); await p.waitForTimeout(600);
-  await p.evaluate(() => document.querySelector('[data-slot],#newgame,button')?.click()); await p.waitForTimeout(500);
+  await p.goto('http://localhost:8123/?unlockall'); await p.waitForSelector('#title [data-new]');
+  await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save && GQ.G.town); await p.waitForTimeout(300);
   const ev = f => p.evaluate(f);
   await ev(async () => { const { D } = await import('/js/data.js'); GQ.G.save.gold = 5000; GQ.G.save.clears = { warren: 2, briarwood: 1 }; GQ.openPlace(D.town.places.find(x => x.id === 'market')); });
   await p.waitForTimeout(300);

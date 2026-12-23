@@ -10,7 +10,8 @@
 cd "$(dirname "$0")/.."
 export S=${S:-$(mktemp -d)}
 curl -s -o /dev/null localhost:8123/ || { (setsid nohup python3 -m http.server 8123 >/dev/null 2>&1 &); sleep 1; }
-unit() { out=$(node tests/unit/$1.mjs 2>&1); if echo "$out" | grep -q "^FAIL"; then echo "FAIL $1"; echo "$out" | grep "^FAIL" | head -3; else echo "ok $1"; fi; }
+# A test that stops partway fails, even if every line it got to was ok.
+unit() { out=$(node tests/unit/$1.mjs 2>&1); rc=$?; if [ $rc -ne 0 ] || echo "$out" | grep -q "^FAIL"; then echo "FAIL $1"; echo "$out" | grep "^FAIL\|Error: " | head -3; else echo "ok $1"; fi; }
 web() { t=$1; timeout 300 node tests/browser/$t.cjs > $S/out_$t.txt 2>&1; rc=$?
   if [ $rc -ne 0 ] || grep -q "^FAIL" $S/out_$t.txt || ! grep -q "ERRORS \[\]\|errs \[\]" $S/out_$t.txt; then echo "FAIL $t"; else echo "ok $t"; fi; }
 export -f web

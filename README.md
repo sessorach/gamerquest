@@ -177,10 +177,16 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The end card says more.** What hurt you most, and why something on your bar never got used: not enough mana, something else always going first, your
+  own conditions, or it isn't on your Auto list. An ability you've switched off for Auto is marked on the ability bar, and the dungeon list says so if
+  you've got an empty class slot.
+- **Fixed:** closing the game in the Deepvault and coming back gave its elites twice the Health. Bosses in the Delve paid far too much XP, and its later
+  floors paid too little of everything else.
 - **The Delve.** Once you've cleared the Underways, the bottom drops out of the old well by the pond, and it doesn't stop. Every floor is a level
   harder, and each one could come from any dungeon you've opened. There's a boss every ten floors, and past it everything you've found goes up to
-  town in the bucket. Tobin can build a ladder down so you don't start from the top. It pays about two thirds of a dungeon, with no supplies, and
-  it keeps a list of how deep each of your builds has got. Idle and Repeat both work.
+  town in the bucket, with a rare waiting the first time you get there, or a unique from floor 100. Tobin can build a ladder down so you don't start
+  from the top. It pays about two thirds of a dungeon, with no supplies, and it keeps a list of how deep each of your builds has got. Idle and Repeat
+  both work.
 - **Falling costs less.** You keep half the gold you found and your best find: the rarest, then the highest level. Two new upgrades from Tobin, the
   Hidden pocket and the False-bottomed bag, bring that up to three finds and 75%. An Escape Scroll still saves the lot.
 - **What did the work.** After a run, the summary says where your damage, healing and mana came from, who took the hits, and what never got used. The

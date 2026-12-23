@@ -1,6 +1,6 @@
 // Auto and Idle: what to do with this turn. No DOM here, so the test bot
 // (tools/bot.mjs, IDLE=...) plays exactly the way Idle does in the game.
-import { G, DIRS, walkable, monAt, autoAbilityPick, quiet, bowTargets } from './game.js';
+import { G, DIRS, walkable, monAt, autoAbilityPick, autoCondsOk, affordable, quiet, bowTargets } from './game.js';
 import { straightPath } from './path.js';
 import { lastDungeon, allClear } from './town.js';
 import { bossFloor, depthOf } from './delve.js';
@@ -132,11 +132,23 @@ export function autoStep(idle) {
 // The last boss is the player's own fight the first time: until the last dungeon's been
 // cleared once, Idle goes as far as its floor and stops. Auto (held down) still helps.
 export const bossIsYours = () => { const r = G.run; return r.dungeonId === lastDungeon() && !allClear(G.save) && r.monsters.some(m => m.def.boss); };
+// Why something on your bar hasn't been used yet this run, a count for each reason while there's a fight on. The end of the run gives the
+// usual one (js/tally.js): it isn't on the list, there's never the mana, your conditions, or something ahead of it's always ready first.
+function noteMissed(ids, conds, pick) {
+  const r = G.run, foes = r.did && enemyInSight() ? r.monsters.filter(m => r.vis[m.y * r.map.w + m.x]).length : 0; if (!foes) return;
+  for (const id of G.save.bar || []) {
+    if (!id || r.did.uses?.[id]) continue;
+    const a = G.stats.abilities.find(x => x.id === id); if (!a || a.locked) continue;
+    const why = !ids.includes(id) ? 'off' : !affordable(a) ? 'mana' : !autoCondsOk(conds?.[id], foes) ? 'cond' : pick && ids.indexOf(pick.a.id) < ids.indexOf(id) ? `after ${pick.a.id}` : '';
+    if (why) { const m = ((r.did.missed ||= {})[id] ||= {}); m[why] = (m[why] || 0) + 1; }
+  }
+}
 export function autoChoice(o, ids, conds, idle) {
   if (idle && bossIsYours()) return { stop: 'boss' };
   const potion = autoPotion(o);
   if (potion) return { potion };
   const pick = ids ? autoAbilityPick(ids, conds) : null, r = G.run;
+  if (ids) noteMissed(ids, conds, pick);
   r.selfRun = pick && quiet(pick.a) && enemyInSight() ? (r.selfRun || 0) + 1 : 0; // see autoAbilityPick
   if (pick) return { ability: pick.a, dir: pick.dir };
   // With a bow, shoot the nearest enemy in reach instead of walking up to it.

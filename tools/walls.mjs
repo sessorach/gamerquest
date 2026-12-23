@@ -55,6 +55,7 @@ let seed = 1; const real = Math.random, rolled = () => { seed = (seed * 48271) %
 export function character(id, dungeon, lvl, n = 0) {
   const b = BUILDS[id], can = has(b.classes, dungeon), early = !can && b.early, classes = early ? b.early : b.classes;
   const s = sv.newSave(); s.name = b.name; s.totalXp = g.xpFor(lvl); s.active = classes; s.unlocked = Object.keys(D.classes); s.clears = Object.fromEntries(order.slice(0, order.indexOf(dungeon) + 1).map(d => [d, 1]));
+  s.upgrades.push(...order.slice(0, order.indexOf(dungeon) + 1).map(d => D.dungeons[d].way).filter(Boolean)); // and the roads there, or the late dungeons don't count as open
   for (const c of classes) s.xp[c] = g.classXpFor ? g.classXpFor(c, Math.max(1, lvl - 6)) : g.xpFor(lvl - 6);
   s.bar = [...(early && b.barEarly || b.bar)]; s.autoAbilities = [...s.bar];
   seed = 1000 + 7919 * n; Math.random = rolled;

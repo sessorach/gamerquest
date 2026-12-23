@@ -2,7 +2,7 @@
 // On the end card, and in the Training hall for your last run, where you can do something about it.
 import { D } from './data.js';
 
-const ROWS = [['damage', 'Damage'], ['healing', 'Healing'], ['mana', 'Mana'], ['stopped', 'Hits taken by']];
+const ROWS = [['damage', 'Damage'], ['healing', 'Healing'], ['mana', 'Mana'], ['stopped', 'Hits taken by'], ['hurt', 'Hurt most by']];
 const abilityName = id => { for (const c of Object.values(D.classes)) { const a = c.abilities.find(a => a.id === id); if (a) return a.name; } return null; };
 const nameOf = (id, kind) => id === 'attack' ? 'Your weapon' : id === 'You' ? (kind === 'stopped' ? 'you' : 'You') : abilityName(id) || id;
 
@@ -14,13 +14,18 @@ export function tally(did) {
   }).filter(r => r.total > 0);
 }
 // What was on your bar and never got used.
-export const idleOnBar = (did, bar) => (bar || []).filter(id => id && !did?.uses?.[id]).map(id => abilityName(id)).filter(Boolean);
+// Auto counts what kept it from each one (noteMissed in auto.js), and the usual reason goes after the name.
+export const idleOnBar = (did, bar) => (bar || []).filter(id => id && !did?.uses?.[id]).map(id => { const n = abilityName(id), w = n && whyNot(did?.missed?.[id]); return w ? `${n} (${w})` : n; }).filter(Boolean);
+function whyNot(m) {
+  const w = Object.entries(m || {}).sort((a, b) => b[1] - a[1])[0]?.[0]; if (!w) return '';
+  return { off: "it's not on your Auto list", mana: 'not enough mana', cond: 'waiting on the conditions you set' }[w] || `${abilityName(w.slice(6))} always goes first`;
+}
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Short, for the end card: 'Damage: Holy Strike 54%, Fireball 31%, Wolf 4%'. At most 'most' names on a line.
 export function tallyLines(did, bar, most = 5) {
   const rows = tally(did), idle = idleOnBar(did, bar); if (!rows.length) return '';
-  return `<div class="tally"><h3>What did the work</h3>${rows.map(r => `<p><b>${r.label}</b> ${r.list.slice(0, most).map(x => `${esc(x.name)} ${x.pct}%`).join(', ')}</p>`).join('')}${idle.length ? `<p><b>Never used</b> ${esc(idle.join(', '))}</p>` : ''}</div>`;
+  return `<div class="tally"><h3>What did the work</h3>${rows.map(r => `<p><b>${r.label}</b> ${r.list.slice(0, r.id === 'hurt' ? 3 : most).map(x => `${esc(x.name)} ${x.pct}%`).join(', ')}</p>`).join('')}${idle.length ? `<p><b>Never used</b> ${esc(idle.join(', '))}</p>` : ''}</div>`;
 }
 // With bars and numbers, for the Training hall.
 export function tallyTable(did, bar) {

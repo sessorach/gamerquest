@@ -14,7 +14,7 @@ import { P, floorLevel, damageAt, armorCut, SPOT_OF } from './scale.js';
 import { roll as fishRoll, record as fishRecord, rodMods } from './fishing.js';
 import { supplyOf, ingredientOf, supplyName, townTrip, townEffects, salvageBag } from './buildings.js';
 import { edge, shortWake } from './short.js';
-import { delveOf, delveStart, delveDungeon, nextDepth, depthOf, bossFloor, noteRun } from './delve.js';
+import { delveOf, delveStart, delveDungeon, nextDepth, depthOf, bossFloor, noteRun, paidTo } from './delve.js';
 import { showTick, actMarks, actTurn, actRole, actHurt, actDown, actEnd, arenaTick } from './arena.js';
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
@@ -277,12 +277,13 @@ export function foeFor(id, lvl, r = G.run, plain = false) {
   // Its 'few' (the Deepvault) is for one with fewer, bigger monsters: { count: 0.4, hp: 2.4, damage: 1, regen: 0.04 }. Not its boss, or its elites, which are big enough ('plain').
   // 'quick' ([Health, damage] again) is a Showground short version's: they go down faster and hit a bit harder.
   const w = !f.boss && !plain && r?.dungeon?.few, q = !plain && r?.dungeon?.quick, kh = (t?.[0] ?? 1) * (w ? w.hp : 1) * (q ? q[0] : 1), kd = (t?.[1] ?? 1) * (w ? w.damage : 1) * (q ? q[1] : 1);
-  return t || w || q ? { ...f, hp: Math.round(f.hp * kh), damage: f.damage.map(d => Math.round(d * kd)), ...(w?.regen ? { regen: Math.max(f.regen || 0, w.regen) } : {}) } : f;
+  const ease = r?.dungeon?.plate; // the Delve's: armor plate stops less there, because you can't see it coming
+  return t || w || q || ease ? { ...f, ...(ease && f.plate ? { plate: f.plate * ease } : {}), hp: Math.round(f.hp * kh), damage: f.damage.map(d => Math.round(d * kd)), ...(w?.regen ? { regen: Math.max(f.regen || 0, w.regen) } : {}) } : f;
 }
 // How much of an ordinary monster this one counts for when it pays out (XP, supplies, drops). One of a
 // big swarm has a small 'share', and one of a few giants a large one, so a run pays the same either way.
 export const shareOf = (def, d) => (def.share ?? 1) * (!def.boss && !def.elite && d?.few ? 1 / d.few.count : 1);
-const findGear = (ilvl, minRarity) => makeItem(ilvl + (tal().ilvl || 0), minRarity, (tal().luck || 0) + (G.stats.magicFind || 0), null, G.stats.rareFind || 0);
+const findGear = (ilvl, minRarity) => makeItem(Math.min(ilvl, G.run?.delve ? paidTo(G.save) : ilvl) + (tal().ilvl || 0), minRarity, (tal().luck || 0) + (G.stats.magicFind || 0), null, G.stats.rareFind || 0);
 export const needsDir = a => ['melee', 'line', 'charge', 'ball', 'blink', 'pierce', 'step'].includes(a.shape);
 
 // Visual feedback for the UI to animate: floating text and hit flashes on a
@@ -422,7 +423,7 @@ export function resumeRun(snap) {
   const dungeon = snap.delve ? delveDungeon(snap) : D.dungeons[snap.dungeonId];
   G.run = { ...rest, dungeon, fx: [], say: null,
     map: { ...map, t: unpack(map.t) }, seen: unpack(seen), vis: new Uint8Array(map.w * map.h),
-    monsters: monsters.map(({ lvl, ...m }) => { const f = foeFor(m.id, lvl, { hard: rest.hard, dungeon }); return { ...m, def: m.elite ? eliteDef(f, m.elite) : f }; }) };
+    monsters: monsters.map(({ lvl, ...m }) => { const f = foeFor(m.id, lvl, { hard: rest.hard, dungeon }, !!m.elite); return { ...m, def: m.elite ? eliteDef(f, m.elite) : f }; }) };
   packIds = Math.max(packIds, ...G.run.monsters.map(m => m.pack || 0));
   allyIds = Math.max(allyIds, ...(G.run.allies || []).map(a => a.uid));
   updateFov();
@@ -542,7 +543,7 @@ export function newFloor() {
   if (ec && r.floor > 0 && !f.boss && chance(Math.min(1, ec.chance * (1 + (G.stats.eliteMore || 0))))) { const p = free(); if (p) spawnElite(weighted(f.spawn), p.x, p.y, ec.powers); }
   huntTopUp(free);
   const gp = D.items.goldPile;
-  const thin = dn.thin ?? 1, depth = r.delve ? floorLvl() * D.delve.goldPerLevel : Math.floor(r.floor * thin);
+  const thin = dn.thin ?? 1, depth = r.delve ? Math.min(floorLvl(), paidTo(G.save)) * D.delve.goldPerLevel : Math.floor(r.floor * thin);
   for (let i = 0; i < f.gold; i++) { const p = free(); if (p) r.items.push({ ...p, gold: Math.max(1, Math.round((rint(gp[0], gp[1]) + D.items.goldPerFloor * depth) * (dn.goldRate ?? 1) * (r.delve ? 1 : thin))) }); }
   // A floor's potions, scrolls and gear are carried by its monsters and drop when
   // they die, rather than lying about. A dungeon's 'potionRate' thins out the
@@ -1150,7 +1151,7 @@ function kill(m) {
   if (r.arena) { log(`${The(m)} is down.`, 'good'); onKill(m); actDown(m); return; }
   // A long dungeon's 'thin' scales what ordinary kills pay (see stretchDungeons in scale.js).
   const share = shareOf(m.def, r.dungeon), thin = (m.def.boss || m.def.elite ? 1 : (r.dungeon.thin ?? 1)) * share;
-  const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp * (r.dungeon.xp ?? 1) * thin * xpFalloff(m.def.lvl, levelFor(G.save.totalXp || 0)))); // a dungeon's 'xp' evens out its kills (tools/xpcal.py)
+  const xp = Math.max(1, Math.round(m.def.xp * D.tuning.killXp * (r.dungeon.xp ?? 1) * (r.delve ? share : thin) * xpFalloff(m.def.lvl, levelFor(G.save.totalXp || 0)))); // a dungeon's 'xp' evens out its kills (tools/xpcal.py), and the Delve's has the thinning in it, bosses and all
   // Supplies: every dungeon drops its own, for building in town. Picked up as it falls.
   const sup = !m.summoned && !r.delve && supplyOf(r.dungeonId), Bd = D.buildings;
   if (sup) {
@@ -1217,6 +1218,7 @@ function kill(m) {
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.portal.x && y === r.portal.y) && !(x === r.p.x && y === r.p.y));
     const loot = Array.from({ length: D.gear.bossDrops }, () => findGear(m.def.lvl + 2, 'magic'));
     if (tal().fortune) loot.push(findGear(m.def.lvl + 2, 'rare'));
+    if (r.delve && floorLvl() >= D.delve.prize.unique) loot.push(findGear(m.def.lvl + 2, 'rare')); // that deep, always a good one
     const u = m.def.unique;
     if (u && chance(u.chance)) loot.push(makeUnique(u.id, m.def.lvl + 2 + (tal().ilvl || 0)));
     loot.forEach((g, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], gear: g }));
@@ -1227,7 +1229,7 @@ function kill(m) {
     // Never on your own tile: you pick things up by stepping onto them.
     const spots = [[0, 0], ...DIRS].map(([dx, dy]) => [m.x + dx, m.y + dy]).filter(([x, y]) => walkable(x, y) && !itemAt(x, y) && !(x === r.p.x && y === r.p.y));
     const loot = [...Array.from({ length: L.gear }, () => ({ gear: findGear(m.def.lvl + 2, L.minRarity) })),
-      { gold: Math.round(L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * (r.delve ? floorLvl() * D.delve.goldPerLevel : Math.floor(r.floor * (r.dungeon.thin ?? 1)))) * (r.dungeon.goldRate ?? 1)) }];
+      { gold: Math.round(L.gold * (rint(gp[0], gp[1]) + D.items.goldPerFloor * (r.delve ? Math.min(floorLvl(), paidTo(G.save)) * D.delve.goldPerLevel : Math.floor(r.floor * (r.dungeon.thin ?? 1)))) * (r.dungeon.goldRate ?? 1)) }];
     // Now and then an elite carries a unique, any one that can drop at its level.
     if (L.uniqueChance && chance(L.uniqueChance)) loot.unshift({ gear: findGear(m.def.lvl + 2, 'unique') });
     loot.forEach((it, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], ...it }));
@@ -1819,9 +1821,13 @@ function drink(id) {
 
 // A boss in the Delve: the stairs were behind it, and there's a way back up if you've had enough.
 function delveLanding(r) {
-  const d = delveOf(G.save), spots = [r.map.end, ...DIRS.map(([dx, dy]) => ({ x: r.map.end.x + dx, y: r.map.end.y + dy }))];
-  d.cleared = Math.max(d.cleared, depthOf(r));
-  r.stairs = { ...(spots.find(p => walkable(p.x, p.y) && !itemAt(p.x, p.y) && !(p.x === r.portal.x && p.y === r.portal.y)) || r.map.end) };
+  const d = delveOf(G.save), n = depthOf(r), first = n > d.cleared, spots = [r.map.end, ...DIRS.map(([dx, dy]) => ({ x: r.map.end.x + dx, y: r.map.end.y + dy }))];
+  const free = p => walkable(p.x, p.y) && !itemAt(p.x, p.y) && !(p.x === r.portal.x && p.y === r.portal.y) && !(p.x === r.stairs?.x && p.y === r.stairs?.y);
+  d.cleared = Math.max(d.cleared, n);
+  r.stairs = null; r.stairs = { ...(spots.find(free) || r.map.end) };
+  // The first time you get to a landing there's something waiting: a rare, and further down a unique.
+  const at0 = first && n >= D.delve.prize.from && spots.find(free);
+  if (at0) { const gear = findGear(n + 2, n >= D.delve.prize.unique ? 'unique' : 'rare'); r.items.push({ ...at0, gear }); (r.delve.prizes ||= []).push({ n, gear }); r.seen[at(at0.x, at0.y)] = 1; log("You've never been this deep. There's something shiny by the stairs.", 'good'); }
   r.seen[at(r.stairs.x, r.stairs.y)] = r.seen[at(r.portal.x, r.portal.y)] = 1;
   log("There's a landing past here. Take the stairs and what you've found goes up in the bucket, or the way up takes you home.", 'big');
 }
@@ -2210,7 +2216,7 @@ export function monsterAttack(m, shot = false, o = {}) {
     emit(null, `shield ${soak}`, '#7fa8ff');
     if (!dmg) { log(`Your Mana Shield soaks up ${the(m)}'s hit.`, 'good'); return; }
   }
-  r.hp -= dmg; did('stopped', dmg, 'You');
+  r.hp -= dmg; did('stopped', dmg, 'You'); did('hurt', dmg, D.monsters[m.id]?.name || m.def.name);
   if (r.arena) (r.arena.took ||= []).push([r.arena.turns, m.def.elite ? m.def.name : D.monsters[m.id]?.name || m.def.name, dmg]); // for the end card
   // The Fen's dead curse you when they get through to your Health: healing does less for a while. Guard keeps it off.
   if (m.def.curse && r.hp > 0) { if (!r.curse) { log(`${The(m)}'s ${shot ? 'bolt' : 'touch'} curses you. Your healing won't do as much for a while.`, 'bad'); emit(null, 'cursed', '#b070d0'); } r.curse = { turns: m.def.curse + 1 }; }
@@ -2249,7 +2255,7 @@ export function endRun(kind) {
   r.over = true;
   if (r.arena) { actEnd(kind); return; }
   const deep = r.delve, floors = r.floor + (kind === 'victory' || kind === 'climb' ? 1 : 0); // how many you cleared
-  if (deep) r.deep = noteRun(s, r);
+  if (deep) r.deep = noteRun(s, r, kind === 'death' ? r.killer : null);
   s.lastRun = { id: r.dungeonId, kind, floor: deep ? depthOf(r) : r.floor + 1, did: r.did, bar: [...(s.bar || [])] }; // for the Training hall
   if (kind !== 'death' && (r.acts || 0) >= (D.boons?.hand?.minActs || 0) && handPlayed(r)) r.questLog.push(`Played by hand: monsters dropped supplies ${Math.round(D.boons.hand.bonus * 100)}% more often this run.`);
   r.pack.health = Math.max(0, (r.pack.health || 0) - r.freePots); // Deep Pockets' potions stay behind

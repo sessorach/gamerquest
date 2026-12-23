@@ -3539,3 +3539,25 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 - **Bosses you haven't met stay out of it.** The Patron shouldn't turn up on floor 30 before you've seen his door.
 - **The Showground's the hands-on one, the dungeons are the idle one, and the Delve is the yardstick.** The designer's split. How much playing by hand should count for is
   still to work out.
+
+What Biscuit's first four games down there changed (44 trips, 19 sets of classes, levels 53 to 100):
+
+- **Going deep is the prize, so the gear can't be.** Level 72 pieces on a level 56 character were the best finds of his game, and they'd have carried him through the
+  Bastion. Gear and gold stop five levels over yours now, like XP. At level 100 there's nothing left to skip, so it carries on.
+- **There's something waiting the first time you get to a landing.** A rare, or a unique from floor 100. "I wanted one rare or unique past 100 that made me change something."
+- **The middle was too soft.** A level 75 build got to floor 104. Some of the floors you draw are easy ones, so each has to be a bit tougher than a dungeon of its level for the
+  whole trip to come out even. Now it's about five to ten floors past your level.
+- **The first stretch of ladder goes to floor 30.** Nobody pays to skip the Goblin Warren.
+- **The end card says why.** What hurt you most, and why a button never got used. "The best button on the bar just sat there" turned out to be mana one time and a
+  switch in the menu the other. A fall you can't explain doesn't teach you anything about the build.
+- **Unlikely builds did best.** Rogue, Pyromancer, Esotericist with only a Bandage tied his tank. "I would never have guessed." That's the place doing its job.
+
+And his second go, with builds he'd never tried (levels 73 and 100, 30 trips, 8 more sets of classes and two on their own):
+
+- **Pay goes by depth and nothing else.** A boss was paying up to 30 times what it should, and a Hollow Gate floor paid three times a Bastion one at the same depth. Both evened out.
+- **Plate armor's eased down there.** Fallen Knights were 11 of his 13 falls on one save, with builds that hit often and not hard. In the Bastion that's a puzzle. When you can't see it coming, it's a coin toss.
+- **The list says what got you, and the end card says what was waiting at a landing.** He'd picked up two uniques without knowing where they came from.
+- **One class on its own doesn't work,** and shouldn't. A Paladin got one floor, a Ranger four.
+- **A test that crashes counts as a failure now.** The runner only looked for the word FAIL, so two unit tests had been stopping partway and passing. Fixing that turned up
+  elites in the Deepvault coming back from a mid-run save with twice their Health.
+- **Still open: uniques that lose to a good rare.** He found three past floor 100 and none was worth equipping. "A unique that loses 20 Health is not the thrill I wanted."

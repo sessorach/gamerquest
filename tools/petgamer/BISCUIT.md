@@ -5,7 +5,7 @@ down to play, unless it's a game with no memories. The last part is his to write
 
 - How each session went: [DIARY.md](DIARY.md)
 - What he said, and what came of it: [FEEDBACK.md](FEEDBACK.md)
-- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks) and [with other classes](playthroughs/whatif/remarks)
+- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks), [with other classes](playthroughs/whatif/remarks) and [down the Delve](playthroughs/delve/remarks)
 
 ## His games
 
@@ -73,6 +73,19 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - A build for a dungeon doesn't always work at the Showground. Read the poster and rebuild. It's free.
 - When a build isn't working, look at Last run in the Training hall. It says what did the damage and what never got used.
 
+### The Delve
+- Down the old well, once the Underways are cleared. A floor is a level, there's a boss every ten, and past a boss everything I've found is safe at home.
+- A decent build falls about five to ten floors past my level. The same build swings by five or so, so one trip doesn't settle which is better.
+- Bring something that makes mana. Casters with no Warrior, Rogue or Esotericist run dry, and then it's my stick doing all the work.
+- Good ones so far: Paladin, Pyromancer, Esotericist. Rogue, Pyromancer, Esotericist with only a Bandage. Rogue, Esotericist, Apothecary. Warrior, Priest, Ranger with a mace and a buckler, not a bow.
+- Also good: Paladin, Rogue, Ranger at level 100 (floor 114). Warrior, Mage, Rogue with nobody to heal (110). Warrior, Pyromancer, Apothecary at 76 (85).
+- One class on its own gets a floor or four. Don't.
+- Bad ones so far: Druid, Mage, Priest. Apothecary, Necromancer, Druid. Both died of thirst.
+- Fallen Knights ended most of my trips. Their armor eats small hits, so bring one big one, or spells. It's been eased since.
+- No supplies down there, ever. Dungeons for supplies, the well for finding out what a build can do.
+- Repeat works in there too, so check whether it's on before I press Idle, or it's three trips.
+- If something on my bar never gets used, the end card says why now. "Auto off" on the ability bar means Idle won't press it.
+
 ### Gear and gold
 - The ▲ goes by my build now, so trust it.
 - At the smith, Order one made beats Take a chance. Ask for Health.
@@ -125,6 +138,7 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 | The ridge | "A lot to take in at once" | "Cheap swarm towers beat fast packs; I wish I had known that" |
 | New classes | "A great hook", though he hardly used them | Tried the Pyromancer and the Druid in his second game. "A treat". On a save with none of his usual three: "I missed Mend less than expected, and this was more fun" |
 | The Showground | "Acts that make me think beat idling the dungeon" | "Wider Blast through a crowd is the most fun I have had in this game" |
+| The Delve | "The best reason yet to open the Training hall." "It makes me want to beat my own rows" | On the rewards: "Delve for levels and gold, dungeons for supplies", and "the loot is mostly filler". "The fall keeping a unique felt great" |
 | Town and its people | "Town business piled up for 200 trips because nothing in it pushed me" | Becoming the mayor was a "huge payoff" |
 | Pets | "The pet house made me smile" | |
 | Falling | "I didn't see what killed me" | "The Cursed reminder is really useful... Now I know I want Guard" |
@@ -147,6 +161,30 @@ He's drawn most of these: [first game](scrapbook/game-1-moments.md), [second gam
 What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
+
+### Trial: delve2-100, level 100
+
+Took six kinds of build down the Delve from floor 91. Paladin, Rogue and Ranger reached 114, but Aimed Shot did over 90 percent of the damage, and Warrior, Mage and Rogue with no healer got to 110, which I did not expect. Solo classes barely got off the stairs. The record list is what made me want one more go; the loot never did, except a floor 112 Maul that steadied me at 110 and 111. Read Never used on the end card.
+
+### Trial: delve2-60, level 78
+
+Took four class mixes down the well on an old level 73 save. Warrior, Pyromancer and Apothecary got deepest at floor 85, and Fallen Knights ended nearly every trip whatever I brought. The well pays in item level and records, and the Fen still pays better in XP and supplies. Found Heart of the Hollow in my stash afterwards and that was the moment.
+
+### Trial: delve-80, level 91
+
+The old well let my shelved classes show off. A Rogue, Pyromancer and Esotericist with only a bandage went as deep as my Warrior wall, floor 99, which I would never have guessed. Check Choose abilities before blaming a build, because two of my best buttons were switched off there. The depth list is what makes me want one more trip, not the loot.
+
+### Trial: delve-60, level 77
+
+The old well bottomed out nowhere and I loved it. Rogue, Esotericist and Apothecary, which I had never tried together, got to floor 98 and a Rat ended it; Paladin, Pyromancer and Esotericist got to 104. The How deep list turned it from a number into a scoreboard against myself. The loot is mostly filler that Peg buys back, so I go down for the record and the XP.
+
+### Trial: delve-100, level 100
+
+I went down the old well at level 100 with six sets of classes and it was the best reason yet to open the Training hall. The Vault team got to 112 and came home on 14 Health by scroll, and the same team with a bow instead of a shield fell on 99. The How deep list is what would bring me back, because I want every row higher. The loot did not: lots of blue level 110 things that lose to my level 81 cap.
+
+### Trial: delve-50, level 60
+
+Went down the old well with four trios: Necro/Mage/Rogue 75, Warrior/Priest/Pyro 72 then 67 and 70, Ranger/Druid/Paladin 67, Pyro/Esotericist/Apothecary 60. The boss landings banking the bag make a fall feel fine. The gold and levels pour in but the stash drowns in magic junk. The Chief's Cleaver made me grin, then did not take me any deeper. I would go back to beat 75.
 
 ### Trial: whatif-gate, level 96
 

@@ -48,7 +48,7 @@ import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuildi
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { traderOpen, cart, cartPrice, cartLeft, holdCart, buyCart, crateKinds, cratePrice, cratesLeft, buyCrate, commissionPrice, commissionKinds, commissionBonuses, commission, feastPrice, feastRuns, holdFeast, statueSize, nextStatue, buyStatue, carve, hasUp, buyUpstairs } from './gold.js';
 import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename, petName, petColor, rareOf as petRare, messOf as petMess, muckOut as petMuck } from './pets.js';
-import { itemLines, affixLine, rarityColor, sellPrice, slotsFor, slotFor, stashUpgrades, holdBack, wellAbove, equipSlots, wear, handsNote, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
+import { itemLines, affixLine, rarityColor, rarityRank, sellPrice, slotsFor, slotFor, stashUpgrades, holdBack, wellAbove, equipSlots, wear, handsNote, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
 import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, gateOpen as rgGateOpen, gateText as rgGateText, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, prevHeld as rgPrevHeld, mapBought as rgMapBought, canBuyMap as rgCanBuyMap, buyMap as rgBuyMap, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays, setPath as rgSetPath, towerPath as rgPath } from './ridge.js';
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
@@ -427,6 +427,7 @@ function oldGear(s) {
 }
 // A class slot opens with each of the first three dungeons you clear; say so while one's empty and a class could fill it.
 const emptySlot = s => { const c = s.active.length < slotCount(s) && s.unlocked.find(k => !s.active.includes(k)); return c ? `you have an empty class slot. Put the ${D.classes[c].name} in it at the training hall.` : ''; };
+const slotNote = s => { const t = s.active.length || slotCount(s) < 2 ? emptySlot(s) : "you've got no classes on. Pick some at the training hall."; return t ? `<p class="note small">${esc(t.replace(/^./, c => c.toUpperCase()))}</p>` : ''; };
 // Nothing built in the fields yet, though you could: name something worth starting with.
 const firstBuild = s => { if (!canBuild() || !hasUpgrade(s, 'auto') || tobinCan(s) || s.buildings?.length) return ''; const id = ['sawmill', 'garden'].find(k => available(s).some(([b]) => b === k) && canAfford(s, k) && (k !== 'garden' || s.potions.health < 20));
   return id ? `you can afford ${an(D.buildings.buildings[id].name)} for your fields, ${id === 'sawmill' ? 'and Tobin will want its Planks later' : 'and it grows Health Potions while you\'re out'}. Press Build.` : ''; };
@@ -488,7 +489,7 @@ function renderPlace() {
   const p = place, body = {
     home: homeHtml,
     market: marketHtml, board: questsHtml, help: helpHtml, dungeons: dungeonsHtml,
-    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, showground: () => showgroundHtml(G.save, actPick[showTab] ||= (showTab === 'short' ? firstShort : firstAct)(G.save), showTab === 'short'), delve: () => delveHtml(G.save, delveTab), pethouse: petHouseHtml, trader: traderHtml, statue: statueHtml, upstairs: upstairsHtml, plot: plotHtml, chores: choresHtml, works: worksHtml, bin: binHtml, cart: cartHtml,
+    hall: hallHtml, guild: guildHtml, carpenter: carpenterHtml, tavern: tavernHtml, fisher: fisherHtml, museum: museumHtml, townhall: townhallHtml, notices: noticesHtml, ridge: ridgeHtml, showground: () => showgroundHtml(G.save, actPick[showTab] ||= (showTab === 'short' ? firstShort : firstAct)(G.save), showTab === 'short'), delve: () => delveHtml(G.save, delveTab, slotNote(G.save), opt('repeat') === 'on'), pethouse: petHouseHtml, trader: traderHtml, statue: statueHtml, upstairs: upstairsHtml, plot: plotHtml, chores: choresHtml, works: worksHtml, bin: binHtml, cart: cartHtml,
   }[p.id];
   const scroll = $('modal').firstElementChild?.scrollTop || 0;
   $('modal').className = PAGES.has(p.id) && !p.only ? 'page' : '';
@@ -543,7 +544,7 @@ function dungeonsHtml() {
   const open = ids.filter(id => dungeonOpen(s, id)), shut = ids.filter(id => !dungeonOpen(s, id));
   const spare = betterAtHome(s).slice(0, 3).map(it => `<span style="color:${esc(rarityColor(it))}">${esc(it.name)}</span> (level ${it.ilvl})`);
   const gear = spare.length ? `<p class="note small">There's better gear in your cottage than what you've got on: ${spare.join(', ')}.</p>` : '';
-  return gear + open.map(card).join('') + (shut.length ? `<div class="qsep"><span>Later</span></div>${shut.map(card).join('')}` : '');
+  return slotNote(s) + gear + open.map(card).join('') + (shut.length ? `<div class="qsep"><span>Later</span></div>${shut.map(card).join('')}` : '');
 }
 
 // The market in two tabs: the potion stall, and the smith out back (once the forge is lit).
@@ -1412,7 +1413,7 @@ function guideHtml() {
     + sec('The Delve', [
       `Once you've cleared ${esc(D.dungeons[D.delve.opens].name)}, the bottom drops out of the old well by the pond, and it doesn't stop. Floor 1 is level 1, floor 2 is level 2, and so on for as long as you last. The first floor is always ${esc(D.dungeons[D.delve.first].name.replace(/^The /, 'the '))}, and after that it could be a floor from any dungeon you've opened up. It's a good way to find out what your build can't handle.`,
       `Every ${D.delve.bossEvery} floors there's a boss. Past it there's a landing, where everything you've found goes up to town in the bucket. If you fall you only lose what you've found since the last one, and you can also climb out from there. Tobin can run a ladder down to any landing you've reached, for supplies and gold, and then you can start from the floor below it.`,
-      `Monsters down there don't drop supplies, and there are no jobs. XP, gold and gear come to about two thirds of what a dungeon that level gives you. XP stops going up ${D.delve.over} levels above your own. Auto, Idle and Repeat all work, and there's a list at the well of how deep each set of classes has got.`], !!globalThis.GQ_UNLOCK_ALL || g.clears?.[D.delve.opens] > 0)
+      `Monsters down there don't drop supplies, and there are no jobs. XP, gold and gear come to about two thirds of what a dungeon that level gives you. They stop going up ${D.delve.over} levels above your own, until you're level 100. After that the gear and gold carry on. The first time you get to a landing there's a rare waiting by the stairs, or a unique from floor ${D.delve.prize.unique} on. Auto, Idle and Repeat all work, and there's a list at the well of how deep each set of classes has got.`], !!globalThis.GQ_UNLOCK_ALL || g.clears?.[D.delve.opens] > 0)
     + sec('Being mayor', [
       `Once you've cleared ${esc(D.dungeons[D.mayor.after]?.name || 'Cinderdeep')}, the council names you mayor of Millbrook, the town hall opens across from the training hall, and a few more people turn up in town. Every few trips home the clerk has a new piece of business for you, and a ! over the town hall means something's waiting.`,
       `Each piece of business has a few ways to go. Spending your gold or supplies usually makes someone happy, and keeping them usually makes someone cross. Business is drawn at random, but what's going on in town tips the draw: people who are sore with you make more trouble, a glum town brings town-wide business, a full purse brings people asking for money, and a pile of any supply brings people who've heard you have it. The clerk says why each piece turned up. Business comes round again, and some choices come back later as follow-ups (the town hall marks which, and lists what's brewing), and it waits in a queue until you deal with it, up to ${D.mayor.queueMax} at a time. Gold costs grow with the dungeons you've cleared.`,
@@ -1852,9 +1853,11 @@ const tint = a => `--tint:${D.classes[a.cls]?.color || '#888'}`;
 const abSub = a => a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`;
 function barHtml() {
   const on = abilities();
+  // An ability you've switched off for Auto looks like any other on the bar, so it gets a mark.
+  const auto = opt('autoAb') === 'on' ? autoList(G.save, on, G.stats.abilities) : null, off = a => auto && !a.locked && a.shape !== 'blink' && !auto.includes(a.id);
   const tiles = on.map((a, i) => !a ? `<div class="ab hab empty" data-slot="${i}"><kbd>${i + 1}</kbd><small>Empty</small></div>`
     : `<div class="ab hab tinted ${a.locked ? 'locked' : ''}" data-slot="${i}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
-      <kbd>${i + 1}</kbd><b>${esc(a.name)}</b><small>${abSub(a)}</small><button class="hx" data-bar-remove="${esc(a.id)}" aria-label="Take ${esc(a.name)} off the bar">✕</button></div>`).join('');
+      <kbd>${i + 1}</kbd><b>${esc(a.name)}</b><small>${abSub(a)}${off(a) ? ' · <span class="bad" title="Auto and Idle won\'t use this. Switch it on under Choose abilities in the Menu.">Auto off</span>' : ''}</small><button class="hx" data-bar-remove="${esc(a.id)}" aria-label="Take ${esc(a.name)} off the bar">✕</button></div>`).join('');
   const chip = a => { const k = on.indexOf(a);
     return `<button class="chip tinted ${a.locked ? 'locked' : ''} ${k >= 0 ? 'onbar' : ''}" data-bar-${k >= 0 ? 'remove' : 'add'}="${esc(a.id)}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
     ${k >= 0 ? `<kbd>${k + 1}</kbd>` : '+'} ${esc(a.name)} <span class="muted">${abSub(a)}</span></button>`; };
@@ -3348,6 +3351,11 @@ function keptHtml(r) {
   return `<p>Kept ${big(r.xp)} experience${r.gold ? ` and ${big(r.keptGold)} of ${big(r.gold)} gold` : ''}</p>${names.length ? `
     <p>Kept your best ${names.length > 1 ? `${names.length} finds` : 'find'}: ${names.join(', ')}</p>` : ''}`;
 }
+// What you brought home, best first. A long run finds dozens, so past a dozen it's the best of them and a count.
+function foundList(bag, most = 12) {
+  const l = bag.length > most ? [...bag].sort((a, b) => rarityRank(b) - rarityRank(a) || b.ilvl - a.ilvl).slice(0, most - 1) : bag, more = bag.length - l.length;
+  return `<ul class="found">${l.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}${more ? `<li class="muted">and ${more} more</li>` : ''}</ul>`;
+}
 function showEnd(kind) {
   const r = G.run;
   homeSpawn = spawnFor();
@@ -3385,7 +3393,7 @@ ${r.gold || r.bag.length || r.supply ? `    <p>Lost everything else you found${d
     ${(r.townLines || []).map(m => `<p class="note">${esc(m)}</p>`).join('')}
     ${stopped.length ? `<p class="note" id="stoppednote">Your workshops need you: ${esc(stopped.join(', '))}.</p>` : ''}
     ${r.questLog.map(m => `<p class="note">${esc(m)}</p>`).join('')}
-    ${got.bag.length && (deep || !lost) ? `<ul class="found">${got.bag.map(it => `<li style="color:${esc(rarityColor(it))}">${esc(it.name)}</li>`).join('')}</ul>` : ''}
+    ${got.bag.length && (deep || !lost) ? foundList(got.bag) : ''}
     ${repeatNext && !go && lost ? `<p class="note">Repeat stopped after ${repeatRuns} run${repeatRuns === 1 ? '' : 's'}: you fell.</p>` : ''}
     ${forgiven ? `<p class="note">You fell, but the Watchtower saw it and sent help. Repeat carries on.</p>` : ''}
     ${tallyLines(r.did, G.save.bar)}

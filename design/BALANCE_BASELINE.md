@@ -1064,3 +1064,62 @@ Short Memory at tier 2, as it was, and at tier 6, as it is. 6 runs each, 12 poin
 | Druid, Esotericist, Ranger | 100% to 83% | 67% to 83% | 0% to 50% | 17% to 83% |
 | Esotericist, Warrior, Priest | 83% to 67% | 17% to 33% | 33% to 50% | 100% to 83% |
 | Mage, Esotericist, Priest | 100% to 100% | 67% to 50% | 67% to 83% | 100% to 100% |
+
+## The Delve (2026-12-23)
+
+How deep each build falls on Idle, starting from a landing a bit under its own level. One trip each at level 50, two at 75 and 100
+(`QUICK=1 node tools/delve.mjs 2 75`), so give or take five:
+
+| build | level 50, from 41 | level 75, from 61 | level 100, from 91 |
+|---|---|---|---|
+| grinder | 67 | 76 and 82 | 100 and 102 |
+| brawler | 58 | 77 and 80 | 98 and 105 |
+| blaster | 64 | 80 | 104 and 109 |
+| sniper | 61 | 80 | 100 and 107 |
+| archer | 60 | 80 and 82 | 100 and 102 |
+| shield | 60 | 80 and 88 | 102 and 108 |
+| knives | 52 | 75 and 80 | 100 and 105 |
+| nightblade | 58 | 83 and 90 | 110 |
+| scholar | 66 | 85 and 90 | 109 and 110 |
+| summoner | 50 | 74 and 76 | 103 and 107 |
+| **average** | 60 | 81 | 105 |
+
+What it pays for the same time, as a share of the dungeon of that level with its jobs handed in every run (`node tools/delve.mjs pay`, four builds, one trip
+each, so give or take a fifth). The aim's two thirds:
+
+| levels of | XP | gold | gear |
+|---|---|---|---|
+| Greyvein Mine | 40% | 58% | 44% |
+| Thornwick Grove | 97% | 61% | 76% |
+| Underways | 63% | 65% | 94% |
+| Cinderdeep | 53% | 64% | 64% |
+| Ashen Bastion | 64% | 69% | 92% |
+| Sallow Fen | 81% | 66% | 64% |
+| Galecrown Spire | 76% | 57% | 82% |
+| Frostfang | 99% | 66% | 60% |
+| Deepvault | 94% | 77% | 116% |
+| Hollow Gate | 64% | 56% | 71% |
+| **average** | 73% | 64% | 76% |
+
+- Gear includes the rare waiting at each landing the first time, so it settles lower than that.
+- **The first version of these tables was wrong.** The bots didn't have the roads to the last six dungeons, so they were only ever dealt floors from the first
+  six, and the late dungeons they were compared to had no jobs on the board. tools/walls.mjs builds the roads now, and a test checks it.
+- **A boss used to pay up to 30 times what it should in XP,** and so did the elites. What drops is thinned out down there, the XP was raised to make up for it, and
+  bosses and elites skip the thinning.
+- **XP goes by the floor's depth now, not by which dungeon it's from.** Each dungeon has its own XP rate so the whole game levels smoothly, and those rates made one
+  floor pay six times another at the same depth. `even` in data/delve.json takes them out.
+
+Why gear stops five levels over yours: the Ashen Bastion at level 56, three runs each, with gear three levels under you, and with gear twelve over, the kind a deep trip used to bring home.
+
+| build | usual gear | 15 levels better |
+|---|---|---|
+| grinder | 0% | 0% |
+| brawler | 0% | 67% |
+| blaster | 100% | 100% |
+| sniper | 33% | 100% |
+| archer | 0% | 100% |
+| shield | 67% | 67% |
+| knives | 0% | 0% |
+| nightblade | 67% | 100% |
+| scholar | 100% | 100% |
+| summoner | 0% | 67% |
