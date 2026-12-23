@@ -1318,3 +1318,13 @@ number changed: nothing 75.8, 3 mana 77.3, **4 mana 77.7**, 6 mana 78.6. Cast di
 | Fieldhand | 77.4 | 75.2 | Tougher scarecrows 77.2, one every 9 turns 77.5 |
 
 Enemies walking straight at you made no difference to speak of (Angler builds 77.7 → 77.2).
+
+**The Paymaster, Beekeeper, Bard, Beastmaster and Clockmaker,** same 18 pairs at 75, then the same builds with the passive taken off:
+
+| | As built | Without the passive | What changed after the first go |
+|---|---|---|---|
+| Paymaster | 80.0 | (it's the purse, so there's no class without it) | Small Change went from 130% to 120% after this |
+| Beekeeper | 77.5 | 75.2 | Stings went from 2% of max Health to 2.5% |
+| Bard | 78.1 | 77.4 | More Health, and Drinking Song heals 10% instead of 8% |
+| Beastmaster | 79.0 | 75.7 | Nothing |
+| Clockmaker | 76.9 | 75.9 | Every sixth turn instead of every eighth, and Spring Shot at 120% |

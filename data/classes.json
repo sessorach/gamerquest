@@ -17,7 +17,7 @@
     ]
   },
   "warrior": {
-    "name": "Warrior",
+    "name": "Warrior", "kind": "engine",
     "color": "#d0704a",
     "perLevel": {"hp": 0.068936, "armor": 0.027573, "damage": 0.041363},
     "passive": {"manaOnHurt": 2},
@@ -37,7 +37,7 @@
     ]
   },
   "pyromancer": {
-    "name": "Pyromancer",
+    "name": "Pyromancer", "kind": "damage",
     "color": "#e8642c",
     "perLevel": {"spell": 0.027573, "crit": 0.000276},
     "passive": {"burningPct": 0.1},
@@ -57,7 +57,7 @@
     ]
   },
   "mage": {
-    "name": "Mage",
+    "name": "Mage", "kind": "damage",
     "color": "#7a9cff",
     "perLevel": {"spell": 0.033089, "mana": 0.022064},
     "passive": {"spellPct": 0.2},
@@ -77,7 +77,7 @@
     ]
   },
   "priest": {
-    "name": "Priest",
+    "name": "Priest", "kind": "resilient",
     "color": "#f0e6a0",
     "perLevel": {"mana": 0.033089, "spell": 0.016548},
     "passive": {"healing": 0.2},
@@ -97,7 +97,7 @@
     ]
   },
   "druid": {
-    "name": "Druid",
+    "name": "Druid", "kind": "utility",
     "color": "#7ec850",
     "perLevel": {"hp": 0.068936, "mana": 0.022064, "spell": 0.01379},
     "passive": {"regrowth": 0.01},
@@ -117,7 +117,7 @@
     ]
   },
   "rogue": {
-    "name": "Rogue",
+    "name": "Rogue", "kind": "engine",
     "color": "#c06ad8",
     "perLevel": {"damage": 0.041363, "crit": 0.000552, "mana": 0.01379},
     "passive": {"cutthroat": 4, "critMana": 3, "falter": 1},
@@ -137,7 +137,7 @@
     ]
   },
   "paladin": {
-    "name": "Paladin",
+    "name": "Paladin", "kind": "resilient",
     "color": "#e8c050",
     "perLevel": {"hp": 0.055153, "armor": 0.022064, "mana": 0.016548, "spell": 0.011032},
     "passive": {"overflow": 0.25},
@@ -157,7 +157,7 @@
     ]
   },
   "necromancer": {
-    "name": "Necromancer",
+    "name": "Necromancer", "kind": "damage",
     "color": "#a0e0c0",
     "perLevel": {"spell": 0.027573, "mana": 0.027573},
     "passive": {"gravecaller": 15},
@@ -177,7 +177,7 @@
     ]
   },
   "esotericist": {
-    "name": "Esotericist",
+    "name": "Esotericist", "kind": "engine",
     "color": "#e888c8",
     "perLevel": {"spell": 0.027573, "mana": 0.027573},
     "passive": {"freshMind": 2},
@@ -197,7 +197,7 @@
     ]
   },
   "ranger": {
-    "name": "Ranger",
+    "name": "Ranger", "kind": "damage",
     "color": "#5cc8c0",
     "perLevel": {"damage": 0.033089, "crit": 0.000552, "dodge": 0.000276},
     "passive": {"farPct": 0.15, "farCut": 0.3},
@@ -217,7 +217,7 @@
     ]
   },
   "apothecary": {
-    "name": "Apothecary", "color": "#7ed8a8",
+    "name": "Apothecary", "kind": "resilient", "color": "#7ed8a8",
     "perLevel": {"hp": 0.055153, "mana": 0.022064, "spell": 0.011032},
     "passive": {"potionPower": 0.5},
     "passiveText": "Your potions do 50% more.",
@@ -235,7 +235,7 @@
     ]
   },
   "cartographer": {
-    "name": "Cartographer", "color": "#d8c08a",
+    "name": "Cartographer", "kind": "engine", "color": "#d8c08a",
     "perLevel": {"hp": 0.041363, "mana": 0.01379, "damage": 0.027573, "spell": 0.011032},
     "passive": {"mapMana": 2, "mapTiles": 30},
     "passiveText": "Uncharted gives you 2 mana for every 30 tiles you see for the first time.",
@@ -255,7 +255,7 @@
     ]
   },
   "publican": {
-    "name": "Publican", "color": "#d89a58",
+    "name": "Publican", "kind": "resilient", "color": "#d89a58",
     "perLevel": {"hp": 0.055153, "mana": 0.016548, "spell": 0.011032},
     "passive": {"tab": 0.5},
     "passiveText": "Half of every hit that gets past your Guard goes on the tab, and comes out of your Health over the next 5 turns instead. The tab can't kill you, but it'll leave you on 1.",
@@ -275,7 +275,7 @@
     ]
   },
   "gooseherd": {
-    "name": "Goose Herder", "color": "#e8e4d8",
+    "name": "Goose Herder", "kind": "utility", "color": "#e8e4d8",
     "perLevel": {"hp": 0.041363, "mana": 0.01379, "damage": 0.01379, "spell": 0.011032},
     "passive": {"goose": 2},
     "passiveText": "You have a goose. Every 2 turns it nips the nearest enemy within 3 tiles for 10% of your weapon damage or your spell power, whichever's bigger, and that enemy loses its next turn to it. Bosses ignore it. Nothing can hurt it, though plenty of things will try.",
@@ -295,7 +295,7 @@
     ]
   },
   "angler": {
-    "name": "Angler", "color": "#5aa8d8",
+    "name": "Angler", "kind": "engine", "color": "#5aa8d8",
     "perLevel": {"hp": 0.055153, "mana": 0.01379, "damage": 0.022064, "spell": 0.008274},
     "passive": {"hookMana": 4},
     "passiveText": "On the Hook gives you 4 mana the first time an enemy gets next to you, and every time you drag one there. A boss gives you 1 a turn for as long as it's beside you.",
@@ -315,7 +315,7 @@
     ]
   },
   "gambler": {
-    "name": "Gambler", "color": "#e06a8a",
+    "name": "Gambler", "kind": "engine", "color": "#e06a8a",
     "perLevel": {"hp": 0.04136, "mana": 0.02206, "damage": 0.02206, "spell": 0.008274, "crit": 0.0003},
     "passive": {"house": 4},
     "passiveText": "Once in every four attacks or abilities, and you never know which, your next ability's on the house. It costs nothing, and it waits until you use one.",
@@ -335,7 +335,7 @@
     ]
   },
   "hexbow": {
-    "name": "Hexbow", "color": "#b58af0",
+    "name": "Hexbow", "kind": "damage", "color": "#b58af0",
     "perLevel": {"damage": 0.02758, "spell": 0.02206, "crit": 0.0003},
     "passive": {"hexbow": 0.2},
     "passiveText": "Everything you do works off your weapon damage or your spell power, whichever's bigger, plus 20% of the other one. That goes for every class's attacks, and if it's your spell power, it counts as a spell.",
@@ -355,7 +355,7 @@
     ]
   },
   "mason": {
-    "name": "Mason", "color": "#c8906a",
+    "name": "Mason", "kind": "resilient", "color": "#c8906a",
     "perLevel": {"hp": 0.05515, "armor": 0.02758, "mana": 0.01379, "spell": 0.005516},
     "passive": {"brickwork": 0.03, "wallCap": 0.4},
     "passiveText": "Any turn you stand still with an enemy in sight, you put up Guard worth 3% of your max Health. It piles up, to 40% of it.",
@@ -375,7 +375,7 @@
     ]
   },
   "fieldhand": {
-    "name": "Fieldhand", "color": "#a8b84a",
+    "name": "Fieldhand", "kind": "utility", "color": "#a8b84a",
     "perLevel": {"hp": 0.05515, "mana": 0.01655, "damage": 0.01655, "spell": 0.008274},
     "passive": {"scare": 0.3, "scareEvery": 12},
     "passiveText": "When there's a fight on, a scarecrow goes up beside you, and enemies within 4 tiles go for it instead of you. It's got 30% of your max Health. A new one goes up every 12 turns.",
@@ -392,6 +392,106 @@
         "desc": "Cut down every Rooted enemy you can see for {pct}% of your weapon damage or your spell power, whichever's bigger, and heal {reap}% of your max Health for each one."},
       {"id": "bumper", "name": "Bumper Crop", "level": 20, "quest": true, "mana": 10, "cooldown": 40, "shape": "self", "kit": true, "patch": 8, "snag": 3,
         "desc": "Three scarecrows go up around you, and brambles come up around them."}
+    ]
+  },
+  "paymaster": {
+    "name": "Paymaster", "kind": "damage", "color": "#e0b84a",
+    "perLevel": {"hp": 0.04136, "damage": 0.03309, "spell": 0.01379, "crit": 0.0003},
+    "passive": {"purse": 40, "coinHit": 1, "coinKill": 3},
+    "passiveText": "You've got a purse for the job, and everything you do as a Paymaster comes out of that instead of your mana. Every hit you land puts 1 coin in it, every kill puts in 3 more, and there's 10 waiting on each new floor. It holds 40.",
+    "town": true,
+    "role": "Throws money at it. None of this costs any mana, so whoever else you've brought can have all of that, and it isn't your own gold either. Sabine teaches it at the Guild Hall, and she'll want receipts.",
+    "abilities": [
+      {"id": "smallchange", "anim": "coin", "name": "Small Change", "level": 1, "mana": 0, "shape": "line", "coins": 4, "range": 5, "power": 1.2, "either": true, "ignoreArmor": true,
+        "desc": "Throw a handful at an enemy up to {range} tiles away for {pct}% of your weapon damage or your spell power, whichever's bigger. It ignores armor. {coins} coins."},
+      {"id": "hiredhand", "name": "Hired Hand", "level": 10, "mana": 0, "cooldown": 14, "shape": "self", "coins": 12, "summon": {"id": "thug", "name": "Hired Hand", "turns": 15, "hp": 4.5, "dmg": 1.5, "taunt": 2},
+        "desc": "Somebody turns up to fight for you for {summon.turns} turns. Enemies within {summon.taunt} tiles go for them instead of you. {coins} coins."},
+      {"id": "bribe", "name": "Bribe", "level": 25, "mana": 0, "cooldown": 12, "shape": "line", "kit": true, "coins": 15, "range": 5, "bribe": 12,
+        "desc": "Pay an enemy up to {range} tiles away to change sides. It counts as beaten, and it fights for you for {bribe} turns. Bosses and elites can't be bought. {coins} coins."},
+      {"id": "hazardpay", "name": "Hazard Pay", "level": 40, "mana": 0, "cooldown": 14, "shape": "self", "kit": true, "coins": 10, "hazard": 6, "hazardPct": 30,
+        "desc": "For {hazard} turns, you and anyone fighting for you hit {hazardPct}% harder. {coins} coins."},
+      {"id": "company", "name": "The Whole Company", "level": 20, "quest": true, "mana": 0, "cooldown": 40, "shape": "self", "coins": 30, "summon": {"id": "thug", "name": "Hired Hand", "turns": 15, "hp": 4.5, "dmg": 1.5, "taunt": 3, "count": 3},
+        "desc": "Three Hired Hands, all at once. {coins} coins."}
+    ]
+  },
+  "beekeeper": {
+    "name": "Beekeeper", "kind": "resilient", "color": "#f0c040",
+    "perLevel": {"hp": 0.05515, "mana": 0.02206, "spell": 0.01655, "armor": 0.01379},
+    "passive": {"bees": 0.025, "beeRange": 3},
+    "passiveText": "Your bees come with you. Every turn they sting the nearest enemy within 3 tiles for 2.5% of your max Health, and you get the same back.",
+    "town": true,
+    "role": "A bit of healing every turn, for as long as there's somebody to sting, and more of it the more Health you've got. It won't save you from one enormous hit. Tansy Combe teaches it at the Guild Hall, and yes, you'll be stung.",
+    "abilities": [
+      {"id": "smoker", "name": "Smoker", "level": 1, "mana": 3, "cooldown": 9, "shape": "self", "kit": true, "radius": 2, "smoke": 5,
+        "desc": "Smoke fills the {size} by {size} around you for {smoke} turns. Anything in it hits 30% softer, and nobody outside it can shoot you while you're in it."},
+      {"id": "honey", "name": "Honey", "level": 10, "mana": 4, "cooldown": 8, "shape": "self", "kit": true, "honeyPct": 3, "honey": 6,
+        "desc": "Heal {honeyPct}% of your max Health a turn, for {honey} turns."},
+      {"id": "swarm", "name": "Swarm", "level": 25, "mana": 5, "cooldown": 6, "shape": "line", "kit": true, "range": 6, "swarm": 5, "swarmPct": 50,
+        "desc": "Set the bees on an enemy up to {range} tiles away. For {swarm} turns it takes {swarmPct}% of your weapon damage or your spell power, whichever's bigger a turn, and you heal for 1% of your max Health each time. If it drops, they find somebody else."},
+      {"id": "royaljelly", "name": "Royal Jelly", "level": 40, "mana": 7, "cooldown": 14, "shape": "self", "kit": true, "jellyPct": 20, "jelly": 6,
+        "desc": "Heal {jellyPct}% of your max Health, and your bees sting twice as hard for {jelly} turns."},
+      {"id": "kickhive", "name": "Kick the Hive", "level": 20, "quest": true, "mana": 10, "cooldown": 40, "shape": "self", "kit": true, "kicked": 6,
+        "desc": "For {kicked} turns, the bees sting everything in range instead of whoever's nearest. You get the Health back for every one of them."}
+    ]
+  },
+  "bard": {
+    "name": "Bard", "kind": "utility", "color": "#e08ad0",
+    "perLevel": {"hp": 0.05, "mana": 0.01655, "damage": 0.01379, "spell": 0.01103},
+    "passive": {"songs": 1},
+    "passiveText": "There's always a song on. You start out with the Marching Song, so you and anyone fighting for you hit 10% harder. Changing songs doesn't take a turn.",
+    "town": true,
+    "role": "Always has a song going, and knows which one the moment calls for. Everybody you bring along does a bit better for it, and starting a new song never takes a turn. Lark Penhallow teaches it at the Guild Hall, next to somebody who's trying to read.",
+    "abilities": [
+      {"id": "marching", "name": "Marching Song", "level": 1, "mana": 2, "cooldown": 6, "shape": "self", "kit": true, "song": true,
+        "desc": "Your next hit's a critical one. While it's playing, you and anyone fighting for you hit 10% harder. Doesn't take a turn."},
+      {"id": "lullaby", "name": "Lullaby", "level": 10, "mana": 3, "cooldown": 9, "shape": "self", "kit": true, "song": true,
+        "desc": "Dazes everything within 2 tiles for a turn. While it's playing, enemies within 4 tiles hit 15% softer. Doesn't take a turn."},
+      {"id": "drinkingsong", "name": "Drinking Song", "level": 25, "mana": 3, "cooldown": 9, "shape": "self", "kit": true, "song": true, "drinkPct": 10,
+        "desc": "Heals {drinkPct}% of your max Health. While it's playing, you heal 1% a turn in a fight. Doesn't take a turn."},
+      {"id": "worksong", "name": "Work Song", "level": 40, "mana": 3, "cooldown": 9, "shape": "self", "kit": true, "song": true,
+        "desc": "Everything that's recharging is ready 2 turns sooner. While it's playing, it all recharges half as fast again. Doesn't take a turn."},
+      {"id": "finale", "name": "Grand Finale", "level": 20, "quest": true, "mana": 10, "cooldown": 40, "shape": "self", "kit": true, "song": true, "finale": 8,
+        "desc": "Every song at once, for {finale} turns, starting with the first bit of all of them. Doesn't take a turn."}
+    ]
+  },
+  "beastmaster": {
+    "name": "Beastmaster", "kind": "utility", "color": "#b0864a",
+    "perLevel": {"hp": 0.05515, "mana": 0.01379, "damage": 0.02482, "spell": 0.01103},
+    "passive": {"beast": 0.5},
+    "passiveText": "A wolf comes with you. It's got half your max Health, it hits about half as hard as you do, and if it goes down, it limps back 12 turns later.",
+    "town": true,
+    "role": "You and your beast, and it can be nearly anything. Tame something new and it stays with you from one trip to the next. Your own gear makes it stronger. Rusk teaches it, at the Guild Hall, or just outside it if the dog's not allowed in.",
+    "abilities": [
+      {"id": "sicem", "name": "Sic 'Em", "level": 1, "mana": 2, "cooldown": 3, "shape": "line", "kit": true, "range": 6, "sicPct": 170,
+        "desc": "Your beast goes straight for an enemy up to {range} tiles away, and hits it for {sicPct}% of your weapon damage or your spell power, whichever's bigger. It'll go for your beast after that, and not for you."},
+      {"id": "tame", "name": "Tame", "level": 10, "mana": 4, "cooldown": 8, "shape": "line", "kit": true, "range": 4,
+        "desc": "Take on an enemy up to {range} tiles away that's under half Health. It counts as beaten, and it's your beast from now on, on this trip and the ones after. Not bosses or elites. It keeps what it's good at: archers still shoot, and quick things are still quick."},
+      {"id": "treat", "name": "Good Boy", "level": 25, "mana": 4, "cooldown": 9, "shape": "self", "kit": true, "treatPct": 12,
+        "desc": "Give your beast a treat. It's back to full Health, or back on its feet, and you heal {treatPct}% of your max Health."},
+      {"id": "heel", "name": "Heel", "level": 40, "mana": 3, "cooldown": 11, "shape": "self", "kit": true, "heel": 5,
+        "desc": "Your beast comes back to your side. For {heel} turns everything within 3 tiles goes for it, and hits on it do half as much."},
+      {"id": "alpha", "name": "Alpha", "level": 20, "quest": true, "mana": 10, "cooldown": 40, "shape": "self", "kit": true, "alpha": 8,
+        "desc": "For {alpha} turns your beast's enormous. It hits twice as hard, and hits everything next to it."}
+    ]
+  },
+  "clockmaker": {
+    "name": "Clockmaker", "kind": "utility", "color": "#8ac0b8",
+    "perLevel": {"hp": 0.04136, "mana": 0.02206, "damage": 0.01379, "spell": 0.01379, "crit": 0.0003},
+    "passive": {"clock": 6},
+    "passiveText": "Every sixth turn of a fight is yours. You get your go, and nobody else gets theirs.",
+    "town": true,
+    "role": "Gets more turns than everybody else. You'll know when one's coming, so you can save something up for it. Hettie Cogg teaches it at the Guild Hall, and she'd like to know what you did to that clock.",
+    "abilities": [
+      {"id": "springshot", "anim": "spring", "name": "Spring Shot", "level": 1, "mana": 2, "cooldown": 2, "shape": "line", "range": 5, "power": 1.2, "either": true, "slowFor": 4,
+        "desc": "A spring to the head from up to {range} tiles away, for {pct}% of your weapon damage or your spell power, whichever's bigger. It's Slowed for {slowFor} turns, and only gets every other go."},
+      {"id": "stopclock", "name": "Stop the Clock", "level": 10, "mana": 5, "cooldown": 10, "shape": "line", "kit": true, "range": 6, "stopFor": 4,
+        "desc": "An enemy up to {range} tiles away stops dead for {stopFor} turns. Bosses only stop for 1."},
+      {"id": "overwind", "name": "Overwind", "level": 25, "mana": 4, "cooldown": 12, "shape": "self", "kit": true, "wound": 2,
+        "desc": "Doesn't take a turn, and neither do the next {wound} abilities you use."},
+      {"id": "rewind", "name": "Rewind", "level": 40, "mana": 6, "cooldown": 20, "shape": "self", "kit": true, "back": 4,
+        "desc": "Go back {back} turns. You're where you were, with the Health and mana you had, if you had more. Nobody else goes back with you."},
+      {"id": "midnight", "name": "Midnight", "level": 20, "quest": true, "mana": 10, "cooldown": 40, "shape": "self", "kit": true, "midnight": 3,
+        "desc": "The clock strikes. You get the next {midnight} turns to yourself."}
     ]
   }
 }

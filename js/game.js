@@ -17,7 +17,8 @@ import { edge, shortWake } from './short.js';
 import { delveOf, delveStart, delveDungeon, nextDepth, depthOf, levelAt, landingAt, bossFloor, noteRun, paidTo, gearTo } from './delve.js';
 import { showTick, actMarks, actTurn, actRole, actHurt, actDown, actEnd, arenaTick } from './arena.js';
 import * as K from './kits.js'; // the Cartographer's map, the Publican's tab and the Goose Herder's goose
-import * as K2 from './kits2.js'; // and the classes after those
+import * as K2 from './kits2.js';
+import * as K3 from './kits3.js'; // and the classes after those
 
 export const G = { save: null, run: null, stats: null, onEnd: () => {} };
 export const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
@@ -104,7 +105,7 @@ export function computeStats(s) {
     // Uncharted (mana for so many new tiles), the tab, and how often the goose has a go (js/kits.js).
     mapMana: 0, mapTiles: 0, tab: 0, goose: 0,
     // And what an enemy turning up next to you is worth (js/kits2.js).
-    hookMana: 0, house: 0, hexbow: 0, brickwork: 0, wallCap: 0, scare: 0, scareEvery: 0,
+    hookMana: 0, house: 0, hexbow: 0, brickwork: 0, wallCap: 0, scare: 0, scareEvery: 0, purse: 0, coinHit: 0, coinKill: 0, bees: 0, beeRange: 0, songs: 0, beast: 0, clock: 0,
     range: D.gear.bases[s.equip?.weapon?.base]?.range || 0 }; // a bow's reach for basic attacks
   let armor = 0, spell = 0;
   // Gear: every bonus on every equipped item adds straight onto the matching stat.
@@ -642,7 +643,7 @@ export function newFloor() {
   r.altar = null;
   if (D.boons && !r.shrine && Math.random() < D.boons.chance) { const p = free();
     if (p) { const ids = Object.keys(D.boons.boons).sort(() => Math.random() - 0.5).slice(0, D.boons.offer); r.altar = { ...p, offer: ids }; } }
-  K.gooseFinds(); K2.newFloor();
+  K.gooseFinds(); K2.newFloor(); K3.newFloor();
   updateFov();
   if (tal().scout && r.stairs) { r.seen[at(r.stairs.x, r.stairs.y)] = 1; log('You know where the stairs are.'); }
   r.sense = !!tal().treasureSense;
@@ -1082,7 +1083,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (m.mark) d = Math.round(d * (1 + m.mark.pct / 100));
   if (r.spree) d = Math.round(d * (1 + r.spree.pct / 100));
   // The Guild Hall's classes: High Ground, Finished Map, Last Orders (softer), Bar Fight, and the goose's Bad Influence and Deeply Offended.
-  const kit = (r.terrain && tal().highGround || 0) + (r.finished && tal().finishedMap || 0) - (r.wobble ? r.wobble.soft / 100 : 0) + (tal().barFight && K.tabOwed() >= 1 ? tal().barFight : 0) + (m.goosed > 0 ? tal().busyPct || 0 : tal().offended || 0) + K2.harder(m);
+  const kit = (r.terrain && tal().highGround || 0) + (r.finished && tal().finishedMap || 0) - (r.wobble ? r.wobble.soft / 100 : 0) + (tal().barFight && K.tabOwed() >= 1 ? tal().barFight : 0) + (m.goosed > 0 ? tal().busyPct || 0 : tal().offended || 0) + K2.harder(m) + K3.harder(m);
   if (kit) d = Math.round(d * (1 + kit));
   if (fx.mult) d = Math.round(d * fx.mult); // the Esotericist's bonus for a fresh ability, and a jump's share
   if (!fx.jumped) d *= K2.lucky7();
@@ -1102,6 +1103,7 @@ function strikeOnce(m, power, fixed, fx = {}) {
   if (far && tal().deadeye && (r.farHits = (r.farHits || 0) + 1) % 3 === 0) crit = true; // Deadeye: every third far hit
   if (crit) d = Math.round(d * D.tuning.critMult * (1 + (G.stats.critDmg || 0)));
   m.lastCrit = crit; if (crit) K2.critted(m, fx);
+  K3.hitPays(crit);
   if (crit) gainMana(G.stats.critMana, 'Critical hits'); // the Rogue's other half: a critical hit pays, from any distance
   if (m.burn && G.stats.burningPct) d = Math.round(d * (1 + G.stats.burningPct));
   if (m.root && G.stats.rootedPct) d = Math.round(d * (1 + G.stats.rootedPct)); // the Druid's Creeping Roots, and a few uniques
@@ -1204,10 +1206,10 @@ function onKill(m) {
   // classes and staves to add.
   gainMana(D.tuning.manaPerKill + (m.burn ? tal().manaOnBurnKill || 0 : 0), 'Kills'); if (G.stats.manaOnKill) gainMana(G.stats.manaOnKill, from('manaOnKill'));
   if (tal().healOnKill) heal(tal().healOnKill, true, 'Kills');
-  K2.landed(m);
+  K2.landed(m); K3.killed();
 }
 
-function kill(m) {
+export function kill(m) {
   // Once each: a heal or a burst set off by the killing blow can hit the same monster again on its way down.
   const r = R(), i = r.monsters.indexOf(m);
   if (i < 0) return;
@@ -1286,7 +1288,7 @@ function kill(m) {
     if (r.delve) (r.delve.bosses ||= []).push([depthOf(r), The(m), Math.max(1, Math.round(100 * r.hp / G.stats.maxHp))]); // for the end card
     r.bossName = the(m); r.bossBurning = !!(m.burn || m.burnedDown);
     r.bossSpell = !!m.lastSpell;
-    r.bossRooted = !!m.root; r.bossCrit = !!m.lastCrit; r.bossBy = r.using; r.bossMarked = !!m.mark?.map; r.bossPaid = K.tabOwed() < 1;
+    r.bossRooted = !!m.root; r.bossCrit = !!m.lastCrit; r.bossBy = r.using; K3.bossDown(m); r.bossMarked = !!m.mark?.map; r.bossPaid = K.tabOwed() < 1;
     // How the newer classes' trials check the boss's last moment.
     r.bossClose = cheb(m, r.p) <= 1; r.bossFar = cheb(m, r.p) >= 3; r.bossGuarded = r.ward > 0; r.bossAllies = (r.allies || []).length;
     // Never on top of a shrine: Enter there means pray, and Idle would stand praying instead of going home.
@@ -1459,7 +1461,7 @@ export function autoAbilityPick(ids, conds = {}) {
   // What an ability up close can hit, and whether it'd be the end of it.
   const beside = a => DIRS.map(d => ({ d, m: abilityPath(a, d).target })).filter(o => o.m && (!a.execute || o.m.hp <= o.m.def.hp * a.execute / 100));
   const dies = (a, m) => avgWeapon(st) * hitPower(a) * (a.unaware && unaware(m) ? a.unaware : 1) * (1 - (m.def.plate || 0)) - (m.def.armor || 0) >= m.hp;
-  const ready = a => a && !a.locked && !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && affordable(a) && autoCondsOk(conds[a.id], foes.length);
+  const ready = a => a && !a.locked && !(a.coins && K3.saving(a)) && !(r.cds[a.id] > 0) && !(r.kcds[a.id] > 0) && affordable(a) && autoCondsOk(conds[a.id], foes.length);
   let list = (ids || []).map(id => st.abilities.find(x => x.id === id)).filter(Boolean);
   // Two classes play differently enough that your order bends for them. An Esotericist lives on variety, so
   // attacks it's used lately wait behind the ones it hasn't (heals and Guard keep their place). A Rogue's kill
@@ -1556,6 +1558,7 @@ const onDraft = a => a.mana > 0 && (tal().firstFree || 0) > (R().once?.draft || 
 export const onceLeft = a => !a.floorOnce ? Infinity : (a.twice ? 2 : 1) - ((R().once || {})[a.id] || 0);
 export function affordable(a) {
   if (onceLeft(a) <= 0 || (a.quaff && !(R().pack[a.quaff] > 0))) return false;
+  if (a.coins) return K2.free(a) || (R().coins || 0) >= K3.price(a); // the Paymaster's come out of the purse
   const r = R(), short = Math.max(0, Math.ceil(costOf(a) - r.mana)), blood = short * (tal().bloodPrice || 0);
   return !short || (blood > 0 && r.hp - blood >= 1);
 }
@@ -1636,7 +1639,7 @@ function castAbility(a, dir) {
   const short = Math.max(0, Math.ceil(cost - r.mana)), blood = short * (tal().bloodPrice || 0);
   // Mana Shield and the like: using it again lowers it, for free.
   if (a.toggle && r[a.toggle]) { r[a.toggle] = null; log(`You lower your ${a.name}.`); emit(null, 'shield down', '#7fa8ff'); return endTurn(); }
-  if (!affordable(a)) { log(`Not enough mana for ${a.name}.`, 'bad'); return false; }
+  if (!affordable(a)) { log(a.coins ? `Not enough in the purse for ${a.name}.` : `Not enough mana for ${a.name}.`, 'bad'); return false; }
   const fresh = isFresh(a);
   r.owed = cost;
   const fx = { stun: a.stun, burn: a.burn, guard: a.guard, pile: a.pile, drain: a.drain, root: a.root, unaware: a.unaware, ignoreArmor: a.ignoreArmor, sureCrit: a.sureCrit, bonus: G.stats.spellAll, ability: true }, kills0 = r.kills;
@@ -1868,6 +1871,8 @@ function castAbility(a, dir) {
       if (a.mark && target.hp > 0) markIt(target, a.mark, true); // Here Be Monsters
       if (a.thrown) K.thrownAt(target);
       if (a.jump) K2.bounce(a, target, fx);
+      for (const m of K3.splashed(a, target)) strike(m, a.power, a.damage, { ...fx, jumped: true, mult: (fx.mult || 1) * tal().scatter });
+      if (a.slowFor && target.hp > 0) { target.slowed = Math.max(target.slowed || 0, a.slowFor); emit(target, 'slowed', '#8ac0b8'); }
     }
     done = true;
   }
@@ -1889,6 +1894,8 @@ function castAbility(a, dir) {
   // this floor's, and when (Recollection).
   if (!a.forget) { r.recent = [...(r.recent || []), a.id].slice(-3); }
   did('uses', 1, a.id);
+  if (a.coins && !gratis) K3.pay(K3.price(a));
+  if (r.owing) K3.repaid();
   K2.acted(a, gratis);
   if (r.lastAbility === a.id) r.repeated = true;
   r.lastAbility = a.id;
@@ -1901,6 +1908,8 @@ function castAbility(a, dir) {
     if (a.cooldown) r.cds[a.id] = Math.max(1, a.cooldown + 1 - (fresh ? tal().freshCd || 0 : 0)); // Flow
     if (a.killRecharge) r.kcds[a.id] = a.killRecharge;
   }
+  // The Bard's songs, and whatever the Clockmaker's wound up.
+  if (K3.unhurried(a)) { updateFov(); return true; }
   // Ghost Step: a Shadowstep that takes no turn.
   if (a.shape === 'step' && tal().freeStep) { updateFov(); return true; }
   // Nor do these, with No Detours and True North.
@@ -2061,7 +2070,7 @@ function endTurn() {
   }
   K.potTurn();
   alliesAct();
-  if (!r.arena?.won) { K2.myTurn(); K.gooseTurn(); monstersAct(); K.gooseFollow(); K2.pokes(); K2.turnDone(); }
+  if (!r.arena?.won) { K2.myTurn(); K3.myTurn(); K.gooseTurn(); if (!r.over && !K3.mine()) monstersAct(); K.gooseFollow(); K2.pokes(); K2.turnDone(); K3.turnDone(); }
   r.moved = false;
   for (const al of r.allies || []) if (al.fly) perch(al); // over whatever it's on, wherever that's got to
   if (r.arena && !r.over) { if (r.arena.won) { endRun('victory'); return true; } showTick(); if (r.over) return true; }
@@ -2095,7 +2104,12 @@ const TRIALS = [
   ['onHouse', (r, n) => (r.onHouse || 0) >= n, (b, r, n) => `only ${r.onHouse || 0} of ${n} were on the house`], ['bossCrit', r => r.bossCrit, b => `it wasn't a critical hit that finished off ${b}`],
   ['jumps', (r, n) => (r.jumps || 0) >= n, (b, r, n) => `only ${r.jumps || 0} of ${n} arrows jumped`], ['soaks', (r, n) => (r.soaks || 0) >= n, (b, r, n) => `your Guard took ${r.soaks || 0} of ${n} hits`],
   ['bossBy', (r, id) => r.bossBy === id, (b, r, id) => `${b} wasn't finished off with ${Object.values(D.classes).flatMap(c => c.abilities).find(a => a.id === id)?.name || 'the right thing'}`],
-  ['strawHits', (r, n) => (r.strawHits || 0) >= n, (b, r, n) => `your scarecrows took ${r.strawHits || 0} of ${n} hits`], ['bossStraw', r => r.bossStraw, b => `${b} never went for a scarecrow`]];
+  ['strawHits', (r, n) => (r.strawHits || 0) >= n, (b, r, n) => `your scarecrows took ${r.strawHits || 0} of ${n} hits`], ['bossStraw', r => r.bossStraw, b => `${b} never went for a scarecrow`],
+  ['spent', (r, n) => (r.spent || 0) >= n, (b, r, n) => `you only spent ${r.spent || 0} of ${n} coins`], ['bossPurse', (r, n) => (r.bossPurse || 0) >= n, (b, r, n) => `you had ${r.bossPurse || 0} coins left, and it wanted ${n}`],
+  ['stings', (r, n) => (r.stings || 0) >= n, (b, r, n) => `your bees only managed ${r.stings || 0} of ${n} stings`], ['bossSwarm', r => r.bossSwarm, b => `there wasn't a Swarm on ${b} at the end`],
+  ['played', (r, n) => (r.played || 0) >= n, (b, r, n) => `you only started ${r.played || 0} of ${n} songs`], ['bossSong', (r, id) => r.bossSong === id, (b, r, id) => `it wasn't ${K3.SONGS[id]} that was playing at the end`],
+  ['tamed', (r, n) => (r.tamed || 0) >= n, (b, r, n) => `you only tamed ${r.tamed || 0} of ${n}`], ['bossBeast', r => r.bossBeast, () => 'your beast wasn\'t standing at the end'],
+  ['ownTurns', (r, n) => (r.ownTurns || 0) >= n, (b, r, n) => `you only had ${r.ownTurns || 0} of ${n} turns to yourself`], ['bossSlowed', r => r.bossSlowed, b => `${b} wasn't Slowed or stopped at the end`]];
 export function trialMiss(r, q) {
   const t = TRIALS.find(([k, met]) => q.goal[k] && !met(r, q.goal[k]));
   return t ? t[2](r.bossName || 'the boss', r, q.goal[t[0]]) : '';
@@ -2135,7 +2149,7 @@ function summon(a, spot = null, opts = {}) {
     const more = summonMore(), hp = Math.round(base.hp * sm.hp * more.hp);
     const al = { uid: ++allyIds, id: sm.id, name: sm.name, from, x: spots[i].x, y: spots[i].y, hp, max: hp,
       dmg: base.damage.map(d => Math.max(1, Math.round(d * sm.dmg * more.dmg))), armor: base.armor || 0,
-      turns: opts.turns ?? (sm.forever ? null : sm.turns), slow: !!sm.slow, ...(sm.quick ? { quick: true } : {}), ...(sm.sweep ? { sweep: true, pull: sm.taunt } : {}), ...(sm.fly ? { fly: true, soften: sm.soften } : {}),
+      turns: opts.turns ?? (sm.forever || sm.id === 'thug' && tal().retainer ? null : sm.turns), slow: !!sm.slow, ...(sm.quick ? { quick: true } : {}), ...(sm.sweep ? { sweep: true, pull: sm.taunt } : {}), ...(sm.fly ? { fly: true, soften: sm.soften } : {}),
       range: sm.id === 'skeleton' ? tal().boneArchers || 0 : 0 }; // the Necromancer's Bone Archers
     r.allies.push(al);
     if (!sm.fly) for (const m of r.monsters) if (cheb(m, al) <= sm.taunt) { m.taunt = al.uid; wake(m); }
@@ -2160,6 +2174,7 @@ function raiseArmy(a) {
 }
 // A summon leaving: the Necromancer's Final Gift bursts a Skeleton on the enemies around it.
 function allyGone(al) {
+  K3.allyFell(al);
   const r = R();
   if (al.id !== 'skeleton' || !tal().finalGift) return;
   const d = tal().finalGift + G.stats.spellAll;
@@ -2183,7 +2198,7 @@ export function stepToward(from, goal, blocked) {
 }
 // Heart of the Grove (and the Necromancer's): your spell power on every hit a summon makes. A crow gets a quarter, since it never misses a turn.
 export const summonSpell = (fly, st = G.stats) => st.tal?.summonSpell ? Math.round(st.spellAll * (fly ? 0.25 : 1)) : 0;
-const allyHit = (al, m) => Math.max(1, rint(al.dmg[0], al.dmg[1]) + summonSpell(al.fly) - (m.def.armor || 0));
+const allyHit = (al, m) => Math.max(1, Math.round((al.bite ? K3.biteOf(al) : rint(al.dmg[0], al.dmg[1])) * K3.allyHarder()) + summonSpell(al.fly) - (m.def.armor || 0));
 function alliesAct() {
   const r = R();
   for (const al of [...(r.allies || [])]) {
@@ -2205,7 +2220,7 @@ function allyStep(al) {
   if (near.length) {
     r.beat++; lunge(al, near[0]);
     // The treant's arms reach all the way round: everything next to it gets hit.
-    for (const m of al.sweep ? near : near.slice(0, 1)) { if (m.hp <= 0) continue; const d = allyHit(al, m); m.taunt = al.uid; hurt(m, d, '#7ec850', al.name); }
+    for (const m of al.sweep ? near : near.slice(0, 1)) { if (m.hp <= 0) continue; const d = allyHit(al, m); m.taunt = al.uid; hurt(m, d, '#7ec850', al.name); K3.allyDid(al, d); }
     return false;
   }
   // Bone Archers: with nothing next to it, a Skeleton shoots what it can see.
@@ -2213,7 +2228,7 @@ function allyStep(al) {
   if (mark) {
     const d = allyHit(al, mark);
     r.beat++; shot('bone', al, mark); mark.taunt = al.uid;
-    hurt(mark, d, '#a0e0c0', al.name);
+    hurt(mark, d, '#a0e0c0', al.name); K3.allyDid(al, d);
     return false;
   }
   if (al.slow && (al.rest = !al.rest)) return false; // a treant moves every other turn
@@ -2231,9 +2246,9 @@ export function hitAlly(m, al, shot) {
   if (m.weak) dmg = Math.round(dmg * m.weak.mult);
   allyHurt(m, al, Math.max(1, dmg - al.armor), shot);
 }
-function allyHurt(m, al, dmg, shot) {
+export function allyHurt(m, al, dmg, shot) {
   const r = R();
-  did('stopped', Math.min(dmg, al.hp), al.name);
+  dmg = K3.allyTakes(al, dmg); did('stopped', Math.min(dmg, al.hp), al.name);
   al.hp -= dmg;
   emit(al, `-${dmg}`, '#ff5a4a', 'hit'); K2.allyHitBy(m, al, al.hp <= 0);
   if (al.hp <= 0) { r.allies.splice(r.allies.indexOf(al), 1); log(`${The(m)} ${shot ? 'shoots' : 'kills'} your ${al.name}.`, 'bad'); allyGone(al); }
@@ -2327,6 +2342,7 @@ function monstersAct() {
     if (m.def.regen && m.hp < m.def.hp && !(m.healT >= HEAL_TIRES)) m.hp = Math.min(m.def.hp, m.hp + Math.max(1, Math.round(m.def.hp * m.def.regen)));
     if (!m.awake) continue;
     if (m.stun > 0) { m.stun--; continue; }
+    if (K3.drags(m)) continue; // Slowed
     if (m.goosed > 0) { if (K.goosedTurn(m)) { occ[at(m.x, m.y)] = 1; sprung(m); } continue; } // busy with a goose
     const free = (x, y) => walkable(x, y) && !monHere(x, y) && !allyAt(x, y) && !(x === r.p.x && y === r.p.y);
     const rooted = m.root > 0;
@@ -2389,7 +2405,7 @@ export function monsterAttack(m, shot = false, o = {}) {
     if (G.stats.dodgeCrit) r.sureCrit = true;
     if (!shot && G.stats.riposte) hurt(m, G.stats.riposte, '#e8e0d0', from('riposte')); // a unique's riposte
     return; }
-  if (!o.sure && K2.misses(m, noun)) return; // The House Always Wins
+  if (!o.sure && (K2.misses(m, noun) || shot && K3.lostInSmoke(m))) return; // The House Always Wins, and the Beekeeper's smoke
   // The Paladin's Divine Shield: nothing gets through.
   if (r.divine) { emit(null, 'shielded', '#ffe680'); log(`${The(m)}'s ${noun} can't touch you.`, 'good'); return; }
   // The Paladin's Retribution: while the Aura's up, a hit up close costs the attacker.
@@ -2406,6 +2422,7 @@ export function monsterAttack(m, shot = false, o = {}) {
   dmg = Math.max(1, Math.round(dmg * (1 - armorCut(G.stats.armor, m.def.lvl))));
   if (G.stats.crowdCut) dmg = Math.max(1, Math.round(dmg * (1 - Math.min(0.5, G.stats.crowdCut * Math.max(0, beside() - 1)))));
   // The Druid's Shared Hide: whichever summon's nearest takes a share of it.
+  if (tal().loyal) dmg = K3.shared(m, dmg);
   if (tal().sharedHide && dmg > 3) { const al = onFoot().sort((a, b) => cheb(a, r.p) - cheb(b, r.p))[0], n = al ? Math.round(dmg * tal().sharedHide) : 0; if (n) { dmg -= n; allyHurt(m, al, n, shot); } }
   if (r.brace) { dmg = Math.max(1, Math.round(dmg * r.brace.mult)); gainMana(r.brace.mana, 'Getting hit'); }
   if (r.ward) {

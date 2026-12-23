@@ -305,6 +305,7 @@ export function render(cv, aim, now = performance.now()) {
   // The Publican's Stew Pot, and how far it reaches.
   // The Fieldhand's brambles: every tile that's got some.
   for (const z of r.zones || []) if (z.kind === 'bramble') for (let y = z.y - z.radius; y <= z.y + z.radius; y++) for (let x = z.x - z.radius; x <= z.x + z.radius; x++) if (r.map.t[y * r.map.w + x] !== undefined && walkable(x, y)) { ctx.fillStyle = 'rgba(110,150,50,.2)'; ctx.fillRect(x * ts - ox, y * ts - oy, ts, ts); thing(x, y, 'px:brambles', z.turns > 2 ? '#8aa84a' : '#6a7a3a', '"', 0.8); }
+  for (const z of r.zones || []) if (z.kind === 'smoke') for (let y = z.y - z.radius; y <= z.y + z.radius; y++) for (let x = z.x - z.radius; x <= z.x + z.radius; x++) if (walkable(x, y)) { ctx.fillStyle = 'rgba(200,200,190,.16)'; ctx.fillRect(x * ts - ox, y * ts - oy, ts, ts); if ((x + y) % 2 === 0) thing(x + 0.12 * Math.sin(now / 700 + x), y, 'px:smoke', 'rgba(200,200,190,.4)', '~', 0.9); }
   if (r.pot) { const g = r.pot; ctx.fillStyle = 'rgba(224,168,96,.14)'; ctx.fillRect((g.x - g.radius) * ts - ox, (g.y - g.radius) * ts - oy, (2 * g.radius + 1) * ts, (2 * g.radius + 1) * ts); thing(g.x, g.y, S.pot, '#e0a860', 'u', 0.7); }
   if (r.warn?.length) ringMarks(ctx, r, ts, ox, oy);
   if (act) {
@@ -386,8 +387,8 @@ export function render(cv, aim, now = performance.now()) {
     }
     const [lx, ly] = lungeOffset(r, al, now), cx = (al.x + lx) * ts - ox + ts / 2, cy = (al.y + ly) * ts - oy + ts / 2;
     ctx.strokeStyle = '#7ec850'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy + ts * 0.34, ts * 0.4, ts * 0.13, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
-    const bony = al.id === 'skeleton' || al.id === 'bonegolem', straw = al.id === 'scarecrow'; // the Necromancer's dead are pale green
-    thing(al.x + lx, al.y + ly, S.monsters[al.id], bony ? '#c8ecd8' : straw ? '#e0c070' : '#a8d888', D.monsters[al.id]?.glyph || 'w', al.id === 'treant' || al.id === 'bonegolem' ? 0.95 : 0.8);
+    const bony = al.id === 'skeleton' || al.id === 'bonegolem', straw = al.id === 'scarecrow', paid = al.from === 'bribe' || al.from === 'hiredhand' || al.from === 'company'; // the Necromancer's dead are pale green
+    thing(al.x + lx, al.y + ly, S.monsters[al.id], bony ? '#c8ecd8' : straw ? '#e0c070' : paid ? '#f0d080' : al.from === 'beast' ? '#d8a860' : '#a8d888', D.monsters[al.id]?.glyph || 'w', al.id === 'treant' || al.id === 'bonegolem' ? 0.95 : 0.8);
     const px = al.x * ts - ox + ts * 0.15, py = al.y * ts - oy + 2;
     ctx.fillStyle = '#132a10'; ctx.fillRect(px, py, ts * 0.7, 4);
     ctx.fillStyle = '#7ec850'; ctx.fillRect(px, py, ts * 0.7 * Math.max(0, al.hp) / al.max, 4);

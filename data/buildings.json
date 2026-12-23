@@ -801,6 +801,100 @@
       },
       "pitch": "\"I've seen your rows. They're straight enough. You'd be amazed what won't cross a field if you put a coat on a stick, and that goes for more than birds. Bring me the wheat, for the stuffing, and I'll show you how to stand one up so it stays up.\"",
       "news": "Marla Tillwright's giving lessons at the Guild Hall, now the weeding's done. She says to bring boots."
+    },
+    "paymaster": {
+      "at": "guildhall",
+      "teacher": "Sabine",
+      "needs": [
+        {
+          "clear": "deepvault"
+        },
+        {
+          "building": "mint"
+        }
+      ],
+      "cost": {
+        "gold": 120000,
+        "relics": 90
+      },
+      "pitch": "\"There's a company behind all this, you know. Carts don't guard themselves. We need somebody down there who can sign for things. You'd get a purse, and you'd get people, and you'd keep the receipts. The hundred and twenty thousand's a deposit. No, you don't get it back.\"",
+      "news": "Sabine's taken a desk at the Guild Hall. The company needs somebody who can sign for things."
+    },
+    "beekeeper": {
+      "at": "guildhall",
+      "teacher": "Tansy Combe",
+      "needs": [
+        {
+          "clear": "fen"
+        },
+        {
+          "building": "hive"
+        }
+      ],
+      "cost": {
+        "gold": 25000,
+        "peat": 80,
+        "honey": 40
+      },
+      "pitch": "\"You've got a hive already, so they know you. That's most of it. Peat makes the best smoke, honey's for the ones who come along, and you'll want to keep your sleeves tucked in. They don't mean anything by it. Well, they do, but not to you.\"",
+      "news": "There's a woman called Tansy Combe at the Guild Hall with a hat, a veil and a box that hums. People are using the other door."
+    },
+    "bard": {
+      "at": "guildhall",
+      "teacher": "Lark Penhallow",
+      "needs": [
+        {
+          "clear": "deepvault"
+        },
+        {
+          "meals": 35
+        }
+      ],
+      "cost": {
+        "gold": 66000,
+        "relics": 70,
+        "pie": 12
+      },
+      "pitch": "\"I've seen you in the tavern. Thirty-five dinners, and you tapped your foot through every one of them. You've got the ear. The pies are for the band. There isn't a band yet, so I'll look after them.\"",
+      "news": "Lark Penhallow's playing in the corner of the Guild Hall, and taking pupils. It's one or the other, for the rest of us."
+    },
+    "beastmaster": {
+      "at": "guildhall",
+      "teacher": "Rusk",
+      "needs": [
+        {
+          "clear": "frostfang"
+        },
+        {
+          "pets": 3
+        }
+      ],
+      "cost": {
+        "gold": 50000,
+        "rime": 110,
+        "veg": 60
+      },
+      "pitch": "\"Three pets, and they're all fed. That tells me what I need to know. Most people think it's about being in charge. It isn't. It's about having something in your pocket. This is Wolf. No, that's its name. We'll work on yours.\"",
+      "news": "Someone called Rusk has walked into the Guild Hall with a very large dog. Nobody's asked them to leave."
+    },
+    "clockmaker": {
+      "at": "guildhall",
+      "teacher": "Hettie Cogg",
+      "needs": [
+        {
+          "clear": "spire"
+        },
+        {
+          "gadgets": 5
+        }
+      ],
+      "cost": {
+        "gold": 40000,
+        "stormglass": 110,
+        "fittings": 15
+      },
+      "pitch": "\"Tobin showed me your cabinet. All those gadgets, and he's still winding them by hand. Bring me the glass and some decent fittings, and I'll teach you to make one that winds everybody else. You'll have more time after that. I mean that quite literally.\"",
+      "news": "Hettie Cogg's opened a workbench at the Guild Hall. She's already mended the clock, and now it's early."
     }
   },
   "ingredientChance": 0.1,

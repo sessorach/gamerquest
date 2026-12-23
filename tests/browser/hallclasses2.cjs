@@ -8,6 +8,11 @@ const KITS = {
   hexbow: { foes: [[4, 0], [5, 2], [4, -3]], use: { sparkarrow: 0, pinrune: 0, ricochet: 0, looseall: 0, twinstring: null }, chips: ['Twin String'] },
   mason: { foes: [[1, 0], [3, 2], [2, -2]], use: { brick: 0, mortar: null, buttress: null, keystone: null, bringdown: null }, chips: ['Buttress', 'Keystone'], prep: 'r.ward = 20' },
   fieldhand: { foes: [[1, 0], [4, 2], [3, -3]], use: { pitchfork: 'next', sow: 1, muck: 1, harvest: null, bumper: null }, prep: 'for (const m of r.monsters) m.root = 3' },
+  paymaster: { foes: [[2, 0], [3, 2], [2, -3]], use: { smallchange: 0, hiredhand: null, bribe: 1, hazardpay: null, company: null }, chips: ['Purse', 'Hazard Pay'], prep: 'r.coins = 40' },
+  beekeeper: { foes: [[2, 0], [3, 2], [2, -3]], use: { smoker: null, honey: null, swarm: 1, royaljelly: null, kickhive: null }, chips: ['Royal Jelly', 'Kick the Hive'], prep: 'r.hp = 20' },
+  bard: { foes: [[2, 0], [3, 2], [2, -3]], use: { marching: null, lullaby: null, drinkingsong: null, worksong: null, finale: null }, chips: ['Grand Finale'] },
+  beastmaster: { foes: [[2, 0], [3, 2], [2, -3]], use: { sicem: 0, tame: 1, treat: null, heel: null, alpha: null }, chips: ['Heel', 'Alpha'], prep: 'if (r.monsters[1]) r.monsters[1].hp = Math.min(r.monsters[1].hp, 3)' },
+  clockmaker: { foes: [[2, 0], [3, 2], [2, -3]], use: { springshot: 0, stopclock: 1, overwind: null, rewind: null, midnight: null }, chips: ['Clock'] },
   angler: { foes: [[5, 0], [-3, 2], [2, -3]], use: { cast: 0, castnet: 1, chum: null, gaff: 'next', bigone: 'next' } },
 };
 (async () => {
@@ -18,7 +23,7 @@ const KITS = {
   // Everything a teacher could ask for, so each one's ready.
   const learned = await p.evaluate(async ids => { const { D } = await import('/js/data.js'), s = GQ.G.save, T = D.buildings.townClasses; s.quests = { warren: 'done' }; for (const d of Object.keys(D.dungeons)) s.clears[d] = 1;
     s.unlocked = ['warrior', 'mage', 'priest', 'rogue', 'ranger', 'esotericist']; s.active = ['warrior']; s.gold = 1e7; s.totalXp = 1e9; s.name = 'Tess'; s.upgrades = [...(s.upgrades || []), 'guildhall', 'tavern']; s.supplies = Object.fromEntries(Object.keys(D.buildings.supplies).map(k => [k, 999]));
-    for (const id of Object.keys(T)) (s.seen ||= {})['news_' + id] = 1; s.farm = { ...(s.farm || {}), harvests: 500 }; s.fish = { total: 500, junk: 0, counts: {}, best: {}, wall: [], got: [] }; s.lifetime = new Proxy({}, { get: (o, k) => k in o ? o[k] : typeof k === 'string' && k !== 'toJSON' ? 999 : undefined }); s.buildings = Object.values(T).flatMap(t => t.needs.filter(n => n.building)).map((n, i) => ({ uid: i + 1, id: n.building, x: 4 + 3 * i, y: 4, prog: 0 }));
+    for (const id of Object.keys(T)) (s.seen ||= {})['news_' + id] = 1; s.farm = { ...(s.farm || {}), harvests: 500 }; s.pets = [...Array(3)].map(() => ({ kind: 'ratling', name: 'Moss', joy: 50 })); s.upgrades.push('chorewheel', 'chorecook', 'chorepets', 'choreclerk', 'chorevalet', 'choreridge'); s.fish = { total: 500, junk: 0, counts: {}, best: {}, wall: [], got: [] }; s.lifetime = new Proxy({}, { get: (o, k) => k in o ? o[k] : typeof k === 'string' && k !== 'toJSON' ? 999 : undefined }); s.buildings = Object.values(T).flatMap(t => t.needs.filter(n => n.building)).map((n, i) => ({ uid: i + 1, id: n.building, x: 4 + 3 * i, y: 4, prog: 0 }));
     const town = await import('/js/buildings.js'); return ids.map(id => [id, town.classNeeds(s, id).filter(n => !n.ok).map(n => n.text)]); }, Object.keys(KITS));
   for (const [id, left] of learned) ok(`${id}: ready to be taught`, !left.length, left);
   await p.evaluate(() => { GQ.G.save.lifetime = {}; GQ.G.town.p = { x: 23, y: 2 }; GQ.drawTown(); });

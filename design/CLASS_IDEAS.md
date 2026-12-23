@@ -6,9 +6,13 @@ what won't work - and let's draft up another dozen classes or so. We can figure
 out where to put the unlocks later on, have them ramp up in density over the
 course of the later game."
 
-**Built so far:** the Goose Herder, the Publican, the Cartographer, the Angler, the Gambler, the Hexbow, the Mason and the Fieldhand (2026-12-23). Their
+**Built so far:** the Goose Herder, the Publican, the Cartographer, the Angler, the Gambler, the Hexbow, the Mason, the Fieldhand, the Paymaster and the Beekeeper,
+and three of the old ideas, the Bard, the Beastmaster and the Clockmaker (which was the Chronomancer). That's 24, six of each kind (2026-12-23). Their
 sections are what we planned; how they came out is in
 [DESIGNER_NOTES.md](DESIGNER_NOTES.md#the-goose-herder-the-publican-and-the-cartographer-2026-12-23).
+
+**On the bench,** if one of the 24 doesn't work out: the Shepherd, the Lamplighter, the Fletcher and the Ridge Captain from here, and the Stormcaller, the Oracle, the
+Mimic, the Warlock and the Hemomancer from the old list.
 
 The rest aren't. Numbers are guesses, apart from the
 [passives](#what-the-passives-are-worth), which the bots have tried.

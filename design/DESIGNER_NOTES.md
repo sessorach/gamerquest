@@ -3740,3 +3740,19 @@ He loves the goose. The other two he didn't miss when he swapped them out.
 - **Scarecrows are allies that don't move.** Everything within 4 tiles goes for them. They count as summons for everything else.
 - **Enemies take the straightest of the shortest ways to you now.** They used to pick the first of several equal steps, which was nearly always down and to the side, so they'd walk round a bramble patch by accident.
 - **Teachers.** Fitch counts what you've bought from the smith, Marla counts harvests, and Ilse and Brenna want you to have both of their classes already.
+
+## The Paymaster, the Beekeeper, the Bard, the Beastmaster and the Clockmaker (2026-12-23)
+
+- **That's 24,** six engines, six damage, six resilient and six utility. Each class has its kind on its card, and the Training hall and the Guild Hall sort by it.
+- **What each one's for.** The Paymaster lets you leave your mana to somebody else, the Beekeeper heals a bit every turn, the Bard changes what it's good at whenever you like, the Beastmaster's pet is anything you can catch, and the Clockmaker gets extra turns.
+- **The purse isn't your gold.** It fills up as you hit things and empties at the end of the run. Biscuit's idea had damage for the gold you're holding, which would make every purchase in town a mistake.
+- **Auto saves up.** It keeps enough coins back for the next hire before it throws any, and once The Whole Company's ready it saves for that.
+- **Bribe takes the enemy where it stands,** and it counts as beaten, so you get the XP. Not bosses or elites.
+- **Bees heal by your max Health,** not your spell power, so the class suits anything that's hard to kill. It started at 2% a turn and came out a level or so short.
+- **Smoke works both ways.** Nobody outside can shoot in, but you can shoot out.
+- **Songs never take a turn.** Each one has something it does at the start and something it does while it's on, so there's a reason to change and a reason to stay put. Auto picks by what's going on: hurt, crowded, or waiting for things to recharge.
+- **One beast at a time, and it's saved.** Its Health comes from yours and its bite from your weapon or your spell power, so a late one isn't better than an early one, it's just different. An archer shoots, a bat's quick, and a treant's slow to kill and doesn't hit as hard.
+- **Auto never tames anything.** Who comes home with you is up to you.
+- **Every sixth turn's yours.** It was every eighth, and nobody would've noticed. The count only moves in a fight and it's on screen, so you can save something for it.
+- **Rewind doesn't undo anything for the enemies.** You get your Health, mana and place back, and they stay how they are.
+- **Where they're taught.** The Beekeeper after the Fen, the Clockmaker after the Spire, the Beastmaster after Frostfang, the Bard and the Paymaster after the Deepvault. Each teacher wants something from the town as well: a beehive, five gadgets, three pets, 35 dinners, a Mint.

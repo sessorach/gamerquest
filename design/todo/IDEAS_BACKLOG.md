@@ -145,6 +145,11 @@ The bar went to 5 slots, so each class kept 4 abilities plus its quest ability. 
 - **Tabula Rasa** (esotericist) now works off Reprise; it used to work off Clean Slate. The Rogue's Bleed talent no longer mentions Fan of Knives.
 - **Last Stand** (warrior) was "while Brace is up, nothing can take you below 1 Health"; it's now once a floor. **Retribution** (paladin) was "while Aura of Devotion is up"; it's now "while you have Guard".
 
+**From the Warrior's re-do (2026-12-23):**
+- Iron Strike: 130% weapon damage, and half of it kept as Guard. Holy Strike has the Guard now.
+- Bulwark: all the Guard you gain is 25% bigger, from any class.
+- Warlord's other half: 6 Guard from War Cry for every enemy it reaches.
+
 ## Cooking and the tavern
 Built (see DESIGNER_NOTES). Ideas left over:
 - Dungeon ingredients (mushrooms from the Briarwood, cave crabs from Greyvein)

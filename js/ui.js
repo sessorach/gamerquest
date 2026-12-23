@@ -3,7 +3,7 @@ import { D, an, loadData } from './data.js';
 import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, gainsFrom, asSpell, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, recentAbilities, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel, summonMore, summonSpell,
-  interact, xpFalloff, fallKeeps, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, cashAll, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor } from './game.js';
+  interact, xpFalloff, fallKeeps, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, cashAll, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor, avgWeapon } from './game.js';
 import { loadSave, writeSave, newSave, SLOTS, useSlot, peekSlot, deleteSlot, migrateSaves, loadSettings, writeSettings } from './save.js';
 
 import { sfx, setVolume, unlockOnInput } from './sound.js';
@@ -54,6 +54,8 @@ import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgM
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
 import { straightPath } from './path.js';
 import { tabOwed, mapShare, potHeal, nipDamage } from './kits.js';
+import { free as isFree } from './kits2.js';
+import { price, playing as onSong, SONGS, beastOf } from './kits3.js';
 import { BY_HAND, autoChoice, autoStep, autoList, autoPut, autoSort, autoSorted, enemyInSight } from './auto.js';
 import { esc } from './html.js';
 import { startAct, leaveAct } from './arena.js';
@@ -1356,7 +1358,8 @@ function guideHtml() {
       `Idle leaves one fight to you. The first time you get to the bottom of the ${D.dungeons.gate.name}, it stops when it reaches the boss's floor.`])
     + sec('Health and mana', [
       `Health doesn't come back while you stand around. Each flight of stairs gives back ${pct(T.stairsHeal)} of your Health and ${pct(T.stairsMana)} of your mana, the Pilgrim's shrine fills both, and the rest comes from potions, heals and a few talents.`,
-      `Engine classes make mana. A Warrior gets it from being hit, a Rogue from kills up close and critical hits, and an Esotericist from using abilities it hasn't used lately. Staves and a few abilities give a little too. Waiting never does.`,
+      `There are four kinds of class. Engines make mana, damage classes spend it, resilient ones heal you or build up Guard, and utility's everything else. You don't need one of each, but with no engine you'll run dry.`,
+      `Every engine makes its mana a different way. A Warrior gets it from being hit, for example, and a Rogue from kills up close and critical hits. Staves and a few abilities give a little too. Waiting never does.`,
       `Guard takes hits before your Health does.`])
     + sec('Fighting', [
       `Armor knocks a share off every hit you take, up to ${pct(T.armorCap)}, and less against monsters above your level. Every hit does at least 1.`,
@@ -1597,12 +1600,25 @@ const canSpendIn = (s, id, total) => D.talents.trees[id] && treeIds(s).includes(
 
 // The quest that gives a class, if any: how a locked class says where it comes from.
 const unlockQuest = id => Object.values(D.quests).find(q => q && q.reward?.classes?.includes(id));
+// The four kinds of class, and what a build gets from one (data/classes.json, 'kind').
+const KINDS = { engine: ['Engine', 'makes mana'], damage: ['Damage', 'kills things'], resilient: ['Resilient', 'heals you, or keeps you behind Guard'], utility: ['Utility', "everything else you'd want along"] };
+const kindTag = id => KINDS[D.classes[id].kind] ? ` <span class="kind" title="${esc(KINDS[D.classes[id].kind].join(': '))}">${KINDS[D.classes[id].kind][0]}</span>` : '';
+// A list of class buttons, by kind: with a small heading for each while there are only a few, and a tab for each once there are too many to scroll past.
+let kindTab = null; // the kind you've tapped, or null to go by whichever class is picked
+function classesByKind(ids, row, sel) {
+  const mine = k => ids.filter(id => D.classes[id].kind === k), kinds = Object.keys(KINDS).filter(k => mine(k).length);
+  const head = k => `<b>${KINDS[k][0]}</b> <span class="muted">${KINDS[k][1]}</span>`;
+  if (ids.length < 8) return kinds.map(k => `<div class="hkind">${head(k)}</div>${mine(k).map(row).join('')}`).join('');
+  const on = kinds.includes(kindTab) ? kindTab : kinds.find(k => k === D.classes[sel]?.kind) || kinds[0];
+  return `<div class="chips hkinds">${kinds.map(k => `<button class="chip ${k === on ? 'on' : ''}" data-kind="${k}">${KINDS[k][0]}</button>`).join('')}</div><div class="hkind bare">${head(on)}</div>${mine(on).map(row).join('')}`;
+}
 function hallClasses() {
   const s = G.save;
-  // Only classes you have: the rest stay a surprise until you earn them.
-  return Object.keys(D.classes).filter(id => id === 'adventurer' || s.unlocked.includes(id));
+  // Only classes you have: the rest stay a surprise until you earn them. In the order the list shows them, by kind.
+  return ['adventurer', ...Object.keys(KINDS).flatMap(k => Object.keys(D.classes).filter(id => D.classes[id].kind === k && s.unlocked.includes(id)))];
 }
 function hallPick(step) {
+  kindTab = null;
   const ids = hallClasses(), i = ids.indexOf(hallSel);
   hallSel = ids[(i + step + ids.length) % ids.length];
   renderPlace();
@@ -1631,12 +1647,13 @@ function hallHtml() {
   // Only worth a cue while the bar has an empty slot: with three classes there's always more than it holds.
   const gaps = BAR_SIZE - bar.filter(Boolean).length;
   const offBar = id => gaps > 0 ? mineAb.filter(a => a.cls === id && !a.locked && !bar.includes(a.id)).length : 0;
-  const list = ids.map(id => { const c = D.classes[id], i = s.active.indexOf(id);
+  const row = id => { const c = D.classes[id], i = s.active.indexOf(id);
     const tag = id === 'adventurer' ? 'always' : i >= 0 ? `slot ${i + 1}` : '';
     const cues = [canSpend(id) && '<span class="tag new" title="You have talent points you can spend in this tree">Points</span>',
       offBar(id) && `<span class="tag new" title="Your bar has room, and this class has abilities that aren't on it">${offBar(id)} for your bar</span>`].filter(Boolean).join('');
     return `<button class="hcls ${hallSel === id ? 'sel' : ''}" data-pick="${esc(id)}"><span class="dot" style="background:${esc(c.color)}"></span>
-      <span class="grow">${esc(c.name)} ${lvl(id)}${cues}</span>${tag ? `<span class="muted small">${tag}</span>` : ''}</button>`; }).join('');
+      <span class="grow">${esc(c.name)} ${lvl(id)}${cues}</span>${tag ? `<span class="muted small">${tag}</span>` : ''}</button>`; };
+  const list = row('adventurer') + classesByKind(ids, row, hallSel);
   const more = Object.keys(D.classes).some(id => id !== 'adventurer' && !s.unlocked.includes(id));
   const hint = s.unlocked.length ? `The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level.${more ? ' There are more classes to earn, out in the dungeons and from teachers in town.' : ''}`
     : "For now you're just an Adventurer. Clear the Goblin Warren and you'll get your first proper class.";
@@ -1779,9 +1796,9 @@ function carpenterHtml() {
 function guildHtml() {
   const s = G.save, ids = townClassIds();
   if (!ids.includes(guildSel)) guildSel = ids.find(id => !s.unlocked.includes(id)) || ids[0];
-  const list = ids.map(id => { const c = D.classes[id], known = s.unlocked.includes(id), ready = canLearn(s, id);
+  const row = id => { const c = D.classes[id], known = s.unlocked.includes(id), ready = canLearn(s, id);
     return `<button class="hcls ${guildSel === id ? 'sel' : ''}" data-gpick="${esc(id)}"><span class="dot" style="background:${esc(c.color)}"></span>
-      <span class="grow">${esc(c.name)}</span><span class="muted small">${known ? 'learned' : ready ? '<span class="good">ready</span>' : ''}</span></button>`; }).join('');
+      <span class="grow">${esc(c.name)}</span><span class="muted small">${known ? 'learned' : ready ? '<span class="good">ready</span>' : ''}</span></button>`; }, list = classesByKind(ids, row, guildSel);
   const id = guildSel, tc = townClassOf(id), c = D.classes[id], known = s.unlocked.includes(id);
   const have = k => k === 'gold' ? s.gold : s.supplies?.[k] || 0;
   const needs = classNeeds(s, id).map(n => `<li class="${n.ok ? 'good' : ''}">${n.ok ? '✓' : '·'} ${esc(n.text)}</li>`).join('');
@@ -1860,7 +1877,8 @@ function loadBuild(b) {
 // row per class you have out with all of that class's abilities: drag one
 // onto a slot, or click it to add it (or, if it's on the bar, take it off).
 const tint = a => `--tint:${D.classes[a.cls]?.color || '#888'}`;
-const abSub = a => a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : `${a.mana} mp`;
+const abSub = a => a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : abCost(a);
+const abCost = (a, word = 'mp') => a.coins ? `${price(a)} coin${price(a) === 1 ? '' : 's'}` : `${a.mana} ${word}`;
 function barHtml() {
   const on = abilities();
   // An ability you've switched off for Auto looks like any other on the bar, so it gets a mark.
@@ -1985,6 +2003,9 @@ function abilityNumbers(a, st) {
     const L = summonLevel(a), m = monsterAt(a.summon.id, L), add = summonSpell(a.summon.fly, st), more = summonMore(st);
     out.push(`${a.summon.name}: ${a.summon.fly ? 'pecks' : `${Math.round(m.hp * a.summon.hp * more.hp)} Health, bites`} for ${range(m.damage.map(d => Math.max(1, Math.round(d * a.summon.dmg * more.dmg)) + add))}`);
   }
+  if (a.honeyPct && st) out.push(`Heals ${Math.round(st.maxHp * a.honeyPct / 100 * (1 + (st.healing || 0)))} a turn`);
+  for (const k of ['jellyPct', 'treatPct', 'drinkPct', 'backPct']) if (a[k] && st && k !== 'backPct') out.push(`Heals ${Math.round(st.maxHp * a[k] / 100 * (1 + (st.healing || 0)))}`);
+  for (const k of ['swarmPct', 'sicPct']) if (a[k] && st) out.push(`Damage ${Math.round(Math.max(avgWeapon(st), st.spellAll) * a[k] / 100)}${k === 'swarmPct' ? ' a turn' : ''}`);
   if (a.mortar && st) out.push(`Guard ${Math.round(st.maxHp * a.mortar / 100 * (1 + (st.tal?.guardPct || 0)))}`);
   if (a.brickPct && G.run?.ward && st) out.push(`+${Math.round(G.run.ward * a.brickPct / 100)} for the Guard you've got`);
   if (a.downPct && G.run && st) out.push(`Damage ${Math.round(G.run.ward * a.downPct / 100)} right now, with ${G.run.ward} Guard`);
@@ -2016,7 +2037,7 @@ function classCard(id) {
   // Numbers with your stats for a class that's in a slot; base numbers for one that isn't.
   const nums = a => mine(a) ? abilityNumbers(mine(a), st) : abilityNumbers(a, null);
   return `<div class="cls">
-    <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><b class="grow">${esc(c.name)} ${L}</b>
+    <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><span class="grow"><b>${esc(c.name)} ${L}</b>${kindTag(id)}</span>
       <span class="muted small">${p.max ? 'Max level' : `${p.into.toLocaleString('en')} of ${p.need.toLocaleString('en')} XP`}</span></div>
     <div class="xpbar${maxCls(p)}" style="--tint:${esc(c.color)}"><i style="width:${pct}%"></i></div>
     ${catchUp(id) ? `<p class="small good">${esc(catchUp(id))}</p>` : ''}
@@ -2027,7 +2048,7 @@ function classCard(id) {
       const have = c.abilities.filter(a => !locked(a)), soon = c.abilities.filter(locked), bar = abilities().map(a => a?.id);
       // Which of these are on your bar right now.
       const off = a => mine(a) && bar.includes(a.id) ? ' <span class="tag">On your bar</span>' : '';
-      return `<ul class="abil">${have.map(a => `<li><b>${esc(a.name)}</b>${spellTag(a)}${off(a)} <span class="muted">${(mine(a) || a).mana} mana · ${recharge(mine(a) || a)}</span><br>${esc(desc(a))}${nums(a) ? `<br><span class="nums">${esc(nums(a))}</span>` : ''}</li>`).join('')}</ul>
+      return `<ul class="abil">${have.map(a => `<li><b>${esc(a.name)}</b>${spellTag(a)}${off(a)} <span class="muted">${abCost(mine(a) || a, 'mana')} · ${recharge(mine(a) || a)}</span><br>${esc(desc(a))}${nums(a) ? `<br><span class="nums">${esc(nums(a))}</span>` : ''}</li>`).join('')}</ul>
         ${soon.length ? `<div class="qsep"><span>Still to come</span></div><ul class="abil">${soon.map(a =>
           // Abilities still to come: greyed out, details on hover or tap.
           `<li class="locked" title="${esc(desc(a))}"><details><summary><b>${esc(a.name)}</b>${spellTag(a)}
@@ -2249,8 +2270,9 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.learn) { const id = b.dataset.learn, c = D.classes[id];
     if (learnClass(s, id)) { writeSave(s); banner(`New class: ${c.name}`, 'Set it up at the training hall.', c.color); refresh(`${esc(townClassOf(id).teacher)} takes you on. The ${esc(c.name)} is yours: put it in a slot at the training hall.`); }
     return; }
-  if (b.dataset.pick) { hallSel = b.dataset.pick; renderPlace(); return; }
-  if (b.dataset.gpick) { guildSel = b.dataset.gpick; renderPlace(); return; }
+  if (b.dataset.kind) { kindTab = b.dataset.kind; renderPlace(); return; }
+  if (b.dataset.pick) { kindTab = null; hallSel = b.dataset.pick; renderPlace(); return; }
+  if (b.dataset.gpick) { kindTab = null; guildSel = b.dataset.gpick; renderPlace(); return; }
   if (b.dataset.upbuy) { const u = D.town.carpenter.upgrades[b.dataset.upbuy];
     if (u && !hasUpgrade(s, b.dataset.upbuy) && canPayFor(s, u.cost)) {
       for (const [k, n] of Object.entries(u.cost)) if (k === 'gold') s.gold -= n; else s.supplies[k] -= n;
@@ -2488,6 +2510,17 @@ function statusMore(r) {
     r.twin && `<span class="status blood">Twin String ${r.twin.turns - 1}</span>`,
     r.keystone && `<span class="status ward">Keystone ${r.keystone.turns - 1}</span>`,
     r.buttress && `<span class="status ward">Buttress ${r.buttress.turns - 1}</span>`,
+    st0.purse > 0 && `<span class="status mind" title="Coins for your Paymaster abilities. It isn't your own gold.">Purse ${Math.floor(r.coins || 0)} / ${st0.purse}</span>`,
+    r.hazard && `<span class="status blood">Hazard Pay ${r.hazard.turns - 1}</span>`,
+    r.honey && `<span class="status regen">Honey ${r.honey.turns}</span>`,
+    r.jelly && `<span class="status regen">Royal Jelly ${r.jelly.turns - 1}</span>`,
+    r.kicked && `<span class="status blood">Kick the Hive ${r.kicked.turns - 1}</span>`,
+    st0.songs > 0 && `<span class="status mind" title="What's playing. Each song goes on until you start another.">${r.finale ? `Grand Finale ${r.finale.turns - 1}` : Object.keys(SONGS).filter(onSong).map(k => SONGS[k]).join(' and ')}</span>`,
+    r.heel && `<span class="status ward">Heel ${r.heel.turns - 1}</span>`,
+    r.alpha && `<span class="status blood">Alpha ${r.alpha.turns - 1}</span>`,
+    st0.beast > 0 && r.beastDown > 0 && `<span class="status mind" title="Your beast's on its way back.">${esc(beastOf(G.save.beast || 'wolf').name)} back in ${r.beastDown}</span>`,
+    st0.clock > 0 && `<span class="status mind" title="When this gets to nothing, you get a turn and nobody else does. It only counts in a fight.">Clock ${r.midnight > 0 ? 'stopped' : Math.max(1, st0.clock - (r.clock || 0))}</span>`,
+    r.overwind > 0 && `<span class="status mind" title="How many more abilities won't take a turn.">Wound up ${r.overwind}</span>`,
     r.flock && `<span class="status regen">Geese ${r.flock.turns}</span>`,
     tabOwed(r) >= 1 && `<span class="status blood" title="Still to come out of your Health, a bit every turn. It can't kill you.">Tab ${tabOwed(r)}</span>`,
     st0.mapTiles > 0 && !r.map.ring && `<span class="status mind" title="How much of this floor you've seen. ${st0.mapMana} mana for every ${st0.mapTiles} new tiles.">Map ${Math.floor(100 * mapShare(r))}%${r.finished ? ', finished' : ''}</span>`,
@@ -2507,7 +2540,7 @@ function autoRow() {
     ${can('autoab') ? `<span class="lbl">Abilities</span>${chips('autoAb', [['off', 'Off'], ['on', 'On']])}<button class="chip" data-qabs="1">Choose…</button>` : ''}</div>`;
 }
 // In a run, the bar shows what an ability costs right now (free under Reprise).
-const runSub = a => a.locked ? abSub(a) : costOf(a) !== a.mana ? 'free' : `${a.mana} mp`;
+const runSub = a => a.locked ? abSub(a) : a.coins ? (isFree(a) ? 'free' : abCost(a)) : a.all ? `${costOf(a) || 0} mp` : costOf(a) !== a.mana ? 'free' : `${a.mana} mp`;
 
 // Found gear, but never opened the bag: the Bag button glows, and the first piece gets a banner.
 // Not for anyone who already has something equipped, who knows how this works.
@@ -2913,7 +2946,7 @@ function tipFor(b) {
     return `<div><span class="dot" style="background:${esc(c.color)}"></span> <b>${esc(c.name)} ${p.L}</b> <span class="muted">${p.max ? 'Max level' : `${p.into.toLocaleString('en')} of ${p.need.toLocaleString('en')} XP to level ${p.L + 1}`}</span></div>`; }).join('');
   if (b.dataset.ab || b.dataset.tipab) {
     const a = b.dataset.tipab ? G.stats.abilities.find(x => x.id === b.dataset.tipab) : abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
-    const cost = a.locked ? a.gate : [`${a.mana} mana`, recharge(a)].join(' · ');
+    const cost = a.locked ? a.gate : [abCost(a, 'mana'), recharge(a)].join(' · ');
     return `<b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>${abilityNumbers(a, G.stats) ? `<div class="nums">${esc(abilityNumbers(a, G.stats))}</div>` : ''}`;
   }
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];

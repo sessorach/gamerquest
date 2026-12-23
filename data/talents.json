@@ -4176,6 +4176,1048 @@
           }
         ]
       ]
+    },
+    "paymaster": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "goodarm",
+            "name": "Good Arm",
+            "ranks": 3,
+            "per": {
+              "smallchange.power": 0.1
+            },
+            "desc": "Small Change hits 10% harder per rank.",
+            "sum": "{10}% harder total"
+          },
+          {
+            "id": "thickledger",
+            "name": "Thick Ledger",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "agency",
+            "name": "The Agency",
+            "ranks": 2,
+            "per": {
+              "hiredhand.cooldown": -1
+            },
+            "desc": "Hired Hand recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "coffee",
+            "name": "Strong Coffee",
+            "ranks": 4,
+            "per": {
+              "maxMana": 2
+            },
+            "desc": "+2 max mana per rank.",
+            "sum": "+{2} max mana total"
+          },
+          {
+            "id": "timeandahalf",
+            "name": "Time and a Half",
+            "ranks": 1,
+            "per": {
+              "critCoin": 2
+            },
+            "desc": "Every critical hit puts 2 more coins in the purse.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "haggling",
+            "name": "Haggling",
+            "ranks": 3,
+            "per": {
+              "bribe.coins": -1
+            },
+            "desc": "Bribe costs 1 coin less per rank.",
+            "sum": "{1 coin} less total"
+          },
+          {
+            "id": "stabvest",
+            "name": "Lined Waistcoat",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "loosechange",
+            "name": "Loose Change",
+            "ranks": 1,
+            "per": {
+              "scatter": 0.5
+            },
+            "desc": "Small Change hits everyone next to who you threw it at, too, for half.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "overtime",
+            "name": "Overtime",
+            "ranks": 2,
+            "per": {
+              "hazardpay.hazard": 1
+            },
+            "desc": "Hazard Pay lasts 1 turn longer per rank.",
+            "sum": "{1 turn} longer total"
+          },
+          {
+            "id": "allrounder",
+            "name": "All-rounder",
+            "ranks": 4,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} of each total"
+          },
+          {
+            "id": "retainer",
+            "name": "On Retainer",
+            "ranks": 1,
+            "per": {
+              "retainer": 1
+            },
+            "desc": "Hired Hands stay until they go down.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "eyeforit",
+            "name": "Eye for Weakness",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% critical hit chance per rank.",
+            "sum": "+{2}% critical hit chance total"
+          },
+          {
+            "id": "bonus",
+            "name": "Performance Bonus",
+            "ranks": 3,
+            "per": {
+              "critDmg": 0.05
+            },
+            "desc": "Critical hits do 5% more damage per rank.",
+            "sum": "{5}% more damage total"
+          },
+          {
+            "id": "bounty",
+            "name": "Bounty Work",
+            "ranks": 1,
+            "per": {
+              "bigPct": 0.15
+            },
+            "desc": "You hit elites and bosses 15% harder.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "bigpurse",
+            "name": "Bigger Purse",
+            "ranks": 3,
+            "per": {
+              "purse": 5
+            },
+            "desc": "Your purse holds 5 more coins per rank.",
+            "sum": "{5} more total"
+          },
+          {
+            "id": "pension",
+            "name": "A Decent Pension",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "severance",
+            "name": "Severance",
+            "ranks": 1,
+            "per": {
+              "severance": 6
+            },
+            "desc": "When someone fighting for you goes down, 6 coins come back.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "expenses",
+            "name": "On Expenses",
+            "ranks": 1,
+            "per": {
+              "halfPay": 1
+            },
+            "desc": "Capstone. Everything costs half as many coins.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "beekeeper": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "clover",
+            "name": "Clover Honey",
+            "ranks": 3,
+            "per": {
+              "honey.honey": 1
+            },
+            "desc": "Honey lasts 1 turn longer per rank.",
+            "sum": "{1 turn} longer total"
+          },
+          {
+            "id": "beesuit",
+            "name": "Bee Suit",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "angrybees",
+            "name": "Angrier Bees",
+            "ranks": 3,
+            "per": {
+              "swarm.swarmPct": 5
+            },
+            "desc": "Swarm does 5% more per rank.",
+            "sum": "{5}% more total"
+          },
+          {
+            "id": "meadowsweet",
+            "name": "Meadowsweet",
+            "ranks": 3,
+            "per": {
+              "maxMana": 2
+            },
+            "desc": "+2 max mana per rank.",
+            "sum": "+{2} max mana total"
+          },
+          {
+            "id": "wander",
+            "name": "Wide Wander",
+            "ranks": 1,
+            "per": {
+              "beeRange": 2
+            },
+            "desc": "Your bees will go for anything within 5 tiles.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "slowburn",
+            "name": "Slow Burn",
+            "ranks": 2,
+            "per": {
+              "smoker.smoke": 1
+            },
+            "desc": "Smoke hangs around 1 turn longer per rank.",
+            "sum": "{1 turn} longer total"
+          },
+          {
+            "id": "gauntlets",
+            "name": "Long Gauntlets",
+            "ranks": 4,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "drowsy",
+            "name": "Drowsy",
+            "ranks": 1,
+            "per": {
+              "drowsy": 1
+            },
+            "desc": "Smoke dazes everything in it for a turn when it goes up.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "richjelly",
+            "name": "Richer Jelly",
+            "ranks": 3,
+            "per": {
+              "royaljelly.jellyPct": 2
+            },
+            "desc": "Royal Jelly heals another 2% per rank.",
+            "sum": "{2}% more total"
+          },
+          {
+            "id": "hardylot",
+            "name": "Hardy Lot",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "honeycomb",
+            "name": "Honeycomb",
+            "ranks": 1,
+            "per": {
+              "overflow": 0.15
+            },
+            "desc": "Healing past full turns into Guard, up to 15% of your max Health.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "busybees",
+            "name": "Busy Bees",
+            "ranks": 3,
+            "per": {
+              "bees": 0.002
+            },
+            "desc": "Your bees sting for another 0.2% of your max Health per rank, and heal you the same.",
+            "sum": "{0.2}% more total"
+          },
+          {
+            "id": "calmhands",
+            "name": "Calm Hands",
+            "ranks": 3,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} of each total"
+          },
+          {
+            "id": "propolis",
+            "name": "Propolis",
+            "ranks": 1,
+            "per": {
+              "stingSoft": 0.15
+            },
+            "desc": "Whatever the bees have just stung hits 15% softer.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "secondhive",
+            "name": "Spare Hive",
+            "ranks": 2,
+            "per": {
+              "swarm.cooldown": -1
+            },
+            "desc": "Swarm recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "oldkeeper",
+            "name": "Old Keeper",
+            "ranks": 4,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "defendqueen",
+            "name": "Defend the Queen",
+            "ranks": 1,
+            "per": {
+              "defendQueen": 1
+            },
+            "desc": "Below half Health, your bees heal you for twice as much.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "hivemind",
+            "name": "Hive Mind",
+            "ranks": 1,
+            "per": {
+              "hivemind": 1
+            },
+            "desc": "Capstone. There are two lots of bees now. They sting two enemies at a time, and Swarm goes for two at once.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "bard": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "chorus",
+            "name": "Another Chorus",
+            "ranks": 3,
+            "per": {
+              "drinkingsong.drinkPct": 1
+            },
+            "desc": "Drinking Song heals another 1% when you start it, per rank.",
+            "sum": "{1}% more total"
+          },
+          {
+            "id": "stagelegs",
+            "name": "Stage Legs",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "bythebeat",
+            "name": "By the Beat",
+            "ranks": 2,
+            "per": {
+              "marching.cooldown": -1,
+              "lullaby.cooldown": -1
+            },
+            "desc": "Marching Song and Lullaby recharge 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "lungs",
+            "name": "Good Lungs",
+            "ranks": 4,
+            "per": {
+              "maxMana": 2
+            },
+            "desc": "+2 max mana per rank.",
+            "sum": "+{2} max mana total"
+          },
+          {
+            "id": "earworm",
+            "name": "Earworm",
+            "ranks": 1,
+            "per": {
+              "earworm": 4
+            },
+            "desc": "When you change songs, the last one carries on for 4 more turns.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "byheart",
+            "name": "By Heart",
+            "ranks": 2,
+            "per": {
+              "drinkingsong.cooldown": -1,
+              "worksong.cooldown": -1
+            },
+            "desc": "Drinking Song and Work Song recharge 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "leathercoat",
+            "name": "Long Leather Coat",
+            "ranks": 4,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "crowdpleaser",
+            "name": "Crowd-pleaser",
+            "ranks": 1,
+            "per": {
+              "songHeal": 0.04
+            },
+            "desc": "Starting any song heals you for 4% of your max Health.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "bigfinish",
+            "name": "Bigger Finish",
+            "ranks": 2,
+            "per": {
+              "finale.finale": 1
+            },
+            "desc": "Grand Finale lasts 1 turn longer per rank.",
+            "sum": "{1 turn} longer total"
+          },
+          {
+            "id": "swagger",
+            "name": "Swagger",
+            "ranks": 4,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} of each total"
+          },
+          {
+            "id": "louder",
+            "name": "Louder",
+            "ranks": 1,
+            "per": {
+              "louder": 0.05
+            },
+            "desc": "Marching Song makes you all hit 15% harder, instead of 10%.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "timing",
+            "name": "Good Timing",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% critical hit chance per rank.",
+            "sum": "+{2}% critical hit chance total"
+          },
+          {
+            "id": "rowdy",
+            "name": "Used to Rowdy Crowds",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "hecklers",
+            "name": "Hecklers",
+            "ranks": 1,
+            "per": {
+              "dazedPct": 0.2
+            },
+            "desc": "You hit dazed enemies 20% harder.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "encore",
+            "name": "Quick Encore",
+            "ranks": 2,
+            "per": {
+              "finale.cooldown": -3
+            },
+            "desc": "Grand Finale recharges 3 turns faster per rank.",
+            "sum": "{3 turns} faster total"
+          },
+          {
+            "id": "drama",
+            "name": "Sense of Drama",
+            "ranks": 4,
+            "per": {
+              "critDmg": 0.05
+            },
+            "desc": "Critical hits do 5% more damage per rank.",
+            "sum": "{5}% more damage total"
+          },
+          {
+            "id": "rounds",
+            "name": "Songs in the Round",
+            "ranks": 1,
+            "per": {
+              "softSongs": 1
+            },
+            "desc": "Lullaby's 25% softer now, and Drinking Song heals 1.5% a turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "doublebill",
+            "name": "Double Bill",
+            "ranks": 1,
+            "per": {
+              "doubleBill": 1
+            },
+            "desc": "Capstone. Two songs at a time: the last one you started, and the one before it.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "beastmaster": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "bite",
+            "name": "Worse Than Its Bark",
+            "ranks": 3,
+            "per": {
+              "sicem.sicPct": 12
+            },
+            "desc": "Sic 'Em hits for another 12% per rank.",
+            "sum": "{12}% more total"
+          },
+          {
+            "id": "outdoors",
+            "name": "Outdoor Type",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "biscuits",
+            "name": "Pocketful of Biscuits",
+            "ranks": 2,
+            "per": {
+              "treat.cooldown": -1
+            },
+            "desc": "Good Boy recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "whistle",
+            "name": "Dog Whistle",
+            "ranks": 4,
+            "per": {
+              "maxMana": 2
+            },
+            "desc": "+2 max mana per rank.",
+            "sum": "+{2} max mana total"
+          },
+          {
+            "id": "packhunt",
+            "name": "Pack Hunting",
+            "ranks": 1,
+            "per": {
+              "packPct": 0.15
+            },
+            "desc": "You hit anything that's next to your beast 15% harder.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "goodstock",
+            "name": "Good Stock",
+            "ranks": 3,
+            "per": {
+              "beast": 0.04
+            },
+            "desc": "Your beast has another 4% of your max Health per rank, and hits that much harder.",
+            "sum": "{4}% more total"
+          },
+          {
+            "id": "thickgloves",
+            "name": "Thick Gloves",
+            "ranks": 3,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "fetch",
+            "name": "Fetch",
+            "ranks": 1,
+            "per": {
+              "beastHeal": 0.2
+            },
+            "desc": "A fifth of the damage your beast does comes back to you as Health.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "stay",
+            "name": "Stay",
+            "ranks": 2,
+            "per": {
+              "heel.heel": 1
+            },
+            "desc": "Heel lasts 1 turn longer per rank.",
+            "sum": "{1 turn} longer total"
+          },
+          {
+            "id": "handler",
+            "name": "Handler",
+            "ranks": 4,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} of each total"
+          },
+          {
+            "id": "ninelives",
+            "name": "Nine Lives",
+            "ranks": 1,
+            "per": {
+              "beastBack": 6
+            },
+            "desc": "Your beast comes back in 6 turns instead of 12.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "tracker",
+            "name": "Tracker",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% critical hit chance per rank.",
+            "sum": "+{2}% critical hit chance total"
+          },
+          {
+            "id": "hardened",
+            "name": "Weathered",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "feral",
+            "name": "Feral",
+            "ranks": 1,
+            "per": {
+              "feral": 0.5
+            },
+            "desc": "Below half Health, your beast hits 50% harder.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "shortleash",
+            "name": "Off the Leash",
+            "ranks": 1,
+            "per": {
+              "sicem.cooldown": -1
+            },
+            "desc": "Sic 'Em recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "longwalks",
+            "name": "Long Walks",
+            "ranks": 5,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "loyal",
+            "name": "Loyal",
+            "ranks": 1,
+            "per": {
+              "loyal": 0.2
+            },
+            "desc": "While your beast's next to you, a fifth of every hit on you goes to it instead.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "twobeasts",
+            "name": "And One More",
+            "ranks": 1,
+            "per": {
+              "twoBeasts": 1
+            },
+            "desc": "Capstone. There are two of it.",
+            "milestone": true
+          }
+        ]
+      ]
+    },
+    "clockmaker": {
+      "levels": [
+        1,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "tiers": [
+        [
+          {
+            "id": "tighterspring",
+            "name": "Tighter Springs",
+            "ranks": 3,
+            "per": {
+              "springshot.power": 0.1
+            },
+            "desc": "Spring Shot hits 10% harder per rank.",
+            "sum": "{10}% harder total"
+          },
+          {
+            "id": "brasscase",
+            "name": "Brass Case",
+            "ranks": 3,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          }
+        ],
+        [
+          {
+            "id": "sticky",
+            "name": "Sticky Hands",
+            "ranks": 2,
+            "per": {
+              "stopclock.cooldown": -1
+            },
+            "desc": "Stop the Clock recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "lampoil",
+            "name": "Lamp Oil",
+            "ranks": 4,
+            "per": {
+              "maxMana": 2
+            },
+            "desc": "+2 max mana per rank.",
+            "sum": "+{2} max mana total"
+          },
+          {
+            "id": "oiled",
+            "name": "Well Oiled",
+            "ranks": 1,
+            "per": {
+              "clock": -1
+            },
+            "desc": "Every fifth turn's yours, instead of every sixth.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "longspring",
+            "name": "Long Springs",
+            "ranks": 2,
+            "per": {
+              "springshot.slowFor": 1
+            },
+            "desc": "Spring Shot Slows for 1 turn longer per rank.",
+            "sum": "{1 turn} longer total"
+          },
+          {
+            "id": "platedcoat",
+            "name": "Plated Coat",
+            "ranks": 4,
+            "per": {
+              "armor": 1
+            },
+            "desc": "+1 armor per rank.",
+            "sum": "+{1} armor total"
+          },
+          {
+            "id": "secondhand",
+            "name": "Second Hand",
+            "ranks": 1,
+            "per": {
+              "slowSoft": 0.2
+            },
+            "desc": "Slowed enemies hit 20% softer.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "mainspring",
+            "name": "Mainspring",
+            "ranks": 2,
+            "per": {
+              "overwind.cooldown": -1
+            },
+            "desc": "Overwind recharges 1 turn faster per rank.",
+            "sum": "{1 turn} faster total"
+          },
+          {
+            "id": "steadyhands",
+            "name": "Steady Hands",
+            "ranks": 4,
+            "per": {
+              "damage": 1,
+              "spellAll": 1
+            },
+            "desc": "+1 weapon damage and +1 spell power per rank.",
+            "sum": "+{1} of each total"
+          },
+          {
+            "id": "gearing",
+            "name": "Better Gearing",
+            "ranks": 1,
+            "per": {
+              "clockCd": 1
+            },
+            "desc": "On a turn that's yours, everything recharges an extra turn.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "loupe",
+            "name": "Jeweller's Eye",
+            "ranks": 3,
+            "per": {
+              "crit": 0.02
+            },
+            "desc": "+2% critical hit chance per rank.",
+            "sum": "+{2}% critical hit chance total"
+          },
+          {
+            "id": "precision",
+            "name": "Precision",
+            "ranks": 3,
+            "per": {
+              "critDmg": 0.05
+            },
+            "desc": "Critical hits do 5% more damage per rank.",
+            "sum": "{5}% more damage total"
+          },
+          {
+            "id": "headstart",
+            "name": "Head Start",
+            "ranks": 1,
+            "per": {
+              "headStart": 2
+            },
+            "desc": "The first fight on each floor starts with 2 turns to yourself.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "shortback",
+            "name": "Quick Rewind",
+            "ranks": 2,
+            "per": {
+              "rewind.cooldown": -2
+            },
+            "desc": "Rewind recharges 2 turns faster per rank.",
+            "sum": "{2 turns} faster total"
+          },
+          {
+            "id": "waistcoat",
+            "name": "Good Waistcoat",
+            "ranks": 4,
+            "per": {
+              "maxHp": 4
+            },
+            "desc": "+4 max Health per rank.",
+            "sum": "+{4} max Health total"
+          },
+          {
+            "id": "tension",
+            "name": "Under Tension",
+            "ranks": 1,
+            "per": {
+              "slowPct": 0.2
+            },
+            "desc": "You hit Slowed and stopped enemies 20% harder.",
+            "milestone": true
+          }
+        ],
+        [
+          {
+            "id": "perpetual",
+            "name": "Perpetual Motion",
+            "ranks": 1,
+            "per": {
+              "perpetual": 6
+            },
+            "desc": "Capstone. Every sixth ability you use doesn't take a turn.",
+            "milestone": true
+          }
+        ]
+      ]
     }
   },
   "perTier": 3

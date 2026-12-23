@@ -39,6 +39,9 @@ decision record; my habits go here.
     `D.dungeons`; `r.dungeon` is rebuilt each floor from the dungeon it copies (`r.delve.src`), and `depthOf(r)` is the floor and `levelAt(n)` its level (two floors to one). `tools/delve.mjs` says how deep the ten builds get, and with `pay`, how it compares to a dungeon.
   - `js/kits.js` is the three classes that needed more than an ability or two: the Cartographer's map (`r.charted`, and 2 in `r.seen` for ground that's drawn in but not looked at), the Publican's tab (`r.tab`) and the Goose Herder's goose (`r.goose`, and `goosed` on a monster).
     How you get the Guild Hall classes is `townClasses` in `data/buildings.json`.
+  - `js/kits2.js` and `js/kits3.js` are the ones after that (kits2 the Angler, Gambler, Hexbow, Mason and Fieldhand, kits3 the Paymaster, Beekeeper, Bard, Beastmaster and Clockmaker). An ability with `"kit": true` in `data/classes.json` is run by its entry
+    in `KIT` or `KIT3`: `use` does it (false if it can't), `auto` says whether Auto should. The rest of each file is what game.js calls when a turn, a hit, a kill or a floor needs it. Test a class with `tests/lib/kit.mjs`, which gives it a clear floor and enemies where you want them.
+  - Every class has a `kind` in `data/classes.json`: engine, damage, resilient or utility. Six of each.
   - `js/tally.js` reads out what did the work on a run (`r.did`, counted by `did()` in game.js), for the end card and the Training hall.
   - `js/rooms.js` walk-in rooms; `js/auto.js` Auto and Idle decisions (`bossIsYours`: Idle stops at the last boss until you've beaten it once); `js/smith.js` gambling; `js/gold.js` + `data/gold.json` big gold purchases (Trader's cart and crates, commissions, feast, statue, upstairs).
 - `tools/uniques.mjs`: how much deeper a unique gets the ten builds than a good rare does.

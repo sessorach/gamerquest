@@ -150,12 +150,20 @@ these have been dropped since, and a newer order is in
 
 | class | role | taught at | first | payment |
 |---|---|---|---|---|
-| Apothecary (built) | healer | Guild Hall | a Herbalist; drink 30 potions | 4,000 gold, 25 Contraband |
-| Publican (built) | healer | Guild Hall | clear the Ashen Bastion; eat 12 meals | 15,000 gold, 120 Steel, 30 Honey |
+| Apothecary (built) | resilient | Guild Hall | a Herbalist; drink 30 potions | 4,000 gold, 65 Contraband |
+| Publican (built) | resilient | Guild Hall | clear the Ashen Bastion; eat 12 meals | 15,000 gold, 120 Steel, 30 Honey |
 | Cartographer (built) | engine | Guild Hall | clear Galecrown Spire; see nine tenths of 100 floors | 35,000 gold, 100 Stormglass, 12 Lenses |
 | Goose Herder (built) | utility | Guild Hall | clear Frostfang Pass; be found by a goose | 45,000 gold, 100 Rime, 60 Bread |
-| Bard | utility | Tavern | 3 buildings next to the Tavern | 5,000 gold, 30 Contraband |
-| Beastmaster | utility | Kennel | clear Frostfang Pass | 8,000 gold, 40 Rime |
+| Mason (built) | resilient | Guild Hall | clear the Ashen Bastion; a Kiln | 20,000 gold, 80 Steel, 30 Bricks |
+| Angler (built) | engine | Guild Hall | clear the Sallow Fen; catch 45 fish | 25,000 gold, 100 Peat, 60 Fish |
+| Beekeeper (built) | resilient | Guild Hall | clear the Sallow Fen; a Beehive | 25,000 gold, 80 Peat, 40 Honey |
+| Fieldhand (built) | utility | Guild Hall | clear Galecrown Spire; 150 harvests | 35,000 gold, 90 Stormglass, 60 Wheat |
+| Clockmaker (built) | utility | Guild Hall | clear Galecrown Spire; own 5 of Tobin's gadgets | 40,000 gold, 110 Stormglass, 15 Fittings |
+| Beastmaster (built) | utility | Guild Hall | clear Frostfang Pass; have 3 pets | 50,000 gold, 110 Rime, 60 Vegetables |
+| Hexbow (built) | damage | Guild Hall | clear the Deepvault; be an Esotericist and a Ranger | 60,000 gold, 80 Relics, 15 Lenses |
+| Bard (built) | utility | Guild Hall | clear the Deepvault; eat 35 meals | 66,000 gold, 70 Relics, 12 Pies |
+| Gambler (built) | engine | Guild Hall | clear the Deepvault; buy 80 things off the smith | 77,777 gold, 60 Relics |
+| Paymaster (built) | damage | Guild Hall | clear the Deepvault; a Mint | 120,000 gold, 90 Relics |
 | Alchemist | engine | Alchemy Lab | salvage 40 items | 6,000 gold, 30 Cinderstone |
 | Monk | engine | Dojo | win 25 fights without a potion on the floor | 6,000 gold, 30 Steel |
 | Blademaster | damage | Dojo | a Monk in a slot at level 20 | 8,000 gold, 40 Steel |
@@ -163,7 +171,6 @@ these have been dropped since, and a newer order is in
 | Dancer | engine | Tavern | a Bard at level 20 | 6,000 gold, 30 Peat |
 | Stormcaller | damage | Observatory | clear Galecrown Spire | 8,000 gold, 40 Stormglass |
 | Oracle | healer | Observatory | read 20 Escape Scrolls | 8,000 gold, 25 Stormglass, 20 Relics |
-| Chronomancer | utility | Observatory | clear the Deepvault | 12,000 gold, 40 Relics |
 | Hemomancer | healer | Shrine | 1,000 kills | 8,000 gold, 40 Peat |
 | Spiritbinder | healer | Shrine | a summoner (Druid or Necromancer) at level 30 | 8,000 gold, 30 Peat, 20 Relics |
 | Geomancer | utility | Quarry | 10 buildings standing | 9,000 gold, 50 Ore, 25 Cinderstone |

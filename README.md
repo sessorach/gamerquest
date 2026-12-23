@@ -26,12 +26,13 @@ about 26–30 hours, most of it idling.
 - **Dungeons:** 12, from the Goblin Warren to the Hollow Gate, each with its own
   layout, monsters, boss, unique and supply. Elite packs with random powers,
   found jobs, fishing spots and quest characters turn up on the way down.
-- **Classes:** 15 (Adventurer, Warrior, Mage, Priest, Druid, Rogue, Pyromancer,
-  Paladin, Necromancer, Esotericist, Ranger, Apothecary, Publican, Cartographer,
-  Goose Herder). Each has 4 abilities
-  plus a quest ability, a passive, and a talent tree that ends in a capstone
-  trial. Engine classes (Warrior, Rogue, Esotericist, Cartographer) are how you
-  keep mana up.
+- **Classes:** 24, plus the Adventurer you always are. Bring three at a time.
+  Each has 4 abilities plus a quest ability, a passive, and a talent tree that
+  ends in a capstone trial. There are six of each kind:
+  - *Engines* make mana: Warrior, Rogue, Esotericist, Cartographer, Angler, Gambler
+  - *Damage:* Mage, Pyromancer, Ranger, Necromancer, Hexbow, Paymaster
+  - *Resilient* ones heal you or build up Guard: Priest, Paladin, Apothecary, Publican, Mason, Beekeeper
+  - *Utility:* Druid, Goose Herder, Fieldhand, Bard, Beastmaster, Clockmaker
 - **Gear:** random drops by rarity and item level, 63 uniques (every boss has
   its own), a smith to gamble with, an enchanter to rework bonuses, gear sets
   and a Valet that equips for you.
@@ -179,6 +180,13 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The last five classes, which makes 24,** six each of engines, damage, resilient and utility.
+  - **The Paymaster** (damage) pays for everything out of a purse instead of its mana. Throw change at people, hire some help, or pay an enemy to change sides. It never touches your own gold. Sabine teaches it, once she's seen your Mint.
+  - **The Beekeeper** (resilient) has bees that sting whoever's nearest every turn, and you get the Health. Tansy Combe teaches it if you've got a beehive.
+  - **The Bard** (utility) always has a song on, and changing it doesn't take a turn. Four songs, four different things to be good at. Lark Penhallow teaches it, after enough dinners at the tavern.
+  - **The Beastmaster** (utility) has a wolf, or whatever else you've tamed. It stays yours from trip to trip. Rusk teaches it if you've got three pets.
+  - **The Clockmaker** (utility) gets every sixth turn of a fight to itself, and can go back four turns when it's all gone wrong. Hettie Cogg teaches it, once you own five of Tobin's gadgets.
+- **The Training hall sorts your classes by kind,** with a tab for each once you've got a lot of them. So does the Guild Hall.
 - **Four more classes, which makes twenty.** The Guild Hall teaches all of them, later on in the game.
   - **The Gambler** (engine) gets an ability for free every so often, and never knows when. Fitch wants to see that you've bought 80 things off the smith without knowing what they were.
   - **The Hexbow** (damage) uses your weapon damage or your spell power for everything, whichever's bigger, and its shots jump from one enemy to the next. Ilse and Brenna teach it together.

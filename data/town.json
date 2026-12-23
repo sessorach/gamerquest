@@ -1039,7 +1039,12 @@
         "gamblercap",
         "hexbowcap",
         "masoncap",
-        "fieldhandcap"
+        "fieldhandcap",
+        "paymastercap",
+        "beekeepercap",
+        "bardcap",
+        "beastmastercap",
+        "clockmakercap"
       ],
       "anyOrder": true,
       "offers": {
@@ -1051,7 +1056,12 @@
         "gamblercap": "Fitch is running a book on you and the Patron, and I've got ten gold on it. Clear the Hollow Gate, and make the last hit a critical one. Those are the terms.",
         "hexbowcap": "Ilse says it can't be done with a bow. Brenna says it can't be done with a rune. Clear the Hollow Gate with the Patron stuck to the floor and on fire when it goes, and they'll both have to be quiet.",
         "masoncap": "Hob wants a word with the Patron about the state of that gate. Clear the Hollow Gate, and let a brick have the last word.",
-        "fieldhandcap": "Marla's bet me a pie the Patron can't tell a person from a coat on a stick. Clear the Hollow Gate, and see that it takes a swing at a scarecrow while you're there."
+        "fieldhandcap": "Marla's bet me a pie the Patron can't tell a person from a coat on a stick. Clear the Hollow Gate, and see that it takes a swing at a scarecrow while you're there.",
+        "paymastercap": "Sabine says anybody can win a fight by spending everything they've got. Clear the Hollow Gate, and have 25 coins left in the purse when the Patron goes down.",
+        "beekeepercap": "Tansy wants to know if the Patron can feel it. Clear the Hollow Gate, and see that it's got a Swarm on it when it goes down.",
+        "bardcap": "Lark says you've not really played till you've put a crowd to sleep on purpose. Clear the Hollow Gate, with a Lullaby playing when the Patron goes down.",
+        "beastmastercap": "Rusk doesn't care how you do it, as long as you both come back. Clear the Hollow Gate, with your beast still standing when the Patron goes down.",
+        "clockmakercap": "Hettie's got a theory that the Patron's just very slow, in its own way. Help her out. Clear the Hollow Gate, with it Slowed or stopped when it goes down."
       },
       "waitings": {
         "apocap": [
@@ -1080,6 +1090,21 @@
         ],
         "fieldhandcap": [
           "It only has to fall for it the once."
+        ],
+        "paymastercap": [
+          "Twenty-five coins left over at the end, she said. She'll count them."
+        ],
+        "beekeepercap": [
+          "It needs to be covered in bees at the end. Tansy's idea, not mine."
+        ],
+        "bardcap": [
+          "It has to be the Lullaby that's on when it goes. Lark's very particular about the ending."
+        ],
+        "beastmastercap": [
+          "You both have to be on your feet at the end. Rusk said it twice."
+        ],
+        "clockmakercap": [
+          "Slowed or stopped, right at the end. Hettie's got a stopwatch."
         ]
       },
       "handIns": {
@@ -1091,7 +1116,12 @@
         "gamblercap": "I've done very nicely out of this. So has Fitch, who says you've nothing left to learn, and that you should stop there, and that nobody ever does.",
         "hexbowcap": "They've stopped arguing. It won't last. That's the most either of them knows, and now you know both.",
         "masoncap": "He's asked for the brick back. He's going to put it over the door. You've got everything he knows now, and he's only a bit annoyed about it.",
-        "fieldhandcap": "It fell for it. I owe Marla a pie. She says there's nothing left she can teach you, apart from getting up earlier."
+        "fieldhandcap": "It fell for it. I owe Marla a pie. She says there's nothing left she can teach you, apart from getting up earlier.",
+        "paymastercap": "She counted them twice. She's impressed, and she's trying not to show it, and she says that's you fully trained.",
+        "beekeepercap": "It could feel it, then. Tansy's written that down. She says the bees think of you as one of them now, and she's got no more to teach you than they have.",
+        "bardcap": "Lark cried. Lark does that. You know every song there is now, and at least one of them's about you.",
+        "beastmastercap": "Rusk's in there now, making a fuss of it. I think you're supposed to wait. When that's done you can have the last of what Rusk knows, which is mostly about biscuits.",
+        "clockmakercap": "She's stopped the watch. Eleven past four, if you were wondering. That's when you learned everything she knows."
       },
       "lines": [
         "The Guild Hall's got a proper roof now. Leaks less than my last one.",

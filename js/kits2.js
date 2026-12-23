@@ -4,6 +4,7 @@
 // What they keep: on the run, biting and dragged (Angler), house, luck, streak, lucky and lost (Gambler), twin and jumps (Hexbow), buttress, keystone
 // and soaks (Mason), zones, scareT and strawHits (Fieldhand); on a monster, hooked (On the Hook has paid for it), landed (you've had a line in it) and mucky.
 import { G, DIRS, log, emit, shot, ring, beam, lunge, cheb, walkable, monAt, allyAt, heal, gainMana, daze, root, wake, strike, hurt, sprung, stepTo, updateFov, shotLine, the, The, avgWeapon, pileGuard, guardCap, guardOf, newAlly } from './game.js';
+import { KIT3 } from './kits3.js';
 const rnd = () => Math.random();
 
 const tal = () => G.stats.tal;
@@ -95,14 +96,14 @@ export function castAt(a, targets) {
 
 const avg = () => avgWeapon(G.stats);
 // Weapon damage or spell power, whichever's bigger, for things that aren't a hit of yours (brambles, scarecrows).
-const force = () => Math.max(1, Math.round(Math.max(avg(), G.stats.spellAll)));
+export const force = () => Math.max(1, Math.round(Math.max(avg(), G.stats.spellAll)));
 const big = m => m.def.boss || m.def.elite;
 const near = d => G.run.monsters.filter(m => inView(m) && cheb(m, G.run.p) <= d);
 const seen = () => G.run.monsters.filter(inView);
 const again = (o, cd) => Object.assign({}, o, { turns: o.turns + 1 });
 
 // Nothing to pay: a hook with a bite on it, one on the house, or a Hot Streak.
-export const free = a => a.mana > 0 && !!((a.hook && G.run.biting) || G.run.house || G.run.streak);
+export const free = a => (a.mana > 0 || a.coins > 0) && !!((a.hook && G.run.biting) || G.run.house || G.run.streak);
 // After every attack (no ability) and every ability. 'gratis' is whether free() paid for it.
 export function acted(a, gratis) {
   const r = G.run; if (!G.stats.house || r.over) return;
@@ -280,5 +281,5 @@ export const KIT = {
     auto: () => { const l = seen().filter(m => m.root > 0); return (l.length >= 2 || l.some(big)) && {}; } },
   bumper: { use: a => { const r = G.run, was = strawmen().length; if (!putUp(3)) { log("There's no room for them."); return false; } for (const al of strawmen().slice(was)) plant(al.x, al.y, 1, a.patch, a.snag); log("It's been a good year.", 'good'); return true; }, auto: () => { const l = near(5); return (l.length >= 3 || l.some(big)) && {}; } },
 };
-export const use = (a, o) => KIT[a.id].use(a, o);
-export const auto = (a, o) => KIT[a.id].auto(a, o) || null;
+export const use = (a, o) => (KIT[a.id] || KIT3[a.id]).use(a, o);
+export const auto = (a, o) => (KIT[a.id] || KIT3[a.id]).auto(a, o) || null;
