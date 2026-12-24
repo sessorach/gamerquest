@@ -3894,3 +3894,12 @@ Two this time, each in a new chat with their save and notebook.
 - **Auto and Repeat held up.** Nothing got stuck, and Stop at landings stopped every ten floors.
 - **Worth a look:** at level 94, Galecrown with every ability switched off still cleared ten times out of ten, on plain swings and Retribution.
 - **Not covered:** neither of them went back to the Practical, so nobody's tried the easier lessons yet.
+
+## Jammie and Bourbon go back to the Practical
+
+- **Bourbon** passed Mage 2 first try, which beat them last time, and Priest 1. Fair and fun, both of them. Necromancer 1 beat them again.
+- **Necromancer 1 has a new room.** The old one needed you to walk away from the rat first, for no reason you could see. Now it's kill the rat, raise it, and fight the knight together, which is the whole lesson.
+- **The class's passive** is on the tab, and in the note you get for holding a button in a room. Jammie's Volley was hitting harder than it said, and it was the Ranger's passive doing it.
+- **A blue ring shows where Disengage lands,** in a lesson, while it's ready.
+- **Fieldhand 1 stays.** Jammie ran out of tries but called it fair and fun.
+- **Ranger 3 is still tight on purpose.** See whether the ring's enough before touching it.

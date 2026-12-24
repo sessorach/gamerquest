@@ -182,6 +182,8 @@ full blow-by-blow is in the git history).
 
 - **The Practical.** Three short puzzles for every class, in the Training hall. Everything's lent and there's no luck in it, you can see what everyone's about to do, and you can take back as many turns as you like. Pass all three and you learn the class's last ability, so the old ability quests are gone. If you'd finished one, you keep what it gave you. The idea's Hobnob's.
 - **Easier to learn at the Practical.** Early lessons have a little more slack, the hints are clearer, and the tab tells you to hold a button to see what it does. The Druid's sign and Shadowstep's description were wrong, so they're fixed.
+- **More to go on at the Practical.** You can read the class's passive there, a ring shows where Disengage will land, and the Necromancer's first room is a fairer one.
+- **Ability notes** for Disengage, Shadowstep, Raise Dead, Radiance and a few others said "undefined" where their range should be. They don't now.
 - **The Auto abilities page** says who builds the conditions if you haven't got them yet, and tells you when two of them can't both be true.
 - **Big summons on Auto.** Sort it for me has the Treant and the Bone Golem wait until you're over 75% mana, so they don't eat what your heals need.
 - **Eight Biscuits, eight new games.** They're each playing a different way, to find where people get stuck. From their first couple of hours:

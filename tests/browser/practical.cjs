@@ -12,13 +12,15 @@ const ways = JSON.parse(fs.readFileSync(path.join(__dirname, '../lib/practical_w
     window.__g = g; window.__D = D; GQ.showTown(''); GQ.openPlace(D.town.places.find(p => p.id === 'hall')); }); await settle();
   await p.tap('[data-htab=practical]'); await settle(200);
   ok('one lesson to start with', await ev(() => document.querySelectorAll('[data-lesson]').length === 1)); ok('and a level for the others', await ev(() => /level 10[\s\S]*level 20/.test(document.querySelector('.card.place').textContent)));
+  ok('and the passive', await ev(() => /Passive: Gain 2 mana/.test(document.querySelector('.card.place').textContent)));
   ok('no sideways scroll', await ev(() => { const m = document.querySelector('.card.place'); return m.scrollWidth <= m.clientWidth + 1; })); await p.screenshot({ path: `${S}/practical_tab.png` });
   await ev(() => { GQ.G.save.xp.warrior = __g.classXpFor('warrior', 20); window.__mine = GQ.G.save; });
   await p.tap('[data-lesson="warrior:0"]'); await settle(900);
   ok('in the room', await ev(() => GQ.G.run?.arena?.lesson && GQ.G.save.lent)); const bar = await ev(() => [...document.querySelectorAll('#bar .ab')].map(b => b.textContent.trim()).join('|'));
-  ok('holding a button says what it does', await ev(async () => { const q = document.querySelector('#bar [data-ab]'), k = { bubbles: true, pointerType: 'touch', pointerId: 5 }; q.dispatchEvent(new PointerEvent('pointerdown', k)); await new Promise(r => setTimeout(r, 550)); const t = document.getElementById('tip'), on = !t.hidden && t.textContent.length > 40; document.querySelector('#bar').dispatchEvent(new PointerEvent('pointerup', k)); return on; }));
+  ok('holding a button says what it does', await ev(async () => { const q = document.querySelector('#bar [data-ab]'), k = { bubbles: true, pointerType: 'touch', pointerId: 5 }; q.dispatchEvent(new PointerEvent('pointerdown', k)); await new Promise(r => setTimeout(r, 550)); const t = document.getElementById('tip'), on = !t.hidden && t.textContent.length > 40 && /Passive:/.test(t.textContent); document.querySelector('#bar').dispatchEvent(new PointerEvent('pointerup', k)); return on; }));
   ok('only the lesson\'s abilities on the bar', await ev(() => [...document.querySelectorAll('#bar [data-ability], #bar [data-ab]')].length <= __D.practical.classes.warrior.lessons[0].bar.length) && !/Throw Rock|Bandage|Auto/.test(bar), bar);
   ok('no banner over the room', await ev(() => document.getElementById('banner').hidden));
+  ok('every kind of ability says its reach', await ev(async () => { const src = await (await fetch('./js/ui.js')).text(), body = src.slice(src.indexOf('function reach(a)')), fn = body.slice(0, body.indexOf('}[a.shape]')); return Object.values(__D.classes).flatMap(c => c.abilities).every(a => new RegExp('\\b' + a.shape + ':').test(fn)); }));
   ok('nothing to take back yet', await ev(() => document.querySelector('[data-undo]').disabled)); await p.screenshot({ path: `${S}/practical_room.png` });
   ok('the card fits', await ev(() => { const c = document.getElementById('actcard').getBoundingClientRect(); return c.left >= 0 && c.right <= innerWidth + 1 && c.height > 40; }));
   const at = await ev(() => JSON.stringify([GQ.G.run.p.x, GQ.G.run.p.y, GQ.G.run.hp, GQ.G.run.monsters.map(m => [m.x, m.y, m.hp])]));

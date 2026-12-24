@@ -55,7 +55,8 @@ function lessonLook() {
   const nx = r.next || {}; for (const m of foes) { const mv = (nx.moves || []).find(([a]) => a.x === m.x && a.y === m.y); out.push(`${ab[m.def.name]} ${m.def.name} at ${pos(m)}: ${m.hp} Health, hits for ${m.def.damage[0]}${m.def.range ? `, shoots ${m.def.range}` : ''}${m.root ? ', Rooted' : ''}${m.stun ? ', Stunned' : ''}${m.burn ? ', Burning' : ''}${mv ? `; goes to ${pos(mv[1])} if you wait` : ''}`); }
   if (r.allies?.length) out.push(PT.company(r));
   out.push(`You: ${r.hp}/${st.maxHp} Health, ${Math.floor(r.mana)}/${st.maxMana} mana${r.ward > 0 ? `, ${r.ward} Guard` : ''}${r.coins != null ? `, ${r.coins} coins` : ''}${st.range ? ', a ranged weapon (shoot)' : ''}. Your bar: ${PT.g.barAbilities(G.save, st).filter(Boolean).map(a => `${a.name} (${r.cds[a.id] > 0 ? 'ready in ' + r.cds[a.id] : a.mana > r.mana ? 'not enough mana' : 'ready'}, ${a.mana} mana)`).join(', ')}.`);
-  if (!r.toldAbs) { r.toldAbs = 1; out.push('What they do: ' + PT.g.barAbilities(G.save, st).filter(Boolean).map(a => `${a.name}: ${a.desc} ${GQ.nums(a) || ''}`.trim()).join(' ')); }
+  const ld = GQ.landing(); if (ld) out.push(`Disengage would land you at ${pos(ld)}.`);
+  if (!r.toldAbs) { r.toldAbs = 1; const ps = PT.D.classes[r.arena.cls].passiveText; if (ps) out.push('Passive: ' + ps); out.push('What they do: ' + PT.g.barAbilities(G.save, st).filter(Boolean).map(a => `${a.name}: ${a.desc} ${GQ.nums(a) || ''}`.trim()).join(' ')); }
   out.push('Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave');
   return out.join('\n');
 }

@@ -280,14 +280,14 @@
       { "name": "Waste not",
         "chalk": "It'd be a shame to leave a perfectly good rat lying there.",
         "hint": "Kill the rat, raise it, and let the skeleton take some of the hits.",
-        "bar": ["raise"], "who": {"a": {"id": "rat", "hp": 10}, "b": {"id": "knight", "hp": 70}}, "mana": 6, "hp": 18, "goal": {"beat": "all"}, "turns": 10,
+        "bar": ["raise"], "who": {"a": {"id": "rat", "hp": 10}, "b": {"id": "knight", "hp": 40}}, "mana": 3, "hp": 16, "goal": {"beat": "all"}, "turns": 6,
         "room": [
-          ".......#",
-          "..#.....",
-          ".@.b....",
-          "......#.",
-          "........",
-          "....a..."
+          ".......",
+          ".......",
+          "b......",
+          ".......",
+          "..a....",
+          ".@....."
         ] },
       { "name": "In a row",
         "chalk": "Bone Spear goes through everyone in the line. Corpses go off.",

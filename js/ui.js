@@ -61,7 +61,7 @@ import { esc } from './html.js';
 import { startAct, leaveAct, actDef } from './arena.js';
 import { tally, tallyLines, tallyTable } from './tally.js';
 import { startLesson, inLesson, handBack, ownSave, preview, keepTurn, undo, lessonsDue, lessonsOf, lessonLevel, passed } from './practical.js';
-import { practicalHtml, lessonCard, lessonButtons, lessonOver, starRow } from './practicalui.js';
+import { landing, practicalHtml, lessonCard, lessonButtons, lessonOver, starRow } from './practicalui.js';
 import { showgroundHtml, firstAct, firstShort, actCard, actOver } from './arenaui.js';
 
 const $ = id => document.getElementById(id);
@@ -2773,7 +2773,11 @@ function reach(a) {
     pierce: `Every enemy in a straight line, up to ${a.range} tiles`,
     blink: `Up to ${a.range} tiles in a straight line, past enemies`,
     route: `Up to ${a.range} steps over ground on your map, in the direction you pick`,
-    sight: 'Every enemy you can see' }[a.shape];
+    nova: `Everything within ${a.radius} tile${a.radius === 1 ? '' : 's'} of you`,
+    step: `Any enemy you can see within ${a.range} tiles`,
+    corpse: `A corpse you can see within ${a.range} tiles`,
+    leap: `Up to ${a.range} tiles, to the open spot farthest from everybody`,
+    sight: 'Every enemy you can see' }[a.shape] || '';
 }
 
 // While a turn is playing back (arrows flying, enemies attacking one by one), the
@@ -3049,7 +3053,7 @@ function tipFor(b) {
   if (b.dataset.ab || b.dataset.tipab) {
     const a = b.dataset.tipab ? G.stats.abilities.find(x => x.id === b.dataset.tipab) : abilities()[+b.dataset.ab], cls = D.classes[a.cls].name;
     const cost = a.locked ? a.gate : [abCost(a, 'mana'), recharge(a)].join(' · ');
-    return `<b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>${abilityNumbers(a, G.stats) ? `<div class="nums">${esc(abilityNumbers(a, G.stats))}</div>` : ''}`;
+    return `<b>${esc(a.name)}</b>${spellTag(a)} <span class="muted">${esc(cls)}</span><div>${esc(cost)}</div><div class="reach">${esc(reach(a))}</div><div>${esc(a.desc)}</div>${abilityNumbers(a, G.stats) ? `<div class="nums">${esc(abilityNumbers(a, G.stats))}</div>` : ''}${inLesson() && b.dataset.ab ? `${a.shape === 'leap' ? '<div>The blue ring\'s where you\'ll land.</div>' : ''}${D.classes[a.cls].passiveText ? `<div class="muted">Passive: ${esc(D.classes[a.cls].passiveText)}</div>` : ''}` : ''}`;
   }
   if (b.dataset.item) { const c = D.items.consumables[b.dataset.item];
     const what = c.heal ? `Heal ${c.heal * 100}% of your max Health.` : c.mana ? `Restore ${c.mana * 100}% of your max mana.` : 'Back to town with everything you\'ve found, as long as no enemies are in sight.';
@@ -4110,7 +4114,7 @@ function ridgeHtml() {
 // For the test bot and debugging in the console.
 // For tests: open one of the cottage's panels as its furniture would.
 const openCottage = only => openPlace({ ...D.town.places.find(p => p.id === 'home'), name: COTTAGE_PANELS[only], blurb: '', only });
-window.GQ = { nums: a => abilityNumbers(a, G.stats), G, log, draw, openPlace, useBuilding, openCottage, enterRoom, enterDungeon: enterNow, enterAct, view, drawTown, showTown };
+window.GQ = { nums: a => abilityNumbers(a, G.stats), landing, G, log, draw, openPlace, useBuilding, openCottage, enterRoom, enterDungeon: enterNow, enterAct, view, drawTown, showTown };
 
 // With the travel journal, closing or hiding the tab saves the run where it stands.
 addEventListener('pagehide', () => saveRun());

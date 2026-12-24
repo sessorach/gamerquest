@@ -44,7 +44,7 @@
   "mason 1": [{"step":[0,1]},{"id":"brick","to":0},{"wait":1},{"wait":1},{"step":[1,0]},{"step":[1,0]},{"step":[1,0]}],
   "mason 2": [{"step":[0,1]},{"id":"mortar"},{"step":[1,1]},{"step":[0,-1]},{"step":[0,-1]},{"id":"bringdown"}],
   "mason 3": [{"step":[1,0]},{"id":"buttress"},{"id":"mortar"},{"wait":1},{"wait":1},{"id":"bringdown"},{"step":[0,-1]},{"step":[0,-1]}],
-  "necromancer 1": [{"step":[0,-1]},{"step":[1,-1]},{"step":[-1,1]},{"step":[0,1]},{"id":"raise"},{"step":[1,1]},{"step":[1,1]},{"step":[0,-1]}],
+  "necromancer 1": [{"step":[1,-1]},{"id":"raise"},{"step":[0,-1]},{"step":[0,-1]}],
   "necromancer 2": [{"step":[0,-1]},{"step":[1,-1]},{"id":"bonespear","d":[-1,0]},{"id":"bonespear","d":[-1,1]},{"id":"explode"},{"step":[-1,0]}],
   "necromancer 3": [{"step":[0,1]},{"step":[-1,0]},{"id":"bonespear","d":[0,-1]},{"id":"raise"},{"id":"bonespear","d":[0,-1]},{"id":"raise"},{"id":"raise"},{"step":[0,-1]}],
   "paladin 1": [{"step":[-1,1]},{"id":"layonhands"},{"step":[-1,0]},{"step":[-1,0]},{"step":[-1,0]},{"step":[-1,0]}],

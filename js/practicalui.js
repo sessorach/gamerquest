@@ -1,7 +1,7 @@
 // The Practical's pages: its tab in the Training hall, the card over the room, what you see when a lesson's over, and the marks on
 // the floor for what everyone's about to do. HTML and drawing only; ui.js handles the clicks. The rules are in practical.js.
 import { D } from './data.js';
-import { G } from './game.js';
+import { G, leapSpot, affordable } from './game.js';
 import { esc } from './html.js';
 import { lessonsOf, lessonOf, lessonLevel, lessonOpen, passed, starsOf, lastAbility, canUndo, inLesson, goalMet } from './practical.js';
 
@@ -37,7 +37,7 @@ export function practicalHtml(s, cls, list) {
       ${open ? `<button data-lesson="${esc(cls)}:${i}">${done ? 'Do it again' : 'Go in'}</button>` : `<span class="muted small">Opens at ${esc(c.name)} level ${lessonLevel(i)}</span>`}</div>
       <p class="small">${esc(goalText(l))}. You get ${plural(l.turns, 'turn')}.</p></div>`; };
   return `<div class="hcols two"><div><h3>The Practical</h3><div class="hlist">${list}</div></div>
-    <div><h3><span class="dot" style="background:${esc(c.color)}"></span> ${esc(c.name)} ${starRow(s, cls)}</h3><p class="small">${esc(prize)}</p>
+    <div><h3><span class="dot" style="background:${esc(c.color)}"></span> ${esc(c.name)} ${starRow(s, cls)}</h3><p class="small">${esc(prize)}</p>${c.passiveText ? `<p class="small"><b>Passive:</b> ${esc(c.passiveText)}</p>` : ''}
       <div class="quests">${ls.map(card).join('')}</div>
       <p class="muted small">One small room each. You're lent the class, the level and the bar, so your own gear and talents don't matter in there, and there's no luck in it. Nothing to lose, and you can take a turn back. Not sure what a button does? Hold it, or hover over it with a mouse.</p></div></div>`;
 }
@@ -67,11 +67,14 @@ export function lessonOver(kind) {
     : e.first && !more && starsOf(e.save || s, L.cls) === lessonsOf(L.cls).length ? '<p class="good">That\'s all three. The certificate\'s on your cottage wall.</p>' : ''}</div></div>`;
 }
 
-// Under everyone's feet: the chalk cross, and where they'll go and who they'll hit if you wait.
+// Where a jump like Disengage would put you, while it's ready.
+export const landing = () => { const r = G.run, a = r && !r.over && G.stats.abilities.find(a => a.shape === 'leap' && G.save.bar.includes(a.id)); return a && !(r.cds[a.id] > 0) && affordable(a) ? leapSpot(a) : null; };
+// Under everyone's feet: the chalk cross, where a jump lands, and where they'll go and who they'll hit if you wait.
 export function chalk(ctx, r, ts, ox, oy) {
   const at = p => [(p.x + 0.5) * ts - ox, (p.y + 0.5) * ts - oy], g = r.arena.goal, line = Math.max(2, ts * 0.06);
   ctx.save(); ctx.lineCap = 'round';
   if (g) { const [x, y] = at(g), k = ts * 0.28; ctx.strokeStyle = '#f4efe0'; ctx.lineWidth = line * 1.4; ctx.beginPath(); ctx.moveTo(x - k, y - k); ctx.lineTo(x + k, y + k); ctx.moveTo(x + k, y - k); ctx.lineTo(x - k, y + k); ctx.stroke(); }
+  const to = r.sim ? null : landing(); if (to) { const [x, y] = at(to); ctx.strokeStyle = '#5cc8c0'; ctx.lineWidth = line * 1.2; ctx.setLineDash([ts * 0.12, ts * 0.1]); ctx.beginPath(); ctx.arc(x, y, ts * 0.32, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
   ctx.restore();
 }
 // And over their heads.
