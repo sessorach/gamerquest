@@ -4110,7 +4110,7 @@ function ridgeHtml() {
 // For the test bot and debugging in the console.
 // For tests: open one of the cottage's panels as its furniture would.
 const openCottage = only => openPlace({ ...D.town.places.find(p => p.id === 'home'), name: COTTAGE_PANELS[only], blurb: '', only });
-window.GQ = { G, log, draw, openPlace, useBuilding, openCottage, enterRoom, enterDungeon: enterNow, enterAct, view, drawTown, showTown };
+window.GQ = { nums: a => abilityNumbers(a, G.stats), G, log, draw, openPlace, useBuilding, openCottage, enterRoom, enterDungeon: enterNow, enterAct, view, drawTown, showTown };
 
 // With the travel journal, closing or hiding the tab saves the run where it stands.
 addEventListener('pagehide', () => saveRun());

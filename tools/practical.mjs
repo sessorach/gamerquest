@@ -85,7 +85,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const cls of Object.keys(D.practical.classes)) if (!only || only === 'all' || only === cls) D.practical.classes[cls].lessons.forEach((l, n) => {
     if (one != null && +one !== n + 1) return;
     open(cls, n); const best = solve(), without = l.bar.filter(a => solve([a]).way), bare = solve(l.bar).way, luck = fluke();
-    const ok = best.way && (!bare || l.potions) && luck < 0.15; // (the Apothecary's first is about its potion) if (!ok) bad++;
+    const ok = best.way && (!bare || l.potions) && luck < 0.15; if (!ok) bad++; // (the Apothecary's first is about its potion)
     console.log(`${ok ? 'ok  ' : 'BAD '} ${cls} ${n + 1} "${l.name}": ${best.way ? `${best.way.length} moves, ${l.turns} turns allowed` : best.gaveUp ? 'gave up' : "can't be done"}${bare ? ', needs no abilities' : ''}${without.length ? `, can skip ${without.join(', ')}` : ''}, by luck ${Math.round(100 * luck)}%`);
     if (best.way) ways[`${cls} ${n + 1}`] = best.way;
     if (process.env.SHOW && best.way) show(best.way);

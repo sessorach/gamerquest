@@ -64,7 +64,7 @@ export function petEffects(s) {
 // Floors cleared: happiness drops; you can play and groom again. The pet sitter feeds
 // anyone below its line, if the food's there.
 export function petTick(s, n, remind = true) {
-  const ps = s.pets || []; if (!ps.length) return [];
+  const ps = s.pets || []; if (!ps.length || n <= 0) return []; // a trip that cleared nothing isn't a day out
   const lines = [];
   s.petProg = (s.petProg || 0) + n; const drop = Math.floor(s.petProg / P().decayPerFloors); s.petProg -= drop * P().decayPerFloors;
   // Mess builds with every pet; a messy house makes them glum twice as fast.

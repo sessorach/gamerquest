@@ -127,7 +127,7 @@
       {"id": "backstab", "name": "Backstab", "level": 1, "mana": 2, "cooldown": 2, "again": true, "shape": "melee", "power": 2, "unaware": 2,
         "desc": "Hit an adjacent enemy for {pct}% weapon damage, or double that if it isn't paying attention to you, which means asleep, stunned, Rooted or busy with one of your summons. If it dies, Backstab's ready again right away." },
       {"id": "shadowstep", "name": "Shadowstep", "level": 10, "mana": 3, "cooldown": 8, "shape": "step", "range": 5,
-        "desc": "Step behind an enemy up to {range} tiles away. It loses track of you until your next hit, so a Backstab does double damage." },
+        "desc": "Step behind an enemy up to {range} tiles away. Your next hit on it counts as a surprise, so a Backstab does double damage. It can still turn round and hit you." },
       {"id": "markdeath", "anim": "knife", "name": "Mark for Death", "level": 25, "mana": 3, "cooldown": 10, "shape": "line", "range": 7, "mark": {"turns": 8, "pct": 25},
         "desc": "Mark an enemy up to {range} tiles away for {mark.turns} turns. It takes {mark.pct}% more damage from you, and if it dies while marked, Cutthroat counts it wherever it is." },
       {"id": "spree", "name": "Killing Spree", "level": 40, "mana": 6, "cooldown": 20, "shape": "self", "spree": {"turns": 8, "pct": 20},

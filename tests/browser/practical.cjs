@@ -16,6 +16,7 @@ const ways = JSON.parse(fs.readFileSync(path.join(__dirname, '../lib/practical_w
   await ev(() => { GQ.G.save.xp.warrior = __g.classXpFor('warrior', 20); window.__mine = GQ.G.save; });
   await p.tap('[data-lesson="warrior:0"]'); await settle(900);
   ok('in the room', await ev(() => GQ.G.run?.arena?.lesson && GQ.G.save.lent)); const bar = await ev(() => [...document.querySelectorAll('#bar .ab')].map(b => b.textContent.trim()).join('|'));
+  ok('holding a button says what it does', await ev(async () => { const q = document.querySelector('#bar [data-ab]'), k = { bubbles: true, pointerType: 'touch', pointerId: 5 }; q.dispatchEvent(new PointerEvent('pointerdown', k)); await new Promise(r => setTimeout(r, 550)); const t = document.getElementById('tip'), on = !t.hidden && t.textContent.length > 40; document.querySelector('#bar').dispatchEvent(new PointerEvent('pointerup', k)); return on; }));
   ok('only the lesson\'s abilities on the bar', await ev(() => [...document.querySelectorAll('#bar [data-ability], #bar [data-ab]')].length <= __D.practical.classes.warrior.lessons[0].bar.length) && !/Throw Rock|Bandage|Auto/.test(bar), bar);
   ok('no banner over the room', await ev(() => document.getElementById('banner').hidden));
   ok('nothing to take back yet', await ev(() => document.querySelector('[data-undo]').disabled)); await p.screenshot({ path: `${S}/practical_room.png` });

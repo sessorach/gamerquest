@@ -3870,3 +3870,16 @@ Designer, on Hobnob's idea: "that would be a much better unlock condition for ea
 - **Not the game:** a spell saying nobody's next to you, and Bourbon's Mana Potion, were the play tool.
 - **Nobody's found the museum by accident.** Ginger needed telling it was in Tobin's Around town tab.
 - **Best bits, from all of them:** Hard mode, the Necromancer's skeletons, and the Clockmaker.
+
+## Eight fresh games, seventh sitting
+
+All eight tried the Practical, 26 lessons passed between them. They liked it best when the room told them enough to work it out, so most of the changes are about that.
+
+- **Most first and second lessons have a bit more slack:** a turn or two over the shortest way, and some extra Health. The solver still says you can't skip what each one's teaching. A few couldn't be loosened without breaking that, so they're as they were. Third lessons are still tight on purpose.
+- **Hold a button in the room to see what it does.** That already worked, but nobody knew, so the tab says it.
+- **Two descriptions were wrong.** The Druid's sign said you only heal while nobody's hitting you, and Regrowth works either way. Shadowstep said an enemy loses track of you, but it can still turn round and hit you. It's the Backstab after that counts double.
+- **Hints that didn't help** are rewritten: the Druid's second, the Paladin's third, the Apothecary's first and the Rogue's second.
+- **A pet can't be brushed twice for free.** Going in and straight back out used to count as a new day.
+- **Aiming at somebody out of reach** says nobody's next to you that way, not that nothing's there.
+- **Not the game:** a full Thresher does get a "!" over it. The Biscuits' text map wasn't showing it.
+- **Left alone:** later lessons waiting for class level 10 and 20, old dungeons paying 1 XP a kill, and Midnight, which Shortbread thinks might be too strong. Worth a look with bots.

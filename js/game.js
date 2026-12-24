@@ -1888,7 +1888,7 @@ function castAbility(a, dir) {
     log(`${a.name}.`, 'good');
     done = true;
   } else if (a.shape === 'step') {
-    // Shadowstep: behind the target, which loses track of you until your next hit.
+    // Shadowstep: behind the target, and your next hit on it is a surprise (it can still hit you, unless you've got Ambush).
     if (!aim) { log(dir && !Array.isArray(dir) ? 'No clear way to that.' : 'No target that way.'); return false; }
     const spot = behind(aim);
     if (!spot) { log(`There's no room behind ${the(aim)}.`); return false; }
@@ -1914,7 +1914,7 @@ function castAbility(a, dir) {
     done = true;
   } else if (a.shape === 'melee') {
     const m = monAt(r.p.x + dx, r.p.y + dy);
-    if (!m) { log('Nothing there.'); return false; }
+    if (!m) { log("Nobody's next to you that way."); return false; }
     // Execute only works on what's nearly dead.
     if (a.execute && m.hp > m.def.hp * a.execute / 100) { log(`${The(m)} isn't weak enough for that yet.`); return false; }
     // Shield Slam spends some of your Guard and hits with it.

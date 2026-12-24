@@ -39,7 +39,7 @@ export function practicalHtml(s, cls, list) {
   return `<div class="hcols two"><div><h3>The Practical</h3><div class="hlist">${list}</div></div>
     <div><h3><span class="dot" style="background:${esc(c.color)}"></span> ${esc(c.name)} ${starRow(s, cls)}</h3><p class="small">${esc(prize)}</p>
       <div class="quests">${ls.map(card).join('')}</div>
-      <p class="muted small">One small room each. You're lent the class, the level and the bar, so your own gear and talents don't matter in there, and there's no luck in it. Nothing to lose, and you can take a turn back.</p></div></div>`;
+      <p class="muted small">One small room each. You're lent the class, the level and the bar, so your own gear and talents don't matter in there, and there's no luck in it. Nothing to lose, and you can take a turn back. Not sure what a button does? Hold it, or hover over it with a mouse.</p></div></div>`;
 }
 
 // ---- in the room ----

@@ -57,7 +57,7 @@
       { "name": "Let it burn",
         "chalk": "Anything on fire takes a bit more from you, and keeps taking it after you've moved on.",
         "hint": "Set it Burning, then go and see to something else. The numbers only work if the fire does some of it.",
-        "bar": ["firebolt"], "who": {"a": {"id": "goblin", "hp": 29}, "b": {"id": "rat", "hp": 22}}, "mana": 3, "hp": 14, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["firebolt"], "who": {"a": {"id": "goblin", "hp": 29}, "b": {"id": "rat", "hp": 22}}, "mana": 3, "hp": 14, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "......",
           "b.a...",
@@ -68,7 +68,7 @@
       { "name": "Pass it on",
         "chalk": "They're standing very close together.",
         "hint": "Fireball first, then Wildfire. Wildfire takes the Burn that's left and doubles it, so it's worth most right after they're lit.",
-        "bar": ["fireball", "wildfire"], "who": {"a": {"id": "goblin", "hp": 36}, "b": {"id": "knight", "hp": 36}}, "mana": 12, "goal": {"beat": "all"}, "turns": 5,
+        "bar": ["fireball", "wildfire"], "who": {"a": {"id": "goblin", "hp": 36}, "b": {"id": "knight", "hp": 36}}, "mana": 12, "goal": {"beat": "all"}, "turns": 6,
         "room": [
           ".....a.",
           ".....##",
@@ -96,7 +96,7 @@
       { "name": "Do the sums",
         "chalk": "Your spells do a fifth more than you'd think. Three of those is all the mana you get.",
         "hint": "Count the damage out before you start. Some of them want a missile and some only want your staff, and the archer won't wait.",
-        "bar": ["missile"], "who": {"a": {"id": "goblin", "hp": 22}, "b": {"id": "archer", "hp": 12}}, "mana": 9, "hp": 12, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["missile"], "who": {"a": {"id": "goblin", "hp": 22}, "b": {"id": "archer", "hp": 12}}, "mana": 9, "hp": 20, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "........",
           "..a.....",
@@ -109,7 +109,7 @@
       { "name": "Room to breathe",
         "chalk": "They'd all like to stand next to you. That's fine for one turn.",
         "hint": "Bunch them up, then Blink out the other side and drop Arcane Blast on the lot.",
-        "bar": ["arcaneblast", "blink"], "who": {"a": {"id": "goblin", "hp": 20}, "b": {"id": "archer", "hp": 14}}, "mana": 10, "hp": 14, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["arcaneblast", "blink"], "who": {"a": {"id": "goblin", "hp": 20}, "b": {"id": "archer", "hp": 14}}, "mana": 10, "hp": 19, "goal": {"beat": "all"}, "turns": 7,
         "room": [
           ".......a",
           "....a.#.",
@@ -134,7 +134,7 @@
       { "name": "Outlast it",
         "chalk": "It hits harder than you do. You've got a third more patience.",
         "hint": "Mend when you've lost at least as much as it heals, or some of it's wasted. Your staff does the rest.",
-        "bar": ["mend"], "who": {"a": {"id": "knight", "hp": 40, "hit": 10}}, "mana": 4, "hp": 16, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["mend"], "who": {"a": {"id": "knight", "hp": 40, "hit": 10}}, "mana": 4, "hp": 16, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "...#.",
           ".#..#",
@@ -145,7 +145,7 @@
       { "name": "Free with every Blessing",
         "chalk": "Not much mana, and two jobs for it.",
         "hint": "Blessing makes your next Mend free, so always do them in that order.",
-        "bar": ["mend", "blessing"], "who": {"a": {"id": "knight", "hp": 40, "hit": 14}}, "mana": 4, "hp": 22, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["mend", "blessing"], "who": {"a": {"id": "knight", "hp": 40, "hit": 14}}, "mana": 4, "hp": 22, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           ".@##a",
           "...#.",
@@ -166,9 +166,9 @@
     ] },
     "druid": { "lessons": [
       { "name": "Time heals",
-        "chalk": "You get a little Health back every turn, as long as nobody's hitting you.",
+        "chalk": "You get a little Health back every turn, even while somebody's hitting you.",
         "hint": "Entangle it before it's next to you, then stay a tile away and let Regrowth do its thing. The bush isn't going anywhere, and nor is the knight.",
-        "bar": ["entangle"], "who": {"a": {"id": "knight", "hp": 30, "hit": 8}}, "mana": 6, "hp": 12, "lent": {"maxHp": 100}, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["entangle"], "who": {"a": {"id": "knight", "hp": 30, "hit": 8}}, "mana": 6, "hp": 12, "lent": {"maxHp": 100}, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           ".....#.",
           "@......",
@@ -179,7 +179,7 @@
         ] },
       { "name": "Somebody else's problem",
         "chalk": "Three of them, and only one of you. For now.",
-        "hint": "Call Wolf and let them go for the wolf. Entangle keeps one of them out of it.",
+        "hint": "Call Wolf first. Whoever's near it goes for it, and it goes for whoever's nearest. Entangle a goblin on its way to you, then fight the other one.",
         "bar": ["entangle", "callwolf"], "who": {"a": {"id": "knight", "hp": 50, "hit": 12}, "c": {"id": "goblin", "hp": 20}}, "mana": 9, "hp": 10, "goal": {"beat": "all"}, "turns": 6,
         "room": [
           "......",
@@ -204,7 +204,7 @@
       { "name": "Start with the small one",
         "chalk": "You're nearly out of mana. Killing something next to you gives you some back.",
         "hint": "Finish the rat first. Everyone else next to you gets dazed, and Backstab does double on them.",
-        "bar": ["backstab"], "who": {"a": {"id": "rat", "hp": 10}, "b": {"id": "goblin", "hp": 40}}, "mana": 2, "hp": 20, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["backstab"], "who": {"a": {"id": "rat", "hp": 10}, "b": {"id": "goblin", "hp": 40}}, "mana": 2, "hp": 20, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "........",
           "...#..#.",
@@ -215,8 +215,8 @@
         ] },
       { "name": "Behind you",
         "chalk": "Two archers at opposite ends, and they'll keep shooting.",
-        "hint": "Shadowstep, then Backstab. Step behind one and it loses track of you, so the Backstab counts double.",
-        "bar": ["backstab", "shadowstep"], "who": {"a": {"id": "archer", "hp": 40}, "b": {"id": "archer", "hp": 20}, "c": {"id": "goblin", "hp": 20}}, "mana": 9, "hp": 18, "goal": {"beat": "all"}, "turns": 7,
+        "hint": "Shadowstep, then Backstab. Step behind one and your next Backstab on it counts double. It can still shoot you, so have the Health for it.",
+        "bar": ["backstab", "shadowstep"], "who": {"a": {"id": "archer", "hp": 40}, "b": {"id": "archer", "hp": 20}, "c": {"id": "goblin", "hp": 20}}, "mana": 9, "hp": 23, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "........",
           ".a.....b",
@@ -241,7 +241,7 @@
       { "name": "Too much of a good thing",
         "chalk": "Healing past full isn't wasted. It turns into Guard.",
         "hint": "Use Lay on Hands before you need it. What you don't need becomes Guard, and it's going to hit you hard.",
-        "bar": ["layonhands"], "who": {"a": {"id": "troll", "hp": 40, "hit": 16}}, "mana": 6, "hp": 34, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["layonhands"], "who": {"a": {"id": "troll", "hp": 40, "hit": 16}}, "mana": 6, "hp": 39, "goal": {"beat": "all"}, "turns": 6,
         "room": [
           "........",
           "......@.",
@@ -253,7 +253,7 @@
       { "name": "Save it up, then spend it",
         "chalk": "Holy Strike builds Guard. Shield Slam throws it at them.",
         "hint": "Slam when you've got a pile of Guard, and not before. The stun buys you a turn too.",
-        "bar": ["holystrike", "shieldslam"], "who": {"a": {"id": "knight", "hp": 50, "hit": 9}, "b": {"id": "goblin", "hp": 20}}, "mana": 10, "hp": 14, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["holystrike", "shieldslam"], "who": {"a": {"id": "knight", "hp": 50, "hit": 9}, "b": {"id": "goblin", "hp": 20}}, "mana": 10, "hp": 14, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "b.......",
           "......#.",
@@ -265,7 +265,7 @@
         ] },
       { "name": "Big finish",
         "chalk": "The archer's staying back, and the rest aren't.",
-        "hint": "Holy Wrath reaches everyone and heals you for each of them, so it's best while they're all still up.",
+        "hint": "Lay on Hands first, or you won't last. Holy Wrath heals you for everybody it reaches, so save it for when they've all come in close, archer included.",
         "bar": ["holystrike", "layonhands", "shieldslam", "wrath"], "who": {"a": {"id": "goblin", "hp": 16}, "b": {"id": "knight", "hp": 40}, "c": {"id": "archer", "hp": 20}}, "mana": 18, "hp": 10, "goal": {"beat": "all"}, "turns": 7,
         "room": [
           "..#....",
@@ -280,7 +280,7 @@
       { "name": "Waste not",
         "chalk": "It'd be a shame to leave a perfectly good rat lying there.",
         "hint": "Kill the rat, raise it, and let the skeleton take some of the hits.",
-        "bar": ["raise"], "who": {"a": {"id": "rat", "hp": 10}, "b": {"id": "knight", "hp": 70}}, "mana": 6, "hp": 18, "goal": {"beat": "all"}, "turns": 8,
+        "bar": ["raise"], "who": {"a": {"id": "rat", "hp": 10}, "b": {"id": "knight", "hp": 70}}, "mana": 6, "hp": 18, "goal": {"beat": "all"}, "turns": 10,
         "room": [
           ".......#",
           "..#.....",
@@ -292,7 +292,7 @@
       { "name": "In a row",
         "chalk": "Bone Spear goes through everyone in the line. Corpses go off.",
         "hint": "Move so there's more than one of them in line. The first one down is your next explosion.",
-        "bar": ["bonespear", "explode"], "who": {"a": {"id": "goblin", "hp": 22}, "b": {"id": "rat", "hp": 10}}, "mana": 10, "hp": 12, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["bonespear", "explode"], "who": {"a": {"id": "goblin", "hp": 22}, "b": {"id": "rat", "hp": 10}}, "mana": 10, "hp": 12, "goal": {"beat": "all"}, "turns": 7,
         "room": [
           ".....#.",
           "a#a....",
@@ -319,7 +319,7 @@
       { "name": "Never the same thing twice",
         "chalk": "Anything you haven't used in a while pays you 2 mana.",
         "hint": "Go round all three before you use one again. If you repeat yourself too soon, you get nothing back.",
-        "bar": ["recollection", "litany", "reprise"], "who": {"a": {"id": "goblin", "hp": 26}, "b": {"id": "archer", "hp": 16}}, "mana": 6, "hp": 20, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["recollection", "litany", "reprise"], "who": {"a": {"id": "goblin", "hp": 26}, "b": {"id": "archer", "hp": 16}}, "mana": 6, "hp": 25, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "b.......",
           "#....a..",
@@ -332,7 +332,7 @@
       { "name": "The free one",
         "chalk": "Reprise is only as good as whatever comes after it.",
         "hint": "Use a few different things first so Litany hits more times, and let Reprise pay for it.",
-        "bar": ["recollection", "reprise", "litany"], "who": {"a": {"id": "knight", "hp": 50}, "b": {"id": "archer", "hp": 20}}, "mana": 10, "hp": 16, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["recollection", "reprise", "litany"], "who": {"a": {"id": "knight", "hp": 50}, "b": {"id": "archer", "hp": 20}}, "mana": 10, "hp": 21, "goal": {"beat": "all"}, "turns": 7,
         "room": [
           ".......",
           ".......",
@@ -358,7 +358,7 @@
       { "name": "Arm's length",
         "chalk": "Three tiles away, you hit harder and they hit softer.",
         "hint": "Shoot while it's still coming. Every step it takes to reach you is another arrow.",
-        "bar": ["aimed"], "who": {"a": {"id": "knight", "hp": 56, "hit": 12}}, "mana": 2, "hp": 20, "bow": 1, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["aimed"], "who": {"a": {"id": "knight", "hp": 56, "hit": 12}}, "mana": 2, "hp": 28, "bow": 1, "goal": {"beat": "all"}, "turns": 6,
         "room": [
           "........",
           "........",
@@ -371,7 +371,7 @@
       { "name": "Watch your step",
         "chalk": "They're all going to walk at you. They're not very imaginative.",
         "hint": "Leave a trap where you're standing and jump away. Disengage dazes whoever's next to you.",
-        "bar": ["snare", "disengage"], "who": {"a": {"id": "goblin", "hp": 30}, "b": {"id": "knight", "hp": 30, "hit": 12}}, "mana": 6, "hp": 8, "bow": 1, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["snare", "disengage"], "who": {"a": {"id": "goblin", "hp": 30}, "b": {"id": "knight", "hp": 30, "hit": 12}}, "mana": 6, "hp": 8, "bow": 1, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           ".a..#.",
           "....##",
@@ -394,8 +394,8 @@
     "apothecary": { "lessons": [
       { "name": "Your own medicine",
         "chalk": "One potion. In your hands it's worth half as much again, and drinking it doesn't take a turn.",
-        "hint": "Salve heals a bit each turn, so use it early. Keep the potion for when you're low enough to need all of it.",
-        "bar": ["salve"], "who": {"a": {"id": "knight", "hp": 40, "hit": 12}}, "mana": 4, "hp": 14, "potions": {"health": 1}, "goal": {"beat": "all"}, "turns": 5,
+        "hint": "Hold off on the potion until you're low enough to need all of it. Salve buys you a bit more room, if you use it early.",
+        "bar": ["salve"], "who": {"a": {"id": "knight", "hp": 40, "hit": 12}}, "mana": 4, "hp": 19, "potions": {"health": 1}, "goal": {"beat": "all"}, "turns": 5,
         "room": [
           "......#.",
           "..#..#..",
@@ -407,7 +407,7 @@
       { "name": "Splash",
         "chalk": "Acid gets everything around whoever you throw it at.",
         "hint": "Throw it while they're close together, and get your Salve on early. It heals you a bit every turn, so the sooner it's on, the more you get out of it.",
-        "bar": ["salve", "acid"], "who": {"a": {"id": "goblin", "hp": 15}, "b": {"id": "archer", "hp": 14}}, "mana": 9, "hp": 8, "goal": {"beat": "all"}, "turns": 8,
+        "bar": ["salve", "acid"], "who": {"a": {"id": "goblin", "hp": 15}, "b": {"id": "archer", "hp": 14}}, "mana": 9, "hp": 8, "goal": {"beat": "all"}, "turns": 9,
         "room": [
           "...b....",
           "..a#....",
@@ -433,7 +433,7 @@
       { "name": "Terra incognita",
         "chalk": "All the mana you've got is what you made from looking at the room, and you can't see most of it.",
         "hint": "Every new bit of floor you see pays you. Go and look round a corner before you pick a fight.",
-        "bar": ["herebe"], "who": {"a": {"id": "knight", "hp": 40}, "b": {"id": "goblin", "hp": 20}}, "mana": 0, "hp": 24, "fog": 1, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["herebe"], "who": {"a": {"id": "knight", "hp": 40}, "b": {"id": "goblin", "hp": 20}}, "mana": 0, "hp": 32, "fog": 1, "goal": {"beat": "all"}, "turns": 9,
         "room": [
           "#..a....@",
           "......##.",
@@ -475,7 +475,7 @@
       { "name": "Put it on the tab",
         "chalk": "Half of every hit goes on the tab, and comes out later.",
         "hint": "A Round heals you and knocks some off the tab, so it's best when both are high.",
-        "bar": ["rounds"], "who": {"a": {"id": "troll", "hp": 50, "hit": 14}}, "mana": 4, "hp": 36, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["rounds"], "who": {"a": {"id": "troll", "hp": 50, "hit": 14}}, "mana": 4, "hp": 36, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           ".....",
           "....#",
@@ -511,7 +511,7 @@
       { "name": "Meet the goose",
         "chalk": "It bites whoever's nearest every other turn, and they lose their go.",
         "hint": "Count the goose's turns. Honk on the ones in between and the knight hardly gets to move.",
-        "bar": ["honk"], "who": {"a": {"id": "knight", "hp": 30, "hit": 12}, "b": {"id": "goblin", "hp": 20}}, "mana": 3, "hp": 10, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["honk"], "who": {"a": {"id": "knight", "hp": 30, "hit": 12}, "b": {"id": "goblin", "hp": 20}}, "mana": 3, "hp": 10, "goal": {"beat": "all"}, "turns": 9,
         "room": [
           "#....",
           "a....",
@@ -522,7 +522,7 @@
       { "name": "Goose in flight",
         "chalk": "The goose is fine with this.",
         "hint": "Pinch halves the big one's damage, and it lasts. Throw Goose dazes, so save it for the turn you can't take a hit.",
-        "bar": ["pinch", "throwgoose"], "who": {"a": {"id": "troll", "hp": 50}, "b": {"id": "archer", "hp": 20}}, "mana": 7, "hp": 20, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["pinch", "throwgoose"], "who": {"a": {"id": "troll", "hp": 50}, "b": {"id": "archer", "hp": 20}}, "mana": 7, "hp": 25, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "....@",
           ".ba#.",
@@ -546,7 +546,7 @@
       { "name": "Something on the line",
         "chalk": "You've got one cast in you. Landing something pays you back.",
         "hint": "Hook the archer. Getting an enemy next to you gives you 6 mana, and that's three more casts.",
-        "bar": ["cast"], "who": {"a": {"id": "archer", "hp": 12}, "b": {"id": "goblin", "hp": 32}}, "mana": 2, "hp": 32, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["cast"], "who": {"a": {"id": "archer", "hp": 12}, "b": {"id": "goblin", "hp": 32}}, "mana": 2, "hp": 40, "goal": {"beat": "all"}, "turns": 9,
         "room": [
           "b......",
           "..#.a..",
@@ -557,7 +557,7 @@
       { "name": "The whole catch",
         "chalk": "Four of them, and one net.",
         "hint": "The net covers a tile around whoever it lands on. Get them closer together first.",
-        "bar": ["castnet", "chum"], "who": {"a": {"id": "goblin", "hp": 60, "hit": 10}, "b": {"id": "archer", "hp": 60}}, "mana": 9, "hp": 16, "goal": {"rooted": 4}, "turns": 3,
+        "bar": ["castnet", "chum"], "who": {"a": {"id": "goblin", "hp": 60, "hit": 10}, "b": {"id": "archer", "hp": 60}}, "mana": 9, "hp": 21, "goal": {"rooted": 4}, "turns": 4,
         "room": [
           "...#a.a.",
           "...#..#.",
@@ -594,7 +594,7 @@
       { "name": "Loaded",
         "chalk": "The dice have already decided. See what you get, then take it back if you don't like it.",
         "hint": "Try the die first and see what it lands on. You can always undo. Double or Nothing comes up the same way every time too.",
-        "bar": ["bones", "doubledown"], "who": {"a": {"id": "troll", "hp": 60}, "b": {"id": "goblin", "hp": 20}}, "mana": 7, "hp": 30, "throws": [0.5, 0.5], "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["bones", "doubledown"], "who": {"a": {"id": "troll", "hp": 60}, "b": {"id": "goblin", "hp": 20}}, "mana": 7, "hp": 35, "throws": [0.5, 0.5], "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "..#b.",
           "@....",
@@ -618,7 +618,7 @@
       { "name": "Jumpy",
         "chalk": "The arrow doesn't stop at the first one.",
         "hint": "It jumps to whoever's close by and it's weaker each time, so who you shoot first matters. The strongest one should get the first hit.",
-        "bar": ["sparkarrow"], "who": {"a": {"id": "goblin", "hp": 15}}, "mana": 3, "hp": 14, "goal": {"beat": "all"}, "turns": 5,
+        "bar": ["sparkarrow"], "who": {"a": {"id": "goblin", "hp": 15}}, "mana": 3, "hp": 22, "goal": {"beat": "all"}, "turns": 5,
         "room": [
           "a.......",
           "......a.",
@@ -631,7 +631,7 @@
       { "name": "Off the walls",
         "chalk": "Pin one and the rest keep walking.",
         "hint": "Rune the knight while it's far away, and leave Ricochet until the others are close enough together to bounce between.",
-        "bar": ["pinrune", "ricochet"], "who": {"a": {"id": "goblin", "hp": 18}, "b": {"id": "knight", "hp": 24}}, "mana": 10, "hp": 8, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["pinrune", "ricochet"], "who": {"a": {"id": "goblin", "hp": 18}, "b": {"id": "knight", "hp": 24}}, "mana": 10, "hp": 13, "goal": {"beat": "all"}, "turns": 7,
         "room": [
           ".......b",
           ".a......",
@@ -657,7 +657,7 @@
       { "name": "Stand your ground",
         "chalk": "Do nothing, and the wall goes up a bit.",
         "hint": "You get Guard for every turn you stay put with somebody in sight. Brick hits harder with more Guard, and you get to keep it.",
-        "bar": ["brick"], "who": {"a": {"id": "knight", "hp": 40, "hit": 12}}, "mana": 2, "hp": 10, "lent": {"maxHp": 100}, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["brick"], "who": {"a": {"id": "knight", "hp": 40, "hit": 12}}, "mana": 2, "hp": 15, "lent": {"maxHp": 100}, "goal": {"beat": "all"}, "turns": 9,
         "room": [
           ".......",
           "..#....",
@@ -670,7 +670,7 @@
       { "name": "Demolition",
         "chalk": "It took you ages to build that.",
         "hint": "Mortar goes on top of what you've got. Wait until they're all close, then bring the whole lot down.",
-        "bar": ["mortar", "bringdown"], "who": {"a": {"id": "goblin", "hp": 30}}, "mana": 10, "hp": 10, "lent": {"maxHp": 100}, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["mortar", "bringdown"], "who": {"a": {"id": "goblin", "hp": 30}}, "mana": 10, "hp": 15, "lent": {"maxHp": 100}, "goal": {"beat": "all"}, "turns": 7,
         "room": [
           ".......a",
           "....#...",
@@ -694,9 +694,9 @@
     ] },
     "fieldhand": { "lessons": [
       { "name": "Not my face",
-        "chalk": "They'd rather hit the scarecrow.",
+        "chalk": "Your scarecrow goes up after your first turn. They'd rather hit that than you.",
         "hint": "Fight from beside it, not in front of it. The pitchfork gets the one behind as well, and shoves them both back.",
-        "bar": ["pitchfork"], "who": {"a": {"id": "knight", "hp": 30, "hit": 14}, "b": {"id": "goblin", "hp": 20}}, "mana": 2, "hp": 10, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["pitchfork"], "who": {"a": {"id": "knight", "hp": 30, "hit": 14}, "b": {"id": "goblin", "hp": 20}}, "mana": 2, "hp": 18, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "......#.",
           "...a....",
@@ -734,7 +734,7 @@
       { "name": "Loose change",
         "chalk": "Hitting things pays you 1. Finishing them pays you 3 more.",
         "hint": "Don't throw your last coins at something a punch would finish. The money's in the kills.",
-        "bar": ["smallchange"], "who": {"a": {"id": "goblin", "hp": 12}, "b": {"id": "archer", "hp": 12}}, "hp": 16, "coins": 4, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["smallchange"], "who": {"a": {"id": "goblin", "hp": 12}, "b": {"id": "archer", "hp": 12}}, "hp": 21, "coins": 4, "goal": {"beat": "all"}, "turns": 9,
         "room": [
           "#.......",
           "...#....",
@@ -773,7 +773,7 @@
       { "name": "Bees first",
         "chalk": "They sting whoever's nearest, every turn, and you get a bit back.",
         "hint": "Stay within three tiles and let them get on with it. Smoke stops anyone outside it from shooting you.",
-        "bar": ["smoker"], "who": {"a": {"id": "knight", "hp": 36}, "b": {"id": "archer", "hp": 12}}, "mana": 3, "hp": 10, "lent": {"maxHp": 100}, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["smoker"], "who": {"a": {"id": "knight", "hp": 36}, "b": {"id": "archer", "hp": 12}}, "mana": 3, "hp": 10, "lent": {"maxHp": 100}, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "........",
           "......b.",
@@ -785,7 +785,7 @@
       { "name": "Get 'em",
         "chalk": "The bees do more when you tell them who.",
         "hint": "Swarm the troll early, because it runs for a few turns. Then keep out of its reach, or in the smoke, while it works.",
-        "bar": ["smoker", "swarm"], "who": {"a": {"id": "troll", "hp": 40}, "b": {"id": "archer", "hp": 14}}, "mana": 8, "hp": 12, "lent": {"maxHp": 100}, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["smoker", "swarm"], "who": {"a": {"id": "troll", "hp": 40}, "b": {"id": "archer", "hp": 14}}, "mana": 8, "hp": 17, "lent": {"maxHp": 100}, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "......#",
           ".#.....",
@@ -810,7 +810,7 @@
       { "name": "On the beat",
         "chalk": "There's already a song on. Starting it again makes your next hit a big one.",
         "hint": "Changing the song doesn't take a turn, so start the Marching Song right before you swing.",
-        "bar": ["marching"], "who": {"a": {"id": "knight", "hp": 52}}, "mana": 4, "hp": 20, "goal": {"beat": "all"}, "turns": 5,
+        "bar": ["marching"], "who": {"a": {"id": "knight", "hp": 52}}, "mana": 4, "hp": 28, "goal": {"beat": "all"}, "turns": 5,
         "room": [
           "........",
           "......a.",
@@ -822,7 +822,7 @@
       { "name": "Something slower",
         "chalk": "The Lullaby knocks out everything next to you. For one turn.",
         "hint": "Play it when as many as you can get are within two tiles. Then switch back, because you hit harder with the march on.",
-        "bar": ["marching", "lullaby"], "who": {"a": {"id": "goblin", "hp": 26}, "b": {"id": "goblin", "hp": 13}}, "mana": 4, "hp": 8, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["marching", "lullaby"], "who": {"a": {"id": "goblin", "hp": 26}, "b": {"id": "goblin", "hp": 13}}, "mana": 4, "hp": 8, "goal": {"beat": "all"}, "turns": 7,
         "room": [
           "#....",
           "a#a.#",
@@ -844,7 +844,7 @@
       { "name": "The rat",
         "chalk": "It's half as tough as you and it doesn't know that.",
         "hint": "Sic 'Em sends it straight at somebody, and they'll go for the rat after that. Send it at the one you can't get to.",
-        "bar": ["sicem"], "who": {"a": {"id": "archer", "hp": 17}, "b": {"id": "goblin", "hp": 20}}, "mana": 2, "hp": 14, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["sicem"], "who": {"a": {"id": "archer", "hp": 17}, "b": {"id": "goblin", "hp": 20}}, "mana": 2, "hp": 22, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           ".......",
           ".......",
@@ -856,7 +856,7 @@
       { "name": "Trading up",
         "chalk": "You can only keep one. It doesn't have to be the rat.",
         "hint": "Get something under half Health and it's yours, and it's one less to fight. Do it early enough to get some use out of it.",
-        "bar": ["sicem", "tame"], "who": {"a": {"id": "knight", "hp": 30, "hit": 12}, "b": {"id": "goblin", "hp": 20}}, "mana": 4, "hp": 16, "goal": {"beat": "all"}, "turns": 6,
+        "bar": ["sicem", "tame"], "who": {"a": {"id": "knight", "hp": 30, "hit": 12}, "b": {"id": "goblin", "hp": 20}}, "mana": 4, "hp": 21, "goal": {"beat": "all"}, "turns": 7,
         "room": [
           "b......",
           "......a",
@@ -881,7 +881,7 @@
       { "name": "Tick",
         "chalk": "Every sixth turn, nobody else gets one.",
         "hint": "Count it out. Spring Shot takes every other go off it, so between the two of them it hardly gets to hit you.",
-        "bar": ["springshot"], "who": {"a": {"id": "knight", "hp": 50, "hit": 9}}, "mana": 2, "hp": 16, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["springshot"], "who": {"a": {"id": "knight", "hp": 50, "hit": 9}}, "mana": 2, "hp": 16, "goal": {"beat": "all"}, "turns": 9,
         "room": [
           ".....",
           "@####",
@@ -892,7 +892,7 @@
       { "name": "Tock",
         "chalk": "You can stop one of them dead. The other one's still coming.",
         "hint": "Stop the troll, not the goblin. Then slow it down again before it wakes up.",
-        "bar": ["springshot", "stopclock"], "who": {"a": {"id": "troll", "hp": 40, "hit": 14}, "b": {"id": "goblin", "hp": 20}}, "mana": 7, "hp": 10, "goal": {"beat": "all"}, "turns": 7,
+        "bar": ["springshot", "stopclock"], "who": {"a": {"id": "troll", "hp": 40, "hit": 14}, "b": {"id": "goblin", "hp": 20}}, "mana": 7, "hp": 10, "goal": {"beat": "all"}, "turns": 8,
         "room": [
           "#...b",
           ".....",

@@ -186,3 +186,47 @@ Eight Biscuits play eight games side by side (tools/petgamer). Each round, whoev
 - **Idle players fall while they're away.** They'd come back to three grudges they never saw start. That's fine if they only wait, and the poster tells the story.
 - **Traits have to be fair.** One trait against your build is a puzzle. Three might be a wall, so ranks two and three could be tougher escorts instead.
 - **Smallest version:** Garibaldi's own. One grudge at a time, one rank, a name, a poster, and the item back.
+
+## Round seven: Custard, the Bounty Post
+
+*Won with Shadowstep, which said an enemy loses track of you. It didn't, and the description was wrong everywhere.*
+
+```
+      ___________________
+     |  WANTED    600g   |
+     |   .-"""-.         |
+     |  ( o   o )  THE   |
+     |   \  ^  /   ONE-  |
+     |    '---'    EARED |
+     |             WOLF  |
+     |___________________|
+          ||       ||     o   <- Pip, with a ladle,
+     ~~~~~||~~~~~~~||~~~~/|\~~    who should not go
+                         / \
+```
+
+**What it is:** a way to spend gold on other people's adventures, after Majesty, where you can't order your heroes about. You can only put gold on a flag and see who fancies it.
+
+**How it works**
+
+1. A post goes up in the square. You pick a dungeon you've cleared and a job: hunt a named monster, find something lost, or map a sealed side room.
+2. You choose how much gold to pin on it, and the townsfolk decide for themselves. Pip will go for 50g and bring a ladle. The Guard Captain won't get up for under 2,000. Who likes you matters, and so does who's scared of what.
+3. You can kit them out from your stash. The gear's theirs for good.
+4. When you play or idle that dungeon, you bump into them. Help, and you split the glory. Ignore them, and they might limp home with a story, or need fetching.
+5. Nobody dies. They come home cross, with an arm in a sling, and charge more next time.
+
+**Costs:** gold, from 500g for a small job to 30,000g for the legends. You don't get it back once somebody's shaken on it.
+
+**Gives:** townsfolk who level up, earn nicknames and scars, and hang trophies on their own houses. Each legendary hunt gives one new room, one odd unique or one cosmetic for the town. Your regulars start posting bounties back at you.
+
+**So nobody breaks it:** time only passes on trips where you kill something. The outcome's settled when they accept, so reloading won't change it. Rewards can't be sold, scrapped or donated. You get no XP, job credit or supplies from their kills. Each legend pays once. One bounty per person, three up at a time.
+
+**Why they'd play it:** "I want to know whether Widow Fenwick survived the Fen. A number going up never made me ask that."
+
+**My notes**
+
+- **It's the best answer yet to all the spare gold.** The eight of them have between 42,000 and 385,000 with nothing to spend it on, and this is a sink you'd look forward to.
+- **It uses people we've already got.** Opinions, storylines and the settlers are all there, so who takes a job can come straight from how they feel about you.
+- **It overlaps with Ginger's Lodging House.** Both send somebody else into old dungeons with your gear. I'd build one of them, and this one's smaller: no beds, no orders, no levels to balance. The lodger who teaches you an ability could move across.
+- **Safe to idle:** a bounty should wait for you, and somebody in trouble should stay in trouble politely until you turn up.
+- **Start with:** the post, six townsfolk who'll take jobs, and notes when they get back. Meeting them in the dungeon and the legends can come after.

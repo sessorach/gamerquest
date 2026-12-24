@@ -20,7 +20,7 @@ const before = p.joy; pt.petTick(s, 9); ok(p.joy === before - 3 && !p.played && 
 p.played = false; p.fav = 'ball'; ok(pt.play(s, p, 'ball') === true, 'the favourite toy');
 // sitter
 s.upgrades.push('pethouse2', 'chorewheel', 'chorepets'); pt.adopt(s, ['wolfpup']); for (const q of s.pets) q.joy = 20; s.supplies = { scrap: 5, fish: 0 };
-const ls = pt.petTick(s, 0); ok(s.pets[0].joy >= 60 && s.pets[1].joy < 60 && /pet sitter/.test(ls[0]) && /still want/.test(ls[0]), 'the pet sitter brushes and feeds from supplies, and says who went hungry');
+const ls = pt.petTick(s, 1); ok(s.pets[0].joy >= 60 && s.pets[1].joy < 60 && /pet sitter/.test(ls[0]) && /still want/.test(ls[0]), 'the pet sitter brushes and feeds from supplies, and says who went hungry');
 ok(pt.release(s, s.pets[1].id) && s.pets.length === 1, 'letting a pet go');
 // caps
 s.upgrades.push('pethouse3', 'pethouse4'); ok(pt.capacity(s) === 4, 'the palatial house holds 4, and that is the cap');
@@ -33,7 +33,8 @@ m.pets.forEach(q => q.joy = 80); const j = m.pets[0].joy; const ml = pt.petTick(
 m.petMess = 100; ok(/sniff/.test(pt.adopt(m, ['ratling'])[0]) && m.pets.length === 2, 'no stray moves into a filthy house');
 ok(pt.muckOut(m) && pt.messOf(m) === 0 && !pt.muckOut(m), 'mucking out clears it');
 m.upgrades.push('chorepetclean'); m.petMess = 70; const cl = pt.petTick(m, 12); ok(pt.messOf(m) === 0 && cl.some(l => /muck rake/.test(l)), 'the muck rake mucks out each trip');
-m.upgrades.push('chorepetplay'); m.pets.forEach(q => q.joy = 40); pt.petTick(m, 0); ok(m.pets.every(q => q.joy === 65 && q.played), 'the toy box: every pet plays with its favourite');
+m.upgrades.push('chorepetplay'); m.pets.forEach(q => { q.joy = 40; q.played = true; q.groomed = true; }); pt.petTick(m, 0); ok(m.pets.every(q => q.joy === 40 && q.played && q.groomed), 'a trip that cleared nothing changes nothing');
+m.petProg = 0; m.petMess = 0; pt.petTick(m, 1); ok(m.pets.every(q => q.joy === 65 && q.played), 'the toy box: every pet plays with its favourite');
 // rare
 D.pets.rare.chance = 1; const r = sv.newSave(); r.upgrades = ['pethouse']; const rl = pt.adopt(r, ['ratling']); const rp = r.pets[0];
 ok(rp.rare && /rare/i.test(rl[0]) && pt.petName(rp).startsWith(D.pets.rare.kinds[rp.rare].name) && pt.petColor(rp) === D.pets.rare.kinds[rp.rare].color, 'a rare stray: its own name and colour');
