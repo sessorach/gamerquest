@@ -182,7 +182,8 @@ full blow-by-blow is in the git history).
 
 - **A third look at the classes,** and Biscuit can tell all the look-alikes apart now. What changed:
   - **Backstab** hits harder but takes two turns to come back. If it kills something, it's ready again right away.
-  - **Taming's easier.** Anything one hit of yours would finish will listen, not just what's under half Health. Look for the paw print.
+  - **Execute** costs nothing if it kills, not even your turn.
+  - **Taming's easier.** Anything one hit of yours would finish will listen, not just what's under half Health. Look for the paw print. When you're playing by hand, your beast holds off for two turns so you can get there first.
   - **Loose Everything** does nearly twice as much.
   - **Auto keeps Guardian Spirit** until you're hurt, and lets a harder hit go ahead of an area attack that'd only catch one enemy.
   - **The Esotericist's bar** has a small blue +2 on anything that'll give you mana back.

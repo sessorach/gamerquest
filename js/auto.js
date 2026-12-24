@@ -17,7 +17,7 @@ export const enemyInSight = () => { const r = G.run; return r.monsters.some(m =>
 // by hand is left alone.
 // An attack with something extra on it is still an attack: Pin Down Roots what Aimed Shot hits, and counting that as help put it ahead of Volley for good.
 const HELP = new Set(['bones', 'cutlosses', 'hotstreak', 'twinstring', 'mortar', 'buttress', 'keystone', 'sow', 'muck', 'bumper', 'harvest', 'hazardpay', 'smoker', 'honey', 'royaljelly', 'kickhive', 'marching', 'lullaby', 'drinkingsong', 'worksong', 'finale', 'treat', 'heel', 'alpha', 'stopclock', 'overwind', 'rewind', 'midnight']); // js/kits2.js and js/kits3.js
-export const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.pot || a.settle || a.lockin ? 0 : a.summon || a.ground || a.goosed || a.bread || a.flock || a.terrain || a.chum || HELP.has(a.id) || (a.weaken || a.root) && !a.power && !a.damage ? 1 : a.manaGain || a.survey || a.dig ? 2 : a.cooldown || a.killRecharge ? 3 + 0.4 * (1 - Math.min(1, (a.cooldown || 0) / 40)) : a.execute ? 3.42 : a.shape === 'melee' ? 3.5 : 3.55; // the slower an attack is to come back, the sooner it goes. Of the ones that are always ready, one that only works on the nearly dead goes first, then the ones that need somebody next to you
+export const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.pot || a.settle || a.lockin ? 0 : a.summon || a.ground || a.goosed || a.bread || a.flock || a.terrain || a.chum || HELP.has(a.id) || (a.weaken || a.root) && !a.power && !a.damage ? 1 : a.manaGain || a.survey || a.dig ? 2 : a.execute ? 2.9 : a.cooldown || a.killRecharge ? 3 + 0.4 * (1 - Math.min(1, (a.cooldown || 0) / 40)) : a.shape === 'melee' ? 3.5 : 3.55; // one that only works on the nearly dead goes before every other attack, since it mostly pays for itself. Then the slower one is to come back, the sooner it goes. Of the ones that are always ready, the ones that need somebody next to you go first
 // Going somewhere is up to you, and so is who comes home with you. (Shortcut only takes you along the way Auto was going anyway.)
 export const byHand = a => a.shape === 'blink' || a.id === 'tame';
 export function autoList(s, onBar, all) {
@@ -166,6 +166,7 @@ function noteMissed(ids, conds, pick) {
   }
 }
 export function autoChoice(o, ids, conds, idle) {
+  G.run.autoTurn = G.run.turn || 0; // whoever's with you can tell it's not you playing
   if (idle && bossIsYours()) return { stop: 'boss' };
   const yours = how => idle && G.run.delve && o.delveStop === how && handOver(G.run, how);
   if (yours('near')) return { stop: 'yours' };

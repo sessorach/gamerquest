@@ -11,3 +11,7 @@ for (const [k, file] of Object.entries(mods)) {
   const used = [...new Set([...src.matchAll(new RegExp(`PT\\.${k}\\.(\\w+)`, 'g'))].map(m => m[1]))], gone = used.filter(n => !names.has(n));
   ok(`${file}: everything it uses is there (${used.length})`, !gone.length, gone.join(', '));
 }
+// Several actions in one call are split at the ones it knows. One that's missing from that list gets stuck on the end of the action before it.
+const har = fs.readFileSync(`${R}tools/petgamer/harness.cjs`, 'utf8'), list = new Set(har.match(/split\(\/;\(\?=\\s\*\(\?:([\w|]+)\)/)?.[1].split('|')), body = har.slice(har.indexOf('async function act(c)'));
+const verbs = [...new Set([...body.matchAll(/verb === '(\w+)'/g)].map(m => m[1]).concat([...body.matchAll(/\[('\w+'(?:, '\w+')*)\]\.includes\(verb\)/g)].flatMap(m => m[1].replace(/'/g, '').split(', '))))], lost = verbs.filter(v => !list.has(v));
+ok(`every action can follow another in one call (${verbs.length})`, verbs.length > 20 && !lost.length, lost.join(', '));

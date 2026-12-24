@@ -45,32 +45,51 @@ function floorLook() {
   return out.join('\n');
 }
 
+// An ordinary floor, by hand: what he's found of it round him, and who he can see.
+function handLook() {
+  const G = GQ.G, r = G.run, m = r.map, st = G.stats, out = [], W = 11, H = 7, at = (x, y) => y * m.w + x, x0 = Math.max(0, r.p.x - W), x1 = Math.min(m.w - 1, r.p.x + W), y0 = Math.max(0, r.p.y - H), y1 = Math.min(m.h - 1, r.p.y + H), far = o => PT.g.cheb(o, r.p);
+  const seen = r.monsters.filter(o => r.vis[at(o.x, o.y)]), letters = {}; let k = 0; for (const o of seen) letters[o.def.name] ||= 'abcdefghijk'[k++];
+  const tame = G.save.bar?.includes('tame') && st.abilities.some(a => a.id === 'tame' && !a.locked), paw = o => tame && PT.k3.listening(o);
+  out.push(`${r.dungeon.name}, floor ${(r.delve?.from ?? 1) + r.floor}`);
+  const ruler = Array(x1 - x0 + 3).fill(' '); for (let x = Math.ceil(x0 / 5) * 5; x <= x1; x += 5) [...String(x)].forEach((c, i) => ruler[x - x0 + i] = c); out.push('    ' + ruler.join('').trimEnd());
+  for (let y = y0; y <= y1; y++) { let s = String(y).padStart(2) + '  '; for (let x = x0; x <= x1; x++) { const o = seen.find(o => o.x === x && o.y === y), al = (r.allies || []).some(a => a.x === x && a.y === y);
+    s += r.p.x === x && r.p.y === y ? '@' : o ? (o.awake ? letters[o.def.name].toUpperCase() : letters[o.def.name]) : al ? '+' : !r.seen[at(x, y)] ? ' ' : r.stairs.x === x && r.stairs.y === y ? '>' : r.items.some(i => i.x === x && i.y === y) ? '*' : PT.g.walkable(x, y) ? '.' : '#'; } out.push(s.trimEnd()); }
+  out.push(`@ you at ${r.p.x},${r.p.y}. ${Object.entries(letters).map(([n, l]) => `${l} ${n}`).join(', ')}${k ? ". Small letters haven't noticed you, capitals are after you. " : ''}* something to pick up, > the stairs, blank is somewhere you haven't been.`);
+  if (seen.length) out.push('In sight: ' + seen.sort((a, b) => far(a) - far(b)).slice(0, 12).map(o => `${o.def.name} at ${o.x},${o.y} (${Math.ceil(100 * o.hp / o.def.hp)}%${o.def.range ? ', shoots' : ''}${paw(o) ? ', PAW PRINT' : ''})`).join(', '));
+  if (r.allies?.length) out.push(PT.company(r));
+  out.push(`You: ${r.hp}/${st.maxHp} Health, ${Math.floor(r.mana)}/${st.maxMana} mana${r.ward > 0 ? `, ${r.ward} Guard` : ''}${st.range ? ', a ranged weapon (shoot)' : ''}. Your bar: ${PT.g.barAbilities(G.save, st).filter(Boolean).map(a => `${a.name} (${r.cds[a.id] > 0 ? 'ready in ' + r.cds[a.id] : r.kcds[a.id] > 0 ? r.kcds[a.id] + ' kills off' : a.mana > r.mana ? 'not enough mana' : 'ready'}, ${a.mana} mana)`).join(', ')}.`);
+  const was = PT.logRun === r ? r.log.lastIndexOf(PT.logLast) : -1; const L = r.log.slice(was + 1).slice(-14).map(l => l.msg); PT.logRun = r; PT.logLast = r.log.at(-1); if (L.length) out.push('Log: ' + L.join(' / '));
+  out.push("Actions: walk <x,y> (stops when something comes into view) ; walk on (heads for somewhere new) ; step <direction> ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; fight (plays out the rest of the floor)");
+  return out.join('\n');
+}
+
 // One turn. Returns what went wrong (starting with !), or a reason to stop and look before going on.
 function ringAct([verb, arg, DIRS]) {
-  const G = GQ.G, r = G.run, g = PT.g; if (!r?.arena || r.over) return "!You aren't in the ring."; if (!document.getElementById('modal').hidden) return '!A panel is open.';
-  const q = r.map.ring || { x: 1, y: 1 }, b = r.arena.boss || {}, st = G.stats, at = (x, y) => y * r.map.w + x, [what, spot] = arg.toLowerCase().split(/ (?:at|on) (?=\d)/), xy = /^(\d+)\s*,\s*(\d+)$/.exec((spot || (verb === 'shoot' ? arg.replace(/^at /, '') : '')).trim());
-  const to = xy && { x: q.x + +xy[1] - 1, y: q.y + +xy[2] - 1 }, foe = to ? g.monAt(to.x, to.y) : null, marks = new Set(r.warn), open = !!b.open, n = r.log.length; if (to && !foe) return `!There's nothing to hit at ${arg.match(/\d+\s*,\s*\d+/)[0]}.`;
+  const G = GQ.G, r = G.run, g = PT.g; if (!r || r.over) return "!You aren't in the ring, or in a dungeon."; const sh = r.arena || { short: true }; if (!document.getElementById('modal').hidden) return '!A panel is open.';
+  const q = r.map.ring || { x: 1, y: 1 }, b = sh.boss || {}, st = G.stats, at = (x, y) => y * r.map.w + x, [what, spot] = arg.toLowerCase().split(/ (?:at|on) (?=\d)/), xy = /^(\d+)\s*,\s*(\d+)$/.exec((spot || (verb === 'shoot' ? arg.replace(/^at /, '') : '')).trim());
+  const to = xy && { x: q.x + +xy[1] - 1, y: q.y + +xy[2] - 1 }, foe = to ? g.monAt(to.x, to.y) : null, marks = new Set(r.warn || []), open = !!b.open, n = r.log.length; if (to && !foe) return `!There's nothing to hit at ${arg.match(/\d+\s*,\s*\d+/)[0]}.`;
   const why = () => r.log.length > n ? r.log.at(-1).msg : ''; let ok = false; r.acts = (r.acts || 0) + 1; PT.secs = (PT.secs || 0) + 1.6;
   if (verb === 'walk') { // a few steps at once, like tapping the floor, until there's something to look at
-    const to = /^(\d+)\s*,\s*(\d+)$/.exec(arg.trim()); if (!r.arena.short || !to) return '!walk <x,y>, on a short version.'; const [tx, ty] = [+to[1], +to[2]], hp = r.hp, sees = () => r.monsters.filter(m => r.vis[at(m.x, m.y)]).length, up = () => r.monsters.filter(m => m.awake && r.vis[at(m.x, m.y)]).length; let n = sees(); const chased = up(), most = chased ? 3 : 40; // with something after you, a few steps at most
+    const to = /^(\d+)\s*,\s*(\d+)$/.exec(arg.trim()); if (!r.arena && /^on$/i.test(arg.trim())) { const near = () => r.monsters.filter(m => r.vis[at(m.x, m.y)]).length, k = near(); for (let i = 0; i < 40; i++) { const c = PT.a.autoChoice({}, [], {}, false); r.autoTurn = -9; if (!Array.isArray(c.step)) return c.step === 'enter' ? "STOP You've been everywhere on this floor." : 'STOP Somebody\'s close.'; const hp = r.hp; if (!g.move(c.step[0], c.step[1])) return 'STOP'; r.fx = []; if (r.over || r.hp < hp || near() > k) break; } dispatchEvent(new Event('resize')); return near() > k ? 'STOP Somebody comes into view.' : ''; }
+    if (!sh.short || !to) return '!walk <x,y>.'; const [tx, ty] = [+to[1], +to[2]], hp = r.hp, sees = () => r.monsters.filter(m => r.vis[at(m.x, m.y)]).length, up = () => r.monsters.filter(m => m.awake && r.vis[at(m.x, m.y)]).length; let n = sees(); const chased = up(), most = chased ? 3 : 40; // with something after you, a few steps at most
     for (let i = 0; i < most && !(r.p.x === tx && r.p.y === ty); i++) { const d = g.distMap(); let c = { x: tx, y: ty }, k = d[at(tx, ty)]; if (!(k > 0)) return "!You can't get to that square."; while (k > 1) { const t = g.DIRS.map(([x, y]) => ({ x: c.x + x, y: c.y + y })).find(t => d[at(t.x, t.y)] === k - 1); c = t; k--; }
       if (g.monAt(c.x, c.y)) return 'STOP There\'s somebody in the way.'; if (!g.move(c.x - r.p.x, c.y - r.p.y)) return 'STOP You can\'t get any closer.'; r.fx = []; if (r.over) return 'STOP'; if (up() > chased) return "STOP They've noticed you."; if (r.hp < hp) return 'STOP Something hit you.'; if (sees() > n) return 'STOP You see more of them.'; n = sees(); }
     dispatchEvent(new Event('resize')); return ''; }
   if (verb === 'rest') ok = g.wait();
   else if (verb === 'step') { const d = DIRS[arg.toLowerCase().replace(/!$/, '').trim().replace(/\s+/g, '-')]; if (!d) return `!Step which way? ${Object.keys(DIRS).join(', ')}.`;
-    if (!arg.endsWith('!') && r.warn.some(w => !w.line && w.t <= 1 && w.tiles.includes(at(r.p.x + d[0], r.p.y + d[1]))) && !g.monAt(r.p.x + d[0], r.p.y + d[1])) return `STOP That square's red, and it goes off right after you step on it. If you mean it, 'step ${arg}!'.`; ok = g.move(d[0], d[1]); if (!ok) return `!You can't go that way. ${why()}`; }
+    if (!arg.endsWith('!') && (r.warn || []).some(w => !w.line && w.t <= 1 && w.tiles.includes(at(r.p.x + d[0], r.p.y + d[1]))) && !g.monAt(r.p.x + d[0], r.p.y + d[1])) return `STOP That square's red, and it goes off right after you step on it. If you mean it, 'step ${arg}!'.`; ok = g.move(d[0], d[1]); if (!ok) return `!You can't go that way. ${why()}`; }
   else if (verb === 'shoot') { const t = g.bowTargets(), m = foe || (t.includes(b) ? b : t[0]); if (!st.range) return "!You haven't got a ranged weapon on."; if (!m || !t.includes(m)) return `!Nothing you can shoot from here${r.monsters.some(m => g.cheb(m, r.p) <= st.range) ? ": something solid's in the way" : ''}.`; ok = g.shootAt(m); }
   else { const a = g.barAbilities(G.save, st).find(a => a && a.name.toLowerCase().startsWith(what.trim())); if (!a) return `!No "${what}" on your bar.`;
     let dir; if (g.aimed(a)) { const t = g.targetsFor(a); dir = foe || (t.includes(b) ? b : t[0]); if (!dir || !t.includes(dir)) return `!You can't reach anything with ${a.name} from here${r.monsters.some(m => g.cheb(m, r.p) <= (a.range || 1)) ? ": something solid's in the way" : ''}.`; }
     else if (g.needsDir(a)) { const near = g.DIRS.filter(([x, y]) => g.monAt(r.p.x + x, r.p.y + y)), m = foe || b, d = [Math.sign(m.x - r.p.x), Math.sign(m.y - r.p.y)]; dir = near.find(([x, y]) => x === d[0] && y === d[1]) || near[0]; if (!dir) return `!Nothing next to you for ${a.name}.`; }
     ok = g.useAbility(a, dir); if (!ok) return `!${why() || a.name + " didn't work."}`; }
   // Hoods sliding about are something you watch, so he gets told what a player would see.
-  const slid = r.arena.hoods ? r.fx.filter(f => f.slide && f.bow).map(f => `the hood at ${f.slide[0][0] - q.x + 1},${f.slide[0][1] - q.y + 1} slides to ${f.slide[1][0] - q.x + 1},${f.slide[1][1] - q.y + 1}`) : [];
+  const slid = sh.hoods ? r.fx.filter(f => f.slide && f.bow).map(f => `the hood at ${f.slide[0][0] - q.x + 1},${f.slide[0][1] - q.y + 1} slides to ${f.slide[1][0] - q.x + 1},${f.slide[1][1] - q.y + 1}`) : [];
   r.fx = []; dispatchEvent(new Event('resize'));
   if (r.over) return 'STOP';
-  if (r.arena.short) { if (PT.upRun !== r) { PT.up = new WeakSet(); PT.upRun = r; } let grew = 0; for (const m of r.monsters) if (m.awake && r.vis[at(m.x, m.y)] && !PT.up.has(m)) { PT.up.add(m); grew++; } return grew ? `STOP ${grew} more after you.` : ''; }
+  if (sh.short) { if (PT.upRun !== r) { PT.up = new WeakSet(); PT.upRun = r; } let grew = 0; for (const m of r.monsters) if (m.awake && r.vis[at(m.x, m.y)] && !PT.up.has(m)) { PT.up.add(m); grew++; } return grew ? `STOP ${grew} more after you.` : ''; }
   const new_ = r.warn.some(w => !marks.has(w) && (w.line ? !w.blocked : w.tiles.includes(at(r.p.x, r.p.y))));
   if (slid.length) return `STOP You see ${slid.join(', and ')}.`;
   return new_ ? 'STOP You see the floor light up under you, and stop to look.' : !open && b.open ? "STOP They're off balance." : '';
 }
-module.exports = { ringLook, floorLook, ringAct, DIRS };
+module.exports = { ringLook, floorLook, handLook, ringAct, DIRS };

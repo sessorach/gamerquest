@@ -25,9 +25,9 @@ function whyNot(m) {
   return { hand: 'Auto leaves it to you', off: "it's not on your Auto list", mana: 'not enough mana', cond: 'waiting on the conditions you set', fine: "you were never hurt enough to need it" }[w] || `${abilityName(w.slice(6))} always goes first`;
 }
 
-// What got used and has nothing to show for it in the numbers: a Shortcut, some muck, a scarecrow. [['Shortcut', 12], ...]
-export const alsoUsed = (did, bar) => { const shown = new Set(ROWS.flatMap(([k]) => Object.entries(did?.[k] || {}).filter(([, n]) => n > 0).map(([id]) => id)));
-  return (bar || []).filter(id => id && did?.uses?.[id] > 0 && !shown.has(id) && abilityName(id)).map(id => [abilityName(id), did.uses[id]]); };
+// What got used and has nothing to show for it in the numbers, or under 1% of anything: a Shortcut, some muck, a scarecrow. [['Shortcut', 12], ...]
+export const alsoUsed = (did, bar) => { const shown = new Set(tally(did).flatMap(r => r.list.map(x => x.name)));
+  return (bar || []).filter(id => id && did?.uses?.[id] > 0 && abilityName(id) && !shown.has(abilityName(id))).map(id => [abilityName(id), did.uses[id]]); };
 const times = n => n === 1 ? 'once' : n === 2 ? 'twice' : `${n.toLocaleString('en')} times`;
 
 // Counts that aren't a share of anything: turns the Clockmaker had to itself, and what the Gambler didn't pay for.

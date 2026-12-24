@@ -1219,7 +1219,7 @@ export function kill(m) {
   if (i < 0) return;
   r.monsters.splice(i, 1);
   // It stays on screen until the hit that killed it lands.
-  r.fx.push({ dying: true, who: m, t0: 0, beat: r.beat });
+  if (!m.tamed) r.fx.push({ dying: true, who: m, t0: 0, beat: r.beat });
   r.kills++;
   if (m.id && D.monsters[m.id] && !r.arena) { const sl = (G.save.slain ||= {}); sl[m.id] = (sl[m.id] || 0) + 1; } // for the museum's Beasts wing
   for (const k in r.kcds) if (r.kcds[k] > 0) r.kcds[k]--;
@@ -1262,7 +1262,7 @@ export function kill(m) {
     if (ob.kind === 'hunt' && m.id === ob.monster && (ob.have = (ob.have || 0) + 1) >= ob.count) { ob.got = true; log(`That's ${ob.count}. Back to the ${ob.npc.name}.`, 'big'); }
   }
   const qe = m.questElite && D.quests[m.questElite]?.goal.elite; // a quest's named elite has its own last words
-  log(qe?.doneLog ? `${qe.doneLog} (+${xp} XP)` : `${The(m)} dies. (+${xp} XP)`, qe ? 'big' : 'good');
+  log(qe?.doneLog ? `${qe.doneLog} (+${xp} XP)` : `${The(m)} ${m.tamed ? 'stops fighting' : 'dies'}. (+${xp} XP)`, qe ? 'big' : 'good');
   onKill(m);
   gainXp(xp);
   for (const b of [...(G.save.bounties || [])]) {
@@ -1927,7 +1927,7 @@ function castAbility(a, dir) {
   r.mana = Math.max(0, r.mana - cost); r.owed = 0;
   if (short) { r.hp -= blood; emit(null, `-${blood}`, '#ff5a4a', 'hurt'); log(`${a.name} costs you ${blood} Health.`); }
   if (r.refund) { gainMana(r.refund, 'Spell hits'); r.refund = 0; }
-  if (executed && cost) { gainMana(cost); log(`${a.name}: the mana comes back.`, 'good'); }
+  if (executed && cost) gainMana(cost);
   // The Mage's Arcane Feedback: a spell that kills 2 or more at once gives half its cost back.
   if (a.damage && tal().killRefund && r.kills - kills0 >= 2) { const back = Math.floor(cost * tal().killRefund); if (back) { gainMana(back, 'Arcane Feedback'); log(`Arcane Feedback: ${back} mana back.`, 'good'); } }
   // The Esotericist's Fresh Mind (and Mnemonic Ward): a fresh ability you paid mana for pays you back.
@@ -1959,6 +1959,8 @@ function castAbility(a, dir) {
   if (K3.unhurried(a)) { updateFov(); return true; }
   // Ghost Step: a Shadowstep that takes no turn.
   if (a.shape === 'step' && tal().freeStep) { updateFov(); return true; }
+  // Nor does an Execute that kills.
+  if (executed) { emit(null, 'go again', '#f0d890'); updateFov(); return true; }
   // Nor do these, with No Detours and True North.
   if (a.shape === 'route' && tal().freeRoute || a.survey && tal().freeSurvey) { updateFov(); return true; }
   return endTurn();
@@ -2263,7 +2265,7 @@ function allyStep(al) {
   if (al.still) { for (const m of r.monsters) if (m.awake && cheb(m, al) <= al.pull) m.taunt = al.uid; return false; } // a scarecrow only stands there
   // The treant goes on drawing them in for as long as it stands there, not only when it comes up.
   if (al.pull) for (const m of r.monsters) if (m.awake && cheb(m, al) <= al.pull) m.taunt = al.uid;
-  const near = r.monsters.filter(m => cheb(m, al) <= 1).sort((m, n) => (n.taunt === al.uid) - (m.taunt === al.uid) || m.hp - n.hp);
+  const near = r.monsters.filter(m => cheb(m, al) <= 1 && !K3.holdsOff(al, m)).sort((m, n) => (n.taunt === al.uid) - (m.taunt === al.uid) || m.hp - n.hp);
   if (near.length) {
     r.beat++; lunge(al, near[0]);
     // The treant's arms reach all the way round: everything next to it gets hit.
@@ -2271,7 +2273,7 @@ function allyStep(al) {
     return false;
   }
   // Bone Archers: with nothing next to it, a Skeleton shoots what it can see.
-  const mark = al.range && r.monsters.filter(m => r.vis[at(m.x, m.y)] && cheb(m, al) <= al.range && clearShot(al, m)).sort((m, n) => cheb(m, al) - cheb(n, al))[0];
+  const mark = al.range && r.monsters.filter(m => r.vis[at(m.x, m.y)] && cheb(m, al) <= al.range && clearShot(al, m) && !K3.holdsOff(al, m)).sort((m, n) => cheb(m, al) - cheb(n, al))[0];
   if (mark) {
     const d = allyHit(al, mark);
     r.beat++; shot('bone', al, mark); mark.taunt = al.uid;
@@ -2280,7 +2282,7 @@ function allyStep(al) {
   }
   if (al.slow && (al.rest = !al.rest)) return false; // a treant moves every other turn
   const busy = (x, y) => !!monAt(x, y) || !!allyAt(x, y) || (x === r.p.x && y === r.p.y);
-  const foe = r.monsters.filter(m => r.vis[at(m.x, m.y)] && cheb(m, al) <= 8).sort((m, n) => cheb(m, al) - cheb(n, al))[0];
+  const foe = r.monsters.filter(m => r.vis[at(m.x, m.y)] && cheb(m, al) <= 8 && !K3.holdsOff(al, m)).sort((m, n) => cheb(m, al) - cheb(n, al))[0];
   const step = foe ? stepToward(al, (x, y) => Math.max(Math.abs(x - foe.x), Math.abs(y - foe.y)) <= 1 && !busy(x, y), busy)
     : cheb(al, r.p) > 2 ? stepToward(al, (x, y) => Math.max(Math.abs(x - r.p.x), Math.abs(y - r.p.y)) <= 1 && !busy(x, y), busy) : null;
   if (!step) return false;
@@ -2289,11 +2291,11 @@ function allyStep(al) {
 // A War Cry and the like: how much softer it hits, and who to thank for it.
 function softer(m, dmg) { if (!m.weak) return dmg; const d = Math.round(dmg * m.weak.mult); did('kept', dmg - d, m.weak.who || 'Talents and gear'); return d; }
 // A monster's hit on one of your summons.
-export function hitAlly(m, al, shot) {
+export function hitAlly(m, al, shot, least = 1) {
   const r = R();
   let dmg = rint(m.def.damage[0], m.def.damage[1]);
   dmg = softer(m, dmg);
-  allyHurt(m, al, Math.max(1, dmg - al.armor), shot);
+  allyHurt(m, al, Math.max(least, dmg - al.armor), shot);
 }
 export function allyHurt(m, al, dmg, shot) {
   const r = R();

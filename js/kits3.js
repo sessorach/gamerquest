@@ -21,6 +21,14 @@ const tooBig = m => big(m) || m.act || m.role || G.run.arena;
 export const tameable = m => !big(m) && !m.act && !m.role && !m.lead && !(G.run.arena && !G.run.arena.short);
 // It'll listen once it's under half Health, or if one hit of yours would be the end of it anyway.
 export const listening = m => tameable(m) && (m.hp < m.def.hp / 2 || m.hp <= Math.max(avgWeapon(st()), st().spellAll));
+// By hand with Tame ready, your beast gives you two turns at anything that'd listen, so there's something left to bring home. It doesn't
+// bother on Auto, or for more of what it already is.
+export function holdsOff(al, m) {
+  const r = G.run, a = al.from === 'beast' && r.autoTurn !== r.turn - 1 && !(r.cds.tame > 0) && G.save.bar?.includes('tame') && st().abilities.find(a => a.id === 'tame' && !a.locked);
+  if (!a || m.id === G.save.beast || !listening(m)) return false;
+  if (m.heard == null && (cheb(m, r.p) <= a.range || cheb(m, al) <= 1)) { m.heard = r.turn; if (!r.toldTame) { r.toldTame = true; log(`Your ${al.name} hangs back, in case you'd like to tame ${the(m)}.`); } }
+  return m.heard == null || r.turn - m.heard < 2;
+}
 
 // ---- the Paymaster ----
 
@@ -209,7 +217,7 @@ export const KIT3 = {
       r.beat++; lunge(b, m); m.taunt = b.uid; const d = Math.round(force() * a.sicPct / 100 * (r.alpha ? 2 : 1) * allyHarder() * (1 + packed(m)) / (b === al ? 1 : 2)); hurt(m, Math.max(1, d), '#d8a860', a.id); allyDid(b, d); }
     return true; }, auto: (a, o) => { const t = beastLive() && o.targets(a).sort((p, q) => (q.def.range ? 1 : 0) - (p.def.range ? 1 : 0) || cheb(p, G.run.p) - cheb(q, G.run.p))[0]; return t && { dir: t }; } },
   tame: { use: (a, o) => { const r = G.run, m = o.aim; if (!m) return cantAim(); if (!tameable(m)) { log(big(m) || m.lead ? `${The(m)} isn't the taming kind. Bosses and elites won't have it.` : `Nobody at the Showground's going home with you.`); return false; } if (!listening(m)) { log(`${The(m)} isn't ready to listen yet. Get it under half Health first.`); return false; }
-    const spot = { x: m.x, y: m.y }, id = m.id; kill(m); if (r.over) return true; r.tamed = (r.tamed || 0) + 1; r.allies = (r.allies || []).filter(al => al.from !== 'beast'); G.save.beast = id; callBeast(spot); const al = beastLive(); if (al) emit(al, 'tamed', '#b0864a'); log(`You've got a ${beastOf(id).name} now.`, 'good'); return true; },
+    const spot = { x: m.x, y: m.y }, id = m.id; m.tamed = true; kill(m); if (r.over) return true; r.tamed = (r.tamed || 0) + 1; r.allies = (r.allies || []).filter(al => al.from !== 'beast'); G.save.beast = id; callBeast(spot); const al = beastLive(); if (al) emit(al, 'tamed', '#b0864a'); log(`You've got a ${beastOf(id).name} now.`, 'good'); return true; },
     auto: () => null }, // (who comes home with you is up to you)
   treat: { use: a => { if (!beastLive()) { callBeast(); log(`Your ${beastLive()?.name || 'beast'} smells biscuits.`, 'good'); } for (const al of beasts()) { al.hp = al.max; emit(al, 'good boy', '#b0864a'); } heal(share(a.treatPct / 100), true, a.id); return true; }, auto: a => (!beastLive() && seen().length > 0 || beasts().some(al => al.hp < al.max * 0.4) || G.run.hp < st().maxHp * 0.6) && {} },
   heel: { use: a => { const r = G.run; if (!beastLive()) { log("Your beast's not back yet."); return false; } for (const al of beasts()) { const t = cheb(al, r.p) <= 1 ? null : beside(r.p, 1)[0]; if (t) [al.x, al.y] = [t.x, t.y]; al.pull = 3; for (const m of r.monsters) if (m.awake && cheb(m, al) <= 3) m.taunt = al.uid; } return timer('heel', a.heel, 'heel', 'It comes when you call.', '#b0864a'); },

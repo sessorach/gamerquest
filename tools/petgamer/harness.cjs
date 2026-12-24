@@ -39,7 +39,7 @@ if (a0 !== 'serve') {
     // Your buildings by name ("icehouse 2" is the second), and turning one toward a tile right beside it.
     hit: (s, n) => { const m = /^(.*?) (\d+)$/.exec(n.trim()), all = (s.buildings || []).filter(b => PT.b.defOf(b.id).name.toLowerCase().includes(m ? m[1] : n.trim())); return m ? all.slice(m[2] - 1, m[2]) : all; },
     face: (b, to) => { const d = PT.b.DIRS.findIndex(([x, y]) => b.x + x === to.x && b.y + y === to.y); if (d < 0 || !PT.b.aimed(b.id)) return false; b.dir = d; return true; },
-    spots: t => { const o = []; for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) o.push([x, y]); return o.sort((a, b) => (a[1] < 18) - (b[1] < 18)); }, pad: e => e.dataset.rgpad.includes(',') ? e.dataset.rgpad : (([w]) => `${e.dataset.rgpad % w},${Math.floor(e.dataset.rgpad / w)}`)(PT.D.ridge.maps.find(m => document.getElementById('modal').innerText.includes(m.name + ', level')).size), g: await import('./js/game.js'), a: await import('./js/auto.js'), r: await import('./js/render.js'), sc: await import('./js/scale.js'), t: await import('./js/town.js'), gear: await import('./js/gear.js'), sv: await import('./js/save.js'), b: await import('./js/buildings.js'), D: (await import('./js/data.js')).D }; });
+    spots: t => { const o = []; for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) o.push([x, y]); return o.sort((a, b) => (a[1] < 18) - (b[1] < 18)); }, pad: e => e.dataset.rgpad.includes(',') ? e.dataset.rgpad : (([w]) => `${e.dataset.rgpad % w},${Math.floor(e.dataset.rgpad / w)}`)(PT.D.ridge.maps.find(m => document.getElementById('modal').innerText.includes(m.name + ', level')).size), g: await import('./js/game.js'), a: await import('./js/auto.js'), k3: await import('./js/kits3.js'), r: await import('./js/render.js'), sc: await import('./js/scale.js'), t: await import('./js/town.js'), gear: await import('./js/gear.js'), sv: await import('./js/save.js'), b: await import('./js/buildings.js'), D: (await import('./js/data.js')).D }; });
 
   // What's on screen. Buttons are numbered so they can be pressed.
   // How each run ends, for telling the pet and for counting falls.
@@ -47,7 +47,8 @@ if (a0 !== 'serve') {
   // A finished run wipes the screen before its results show, so wait for those before looking.
   const settled = () => p.waitForFunction(() => !GQ.G.run?.over || /Back to town|Leave the ring|Showground/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {});
   const inRing = () => p.evaluate(() => !!GQ.G.run?.arena && !GQ.G.run.over && document.getElementById('modal').hidden);
-  const look = async () => { await settled(); return await inRing() ? p.evaluate(await p.evaluate(() => !!GQ.G.run.arena.short) ? ring.floorLook : ring.ringLook) : lookNow(); }, lookNow = () => p.evaluate(() => {
+  const byHand = () => p.evaluate(() => { const r = GQ.G.run; return !!r && !r.arena && !r.over && PT.hand === r && document.getElementById('modal').hidden; });
+  const look = async () => { await settled(); if (await byHand()) return p.evaluate(ring.handLook); return await inRing() ? p.evaluate(await p.evaluate(() => !!GQ.G.run.arena.short) ? ring.floorLook : ring.ringLook) : lookNow(); }, lookNow = () => p.evaluate(() => {
     const about = e => { const g = e.closest('[role=group][aria-label]')?.getAttribute('aria-label'); if (g) return ` (${g})`; const box = e.closest('.tal, .dungeon, .quest, .row, .upg, li, .lot, tr'), h = box?.querySelector('b, h3, h4'), t = h && [...h.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(', '); return t && !(e.innerText || '').includes(t) ? ` (${t.slice(0, 50)})` : ''; };
     const vis = e => e && !e.hidden && e.offsetParent !== null, clean = s => (s || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
     const M = document.getElementById('modal'), T = document.getElementById('title'), out = [];
@@ -104,7 +105,10 @@ if (a0 !== 'serve') {
     const [verb, ...w] = c.trim().split(/\s+/); let arg = w.join(' ');
     if (verb === 'look' || !verb) return '';
     // The Showground's ring (ring.cjs): a turn at a time, and he stops to look when the floor lights up under him.
+    // In a dungeon too, once he asks for the map: the same moves, till he fights or idles.
+    if (verb === 'map') return p.evaluate(() => { const r = GQ.G.run; if (!r || r.over || r.arena) return "!You aren't in a dungeon."; PT.hand = r; return ''; });
     if (['walk', 'step', 'use', 'shoot', 'rest', 'leave'].includes(verb)) {
+      await p.evaluate(() => { const r = GQ.G.run; if (r && !r.arena) PT.hand = r; });
       if (verb === 'leave') { if (!await inRing()) return "!You aren't in the ring."; await settle(); await p.click('[data-leave]'); await p.waitForFunction(() => !GQ.G.run?.arena || !document.getElementById('modal').hidden, null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(300); return 'You walk out.'; }
       const o = await p.evaluate(ring.ringAct, [verb, arg, ring.DIRS]); if (await p.evaluate(() => !!GQ.G.run?.over)) await p.waitForFunction(() => /Leave the ring/.test(document.getElementById('modal').innerText), null, { timeout: 5000 }).catch(() => {}); return o; }
     if (verb === 'press') {
@@ -228,7 +232,7 @@ if (a0 !== 'serve') {
       // By hand: one floor at a time, using what's on the bar and drinking Health Potions when it's going badly.
       // Idle: the game's own Idle, with the player's own settings, and only once it's unlocked.
       const why = await p.evaluate(async verb => {
-        const G = GQ.G, r = G.run, g = PT.g, s = G.save, idle = verb === 'idle', has = k => PT.gear.hasUpgrade(s, k), set = PT.sv.loadSettings();
+        PT.hand = null; const G = GQ.G, r = G.run, g = PT.g, s = G.save, idle = verb === 'idle', has = k => PT.gear.hasUpgrade(s, k), set = PT.sv.loadSettings();
         if (!r || r.over) return '!You are not in a dungeon.'; if (!document.getElementById('modal').hidden) return '!A panel is open.';
         if (idle && !has('idle')) return `!You haven't unlocked Idle yet.${has('auto') ? ' (Auto is what "fight" does.)' : ''}`;
         const abs = g.barAbilities(s, G.stats).filter(Boolean), bar = abs.map(a => a.id);
@@ -290,7 +294,7 @@ if (a0 !== 'serve') {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
     n++; let halted = false, did = 0; const notes = []; let t;
     try {
-      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|walk|step|use|shoot|rest|leave)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|map|walk|step|use|shoot|rest|leave)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
         if (++did > 16) { notes.push('(Only the first 16 actions in a call are played. The rest were skipped, so send them again.)'); break; }
         if (halted && !/^say\b/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;

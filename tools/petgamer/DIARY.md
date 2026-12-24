@@ -5,7 +5,7 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
-| [All 24 classes, a third time](#all-24-classes-a-third-time) | 4 one-offs, side by side | Tried to break it with one button, told all the look-alikes apart, and hid from the Forgemaster in a brick fort |
+| [All 24 classes, a third time](#all-24-classes-a-third-time) | 5 one-offs | Tried to break it with one button, told all the look-alikes apart, and hid from the Forgemaster in a brick fort |
 | [All 24 classes, again](#all-24-classes-again) | 8 one-offs, side by side | A second look at everything that changed, down the Delve, at the Showground, and in town earning three classes the proper way. Two new records |
 | [All 24 classes](#all-24-classes) | 8 one-offs, side by side | Every class there is, some of them for the first time. He'd have kept nearly all of them |
 | [The Angler and the new Warrior](#the-angler-and-the-new-warrior) | 2 one-offs | A brand new game to see how a Warrior does without Iron Strike, and a fishing rod at level 100 |
@@ -20,13 +20,14 @@ written are in [scrapbook/](scrapbook).
 
 ## All 24 classes, a third time
 
-Four of him (2026-12-24), checking on round two. Idle broke on three of them partway through, so they had another go. His notes are in [playthroughs/all-24/round-three](playthroughs/all-24/round-three).
+Four of him at once (2026-12-24), checking on round two, and then one more. Idle broke on three of them partway through, so they had another go. His notes are in [playthroughs/all-24/round-three](playthroughs/all-24/round-three).
 
 | Session | What he did | How it went |
 |---|---|---|
 | buttons, 100 | Nine builds from floor 181, trying to find one button that does everything | Only Backstab, and only with nothing else on the bar. Angler, Goose Herder and Druid got to 225, the best of the day |
 | walls and rats, 91 to 95 | Mason and Paladin, Druid and Beastmaster, Ranger and Hexbow, with the same two friends | He could tell all of them apart with his eyes shut. The Hexbow got to 213 and the Mason to 180. Never did tame anything |
 | by hand, 100 | The Showground with the Mason, Bard, Esotericist and more | "I hid in a brick fort, watched the Marshal salute, and got a stag to headbutt the scenery." |
+| last look, 91 to 92 | What got changed because of the others | His rat ate every wolf he wanted to tame. Rogue, Goose Herder and Clockmaker, who'd never met, got to floor 200. "I laughed." He says the classes are in a good spot |
 | early classes, 51 to 54 | The first seven classes, in Cinderdeep and the Grove | Six out of six on the first go. He'd give a new player the Rogue |
 
 ## All 24 classes, again

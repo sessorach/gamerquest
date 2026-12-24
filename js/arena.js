@@ -160,7 +160,7 @@ function poke(b) {
   const far = cheb(b, to) > 1;
   r.beat++;
   if (far) shot(b.def.shot || 'arrow', b, to); else lunge(b, to);
-  if (al) hitAlly(b, al, far); else monsterAttack(b, far);
+  if (al) hitAlly(b, al, far, al.block ? Math.ceil(al.max / 3) : 1); else monsterAttack(b, far); // three swings at most for a block, however far past it you are
   return true;
 }
 // Off to another tile in one go, sliding across so you can see where it went. glide: several at once, [who, to, bow], where bow

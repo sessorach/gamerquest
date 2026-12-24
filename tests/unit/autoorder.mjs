@@ -16,5 +16,5 @@ s.autoAbilities = ['recollection']; autoList(s, ['litany'].map(ab), all); ok('an
 // A talent can put a Root on an attack (Pin Down, Bone Prison). It's still the attack that's always ready, so it still goes last.
 { const pinned = { ...ab('aimed'), root: 1 }, volley = ab('volley'), s = {}; autoList(s, [pinned, volley, ab('entangle'), ab('bandage')], all.map(a => a.id === 'aimed' ? pinned : a)); ok('Pin Down leaves Aimed Shot behind Volley', s.autoAbilities.join() === 'bandage,entangle,volley,aimed', s.autoAbilities.join()); }
 // Of the attacks that are always ready: what only works on the nearly dead, then the ones up close, then the ones from afar.
-{ const t = {}; autoList(t, ['firebolt', 'backstab', 'execute', 'fireball'].map(ab), all); ok('Backstab, which has to come back, then Execute, then Firebolt', t.autoAbilities.join() === 'fireball,backstab,execute,firebolt', t.autoAbilities.join()); }
+{ const t = {}; autoList(t, ['firebolt', 'backstab', 'execute', 'fireball'].map(ab), all); ok('Execute, then the ones that have to come back, then Firebolt', t.autoAbilities.join() === 'execute,fireball,backstab,firebolt', t.autoAbilities.join()); }
 { const t = {}; autoList(t, ['blink', 'tame', 'sicem', 'missile'].map(ab), all); ok("Blink and Tame are yours to use", t.autoAbilities.join() === 'sicem,missile', t.autoAbilities.join()); }

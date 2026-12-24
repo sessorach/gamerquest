@@ -79,8 +79,8 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - Bard, Paladin, Rogue got to floor 200 at level 93. Angler or Cartographer with nearly anyone gets past 200 at 100. Paladin, Cartographer, Esotericist cleared the Hollow Gate once I'd spent my talents.
 - Druid and Beastmaster together is a zoo. Floor 230, and I just watched.
 - Mason and Paladin aren't the same any more: the Mason's Buttress is a real wall now, standing on the floor. The Beastmaster starts with a rat, so go and tame something.
-- Taming's easier than it was. Anything under half Health will listen, and so will anything one hit of mine would finish. Look for the paw print, then press Tame. Auto won't do it for me.
-- Backstab takes two turns to come back, unless it kills something. Give it company: Execute, a wolf, another class's attack.
+- Taming's easier than it was. Anything under half Health will listen, and so will anything one hit of mine would finish. Look for the paw print, then press Tame. My beast holds off for two turns so I can, but only when I'm playing by hand with Tame ready. Auto won't do it for me.
+- Backstab takes two turns to come back, unless it kills something. Give it company: a wolf, another class's attack. Execute on somebody under 40% Health is free if it kills, no mana and no turn.
 - An Esotericist needs somebody else making mana. The blue +2 on a button means it'll give me some back.
 - Auto keeps Guardian Spirit until I'm hurt, so it can stay on the list.
 - Aimed Shot and Holy Strike take a couple of turns to come back now. That's so the rest of the bar gets a go. The big spells cost less.
@@ -183,6 +183,10 @@ He's drawn most of these: [first game](scrapbook/game-1-moments.md), [second gam
 What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
+
+### Trial: r4-last-look, level 92
+
+Last look at the fixes on a level 91 save. The rat took me from floor 101 to 185 of the Delve with two friends and soaked nearly half the hits, and I could not tame it a replacement because it kept eating the candidates. The Forgemaster walked round my wall and never laid a finger on me. Then a Rogue, a goose and a clock got to floor 200, which I did not plan and would do again.
 
 ### Trial: r3b-buttons, level 100
 

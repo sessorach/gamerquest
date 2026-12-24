@@ -133,7 +133,7 @@
       {"id": "spree", "name": "Killing Spree", "level": 40, "mana": 6, "cooldown": 20, "shape": "self", "spree": {"turns": 8, "pct": 20},
         "desc": "For {spree.turns} turns, you hit {spree.pct}% harder, Cutthroat counts every kill wherever it happens, and each kill brings Shadowstep back." },
       {"id": "execute", "name": "Execute", "level": 20, "quest": true, "mana": 3, "cooldown": 0, "shape": "melee", "power": 4, "execute": 40,
-        "desc": "Finish off an adjacent enemy below {execute}% Health, for {pct}% weapon damage. If it dies, you get the mana back." }
+        "desc": "Finish off an adjacent enemy below {execute}% Health, for {pct}% weapon damage. If it dies, it costs you nothing: no mana, and no turn." }
     ]
   },
   "paladin": {
@@ -465,7 +465,7 @@
       {"id": "sicem", "name": "Sic 'Em", "level": 1, "mana": 2, "cooldown": 3, "shape": "line", "kit": true, "range": 6, "sicPct": 170,
         "desc": "Your beast goes straight for an enemy up to {range} tiles away, and hits it for {sicPct}% of your weapon damage or your spell power, whichever's bigger. It'll go for your beast after that, and not for you."},
       {"id": "tame", "name": "Tame", "level": 10, "mana": 0, "cooldown": 8, "shape": "line", "kit": true, "range": 4,
-        "desc": "Take on an enemy up to {range} tiles away that's under half Health, or that one hit of yours would finish. It counts as beaten, and it's your beast from now on, on this trip and the ones after. Not bosses or elites. Look for the paw print. Big things are tougher and small things bite harder, archers still shoot, and quick things are still quick."},
+        "desc": "Take on an enemy up to {range} tiles away that's under half Health, or that one hit of yours would finish. It counts as beaten, and it's your beast from now on, on this trip and the ones after. Not bosses or elites. Look for the paw print. Your beast holds off for two turns so you can, unless Auto's playing. Big things are tougher and small things bite harder, archers still shoot, and quick things are still quick."},
       {"id": "treat", "name": "Good Boy", "level": 25, "mana": 4, "cooldown": 9, "shape": "self", "kit": true, "treatPct": 12,
         "desc": "Give your beast a treat. It's back to full Health, or back on its feet, and you heal {treatPct}% of your max Health."},
       {"id": "heel", "name": "Heel", "level": 40, "mana": 3, "cooldown": 11, "shape": "self", "kit": true, "heel": 5,

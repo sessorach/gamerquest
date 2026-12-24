@@ -32,7 +32,7 @@ The ones waiting on a decision, so they don't get lost in the tables.
 
 ## All 24 classes, round three
 
-Four sessions (2026-12-24), to check round two: hunting for one-button builds, the pairs that felt alike, bosses by hand, and the first seven classes at 51. Three of them had to start over, because a rename in the game broke his Idle button. About 30 runs. Every remark is in
+Five sessions (2026-12-24), to check round two: hunting for one-button builds, the pairs that felt alike, bosses by hand, and the first seven classes at 51. Three of them had to start over, because a rename in the game broke his Idle button. The last one was a look at what the others got changed. About 35 runs. Every remark is in
 [playthroughs/all-24/round-three](playthroughs/all-24/round-three).
 
 | What he said | Verdict | What came of it |
@@ -46,6 +46,11 @@ Four sessions (2026-12-24), to check round two: hunting for one-button builds, t
 | With the Esotericist, he wanted to see which buttons would give mana | Fix, done | They've got a small blue +2 on them. |
 | "Last run" in the Training hall skipped the Showground | Fix, done | It has the act now, and how it went. |
 | Arcane Blast always goes ahead of Holy Strike, even on one enemy | Fix, done | An area attack that'd only catch one waits if there's something ready that hits harder up close. |
+| "The rat ate seven frost wolves before I could press the button." Taming still didn't work | Fix, done | Playing by hand with Tame ready, your beast holds off for two turns on anything you could tame. |
+| Execute did 1%, or didn't show up on the end card at all | Fix, done | If it kills, it costs you nothing: no mana, and no turn. Auto uses it before any other attack. The end card lists anything that did under 1% as "Also used". |
+| The Forgemaster "stood against" the wall and never knocked it down | Fix, done | He was 37 levels under Biscuit, so he was chipping 3 Health off a 59 Health block. A boss gets through one in three swings at most now. |
+| Backstab, after: 10 to 17% of the damage. "Honestly I never noticed waiting for it" | Good | |
+| Cinderlash, a unique axe, did 17 to 21% of the damage, and 79% when he had no mana | Watch | A fifth is about right for the weapon you've built around. The 79% was two floors with an empty tank. |
 | Aimed Shot did 31% and Holy Strike 28%. "A real team; nothing did everything" | Good | What round two was for. |
 | Mason and Paladin, Druid and Beastmaster, Ranger and Hexbow: "They feel nothing alike." He could tell every pair apart | Good | |
 | "The biggest, dearest things on the bar really did get used." Angler, Goose Herder and Druid to 225 | Good | |
