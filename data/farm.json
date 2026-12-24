@@ -258,7 +258,7 @@
     },
     "chorevalet": {
       "name": "Clockwork valet",
-      "desc": "Equips the best piece from your stash in any slot you have nothing in. It never takes off anything you have equipped, and it leaves the offhand empty under a two-handed weapon.",
+      "desc": "Equips the best piece from your stash in any slot you have nothing in. It won't take off anything you have equipped unless you buy it a ledger and tell it to, and it leaves the offhand empty under a two-handed weapon.",
       "icon": "px:valet",
       "color": "#d0b070",
       "at": {

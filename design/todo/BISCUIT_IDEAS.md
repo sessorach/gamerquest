@@ -106,7 +106,9 @@ Eight Biscuits play eight games side by side (tools/petgamer). Each round, whoev
 - **It'd sit well next to the Lodging House.** Spare gear could go to a lodger or to the rat, and choosing between them is a real choice.
 - **Size:** the smallest version is about the size of the Showground's first act. The race is mostly drawing.
 
-## Round five: Hobnob, the Practical
+## Round five: Hobnob, the Practical (built)
+
+**Built on 2026-12-24,** and it's how you earn each class's last ability now. How it turned out: design/PRACTICAL.md.
 
 *Won with the class that learned nothing: on kills worth 1 XP, the odd point always went to your first slot. They corrected their own report until it was right.*
 
@@ -140,3 +142,47 @@ Eight Biscuits play eight games side by side (tools/petgamer). Each round, whoev
 - **Alternative abilities** are 24 more things to balance. The certificate, the stars and the hat could be the whole prize to begin with.
 - **It'd suit the first class too.** One lesson from the Guard Captain would show a new player what their buttons do.
 - **Smallest version:** three lessons each for the Warrior, Mage and Angler, stars on the class card, nothing else to win.
+
+## Round six: Garibaldi, Grudges
+
+*Won with the Delve's landings: change your gear before one, fall after it, and you didn't wake up in what you came in with. Three out of three.*
+
+**What it is:** whatever fells you takes something with it, gets a name, and waits for you. It's in the style of the Nemesis system in Shadow of Mordor.
+
+**How it works**
+
+1. You fall, and keep your best find like now. The monster that got you takes your second-best, which you were about to lose anyway.
+2. It gets a name from how it happened: "Mags the Shirtless", "the Wolf Who Had Your Hat".
+3. A poster goes up on the Notice board with its name, what it's holding, the dungeon and the floor.
+4. It stands on that floor, or that depth of the Delve, with one trait that answers the build you fell with. The end card already knows what that was: mostly weapon damage gets you plate, mostly spells gets you a ward.
+5. Beat it and the item comes home. Lose and it gets a rank, another trait and a ruder title, up to three.
+6. At rank three it stops growing and waits. You can tear up the poster, and the item's gone.
+
+**Costs:** nothing to start.
+
+**Gives:** the item back, and a small figure for a shelf by the Empty plinth, with its name and yours. Ten figures earn a title. No extra XP, gold or supplies.
+
+**Ties in:** falls, the end card's "What did the work", the Notice board, dungeon floors and the museum. Old dungeons get a reason to be revisited. The Hidden pocket still matters, because pocketed finds can't be taken.
+
+**Why they'd play it:** "A Frost Wolf got me on floor 139 and I woke up in a level 2 shirt. I didn't care that there was a wolf; there are thousands. If that one had kept something, had a name, and was still standing there, I'd have gone straight back with a different bar."
+
+**So nobody breaks it**
+
+- The item moves once. It's never copied, and can't be sold, put in a set or counted until it's won back.
+- Never your equipped gear, or what you took off.
+- Its level and stats are frozen, so ranks never make the loot better and falling on purpose earns nothing.
+- The kill pays no XP and doesn't count for jobs or quests.
+- No grudge if the monster's well under your level, or there was nothing to lose.
+- One per dungeon and three in all. A new one can't replace an old one.
+- A figure only counts if it was holding a rare or better, and once per name.
+- Idle can fight it, but there's a tick for "I want this one myself".
+
+**My notes**
+
+- **What works:** it makes falling the start of something, which is the bit of the game with the least in it. It doesn't soften the loss either, since you still have to win the item back.
+- **Most of it exists.** Elites already have names, powers and escorts, quests can already put one on a certain floor, and the end card knows what killed you and what you fell with.
+- **It helps with builds.** The late dungeons want you to change your build after a fall, and a monster that's grown plate because you kept hitting it says so better than a tip does.
+- **Watch the floor.** In a 30-floor dungeon it might be an hour's walk back. The Delve is worse, since the ladder only goes so far. It might be kinder if it's anywhere from the first floor to where you fell.
+- **Idle players fall while they're away.** They'd come back to three grudges they never saw start. That's fine if they only wait, and the poster tells the story.
+- **Traits have to be fair.** One trait against your build is a puzzle. Three might be a wall, so ranks two and three could be tougher escorts instead.
+- **Smallest version:** Garibaldi's own. One grudge at a time, one rank, a name, a poster, and the item back.

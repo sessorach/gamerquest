@@ -10,6 +10,7 @@ import { chance, pick } from './rng.js';
 import { writeSave } from './save.js';
 import { supplyOf } from './buildings.js';
 import { isShort, startShort, shortDown, shortTick } from './short.js';
+import { lessonCheck, lessonTick, lessonEnd } from './practical.js';
 
 const A = () => D.arena, R = () => G.run;
 const at = (x, y) => y * R().map.w + x;
@@ -212,7 +213,8 @@ function still(name, at, hp, cell, color, role = 'still') {
 
 // The start of the monsters' turn: whoever's off balance gets a turn closer to finding their feet, then the marks go off.
 export function actMarks() {
-  const r = R(), S = script(); if (r.arena.short) return;
+  const r = R(); if (r.arena.lesson) return; if (r.arena.short) return;
+  const S = script();
   r.arena.theirs = true; r.arena.turns++;
   for (const m of r.monsters) if (m.open) {
     const enough = m.open.got >= (a().cap ?? A().cap) * m.def.hp;
@@ -258,15 +260,16 @@ export function actRole(m, rooted) { script().role?.(m, rooted); }
 export function actHurt(m, d) { if (m.open) m.open.got += d; script().hurt?.(m, d); }
 // Something's dead. Once it's the boss, that's the act.
 export function actDown(m) {
-  const r = R(); if (r.arena.short) { shortDown(m); return; }
+  const r = R(); if (r.arena.lesson) { lessonCheck(); return; } if (r.arena.short) { shortDown(m); return; }
   if (m.act) { r.arena.won = true; r.warn = []; log('The crowd goes wild.', 'big'); return; }
   script().gone?.(m);
 }
 // After the monsters have moved: what's following you catches up.
-export function showTick() { if (R().arena.short) { shortTick(); return; } R().arena.theirs = false; tracks(); }
+export function showTick() { if (R().arena.lesson) { lessonTick(); return; } if (R().arena.short) { shortTick(); return; } R().arena.theirs = false; tracks(); }
 
 // It's over: won, lost or walked out. Only a win pays, and nothing's lost either way.
 export function actEnd(kind) {
+  if (R().arena.lesson) { lessonEnd(kind); return; }
   if (R().sim) return; // a bot thinking ahead on a copy (tools/arena.mjs)
   const r = R(), s = G.save, sh = r.arena, ar = arenaOf(s), id = sh.id, sup = supplyOf(actDef(id).dungeon);
   if (sh.short) sh.clean = sh.turns <= actDef(id).par; // for a short version, the quarter more is for being quick

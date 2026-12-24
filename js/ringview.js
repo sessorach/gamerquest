@@ -16,7 +16,21 @@ export function ringView(r, W, H, top) {
 const FOLK = ['miller', 'trader', 'fisher', 'brenna', 'wenna', 'aldric', 'smith', 'ilse', 'orrin', 'peg'].map(n => 'px:folk_' + n).concat('px:marla', 'px:agnes', 'px:pip', 'px:fenwick');
 const SHIRTS = ['#8f7a58', '#7a6a80', '#6a8068', '#8a5f52', '#667a8c', '#94865a'];
 const cheering = (r, now) => { const f = r.fx.find(f => f.crowd && f.t0 && now >= f.t0); return f ? { k: (now - f.t0) / 900, big: f.crowd > 1 } : null; };
+// A lesson at the Practical (practical.js): slate, with the tiles chalked on and the walls hatched in.
+function slate(ctx, r, ts, ox, oy, W, H) {
+  const g = r.map.ring; ctx.fillStyle = '#171c1d'; ctx.fillRect(0, 0, W, H);
+  for (let y = g.y; y < g.y + g.h; y++) for (let x = g.x; x < g.x + g.w; x++) {
+    const px = x * ts - ox, py = y * ts - oy, i = y * r.map.w + x;
+    if (!r.seen[i]) continue;
+    ctx.fillStyle = r.map.t[i] === 0 ? '#11191a' : (x + y) % 2 ? '#2b3638' : '#273133'; ctx.fillRect(px, py, ts, ts);
+    if (r.map.t[i] === 0) { ctx.strokeStyle = 'rgba(244,239,224,.34)'; ctx.lineWidth = Math.max(1, ts * 0.035); ctx.beginPath();
+      for (let k = 1; k < 4; k++) { ctx.moveTo(px + ts * k / 4, py + ts * 0.1); ctx.lineTo(px + ts * 0.1, py + ts * k / 4); ctx.moveTo(px + ts * 0.9, py + ts * k / 4); ctx.lineTo(px + ts * k / 4, py + ts * 0.9); } ctx.stroke(); }
+    else if (!r.vis[i]) { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(px, py, ts, ts); }
+  }
+  ctx.strokeStyle = 'rgba(244,239,224,.6)'; ctx.lineWidth = Math.max(2, ts * 0.05); ctx.strokeRect(g.x * ts - ox, g.y * ts - oy, g.w * ts, g.h * ts);
+}
 export function ringGround(ctx, r, ts, ox, oy, W, H, now) {
+  if (r.arena.lesson) { slate(ctx, r, ts, ox, oy, W, H); return; }
   const g = r.map.ring, S = D.sprites, up = cheering(r, now), people = [];
   for (let y = Math.floor(oy / ts); y <= Math.ceil((oy + H) / ts); y++) for (let x = Math.floor(ox / ts); x <= Math.ceil((ox + W) / ts); x++) {
     const px = x * ts - ox, py = y * ts - oy, out = Math.max(g.x - x, x - (g.x + g.w - 1), g.y - y, y - (g.y + g.h - 1));

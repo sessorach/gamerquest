@@ -27,7 +27,7 @@ about 26–30 hours, most of it idling.
   layout, monsters, boss, unique and supply. Elite packs with random powers,
   found jobs, fishing spots and quest characters turn up on the way down.
 - **Classes:** 24, plus the Adventurer you always are. Bring three at a time.
-  Each has 4 abilities plus a quest ability, a passive, and a talent tree that
+  Each has 4 abilities plus one from the Practical, a passive, and a talent tree that
   ends in a capstone trial. There are six of each kind:
   - *Engines* make mana: Warrior, Rogue, Esotericist, Cartographer, Angler, Gambler
   - *Damage:* Mage, Pyromancer, Ranger, Necromancer, Hexbow, Paymaster
@@ -180,6 +180,7 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **The Practical.** Three short puzzles for every class, in the Training hall. Everything's lent and there's no luck in it, you can see what everyone's about to do, and you can take back as many turns as you like. Pass all three and you learn the class's last ability, so the old ability quests are gone. If you'd finished one, you keep what it gave you. The idea's Hobnob's.
 - **Eight Biscuits, eight new games.** They're each playing a different way, to find where people get stuck. From their first couple of hours:
   - **A new class can't get lost any more.** If your ability bar's full when you put one in, its card in the Training hall says so and offers it a place. So do the dungeon list and the Next: line.
   - **The Next: line brings up the Sawmill** once you've got Idle, since Tobin's next few jobs all want Planks. It says when the Sawmill's empty, too.
@@ -190,6 +191,8 @@ full blow-by-blow is in the git history).
   - **So do hunts and story quests.** A hunt that took a few trips splits its XP by how many kills each set of classes made, and a quest's XP goes to whoever finished it, not whoever's on when you talk.
   - **Acid Flask** gets half as much again from spell power, like the other big spells.
   - **The Next: line** says when your Crab Pots are full (a Hopper can empty them), and when town business piles up.
+  - **Falling in the Delve** always puts you back in what you came down in, even if you'd changed since.
+  - **The Old Ridge tells you** when a level has room for more towers than you brought from the last one.
   - **A new class learns from every fight.** On kills worth 1 XP the odd point always went to your first slot, so a brand new class could clear the whole Warren and get nothing. The slots take turns now.
   - **Gear in a set is safe from the loot bucket,** like it already was from Sell all. Saved items stays within its limit when you switch sets, and deleting a set asks first.
   - **Wren's quest names the right floors.** It still said 3 or 4, from when the Underways was short.

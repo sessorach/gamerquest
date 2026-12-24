@@ -45,6 +45,20 @@ function floorLook() {
   return out.join('\n');
 }
 
+// A lesson at the Practical: the whole room, what everyone does next if you wait, and the goal and turns off the card.
+function lessonLook() {
+  const G = GQ.G, r = G.run, q = r.map.ring, st = G.stats, out = [document.getElementById('actcard').innerText.replace(/\s*\n\s*/g, ' | ').trim()], pos = o => `${o.x - q.x + 1},${o.y - q.y + 1}`, see = o => r.vis[o.y * r.map.w + o.x], foes = r.monsters.filter(see), ab = {}; let k = 0;
+  for (const m of foes) ab[m.def.name] ||= 'abcdefgh'[k++];
+  out.push('    ' + Array.from({ length: q.w }, (_, i) => (i + 1) % 10).join(''));
+  for (let y = q.y; y < q.y + q.h; y++) { let s = String(y - q.y + 1).padStart(2) + '  '; for (let x = q.x; x < q.x + q.w; x++) { const m = foes.find(m => m.x === x && m.y === y), i = y * r.map.w + x; s += r.p.x === x && r.p.y === y ? '@' : m ? ab[m.def.name] : (r.allies || []).some(a => a.x === x && a.y === y) ? '+' : !r.seen[i] ? '?' : r.arena.goal?.x === x && r.arena.goal.y === y ? 'X' : (r.corpses || []).some(c => c.x === x && c.y === y) ? '%' : PT.g.walkable(x, y) || r.map.t[i] ? '.' : '#'; } out.push(s); }
+  out.push(`@ you at ${pos(r.p)}, + on your side, # wall${r.arena.goal ? ', X the chalk cross' : ''}.`);
+  const nx = r.next || {}; for (const m of foes) { const mv = (nx.moves || []).find(([a]) => a.x === m.x && a.y === m.y); out.push(`${ab[m.def.name]} ${m.def.name} at ${pos(m)}: ${m.hp} Health, hits for ${m.def.damage[0]}${m.def.range ? `, shoots ${m.def.range}` : ''}${m.root ? ', Rooted' : ''}${m.stun ? ', Stunned' : ''}${m.burn ? ', Burning' : ''}${mv ? `; goes to ${pos(mv[1])} if you wait` : ''}`); }
+  if (r.allies?.length) out.push(PT.company(r));
+  out.push(`You: ${r.hp}/${st.maxHp} Health, ${Math.floor(r.mana)}/${st.maxMana} mana${r.ward > 0 ? `, ${r.ward} Guard` : ''}${r.coins != null ? `, ${r.coins} coins` : ''}${st.range ? ', a ranged weapon (shoot)' : ''}. Your bar: ${PT.g.barAbilities(G.save, st).filter(Boolean).map(a => `${a.name} (${r.cds[a.id] > 0 ? 'ready in ' + r.cds[a.id] : a.mana > r.mana ? 'not enough mana' : 'ready'}, ${a.mana} mana)`).join(', ')}.`);
+  out.push('Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave');
+  return out.join('\n');
+}
+
 // An ordinary floor, by hand: what he's found of it round him, and who he can see.
 function handLook() {
   const G = GQ.G, r = G.run, m = r.map, st = G.stats, out = [], W = 11, H = 7, at = (x, y) => y * m.w + x, x0 = Math.max(0, r.p.x - W), x1 = Math.min(m.w - 1, r.p.x + W), y0 = Math.max(0, r.p.y - H), y1 = Math.min(m.h - 1, r.p.y + H), far = o => PT.g.cheb(o, r.p);
@@ -81,15 +95,16 @@ function ringAct([verb, arg, DIRS]) {
   else if (verb === 'shoot') { const t = g.bowTargets(), m = foe || (t.includes(b) ? b : t[0]); if (!st.range) return "!You haven't got a ranged weapon on."; if (!m || !t.includes(m)) return `!Nothing you can shoot from here${r.monsters.some(m => g.cheb(m, r.p) <= st.range) ? ": something solid's in the way" : ''}.`; ok = g.shootAt(m); }
   else { const a = g.barAbilities(G.save, st).find(a => a && a.name.toLowerCase().startsWith(what.trim())); if (!a) return `!No "${what}" on your bar.`;
     let dir; if (g.aimed(a)) { const t = g.targetsFor(a); dir = foe || (t.includes(b) ? b : t[0]); if (!dir || !t.includes(dir)) return `!You can't reach anything with ${a.name} from here${r.monsters.some(m => g.cheb(m, r.p) <= (a.range || 1)) ? ": something solid's in the way" : ''}.`; }
-    else if (g.needsDir(a)) { const near = g.DIRS.filter(([x, y]) => g.monAt(r.p.x + x, r.p.y + y)), m = foe || b, d = [Math.sign(m.x - r.p.x), Math.sign(m.y - r.p.y)]; dir = near.find(([x, y]) => x === d[0] && y === d[1]) || near[0]; if (!dir) return `!Nothing next to you for ${a.name}.`; }
+    else if (g.needsDir(a)) { const near = g.DIRS.filter(([x, y]) => g.monAt(r.p.x + x, r.p.y + y)), m = foe || b, d = [Math.sign(m.x - r.p.x), Math.sign(m.y - r.p.y)]; dir = near.find(([x, y]) => x === d[0] && y === d[1]) || (foe ? d : near[0]); if (!dir) return `!Which way? Use ${a.name} at x,y to point it at somebody.`; }
     ok = g.useAbility(a, dir); if (!ok) return `!${why() || a.name + " didn't work."}`; }
   // Hoods sliding about are something you watch, so he gets told what a player would see.
   const slid = sh.hoods ? r.fx.filter(f => f.slide && f.bow).map(f => `the hood at ${f.slide[0][0] - q.x + 1},${f.slide[0][1] - q.y + 1} slides to ${f.slide[1][0] - q.x + 1},${f.slide[1][1] - q.y + 1}`) : [];
   r.fx = []; dispatchEvent(new Event('resize'));
   if (r.over) return 'STOP';
   if (sh.short) { if (PT.upRun !== r) { PT.up = new WeakSet(); PT.upRun = r; } let grew = 0; for (const m of r.monsters) if (m.awake && r.vis[at(m.x, m.y)] && !PT.up.has(m)) { PT.up.add(m); grew++; } return grew ? `STOP ${grew} more after you.` : ''; }
+  if (sh.lesson) return '';
   const new_ = r.warn.some(w => !marks.has(w) && (w.line ? !w.blocked : w.tiles.includes(at(r.p.x, r.p.y))));
   if (slid.length) return `STOP You see ${slid.join(', and ')}.`;
   return new_ ? 'STOP You see the floor light up under you, and stop to look.' : !open && b.open ? "STOP They're off balance." : '';
 }
-module.exports = { ringLook, floorLook, handLook, ringAct, DIRS };
+module.exports = { lessonLook, ringLook, floorLook, handLook, ringAct, DIRS };

@@ -8,6 +8,7 @@ import { listening } from './kits3.js';
 import { WALL, BUSH, WATER } from './map.js';
 import { ripe, potCount, cropOf } from './farm.js';
 import { fill as storeFill } from './factory.js';
+import { chalk, intents } from './practicalui.js';
 import { ringView, ringGround, ringMarks, ringBlast, ringNext } from './ringview.js';
 
 // ts: a tile's size in pixels. ox, oy: the camera. top: how much of the canvas the boss's card covers, at the Showground.
@@ -309,7 +310,8 @@ export function render(cv, aim, now = performance.now()) {
   for (const z of r.zones || []) if (z.kind === 'smoke') for (let y = z.y - z.radius; y <= z.y + z.radius; y++) for (let x = z.x - z.radius; x <= z.x + z.radius; x++) if (walkable(x, y)) { ctx.fillStyle = 'rgba(200,200,190,.16)'; ctx.fillRect(x * ts - ox, y * ts - oy, ts, ts); if ((x + y) % 2 === 0) thing(x + 0.12 * Math.sin(now / 700 + x), y, 'px:smoke', 'rgba(200,200,190,.4)', '~', 0.9); }
   if (r.pot) { const g = r.pot; ctx.fillStyle = 'rgba(224,168,96,.14)'; ctx.fillRect((g.x - g.radius) * ts - ox, (g.y - g.radius) * ts - oy, (2 * g.radius + 1) * ts, (2 * g.radius + 1) * ts); thing(g.x, g.y, S.pot, '#e0a860', 'u', 0.7); }
   if (r.warn?.length) ringMarks(ctx, r, ts, ox, oy);
-  if (act) {
+  if (r.arena?.lesson) chalk(ctx, r, ts, ox, oy);
+  else if (act) {
     const prop = D.arena.props[D.arena.acts[r.arena.as || r.arena.id].prop];
     if (prop) for (const [x, y] of m.props) thing(x, y, prop[0], prop[1], '#', 1);
     for (const f of r.arena.fallen) thing(f.x, f.y, S.corpse, '#b8b4a0', '%', 0.6);
@@ -419,7 +421,8 @@ export function render(cv, aim, now = performance.now()) {
   const [plx, ply] = lungeOffset(r, null, now);
   thing(r.p.x + plx, r.p.y + ply, playerCell(), '#4fe3c1', '@', 0.84, '#04121f'); // teal: no item or monster uses it
 
-  if (act) { const [lx, ly] = lungeOffset(r, r.arena.boss, now); ringNext(ctx, r, r.arena.boss.x + lx, r.arena.boss.y + ly, ts, ox, oy, W, view.top); }
+  if (r.arena?.lesson) { if (!r.fx.some(f => f.t0)) intents(ctx, r, ts, ox, oy); }
+  else if (act) { const [lx, ly] = lungeOffset(r, r.arena.boss, now); ringNext(ctx, r, r.arena.boss.x + lx, r.arena.boss.y + ly, ts, ox, oy, W, view.top); }
   if (aim) drawAim(ctx, aim, ts, ox, oy);
   const busy = drawFx(ctx, r, ts, ox, oy, W, H, now);
   // Quest markers: someone with a job for you, or waiting on what you've found.

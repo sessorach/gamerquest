@@ -3,6 +3,7 @@
 // clicking and talking work the same. Furniture (objs) opens a part of the
 // cottage panel; museum cases (cases) show what you've donated, and walking
 // into one donates. The room keeps the town you came from in 'outside'.
+import { starsOf, lessonsOf } from './practical.js';
 import { D } from './data.js';
 import { entries as museumEntries } from './museum.js';
 import { vaultSize, setLimit } from './gear.js';
@@ -44,6 +45,9 @@ function cottage(s, outside) {
     F(4, 5, [9, 6], '#c0a060', 'Storage chest', 'saved', vaultSize(s) ? { heap: (s.vault || []).length } : { ghost: 'Tobin can build you a storage chest, for gear you want to keep for good.' }),
     F(11, 3, [3, 7], '#a07850', 'Shelf', 'shelf', { potions: true }),
   ];
+  // A certificate for every class you've passed all three lessons of at the Practical.
+  const certs = Object.keys(D.practical.classes).filter(c => starsOf(s, c) === lessonsOf(c).length).map(c => D.classes[c].name);
+  if (certs.length) objs.push(F(9, 1, [2, 10], '#f0e6c8', certs.length > 1 ? 'Certificates' : 'Certificate', null, { says: certs.length > 3 ? `${certs.length} of them now, all in the same handwriting. The ${certs.at(-1)} one's still a bit crooked.` : `"Has passed the Practical." ${certs.join(', ')}. It's hung a bit crooked.` }));
   if (hasRod(s)) objs.push(F(11, 1, D.fishing.fishIcon, '#a8e0f0', 'Creel and trophies', 'fish', { creel: fishOf(s).creel.length }));
   const wheel = !!s.upgrades?.includes('chorewheel') || globalThis.GQ_UNLOCK_ALL;
   objs.push(F(9, 5, 'px:gadgets', '#d0b070', 'Switchboard', null, wheel ? { page: 'chores' } : { ghost: "Tobin can build you a switchboard, for little machines that get chores done whenever you come home." }));

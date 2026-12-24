@@ -60,6 +60,8 @@ import { autoKind, byHand, autoChoice, autoStep, autoList, autoPut, autoSort, au
 import { esc } from './html.js';
 import { startAct, leaveAct, actDef } from './arena.js';
 import { tally, tallyLines, tallyTable } from './tally.js';
+import { startLesson, inLesson, handBack, ownSave, preview, keepTurn, undo, lessonsDue, lessonsOf, lessonLevel, passed } from './practical.js';
+import { practicalHtml, lessonCard, lessonButtons, lessonOver, starRow } from './practicalui.js';
 import { showgroundHtml, firstAct, firstShort, actCard, actOver } from './arenaui.js';
 
 const $ = id => document.getElementById(id);
@@ -82,7 +84,7 @@ let potArmed = ''; // which potion's 'sell all' has been pressed once
 let place = null, placeNote = '', placeNoteAt = 0;
 
 function showTown(note = '', spawn = null) {
-  G.run = null;
+  G.run = null; handBack();
   clearWipe(); // town brings its own fade-in
   const s = G.save;
   s.active = s.active.slice(0, slotCount(s)); // older saves may have more classes out than slots
@@ -370,23 +372,31 @@ function fisherLine(t, f) {
 // A moment worth a fanfare (a new class): a big line over the screen that fades out.
 // Banners wait their turn, so two unlocks at once both get read.
 function banner(title, sub, color) {
-  if (!$('banner').hidden && banner.busy) { (banner.q ||= []).push([title, sub, color]); return; }
-  showBanner(title, sub, color);
+  (banner.q ||= []).push([title, sub, color]); nextBanner();
+}
+// Never over a lesson at the Practical, because you need to see the whole room. They wait till you're out.
+function nextBanner() {
+  if (banner.busy || !banner.q?.length) return;
+  if (G.run?.arena?.lesson) { clearTimeout(banner.t); banner.t = setTimeout(nextBanner, 500); return; }
+  showBanner(...banner.q.shift());
 }
 function showBanner(title, sub, color) {
-  const b = $('banner'); banner.busy = true;
+  const b = $('banner'); banner.busy = true; banner.now = [title, sub, color];
   b.hidden = true; void b.offsetWidth; // restart the animation
   b.style.setProperty('--c', color || '#e0a83a');
   b.innerHTML = `<b>${esc(title)}</b><span>${esc(sub)}</span>`;
   b.hidden = false;
-  clearTimeout(banner.t); banner.t = setTimeout(() => { b.hidden = true; banner.busy = false; const n = banner.q?.shift(); if (n) setTimeout(() => showBanner(...n), 250); }, 4300);
+  clearTimeout(banner.t); banner.t = setTimeout(() => { b.hidden = true; banner.busy = false; banner.t = setTimeout(nextBanner, 250); }, 4300);
 }
+// Take down the one that's up, and show it again later.
+function holdBanner(b = $('banner')) { if (!banner.busy) return; clearTimeout(banner.t); banner.q.unshift(banner.now); b.hidden = true; banner.busy = false; nextBanner(); }
 
 // The first time each part of town opens up, say where it is and what it's for. Once per save.
 // Someone at the Guild Hall with a class to teach, once you've cleared the dungeon they're waiting on.
 const teaching = (s, id, after) => s.upgrades?.includes('guildhall') && (!after || s.clears?.[after] > 0) && !s.unlocked.includes(id);
 const NEWS = [
   ['pilgrim', s => s.quests.pilgrim !== 'done' && G.town?.folk?.some(f => f.name === 'Pilgrim'), 'The Pilgrim', 'Someone new is in town, by your cottage. The Pilgrim ran from a shrine under Greyvein Mine, and could use your help.'],
+  ['practical', s => (s.unlocked || []).some(c => lessonsDue(s, c)), 'The Practical', 'There are three short lessons in the Training hall for every class you know. Pass all three and you learn its last ability.'],
   ['board', s => placeBuilt(placeOf('board'), s), 'Job board', 'Pick up jobs by the market. They pay for things you\'d do in the dungeons anyway.'],
   ['needhall', s => s.clears?.underways > 0 && !s.upgrades?.includes('guildhall'), 'Nowhere to teach', 'There are people in town who\'d teach you a class, if there was anywhere to do it. Tobin could put up a Guild Hall.'],
   ['forge', s => placeBuilt(placeOf('forge'), s), 'The forge', 'The forge behind the market is lit again, and the smith is back. Pay him and he\'ll bring out something for whichever slot you pick.'],
@@ -1423,7 +1433,8 @@ function guideHtml() {
     + sec('Classes', [
       `The Adventurer is always with you, and its level is your character level. On top of it you get a class slot for each of your first three dungeon clears, and you choose what goes in them at the training hall.`,
       `New classes come from Tobin's buildings. Most of the class buildings bring a teacher to town, and the teacher's quest sends you to the next dungeon. Do it and the class is yours. Tobin lists them in the order you'll reach them, under In town. The rest are taught at the Guild Hall. Each teacher there wants to see that you've tried some other part of town, like the farm, the tavern or the Showground, and then they want paying.`,
-      `XP is split evenly between the classes in your slots, and your character level gets all of it. A class learns new abilities over its first 40 levels or so. You can fit ${BAR_SIZE} on your bar.`])
+      `XP is split evenly between the classes in your slots, and your character level gets all of it. A class learns new abilities over its first 40 levels or so. You can fit ${BAR_SIZE} on your bar.`,
+      `Every class has three lessons in the Training hall, on the Practical tab. Each one's a single small room with a goal and a few turns to do it in. You're lent the class, so what level you are or what you've got on doesn't matter, and nothing in there is down to luck. The arrows show what everyone will do if you wait, and you can take back as many turns as you like. The second lesson opens at class level ${D.practical.levels[1]} and the third at ${D.practical.levels[2]}. Pass all three and you learn the class's last ability.`])
     + sec('Talents', [
       `Talent points start at character level ${tl.firstLevel}, and you have ${tl.maxPoints} by level ${T.maxLevel}. They come from one pool, which you spend in the Adventurer's tree and in the trees of the classes in your slots.`,
       `Each tree has 7 tiers. A tier opens once you've spent ${per} points per tier above it in that tree, so ${per} for tier 2 and ${6 * per} for tier 7, and the class is at the level the tier shows. Every tier past the first has a milestone talent that's free as soon as it opens. Tier 7's is the capstone, which also needs the class's capstone trial. Its teacher offers that once the class's building in town is at its third level.`,
@@ -1711,13 +1722,16 @@ function hallHtml() {
     : "For now you're just an Adventurer. Clear the Goblin Warren and you'll get your first proper class.";
   const L = levelFor(s.totalXp), left = pointsTotal(s, L) - spentAll(s);
   const spare = mineAb.filter(a => !a.locked && !bar.includes(a.id)).length, openBar = BAR_SIZE - bar.filter(Boolean).length;
-  const tabs = [['classes', 'Classes'], ['bar', `Ability bar${spare && openBar ? ` <span class="good">${Math.min(spare, openBar)}</span>` : ''}`], ['talents', `Talents and builds${left > 0 ? ` <span class="good">${left}</span>` : ''}`], ...(tally(s.lastRun?.did).length ? [['last', 'Last run']] : [])];
+  const due = s.active.reduce((n, id) => n + (id ? lessonsDue(s, id) : 0), 0), pcls = s.unlocked.includes(hallSel) ? hallSel : s.active[0] || s.unlocked[0];
+  const prow = id => `<button class="hcls ${pcls === id ? 'sel' : ''}" data-pick="${esc(id)}"><span class="dot" style="background:${esc(D.classes[id].color)}"></span><span class="grow">${esc(D.classes[id].name)} ${lvl(id)}${lessonsDue(s, id) ? '<span class="tag new">Lesson</span>' : ''}</span>${starRow(s, id)}</button>`;
+  const tabs = [['classes', 'Classes'], ['bar', `Ability bar${spare && openBar ? ` <span class="good">${Math.min(spare, openBar)}</span>` : ''}`], ['talents', `Talents and builds${left > 0 ? ` <span class="good">${left}</span>` : ''}`], ...(s.unlocked.length ? [['practical', `The Practical${due ? ` <span class="good">${due}</span>` : ''}`]] : []), ...(tally(s.lastRun?.did).length ? [['last', 'Last run']] : [])];
   if (!tabs.some(([id]) => id === hallTab)) hallTab = 'classes';
   const body = {
     classes: `<div class="hcols two"><div><h3>Classes</h3><div class="hlist">${list}</div><p class="muted small">${hint}</p></div>
       <div>${hallActions(hallSel)}${classCard(hallSel)}</div></div>`,
     bar: `<div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().filter(Boolean).length} / ${BAR_SIZE}</span></h3>${barHtml()}${opt('autoAb') === 'on' ? autoAbsHtml(true) : ''}</div>`,
     talents: `<div class="hcols two talentsTab"><div class="talents">${talentsHtml(L, hallSel)}</div><div class="hbuilds">${buildsHtml()}</div></div>`,
+    practical: pcls ? practicalHtml(s, pcls, classesByKind(ids.filter(id => id !== 'adventurer'), prow, pcls)) : '',
     last: s.lastRun ? `<div><h3>Your last run</h3><p class="muted small">${esc(lastWhere(s.lastRun))}</p>${tallyTable(s.lastRun.did, s.lastRun.bar)}</div>` : '',
   }[hallTab];
   return `<div class="hslots">${slots.join('')}</div>
@@ -1944,7 +1958,7 @@ function loadBuild(b) {
 // row per class you have out with all of that class's abilities: drag one
 // onto a slot, or click it to add it (or, if it's on the bar, take it off).
 const tint = a => `--tint:${D.classes[a.cls]?.color || '#888'}`;
-const abSub = a => a.locked ? (a.quest ? 'quest' : `Lv ${a.level}`) : abCost(a);
+const abSub = a => a.locked ? (a.quest ? 'lessons' : `Lv ${a.level}`) : abCost(a);
 const abCost = (a, word = 'mp') => a.coins ? `${price(a)} coin${price(a) === 1 ? '' : 's'}` : `${a.mana} ${word}`;
 function barHtml() {
   const on = abilities();
@@ -2104,7 +2118,7 @@ function classCard(id) {
   // Numbers with your stats for a class that's in a slot; base numbers for one that isn't.
   const nums = a => mine(a) ? abilityNumbers(mine(a), st) : abilityNumbers(a, null);
   return `<div class="cls">
-    <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><span class="grow"><b>${esc(c.name)} ${L}</b>${kindTag(id)}</span>
+    <div class="row"><span class="dot" style="background:${esc(c.color)}"></span><span class="grow"><b>${esc(c.name)} ${L}</b>${kindTag(id)} ${lessonsOf(id).length ? starRow(G.save, id) : ''}</span>
       <span class="muted small">${p.max ? 'Max level' : `${p.into.toLocaleString('en')} of ${p.need.toLocaleString('en')} XP`}</span></div>
     <div class="xpbar${maxCls(p)}" style="--tint:${esc(c.color)}"><i style="width:${pct}%"></i></div>
     ${catchUp(id) ? `<p class="small good">${esc(catchUp(id))}</p>` : ''}
@@ -2119,7 +2133,7 @@ function classCard(id) {
         ${soon.length ? `<div class="qsep"><span>Still to come</span></div><ul class="abil">${soon.map(a =>
           // Abilities still to come: greyed out, details on hover or tap.
           `<li class="locked" title="${esc(desc(a))}"><details><summary><b>${esc(a.name)}</b>${spellTag(a)}
-            <span class="muted">${a.quest ? 'from a quest' : `at ${id === 'adventurer' ? 'character ' : ''}level ${a.level}`}</span></summary>${esc(desc(a))}</details></li>`).join('')}</ul>` : ''}`;
+            <span class="muted">${a.quest ? 'from the Practical' : `at ${id === 'adventurer' ? 'character ' : ''}level ${a.level}`}</span></summary>${esc(desc(a))}</details></li>`).join('')}</ul>` : ''}`;
     })()}</div>`;
 }
 
@@ -2359,6 +2373,7 @@ $('modal').addEventListener('click', e => {
       refresh(`Tobin ${/^(Clear|Drain) /.test(u.name) ? esc(u.name.toLowerCase().replace(/^\w+/, '$&s')) : `builds you the ${esc(builtName(u))}`}.${b.dataset.upbuy === 'stamp' ? ' Try it out at the job board.' : ''}${b.dataset.upbuy === 'enchanter' ? ' The smith can rework bonuses now, at the market.' : ''}${u.holds ? ' It\'s in your cottage.' : u.sets ? ' Gear sets are in your cottage.' : u.way ? ` ${D.dungeons[u.way].name} is open.` : u.group === 'adventure' ? ' Its settings are in the Menu.' : b.dataset.upbuy === 'forge' ? ' The smith is back at the market.' : b.dataset.upbuy === 'ledger' ? ' Builds are at the training hall.' : ''}`);
     }
     return; }
+  if (b.dataset.lesson) { const [cls, n] = b.dataset.lesson.split(':'); enterLesson(cls, +n); return; }
   if (b.dataset.htab) {
     hallTab = b.dataset.htab;
     // Talents opens on a tree you can spend a point in, if the one you were on has nowhere to put it.
@@ -2538,7 +2553,20 @@ function enterAct(id, tall = false) {
   startWipe('diamond', 'out', () => { go(); startWipe('diamond', 'in'); paint(); });
   paint();
 }
+// The Practical: a lesson starts and ends like an act, and you come out where you went in.
+function enterLesson(cls, n) {
+  if (G.town) actFrom = { ...G.town.p };
+  const go = () => { startLesson(cls, n); holdBanner(); showRun(); };
+  autoStop(); walking = null;
+  if (calm() || inLesson()) { go(); return; }
+  startWipe('diamond', 'out', () => { go(); startWipe('diamond', 'in'); paint(); });
+  paint();
+}
+function lessonUndo() { if (!undo()) return; targeting = aimAt = pending = null; $('modal').hidden = true; clearWipe(); lastHp = null; draw(); $('cv').focus(); }
+function lessonAgain() { const L = G.run?.arena; if (L?.lesson) { clearWipe(); enterLesson(L.cls, L.n); } }
+function backToHall() { const cls = G.run?.arena?.cls; $('modal').hidden = true; showTown('', actFrom); hallTab = 'practical'; if (cls) hallSel = cls; openPlace(placeOf('hall')); }
 function showActEnd(kind) {
+  if (inLesson()) { if (kind === 'left') { backToHall(); return; } $('modal').className = ''; $('modal').innerHTML = lessonOver(kind); $('modal').hidden = false; $('modal').querySelector('button').focus(); return; }
   if (kind === 'left') { backToShow(); return; }
   $('modal').className = '';
   $('modal').innerHTML = actOver(kind);
@@ -2652,7 +2680,7 @@ function draw() {
     return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${stale ? 'stale' : ''} ${targeting === a || (a.toggle && r[a.toggle]) ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"${stale ? ' title="Used lately, so no mana back"' : ''}
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
       <small>${act && cd > 0 && r.arena.sealed === a.id ? 'Locked' : runSub(a)}${back}</small>${onceLeft(a) <= 0 ? `<em title="${a.fallow ? 'Works every other floor' : 'Back on the next floor'}">0</em>` : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="Kills until it's ready again">${kc} kill${kc > 1 ? 's' : ''}</em>` : ''}</button>`;
-  }).join('') + (act ? '<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button><button class="ab item" data-leave="1"><b>Walk out</b></button>' : Object.entries(D.items.consumables).map(([id, c]) => `
+  }).join('') + (act ? (r.arena.lesson ? Object.keys(r.pack).filter(id => r.pack[id] > 0).map(id => `<button class="ab item" data-item="${esc(id)}" title="Drinking doesn\'t take a turn."><span class="dot" style="background:${esc(D.items.consumables[id].color)}"></span><small>${r.pack[id]}</small></button>`).join('') + lessonButtons() : '') + '<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button><button class="ab item" data-leave="1"><b>Walk out</b></button>' : Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found, as long as no enemies are in sight."' : 'title="Drinking doesn\'t take a turn."'}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
     `<button class="ab item ${gearTip() ? 'nudge' : ''}" data-bag="1"><kbd>B</kbd><b>Bag</b><small>${r.bag.length}</small></button>` +
@@ -2671,7 +2699,8 @@ function draw() {
   if (mapOn) drawMinimap($('mini'), r);
   $('logbtn').innerHTML = `Log ${logOn ? '▾' : '▸'}${k('L')}`; $('logbtn').setAttribute('aria-expanded', logOn);
   $('logbox').classList.toggle('shut', !logOn);
-  if (act) { $('actcard').innerHTML = actCard(); view.top = $('actcard').offsetHeight + 8; } else view.top = 0;
+  if (r.arena?.lesson) r.next = r.over ? null : preview();
+  if (act) { $('actcard').innerHTML = r.arena.lesson ? lessonCard() : actCard(); view.top = $('actcard').offsetHeight + 8; } else view.top = 0;
   $('log').innerHTML = logOn || act ? r.log.slice(r.arena?.short ? -3 : act ? ($('cv').clientHeight - view.top - 11 * view.ts) / 2 + view.ts < 60 ? -1 : -2 : -6).map(l => `<div class="${l.cls}">${esc(l.msg)}</div>`).join('') : '';
   const tr = act ? '' : trackHtml();
   $('track').innerHTML = tr; $('track').hidden = !tr;
@@ -2756,7 +2785,8 @@ function act(fn) {
   if (playing()) { pending = fn; if (!raf) paint(); return; }
   G.run.say = null; // a speech bubble lasts until your next move
   G.run.acts = (G.run.acts || 0) + 1; if (autoActing) G.run.autoActs = (G.run.autoActs || 0) + 1;
-  fn();
+  const kept = inLesson() && keepTurn();
+  fn(); if (kept) kept();
   if (G.run && !G.run.over) draw();
   if (G.run?.boonPick && !autoActing) showBoons();
 }
@@ -2829,6 +2859,7 @@ document.addEventListener('keydown', e => {
   }
   if (!G.run || G.run.over) return;
   if (!$('modal').hidden) { if (e.code === 'Escape' || e.code === 'KeyB') { e.preventDefault(); closeBag(); } return; }
+  if (inLesson() && /^Key[ZR]$/.test(e.code)) { e.preventDefault(); if (!e.repeat) e.code === 'KeyZ' ? lessonUndo() : lessonAgain(); return; }
   if (G.run.arena && /^Key[FBNJL]$/.test(e.code)) return; // no Auto, no bag, no panels in the ring
   if (e.code === 'KeyF') { e.preventDefault(); if (!e.repeat && !targeting && opt('auto') !== 'off') idling() ? autoToggle() : autoStart(); return; }
   if (autoOn && idling() && !/^(Shift|Control|Alt|Meta)/.test(e.code)) { autoStop(); e.preventDefault(); return; } // any key stops Idle
@@ -2869,6 +2900,8 @@ $('bar').addEventListener('click', e => {
   if (b.dataset.ab) pickAbility(+b.dataset.ab);
   else if (b.dataset.item) act(() => usePotion(b.dataset.item));
   else if (b.dataset.wait) act(wait);
+  else if (b.dataset.undo) { lessonUndo(); return; }
+  else if (b.dataset.restart) { lessonAgain(); return; }
   else if (b.dataset.leave) { leaveAct(); return; }
   else if (b.dataset.bag) { openBag(); return; }
   else if (b.dataset.map) toggleMap();
@@ -3571,6 +3604,10 @@ ${r.gold || r.bag.length || r.supply ? `    <p>Lost everything else you found${d
 };
 $('modal').addEventListener('click', e => {
   if (e.target.id === 'showback') { backToShow(); return; }
+  if (e.target.id === 'hallback') { backToHall(); return; }
+  if (e.target.dataset.undo) { lessonUndo(); return; }
+  if (e.target.dataset.restart) { lessonAgain(); return; }
+  if (e.target.dataset.lesson && inLesson()) { const [cls, n] = e.target.dataset.lesson.split(':'); enterLesson(cls, +n); return; }
   if (e.target.dataset?.again) { $('modal').hidden = true; enterAct(G.run.arena.id, G.run.arena.tall); return; }
   if (e.target.id === 'home') { repeatStop(); $('modal').hidden = true; showTown('', homeSpawn); }
   // The button and the line stay where they are, so nothing on the card moves.
@@ -3656,7 +3693,7 @@ window.addEventListener('resize', () => G.run && draw());
 
 let delArmed = null;
 function showTitle() {
-  G.run = null; G.town = null; place = null;
+  G.run = null; G.town = null; place = null; handBack();
   $('game').hidden = true; $('modal').hidden = true; $('title').hidden = false;
   const card = n => {
     const s = peekSlot(n);
@@ -3951,12 +3988,13 @@ function ridgeBoard() {
 }
 function ridgeStatus() {
   const F = rgFight, m = rgMapDef(F.map), f = F.f;
-  if (!f) return `<p class="muted">${Object.keys(F.placed).length} of ${rgLimitOf(m, F.lvl)} towers placed. ${F.sel == null ? 'Pick a tower from your list, then a pad.' : 'Now click a pad.'}</p>`;
+  const n = Object.keys(F.placed).length, spare = Math.min(rgLimitOf(m, F.lvl), rgOf(G.save).towers.length) - n;
+  if (!f) return `<p class="muted">${n} of ${rgLimitOf(m, F.lvl)} towers placed${spare > 0 ? `, so there's <b class="gold">room for ${spare} more</b>` : ''}. ${F.sel == null ? 'Pick a tower from your list, then a pad.' : 'Now click a pad.'}</p>`;
   if (!f.done) return `<p>Wave ${Math.min(f.wave, m.levels[f.lvl].waves.length)} of ${m.levels[f.lvl].waves.length} · Lives ${f.lives} · Got through ${f.leaks}</p>`;
   const res = F.res;
   return `<p class="${f.won ? 'good' : ''}">${f.won ? (f.leaks ? 'Held!' : 'Held, and not one got through!') : `The goblins got into the lanes after ${res.held} wave${res.held === 1 ? '' : 's'}. Try another layout: it costs nothing.`}</p>
     ${!f.won && f.through ? `<p class="muted">Got through: ${Object.entries(f.through).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} × ${esc(D.ridge.goblins[k].name)}`).join(', ')}.</p>` : ''}
-    <p>${Object.keys(res.got).length ? `Paid: ${esc(rgThings(res.got))}.` : 'Nothing held this time.'}</p>${res.lines.map(l => `<p class="good">${esc(l)}</p>`).join('')}`;
+    <p>${Object.keys(res.got).length ? `Paid: ${esc(rgThings(res.got))}.` : res.held ? 'No supplies this time.' : 'Nothing held this time.'}</p>${res.lines.map(l => `<p class="good">${esc(l)}</p>`).join('')}`;
 }
 function ridgeDraw() { const b = document.getElementById('rgboard'), st = document.getElementById('rgstatus'); if (b) b.innerHTML = ridgeBoard(); if (st) st.innerHTML = ridgeStatus(); }
 function ridgePad(k) {
@@ -4072,7 +4110,7 @@ function ridgeHtml() {
 // For the test bot and debugging in the console.
 // For tests: open one of the cottage's panels as its furniture would.
 const openCottage = only => openPlace({ ...D.town.places.find(p => p.id === 'home'), name: COTTAGE_PANELS[only], blurb: '', only });
-window.GQ = { G, log, draw, openPlace, useBuilding, openCottage, enterDungeon: enterNow, enterAct, view, drawTown, showTown };
+window.GQ = { G, log, draw, openPlace, useBuilding, openCottage, enterRoom, enterDungeon: enterNow, enterAct, view, drawTown, showTown };
 
 // With the travel journal, closing or hiding the tab saves the run where it stands.
 addEventListener('pagehide', () => saveRun());

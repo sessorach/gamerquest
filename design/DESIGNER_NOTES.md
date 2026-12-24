@@ -3849,3 +3849,23 @@ He loves the goose. The other two he didn't miss when he swapped them out.
 - **Jammie beat the last boss,** the first of the eight, at 37 hours and level 97, on 1 Health with no potions left.
 - **Not the game:** Bourbon's Auto standing still and Jammie's blueprints that wouldn't save were both the play tool.
 - **Still true:** classes come slower than planned. Custard's reason is that every teacher wants something they haven't done yet, not the gold.
+
+## The Practical (2026-12-24)
+
+Designer, on Hobnob's idea: "that would be a much better unlock condition for each class's last ability rather than the quests - roll the quests into the Practical". Built, and written up in design/PRACTICAL.md.
+
+- **All 23 ability quests are gone.** They're in the backlog, and the capstone quests stay as they were.
+- **The last ability comes sooner,** at about class level 20. Most of the quests waited for a later dungeon.
+- **Undo is free,** and goes all the way back to the start. The room shows you everything and has no luck in it, so there's nothing to protect.
+- **The Apothecary** has four abilities and never had a quest, so theirs only earn a certificate.
+
+## Eight fresh games, sixth sitting (2026-12-24)
+
+- **Garibaldi won: a Delve landing could cost you your gear for the night.** A fall puts you back in what you came in with, but passing a landing made that whatever you had on at the time. It remembers what you came down in now. What you'd found and equipped goes in your stash.
+- **The Old Ridge carried four towers into a level with room for six** (Hobnob, who lost both times). It keeps doing it, since you might want the same layout, but it says in gold how many more you've got room for.
+- **"Nothing held this time"** after winning a level was only a missing payment. It says "No supplies this time" now.
+- **Hettie counts every gadget.** The order bell, the hatch and the pigeon post weren't on her list.
+- **The valet's description** said it never takes off your gear, which isn't true once you've bought it the ledger. A piece from a set only stays in your stash if Saved items is full.
+- **Not the game:** a spell saying nobody's next to you, and Bourbon's Mana Potion, were the play tool.
+- **Nobody's found the museum by accident.** Ginger needed telling it was in Tobin's Around town tab.
+- **Best bits, from all of them:** Hard mode, the Necromancer's skeletons, and the Clockmaker.

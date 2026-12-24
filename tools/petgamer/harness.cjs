@@ -26,7 +26,7 @@ if (a0 !== 'serve') {
     // Every banner is kept until the next look: they fade in a few seconds, and a player at the screen would've read them.
     window.PTban = []; addEventListener('DOMContentLoaded', () => { const b = document.getElementById('banner'); let last = ''; new MutationObserver(() => { const t = b.hidden ? '' : b.innerText.trim(); if (t && t !== last) window.PTban.push(t); last = t; }).observe(b, { attributes: true, childList: true, subtree: true }); }); }, stored);
   await p.goto(`http://127.0.0.1:${web.address().port}/`); await p.waitForTimeout(900);
-  await p.evaluate(async () => { window.PT = {
+  await p.evaluate(async () => { window.PT = { pr: await import('./js/practical.js'),
     // Which screen this is: the first line of whatever's open.
     where: () => { const m = document.getElementById('modal'); return !m.hidden && m.innerText.trim() ? m.innerText.trim().split('\n')[0] : GQ.G.run ? 'dungeon' : 'town'; },
     // Who you've summoned, and what each of them is up to. The page only draws this, over their heads.
@@ -45,10 +45,10 @@ if (a0 !== 'serve') {
   // How each run ends, for telling the pet and for counting falls.
   await p.evaluate(() => { const was = GQ.G.onEnd; PT.ends = []; GQ.G.onEnd = k => { PT.ends.push(k); was(k); }; });
   // A finished run wipes the screen before its results show, so wait for those before looking.
-  const settled = () => p.waitForFunction(() => !GQ.G.run?.over || /Back to town|Leave the ring|Showground/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {});
+  const settled = () => p.waitForFunction(() => !GQ.G.run?.over || /Back to town|Leave the ring|Showground|Back to the hall/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {});
   const inRing = () => p.evaluate(() => !!GQ.G.run?.arena && !GQ.G.run.over && document.getElementById('modal').hidden);
   const byHand = () => p.evaluate(() => { const r = GQ.G.run; return !!r && !r.arena && !r.over && PT.hand === r && document.getElementById('modal').hidden; });
-  const look = async () => { await settled(); if (await byHand()) return p.evaluate(ring.handLook); return await inRing() ? p.evaluate(await p.evaluate(() => !!GQ.G.run.arena.short) ? ring.floorLook : ring.ringLook) : lookNow(); }, lookNow = () => p.evaluate(() => {
+  const look = async () => { await settled(); if (await byHand()) return p.evaluate(ring.handLook); return await inRing() ? p.evaluate(ring[await p.evaluate(() => GQ.G.run.arena.lesson ? 'lessonLook' : GQ.G.run.arena.short ? 'floorLook' : 'ringLook')]) : lookNow(); }, lookNow = () => p.evaluate(() => {
     const about = e => { const g = e.closest('[role=group][aria-label]')?.getAttribute('aria-label'); if (g) return ` (${g})`; const box = e.closest('.tal, .dungeon, .quest, .row, .upg, li, .lot, tr'), h = box?.querySelector('b, h3, h4'), t = h && [...h.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(', '); return t && !(e.innerText || '').includes(t) ? ` (${t.slice(0, 50)})` : ''; };
     const vis = e => e && !e.hidden && e.offsetParent !== null, clean = s => (s || '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
     const M = document.getElementById('modal'), T = document.getElementById('title'), out = [];
@@ -107,10 +107,11 @@ if (a0 !== 'serve') {
     // The Showground's ring (ring.cjs): a turn at a time, and he stops to look when the floor lights up under him.
     // In a dungeon too, once he asks for the map: the same moves, till he fights or idles.
     if (verb === 'map') return p.evaluate(() => { const r = GQ.G.run; if (!r || r.over || r.arena) return "!You aren't in a dungeon."; PT.hand = r; return ''; });
+    if (verb === 'undo' || verb === 'restart') { if (!await inRing() || !await p.evaluate(() => !!GQ.G.run.arena.lesson)) return "!That's for the Practical."; if (verb === 'undo' && await p.evaluate(() => !PT.pr.canUndo())) return '!There are no turns to take back.'; await settle(); await p.keyboard.press(verb === 'undo' ? 'KeyZ' : 'KeyR'); await p.waitForTimeout(250); return ''; }
     if (['walk', 'step', 'use', 'shoot', 'rest', 'leave'].includes(verb)) {
       await p.evaluate(() => { const r = GQ.G.run; if (r && !r.arena) PT.hand = r; });
       if (verb === 'leave') { if (!await inRing()) return "!You aren't in the ring."; await settle(); await p.click('[data-leave]'); await p.waitForFunction(() => !GQ.G.run?.arena || !document.getElementById('modal').hidden, null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(300); return 'You walk out.'; }
-      const o = await p.evaluate(ring.ringAct, [verb, arg, ring.DIRS]); if (await p.evaluate(() => !!GQ.G.run?.over)) await p.waitForFunction(() => /Leave the ring/.test(document.getElementById('modal').innerText), null, { timeout: 5000 }).catch(() => {}); return o; }
+      await p.evaluate(() => { PT.turn = PT.pr.inLesson() && PT.pr.keepTurn(); }); const o = await p.evaluate(ring.ringAct, [verb, arg, ring.DIRS]); await p.evaluate(() => { if (!PT.turn) return; PT.turn(); PT.turn = null; if (!GQ.G.run?.over) dispatchEvent(new Event('resize')); }); if (await p.evaluate(() => !!GQ.G.run?.over)) await p.waitForFunction(() => /Leave the ring|Back to the hall/.test(document.getElementById('modal').innerText), null, { timeout: 5000 }).catch(() => {}); return o; }
     if (verb === 'press') {
       await quiet();
       if (/^\d+$/.test(arg)) { arg = await same(arg); if (arg[0] === '!') return arg; }
@@ -175,7 +176,7 @@ if (a0 !== 'serve') {
       return inside ? e : '!Set out was pressed, but you are not in a dungeon yet. Look at the screen: it may be asking you something.';
     }
     if (verb === 'say') { // a remark for the designer, filed with where the pet was when it said it
-      const f = await facts(), at = await p.evaluate(() => { const r = GQ.G.run; return r?.arena ? (PT.D.arena.acts[r.arena.id] || PT.D.arena.shorts[r.arena.id]).name : r && !r.over ? `${r.dungeon.name}, floor ${(r.delve?.from ?? 1) + r.floor}` : document.querySelector('#modal .place h2')?.innerText || (GQ.G.town?.room ? `inside: ${GQ.G.town.room}` : 'in town'); });
+      const f = await facts(), at = await p.evaluate(() => { const r = GQ.G.run; return r?.arena?.lesson ? `the Practical, ${r.arena.cls} ${r.arena.n + 1}` : r?.arena ? (PT.D.arena.acts[r.arena.id] || PT.D.arena.shorts[r.arena.id]).name : r && !r.over ? `${r.dungeon.name}, floor ${(r.delve?.from ?? 1) + r.floor}` : document.querySelector('#modal .place h2')?.innerText || (GQ.G.town?.room ? `inside: ${GQ.G.town.room}` : 'in town'); });
       if (arg) { said++; fs.appendFileSync(remarks, `- (call ${n}, run ${f.trips - trips0 + (f.in ? 1 : 0)}, level ${f.lv || lastLv}, ${at.replace(/\s+/g, ' ')}) ${arg}\n`); } return 'Noted.'; }
     // Several of him playing at once can talk to each other (HUDDLE is the file they share, WHO is what the others call this one).
     // 'huddle' reads the lot, 'huddle wait' gives the others a minute to say something, and 'broken' enters the competition.
@@ -285,7 +286,7 @@ if (a0 !== 'serve') {
       await p.keyboard.press('Shift'); await p.evaluate(() => dispatchEvent(new Event('resize')));
       await p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {}); return why;
     }
-    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, journal, notes, fight, idle. In the Showground\'s ring: step, use, shoot, rest, leave.';
+    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, journal, notes, fight, idle. In the Showground\'s ring or the Practical: step, use, shoot, rest, leave, and undo or restart in the Practical.';
   }
 
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
@@ -293,7 +294,7 @@ if (a0 !== 'serve') {
   await p.evaluate(() => (document.querySelector('#title [data-play]') || document.querySelector('#title [data-new]'))?.click()); await p.waitForTimeout(500);
   await look(); await p.evaluate(() => { PT.lastText = PT.lastBar = null; PT.lots = 0; });
   // Dungeon runs this session, counted from the save, and the diary line for each.
-  const facts = () => p.evaluate(() => { const s = GQ.G.save, r = GQ.G.run; return s && { trips: s.trips || 0, in: !!r && !r.over, dungeon: r?.dungeon?.name, gold: s.gold, lv: PT.t && document.getElementById('hud').innerText.match(/Character level (\d+)/)?.[1], clears: s.clears, ups: s.upgrades, blds: (s.buildings || []).length, kinds: [...new Set((s.buildings || []).map(b => b.type || b.id))], sup: s.supplies, stash: (s.stash || []).length, cls: s.unlocked }; });
+  const facts = () => p.evaluate(() => { const s = PT.pr.ownSave(), r = GQ.G.run; return s && { trips: s.trips || 0, in: !!r && !r.over && !r.arena?.lesson, dungeon: r?.dungeon?.name, gold: s.gold, lv: PT.t && document.getElementById('hud').innerText.match(/Character level (\d+)/)?.[1], clears: s.clears, ups: s.upgrades, blds: (s.buildings || []).length, kinds: [...new Set((s.buildings || []).map(b => b.type || b.id))], sup: s.supplies, stash: (s.stash || []).length, cls: s.unlocked }; });
   const remarks = path.join(path.dirname(saveFile), 'remarks', path.basename(file, '.log') + '.md'); fs.mkdirSync(path.dirname(remarks), { recursive: true });
   const HOME = path.dirname(saveFile), notebook = path.join(HOME, 'NOTEBOOK.md'), book = path.join(__dirname, 'BISCUIT.md'), fresh = fs.existsSync(path.join(HOME, 'FRESH')),
     // Which game and session this is, for his journal: finished games are filed by number, and every session has its prompt.
@@ -316,7 +317,7 @@ if (a0 !== 'serve') {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
     n++; let halted = false, did = 0; const notes = []; let t;
     try {
-      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|map|walk|step|use|shoot|rest|leave|huddle|broken|fish)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|map|walk|step|use|shoot|rest|leave|undo|restart|huddle|broken|fish)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
         if (++did > 16) { notes.push('(Only the first 16 actions in a call are played. The rest were skipped, so send them again.)'); break; }
         if (halted && !/^(say|broken|huddle (?!wait$)\S)/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;

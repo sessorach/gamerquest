@@ -355,7 +355,7 @@ export function classNeeds(s, id) {
     if (n.count) { const k = n.count === 'harvests' ? s.farm?.harvests || 0 : s.lifetime?.[n.count] || 0; out.push({ text: `${n.say.replace('{n}', n.n)} (${Math.min(k, n.n)} so far)`, ok: k >= n.n }); }
     if (n.pets) { const k = (s.pets || []).length; out.push({ text: `Have ${n.pets} pets at the pet house (${Math.min(k, n.pets)} so far)`, ok: k >= n.pets }); }
     if (n.shows) { const k = Object.values(s.arena?.wins || {}).filter(Boolean).length; out.push({ text: `Win ${n.shows} different fights at the Showground (${Math.min(k, n.shows)} so far)`, ok: k >= n.shows }); }
-    if (n.gadgets) { const k = (s.upgrades || []).filter(u => u.startsWith('chore') && u !== 'chorewheel').length; out.push({ text: `Own ${n.gadgets} of Tobin's gadgets (${Math.min(k, n.gadgets)} so far)`, ok: k >= n.gadgets }); }
+    if (n.gadgets) { const k = (s.upgrades || []).filter(u => D.farm.chores[u]).length; out.push({ text: `Own ${n.gadgets} of Tobin's gadgets (${Math.min(k, n.gadgets)} so far)`, ok: k >= n.gadgets }); }
     if (n.classes) out.push({ text: `Know ${n.classes.map(c => `the ${D.classes[c].name}`).join(' and ')}`, ok: n.classes.every(c => s.unlocked.includes(c)) });
     if (n.goose) out.push({ text: s.goose ? 'Be found by a goose' : "Be found by a goose (keep an eye on the notice board)", ok: !!s.goose });
     if (n.clear) out.push({ text: `Clear ${D.dungeons[n.clear].name}`, ok: s.clears?.[n.clear] > 0 });

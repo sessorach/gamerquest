@@ -15,6 +15,7 @@ import { roll as fishRoll, record as fishRecord, rodMods } from './fishing.js';
 import { supplyOf, ingredientOf, supplyName, townTrip, townEffects, salvageBag } from './buildings.js';
 import { edge, shortWake } from './short.js';
 import { delveOf, delveStart, delveDungeon, nextDepth, depthOf, levelAt, landingAt, bossFloor, noteRun, paidTo, gearTo } from './delve.js';
+import { lessonCheck } from './practical.js';
 import { showTick, actMarks, actTurn, actRole, actHurt, actDown, actEnd, arenaTick } from './arena.js';
 import * as K from './kits.js'; // the Cartographer's map, the Publican's tab and the Goose Herder's goose
 import * as K2 from './kits2.js';
@@ -140,10 +141,12 @@ export function computeStats(s) {
     const gateL = L;
     for (const a of c.abilities) st.abilities.push({ ...a, cls: id,
       locked: a.quest ? !s.qabilities.includes(a.id) : gateL < a.level,
-      gate: a.quest ? 'Earned from a quest on the town board' : `Unlocks at ${id === 'adventurer' ? 'character' : c.name} level ${a.level}` });
+      gate: a.quest ? 'Earned at the Practical, in the Training hall' : `Unlocks at ${id === 'adventurer' ? 'character' : c.name} level ${a.level}` });
   }
   // Talents: stat ones add straight on, ability ones ('iron.power') change that
   // ability, and the rest are read where they act (G.stats.tal).
+  const lent = () => { if (s.lent) for (const k of ['maxHp', 'maxMana', 'crit', 'dodge', 'spellAll', 'armor']) st[k] = s.lent[k] ?? 0; if (s.lent) st.dmg = [s.lent.damage, s.lent.damage]; }; // a lesson's numbers (practical.js)
+  lent();
   const tal = st.tal = talentEffects(s);
   for (const [k, v] of Object.entries(tal)) {
     if (GEAR_ONLY.has(k)) continue; // the talent's read from tal, and the unique's power is its own thing
@@ -178,6 +181,7 @@ export function computeStats(s) {
   if (bfx.dodge) st.dodge = Math.min(t.dodgeCap, st.dodge + bfx.dodge);
   if (bfx.armor) st.armor += bfx.armor;
   if (bfx.spell) st.spellAll += bfx.spell;
+  lent();
   return st;
 }
 
@@ -794,7 +798,7 @@ export function wake(m) {
 export function updateFov() {
   const r = R();
   // A ring at the Showground is lit from end to end.
-  if (r.map.ring) { r.vis.fill(1); for (const m of r.monsters) wake(m); return; }
+  if (r.map.ring && !r.arena.fog) { r.vis.fill(1); for (const m of r.monsters) wake(m); return; }
   const rad = r.modes?.includes('dark') ? D.museum.challengeView : D.tuning.viewRadius, w = r.map.w;
   r.vis = fov(r.map, r.p.x, r.p.y, rad); let fresh = 0; // tiles you'd never seen before
   // Only the square around you can be in view.
@@ -1370,6 +1374,7 @@ function addXp(s, xp, by = s.active) {
     if (now > old) {
       ups.push([`${D.classes[id].name} reaches level ${now}!`, `${D.classes[id].name} ${now}!`]);
       if (id !== 'adventurer') for (const a of D.classes[id].abilities) if (!a.quest && a.level > old && a.level <= now) ups.push([`New ability: ${a.name}.`, null]);
+      (D.practical?.classes[id]?.lessons || []).forEach((l, n) => { const at = D.practical.levels[n]; if (at > old && at <= now && !s.practical?.[id]?.[n]) ups.push([`There's a new ${D.classes[id].name} lesson in the Training hall.`, null]); });
     }
   }
   // The Training Yard: classes on the bench learn a share of it too.
@@ -2027,7 +2032,7 @@ export const enemyInSight = () => R().monsters.some(m => R().vis[at(m.x, m.y)]);
 
 export function usePotion(id) {
   const r = R(), c = D.items.consumables[id];
-  if (r.arena) { log('No potions or scrolls in the ring.'); return false; }
+  if (r.arena && !(r.arena.lesson && r.pack[id])) { log('No potions or scrolls in the ring.'); return false; }
   if (!(r.pack[id] > 0)) { log(`No ${c.name}s left.`); return false; }
   if (!c.escape && r.modes?.includes('dry')) { log("Not on a dry run. You left the potions at home on purpose."); return false; }
   if (c.escape && enemyInSight() && !tal().escapeArtist) { log("You can't read the scroll with enemies in sight. Lose them first."); return false; }
@@ -2076,11 +2081,19 @@ function delveLanding(r) {
   r.seen[at(r.portal.x, r.portal.y)] = 1;
   log("There's a landing past here. Take the stairs and what you've found goes up in the bucket, or the way up takes you home.", 'big');
 }
+// After a landing, what you came down in might be up in your stash. You wake up in it all the same, and what you had on goes up there instead.
+function backInYourOwn(s, came) {
+  const all = new Map([...s.stash, ...Object.values(s.equip)].filter(Boolean).map(it => [it.uid, it])), own = {};
+  for (const sl in came) own[sl] = came[sl] && all.get(came[sl].uid) || null;
+  const on = new Set(Object.values(own).filter(Boolean).map(it => it.uid));
+  s.equip = own; s.stash = [...all.values()].filter(it => !on.has(it.uid));
+}
 // Everything you've found so far goes up to town, where a fall can't touch it.
 function sendUp() {
   const s = G.save, r = R(), v = r.delve;
   s.stash.push(...r.bag); s.gold += r.gold;
   v.sent.push(...r.bag); v.sentGold += r.gold;
+  r.cameIn ||= { ...r.startEquip };
   Object.assign(r, { bag: [], gold: 0, startEquip: { ...s.equip } }); // finds you've got on are yours now too
   writeSave(s);
 }
@@ -2125,7 +2138,8 @@ export function interact() {
 
 function endTurn() {
   const r = R();
-  if (r.arena?.won) { endRun('victory'); return true; }
+  if (r.arena?.lesson) r.arena.turns++; // every turn you take, the winning one too
+  if (r.arena?.won || r.arena?.lesson && lessonCheck()) { endRun('victory'); return true; }
   r.last = r.using; r.using = null;
   r.beat++; // what happens from here on (ground, regen, monsters) plays after your action
   r.turn = (r.turn || 0) + 1;
@@ -2558,7 +2572,7 @@ function bestFinds(r, n) {
 export function endRun(kind) {
   const r = R(), s = G.save;
   r.over = true;
-  if (r.arena) { if (r.arena.turns > 0 && !r.sim) s.lastRun = { id: 'act', act: r.arena.id, tall: !!r.arena.tall, kind, did: r.did, bar: [...(s.bar || [])] }; actEnd(kind); return; }
+  if (r.arena) { if (r.arena.turns > 0 && !r.sim && !r.arena.lesson) s.lastRun = { id: 'act', act: r.arena.id, tall: !!r.arena.tall, kind, did: r.did, bar: [...(s.bar || [])] }; actEnd(kind); return; }
   const deep = r.delve, floors = r.floor + (kind === 'victory' || kind === 'climb' ? 1 : 0); // how many you cleared
   if (kind !== 'death') K.floorDone(true);
   if (deep) r.deep = noteRun(s, r, kind === 'death' ? r.killer : null);
@@ -2569,7 +2583,7 @@ export function endRun(kind) {
     // You're back in what you came with, and what you'd found is lost, all but the best of it and some of the gold.
     const keep = fallKeeps(s);
     r.kept = bestFinds(r, keep.items); r.keptGold = Math.floor(r.gold * keep.gold);
-    s.equip = r.startEquip; s.stash.push(...r.kept); s.gold += r.keptGold;
+    s.equip = r.startEquip; s.stash.push(...r.kept); if (r.cameIn) backInYourOwn(s, r.cameIn); s.gold += r.keptGold;
     for (const k in r.pack) s.potions[k] = (r.home?.[k] || 0) + Math.max(0, r.pack[k] - (r.found[k] || 0));
     const lost = [...r.claims.filter(c => c.objective).map(c => c.name),
       ...Object.keys(r.qitems).map(k => `the ${Object.values(D.quests).find(q => q.goal.item === k).goal.itemName}`)];

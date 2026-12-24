@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
     s.clears = { warren: 1, briarwood: 1, mine: 1, grove: 1, underways: 1, cinderdeep: 1 };
     res.late = Q.boardQuests(s, g.levelFor).map(x => x.id);
     // a fire ability's killing blow on the boss counts as Burning
-    s.active = ['pyromancer']; s.quests.trialfire = 'active'; s.clears.bastion = 1;
+    s.active = ['pyromancer']; s.clears.bastion = 1;
     g.startRun('bastion'); GQ.G.onEnd = () => {}; const r = GQ.G.run;
     const fb = GQ.G.stats.abilities.find(a => a.burn && a.shape !== 'self'); res.ab = fb?.id;
     const sp = [[1,0],[0,1],[-1,0],[0,-1]].map(([dx,dy]) => ({ x: r.p.x + dx, y: r.p.y + dy })).find(t => g.walkable(t.x, t.y));

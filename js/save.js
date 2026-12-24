@@ -186,6 +186,9 @@ export function loadSave(n = slot) {
           log: (d.log || []).map(e => ({ ...e, floor: end(e.floor), from: start(e.from), ...(e.sum ? { sum: end(e.sum) } : {}) })) };
         const r = m.run?.delve; if (r) { const n = r.from + m.run.floor; r.from = (n % 10 ? start(n) : end(n)) - m.run.floor; r.was = end(r.was || 0); for (const p of r.prizes || []) p.n = end(p.n); }
       }
+      // The ability quests gave way to the Practical (2026-12-24). One that was finished still counts, and the rest just come off the list.
+      const LESSONED = { scholartest: 'starfall', ironwill: 'bloodlust', trialfire: 'firestorm', vigil: 'consecrate', wardentest: 'guardian_treant', uptrial: 'execute', oathtrial: 'divine', gravetrial: 'bonegolem', mindtrial: 'perfectrecall', longshot: 'hounds', wagon: 'lockin', blankspots: 'xmarks', nuisance: 'restofthem', bycatch: 'bigone', hotstreakq: 'hotstreak', twinstringq: 'twinstring', keystoneq: 'keystone', bumperq: 'bumper', companyq: 'company', kickhiveq: 'kickhive', finaleq: 'finale', alphaq: 'alpha', midnightq: 'midnight' };
+      for (const [id, a] of Object.entries(LESSONED)) if (m.quests?.[id]) { if ((m.quests[id] === 'ready' || m.quests[id] === 'done') && !m.qabilities.includes(a)) m.qabilities = [...m.qabilities, a]; delete m.quests[id]; }
       delete m.testTalents; // the old testing switch for a full pool of talent points; extra points spent are trimmed when the town loads
       // Quest items used to be kept in the save; one brought home means its quest is finished.
       if (s.qitems?.notebook && m.quests.scholar === 'active') m.quests = { ...m.quests, scholar: 'ready' };
@@ -219,6 +222,7 @@ export function loadSave(n = slot) {
 }
 
 export function writeSave(s) {
+  if (s.lent) return true; // a lesson's lent class (practical.js): never yours to keep
   try { localStorage.setItem(key(slot), JSON.stringify({ ...s, savedAt: Date.now() })); return true; }
   catch (e) { if (/quota/i.test(e?.name || '')) globalThis.GQ_SAVE_FAILED?.(e); return false; } // a full store says so (ui.js); no storage at all is quiet
 }

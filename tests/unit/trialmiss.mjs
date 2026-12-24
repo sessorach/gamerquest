@@ -5,7 +5,7 @@ for (const f of fs.readdirSync(R + 'data')) if (f.endsWith('.json')) D[f.slice(0
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 const g = await import(R + 'js/game.js'), sv = await import(R + 'js/save.js'), B = await import(R + 'js/buildings.js'), T = await import(R + 'js/town.js');
 const ok = (c, m) => { console.log(c ? 'ok' : 'FAIL', m); if (!c) process.exitCode = 1; };
-const Q = D.quests, boss = { bossName: 'the Mire Mother' };
+const Q = { ...D.quests, wardentest: { goal: { bossRooted: true } }, ironwill: { goal: { noPotions: true } } }, boss = { bossName: 'the Mire Mother' };
 ok(g.trialMiss({ ...boss, bossRooted: false }, Q.wardentest) === "the Mire Mother wasn't Rooted at the end", g.trialMiss(boss, Q.wardentest)); ok(!g.trialMiss({ ...boss, bossRooted: true }, Q.wardentest), 'Rooted counts');
 ok(g.trialMiss({ potionsUsed: 1 }, Q.ironwill) === 'you drank a potion' && !g.trialMiss({ potionsUsed: 0 }, Q.ironwill), 'Iron Will');
 const plain = ['type', 'dungeon'], known = Object.values(Q).filter(q => q.goal.type === 'clear'), bare = { bossAllies: 0, potionsUsed: 1, manaPotions: 1, lowHp: true, repeated: true, unmapped: true };

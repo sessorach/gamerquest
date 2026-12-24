@@ -85,6 +85,34 @@ Threads to pull on when it is:
   gives a blessing for the next run, a training dummy that grants class XP
   while you're away).
 
+## Recycling queue: the ability quests (2026-12-24)
+
+Each class's last ability comes from the Practical now (design/PRACTICAL.md), so these 23 are free to use for something else, like capstones, museum trophies or a harder set of jobs. The code that checks their conditions is still in the game.
+
+- **The Scholar's Test** (Mage, for Starfall): Clear the Underways as a Mage, and finish off the Fence with a spell.
+- **Iron Will** (Warrior, for Bloodlust): Clear Cinderdeep as a Warrior, without drinking a potion.
+- **Trial by Fire** (Pyromancer, for Firestorm): Clear the Ashen Bastion as a Pyromancer, and make sure the Ashen Marshal is Burning when it falls, or that a fire spell lands the killing blow.
+- **The Vigil** (Priest, for Consecrate): Clear Thornwick Grove as a Priest, without ever dropping below half Health.
+- **Roots and Teeth** (Druid, for Grove Guardian): Clear Sallow Fen as a Druid, with the Mire Mother Rooted when she falls.
+- **Up Close** (Rogue, for Execute): Clear Galecrown Spire as a Rogue, and be standing next to the Storm Warden when it falls.
+- **The Unbroken Oath** (Paladin, for Divine Shield): Clear Frostfang Pass as a Paladin, and be holding Guard when the White Stag falls.
+- **The Gathering** (Necromancer, for Bone Golem): Clear the Deepvault as a Necromancer, with at least three of your summons standing when the Patron's Keeper falls.
+- **Empty Vessel** (Esotericist, for Perfect Recall): Clear the Deepvault as an Esotericist, without drinking a Mana Potion.
+- **The Long Shot** (Ranger, for Call the Hounds): Clear the Deepvault as a Ranger, and be at least 3 tiles from the Patron's Keeper when it falls.
+- **On the Wagon** (Publican, for Lock-in): Clear Galecrown Spire as a Publican, without drinking a potion.
+- **Filling in the Blanks** (Cartographer, for X Marks the Spot): Clear Frostfang Pass as a Cartographer, and see at least nine tenths of every floor on the way down.
+- **Public Nuisance** (Goose Herder, for The Rest of Them): Clear the Deepvault as a Goose Herder, with your goose wasting at least 200 of their turns.
+- **The One That Didn't Get Away** (Angler, for The Big One): Clear Galecrown Spire as an Angler, dragging in at least 60 enemies on the way.
+- **Beginner's Luck** (Gambler, for Hot Streak): Clear the Deepvault as a Gambler, using at least 60 abilities on the house on the way.
+- **Trick Shots** (Hexbow, for Twin String): Clear the Deepvault as a Hexbow, with at least 80 hits from arrows that jumped.
+- **A Good Solid Wall** (Mason, for Keystone): Clear the Sallow Fen as a Mason, with your Guard taking at least 150 hits on the way.
+- **Outstanding in Their Field** (Fieldhand, for Bumper Crop): Clear Frostfang Pass as a Fieldhand, with at least 150 attacks wasted on your scarecrows.
+- **A Going Concern** (Paymaster, for The Whole Company): Clear the Deepvault as a Paymaster, having spent at least 600 coins on the way.
+- **Mind the Bees** (Beekeeper, for Kick the Hive): Clear Stormspire as a Beekeeper, with at least 300 stings on the way.
+- **A Set List** (Bard, for Grand Finale): Clear the Deepvault as a Bard, having started at least 80 songs on the way.
+- **New Friends** (Beastmaster, for Alpha): Clear Frostfang Pass as a Beastmaster, and tame at least 3 things on the way.
+- **On the Hour** (Clockmaker, for Midnight): Clear Frostfang Pass as a Clockmaker, with at least 120 turns to yourself on the way.
+
 ## Recycling queue: abilities and talents cut in the 5-slot trim (2026-12-11)
 
 The bar went to 5 slots, so each class kept 4 abilities plus its quest ability. These were cut for overlapping another ability. Their numbers are here so they can come back as talents, quest abilities, item powers or a new class.

@@ -32,7 +32,7 @@ let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 214748364
 const talentWorth = (t, bar, st) => Object.keys(t.per || {}).reduce((n, k) => { const [a, prop] = k.split('.'); return n + (prop ? (bar.includes(a) ? 2.1 : 0) : st.stat[k] ?? GOOD[k] ?? 0.9); }, 0);
 
 // Quest abilities count once you're past the level of the dungeon their quest is in.
-const mineBy = lvl => earned(d => D.dungeons[d].levels[1] <= lvl), can = lvl => { const q = mineBy(lvl); return a => (a.quest ? q.includes(a.id) : a.level <= lvl); };
+const mineBy = lvl => earned(lvl), can = lvl => { const q = mineBy(lvl); return a => (a.quest ? q.includes(a.id) : a.level <= lvl); };
 
 // A build for these three classes: a way of fighting one of them has attacks for, something to stay alive with, a summon if there is one, one or two attacks that recharge
 // next to one that doesn't, and whatever else.

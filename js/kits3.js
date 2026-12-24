@@ -6,6 +6,7 @@
 import { D } from './data.js';
 import { G, DIRS, log, emit, shot, ring, lunge, cheb, walkable, monAt, allyAt, allyHurt, heal, daze, root, wake, hurt, kill, updateFov, the, The, newAlly, avgWeapon } from './game.js';
 import { force } from './kits2.js';
+import { rnd } from './rng.js';
 
 const tal = () => G.stats.tal, st = () => G.stats;
 const inView = m => G.run.vis[m.y * G.run.map.w + m.x];
@@ -16,9 +17,9 @@ const share = n => Math.max(1, Math.round(st().maxHp * n));
 const taken = (x, y) => !walkable(x, y) || !!monAt(x, y) || !!allyAt(x, y) || (x === G.run.p.x && y === G.run.p.y);
 const beside = (t, r = 1) => { const l = []; for (let d = 1; d <= r; d++) for (let y = t.y - d; y <= t.y + d; y++) for (let x = t.x - d; x <= t.x + d; x++) if (cheb({ x, y }, t) === d && !taken(x, y)) l.push({ x, y }); return l; };
 const soften = (m, mult, who) => { if (!m.weak || m.weak.mult >= mult) m.weak = { mult, turns: Math.max(1, m.weak?.mult === mult ? m.weak.turns : 1), who }; };
-const tooBig = m => big(m) || m.act || m.role || G.run.arena;
+const tooBig = m => big(m) || m.act || m.role || (G.run.arena && !G.run.arena.lesson);
 // Would this one come home with you? Not a boss or an elite, and nobody in a boss act.
-export const tameable = m => !big(m) && !m.act && !m.role && !m.lead && !(G.run.arena && !G.run.arena.short);
+export const tameable = m => !big(m) && !m.act && !m.role && !m.lead && !(G.run.arena && !G.run.arena.short && !G.run.arena.lesson);
 // It'll listen once it's under half Health, or if one hit of yours would be the end of it anyway.
 export const listening = m => tameable(m) && (m.hp < m.def.hp / 2 || m.hp <= Math.max(avgWeapon(st()), st().spellAll));
 // By hand with Tame ready, your beast gives you two turns at anything that'd listen, so there's something left to bring home. It doesn't
@@ -113,7 +114,7 @@ function callBeast(where = G.run.p, hpPart = 1) {
     const hp = share(st().beast * b.hp); newAlly({ id: b.id, name: b.name, from: 'beast', x: t.x, y: t.y, hp: Math.max(1, Math.round(hp * hpPart)), max: hp, dmg: [1, 1], armor: st().armor * 0.5, turns: null, slow: false, quick: b.quick, range: b.range, bite: b.dmg }); }
 }
 // What a beast's bite is worth right now: about half one of yours, and better with more of a beast.
-export const biteOf = al => { const r = G.run, d = force() * st().beast * (al.bite || 1) * (r.alpha ? 2 : 1) * (tal().feral && al.hp < al.max / 2 ? 1 + tal().feral : 1); return Math.max(1, Math.round(d * (0.85 + 0.3 * Math.random()))); };
+export const biteOf = al => { const r = G.run, d = force() * st().beast * (al.bite || 1) * (r.alpha ? 2 : 1) * (tal().feral && al.hp < al.max / 2 ? 1 + tal().feral : 1); return Math.max(1, Math.round(d * (0.85 + 0.3 * rnd()))); };
 function beastTurn() {
   const r = G.run; if (!st().beast) return;
   for (const al of beasts()) { al.sweep = !!r.alpha; al.pull = r.heel ? 3 : 0; }

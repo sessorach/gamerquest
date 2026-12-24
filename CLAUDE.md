@@ -36,6 +36,8 @@ decision record; my habits go here.
   - The Showground (design/ARENA.md), short boss fights played by hand: `js/arena.js` the rules and each act's script (hooks called from `game.js`: actMarks, actTurn, actHurt...), words and
     numbers in `data/arena.json`, `js/ringview.js` how the ring is drawn, `js/arenaui.js` its pages, `tools/arena.mjs` bots that check whether the trick matters.
     `js/short.js` is the short versions (a dungeon as one packed floor, with three ringleaders), and `tools/short.mjs` has the ten builds play them.
+  - The Practical (design/PRACTICAL.md), three one-room puzzles per class that earn its last ability: `js/practical.js` the rules, looking ahead and undo, `js/practicalui.js` its pages and arrows, rooms in `data/practical.json`.
+    A lesson runs on a lent save (`s.lent`, never written) with no luck (`fairDice` in `js/rng.js`; anything random in a fight has to go through rng.js). After changing a class, run `node tools/practical.mjs <class>`.
   - The Delve (design/DELVE.md), the endless one down the old well: `js/delve.js` its floors, toughness, pay, ladder and list, `js/delveui.js` its pages, numbers in `data/delve.json`. `r.dungeonId` is 'delve' there and isn't in
     `D.dungeons`; `r.dungeon` is rebuilt each floor from the dungeon it copies (`r.delve.src`), and `depthOf(r)` is the floor and `levelAt(n)` its level (two floors to one). `tools/delve.mjs` says how deep the ten builds get, and with `pay`, how it compares to a dungeon.
   - `js/kits.js` is the three classes that needed more than an ability or two: the Cartographer's map (`r.charted`, and 2 in `r.seen` for ground that's drawn in but not looked at), the Publican's tab (`r.tab`) and the Goose Herder's goose (`r.goose`, and `goosed` on a monster).

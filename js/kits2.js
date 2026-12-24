@@ -5,7 +5,7 @@
 // and soaks (Mason), zones, scareT and strawHits (Fieldhand); on a monster, hooked (On the Hook has paid for it), landed (you've had a line in it) and mucky.
 import { G, DIRS, log, emit, shot, ring, beam, lunge, cheb, walkable, monAt, allyAt, heal, gainMana, daze, root, wake, strike, hurt, sprung, stepTo, updateFov, shotLine, the, The, avgWeapon, pileGuard, guardCap, guardOf, newAlly } from './game.js';
 import { KIT3 } from './kits3.js';
-const rnd = () => Math.random();
+import { rnd } from './rng.js';
 
 const tal = () => G.stats.tal;
 const at = (x, y) => y * G.run.map.w + x;
@@ -111,7 +111,7 @@ export function acted(a, gratis) {
     if (!r.streak) r.house = false; r.onHouse = (r.onHouse || 0) + 1; if (r.did) r.did.house = (r.did.house || 0) + 1;
     if (tal().sideBet) heal(Math.max(1, Math.round(G.stats.maxHp * tal().sideBet)), true, 'Side Bet');
   }
-  if (!r.luck?.length) { r.luck = Array.from({ length: G.stats.house }, (_, i) => i === 0); r.luck.sort(() => rnd() - 0.5); }
+  if (!r.luck?.length) { r.luck = Array.from({ length: G.stats.house }, (_, i) => i === 0); if (!r.arena?.lesson) r.luck.sort(() => rnd() - 0.5); }
   if (r.luck.pop() && !r.house) { r.house = true; emit(null, 'on the house', '#e06a8a'); }
 }
 
