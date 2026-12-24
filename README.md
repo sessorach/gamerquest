@@ -180,6 +180,7 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **All 24 classes played against each other,** 176 sets of three. The Paymaster was way out in front, so Small Change costs 6 coins now and armor stops some of it. The Priest, Bard, Hexbow and Necromancer each get a bit more out of their passive.
 - **The last five classes, which makes 24,** six each of engines, damage, resilient and utility.
   - **The Paymaster** (damage) pays for everything out of a purse instead of its mana. Throw change at people, hire some help, or pay an enemy to change sides. It never touches your own gold. Sabine teaches it, once she's seen your Mint.
   - **The Beekeeper** (resilient) has bees that sting whoever's nearest every turn, and you get the Health. Tansy Combe teaches it if you've got a beehive.

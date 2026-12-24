@@ -80,8 +80,8 @@
     "name": "Priest", "kind": "resilient",
     "color": "#f0e6a0",
     "perLevel": {"mana": 0.033089, "spell": 0.016548},
-    "passive": {"healing": 0.2},
-    "passiveText": "Your abilities heal 20% more.",
+    "passive": {"healing": 0.35},
+    "passiveText": "Your abilities heal 35% more.",
     "role": "Keeps you alive with heals, Guard, healing over time and a spirit that catches you when you fall. It has no damage of its own, so pair it with something that does. Spell power from any class makes its heals bigger.",
     "abilities": [
       {"id": "mend", "name": "Mend", "level": 1, "mana": 5, "cooldown": 0, "shape": "self", "heal": 8,
@@ -160,8 +160,8 @@
     "name": "Necromancer", "kind": "damage",
     "color": "#a0e0c0",
     "perLevel": {"spell": 0.027573, "mana": 0.027573},
-    "passive": {"gravecaller": 15},
-    "passiveText": "Enemies that die within 4 tiles of you leave a corpse for 15 turns, for your abilities to raise or blow up.",
+    "passive": {"gravecaller": 25},
+    "passiveText": "Enemies that die within 4 tiles of you leave a corpse for 25 turns, for your abilities to raise or blow up.",
     "role": "Turns every fight into a bigger one, on your side. Needs things to die first, so bring a class that kills them.",
     "abilities": [
       {"id": "raise", "name": "Raise Dead", "level": 1, "mana": 4, "cooldown": 0, "shape": "corpse", "range": 5, "summon": {"id": "skeleton", "name": "Skeleton", "turns": 20, "hp": 1.5, "dmg": 1, "taunt": 1, "max": 2},
@@ -337,8 +337,8 @@
   "hexbow": {
     "name": "Hexbow", "kind": "damage", "color": "#b58af0",
     "perLevel": {"damage": 0.02758, "spell": 0.02206, "crit": 0.0003},
-    "passive": {"hexbow": 0.2},
-    "passiveText": "Everything you do works off your weapon damage or your spell power, whichever's bigger, plus 20% of the other one. That goes for every class's attacks, and if it's your spell power, it counts as a spell.",
+    "passive": {"hexbow": 0.3},
+    "passiveText": "Everything you do works off your weapon damage or your spell power, whichever's bigger, plus 30% of the other one. That goes for every class's attacks, and if it's your spell power, it counts as a spell.",
     "town": true,
     "role": "A bow with something wrong with it. Swords do what your spells would, and spells do what your sword would, so nothing you've got is ever the wrong thing to be holding. Its shots jump from one enemy to the next. Ilse and Brenna teach it together, at the Guild Hall.",
     "abilities": [
@@ -402,8 +402,8 @@
     "town": true,
     "role": "Throws money at it. None of this costs any mana, so whoever else you've brought can have all of that, and it isn't your own gold either. Sabine teaches it at the Guild Hall, and she'll want receipts.",
     "abilities": [
-      {"id": "smallchange", "anim": "coin", "name": "Small Change", "level": 1, "mana": 0, "shape": "line", "coins": 4, "range": 5, "power": 1.2, "either": true, "ignoreArmor": true,
-        "desc": "Throw a handful at an enemy up to {range} tiles away for {pct}% of your weapon damage or your spell power, whichever's bigger. It ignores armor. {coins} coins."},
+      {"id": "smallchange", "anim": "coin", "name": "Small Change", "level": 1, "mana": 0, "shape": "line", "coins": 6, "range": 5, "power": 1.2, "either": true,
+        "desc": "Throw a handful at an enemy up to {range} tiles away for {pct}% of your weapon damage or your spell power, whichever's bigger. {coins} coins."},
       {"id": "hiredhand", "name": "Hired Hand", "level": 10, "mana": 0, "cooldown": 14, "shape": "self", "coins": 12, "summon": {"id": "thug", "name": "Hired Hand", "turns": 15, "hp": 4.5, "dmg": 1.5, "taunt": 2},
         "desc": "Somebody turns up to fight for you for {summon.turns} turns. Enemies within {summon.taunt} tiles go for them instead of you. {coins} coins."},
       {"id": "bribe", "name": "Bribe", "level": 25, "mana": 0, "cooldown": 12, "shape": "line", "kit": true, "coins": 15, "range": 5, "bribe": 12,
@@ -438,12 +438,12 @@
     "name": "Bard", "kind": "utility", "color": "#e08ad0",
     "perLevel": {"hp": 0.05, "mana": 0.01655, "damage": 0.01379, "spell": 0.01103},
     "passive": {"songs": 1},
-    "passiveText": "There's always a song on. You start out with the Marching Song, so you and anyone fighting for you hit 10% harder. Changing songs doesn't take a turn.",
+    "passiveText": "There's always a song on. You start out with the Marching Song, so you and anyone fighting for you hit 15% harder. Changing songs doesn't take a turn.",
     "town": true,
     "role": "Always has a song going, and knows which one the moment calls for. Everybody you bring along does a bit better for it, and starting a new song never takes a turn. Lark Penhallow teaches it at the Guild Hall, next to somebody who's trying to read.",
     "abilities": [
       {"id": "marching", "name": "Marching Song", "level": 1, "mana": 2, "cooldown": 6, "shape": "self", "kit": true, "song": true,
-        "desc": "Your next hit's a critical one. While it's playing, you and anyone fighting for you hit 10% harder. Doesn't take a turn."},
+        "desc": "Your next hit's a critical one. While it's playing, you and anyone fighting for you hit 15% harder. Doesn't take a turn."},
       {"id": "lullaby", "name": "Lullaby", "level": 10, "mana": 3, "cooldown": 9, "shape": "self", "kit": true, "song": true,
         "desc": "Dazes everything within 2 tiles for a turn. While it's playing, enemies within 4 tiles hit 15% softer. Doesn't take a turn."},
       {"id": "drinkingsong", "name": "Drinking Song", "level": 25, "mana": 3, "cooldown": 9, "shape": "self", "kit": true, "song": true, "drinkPct": 10,

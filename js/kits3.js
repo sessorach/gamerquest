@@ -147,7 +147,7 @@ const back = a => { const h = G.run.hist || []; return h[Math.max(0, h.length - 
 export const harder = m => (G.run.hazard ? hazardPct() : 0) + marchPct() + packed(m) + (tal().dazedPct && m.stun > 0 ? tal().dazedPct : 0) + (tal().slowPct && slowed(m) ? tal().slowPct : 0);
 export const allyHarder = () => 1 + (G.run.hazard ? hazardPct() : 0) + marchPct();
 const hazardPct = () => (st().abilities.find(a => a.id === 'hazardpay')?.hazardPct || 0) / 100;
-const marchPct = () => playing('marching') ? 0.1 + (tal().louder || 0) : 0;
+const marchPct = () => playing('marching') ? 0.15 + (tal().louder || 0) : 0;
 
 const TIMERS = ['hazard', 'jelly', 'kicked', 'finale', 'heel', 'alpha'];
 // After what you did and before they do anything.

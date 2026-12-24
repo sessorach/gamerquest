@@ -3753,9 +3753,9 @@
             "name": "Both Hands",
             "ranks": 1,
             "per": {
-              "hexbow": 0.3
+              "hexbow": 0.2
             },
-            "desc": "Capstone. You get half of the smaller one, instead of a fifth.",
+            "desc": "Capstone. You get half of the smaller one, instead of 30%.",
             "milestone": true
           }
         ]
@@ -4721,7 +4721,7 @@
             "per": {
               "louder": 0.05
             },
-            "desc": "Marching Song makes you all hit 15% harder, instead of 10%.",
+            "desc": "Marching Song makes you all hit 20% harder, instead of 15%.",
             "milestone": true
           }
         ],

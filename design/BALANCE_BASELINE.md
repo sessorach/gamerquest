@@ -1328,3 +1328,37 @@ Enemies walking straight at you made no difference to speak of (Angler builds 77
 | Bard | 78.1 | 77.4 | More Health, and Drinking Song heals 10% instead of 8% |
 | Beastmaster | 79.0 | 75.7 | Nothing |
 | Clockmaker | 76.9 | 75.9 | Every sixth turn instead of every eighth, and Spring Shot at 120% |
+
+**All 24 at once.** 176 sets of three, picked so that every class turns up 21 to 23 times and every pair at least once, eight builds tried for each. The number is how many levels deeper a class gets you than the average one, give or take 0.7 or so
+(0.5 at 100). Five classes changed, and only level 75 was played again afterwards, with new builds.
+
+| Class | 75, before | 75, after | 100, before | |
+|---|---|---|---|---|
+| Esotericist | +2.5 | +2.4 | +1.4 | |
+| Paymaster | +4.8 | +1.9 | +2.4 | Small Change costs 6 coins, up from 4, and doesn't ignore armor |
+| Gambler | +1.4 | +1.5 | +1.4 | |
+| Apothecary | +1.3 | +1.5 | +1.0 | |
+| Beekeeper | +1.6 | +1.4 | +0.6 | |
+| Warrior | +0.7 | +1.1 | +0.4 | |
+| Pyromancer | +0.5 | +0.9 | -0.7 | |
+| Rogue | +0.6 | +0.9 | 0.0 | |
+| Mage | +1.2 | +0.7 | +0.6 | |
+| Publican | -0.3 | +0.7 | -0.1 | |
+| Beastmaster | -0.1 | +0.3 | -0.1 | |
+| Ranger | +0.5 | +0.3 | -0.6 | |
+| Fieldhand | +0.5 | +0.2 | +0.2 | |
+| Mason | -0.5 | +0.1 | +0.4 | |
+| Clockmaker | +0.7 | -0.1 | +0.2 | |
+| Druid | -1.2 | -0.3 | -0.2 | |
+| Goose Herder | +0.6 | -0.4 | +1.9 | |
+| Hexbow | -2.4 | -0.9 | -1.0 | 30% of the other one, up from 20% |
+| Cartographer | -1.3 | -1.8 | -0.7 | |
+| Paladin | -1.7 | -1.8 | -0.7 | |
+| Angler | -1.6 | -2.0 | -1.7 | Nothing I tried on it made any difference |
+| Necromancer | -1.9 | -2.0 | -1.7 | Corpses last 25 turns, up from 15 |
+| Bard | -2.7 | -2.1 | -1.8 | The Marching Song's worth 15%, up from 10% |
+| Priest | -3.2 | -2.5 | -1.4 | Your abilities heal 35% more, up from 20% |
+
+By what's in the set: one engine, one resilient and one utility class did best at 75 (82.4), then one engine, one damage and one resilient (81.6). A damage, a resilient and a utility class with no engine got to 78.4, and two engines and a utility class to 77.4. At 100, before the changes, an engine with two utility classes (103.8, only 7 sets) and with one resilient and one utility (103.3) were in front.
+
+At 75 the bots only have the quest abilities from the Fen and earlier, so 18 of the 24 classes are playing with four.

@@ -3755,4 +3755,7 @@ He loves the goose. The other two he didn't miss when he swapped them out.
 - **Auto never tames anything.** Who comes home with you is up to you.
 - **Every sixth turn's yours.** It was every eighth, and nobody would've noticed. The count only moves in a fight and it's on screen, so you can save something for it.
 - **Rewind doesn't undo anything for the enemies.** You get your Health, mana and place back, and they stay how they are.
+- **Small Change was the new Iron Strike.** It did 40 to 90% of the damage in nearly every Paymaster build the bots liked: no mana, five tiles, either stat, and it went through armor. It costs 6 coins now and armor stops some of it, so there's a
+  reason to hire somebody, and Fallen Knights are a problem again. Found by playing all 24 classes mixed together instead of one batch at a time.
+- **The Priest, Bard, Hexbow and Necromancer each got a bit more out of their passive** after the same test. The best and the worst class are about five levels apart at 75, and four at 100.
 - **Where they're taught.** The Beekeeper after the Fen, the Clockmaker after the Spire, the Beastmaster after Frostfang, the Bard and the Paymaster after the Deepvault. Each teacher wants something from the town as well: a beehive, five gadgets, three pets, 35 dinners, a Mint.
