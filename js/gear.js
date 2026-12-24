@@ -38,7 +38,9 @@ export function stashUpgrades(s, test = null) {
 }
 // What selling everything at once leaves alone until you say otherwise: whatever might be better than what you've got on,
 // going by level or by what it adds up to (test, as above), and anything you had the smith make.
-export const holdBack = (s, test) => [...new Set([...stashUpgrades(s), ...stashUpgrades(s, test), ...s.stash.filter(it => it.made)])];
+export const holdBack = (s, test) => [...new Set([...stashUpgrades(s), ...stashUpgrades(s, test), ...s.stash.filter(it => it.made || forQuest(s, it) || it.hadOn && it.slot === 'weapon' && forQuest(s, s.equip.weapon))])];
+// A weapon a quest you're on needs in your hands. While it is in them, whatever you put down for it is worth keeping too.
+export const forQuest = (s, it) => !!it?.unique && Object.entries(D.quests).some(([id, q]) => q.goal.wielding === it.unique && s.quests?.[id] === 'active');
 export const slotsFor = it => it.slot === 'weapon' && !twoHanded(it) ? ['weapon', 'offhand'] : it.slot === 'ring' ? ['ring', 'ring2'] : [it.slot];
 // The weaker of your two rings (as rare counts first, then item level), or whichever finger's bare.
 export const weakRing = ({ ring, ring2 }) => !ring ? 'ring' : !ring2 || rarityRank(ring2) < rarityRank(ring) || (rarityRank(ring2) === rarityRank(ring) && (ring2.ilvl || 0) < (ring.ilvl || 0)) ? 'ring2' : 'ring';

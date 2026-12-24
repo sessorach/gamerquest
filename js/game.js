@@ -1307,7 +1307,7 @@ export function kill(m) {
     const u = m.def.unique;
     if (u && chance(r.delve ? D.delve.bossUnique : u.chance)) loot.push(makeUnique(u.id, Math.min(m.def.lvl + 2, r.delve ? gearTo(G.save) : Infinity) + (tal().ilvl || 0)));
     loot.forEach((g, i) => spots[i] && r.items.push({ x: spots[i][0], y: spots[i][1], gear: g }));
-    if (r.delve) delveLanding(r); else log(`A way home opens where ${the(m)} fell.`, 'big');
+    if (r.delve) delveLanding(r); else log(`A way home opens where ${the(m)} fell. It's cleared once you're through it.`, 'big');
   } else if (m.def.elite) {
     // An elite drops its stash around where it fell: gear and a fat pile of gold.
     const L = D.elites.loot, gp = D.items.goldPile;

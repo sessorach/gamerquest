@@ -14,4 +14,9 @@ s.stash = [shield, ring, junk]; while (s.stash.length < max + 1) s.stash.push(pi
 G.save = s; G.onEnd = () => {}; g.startRun('warren'); G.run.bag = []; g.endRun('escape');
 ok('down to what there is room for', s.stash.length === max, `${s.stash.length} of ${max}`);
 ok('the junk went', !s.stash.some(it => it.uid === junk.uid));
+// A quest's weapon, and what you put down to hold it, stay out of Sell all.
+{ const q = sv.newSave(), staff = gear.makeUnique('emberstaff', 20), maul = piece('weapon', 20); q.equip = { weapon: maul }; q.quests = {}; q.stash = [staff, piece('weapon', 1)];
+  const id = Object.keys(D.quests).find(k => D.quests[k].goal.wielding === 'emberstaff'), held = () => gear.holdBack(q);
+  ok('no quest, and the staff is like any other', !gear.forQuest(q, staff)); q.quests[id] = 'active'; ok('on the quest, it stays', gear.forQuest(q, staff) && held().includes(staff));
+  q.stash = [q.stash[1], ...gear.wear(q.equip, staff, 'weapon')]; ok('with it in your hands, the maul you put down stays too', held().includes(maul)); q.quests[id] = 'done'; ok('and not once the quest is over', !gear.forQuest(q, staff)); }
 ok('the shield you took off and the ring in your set stayed', [shield, ring].every(k => s.stash.some(it => it.uid === k.uid)));

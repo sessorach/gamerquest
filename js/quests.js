@@ -147,6 +147,9 @@ export function pickObjective(dungeonId, s) {
   return { ...o, got: false, done: false, have: 0, hasKey: false, met: kept ? o.met : false, reward: { xp: Math.round(base.xp * mul), gold: Math.round(base.gold * mul) } };
 }
 
+// What a found job's called on the board: whoever asked, or else the thing (or the monster) it's about.
+export const foundName = o => o.npc ? `The ${o.npc.name}` : o.item ? `The ${o.item}` : o.elite.replace(/^./, c => c.toUpperCase());
+
 // A found job in words, for the board and the objectives list.
 export function foundText(o) {
   const fl = `floor ${o.floor + 1}`, n = o.count > 1 ? `all ${o.count} ${o.item}s` : `the ${o.item}`;

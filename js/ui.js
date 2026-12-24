@@ -1,6 +1,6 @@
 // Screens, HUD, ability bar and input.
 import { D, an, loadData } from './data.js';
-import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, checkSupplyQuests, many } from './quests.js';
+import { boardQuests, accept, rewardText, refreshBounties, bountyReward, bountyText, bountyTask, questDungeon, foundText, foundName, checkSupplyQuests, many } from './quests.js';
 import { treeIds, tiersOf, tierOpen, tierGate, pointsTotal, spentIn, spentAll, canAdd, canRemove, addPoint, removePoint, resetTree, tidyTalents } from './talents.js';
 import { G, DIRS, gainsFrom, asSpell, computeStats, levelFor, xpFor, classList, startRun, move, wait, useAbility, affordable, onceLeft, costOf, isFresh, recentAbilities, autoAbilityPick, AUTO_CONDS, usePotion, monsterAt, summonLevel, summonMore, summonSpell,
   interact, xpFalloff, fallKeeps, abilityDesc, aimed, targetsFor, bowTargets, shootAt, spareOf, sellSpares, emit, equipFromBag, unequipToBag, saveRun, resumeRun, needsDir, handIn, cashIn, cashAll, handInTo, handInLine, folkName, dungeonOpen, hardOK, modesFor, modeOn, potionCap, chooseBoon, walkable, monAt, log, slotCount, barAbilities, BAR_SIZE, padBar, freeSlot, classXp, classLevel, classXpFor, avgWeapon } from './game.js';
@@ -48,7 +48,7 @@ import { available, atMax, canAfford, costText, countOf, defOf, has as hasBuildi
 import { smithIlvl, gamblePrice, gamble, enchantPrice, enchant } from './smith.js';
 import { traderOpen, cart, cartPrice, cartLeft, holdCart, buyCart, crateKinds, cratePrice, cratesLeft, buyCrate, commissionPrice, commissionKinds, commissionBonuses, commission, feastPrice, feastRuns, holdFeast, statueSize, nextStatue, buyStatue, carve, hasUp, buyUpstairs } from './gold.js';
 import { petsOf, speciesOf, capacity as petRoom, canFeed as petCanFeed, feed as petFeed, play as petPlay, groom as petGroom, release as petRelease, rename as petRename, petName, petColor, rareOf as petRare, messOf as petMess, muckOut as petMuck } from './pets.js';
-import { byKind, itemLines, affixLine, rarityColor, rarityRank, sellPrice, slotsFor, slotFor, stashUpgrades, holdBack, wellAbove, equipSlots, wear, handsNote, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
+import { byKind, itemLines, affixLine, rarityColor, rarityRank, sellPrice, slotsFor, slotFor, stashUpgrades, holdBack, forQuest, wellAbove, equipSlots, wear, handsNote, twoHanded, saveGearSet, equipGearSet, wornSet, setsWith, hasUpgrade, vaultSize, setLimit, toVault, fromVault, sortGear, SORTS, STAT_NAMES, statsOn, tidySets } from './gear.js';
 import { armorCut } from './scale.js';
 import { ridgeOf as rgOf, mapDef as rgMapDef, gridOf as rgGridOf, mapOpen as rgMapOpen, levelOpen as rgLevelOpen, whyShut as rgWhyShut, towerOpen as rgTowerOpen, owned as rgOwned, buyCost as rgBuyCost, buyTower as rgBuy, upCost as rgUpCost, gateOpen as rgGateOpen, gateText as rgGateText, upgrade as rgUpgrade, statsOf as rgStats, newFight as rgNewFight, limitOf as rgLimitOf, prevHeld as rgPrevHeld, mapBought as rgMapBought, canBuyMap as rgCanBuyMap, buyMap as rgBuyMap, livesOf as rgLivesOf, step as rgStep, settle as rgSettle, watchOn as rgWatchOn, watchPays as rgWatchPays, setPath as rgSetPath, towerPath as rgPath } from './ridge.js';
 import { eventDef, costOf as mayorCost, gainOf as mayorGain, canPay as mayorCanPay, thingsText, opinion as mayorOpinion, mood, townMood, decide as mayorDecide, perkValue, perkText, potionPrice, queueOf, deputyPick, whyNotDeputy, hireDeputy, toggleFriend, hasAddon, whyNotAddon, buyAddon, keepGold, reserveOf, targetOf, businessThings, setDeputy, thingName as mayorThing } from './mayor.js';
@@ -435,7 +435,9 @@ function oldGear(s) {
 }
 // A class slot opens with each of the first three dungeons you clear; say so while one's empty and a class could fill it.
 const emptySlot = s => { const c = s.active.length < slotCount(s) && s.unlocked.find(k => !s.active.includes(k)); return c ? `you have an empty class slot. Put the ${D.classes[c].name} in it at the training hall.` : ''; };
-const slotNote = s => { const t = s.active.length || slotCount(s) < 2 ? emptySlot(s) : "you've got no classes on. Pick some at the training hall."; return t ? `<p class="note small">${esc(t.replace(/^./, c => c.toUpperCase()))}</p>` : ''; };
+// A class with nothing on a full bar isn't doing much, and it's easy to miss.
+const offBar = s => { const c = s.active.find(id => leftOff(id)); return c ? `nothing of the ${D.classes[c].name}'s is on your ability bar, because it was full. You can swap ${leftOff(c).name} in at the training hall.` : ''; };
+const slotNote = s => { const t = s.active.length || slotCount(s) < 2 ? emptySlot(s) || offBar(s) : "you've got no classes on. Pick some at the training hall."; return t ? `<p class="note small">${esc(t.replace(/^./, c => c.toUpperCase()))}</p>` : ''; };
 // Nothing built in the fields yet, though you could: name something worth starting with.
 const firstBuild = s => { if (!canBuild() || !hasUpgrade(s, 'auto') || tobinCan(s) || s.buildings?.length) return ''; const id = ['sawmill', 'garden'].find(k => available(s).some(([b]) => b === k) && canAfford(s, k) && (k !== 'garden' || s.potions.health < 20));
   return id ? `you can afford ${an(D.buildings.buildings[id].name)} for your fields, ${id === 'sawmill' ? 'and Tobin will want its Planks later' : 'and it grows Health Potions while you\'re out'}. Press Build.` : ''; };
@@ -446,8 +448,15 @@ const folkJob = s => { const f = (G.town?.folk || []).find(f => f.gives && folkM
   const by = f.needs && D.town.carpenter.upgrades[f.needs]?.name.toLowerCase();
   return `${/^(Guard|Hooded|Grove|Wandering|Pilgrim)/.test(f.name) ? 'the ' : ''}${f.name} has a job for you in town${by ? `, by the ${by}` : ''}.`; };
 // Finished jobs pile up over a long Idle, and the board's '?' looks the same for one as for thirty.
-const jobPile = s => { const n = boardReady(s).length + (s.claims || []).length; return n >= PILE ? `hand in your ${n} finished jobs at the job board.` : ''; };
-const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && folkJob(s), !gateShut(s) && jobPile(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
+const jobPile = s => { if (!hasUpgrade(s, 'board')) return ''; const n = boardReady(s).length + (s.claims || []).length; return n >= PILE ? `hand in your ${n} finished jobs at the job board.` : ''; };
+// Once you can Idle, the next few of Tobin's jobs all want Planks, and a Sawmill takes a while to get going. A workshop with nothing in it is easy to miss as well.
+function sawNext(s) {
+  if (!hasUpgrade(s, 'idle') || hasUpgrade(s, 'repeat') || !available(s).some(([b]) => b === 'sawmill')) return '';
+  const saw = (s.buildings || []).filter(b => b.id === 'sawmill'), c = D.buildings.buildings.sawmill, inp = c.converts.in.timber;
+  if (!saw.length) return canAfford(s, 'sawmill') ? 'you can afford a Sawmill for your fields, and Tobin\'s next few jobs all want its Planks. Press Build.' : `save up for a Sawmill (${c.cost.timber} Timber and ${c.cost.ore} Ore). Tobin's next few jobs all want its Planks.`;
+  return (s.supplies.timber || 0) >= inp && !(s.supplies.planks >= D.town.carpenter.upgrades.repeat.cost.planks) && saw.every(b => (b.in?.timber || 0) < inp && !(b.out?.planks > 0)) ? 'your Sawmill\'s empty. Walk up to it in the fields and put some Timber in.' : '';
+}
+const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && !emptySlot(s) && offBar(s), !gateShut(s) && folkJob(s), !gateShut(s) && jobPile(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), sawNext(s) || firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return afterAll(s);
@@ -1198,7 +1207,7 @@ const pickUnder = (key, now, any, say, steps) => `<select data-under="${key}" ar
 // The gear stand has one plain sale: everything you haven't got equipped. It asks first, and the answer goes in the
 // line underneath, so nothing moves. Choosing what goes is the loot bucket's job.
 let armedAt = 0;
-const standSale = s => s.stash.filter(i => !i.made && !setsWith(s, i.uid).length); // what you had made and your gear sets stay
+const standSale = s => s.stash.filter(i => !i.made && !forQuest(s, i) && !setsWith(s, i.uid).length); // what you had made, your gear sets and a quest's weapon stay
 function standSaleHtml(better) {
   const s = G.save, list = standSale(s), n = list.length, gold = list.reduce((t, i) => t + sellPrice(i), 0), uniq = list.filter(i => i.rarity === 'unique').length;
   const might = sellArmed ? holdBack(s, gainsFrom(s)).filter(i => i.rarity !== 'unique' && list.includes(i)).length : 0;
@@ -1581,9 +1590,9 @@ function jobsHtml(d) {
   return `<p class="muted small">Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly.</p>
     ${card('Quick job', bs.find(b => b.kind === 'hunt'), "A new one goes up next time you're in town.")}
     ${card('Big job', bs.find(b => b.kind === 'clear'), s.clears?.[d] ? "A new one goes up next time you're in town." : `Clear ${D.dungeons[d].name.replace(/^The /, 'the ')} once and there'll be work clearing it again.`)}
-    <h4>Found inside</h4>${f ? `<div class="quest"><b>${esc(f.kind === 'return' ? `The ${f.npc.name}` : `The ${f.item}`)}</b>
+    <h4>Found inside</h4>${f ? `<div class="quest"><b>${esc(foundName(f))}</b>
       <p>${esc(foundText(f))}</p>
-      <p class="muted small">Reward: ${esc(rw(bountyReward({ dungeon: d, kind: 'objective' })))}</p></div>`
+      <p class="muted small">Reward: ${esc(rw(f.reward || bountyReward({ dungeon: d, kind: 'objective' })))}</p></div>`
       : '<p class="muted small">Nothing yet. Somebody down there usually needs a hand.</p>'}`;
 }
 
@@ -1826,11 +1835,19 @@ function hallActions(id) {
   if (!s.unlocked.includes(id)) { const q = unlockQuest(id);
     return `<div class="note small">Not yours yet. ${q ? `You'll get it from the quest "${esc(q.name)}".` : ''}</div>`; }
   const spent = cls => { const n = spentIn(s, cls); return n ? ` <span class="muted">(${n} point${n === 1 ? '' : 's'})</span>` : ''; };
-  if (s.active.includes(id)) return `<div class="row wrap"><button data-unslot="${esc(id)}">Take ${esc(c.name)} out</button>${spentIn(s, id) ? '<span class="muted small">Its talent points come back to you to spend again.</span>' : ''}</div>`;
+  if (s.active.includes(id)) return `<div class="row wrap"><button data-unslot="${esc(id)}">Take ${esc(c.name)} out</button>${spentIn(s, id) ? '<span class="muted small">Its talent points come back to you to spend again.</span>' : ''}</div>${leftOffHtml(id)}`;
   if (!open) return `<div class="note small">Your first slot opens after your first dungeon clear.</div>`;
   if (s.active.length < open) return `<div class="row"><button class="big" data-slotin="${esc(id)}">Put ${esc(c.name)} in slot ${s.active.length + 1}</button></div>`;
   return `<div class="row wrap"><span class="muted small">Your slots are full. Swap it in for</span>${s.active.map((a, i) =>
     `<button data-swap="${esc(id)}:${i}">${esc(D.classes[a].name)}${spent(a)}</button>`).join('')}</div>${s.active.some(a => spentIn(s, a)) ? '<p class="muted small">Whoever you take out, their talent points come back to you to spend again.</p>' : ''}`;
+}
+
+// A class that's in, with nothing of its own on a full bar (the bar was full when it came): offer its first ability a place.
+const leftOff = id => { const bar = abilities().filter(Boolean), own = G.stats.abilities.filter(a => a.cls === id && !a.locked); return own.length && bar.length >= BAR_SIZE && !bar.some(a => a.cls === id) ? own[0] : null; };
+function leftOffHtml(id) {
+  const own = leftOff(id); if (!own) return '';
+  return `<div class="note small">Your ability bar was full, so nothing of the ${esc(D.classes[id].name)}'s is on it. Put ${esc(own.name)} on in place of</div>
+    <div class="row wrap">${abilities().map((a, i) => `<button data-barin="${esc(own.id)}:${i}">${esc(a.name)}</button>`).join('')}</div>`;
 }
 
 function setSlots(active, added) {
@@ -2398,6 +2415,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.hfilter) { homeFilter = b.dataset.hfilter; sellArmed = false; renderPlace(); return; }
   if (b.dataset.slotin) { setSlots([...s.active, b.dataset.slotin], b.dataset.slotin); writeSave(s); refresh(''); return; }
   if (b.dataset.swap) { const [id, i] = b.dataset.swap.split(':'), a = [...s.active]; a[+i] = id; setSlots(a, id); writeSave(s); refresh(''); return; }
+  if (b.dataset.barin) { const [id, i] = b.dataset.barin.split(':'); barPlace(id, +i); return; }
   if (b.dataset.unslot) { setSlots(s.active.filter(id => id !== b.dataset.unslot)); writeSave(s); refresh(''); return; }
   if (b.dataset.bload) { const m = loadBuild(s.builds[+b.dataset.bload]); writeSave(s); refresh(esc(m)); return; }
   if (b.dataset.bdel) { const [gone] = s.builds.splice(+b.dataset.bdel, 1); writeSave(s); refresh(`Deleted ${esc(gone.name)}.`); return; }

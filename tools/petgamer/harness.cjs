@@ -253,7 +253,7 @@ if (a0 !== 'serve') {
           if (!idle && low && r.pack.health > 0) { r.acts = (r.acts || 0) + 1; g.usePotion('health'); drank++; continue; }
           if (!idle && foes && r.mana < G.stats.maxMana * 0.25 && r.pack.mana > 0) { r.acts = (r.acts || 0) + 1; g.usePotion('mana'); mana++; continue; }
           if (!idle && low && foes && !PT.warned) { PT.warned = 1; return `!You stop: Health is low (${r.hp} of ${G.stats.maxHp}), no Health Potions left, enemies in sight. "fight" again carries on.${found()}`; }
-          if (!low) PT.warned = 0;
+          if (!low && !foes) PT.warned = 0;
           const c = PT.a.autoChoice(o, ids, conds, idle);
           if (c.stop === 'boss') return `Idle stops here: the Patron is on this floor, and the first time you have to fight them yourself (by hand, or with "fight"). Floor ${r.floor + 1}, ${r.hp} of ${G.stats.maxHp} Health.`;
           if (c.stop === 'yours') return `Idle stops here and gives it back to you, as you asked it to ("Down the well" in the Menu): floor ${r.delve.from + r.floor}, ${r.hp} of ${G.stats.maxHp} Health. Play on with "fight" and "go", or "idle" carries on.`;

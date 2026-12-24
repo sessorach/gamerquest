@@ -53,7 +53,7 @@ function handLook() {
   out.push(`${r.dungeon.name}, floor ${(r.delve?.from ?? 1) + r.floor}`);
   const ruler = Array(x1 - x0 + 3).fill(' '); for (let x = Math.ceil(x0 / 5) * 5; x <= x1; x += 5) [...String(x)].forEach((c, i) => ruler[x - x0 + i] = c); out.push('    ' + ruler.join('').trimEnd());
   for (let y = y0; y <= y1; y++) { let s = String(y).padStart(2) + '  '; for (let x = x0; x <= x1; x++) { const o = seen.find(o => o.x === x && o.y === y), al = (r.allies || []).some(a => a.x === x && a.y === y);
-    s += r.p.x === x && r.p.y === y ? '@' : o ? (o.awake ? letters[o.def.name].toUpperCase() : letters[o.def.name]) : al ? '+' : !r.seen[at(x, y)] ? ' ' : r.stairs.x === x && r.stairs.y === y ? '>' : r.items.some(i => i.x === x && i.y === y) ? '*' : PT.g.walkable(x, y) ? '.' : '#'; } out.push(s.trimEnd()); }
+    s += r.p.x === x && r.p.y === y ? '@' : o ? (o.awake ? letters[o.def.name].toUpperCase() : letters[o.def.name]) : al ? '+' : !r.seen[at(x, y)] ? ' ' : r.stairs?.x === x && r.stairs.y === y ? '>' : r.items.some(i => i.x === x && i.y === y) ? '*' : PT.g.walkable(x, y) ? '.' : '#'; } out.push(s.trimEnd()); }
   out.push(`@ you at ${r.p.x},${r.p.y}. ${Object.entries(letters).map(([n, l]) => `${l} ${n}`).join(', ')}${k ? ". Small letters haven't noticed you, capitals are after you. " : ''}* something to pick up, > the stairs, blank is somewhere you haven't been.`);
   if (seen.length) out.push('In sight: ' + seen.sort((a, b) => far(a) - far(b)).slice(0, 12).map(o => `${o.def.name} at ${o.x},${o.y} (${Math.ceil(100 * o.hp / o.def.hp)}%${o.def.range ? ', shoots' : ''}${paw(o) ? ', PAW PRINT' : ''})`).join(', '));
   if (r.allies?.length) out.push(PT.company(r));

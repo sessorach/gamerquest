@@ -3799,3 +3799,9 @@ He loves the goose. The other two he didn't miss when he swapped them out.
 - **An area attack that'd only catch one lets a harder hit go first,** up close as well as at range. Arcane Blast was taking Holy Strike's turn.
 - **A full stash doesn't sell what you took off yourself.** At the end of a run Peg buys whatever's worth least once you're over 500 pieces. Biscuit put on a two-handed staff, his shield came off, and the next run sold it. Anything a gear set uses is safe too. What the valet swaps out can still go, or it'd fill up on a long idle.
 - **The two at the bottom.** The Goose Herder's Throw Goose costs 4 mana now, down from 5, which is worth about a level. The Priest stays as it is: bigger or cheaper heals don't get it any deeper, and it isn't meant to do damage. All 24 are within two and a half levels of average at level 75.
+
+## Eight fresh games, first sitting (2026-12-24)
+
+- **Nothing you've earned should sit there doing nothing without a word.** Five of eight put a new class in with a full ability bar and never noticed it had no abilities. It isn't swapped in for you, because a bar somebody's set up by hand is theirs, but it's said in three places and it's one press.
+- **The next bottleneck should be named before you hit it.** The Signal bell, Tactics board, Card den and Guild Hall all want Planks at about an hour and a half, and a Sawmill takes a few trips to pay off. The costs are the same. The Next: line just says so earlier.
+- **Gold per hour is about the same everywhere,** from Greyvein to the Hollow Gate (roughly 20,000 to 27,000 on Idle), while what things cost goes up four times over. So far that's only a pile of gold early on. Left alone until somebody shows what it breaks.
