@@ -35,6 +35,13 @@ This is the eighth sitting of the same game and the same save. First call: `note
 - If something's boring or you can't see what to do next, say exactly when.
 - `say` things as they happen, at least every three or four calls. If a moment deserves a picture, draw it at the end of your report.
 
-You've got CALLS calls and RUNS runs this time. Before they run out, `remember` your plan and what you were in the middle of, and add a `journal` entry.
+You've got CALLS calls and RUNS runs this time. Add a `journal` entry near the end.
+
+Before your calls run out, with three or four to spare, `remember` these four things. You'll start the next sitting in a new chat with only your save and your notes, so anything you don't write down is gone:
+
+1. **Where I am,** and what I was in the middle of.
+2. **What I'm doing next.**
+3. **What I've learned** that I'd want to know next time.
+4. **What I tried that didn't work,** so I don't try it again.
 
 Finish with a report in under 300 words: hours, level, classes, dungeons and falls; the longest you waited on one thing; anything that bunched up or dried up; the class you took out by hand and how it felt; what you tried to break that held; and your best broken thing with how to do it, or a plain "nothing this time".

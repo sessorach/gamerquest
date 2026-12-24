@@ -118,3 +118,7 @@ so a change that breaks old saves shows up.
   a reason to want Idle.
 - `wear`, `build`, `move` and `takedown` are shortcuts past the drag-and-drop screens.
 - He sees no pictures, so he can't comment on looks or layout.
+
+## The usual way to run a round
+
+A new agent for each sitting, two at a time, each with their save, `.claude/agents/pet-gamer.md` and their own notebook. They end on four notes (where I am, what's next, what I've learned, what didn't work), and the notebooks get tidied between rounds, down to about a page each. The reasons and the numbers are in the Biscuit repo's RUNNING.md, under "Keeping the cost down".
