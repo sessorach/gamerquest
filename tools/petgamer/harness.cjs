@@ -232,7 +232,7 @@ if (a0 !== 'serve') {
         if (!r || r.over) return '!You are not in a dungeon.'; if (!document.getElementById('modal').hidden) return '!A panel is open.';
         if (idle && !has('idle')) return `!You haven't unlocked Idle yet.${has('auto') ? ' (Auto is what "fight" does.)' : ''}`;
         const abs = g.barAbilities(s, G.stats).filter(Boolean), bar = abs.map(a => a.id);
-        const kind = PT.a.autoKind, hand = abs.filter(a => !PT.a.BY_HAND.has(a.shape)).sort((a, b) => kind(a) - kind(b)).map(a => a.id);
+        const kind = PT.a.autoKind, hand = abs.filter(a => !PT.a.byHand(a)).sort((a, b) => kind(a) - kind(b)).map(a => a.id);
         const byHand = Object.fromEntries(abs.map(a => [a.id, a.kit ? {} : [{ hp: 60 }, a.summon ? {} : { foes: 2 }, { mana: 50 }, {}, {}][Math.floor(kind(a))]]));
         const ids = !idle ? hand : has('autoab') && set.autoAb === 'on' ? PT.a.autoList(s, abs, G.stats.abilities).filter(x => bar.includes(x)) : null;
         const o = !idle ? {} : has('potrules') ? set : { delveStop: set.delveStop }, conds = idle && has('autocond') ? s.autoConds || {} : idle ? {} : byHand, start = r.floor, k0 = r.kills, bag0 = r.bag.length; let n = 0, drank = 0, mana = 0, bad = 0;
