@@ -184,10 +184,11 @@ full blow-by-blow is in the git history).
   - **Backstab** hits harder but takes two turns to come back. If it kills something, it's ready again right away.
   - **Execute** costs nothing if it kills, not even your turn.
   - **Taming's easier.** Anything one hit of yours would finish will listen, not just what's under half Health. Look for the paw print. When you're playing by hand, your beast holds off for two turns so you can get there first.
-  - **Loose Everything** does nearly twice as much.
+  - **Loose Everything** does nearly twice as much, and **Throw Goose** costs 4 mana, down from 5.
   - **Auto keeps Guardian Spirit** until you're hurt, and lets a harder hit go ahead of an area attack that'd only catch one enemy.
   - **The Esotericist's bar** has a small blue +2 on anything that'll give you mana back.
   - **Showground bosses knock down the Mason's wall** if they can't get round it. You used to be able to stand behind it all day.
+  - **A full stash never sells something you took off yourself,** or anything a gear set uses. Biscuit lost a shield that way.
   - **The end card tells you when you were never hurt enough to need a heal.** It was blaming your mana. The Showground counts as your last run, too.
 - **Biscuit went back for another look at the classes,** eight of him again. What changed because of it:
   - **Aimed Shot and Holy Strike** hit harder but take two turns to recharge, so everything else on your bar gets a go.

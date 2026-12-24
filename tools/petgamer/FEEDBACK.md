@@ -32,7 +32,7 @@ The ones waiting on a decision, so they don't get lost in the tables.
 
 ## All 24 classes, round three
 
-Five sessions (2026-12-24), to check round two: hunting for one-button builds, the pairs that felt alike, bosses by hand, and the first seven classes at 51. Three of them had to start over, because a rename in the game broke his Idle button. The last one was a look at what the others got changed. About 35 runs. Every remark is in
+Six sessions (2026-12-24), to check round two: hunting for one-button builds, the pairs that felt alike, bosses by hand, and the first seven classes at 51. Three of them had to start over, because a rename in the game broke his Idle button. The last one was a look at what the others got changed. About 45 runs. Every remark is in
 [playthroughs/all-24/round-three](playthroughs/all-24/round-three).
 
 | What he said | Verdict | What came of it |
@@ -51,6 +51,11 @@ Five sessions (2026-12-24), to check round two: hunting for one-button builds, t
 | The Forgemaster "stood against" the wall and never knocked it down | Fix, done | He was 37 levels under Biscuit, so he was chipping 3 Health off a 59 Health block. A boss gets through one in three swings at most now. |
 | Backstab, after: 10 to 17% of the damage. "Honestly I never noticed waiting for it" | Good | |
 | Cinderlash, a unique axe, did 17 to 21% of the damage, and 79% when he had no mana | Watch | A fifth is about right for the weapon you've built around. The 79% was two floors with an empty tank. |
+| Taming, after: a dozen paw prints on Frostfang's first floor, the rat hung back, and Tame worked first press. The wolf did 25 to 50% of the damage | Good | |
+| The Forgemaster, after: "He came through! Hiding is not a career any more." | Good | |
+| His shield disappeared. A two-handed staff pushed it off, then Peg bought it because his stash was full | Bug, fixed | A full stash never sells anything you took off yourself, or anything a gear set uses. |
+| Hardly anything's alive and under 40% Health, so Execute never comes up against ordinary enemies | Watch | It's for elites and bosses. The bots do as well with it as with anything else in the slot. |
+| "Frostfang Pass" couldn't be found, twenty times | Bug, fixed | His play tool, not the game. It didn't split `map` off from the action before it. |
 | Aimed Shot did 31% and Holy Strike 28%. "A real team; nothing did everything" | Good | What round two was for. |
 | Mason and Paladin, Druid and Beastmaster, Ranger and Hexbow: "They feel nothing alike." He could tell every pair apart | Good | |
 | "The biggest, dearest things on the bar really did get used." Angler, Goose Herder and Druid to 225 | Good | |

@@ -4,7 +4,7 @@ import { D, An, an } from './data.js';
 import { rint, pick, chance, weighted } from './rng.js';
 import { makeFloor, makeForest, makeCaves, makeGlades, makeMarsh, makeSewers, makeFortress, makeTower, makeVoid, fov, WALL, BUSH, FLOOR, WATER } from './map.js';
 import { writeSave } from './save.js';
-import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, handsNote, twoHanded, hasUpgrade, sellPrice, betterThanEquipped, rarityRank } from './gear.js';
+import { makeItem, makeUnique, unarmedDamage, slotsFor, wear, setsWith, handsNote, twoHanded, hasUpgrade, sellPrice, betterThanEquipped, rarityRank } from './gear.js';
 import { farmTick, runChores, clerk } from './farm.js';
 import { ridgeTick } from './ridge.js';
 import { strayFor, adopt, petTick } from './pets.js';
@@ -2621,10 +2621,10 @@ export function endRun(kind) {
   for (const b of s.bounties || []) b.progress += r.hunt[b.uid] || 0;
   s.bounties = (s.bounties || []).filter(b => !(b.progress >= b.count || (b.taken && b.kind === 'clear' && kind === 'victory' && b.dungeon === r.dungeonId)));
   r.townLines.push(...clerk(s, { isOpen: dungeonOpen, cashAll, refresh: refreshBounties }));
-  // A full stash: Peg buys whatever's worth least (never a unique, or something you had made) to make room.
+  // A full stash: Peg buys whatever's worth least to make room. Never a unique, something you had made, something you took off yourself, or part of a set.
   const over = s.stash.length - (D.tuning.stashMax || Infinity);
   if (over > 0) {
-    const cheap = s.stash.filter(it => it.rarity !== 'unique' && !it.made).sort((a, b) => sellPrice(a) - sellPrice(b)).slice(0, over), ids = new Set(cheap.map(it => it.uid));
+    const cheap = s.stash.filter(it => it.rarity !== 'unique' && !it.made && !it.hadOn && !setsWith(s, it.uid).length).sort((a, b) => sellPrice(a) - sellPrice(b)).slice(0, over), ids = new Set(cheap.map(it => it.uid));
     const gold = cheap.reduce((a, it) => a + sellPrice(it), 0);
     s.stash = s.stash.filter(it => !ids.has(it.uid)); s.gold += gold;
     r.townLines.push(`There's room for ${D.tuning.stashMax} pieces in your stash, so Peg bought the ${cheap.length} worth least for ${gold.toLocaleString('en')} gold.`);

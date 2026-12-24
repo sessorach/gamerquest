@@ -1,0 +1,8 @@
+- (call 6, run 1, level 91, Frostfang Pass, floor 1) Twelve frost wolves, all with paw prints, and the rat politely stepping back. Frostfang at last!
+- (call 7, run 1, level 91, Frostfang Pass, floor 1) Tame worked first press from three tiles off, and the wolf got straight to work on its old friends. That was great.
+- (call 9, run 2, level 91, in town) The wolf did a quarter of the damage down to floor 170, five floors past where the rat got me. Better company.
+- (call 17, run 3, level 91, The Delve, floor 141) Floor 141 rats and bats die to one stab, so there is nobody left at under 40 percent to Execute. Going somewhere tougher.
+- (call 30, run 4, level 91, The old well) To leave anybody alive under 40 percent I am putting on a 3 to 5 damage staff. Silly, but here we go.
+- (call 39, run 5, level 91, The Delve, floor 141) Found a Slag Golem, big enough to survive my silly stick. It is also big enough to hit me for 13.
+- (call 40, run 5, level 91, The Delve, floor 141) I overshot: a crit finished the golem before I pressed Execute, so my free one still has not happened by hand.
+- (call 44, run 6, level 91, The Forgemaster's Floor) He came through! Knocked a block out and marched right round to say hello with the hammer up. Hiding is not a career any more.

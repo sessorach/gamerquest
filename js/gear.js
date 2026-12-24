@@ -60,6 +60,7 @@ export function wear(equip, it, slot) {
   if (equip[slot]) off.push(equip[slot]);
   if (slot === 'weapon' && twoHanded(it) && equip.offhand) { off.push(equip.offhand); delete equip.offhand; }
   if (slot === 'offhand' && twoHanded(equip.weapon)) { off.push(equip.weapon); delete equip.weapon; }
+  for (const o of off) o.hadOn = 1; // so a full stash never sells it (finish)
   equip[slot] = it;
   return off;
 }

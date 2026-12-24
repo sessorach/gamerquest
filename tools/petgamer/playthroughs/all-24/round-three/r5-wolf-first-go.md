@@ -1,0 +1,5 @@
+- (call 15, run 0, level 91, Dungeons) The Set out button for Frostfang Pass, number 11 at the bottom of the dungeon list, says No such button when I press it, and enter Frostfang Pass says no dungeon is called that
+- (call 31, run 1, level 91, Dungeons) Could not get into Frostfang Pass at all: its Set out button is at the bottom of the list and never presses, so I am trying the old well for my wolf
+- (call 33, run 2, level 91, The Delve, floor 81) The paw print shows and my rat hangs back with a message saying so, lovely
+- (call 35, run 2, level 91, The Delve, floor 81) walk on just answers walk <x,y> and does nothing, so I am typing coordinates
+- (call 38, run 2, level 91, The Delve, floor 81) walk 15,22 also just prints walk <x,y>, so hand play is stuck for me. Sending the rat down on idle

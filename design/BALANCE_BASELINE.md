@@ -1434,3 +1434,50 @@ At 75 the bots only have the quest abilities from the Fen and earlier, so 17 of 
 | Recollection building up to 3, bars picked again (22 sets) | 83.1 | 83.2 |
 
 A trim that looks like two levels on the same bars can come to nothing once the bots pick new ones. That happened with the Esotericist's damage, so the last two rows let them.
+
+**And after round three** (2026-12-24, level 75, the same 176 sets, before Execute got its free kill). The average's about the same (80.4, now 80.5), and the best and worst are 4.5 levels apart. Everybody's within two and a half levels of average, both times. Anything that moved less than a level or so is luck.
+
+| Class | Round two | Now | Both, averaged | What changed |
+|---|---|---|---|---|
+| Beekeeper | +1.7 | +2.2 | +2.0 |  |
+| Paymaster | +2.0 | +2.1 | +2.0 |  |
+| Mage | +1.4 | +2.0 | +1.7 |  |
+| Esotericist | +1.5 | +1.8 | +1.6 |  |
+| Gambler | +1.9 | +1.0 | +1.4 |  |
+| Publican | +0.9 | +1.0 | +0.9 |  |
+| Pyromancer | +0.9 | +1.0 | +0.9 |  |
+| Fieldhand | +0.1 | +0.5 | +0.3 |  |
+| Apothecary | +0.4 | +0.4 | +0.4 |  |
+| Clockmaker | +0.5 | +0.3 | +0.4 |  |
+| Rogue | -0.2 | +0.1 | -0.1 | Backstab at 200%, 2 turns to recharge |
+| Cartographer | -0.5 | -0.1 | -0.3 |  |
+| Warrior | +0.3 | -0.2 | +0.0 |  |
+| Hexbow | -0.4 | -0.4 | -0.4 |  |
+| Beastmaster | -1.0 | -0.5 | -0.8 | Weak things can be tamed at full Health (bots don't tame) |
+| Paladin | -1.6 | -0.5 | -1.1 |  |
+| Mason | -0.8 | -0.6 | -0.7 |  |
+| Necromancer | -1.0 | -0.6 | -0.8 |  |
+| Druid | -0.6 | -1.1 | -0.9 |  |
+| Ranger | -0.1 | -1.1 | -0.6 | Loose Everything does 25% a point of mana |
+| Angler | -1.0 | -1.4 | -1.2 |  |
+| Bard | -1.8 | -1.6 | -1.7 |  |
+| Priest | -1.9 | -2.2 | -2.0 | Auto keeps Guardian Spirit for under 60% Health |
+| Goose Herder | -0.7 | -2.3 | -1.5 |  |
+
+About a third of the Goose Herder's drop is one set. With the Druid and the Rogue it picked a bar without Backstab and came up 11 levels short of last time. The same 23 sets averaged 78.4 in this round and 80.8 when they were run again with nothing changed for the class, so most of it was luck.
+
+**What was tried for the two at the bottom** (every set with that class, bars picked again):
+
+| Change | Average depth |
+|---|---|
+| Priest, as it is (22 sets) | 78.2 |
+| Heals 50% more, up from 35% | 78.2 |
+| Mend costs 3 | 78.2 |
+| Heals 45% more, and Blessing costs 3 | 78.2 |
+| Goose Herder, as it is (23 sets) | 80.8 |
+| Throw Goose does 250% | 81.9 |
+| **Throw Goose costs 4, from 5.** This one went in | 81.8 |
+| Throw Goose costs 4 and Honk costs 2 | 81.7 |
+| Execute that's free if it kills (10 Rogue builds at level 82) | 85.5, from 85.1. Without Execute at all, 85.1 |
+
+More healing doesn't get the Priest any deeper. My guess is that those sets run out of damage, not Health, and the Priest having no damage of its own is the point of it. It's two levels behind in eighty, so it stays as it is.

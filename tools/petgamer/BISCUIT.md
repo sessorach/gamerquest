@@ -111,7 +111,7 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - The ▲ goes by my build now, so trust it.
 - At the smith, Order one made beats Take a chance. Ask for Health.
 - A two-hander and a shield push each other off. Check my slots after a swap.
-- A full stash is worth thousands. Sell it before I go looking for gold.
+- A full stash is worth thousands. Sell it before I go looking for gold. When it's full, Peg buys what's worth least, but not anything I took off myself.
 - Two better pieces of gear turned the Vault from a coin flip into ten clears in a row. Check my gear before calling anything a grind.
 - Item level isn't everything. A level 74 piece with no Health on it made me worse.
 
@@ -183,6 +183,14 @@ He's drawn most of these: [first game](scrapbook/game-1-moments.md), [second gam
 What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
+
+### Trial: wolf2, level 91
+
+Brought a frost wolf home from Frostfang on the first press, while the rat stepped politely aside. Wore a silly stick to leave something alive for Execute and still finished a golem by accident. The Forgemaster came through my wall, and I was oddly pleased.
+
+### Trial: wolf, level 91
+
+A paw print over a skeleton, and my rat politely hanging back for it, was the moment I liked. No frost wolf though: the Frostfang button would not press. The rat on idle still reached floor 165, so I owe it an apology.
 
 ### Trial: r4-last-look, level 92
 
