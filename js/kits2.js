@@ -156,7 +156,7 @@ export function misses(m, noun) {
 }
 // Your Guard took some of it. Returns how much Guard that costs.
 export function soaked(m, soak, shot) {
-  const r = G.run, cost = r.buttress ? Math.ceil(soak / 2) : soak; r.soaks = (r.soaks || 0) + 1;
+  const r = G.run, cost = soak; r.soaks = (r.soaks || 0) + 1;
   if (tal().rough && !shot) r.roughed = [m, Math.round(soak * tal().rough)]; // paid once the hit's over
   if (tal().masonry && cost >= r.ward && !(r.turn - (r.fellT ?? -99) < 8)) {
     r.fellT = r.turn; const l = near(1); if (l.length) { ring(r.p, 1, '#c8906a'); log('Your wall comes down on them.', 'good'); for (const o of l) daze(o, tal().masonry); }
@@ -175,7 +175,7 @@ export function saved() {
 
 // ---- each turn, and each floor ----
 
-const TIMERS = ['lucky', 'streak', 'twin', 'buttress', 'keystone'];
+const TIMERS = ['lucky', 'streak', 'twin', 'keystone'];
 // After what you did and before they do anything.
 export function myTurn() {
   const r = G.run; if (r.over) return;
@@ -259,16 +259,29 @@ export function pokes() { const r = G.run, l = r.poke; r.poke = null; for (const
 // use: does it, or says why not and returns false. auto: whether Auto wants it now ({ dir } to say who or where).
 
 const wall = () => G.run.ward;
+// The Mason's Buttress: blocks that stand on the floor. They're summons that don't do anything, so whatever wants past has to knock one down.
+export const blocks = () => (G.run.allies || []).filter(al => al.block);
+function blocksUp(a) {
+  const r = G.run, foe = seen().sort((m, n) => cheb(m, r.p) - cheb(n, r.p))[0]; if (!foe) return 0;
+  const far = t => (t.x - foe.x) ** 2 + (t.y - foe.y) ** 2, spots = DIRS.map(([dx, dy]) => ({ x: r.p.x + dx, y: r.p.y + dy })).filter(t => !taken(t.x, t.y)).sort((p, q) => far(p) - far(q)).slice(0, a.blocks);
+  const hp = Math.max(1, Math.round(G.stats.maxHp * a.blockPct / 100)); r.allies = (r.allies || []).filter(al => !al.block);
+  for (const t of spots) newAlly({ id: 'wallblock', name: 'Buttress', from: 'buttress', x: t.x, y: t.y, hp, max: hp, dmg: [0, 0], armor: G.stats.armor, turns: a.blockTurns, still: true, block: true, pull: 0 });
+  return spots.length;
+}
+// Whether there's a block between these two, so an arrow won't get there.
+export const walled = (from, to) => { const l = blocks(); return l.length > 0 && shotLine(from.x, from.y, to.x, to.y).some(([x, y]) => l.some(b => b.x === x && b.y === y)); };
 export const KIT = {
   bones: { use: roll, auto: () => seen().length > 0 && {} },
   cutlosses: { use: a => { const n = owedBack(a); if (!n) { log("You haven't lost anything lately."); return false; } heal(n, true, a.id); log('You take some of it back.', 'good'); return true; }, auto: a => { const n = owedBack(a); return n >= G.stats.maxHp * 0.15 && G.stats.maxHp - G.run.hp >= n * 0.8 && {}; } },
   hotstreak: { use: a => { G.run.streak = { turns: a.streak + 1 }; emit(null, 'hot streak', '#e06a8a'); log("You can't lose.", 'good'); return true; }, auto: () => (seen().some(big) || seen().length >= 4) && {} },
   twinstring: { use: a => { G.run.twin = { turns: a.twin + 1 }; emit(null, 'twin string', '#b58af0'); log('You string it twice.', 'good'); return true; }, auto: () => (seen().some(big) || seen().length >= 4) && {} },
   mortar: { use: a => { if (G.run.ward >= guardCap()) { log("There's no room for any more."); return false; } pileGuard(G.stats.maxHp * a.mortar / 100); log('You slap on some more wall.', 'good'); return true; }, auto: a => near(3).length > 0 && wall() + guardOf(G.stats.maxHp * a.mortar / 100) * 0.7 <= guardCap() && {} },
-  buttress: { use: a => { G.run.buttress = { turns: a.buttress + 1 }; emit(null, 'buttress', '#c8906a'); log('That should hold.', 'good'); return true; }, auto: () => near(1).length > 0 && (near(1).length >= 2 || near(1).some(big)) && wall() >= G.stats.maxHp * 0.1 && {} },
-  bringdown: { use: (a, o) => { const r = G.run, l = r.monsters.filter(m => inView(m) && cheb(m, r.p) <= a.radius), n = Math.round(r.ward * a.downPct / 100); if (!n) { log("There's no wall to knock over."); return false; } if (!l.length) { log("There's nobody under it."); return false; }
-    r.ward = 0; ring(r.p, a.radius, '#c8906a'); log('Down it comes.', 'good'); for (const m of l) strike(m, 0, [n, n], { ability: true, mult: o.fx.mult }); return true; },
-    auto: a => { const l = near(a.radius), n = wall() * a.downPct / 100; return wall() >= G.stats.maxHp * 0.2 && G.run.hp > G.stats.maxHp * 0.5 && (l.length >= 3 || l.some(m => m.hp <= n && m.hp > avg())) && {}; } },
+  buttress: { use: a => { const n = blocksUp(a); if (!n) { log("There's nowhere to put it."); return false; } emit(null, 'buttress', '#c8906a'); log('Let them get through that.', 'good'); return true; },
+    // Before they get to you, while there's still room for it.
+    auto: () => { const l = seen().filter(m => m.awake && cheb(m, G.run.p) <= 5); return !blocks().length && (l.length >= 2 || l.some(big)) && near(1).length <= 2 && {}; } },
+  bringdown: { use: (a, o) => { const r = G.run, up = blocks(), l = r.monsters.filter(m => inView(m) && (cheb(m, r.p) <= a.radius || up.some(b => cheb(m, b) <= 1))), n = Math.round(r.ward * a.downPct / 100); if (!n) { log("There's no wall to knock over."); return false; } if (!l.length) { log("There's nobody under it."); return false; }
+    r.ward = 0; ring(r.p, a.radius, '#c8906a'); for (const b of up) ring(b, 1, '#c8906a'); r.allies = (r.allies || []).filter(al => !al.block); log('Down it comes.', 'good'); for (const m of l) strike(m, 0, [n, n], { ability: true, mult: o.fx.mult }); return true; },
+    auto: a => { const up = blocks(), l = seen().filter(m => cheb(m, G.run.p) <= a.radius || up.some(b => cheb(m, b) <= 1)), n = wall() * a.downPct / 100; return wall() >= G.stats.maxHp * 0.2 && G.run.hp > G.stats.maxHp * 0.5 && (l.length >= 3 || l.some(m => m.hp <= n && m.hp > avg())) && {}; } },
   keystone: { use: a => { const r = G.run; r.ward = Math.max(r.ward, guardCap()); r.keystone = { turns: a.keystone + 1 }; emit(null, `guard ${r.ward}`, '#bfe0ff'); log("That's the last one in. It's a proper wall now.", 'good'); return true; }, auto: () => near(1).length > 0 && wall() < guardCap() / 2 && (G.run.hp < G.stats.maxHp * 0.7 || near(2).some(big)) && {} },
   pitchfork: { use: (a, o) => { const r = G.run, m = monAt(r.p.x + o.dx, r.p.y + o.dy); if (!m) { log('Nothing there.'); return false; } const n = monAt(m.x + o.dx, m.y + o.dy); lunge(r.p, m);
     for (const t of [n, m]) if (t && r.monsters.includes(t)) { strike(t, a.power, a.damage, o.fx); if (r.monsters.includes(t)) push(t, 1); } return true; }, auto: (a, o) => { const at1 = o.beside(a); at1.sort((p, q) => !!monAt(q.m.x + q.d[0], q.m.y + q.d[1]) - !!monAt(p.m.x + p.d[0], p.m.y + p.d[1])); return at1[0] && { dir: at1[0].d }; } },

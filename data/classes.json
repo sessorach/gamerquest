@@ -30,7 +30,7 @@
         "desc": "Every enemy you can see within {radius} tiles hits 30% softer for {weaken.turns} turns." },
       {"id": "charge", "name": "Charge", "level": 25, "mana": 4, "cooldown": 5, "shape": "charge", "range": 5, "power": 1.5, "stun": 1,
         "desc": "Run at the first enemy in a line, up to {range} tiles away, and hit it for {pct}% weapon damage. It's stunned for {stun} {stun:turn}." },
-      {"id": "cleave", "name": "Cleave", "level": 40, "mana": 5, "cooldown": 3, "shape": "around", "power": 1.2, "manaPer": 1,
+      {"id": "cleave", "name": "Cleave", "level": 40, "mana": 3, "cooldown": 3, "shape": "around", "power": 1.2, "manaPer": 1,
         "desc": "Hit every enemy next to you for {pct}% weapon damage, and get {manaPer} mana back for each one." },
       {"id": "bloodlust", "name": "Bloodlust", "level": 20, "quest": true, "mana": 6, "cooldown": 12, "shape": "self", "bloodlust": {"turns": 6, "heal": 2, "mana": 1},
         "desc": "For 6 turns, every hit you land heals {bloodlust.heal} Health and gives you 1 mana." }
@@ -46,13 +46,13 @@
     "abilities": [
       {"id": "firebolt", "anim": "fire", "name": "Firebolt", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 6, "damage": [3, 5], "burn": {"dmg": 2, "turns": 3},
         "desc": "Hit an enemy up to {range} tiles away and set it Burning for {burn.dmg} damage a turn over {burn.turns} turns." },
-      {"id": "fireball", "anim": "fire", "name": "Fireball", "level": 10, "mana": 8, "cooldown": 3, "shape": "ball", "range": 6, "radius": 1, "damage": [4, 7], "burn": {"dmg": 2, "turns": 3}, "spellTimes": 1.5,
+      {"id": "fireball", "anim": "fire", "name": "Fireball", "level": 10, "mana": 6, "cooldown": 3, "shape": "ball", "range": 6, "radius": 1, "damage": [4, 7], "burn": {"dmg": 2, "turns": 3}, "spellTimes": 1.5,
         "desc": "Goes off on an enemy up to {range} tiles away. Everything in the {size}x{size} blast gets hit and starts Burning. Your spell power counts half as much again." },
       {"id": "wildfire", "name": "Wildfire", "level": 25, "mana": 6, "cooldown": 6, "shape": "wildfire", "flare": 2, "spread": {"dmg": 2, "turns": 3},
         "desc": "Every Burning enemy you can see takes twice its remaining Burn damage at once, and then the fire jumps to whatever's standing next to it, Burning for {spread.dmg} a turn." },
-      {"id": "flashfire", "anim": "fire", "name": "Flashfire", "level": 40, "mana": 8, "cooldown": 8, "shape": "nova", "radius": 2, "damage": [5, 8], "burn": {"dmg": 3, "turns": 3}, "spellTimes": 1.5,
+      {"id": "flashfire", "anim": "fire", "name": "Flashfire", "level": 40, "mana": 6, "cooldown": 8, "shape": "nova", "radius": 2, "damage": [5, 8], "burn": {"dmg": 3, "turns": 3}, "spellTimes": 1.5,
         "desc": "Fire bursts out of you. Every enemy you can see within {radius} tiles takes a hit and starts Burning for {burn.dmg} a turn over {burn.turns} turns. Your spell power counts half as much again." },
-      {"id": "firestorm", "anim": "fire", "name": "Firestorm", "level": 20, "quest": true, "mana": 14, "cooldown": 12, "shape": "ball", "range": 6, "radius": 2, "damage": [6, 10], "burn": {"dmg": 3, "turns": 3}, "spellTimes": 2,
+      {"id": "firestorm", "anim": "fire", "name": "Firestorm", "level": 20, "quest": true, "mana": 10, "cooldown": 12, "shape": "ball", "range": 6, "radius": 2, "damage": [6, 10], "burn": {"dmg": 3, "turns": 3}, "spellTimes": 2,
         "desc": "Set a {size}x{size} area alight. Everything in it takes heavy damage and starts Burning. Your spell power counts double." }
     ]
   },
@@ -66,13 +66,13 @@
     "abilities": [
       {"id": "missile", "anim": "magic", "name": "Magic Missile", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 7, "damage": [4, 6],
         "desc": "Hit an enemy up to {range} tiles away." },
-      {"id": "arcaneblast", "anim": "magic", "name": "Arcane Blast", "level": 10, "mana": 7, "cooldown": 2, "shape": "ball", "range": 6, "radius": 1, "damage": [5, 8],
+      {"id": "arcaneblast", "anim": "magic", "name": "Arcane Blast", "level": 10, "mana": 6, "cooldown": 2, "shape": "ball", "range": 6, "radius": 1, "damage": [5, 8],
         "desc": "Goes off on an enemy up to {range} tiles away and hits everything in a {size}x{size} area." },
       {"id": "blink", "name": "Blink", "level": 25, "mana": 4, "cooldown": 8, "shape": "blink", "range": 4,
         "desc": "Teleport up to {range} tiles in a straight line, past enemies, to the farthest open tile." },
       {"id": "manashield", "name": "Mana Shield", "anim": "magic", "level": 40, "mana": 3, "cooldown": 0, "shape": "self", "toggle": "mshield", "shield": 2,
         "desc": "Raise a shield that takes hits on your mana before your Health, 1 mana for every {shield} damage, once any Guard is gone. It stays up until you use it again or your mana runs out." },
-      {"id": "starfall", "anim": "magic", "name": "Starfall", "level": 20, "quest": true, "mana": 14, "cooldown": 12, "shape": "sight", "damage": [4, 6], "spellTimes": 2,
+      {"id": "starfall", "anim": "magic", "name": "Starfall", "level": 20, "quest": true, "mana": 10, "cooldown": 12, "shape": "sight", "damage": [4, 6], "spellTimes": 2,
         "desc": "Hit every enemy you can see, all at once. Your spell power counts double." }
     ]
   },
@@ -132,7 +132,7 @@
         "desc": "Mark an enemy up to {range} tiles away for {mark.turns} turns. It takes {mark.pct}% more damage from you, and if it dies while marked, Cutthroat counts it wherever it is." },
       {"id": "spree", "name": "Killing Spree", "level": 40, "mana": 6, "cooldown": 20, "shape": "self", "spree": {"turns": 8, "pct": 20},
         "desc": "For {spree.turns} turns, you hit {spree.pct}% harder, Cutthroat counts every kill wherever it happens, and each kill brings Shadowstep back." },
-      {"id": "execute", "name": "Execute", "level": 20, "quest": true, "mana": 4, "cooldown": 0, "shape": "melee", "power": 3, "execute": 40,
+      {"id": "execute", "name": "Execute", "level": 20, "quest": true, "mana": 3, "cooldown": 0, "shape": "melee", "power": 4, "execute": 40,
         "desc": "Finish off an adjacent enemy below {execute}% Health, for {pct}% weapon damage. If it dies, you get the mana back." }
     ]
   },
@@ -144,13 +144,13 @@
     "passiveText": "Healing past your full Health becomes Guard, up to a quarter of your max Health.",
     "role": "Stands in the fight and doesn't fall over. Every hit it lands adds to its Guard, and heals that would go to waste turn into Guard too. It works with anything, and best next to a healer.",
     "abilities": [
-      {"id": "holystrike", "name": "Holy Strike", "level": 1, "mana": 2, "cooldown": 0, "shape": "melee", "power": 1.2, "pile": 0.5,
+      {"id": "holystrike", "name": "Holy Strike", "level": 1, "mana": 2, "cooldown": 2, "shape": "melee", "power": 1.8, "pile": 0.5,
         "desc": "Hit an adjacent enemy for {pct}% weapon damage and add half the damage to your Guard, which takes hits before your Health does. It piles up as far as Overflow goes." },
       {"id": "layonhands", "name": "Lay on Hands", "level": 10, "mana": 6, "cooldown": 15, "shape": "self", "healPct": 40, "heal": 0,
         "desc": "Heal {heal} Health ({healPct}% of your max Health), plus your spell power." },
       {"id": "shieldslam", "name": "Shield Slam", "level": 25, "mana": 4, "cooldown": 6, "shape": "melee", "power": 1, "slam": 50, "stun": 1,
         "desc": "Spend {slam}% of your Guard to hit an adjacent enemy for {pct}% weapon damage plus the Guard you spent. It's stunned for {stun} {stun:turn}." },
-      {"id": "wrath", "anim": "holy", "name": "Holy Wrath", "level": 40, "mana": 7, "cooldown": 10, "shape": "nova", "radius": 2, "damage": [6, 10], "healPer": 2, "spellTimes": 1.5,
+      {"id": "wrath", "anim": "holy", "name": "Holy Wrath", "level": 40, "mana": 6, "cooldown": 10, "shape": "nova", "radius": 2, "damage": [6, 10], "healPer": 2, "spellTimes": 1.5,
         "desc": "Holy light hits every enemy you can see within {radius} tiles, and heals you {healPer} for each one. Your spell power counts half as much again." },
       {"id": "divine", "name": "Divine Shield", "level": 20, "quest": true, "mana": 6, "cooldown": 40, "shape": "self", "divine": {"turns": 3},
         "desc": "For {divine.turns} turns, nothing can hurt you." }
@@ -179,18 +179,18 @@
   "esotericist": {
     "name": "Esotericist", "kind": "engine",
     "color": "#e888c8",
-    "perLevel": {"spell": 0.0221, "mana": 0.027573},
+    "perLevel": {"spell": 0.016, "mana": 0.027573},
     "passive": {"freshMind": 2},
-    "passiveText": "Fresh Mind gives you 2 mana for using an ability that isn't one of the last 2 you used. Abilities that cost nothing don't count.",
+    "passiveText": "Fresh Mind gives you 2 mana for using an ability that isn't one of the last 3 you used. Abilities that cost nothing don't count.",
     "role": "Makes mana out of variety. Every ability you haven't used lately pays you back, so it wants a full bar and a different button every turn.",
     "abilities": [
       {"id": "recollection", "anim": "magic", "name": "Recollection", "level": 1, "mana": 3, "cooldown": 0, "shape": "line", "range": 6, "damage": [2, 4], "recall": {"max": 6},
         "desc": "Hit an enemy up to {range} tiles away. It does 1 more damage for every turn since you last used it, up to {recall.max} more." },
       {"id": "reprise", "name": "Reprise", "level": 10, "mana": 4, "cooldown": 8, "shape": "self", "reprise": 1,
         "desc": "Your next ability costs no mana and doesn't go on cooldown." },
-      {"id": "litany", "anim": "magic", "name": "Litany", "level": 25, "mana": 6, "cooldown": 4, "shape": "line", "range": 6, "damage": [3, 4], "litany": 0, "memory": 3,
+      {"id": "litany", "anim": "magic", "name": "Litany", "level": 25, "mana": 6, "cooldown": 5, "shape": "line", "range": 6, "damage": [3, 4], "litany": 0, "memory": 3,
         "desc": "Hit an enemy up to {range} tiles away once for each different ability among the last {memory} you used." },
-      {"id": "rite", "name": "Forgotten Rite", "level": 40, "mana": 10, "cooldown": 12, "shape": "sight", "damage": [3, 5], "rite": {"max": 10}, "spellTimes": 1.5,
+      {"id": "rite", "name": "Forgotten Rite", "level": 40, "mana": 8, "cooldown": 12, "shape": "sight", "damage": [3, 5], "rite": {"max": 10}, "spellTimes": 1.5,
         "desc": "Hit every enemy you can see. It does 1 more damage for each different ability you've used on this floor, up to {rite.max} more. Your spell power counts half as much again." },
       {"id": "perfectrecall", "name": "Perfect Recall", "level": 20, "quest": true, "mana": 4, "cooldown": 30, "shape": "self", "perfect": {"turns": 8},
         "desc": "For {perfect.turns} turns, every ability you use counts as fresh. Doesn't take a turn." }
@@ -204,7 +204,7 @@
     "passiveText": "Anything 3 or more tiles away takes 15% more damage from you, and does 30% less to you.",
     "role": "Kills things before they reach you, with aimed shots, traps and a jump back when they get close. Likes a bow, and a class that can take the hits that get through anyway.",
     "abilities": [
-      {"id": "aimed", "anim": "arrow", "name": "Aimed Shot", "level": 1, "mana": 2, "cooldown": 0, "shape": "line", "range": 6, "power": 1.8, "ignoreArmor": true,
+      {"id": "aimed", "anim": "arrow", "name": "Aimed Shot", "level": 1, "mana": 2, "cooldown": 2, "shape": "line", "range": 6, "power": 2.2, "ignoreArmor": true,
         "desc": "Shoot an enemy up to {range} tiles away for {pct}% weapon damage. It finds the gaps in armor, so armor doesn't help them." },
       {"id": "snare", "name": "Snare Trap", "level": 10, "mana": 3, "cooldown": 3, "shape": "self", "power": 1, "trap": {"root": 3, "max": 3},
         "desc": "Set a trap on your tile. The first enemy to step on it takes {pct}% weapon damage and is Rooted for {trap.root} turns. You can have {trap.max} out at once." },
@@ -228,7 +228,7 @@
         "desc": "Heal {regen.amount} Health a turn for {regen.turns} turns. Your spell power adds to the total, spread over those turns."},
       {"id": "fieldbrew", "name": "Field Brew", "level": 10, "mana": 6, "cooldown": 0, "floorOnce": true, "fallow": 1, "shape": "self", "brew": 1,
         "desc": "Every other floor, brew {brew} Health {brew:Potion} from what's lying around. It goes in your pack."},
-      {"id": "acid", "anim": "poison", "name": "Acid Flask", "level": 25, "mana": 6, "cooldown": 3, "shape": "ball", "range": 5, "radius": 1, "damage": [4, 6],
+      {"id": "acid", "anim": "poison", "name": "Acid Flask", "level": 25, "mana": 5, "cooldown": 3, "shape": "ball", "range": 5, "radius": 1, "damage": [4, 6],
         "desc": "Smashes on an enemy up to {range} tiles away. Everything in the {size}x{size} splash gets hit."},
       {"id": "panacea", "name": "Panacea", "level": 40, "mana": 8, "cooldown": 20, "shape": "self", "healPct": 30, "heal": 0, "manaPct": 15,
         "desc": "Heal {heal} Health ({healPct}% of your max Health), plus your spell power, and get back {manaPct}% of your max mana."}
@@ -262,7 +262,7 @@
     "town": true,
     "role": "Turns big hits into small ones you've got time to heal. It looks after your summons too, and it can clear the tab by making somebody else pay it. Hilde teaches it at the Guild Hall.",
     "abilities": [
-      {"id": "rounds", "name": "A Round", "level": 1, "mana": 5, "cooldown": 4, "shape": "self", "healPct": 10, "heal": 0, "allHeal": true, "easeTab": 25,
+      {"id": "rounds", "name": "A Round", "level": 1, "mana": 4, "cooldown": 4, "shape": "self", "healPct": 10, "heal": 0, "allHeal": true, "easeTab": 25,
         "desc": "Heal {heal} Health ({healPct}% of your max Health), plus your spell power, and knock {easeTab}% off the tab. Every summon you've got is healed for the same."},
       {"id": "stewpot", "name": "Stew Pot", "level": 10, "mana": 5, "cooldown": 15, "shape": "self", "pot": {"pct": 3, "turns": 8, "radius": 2},
         "desc": "Put a pot down where you stand for {pot.turns} turns. You and your summons heal {pot.pct}% of your max Health a turn within {pot.radius} tiles of it, plus an eighth of your spell power."},
@@ -310,7 +310,7 @@
         "desc": "Everything you can see comes {chum} tiles closer, whether it wants to or not. Not bosses."},
       {"id": "gaff", "name": "Gaff", "level": 40, "mana": 5, "cooldown": 5, "shape": "melee", "power": 2, "either": true, "landed": 1.5,
         "desc": "Hit an adjacent enemy for {pct}% of your weapon damage or your spell power, whichever's bigger. It's half as much again if you've hooked it, or if it's Rooted."},
-      {"id": "bigone", "anim": "gnash", "name": "The Big One", "level": 20, "quest": true, "mana": 10, "cooldown": 30, "shape": "nova", "radius": 2, "power": 3, "either": true,
+      {"id": "bigone", "anim": "gnash", "name": "The Big One", "level": 20, "quest": true, "mana": 8, "cooldown": 30, "shape": "nova", "radius": 2, "power": 3, "either": true,
         "desc": "Old Gnasher comes up through the floor, bites everything within {radius} tiles of you for {pct}% of your weapon damage or your spell power, whichever's bigger, and goes home."}
     ]
   },
@@ -342,13 +342,13 @@
     "town": true,
     "role": "A bow with something wrong with it. Swords do what your spells would, and spells do what your sword would, so nothing you've got is ever the wrong thing to be holding. Its shots jump from one enemy to the next. Ilse and Brenna teach it together, at the Guild Hall.",
     "abilities": [
-      {"id": "sparkarrow", "anim": "spark", "name": "Spark Arrow", "level": 1, "mana": 3, "cooldown": 2, "shape": "line", "range": 6, "power": 1.3, "jump": 1, "jumpRange": 3, "jumpPct": 0.5,
-        "desc": "Shoot an enemy up to {range} tiles away for {pct}% of your weapon damage. It jumps on to {jump} more near it, for half as much."},
+      {"id": "sparkarrow", "anim": "spark", "name": "Spark Arrow", "level": 1, "mana": 3, "cooldown": 2, "shape": "line", "range": 6, "power": 1.3, "jump": 2, "jumpRange": 3, "jumpPct": 0.67,
+        "desc": "Shoot an enemy up to {range} tiles away for {pct}% of your weapon damage. It jumps on to {jump} more near it, a third weaker each time."},
       {"id": "pinrune", "anim": "spark", "name": "Pinning Rune", "level": 10, "mana": 5, "cooldown": 8, "shape": "line", "range": 6, "power": 0.6, "root": 3, "burn": {"dmg": 4, "turns": 4},
         "desc": "Pin an enemy up to {range} tiles away: {pct}% of your weapon damage, Rooted for {root} turns, and Burning."},
-      {"id": "ricochet", "anim": "spark", "name": "Ricochet", "level": 25, "mana": 7, "cooldown": 5, "shape": "line", "range": 6, "power": 1.2, "jump": 3, "jumpRange": 4, "jumpPct": 0.8,
+      {"id": "ricochet", "anim": "spark", "name": "Ricochet", "level": 25, "mana": 5, "cooldown": 5, "shape": "line", "range": 6, "power": 1.2, "jump": 3, "jumpRange": 4, "jumpPct": 0.8,
         "desc": "Shoot an enemy up to {range} tiles away for {pct}% of your weapon damage. It bounces off into up to {jump} more, a fifth weaker each time."},
-      {"id": "looseall", "anim": "spark", "name": "Loose Everything", "level": 40, "mana": 10, "cooldown": 12, "shape": "line", "range": 8, "power": 1, "all": 40, "perMana": 14,
+      {"id": "looseall", "anim": "spark", "name": "Loose Everything", "level": 40, "mana": 8, "cooldown": 12, "shape": "line", "range": 8, "power": 1, "all": 40, "perMana": 14,
         "desc": "Put all your mana into one shot, up to {all} of it. An enemy up to {range} tiles away takes {perMana}% of your weapon damage for every point."},
       {"id": "twinstring", "name": "Twin String", "level": 20, "quest": true, "mana": 10, "cooldown": 30, "shape": "self", "kit": true, "twin": 5,
         "desc": "For {twin} turns, everything you hit gets hit again for half."}
@@ -366,10 +366,10 @@
         "desc": "Throw a brick at an enemy up to {range} tiles away for {pct}% of your weapon damage or your spell power, whichever's bigger, plus {brickPct}% of your Guard. You keep the Guard."},
       {"id": "mortar", "name": "Mortar", "level": 10, "mana": 4, "cooldown": 6, "shape": "self", "kit": true, "mortar": 15,
         "desc": "Slap on Guard worth {mortar}% of your max Health, on top of what's there."},
-      {"id": "buttress", "name": "Buttress", "level": 25, "mana": 5, "cooldown": 15, "shape": "self", "kit": true, "buttress": 5,
-        "desc": "For {buttress} turns, a hit only knocks down half as much of your Guard."},
+      {"id": "buttress", "name": "Buttress", "level": 25, "mana": 5, "cooldown": 15, "shape": "self", "kit": true, "blocks": 3, "blockPct": 25, "blockTurns": 15,
+        "desc": "Put up {blocks} blocks of real wall between you and whoever's closest. Enemies have to knock them down or go around, and arrows don't get through. Each takes {blockPct}% of your max Health to break, and they're gone after {blockTurns} turns."},
       {"id": "bringdown", "name": "Bring the House Down", "level": 40, "mana": 6, "cooldown": 10, "shape": "nova", "kit": true, "radius": 2, "downPct": 200,
-        "desc": "Knock the whole wall over. You lose your Guard, and everything within {radius} tiles of you takes {downPct}% of it."},
+        "desc": "Knock the whole wall over. You lose your Guard, and everything within {radius} tiles of you takes {downPct}% of it. If a Buttress is up it comes down too, on everything next to it."},
       {"id": "keystone", "name": "Keystone", "level": 20, "quest": true, "mana": 8, "cooldown": 40, "shape": "self", "kit": true, "keystone": 8,
         "desc": "Your wall's finished: as much Guard as you can have, right now. For {keystone} turns it can pile up twice as high."}
     ]
@@ -428,22 +428,22 @@
         "desc": "Heal {honeyPct}% of your max Health a turn, for {honey} turns."},
       {"id": "swarm", "name": "Swarm", "level": 25, "mana": 5, "cooldown": 6, "shape": "line", "kit": true, "range": 6, "swarm": 5, "swarmPct": 50,
         "desc": "Set the bees on an enemy up to {range} tiles away. For {swarm} turns it takes {swarmPct}% of your weapon damage or your spell power a turn, whichever's bigger, and you heal for 1% of your max Health each time. If it drops, they find somebody else."},
-      {"id": "royaljelly", "name": "Royal Jelly", "level": 40, "mana": 7, "cooldown": 14, "shape": "self", "kit": true, "jellyPct": 20, "jelly": 6,
+      {"id": "royaljelly", "name": "Royal Jelly", "level": 40, "mana": 5, "cooldown": 14, "shape": "self", "kit": true, "jellyPct": 20, "jelly": 6,
         "desc": "Heal {jellyPct}% of your max Health, and your bees sting twice as hard for {jelly} turns."},
-      {"id": "kickhive", "name": "Kick the Hive", "level": 20, "quest": true, "mana": 10, "cooldown": 40, "shape": "self", "kit": true, "kicked": 6,
+      {"id": "kickhive", "name": "Kick the Hive", "level": 20, "quest": true, "mana": 7, "cooldown": 40, "shape": "self", "kit": true, "kicked": 6,
         "desc": "For {kicked} turns, the bees sting everything in range instead of whoever's nearest. You get the Health back for every one of them."}
     ]
   },
   "bard": {
     "name": "Bard", "kind": "utility", "color": "#e08ad0",
-    "perLevel": {"hp": 0.05, "mana": 0.01655, "damage": 0.031, "spell": 0.0248},
+    "perLevel": {"hp": 0.05, "mana": 0.01655, "damage": 0.035, "spell": 0.028},
     "passive": {"songs": 1},
-    "passiveText": "There's always a song on. You start out with the Marching Song, so you and anyone fighting for you hit 25% harder. Changing songs doesn't take a turn.",
+    "passiveText": "There's always a song on. You start out with the Marching Song, so you and anyone fighting for you hit 30% harder. Changing songs doesn't take a turn.",
     "town": true,
     "role": "Always has a song going, and knows which one the moment calls for. Everybody you bring along does a bit better for it, and starting a new song never takes a turn. Lark Penhallow teaches it at the Guild Hall, next to somebody who's trying to read.",
     "abilities": [
-      {"id": "marching", "name": "Marching Song", "level": 1, "mana": 2, "cooldown": 6, "shape": "self", "kit": true, "song": true,
-        "desc": "Your next hit's a critical one. While it's playing, you and anyone fighting for you hit 25% harder. Doesn't take a turn."},
+      {"id": "marching", "name": "Marching Song", "level": 1, "mana": 2, "cooldown": 6, "shape": "self", "kit": true, "song": true, "march": 0.3,
+        "desc": "Your next hit's a critical one. While it's playing, you and anyone fighting for you hit 30% harder. Doesn't take a turn."},
       {"id": "lullaby", "name": "Lullaby", "level": 10, "mana": 2, "cooldown": 9, "shape": "self", "kit": true, "song": true,
         "desc": "Dazes everything within 2 tiles for a turn. While it's playing, enemies within 4 tiles hit 20% softer. Doesn't take a turn."},
       {"id": "drinkingsong", "name": "Drinking Song", "level": 25, "mana": 2, "cooldown": 9, "shape": "self", "kit": true, "song": true, "drinkPct": 10,
@@ -458,7 +458,7 @@
     "name": "Beastmaster", "kind": "utility", "color": "#b0864a",
     "perLevel": {"hp": 0.05515, "mana": 0.01379, "damage": 0.02482, "spell": 0.01103},
     "passive": {"beast": 0.5},
-    "passiveText": "A wolf comes with you. It's got half your max Health, it hits about half as hard as you do, and if it goes down, it limps back 12 turns later.",
+    "passiveText": "A rat comes with you, until you Tame something better. Whatever you've got has half your max Health and hits about half as hard as you do, and if it goes down, it limps back 12 turns later.",
     "town": true,
     "role": "You and your beast, and it can be nearly anything. Tame something new and it stays with you from one trip to the next. Your own gear makes it stronger. Rusk teaches it, at the Guild Hall, or just outside it if the dog's not allowed in.",
     "abilities": [

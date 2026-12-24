@@ -1,0 +1,14 @@
+- (call 12, run 0, level 100, Auto abilities) Sort it for me is one press and it put Cleave on Would hit 2+, or a boss - nice. Mend says Always though, which reads odd next to the advice to set a Health limit.
+- (call 16, run 1, level 100, in town) Warrior trip from 181: fell on 203 to a Hollow Seer. Payback did 55 percent, Cleave 20 - one button plus a helper. War Cry got its 28 percent softer credit, I like that line.
+- (call 23, run 1, level 100, Training hall) Sort it for me put Holy Strike BELOW Magic Missile, which is always ready and free of cooldown, so my only quick heal would never get a turn. The panel warns about exactly that. I moved it up by hand.
+- (call 24, run 2, level 100, in town) Starfall trip reached 205, died to the Patron. Arcane Blast 31, Missile 20, Starfall 19 - the big button was third, no single button did it all. Lay on Hands and Starfall both felt like events though.
+- (call 27, run 3, level 100, in town) Cheap Mage: floor 214 against 205 for Starfall. Arcane Blast 36, Missile 26. The big spell lost, though it was one go each.
+- (call 28, run 3, level 100, Training hall) Mana Shield on Auto ate 260 of 5,733 damage, 5 percent, because Paladin Guard gets hit first. On a Guard team it is nearly a wasted slot.
+- (call 35, run 4, level 100, Training hall) Firestorm Pyro: floor 215, but Firebolt still did 38 percent to Firestorm 18. Wildfire got 2 percent - Auto only fires it at 2 plus and it barely matters.
+- (call 38, run 5, level 100, Training hall) Cheap Pyro: floor 225 vs 215 for Firestorm. Firebolt 49 percent, so one button nearly did it all. Cheap won both times, Mage and Pyro
+- (call 43, run 5, level 100, Training hall) Sort it for me put Holy Strike above Execute and Backstab for a Rogue. If Holy Strike is always ready they never get a turn. I moved Execute up.
+- (call 45, run 6, level 100, in town) Rogue: 206. Holy Strike did 66 percent - the Paladin did the Rogue's job. Execute only 3 percent. Trying again without Holy Strike.
+- (call 47, run 7, level 100, Training hall) Without Holy Strike the Rogue went 215 not 206. But Backstab did 86 percent and Execute 2. Execute is 300 percent for 4 mana under 40 Health; Backstab on a dazed enemy is 380 percent for 1. I found no build that wants it.
+- (call 55, run 8, level 100, Training hall) Hounds are great and Auto DOES use them: 62 percent of all hits went to dogs, only 8 percent damage. The end card says Also used: Call the Hounds 119 times on a 30 turn cooldown, which I cannot believe.
+- (call 56, run 9, level 100, Training hall) Ranger without Hounds: 225, with Hounds 215. Aimed Shot 52 and Volley 33. With Hounds up they took hits I was not really in danger from.
+- (call 59, run 10, level 100, Training hall) Warrior, Mage, Priest: 210. Arcane Blast 33, my stick 30, Payback 18 - a proper team effort, and the nicest end card of the lot.

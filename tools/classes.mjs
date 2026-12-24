@@ -13,7 +13,7 @@ import { idleRun } from './idlerun.mjs';
 import * as g from '../js/game.js';
 import { D } from '../js/data.js';
 import { levelAt } from '../js/delve.js';
-import { autoList, autoSort, BY_HAND } from '../js/auto.js';
+import { autoList, autoSort, byHand } from '../js/auto.js';
 const CLASSES = Object.keys(D.classes).filter(c => c !== 'adventurer'), [, , what, file, x3, x4] = process.argv;
 const abs = Object.fromEntries(Object.entries(D.classes).flatMap(([c, k]) => k.abilities.map(a => [a.id, { ...a, cls: c }])));
 
@@ -37,7 +37,7 @@ const mineBy = lvl => earned(d => D.dungeons[d].levels[1] <= lvl), can = lvl => 
 // A build for these three classes: a way of fighting one of them has attacks for, something to stay alive with, a summon if there is one, one or two attacks that recharge
 // next to one that doesn't, and whatever else.
 function draw(classes, lvl) {
-  const mine = Object.values(abs).filter(a => classes.includes(a.cls) && !BY_HAND.has(a.shape) && !a.toggle && can(lvl)(a)), ways = Object.keys(STYLE).filter(k => mine.some(a => a.damage || a.power ? STYLE[k].hits(a) : false)), way = pick(ways.length ? ways : ['blade', 'shield']), st = STYLE[way]; // nobody with an attack still has a weapon to swing
+  const mine = Object.values(abs).filter(a => classes.includes(a.cls) && !byHand(a) && !a.toggle && can(lvl)(a)), ways = Object.keys(STYLE).filter(k => mine.some(a => a.damage || a.power ? STYLE[k].hits(a) : false)), way = pick(ways.length ? ways : ['blade', 'shield']), st = STYLE[way]; // nobody with an attack still has a weapon to swing
   const hits = shuffle(mine.filter(a => st.hits(a) && attack(a))), bar = [], put = a => { if (a && bar.length < 5 && !bar.includes(a.id)) bar.push(a.id); };
   put(hits.find(a => !a.cooldown && a.shape !== 'corpse')); const safe = shuffle(mine.filter(heals)); put(safe[0] || abs.bandage); if (rnd() < 0.55) put(safe[1]); const pets = mine.filter(a => a.summon); if (pets.length && rnd() < 0.6) put(shuffle(pets)[0]); put(hits.find(a => a.cooldown || a.radius)); if (rnd() < 0.7) put(abs.breath);
   for (const a of shuffle([...mine.filter(a => !attack(a) || st.hits(a)), abs.bandage, abs.breath])) put(a);

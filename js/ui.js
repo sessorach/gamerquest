@@ -56,7 +56,7 @@ import { straightPath } from './path.js';
 import { tabOwed, mapShare, potHeal, nipDamage } from './kits.js';
 import { free as isFree } from './kits2.js';
 import { price, playing as onSong, SONGS, beastOf } from './kits3.js';
-import { BY_HAND, autoChoice, autoStep, autoList, autoPut, autoSort, autoSorted, enemyInSight } from './auto.js';
+import { autoKind, byHand, autoChoice, autoStep, autoList, autoPut, autoSort, autoSorted, enemyInSight } from './auto.js';
 import { esc } from './html.js';
 import { startAct, leaveAct } from './arena.js';
 import { tally, tallyLines, tallyTable } from './tally.js';
@@ -274,7 +274,7 @@ function townMove(dx, dy) {
   if (t.refolk) { t.refolk = false; refolk(t); }
   const p = placeAt(t, x, y), f = folkAt(t, x, y), b = buildingAt(t, x, y);
   t.msg = ''; t.say = null;
-  if (p && !placeBuilt(p, G.save)) { t.say = { x, y, text: p.unbuilt }; drawTown(); return; }
+  if (p && !placeBuilt(p, G.save)) { t.say = { x, y, text: lotText(p, G.save) }; drawTown(); return; }
   if (p?.id === 'guildhall') { openPlace({ ...p, id: 'guild' }); return; }
   if (p?.landmark) { const pas = landmarkLine(p.id, G.save); t.say = { x, y, name: p.name, text: p.blurb + (pas ? ` (${pas}.)` : '') }; drawTown(); return; }
   if (p && ROOMS.has(p.id)) { enterRoom(p.id); return; }
@@ -1695,6 +1695,15 @@ function lotBrings(id) {
 let carpTab = 'landmark';
 // "Build a pet house" as a thing you have: "pet house".
 const builtName = u => u.name.toLowerCase().replace(/^(re)?build (the|a) |^clear the /, '');
+// Whether you can get everything something of Tobin's costs. A supply counts if its dungeon is open to you, or you already
+// have enough of it. A farm good counts from the dungeon whose clear lets you build its workshop.
+const srcDungeon = k => D.buildings.supplies[k]?.dungeon || Object.values(D.buildings.buildings).find(d => d.converts?.out?.[k])?.requires;
+const inReach = (s, u) => Object.entries(u.cost).every(([k, n]) => k === 'gold' || !srcDungeon(k) || s.clears?.[srcDungeon(k)] > 0 || (D.buildings.supplies[k]?.dungeon && dungeonOpen(s, srcDungeon(k))) || (s.supplies?.[k] || 0) >= n);
+// An empty lot: what it says, and Tobin's price once it's something you could get.
+function lotText(p, s) {
+  const u = D.town.carpenter.upgrades[p.needs];
+  return u && !(u.requires && !hasUpgrade(s, u.requires)) && placeBuilt(placeOf('carpenter'), s) && inReach(s, u) ? `${p.unbuilt} He wants ${costText(u.cost).replace(/, ([^,]*)$/, ' and $1')}.`.replace(/(.*)He wants/, (m, a) => /Tobin/.test(a) ? m : `${a}Tobin wants`) : p.unbuilt;
+}
 function carpenterHtml() {
   const s = G.save, C = D.town.carpenter, U = C.upgrades, have = k => k === 'gold' ? s.gold : s.supplies?.[k] || 0, nm = k => k === 'gold' ? 'gold' : supplyName(k);
   const row = ([id, u]) => {
@@ -1741,10 +1750,7 @@ function carpenterHtml() {
   // In town splits in two: lots that bring a new class (not built yet), then bonuses for the classes you have.
   const isNew = ([id]) => !/[23]$/.test(id) && !hasUpgrade(s, id) && lotBrings(id);
   // Anything that needs a supply from a dungeon you can't get into yet goes below a line, at the end.
-  // A supply counts if its dungeon is open to you, or you already have enough of it.
-  // A farm good counts from the dungeon whose clear lets you build its workshop.
-  const srcDungeon = k => D.buildings.supplies[k]?.dungeon || Object.values(D.buildings.buildings).find(d => d.converts?.out?.[k])?.requires;
-  const reach = ([id, u]) => hasUpgrade(s, id) || Object.entries(u.cost).every(([k, n]) => k === 'gold' || !srcDungeon(k) || s.clears?.[srcDungeon(k)] > 0 || (D.buildings.supplies[k]?.dungeon && dungeonOpen(s, srcDungeon(k))) || have(k) >= n);
+  const reach = ([id, u]) => hasUpgrade(s, id) || inReach(s, u);
   // Those stay hidden: one line says how many, and which dungeon opens the first of them.
   const laterNote = list => { const dn = [...new Set(list.flatMap(([, u]) => Object.keys(u.cost).filter(k => k !== 'gold' && !reach([k, { cost: { [k]: 1e9 } }])).map(srcDungeon)).filter(Boolean))]
       .sort((a, b) => order.indexOf(a) - order.indexOf(b));
@@ -1879,7 +1885,7 @@ const abCost = (a, word = 'mp') => a.coins ? `${price(a)} coin${price(a) === 1 ?
 function barHtml() {
   const on = abilities();
   // An ability you've switched off for Auto looks like any other on the bar, so it gets a mark.
-  const auto = opt('autoAb') === 'on' ? autoList(G.save, on, G.stats.abilities) : null, off = a => auto && !a.locked && !BY_HAND.has(a.shape) && !auto.includes(a.id);
+  const auto = opt('autoAb') === 'on' ? autoList(G.save, on, G.stats.abilities) : null, off = a => auto && !a.locked && !byHand(a) && !auto.includes(a.id);
   const tiles = on.map((a, i) => !a ? `<div class="ab hab empty" data-slot="${i}"><kbd>${i + 1}</kbd><small>Empty</small></div>`
     : `<div class="ab hab tinted ${a.locked ? 'locked' : ''}" data-slot="${i}" data-drag="${esc(a.id)}" data-tipab="${esc(a.id)}" style="${tint(a)}">
       <kbd>${i + 1}</kbd><b>${esc(a.name)}</b><small>${abSub(a)}${off(a) ? ' · <span class="bad" title="Auto and Idle won\'t use this. Switch it on under Auto\'s order.">Auto off</span>' : ''}</small><button class="hx" data-bar-remove="${esc(a.id)}" aria-label="Take ${esc(a.name)} off the bar">✕</button></div>`).join('');
@@ -2274,6 +2280,7 @@ $('modal').addEventListener('click', e => {
     if (u && !hasUpgrade(s, b.dataset.upbuy) && canPayFor(s, u.cost)) {
       for (const [k, n] of Object.entries(u.cost)) if (k === 'gold') s.gold -= n; else s.supplies[k] -= n;
       s.upgrades.push(b.dataset.upbuy); checkSupplyQuests(s);
+      if (G.town) refolk(G.town.outside || G.town); // whoever it brings to town is there when you come out
       // These two do nothing switched off, so buying one turns it on.
       const turnsOn = { autoab: 'autoAb', repeat: 'repeat' }[b.dataset.upbuy];
       if (turnsOn) { settings[turnsOn] = 'on'; writeSettings(settings); }
@@ -2506,7 +2513,6 @@ function statusMore(r) {
     r.lucky && `<span class="status blood" title="You hit 25% harder.">Lucky ${r.lucky.turns - 1}</span>`,
     r.twin && `<span class="status blood">Twin String ${r.twin.turns - 1}</span>`,
     r.keystone && `<span class="status ward">Keystone ${r.keystone.turns - 1}</span>`,
-    r.buttress && `<span class="status ward">Buttress ${r.buttress.turns - 1}</span>`,
     st0.purse > 0 && `<span class="status mind" title="Coins for your Paymaster abilities. It isn't your own gold.">Purse ${Math.floor(r.coins || 0)} / ${st0.purse}</span>`,
     r.hazard && `<span class="status blood">Hazard Pay ${r.hazard.turns - 1}</span>`,
     r.honey && `<span class="status regen">Honey ${r.honey.turns}</span>`,
@@ -2515,7 +2521,7 @@ function statusMore(r) {
     st0.songs > 0 && `<span class="status mind" title="What's playing. Each song goes on until you start another.">${r.finale ? `Grand Finale ${r.finale.turns - 1}` : Object.keys(SONGS).filter(onSong).map(k => SONGS[k]).join(' and ')}</span>`,
     r.heel && `<span class="status ward">Heel ${r.heel.turns - 1}</span>`,
     r.alpha && `<span class="status blood">Alpha ${r.alpha.turns - 1}</span>`,
-    st0.beast > 0 && r.beastDown > 0 && `<span class="status mind" title="Your beast's on its way back.">${esc(beastOf(G.save.beast || 'wolf').name)} back in ${r.beastDown}</span>`,
+    st0.beast > 0 && r.beastDown > 0 && `<span class="status mind" title="Your beast's on its way back.">${esc(beastOf(G.save.beast || 'rat').name)} back in ${r.beastDown}</span>`,
     st0.clock > 0 && `<span class="status mind" title="When this gets to nothing, you get a turn and nobody else does. It only counts in a fight.">Clock ${r.midnight > 0 ? 'stopped' : Math.max(1, st0.clock - (r.clock || 0))}</span>`,
     r.overwind > 0 && `<span class="status mind" title="How many more abilities won't take a turn.">Wound up ${r.overwind}</span>`,
     r.flock && `<span class="status regen">Geese ${r.flock.turns}</span>`,
@@ -2553,7 +2559,7 @@ function companyTags(r) {
   const kinds = {}; for (const al of r.allies || []) (kinds[al.id] ||= []).push(al);
   return Object.entries(kinds).map(([id, l]) => {
     const turns = l[0].turns == null ? '' : ` · ${Math.min(...l.map(al => al.turns))}`; if (l[0].fly && !turns) return '';
-    return `<span class="status regen">${l.length > 1 ? `${l.length} ${esc(D.monsters[id]?.plural || `${l[0].name}s`)}` : esc(l[0].name)}${l[0].fly ? '' : ` ${l.reduce((n, al) => n + al.hp, 0)}`}${turns}</span>`; }).join('');
+    return `<span class="status regen">${l[0].block ? `Buttress, ${l.length} block${l.length > 1 ? 's' : ''},` : l.length > 1 ? `${l.length} ${esc(D.monsters[id]?.plural || `${l[0].name}s`)}` : esc(l[0].name)}${l[0].fly ? '' : ` ${l.reduce((n, al) => n + al.hp, 0)}`}${turns}</span>`; }).join('');
 }
 function draw() {
   const r = G.run;
@@ -3738,7 +3744,7 @@ let guideOpen = false, abOpen = false, whenOpen = null, menuTab = null;
 // bar: only what's on your bar, for the Training hall.
 function autoAbsHtml(bar = false) {
   const s = G.save, st = computeStats(s), list = autoList(s, barAbilities(s, st), st.abilities);
-  const all = computeStats(s).abilities.filter(a => !a.locked && !BY_HAND.has(a.shape));
+  const all = computeStats(s).abilities.filter(a => !a.locked && !byHand(a));
   const barIds = barAbilities(s, computeStats(s)).filter(Boolean).map(a => a.id), onBar = a => barIds.includes(a.id);
   // On your bar first: the ones Auto uses, in order, then the rest; below the line, everything else.
   const used = list.map(id => all.find(a => a.id === id)).filter(a => a && onBar(a));
@@ -3747,7 +3753,7 @@ function autoAbsHtml(bar = false) {
   const conds = (s.autoConds ||= {});
   // An ability that's on gets a "When" button: a short summary of its conditions, opening a row of pickers.
   const when = a => { const c = conds[a.id] || {}, set = Object.keys(AUTO_CONDS).filter(k => c[k]);
-    return set.length ? set.map(k => AUTO_CONDS[k].say ? AUTO_CONDS[k].say(c[k]) : `${AUTO_CONDS[k].label} ${AUTO_CONDS[k].fmt(c[k])}`).join(', ') : 'Always'; };
+    return set.length ? set.map(k => AUTO_CONDS[k].say ? AUTO_CONDS[k].say(c[k]) : `${AUTO_CONDS[k].label} ${AUTO_CONDS[k].fmt(c[k])}`).join(', ') : autoKind(a) === 0 && a.heal || a.healPct ? 'Once you need the Health' : a.manaGain ? 'Once you need the mana' : 'Always'; };
   const condRow = a => `<div class="abconds">${Object.entries(AUTO_CONDS).filter(([, d]) => !d.only || d.only(a)).map(([k, d]) => `<label>${esc(d.label)} <select data-cond="${esc(a.id)}" data-key="${k}">
       <option value="0">any</option>${d.opts.map(v => `<option value="${v}" ${conds[a.id]?.[k] === v ? 'selected' : ''}>${esc(d.fmt(v))}</option>`).join('')}</select></label>`).join('')}</div>`;
   const row = (a, i) => `<div class="row abrow ${onBar(a) ? '' : 'offbar'}"><span class="grow"><b>${esc(a.name)}</b> <span class="muted small">${esc(D.classes[a.cls]?.name || '')}</span>

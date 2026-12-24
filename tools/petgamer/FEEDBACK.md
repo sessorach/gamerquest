@@ -30,6 +30,35 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
 
+## All 24 classes, round two
+
+Eight sessions side by side (2026-12-24), to check on what round one changed. About 120 runs. Every remark is in
+[playthroughs/all-24/round-two](playthroughs/all-24/round-two).
+
+| What he said | Verdict | What came of it |
+|---|---|---|
+| "It was one button." Aimed Shot 85% of the damage, Holy Strike 76%, and Sort it for me put Holy Strike ahead of the Rogue's own knives | Fix, done | Both take two turns to recharge now and hit harder for it. The bots get just as deep, and everything else on the bar gets a turn. |
+| "A button that costs 7 mana behind one that costs 2 never gets its turn." Ricochet, The Big One, Reprise, Royal Jelly and A Round never had the mana | Fix, done | Area attacks and the big ones cost less. Auto also saves up from further away, for up to eight turns. |
+| Execute did 2 or 3%. "I found no build that wants it" | Fix, done | 400% for 3 mana, up from 300% for 4, and Auto tries it before Backstab. |
+| "My hat is out-healing my friends." Gravewarden's Hood did 36 to 68% of the healing | Fix, done | It heals half as much. The Shepherd's Bell and Pilgrim's Crook are down a bit too. |
+| Retribution, a passive, did 31 to 51% of the damage | Fix, done | It adds half your spell power, not all of it. |
+| Paladin and Mason: "still feel like the same wall." "Real walls you can see, not another Guard bar" | Fix, done | Buttress puts up three blocks of real wall. Enemies have to knock them down, arrows can't get past, and Bring the House Down drops them on whoever's next to them. |
+| Druid and Beastmaster: "Both are a wolf soaking 71%" | Fix, done | The Beastmaster starts out with a rat, so what comes with you is whatever you've tamed. |
+| "Hexbow feels like a weaker Ranger. Make the Spark chain its headline" | Fix, done | Spark Arrow jumps to two more, a third weaker each time. It was one, for half. |
+| Wren didn't turn up until his third trip after the Card den went up. "I really thought it was broken" | Fix, done | It was. Buying a building didn't refresh who's in town. She's there as soon as it's built. |
+| The Guild Hall lot says "coming soon" when Tobin could build it tomorrow | Fix, done | An empty lot tells you Tobin's price once you can get everything it takes. |
+| "Always on a heal reads like pouring it on a full health bar" | Fix, done | It says "Once you need the Health", and "Once you need the mana" for the likes of Catch Breath. |
+| Sort left Sow and Muck on Always | Fix, done | It sets "Would hit 2+" on anything meant for a crowd, War Cry included. |
+| Tame "never used", because "Catch Breath always goes first" | Fix, done | Auto never tames anything, on purpose. It's off the list now, like Blink, and the end card says "Auto leaves it to you". |
+| The Esotericist is "still a deep engine" at 218, and Litany did 59% of the damage | Fix, done | Its mana's for anything but your last three abilities now, not two, and Litany takes a turn longer. It was three levels ahead on the bots, and it's one and a half now. |
+| A blank "Harder hits from" line on the end card | Fix, done | No line if there's nothing to say. |
+| The White Stag Bow "is absurd" | Watch | On the bots it's no better than a good rare. His was level 102, off a deep floor. |
+| "Give me something worth doing while a boss is on guard, or shorten it" | Think about | By hand at the Showground. It's in the backlog. |
+| Planting and picking nine plots by hand is a chore. "A plant-and-pick-all button" | Leave | Threshers do the picking. We don't do collect-all buttons. |
+| Siege ladders "look silly beside everything before them": 300 Cinderstone, 36 Tools, 90 Planks, 16,000 gold | Leave | That's where the long middle of the game starts, on purpose. |
+| "Sort it for me did exactly the right thing." Acid Flask went from 8% of the damage to 26% | Liked | |
+| Getting classes in town: "fun and legible." A new class went from 1 to 20 in one Cinderdeep. "Catch-up is lovely" | Liked | |
+
 ## All 24 classes at once
 
 Eight sessions side by side (2026-12-24): the nine newest classes at 91 and 100, all six of each kind with the same two friends, twenty-one classes by hand at the Showground, and the first seven in Cinderdeep at 51. About 65 runs. Every remark is in

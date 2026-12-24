@@ -391,8 +391,8 @@ export function render(cv, aim, now = performance.now()) {
     }
     const [lx, ly] = lungeOffset(r, al, now), cx = (al.x + lx) * ts - ox + ts / 2, cy = (al.y + ly) * ts - oy + ts / 2;
     ctx.strokeStyle = '#7ec850'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy + ts * 0.34, ts * 0.4, ts * 0.13, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
-    const bony = al.id === 'skeleton' || al.id === 'bonegolem', straw = al.id === 'scarecrow', paid = al.from === 'bribe' || al.from === 'hiredhand' || al.from === 'company'; // the Necromancer's dead are pale green
-    thing(al.x + lx, al.y + ly, S.monsters[al.id], bony ? '#c8ecd8' : straw ? '#e0c070' : paid ? '#f0d080' : al.from === 'beast' ? '#d8a860' : '#a8d888', D.monsters[al.id]?.glyph || 'w', al.id === 'treant' || al.id === 'bonegolem' ? 0.95 : 0.8);
+    const bony = al.id === 'skeleton' || al.id === 'bonegolem', straw = al.id === 'scarecrow', brick = !!al.block, paid = al.from === 'bribe' || al.from === 'hiredhand' || al.from === 'company'; // the Necromancer's dead are pale green
+    thing(al.x + lx, al.y + ly, S.monsters[al.id], bony ? '#c8ecd8' : brick ? '#c8906a' : straw ? '#e0c070' : paid ? '#f0d080' : al.from === 'beast' ? '#d8a860' : '#a8d888', D.monsters[al.id]?.glyph || 'w', al.id === 'treant' || al.id === 'bonegolem' ? 0.95 : 0.8);
     const px = al.x * ts - ox + ts * 0.15, py = al.y * ts - oy + 2;
     ctx.fillStyle = '#132a10'; ctx.fillRect(px, py, ts * 0.7, 4);
     ctx.fillStyle = '#7ec850'; ctx.fillRect(px, py, ts * 0.7 * Math.max(0, al.hp) / al.max, 4);

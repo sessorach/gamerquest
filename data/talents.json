@@ -1560,7 +1560,7 @@
             "per": {
               "retribution": 3
             },
-            "desc": "While you have Guard, anything that hits you up close takes 3 damage, plus your spell power.",
+            "desc": "While you have Guard, anything that hits you up close takes 3 damage, plus half your spell power.",
             "milestone": true
           }
         ],
@@ -2072,7 +2072,7 @@
             "per": {
               "memory": -1
             },
-            "desc": "Only the last ability you used counts as recent, not the last 2.",
+            "desc": "Only the last 2 abilities you used count as recent, not the last 3.",
             "milestone": true
           }
         ],
@@ -3611,7 +3611,7 @@
             "per": {
               "sparkarrow.jump": 1
             },
-            "desc": "Spark Arrow jumps to two more enemies instead of one.",
+            "desc": "Spark Arrow jumps to three more enemies instead of two.",
             "milestone": true
           }
         ],
@@ -3864,9 +3864,9 @@
             "name": "Scaffolding",
             "ranks": 2,
             "per": {
-              "buttress.buttress": 1
+              "buttress.blocks": 1
             },
-            "desc": "Buttress lasts 1 turn longer per rank.",
+            "desc": "Buttress puts up 1 more block per rank.",
             "sum": "{1 turn} longer total"
           },
           {
@@ -4721,7 +4721,7 @@
             "per": {
               "louder": 0.05
             },
-            "desc": "Marching Song makes you all hit 30% harder, instead of 25%.",
+            "desc": "Marching Song makes you all hit 35% harder, instead of 30%.",
             "milestone": true
           }
         ],

@@ -1,0 +1,17 @@
+- (call 14, run 0, level 91, Training hall) Catch Breath sits at the top of Auto with When: Always, and I can't tell if Always means it'll press it at full Health.
+- (call 18, run 1, level 91, Training hall) Run 1, all Always: fell on 170 from 141. Weapon plus Holy Strike did 60%, and Firestorm, my 14 mana showpiece, did 1%.
+- (call 21, run 2, level 91, Training hall) Sorted: 175 against 170, Firestorm went 1% to 3% and Fireball 16% to 19%. It left Catch Breath and Holy Strike on Always.
+- (call 26, run 2, level 91, Training hall) The When box is readable: Would hit 2+, or a boss says exactly what it does. But Enemies in sight also has 2+, and the two look alike until you think.
+- (call 30, run 3, level 91, Training hall) Build 1 went 170 all Always, 175 sorted, 173 with my Firestorm at 3+. That is all one swing. Holy Strike was the button: 47% of damage. Firestorm was 3% every time it mattered.
+- (call 41, run 4, level 91, Training hall) Warrior all Always: 170. Payback 53% of damage, Cleave a sad 4%. The Grim Maul cost me 33 Health and my buckler, and War Cry's Softer hits line is nice to see on the card.
+- (call 42, run 5, level 91, Training hall) Sorted: 175 and Payback went 53% to 64%. Cleave fell to 1% because it now waits for 2 next to me. The sort did what it said, but Cleave is basically dead weight here.
+- (call 44, run 6, level 92, Training hall) Mine: Payback to the top, War Cry held for 2+. Floor 183 and I walked out on a scroll, against 170 and 175. The order mattered more than any When did.
+- (call 51, run 7, level 92, Training hall) Bow, all Always: floor 189, the best yet, and no Ricochet to speak of (1%). Aimed Shot and the plain bow did 86%. White Stag Bow is doing the work.
+- (call 54, run 8, level 92, Training hall) Sorted bow: 195. But Ricochet did not even make the damage list. 7 mana never arrives when a 2 mana Aimed Shot eats it first.
+- (call 56, run 9, level 92, Training hall) My order: Aimed Shot told to wait for Mana over 50%. Volley 14 to 36%, Ricochet 2%, floor 185 against 195. So no, I did not beat Sort it for me here.
+- (call 66, run 10, level 93, Training hall) Goose plus scarecrow, all Always: floor 202! My record, and the buttons barely did it. Weapon 82%, Sow 29 casts, Harvest 1%, mana 368 all run. Holy Strike never shows.
+- (call 68, run 11, level 94, Training hall) Sorted goose: 200 against 202, a tie. Sort only touched Harvest. Sow and Muck are area things too and it left them on Always.
+- (call 71, run 12, level 94, Training hall) My goose order: Catch Breath at Mana under 50% on top, Sow held for 2+. Floor 202 again, but Harvest tripled and Nettles doubled, so this one felt like I was playing.
+- (call 72, run 12, level 94, Training hall) Sort put Lay on Hands and Bandage on top as Always. Always on a heal reads like pouring it on a full health bar, and the page does not say it waits till I am hurt. Running it to see.
+- (call 73, run 13, level 95, Training hall) I could tell what every When does before picking it. Missing ones I wanted: Rooted enemies 2+ for Harvest, and save mana for this one, so Ricochet stops starving behind Aimed Shot.
+- (call 73, run 13, level 95, Training hall) Never used: Holy Strike on the goose never got a swing in, the scarecrow and bow did everything. Goose buttons I never pressed and the goose still soaked 14 to 17 percent of hits.

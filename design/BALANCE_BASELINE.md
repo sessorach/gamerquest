@@ -1392,3 +1392,45 @@ At 75 the bots only have the quest abilities from the Fen and earlier, so 17 of 
 | Priest | -2.5 | -2.3 | -2.4 | Health and more spell power a level |
 | Bard | -2.1 | -1.9 | -2.4 | More damage a level, and cheaper songs |
 
+**All 24 again, after Biscuit's round two** (2026-12-24, level 75, the same 176 sets, give or take 0.8). The average's about the same (80.6, now 80.4), and nobody's more than two levels from it. The best and the worst class were 5.4 levels apart and now they're 3.9.
+
+| Class | Round one | Now | What changed |
+|---|---|---|---|
+| Paymaster | +1.8 | +2.0 |  |
+| Gambler | +1.6 | +1.9 |  |
+| Beekeeper | +0.8 | +1.7 | Royal Jelly and Kick the Hive cost less |
+| Esotericist | +3.0 | +1.5 | Fresh Mind goes by your last three, not two. Litany takes 5 turns, and a bit less spell power a level |
+| Mage | +1.4 | +1.4 | Arcane Blast and Starfall cost less |
+| Pyromancer | +1.1 | +0.9 | Fireball, Flashfire and Firestorm cost less |
+| Publican | -0.2 | +0.9 | A Round costs 4 |
+| Clockmaker | -0.1 | +0.5 |  |
+| Apothecary | -0.3 | +0.4 | Acid Flask costs 5 |
+| Warrior | +0.7 | +0.3 | Cleave costs 3 |
+| Fieldhand | 0.0 | +0.1 |  |
+| Ranger | +0.2 | -0.1 | Aimed Shot takes 2 turns to recharge, at 220% |
+| Rogue | +0.8 | -0.2 | Execute at 400% for 3 mana |
+| Hexbow | -1.1 | -0.4 | Spark Arrow jumps to two |
+| Cartographer | 0.0 | -0.5 |  |
+| Druid | -0.6 | -0.6 |  |
+| Goose Herder | -0.9 | -0.7 |  |
+| Mason | -0.9 | -0.8 | Buttress is real wall |
+| Necromancer | -0.6 | -1.0 |  |
+| Beastmaster | -0.5 | -1.0 | Starts with a rat |
+| Angler | -0.6 | -1.0 | The Big One costs 8 |
+| Paladin | -0.7 | -1.6 | Holy Strike takes 2 turns to recharge, at 180% |
+| Bard | -2.4 | -1.8 | The Marching Song is 30%, and more damage a level |
+| Priest | -2.4 | -1.9 |  |
+
+**What was tried on the way** (the builds that use it, so compare within a row):
+
+| Change | Before | After |
+|---|---|---|
+| Aimed Shot, 2 turns to recharge, 220% (16 builds) | 80.6 | 80.5 |
+| Holy Strike, 3 mana, 2 turns, 180% (9 builds). It went in at 2 mana | 77.9 | 77.7 |
+| Auto saving up from nothing, for 10 turns, not from half for 5 (48 builds). It went in at 8 | 81.1 | 81.3 |
+| Marching Song at 35% (22 builds) | 78.5 | 79.1 |
+| Holy Strike at 220% (8 builds) | 80.2 | 80.2 |
+| Fresh Mind going by three abilities, bars picked again (22 sets) | 83.1 | 81.8 |
+| Recollection building up to 3, bars picked again (22 sets) | 83.1 | 83.2 |
+
+A trim that looks like two levels on the same bars can come to nothing once the bots pick new ones. That happened with the Esotericist's damage, so the last two rows let them.

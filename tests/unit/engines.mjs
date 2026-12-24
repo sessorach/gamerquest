@@ -37,13 +37,13 @@ const list = ['mend', 'shadowstep', 'execute', 'backstab', 'breath'];
 { const ids = ['spree', 'arcaneblast'], r = arena('nightblade', [[4, 0, 1e6], [5, 0, 1e6]]), need = ab('spree').mana + ab('arcaneblast').mana; r.mana = need - 1; ok(pick(ids).startsWith('arcaneblast'), 'Killing Spree waits until there\'s mana left to use it');
   r.mana = need; ok(pick(ids) === 'spree', 'then goes first'); r.monsters.pop(); ok(pick(ids).startsWith('arcaneblast'), 'and isn\'t spent on one ordinary enemy'); }
 
-// ---- Esotericist: any ability but your last two ----
+// ---- Esotericist: any ability but your last three ----
 { const r = arena('scholar', [[4, 0, 1e6]]), st = G.stats, m = r.monsters[0], fresh = st.freshMind; m.stun = 99; st.tal.memory = 0; r.recent = [];
   const cast = id => { r.cds = {}; r.mana = 30; r.reprise = 0; m.stun = 9; m.hp = 1e6; g.useAbility(ab(id), m); return r.mana - 30 + ab(id).mana; };
-  ok(g.memorySize() === 2, 'it remembers two'); const turn = ['missile', 'recollection', 'litany', 'missile', 'recollection', 'litany'].map(cast); ok(turn.every(n => n === fresh), `three in turn all pay, every time (${turn})`);
-  const two = ['missile', 'recollection', 'missile', 'recollection'].map(cast); ok(two.slice(2).every(n => n === 0), `two in turn stop paying (${two})`);
+  ok(g.memorySize() === 3, 'it remembers three'); const four = ['missile', 'recollection', 'litany', 'arcaneblast'], turn = [...four, ...four].map(cast); ok(turn.every(n => n === fresh), `four in turn all pay, every time (${turn})`);
+  r.recent = []; const three = ['missile', 'recollection', 'litany', 'missile', 'recollection', 'litany'].map(cast); ok(three.slice(3).every(n => n === 0), `three in turn stop paying (${three})`);
   r.recent = []; cast('missile'); cast('recollection'); cast('mend'); m.hp = 1e6; r.cds = {}; r.mana = 30; r.log = []; g.useAbility(ab('litany'), m); const hits = r.log.filter(l => /You hit/.test(l.msg)).length; const more = ab('litany').litany; ok(hits === 3 + more, `Litany still looks back three (${hits} hits, ${more} of them from a talent)`);
-  st.tal.memory = -1; ok(g.memorySize() === 1 && g.recentAbilities().join() === 'litany', 'Short Memory makes it one'); r.recent = []; const pair = ['missile', 'recollection', 'missile'].map(cast); ok(pair.every(n => n === fresh), `so two in turn pay (${pair})`); }
+  st.tal.memory = -1; ok(g.memorySize() === 2 && g.recentAbilities().join() === 'mend,litany', 'Short Memory makes it two'); r.recent = []; const trio = ['missile', 'recollection', 'litany', 'missile'].map(cast); ok(trio.every(n => n === fresh), `so three in turn pay (${trio})`); }
 { const r = arena('scholar', [[4, 0, 1e6]]), ids = ['mend', 'missile', 'recollection']; G.stats.tal.memory = 0; r.recent = []; ok(pick(ids).startsWith('missile'), 'on Auto, your order as long as everything is fresh');
   r.recent = ['missile']; ok(pick(ids).startsWith('recollection'), 'then what you haven\'t used lately'); r.recent = ['missile', 'recollection']; ok(pick(ids).startsWith('missile'), 'and your order again when it\'s all stale');
   r.recent = ['mend']; r.hp = Math.ceil(G.stats.maxHp * 0.4); ok(pick(ids) === 'mend', 'a heal you\'ve just used still goes first when you\'re hurt');

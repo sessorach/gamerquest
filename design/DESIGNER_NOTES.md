@@ -3770,3 +3770,17 @@ He loves the goose. The other two he didn't miss when he swapped them out.
 - **Stats barely move a class.** More Health, more healing and more mana made next to no difference to how deep the bots got. Weapon damage and spell power per level did, and so did what an attack costs. The Priest's heals could be half as big again and it'd still be at the bottom, because it's one less class that can hit anything. That's the class, so it's been left a bit behind on purpose.
 - **Raise Dead was never on a good build because the bots never tried it.** They only drew a summon when there was a slot left over. Now they do, and it's on 15 of the Necromancer's 21 best.
 - **When classes open:** [CLASS_UNLOCKS.md](CLASS_UNLOCKS.md). The deeds are small on purpose. The most harvests in any of Biscuit's three long games was 30.
+
+## All 24 classes, round two (2026-12-24)
+
+- **No attack that's always ready should also be the best one.** Aimed Shot and Holy Strike were the new Iron Strike: 85% and 76% of the damage in the builds that had them. They take two turns to recharge now and hit harder. The bots got just as deep with either version, so it's about the other four buttons getting a turn, not about making the classes weaker. A bar with only one attack on it is still going to be about that attack, and the bots like those: one ability did over 70% of the damage in 17 of their 176 best builds, and 12 before.
+- **Big attacks have to be affordable.** Biscuit's builds with cheap spells got about ten floors further than his builds with big ones, because the big ones hardly ever had the mana. Fifteen abilities cost a few mana less.
+- **Auto saves up from further away.** It used to need half the mana already. It'll hold off the cheap attacks for up to eight turns from any amount now. On the bots that made no difference to how deep they got, and the big abilities get cast.
+- **Execute is the Rogue's finisher again:** 400% for 3 mana, and Auto tries it before the attacks that work on anything.
+- **The Esotericist's been trimmed again,** since it was still three and a half levels ahead. Litany takes five turns to recharge, and the class gets less spell power a level. That hardly did anything, because it was never about damage. It's the mana, so Fresh Mind goes by your last three abilities now, not two. That's how the designer first described it.
+- **The Marching Song's 30%,** and the Bard gets a bit more damage a level. More damage on the Paladin didn't get it any deeper, and the Priest's behind on purpose, so they've been left alone.
+- **The Mason's wall is a wall.** Biscuit couldn't tell the class from the Paladin, since both were a bar of Guard. Buttress puts up three blocks you can see. Enemies have to knock them down or go around, arrows stop at them, and you can step through your own, which takes it down. Bring the House Down drops them on whoever's beside them.
+- **The Beastmaster starts with a rat.** It started with a wolf, and so did the Druid. The class is about what you've caught, so the first one shouldn't be the best one.
+- **Sort it for me treats help like an attack** if it's meant for a crowd. War Cry, Muck, Sow, Honk, Day-old Bread and Cast Net wait for two as well.
+- **A hat shouldn't be the healer.** Gravewarden's Hood did up to 68% of the healing in his builds. It heals half as much, and the two others like it are down a bit.
+- **Whoever a building brings is there when it's built.** Townsfolk only got refreshed when you came back from a dungeon, so Wren seemed not to have turned up.

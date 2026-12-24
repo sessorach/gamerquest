@@ -6,7 +6,7 @@ const ok = (n, c, x = '') => console.log(`${c ? 'ok' : 'FAIL'} ${n}${c ? '' : ' 
 const KITS = {
   gambler: { foes: [[1, 0], [3, 2], [2, -3]], use: { bones: null, loadeddice: 0, doubledown: 'next', cutlosses: null, hotstreak: null }, chips: ['Hot Streak'], prep: 'r.lost = [[r.turn || 0, 60]]' },
   hexbow: { foes: [[4, 0], [5, 2], [4, -3]], use: { sparkarrow: 0, pinrune: 0, ricochet: 0, looseall: 0, twinstring: null }, chips: ['Twin String'] },
-  mason: { foes: [[1, 0], [3, 2], [2, -2]], use: { brick: 0, mortar: null, buttress: null, keystone: null, bringdown: null }, chips: ['Buttress', 'Keystone'], prep: 'r.ward = 20' },
+  mason: { foes: [[1, 0], [3, 2], [3, -2]], use: { brick: 0, mortar: null, buttress: null, keystone: null, bringdown: null }, chips: ['Keystone'], prep: 'r.ward = 20' },
   fieldhand: { foes: [[1, 0], [4, 2], [3, -3]], use: { pitchfork: 'next', sow: 1, muck: 1, harvest: null, bumper: null }, prep: 'for (const m of r.monsters) m.root = 3' },
   paymaster: { foes: [[2, 0], [3, 2], [2, -3]], use: { smallchange: 0, hiredhand: null, bribe: 1, hazardpay: null, company: null }, chips: ['Purse', 'Hazard Pay'], prep: 'r.coins = 40' },
   beekeeper: { foes: [[2, 0], [3, 2], [2, -3]], use: { smoker: null, honey: null, swarm: 1, royaljelly: null, kickhive: null }, chips: ['Royal Jelly', 'Kick the Hive'], prep: 'r.hp = 20' },

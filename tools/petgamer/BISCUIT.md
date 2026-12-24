@@ -5,7 +5,7 @@ down to play, unless it's a game with no memories. The last part is his to write
 
 - How each session went: [DIARY.md](DIARY.md)
 - What he said, and what came of it: [FEEDBACK.md](FEEDBACK.md)
-- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks), [with other classes](playthroughs/whatif/remarks), [down the Delve](playthroughs/delve/remarks), [with the Guild Hall's first three classes](playthroughs/hall/remarks), [with the Angler and the new Warrior](playthroughs/angler/remarks) and [with all 24 classes](playthroughs/all-24/remarks)
+- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks), [with other classes](playthroughs/whatif/remarks), [down the Delve](playthroughs/delve/remarks), [with the Guild Hall's first three classes](playthroughs/hall/remarks), [with the Angler and the new Warrior](playthroughs/angler/remarks) and with all 24 classes, [the first time](playthroughs/all-24/remarks) and [the second](playthroughs/all-24/round-two)
 
 ## His games
 
@@ -68,18 +68,23 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - You can do without the Warrior, the Priest and the Mage. A Paladin's Holy Strike heals like Mend does, and a Rogue pays for it with mana from kills, even with no Rogue buttons on the bar. A Pyromancer's Fireball clears packs. That cleared the Fen and Frostfang. A Necromancer, an Esotericist and a Ranger beat the Patron.
 - The Druid's a summoner now, and worth bringing if somebody's up front. Warrior, Priest, Druid cleared Cinderdeep first try at level 45. Paladin, Rogue, Druid got to floor 235 of the Delve. Pack Bond and Two by Two are the talents to aim for.
 - Skeletons for crowds, wolves for giants. The Necromancer needs corpses, so it's good at the Gate, Patron and all, and bad in the Deepvault. Two wolves did the Deepvault.
-- The Esotericist never runs out of mana as long as I keep changing buttons.
+- The Esotericist never runs out of mana as long as I keep changing buttons. It's anything but the last three I used, so four that I like is the number to have.
 - The Goose Herder's worth it. Nothing can hurt the goose, it soaks a third to a half of the hits, and it hardly needs a button. Good with a Rogue and a Druid (floor 223 of the Delve), and it makes a calm run of Frostfang.
 - A Cartographer keeps two casters in mana just by walking about, but somebody has to stand in front. The Publican needs mana from someone else.
 - Iron Strike's gone. The Warrior has Payback, which hits harder for every time I've been hit since the last one, and gives no Guard. Early on I need Bandage and potions until the Priest turns up. The Paladin's Holy Strike has the Guard.
 - The Angler hooks things and drags them over, and gets mana for it. It did about half the damage from level 1. A boss doesn't move, I do. Good with a Paladin and a Ranger (floor 224).
 - The Publican heals more than it looks. With an Angler and a Rogue paying for it, A Round was half my healing.
 - I've had a go with all 24 classes now. The ones I'd miss: the Paymaster (coins instead of mana, and a hired man in front), the Fieldhand with a Ranger (the scarecrow takes two thirds of the hits), the Beekeeper (the bees do half the work), the Druid's wolf, and the Apothecary, who I swore I'd never pick.
-- A Hexbow wants a bow. It was worth fifteen floors over a maul.
+- A Hexbow wants a bow. It was worth fifteen floors over a maul, and fifteen over a staff.
+- Bard, Paladin, Rogue got to floor 200 at level 93. Angler or Cartographer with nearly anyone gets past 200 at 100. Paladin, Cartographer, Esotericist cleared the Hollow Gate once I'd spent my talents.
+- Druid and Beastmaster together is a zoo. Floor 230, and I just watched.
+- Mason and Paladin aren't the same any more: the Mason's Buttress is a real wall now, standing on the floor. The Beastmaster starts with a rat, so go and tame something.
+- Aimed Shot and Holy Strike take a couple of turns to come back now. That's so the rest of the bar gets a go. The big spells cost less.
+- Spend the talent points before blaming the build. Two of my falls had 30 points sitting there.
 - The Clockmaker's a different class by hand. Save Midnight for when a boss is off balance.
 - A Beastmaster can bring home nearly anything that's not a boss or an elite. It has to be under half Health, and there's a paw print over it when it's ready.
 - "Harder hits from" and "Softer hits from" on the end card are where the Bard and the War Cry show up.
-- When I put a new ability on the bar, have a look at Auto's order in the Training hall. An attack that's always ready never lets anything under it have a turn.
+- When I put a new ability on the bar, press Sort it for me in the Training hall. With the Tactics board it also makes area attacks wait for a crowd. Then move one or two by hand if something's not getting a turn.
 - A summon that does 5% of the damage can still be taking most of the hits.
 - A build for a dungeon doesn't always work at the Showground. Read the poster and rebuild. It's free.
 - When a build isn't working, look at Last run in the Training hall. It says what did the damage and what never got used.
@@ -119,6 +124,7 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - The Gate wards want 400 Relics, and a clear of the Vault pays about 17. Winning a short version by hand, at the Showground, pays a couple of clears' worth, and double the first time.
 
 ### Town
+- Classes you buy: the Workshop and the Guild Hall say who teaches what and what they want. The Card den gets Wren, and Wren gets you the Rogue. Selling the stash pays for most teachers.
 - Meals matter in a hard dungeon. Crab Boil and Stone Soup took me through Cinderdeep. They need vegetables, eggs and what monsters drop, so check I've got some before rebuilding the tavern.
 - Sheep Lane, on the ridge: six plain slingers on the lower pads held levels 1 and 2. Level 3 is armored, so take Bolt throwers.
 - Mossy likes the ball.
@@ -173,6 +179,38 @@ He's drawn most of these: [first game](scrapbook/game-1-moments.md), [second gam
 What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
+
+### Trial: earn, level 61
+
+Got three new classes on the old second-game save. Wren picked my pocket to say hello and I laughed. Then Marla made a farmer of me: 25 harvests, 30 Wheat and nearly every coin I had, and her scarecrow was worth it, soaking three quarters of the hits. Rogue, Apothecary and Fieldhand, none of whom I started with, walked down the old well to floor 135.
+
+### Trial: twins, level 100
+
+Took the look-alike classes down the well in pairs. Goose and Fieldhand, Priest and Apothecary are properly different; Paladin and Mason still feel like the same wall. Druid with Beastmaster made a zoo that reached floor 230 while I watched. The White Stag Bow got three healers with no plan to floor 198, which made me laugh and then worry.
+
+### Trial: ring-two, level 100
+
+Ten more classes by hand in the ring. Raising a corpse so the Abbot had less to pray for was my best turn, and throwing the goose onto a drowned was second. On Auto most of them clear a dungeon without me, and the odd passive like Retribution can quietly do half the work. I never did tame anything, so the wolf is still my only dog.
+
+### Trial: walls, level 100
+
+Went after the three walls at level 100 with eight different threes. The pets and even five single-target buttons strolled all of Frostfang and the Vault, so only the Hollow Gate ever knocked me down, and every time a small change (a Bandage, a mana staff, talent points) got me through. My favourite was limping past the Patron on 45 Health with a goose. Never buy talents by button number: the saved builds sit right underneath.
+
+### Trial: lifts-two, level 100
+
+I went back to the Angler, Cartographer, Hexbow and Esotericist and all four walked past floor 200 of the Delve. The Cartographer went deepest, 219, without a healer, and I would pick it now. The Hexbow wants its bow, not a staff. My Gravewarden Hood did so much of the healing that I could hardly tell who was keeping me alive.
+
+### Trial: old-hands, level 100
+
+Took the old hands down the well from floor 181, all of them level 100. Cheap spells beat the big ones for both Mage and Pyromancer, though Firestorm was the more fun to watch. My Rogue only got better once I took the Paladin's Holy Strike off the bar, because Sort it for me kept putting it in front of her own knives. Brenna's hounds soaked most of the hits and I still went deeper without them.
+
+### Trial: tactics, level 95
+
+Spent an evening letting Auto drive four very different bars down the well. The goose, the scarecrow and a stag bow went to floor 203, deeper than I have ever been. Sort it for me is a good first go, but moving Payback to the top myself beat it. A button that costs 7 mana behind one that costs 2 never gets its turn, and I will watch for that.
+
+### Trial: lifts-one, level 93
+
+Came back to check on the four I used to leave behind. Priest reached floor 194 behind a Warrior, Necromancer 190 behind a Paladin and Rogue, and Bard, Paladin and Rogue got me to 200, my deepest ever. The Bard finally shows up on the end card. I still forget that a team with nothing making mana ends up poking things with a stick.
 
 ### Trial: kind-utility, level 94
 

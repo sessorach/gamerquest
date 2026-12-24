@@ -231,9 +231,9 @@ function talentAbility(a, tal) {
   if (a.summon && a.cooldown && tal.callCd) a.cooldown = Math.max(3, a.cooldown - tal.callCd); // Quick Call
 }
 
-// The Esotericist's memory: how many of your last abilities count as recent. Two, so that three buttons in
-// turn are always fresh on a bar of five (Short Memory makes it 1). recentAbilities() is which ones those are.
-export const memorySize = (t = G.stats?.tal || {}) => 2 + (t.memory || 0);
+// The Esotericist's memory: how many of your last abilities count as recent. Three, so that four buttons in
+// turn are always fresh on a bar of five (Short Memory makes it 2). recentAbilities() is which ones those are.
+export const memorySize = (t = G.stats?.tal || {}) => D.tuning.freshMemory + (t.memory || 0);
 export const recentAbilities = () => (R().recent || []).slice(-memorySize());
 
 // An ability's description with its numbers filled in: {range}, {heal} and the
@@ -803,7 +803,8 @@ export function move(dx, dy) {
   const al = allyAt(nx, ny);
   // Know the Ground: every other step's free.
   const stepped = () => { if (r.terrain && !r.halfStep) { r.halfStep = true; updateFov(); return true; } return endTurn(); };
-  if (al) { [al.x, al.y] = [r.p.x, r.p.y]; stepTo(nx, ny); return stepped(); } // trade places with your summon
+  if (al?.block) r.allies.splice(r.allies.indexOf(al), 1); // through your own wall: that block's gone
+  else if (al) { [al.x, al.y] = [r.p.x, r.p.y]; stepTo(nx, ny); return stepped(); } // trade places with your summon
   if (r.npc && r.npc.x === nx && r.npc.y === ny) return talk(r.npc);
   if (r.onpc && r.onpc.x === nx && r.onpc.y === ny) return talkObjective();
   if (r.fishSpot && r.fishSpot.x === nx && r.fishSpot.y === ny) return castSpot();
@@ -1571,13 +1572,13 @@ export function autoAbilityPick(ids, conds = {}) {
   };
   // A cheap attack that's always ready would never leave the mana for a big one, so when there's something dearer that's rested and
   // wanted, and you're at least half way to paying for it, the cheap ones wait. Not for more than a few turns, or nothing would get done.
-  let save = 0; const cheap = a => !quiet(a) && a.mana > 0 && a.mana <= 4 && (a.cooldown || 0) <= 2 && a.mana * 2 <= save;
+  const SAVE = D.tuning.autoSave; let save = 0; const cheap = a => !quiet(a) && a.mana > 0 && a.mana <= 4 && (a.cooldown || 0) <= 2 && a.mana * 2 <= save;
   for (const a of list) {
     if (!rested(a) || (quiet(a) && foes.length && spent) || cheap(a) && r.mana - costOf(a) < save) continue;
     // Blood Price: pay Health only in a fight, never below half, and never for a heal
     // (paying Health to get it back would go round forever).
     const pays = affordable(a) && !(r.mana < costOf(a) && (a.heal || !foes.length || r.hp - Math.ceil(a.mana - r.mana) * (tal().bloodPrice || 0) < st.maxHp / 2));
-    if (!pays && (a.coins || !foes.length || !(a.cooldown > 2) || costOf(a) > st.maxMana || r.mana < costOf(a) / 2 || (r.held || 0) >= 5)) continue;
+    if (!pays && (a.coins || !foes.length || !(a.cooldown > 2) || costOf(a) > st.maxMana || r.mana < costOf(a) * SAVE.from || (r.held || 0) >= SAVE.turns)) continue;
     const o = want(a); if (!o) continue;
     if (pays) { if (a.cooldown > 2) r.held = 0; return o; }
     save = Math.max(save, costOf(a));
@@ -2247,7 +2248,7 @@ function alliesAct() {
   const r = R();
   for (const al of [...(r.allies || [])]) {
     if (r.over || !r.allies.includes(al)) continue;
-    if (al.turns != null && --al.turns < 0) { r.allies.splice(r.allies.indexOf(al), 1); emit(al, 'gone', '#7ec850'); log(al.id === 'skeleton' ? `Your ${al.name} falls apart.` : al.fly ? 'Your Crow flies off.' : `Your ${al.name} slips away.`); allyGone(al); continue; }
+    if (al.turns != null && --al.turns < 0) { r.allies.splice(r.allies.indexOf(al), 1); emit(al, 'gone', '#7ec850'); log(al.block ? 'A block of your Buttress crumbles.' : al.id === 'skeleton' ? `Your ${al.name} falls apart.` : al.fly ? 'Your Crow flies off.' : `Your ${al.name} slips away.`); allyGone(al); continue; }
     if (r.arena?.hoods?.pick) continue; // three hoods, and only you were watching: they leave the choosing to you
     if (al.fly) { peck(al); continue; }
     // A wolf's quick: it gets two goes at moving, and bites if that gets it there.
@@ -2297,7 +2298,7 @@ export function allyHurt(m, al, dmg, shot) {
   dmg = K3.allyTakes(al, dmg); did('stopped', Math.min(dmg, al.hp), al.name);
   al.hp -= dmg;
   emit(al, `-${dmg}`, '#ff5a4a', 'hit'); K2.allyHitBy(m, al, al.hp <= 0);
-  if (al.hp <= 0) { r.allies.splice(r.allies.indexOf(al), 1); log(`${The(m)} ${shot ? 'shoots' : 'kills'} your ${al.name}.`, 'bad'); allyGone(al); }
+  if (al.hp <= 0) { r.allies.splice(r.allies.indexOf(al), 1); log(al.block ? `${The(m)} knocks a block out of your Buttress.` : `${The(m)} ${shot ? 'shoots' : 'kills'} your ${al.name}.`, 'bad'); allyGone(al); }
 }
 // The Druid's Regrowth: a share of your max Health every turn, twice as much with company (Good Company). It's too little to say so
 // each time, so it goes up without a number, and it doesn't spill into Guard.
@@ -2416,7 +2417,7 @@ function monstersAct() {
     if (dist <= 1 && m.def.blinks && !m.blinkT && !rooted) { const to = blinkSpot(m, free); if (to) { r.beat++; emit({ x: m.x, y: m.y }, 'blink', '#a8c0ff'); [m.x, m.y] = [to.x, to.y]; m.blinkT = m.def.blinks; occ[at(m.x, m.y)] = 1; log(`${The(m)} blinks away.`); sprung(m); continue; } }
     if (dist <= 1) { r.beat++; lunge(m, r.p); monsterAttack(m); continue; }
     // Archers shoot whenever they can see you (sight is symmetric here) and you're in range.
-    if (m.def.range && dist <= m.def.range && r.vis[at(m.x, m.y)]) { r.beat++; shot(m.def.shot || 'arrow', m, r.p); monsterAttack(m, true); continue; }
+    if (m.def.range && dist <= m.def.range && r.vis[at(m.x, m.y)] && !K2.walled(m, r.p)) { r.beat++; shot(m.def.shot || 'arrow', m, r.p); monsterAttack(m, true); continue; }
     if (rooted) continue;
     // A Swift elite takes a second step, unless the first brought it next to you.
     for (let step = 0; step < (m.def.swift ? 2 : 1); step++) {
@@ -2455,7 +2456,7 @@ export function monsterAttack(m, shot = false, o = {}) {
   // The Paladin's Divine Shield: nothing gets through.
   if (r.divine) { emit(null, 'shielded', '#ffe680'); log(`${The(m)}'s ${noun} can't touch you.`, 'good'); return; }
   // The Paladin's Retribution: while the Aura's up, a hit up close costs the attacker.
-  if (!shot && r.ward > 0 && tal().retribution) { hurt(m, tal().retribution + G.stats.spellAll, '#ffe680', 'Retribution'); if (m.hp <= 0) return; }
+  if (!shot && r.ward > 0 && tal().retribution) { hurt(m, tal().retribution + Math.round(G.stats.spellAll / 2), '#ffe680', 'Retribution'); if (m.hp <= 0) return; }
   // Aura of Devotion heals on every hit you take, Guard-soaked or not.
   const aura = () => { if (r.aura && r.hp > 0) healAbility(r.aura.heal, 'Aura of Devotion'); };
   // The Druid's Thornskin: a hit up close costs the attacker first.

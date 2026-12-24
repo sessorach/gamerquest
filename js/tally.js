@@ -14,7 +14,7 @@ export function tally(did) {
   return ROWS.map(([id, label]) => {
     const all = Object.entries(did?.[id] || {}).filter(([, n]) => n > 0), total = Math.round(sum(id)), of = id === 'extra' ? sum('damage') : id === 'kept' ? sum('kept') + sum('stopped') : total;
     return { id, label, total, list: all.map(([k, n]) => ({ name: nameOf(k, id), n: Math.round(n), pct: Math.round(100 * n / of) })).filter(x => x.pct >= 1).sort((a, b) => b.n - a.n) };
-  }).filter(r => r.total > 0);
+  }).filter(r => r.list.length > 0);
 }
 // What was on your bar and never got used.
 // Auto counts what kept it from each one (noteMissed in auto.js), and the usual reason goes after the name. A heal that waits for
@@ -22,7 +22,7 @@ export function tally(did) {
 export const idleOnBar = (did, bar) => (bar || []).filter(id => id && !did?.uses?.[id]).map(id => { const n = abilityName(id), w = n && whyNot(did?.missed?.[id]); return w ? `${n} (${w})` : n; }).filter(Boolean);
 function whyNot(m) {
   const w = Object.entries(m || {}).sort((a, b) => (a[0] === 'cond') - (b[0] === 'cond') || b[1] - a[1])[0]?.[0]; if (!w) return '';
-  return { off: "it's not on your Auto list", mana: 'not enough mana', cond: 'waiting on the conditions you set' }[w] || `${abilityName(w.slice(6))} always goes first`;
+  return { hand: 'Auto leaves it to you', off: "it's not on your Auto list", mana: 'not enough mana', cond: 'waiting on the conditions you set' }[w] || `${abilityName(w.slice(6))} always goes first`;
 }
 
 // What got used and has nothing to show for it in the numbers: a Shortcut, some muck, a scarecrow. [['Shortcut', 12], ...]

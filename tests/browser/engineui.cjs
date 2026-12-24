@@ -17,7 +17,7 @@ const { chromium, devices } = require('playwright');
     ok(/With a Rogue, it finishes off/.test(both.text) && /With an Esotericist, it goes for/.test(both.text), `${name}: it says how it plays a Rogue and an Esotericist`);
     const chip = await p.evaluate(() => { const r = GQ.G.run, ids = GQ.G.save.bar.slice(0, 3); r.recent = [...ids]; return ids.map(id => GQ.G.stats.abilities.find(a => a.id === id).name); });
     await p.keyboard.press(' '); await p.waitForTimeout(150); const seen = await p.evaluate(() => ({ chip: document.querySelector('.status.mind')?.textContent || '', stale: document.querySelectorAll('#bar .ab.stale').length }));
-    ok(seen.chip === `Recent: ${chip[1]}, ${chip[2]}` && seen.stale === 2, `${name}: ${seen.chip}, with ${seen.stale} costs struck out`);
+    ok(seen.chip === `Recent: ${chip.join(', ')}` && seen.stale === 3, `${name}: ${seen.chip}, with ${seen.stale} costs struck out`);
     await p.evaluate(() => { GQ.G.run = null; }); await run(['warrior', 'mage', 'priest']); const none = await list();
     ok(!/With a Rogue|With an Esotericist/.test(none.text), `${name}: and nothing about either without them`); await c.close(); }
   ok(!errs.length, 'no errors ' + errs); console.log(bad ? `${bad} FAIL` : 'all ok'); console.log('ERRORS', JSON.stringify(errs)); await b.close();

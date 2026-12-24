@@ -15,8 +15,8 @@ const still = { stun: 999 }, row = (r, id) => tally(r.did).find(x => x.id === id
 // Auto: the slow ones first, and it saves for them.
 { const ab = id => Object.values(D.classes).flatMap(c => c.abilities).find(a => a.id === id); ok('a slower attack goes ahead of a quicker one', autoKind(ab('ricochet')) < autoKind(ab('sparkarrow')) && autoKind(ab('bigone')) < autoKind(ab('cast'))); ok('and both ahead of one that is always ready', autoKind(ab('cast')) < autoKind(ab('missile'))); }
 { const { r, foe } = begin('mage', ['starfall', 'missile'], {}), pick = () => g.autoAbilityPick(['starfall', 'missile'], {})?.a.id; for (let i = 0; i < 3; i++) foe(2, i - 1, {}, still); G.stats.maxMana = 99;
-  r.cds = {}; r.mana = 99; ok('with the mana, the big one', pick() === 'starfall', pick()); r.mana = 10; ok('nearly there, so Missile waits', pick() !== 'missile', pick()); r.mana = 4; ok('nowhere near, so Missile goes', pick() === 'missile', pick());
-  r.mana = 10; r.held = 5; ok('it only waits so long', pick() === 'missile', pick()); }
+  r.cds = {}; r.mana = 99; ok('with the mana, the big one', pick() === 'starfall', pick()); r.mana = 9; ok('nearly there, so Missile waits', pick() !== 'missile', pick()); r.mana = 4; r.held = 0; ok('and a long way off, for a few turns', pick() !== 'missile', pick());
+  r.mana = 9; r.held = D.tuning.autoSave.turns; ok('it only waits so long', pick() === 'missile', pick()); }
 // A trap is a trap, not your weapon.
 { const { r, foe, use, ab } = begin('ranger', ['snare', 'aimed'], {}), m = foe(3, 0, {}); m.root = 0; use('snare'); const [x, y] = [r.p.x, r.p.y]; r.p.y += 2; m.x = x; m.y = y - 1; for (let i = 0; i < 6 && r.traps.length; i++) g.wait(); ok('Snare Trap gets the credit', r.traps.length === 0 && share(r, 'damage', 'Snare Trap')?.n > 0, JSON.stringify(r.did.damage)); }
 // Blessing, then Mend.
@@ -26,7 +26,7 @@ for (const [name, tal, every] of [['every other floor', null, 2], ['every floor,
   const { r, use, ab } = begin('apothecary', ['fieldbrew'], {}), a = ab('fieldbrew'); if (tal) a.fallow = 0; const done = []; for (let f = 1; f <= 4; f++) { r.floor = f; r.once = {}; if (use('fieldbrew')) done.push(f); ok('not twice on one floor', use('fieldbrew') === false); }
   ok(`Field Brew: ${name}`, done.join() === (every === 2 ? '1,3' : '1,2,3,4'), done.join()); }
 // Credit for songs, war cries and company.
-{ const { r, foe, use } = begin('bard', ['marching', 'lullaby'], {}), m = foe(1, 0, { damage: [100, 100] }); for (let i = 0; i < 4; i++) g.strike(m, 1); const s = share(r, 'extra', 'Marching Song'); ok('the Marching Song shows what it added', s && Math.abs(s.pct - 20) <= 2, JSON.stringify(r.did.extra));
+{ const { r, foe, use } = begin('bard', ['marching', 'lullaby'], {}), m = foe(1, 0, { damage: [100, 100] }); for (let i = 0; i < 4; i++) g.strike(m, 1); const s = share(r, 'extra', 'Marching Song'); ok('the Marching Song shows what it added', s && Math.abs(s.pct - 23) <= 2, JSON.stringify(r.did.extra));
   use('lullaby'); for (let i = 0; i < 4; i++) g.wait(); ok('and Lullaby what it took off', share(r, 'kept', 'Lullaby')?.pct >= 15, JSON.stringify(r.did.kept)); ok("on the end card too", /Harder hits from/.test(tallyLines(r.did, [])) && /Softer hits from/.test(tallyLines(r.did, []))); }
 { const { r, foe, use } = begin('warrior', ['warcry'], {}); foe(1, 0, { damage: [100, 100] }); use('warcry'); for (let i = 0; i < 2; i++) g.wait(); ok('and a War Cry', share(r, 'kept', 'War Cry')?.n > 0, JSON.stringify(r.did.kept)); }
 { const { r, foe } = begin('clockmaker', ['springshot'], {}, { stats: { clock: 3 } }); foe(1, 0, { damage: [1, 1] }); for (let i = 0; i < 9; i++) g.wait(); ok('the Clockmaker counts its turns', r.did.free >= 2 && /Turns nobody else got/.test(tallyLines(r.did, [])), r.did.free); }

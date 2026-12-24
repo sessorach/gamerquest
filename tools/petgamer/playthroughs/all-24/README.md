@@ -1,6 +1,6 @@
 # All 24 classes
 
-Eight sessions of Biscuit's at once (2026-12-24). `remarks` has everything he said, a file for each session. `starts` has the saves they began from, which are handy for trying a class again:
+Eight sessions of Biscuit's at once (2026-12-24). `remarks` has everything he said, a file for each session. `round-two` has the same for the eight he played later that day, after the first round's changes. `starts` has the saves they began from, which are handy for trying a class again:
 
 | Save | What's in it |
 |---|---|

@@ -99,7 +99,7 @@ export function beastOf(id) {
 export const beasts = () => (G.run.allies || []).filter(al => al.from === 'beast');
 const beastLive = () => beasts()[0];
 function callBeast(where = G.run.p, hpPart = 1) {
-  const r = G.run, b = beastOf(G.save.beast || 'wolf'), want = tal().twoBeasts ? 2 : 1; r.beastDown = 0;
+  const r = G.run, b = beastOf(G.save.beast || 'rat'), want = tal().twoBeasts ? 2 : 1; r.beastDown = 0;
   for (const t of beside(where, 2)) { if (beasts().length >= want) break;
     const hp = share(st().beast * b.hp); newAlly({ id: b.id, name: b.name, from: 'beast', x: t.x, y: t.y, hp: Math.max(1, Math.round(hp * hpPart)), max: hp, dmg: [1, 1], armor: st().armor * 0.5, turns: null, slow: false, quick: b.quick, range: b.range, bite: b.dmg }); }
 }
@@ -152,7 +152,7 @@ export const harder = m => (G.run.hazard ? hazardPct() : 0) + marchPct() + packe
 export const behind = m => [['marching', marchPct()], ['hazardpay', G.run.hazard ? hazardPct() : 0]].filter(([, k]) => k > 0);
 export const allyHarder = () => 1 + (G.run.hazard ? hazardPct() : 0) + marchPct();
 const hazardPct = () => (st().abilities.find(a => a.id === 'hazardpay')?.hazardPct || 0) / 100;
-const marchPct = () => playing('marching') ? 0.25 + (tal().louder || 0) : 0;
+const marchPct = () => playing('marching') ? D.classes.bard.abilities.find(a => a.march).march + (tal().louder || 0) : 0;
 
 const TIMERS = ['hazard', 'jelly', 'kicked', 'finale', 'heel', 'alpha'];
 // After what you did and before they do anything.

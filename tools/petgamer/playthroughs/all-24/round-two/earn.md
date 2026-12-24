@@ -1,0 +1,41 @@
+- (call 2, run 0, level 53, in town) Back on the second-game save. Mission: find out how you get new classes now. First look at the gear, the Next line says one piece is better.
+- (call 7, run 0, level 54, Empty plinth) Walked up to the Guild Hall plot: it just says coming soon, like every other plot. Nothing tells me how to get it. Asking around town.
+- (call 10, run 0, level 54, Workshop) The Workshop answers it plainly: Card den 50 Heartwood + 10 Planks gets the Rogue, Guild Hall 75 Heartwood, 50 Ore, 25 Scrap, 15 Planks. I have 43 Heartwood and no Planks. So next step is a Sawmill.
+- (call 13, run 0, level 54, Workshop) Plan for the Rogue: Sawmill (15 Timber, 6 Ore) so I can make 10 Planks, plus 7 more Heartwood. So Briarwood, then Greyvein, then Thornwick. The Workshop saying which teacher comes with which building is exactly what I needed.
+- (call 16, run 1, level 54, in town) Briarwood run done in one press: 11 Timber. Payback did 80 percent, Guardian Spirit got pressed 14 times on a level 54 stroll. Two more Briarwoods for Timber.
+- (call 20, run 4, level 54, Job board) Small grumble: the three Hand in buttons renumber after each press, so I can only do them one at a time.
+- (call 23, run 5, level 54, Sawmill) The Sawmill is crystal clear: 4 Timber in, 3 Planks out, 3 floors a batch. I need 10 Planks, so fill it and do a couple of runs.
+- (call 25, run 7, level 54, Workshop) 74 Heartwood, 9 of 10 Planks. One Greyvein run gets the last batch and some Ore for the Guild Hall.
+- (call 26, run 8, level 54, Workshop) Card den is up: 50 Heartwood and 10 Planks, about ten runs of work from nothing. That felt cheap and quick, in a good way. Now find Wren.
+- (call 27, run 8, level 54, Workshop) The Next line at the bottom now tells me about a cap and Siege ladders, nothing about Wren, and she is not in the People list. I will look in the Card den.
+- (call 28, run 8, level 54, Workshop) Card den says Wren holds court here, but I see no Wren to talk to and no word of what her job is. Checking the job board.
+- (call 34, run 8, level 54, Menu) Built the Card den and there is no Wren: not in People, go Wren finds nothing, no job on the board. I do not know what to do next. Guess: the quest is in the Underways, so I will just go down there and hope.
+- (call 43, run 9, level 54, Training hall) Read the whole Workshop, job board, town hall, dungeon list and Training hall: still no Wren and no Rogue quest anywhere. Peeking into the Underways to see if something is waiting inside.
+- (call 47, run 11, level 54, in town) There she is: Wren (!), and the Next line says so. But she only turned up after my THIRD trip since building the den. After the first full Underways clear there was no Wren anywhere and I really thought it was broken. She should be at the table the moment the den goes up.
+- (call 48, run 11, level 54, in town) Wren picked my pocket in the hello and I laughed. Best quest hook in the game.
+- (call 50, run 12, level 54, Training hall) Idle beat Wren's Dare by itself while I was not even watching: she is now (?). Nice and easy.
+- (call 51, run 12, level 55, Training hall) Rogue get! Cost: one Card den (10 Planks, 50 Heartwood), 20 gold pickpocketed, one Underways clear. About a quarter hour of real work. That price is right.
+- (call 57, run 12, level 55, Training hall) Build: Rogue, Warrior, Priest. Rogue only owns Backstab at level 1, so it replaces War Cry and goes at the bottom of Auto. Cinderdeep next, a real fight.
+- (call 58, run 13, level 55, in town) Cinderdeep first go with a level 1 Rogue: cleared, Backstab did 46 percent against Payback 54. That is a new class pulling its weight on day one. Very worth it. Lowest Health 58 of 161 though, so losing War Cry shows.
+- (call 59, run 13, level 56, Training hall) Rogue went 1 to 20 in that one run. Catch-up is lovely. Next class: Guild Hall. I need 51 Heartwood, 27 Ore, 10 Planks, so Thornwick and Greyvein again. Outgrown dungeons for supplies, a bit of a chore.
+- (call 59, run 13, level 56, Training hall) Tactics board is also there to buy first: 25 Heartwood, 8 Planks.
+- (call 60, run 16, level 56, Sawmill) Sawmill ran dry: Briarwood for Timber.
+- (call 63, run 23, level 56, Workshop) 74 of 75 Heartwood and 14 of 15 Planks. Of course. One more Thornwick. Levelling up outgrown dungeons for a building is the dull part of this.
+- (call 64, run 24, level 56, Workshop) Guild Hall up.
+- (call 65, run 24, level 56, Guild Hall) Old Wenna wants a Herbalist in town (30 Timber, 15 Ore), 30 potions drunk (already ticked, nice surprise), 4,000 gold and 65 Contraband. 4,000 feels steep on a 2,000-gold save, but I am sitting on 9,100 from all the runs so it does not sting. A new building first is fine by me.
+- (call 68, run 24, level 56, Guild Hall) Marla for Fieldhand: Cinderdeep done, 25 farm harvests, 7,000 gold, 50 Cinderstone, 30 Wheat. I have never farmed on this save, so that is something I would never have done otherwise. 7,000 gold is steep. Sawmill on hold, Briarwood for Timber first.
+- (call 69, run 28, level 56, Workshop) Farm tools wants 3 Scrap and the Guild Hall ate 25 of my 26. Back to the Goblin Warren, at level 57.
+- (call 74, run 29, level 56, Crop Plot) Eight plots of Wheat planted one at a time. 25 harvests is three rounds and a bit. A plant-all button would be nice.
+- (call 76, run 30, level 56, Training hall) Apothecary get: 4,000 gold, 65 Contraband and a Herbalist. It hurt less than it sounds because runs pay so much. Swapping out the Priest to really test it.
+- (call 81, run 30, level 56, Training hall) Test build: Warrior, Rogue, Apothecary. Salve and Bandage for healing, no Priest. Cinderdeep is the test, and it grows the wheat too.
+- (call 83, run 31, level 56, in town) Apothecary verdict: worth it. Warrior, Rogue, Apothecary cleared Cinderdeep with lowest Health 91, the Priest build dipped to 58. Salve 63 percent of healing, Bandage 35. Payback 53, Backstab 47, a nice split.
+- (call 85, run 31, level 57, Crop Plot) Harvest is a walk-up-and-press for each plot, then Escape, 24 presses a round. That is the chore bit of getting the Fieldhand.
+- (call 90, run 33, level 57, Guild Hall) Fieldhand get: 7,000 gold, 50 Cinderstone, 30 Wheat and 25 harvests. I had 7,408 and have 408 left. That price is the only one that emptied my purse. The harvests were about ten runs of growing plus a lot of clicking. Now to see if it was worth it.
+- (call 95, run 33, level 57, Training hall) Fieldhand build: Rogue, Apothecary, Fieldhand. No Warrior, no Priest, nobody I started with. Scarecrow is my front line now.
+- (call 97, run 34, level 58, Training hall) Fieldhand verdict: very worth it. Level 1 to 18 in one Cinderdeep, the scarecrow took 77 percent of the hits, and Pitchfork did 29 percent. Damage is spread: Backstab 40, Pitchfork 29, weapon 12, Burning 9, Acid 8.
+- (call 98, run 36, level 58, in town) Sold the stash and went from 884 to about 11,000 gold. The teacher prices stop looking steep once you find that bucket. Now the Tactics board.
+- (call 100, run 36, level 58, Auto abilities) Tactics board built: 25 Heartwood, 8 Planks, 1,200 gold. Pressing Sort it for me.
+- (call 101, run 36, level 58, Auto abilities) Sort it for me did exactly the right thing: Acid Flask moved above the single hits and waits for 2 or a boss. Nothing for me to fiddle with. Now to see what other teachers cost.
+- (call 106, run 36, level 58, Guild Hall) Every teacher left wants a dungeon I cannot reach. The Bastion needs Siege ladders: 300 Cinderstone, 36 Tools, 90 Planks and 16,000 gold. That looks silly next to anything I have paid so far: about ten Cinderdeeps plus a Toolworks and Smelter chain.
+- (call 108, run 37, level 58, Training hall) Huge: with Sort it for me Acid Flask went from 8 percent of damage to 26, and Fieldhand hit 24 already. Damage is Backstab 35, Flask 26, Pitchfork 25. Nothing is carrying alone. I hurt from 1,152 hits and the scarecrow took 870. Off down the well to see what the new three can do.
+- (call 109, run 38, level 58, in town) The well: floor 135, level 68, with a level 58 character and two classes under an hour old. That is ten levels past me, at the very top of what my good builds have done. Rogue, Apothecary, Fieldhand might be a bit too strong.

@@ -1,0 +1,9 @@
+- (call 23, run 1, level 91, in town) Paladin, Rogue, Ranger went to Delve floor 195, way past my old 160. But Aimed Shot did 85 percent. The Paladin is the wall, not the damage.
+- (call 30, run 2, level 91, Training hall) Paladin with Pyromancer and Esotericist: floor 175, still past the old 160, and Retribution passive was top damage at 31 percent. Fireball only 11 percent even at 5x5, and that team starved for mana.
+- (call 41, run 3, level 92, Training hall) Priest, Warrior, Ranger: floor 194, up from my old 165. Mend did 78 percent of the healing with no potion panic, Payback 28 percent of damage. Priest reads as a real pick now.
+- (call 47, run 4, level 92, Training hall) Priest with Rogue and Pyromancer: floor 169, nothing in front so every hit landed on me. Priest heals well but it needs a tank; it cannot be one.
+- (call 53, run 5, level 92, Training hall) Bard, Warrior, Ranger: floor 178 and the card says Marching Song added 20 percent of damage. Now the Bard shows up. Drinking Song only 7 percent of healing though, the Hood does the healing.
+- (call 57, run 6, level 93, Training hall) Bard, Paladin, Rogue reached floor 200, my deepest ever. Holy Strike did 76 percent, so it was one button, but Marching Song added 16 percent and Crowd-pleaser healed 27 percent. Great team.
+- (call 61, run 7, level 93, Training hall) Necro, Paladin, Rogue: floor 190, and damage is properly shared. Skeletons 34 percent, Holy Strike 30, Retribution 16, and skeletons soaked 40 percent of hits. Raise Dead 342 times. This Necro is a real class now.
+- (call 65, run 8, level 93, Training hall) Necro, Warrior, Priest: floor 180. Skeletons 53 percent of damage, but Fallen Knights did 55 percent of all damage to me and Skeletons only soaked 4 percent this time.
+- (call 69, run 9, level 93, Training hall) Necro, Paladin, Bard: floor 172, worst of my combos. No mana maker, so it was my stick doing 33 percent of the damage.

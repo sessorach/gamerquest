@@ -5,6 +5,7 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
+| [All 24 classes, again](#all-24-classes-again) | 8 one-offs, side by side | A second look at everything that changed, down the Delve, at the Showground, and in town earning three classes the proper way. Two new records |
 | [All 24 classes](#all-24-classes) | 8 one-offs, side by side | Every class there is, some of them for the first time. He'd have kept nearly all of them |
 | [The Angler and the new Warrior](#the-angler-and-the-new-warrior) | 2 one-offs | A brand new game to see how a Warrior does without Iron Strike, and a fishing rod at level 100 |
 | [The Guild Hall classes](#the-guild-hall-classes) | 2 one-offs | A goose of his own at last. He tried all three new classes with other people and then with no attacks at all |
@@ -15,6 +16,21 @@ written are in [scrapbook/](scrapbook).
 | [Third](#third-game) | 4 | From level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like. Finished at 27.6 hours, and he beat the last boss by hand |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
+
+## All 24 classes, again
+
+Eight more of him at once (2026-12-24), to see how the first round's changes felt. His notes are in [playthroughs/all-24/round-two](playthroughs/all-24/round-two).
+
+| Session | What he did | How it went |
+|---|---|---|
+| lifts-one, 91 to 93 | The Priest, Paladin, Bard and Necromancer | Priest 194 (it was 165), Paladin 195 (160), Bard with Paladin and Rogue 200, Necromancer 190. "This Necro is a real class now." |
+| lifts-two, 95 to 100 | The Angler, Cartographer, Hexbow and Esotericist | All past 200. Cartographer 219 with no healer, Esotericist 218 and "no longer miles ahead" |
+| old-hands, 100 | The Mage, Pyromancer, Rogue, Ranger and Warrior | Cheap spells beat the big ones by ten floors. Backstab did 86% of one trip |
+| tactics, 93 to 95 | One team, three Auto orders: everything on Always, Sort it for me, and his own | Sort was a good first go, and moving Payback up himself beat it |
+| twins, 91 to 100 | The pairs that felt alike, eyes shut | He could tell most of them. Not the Paladin from the Mason. Druid with Beastmaster got to 230, his deepest ever: "It is a zoo and it works too well - I was a spectator." |
+| walls, 100 | Frostfang, the Deepvault and the Hollow Gate | Only the Gate stopped him, and each time one small change got him through. The last one was with a goose, on 45 Health |
+| ring-two, 100 | The Showground by hand with ten more classes | Raised the Abbot's own corpses before he could pray for them, and threw a goose at a drowned |
+| earn, 54 to 61 | Bought the Rogue, Apothecary and Fieldhand the way a player would | About 38 runs. "Wren picked my pocket in the hello and I laughed. Best quest hook in the game." |
 
 ## All 24 classes
 

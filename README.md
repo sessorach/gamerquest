@@ -180,6 +180,17 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **Biscuit went back for another look at the classes,** eight of him again. What changed because of it:
+  - **Aimed Shot and Holy Strike** hit harder but take two turns to recharge, so everything else on your bar gets a go.
+  - **Big attacks cost less.** Fireball, Flashfire, Firestorm, Arcane Blast, Starfall, Holy Wrath, Cleave, Ricochet, Loose Everything, Acid Flask, Forgotten Rite and a few more. Auto saves up for them from further away too.
+  - **The Mason's Buttress is real wall.** Three blocks go up between you and whoever's coming, and they have to knock them down. Arrows can't get through either.
+  - **Execute does 400%** and costs less.
+  - **The Beastmaster starts with a rat.** Anything better, you'll have to tame.
+  - **The Bard's Marching Song is 30%,** and the Esotericist gets its mana for anything that isn't one of your last three abilities, not two.
+  - **Spark Arrow jumps to two more enemies,** not one.
+- **Whoever a new building brings is there as soon as it's built.** Wren used to take a run or two to show up at the Card den. Empty lots tell you what Tobin wants for the building, once you can get it.
+- **The "When" button makes more sense on heals.** It says "Once you need the Health" now, not "Always".
+
 - **When each class opens, all 24 of them.** The first eight come two of each kind, before you're through the Bastion. After that there's a new one about every hour and a half, if you buy them as they turn up. The Guild Hall's teachers each want to see you've tried a different part of town first: the farm, fishing, the pet house, a Kiln, the tavern, Tobin's gadgets, the notice board, the Showground, the smith. Their fees are lower, and paid in supplies you've just started finding. The whole list is in [design/CLASS_UNLOCKS.md](design/CLASS_UNLOCKS.md).
 - **Auto can wait for a crowd.** With the Tactics board, an area attack can have the condition "Would hit 2+, or a boss". Sort it for me puts your area attacks at the front of the list and sets that up. Fireball and the like go where they'll catch the most enemies now, not at whoever's nearest.
 - **Auto saves up for the big ones.** It holds the cheap attacks back for a few turns when something better's ready and nearly paid for.

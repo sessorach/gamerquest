@@ -1,6 +1,6 @@
 // Auto and Idle: what to do with this turn. No DOM here, so the test bot
 // (tools/bot.mjs, IDLE=...) plays exactly the way Idle does in the game.
-import { G, DIRS, walkable, monAt, autoAbilityPick, autoCondsOk, affordable, quiet, areaAttack, bowTargets } from './game.js';
+import { G, DIRS, walkable, monAt, autoAbilityPick, autoCondsOk, affordable, quiet, areaAttack, reaches, bowTargets } from './game.js';
 import { D } from './data.js';
 import { route } from './kits.js';
 import { straightPath } from './path.js';
@@ -17,12 +17,13 @@ export const enemyInSight = () => { const r = G.run; return r.monsters.some(m =>
 // by hand is left alone.
 // An attack with something extra on it is still an attack: Pin Down Roots what Aimed Shot hits, and counting that as help put it ahead of Volley for good.
 const HELP = new Set(['bones', 'cutlosses', 'hotstreak', 'twinstring', 'mortar', 'buttress', 'keystone', 'sow', 'muck', 'bumper', 'harvest', 'hazardpay', 'smoker', 'honey', 'royaljelly', 'kickhive', 'marching', 'lullaby', 'drinkingsong', 'worksong', 'finale', 'treat', 'heel', 'alpha', 'stopclock', 'overwind', 'rewind', 'midnight']); // js/kits2.js and js/kits3.js
-export const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.pot || a.settle || a.lockin ? 0 : a.summon || a.ground || a.goosed || a.bread || a.flock || a.terrain || a.chum || HELP.has(a.id) || (a.weaken || a.root) && !a.power && !a.damage ? 1 : a.manaGain || a.survey || a.dig ? 2 : a.cooldown || a.killRecharge ? 3 + 0.4 * (1 - Math.min(1, (a.cooldown || 0) / 40)) : 3.5; // the slower an attack is to come back, the sooner it goes
-export const BY_HAND = new Set(['blink']); // going somewhere is up to you. (Shortcut only takes you along the way Auto was going anyway.)
+export const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.pot || a.settle || a.lockin ? 0 : a.summon || a.ground || a.goosed || a.bread || a.flock || a.terrain || a.chum || HELP.has(a.id) || (a.weaken || a.root) && !a.power && !a.damage ? 1 : a.manaGain || a.survey || a.dig ? 2 : a.cooldown || a.killRecharge ? 3 + 0.4 * (1 - Math.min(1, (a.cooldown || 0) / 40)) : a.execute ? 3.42 : a.shape === 'melee' ? 3.5 : 3.55; // the slower an attack is to come back, the sooner it goes. Of the ones that are always ready, one that only works on the nearly dead goes first, then the ones that need somebody next to you
+// Going somewhere is up to you, and so is who comes home with you. (Shortcut only takes you along the way Auto was going anyway.)
+export const byHand = a => a.shape === 'blink' || a.id === 'tame';
 export function autoList(s, onBar, all) {
   const list = (s.autoAbilities ||= []), seen = (s.autoSeen ||= list.length ? all.map(a => a.id) : []);
   for (const a of onBar) {
-    if (!a || a.locked || BY_HAND.has(a.shape) || seen.includes(a.id)) continue;
+    if (!a || a.locked || byHand(a) || seen.includes(a.id)) continue;
     seen.push(a.id); if (!list.includes(a.id)) autoPut(s, a.id, all);
   }
   return list;
@@ -38,7 +39,8 @@ export function autoPut(s, id, all) {
 // With the Tactics board (conds), an area attack that waits until it'd hit two or more goes ahead of the ones that hit one.
 const placeOf = (s, a) => autoKind(a) - (areaAttack(a) && s.autoConds?.[a.id]?.hits ? 0.5 : 0);
 const sorted = (s, all) => { const kind = Object.fromEntries(all.map(a => [a.id, placeOf(s, a)])), mine = (s.autoAbilities || []).filter(id => id in kind).map((id, i) => [kind[id], i, id]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); return s.autoAbilities.map(id => id in kind ? mine.shift() : id); };
-const bare = (s, all) => all.filter(a => areaAttack(a) && s.autoAbilities.includes(a.id) && !Object.values(s.autoConds?.[a.id] || {}).some(Boolean));
+const crowds = a => areaAttack(a) || reaches(a) && autoKind(a) === 1; // Muck and War Cry want a crowd as much as an attack does
+const bare = (s, all) => all.filter(a => crowds(a) && s.autoAbilities.includes(a.id) && !Object.values(s.autoConds?.[a.id] || {}).some(Boolean));
 export function autoSort(s, all, conds = false) { s.autoAbilities ||= []; if (conds) for (const a of bare(s, all)) (s.autoConds ||= {})[a.id] = { hits: 2 }; s.autoAbilities = sorted(s, all); }
 export const autoSorted = (s, all, conds = false) => { s.autoAbilities ||= []; return !(conds && bare(s, all).length) && sorted(s, all).join() === s.autoAbilities.join(); };
 
@@ -158,7 +160,7 @@ function noteMissed(ids, conds, pick) {
   for (const id of G.save.bar || []) {
     if (!id || r.did.uses?.[id]) continue;
     const a = G.stats.abilities.find(x => x.id === id); if (!a || a.locked || a.shape === 'route') continue;
-    const why = !ids.includes(id) ? 'off' : !autoCondsOk(conds?.[id], foes) || conds?.[id]?.hits && affordable(a) && pick?.a.id !== id ? 'cond' : !affordable(a) ? 'mana' : pick && ids.indexOf(pick.a.id) < ids.indexOf(id) ? `after ${pick.a.id}` : '';
+    const why = byHand(a) ? 'hand' : !ids.includes(id) ? 'off' : !autoCondsOk(conds?.[id], foes) || conds?.[id]?.hits && affordable(a) && pick?.a.id !== id ? 'cond' : !affordable(a) ? 'mana' : pick && ids.indexOf(pick.a.id) < ids.indexOf(id) ? `after ${pick.a.id}` : '';
     if (why) { const m = ((r.did.missed ||= {})[id] ||= {}); m[why] = (m[why] || 0) + 1; }
   }
 }
