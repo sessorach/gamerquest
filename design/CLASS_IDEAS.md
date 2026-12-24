@@ -450,35 +450,18 @@ drafts are. Biscuit picked three to unlock first and three he'd never touch, bot
 
 ## Where they might unlock
 
-A sketch, to see if the numbers work. In Biscuit's third game he had six classes
-inside two hours, and the next one turned up at hour 17. The dungeons get further
-apart as they go, so one class a dungeon means longer and longer without a new toy.
+All 24 that are built have a place now, in [CLASS_UNLOCKS.md](CLASS_UNLOCKS.md). What's still an idea
+in here would come after the Hollow Gate and down the Delve, a ladder's worth each. A few
+things from the first sketch still hold:
 
-With seven of the old ideas and these thirteen, there's enough to turn that round:
-
-| After clearing | Hours to the next dungeon | Classes in that stretch | One every |
-|---|---|---|---|
-| Goblin Warren to Cinderdeep | 3.6 in all | the six there are now, and the Apothecary | half an hour |
-| The Ashen Bastion | 4.6 | Paladin, Publican | 2.3 hours |
-| Sallow Fen | 3.1 | Necromancer, Angler | 1.6 hours |
-| Galecrown Spire | 4.6 | Esotericist, Stormcaller, Fieldhand, Cartographer | 1.2 hours |
-| Frostfang Pass | 3.7 | Ranger, Hexbow, Beastmaster | 1.2 hours |
-| The Deepvault | 8.0 | Mimic, Goose Herder, Gambler, Beekeeper, Ridge Captain, Lamplighter, Paymaster | 1.1 hours |
-| The Hollow Gate, and on down the Delve | no end | Warlock, Fletcher, Shepherd, Hemomancer, Oracle, Bard | a ladder's worth each |
-
-- **The Deepvault stretch is the big one.** Saving up for the Gate wards is about 22
-  more clears. "That is exactly where I want a new toy."
-- **How you earn them.** One Biscuit wants mostly fights, the other mostly odd deeds,
-  so mix them. Dungeon classes come from beating something. Town ones come from a
-  deed with a bit of a joke in it, and the teacher hints at it so nobody has to guess.
+- **How you earn them.** One Biscuit wanted mostly fights, the other mostly odd deeds, so mix
+  them. The teacher hints at the deed so nobody has to guess.
 - **Deeds count on Idle** wherever they can.
-- **The bills use what's piling up.** He had 347 Stormglass sitting there.
-- **A new class catches up quickly.** His Druid went from 1 to 67 in ten Briarwood runs,
+- **A new class catches up quickly.** Biscuit's Druid went from 1 to 67 in ten Briarwood runs,
   and he called levelling one in an old dungeon "a nice holiday". So there's no harm in
   them starting at level 1 this late.
-- **Testing.** Every set of three is 165 now and takes the bots a quarter of an hour. With
-  thirty classes it's 4,060. Each new class should be tried against a fixed couple of dozen
-  partners instead.
+- **Testing.** Each new class is tried against a fixed couple of hundred balanced sets
+  (`tools/classes.mjs`), since every set of three would be thousands.
 
 ## What to build first
 

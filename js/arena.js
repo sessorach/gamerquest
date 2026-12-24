@@ -4,7 +4,7 @@
 // numbers are in data/arena.json. No DOM here, like game.js, which calls the hooks at the top of ACTS.
 import { D } from './data.js';
 import { G, DIRS, barAbilities, beginRun, levelFor, levelEdge, log, emit, shot, lunge, ring, cheb, walkable, monAt, allyAt, onFoot, clearShot, shotLine,
-  the, The, stepToward, spawnMonster, monsterAttack, hitAlly, gainMana, heal, hurt, updateFov, endRun } from './game.js';
+  the, The, stepToward, spawnMonster, monsterAttack, hitAlly, gainMana, heal, hurt, updateFov, endRun, kitFloor } from './game.js';
 import { WALL, FLOOR } from './map.js';
 import { chance, pick } from './rng.js';
 import { writeSave } from './save.js';
@@ -76,7 +76,7 @@ export function startAct(id, { tall = false } = {}) {
   log(`${tall ? 'The tall story: ' : ''}${a.name}.`, 'big');
   log(`"${a.patter}"`);
   ACTS[id].start?.(b);
-  tracks(); updateFov();
+  kitFloor(); tracks(); updateFov();
 }
 export const inAct = () => !!R()?.arena;
 // Walk out through the gate: it costs nothing, like losing.

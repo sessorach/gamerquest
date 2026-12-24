@@ -1362,3 +1362,33 @@ Enemies walking straight at you made no difference to speak of (Angler builds 77
 By what's in the set: one engine, one resilient and one utility class did best at 75 (82.4), then one engine, one damage and one resilient (81.6). A damage, a resilient and a utility class with no engine got to 78.4, and two engines and a utility class to 77.4. At 100, before the changes, an engine with two utility classes (103.8, only 7 sets) and with one resilient and one utility (103.3) were in front.
 
 At 75 the bots only have the quest abilities from the Fen and earlier, so 17 of the 24 classes are playing with four.
+
+**All 24 again, after Biscuit's round one** (2026-12-24, level 75, the same 176 sets, give or take 0.8). "Auto" is with area attacks waiting for two and the big spells doing more. "Now" is after the lifts, but before the last three tweaks: Mend at 4 mana, the Marching Song at 25% and Recollection at 3 mana. The average went from 79.8 to 80.6.
+
+| Class | Before | Auto | Now | What changed |
+|---|---|---|---|---|
+| Esotericist | +2.4 | +2.9 | +3.0 | Less spell power a level, and Recollection's extra damage stops at 6 |
+| Paymaster | +1.9 | +1.2 | +1.8 | |
+| Gambler | +1.5 | +1.8 | +1.6 | |
+| Mage | +0.7 | +1.9 | +1.4 | |
+| Pyromancer | +0.9 | +1.5 | +1.1 | Wildfire doubles the Burn that's left |
+| Beekeeper | +1.4 | +1.9 | +0.8 | |
+| Rogue | +0.9 | -0.2 | +0.8 | |
+| Warrior | +1.1 | +1.4 | +0.7 | |
+| Ranger | +0.3 | -0.3 | +0.2 | |
+| Fieldhand | +0.2 | -0.1 | 0.0 | |
+| Cartographer | -1.8 | -1.8 | 0.0 | 3 mana for every 30 tiles, Here Be Monsters at 170%, more damage a level |
+| Clockmaker | -0.1 | +0.5 | -0.1 | |
+| Publican | +0.7 | +0.7 | -0.2 | |
+| Apothecary | +1.5 | +0.4 | -0.3 | Field Brew works every other floor |
+| Beastmaster | +0.3 | +0.2 | -0.5 | |
+| Necromancer | -2.0 | -1.9 | -0.6 | Three Skeletons, tougher, for 30 turns and 3 mana. More spell power a level |
+| Druid | -0.3 | -0.7 | -0.6 | |
+| Angler | -2.0 | -2.9 | -0.6 | 6 mana for company, Cast at 120%, more damage a level |
+| Paladin | -1.8 | -1.1 | -0.7 | A little weapon damage and spell power a level |
+| Goose Herder | -0.4 | -0.2 | -0.9 | |
+| Mason | +0.1 | +0.3 | -0.9 | |
+| Hexbow | -0.9 | -1.1 | -1.1 | More damage a level |
+| Priest | -2.5 | -2.3 | -2.4 | Health and more spell power a level |
+| Bard | -2.1 | -1.9 | -2.4 | More damage a level, and cheaper songs |
+

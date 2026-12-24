@@ -1,6 +1,6 @@
 // Auto and Idle: what to do with this turn. No DOM here, so the test bot
 // (tools/bot.mjs, IDLE=...) plays exactly the way Idle does in the game.
-import { G, DIRS, walkable, monAt, autoAbilityPick, autoCondsOk, affordable, quiet, bowTargets } from './game.js';
+import { G, DIRS, walkable, monAt, autoAbilityPick, autoCondsOk, affordable, quiet, areaAttack, bowTargets } from './game.js';
 import { D } from './data.js';
 import { route } from './kits.js';
 import { straightPath } from './path.js';
@@ -17,7 +17,7 @@ export const enemyInSight = () => { const r = G.run; return r.monsters.some(m =>
 // by hand is left alone.
 // An attack with something extra on it is still an attack: Pin Down Roots what Aimed Shot hits, and counting that as help put it ahead of Volley for good.
 const HELP = new Set(['bones', 'cutlosses', 'hotstreak', 'twinstring', 'mortar', 'buttress', 'keystone', 'sow', 'muck', 'bumper', 'harvest', 'hazardpay', 'smoker', 'honey', 'royaljelly', 'kickhive', 'marching', 'lullaby', 'drinkingsong', 'worksong', 'finale', 'treat', 'heel', 'alpha', 'stopclock', 'overwind', 'rewind', 'midnight']); // js/kits2.js and js/kits3.js
-export const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.pot || a.settle || a.lockin ? 0 : a.summon || a.ground || a.goosed || a.bread || a.flock || a.terrain || a.chum || HELP.has(a.id) || (a.weaken || a.root) && !a.power && !a.damage ? 1 : a.manaGain || a.survey || a.dig ? 2 : a.cooldown || a.killRecharge ? 3 : 3.5;
+export const autoKind = a => a.id === 'throw' ? 4 : a.heal || a.regen || a.healPct || a.guardian || a.ward || a.pot || a.settle || a.lockin ? 0 : a.summon || a.ground || a.goosed || a.bread || a.flock || a.terrain || a.chum || HELP.has(a.id) || (a.weaken || a.root) && !a.power && !a.damage ? 1 : a.manaGain || a.survey || a.dig ? 2 : a.cooldown || a.killRecharge ? 3 + 0.4 * (1 - Math.min(1, (a.cooldown || 0) / 40)) : 3.5; // the slower an attack is to come back, the sooner it goes
 export const BY_HAND = new Set(['blink']); // going somewhere is up to you. (Shortcut only takes you along the way Auto was going anyway.)
 export function autoList(s, onBar, all) {
   const list = (s.autoAbilities ||= []), seen = (s.autoSeen ||= list.length ? all.map(a => a.id) : []);
@@ -35,9 +35,12 @@ export function autoPut(s, id, all) {
   list.splice(at < 0 ? list.length : at, 0, id);
 }
 // Sort the ones you've got into that order. The rest of the list, for classes you haven't got on, stays where it is.
-const sorted = (s, all) => { const kind = Object.fromEntries(all.map(a => [a.id, autoKind(a)])), mine = (s.autoAbilities || []).filter(id => id in kind).map((id, i) => [kind[id], i, id]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); return s.autoAbilities.map(id => id in kind ? mine.shift() : id); };
-export function autoSort(s, all) { s.autoAbilities ||= []; s.autoAbilities = sorted(s, all); }
-export const autoSorted = (s, all) => { s.autoAbilities ||= []; return sorted(s, all).join() === s.autoAbilities.join(); };
+// With the Tactics board (conds), an area attack that waits until it'd hit two or more goes ahead of the ones that hit one.
+const placeOf = (s, a) => autoKind(a) - (areaAttack(a) && s.autoConds?.[a.id]?.hits ? 0.5 : 0);
+const sorted = (s, all) => { const kind = Object.fromEntries(all.map(a => [a.id, placeOf(s, a)])), mine = (s.autoAbilities || []).filter(id => id in kind).map((id, i) => [kind[id], i, id]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); return s.autoAbilities.map(id => id in kind ? mine.shift() : id); };
+const bare = (s, all) => all.filter(a => areaAttack(a) && s.autoAbilities.includes(a.id) && !Object.values(s.autoConds?.[a.id] || {}).some(Boolean));
+export function autoSort(s, all, conds = false) { s.autoAbilities ||= []; if (conds) for (const a of bare(s, all)) (s.autoConds ||= {})[a.id] = { hits: 2 }; s.autoAbilities = sorted(s, all); }
+export const autoSorted = (s, all, conds = false) => { s.autoAbilities ||= []; return !(conds && bare(s, all).length) && sorted(s, all).join() === s.autoAbilities.join(); };
 
 // Potions and the Escape Scroll, at the thresholds set in the Menu.
 // o: the settings (potHp, potMp, escapeAt as percentages, or 'off'; potSave: how many of each to keep for the bottom floor).
@@ -155,7 +158,7 @@ function noteMissed(ids, conds, pick) {
   for (const id of G.save.bar || []) {
     if (!id || r.did.uses?.[id]) continue;
     const a = G.stats.abilities.find(x => x.id === id); if (!a || a.locked || a.shape === 'route') continue;
-    const why = !ids.includes(id) ? 'off' : !autoCondsOk(conds?.[id], foes) ? 'cond' : !affordable(a) ? 'mana' : pick && ids.indexOf(pick.a.id) < ids.indexOf(id) ? `after ${pick.a.id}` : '';
+    const why = !ids.includes(id) ? 'off' : !autoCondsOk(conds?.[id], foes) || conds?.[id]?.hits && affordable(a) && pick?.a.id !== id ? 'cond' : !affordable(a) ? 'mana' : pick && ids.indexOf(pick.a.id) < ids.indexOf(id) ? `after ${pick.a.id}` : '';
     if (why) { const m = ((r.did.missed ||= {})[id] ||= {}); m[why] = (m[why] || 0) + 1; }
   }
 }

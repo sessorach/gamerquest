@@ -22,8 +22,8 @@ function start(cls, bar, tal = {}, open = true) {
 const idx = (r, x, y) => y * r.map.w + x;
 
 // ---- the Cartographer ----
-{ const { r, st } = start('cartographer', ['herebe']); ok('2 mana for every 30 tiles', st.mapMana === 2 && st.mapTiles === 30, `${st.mapMana} ${st.mapTiles}`);
-  r.mana = 0; r.charted = 0; K.charted(29); ok('29 tiles pay nothing', r.mana === 0); K.charted(1); ok('the 30th pays 2', r.mana === 2); K.charted(75); ok('and what is left over counts', r.mana === 6 && r.charted === 15, `${r.mana} ${r.charted}`);
+{ const { r, st } = start('cartographer', ['herebe']); ok('3 mana for every 30 tiles', st.mapMana === 3 && st.mapTiles === 30, `${st.mapMana} ${st.mapTiles}`);
+  r.mana = 0; r.charted = 0; K.charted(29); ok('29 tiles pay nothing', r.mana === 0); K.charted(1); ok('the 30th pays 3', r.mana === 3); K.charted(75); ok('and what is left over counts', r.mana === 9 && r.charted === 15, `${r.mana} ${r.charted}`);
   const was = r.mana; g.updateFov(); ok('ground you have already seen pays nothing', r.mana === was && r.charted === 15); }
 { const { r, use, ab } = start('cartographer', ['survey'], {}, false); r.seen.fill(0); g.updateFov(); r.mana = 0; r.charted = 29; // one more tile and it pays
   const pay = K.surveyMana(ab('survey')), was = r.seen.reduce((n, v) => n + !!v, 0); r.cds = {}; g.useAbility(ab('survey')); const now = r.seen.reduce((n, v) => n + !!v, 0);
@@ -46,7 +46,7 @@ const idx = (r, x, y) => y * r.map.w + x;
 { const { r, use, foe } = start('cartographer', ['herebe']), m = foe(4, 0), was = m.hp; use('herebe', m); ok('Here Be Monsters hits and marks', m.hp < was && m.mark?.pct === 15 && m.mark.map, JSON.stringify(m.mark));
   const { st } = start('cartographer', ['herebe']); const weak = { ...st, spellAll: 0 }, magic = { ...st, spellAll: 999 }; ok("it uses whichever's bigger", !g.asSpell(weak) && g.asSpell(magic)); }
 { const hits = spell => { const { r, st, use, foe } = start('cartographer', ['herebe']); st.dmg = [40, 40]; st.offDmg = null; st.spellPct = 0; st.spellAll = spell; const m = foe(4, 0); use('herebe', m); return 9999 - m.hp; };
-  ok('150% of a 40 damage weapon', Math.abs(hits(10) - 60) <= 1, String(hits(10))); ok('or of 80 spell power', Math.abs(hits(80) - 120) <= 1, String(hits(80))); }
+  ok('170% of a 40 damage weapon', Math.abs(hits(10) - 68) <= 1, String(hits(10))); ok('or of 80 spell power', Math.abs(hits(80) - 136) <= 1, String(hits(80))); }
 { const { r, use } = start('cartographer', ['knowground']); use('knowground'); const t = r.turn, x = r.p.x; g.move(1, 0); ok('Know the Ground: the first step is free', r.turn === t && r.p.x === x + 1); g.move(1, 0); ok('and the second takes the turn', r.turn === t + 1 && r.p.x === x + 2); }
 { const { r, use } = start('cartographer', ['xmarks'], {}, false); r.items = []; use('xmarks'); const it = r.items.find(i => i.dig); ok('X Marks the Spot buries something you can walk to', !!it && g.walkable(it.x, it.y), JSON.stringify(r.items));
   ok('and it is on your map', it && r.seen[idx(r, it.x, it.y)] > 0); const gold = r.gold; r.mana = 0; r.p = { x: it.x - 1, y: it.y }; const [dx, dy] = g.DIRS.find(([dx, dy]) => g.walkable(it.x - dx, it.y - dy)); r.p = { x: it.x - dx, y: it.y - dy }; r.monsters = []; g.move(dx, dy);

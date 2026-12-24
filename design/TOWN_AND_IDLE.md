@@ -144,26 +144,12 @@ Briarwood 128, Greyvein 223, Grove 353, Underways 405, Cinderdeep 533,
 Bastion 592, Fen 737, Spire 868, Frostfang 996, Deepvault 1137, Gate 1239
 (before the gold rates).
 
-Draft for the rest, each with the building that houses its teacher (some of
-these have been dropped since, and a newer order is in
-[CLASS_IDEAS.md](CLASS_IDEAS.md#where-they-might-unlock)):
+The fourteen that are built, with what they ask for and when, are in
+[CLASS_UNLOCKS.md](CLASS_UNLOCKS.md). These are the first drafts of the others, each with the
+building that would house its teacher (some have been dropped since):
 
 | class | role | taught at | first | payment |
 |---|---|---|---|---|
-| Apothecary (built) | resilient | Guild Hall | a Herbalist; drink 30 potions | 4,000 gold, 65 Contraband |
-| Publican (built) | resilient | Guild Hall | clear the Ashen Bastion; eat 12 meals | 15,000 gold, 120 Steel, 30 Honey |
-| Cartographer (built) | engine | Guild Hall | clear Galecrown Spire; see nine tenths of 100 floors | 35,000 gold, 100 Stormglass, 12 Lenses |
-| Goose Herder (built) | utility | Guild Hall | clear Frostfang Pass; be found by a goose | 45,000 gold, 100 Rime, 60 Bread |
-| Mason (built) | resilient | Guild Hall | clear the Ashen Bastion; a Kiln | 20,000 gold, 80 Steel, 30 Bricks |
-| Angler (built) | engine | Guild Hall | clear the Sallow Fen; catch 45 fish | 25,000 gold, 100 Peat, 60 Fish |
-| Beekeeper (built) | resilient | Guild Hall | clear the Sallow Fen; a Beehive | 25,000 gold, 80 Peat, 40 Honey |
-| Fieldhand (built) | utility | Guild Hall | clear Galecrown Spire; 150 harvests | 35,000 gold, 90 Stormglass, 60 Wheat |
-| Clockmaker (built) | utility | Guild Hall | clear Galecrown Spire; own 5 of Tobin's gadgets | 40,000 gold, 110 Stormglass, 15 Fittings |
-| Beastmaster (built) | utility | Guild Hall | clear Frostfang Pass; have 3 pets | 50,000 gold, 110 Rime, 60 Vegetables |
-| Hexbow (built) | damage | Guild Hall | clear the Deepvault; be an Esotericist and a Ranger | 60,000 gold, 80 Relics, 15 Lenses |
-| Bard (built) | utility | Guild Hall | clear the Deepvault; eat 35 meals | 66,000 gold, 70 Relics, 12 Pies |
-| Gambler (built) | engine | Guild Hall | clear the Deepvault; buy 80 things off the smith | 77,777 gold, 60 Relics |
-| Paymaster (built) | damage | Guild Hall | clear the Deepvault; a Mint | 120,000 gold, 90 Relics |
 | Alchemist | engine | Alchemy Lab | salvage 40 items | 6,000 gold, 30 Cinderstone |
 | Monk | engine | Dojo | win 25 fights without a potion on the floor | 6,000 gold, 30 Steel |
 | Blademaster | damage | Dojo | a Monk in a slot at level 20 | 8,000 gold, 40 Steel |

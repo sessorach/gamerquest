@@ -5,6 +5,7 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
+| [All 24 classes](#all-24-classes) | 8 one-offs, side by side | Every class there is, some of them for the first time. He'd have kept nearly all of them |
 | [The Angler and the new Warrior](#the-angler-and-the-new-warrior) | 2 one-offs | A brand new game to see how a Warrior does without Iron Strike, and a fishing rod at level 100 |
 | [The Guild Hall classes](#the-guild-hall-classes) | 2 one-offs | A goose of his own at last. He tried all three new classes with other people and then with no attacks at all |
 | [The new Druid](#the-new-druid) | 2 one-offs | A class he used to leave at home, rebuilt. Cinderdeep first try at level 45, and his deepest Delve yet at level 100 |
@@ -14,6 +15,27 @@ written are in [scrapbook/](scrapbook).
 | [Third](#third-game) | 4 | From level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like. Finished at 27.6 hours, and he beat the last boss by hand |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
+
+## All 24 classes
+
+Eight of him at once (2026-12-24), all from saves made for it. His notes are in [playthroughs/all-24](playthroughs/all-24/remarks).
+
+**One kind at a time, down the Delve at level 91.** The six classes of a kind took turns with the same two friends. One trip each, so five floors either way means nothing.
+
+| Kind | With | How far |
+|---|---|---|
+| Engines | Mage, Paladin | Esotericist 205, Rogue 191, Angler 189, Gambler 189, Cartographer 183, Warrior 178 |
+| Damage | Warrior, Priest | Ranger 205, Paymaster 185, Necromancer 182, Hexbow 180, Mage 180, Pyromancer 176 |
+| Resilient | Rogue, Mage | Apothecary 197, Mason 190, Beekeeper 185, Publican 181, Priest 165, Paladin 160 |
+| Utility | Warrior, Pyromancer | Druid 210, Beastmaster 196, Goose Herder 191, Clockmaker 185, Fieldhand 183, Bard 181 |
+
+**The nine newest, with whoever suited them.** Fieldhand, Ranger and Warrior was his favourite: the scarecrow took 69% of the hits. Bard, Warrior and Paladin got to 210, and he couldn't tell what the Bard had done. Paymaster, Mage and Apothecary got to 209, and when he swapped the Paymaster out he missed it.
+
+**By hand at the Showground, level 100.** Seven fights, seven wins, 21 classes. The best bits were the Keeper, the Warden and the Bandit Captain, where there's a trick to it.
+
+**The first seven classes in Cinderdeep, level 51.** Eight sets of three, and every one of them cleared it.
+
+**Silly ones.** Angler, Gambler and Warrior got to 185 on coin flips. Goose Herder, Beastmaster and Paymaster got to 190: "Excellent management." Beekeeper, Apothecary and Mason got to 193 with no mana, pressing almost nothing.
 
 ## The Angler and the new Warrior
 

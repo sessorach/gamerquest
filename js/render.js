@@ -4,6 +4,7 @@
 // lettered discs and plain coloured tiles.
 import { D, STAMP } from './data.js';
 import { G, DIRS, abilityPath, monAt, aimed, targetsFor, shotLine, walkable } from './game.js';
+import { listening } from './kits3.js';
 import { WALL, BUSH, WATER } from './map.js';
 import { ripe, potCount, cropOf } from './farm.js';
 import { fill as storeFill } from './factory.js';
@@ -340,6 +341,7 @@ export function render(cv, aim, now = performance.now()) {
   }
   // Showground company that only takes up room: hoods on the move, a line of knights.
   for (const e of r.extras || []) if (!e.off) { const [lx, ly] = lungeOffset(r, e, now); thing(e.x + lx, e.y + ly, e.cell, e.color, '?', 0.95); }
+  const taming = G.save.bar?.includes('tame') && G.stats.abilities.some(a => a.id === 'tame' && !a.locked);
   for (const mo of r.monsters) {
     if (!visAt(mo.x, mo.y)) continue;
     const [lx, ly] = lungeOffset(r, mo, now);
@@ -367,6 +369,8 @@ export function render(cv, aim, now = performance.now()) {
     if (mo.burn) { ctx.fillStyle = '#ff7a2a'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('*', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.25); }
     if (mo.weak) { ctx.fillStyle = '#c8a0ff'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('v', mo.x * ts - ox + ts * 0.15, mo.y * ts - oy + ts * 0.95); }
     if (mo.stun > 0) { ctx.fillStyle = '#ffe680'; ctx.font = `bold ${Math.round(ts * 0.35)}px system-ui`; ctx.fillText('z', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.2); }
+    // Ready to go home with a Beastmaster: a paw print.
+    if (taming && listening(mo)) { const px = mo.x * ts - ox + ts * 0.5, py = mo.y * ts - oy + ts * 0.02, k = ts * 0.08; for (const [col, pad] of [['#0b0908', 1.6], ['#e8c890', 1]]) { ctx.fillStyle = col; for (const [dx, dy, rr] of [[0, 0, 1.3], [-1.7, -1.3, 0.75], [0, -2, 0.75], [1.7, -1.3, 0.75]]) { ctx.beginPath(); ctx.arc(px + dx * k, py + dy * k, rr * k * (pad > 1 ? 1.45 : 1), 0, 7); ctx.fill(); } } }
     if (mo.goosed > 0) { ctx.fillStyle = '#f4f0e0'; ctx.font = `bold ${Math.round(ts * 0.4)}px system-ui`; ctx.fillText('!', mo.x * ts - ox + ts * 0.5, mo.y * ts - oy + ts * 0.1); } // busy with a goose
     // Bleeding (the Rogue's Serrated): a red drop. Marked for Death: purple brackets around it.
     if (mo.bleed) { ctx.fillStyle = '#e05050'; ctx.font = `bold ${Math.round(ts * 0.4)}px system-ui`; ctx.fillText('•', mo.x * ts - ox + ts * 0.85, mo.y * ts - oy + ts * 0.9); }

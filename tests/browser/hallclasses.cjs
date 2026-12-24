@@ -15,7 +15,7 @@ const ok = (n, c, x = '') => console.log(`${c ? 'ok' : 'FAIL'} ${n}${c ? '' : ' 
   const pub = await pickTeacher('publican'); ok('Hilde teaches the Publican, and wants you to eat first', /Hilde/.test(pub.h) && /3 so far/.test(pub.h) && pub.off, pub); await p.screenshot({ path: `${S}/hc_guild_pub.png` });
   await p.evaluate(() => { GQ.G.save.lifetime.meals = 12; });
   for (const id of ['publican', 'cartographer', 'gooseherd']) { const t = await pickTeacher(id); ok(`${id}: ready to learn`, t.off === false, t); if (id === 'gooseherd') await p.screenshot({ path: `${S}/hc_guild_goose.png` }); await p.evaluate(() => document.querySelector('[data-learn]').click()); await p.waitForTimeout(150); }
-  ok('all three learned', await p.evaluate(() => ['publican', 'cartographer', 'gooseherd'].every(c => GQ.G.save.unlocked.includes(c)))); ok('and paid for', await p.evaluate(() => GQ.G.save.gold === 200000 - 15000 - 35000 - 45000));
+  ok('all three learned', await p.evaluate(() => ['publican', 'cartographer', 'gooseherd'].every(c => GQ.G.save.unlocked.includes(c)))); ok('and paid for', await p.evaluate(async () => { const { D } = await import('/js/data.js'); return GQ.G.save.gold === 200000 - ['publican', 'cartographer', 'gooseherd'].reduce((n, c) => n + D.buildings.townClasses[c].cost.gold, 0); }));
   await p.keyboard.press('Escape'); await p.waitForTimeout(900);
   const run = async (cls, bar, dun) => { await p.evaluate(({ cls, bar }) => { const s = GQ.G.save; s.active = [cls, 'mage', 'warrior']; for (const c of s.active) (s.xp ||= {})[c] = 1e9; s.qabilities = ['xmarks', 'lockin', 'restofthem']; s.bar = [...bar]; s.testTalents = false; }, { cls, bar });
     await p.evaluate(d => GQ.enterDungeon(d), dun); await p.waitForTimeout(1600); };

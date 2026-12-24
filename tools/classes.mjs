@@ -13,7 +13,7 @@ import { idleRun } from './idlerun.mjs';
 import * as g from '../js/game.js';
 import { D } from '../js/data.js';
 import { levelAt } from '../js/delve.js';
-import { autoList, BY_HAND } from '../js/auto.js';
+import { autoList, autoSort, BY_HAND } from '../js/auto.js';
 const CLASSES = Object.keys(D.classes).filter(c => c !== 'adventurer'), [, , what, file, x3, x4] = process.argv;
 const abs = Object.fromEntries(Object.entries(D.classes).flatMap(([c, k]) => k.abilities.map(a => [a.id, { ...a, cls: c }])));
 
@@ -34,12 +34,12 @@ const talentWorth = (t, bar, st) => Object.keys(t.per || {}).reduce((n, k) => { 
 // Quest abilities count once you're past the level of the dungeon their quest is in.
 const mineBy = lvl => earned(d => D.dungeons[d].levels[1] <= lvl), can = lvl => { const q = mineBy(lvl); return a => (a.quest ? q.includes(a.id) : a.level <= lvl); };
 
-// A build for these three classes: a way of fighting one of them has attacks for, something to stay alive with, one or two attacks that recharge
+// A build for these three classes: a way of fighting one of them has attacks for, something to stay alive with, a summon if there is one, one or two attacks that recharge
 // next to one that doesn't, and whatever else.
 function draw(classes, lvl) {
   const mine = Object.values(abs).filter(a => classes.includes(a.cls) && !BY_HAND.has(a.shape) && !a.toggle && can(lvl)(a)), ways = Object.keys(STYLE).filter(k => mine.some(a => a.damage || a.power ? STYLE[k].hits(a) : false)), way = pick(ways.length ? ways : ['blade', 'shield']), st = STYLE[way]; // nobody with an attack still has a weapon to swing
   const hits = shuffle(mine.filter(a => st.hits(a) && attack(a))), bar = [], put = a => { if (a && bar.length < 5 && !bar.includes(a.id)) bar.push(a.id); };
-  put(hits.find(a => !a.cooldown && a.shape !== 'corpse')); const safe = shuffle(mine.filter(heals)); put(safe[0] || abs.bandage); if (rnd() < 0.55) put(safe[1]); put(hits.find(a => a.cooldown || a.radius)); if (rnd() < 0.7) put(abs.breath);
+  put(hits.find(a => !a.cooldown && a.shape !== 'corpse')); const safe = shuffle(mine.filter(heals)); put(safe[0] || abs.bandage); if (rnd() < 0.55) put(safe[1]); const pets = mine.filter(a => a.summon); if (pets.length && rnd() < 0.6) put(shuffle(pets)[0]); put(hits.find(a => a.cooldown || a.radius)); if (rnd() < 0.7) put(abs.breath);
   for (const a of shuffle([...mine.filter(a => !attack(a) || st.hits(a)), abs.bandage, abs.breath])) put(a);
   const order = shuffle(classes); return { way, bar, order, split: pick([[18, 12, 3], [15, 15, 3], [18, 15, 0], [12, 12, 9]]) };
 }
@@ -49,7 +49,8 @@ function trip(b, classes, lvl, n, tally) {
     talents: Object.fromEntries(classes.map(c => [c, D.talents.trees[c].tiers.flat().filter(t => !t.milestone).map(t => [talentWorth(t, b.bar, st), t.id]).sort((p, q) => q[0] - p[0]).map(p => p[1]).join(' ')])) };
   const at = Object.keys(D.dungeons).filter(d => D.dungeons[d].levels[0] <= lvl).at(-1), from = Math.max(0, lvl - 5) * D.delve.perLevel + 1, s = character('auto', at, lvl, n).s; s.qabilities = mineBy(lvl);
   // Auto's own order: heals, help, mana, attacks that recharge, and the one that's always ready last.
-  const all = g.computeStats(s).abilities; s.autoAbilities = []; s.autoSeen = []; autoList(s, b.bar.map(id => all.find(a => a.id === id)), all);
+  const all = g.computeStats(s).abilities; s.autoAbilities = []; s.autoSeen = []; s.autoConds = {}; const mine = b.bar.map(id => all.find(a => a.id === id)).filter(Boolean); autoList(s, mine, all);
+  if (process.env.CONDS !== '0') autoSort(s, mine, true); // the way anybody with a Tactics board would have it: area attacks first, for two or more
   s.unlocked = Object.keys(D.classes); s.delve = { v: 2, best: 0, cleared: 0, ladder: 9999, from, runs: 0, log: [] };
   b.auto = s.autoAbilities; const { r } = idleRun(s, 'delve', { potHp: '40', potMp: '20' }, { cap: 40000 }); if (tally) { tally.turns += r.turn; for (const [k, m] of Object.entries(r.did?.damage || {})) tally.did[k] = (tally.did[k] || 0) + m; tally.by[r.killer] = (tally.by[r.killer] || 0) + 1; }
   return levelAt(from + r.floor) - (r.floor % 2 ? 0 : 0.5);

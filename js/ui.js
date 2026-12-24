@@ -384,14 +384,11 @@ function showBanner(title, sub, color) {
 
 // The first time each part of town opens up, say where it is and what it's for. Once per save.
 // Someone at the Guild Hall with a class to teach, once you've cleared the dungeon they're waiting on.
-const teaching = (s, id, after) => s.upgrades?.includes('guildhall') && s.clears?.[after] > 0 && !s.unlocked.includes(id);
+const teaching = (s, id, after) => s.upgrades?.includes('guildhall') && (!after || s.clears?.[after] > 0) && !s.unlocked.includes(id);
 const NEWS = [
   ['pilgrim', s => s.quests.pilgrim !== 'done' && G.town?.folk?.some(f => f.name === 'Pilgrim'), 'The Pilgrim', 'Someone new is in town, by your cottage. The Pilgrim ran from a shrine under Greyvein Mine, and could use your help.'],
   ['board', s => placeBuilt(placeOf('board'), s), 'Job board', 'Pick up jobs by the market. They pay for things you\'d do in the dungeons anyway.'],
-  ['publican', s => teaching(s, 'publican', 'bastion'), 'A teacher at the Guild Hall', 'Hilde has started teaching at the Guild Hall, on her nights off. She\'ll make you a Publican if you eat at the tavern enough.'],
-  ['needhall', s => s.clears?.bastion > 0 && !s.upgrades?.includes('guildhall') && !!s.upgrades?.includes('tavern'), 'Hilde wants a word', 'She\'d teach you to be a Publican, if there was anywhere to do it. Tobin could put up a Guild Hall.'],
-  ['cartographer', s => teaching(s, 'cartographer', 'spire'), 'A teacher at the Guild Hall', 'A mapmaker called Edda Quill has taken a room in the Guild Hall. She\'s looking for somebody who checks the corners.'],
-  ['gooseherd', s => !!s.goose && teaching(s, 'gooseherd', 'frostfang'), 'A goose at the Guild Hall', 'There\'s a goose in the Guild Hall, and it was asking for you.'],
+  ['needhall', s => s.clears?.underways > 0 && !s.upgrades?.includes('guildhall'), 'Nowhere to teach', 'There are people in town who\'d teach you a class, if there was anywhere to do it. Tobin could put up a Guild Hall.'],
   ['forge', s => placeBuilt(placeOf('forge'), s), 'The forge', 'The forge behind the market is lit again, and the smith is back. Pay him and he\'ll bring out something for whichever slot you pick.'],
   ['rod', s => s.upgrades?.includes('rod'), 'Fishing', 'Walk into the pond by the tavern to cast. The Fisher has challenges once you\'ve caught a few.'],
   ['tavern', s => placeBuilt(placeOf('tavern'), s), 'The tavern', 'Hilde cooks meals for buffs on your next runs, and pins orders on her board for gold.'],
@@ -405,8 +402,8 @@ const NEWS = [
   ['chorewheel', s => s.upgrades?.includes('chorewheel'), 'The Switchboard', 'Every gadget Tobin makes is switched and set from the lever wall in your cottage.'],
   ['mayor', s => !!s.mayor, 'You\'re mayor', 'The town hall has business waiting. The notice board and settlers are yours to deal with too. Nothing there goes off while you\'re away.'],
 ];
-// And the Guild Hall's later teachers, each with a line of their own (data/buildings.json, townClasses: 'news').
-const teacherNews = () => Object.entries(D.buildings.townClasses).filter(([, t]) => t.news).map(([id, t]) => [id, s => teaching(s, id, t.needs.find(n => n.clear)?.clear) && (!t.needs.some(n => n.goose) || !!s.goose), 'A teacher at the Guild Hall', t.news]);
+// And the Guild Hall's teachers, each with a line of their own (data/buildings.json, townClasses: 'news').
+const teacherNews = () => Object.entries(D.buildings.townClasses).filter(([, t]) => t.news).map(([id, t]) => [id, s => teaching(s, id, t.needs.find(n => n.clear)?.clear) && (!t.needs.some(n => n.goose) || !!s.goose), id === 'gooseherd' ? 'A goose at the Guild Hall' : 'A teacher at the Guild Hall', t.news]);
 // The one thing to aim for next: the first dungeon you haven't cleared, or the road to it.
 // The first thing on Tobin's list of early must-haves (data/town.json, 'firsts') that you can pay for right now.
 function tobinCan(s) {
@@ -1353,7 +1350,7 @@ function guideHtml() {
       `None of this is there at the start. Tobin builds each piece at his workshop, under Adventuring, and each one needs the one before it: the trail map gives you Auto, then the practice dummy, potion belt and waymarkers build on it, and the tactics board and signal bell come last.`,
       `Hold <kbd>F</kbd>, or the Auto button, and the game plays for you until you let go. It fights whatever it can see, explores, picks things up and heads for the stairs once the floor is done.`,
       `With the waymarkers built, switch Mode to Idle on the Auto row above your bar. Then one tap plays the whole dungeon, stairs and the way home included, until you fall or press a key. With the signal bell you can turn Repeat on too, and Idle goes straight back in after every clear.`,
-      `Left alone, Auto only swings your weapon. The practice dummy has it use the abilities on your bar too, in the order under your bar in the Training hall, and the tactics board adds conditions to each one, like only under half Health. With the potion belt, you choose when it drinks and when it reads an Escape Scroll. All of these are in the Menu as well, and the Auto row has the quick ones.`,
+      `Left alone, Auto only swings your weapon. The practice dummy has it use the abilities on your bar too, in the order under your bar in the Training hall, and the tactics board adds conditions to each one. Heals only under half Health is a good start, and area attacks at the top that wait until they'd hit two or more. With the potion belt, you choose when it drinks and when it reads an Escape Scroll. All of these are in the Menu as well, and the Auto row has the quick ones.`,
       `How safe Idle is depends on your level. Monsters above you hit harder and take longer to kill, so idling a dungeon you've only just cleared is a gamble. Once you're ${T.idleSafe ?? 5} levels past its top, you're usually safe there. Some of the late dungeons are tougher than their level suggests, so your gear and talents count for a lot there.`,
       `Idle leaves one fight to you. The first time you get to the bottom of the ${D.dungeons.gate.name}, it stops when it reaches the boss's floor.`])
     + sec('Health and mana', [
@@ -1375,7 +1372,7 @@ function guideHtml() {
       `Once Tobin has the forge going, the smith at the market will make you something for any slot. You pick the slot and pay, and he brings out whatever he's got, with better odds than a drop. Later on he can rework one bonus on an item you've equipped, for a price that goes up each time.`])
     + sec('Classes', [
       `The Adventurer is always with you, and its level is your character level. On top of it you get a class slot for each of your first three dungeon clears, and you choose what goes in them at the training hall.`,
-      `New classes come from Tobin's buildings. Most of the class buildings bring a teacher to town, and the teacher's quest sends you to the next dungeon. Do it and the class is yours. Tobin lists them in the order you'll reach them, under In town. A few classes come from the Guild Hall instead, and those teachers want gold.`,
+      `New classes come from Tobin's buildings. Most of the class buildings bring a teacher to town, and the teacher's quest sends you to the next dungeon. Do it and the class is yours. Tobin lists them in the order you'll reach them, under In town. The rest are taught at the Guild Hall. Each teacher there wants to see that you've tried some other part of town, like the farm, the tavern or the Showground, and then they want paying.`,
       `XP is split evenly between the classes in your slots, and your character level gets all of it. A class learns new abilities over its first 40 levels or so. You can fit ${BAR_SIZE} on your bar.`])
     + sec('Talents', [
       `Talent points start at character level ${tl.firstLevel}, and you have ${tl.maxPoints} by level ${T.maxLevel}. They come from one pool, which you spend in the Adventurer's tree and in the trees of the classes in your slots.`,
@@ -1900,7 +1897,7 @@ function barHtml() {
 function missing(on) {
   const st = G.stats, tal = st.tal || {}, off = st.abilities.filter(a => !a.locked && !on.includes(a)), or = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} or ${l.at(-1)}` : l[0], name = l => or(l.slice(0, 3).map(a => a.name));
   const heals = a => a.heal || a.healPct || a.regen || a.drain || a.guardian || a.id === 'fieldbrew', mana = a => a.manaGain || a.manaPct || a.id === 'bloodlust', out = [];
-  const healed = on.some(heals) || st.lifeLeech || st.hitLeech || st.healOnKill || tal.healOnKill || tal.killHeal || tal.spellLeech && on.some(a => a.damage), fed = on.some(mana) || st.manaOnHurt || st.critMana || st.cutthroat || st.freshMind || st.manaOnKill || tal.manaOnBurnKill || tal.manaOnWeaponHit;
+  const healed = on.some(heals) || st.lifeLeech || st.hitLeech || st.healOnKill || tal.healOnKill || tal.killHeal || tal.spellLeech && on.some(a => a.damage) || G.save.active.some(c => ['mason', 'beekeeper'].includes(c)) || st.regrowth || on.some(a => ['treat', 'drinkingsong', 'cutlosses'].includes(a.id)), fed = G.save.active.some(c => D.classes[c]?.kind === 'engine') || on.some(mana) || st.manaOnHurt || st.critMana || st.cutthroat || st.freshMind || st.manaOnKill || tal.manaOnBurnKill || tal.manaOnWeaponHit;
   if (!healed && off.some(heals)) out.push(`Nothing on your bar heals you. ${name(off.filter(heals))} would.`);
   if (!fed && on.reduce((n, a) => n + (a.mana || 0), 0) > 0 && off.some(mana)) out.push(`Nothing you've got makes mana, so you'll run dry. ${name(off.filter(mana))} would help.`);
   return out;
@@ -1988,7 +1985,7 @@ const spellTag = a => a.damage ? ` <span class="spelltag" title="${esc(SPELL_TIP
 // (st), or its base numbers otherwise: "Damage 7–9 (4–6 base, +3 spell power, +15% spell damage)".
 const range = ([a, b]) => a === b ? `${a}` : `${a}–${b}`;
 function abilityNumbers(a, st) {
-  const bonus = st?.spellAll || 0, out = [];
+  const bonus = Math.round((st?.spellAll || 0) * (a.spellTimes || 1)), out = [];
   if (a.damage) {
     const k = 1 + (st?.spellPct || 0), now = a.damage.map(d => Math.round((d + bonus) * k));
     const parts = [`${range(a.damage)} base`, bonus && `+${bonus} spell power`, k > 1 && `+${Math.round((k - 1) * 100)}% spell damage`].filter(Boolean);
@@ -2011,7 +2008,7 @@ function abilityNumbers(a, st) {
   if (a.downPct && G.run && st) out.push(`Damage ${Math.round(G.run.ward * a.downPct / 100)} right now, with ${G.run.ward} Guard`);
   if (a.perMana && G.run && st) { const n = Math.max(a.mana, Math.min(a.all, Math.floor(G.run.mana))); out.push(`${n * a.perMana}% right now, for ${n} mana`); }
   if (a.pot && st) out.push(`Heals ${Math.round(potHeal(a.pot, st.maxHp, st) * (1 + st.healing))} a turn`);
-  if (a.settle && st) out.push(`Damage: your tab, plus ${bonus} spell power${st.spellPct ? `, +${Math.round(st.spellPct * 100)}% spell damage` : ''}`);
+  if (a.settle && st) out.push(`Damage: twice your tab, plus ${bonus} spell power${st.spellPct ? `, +${Math.round(st.spellPct * 100)}% spell damage` : ''}`);
   if (a.id === 'honk' && st) out.push(`The goose nips for ${nipDamage(st)} when it has a go by itself`);
   if (a.thorns) out.push(`Thorns ${a.thorns.dmg + bonus}${bonus ? ` (${a.thorns.dmg} base, +${bonus} spell power)` : ''}`);
   if (a.ward) { const w = Math.round((a.ward + bonus) * (1 + (st?.tal?.guardPct || 0))); out.push((st && w !== a.ward ? `Guard ${w} (${a.ward} base${bonus ? `, +${bonus} spell power` : ''}${st.tal?.guardPct ? `, +${Math.round(st.tal.guardPct * 100)}% Guard` : ''})` : `Guard ${a.ward}`) + (a.wardPer ? `, +${a.wardPer} per summon` : '')); }
@@ -2497,7 +2494,7 @@ function statusMore(r) {
     r.divine && `<span class="status ward">Divine Shield ${r.divine.turns - 1}</span>`,
     r.spree && `<span class="status blood">Killing Spree ${r.spree.turns - 1}</span>`,
     r.reprise > 0 && `<span class="status mind">Reprise${r.reprise > 1 ? ` ×${r.reprise}` : ''}</span>`,
-    r.perfect && `<span class="status mind">Perfect Recall ${r.perfect.turns - 1}</span>`,
+    r.perfect && `<span class="status mind">Perfect Recall ${r.perfect.turns}</span>`,
     r.grudge > 0 && G.save.bar?.includes('payback') && `<span class="status blood" title="How much harder your next Payback hits, for the hits you've taken.">Payback +${(st0.abilities.find(a => a.payback)?.payback.per || 0) * r.grudge}%</span>`,
     r.terrain && `<span class="status regen">Know the Ground ${r.terrain.turns - 1}</span>`,
     r.lockin && `<span class="status ward">Lock-in ${r.lockin.turns}</span>`,
@@ -2582,7 +2579,7 @@ function draw() {
     const stale = st.freshMind && a.mana > 0 && !a.locked && !isFresh(a);
     return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${stale ? 'stale' : ''} ${targeting === a || (a.toggle && r[a.toggle]) ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"${stale ? ' title="Used lately: no Fresh Mind mana"' : ''}
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
-      <small>${act && cd > 0 && r.arena.sealed === a.id ? 'Locked' : runSub(a)}</small>${onceLeft(a) <= 0 ? '<em title="Back on the next floor">0</em>' : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="Kills until it's ready again">${kc} kill${kc > 1 ? 's' : ''}</em>` : ''}</button>`;
+      <small>${act && cd > 0 && r.arena.sealed === a.id ? 'Locked' : runSub(a)}</small>${onceLeft(a) <= 0 ? `<em title="${a.fallow ? 'Works every other floor' : 'Back on the next floor'}">0</em>` : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="Kills until it's ready again">${kc} kill${kc > 1 ? 's' : ''}</em>` : ''}</button>`;
   }).join('') + (act ? '<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button><button class="ab item" data-leave="1"><b>Walk out</b></button>' : Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found, as long as no enemies are in sight."' : 'title="Drinking doesn\'t take a turn."'}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +
@@ -3751,29 +3748,32 @@ function autoAbsHtml(bar = false) {
   // An ability that's on gets a "When" button: a short summary of its conditions, opening a row of pickers.
   const when = a => { const c = conds[a.id] || {}, set = Object.keys(AUTO_CONDS).filter(k => c[k]);
     return set.length ? set.map(k => AUTO_CONDS[k].say ? AUTO_CONDS[k].say(c[k]) : `${AUTO_CONDS[k].label} ${AUTO_CONDS[k].fmt(c[k])}`).join(', ') : 'Always'; };
-  const condRow = a => `<div class="abconds">${Object.entries(AUTO_CONDS).map(([k, d]) => `<label>${esc(d.label)} <select data-cond="${esc(a.id)}" data-key="${k}">
+  const condRow = a => `<div class="abconds">${Object.entries(AUTO_CONDS).filter(([, d]) => !d.only || d.only(a)).map(([k, d]) => `<label>${esc(d.label)} <select data-cond="${esc(a.id)}" data-key="${k}">
       <option value="0">any</option>${d.opts.map(v => `<option value="${v}" ${conds[a.id]?.[k] === v ? 'selected' : ''}>${esc(d.fmt(v))}</option>`).join('')}</select></label>`).join('')}</div>`;
   const row = (a, i) => `<div class="row abrow ${onBar(a) ? '' : 'offbar'}"><span class="grow"><b>${esc(a.name)}</b> <span class="muted small">${esc(D.classes[a.cls]?.name || '')}</span>
     ${list.includes(a.id) && can('autocond') ? `<br><button class="linkish small ${conds[a.id] && Object.values(conds[a.id]).some(Boolean) ? 'set' : ''}" data-abwhen="${esc(a.id)}">When: ${esc(when(a))}</button>` : ''}</span>
     ${i >= 0 ? `<button class="chip" data-abup="${esc(a.id)}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} up">↑</button><button class="chip" data-abdown="${esc(a.id)}" ${i === used.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(a.name)} down">↓</button>` : ''}
     <button class="chip ${list.includes(a.id) ? 'on' : ''}" data-abtoggle="${esc(a.id)}">${list.includes(a.id) ? 'On' : 'Off'}</button></div>${list.includes(a.id) && whenOpen === a.id ? condRow(a) : ''}`;
-  const mine = `${used.map((a, i) => row(a, i)).join('')}${used.length && barOff.length ? '<div class="abgap"></div>' : ''}${barOff.map(a => row(a, -1)).join('')}`, sort = used.length > 1 ? `<button class="chip" data-absort="1" ${autoSorted(s, st.abilities) ? 'disabled' : ''} title="Heals, then help in a fight, mana, attacks that have to recharge, and the ones that are always ready last">Sort it for me</button>` : '';
+  const isSorted = autoSorted(s, sortable(s, st), can('autocond'));
+  const mine = `${used.map((a, i) => row(a, i)).join('')}${used.length && barOff.length ? '<div class="abgap"></div>' : ''}${barOff.map(a => row(a, -1)).join('')}`, sort = used.length > 1 ? `<button class="chip" data-absort="1" ${isSorted ? 'disabled' : ''} title="Heals, then help in a fight, mana, attacks that have to recharge, and the ones that are always ready last.${can('autocond') ? ' Area attacks go ahead of the rest, and wait until they\'d hit two or more.' : ''}">${isSorted ? 'Sorted already' : 'Sort it for me'}</button>` : '';
   if (bar) return `<div class="autoorder"><h3>Auto's order ${sort}</h3><p class="muted small">Auto and Idle use the first one that's ready, so anything under an attack that's always ready won't get a turn.</p>${mine || '<p class="muted small">Nothing on your bar yet.</p>'}</div>`;
   // Where Auto bends your order for a class (see autoAbilityPick).
   const bends = [st.falter && 'With a Rogue, it finishes off an enemy next to you before it heals, because the kill dazes the others.',
     st.freshMind && "With an Esotericist, it goes for attacks you haven't used lately before the ones you have. Heals keep their place."].filter(Boolean);
-  return `<p class="muted small">Auto works down the abilities that are on and uses the first one that's ready with a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. An area attack that would only catch one enemy waits, if something else that's ready hits that one harder. Tap When under any of them to add conditions. Health under 50% is a common one, or no enemies in sight for a heal you'd rather save for between fights. Auto skips the ability unless every condition holds. It only uses what's on your bar, moves like Blink aren't listed, and this list belongs to this character alone.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now, so switch them on in the Menu first.'}</p>
+  return `<p class="muted small">Auto works down the abilities that are on and uses the first one that's ready with a target in range. Heals wait until you're missing that much Health, and abilities like Catch Breath until you're missing that much mana. An area attack that would only catch one enemy waits, if something else that's ready hits that one harder. Tap When under any of them to add conditions. Health under 50% is a common one for heals, and Would hit 2+ for area attacks. Auto skips the ability unless every condition holds. It only uses what's on your bar, moves like Blink aren't listed, and this list belongs to this character alone.${settings.autoAb === 'on' ? '' : ' Abilities are off for Auto right now, so switch them on in the Menu first.'}</p>
     ${bends.map(t => `<p class="muted small">${t}</p>`).join('')}
     <h3>On your bar ${sort}</h3>
     ${mine}
     ${barIds.length ? '' : '<p class="muted small">Nothing on your bar yet.</p>'}
     ${rest.length ? `<hr class="abdiv"><h3>Not on your bar</h3>${rest.map(a => row(a, -1)).join('')}` : ''}`;
 }
+// What Sort it for me looks at: what's on your bar.
+const sortable = (s, st) => { const on = barAbilities(s, st).filter(Boolean).map(a => a.id); return st.abilities.filter(a => on.includes(a.id)); };
 // A press on Auto's order: on or off, up or down, When, or Sort it for me. In the Menu and on the Ability bar tab. True if it was one of them.
 function autoOrderClick(b) {
   if (b?.dataset.abwhen) { whenOpen = whenOpen === b.dataset.abwhen ? null : b.dataset.abwhen; return true; }
   const s = G.save, list = (s.autoAbilities ||= []), id = b?.dataset.abtoggle || b?.dataset.abup || b?.dataset.abdown;
-  if (b?.dataset.absort) { autoSort(s, computeStats(s).abilities); writeSave(s); return true; }
+  if (b?.dataset.absort) { autoSort(s, sortable(s, computeStats(s)), can('autocond')); writeSave(s); return true; }
   if (!id) return false;
   const i = list.indexOf(id);
   if (b.dataset.abtoggle) { if (i >= 0) list.splice(i, 1); else autoPut(s, id, computeStats(s).abilities); }

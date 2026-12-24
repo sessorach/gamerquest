@@ -30,6 +30,31 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
 
+## All 24 classes at once
+
+Eight sessions side by side (2026-12-24): the nine newest classes at 91 and 100, all six of each kind with the same two friends, twenty-one classes by hand at the Showground, and the first seven in Cinderdeep at 51. About 65 runs. Every remark is in
+[playthroughs/all-24](playthroughs/all-24/remarks).
+
+| What he said | Verdict | What came of it |
+|---|---|---|
+| "Auto should save for big buttons. Cheap, always-ready attacks eat the mana or turns, so the exciting ability on the page rarely happens." Ricochet never fired, Starfall was 1%, Fireball 3%, Divine Shield never | Fix, done | Auto holds back the cheap attacks for up to five turns while a big one's ready and you're over halfway to its mana. On a new list, the slower something recharges, the sooner it goes. |
+| "Starfall hits no harder than Magic Missile for far more mana" | Fix, done | He's right: every spell got the same spell power. Starfall and Firestorm count it double now, and Fireball, Flashfire, Holy Wrath, Forgotten Rite and Corpse Explosion half as much again. |
+| "I could not tell the Bard was there." "I noticed a bodyguard at once and a buff hardly at all" | Fix, done | The end card has two new lines, "Harder hits from" and "Softer hits from", for songs, War Cry, Killing Spree, Here Be Monsters and the rest. The Clockmaker gets "Turns nobody else got" and the Gambler "Abilities on the house". |
+| "Stop Reprise turning the variety class into Reprise, Blast, repeat." 825 uses, and "Refrain duplicates Palimpsest, only weaker" | Fix, done | Palimpsest is 1 turn a rank, down from 2. Refrain's for Forgotten Rite now. |
+| "Rein in the Apothecary's Field Brew." 66 brews in a trip, and about 30 floors deeper for whoever stood next to it | Fix, done | It works every other floor. Steady Pour makes it every floor, not twice a floor. |
+| Priest: "give it something to decide besides Mend." "I never felt Blessing despite hundreds of casts" | Fix, done | Blessing makes your next Mend free, and it's 4 mana for 10 Guard. Radiance is cheaper and heals more. |
+| "Your beast's not back yet" on turn one of an act, and no beast | Fix, done | Nothing you get at the start of a floor worked in a Showground act. The beast, the Mason's and Paladin's Guard, the Bard's song and a full purse are all there now. |
+| Half a session spent trying to tame things, and being told a Showground hound "isn't the taming kind" | Fix, done | Tame's free. Anything that's ready to come home gets a paw print over it. You can tame in the short versions, and the page says what's different about a new beast. |
+| "The ability bar says nothing you've got makes mana" with a Cartographer, an Angler and a Gambler | Fix, done | It knows all six engines now, and the resilient classes count as healing. |
+| Snare Trap laid 879 times, and its damage hid in "Your weapon" | Fix, done | Auto lays one when something's on its way and there isn't one there already. Traps get their own name on the card. |
+| Corpse Explosion cast zero times, because Raise Dead takes every corpse | Fix, done | Auto leaves the corpse if blowing it up would hit two or more. |
+| Harvest 1 to 6% of the damage. Settle Up 3%. Bring the House Down 7%. Cleave "did nothing" | Fix, done | Harvest is 220%, Settle Up does twice the tab, Bring the House Down twice your Guard, and Cleave 120%. |
+| "Changing Holy Strike to be cheaper", since it starves the rest of the Paladin | Fix, done | 2 mana, down from 3. |
+| The Druid's crow, cast once, did 32%. "I suspect it's the too-strong one" | Watch | The bots have the Druid right on average. |
+| "Clockmaker: by hand is a different game." Midnight in the Keeper's off-balance window took him from 1371 to 632 | Good | What the Showground's for. |
+| "Goose Herder, Fieldhand, Bard. A goose, a scarecrow and a man with a lute, no one who can hit anything. Delighted." Floor 185, as far as a serious one | Watch | Two bodyguards took 90% of the hits. "Two bodyguards is too much of a good thing." |
+| "Casters with no mana-maker spend half the fight just walking" | Leave | That's what engines are for. |
+
 ## The rod, and a Warrior without Iron Strike
 
 A new game from nothing with the reworked Warrior, up to level 21, and the Angler and the last batch at level 100, down the Delve and at the Showground (2026-12-23). 13 runs. Every remark is in

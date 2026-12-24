@@ -1,0 +1,17 @@
+- (call 6, run 0, level 100, Training hall) Paymaster page reads clearly: purse of 40, 6 coins per Small Change, everything has a price. I had to check twice that the purse is not my own gold.
+- (call 16, run 0, level 100, Training hall) The Paymaster tree has a great middle: On Retainer makes the hired man stay until he drops. I want that far more than any of the +1 ones.
+- (call 20, run 1, level 100, in town) Delve 181 to 209 with Paymaster, Mage, Apothecary. Paymaster did the work: Small Change 52% plus the hired man, Mage was along for the ride at 15%. The hired man took 24% of the hits, which I like.
+- (call 28, run 2, level 100, in town) Swapped Paymaster for Ranger: floor 190 instead of 209, and Panacea never fired for lack of mana. Yes I missed the Paymaster. He brings damage that needs no mana at all.
+- (call 42, run 3, level 100, in town) Warrior, Paladin, Bard: floor 210. Warrior did the work, Payback 49%. The Bard looks along for the ride because the card never says what Marching Song added. Please credit the song bonus on the end card.
+- (call 42, run 3, level 100, in town) I put Drinking Song on the bar and the card only says Marching Song used 193 times. I never noticed a song change. Crowd-pleaser healing 20% was the one thing I could see.
+- (call 44, run 4, level 100, in town) Priest instead of Bard: 208 against 210. So the Bard keeps up with the Priest, which surprised me, but I would not have noticed he was gone.
+- (call 51, run 5, level 100, in town) Gambler, Mage, Priest: floor 197. My stick did 62%, the Gambler's Loaded Dice 18%. It's sold as an engine but Roll the Bones is most of the mana, and the free next ability never felt like anything.
+- (call 52, run 6, level 100, in town) Warrior in the Gambler's seat: 202 against 197. I did not miss the Gambler. He needs more luck showing, or a bigger payout when it lands.
+- (call 59, run 7, level 100, in town) Hexbow, Priest, Esotericist: dead at floor 185, to the Patron, four floors in. My weapon did 51% because I left a maul on a bow class. Trying again with a bow.
+- (call 61, run 8, level 100, in town) A bow made the Hexbow: floor 200 against 185 with the maul. The page says swords do what spells would, so I thought the maul was fine. It was not.
+- (call 64, run 9, level 100, in town) Ranger instead of Hexbow: floor 194 against 200, both with the same bow. The Hexbow earns it, though plain arrows did the most for both of us.
+- (call 65, run 9, level 100, Training hall) The worst night out in Millbrook: a gambler, a man paying everyone and a singer. No heals but the drinking song.
+- (call 66, run 10, level 100, in town) Worst night out: floor 190, the hired man ate half the hits. The Gambler and the Bard made it a jolly, short evening.
+- (call 68, run 10, level 100, Training hall) Nobody but you fights: hired man, wolf, skeletons and a bought enemy. Lovely idea.
+- (call 69, run 11, level 100, in town) Nobody-but-me fell at 190: Sic Em and my own bow did the work, skeletons raised 5 times.
+- (call 70, run 11, level 100, Training hall) For the no-business build: Mason, Beastmaster, Necromancer, with whatever was left on the bar.

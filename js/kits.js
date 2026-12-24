@@ -30,7 +30,7 @@ export function charted(n) {
   if (st.mapMana && st.mapTiles) {
     r.charted = (r.charted || 0) + n;
     const k = Math.floor(r.charted / st.mapTiles);
-    if (k > 0) { r.charted -= k * st.mapTiles; gainMana(k * st.mapMana, 'New ground'); if (tal().mapHeal) heal(Math.max(1, Math.round(k * st.maxHp * tal().mapHeal)), false, 'Fresh Air', true); }
+    if (k > 0) { r.charted -= k * st.mapTiles; gainMana(k * st.mapMana, G.run.using === 'survey' ? 'survey' : 'New ground'); if (tal().mapHeal) heal(Math.max(1, Math.round(k * st.maxHp * tal().mapHeal)), false, 'Fresh Air', true); }
   }
   if (tal().finishedMap && !r.finished && mapShare(r) >= 0.75) {
     r.finished = true; gainMana(st.maxMana, 'Finished Map'); emit(null, 'map finished', TAN);
@@ -133,7 +133,7 @@ export function easeTab(share, who) {
 export function settleUp(a, fx) {
   const r = G.run, owed = tabOwed(r); if (owed < 1) { log("There's nothing on the tab."); return false; }
   easeTab(1, a.id); ring(r.p, 1, ALE); emit(null, 'settled', ALE);
-  for (const m of r.monsters.filter(m => cheb(m, r.p) <= 1)) strike(m, 0, [owed, owed], fx);
+  for (const m of r.monsters.filter(m => cheb(m, r.p) <= 1)) strike(m, 0, [owed * 2, owed * 2], fx);
   return true;
 }
 // A Round's for everyone.
@@ -225,4 +225,4 @@ export function gooseFinds() {
   log(`Your goose has found something. ${id ? `It's ${an(D.items.consumables[id].name)}. ` : ''}It won't say where.`, 'good');
 }
 // Pinch.
-export function pinch(m, a) { m.weak = { ...a.weaken }; wake(m); const g = goTo(m); if (g) g.on = true; emit(m, 'pinched', GOOSE); log(`Your goose has got hold of ${the(m)}. ${The(m)} does half damage until it lets go.`, 'good'); }
+export function pinch(m, a) { m.weak = { ...a.weaken, who: a.id }; wake(m); const g = goTo(m); if (g) g.on = true; emit(m, 'pinched', GOOSE); log(`Your goose has got hold of ${the(m)}. ${The(m)} does half damage until it lets go.`, 'good'); }

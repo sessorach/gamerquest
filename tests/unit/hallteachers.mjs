@@ -1,4 +1,4 @@
-// How you get the Guild Hall's classes: what each teacher wants, the chain letter that isn't lying about the goose, and Old Wenna's trials in any order.
+// How you get the Guild Hall's classes: when each one opens, what each teacher wants, the chain letter that isn't lying about the goose, and Old Wenna's trials in any order.
 import fs from 'fs';
 import { D } from '../../js/data.js';
 import { boardTrip, moderate, wardenTrip, postsOf } from '../../js/board.js';
@@ -9,6 +9,11 @@ const ok = (n, c, x = '') => console.log(`${c ? 'ok' : 'FAIL'} ${n}${c ? '' : ' 
 const save = (o = {}) => ({ name: 'T', mayor: { opinion: {}, queue: [], log: [] }, clears: {}, quests: {}, unlocked: ['warrior'], upgrades: ['guildhall'], supplies: {}, gold: 0, lifetime: {}, buildings: [], floors: 0, ...o });
 const town = Object.keys(D.buildings.townClasses);
 ok('every teacher works at the Guild Hall', town.length >= 5 && town.every(c => D.buildings.townClasses[c].at === 'guildhall'), town);
+// The first eight: two of each kind, by the time you're through the Bastion. After that, every stretch between two dungeons has a mix.
+{ const order = Object.keys(D.dungeons), kind = c => D.classes[c].kind, at = Object.fromEntries(Object.keys(D.classes).filter(c => c !== 'adventurer').map(c => { const q = Object.values(D.quests).find(q => q.reward?.classes?.includes(c)), t = D.buildings.townClasses[c];
+    const sup = t && Object.keys(t.cost).map(k => order.indexOf(D.buildings.supplies[k]?.dungeon)), text = JSON.stringify(q || {}); return [c, t ? Math.max(...t.needs.map(n => order.indexOf(n.clear)), ...sup) : Math.max(...order.map((d, i) => text.includes(`"${d}"`) || text.includes(`"${D.dungeons[d].floors.at(-1).boss}"`) ? i : -1))]; }));
+  const first = Object.keys(at).filter(c => at[c] < order.indexOf('bastion')), count = l => l.reduce((o, c) => (o[kind(c)] = (o[kind(c)] || 0) + 1, o), {}); ok('eight classes before the Bastion, two of each kind', first.length === 8 && Object.values(count(first)).every(n => n === 2), [first, count(first), at]);
+  for (const c of town) { const t = D.buildings.townClasses[c], open = Math.max(-1, ...t.needs.map(n => order.indexOf(n.clear))); for (const k of Object.keys(t.cost)) if (order.includes(D.buildings.supplies[k]?.dungeon)) ok(`${c}: you can pay in ${k} as soon as you're asked for it`, open < 0 || order.indexOf(D.buildings.supplies[k].dungeon) <= open, [k, open]); ok(`${c}: somebody says so when it opens`, !!t.news); } }
 for (const c of town) { const s = save(), n = classNeeds(s, c); ok(`${c}: nobody starts out ready for it`, n.length && !n.every(x => x.ok) && !canLearn(s, c), n); }
 { const s = save({ clears: { bastion: 1, spire: 1, frostfang: 1 }, lifetime: { meals: 11, mapped: 99 } }); const last = c => classNeeds(s, c).filter(n => !n.ok).map(n => n.text).join();
   ok('the Publican wants 12 meals', /12 meals.*11 so far/.test(last('publican')), last('publican')); ok('the Cartographer wants 100 floors seen', /100 times \(99 so far/.test(last('cartographer')), last('cartographer')); ok('the Goose Herder wants a goose, and says where to look', /notice board/.test(last('gooseherd')), last('gooseherd'));

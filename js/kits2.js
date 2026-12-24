@@ -48,7 +48,7 @@ function company(m, again = false) { if (!G.stats.hookMana || m.hooked && !again
 // After everyone's moved: who's new, and whether there's a boss beside you.
 export function onTheHook() {
   const r = G.run; if (!G.stats.hookMana || r.over) return;
-  for (const m of r.monsters) if (m.awake && cheb(m, r.p) <= 1) { if (budges(m)) company(m); else gainMana(1, 'On the Hook'); }
+  for (const m of r.monsters) if (m.awake && cheb(m, r.p) <= 1) { if (budges(m)) company(m); else gainMana(2, 'On the Hook'); }
 }
 // Cast: the hit first, then the line goes tight.
 export function cast(a, target, fx) {
@@ -108,7 +108,7 @@ export const free = a => (a.mana > 0 || a.coins > 0) && !!((a.hook && G.run.biti
 export function acted(a, gratis) {
   const r = G.run; if (!G.stats.house || r.over) return;
   if (gratis) {
-    if (!r.streak) r.house = false; r.onHouse = (r.onHouse || 0) + 1;
+    if (!r.streak) r.house = false; r.onHouse = (r.onHouse || 0) + 1; if (r.did) r.did.house = (r.did.house || 0) + 1;
     if (tal().sideBet) heal(Math.max(1, Math.round(G.stats.maxHp * tal().sideBet)), true, 'Side Bet');
   }
   if (!r.luck?.length) { r.luck = Array.from({ length: G.stats.house }, (_, i) => i === 0); r.luck.sort(() => rnd() - 0.5); }
@@ -275,7 +275,7 @@ export const KIT = {
   sow: { use: (a, o) => { if (!o.aim) { log('No clear shot at that.'); return false; } shot('vine', G.run.p, o.aim); plant(o.aim.x, o.aim.y, a.radius, a.patch, a.snag); log('Brambles come up.', 'good'); return true; },
     auto: (a, o) => { const n = m => o.blast(a, m).hits.filter(x => !(x.root > 0)).length, t = o.targets(a).sort((p, q) => n(q) - n(p))[0]; return t && (n(t) >= 2 || big(t) && !t.root) && { dir: t }; } },
   muck: { use: (a, o) => { if (!o.aim) { log('No clear shot at that.'); return false; } const { center, hits } = o.blast; shot('muck', G.run.p, center); ring(center, a.radius, '#8a7040');
-    for (const m of hits) { m.weak = { mult: Math.min(0.7, m.weak?.mult || 1), turns: a.muckTurns }; m.mucky = a.muckTurns + 1; wake(m); emit(m, 'mucky', '#a8905a'); } log("That's not coming out.", 'good'); if (tal().muckSow) plant(center.x, center.y, a.radius, 6, 2); return true; },
+    for (const m of hits) { m.weak = { mult: Math.min(0.7, m.weak?.mult || 1), turns: a.muckTurns, who: 'muck' }; m.mucky = a.muckTurns + 1; wake(m); emit(m, 'mucky', '#a8905a'); } log("That's not coming out.", 'good'); if (tal().muckSow) plant(center.x, center.y, a.radius, 6, 2); return true; },
     auto: (a, o) => { const n = m => o.blast(a, m).hits.filter(x => !x.mucky).length, t = o.targets(a).sort((p, q) => n(q) - n(p))[0]; return t && (n(t) >= 2 || big(t) && !t.mucky) && { dir: t }; } },
   harvest: { use: (a, o) => { const r = G.run, l = seen().filter(m => m.root > 0); if (!l.length) { log("Nothing you can see is Rooted."); return false; } for (const m of l) strike(m, a.power, a.damage, o.fx); heal(Math.round(G.stats.maxHp * a.reap / 100) * l.length, true, a.id); log('In it all comes.', 'good'); return true; },
     auto: () => { const l = seen().filter(m => m.root > 0); return (l.length >= 2 || l.some(big)) && {}; } },

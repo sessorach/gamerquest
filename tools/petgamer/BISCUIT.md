@@ -5,7 +5,7 @@ down to play, unless it's a game with no memories. The last part is his to write
 
 - How each session went: [DIARY.md](DIARY.md)
 - What he said, and what came of it: [FEEDBACK.md](FEEDBACK.md)
-- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks), [with other classes](playthroughs/whatif/remarks), [down the Delve](playthroughs/delve/remarks), [with the Guild Hall's first three classes](playthroughs/hall/remarks) and [with the Angler and the new Warrior](playthroughs/angler/remarks)
+- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks), [with other classes](playthroughs/whatif/remarks), [down the Delve](playthroughs/delve/remarks), [with the Guild Hall's first three classes](playthroughs/hall/remarks), [with the Angler and the new Warrior](playthroughs/angler/remarks) and [with all 24 classes](playthroughs/all-24/remarks)
 
 ## His games
 
@@ -74,6 +74,11 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - Iron Strike's gone. The Warrior has Payback, which hits harder for every time I've been hit since the last one, and gives no Guard. Early on I need Bandage and potions until the Priest turns up. The Paladin's Holy Strike has the Guard.
 - The Angler hooks things and drags them over, and gets mana for it. It did about half the damage from level 1. A boss doesn't move, I do. Good with a Paladin and a Ranger (floor 224).
 - The Publican heals more than it looks. With an Angler and a Rogue paying for it, A Round was half my healing.
+- I've had a go with all 24 classes now. The ones I'd miss: the Paymaster (coins instead of mana, and a hired man in front), the Fieldhand with a Ranger (the scarecrow takes two thirds of the hits), the Beekeeper (the bees do half the work), the Druid's wolf, and the Apothecary, who I swore I'd never pick.
+- A Hexbow wants a bow. It was worth fifteen floors over a maul.
+- The Clockmaker's a different class by hand. Save Midnight for when a boss is off balance.
+- A Beastmaster can bring home nearly anything that's not a boss or an elite. It has to be under half Health, and there's a paw print over it when it's ready.
+- "Harder hits from" and "Softer hits from" on the end card are where the Bard and the War Cry show up.
 - When I put a new ability on the bar, have a look at Auto's order in the Training hall. An attack that's always ready never lets anything under it have a turn.
 - A summon that does 5% of the damage can still be taking most of the hits.
 - A build for a dungeon doesn't always work at the Showground. Read the poster and rebuild. It's free.
@@ -168,6 +173,38 @@ He's drawn most of these: [first game](scrapbook/game-1-moments.md), [second gam
 What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
+
+### Trial: kind-utility, level 94
+
+Took all six utility classes down the Delve from floor 121. The Druid's wolf and crow carried me to 210, and the silliest trip, a goose, a scarecrow and a bard with nobody who can hit, still got to 185. I learned that I notice a bodyguard at once and a song or a free turn hardly at all.
+
+### Trial: kind-damage, level 93
+
+Damage week down the Delve. Ranger and Hexbow with the White Stag bow both reached 205, the Paymaster got 185, and 190 with a goose and a wolf for colleagues. What decided it most was Auto order: whichever cheap button sat on top, the big one never happened. The Hexbow woke up the moment I moved Ricochet up by hand.
+
+### Trial: by-hand, level 100
+
+Played the Showground by hand with 21 classes. The best moments were never the buttons on their own, they were hiding the Captain's arrow behind a wagon, dropping the Warden's own lightning on him, and spending Midnight inside the Keeper's off-balance window. Where the act had a trick, hands beat watching by a mile; where it did not, I was on autopilot and often out of mana.
+
+### Trial: early-50, level 55
+
+Took my seven older classes through Cinderdeep in eight different threes and cleared it every single time, so nobody had to stay home out of fear. The wolf is the best dog I have, he soaks half the hits and never asks for anything. I learned that order matters more than I thought: Acid Flask did nothing behind the spells and a third of everything once I put it in front. I wanted a look at the Bastion, then saw the ladder bill and laughed out loud.
+
+### Trial: kind-resilient, level 93
+
+Spent an afternoon on the six resilient classes down the old well. The Apothecary, the one I swore I would never pick, turned out the deepest. Three resilients with no mana at all still got to 193, which says the passives are doing the playing. My best ever is floor 200 with a Rogue, an Apothecary and a Mason.
+
+### Trial: kind-engine, level 93
+
+Took all six engines down the well from floor 81 with a Mage and a Paladin, and every one of them kept the party going, 178 to 205. The Esotericist went deepest by never paying for Arcane Blast, which felt a bit like cheating. My favourite is still the Angler, hook and all, and my silliest moment was three engines flipping coins down to floor 185.
+
+### Trial: nine-100, level 100
+
+Tried the new classes down the well from floor 181. The Paymaster is the one I would keep, since his coins need no mana and the hired man stands in front. A bow on the Hexbow was worth fifteen floors, so I should check the weapon before blaming the class. The Bard kept up with a Priest but I could not hear what he was doing.
+
+### Trial: nine-90, level 92
+
+Met new classes on a borrowed level 91 save. The scarecrow is my friend and the bees actually sting. I spent half my visit failing to tame a Snow Troll, because nothing told me which beasts can be tamed. Next time: read the clock, then watch its free turns by hand.
 
 ### Trial: angler-100, level 100
 

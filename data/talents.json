@@ -1713,7 +1713,7 @@
             "name": "Sturdy Bones",
             "ranks": 3,
             "per": {
-              "raise.summon.hp": 0.45
+              "raise.summon.hp": 0.6
             },
             "desc": "Your Skeletons have 30% more Health per rank.",
             "sum": "{30}% more total"
@@ -1745,7 +1745,7 @@
             "name": "Sharp Bones",
             "ranks": 3,
             "per": {
-              "raise.summon.dmg": 0.16
+              "raise.summon.dmg": 0.3
             },
             "desc": "Your Skeletons hit 20% harder per rank.",
             "sum": "{20}% harder total"
@@ -1954,20 +1954,20 @@
             "name": "Palimpsest",
             "ranks": 3,
             "per": {
-              "reprise.cooldown": -2
+              "reprise.cooldown": -1
             },
-            "desc": "Reprise comes back 2 turns sooner per rank.",
-            "sum": "{2 turn} sooner total"
+            "desc": "Reprise comes back 1 turn sooner per rank.",
+            "sum": "{1 turn} sooner total"
           },
           {
             "id": "refrain",
             "name": "Refrain",
             "ranks": 3,
             "per": {
-              "reprise.cooldown": -1
+              "rite.cooldown": -2
             },
-            "desc": "Reprise comes back 1 turn sooner per rank.",
-            "sum": "{1 turn} sooner total"
+            "desc": "Forgotten Rite recharges 2 turns faster per rank.",
+            "sum": "{2 turn} faster total"
           },
           {
             "id": "encore",
@@ -2487,9 +2487,9 @@
             "name": "Steady Pour",
             "ranks": 1,
             "per": {
-              "fieldbrew.twice": 1
+              "fieldbrew.fallow": -1
             },
-            "desc": "Field Brew works twice a floor.",
+            "desc": "Field Brew works on every floor.",
             "milestone": true
           }
         ],
@@ -4721,7 +4721,7 @@
             "per": {
               "louder": 0.05
             },
-            "desc": "Marching Song makes you all hit 20% harder, instead of 15%.",
+            "desc": "Marching Song makes you all hit 30% harder, instead of 25%.",
             "milestone": true
           }
         ],
@@ -4785,7 +4785,7 @@
             "per": {
               "softSongs": 1
             },
-            "desc": "Lullaby's 25% softer now, and Drinking Song heals 1.5% a turn.",
+            "desc": "Lullaby's 30% softer now, and Drinking Song heals 1.5% a turn.",
             "milestone": true
           }
         ],

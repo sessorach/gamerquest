@@ -1,0 +1,49 @@
+// What came out of having Biscuit play all 24 classes: big spells that hit like it, Auto saving up for them, credit for the classes that help,
+// and the Showground treating you like you'd walked onto a new floor.
+import * as g from '../../js/game.js';
+import { autoKind, autoSort, autoSorted } from '../../js/auto.js';
+import { tally, tallyLines } from '../../js/tally.js';
+import { startAct } from '../../js/arena.js';
+import { tameable, listening } from '../../js/kits3.js';
+import { D } from '../../js/data.js';
+import { start as begin, ok, G } from '../lib/kit.mjs';
+const still = { stun: 999 }, row = (r, id) => tally(r.did).find(x => x.id === id), share = (r, id, name) => row(r, id)?.list.find(x => x.name === name);
+
+// A spell with spellTimes gets more out of your spell power.
+{ const { r, foe, use } = begin('mage', ['missile', 'starfall'], {}, { stats: { spellAll: 100, spellPct: 0 } }), m = foe(2, 0, {}, still); use('missile', m); const one = 9999 - m.hp; m.hp = 9999; use('starfall'); const two = 9999 - m.hp;
+  ok('Starfall counts your spell power double', Math.abs(two - 200) <= 8 && Math.abs(one - 100) <= 8, `${one} ${two}`); }
+// Auto: the slow ones first, and it saves for them.
+{ const ab = id => Object.values(D.classes).flatMap(c => c.abilities).find(a => a.id === id); ok('a slower attack goes ahead of a quicker one', autoKind(ab('ricochet')) < autoKind(ab('sparkarrow')) && autoKind(ab('bigone')) < autoKind(ab('cast'))); ok('and both ahead of one that is always ready', autoKind(ab('cast')) < autoKind(ab('missile'))); }
+{ const { r, foe } = begin('mage', ['starfall', 'missile'], {}), pick = () => g.autoAbilityPick(['starfall', 'missile'], {})?.a.id; for (let i = 0; i < 3; i++) foe(2, i - 1, {}, still); G.stats.maxMana = 99;
+  r.cds = {}; r.mana = 99; ok('with the mana, the big one', pick() === 'starfall', pick()); r.mana = 10; ok('nearly there, so Missile waits', pick() !== 'missile', pick()); r.mana = 4; ok('nowhere near, so Missile goes', pick() === 'missile', pick());
+  r.mana = 10; r.held = 5; ok('it only waits so long', pick() === 'missile', pick()); }
+// A trap is a trap, not your weapon.
+{ const { r, foe, use, ab } = begin('ranger', ['snare', 'aimed'], {}), m = foe(3, 0, {}); m.root = 0; use('snare'); const [x, y] = [r.p.x, r.p.y]; r.p.y += 2; m.x = x; m.y = y - 1; for (let i = 0; i < 6 && r.traps.length; i++) g.wait(); ok('Snare Trap gets the credit', r.traps.length === 0 && share(r, 'damage', 'Snare Trap')?.n > 0, JSON.stringify(r.did.damage)); }
+// Blessing, then Mend.
+{ const { r, use, ab } = begin('priest', ['blessing', 'mend'], {}), mend = ab('mend'); r.hp = 100; const c = g.costOf(mend); use('blessing'); ok('after a Blessing, the next Mend is free', c > 0 && g.costOf(mend) === 0, `${c} ${g.costOf(mend)}`); use('mend'); ok('just the one', g.costOf(mend) === c, g.costOf(mend)); }
+// Field Brew
+for (const [name, tal, every] of [['every other floor', null, 2], ['every floor, with Steady Pour', 'steady', 1]]) {
+  const { r, use, ab } = begin('apothecary', ['fieldbrew'], {}), a = ab('fieldbrew'); if (tal) a.fallow = 0; const done = []; for (let f = 1; f <= 4; f++) { r.floor = f; r.once = {}; if (use('fieldbrew')) done.push(f); ok('not twice on one floor', use('fieldbrew') === false); }
+  ok(`Field Brew: ${name}`, done.join() === (every === 2 ? '1,3' : '1,2,3,4'), done.join()); }
+// Credit for songs, war cries and company.
+{ const { r, foe, use } = begin('bard', ['marching', 'lullaby'], {}), m = foe(1, 0, { damage: [100, 100] }); for (let i = 0; i < 4; i++) g.strike(m, 1); const s = share(r, 'extra', 'Marching Song'); ok('the Marching Song shows what it added', s && Math.abs(s.pct - 20) <= 2, JSON.stringify(r.did.extra));
+  use('lullaby'); for (let i = 0; i < 4; i++) g.wait(); ok('and Lullaby what it took off', share(r, 'kept', 'Lullaby')?.pct >= 15, JSON.stringify(r.did.kept)); ok("on the end card too", /Harder hits from/.test(tallyLines(r.did, [])) && /Softer hits from/.test(tallyLines(r.did, []))); }
+{ const { r, foe, use } = begin('warrior', ['warcry'], {}); foe(1, 0, { damage: [100, 100] }); use('warcry'); for (let i = 0; i < 2; i++) g.wait(); ok('and a War Cry', share(r, 'kept', 'War Cry')?.n > 0, JSON.stringify(r.did.kept)); }
+{ const { r, foe } = begin('clockmaker', ['springshot'], {}, { stats: { clock: 3 } }); foe(1, 0, { damage: [1, 1] }); for (let i = 0; i < 9; i++) g.wait(); ok('the Clockmaker counts its turns', r.did.free >= 2 && /Turns nobody else got/.test(tallyLines(r.did, [])), r.did.free); }
+{ const { r, foe } = begin('gambler', ['loadeddice'], {}, { stats: { house: 1 } }); const m = foe(1, 0, {}, still); for (let i = 0; i < 6; i++) { r.mana = 99; r.cds = {}; g.useAbility(G.stats.abilities.find(a => a.id === 'loadeddice'), m); } ok('the Gambler counts what it did not pay for', r.did.house >= 2 && /on the house/.test(tallyLines(r.did, [])), r.did.house); }
+// Perfect Recall doesn't take a turn.
+{ const { r, foe, use } = begin('esotericist', ['perfectrecall'], {}); foe(3, 0, {}, still); const t = r.turn; use('perfectrecall'); ok('Perfect Recall takes no turn, and runs for 8', r.turn === t && r.perfect.turns === 8, `${r.turn - t} ${r.perfect?.turns}`); let n = 0; while (r.perfect && n < 20) { g.wait(); n++; } ok('8 of them', n === 8, n); }
+// Taming
+{ const { r, foe } = begin('beastmaster', ['tame'], {}), m = foe(2, 0, { hp: 100 }), b = foe(3, 0, { boss: true, hp: 100 }); m.def.hp = b.def.hp = 100; b.hp = 10; m.hp = 80; ok('not listening yet', tameable(m) && !listening(m)); m.hp = 40; ok('listening', listening(m)); ok('not a boss', !tameable(b)); }
+// The Showground: whatever a new floor gives you, the ring does too.
+{ begin('beastmaster', ['sicem'], {}); startAct('chief'); const r = G.run; ok('your beast is there from the start', (r.allies || []).some(a => a.from === 'beast'), JSON.stringify(r.allies)); ok('and nobody there can be tamed', r.monsters.every(m => !tameable(m))); }
+{ begin('paymaster', ['smallchange'], {}); startAct('chief'); ok('and the purse is full', G.run.coins >= 40, G.run.coins); }
+// "Would hit 2+", and Sort it for me.
+{ const { r, foe, ab } = begin('pyromancer', ['fireball', 'firebolt'], {}), pick = c => g.autoAbilityPick(['fireball', 'firebolt'], c), two = { fireball: { hits: 2 } }; r.mana = 99; r.cds = {}; const a = foe(3, 0, {}, still);
+  ok('one enemy: Fireball waits for company', pick(two)?.a.id === 'firebolt', pick(two)?.a.id); const b = foe(-4, 0, {}, still), c = foe(-5, 1, {}, still); const o = pick(two); ok('two together, and it goes there, not at the nearest', o?.a.id === 'fireball' && [b, c].includes(o.dir), [o?.a.id, o?.dir?.x - r.p.x]);
+  r.monsters = [a]; a.def.boss = true; ok('a boss by itself is enough', pick(two)?.a.id === 'fireball', pick(two)?.a.id); ok('and with no conditions it goes when it likes', pick({})?.a.id === 'fireball');
+  a.def.boss = false; r.mana = 5; ok("it doesn't save up for one that wouldn't go", pick(two)?.a.id === 'firebolt', pick(two)?.a.id); }
+{ const { st } = begin('pyromancer', ['firebolt', 'fireball'], {}), s = { autoAbilities: ['firebolt', 'fireball', 'payback'], bar: [] }, mine = ['firebolt', 'fireball', 'payback'].map(id => st.abilities.find(a => a.id === id)); ok('no board, no conditions', (autoSort(s, mine), !s.autoConds)); ok('not sorted yet, with the board', !autoSorted(s, mine, true));
+  autoSort(s, mine, true); ok('area attacks to the front, for two or more', s.autoAbilities[0] === 'fireball' && s.autoConds.fireball.hits === 2 && !s.autoConds.firebolt, JSON.stringify(s)); ok('and now it is', autoSorted(s, mine, true));
+  s.autoConds.fireball = { hp: 50 }; autoSort(s, mine, true); ok("conditions you've set stay as they are", JSON.stringify(s.autoConds.fireball) === '{"hp":50}'); }
+{ const { r, foe, use } = begin('pyromancer', ['wildfire'], {}), m = foe(3, 0, {}, still), n = foe(4, 0, {}, still); m.burn = { dmg: 10, turns: 3 }; const at = m.hp; use('wildfire'); ok("Wildfire: twice what the Burn had left", at - m.hp === 60, at - m.hp); ok('and it jumps next door', !!n.burn && !m.burn); }

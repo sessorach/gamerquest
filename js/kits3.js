@@ -15,8 +15,11 @@ const big = m => m.def.boss || m.def.elite;
 const share = n => Math.max(1, Math.round(st().maxHp * n));
 const taken = (x, y) => !walkable(x, y) || !!monAt(x, y) || !!allyAt(x, y) || (x === G.run.p.x && y === G.run.p.y);
 const beside = (t, r = 1) => { const l = []; for (let d = 1; d <= r; d++) for (let y = t.y - d; y <= t.y + d; y++) for (let x = t.x - d; x <= t.x + d; x++) if (cheb({ x, y }, t) === d && !taken(x, y)) l.push({ x, y }); return l; };
-const soften = (m, mult) => { if (!m.weak || m.weak.mult >= mult) m.weak = { mult, turns: Math.max(1, m.weak?.mult === mult ? m.weak.turns : 1) }; };
+const soften = (m, mult, who) => { if (!m.weak || m.weak.mult >= mult) m.weak = { mult, turns: Math.max(1, m.weak?.mult === mult ? m.weak.turns : 1), who }; };
 const tooBig = m => big(m) || m.act || m.role || G.run.arena;
+// Would this one come home with you? Not a boss or an elite, and nobody in a boss act.
+export const tameable = m => !big(m) && !m.act && !m.role && !m.lead && !(G.run.arena && !G.run.arena.short);
+export const listening = m => tameable(m) && m.hp < m.def.hp / 2;
 
 // ---- the Paymaster ----
 
@@ -41,7 +44,7 @@ export function lostInSmoke(m) { const z = smoke(); if (!z || cheb(z, m) <= z.ra
 const beeRange = () => st().beeRange;
 function sting(m, k = 1) {
   const r = G.run, n = share(st().bees * k * (r.jelly ? 2 : 1)); r.stings = (r.stings || 0) + 1;
-  if (tal().stingSoft) soften(m, 1 - tal().stingSoft);
+  if (tal().stingSoft) soften(m, 1 - tal().stingSoft, 'Bees');
   hurt(m, n, '#f0c040', 'Bees'); if (!r.over) heal(tal().defendQueen && r.hp < st().maxHp / 2 ? n * 2 : n, false, 'Bees', true);
 }
 function bees() {
@@ -131,10 +134,10 @@ export function mine() {
   r.clock = (r.clock || 0) + 1; if (r.clock < st().clock) return false;
   r.clock = 0; return tock();
 }
-function tock() { const r = G.run; r.ownTurns = (r.ownTurns || 0) + 1; r.beat++; emit(null, 'tick', '#8ac0b8'); if (tal().clockCd) for (const k in r.cds) if (r.cds[k] > 0) r.cds[k]--; return true; }
+function tock() { const r = G.run; r.ownTurns = (r.ownTurns || 0) + 1; if (r.did) r.did.free = (r.did.free || 0) + 1; r.beat++; emit(null, 'your turn again', '#8ac0b8', 'big'); if (tal().clockCd) for (const k in r.cds) if (r.cds[k] > 0) r.cds[k]--; return true; }
 // Did that ability take a turn? Overwind, and Perpetual Motion.
 export function unhurried(a) {
-  const r = G.run; if (a.song || a.id === 'overwind') return true;
+  const r = G.run; if (a.song || a.id === 'overwind' || a.perfect) return true;
   if (r.overwind > 0) { r.overwind--; return true; }
   if (tal().perpetual) { r.motion = (r.motion || 0) + 1; if (r.motion >= tal().perpetual) { r.motion = 0; emit(null, 'tick', '#8ac0b8'); return true; } }
   return false;
@@ -145,18 +148,20 @@ const back = a => { const h = G.run.hist || []; return h[Math.max(0, h.length - 
 
 // What these add to a hit of yours, as a share of it, and to a summon's.
 export const harder = m => (G.run.hazard ? hazardPct() : 0) + marchPct() + packed(m) + (tal().dazedPct && m.stun > 0 ? tal().dazedPct : 0) + (tal().slowPct && slowed(m) ? tal().slowPct : 0);
+// The ones out of that worth a mention on the end card.
+export const behind = m => [['marching', marchPct()], ['hazardpay', G.run.hazard ? hazardPct() : 0]].filter(([, k]) => k > 0);
 export const allyHarder = () => 1 + (G.run.hazard ? hazardPct() : 0) + marchPct();
 const hazardPct = () => (st().abilities.find(a => a.id === 'hazardpay')?.hazardPct || 0) / 100;
-const marchPct = () => playing('marching') ? 0.15 + (tal().louder || 0) : 0;
+const marchPct = () => playing('marching') ? 0.25 + (tal().louder || 0) : 0;
 
 const TIMERS = ['hazard', 'jelly', 'kicked', 'finale', 'heel', 'alpha'];
 // After what you did and before they do anything.
 export function myTurn() {
   const r = G.run; if (r.over) return; swarms(); bees(); beastTurn(); if (r.over) return;
   if (r.honey) { heal(share(r.honey.pct / 100), true, 'honey'); if (--r.honey.turns <= 0) r.honey = null; }
-  for (const z of r.zones || []) if (z.kind === 'smoke') for (const m of r.monsters) if (cheb(m, z) <= z.radius) soften(m, 0.7);
+  for (const z of r.zones || []) if (z.kind === 'smoke') for (const m of r.monsters) if (cheb(m, z) <= z.radius) soften(m, 0.7, 'smoker');
   if (st().songs && seen().some(m => m.awake)) {
-    if (playing('lullaby')) for (const m of near(4)) soften(m, tal().softSongs ? 0.75 : 0.85);
+    if (playing('lullaby')) for (const m of near(4)) soften(m, tal().softSongs ? 0.7 : 0.8, 'lullaby');
     if (playing('drinkingsong')) heal(share(tal().softSongs ? 0.015 : 0.01), false, 'drinkingsong', true);
     if (playing('worksong') && r.turn % 2) for (const k in r.cds) if (r.cds[k] > 0 && !SONGS[k]) r.cds[k]--;
   }
@@ -170,7 +175,7 @@ export function turnDone() {
 }
 export function newFloor() {
   const r = G.run; r.hist = []; r.head = 0; if (st().songs) r.song ||= 'marching';
-  if (st().purse) { r.coins ??= 0; earn(10); }
+  if (st().purse) { r.coins ??= 0; earn(r.arena ? st().purse : 10); }
   if (st().beast && !beastLive()) callBeast();
 }
 // How a boss went down, for the trials.
@@ -202,7 +207,7 @@ export const KIT3 = {
     for (const b of beasts()) { if (!r.monsters.includes(m) || r.over) break; const t = cheb(b, m) <= 1 ? b : beside(m, 1).sort((p, q) => cheb(p, b) - cheb(q, b))[0]; if (t && t !== b) { const from = [b.x, b.y]; [b.x, b.y] = [t.x, t.y]; r.fx.push({ slide: [from, [t.x, t.y]], who: b, ms: 120, t0: 0, beat: r.beat }); }
       r.beat++; lunge(b, m); m.taunt = b.uid; const d = Math.round(force() * a.sicPct / 100 * (r.alpha ? 2 : 1) * allyHarder() * (1 + packed(m)) / (b === al ? 1 : 2)); hurt(m, Math.max(1, d), '#d8a860', a.id); allyDid(b, d); }
     return true; }, auto: (a, o) => { const t = beastLive() && o.targets(a).sort((p, q) => (q.def.range ? 1 : 0) - (p.def.range ? 1 : 0) || cheb(p, G.run.p) - cheb(q, G.run.p))[0]; return t && { dir: t }; } },
-  tame: { use: (a, o) => { const r = G.run, m = o.aim; if (!m) return cantAim(); if (tooBig(m)) { log(`${The(m)} isn't the taming kind.`); return false; } if (m.hp >= m.def.hp / 2) { log(`${The(m)} isn't ready to listen yet. Get it under half Health.`); return false; }
+  tame: { use: (a, o) => { const r = G.run, m = o.aim; if (!m) return cantAim(); if (!tameable(m)) { log(big(m) || m.lead ? `${The(m)} isn't the taming kind. Bosses and elites won't have it.` : `Nobody at the Showground's going home with you.`); return false; } if (!listening(m)) { log(`${The(m)} isn't ready to listen yet. Get it under half Health.`); return false; }
     const spot = { x: m.x, y: m.y }, id = m.id; kill(m); if (r.over) return true; r.tamed = (r.tamed || 0) + 1; r.allies = (r.allies || []).filter(al => al.from !== 'beast'); G.save.beast = id; callBeast(spot); const al = beastLive(); if (al) emit(al, 'tamed', '#b0864a'); log(`You've got a ${beastOf(id).name} now.`, 'good'); return true; },
     auto: () => null }, // (who comes home with you is up to you)
   treat: { use: a => { if (!beastLive()) { callBeast(); log(`Your ${beastLive()?.name || 'beast'} smells biscuits.`, 'good'); } for (const al of beasts()) { al.hp = al.max; emit(al, 'good boy', '#b0864a'); } heal(share(a.treatPct / 100), true, a.id); return true; }, auto: a => (!beastLive() && seen().length > 0 || beasts().some(al => al.hp < al.max * 0.4) || G.run.hp < st().maxHp * 0.6) && {} },

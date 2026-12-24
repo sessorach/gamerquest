@@ -1,0 +1,9 @@
+- (call 16, run 0, level 91, Training hall) Beastmaster page: clear, I get the wolf and 4 buttons. Had to re-read Tame (counts as beaten, keeps what it's good at) and I still can't tell if my new beast replaces the wolf's numbers or only its tricks.
+- (call 22, run 1, level 91, in town) Beastmaster run 1: Frostfang cleared, but Cinderlash did 67% of damage. Sic Em 12 + wolf 7. The wolf's real job was soaking 42% of the hits, and Fetch made it a healer (13%). Carried by my own axe... well, lash.
+- (call 32, run 3, level 91, One Flight of the Spire) In the ring, Sic Em says Your beast is not back yet on turn 0. I never lost a wolf - did it just not come in with me? Confusing.
+- (call 49, run 3, level 91, Every Wolf in Frostfang) Tame: got a Snow Troll to 35%, cast, and it isnt the taming kind. Nothing on the page or screen says which kinds are. I want a mark on tameable ones before I fight for the window.
+- (call 53, run 2, level 91, The Showground) Gave up on a hand Tame: Frostfang trolls refused, the Fen ring was all witches. I picked nothing, sorry - I would have taken a troll for a meat wall.
+- (call 59, run 3, level 91, in town) Without Beastmaster (Warrior in): safer clear - lowest 166/231 vs 75/262, 1 mana potion vs 10. Cinderlash did 72% both ways-ish. Did I miss the wolf? Not for Frostfang.
+- (call 62, run 3, level 91, Training hall) Clockmaker page reads great. Had to reread Overwind - it frees itself AND the next 2. Took Rewind off the bar for Holy Strike.
+- (call 64, run 4, level 91, in town) Clockmaker/Rogue/Paladin fell on floor 195, deepest ever. The free turns: I only saw them on the card, idle played them.
+- (call 70, run 7, level 92, in town) Beekeeper with Warrior and Mage did real work: Swarm 29 and Bees 23 of damage, a third of healing, floor 189. Fieldhand: Pitchfork 31 and the scarecrow ate 69 percent of hits, lovely.

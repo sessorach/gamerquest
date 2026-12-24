@@ -180,6 +180,15 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **When each class opens, all 24 of them.** The first eight come two of each kind, before you're through the Bastion. After that there's a new one about every hour and a half, if you buy them as they turn up. The Guild Hall's teachers each want to see you've tried a different part of town first: the farm, fishing, the pet house, a Kiln, the tavern, Tobin's gadgets, the notice board, the Showground, the smith. Their fees are lower, and paid in supplies you've just started finding. The whole list is in [design/CLASS_UNLOCKS.md](design/CLASS_UNLOCKS.md).
+- **Auto can wait for a crowd.** With the Tactics board, an area attack can have the condition "Would hit 2+, or a boss". Sort it for me puts your area attacks at the front of the list and sets that up. Fireball and the like go where they'll catch the most enemies now, not at whoever's nearest.
+- **Auto saves up for the big ones.** It holds the cheap attacks back for a few turns when something better's ready and nearly paid for.
+- **Biscuit played all 24 classes,** eight of him at once. What changed because of it:
+  - **Big spells hit like big spells.** Starfall and Firestorm count your spell power twice, and Fireball, Flashfire, Holy Wrath, Forgotten Rite and Corpse Explosion half as much again. Wildfire does twice what the Burn had left.
+  - **The end card gives credit to buffs,** with "Harder hits from", "Softer hits from" and "Turns nobody else got".
+  - **Taming's free,** and anything that's ready to come home with you has a paw print over it.
+  - **Field Brew works every other floor,** and Blessing makes your next Mend free.
+- **The classes at the back got a lift:** the Priest, Bard, Necromancer, Angler, Cartographer, Hexbow and Paladin. Skeletons are tougher and you can have three. The Esotericist's Recollection costs 3 mana.
 - **All 24 classes played against each other,** 176 sets of three. The Paymaster was way out in front, so Small Change costs 6 coins now and armor stops some of it. The Priest, Bard, Hexbow and Necromancer each get a bit more out of their passive.
 - **The last five classes, which makes 24,** six each of engines, damage, resilient and utility.
   - **The Paymaster** (damage) pays for everything out of a purse instead of its mana. Throw change at people, hire some help, or pay an enemy to change sides. It never touches your own gold. Sabine teaches it, once she's seen your Mint.

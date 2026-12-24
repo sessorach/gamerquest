@@ -3759,3 +3759,14 @@ He loves the goose. The other two he didn't miss when he swapped them out.
   reason to hire somebody, and Fallen Knights are a problem again. Found by playing all 24 classes mixed together instead of one batch at a time.
 - **The Priest, Bard, Hexbow and Necromancer each got a bit more out of their passive** after the same test. The best and the worst class are about five levels apart at 75, and four at 100.
 - **Where they're taught.** The Beekeeper after the Fen, the Clockmaker after the Spire, the Beastmaster after Frostfang, the Bard and the Paymaster after the Deepvault. Each teacher wants something from the town as well: a beehive, five gadgets, three pets, 35 dinners, a Mint.
+
+## All 24 classes, round one (2026-12-24)
+
+- **Auto's conditions matter for area attacks.** Designer: "Putting an AoE ability front but only setting it to fire on 2+ enemies for example." There was only "Enemies in sight" before, which isn't the same as enemies in the blast. "Would hit" counts who it'd catch from where it'd be aimed, and a boss or an elite by itself is enough. Only abilities that can reach more than one enemy have it.
+- **Sort it for me uses it** once you've got the Tactics board: area attacks first, waiting for two. It leaves anything you've set yourself alone. Without the board it sorts the way it did.
+- **Balls go where the crowd is.** Auto used to throw at the nearest enemy in range.
+- **Every spell used to get the same spell power,** so the biggest ones hit no harder than Magic Missile late on. Big ones count it 1.5 or 2 times now, and say so.
+- **Auto saves up** for the dearest thing that's ready, for up to five turns, if it's more than halfway to paying for it. Being hit doesn't count: heals still come first.
+- **Stats barely move a class.** More Health, more healing and more mana made next to no difference to how deep the bots got. Weapon damage and spell power per level did, and so did what an attack costs. The Priest's heals could be half as big again and it'd still be at the bottom, because it's one less class that can hit anything. That's the class, so it's been left a bit behind on purpose.
+- **Raise Dead was never on a good build because the bots never tried it.** They only drew a summon when there was a slot left over. Now they do, and it's on 15 of the Necromancer's 21 best.
+- **When classes open:** [CLASS_UNLOCKS.md](CLASS_UNLOCKS.md). The deeds are small on purpose. The most harvests in any of Biscuit's three long games was 30.

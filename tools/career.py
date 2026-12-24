@@ -42,7 +42,7 @@ FARM = {
 }
 FARM_CAP = 60  # a player holds a workshop's output past this (so it stops eating supplies)
 A = dict(curve='exp', g=1.10, m=1.05, base=50, mbase=1.0, gap=0.85, grace=4, jobs=0.25, trials=40, show=0, seed=1,
-         hand=2.2, autohand=1.3, norm=1, upm=350, winlo=0.35, winper=0.07, cap=100, hours=200, flat=0, wayx=1, wayf=1, wayg=1, hard=0)
+         hand=2.2, autohand=1.3, norm=1, upm=350, winlo=0.35, winper=0.07, cap=100, hours=200, flat=0, classes=1, wayx=1, wayf=1, wayg=1, hard=0)
 for kv in sys.argv[1:]:
     k, v = kv.split('='); A[k] = v if k == 'curve' else float(v)
 
@@ -80,6 +80,21 @@ WANT = ['workshop', 'jobboard', 'auto', 'forge', 'idle', 'autoab', 'potrules', '
         'selllevel', 'deed3', 'chorecook', 'choredonate', 'route', 'choregamble', 'rack', 'lens', 'ledger', 'chapterhouse', 'observatory', 'graveyard', 'kennel', 'guildhall', 'enchanter',
         ]
 COST = {k: dict(v['cost']) for k, v in U.items()}
+# The Guild Hall's classes ('C:' + id, data/buildings.json townClasses): classes=0 leaves them out, 1 buys
+# each one before saving for the next road, 2 only once that road's paid for. The deeds they ask for aren't
+# modelled (they're small, and most of them happen by themselves).
+TC = J('buildings.json')['townClasses']
+CLEAR = {}
+for cid, tc in TC.items():
+    COST['C:' + cid] = dict(tc['cost'])
+    CLEAR['C:' + cid] = next((n['clear'] for n in tc['needs'] if n.get('clear')), None) or next(d for d in ORDER if SUP[d] in tc['cost'])
+if A['classes']:
+    WANT.remove('guildhall'); WANT.insert(WANT.index('waybastion'), 'guildhall')
+    ways = {D[d]['way']: ORDER[ORDER.index(d) - 1] for d in ORDER if D[d].get('way')}
+    for way, d in ways.items():
+        at = WANT.index(way) + (1 if A['classes'] == 2 else 0)
+        for k in sorted((k for k in CLEAR if CLEAR[k] == d or (way == 'waybastion' and ORDER.index(CLEAR[k]) < ORDER.index(d))), key=lambda k: -COST[k]['gold']): WANT.insert(at, k)
+    WANT.extend(sorted((k for k in CLEAR if k not in WANT), key=lambda k: COST[k]['gold']))
 COST['workshop'] = {Q['workshop']['goal']['supply']: Q['workshop']['goal']['count']}
 COST['jobboard'] = {Q['jobboard']['goal']['supply']: Q['jobboard']['goal']['count']}
 # Trying heavier roads: wayx scales their dungeon supplies, wayf their farm goods, wayg their gold.
@@ -87,6 +102,8 @@ for k, v in U.items():
     if v.get('way'): COST[k] = {r: round(n * (A['wayg'] if r == 'gold' else A['wayf'] if r in FARM else A['wayx'])) for r, n in COST[k].items()}
 REQ = {k: v.get('requires') for k, v in U.items()}
 REQ['jobboard'] = 'workshop'
+REQ.update({k: 'guildhall' for k in CLEAR})
+OTHER = {'wheat', 'veg', 'honey', 'bread', 'pie', 'fish', 'preserves'}  # grown or caught, and not modelled
 for kv in A.get('costs', '').split(';') if isinstance(A.get('costs'), str) else []: pass
 # cost overrides: cost_auto=timber:4,gold:300
 for k in list(A):
@@ -105,22 +122,23 @@ def sim(rnd, show=False):
     s = dict(lvl=1, xp=0, gold=0, sup={}, got=set(), clears={}, t=0.0, hand=0, idle=0, log=[], hardruns=0)
     def note(msg): s['log'].append((s['t'] / 60, s['lvl'], s['hand'] + s['idle'], s['hand'], msg))
     # Pond Fish aren't modelled: once you have the rod, assume you have enough of them.
-    def have(r, n): return s['gold'] >= n if r == 'gold' else 'rod' in s['got'] if r == 'fish' else s['sup'].get(r, 0) >= n
+    def have(r, n): return s['gold'] >= n if r == 'gold' else r in OTHER or s['sup'].get(r, 0) >= n
     def can(k):
-        return (not REQ.get(k) or REQ[k] in s['got']) and all(have(r, n) for r, n in COST[k].items())
+        return (not REQ.get(k) or REQ[k] in s['got']) and (k not in CLEAR or s['clears'].get(CLEAR[k])) and all(have(r, n) for r, n in COST[k].items())
     def buy():
         # Buys in priority order. Once something is being saved for, later things are still
         # bought if they don't eat into what that saving needs.
         saving = None
         for k in WANT:
             if k in s['got'] or k not in COST: continue
-            if can(k) and (not saving or all(r not in COST[saving] or (r == 'gold' and s['gold'] - n >= COST[saving]['gold']) or (r != 'gold' and r != 'fish' and s['sup'].get(r, 0) - n >= COST[saving][r]) for r, n in COST[k].items())):
+            if can(k) and (not saving or all(r not in COST[saving] or (r == 'gold' and s['gold'] - n >= COST[saving]['gold']) or (r != 'gold' and r not in OTHER and s['sup'].get(r, 0) - n >= COST[saving][r]) for r, n in COST[k].items())):
                 for r, n in COST[k].items():
                     if r == 'gold': s['gold'] -= n
-                    elif r != 'fish': s['sup'][r] -= n
+                    elif r not in OTHER: s['sup'][r] -= n
                 s['got'].add(k); note('bought ' + k)
             elif saving: continue
-            elif all(r == 'gold' or (r == 'fish' and 'rod' in s['got']) or any(SUP[d] == r and s['clears'].get(d) for d in ORDER) or (r in FARM and s['clears'].get(FARM[r][0])) for r in COST[k]) and not (REQ.get(k) and REQ[k] not in s['got']):
+            elif k in CLEAR and not s['clears'].get(CLEAR[k]): continue
+            elif all(r == 'gold' or r in OTHER or any(SUP[d] == r and s['clears'].get(d) for d in ORDER) or (r in FARM and s['clears'].get(FARM[r][0])) for r in COST[k]) and not (REQ.get(k) and REQ[k] not in s['got']):
                 saving = k  # the first thing still wanted that's reachable: save up for it
         return saving
     def one_run(d, idle):
@@ -200,7 +218,7 @@ def when(s, msg):
     return None
 print(f"curve={A['curve']} g={A['g']} m={A['m']} gap={A['gap']} grace={A['grace']} flat={A['flat']} · {int(A['trials'])} players · median")
 print(f"{'event':26} {'hour':>5} {'level':>5} {'runs':>5} {'by hand':>7}")
-for ev in ['bought wardrum', 'bought waybastion', 'bought wayfen', 'bought wayspire', 'bought wayfrost', 'bought wayvault', 'bought waygate', 'bought workshop', 'bought jobboard', 'bought auto', 'bought forge', 'bought idle', 'bought autoab', 'bought repeat', 'bought autocond', 'bought hoe', 'bought chorewheel', 'bought chorerestock', 'bought choreclerk', 'bought chorevalet', 'bought chorepond', 'bought sellnormal', 'bought sellmagic', 'bought selllevel', 'bought chorecook', 'bought choredonate', 'bought route', 'bought choregamble', 'bought museum', 'bought tavern', 'bought guildhall', 'bought deed1', 'bought deed2', 'bought deed3', 'bought chapterhouse', 'bought kennel'] + [f'first clear: {d}' for d in ORDER]:
+for ev in ['bought wardrum', 'bought waybastion', 'bought wayfen', 'bought wayspire', 'bought wayfrost', 'bought wayvault', 'bought waygate', 'bought workshop', 'bought jobboard', 'bought auto', 'bought forge', 'bought idle', 'bought autoab', 'bought repeat', 'bought autocond', 'bought hoe', 'bought chorewheel', 'bought chorerestock', 'bought choreclerk', 'bought chorevalet', 'bought chorepond', 'bought sellnormal', 'bought sellmagic', 'bought selllevel', 'bought chorecook', 'bought choredonate', 'bought route', 'bought choregamble', 'bought museum', 'bought tavern', 'bought guildhall', 'bought deed1', 'bought deed2', 'bought deed3', 'bought chapterhouse', 'bought kennel'] + ([f'bought {k}' for k in sorted(CLEAR, key=lambda k: (ORDER.index(CLEAR[k]), COST[k]['gold']))] if A['classes'] else []) + [f'first clear: {d}' for d in ORDER]:
     xs = [w for w in (when(s, ev) for s in runs) if w]
     if not xs: print(f'{ev:26}  never'); continue
     print(f"{ev:26} {med([x[0] for x in xs]):5.1f} {med([x[1] for x in xs]):5} {med([x[2] for x in xs]):5} {med([x[3] for x in xs]):7}" + ('' if len(xs) == len(runs) else f'  ({len(xs)}/{len(runs)})'))

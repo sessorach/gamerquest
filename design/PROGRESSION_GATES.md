@@ -12,7 +12,7 @@ them is at the end.
 | **Dungeon clear** | Opens the next dungeon, that dungeon's supply, field buildings that `require` it, and the townsfolk who `appear` after it. | `dungeons.json`, `buildings.json`, `town.json` folk |
 | **Dungeon supply** | Each dungeon drops one supply (Scrap, Timber, Ore … Void Shards). Almost every unlock costs one or two. | `buildings.json` supplies, every `cost` |
 | **Farm goods** | Planks, Ingots, Tools (and Flour, Bread, Preserves, Pies). Made in the fields. | `buildings.json` converts |
-| **Quest** | Every class and every capstone. Most class teachers only arrive once you've built their landmark. | `quests.json`, `town.json` folk `needs` |
+| **Quest** | Ten of the classes, and every capstone. Most class teachers only arrive once you've built their landmark. The other fourteen classes are bought at the Guild Hall: see [CLASS_UNLOCKS.md](CLASS_UNLOCKS.md). | `quests.json`, `town.json` folk `needs` |
 | **Gold** | A side cost on most of Tobin's work, and the big late gadget prices. | every `cost` |
 | **Space** | Field land. One parcel to start, three deeds to open the rest. | `town.json` deed1–3 |
 
