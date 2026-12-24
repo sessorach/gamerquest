@@ -1361,4 +1361,4 @@ Enemies walking straight at you made no difference to speak of (Angler builds 77
 
 By what's in the set: one engine, one resilient and one utility class did best at 75 (82.4), then one engine, one damage and one resilient (81.6). A damage, a resilient and a utility class with no engine got to 78.4, and two engines and a utility class to 77.4. At 100, before the changes, an engine with two utility classes (103.8, only 7 sets) and with one resilient and one utility (103.3) were in front.
 
-At 75 the bots only have the quest abilities from the Fen and earlier, so 18 of the 24 classes are playing with four.
+At 75 the bots only have the quest abilities from the Fen and earlier, so 17 of the 24 classes are playing with four.
