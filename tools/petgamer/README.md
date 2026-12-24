@@ -5,6 +5,8 @@ player would: lazy, wants the game to play itself, and complains. He's good at
 finding confusing moments. For balance numbers, use `tools/bot.mjs` and
 `tools/walls.mjs`.
 
+He's got [his own repo](https://github.com/sessorach/biscuit) now, for using him on other projects. His drawings from every project are in its [art folder](https://github.com/sessorach/biscuit/tree/main/art), and it has every chat and log from here that isn't in this folder. After a round, put his new drawings and logs there too.
+
 ## What he's said and done
 
 - **[Everything Biscuit knows](BISCUIT.md):** the one to read first. What he's learned, what he thinks and what he remembers from all his games, and pages he writes himself.
