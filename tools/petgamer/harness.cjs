@@ -179,12 +179,13 @@ if (a0 !== 'serve') {
       const f = await facts(), at = await p.evaluate(() => { const r = GQ.G.run; return r?.arena?.lesson ? `the Practical, ${r.arena.cls} ${r.arena.n + 1}` : r?.arena ? (PT.D.arena.acts[r.arena.id] || PT.D.arena.shorts[r.arena.id]).name : r && !r.over ? `${r.dungeon.name}, floor ${(r.delve?.from ?? 1) + r.floor}` : document.querySelector('#modal .place h2')?.innerText || (GQ.G.town?.room ? `inside: ${GQ.G.town.room}` : 'in town'); });
       if (arg) { said++; fs.appendFileSync(remarks, `- (call ${n}, run ${f.trips - trips0 + (f.in ? 1 : 0)}, level ${f.lv || lastLv}, ${at.replace(/\s+/g, ' ')}) ${arg}\n`); } return 'Noted.'; }
     // Several of him playing at once can talk to each other (HUDDLE is the file they share, WHO is what the others call this one).
-    // 'huddle' reads the lot, 'huddle wait' gives the others a minute to say something, and 'broken' enters the competition.
+    // Everything's kept in the file, but he only skims what's new, since he pays for every line again on each call after it.
+    // 'huddle' shows what's new since he last looked, 'huddle wait' gives the others a minute to say something, and 'broken' enters the competition.
     if (verb === 'huddle' || verb === 'broken') { if (!talk) return '!There\'s nobody else playing.';
       if (verb === 'broken' && !arg) return '!broken <what it is, how to do it, and what you got out of it>';
       if (arg && arg !== 'wait') { const f = await facts(); fs.appendFileSync(talk, JSON.stringify({ who, h: Math.round(clock.minutes / 6) / 10, lv: +(f?.lv || lastLv) || 1, ...(verb === 'broken' ? { broken: 1 } : {}), msg: arg.slice(0, 700) }) + '\n'); if (verb === 'broken') { said++; fs.appendFileSync(remarks, `- BROKEN (call ${n}, level ${f?.lv || lastLv}) ${arg}\n`); } return verb === 'broken' ? 'Entered. The others have seen it too.' : 'Said.'; }
       if (arg === 'wait') { for (let i = 0; i < 40 && !fresher().length; i++) await new Promise(ok => setTimeout(ok, 1500)); return fresher().length ? '' : 'Nobody\'s said anything new.'; }
-      const all = chat(); heard = all.length; hear(); return all.length ? 'THE HUDDLE SO FAR\n' + all.slice(-60).map(line).join('\n') : 'Nobody\'s said anything yet.'; }
+      return skim(8, 300) || 'Nobody\'s said anything new.'; }
     // Fishing runs on a real clock, so this sits through it: cast, wait for the catch, cast again.
     if (verb === 'fish') {
       const at = await p.evaluate(() => { const t = GQ.G.town, f = t?.fishing; return !GQ.G.run && f ? [f.x - t.p.x, f.y - t.p.y] : null; });
@@ -309,6 +310,9 @@ if (a0 !== 'serve') {
     const dir = path.join(path.dirname(saveFile), 'saves'); fs.mkdirSync(dir, { recursive: true }); fs.copyFileSync(saveFile, path.join(dir, `${String(fs.readdirSync(dir).length + 1).padStart(2, '0')}-${what.replace(/ /g, '-')}.json`)); };
   const talk = process.env.HUDDLE, who = process.env.WHO || 'Biscuit', earFile = path.join(HOME, '.heard'), chat = () => talk && fs.existsSync(talk) ? fs.readFileSync(talk, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
   let heard = fs.existsSync(earFile) ? +fs.readFileSync(earFile, 'utf8') : 0; const hear = () => fs.writeFileSync(earFile, String(heard)), fresher = () => chat().slice(heard).filter(m => m.who !== who), line = m => `${m.broken ? 'BROKEN? ' : ''}${m.who} (${m.h} h, level ${m.lv}): ${m.msg}`;
+  // The latest few new messages, cut short. Competition entries go first, so nobody chases the same thing twice.
+  let skimmed = 0; const skim = (most, long) => { const l = fresher(); heard = chat().length; hear(); skimmed = n; if (!l.length) return ''; const last = l.slice(-most), big = l.filter(m => m.broken && !last.includes(m)).slice(-2), show = [...big, ...last.slice(big.length)], cut = s => s.length > long ? s.slice(0, long).trimEnd() + '...' : s;
+    return `THE HUDDLE, what's new${l.length > show.length ? ` (${l.length - show.length} more not shown)` : ''}: ${show.map(m => cut(line(m))).join('\n')}`; };
   let wrote = false, said = 0, lastLv = '?', n = 0, acts = 0, trips0 = (await facts())?.trips || 0; const save = t => fs.appendFileSync(file, t + '\n');
   const keep = async () => { const o = await p.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([k]) => k !== 'petgamer'))); fs.writeFileSync(saveFile + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(saveFile + '.tmp', saveFile); };
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
@@ -348,7 +352,7 @@ if (a0 !== 'serve') {
     clock.minutes += secs / 60 + (tripsSeen === null ? 0 : (trips - tripsSeen) * (ranIdle ? 0.1 : 1)); if (trips !== tripsSeen) { tripsSeen = trips; ranIdle = false; } fs.writeFileSync(clockFile, JSON.stringify({ minutes: Math.round(clock.minutes * 10) / 10, falls: clock.falls || 0 }) + '\n'); mark(f, clock.falls || 0);
     // Where things stood after every call, for seeing what piles up and how long the waits are (paths.py reads it).
     if (f) fs.appendFileSync(path.join(HOME, 'timeline.jsonl'), JSON.stringify({ h: Math.round(clock.minutes / 0.6) / 100, runs: f.trips, falls: clock.falls || 0, lv: +f.lv || +lastLv || 1, gold: f.gold, stash: f.stash, at: f.in ? f.dungeon : 'town', sup: f.sup }) + '\n');
-    if (talk) { const l = fresher(); heard = chat().length; hear(); if (l.length) t += `\nTHE HUDDLE: ${l.slice(-5).map(line).join('\n')}`; }
+    if (talk && n - skimmed >= 10) { const l = skim(3, 220); if (l) t += '\n' + l; }
     t = `Call ${n} of ${cap}${f ? `, run ${Math.min(runCap, f.trips - trips0 + (f.in ? 1 : 0))} of ${runCap}, about ${(clock.minutes / 60).toFixed(1)} hours played` : ''}\n${t}`;
     save(`\n>>> ${c}\n${t}${errs.length ? '\nPAGE ERRORS ' + errs.splice(0).join(' ; ') : ''}`); res.end(t + '\n');
   }); }); }).listen(port, '127.0.0.1', () => console.log('ready'));

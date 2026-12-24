@@ -34,7 +34,7 @@ told, and every remark word for word.
 | `whatif.mjs <save> <classes> <dungeon> <out>` | Makes a save where he'd trained other classes: same town, those classes at the level he'd have them, the rest back at 1, points unspent, ordinary gear. For seeing a dungeon through a build he'd never pick. |
 | `compare.py` | Puts two games' milestones side by side. |
 | `paths.py <folders>` | Any number of games side by side: when each thing came, the longest waits, what bunched up and what piled up unspent. |
-| `HUDDLE=<file> WHO=<name> trial.sh ...` | Lets several of him talk to each other while they play, with `huddle`, and enter things in a competition, with `broken`. |
+| `HUDDLE=<file> WHO=<name> trial.sh ...` | Lets several of him talk to each other while they play, with `huddle`, and enter things in a competition, with `broken`. The file keeps everything, but each of them only skims what's new: three short lines every ten calls, or up to eight if they ask. |
 | `harness.cjs` | The game as text. It plays a copy made when the session starts, so you can go on changing the game. |
 
 The game he's in the middle of keeps these beside them, until it's filed:
