@@ -626,7 +626,7 @@
       "growth": 1.1,
       "pot": true,
       "nearWater": true,
-      "desc": "A wicker trap on a rope. It has to touch the pond. It catches Fish, and now and then a crab, a little for every floor you clear, and holds six catches until you walk into it to empty it."
+      "desc": "A wicker trap on a rope. It has to touch the pond. It catches Fish, and now and then a crab, a little for every floor you clear, and holds six catches until you walk into it to empty it. A Hopper can empty it for you, into whatever the Hopper faces."
     }
   },
   "townClasses": {

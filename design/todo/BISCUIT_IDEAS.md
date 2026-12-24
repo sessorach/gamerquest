@@ -29,7 +29,7 @@ Eight Biscuits play eight games side by side (tools/petgamer). Each round, whoev
 
 **Why they'd play it:** "By hour 8 the game plays itself and new classes arrive finished. This gives me somebody to worry about. I'd remember Bram's helmet long after I'd forgotten 92,000 gold."
 
-### Notes
+**My notes**
 
 - **What works:** it uses up the two things every Biscuit has too much of, spare gear and gold. Trips on floors cleared are the clock everything else in town runs on. The notes could go in the mayor's queue, which already waits for you and never counts against you for idling.
 - **The settlers are already here.** They've got names, trades, quirks and opinions, so a lodger should be a settler who fancies a trip, not a third set of townsfolk.
@@ -64,7 +64,7 @@ Eight Biscuits play eight games side by side (tools/petgamer). Each round, whoev
 
 **Start small:** one lantern, one map length, the ten or so classes people reach most, and about twenty trinkets.
 
-### Notes
+**My notes**
 
 - **What works:** it answers something the whole table keeps saying, that a new class turns up finished and never gets played by hand. Here you play it with nothing else to lean on. More classes means more to draw from, which makes all 24 worth learning.
 - **Most of it exists.** The Showground has hand-played fights on one screen with no Idle. The 24 classes have over a hundred abilities, and boons already offer a pick of a few. New work: the map, the trinkets and saving partway.
@@ -72,3 +72,36 @@ Eight Biscuits play eight games side by side (tools/petgamer). Each round, whoev
 - **Balance is easier than it looks.** Everybody starts level, with no gear, so there's one difficulty to tune. Engines are the worry, since a class that makes mana carries any deck.
 - **2,000 gold is nothing** to somebody sitting on 250,000. A price that goes up with each lantern would do more about that.
 - **Smallest version:** eight stops in a row with no branches, the first ten classes, ten trinkets, one boss. If picking one of three is fun, build the map.
+
+## Round four: Ginger, the Back Garden
+
+*Won with the hunt trick: finish a hunt with your best team, bar one kill, and let a brand new class collect.*
+
+**What it is:** a fenced garden behind your cottage where your pets "potter about, nap, squabble and grow into odd shapes depending on how you bring them up". It's the Chao Garden from Sonic Adventure 2, with a village fête on the end.
+
+**How you'd find it:** once you have two pets, Mossy digs under the back fence. Widow Fenwick says the plot behind has been empty for years, and someone might as well have it.
+
+**How it works**
+
+1. Put up to three pets in the garden.
+2. Feed them tavern ingredients. "Fish makes them quick, Cave Crabs tough, Goblin Peppers fierce and a bit unreasonable."
+3. Give them a spare piece of gear to chew. It's gone for good, and they take a trace of it: a Hedgehog Hauberk grows spines, a Kindling Band leaves the tail faintly smoking.
+4. Buy them furniture: a pond, a bed, "a very expensive hat stand".
+5. Every few trips home, enter one in the fête: the Sack Race, Fetch, Best in Show or the Pie Guarding. You pick one instruction (start fast, save it for the end, ignore the pie) and watch. The judges are townsfolk with favourites.
+
+**Gives:** rosettes for the cottage wall, new hats, looks and tricks, and "a grown champion who can come down a dungeon looking exactly as ridiculous as you made it". Rosettes buy the rare garden things. No gold.
+
+**Ties in:** pets, taming, fishing, the kitchen, spare gear and the mayor, who opens the fête "and could rig it, and Pip would know". Gold goes on furniture, entry fees and hats, priced so they still matter at 100,000.
+
+**So it doesn't go wrong:** pets never starve, sulk or lose anything while you're away. You can feed a heap of gear at once, with named and equipped pieces protected. Looks are big and combat numbers tiny. Every event wants a different pet, and the judges' tastes change, so there's no one best diet.
+
+**Smallest version:** one garden, one pet, three foods, gear chewing with about six changes you can see, and the Sack Race against three townsfolk's animals. "If watching your smoking, spiny rat lose a sack race by a nose doesn't make you want another go, stop there."
+
+**My notes**
+
+- **It fits what the game's missing.** Everybody ends up with full stashes and more gold than they can spend, and this wants both, for something you'd show people. It's also exactly the kind of thing pets were for: some benefit, but mostly for the love of it.
+- **Chewing gear is the best part.** The traces could come straight from the unique's own effect, so every unique you find twice is worth something. The looks can start as colour shifts and small overlays on the pets we have, so six of them isn't much art.
+- **Watch the clock.** Fêtes should come by floors cleared, like everything else in town, and wait for you rather than being missed on a long Idle.
+- **Watch the overlap.** Pets already have a house, happiness and upgrades. The garden should grow out of the pet house, not be a second place to do the same chores.
+- **It'd sit well next to the Lodging House.** Spare gear could go to a lodger or to the rat, and choosing between them is a real choice.
+- **Size:** the smallest version is about the size of the Showground's first act. The race is mostly drawing.

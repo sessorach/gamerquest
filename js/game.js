@@ -482,9 +482,12 @@ export const handInTo = id => D.town.folk.find(f => [].concat(f.gives || []).inc
 
 // Handing a finished quest in, in town: its reward, XP included. Returns what you got.
 export function handIn(id) {
-  const s = G.save, rw = D.quests[id].reward;
+  // The XP is for the classes that finished it, not whoever's on when you talk. If nobody
+  // was (your first dungeon), the class the quest teaches can have it.
+  const s = G.save, rw = D.quests[id].reward, did = s.questBy?.[id];
   const msg = complete(s, id, slotCount);
-  const ups = rw.xp ? addXp(s, rw.xp) : [];
+  const ups = rw.xp ? addXp(s, rw.xp, did?.length || (did && !rw.classes) ? did : s.active) : [];
+  if (did) delete s.questBy[id];
   G.stats = computeStats(s); writeSave(s);
   return [msg, ...ups.map(u => u[0])].join(' ');
 }
@@ -494,19 +497,31 @@ export function cashIn(i) {
   const s = G.save, c = s.claims[i], bits = [];
   s.claims.splice(i, 1);
   if (c.reward.gold) { s.gold += c.reward.gold; bits.push(`${c.reward.gold} gold`); }
-  const ups = c.reward.xp ? addXp(s, c.reward.xp, c.by) : [];
+  const ups = c.reward.xp ? payJobs(s, [c]) : [];
   if (c.reward.xp) bits.push(`${c.reward.xp} XP`);
   G.stats = computeStats(s); writeSave(s);
   return [`${c.name}: ${bits.join(', ')}.`, ...ups.map(u => u[0])].join(' ');
+}
+
+// XP for finished jobs: one lump for each set of classes that did the work, and a hunt
+// that took more than one set is split by how much each of them did.
+function payJobs(s, cs) {
+  const sets = new Map(), give = (by, xp) => { const k = by.join(); sets.set(k, { by, xp: (sets.get(k)?.xp || 0) + xp }); };
+  for (const c of cs) {
+    if (!c.reward.xp) continue;
+    if (!c.did) { give(c.by || s.active, c.reward.xp); continue; }
+    const teams = Object.entries(c.did), sum = teams.reduce((a, [, n]) => a + n, 0); let left = c.reward.xp;
+    teams.forEach(([k, n], i) => { const xp = i === teams.length - 1 ? left : Math.floor(c.reward.xp * n / sum); left -= xp; give(k ? k.split(',') : [], xp); });
+  }
+  const all = [...sets.values()].flatMap(x => addXp(s, x.xp, x.by)), key = u => u[0].replace(/\d+!$/, '');
+  return all.filter((u, i) => !all.slice(i + 1).some(v => key(v) === key(u))); // each level up said once
 }
 
 // Every finished job at once, paid as one lump: the Captain's stamp and the pigeon post.
 export function cashAll() {
   const s = G.save, cs = s.claims || [], sum = k => cs.reduce((a, c) => a + (c.reward[k] || 0), 0), gold = sum('gold'), xp = sum('xp');
   s.claims = []; s.gold += gold;
-  const sets = new Map(); // one lump of XP for each set of classes that did the work
-  for (const c of cs) if (c.reward.xp) { const by = c.by || s.active, k = by.join(); sets.set(k, { by, xp: (sets.get(k)?.xp || 0) + c.reward.xp }); }
-  const all = [...sets.values()].flatMap(x => addXp(s, x.xp, x.by)), key = u => u[0].replace(/\d+!$/, ''), ups = all.filter((u, i) => !all.slice(i + 1).some(v => key(v) === key(u)));
+  const ups = xp ? payJobs(s, cs) : [];
   G.stats = computeStats(s); writeSave(s);
   return { n: cs.length, paid: [gold && `${gold.toLocaleString('en')} gold`, xp && `${xp.toLocaleString('en')} XP`].filter(Boolean).join(' and '), ups: ups.map(u => u[0]) };
 }
@@ -906,9 +921,11 @@ export function wait() { return endTurn(); }
 // places (a turn), so they can never block a narrow gap.
 // A finished bounty or run objective. Its XP and gold wait at the job board;
 // the objective's only if you get home.
-function claim(rw, label, objective = false) {
-  const r = R();
-  r.claims.push({ name: label, reward: { ...rw }, dungeon: r.dungeonId, objective, by: [...G.save.active] });
+// A hunt can take a few trips. Who did how much of it so far, by the classes on at the time: { 'warrior,mage': 15 }.
+const huntTeams = (b, n) => { const k = G.save.active.join(), did = { ...b.did }, rest = b.progress - Object.values(did).reduce((a, x) => a + x, 0); did[k] = (did[k] || 0) + n + Math.max(0, rest); return did; };
+function claim(rw, label, objective = false, did = null) {
+  const r = R(), by = did ? [...new Set(Object.keys(did).flatMap(k => k ? k.split(',') : []))] : [...G.save.active], split = did && Object.keys(did).length > 1;
+  r.claims.push({ name: label, reward: { ...rw }, dungeon: r.dungeonId, objective, by, ...(split && { did }) });
   const msg = `${label} done. ${handInLine(null, objective && !r.over)}`;
   r.questLog.push(msg);
   log(msg, 'big');
@@ -1270,7 +1287,7 @@ export function kill(m) {
   for (const b of [...(G.save.bounties || [])]) {
     if (!b.taken || b.kind !== 'hunt' || b.dungeon !== r.dungeonId || b.monster !== m.id) continue;
     const n = r.hunt[b.uid] = (r.hunt[b.uid] || 0) + 1; // counted for good once you're home
-    if (b.progress + n === b.count) claim(bountyReward(b), b.name);
+    if (b.progress + n === b.count) claim(bountyReward(b), b.name, false, huntTeams(b, n));
   }
   const qs = G.save.quests; // none of them are about the Delve, even when it's the same boss
   if (!r.delve) for (const [id, q] of Object.entries(D.quests)) {
@@ -2619,9 +2636,9 @@ export function endRun(kind) {
   const gains = gainsFrom(s), better = it => betterThanEquipped(s, it) || slotsFor(it).some(sl => gains(it, sl));
   r.townLines.push(...runChores(s, { bag: [...(deep?.sent || []), ...(kind === 'death' ? r.kept : r.bag)], charLevel: levelFor(s.totalXp), price: sellPrice, better, worth: () => gearWorth(s) }));
   // This run's work is saved; finished bounties come off the board.
-  for (const id of r.readied) s.quests[id] = 'ready';
+  for (const id of r.readied) { s.quests[id] = 'ready'; (s.questBy ||= {})[id] = [...s.active]; }
   (s.claims ||= []).push(...r.claims);
-  for (const b of s.bounties || []) b.progress += r.hunt[b.uid] || 0;
+  for (const b of s.bounties || []) { const n = r.hunt[b.uid] || 0; if (n) { b.did = huntTeams(b, n); b.progress += n; } }
   s.bounties = (s.bounties || []).filter(b => !(b.progress >= b.count || (b.taken && b.kind === 'clear' && kind === 'victory' && b.dungeon === r.dungeonId)));
   r.townLines.push(...clerk(s, { isOpen: dungeonOpen, cashAll, refresh: refreshBounties }));
   // A full stash: Peg buys whatever's worth least to make room. Never a unique, something you had made, something you took off yourself, or part of a set.

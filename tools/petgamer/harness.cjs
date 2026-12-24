@@ -184,6 +184,19 @@ if (a0 !== 'serve') {
       if (arg && arg !== 'wait') { const f = await facts(); fs.appendFileSync(talk, JSON.stringify({ who, h: Math.round(clock.minutes / 6) / 10, lv: +(f?.lv || lastLv) || 1, ...(verb === 'broken' ? { broken: 1 } : {}), msg: arg.slice(0, 700) }) + '\n'); if (verb === 'broken') { said++; fs.appendFileSync(remarks, `- BROKEN (call ${n}, level ${f?.lv || lastLv}) ${arg}\n`); } return verb === 'broken' ? 'Entered. The others have seen it too.' : 'Said.'; }
       if (arg === 'wait') { for (let i = 0; i < 40 && !fresher().length; i++) await new Promise(ok => setTimeout(ok, 1500)); return fresher().length ? '' : 'Nobody\'s said anything new.'; }
       const all = chat(); heard = all.length; hear(); return all.length ? 'THE HUDDLE SO FAR\n' + all.slice(-60).map(line).join('\n') : 'Nobody\'s said anything yet.'; }
+    // Fishing runs on a real clock, so this sits through it: cast, wait for the catch, cast again.
+    if (verb === 'fish') {
+      const at = await p.evaluate(() => { const t = GQ.G.town, f = t?.fishing; return !GQ.G.run && f ? [f.x - t.p.x, f.y - t.p.y] : null; });
+      if (!at) return "!Walk up to the pond first (go pond), and you'll cast.";
+      const key = at[0] > 0 ? 'ArrowRight' : at[0] < 0 ? 'ArrowLeft' : at[1] > 0 ? 'ArrowDown' : 'ArrowUp', out = [];
+      for (let i = 0; i < Math.min(6, +arg || 3); i++) {
+        if (!await p.evaluate(() => !!GQ.G.town.fishing)) await p.keyboard.press(key);
+        const was = await p.evaluate(() => GQ.G.town.msg);
+        await p.waitForFunction(m => GQ.G.town.msg !== m, was, { timeout: 60000 }).catch(() => {});
+        out.push(await p.evaluate(() => GQ.G.town.msg));
+      }
+      return out.join(' | ');
+    }
     if (verb === 'remember') { fs.appendFileSync(notebook, `- ${arg}\n`); return 'Written in your notebook.'; }
     if (verb === 'notes') { // what he knows from every game, unless this one was started without memories, then this game's notebook
       const all = !fresh && fs.existsSync(book) && fs.readFileSync(book, 'utf8').split('<!-- he reads from here -->')[1]?.split('<!-- to here -->')[0].trim(), own = fs.existsSync(notebook) && fs.readFileSync(notebook, 'utf8').trim();
@@ -232,7 +245,7 @@ if (a0 !== 'serve') {
       const twin = !lv && same.filter(x => x !== it && x.name === it.name).map(x => x.ilvl);
       const open = PT.gear.slotFor(s.equip, it), free = open === 'offhand' && it.slot === 'weapon' && PT.gear.twoHanded(s.equip.weapon) ? 'weapon' : open, was = s.equip[free]?.name, hands = PT.gear.handsNote(s.equip, it, free);
       if (r) PT.g.equipFromBag(it.uid, free); else { s.stash.splice(s.stash.indexOf(it), 1); s.stash.push(...PT.gear.wear(s.equip, it, free)); G.stats = PT.g.computeStats(s); PT.sv.writeSave(s); GQ.drawTown(); }
-      (s.seen ||= {}).bag = 1; return `You equip ${it.name} (level ${it.ilvl})${was ? ` instead of ${was}` : ''}.${hands ? ' ' + hands : ''}${twin?.length ? ` You have another ${it.name} at level ${twin.join(' and ')}: say the level to pick that one.` : ''}`;
+      (s.seen ||= {}).bag = 1; return `You equip ${it.name} (level ${it.ilvl})${was ? ` instead of ${was}` : ''}.${hands ? ' ' + hands : ''}${(l => l.length ? ` You have another ${it.name} at level ${l.slice(0, 4).join(', ')}: say the level to pick that one.` : '')([...new Set(twin || [])].filter(l => l !== it.ilvl))}`;
     }, [verb, arg]);
     if (verb === 'fight' || verb === 'idle') {
       if (await inRing()) return '!You fight every act by hand: step, use, shoot, rest.';
@@ -303,7 +316,7 @@ if (a0 !== 'serve') {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
     n++; let halted = false, did = 0; const notes = []; let t;
     try {
-      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|map|walk|step|use|shoot|rest|leave|huddle|broken)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|map|walk|step|use|shoot|rest|leave|huddle|broken|fish)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
         if (++did > 16) { notes.push('(Only the first 16 actions in a call are played. The rest were skipped, so send them again.)'); break; }
         if (halted && !/^(say|broken|huddle (?!wait$)\S)/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;

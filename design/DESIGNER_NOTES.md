@@ -3824,3 +3824,15 @@ He loves the goose. The other two he didn't miss when he swapped them out.
 - **Left alone:** the Ashen Bastion going ten for ten on a first visit. They'd been stuck so long that they were well over its level, and the bots say it's a coin toss for most builds at the bottom of its range. See how it goes for somebody who gets there on time. The Esotericist's quest wants no ability twice in a row, so Idle doesn't finish it, and Digestive liked that.
 - **Still piling up:** gold (60,000 to 410,000), finished jobs, spare gear, unspent talent points, and Guild Hall teachers arriving three at a time.
 
+
+## Eight fresh games, fourth sitting (2026-12-24)
+
+- **Ginger won again: hunts got around the job fix.** Kill counts carry over between trips, and the whole reward went to whoever was on for the last kill. A level 1 Necromancer came out of one at 34. A hunt now remembers how many kills each set of classes made and splits its XP that way.
+- **Story quests pay whoever finished them too.** I'd left those alone last time because each one only pays once, but Shortbread took a Druid from 1 to 37 with one. If nobody was slotted (your first dungeon), the class the quest teaches still gets it. All the XP you hand in for now goes by who did the work.
+- **Acid Flask was soft.** Two of the three who tried the Apothecary by hand said so, and it had been missed when the big spells got more from spell power. It's at 1.5 times now, like Fireball. The bots' depth didn't move (82.9 before, 82.2 after, eight sets at level 75, which is noise).
+- **Crab Pots stop at six catches** and nothing said so. Several farms ran an Icehouse on pots emptied by hand. The Next: line says when they're full while you need Fish, and the pot's description mentions the Hopper.
+- **Town business** that's piled up to five gets a mention on the Next: line. Bourbon's had waited 260 trips. It still never costs you anything to leave it.
+- **Looked at and left alone:** taking gear off and putting it back on (it keeps your share of Health, rounded down, so it isn't a heal). Jammie's Mason with thorns in the Deepvault clears 1 in 6 at level 85 and 6 in 6 at 90, so the wall's there. Frostfang is easy for that build at 80, and it's a crowd of weak enemies, which is what thorns are for.
+- **Everybody's over-levelled from the Bastion on,** by about ten levels there, four in the Fen, and one or two after that. That's left over from the old Siege ladders stall, so it needs a new game with the Next: line's road plan in it before any numbers change.
+- **Classes come slower than planned.** At 12 to 40 hours in, they have 5 to 10 of the 24. The plan was one every hour and a half from the Bastion. Most say they'd rather have the road, and the gold sits there meanwhile.
+- **Still piling up:** gold (42,000 to 385,000). By Frostfang there's plenty to spend it on, so it's the stretch from the Bastion to Galecrown that needs something.

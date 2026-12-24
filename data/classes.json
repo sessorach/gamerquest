@@ -228,7 +228,7 @@
         "desc": "Heal {regen.amount} Health a turn for {regen.turns} turns. Your spell power adds to the total, spread over those turns."},
       {"id": "fieldbrew", "name": "Field Brew", "level": 10, "mana": 6, "cooldown": 0, "floorOnce": true, "fallow": 1, "shape": "self", "brew": 1,
         "desc": "Every other floor, brew {brew} Health {brew:Potion} from what's lying around. It goes in your pack."},
-      {"id": "acid", "anim": "poison", "name": "Acid Flask", "level": 25, "mana": 5, "cooldown": 3, "shape": "ball", "range": 5, "radius": 1, "damage": [4, 6],
+      {"id": "acid", "anim": "poison", "name": "Acid Flask", "level": 25, "mana": 5, "cooldown": 3, "shape": "ball", "range": 5, "radius": 1, "damage": [4, 6], "spellTimes": 1.5,
         "desc": "Smashes on an enemy up to {range} tiles away. Everything in the {size}x{size} splash gets hit."},
       {"id": "panacea", "name": "Panacea", "level": 40, "mana": 8, "cooldown": 20, "shape": "self", "healPct": 30, "heal": 0, "manaPct": 15,
         "desc": "Heal {heal} Health ({healPct}% of your max Health), plus your spell power, and get back {manaPct}% of your max mana."}

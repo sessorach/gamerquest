@@ -449,6 +449,8 @@ const folkJob = s => { const f = (G.town?.folk || []).find(f => f.gives && folkM
   return `${/^(Guard|Hooded|Grove|Wandering|Pilgrim)/.test(f.name) ? 'the ' : ''}${f.name} has a job for you in town${by ? `, by the ${by}` : ''}.`; };
 // Finished jobs pile up over a long Idle, and the board's '?' looks the same for one as for thirty.
 const jobPile = s => { if (!hasUpgrade(s, 'board')) return ''; const n = boardReady(s).length + (s.claims || []).length; return n >= PILE ? `hand in your ${n} finished jobs at the job board.` : ''; };
+// Town business waits as long as you like, so on Idle it's easy never to look.
+const townPile = s => { const n = queueOf(s).length; return n >= PILE ? `the town hall has ${n} pieces of town business waiting for you.` : ''; };
 // Once you can Idle, the next few of Tobin's jobs all want Planks, and a Sawmill takes a while to get going. A workshop with nothing in it is easy to miss as well.
 function sawNext(s) {
   if (!hasUpgrade(s, 'idle') || hasUpgrade(s, 'repeat') || !available(s).some(([b]) => b === 'sawmill')) return '';
@@ -486,6 +488,8 @@ function roadStep(s, up) {
   const short = Object.entries(raw).filter(([k]) => D.buildings.supplies[k]?.dungeon).sort((a, b) => b[1] - a[1])[0];
   if (short) { const n = D.dungeons[D.buildings.supplies[short[0]].dungeon].name; return `It'll take about ${big(short[1])} more ${supplyName(short[0])}, from ${n.replace(/^The /, 'the ')}.`; }
   const grown = Object.entries(raw)[0]; // Herbs, Fish and so on: not from a dungeon
+  const pots = (s.buildings || []).filter(b => B[b.id].pot);
+  if (grown?.[0] === 'fish' && pots.some(b => potCount(b) >= D.farm.pot.cap)) return `Your Crab Pots are full, so they've stopped catching. Walk into them to empty them${open('hopper') ? ', or a Hopper can do it for you' : ''}.`;
   if (grown) return `It'll take about ${big(grown[1])} more ${supplyName(grown[0])}, from ${D.buildings.supplies[grown[0]].from}.`;
   if (shops.length) return `Your ${andList(shops.map(id => B[id].name))} ${shops.length > 1 ? 'have' : 'has'} what's needed. Clear some floors and it'll get made.`;
   return '';
@@ -493,7 +497,7 @@ function roadStep(s, up) {
 const roadGoal = s => { const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)), d = D.dungeons[id]; return d?.way && s.clears?.[d.requires] > 0 && !hasUpgrade(s, d.way) ? D.town.carpenter.upgrades[d.way] : null; };
 // Once it's a road you're waiting on, that's always one of the two: a long Idle leaves enough odd jobs to push it off the end.
 const nextUp = s => { const l = nextList(s); return (l.length > 2 && !gateShut(s) && roadGoal(s) ? [l[0], l.at(-1)] : l.slice(0, 2)).join(' Then '); };
-const nextList = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && !emptySlot(s) && offBar(s), !gateShut(s) && folkJob(s), !gateShut(s) && jobPile(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), sawNext(s) || firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean);
+const nextList = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && !emptySlot(s) && offBar(s), !gateShut(s) && folkJob(s), !gateShut(s) && jobPile(s), !gateShut(s) && townPile(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), sawNext(s) || firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean);
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return afterAll(s);
@@ -1567,10 +1571,10 @@ function handInHtml() {
   const s = G.save, qs = boardReady(s), cs = s.claims || [];
   const rw = r => [r.xp ? `${r.xp} XP` : '', r.gold ? `${r.gold} gold` : ''].filter(Boolean).join(', ');
   // A job pays the classes that did it. Only worth saying when you've changed them since.
-  const earned = c => c.reward.xp && c.by?.length && c.by.some(id => !s.active.includes(id)) ? `. The XP goes to your ${andList(c.by.map(id => D.classes[id].name))}, who did the job` : '';
+  const earned = c => c.reward?.xp && c.by?.length && c.by.some(id => !s.active.includes(id)) ? `. The XP goes to your ${andList(c.by.map(id => D.classes[id].name))}, who did the job` : '';
   // Every card keeps its spot for the rest of the visit: one you hand in turns grey
   // instead of vanishing, so the next Hand in button stays under your mouse.
-  const ready = [...qs.map(id => ({ id: `q:${id}`, name: D.quests[id].name, reward: rewardText(D.quests[id]), key: `q:${id}` })),
+  const ready = [...qs.map(id => ({ id: `q:${id}`, name: D.quests[id].name, reward: rewardText(D.quests[id]).replace(/\.$/, '') + earned({ reward: D.quests[id].reward, by: s.questBy?.[id] }), key: `q:${id}` })),
     ...cs.map((c, i) => ({ id: `c:${c.uid || c.name}`, name: c.name, reward: rw(c.reward) + earned(c), key: `c:${i}` }))];
   boardSlots ||= [];
   for (const r of ready) if (!boardSlots.some(b => b.id === r.id)) boardSlots.push({ id: r.id, name: r.name, reward: r.reward });
