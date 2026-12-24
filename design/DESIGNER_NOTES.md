@@ -3858,6 +3858,7 @@ Designer, on Hobnob's idea: "that would be a much better unlock condition for ea
 - **The last ability comes sooner,** at about class level 20. Most of the quests waited for a later dungeon.
 - **Undo is free,** and goes all the way back to the start. The room shows you everything and has no luck in it, so there's nothing to protect.
 - **The Apothecary** has four abilities and never had a quest, so theirs only earn a certificate.
+- **Checked with the bots:** ten builds at the Grove, the Underways and Cinderdeep, with and without the last abilities. Nothing got easier overall. The summoner without an engine class got much worse on Auto, because the Treant's 12 mana came out of its healing: about one clear in ten, down from half or so. Waiting for 75% mana puts that right, so **Sort it for me** sets that on the Treant and the Bone Golem.
 
 ## Eight fresh games, sixth sitting (2026-12-24)
 

@@ -8,6 +8,7 @@
 // SET='monsters.crow.pack=5;dungeons.fen.tough=[1,1]' tries numbers without editing data/.
 // GEAR=8 is how many tries each slot gets at a good piece (higher is better gear). JSON=1 prints one JSON object.
 // UNIQ=3 swaps in the three uniques that do the most for the build, at the same item level, and UNIQ=3r three that do it any good, by luck; ILVL=5 makes all of its gear that much better or (-5) worse.
+// CONDS='{"bonegolem":{"foes":3}}' is when Auto uses something.
 // FIRST=priest spends that class's talent points before the others. The builds put their damage first, and that hid how strong a deep Priest is.
 import fs from 'fs';
 const R = new URL('..', import.meta.url).pathname, E = process.env;
@@ -62,7 +63,7 @@ export function character(id, dungeon, lvl, n = 0) {
   s.upgrades.push(...order.slice(0, order.indexOf(dungeon) + 1).map(d => D.dungeons[d].way).filter(Boolean)); // and the roads there, or the late dungeons don't count as open
   for (const c of classes) s.xp[c] = g.classXpFor ? g.classXpFor(c, Math.max(1, lvl - 6)) : g.xpFor(lvl - 6);
   s.qabilities = earned(Math.max(1, lvl - 6));
-  s.bar = [...(early && b.barEarly || b.bar)]; s.autoAbilities = [...s.bar];
+  s.bar = [...(early && b.barEarly || b.bar)]; s.autoAbilities = [...s.bar]; if (E.CONDS) s.autoConds = JSON.parse(E.CONDS);
   const ilvl = Math.max(1, lvl - 3 + +(E.ILVL || 0));
   seed = 1000 + 7919 * n; Math.random = rolled;
   const worth = it => Object.entries(gear.itemStats ? gear.itemStats(it) : it.stats || {}).reduce((t, [k, v]) => t + (b.want[k] || 0) * v, 0) + (it.damage ? (it.damage[0] + it.damage[1]) / 2 * (b.want.damage / 3) : 0);

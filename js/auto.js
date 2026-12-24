@@ -40,8 +40,9 @@ export function autoPut(s, id, all) {
 const placeOf = (s, a) => autoKind(a) - (areaAttack(a) && s.autoConds?.[a.id]?.hits ? 0.5 : 0);
 const sorted = (s, all) => { const kind = Object.fromEntries(all.map(a => [a.id, placeOf(s, a)])), mine = (s.autoAbilities || []).filter(id => id in kind).map((id, i) => [kind[id], i, id]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); return s.autoAbilities.map(id => id in kind ? mine.shift() : id); };
 const crowds = a => areaAttack(a) || reaches(a) && autoKind(a) === 1; // Muck and War Cry want a crowd as much as an attack does
-const bare = (s, all) => all.filter(a => crowds(a) && s.autoAbilities.includes(a.id) && !Object.values(s.autoConds?.[a.id] || {}).some(Boolean));
-export function autoSort(s, all, conds = false) { s.autoAbilities ||= []; if (conds) for (const a of bare(s, all)) (s.autoConds ||= {})[a.id] = { hits: 2 }; s.autoAbilities = sorted(s, all); }
+const bigSummon = a => !!a.summon && a.mana >= 10; // the treant and the golem: on Auto they'd eat the mana your heals need, so they wait till there's plenty
+const bare = (s, all) => all.filter(a => (crowds(a) || bigSummon(a)) && s.autoAbilities.includes(a.id) && !Object.values(s.autoConds?.[a.id] || {}).some(Boolean));
+export function autoSort(s, all, conds = false) { s.autoAbilities ||= []; if (conds) for (const a of bare(s, all)) (s.autoConds ||= {})[a.id] = bigSummon(a) ? { manaOver: 75 } : { hits: 2 }; s.autoAbilities = sorted(s, all); }
 export const autoSorted = (s, all, conds = false) => { s.autoAbilities ||= []; return !(conds && bare(s, all).length) && sorted(s, all).join() === s.autoAbilities.join(); };
 
 // Potions and the Escape Scroll, at the thresholds set in the Menu.

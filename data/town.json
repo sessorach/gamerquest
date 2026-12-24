@@ -1590,7 +1590,7 @@
       "autocond": {
         "group": "adventure",
         "name": "Tactics board",
-        "desc": "Give each Auto ability conditions, like only under half Health, or only when it'd hit two or more. Sort it for me sets up your area attacks that way.",
+        "desc": "Give each Auto ability conditions, like only under half Health, or only when it'd hit two or more. Sort it for me sets up your area attacks that way, and keeps the big summons for when you've plenty of mana.",
         "cost": {"heartwood": 25, "planks": 8, "gold": 1200},
         "requires": "autoab"
       },
