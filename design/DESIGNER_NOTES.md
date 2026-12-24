@@ -3883,3 +3883,14 @@ All eight tried the Practical, 26 lessons passed between them. They liked it bes
 - **Aiming at somebody out of reach** says nobody's next to you that way, not that nothing's there.
 - **Not the game:** a full Thresher does get a "!" over it. The Biscuits' text map wasn't showing it.
 - **Left alone:** later lessons waiting for class level 10 and 20, old dungeons paying 1 XP a kill, and Midnight, which Shortbread thinks might be too strong. Worth a look with bots.
+
+## Round eight: Garibaldi and Shortbread
+
+Two this time, each in a new chat with their save and notebook.
+
+- **The Auto abilities page** told you to tap When before you'd got the Tactics board, and there's no When to tap. It says who builds it now.
+- **Mana under 25% and over 75%** on the same ability can never happen, so the page says so.
+- **Midnight's staying as it is.** Shortbread cleared the Hard Deepvault on Idle 5 times in 9 without it and once in 3 with it. That's too few to say it's weak, but it's no sign that it's too strong.
+- **Auto and Repeat held up.** Nothing got stuck, and Stop at landings stopped every ten floors.
+- **Worth a look:** at level 94, Galecrown with every ability switched off still cleared ten times out of ten, on plain swings and Retribution.
+- **Not covered:** neither of them went back to the Practical, so nobody's tried the easier lessons yet.

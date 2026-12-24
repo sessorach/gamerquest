@@ -182,6 +182,7 @@ full blow-by-blow is in the git history).
 
 - **The Practical.** Three short puzzles for every class, in the Training hall. Everything's lent and there's no luck in it, you can see what everyone's about to do, and you can take back as many turns as you like. Pass all three and you learn the class's last ability, so the old ability quests are gone. If you'd finished one, you keep what it gave you. The idea's Hobnob's.
 - **Easier to learn at the Practical.** Early lessons have a little more slack, the hints are clearer, and the tab tells you to hold a button to see what it does. The Druid's sign and Shadowstep's description were wrong, so they're fixed.
+- **The Auto abilities page** says who builds the conditions if you haven't got them yet, and tells you when two of them can't both be true.
 - **Big summons on Auto.** Sort it for me has the Treant and the Bone Golem wait until you're over 75% mana, so they don't eat what your heals need.
 - **Eight Biscuits, eight new games.** They're each playing a different way, to find where people get stuck. From their first couple of hours:
   - **A new class can't get lost any more.** If your ability bar's full when you put one in, its card in the Training hall says so and offers it a place. So do the dungeon list and the Next: line.
