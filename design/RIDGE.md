@@ -16,7 +16,7 @@ A side game off the east edge of town, open after Greyvein Mine. Goblins come do
 | The Gap | 20 | Spire, Frostfang, Deepvault, Hollow Gate | Cinderstone, Steel, Peat |
 
   Together they cover supplies through the Fen (8 of 12 dungeons).
-- **Nothing to lose.** A failed hold costs nothing, and each wave survived pays a share. First hold of a level (★) and first hold with nothing through (★★) pay bonuses.
+- **Nothing to lose.** A failed hold costs nothing, and each wave survived pays a share. After a repeat or a failed hold has paid, the next one doesn't until you've cleared another dungeon floor. First hold of a level (★) and first hold with nothing through (★★) pay bonuses.
 - **The Ridge horn** (a Tobin gadget in your cabinet, switched on and pointed at a map there or on the ridge's Ridge horn tab) sends a lookout to hold one map at your best level. Every 10 floors you clear it pays that level's supplies, 25% more if you held it clean. It's a trickle for the farm, never the fastest route.
 - **Fast button** plays a fight at three times the speed. "Try again" keeps your layout.
 

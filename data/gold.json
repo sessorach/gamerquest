@@ -11,8 +11,8 @@
     ]
   },
   "crates": {
-    "note": "Supplies from dungeons you've cleared, one at a time or in fives. Each costs base + step x how far down the road its dungeon is (the Warren is 0). perTrip is for all kinds together.",
-    "base": 40, "step": 8, "perTrip": 20
+    "note": "Supplies from dungeons you've cleared, one at a time or in fives. Each costs base + step x how far down the road its dungeon is (the Warren is 0). She carries 'most' at once, all kinds together, and gets 'perFloor' more in for every dungeon floor you clear.",
+    "base": 40, "step": 8, "most": 20, "perFloor": 4
   },
   "commission": { "note": "The smith makes a rare of the kind you pick, with one bonus you pick. mult x his usual price.", "mult": 8 },
   "feast": {

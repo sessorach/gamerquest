@@ -50,7 +50,7 @@
   },
   "grove": {
     "name": "Thornwick Grove",
-    "levels": [26, 37], "jobXp": 0.852, "questXp": 8.523,
+    "levels": [26, 37], "tough": [1.2, 1.28], "jobXp": 0.852, "questXp": 8.523,
     "length": 12, "xp": 0.3205,
     "supplyRate": 0.3,
     "potionRate": 0.3,
@@ -70,7 +70,7 @@
   },
   "underways": {
     "name": "The Underways",
-    "levels": [34, 44], "jobXp": 3.539, "questXp": 15.388,
+    "levels": [34, 44], "tough": [1.2, 1.28], "jobXp": 3.539, "questXp": 15.388,
     "length": 15, "xp": 1.0595,
     "supplyRate": 0.45,
     "goldRate": 2.5,

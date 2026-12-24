@@ -32,5 +32,5 @@ export function awayLines(s, a) {
   const list = l => l.sort((x, y) => y[1] - x[1]).map(([k, n]) => `${num(n)} ${itemName(k, n)}`).join(', '), stuck = stuckShops(s);
   return { title: `${a.runs} runs${names.length === 1 ? ` of ${names[0]}` : ''}`, lines: [
     `${a.deep ? `Got as deep as floor ${a.deep}` : `${a.clears} cleared${a.falls ? `, fell ${a.falls === 1 ? 'once' : `${a.falls} times`}` : ''}`}. ${gold >= 0 ? `${num(gold)} gold` : `${num(-gold)} gold spent`}, ${num(s.totalXp - a.xp)} XP${now > was ? ` (level ${was} to ${now})` : ''}${a.items ? ` and ${num(a.items)} item${a.items === 1 ? '' : 's'}` : ''}.`,
-    up.length ? `Gained ${list(up)}.` : '', down.length ? `Used ${list(down)}.` : '', stuck.length ? `Stopped: ${stuck.join(', ')}.` : ''].filter(Boolean) };
+    up.length ? `Gained ${list(up)}.` : '', down.length ? `Used ${list(down)}.` : '', stuck.length ? `Workshops that ran dry or filled up: ${stuck.join(', ')}.` : ''].filter(Boolean) };
 }

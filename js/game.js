@@ -2602,7 +2602,7 @@ export function endRun(kind) {
   }
   // The town gets on with things while you're away: one 'trip' a run, however it ended.
   (s.lifetime ||= {}).potions = (s.lifetime.potions || 0) + r.potionsUsed; // the Apothecary's teacher counts these
-  r.townLines = townTrip(s);
+  r.townLines = townTrip(s, floors);
   if (r.wayLine) r.townLines.unshift(r.wayLine);
   if (r.featLines) r.townLines.unshift(...r.featLines);
   if (r.missed) r.townLines.unshift(...r.missed);

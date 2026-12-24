@@ -294,8 +294,11 @@ export function takeDown(s, uid) {
 
 // Coming home from a run, however it ended: makers get on with it, the Counting
 // House pays out. Returns lines for the summary ("The gardens grew a Health Potion.").
-export function townTrip(s) {
+// Turning round before you've cleared a floor isn't a trip, or the town would work for free
+// (one step into the Warren and an Escape Scroll used to restock the Trader).
+export function townTrip(s, floors = 1) {
   const lines = [];
+  if (floors < 1) return lines;
   s.trips = (s.trips || 0) + 1;
   for (const b of built(s)) {
     const d = defOf(b.id), w = workOf(s, b);

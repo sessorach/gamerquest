@@ -3,7 +3,7 @@
 // statue in the square, and the room upstairs in your cottage. None of them is
 // ever needed to get further, and none of them runs out on you while you're away
 // (Sabine holds an item if you ask).
-// Saves keep s.cart: { item, until, held, sold }, s.crates: { trip, n },
+// Saves keep s.cart: { item, until, held, sold }, s.crates: { at, n } (n sold as of 'at' on the floors clock),
 // s.feast: { n, runs }, s.statue: { size, line } and s.upstairs: ['stairs', ...].
 import { D } from './data.js';
 import { makeUnique, makeCommission, commissionKinds, commissionBonuses } from './gear.js';
@@ -49,13 +49,15 @@ export function buyCart(s) {
 const road = () => Object.keys(D.dungeons);
 export const crateKinds = s => Object.entries(D.buildings.supplies).filter(([, v]) => v.dungeon && !v.ingredient && cleared(s, v.dungeon)).map(([id]) => id);
 export const cratePrice = id => B().crates.base + B().crates.step * Math.max(0, road().indexOf(D.buildings.supplies[id].dungeon));
-export const cratesLeft = s => B().crates.perTrip - (s.crates?.trip === trips(s) ? s.crates.n : 0);
+// More come in with every floor you clear, up to a full load.
+const cratesSold = s => s.crates?.at == null ? 0 : Math.max(0, s.crates.n - B().crates.perFloor * Math.max(0, (s.clock || 0) - s.crates.at));
+export const cratesLeft = s => B().crates.most - cratesSold(s);
 export function buyCrate(s, id, n = 1) {
   if (!traderOpen(s) || !crateKinds(s).includes(id)) return 0;
   n = Math.min(n, cratesLeft(s), Math.floor(s.gold / cratePrice(id)));
   if (n <= 0) return 0;
   pay(s, n * cratePrice(id));
-  s.crates = { trip: trips(s), n: B().crates.perTrip - cratesLeft(s) + n };
+  s.crates = { at: s.clock || 0, n: cratesSold(s) + n };
   (s.supplies ||= {})[id] = (s.supplies[id] || 0) + n;
   return n;
 }

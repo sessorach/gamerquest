@@ -456,13 +456,45 @@ function sawNext(s) {
   if (!saw.length) return canAfford(s, 'sawmill') ? 'you can afford a Sawmill for your fields, and Tobin\'s next few jobs all want its Planks. Press Build.' : `save up for a Sawmill (${c.cost.timber} Timber and ${c.cost.ore} Ore). Tobin's next few jobs all want its Planks.`;
   return (s.supplies.timber || 0) >= inp && !(s.supplies.planks >= D.town.carpenter.upgrades.repeat.cost.planks) && saw.every(b => (b.in?.timber || 0) < inp && !(b.out?.planks > 0)) ? 'your Sawmill\'s empty. Walk up to it in the fields and put some Timber in.' : '';
 }
-const nextUp = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && !emptySlot(s) && offBar(s), !gateShut(s) && folkJob(s), !gateShut(s) && jobPile(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), sawNext(s) || firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean).slice(0, 2).join(' Then ');
+// What stands between you and the next road, one thing at a time: the workshops its goods
+// come from, then a Handcart so they keep going on a long Idle, then the dungeon supplies.
+// Eight fresh games in a row sat at the Siege ladders for hours with an empty Sawmill and nothing saying why.
+const shopFor = g => Object.keys(D.buildings.buildings).find(id => D.buildings.buildings[id].converts?.out?.[g]);
+function roadNeeds(s, cost) {
+  const have = k => (s.supplies?.[k] || 0) + (s.buildings || []).reduce((a, b) => a + (b.in?.[k] || 0) + (b.out?.[k] || 0) + (b.held?.[k] || 0), 0);
+  const left = {}, raw = {}, shops = [];
+  const take = (k, n) => {
+    left[k] ??= have(k); const used = Math.min(left[k], n); left[k] -= used; n -= used; if (n <= 0) return;
+    const id = shopFor(k); if (!id) { raw[k] = (raw[k] || 0) + n; return; }
+    const c = D.buildings.buildings[id].converts, times = Math.ceil(n / c.out[k]);
+    for (const [i, m] of Object.entries(c.in)) take(i, m * times);
+    if (!shops.includes(id)) shops.push(id); // what feeds it is already in the list
+  };
+  for (const [k, n] of Object.entries(cost)) if (k !== 'gold') take(k, n);
+  return { raw, shops };
+}
+function roadStep(s, up) {
+  const { raw, shops } = roadNeeds(s, up.cost), B = D.buildings.buildings, built = id => (s.buildings || []).some(b => b.id === id), open = id => available(s).some(([b]) => b === id);
+  const missing = shops.find(id => !built(id) && open(id));
+  if (missing) { const c = Object.entries(B[missing].cost).filter(([k, n]) => (k === 'gold' ? s.gold : s.supplies?.[k] || 0) < n).map(([k, n]) => `${n} ${k === 'gold' ? 'gold' : supplyName(k)}`);
+    const makes = supplyName(Object.keys(B[missing].converts.out)[0]);
+    return canAfford(s, missing) ? `You need a ${B[missing].name} to make ${makes}, and you can afford one. Press Build.` : `You need a ${B[missing].name} to make ${makes}, and that takes ${andList(c)}.`; }
+  if (shops.length && !hasUpgrade(s, 'hoe')) return 'Your workshops run dry on a long Idle. Farm tools from Tobin let you build what keeps them loaded.';
+  if (shops.length && !built('handcart') && open('handcart') && canAfford(s, 'handcart')) return 'Your workshops run dry on a long Idle. Put a Handcart next to them and it loads them from your supplies.';
+  const short = Object.entries(raw).filter(([k]) => D.buildings.supplies[k]?.dungeon).sort((a, b) => b[1] - a[1])[0];
+  if (short) { const n = D.dungeons[D.buildings.supplies[short[0]].dungeon].name; return `It'll take about ${big(short[1])} more ${supplyName(short[0])}, from ${n.replace(/^The /, 'the ')}.`; }
+  return '';
+}
+const roadGoal = s => { const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)), d = D.dungeons[id]; return d?.way && s.clears?.[d.requires] > 0 && !hasUpgrade(s, d.way) ? D.town.carpenter.upgrades[d.way] : null; };
+// Once it's a road you're waiting on, that's always one of the two: a long Idle leaves enough odd jobs to push it off the end.
+const nextUp = s => { const l = nextList(s); return (l.length > 2 && !gateShut(s) && roadGoal(s) ? [l[0], l.at(-1)] : l.slice(0, 2)).join(' Then '); };
+const nextList = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && !emptySlot(s) && offBar(s), !gateShut(s) && folkJob(s), !gateShut(s) && jobPile(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), sawNext(s) || firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean);
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return afterAll(s);
   const d = D.dungeons[id];
   if (d.requires && !(s.clears?.[d.requires] > 0)) return '';
-  if (d.way && !s.upgrades?.includes(d.way)) { const u = D.town.carpenter.upgrades[d.way]; return `${u.name} from Tobin (under ${D.town.carpenter.groups[u.group]}) opens the way to ${d.name}.`; }
+  if (d.way && !s.upgrades?.includes(d.way)) { const u = D.town.carpenter.upgrades[d.way]; return `${u.name} from Tobin (under ${D.town.carpenter.groups[u.group]}) opens the way to ${d.name.replace(/^The /, 'the ')}. ${roadStep(s, u)}`.trim(); }
   // The road after it can cost a lot of gold, so say so while there's time to save up.
   const nd = Object.values(D.dungeons).find(x => x.requires === id && x.way && !hasUpgrade(s, x.way)), up = nd && D.town.carpenter.upgrades[nd.way], need = up?.cost.gold || 0;
   return `clear ${d.name} (level ${d.levels[0]}+).${need > s.gold ? ` Save some gold too: the ${up.name} after it cost${/s$/.test(up.name) ? '' : 's'} ${big(need)}.` : ''}`;
@@ -1276,7 +1308,7 @@ function traderHtml() {
   const tabs = `<div class="chips tabs"><button class="chip ${traderTab === 'cart' ? 'on' : ''}" data-trtab="cart">On the cart</button><button class="chip ${traderTab === 'crates' ? 'on' : ''}" data-trtab="crates">Crates</button></div>`;
   if (traderTab === 'crates') {
     const n = cratesLeft(s);
-    return `${tabs}<p class="small">Supplies from the dungeons you've cleared, for a lot more than they're worth. She has ${n} of ${D.gold.crates.perTrip} left until you've been out again.</p>
+    return `${tabs}<p class="small">Supplies from the dungeons you've cleared, for a lot more than they're worth. She has ${n} of ${D.gold.crates.most} left${n < D.gold.crates.most ? `, and gets ${D.gold.crates.perFloor} more in for every floor you clear` : ''}.</p>
       <ul class="wornlist crates">${crateKinds(s).map(id => { const p = cratePrice(id), can1 = n > 0 && s.gold >= p;
         return `<li><span>${supIcon(id)} <b>${esc(supplyName(id))}</b> <span class="muted small">you have ${s.supplies?.[id] || 0} · ${p}g each</span></span><span class="potbtns"><button data-crate="${id}:1" ${can1 ? '' : 'disabled'}>Buy 1</button><button data-crate="${id}:5" ${can1 && s.gold >= p * Math.min(5, n) ? '' : 'disabled'}>Buy ${Math.min(5, Math.max(1, n))}</button></span></li>`; }).join('')}</ul>`;
   }
@@ -1409,7 +1441,7 @@ function guideHtml() {
       up('workshop') && `Tobin builds you a switchboard in your cottage: one wall of levers for everything that works while you're out. Every gadget he makes gets a lever there, and so do your gear rules, the Auto and Idle settings and, once you're mayor, your deputy. Each gadget gets a chore done in a blink when you get home. An order bell has Peg top up your potions. A clockwork rod fishes the pond, and a pigeon post takes and cashes in jobs at the board. A clockwork valet fills empty gear slots from your stash; with its add-ons, it swaps in whatever suits your build better, by rules you set. Sorting hatches let you write gear rules: a list, read top to bottom, that sells or saves gear you bring home by rarity, level and stats. The first rule an item matches decides, and nothing better than what you have equipped is ever sold. A dumbwaiter keeps your meals coming, and a curio cart takes the museum anything it's missing. Late on, a route board sends Repeat through a list of dungeons in turn, and a wager box spends your gold above a floor you set at the smith. Walk up to the switchboard to pull the levers.`])
     + sec('Spending gold', [
       `The smith makes pieces to order as well: pick what it is and one bonus, and you get a rare with that bonus on it. It costs ${D.gold.commission.mult} times what a try does.`,
-      `Once you've cleared ${esc(D.dungeons[D.gold.cart.after].name)}, the Trader by the east road sells one named item at a time, and you can see it before you pay. It changes every ${D.gold.cart.every} trips home, but she'll hold it for free if you ask. She also sells crates of supplies from dungeons you've cleared, up to ${D.gold.crates.perTrip} between trips. They cost a lot, so they're for when you're a few short.`,
+      `Once you've cleared ${esc(D.dungeons[D.gold.cart.after].name)}, the Trader by the east road sells one named item at a time, and you can see it before you pay. It changes every ${D.gold.cart.every} trips home, but she'll hold it for free if you ask. She also sells crates of supplies from dungeons you've cleared, up to ${D.gold.crates.most} at a time, and gets a few more in for every floor you clear. They cost a lot, so they're for when you're a few short.`,
       up('tavern') && `At the tavern, you can pay for a town feast: rare and unique gear turns up twice as often for ${D.gold.feast.runs} runs, and everyone likes you a little more if you're mayor. Each one costs more than the last.`,
       `The rest is just for you: a statue in the square (after ${esc(D.dungeons[D.gold.statue.after].name)}), and a room upstairs in your cottage, once you've paid to have the stairs mended.`,
     ])
@@ -3715,7 +3747,7 @@ const SETTINGS = [
     ['off', 'Off', 'No Auto button, and F does nothing.']] },
   { key: 'repeat', name: 'Repeat', needs: 'repeat', options: [
     ['off', 'Off', 'Idle stops when the dungeon is done.'],
-    ['on', 'On', 'On Idle, a run that ends in a clear or an Escape Scroll heads home and goes straight back into the same dungeon. It keeps that up until you stop it or fall, and whatever you find waits in your cottage.']] },
+    ['on', 'On', 'On Idle, a run that ends in a clear or an Escape Scroll heads home and goes straight back into the same dungeon. It keeps that up until you stop it or fall, and whatever you find waits in your cottage. A fall in the Delve doesn\'t stop it, since that\'s how every trip down there ends.']] },
   { key: 'potHp', name: 'Health Potion', needs: 'potrules', options: under([25, 40, 60], 'Auto never drinks one.', 'Auto drinks a Health Potion once your Health drops under this.') },
   { key: 'potMp', name: 'Mana Potion', needs: 'potrules', options: under([10, 25, 50], 'Auto never drinks one.', 'In a fight, Auto drinks a Mana Potion once your mana drops under this.') },
   { key: 'potSave', name: 'Save for the boss', needs: 'potrules', options: [

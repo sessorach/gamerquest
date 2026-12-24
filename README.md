@@ -184,6 +184,10 @@ full blow-by-blow is in the git history).
   - **A new class can't get lost any more.** If your ability bar's full when you put one in, its card in the Training hall says so and offers it a place. So do the dungeon list and the Next: line.
   - **The Next: line brings up the Sawmill** once you've got Idle, since Tobin's next few jobs all want Planks. It says when the Sawmill's empty, too.
   - **Sell all leaves a quest's weapon alone,** along with whatever you put down to hold it.
+  - **The Next: line plans the road for you.** All eight got stuck at the Siege ladders with an empty Sawmill, so once you're waiting on a road it names the next workshop to build, then the Handcart that keeps them loaded, then how much more Timber it'll take.
+  - **Leaving before you've cleared a floor isn't a trip home** any more. It used to restock the Trader for free. Her crates come in by the floor now, four for each one you clear.
+  - **The Old Ridge pays for a repeat** once you've cleared another dungeon floor, not every time you press Try again.
+  - **Thornwick Grove and the Underways are tougher.** Idle was clearing them ten times out of ten from the bottom of their level range.
   - **Jobs you find inside a dungeon** have their proper names on the job board, and say what they really pay.
 - **A third look at the classes,** and Biscuit can tell all the look-alikes apart now. What changed:
   - **Backstab** hits harder but takes two turns to come back. If it kills something, it's ready again right away.

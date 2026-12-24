@@ -13,7 +13,7 @@ const run = (n, items) => ({ dungeon: { name: n }, bag: Array(items).fill({}), k
   s.buildings = [{ uid: 1, id: 'fitter', x: 5, y: 20, in: {}, out: {} }, { uid: 2, id: 'fitter', x: 6, y: 20, in: {}, out: {} }, { uid: 3, id: 'icehouse', x: 7, y: 20, in: { rime: 6, fish: 9 }, out: { coldstore: 12 } }, { uid: 4, id: 'icehouse', x: 8, y: 20, in: { rime: 6, fish: 9 }, out: {} }];
   const { title, lines: l } = a.awayLines(s, m); ok(title === '10 runs of The Deepvault', title);
   ok(/^9 cleared, fell once\. 12,300 gold, [\d,]+ XP \(level 20 to 23\) and 73 items\.$/.test(l[0]), l[0]); ok(l[1] === 'Gained 1,200 Rime, 4 Relics.', l[1]); ok(l[2] === 'Used 50 Fish.', l[2]);
-  ok(l[3] === 'Stopped: 2 × Fitter (out of Steel and Ingots), Icehouse (full).', l[3]); }
+  ok(l[3] === 'Workshops that ran dry or filled up: 2 × Fitter (out of Steel and Ingots), Icehouse (full).', l[3]); }
 { const s = sv.newSave(), m = a.markAway(s); a.tallyAway(m, run('The Briarwood', 1), 'victory'); a.tallyAway(m, run('Greyvein Mine', 0), 'victory'); const { title, lines: l } = a.awayLines(s, m); ok(title === '2 runs' && l.length === 1 && l[0] === '2 cleared. 0 gold, 0 XP and 1 item.', `two places, nothing much: ${title}: ${l}`); }
 // The last road wants Relics and Restored Relics. On Auto the Restorer gets the Relics until there are enough restored ones.
 { const s = sv.newSave(), ks = Object.keys(D.dungeons); s.clears = Object.fromEntries(ks.slice(0, ks.indexOf('deepvault') + 1).map(k => [k, 1])); s.upgrades = ['hoe', ...ks.map(k => D.dungeons[k].way).filter(w => w && w !== 'waygate')];

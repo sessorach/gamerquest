@@ -18,8 +18,11 @@ for (let i = 0; i < 4; i++) b.townTrip(s); ok(!g.cart(s).sold && g.cart(s).item.
 for (let i = 0; i < 300; i++) { s.cart.until = 0; const u = D.gear.uniques[g.cart(s).item.unique]; if (u.noDrop || u.noRandom || (u.minIlvl || 0) > g.cart(s).item.ilvl) { ok(false, 'sold a boss\'s item: ' + u.name); break; } }
 // crates
 ok(g.crateKinds(s).join() === 'scrap,timber,ore,heartwood', 'crates only from cleared dungeons'); s.gold = 1e6; s.supplies = {};
-ok(g.buyCrate(s, 'rime', 1) === 0, 'not from ones you haven\'t'); ok(g.buyCrate(s, 'scrap', 5) === 5 && g.buyCrate(s, 'heartwood', 50) === 15 && g.buyCrate(s, 'ore', 1) === 0, '20 a trip, all kinds together');
-ok(s.gold === 1e6 - 5 * g.cratePrice('scrap') - 15 * g.cratePrice('heartwood') && s.supplies.heartwood === 15, 'paid for'); b.townTrip(s); ok(g.cratesLeft(s) === 20, 'more after a trip');
+ok(g.buyCrate(s, 'rime', 1) === 0, 'not from ones you haven\'t'); ok(g.buyCrate(s, 'scrap', 5) === 5 && g.buyCrate(s, 'heartwood', 50) === 15 && g.buyCrate(s, 'ore', 1) === 0, '20 at once, all kinds together');
+ok(s.gold === 1e6 - 5 * g.cratePrice('scrap') - 15 * g.cratePrice('heartwood') && s.supplies.heartwood === 15, 'paid for'); b.townTrip(s); ok(g.cratesLeft(s) === 0, 'a trip on its own brings no more');
+s.clock = (s.clock || 0) + 3; ok(g.cratesLeft(s) === 12, 'four more a floor'); g.buyCrate(s, 'ore', 2); ok(g.cratesLeft(s) === 10, 'less what you buy'); s.clock += 50; ok(g.cratesLeft(s) === 20, 'up to a full load'); s.crates = { trip: s.trips, n: 20 }; ok(g.cratesLeft(s) === 20, 'and a save from before starts full');
+// turning round at the door isn't a trip: nothing in town moves on
+{ const t = s.trips, u = s.cart.until, gold = s.gold; ok(b.townTrip(s, 0).length === 0 && s.trips === t && s.cart.until === u && s.gold === gold, 'no floor cleared, no trip'); }
 // no buying crates, working them and selling the goods for a profit
 const val = {}, V = k => val[k] ?? (D.buildings.supplies[k]?.dungeon && !D.buildings.supplies[k].ingredient ? g.cratePrice(k) : 0);
 for (let i = 0; i < 4; i++) for (const x of Object.values(D.buildings.buildings)) if (x.converts) { const [o, n] = Object.entries(x.converts.out)[0]; val[o] = Object.entries(x.converts.in).reduce((t, [k, m]) => t + V(k) * m, 0) / n; }

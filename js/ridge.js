@@ -193,8 +193,12 @@ export function simulate(s, m, placed, L = 0, cap = 8000) { const f = newFight(m
 // supplies, and the first time you hold a level (and hold it clean) pays a bonus.
 export function settle(s, f) {
   const m = mapDef(f.map), L = f.lvl, P = R().pay, r = ridgeOf(s), lines = [], waves = m.levels[L].waves.length;
-  const held = Math.min(f.held, waves), got = held ? levelPay(m, L, P.perWave * held * (1 + (f.earn || 0))) : {};
-  give(s, got);
+  const held = Math.min(f.held, waves), first = f.won && (r.best[m.id] ?? -1) < L, stale = !first && r.paidAt != null && (s.clock || 0) <= r.paidAt;
+  // Holding a level for the first time always pays. Anything else pays once until you've cleared
+  // another dungeon floor, or "Try again" on Sheep Lane would be a free Scrap tap.
+  const got = held && !stale ? levelPay(m, L, P.perWave * held * (1 + (f.earn || 0))) : {};
+  give(s, got); if (held && !first && !stale) r.paidAt = s.clock || 0;
+  if (held && stale) lines.push('No supplies for that one. Goblins need time to restock, so clear a dungeon floor and it pays again.');
   if (f.won && (r.best[m.id] ?? -1) < L) { r.best[m.id] = L; const b = levelPay(m, L, P.bonusHeld); give(s, b); lines.push(`First hold of ${m.name} level ${L + 1}: ${thingsText(b)}.`); }
   if (f.won && !f.leaks && !r.clean[`${m.id}:${L}`]) { r.clean[`${m.id}:${L}`] = true; const b = levelPay(m, L, P.bonusClean); give(s, b); lines.push(`Not one through on level ${L + 1}: ${thingsText(b)}.`); }
   return { held, got, lines, best: r.best[m.id] ?? -1 };

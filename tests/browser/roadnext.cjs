@@ -1,0 +1,20 @@
+// Waiting on a road: the Next: line walks you through its workshops, then a Handcart, then the supplies.
+const { chromium } = require('playwright');
+const ok = (n, c, x = '') => console.log(`${c ? 'ok' : 'FAIL'} ${n}${c ? '' : ' ' + JSON.stringify(x)}`);
+(async () => {
+  const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage(), errs = [];
+  p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  await p.goto('http://localhost:8123/'); await p.evaluate(() => localStorage.clear()); await p.reload();
+  await p.waitForSelector('#title [data-new]', { timeout: 15000 }); await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 });
+  const next = f => p.evaluate(f => { const s = GQ.G.save; new Function('s', f)(s); GQ.showTown(); return document.getElementById('bar').innerText; }, f);
+  let t = await next("s.name = 'Tess'; s.quests = { warren: 'done' }; for (const d of ['warren', 'briarwood', 'mine', 'grove', 'underways', 'cinderdeep']) s.clears[d] = 3; s.upgrades = ['workshop', 'forge', 'idle', 'repeat', 'ridge']; s.supplies = {}; s.buildings = [];");
+  ok('no Sawmill: it asks for one, and what it takes', /You need a Sawmill to make Planks, and that takes 15 Timber and 6 Ore/.test(t), t);
+  t = await next("s.buildings = [{ uid: 1, id: 'sawmill', x: 1, y: 18, dir: 1 }]; s.supplies = { ore: 20, scrap: 10 };"); ok('then a Smelter, once you can afford it', /You need a Smelter to make Ingots, and you can afford one/.test(t), t);
+  t = await next("s.buildings.push({ uid: 2, id: 'smelter', x: 3, y: 18, dir: 1 });"); ok('then a Toolworks', /You need a Toolworks to make Tools/.test(t), t);
+  t = await next("s.buildings.push({ uid: 3, id: 'toolworks', x: 5, y: 18, dir: 1 });"); ok('then the farm tools', /Farm tools from Tobin/.test(t), t);
+  t = await next("s.upgrades.push('hoe'); s.supplies = { planks: 12, tools: 4 };"); ok('then a Handcart', /Put a Handcart next to them/.test(t), t);
+  t = await next("s.buildings.push({ uid: 4, id: 'handcart', x: 4, y: 19 }); s.supplies = { cinderstone: 300 };"); const n = +(t.match(/about (\d+) more Timber, from the Briarwood/) || [])[1]; ok('then the Timber, for all of it', n >= 168 && n <= 190, t);
+  t = await next("s.claims = Array(30).fill({ xp: 5, gold: 5, name: 'Job' }); s.upgrades.push('board');"); ok('and odd jobs don\'t push it off the end', /Siege ladders/.test(t), t);
+  t = await next("s.upgrades.push('waybastion');"); ok('once it\'s built, it\'s on to the Bastion', /clear The Ashen Bastion/.test(t) || !/Siege ladders/.test(t), t);
+  console.log('ERRORS', JSON.stringify(errs)); await b.close();
+})();

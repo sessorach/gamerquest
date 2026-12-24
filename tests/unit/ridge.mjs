@@ -25,6 +25,10 @@ t.supplies.ingots = 10; ok(rg.upgrade(t, 0) && t.ridge.towers[0].lvl === 1 && t.
 const m0 = D.ridge.maps[0]; const f0 = rg.simulate(t, m0, {}, 0); const res = rg.settle(t, f0); ok(res.held < 5 && !f0.won, 'no towers loses'); ok(Object.values(f0.through).reduce((a, b) => a + b, 0) === f0.leaks, 'and it counts what got through');
 const fake = { map: 'lane', lvl: 0, held: 5, won: true, leaks: 0, earn: 0 }; const r2 = rg.settle(t, fake); console.log(r2);
 ok(t.ridge.best.lane === 0 && t.ridge.clean['lane:0'] && r2.lines.length === 2, 'first hold and clean hold pay bonuses');
+{ // Try again isn't a free tap: once a repeat's paid, the next one waits for a dungeon floor
+  const was = () => t.supplies.scrap; t.clock = 10; let a = was(); rg.settle(t, fake); ok(was() > a, 'a repeat pays'); a = was(); const again = rg.settle(t, fake); ok(was() === a && /clear a dungeon floor/.test(again.lines[0]), 'the one straight after doesn\'t, and says why');
+  rg.settle(t, { ...fake, lvl: 1, held: 2, won: false }); ok(was() === a, 'nor does losing the next level on purpose'); t.clock++; rg.settle(t, fake); ok(was() > a, 'until you\'ve cleared a floor');
+  a = was(); rg.settle(t, { ...fake, lvl: 1 }); ok(was() > a, 'a first hold always pays'); t.ridge.best.lane = 0; delete t.ridge.clean['lane:1']; }
 t.clears.grove = 1; ok(rg.levelOpen(t, m0, 1), 'level 2 opens after holding level 1 and clearing the Grove');
 t.upgrades = ['chorewheel', 'choreridge']; t.ridge.watchMap = 'lane'; const before = t.supplies.scrap;
 const lines = rg.ridgeTick(t, 25); ok(lines.length && t.supplies.scrap > before && t.ridge.prog === 5, 'watch pays every 10 floors: ' + lines);
