@@ -28,6 +28,8 @@ export function stretchDungeons() {
     const spot = D.fishing?.spots[SPOT_OF[d.map]]; if (spot) spot.chance *= d.thin;
     for (const q of Object.values(D.quests || {})) for (const g of [q, q.goal]) if (g?.dungeon === id && g.floors) g.floors = g.floors.map(f => Math.round(f / d.thin));
   }
+  // Text that names the floors gets the real ones, whatever length the dungeon ended up.
+  for (const q of Object.values(D.quests || {})) { const f = q.goal?.floors || q.floors; if (f && q.text.includes('{floors}')) q.text = q.text.replace('{floors}', `${f[0] + 1} to ${f[1] + 1}`); }
   // Story quests pay XP to match the curve: written as what a quest paid when a run in its
   // dungeon was worth the old amount, scaled by the dungeon's 'questXp' (tools/xpcal.py).
   for (const q of Object.values(D.quests || {})) {

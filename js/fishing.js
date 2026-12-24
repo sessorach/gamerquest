@@ -13,6 +13,9 @@ export function fishOf(s) {
   const f = (s.fish ||= { total: 0, junk: 0, counts: {}, best: {}, wall: [], got: [] });
   f.creel ||= [];
   f.wall = (f.wall || []).filter(x => typeof x === 'object'); // the first version hung common fish by name
+  // One of each kind on the wall. Any copies go back in the creel, to sell.
+  const spare = f.wall.filter((x, i) => f.wall.findIndex(y => y.id === x.id) < i);
+  if (spare.length) { f.wall = f.wall.filter(x => !spare.includes(x)); (f.creel ||= []).push(...spare); }
   return f;
 }
 let uids = 0;
@@ -98,7 +101,7 @@ export const catchOne = (s, ilvl = 1, rnd = Math.random, strike = false) => reco
 // (back to the creel), or sell it to the Fisher.
 export function mount(s, uid) {
   const f = fishOf(s), k = f.creel.findIndex(x => x.uid === uid);
-  if (k < 0 || f.wall.length >= wallSlots(s)) return false;
+  if (k < 0 || f.wall.length >= wallSlots(s) || f.wall.some(x => x.id === f.creel[k].id)) return false;
   f.wall.push(...f.creel.splice(k, 1)); return true;
 }
 export function unmount(s, uid) {

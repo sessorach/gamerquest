@@ -190,6 +190,11 @@ full blow-by-blow is in the git history).
   - **So do hunts and story quests.** A hunt that took a few trips splits its XP by how many kills each set of classes made, and a quest's XP goes to whoever finished it, not whoever's on when you talk.
   - **Acid Flask** gets half as much again from spell power, like the other big spells.
   - **The Next: line** says when your Crab Pots are full (a Hopper can empty them), and when town business piles up.
+  - **A new class learns from every fight.** On kills worth 1 XP the odd point always went to your first slot, so a brand new class could clear the whole Warren and get nothing. The slots take turns now.
+  - **Gear in a set is safe from the loot bucket,** like it already was from Sell all. Saved items stays within its limit when you switch sets, and deleting a set asks first.
+  - **Wren's quest names the right floors.** It still said 3 or 4, from when the Underways was short.
+  - **"Never the same ability twice in a row"** wants at least 20 abilities used, so turning them all off doesn't count.
+  - **One of each rare fish** on your trophy wall. Copies go back in the creel.
   - **Workshops share better.** A Handcart keeps the Ingots for whatever your next road needs, so the Toolworks can't take the Fitter's. The Next: line also says when a workshop's full, and when to save for a Handcart.
   - **The Old Ridge pays for a repeat** once you've cleared another dungeon floor, not every time you press Try again.
   - **Thornwick Grove and the Underways are tougher.** Idle was clearing them ten times out of ten from the bottom of their level range.

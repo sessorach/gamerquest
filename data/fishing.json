@@ -431,7 +431,7 @@
       "name": "A trophy wall",
       "says": "Thirty fish. Time you had a wall. Hang the odd ones up in your cottage, and they'll bring you luck. Mostly.",
       "slots": 3,
-      "gives": "Mount rare fish on the wall in your cottage. Each one gives your runs a small bonus."
+      "gives": "Mount rare fish on the wall in your cottage, one of each kind. Each one gives your runs a small bonus."
     },
     {
       "id": "hat",

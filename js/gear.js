@@ -323,7 +323,7 @@ export function equipGearSet(s, i) {
   // Everything left over goes back where it was; what just came off goes to Saved
   // items if a set uses it, room permitting.
   s.stash = []; s.vault = [];
-  for (const it of pool) {
+  for (const it of pool.sort((a, b) => (home.get(b.uid) === 'vault') - (home.get(a.uid) === 'vault'))) { // what was saved already gets its place first
     const where = home.get(it.uid) || (inASet(s, it.uid) && s.vault.length < vaultSize(s) ? 'vault' : 'stash');
     (where === 'vault' ? s.vault : s.stash).push(it);
   }

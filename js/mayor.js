@@ -93,7 +93,10 @@ export function eventWeight(s, e) {
 function pickEvent(s, rnd = Math.random) {
   const my = s.mayor, waiting = my.queue.map(q => q.id), last = my.log.at(-1)?.id;
   const random = M().events.filter(e => !e.follow); // follow-ups only come from an earlier choice
-  let pool = random.filter(e => !waiting.includes(e.id) && e.id !== last);
+  // A story that's still going doesn't start again: nothing whose follow-up is on the desk or on its way.
+  const live = [...waiting, ...(my.pending || []).map(f => f.id)];
+  const going = (e, seen = []) => live.includes(e.id) || e.choices.some(c => c.next && !seen.includes(c.next) && eventDef(c.next) && going(eventDef(c.next), [...seen, c.next]));
+  let pool = random.filter(e => !going(e) && e.id !== last);
   if (!pool.length) pool = random.filter(e => !waiting.includes(e.id));
   if (!pool.length) return null;
   const ws = pool.map(e => eventWeight(s, e).w), total = ws.reduce((a, b) => a + b, 0);

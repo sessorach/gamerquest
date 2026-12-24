@@ -1355,16 +1355,17 @@ export function kill(m) {
 // is the fastest way to level it.
 // XP into your character and each active class, split between the classes.
 // Returns what went up, as [line, floating text or null].
-// XP is always a whole number. A split that doesn't divide evenly gives the
-// leftover points to the classes in the first slots.
+// XP is always a whole number. When a split doesn't divide evenly the leftover
+// points take turns (s.xpTurn), so 1 XP kills reach every class and not just the first slot.
 const boosted = xp => Math.round(xp * (1 + (G.stats?.tal?.xp || 0) + (G.stats?.xpFind || 0)));
 // 'by' is who earned it: the classes you've got on, or for a finished job the ones you had on when you finished it.
 function addXp(s, xp, by = s.active) {
   xp = boosted(xp);
   const ups = [], n = Math.max(1, by.length), share = Math.floor(xp / n), extra = xp - share * n;
+  const first = (s.xpTurn || 0) % n; if (extra) s.xpTurn = (first + extra) % n;
   for (const id of ['adventurer', ...by]) {
     const old = classLevel(s, id);
-    if (id !== 'adventurer') s.xp[id] = (s.xp[id] || 0) + share + (by.indexOf(id) < extra ? 1 : 0);
+    if (id !== 'adventurer') s.xp[id] = (s.xp[id] || 0) + share + ((by.indexOf(id) - first + n) % n < extra ? 1 : 0);
     const now = id === 'adventurer' ? levelFor((s.totalXp || 0) + xp) : classLevel(s, id);
     if (now > old) {
       ups.push([`${D.classes[id].name} reaches level ${now}!`, `${D.classes[id].name} ${now}!`]);
@@ -1965,6 +1966,7 @@ function castAbility(a, dir) {
   if (r.owing) K3.repaid();
   K2.acted(a, gratis);
   if (r.lastAbility === a.id) r.repeated = true;
+  r.casts = (r.casts || 0) + 1;
   r.lastAbility = a.id;
   if (!(r.floorUsed ||= []).includes(a.id)) r.floorUsed.push(a.id);
   if (a.floorOnce) { (r.once ||= {})[a.id] = 1; (r.usedOn ||= {})[a.id] = r.floor; }
@@ -2162,6 +2164,7 @@ function endTurn() {
 const TRIALS = [
   ['noPotions', r => !r.potionsUsed, () => 'you drank a potion'], ['noManaPotions', r => !r.manaPotions, () => 'you drank a Mana Potion'],
   ['aboveHalf', r => !r.lowHp, () => 'you dropped below half Health'], ['noRepeat', r => !r.repeated, () => 'you used the same ability twice in a row'],
+  ['uses', (r, n) => (r.casts || 0) >= n, (b, r, n) => `you only used ${r.casts || 0} of ${n} abilities`],
   ['bossBurning', r => r.bossBurning, b => `${b} wasn't Burning at the end`], ['bossRooted', r => r.bossRooted, b => `${b} wasn't Rooted at the end`],
   ['bossSpell', r => r.bossSpell, b => `it wasn't a spell that finished off ${b}`], ['bossClose', r => r.bossClose, b => `you weren't next to ${b} at the end`],
   ['bossFar', r => r.bossFar, b => `you were too close to ${b} at the end`], ['bossGuarded', r => r.bossGuarded, () => 'you had no Guard left at the end'],
@@ -2525,7 +2528,7 @@ export function monsterAttack(m, shot = false, o = {}) {
   if (r.hp < 1 && G.stats.lastFeet > (r.once?.feet || 0)) { r.hp = 1; (r.once ||= {}).feet = (r.once.feet || 0) + 1; log("That should have finished you, but you're still on your feet.", 'big'); emit(null, 'still standing', '#e0a83a'); }
   if (r.hp < 1 && !(r.guardian || tal().miracle && !r.miracle)) K2.saved();
   if (r.hp < G.stats.maxHp / 2) r.lowHp = true;
-  r.minHp = Math.min(r.minHp ?? r.hp, Math.max(0, r.hp)); // for the run's summary
+  r.minHp = Math.min(r.minHp ?? r.hp, Math.max(1, r.hp)); // for the run's summary: if something's about to save you, 1 is as low as you went
   // Elite powers that act on a hit.
   if (m.def.lifesteal && !(m.healT >= HEAL_TIRES)) { const h = Math.min(m.def.hp - m.hp, Math.ceil(dmg * m.def.lifesteal)); if (h > 0) { m.hp += h; emit(m, `+${h}`, '#7ee07a'); } }
   if (m.def.manaBurn && r.mana >= 1) { const b = Math.min(Math.floor(r.mana), m.def.manaBurn); r.mana -= b; emit(null, `-${b} mana`, '#7fa8ff'); }

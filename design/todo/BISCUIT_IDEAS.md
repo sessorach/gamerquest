@@ -105,3 +105,38 @@ Eight Biscuits play eight games side by side (tools/petgamer). Each round, whoev
 - **Watch the overlap.** Pets already have a house, happiness and upgrades. The garden should grow out of the pet house, not be a second place to do the same chores.
 - **It'd sit well next to the Lodging House.** Spare gear could go to a lodger or to the rat, and choosing between them is a real choice.
 - **Size:** the smallest version is about the size of the Showground's first act. The race is mostly drawing.
+
+## Round five: Hobnob, the Practical
+
+*Won with the class that learned nothing: on kills worth 1 XP, the odd point always went to your first slot. They corrected their own report until it was right.*
+
+**What it is:** every teacher sets little one-room puzzles for their class, in the style of Into the Breach.
+
+**How it works**
+
+1. Once you own a class, its teacher (or a chalk door in the Training hall for the dungeon classes) offers three lessons.
+2. Each lesson is one small room, fully visible. The enemies show what they'll do next turn.
+3. The game lends you everything: that class alone, a set level, set gear, a set bar, no potions.
+4. You get a goal and a turn limit. "Get all three hounds into one Net within 4 turns." "Keep the scarecrow standing while the knight walks into the brambles."
+5. Lose and you restart at once. Nothing is lost.
+6. Lesson one teaches the passive, two teaches a pair of abilities, three is a proper head-scratcher.
+
+**Costs:** nothing but your time. No supplies, no runs.
+
+**Gives:** a certificate on your cottage wall for each class passed, and after all three, one alternative version of one of that class's abilities. A sideways choice, like a Cast that pushes instead of pulls, and no stronger. Finishing plenty of classes could earn a title and a silly hat.
+
+**Ties in:** the Guild Hall teachers get something to say after you've paid them. The class card shows 0 to 3 stars, a second shelf for a collector to fill. The Fisher, Marla and Rusk set lessons in their own voices.
+
+**Why they'd play it:** "This sitting I earned three classes by fishing, growing wheat and keeping pets. Getting them was lovely. Then Idle took my Angler from 1 to 33 in one press. When I did take the Angler out by hand, hooking one hound out of a pack was the best moment, and nothing asked me to do anything clever with it. A lesson would."
+
+**So nobody breaks it:** nothing of yours comes in, no Auto or Idle, and nothing pays XP, gold or supplies. Every goal has to be something only a button can do, never just "be alive at the end". Each reward pays once per class. "They will post the answers in the huddle. Let them."
+
+**My notes**
+
+- **What works:** it's the best answer so far to something all eight keep running into. Idle levels a class before anybody's pressed one of its buttons. This teaches it in five minutes, by hand, and can't be farmed.
+- **Most of it exists.** The Showground already does one room by hand, enemies that show what's next, red squares and no Idle. A lesson is an act with everything lent. The new parts are the fixed setups, the goals and the turn limits.
+- **No dice.** Damage rolls, crits and dodges would make a solved puzzle fail. Lessons need fixed numbers, which the combat code can't do yet.
+- **Seventy-two rooms is a lot,** and each needs checking that it can be solved, and that there isn't a daft way round it. A small solver could do that for rooms this size. Start with lesson one for every class, or three each for a handful.
+- **Alternative abilities** are 24 more things to balance. The certificate, the stars and the hat could be the whole prize to begin with.
+- **It'd suit the first class too.** One lesson from the Guard Captain would show a new player what their buttons do.
+- **Smallest version:** three lessons each for the Warrior, Mage and Angler, stars on the class card, nothing else to win.

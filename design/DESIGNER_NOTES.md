@@ -3836,3 +3836,16 @@ He loves the goose. The other two he didn't miss when he swapped them out.
 - **Everybody's over-levelled from the Bastion on,** by about ten levels there, four in the Fen, and one or two after that. That's left over from the old Siege ladders stall, so it needs a new game with the Next: line's road plan in it before any numbers change.
 - **Classes come slower than planned.** At 12 to 40 hours in, they have 5 to 10 of the 24. The plan was one every hour and a half from the Bastion. Most say they'd rather have the road, and the gold sits there meanwhile.
 - **Still piling up:** gold (42,000 to 385,000). By Frostfang there's plenty to spend it on, so it's the stretch from the Bastion to Galecrown that needs something.
+
+## Eight fresh games, fifth sitting (2026-12-24)
+
+- **Hobnob won: a new class could learn nothing.** XP is split between your three classes in whole numbers, and any odd points went to the first slots. A kill in an old dungeon pays 1 XP, so all of it went to slot one, and a level 1 Fieldhand came out of eleven Warren clears on 0 of 25. The odd points take turns now. Garibaldi saw it too, with a Mason.
+- **How fast a new class levels in an old dungeon** hasn't changed otherwise. What a kill pays still goes by your character level, so at 90 the Warren is a place to try a class out, not to level it. A dungeon near your level takes one from 1 to 20 or so in a clear.
+- **Wren's quest named the wrong floors.** It said 3 or 4, and it's been 7 to 9 since the dungeons got longer. Quest text fills the floors in from the data now (`{floors}`), so it can't drift again.
+- **The loot bucket sold gear out of sets** (Shortbread). Sell all already left them alone. Switching sets could also push Saved items over its limit, because what came off went in before what was there.
+- **The no-repeat trials count your abilities** (Garibaldi). With abilities off and Idle on, you never repeat one, so Ilse taught the Esotericist to somebody who'd pressed nothing. They want 20 used. The Ashen Marshal being Burning from a ring's crits is fine: the quest only says it has to be Burning.
+- **One of each rare fish on the wall** (Ginger). Idle fishing piles up copies, and five of the same Koi was 7.5% XP.
+- **Small ones:** taking down a planted plot gives the seed back, the Shipping Bin pays 10 for a potion (a friend of Peg's could buy at 12 and sell at 15), a story in town business can't start again while it's still going, "Lowest Health" doesn't say 0 when something saved you, the Trader's second button doesn't turn into another "Buy 1", and the Guild Hall's card follows the tab.
+- **Jammie beat the last boss,** the first of the eight, at 37 hours and level 97, on 1 Health with no potions left.
+- **Not the game:** Bourbon's Auto standing still and Jammie's blueprints that wouldn't save were both the play tool.
+- **Still true:** classes come slower than planned. Custard's reason is that every teacher wants something they haven't done yet, not the gold.

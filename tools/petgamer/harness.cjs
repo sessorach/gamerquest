@@ -20,7 +20,7 @@ if (a0 !== 'serve') {
   await new Promise(ok => web.listen(0, '127.0.0.1', ok));
   const { chromium } = require('playwright');
   const b = await chromium.launch({ handleSIGTERM: false }), p = await b.newPage({ viewport: { width: 1280, height: 900 } }), errs = [];
-  p.on('pageerror', e => errs.push(e.message));
+  p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept(d.defaultValue()).catch(() => {})); // naming a layout: he takes the name it suggests
   const stored = fs.existsSync(saveFile) ? JSON.parse(fs.readFileSync(saveFile, 'utf8')) : {};
   await p.addInitScript(o => { if (!localStorage.getItem('petgamer')) { localStorage.setItem('petgamer', '1'); for (const [k, v] of Object.entries(o)) localStorage.setItem(k, v); }
     // Every banner is kept until the next look: they fade in a few seconds, and a player at the screen would've read them.

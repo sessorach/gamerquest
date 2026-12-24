@@ -36,7 +36,7 @@ let settingsOpen = false;
 import { ROOMS, makeRoom, objAt, caseAt } from './rooms.js';
 import { museumOpen, entries as museumEntries, progress as museumProgress, anyToDonate, donate, donateAll, bundles as museumBundles, bundleProgress } from './museum.js';
 import { fishOf, hasRod, reached, wallSlots, nextMilestone, autoCast, waitFor, catchOne, mount, unmount, sellRare, rodMods, baitOf, setBait, challenge, challengeLeft, challengeText, claimChallenge, whyNotToken, buyToken } from './fishing.js';
-import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial, keeps, ORDER_MINS, orders, orderCost, orderLeft, whoName, whyNotOrder, fillOrder } from './cooking.js';
+import { tavernOpen, mealSlots, menu, activeMeals, mealOf, whyNotCook, cook, extraRuns, smokeRuns, special, specialLeft, specialMeal, whyNotSpecial, cookSpecial, sellSpecial, keeps, ORDER_MINS, orders, orderCost, orderLeft, whoName, whyNotOrder, fillOrder } from './cooking.js';
 import { queueOf as settlerQueue, residentsOf, applicant, claimsOf, canAsk, askAround, admit, turnAway, askToLeave, roomFor } from './settlers.js';
 import { postsOf, postDef, nameOf as postBy, moderate, canAfford as canModerate, WARDEN_MODES } from './board.js';
 import { MAX_BLUEPRINTS, canDraft, saveBlueprint, deleteBlueprint, planBlueprint, useBlueprint, shortText, production, stuck } from './blueprints.js';
@@ -697,7 +697,7 @@ function fishLogHtml() {
       : '<p class="muted small">Nothing hanging yet. Rare fish from your creel go up here, and each one gives your runs a small bonus.</p>'}` : '';
   const creel = `<h3>Creel <span class="muted">· ${f.creel.length} rare fish</span></h3>
     ${f.creel.length ? `<ul class="flog">${f.creel.map(x => { const c = F.catches[x.id]; return `<li>${ic(c)} <b>${esc(c.name)}</b> <span class="muted small">${x.lb} lb · on the wall: ${esc(bonus(c))}</span><br>
-      <button class="chip" data-fsell="${esc(x.uid)}">Sell for ${c.sell} gold</button>${slots ? ` <button class="chip" data-fmount="${esc(x.uid)}" ${f.wall.length < slots ? '' : 'disabled title="Your wall is full"'}>Mount</button>` : ''}</li>`; }).join('')}</ul>`
+      <button class="chip" data-fsell="${esc(x.uid)}">Sell for ${c.sell} gold</button>${slots ? ` <button class="chip" data-fmount="${esc(x.uid)}" ${f.wall.some(y => y.id === x.id) ? 'disabled title="There\'s one of these on your wall already"' : f.wall.length < slots ? '' : 'disabled title="Your wall is full"'}>Mount</button>` : ''}</li>`; }).join('')}</ul>`
       : '<p class="muted small">Empty. Now and then something odd bites, and it comes home in here.</p>'}`;
   const row = ([id, c]) => {
     const n = f.counts[id] || 0;
@@ -1103,7 +1103,7 @@ function tavernHtml() {
   const tabs = `<div class="chips tabs"><button class="chip ${tavernTab === 'table' ? 'on' : ''}" data-tvtab="table">Table and menu</button><button class="chip ${tavernTab === 'orders' ? 'on' : ''}" data-tvtab="orders">Order board <span class="muted">${ol.length}</span>${oready ? ` <span class="good">${oready} ready</span>` : ''}</button><button class="chip ${tavernTab === 'feast' ? 'on' : ''}" data-tvtab="feast">Town feast${feastRuns(s) ? ` <span class="muted">${feastRuns(s)}</span>` : ''}</button></div>`;
   if (tavernTab === 'orders') return tabs + ordersHtml(costLine);
   if (tavernTab === 'feast') return tabs + feastHtml();
-  return tabs + `<p class="small">In your supplies: ${supplies}. Fish come from the pond. For Vegetables, Eggs and Honey, press Build in town and put up a Vegetable Patch, a Chicken Coop or a Beehive (Farm and food tab). Monsters in the dungeons drop the rest, like Goblin Peppers in the Warren and Briar Mushrooms in the Briarwood.${more ? ` Your Smokehouse makes every meal last ${more} more run${more > 1 ? 's' : ''}.` : ''}</p>
+  return tabs + `<p class="small">In your supplies: ${supplies}. Fish come from the pond. For Vegetables, Eggs and Honey, press Build in town and put up a Vegetable Patch, a Chicken Coop or a Beehive (Farm and food tab). Monsters in the dungeons drop the rest, like Goblin Peppers in the Warren and Briar Mushrooms in the Briarwood.${more ? ` Every meal lasts ${more} more run${more > 1 ? 's' : ''}${smokeRuns(s) ? smokeRuns(s) < more ? ', thanks to your Smokehouse and Hilde being fond of you' : ', thanks to your Smokehouse' : ', since Hilde\'s fond of you'}.` : ''}</p>
     ${table}${hildeSpecialHtml()}<h3>Menu</h3>${menuHtml(s, card)}
     ${later.length ? `<p class="qsep muted small">Later: with Tobin's tavern kitchen, Hilde can also make ${later.map(([, m]) => esc(m.name)).join(', ')}.</p>` : ''}`;
 }
@@ -1238,7 +1238,7 @@ function homeDetail() {
 }
 
 // The loot bucket: narrow your stash down with the filters, then sell what's showing in one go. Click an item
-// for a look at it, and leave it out if you want it kept. Saved items never show here. It asks once before it sells.
+// for a look at it, and leave it out if you want it kept. Saved items and anything in a gear set never show here. It asks once before it sells.
 let sellArmed = false, sellOut = new Set(), kept = []; // kept: what the bucket left out on its own when you opened it
 // What the bucket's set to, kept in the save so it's the same next time: rarities (none means any), level under, price under.
 const bucketRules = s => ({ rar: [], lvl: 0, worth: 0, ...s.bucket });
@@ -1261,7 +1261,7 @@ function standSaleHtml(better) {
 const bucketFor = () => bucketShown(G.save).filter(i => !sellOut.has(i.uid));
 function bucketShown(s) {
   const stat = hasUpgrade(s, 'lens') ? homeStat : '', bk = bucketRules(s);
-  return sortGear(s.stash.filter(i => (homeFilter === 'all' || i.slot === homeFilter) && (!bk.rar.length || bk.rar.includes(i.rarity))
+  return sortGear(s.stash.filter(i => !setsWith(s, i.uid).length && (homeFilter === 'all' || i.slot === homeFilter) && (!bk.rar.length || bk.rar.includes(i.rarity))
     && (!bk.lvl || (i.ilvl || 0) < bk.lvl) && (!bk.worth || sellPrice(i) < bk.worth) && (!stat || i.stats?.[stat])), homeSort);
 }
 function bucketSaleHtml() {
@@ -1319,7 +1319,7 @@ function traderHtml() {
     const n = cratesLeft(s);
     return `${tabs}<p class="small">Supplies from the dungeons you've cleared, for a lot more than they're worth. She has ${n} of ${D.gold.crates.most} left${n < D.gold.crates.most ? `, and gets ${D.gold.crates.perFloor} more in for every floor you clear` : ''}.</p>
       <ul class="wornlist crates">${crateKinds(s).map(id => { const p = cratePrice(id), can1 = n > 0 && s.gold >= p;
-        return `<li><span>${supIcon(id)} <b>${esc(supplyName(id))}</b> <span class="muted small">you have ${s.supplies?.[id] || 0} · ${p}g each</span></span><span class="potbtns"><button data-crate="${id}:1" ${can1 ? '' : 'disabled'}>Buy 1</button><button data-crate="${id}:5" ${can1 && s.gold >= p * Math.min(5, n) ? '' : 'disabled'}>Buy ${Math.min(5, Math.max(1, n))}</button></span></li>`; }).join('')}</ul>`;
+        return `<li><span>${supIcon(id)} <b>${esc(supplyName(id))}</b> <span class="muted small">you have ${s.supplies?.[id] || 0} · ${p}g each</span></span><span class="potbtns"><button data-crate="${id}:1" ${can1 ? '' : 'disabled'}>Buy 1</button><button data-crate="${id}:5" ${n > 1 && s.gold >= p * Math.min(5, n) ? '' : 'disabled'}>Buy ${n > 1 ? Math.min(5, n) : 5}</button></span></li>`; }).join('')}</ul>`;
   }
   const price = cartPrice(c.item), next = `${left} trip${left === 1 ? '' : 's'}`;
   if (c.sold) {
@@ -1853,6 +1853,7 @@ function carpenterHtml() {
 
 function guildHtml() {
   const s = G.save, ids = townClassIds();
+  if (ids.length >= 8 && kindTab && D.classes[guildSel]?.kind !== kindTab) guildSel = ids.find(id => D.classes[id].kind === kindTab); // the card goes with the tab
   if (!ids.includes(guildSel)) guildSel = ids.find(id => !s.unlocked.includes(id)) || ids[0];
   const row = id => { const c = D.classes[id], known = s.unlocked.includes(id), ready = canLearn(s, id);
     return `<button class="hcls ${guildSel === id ? 'sel' : ''}" data-gpick="${esc(id)}"><span class="dot" style="background:${esc(c.color)}"></span>
@@ -2297,6 +2298,7 @@ $('modal').addEventListener('click', e => {
   if (b.dataset.gsetwear) { const r = equipGearSet(s, +b.dataset.gsetwear), set = s.gearSets[+b.dataset.gsetwear];
     writeSave(s); refresh(r?.missing.length ? `Equipped ${esc(set.name)}, minus what's gone: ${r.missing.map(sl => SLOT_NAMES[sl].toLowerCase()).join(', ')}.` : `Equipped ${esc(set.name)}.`); return; }
   if (b.dataset.gsetsave) { const i = +b.dataset.gsetsave; saveGearSet(s, s.gearSets[i].name, i); writeSave(s); refresh(`Saved what you have equipped as ${esc(s.gearSets[i].name)}.`); return; }
+  if (b.dataset.gsetdel && b.dataset.sure == null) { b.dataset.sure = ''; b.textContent = '?'; b.title = 'Press again to delete it'; b.classList.add('danger'); return; }
   if (b.dataset.gsetdel) { const [set] = s.gearSets.splice(+b.dataset.gsetdel, 1); writeSave(s); refresh(`Deleted the ${esc(set.name)} set. Its gear stays in Saved items.`); return; }
   if (b.id === 'sellarm') { sellArmed = true; refresh(); return; }
   if (b.id === 'sellcancel') { sellArmed = false; refresh(); return; }
