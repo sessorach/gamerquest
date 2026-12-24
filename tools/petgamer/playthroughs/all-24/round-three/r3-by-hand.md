@@ -1,0 +1,18 @@
+- (call 15, run 1, level 100, The Forgemaster's Floor) Buttress with Scaffolding gave me five blocks, and at the bottom edge that is a whole little fort with me inside. I laughed. Is the Forgemaster allowed to just stand outside?
+- (call 16, run 1, level 100, The Forgemaster's Floor) My brick sails over my own wall and hits him, though the page says arrows do not get through. Handy for me, but is that meant?
+- (call 23, run 0, level 100, The Forgemaster's Floor) Won and never got hit. The whole act I sat in my box throwing bricks over it, the Forgemaster never came in, and Bring the House Down never reached him. Fun for one go, too safe
+- (call 24, run 0, level 100, Training hall) Last run in the Training hall does not count Showground fights, it is still showing my old Delve fall. I wanted it to tell me who did the work in the ring
+- (call 37, run 1, level 100, The Marshal's Last Parade) Gap in the line at the left end, and he salutes when it passes him. I like that the screen tells me the trick
+- (call 40, run 1, level 100, The Marshal's Last Parade) Somebody whistles when he salutes. Good. Holy Strike into his armor did 18 while Aimed Shot did 95, so the big one matters
+- (call 41, run 1, level 100, The Marshal's Last Parade) 319 from one Aimed Shot while he saluted. That was the clever turn and it felt great
+- (call 44, run 0, level 100, The Marshal's Last Parade) Bard done: Aimed Shot did the work, Drinking Song never needed, never got hit even in the tall story
+- (call 54, run 1, level 100, Mother of the Mire) One Forgotten Rite dropped both drowned before they reached her, she wailed and the roar nearly took the tent down. Best turn so far
+- (call 55, run 1, level 100, Mother of the Mire) Mana is 43 of 43 the whole time, so with Insight I am not really managing anything, only the cooldowns make me change buttons
+- (call 56, run 0, level 100, Mother of the Mire) Won in 8 turns. Forgotten Rite and Litany did the work, Holy Strike I barely needed. Nothing on screen marked which buttons would pay mana
+- (call 72, run 1, level 100, The White Stag) The Stag page says it never looks where it is going, so I am trying to park a rock between us. At 15 percent through, everything else is a scratch
+- (call 77, run 1, level 100, The White Stag) Headfirst into the middle rock, the rock is gone and the tent roars. That was the clever turn
+- (call 80, run 1, level 100, The White Stag) Rogue and Hexbow: at 15 percent through, nothing matters except the crash. One crit Spark in the opening did 245, the other dozen hits about 12 each. Execute and Mend never got pressed. Leaving this one to try the Priest
+- (call 81, run 0, level 100, The Showground) Only after I walked out did Ambrose tell me the trick: back to the ice, step aside. I would have liked that going in
+- (call 87, run 1, level 100, The Keeper of the Keys) The Keeper counts different hits in a row and tells me 3 of 5. That is a nice readable rule, and it gives Radiance a job
+- (call 89, run 1, level 100, The Keeper of the Keys) Priest: Mend and Backstab never got pressed for want of need, Guardian Spirit went in first turn and Radiance was my other hit. I am stopping here with the Keeper at 1500 of 1600
+- (call 90, run 1, level 100, The Keeper of the Keys) Ran out of calls on the Keeper with the fifth different hit ready, which is exactly the kind of turn I liked

@@ -178,9 +178,11 @@ const inLine = (p, q) => p.x === q.x || p.y === q.y || Math.abs(p.x - q.x) === M
 function punish(b, share, noun, hits) { R().arena.clean = false; monsterAttack(b, true, { dmg: hitFor(share), sure: true, noun, hits }); }
 // One step towards a spot: next to you, or whatever passes the test.
 function walk(b, goal = (x, y) => Math.max(Math.abs(x - R().p.x), Math.abs(y - R().p.y)) <= 1 && free(x, y)) {
-  const st = stepToward(b, goal, (x, y) => !free(x, y));
-  if (st && free(st[0], st[1])) { [b.x, b.y] = st; return true; }
-  return false;
+  const go = g => { const st = stepToward(b, g, (x, y) => !free(x, y)); if (!st || !free(st[0], st[1])) return false; [b.x, b.y] = st; return true; };
+  if (go(goal)) return true;
+  // No way round a Buttress: up to the nearest block of it, and the next swing's for that (poke).
+  const wall = onFoot().filter(al => al.block);
+  return wall.length > 0 && go((x, y) => free(x, y) && wall.some(k => cheb({ x, y }, k) <= 1));
 }
 // The free tile nearest a spot, for anything that turns up mid-act.
 function spotNear(c, ok = () => true) {

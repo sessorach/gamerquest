@@ -58,7 +58,7 @@ import { free as isFree } from './kits2.js';
 import { price, playing as onSong, SONGS, beastOf } from './kits3.js';
 import { autoKind, byHand, autoChoice, autoStep, autoList, autoPut, autoSort, autoSorted, enemyInSight } from './auto.js';
 import { esc } from './html.js';
-import { startAct, leaveAct } from './arena.js';
+import { startAct, leaveAct, actDef } from './arena.js';
 import { tally, tallyLines, tallyTable } from './tally.js';
 import { showgroundHtml, firstAct, firstShort, actCard, actOver } from './arenaui.js';
 
@@ -1626,6 +1626,9 @@ function hallFacts() {
   return `<span class="hfacts"><span class="muted">Character level ${L}</span>${left > 0 ? `<span class="good">${left} talent point${left > 1 ? 's' : ''} to spend</span>` : ''}</span>`;
 }
 
+// Where your last run was and how it went. An act at the Showground counts too.
+const lastWhere = l => l.act ? `${actDef(l.act).name}, at the Showground${l.tall ? ', the tall story' : ''}. ${{ victory: 'You won.', left: 'You walked out.' }[l.kind] || 'You lost.'}`
+  : `${whereName(l.id)}, floor ${l.floor}${D.dungeons[l.id] ? ` of ${D.dungeons[l.id].floors.length}` : ''}. ${{ death: 'You fell.', victory: 'You cleared it.', climb: 'You climbed back up.' }[l.kind] || 'You came home early.'}`;
 function hallHtml() {
   const s = G.save, ids = hallClasses(), open = slotCount(s);
   if (!ids.includes(hallSel)) hallSel = s.active[0] || 'adventurer';
@@ -1663,7 +1666,7 @@ function hallHtml() {
       <div>${hallActions(hallSel)}${classCard(hallSel)}</div></div>`,
     bar: `<div class="hbar"><h3>Ability bar <span class="muted">· ${abilities().filter(Boolean).length} / ${BAR_SIZE}</span></h3>${barHtml()}${opt('autoAb') === 'on' ? autoAbsHtml(true) : ''}</div>`,
     talents: `<div class="hcols two talentsTab"><div class="talents">${talentsHtml(L, hallSel)}</div><div class="hbuilds">${buildsHtml()}</div></div>`,
-    last: s.lastRun ? `<div><h3>Your last run</h3><p class="muted small">${esc(whereName(s.lastRun.id))}, floor ${s.lastRun.floor}${D.dungeons[s.lastRun.id] ? ` of ${D.dungeons[s.lastRun.id].floors.length}` : ''}. ${{ death: 'You fell.', victory: 'You cleared it.', climb: 'You climbed back up.' }[s.lastRun.kind] || 'You came home early.'}</p>${tallyTable(s.lastRun.did, s.lastRun.bar)}</div>` : '',
+    last: s.lastRun ? `<div><h3>Your last run</h3><p class="muted small">${esc(lastWhere(s.lastRun))}</p>${tallyTable(s.lastRun.did, s.lastRun.bar)}</div>` : '',
   }[hallTab];
   return `<div class="hslots">${slots.join('')}</div>
     <div class="chips tabs">${tabs.map(([id, name]) => `<button class="chip ${hallTab === id ? 'on' : ''}" data-htab="${id}">${name}</button>`).join('')}</div>
@@ -2581,11 +2584,11 @@ function draw() {
   $('bar').innerHTML = (act ? '' : autoRow()) + bar.slice(0, last + 1).map((a, i) => {
     if (!a) return `<span class="ab gap"><kbd>${i + 1}</kbd></span>`;
     const cd = r.cds[a.id] || 0, kc = r.kcds[a.id] || 0, short = !affordable(a);
-    // The Esotericist: an ability used lately gives no Fresh Mind mana, so it's marked stale.
-    const stale = st.freshMind && a.mana > 0 && !a.locked && !isFresh(a);
-    return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${stale ? 'stale' : ''} ${targeting === a || (a.toggle && r[a.toggle]) ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"${stale ? ' title="Used lately: no Fresh Mind mana"' : ''}
+    // The Esotericist: what Fresh Mind would give you back is next to the cost, and one you've used lately hasn't got it.
+    const minds = st.freshMind && a.mana > 0 && !a.locked && !a.forget, stale = minds && !isFresh(a), back = minds ? `<i class="fresh${stale ? ' off' : ''}">+${st.freshMind * (st.tal.unrepeated ? 2 : 1)}</i>` : ''; // (hidden, it still takes up its space, so no button changes size)
+    return `<button class="ab tinted ${a.locked ? 'locked' : ''} ${short ? 'short' : ''} ${stale ? 'stale' : ''} ${targeting === a || (a.toggle && r[a.toggle]) ? 'on' : ''}" data-ab="${i}" style="${tint(a)}"${stale ? ' title="Used lately, so no mana back"' : ''}
 ><kbd>${i + 1}</kbd><b>${esc(a.name)}</b>
-      <small>${act && cd > 0 && r.arena.sealed === a.id ? 'Locked' : runSub(a)}</small>${onceLeft(a) <= 0 ? `<em title="${a.fallow ? 'Works every other floor' : 'Back on the next floor'}">0</em>` : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="Kills until it's ready again">${kc} kill${kc > 1 ? 's' : ''}</em>` : ''}</button>`;
+      <small>${act && cd > 0 && r.arena.sealed === a.id ? 'Locked' : runSub(a)}${back}</small>${onceLeft(a) <= 0 ? `<em title="${a.fallow ? 'Works every other floor' : 'Back on the next floor'}">0</em>` : cd > 0 ? `<em>${cd}</em>` : kc > 0 ? `<em class="kills" title="Kills until it's ready again">${kc} kill${kc > 1 ? 's' : ''}</em>` : ''}</button>`;
   }).join('') + (act ? '<button class="ab item" data-wait="1"><kbd>Spc</kbd><b>Wait</b></button><button class="ab item" data-leave="1"><b>Walk out</b></button>' : Object.entries(D.items.consumables).map(([id, c]) => `
     <button class="ab item ${c.escape && enemyInSight() ? 'short' : ''}" data-item="${esc(id)}" ${c.escape ? 'title="Back to town with everything you\'ve found, as long as no enemies are in sight."' : 'title="Drinking doesn\'t take a turn."'}><kbd>${esc(c.key)}</kbd>
       <span class="dot" style="background:${esc(c.color)}"></span><small>${r.pack[id] || 0}</small></button>`).join('') +

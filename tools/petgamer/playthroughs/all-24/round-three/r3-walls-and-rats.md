@@ -1,0 +1,7 @@
+- (call 16, run 0, level 91, Training hall) Mason bar is Buttress, House Down, Brick. The Cartographer and Mage are my two friends for this pair.
+- (call 22, run 1, level 91, The Delve, floor 141) The play command idle threw a page error about reading has, on floor 141 of the Delve with a Mason. I will press the Idle button instead.
+- (call 50, run 3, level 91, The Delve, floor 141) Worst thing so far: the idle command crashes every time (page error, reading has), in the Delve and in Frostfang, with a Mason or a Paladin. I can only watch with the F key and wait, a few steps at a time, so I cannot reach a fall.
+- (call 50, run 3, level 91, The Delve, floor 141) Holy Strike says 2 turn cooldown, not the long recharge I expected from two turns, fine. Sort it for me and the bar picked itself.
+- (call 55, run 3, level 91, in town) Paladin end card says Holy Strike was never used because Arcane Blast always goes first, so my main button never swung. Porcupine Targe and Retribution did most of the Paladin damage.
+- (call 69, run 6, level 91, Frostfang Pass, floor 1) Tame by hand on frost wolves is fiddly: the rat kills them before they drop to half, so the paw window hardly exists.
+- (call 74, run 7, level 91, The Ashen Bastion, floor 1) Tried to tame by hand: no luck, frost wolves die before half Health and the Bastion floor had nobody near the door. I am out of patience and calls, so no pet down the Delve.

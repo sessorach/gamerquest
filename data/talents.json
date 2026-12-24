@@ -3654,10 +3654,10 @@
             "name": "Full Draw",
             "ranks": 3,
             "per": {
-              "looseall.perMana": 1
+              "looseall.perMana": 2
             },
-            "desc": "Loose Everything does 1% more for each point of mana per rank.",
-            "sum": "{1}% more total"
+            "desc": "Loose Everything does 2% more for each point of mana per rank.",
+            "sum": "{2}% more total"
           },
           {
             "id": "twotrades",

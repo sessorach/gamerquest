@@ -3784,3 +3784,14 @@ He loves the goose. The other two he didn't miss when he swapped them out.
 - **Sort it for me treats help like an attack** if it's meant for a crowd. War Cry, Muck, Sow, Honk, Day-old Bread and Cast Net wait for two as well.
 - **A hat shouldn't be the healer.** Gravewarden's Hood did up to 68% of the healing in his builds. It heals half as much, and the two others like it are down a bit.
 - **Whoever a building brings is there when it's built.** Townsfolk only got refreshed when you came back from a dungeon, so Wren seemed not to have turned up.
+
+## All 24 classes, round three (2026-12-24)
+
+- **Backstab was the last one doing everything.** It was free to press every turn and did 58 to 79% of the damage in Biscuit's Rogue builds. It takes two turns to come back now and hits for 200%, up from 160%. A kill makes it ready again right away, so clearing a pack still feels like a Rogue. The bots pick their bars again and get just as deep (81.3, from 81.6).
+- **Weak things can be tamed at full Health.** "Under half Health" never happened to a wolf that dies in one hit, and those were most of what's worth taming in Frostfang. If one hit of yours would finish it, it'll listen.
+- **A wall buys time, it doesn't end the fight.** Showground bosses that can't get round a Buttress come up and knock a block down.
+- **Auto keeps an emergency for an emergency.** Guardian Spirit waits until you're under 60% Health. The bots did no worse with it, but only four builds use it, so that's not saying much.
+- **"Not enough mana" has to be true.** If you were never hurt, the end card says so. A wrong reason is worse than none, since people go and fix the wrong thing.
+- **Loose Everything does 25% a point of mana, up from 14%.** Biscuit thought Auto was firing it on an empty tank, so I tried saving up for it. It didn't do any more of the damage that way, so it was just weak. Only three of the bots' builds use it, too few to say what it's worth in levels.
+- **The Esotericist's buttons say what they'll pay.** A blue +2 next to the cost of anything that isn't one of your last three. Remembering the last three yourself was the only hard thing about the class, and not in a good way.
+- **An area attack that'd only catch one lets a harder hit go first,** up close as well as at range. Arcane Blast was taking Holy Strike's turn.

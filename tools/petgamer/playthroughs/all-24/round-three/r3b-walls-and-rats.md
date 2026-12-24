@@ -1,0 +1,10 @@
+- (call 5, run 1, level 91, in town) Idle works now. The Mason walked floor 141 to 180 on his own, 909 kills, lowest Health 19 of 273, and Brick 38 with Arcane Blast 35, so two buttons shared it.
+- (call 9, run 2, level 91, in town) Paladin to floor 192 against the Mason 180. Arcane Blast 37, Shield Slam 25, Targe 16, Holy Strike only 10. The Paladin's signature swing is a small part of his own work.
+- (call 15, run 3, level 93, Training hall) Druid to floor 212, wolf 34, crow 30, Blast 24. A zoo, and Summon Crow was cast once all run because Pack Bond keeps it. Nothing for me to do, nicely.
+- (call 19, run 4, level 93, in town) Rat Beastmaster to floor 205, Sic Em 45, Blast 31, Rat 19 but the rat takes 82 percent of the hits. A rat that out-tanks me, lovely. Lower than the Druid 212 but close.
+- (call 23, run 5, level 94, in town) Ranger with the Stag bow, floor 205. Volley 45 and Aimed Shot 45, a proper two-handed act, but a Frost Wolf got me.
+- (call 27, run 6, level 95, in town) Hexbow to floor 213 against the Ranger 205. Pinning Rune 34 and Ricochet 31, but Spark Arrow only 4 percent despite jumping three now. They feel nothing alike.
+- (call 32, run 7, level 95, Galecrown Spire, floor 1) First hand Buttress in the Spire: five blocks of 56 Health each, and the card says arrows cannot get through. Standing still to see what the Stormling does.
+- (call 35, run 7, level 95, Galecrown Spire, floor 1) I threw a Brick over my own wall and killed the Stormling in one go. Enemies cannot shoot through, I can lob over. Handy, maybe too handy.
+- (call 44, run 8, level 95, Frostfang Pass, floor 1) Second wall in Frostfang, with four wolves and a harpy. Waiting behind it to see them chew.
+- (call 46, run 8, level 95, Frostfang Pass, floor 1) Bring the House Down hit two wolves and a harpy for 214 each and left me on 8 Guard. Very satisfying, the best button press of the day. The wolves barely scratched the wall, 7 damage in five turns.

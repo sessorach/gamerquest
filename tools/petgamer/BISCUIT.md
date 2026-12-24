@@ -5,7 +5,7 @@ down to play, unless it's a game with no memories. The last part is his to write
 
 - How each session went: [DIARY.md](DIARY.md)
 - What he said, and what came of it: [FEEDBACK.md](FEEDBACK.md)
-- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks), [with other classes](playthroughs/whatif/remarks), [down the Delve](playthroughs/delve/remarks), [with the Guild Hall's first three classes](playthroughs/hall/remarks), [with the Angler and the new Warrior](playthroughs/angler/remarks) and with all 24 classes, [the first time](playthroughs/all-24/remarks) and [the second](playthroughs/all-24/round-two)
+- Every note and remark from one game, word for word: [first](playthroughs/1), [second](playthroughs/2), [third](playthroughs/3), and the one-offs at [the Showground](playthroughs/showground/remarks), [with other classes](playthroughs/whatif/remarks), [down the Delve](playthroughs/delve/remarks), [with the Guild Hall's first three classes](playthroughs/hall/remarks), [with the Angler and the new Warrior](playthroughs/angler/remarks) and with all 24 classes, [the first time](playthroughs/all-24/remarks), [the second](playthroughs/all-24/round-two) and [the third](playthroughs/all-24/round-three)
 
 ## His games
 
@@ -79,6 +79,10 @@ said you'd keep playing at level 100 for something that could actually hurt you,
 - Bard, Paladin, Rogue got to floor 200 at level 93. Angler or Cartographer with nearly anyone gets past 200 at 100. Paladin, Cartographer, Esotericist cleared the Hollow Gate once I'd spent my talents.
 - Druid and Beastmaster together is a zoo. Floor 230, and I just watched.
 - Mason and Paladin aren't the same any more: the Mason's Buttress is a real wall now, standing on the floor. The Beastmaster starts with a rat, so go and tame something.
+- Taming's easier than it was. Anything under half Health will listen, and so will anything one hit of mine would finish. Look for the paw print, then press Tame. Auto won't do it for me.
+- Backstab takes two turns to come back, unless it kills something. Give it company: Execute, a wolf, another class's attack.
+- An Esotericist needs somebody else making mana. The blue +2 on a button means it'll give me some back.
+- Auto keeps Guardian Spirit until I'm hurt, so it can stay on the list.
 - Aimed Shot and Holy Strike take a couple of turns to come back now. That's so the rest of the bar gets a go. The big spells cost less.
 - Spend the talent points before blaming the build. Two of my falls had 30 points sitting there.
 - The Clockmaker's a different class by hand. Save Midnight for when a boss is off balance.
@@ -179,6 +183,30 @@ He's drawn most of these: [first game](scrapbook/game-1-moments.md), [second gam
 What he wants to keep, newest first. He writes these himself.
 
 <!-- his entries go here -->
+
+### Trial: r3b-buttons, level 100
+
+I went looking for the one button that does everything. Hand Auto only Backstab and it will still do four fifths of the work, but give it friends with their own buttons and everybody gets a turn. The best trip of the day was an Angler, a Goose Herder and a Druid to floor 225, where the biggest, dearest things on the bar really did get used. The worst was an Esotericist with nobody paying for its mana, who got two floors and hit things with a stick.
+
+### Trial: r3b-walls-and-rats, level 95
+
+Went back for the three pairs and could tell every one apart with my eyes shut: the wall man, the zoo, and a bow with something wrong with it. The best moment was dropping my own wall on two wolves and a harpy for 214 apiece. The Druid and the rat made me feel like a spectator, happily. Arcane Blast is still the friend who grabs the door first.
+
+### Trial: r3b-early, level 54
+
+Went back to my early classes on an old save and tried six threes; all six cleared their dungeon first go, most in Cinderdeep, which once took me six tries. The wolf and Salve made Cinderdeep a stroll, and only Mage, Pyromancer and Rogue with a Bandage made me sweat. The Rogue is the friend I would hand a new player, because it keeps the casters in mana. My mace doing nearly half the damage for a party with a Mage in it made me laugh.
+
+### Trial: r3-walls-and-rats, level 91
+
+Went back over the pairs on a spare save. The Mason and the Paladin really do feel different now, one stacks a wall and throws bricks and the other soaks and barely gets to swing. My old friend Arcane Blast keeps hogging the first shot, and the rat is a sturdier friend than I expected. Never did tame anything, the wolves die too fast, and the idle button kept breaking so I watched a lot of nothing.
+
+### Trial: r3-early, level 52
+
+Tried the seven first classes in threes on an older save. The Druid with Pack Bond was the one that made me grin: a wolf and a crow that stay and do the work. Casters with twenty-odd mana and no Rogue end up swinging sticks by the first floor
+
+### Trial: r3-buttons, level 100
+
+Came back to see if one button still does it all. With Ranger up front of the bar, Aimed Shot was only third, so that old trick looks gone. Holy Strike alone still carried 68 percent, but mostly because I gave it no rivals, and then we stood being nibbled at by blinking Storm Elementals with nobody able to lose. I liked the three hounds.
 
 ### Trial: earn, level 61
 

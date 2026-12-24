@@ -1,0 +1,15 @@
+- (call 12, run 0, level 51, Training hall) Setup one is Warrior, Priest, Rogue with 10 Rogue points. 10 points spent in one tree already gives two free milestones, nice.
+- (call 20, run 1, level 51, Cinderdeep, floor 1) idle keeps hiccuping with a TypeError on floor 1 of Cinderdeep, I will try fighting instead
+- (call 36, run 2, level 51, Thornwick Grove, floor 5) the play commands idle and fight both die with TypeError reading has, but picking Idle mode and pressing F works
+- (call 37, run 2, level 51, Thornwick Grove, floor 6) Grove at 51 is a stroll: Rogue Backstab does 110 to 145 and every crawler dies in one hit, Priest has nothing to do
+- (call 43, run 2, level 51, Thornwick Grove, floor 9) Grove with Warrior, Priest, Rogue at 51: stags and crawlers die in one Backstab, my Health has barely left the 160s, Mend is doing nothing
+- (call 47, run 2, level 51, Training hall) Rogue in the Grove: Backstab did 780 of 785 damage, Killing Spree and Shadowstep just feed it; Mend did 8 of 38 healing
+- (call 51, run 3, level 51, Cinderdeep, floor 1) Setup two: Warrior, Priest, Pyromancer in Cinderdeep. Bigger Boom came free at tier 2 and I grinned at a 5x5 Fireball
+- (call 52, run 3, level 51, Cinderdeep, floor 1) Sort it for me puts Guardian Spirit on Always, so Idle spends 7 of my 21 mana on it at full Health and then Fireball and Wildfire sit dimmed
+- (call 54, run 3, level 51, Cinderdeep, floor 1) Three mana left on floor 1 of 21 and the whole bar is dim except Firebolt: at this level the Pyromancer is a Firebolt and then my stick
+- (call 56, run 3, level 51, Training hall) Priest, Warrior, Pyromancer: stick 50 percent, Fireball 36, Firebolt 20 damage only, Mend and Wildfire never used for lack of mana
+- (call 60, run 4, level 51, Cinderdeep, floor 1) Pack Bond at 6 points is my favourite thing here: a wolf and a crow that just stay
+- (call 63, run 4, level 51, Cinderdeep, floor 1) The crow and wolf are doing the work while my three casters stand about, Firebolt at 3 mana is all that is left
+- (call 68, run 4, level 52, Training hall) Pyro, Rogue, Druid: Wolf 32, Fireball 26, Firebolt 15, Crow and Backstab 13 each. First go where no one button did everything
+- (call 71, run 5, level 52, Cinderdeep, floor 1) Wider Blast comes free at tier 2, a 5x5 Arcane Blast at level 52
+- (call 72, run 5, level 52, Cinderdeep, floor 1) Salve, Blast and Missile all get turns for once

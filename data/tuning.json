@@ -7,6 +7,7 @@
   "manaPerKill": 0,
   "freshMemory": 3,
   "autoSave": { "from": 0, "turns": 8 },
+  "autoGuardian": 0.6,
   "stairsHeal": 0.25,
   "stairsMana": 0.15,
   "xpCurve": [6.83, 26],

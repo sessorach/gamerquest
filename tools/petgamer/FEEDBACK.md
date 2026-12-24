@@ -30,6 +30,31 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
 
+## All 24 classes, round three
+
+Four sessions (2026-12-24), to check round two: hunting for one-button builds, the pairs that felt alike, bosses by hand, and the first seven classes at 51. Three of them had to start over, because a rename in the game broke his Idle button. About 30 runs. Every remark is in
+[playthroughs/all-24/round-three](playthroughs/all-24/round-three).
+
+| What he said | Verdict | What came of it |
+|---|---|---|
+| "Backstab did 64%, one button doing most of the work, and it is the cheap one." 79% of the damage down the Delve, and Execute got 3% | Fix, done | It takes two turns to come back and hits for 200%, up from 160%. If it kills something, it's ready again right away. The bots get the Rogue just as deep. |
+| Taming's too fiddly. "The paw window hardly exists", since frost wolves die before they get to half Health | Fix, done | Anything one hit of yours would finish will listen too. In Frostfang on his save, that's every wolf and harpy from the start. |
+| The Forgemaster never touched him behind five blocks. "A wall should buy time, not end the fight" | Fix, done | A Showground boss that can't get round your blocks walks up and knocks one down. |
+| Guardian Spirit went off 27 times when he wasn't in any danger | Fix, done | Auto keeps it until you're under 60% Health. |
+| "Mend never used (not enough mana)" at nearly full Health | Fix, done | The end card says "you were never hurt enough to need it". |
+| "Loose Everything does next to nothing" | Fix, done | 25% for each point of mana, up from 14%. Full Draw is 2% a rank. It's still a finisher, not a main attack. |
+| With the Esotericist, he wanted to see which buttons would give mana | Fix, done | They've got a small blue +2 on them. |
+| "Last run" in the Training hall skipped the Showground | Fix, done | It has the act now, and how it went. |
+| Arcane Blast always goes ahead of Holy Strike, even on one enemy | Fix, done | An area attack that'd only catch one waits if there's something ready that hits harder up close. |
+| Aimed Shot did 31% and Holy Strike 28%. "A real team; nothing did everything" | Good | What round two was for. |
+| Mason and Paladin, Druid and Beastmaster, Ranger and Hexbow: "They feel nothing alike." He could tell every pair apart | Good | |
+| "The biggest, dearest things on the bar really did get used." Angler, Goose Herder and Druid to 225 | Good | |
+| Cinderdeep on the first try, five times, with threes that never could before | Watch | He was at the top of its levels, in level 56 gear. |
+| An Esotericist with nobody else making mana is "a man with a stick" | Leave | Its mana comes from having plenty of buttons to press, and those cost mana. It wants company. |
+| "The Rest of Them had no damage line I could see" | Leave | It doesn't do any. The geese keep people busy. |
+| Arcane Blast is a big part of everyone's damage | Leave | He brought a Mage every time. |
+| Boss guard phases still drag, the Stag's most of all | Think about | In the backlog from last time. |
+
 ## All 24 classes, round two
 
 Eight sessions side by side (2026-12-24), to check on what round one changed. About 120 runs. Every remark is in

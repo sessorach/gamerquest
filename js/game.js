@@ -1491,7 +1491,8 @@ export function autoAbilityPick(ids, conds = {}) {
   if (finish) list = [finish, ...list.filter(a => a !== finish)];
   // An area attack that's only going to catch one enemy waits, if there's something else ready that would hit that one harder.
   const one = a => a.either && asSpell(st) ? st.spellAll * a.power * (1 + st.spellPct) : a.power ? avgWeapon(st) * hitPower(a) : a.damage ? ((a.damage[0] + a.damage[1]) / 2 + st.spellAll * (a.spellTimes || 1)) * (1 + st.spellPct) : 0;
-  const wasted = (a, t) => a.shape === 'ball' && blast(a, t).hits.length < 2 && list.some(b => b !== a && b.shape === 'line' && one(b) > one(a) && ready(b) && r.mana >= b.mana && targetsFor(b).includes(t));
+  const gets = (b, t) => b.shape === 'line' ? targetsFor(b).includes(t) : b.shape === 'melee' && b.power > 0 && beside(b).some(o => o.m === t);
+  const wasted = (a, t) => a.shape === 'ball' && blast(a, t).hits.length < 2 && list.some(b => b !== a && one(b) > one(a) && ready(b) && r.mana >= b.mana && gets(b, t));
   // The goose goes at a boss first of all, or the mana's gone on something else by the time you think of it.
   const goose = !r.bossThrown && foes.some(m => m.def.boss) && list.find(a => a.thrown && ready(a)), big = goose && targetsFor(goose).find(m => m.def.boss);
   if (big) return { a: goose, dir: big };
@@ -1554,8 +1555,9 @@ export function autoAbilityPick(ids, conds = {}) {
           const next = Math.min(...list.filter(b => b.mana > 0 && (b.damage || b.power)).map(b => b.mana));
           if (!r.spree && (foes.length >= 2 || foes.some(m => m.def.boss || m.def.elite)) && (next === Infinity || r.mana - a.mana >= next)) return { a }; }
         else if (a.reprise) { if (foes.length && !(r.reprise > 0) && list.some(b => b !== a && !quiet(b) && b.mana > a.mana && rested(b) && want(b))) return { a }; } // for something dearer than it is
+        else if (a.guardian) { if (foes.length && !r.guardian && r.hp < st.maxHp * D.tuning.autoGuardian) return { a }; } // it only catches a fall, so not before there's one coming
         else if (a.aura || a.perfect) { if (foes.length && !r[a.aura ? 'aura' : 'perfect'] && (a.aura || foes.length >= 3 || foes.some(big1))) return { a }; }
-        else if (foes.length) return { a }; // Guard, Brace, Renew, Guardian Spirit and the like: once a fight's on
+        else if (foes.length) return { a }; // Guard, Brace, Renew and the like: once a fight's on
         break;
       case 'shout': case 'around': case 'nova': case 'ground':
         if (a.goosed) { const n = near(a.radius).filter(K.minds).length; if (n >= 2 || (n && r.hp < st.maxHp / 2)) return { a }; break; } // Honk
@@ -1935,7 +1937,7 @@ function castAbility(a, dir) {
     const cap = Math.round(G.stats.maxHp / 4);
     if (tal().freshWard && r.ward < cap) { r.ward = Math.min(cap, r.ward + guardOf(tal().freshWard)); emit(null, `guard ${r.ward}`, '#bfe0ff'); }
   }
-  // What you've used: the last three (Litany looks back that far, Fresh Mind less), the last one (the Spire trial),
+  // What you've used: the last three (as far back as Litany and Fresh Mind look), the last one (the Spire trial),
   // this floor's, and when (Recollection).
   if (!a.forget) { r.recent = [...(r.recent || []), a.id].slice(-3); }
   did('uses', 1, a.id);
@@ -1950,7 +1952,7 @@ function castAbility(a, dir) {
   if (draft) (r.once ||= {}).draft = (r.once.draft || 0) + 1;
   if (free) r.reprise--;
   else {
-    if (a.cooldown) r.cds[a.id] = Math.max(1, a.cooldown + 1 - (fresh ? tal().freshCd || 0 : 0)); // Flow
+    if (a.cooldown && !(a.again && r.kills > kills0)) r.cds[a.id] = Math.max(1, a.cooldown + 1 - (fresh ? tal().freshCd || 0 : 0)); // Flow. (again: a kill and it's ready right away)
     if (a.killRecharge) r.kcds[a.id] = a.killRecharge;
   }
   // The Bard's songs, and whatever the Clockmaker's wound up.
@@ -2531,7 +2533,7 @@ function bestFinds(r, n) {
 export function endRun(kind) {
   const r = R(), s = G.save;
   r.over = true;
-  if (r.arena) { actEnd(kind); return; }
+  if (r.arena) { if (r.arena.turns > 0 && !r.sim) s.lastRun = { id: 'act', act: r.arena.id, tall: !!r.arena.tall, kind, did: r.did, bar: [...(s.bar || [])] }; actEnd(kind); return; }
   const deep = r.delve, floors = r.floor + (kind === 'victory' || kind === 'climb' ? 1 : 0); // how many you cleared
   if (kind !== 'death') K.floorDone(true);
   if (deep) r.deep = noteRun(s, r, kind === 'death' ? r.killer : null);

@@ -1,8 +1,8 @@
 // What came out of having Biscuit play all 24 classes: big spells that hit like it, Auto saving up for them, credit for the classes that help,
 // and the Showground treating you like you'd walked onto a new floor.
 import * as g from '../../js/game.js';
-import { autoKind, autoSort, autoSorted } from '../../js/auto.js';
-import { tally, tallyLines } from '../../js/tally.js';
+import { autoKind, autoSort, autoSorted, autoChoice } from '../../js/auto.js';
+import { tally, tallyLines, idleOnBar } from '../../js/tally.js';
 import { startAct } from '../../js/arena.js';
 import { tameable, listening } from '../../js/kits3.js';
 import { D } from '../../js/data.js';
@@ -33,10 +33,23 @@ for (const [name, tal, every] of [['every other floor', null, 2], ['every floor,
 { const { r, foe } = begin('gambler', ['loadeddice'], {}, { stats: { house: 1 } }); const m = foe(1, 0, {}, still); for (let i = 0; i < 6; i++) { r.mana = 99; r.cds = {}; g.useAbility(G.stats.abilities.find(a => a.id === 'loadeddice'), m); } ok('the Gambler counts what it did not pay for', r.did.house >= 2 && /on the house/.test(tallyLines(r.did, [])), r.did.house); }
 // Perfect Recall doesn't take a turn.
 { const { r, foe, use } = begin('esotericist', ['perfectrecall'], {}); foe(3, 0, {}, still); const t = r.turn; use('perfectrecall'); ok('Perfect Recall takes no turn, and runs for 8', r.turn === t && r.perfect.turns === 8, `${r.turn - t} ${r.perfect?.turns}`); let n = 0; while (r.perfect && n < 20) { g.wait(); n++; } ok('8 of them', n === 8, n); }
+// Backstab takes a couple of turns to come back, unless something dies of it.
+{ const { r, foe, use } = begin('rogue', ['backstab'], {}), a = foe(1, 0, {}, still); use('backstab', [1, 0]); ok('Backstab has to come back', r.cds.backstab > 0, r.cds.backstab); r.cds = {}; r.mana = 99; a.hp = 1; use('backstab', [1, 0]); ok('but not if it kills', !r.monsters.includes(a) && !(r.cds.backstab > 0), r.cds.backstab); }
+// Guardian Spirit waits until you're hurt, and the end card doesn't blame your mana for something you never needed.
+{ const { r, foe } = begin('priest', ['guardian', 'mend'], {}), max = G.stats.maxHp, pick = () => g.autoAbilityPick(['guardian'], {})?.a.id; foe(2, 0, {}, still); r.hp = max; ok('Guardian Spirit waits at full Health', pick() !== 'guardian'); r.hp = Math.round(max / 2); ok('and not once you are hurt', pick() === 'guardian', pick());
+  ok('never needed is its own reason', idleOnBar({ missed: { mend: { fine: 90 } } }, ['mend']).join() === 'Mend (you were never hurt enough to need it)' && idleOnBar({ missed: { mend: { fine: 90, mana: 3 } } }, ['mend']).join() === 'Mend (not enough mana)');
+  G.save.bar = ['mend']; r.hp = max; r.mana = 0; r.did.missed = {}; autoChoice({}, ['mend'], {}, true); ok('at full Health with no mana, Auto puts it down as not needed', r.did.missed.mend?.fine === 1 && !r.did.missed.mend.mana, JSON.stringify(r.did.missed)); }
+// An area attack that would only catch one waits for something harder that's ready up close, too.
+{ const { r, foe } = begin('paladin', ['holystrike', 'arcaneblast'], { }, { stats: { spellAll: 1, spellPct: 0 } }); if (G.stats.abilities.some(a => a.id === 'arcaneblast')) { foe(1, 0, {}, still); r.mana = 99; const p = g.autoAbilityPick(['arcaneblast', 'holystrike'], {}); ok('Arcane Blast lets Holy Strike have the one next to you', p?.a.id === 'holystrike', p?.a.id); } }
+// A Showground act is your last run too.
+{ begin('warrior', ['cleave'], {}); startAct('chief'); g.wait(); g.endRun('left'); const l = G.save.lastRun; ok('an act counts as your last run', l.id === 'act' && l.act === 'chief' && l.kind === 'left' && !!l.did, JSON.stringify(l).slice(0, 160)); }
 // Taming
-{ const { r, foe } = begin('beastmaster', ['tame'], {}), m = foe(2, 0, { hp: 100 }), b = foe(3, 0, { boss: true, hp: 100 }); m.def.hp = b.def.hp = 100; b.hp = 10; m.hp = 80; ok('not listening yet', tameable(m) && !listening(m)); m.hp = 40; ok('listening', listening(m)); ok('not a boss', !tameable(b)); }
+{ const { r, foe } = begin('beastmaster', ['tame'], {}), m = foe(2, 0, { hp: 100 }), b = foe(3, 0, { boss: true, hp: 100 }); m.def.hp = b.def.hp = 100; m.def.hp = 9000; b.hp = 10; m.hp = 8000; ok('not listening yet', tameable(m) && !listening(m)); m.hp = 4000; ok('listening', listening(m)); m.def.hp = m.hp = Math.floor(g.avgWeapon(G.stats)); ok('and so is something one hit would finish', listening(m)); ok('not a boss', !tameable(b)); }
 // The Showground: whatever a new floor gives you, the ring does too.
 { begin('beastmaster', ['sicem'], {}); startAct('chief'); const r = G.run; ok('your beast is there from the start', (r.allies || []).some(a => a.from === 'beast'), JSON.stringify(r.allies)); ok('and nobody there can be tamed', r.monsters.every(m => !tameable(m))); }
+{ begin('mason', ['buttress'], {}, { tal: {} }); startAct('forgemaster'); const r = G.run, b = r.arena.boss, g0 = r.map.ring; [r.p.x, r.p.y] = [g0.x + 1, g0.y + g0.h - 1]; r.allies = []; r.warn = []; const spots = [[-1, 0], [1, 0], [-1, -1], [0, -1], [1, -1]].map(([dx, dy]) => [r.p.x + dx, r.p.y + dy]);
+  for (const [x, y] of spots) g.newAlly({ id: 'wallblock', name: 'Buttress', from: 'buttress', x, y, hp: 30, max: 30, dmg: [0, 0], armor: 0, turns: 99, still: true, block: true, pull: 0 }); let n = 0; while (n < 25 && r.allies.length === 5) { r.hp = G.stats.maxHp; g.wait(); n++; }
+  ok('walled in at the Showground, the Forgemaster comes over and knocks a hole in it', r.allies.length < 5, `${n} turns, ${r.allies.length} up`); while (n < 40 && g.cheb(b, r.p) > 1 && !r.over) { r.hp = G.stats.maxHp; g.wait(); n++; } ok('and comes through', g.cheb(b, r.p) <= 1, `${n} turns`); }
 { begin('paymaster', ['smallchange'], {}); startAct('chief'); ok('and the purse is full', G.run.coins >= 40, G.run.coins); }
 // "Would hit 2+", and Sort it for me.
 { const { r, foe, ab } = begin('pyromancer', ['fireball', 'firebolt'], {}), pick = c => g.autoAbilityPick(['fireball', 'firebolt'], c), two = { fireball: { hits: 2 } }; r.mana = 99; r.cds = {}; const a = foe(3, 0, {}, still);

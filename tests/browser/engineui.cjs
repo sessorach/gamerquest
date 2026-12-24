@@ -1,5 +1,5 @@
 // What the Rogue and the Esotericist say on screen: the Auto list (one row per ability on a phone, and a line on
-// how it plays each of them), the Recent chip, and the costs struck out on the bar.
+// how it plays each of them), the Recent chip, and the mana you'd get back next to the costs on the bar.
 const { chromium, devices } = require('playwright');
 (async () => {
   const b = await chromium.launch(), errs = []; let bad = 0; const ok = (x, m) => { if (!x) bad++; console.log(x ? 'ok' : 'FAIL', m); };
@@ -16,8 +16,8 @@ const { chromium, devices } = require('playwright');
     ok(both.rows.length > 5 && both.rows.every(r => r.line && r.h < 70 && r.wide <= 1), `${name}: every ability in the Auto list is on one row (tallest ${Math.max(...both.rows.map(r => r.h))}px)`);
     ok(/With a Rogue, it finishes off/.test(both.text) && /With an Esotericist, it goes for/.test(both.text), `${name}: it says how it plays a Rogue and an Esotericist`);
     const chip = await p.evaluate(() => { const r = GQ.G.run, ids = GQ.G.save.bar.slice(0, 3); r.recent = [...ids]; return ids.map(id => GQ.G.stats.abilities.find(a => a.id === id).name); });
-    await p.keyboard.press(' '); await p.waitForTimeout(150); const seen = await p.evaluate(() => ({ chip: document.querySelector('.status.mind')?.textContent || '', stale: document.querySelectorAll('#bar .ab.stale').length }));
-    ok(seen.chip === `Recent: ${chip.join(', ')}` && seen.stale === 3, `${name}: ${seen.chip}, with ${seen.stale} costs struck out`);
+    await p.keyboard.press(' '); await p.waitForTimeout(150); const seen = await p.evaluate(() => ({ chip: document.querySelector('.status.mind')?.textContent || '', stale: document.querySelectorAll('#bar .ab.stale').length, marked: document.querySelectorAll('#bar .ab.stale .fresh:not(.off)').length, fresh: [...document.querySelectorAll('#bar .fresh:not(.off)')].map(e => e.textContent).join(), want: GQ.G.stats.abilities.filter(a => GQ.G.save.bar.slice(3).includes(a.id) && a.mana > 0).length }));
+    ok(seen.chip === `Recent: ${chip.join(', ')}` && seen.stale === 3 && !seen.marked && seen.fresh.split(',').filter(Boolean).length === seen.want && /\+\d/.test(seen.fresh), `${name}: ${seen.chip}, and ${seen.fresh} on the ones you haven't used lately`);
     await p.evaluate(() => { GQ.G.run = null; }); await run(['warrior', 'mage', 'priest']); const none = await list();
     ok(!/With a Rogue|With an Esotericist/.test(none.text), `${name}: and nothing about either without them`); await c.close(); }
   ok(!errs.length, 'no errors ' + errs); console.log(bad ? `${bad} FAIL` : 'all ok'); console.log('ERRORS', JSON.stringify(errs)); await b.close();

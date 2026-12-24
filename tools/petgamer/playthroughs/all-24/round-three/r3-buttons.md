@@ -1,0 +1,11 @@
+- (call 15, run 1, level 100, The Delve, floor 181) The idle command errors out on delve floor 181 with a TypeError; trying the Idle button on the screen instead.
+- (call 29, run 1, level 100, The Delve, floor 182) Delve: idle and fight both crash (TypeError reading has) from the first call on floor 181. The game's own Idle button works but only at watching speed.
+- (call 37, run 2, level 100, The Deepvault, floor 2) Call the Hounds is good fun to watch, three dogs at once, though they slip away with three separate log lines every time.
+- (call 45, run 2, level 100, Training hall) Aimed Shot build result on delve 181: Volley 45, Hound 22, Aimed Shot 20, Holy Strike 7. Not a one-button build any more, I never even felt like it was one.
+- (call 46, run 3, level 100, The Delve, floor 181) Recharge on Aimed Shot and Holy Strike is easy to see on the bar, a little number counting down. Good.
+- (call 49, run 3, level 100, The Delve, floor 181) My mistake, idle was never on; starting it now.
+- (call 50, run 3, level 100, The Delve, floor 181) The talents page is a long scroll of words and the plus buttons only appear as tiers open, which is fiddly when rebuilding from zero.
+- (call 60, run 4, level 100, in town) Holy Strike alone on delve 181: it did 68, weapon 18, Retribution 10. But Storm Elementals blink off, my Guard eats 99 percent, and it turns into a stalemate where nobody can lose and I cannot even read a scroll.
+- (call 65, run 5, level 100, The Delve, floor 181) Testing Backstab with Execute and Killing Spree on the same bar, watching whether the dear ones get a turn.
+- (call 67, run 5, level 100, in town) F shows Idle lit on floor 181 but nobody moves until I toggle it off and on again. Happened twice.
+- (call 73, run 6, level 100, in town) Backstab run: Backstab 100 percent, but only 2 kills, and Execute and Killing Spree never got used. The end card did not say why this time.

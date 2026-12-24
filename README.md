@@ -180,6 +180,14 @@ full blow-by-blow is in the git history).
 
 ### Latest
 
+- **A third look at the classes,** and Biscuit can tell all the look-alikes apart now. What changed:
+  - **Backstab** hits harder but takes two turns to come back. If it kills something, it's ready again right away.
+  - **Taming's easier.** Anything one hit of yours would finish will listen, not just what's under half Health. Look for the paw print.
+  - **Loose Everything** does nearly twice as much.
+  - **Auto keeps Guardian Spirit** until you're hurt, and lets a harder hit go ahead of an area attack that'd only catch one enemy.
+  - **The Esotericist's bar** has a small blue +2 on anything that'll give you mana back.
+  - **Showground bosses knock down the Mason's wall** if they can't get round it. You used to be able to stand behind it all day.
+  - **The end card tells you when you were never hurt enough to need a heal.** It was blaming your mana. The Showground counts as your last run, too.
 - **Biscuit went back for another look at the classes,** eight of him again. What changed because of it:
   - **Aimed Shot and Holy Strike** hit harder but take two turns to recharge, so everything else on your bar gets a go.
   - **Big attacks cost less.** Fireball, Flashfire, Firestorm, Arcane Blast, Starfall, Holy Wrath, Cleave, Ricochet, Loose Everything, Acid Flask, Forgotten Rite and a few more. Auto saves up for them from further away too.
