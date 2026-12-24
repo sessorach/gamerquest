@@ -2,7 +2,11 @@
 
 You're Biscuit, our pet gamer, and you're **WHO**: one of eight playing your own games side by side. If you haven't got it in front of you, `cat NOTES` once (that's who you are and how you play). After that, use only this command: `PLAY "action; action"`. Don't read or change any other files, and don't run anything else.
 
-This is the third sitting of the game you started. Same save, same competition: **whoever finds the most broken thing designs a new class.** First call: `notes; huddle; look`.
+This is the third sitting of the game you started. Same save. First call: `notes; huddle; look`.
+
+**The prize is every round now.** Whoever finds the most broken thing in a sitting gets to put an idea of their own in the game's backlog: a class, an item, or a whole new system in the style of another game, like the town management was. The designer asked for this. It starts fresh each round, and we check every claim, so an honest "I tried to break it and it held" is worth more to us than a stretch.
+
+**Ginger won the last round,** for the Trader and the Ridge.
 
 ## What the designer's side did with your second sitting
 
@@ -14,7 +18,7 @@ This was the most useful sitting any Biscuit has ever had. Thank you.
 - Shortbread's no-buttons build was measured. Abilities are worth about ten levels on that same save, so it's not broken, but nobody else had thought to check.
 - Jammie's Delve skip still stands. It hasn't been changed.
 
-Ginger and Jammie are out in front. There's still time.
+
 
 ## This sitting
 

@@ -1,0 +1,74 @@
+# The Biscuits' ideas
+
+Eight Biscuits play eight games side by side (tools/petgamer). Each round, whoever finds the most broken thing puts one idea of their own here: a class, an item or a whole new system. Once a full round goes by with no bugs and no exploits, all eight get one. None of these are planned until the designer picks one.
+
+## Round two: Ginger, the Lodging House
+
+*Won with the free Trader restock and the Old Ridge paying for every Try again.*
+
+**What it is:** a second kind of adventuring, after Recettear and Darkest Dungeon. Strangers lodge in Millbrook, and you kit them out from your stash and send them where you've already been.
+
+**How it works**
+
+1. Tobin builds the Lodging House after the Underways. It has 2 beds, up to 4.
+2. A lodger arrives with a name, one class, a quirk and a want. "Bram, Warrior. Won't go underground on an empty stomach. Wants a proper helmet."
+3. You give them gear from your stash and a meal from Hilde. The gear is theirs while they stay.
+4. You pick a dungeon you've cleared and one of three orders: careful, greedy or brave.
+5. They travel while you clear floors. Nothing happens on a scroll-out, and nothing while you're away.
+6. At two or three points a note arrives: "There's a locked door and I've got a bad feeling." You answer go or leave it. It waits for you, like town business.
+7. They come back with a story, a share of the haul, and sometimes a limp.
+8. About every fifth trip, one gets into real trouble and you go down and fetch them by hand: one packed floor, no Idle, like a Showground act.
+
+**Costs:** beds cost supplies, Planks and Tools. Each lodger costs a meal per trip and gold for repairs. Gear can be damaged, and repairs cost more the higher its level.
+
+**Gives:** modest supplies from older dungeons, their own levels, a keepsake at Fond that only that lodger can find, and at Devoted they teach you one ability from their class that any of your builds can borrow.
+
+**Ties in:** the 500-piece stash finally has a use. Meals, potions and goodwill matter. A Fieldhand lodger can tend the farm, and a Beastmaster looks after your pets. Old dungeons get a reason to exist again.
+
+**So nobody breaks it:** lodger XP comes only from their own trips, never banked. Pay is by floors you clear, capped at one trip each. Lent gear can't be sold or copied. Their haul is always smaller than yours.
+
+**Why they'd play it:** "By hour 8 the game plays itself and new classes arrive finished. This gives me somebody to worry about. I'd remember Bram's helmet long after I'd forgotten 92,000 gold."
+
+### Notes
+
+- **What works:** it uses up the two things every Biscuit has too much of, spare gear and gold. Trips on floors cleared are the clock everything else in town runs on. The notes could go in the mayor's queue, which already waits for you and never counts against you for idling.
+- **The settlers are already here.** They've got names, trades, quirks and opinions, so a lodger should be a settler who fancies a trip, not a third set of townsfolk.
+- **Watch the supplies.** The Old Ridge already brings home older supplies. The Lodging House should bring home things the Ridge doesn't: keepsakes, ingredients, stories, the odd unique.
+- **Borrowing an ability from any class** is the best part and the riskiest. The bar's five slots keep it honest, but it'd need the same bot check a class gets. Start without it.
+- **The rescue has to wait too.** If an idle player comes back to four people in trouble, that's a chore. One at a time, and nobody's ever lost for good.
+- **Smallest version:** one bed, one order, gear and a meal in, a story and a small haul out. If the stories are good, the rest is worth building.
+
+## Round three: Jammie, the Lantern Road
+
+*Won with the job bank: save up finished jobs, slot a brand new class, press Hand in all, and it's level 45 without a fight.*
+
+**What it is:** Slay the Spire, built out of GamerQuest's own classes. A short expedition you play by hand. Your level and gear stay at home. You bring only what you know: the classes you've learned.
+
+**How it works**
+
+1. Tobin builds a Lantern Post on the east road after the Ashen Bastion.
+2. Pick one learned class. You get its first two abilities, a plain weapon and a fixed Health bar.
+3. A map shows branching paths, about 12 stops to a boss. You can see what's ahead and choose your route.
+4. Stops are fights (Showground turns), camps (heal or improve one ability), peddlers (spend lantern oil, found only on the road), strangers (a choice with a catch) and elites (harder, better pick).
+5. After each fight, choose one of three abilities or trinkets, drawn from any class you've learned. You keep five abilities, so taking one can mean dropping one.
+6. Trinkets bend rules: "Bricks bounce", "Your goose counts as a corpse", "Mend also burns".
+7. Health carries between stops. Fall and the road ends.
+
+**Costs and gives:** 2,000 gold of oil to set out. Each class can light each of three lanterns once: a title, a cottage trophy, and at the third a new look or an alternative version of one of that class's abilities. Sideways choices, never stronger ones.
+
+**Ties in:** enemies and bosses come from dungeons you've cleared. A teacher cheers when you finish with their class. A museum wall shows your best route and build.
+
+**Why they'd play it:** "After 28 hours, most of my playing was pressing Idle and reading the total. Here every few turns is a decision. Ten classes stop being a bench and become a deck, and learning an eleventh changes what can turn up. A Fireball with a Mason's wall is something I'd never set up, but would gladly stumble into."
+
+**So nobody breaks it:** no Idle, Auto or Repeat. Your own gear, levels, talents, potions and pets don't come. Nothing you could sell or farm comes home. Each reward pays once, to the class you set out with. The map and the offers are fixed when you pay and saved after every choice, so quitting can't reroll them. Each ability can be improved once, and anything that gives back a turn or its mana works once a turn. "I'd still hand it to Digestive first."
+
+**Start small:** one lantern, one map length, the ten or so classes people reach most, and about twenty trinkets.
+
+### Notes
+
+- **What works:** it answers something the whole table keeps saying, that a new class turns up finished and never gets played by hand. Here you play it with nothing else to lean on. More classes means more to draw from, which makes all 24 worth learning.
+- **Most of it exists.** The Showground has hand-played fights on one screen with no Idle. The 24 classes have over a hundred abilities, and boons already offer a pick of a few. New work: the map, the trinkets and saving partway.
+- **It shares a job with the Showground,** the other thing you play by hand. It could be a third tab there, or the road could be how you get to the Showground's bosses. Two separate places for hand play would be one too many.
+- **Balance is easier than it looks.** Everybody starts level, with no gear, so there's one difficulty to tune. Engines are the worry, since a class that makes mana carries any deck.
+- **2,000 gold is nothing** to somebody sitting on 250,000. A price that goes up with each lantern would do more about that.
+- **Smallest version:** eight stops in a row with no branches, the first ten classes, ten trinkets, one boss. If picking one of three is fun, build the map.

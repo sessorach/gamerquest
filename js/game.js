@@ -494,7 +494,7 @@ export function cashIn(i) {
   const s = G.save, c = s.claims[i], bits = [];
   s.claims.splice(i, 1);
   if (c.reward.gold) { s.gold += c.reward.gold; bits.push(`${c.reward.gold} gold`); }
-  const ups = c.reward.xp ? addXp(s, c.reward.xp) : [];
+  const ups = c.reward.xp ? addXp(s, c.reward.xp, c.by) : [];
   if (c.reward.xp) bits.push(`${c.reward.xp} XP`);
   G.stats = computeStats(s); writeSave(s);
   return [`${c.name}: ${bits.join(', ')}.`, ...ups.map(u => u[0])].join(' ');
@@ -504,7 +504,9 @@ export function cashIn(i) {
 export function cashAll() {
   const s = G.save, cs = s.claims || [], sum = k => cs.reduce((a, c) => a + (c.reward[k] || 0), 0), gold = sum('gold'), xp = sum('xp');
   s.claims = []; s.gold += gold;
-  const ups = xp ? addXp(s, xp) : [];
+  const sets = new Map(); // one lump of XP for each set of classes that did the work
+  for (const c of cs) if (c.reward.xp) { const by = c.by || s.active, k = by.join(); sets.set(k, { by, xp: (sets.get(k)?.xp || 0) + c.reward.xp }); }
+  const all = [...sets.values()].flatMap(x => addXp(s, x.xp, x.by)), key = u => u[0].replace(/\d+!$/, ''), ups = all.filter((u, i) => !all.slice(i + 1).some(v => key(v) === key(u)));
   G.stats = computeStats(s); writeSave(s);
   return { n: cs.length, paid: [gold && `${gold.toLocaleString('en')} gold`, xp && `${xp.toLocaleString('en')} XP`].filter(Boolean).join(' and '), ups: ups.map(u => u[0]) };
 }
@@ -906,7 +908,7 @@ export function wait() { return endTurn(); }
 // the objective's only if you get home.
 function claim(rw, label, objective = false) {
   const r = R();
-  r.claims.push({ name: label, reward: { ...rw }, dungeon: r.dungeonId, objective });
+  r.claims.push({ name: label, reward: { ...rw }, dungeon: r.dungeonId, objective, by: [...G.save.active] });
   const msg = `${label} done. ${handInLine(null, objective && !r.over)}`;
   r.questLog.push(msg);
   log(msg, 'big');
@@ -1339,12 +1341,13 @@ export function kill(m) {
 // XP is always a whole number. A split that doesn't divide evenly gives the
 // leftover points to the classes in the first slots.
 const boosted = xp => Math.round(xp * (1 + (G.stats?.tal?.xp || 0) + (G.stats?.xpFind || 0)));
-function addXp(s, xp) {
+// 'by' is who earned it: the classes you've got on, or for a finished job the ones you had on when you finished it.
+function addXp(s, xp, by = s.active) {
   xp = boosted(xp);
-  const ups = [], n = Math.max(1, s.active.length), share = Math.floor(xp / n), extra = xp - share * n;
-  for (const id of classList(s)) {
+  const ups = [], n = Math.max(1, by.length), share = Math.floor(xp / n), extra = xp - share * n;
+  for (const id of ['adventurer', ...by]) {
     const old = classLevel(s, id);
-    if (id !== 'adventurer') s.xp[id] = (s.xp[id] || 0) + share + (s.active.indexOf(id) < extra ? 1 : 0);
+    if (id !== 'adventurer') s.xp[id] = (s.xp[id] || 0) + share + (by.indexOf(id) < extra ? 1 : 0);
     const now = id === 'adventurer' ? levelFor((s.totalXp || 0) + xp) : classLevel(s, id);
     if (now > old) {
       ups.push([`${D.classes[id].name} reaches level ${now}!`, `${D.classes[id].name} ${now}!`]);
@@ -1352,7 +1355,7 @@ function addXp(s, xp) {
     }
   }
   // The Training Yard: classes on the bench learn a share of it too.
-  const bench = townEffects(s).benchXp, benched = (s.unlocked || []).filter(id => id !== 'adventurer' && !s.active.includes(id));
+  const bench = townEffects(s).benchXp, benched = (s.unlocked || []).filter(id => id !== 'adventurer' && !by.includes(id));
   if (bench && benched.length) {
     s.benchCarry = (s.benchCarry || 0) + xp * bench;
     const give = Math.floor(s.benchCarry);

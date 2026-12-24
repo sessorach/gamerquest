@@ -316,3 +316,10 @@ Extensions of being mayor. Not to start until the ridge and mayor systems settle
 - **"Save mana for this one"** as a setting on one ability. Auto does it by itself now, so see if anybody still asks.
 - **Buttress, the old way:** for 5 turns, a hit only knocked down half as much of your Guard. It worked, but you couldn't see it. Would suit a unique shield.
 - **White Stag Bow:** Biscuit thinks it's absurd (level 102, off a deep floor). The bots say it's as good as a rare. Look again if a person says so.
+
+## From the Biscuits (2026-12-24)
+
+Winners of each round's competition get an idea in [BISCUIT_IDEAS.md](BISCUIT_IDEAS.md), in full and with notes:
+
+- **The Lodging House** (Ginger): kit out strangers from your stash and send them down old dungeons, after Recettear and Darkest Dungeon.
+- **The Lantern Road** (Jammie): Slay the Spire with the classes you've learned, played by hand.

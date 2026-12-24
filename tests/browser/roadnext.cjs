@@ -12,9 +12,12 @@ const ok = (n, c, x = '') => console.log(`${c ? 'ok' : 'FAIL'} ${n}${c ? '' : ' 
   t = await next("s.buildings = [{ uid: 1, id: 'sawmill', x: 1, y: 18, dir: 1 }]; s.supplies = { ore: 20, scrap: 10 };"); ok('then a Smelter, once you can afford it', /You need a Smelter to make Ingots, and you can afford one/.test(t), t);
   t = await next("s.buildings.push({ uid: 2, id: 'smelter', x: 3, y: 18, dir: 1 });"); ok('then a Toolworks', /You need a Toolworks to make Tools/.test(t), t);
   t = await next("s.buildings.push({ uid: 3, id: 'toolworks', x: 5, y: 18, dir: 1 });"); ok('then the farm tools', /Farm tools from Tobin/.test(t), t);
-  t = await next("s.upgrades.push('hoe'); s.supplies = { planks: 12, tools: 4 };"); ok('then a Handcart', /Put a Handcart next to them/.test(t), t);
+  t = await next("s.upgrades.push('hoe'); s.supplies = { planks: 12, tools: 4 };"); ok('then a Handcart', /A Handcart next to them loads them.*you can afford one/.test(t), t); t = await next("s.supplies = { planks: 2 };"); ok('or what to save for one', /Save 12 Planks and 4 Tools for it/.test(t), t);
   t = await next("s.buildings.push({ uid: 4, id: 'handcart', x: 4, y: 19 }); s.supplies = { cinderstone: 300 };"); const n = +(t.match(/about (\d+) more Timber, from the Briarwood/) || [])[1]; ok('then the Timber, for all of it', n >= 168 && n <= 190, t);
-  t = await next("s.claims = Array(30).fill({ xp: 5, gold: 5, name: 'Job' }); s.upgrades.push('board');"); ok('and odd jobs don\'t push it off the end', /Siege ladders/.test(t), t);
+  t = await next("s.buildings[0].out = { planks: 12 }; s.buildings[0].in = { timber: 12 };"); ok('a full Sawmill comes before more Timber', /Your Sawmill's full, so it's stopped.*build a Storehouse/.test(t), t);
+  t = await next("s.buildings[0].out = {}; s.supplies = { cinderstone: 300, timber: 400, ore: 200 };"); ok('with everything in hand, it says to clear some floors', /Clear some floors and it'll get made/.test(t), t);
+  t = await next("for (const d of ['bastion', 'fen', 'spire']) s.clears[d] = 1; s.upgrades.push('waybastion', 'wayfen', 'wayspire'); s.buildings.push({ uid: 7, id: 'glassblower', x: 7, y: 18, dir: 1 }); s.supplies = { stormglass: 900, bricks: 45 };"); ok('Herbs come from your plots', /more Herbs, from /.test(t), t);
+  t = await next("for (const d of ['bastion', 'fen', 'spire']) delete s.clears[d]; s.upgrades = s.upgrades.filter(u => !/^way/.test(u)); s.buildings.pop(); s.supplies = { cinderstone: 300, timber: 400, ore: 200 };"); t = await next("s.claims = Array(30).fill({ xp: 5, gold: 5, name: 'Job' }); s.upgrades.push('board');"); ok('and odd jobs don\'t push it off the end', /Siege ladders/.test(t), t);
   t = await next("s.upgrades.push('waybastion');"); ok('once it\'s built, it\'s on to the Bastion', /clear The Ashen Bastion/.test(t) || !/Siege ladders/.test(t), t);
   console.log('ERRORS', JSON.stringify(errs)); await b.close();
 })();

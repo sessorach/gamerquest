@@ -109,15 +109,21 @@ export const autoKeep = (s, k) => Math.max(D.buildings.supplies[k]?.dungeon ? F(
 // A workshop making something that same road wants, and that you're still short of, can have all it needs (o):
 // holding back 400 Relics from the Restorer only keeps you from the 40 restored ones you also have to bring.
 // It counts all the way down: if the road wants Fittings, a Smelter making the Ingots for them is part of it too.
-export function roadPart(s, o) {
-  const r = nextRoad(s); if (!r || !defOf(o?.id)?.converts) return false;
-  const short = (k, n) => Math.max(0, n - have(s, k)), need = {}, shops = (s.buildings || []).map(b => defOf(b.id).converts).filter(Boolean);
+// Back from that comes 'use', everything the road still takes: a Toolworks can't have the Ingots its Fittings need.
+function roadUse(s) {
+  const r = nextRoad(s), need = {}, use = {}; if (!r) return { need, use };
+  const short = (k, n) => Math.max(0, n - have(s, k)), shops = (s.buildings || []).map(b => defOf(b.id).converts).filter(Boolean);
   const want = (k, n, deep) => { if (n <= (need[k] || 0)) return; need[k] = n;
-    const c = deep < 5 && shops.find(c => c.out[k]); if (c) for (const [j, m] of Object.entries(c.in)) want(j, short(j, (r.cost[j] || 0) + Math.ceil(n / c.out[k]) * m), deep + 1); };
+    const c = deep < 5 && shops.find(c => c.out[k]); if (c) for (const [j, m] of Object.entries(c.in)) { const all = (r.cost[j] || 0) + Math.ceil(n / c.out[k]) * m; use[j] = Math.max(use[j] || 0, all); want(j, short(j, all), deep + 1); } };
   for (const [k, n] of Object.entries(r.cost)) if (k !== 'gold') want(k, short(k, n), 0);
+  return { need, use };
+}
+export function roadPart(s, o) {
+  if (!defOf(o?.id)?.converts) return false;
+  const { need } = roadUse(s);
   return Object.keys(defOf(o.id).converts.out).some(k => (need[k] || 0) > (o.out?.[k] || 0));
 }
-export const keepOf = (s, b, k, o = null) => { const v = b.keep?.[k]; return v == null ? (roadPart(s, o) ? 0 : autoKeep(s, k)) : v === 'none' ? Infinity : v; };
+export const keepOf = (s, b, k, o = null) => { const v = b.keep?.[k]; return v == null ? (roadPart(s, o) ? 0 : Math.max(autoKeep(s, k), o && roadUse(s).use[k] || 0)) : v === 'none' ? Infinity : v; };
 export function setKeep(b, k, v) { if (v === 'auto') { if (b.keep) delete b.keep[k]; } else (b.keep ||= {})[k] = v === 'none' ? v : +v; }
 // The workshops a cart can load, and everything they use.
 // A workshop that's waiting only because its Handcart is leaving you what it needs: what for. Otherwise null.
@@ -125,7 +131,7 @@ export function heldBack(s, o) {
   const cart = (s.buildings || []).find(b => defOf(b.id).cart && cartShops(s, b).includes(o)), need = Object.entries(workshopState(s, o).need); if (!cart || !need.length) return null;
   if (!need.every(([k, n]) => have(s, k) >= n)) return null;
   const ks = need.filter(([k, n]) => have(s, k) - keepOf(s, cart, k, o) < n).map(([k]) => k); if (!ks.length) return null;
-  const r = nextRoad(s), names = ks => ks.map(k => itemName(k, 2)).join(' and '), road = ks.filter(k => cart.keep?.[k] == null && r?.cost[k] > 0);
+  const r = nextRoad(s), names = ks => ks.map(k => itemName(k, 2)).join(' and '), road = ks.filter(k => cart.keep?.[k] == null && (r?.cost[k] > 0 || roadUse(s).use[k] > 0));
   return road.length ? `saving ${names(road)} for the ${r.name}` : `leaving you your ${names(ks)}`;
 }
 export const cartShops = (s, b) => neighbours(s, b).filter(o => defOf(o.id).converts);

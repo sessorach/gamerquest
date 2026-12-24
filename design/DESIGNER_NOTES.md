@@ -3815,3 +3815,12 @@ He loves the goose. The other two he didn't miss when he swapped them out.
 - **Shortbread's build with no abilities is fine.** Same save, five runs each: floor 188 with everything, 179 with ordinary rares in place of the thorns pieces, 169 with no abilities, 160 with neither. Abilities are worth about ten levels, thorns about five.
 - **Open: the Delve goes round the Bastion.** One press at level 59 is about four levels, 10,000 gold and gear up to level 70, with only Cinderdeep cleared. By the hour it pays what a dungeon does, so it isn't fast, but nothing else you could do at that point gives gear that far ahead. It might want to open after the Bastion.
 
+## Eight fresh games, third sitting (2026-12-24)
+
+- **The Siege ladders are a job now, not a wall.** All eight got past them, seven of them this sitting and in 1 to 3.4 hours, and everybody said the Next: line took them there. They finished at 10 to 30 hours, with seven to ten dungeons cleared.
+- **Jobs pay whoever did them.** XP went to whichever classes were on when you handed in, so 16 saved jobs took a new class from 1 to 45. Each job remembers your classes from when you finished it. Quest rewards still go to whoever's on, since each one only pays once. A new class still learns fast on one Idle press at your own level, and that stays: catching up quickly is the point, as long as the class goes along.
+- **The road's Ingots are spoken for.** Shortbread took their Toolworks down because it was eating what the Fitter needed. A Handcart on Auto counts everything the next road still takes, all the way down, and keeps it from workshops that aren't part of that.
+- **The Next: line** says when a workshop's stopped because it's full (two Biscuits were sent for more Timber with a full Sawmill), when to save for a Handcart, and where farm goods like Herbs come from.
+- **Left alone:** the Ashen Bastion going ten for ten on a first visit. They'd been stuck so long that they were well over its level, and the bots say it's a coin toss for most builds at the bottom of its range. See how it goes for somebody who gets there on time. The Esotericist's quest wants no ability twice in a row, so Idle doesn't finish it, and Digestive liked that.
+- **Still piling up:** gold (60,000 to 410,000), finished jobs, spare gear, unspent talent points, and Guild Hall teachers arriving three at a time.
+

@@ -186,6 +186,8 @@ full blow-by-blow is in the git history).
   - **Sell all leaves a quest's weapon alone,** along with whatever you put down to hold it.
   - **The Next: line plans the road for you.** All eight got stuck at the Siege ladders with an empty Sawmill, so once you're waiting on a road it names the next workshop to build, then the Handcart that keeps them loaded, then how much more Timber it'll take.
   - **Leaving before you've cleared a floor isn't a trip home** any more. It used to restock the Trader for free. Her crates come in by the floor now, four for each one you clear.
+  - **A finished job pays the classes that did it.** You could save up jobs, put a brand new class on and hand them all in, and it was level 45 without a fight.
+  - **Workshops share better.** A Handcart keeps the Ingots for whatever your next road needs, so the Toolworks can't take the Fitter's. The Next: line also says when a workshop's full, and when to save for a Handcart.
   - **The Old Ridge pays for a repeat** once you've cleared another dungeon floor, not every time you press Try again.
   - **Thornwick Grove and the Underways are tougher.** Idle was clearing them ten times out of ten from the bottom of their level range.
   - **Jobs you find inside a dungeon** have their proper names on the job board, and say what they really pay.

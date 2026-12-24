@@ -27,6 +27,7 @@ const run = (n, items) => ({ dungeon: { name: n }, bag: Array(items).fill({}), k
 { const s = sv.newSave(), ks = Object.keys(D.dungeons); s.clears = Object.fromEntries(ks.slice(0, ks.indexOf('bastion') + 1).map(k => [k, 1])); s.upgrades = ['hoe', 'waybastion'];
   const mk = (uid, id, x) => ({ uid, id, x, y: 20, dir: 1, in: {}, out: {}, prog: 0 }); s.buildings = [mk(1, 'handcart', 5), mk(2, 'smelter', 6), mk(3, 'fitter', 8), mk(4, 'toolworks', 10)]; s.supplies = { steel: 400, ore: 60, timber: 60 };
   const [c, sm, fi, tw] = s.buildings, part = o => fx.roadPart(s, o), cost = fx.nextRoad(s).cost; ok(cost.fittings > 0 && part(fi) && part(sm) && !part(tw), 'the Fitter and the Smelter behind it are part of the road, the Toolworks is not');
+  s.supplies.ingots = 5; ok(fx.keepOf(s, c, 'ingots', tw) >= 18 && fx.keepOf(s, c, 'ingots', fi) === 0, 'and the Ingots go to the Fitter, not the Toolworks'); s.supplies.ingots = 0;
   ok(fx.keepOf(s, c, 'ore', sm) === 0, 'so the Smelter gets the last of the Ore'); s.supplies.ingots = 100; ok(!part(sm) && part(fi), 'until there are Ingots enough'); s.supplies.ingots = 0; s.supplies.fittings = cost.fittings; ok(!part(sm) && !part(fi), 'or Fittings enough'); }
 // A workshop the cart is saving things from isn't out of them.
 { const s = sv.newSave(), ks = Object.keys(D.dungeons); s.clears = Object.fromEntries(ks.slice(0, ks.indexOf('frostfang') + 1).map(k => [k, 1])); s.upgrades = ['hoe', ...ks.map(k => D.dungeons[k].way).filter(w => w && w !== 'wayvault' && w !== 'waygate')];
