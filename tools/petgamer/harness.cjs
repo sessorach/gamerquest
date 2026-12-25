@@ -365,7 +365,7 @@ if (a0 !== 'serve') {
     clock.falls = (clock.falls || 0) + await p.evaluate(() => { const n = (PT.ends || []).filter(k => k === 'death').length; PT.ends = []; return n; }).catch(() => 0);
     ranIdle ||= /(^|;)\s*idle\b/.test(c);
     const secs = await p.evaluate(() => { const v = PT.secs || 0; PT.secs = 0; return v; }).catch(() => 0), trips = f ? f.trips : tripsSeen; // plus time in town after each run
-    clock.minutes += secs / 60 + (tripsSeen === null ? 0 : (trips - tripsSeen) * (ranIdle ? 0.1 : 1)); if (trips !== tripsSeen) { tripsSeen = trips; ranIdle = false; } fs.writeFileSync(clockFile, JSON.stringify({ minutes: Math.round(clock.minutes * 10) / 10, falls: clock.falls || 0, slept: clock.slept || 0 }) + '\n'); mark(f, clock.falls || 0);
+    clock.minutes += secs / 60 + (tripsSeen === null ? 0 : (trips - tripsSeen) * (ranIdle ? 0.1 : 1)) + (evening && f && !f.in ? 1 / 3 : 0); /* playing in evenings, reading and shopping count too: 20 seconds a call in town */ if (trips !== tripsSeen) { tripsSeen = trips; ranIdle = false; } fs.writeFileSync(clockFile, JSON.stringify({ minutes: Math.round(clock.minutes * 10) / 10, falls: clock.falls || 0, slept: clock.slept || 0 }) + '\n'); mark(f, clock.falls || 0);
     // Where things stood after every call, for seeing what piles up and how long the waits are (paths.py reads it).
     if (f) fs.appendFileSync(path.join(HOME, 'timeline.jsonl'), JSON.stringify({ h: Math.round(clock.minutes / 0.6) / 100, runs: f.trips, falls: clock.falls || 0, lv: +f.lv || +lastLv || 1, gold: f.gold, stash: f.stash, at: f.in ? f.dungeon : 'town', sup: f.sup }) + '\n');
     if (talk && n - skimmed >= 10) { const l = skim(3, 220); if (l) t += '\n' + l; }

@@ -15,6 +15,7 @@ String actions together with ; when you know what's next. If one fails, the rest
 - `go <name>`: in town or in a building, walk to a place, a person or a thing and use it.
 - `enter <dungeon>`: set out for a dungeon.
 - `fight`: play the floor you're on. `key Enter` takes the stairs or the way home.
+- `map`: the floor as you've found it, with who's near. You can also take your own turns: `step <direction>`, `use <ability>`, and `how fight` for the rest.
 - `items`: what you've got equipped and what you've found. `wear <item name>` equips something.
 - `how <thing>`: the commands for something you've just come across in the game, like `how build`.
 
