@@ -8,7 +8,7 @@ Use only this command: `PLAY "action; action; action"`. Don't read or change any
 
 ## Playing
 
-String actions together with ; when you know what's next. If one fails, the rest are skipped and you're told why.
+String actions together with ; when you know what's next. If one fails, the rest are skipped and you're told why. It's calls you'll run out of, not actions, so make each one count: once you're comfortable somewhere, several floors in one call is fine.
 
 - `look`: the screen. `more`: the rest of a long panel.
 - `press <number or button text>`, `type <text>`, `choose <number> <option>`, `key <Key>` (`key Escape` closes a panel or leaves a building).
