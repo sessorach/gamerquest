@@ -16,6 +16,7 @@ String actions together with ; when you know what's next. If one fails, the rest
 - `enter <dungeon>`: set out for a dungeon.
 - `fight`: play the floor you're on. `key Enter` takes the stairs or the way home.
 - `map`: the floor as you've found it, with who's near. You can also take your own turns: `step <direction>`, `use <ability>`, and `how fight` for the rest.
+- `idle`: once you've unlocked Idle in the game, this sets out or carries on with it and shows you when the run's over. Use this one, because pressing the game's own button only shows you a second or two of it.
 - `items`: what you've got equipped and what you've found. `wear <item name>` equips something.
 - `how <thing>`: the commands for something you've just come across in the game, like `how build`.
 
