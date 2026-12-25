@@ -199,6 +199,17 @@ if (a0 !== 'serve') {
       }
       return out.join(' | ');
     }
+    // How it's going, 1 to 3, with when: 'excited 2 <why>', 'annoyed 3 <why>'. moods.jsonl keeps them in order, for the whole playthrough.
+    if (verb === 'excited' || verb === 'annoyed') { const m = /^([1-3])\s+(.{3,})/s.exec(arg); if (!m) return `!Say how much, 1 to 3, and why: ${verb} 2 <what it is>`; const f = await facts(); said++;
+      fs.appendFileSync(path.join(HOME, 'moods.jsonl'), JSON.stringify({ mood: verb, n: +m[1], h: Math.round(clock.minutes / 6) / 10, lv: +(f?.lv || lastLv) || 1, runs: f?.trips || 0, at: f?.in ? f.dungeon : 'town', call: n, why: m[2] }) + '\n');
+      fs.appendFileSync(remarks, `- ${verb.toUpperCase()} ${m[1]} (call ${n}, level ${f?.lv || lastLv}, ${(clock.minutes / 60).toFixed(1)} h) ${m[2]}\n`); return 'Noted.'; }
+    // How to do things through this tool, for somebody who's only just met them in the game.
+    if (verb === 'how') { const T = { 'build|field|farm|lot|plot|workshop': 'build <building> puts one on the first free spot, and build <building> next to <building> goes beside another. move <building> next to <building> and takedown <building> do what they say. build <building> in front of <building> also turns that one to face it, and face <building> to <building or up/right/down/left> turns one.',
+      'fish|pond': 'Walk up to the water with go, cast from the panel, then fish 3 sits there for 3 catches (6 at most).', 'idle|auto|repeat': "Once the game's given you Idle, idle plays the whole run by itself with the settings in the Menu.",
+      'floor|hand|turn|fight|map|step': 'fight plays this floor for you by hand. To take the turns yourself: map shows the floor, walk on heads somewhere new, walk 12,30 goes to a spot, and step <direction>, use <ability> at 12,30, shoot and rest take one turn.',
+      'ring|arena|show|boss': 'One turn at a time: step <direction> moves or hits, use <ability> or use <ability> at 5,3, shoot, rest, and leave walks out.', 'lesson|practical|puzzle': 'step <direction>, use <ability> at 5,3, shoot, rest, undo, restart and leave.',
+      'ridge|tower|defen': 'Press things as usual. wait watches a fight to the end.', 'tame|pet|animal': 'On map, PAW PRINT marks something you could tame.', 'delve|well': 'enter delve goes down, and enter delve 41 starts from floor 41 if your ladder reaches.' };
+      const l = arg && Object.entries(T).filter(([k]) => new RegExp(k, 'i').test(arg)).map(([, v]) => v); return l?.length ? l.join(' ') : 'Say what you want to do, like: how build. If nothing comes up, it works with go and press.'; }
     if (verb === 'remember') { fs.appendFileSync(notebook, `- ${arg}\n`); return 'Written in your notebook.'; }
     if (verb === 'notes') { // what he knows from every game, unless this one was started without memories, then this game's notebook
       const all = !fresh && fs.existsSync(book) && fs.readFileSync(book, 'utf8').split('<!-- he reads from here -->')[1]?.split('<!-- to here -->')[0].trim(), own = fs.existsSync(notebook) && fs.readFileSync(notebook, 'utf8').trim();
@@ -287,7 +298,7 @@ if (a0 !== 'serve') {
       await p.keyboard.press('Shift'); await p.evaluate(() => dispatchEvent(new Event('resize')));
       await p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {}); return why;
     }
-    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, journal, notes, fight, idle. In the Showground\'s ring or the Practical: step, use, shoot, rest, leave, and undo or restart in the Practical.';
+    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, journal, notes, excited, annoyed, how, fight, idle. In the Showground\'s ring or the Practical: step, use, shoot, rest, leave, and undo or restart in the Practical.';
   }
 
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
@@ -321,9 +332,9 @@ if (a0 !== 'serve') {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
     n++; let halted = false, did = 0; const notes = []; let t;
     try {
-      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|map|walk|step|use|shoot|rest|leave|undo|restart|huddle|broken|fish)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|map|walk|step|use|shoot|rest|leave|undo|restart|huddle|broken|fish|excited|annoyed|how)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
         if (++did > 16) { notes.push('(Only the first 16 actions in a call are played. The rest were skipped, so send them again.)'); break; }
-        if (halted && !/^(say|broken|huddle (?!wait$)\S)/.test(a)) continue; // a remark is kept even when the actions around it are skipped
+        if (halted && !/^(say|broken|excited|annoyed|remember|huddle (?!wait$)\S)/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;
         if (f && !f.in) await p.evaluate(async () => { if (!GQ.G.save) return; PT.away ||= await import('./js/away.js'); PT.awayMark = PT.away.markAway(GQ.G.save); });
         const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out|Climb down/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons, #modal .place.delve')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));
