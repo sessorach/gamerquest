@@ -210,6 +210,10 @@ if (a0 !== 'serve') {
       'ring|arena|show|boss': 'One turn at a time: step <direction> moves or hits, use <ability> or use <ability> at 5,3, shoot, rest, and leave walks out.', 'lesson|practical|puzzle': 'step <direction>, use <ability> at 5,3, shoot, rest, undo, restart and leave.',
       'ridge|tower|defen': 'Press things as usual. wait watches a fight to the end.', 'tame|pet|animal': 'On map, PAW PRINT marks something you could tame.', 'delve|well': 'enter delve goes down, and enter delve 41 starts from floor 41 if your ladder reaches.' };
       const l = arg && Object.entries(T).filter(([k]) => new RegExp(k, 'i').test(arg)).map(([, v]) => v); return l?.length ? l.join(' ') : 'Say what you want to do, like: how build. If nothing comes up, it works with go and press.'; }
+    // The end of an evening: what he'd still remember tomorrow replaces the notebook, and the old one's kept in nights/.
+    if (verb === 'bed') { const words = arg.split(/\s+/).filter(Boolean).length; if (words < 30) return '!Say what you\'d still remember tomorrow, in one go: bed <up to 150 words>'; if (words > 170) return `!That's ${words} words. You wouldn't remember that much. Keep it under 150.`;
+      const dir = path.join(HOME, 'nights'); fs.mkdirSync(dir, { recursive: true }); const night = fs.readdirSync(dir).length + 1; fs.writeFileSync(path.join(dir, `${night}.md`), fs.existsSync(notebook) ? fs.readFileSync(notebook, 'utf8') : '');
+      fs.writeFileSync(notebook, `(What I remember from last time, about ${(clock.minutes / 60).toFixed(1)} hours in.)\n\n${arg}\n`); clock.slept = clock.minutes; fs.writeFileSync(clockFile, JSON.stringify(clock)); return 'Good night. Stop here and write your report.'; }
     if (verb === 'remember') { fs.appendFileSync(notebook, `- ${arg}\n`); return 'Written in your notebook.'; }
     if (verb === 'notes') { // what he knows from every game, unless this one was started without memories, then this game's notebook
       const all = !fresh && fs.existsSync(book) && fs.readFileSync(book, 'utf8').split('<!-- he reads from here -->')[1]?.split('<!-- to here -->')[0].trim(), own = fs.existsSync(notebook) && fs.readFileSync(notebook, 'utf8').trim();
@@ -311,6 +315,7 @@ if (a0 !== 'serve') {
   const HOME = path.dirname(saveFile), notebook = path.join(HOME, 'NOTEBOOK.md'), book = path.join(__dirname, 'BISCUIT.md'), fresh = fs.existsSync(path.join(HOME, 'FRESH')),
     // Which game and session this is, for his journal: finished games are filed by number, and every session has its prompt.
     count = d => fs.existsSync(d) ? fs.readdirSync(d).length : 0, label = process.env.LABEL || `Game ${fs.readdirSync(path.join(__dirname, 'playthroughs')).filter(d => /^\d+$/.test(d)).length + 1}, session ${Math.max(1, count(path.join(HOME, 'prompts')))}`, clockFile = path.join(HOME, 'playtime.json'), clock = fs.existsSync(clockFile) ? JSON.parse(fs.readFileSync(clockFile, 'utf8')) : { minutes: 0 };
+  const evening = +process.env.EVENING || 0; // hours of game before bed, for a playthrough spread over a week
   let tripsSeen = null, ranIdle = false;
   // Firsts, for comparing one playthrough with another: each dungeon cleared, upgrade bought, class unlocked and tenth level, with when.
   const mileFile = path.join(path.dirname(saveFile), 'milestones.json'), miles = fs.existsSync(mileFile) ? JSON.parse(fs.readFileSync(mileFile, 'utf8')) : [], hit = new Set(miles.map(m => m.what));
@@ -332,9 +337,9 @@ if (a0 !== 'serve') {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
     n++; let halted = false, did = 0; const notes = []; let t;
     try {
-      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|map|walk|step|use|shoot|rest|leave|undo|restart|huddle|broken|fish|excited|annoyed|how)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|map|walk|step|use|shoot|rest|leave|undo|restart|huddle|broken|fish|excited|annoyed|how|bed)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
         if (++did > 16) { notes.push('(Only the first 16 actions in a call are played. The rest were skipped, so send them again.)'); break; }
-        if (halted && !/^(say|broken|excited|annoyed|remember|huddle (?!wait$)\S)/.test(a)) continue; // a remark is kept even when the actions around it are skipped
+        if (halted && !/^(say|broken|excited|annoyed|remember|bed|huddle (?!wait$)\S)/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;
         if (f && !f.in) await p.evaluate(async () => { if (!GQ.G.save) return; PT.away ||= await import('./js/away.js'); PT.awayMark = PT.away.markAway(GQ.G.save); });
         const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out|Climb down/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons, #modal .place.delve')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));
@@ -360,10 +365,11 @@ if (a0 !== 'serve') {
     clock.falls = (clock.falls || 0) + await p.evaluate(() => { const n = (PT.ends || []).filter(k => k === 'death').length; PT.ends = []; return n; }).catch(() => 0);
     ranIdle ||= /(^|;)\s*idle\b/.test(c);
     const secs = await p.evaluate(() => { const v = PT.secs || 0; PT.secs = 0; return v; }).catch(() => 0), trips = f ? f.trips : tripsSeen; // plus time in town after each run
-    clock.minutes += secs / 60 + (tripsSeen === null ? 0 : (trips - tripsSeen) * (ranIdle ? 0.1 : 1)); if (trips !== tripsSeen) { tripsSeen = trips; ranIdle = false; } fs.writeFileSync(clockFile, JSON.stringify({ minutes: Math.round(clock.minutes * 10) / 10, falls: clock.falls || 0 }) + '\n'); mark(f, clock.falls || 0);
+    clock.minutes += secs / 60 + (tripsSeen === null ? 0 : (trips - tripsSeen) * (ranIdle ? 0.1 : 1)); if (trips !== tripsSeen) { tripsSeen = trips; ranIdle = false; } fs.writeFileSync(clockFile, JSON.stringify({ minutes: Math.round(clock.minutes * 10) / 10, falls: clock.falls || 0, slept: clock.slept || 0 }) + '\n'); mark(f, clock.falls || 0);
     // Where things stood after every call, for seeing what piles up and how long the waits are (paths.py reads it).
     if (f) fs.appendFileSync(path.join(HOME, 'timeline.jsonl'), JSON.stringify({ h: Math.round(clock.minutes / 0.6) / 100, runs: f.trips, falls: clock.falls || 0, lv: +f.lv || +lastLv || 1, gold: f.gold, stash: f.stash, at: f.in ? f.dungeon : 'town', sup: f.sup }) + '\n');
     if (talk && n - skimmed >= 10) { const l = skim(3, 220); if (l) t += '\n' + l; }
+    if (evening && clock.minutes - (clock.slept || 0) >= evening * 60) t += `\nIt's getting late: you've been at it about ${((clock.minutes - (clock.slept || 0)) / 60).toFixed(1)} hours tonight. Find somewhere sensible to stop, then go to bed.`;
     t = `Call ${n} of ${cap}${f ? `, run ${Math.min(runCap, f.trips - trips0 + (f.in ? 1 : 0))} of ${runCap}, about ${(clock.minutes / 60).toFixed(1)} hours played` : ''}\n${t}`;
     save(`\n>>> ${c}\n${t}${errs.length ? '\nPAGE ERRORS ' + errs.splice(0).join(' ; ') : ''}`); res.end(t + '\n');
   }); }); }).listen(port, '127.0.0.1', () => console.log('ready'));

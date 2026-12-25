@@ -35,7 +35,11 @@ Be honest both ways. Don't make up complaints, and don't be polite. If you mark 
 
 ## Before you finish
 
-You've got CALLS calls and up to RUNS dungeon runs this sitting. Don't write anything between calls. With three or four calls to spare, `remember` these, without semicolons. You'll start next time in a new chat with only your save and your notebook:
+You've got CALLS calls and up to RUNS dungeon runs this sitting. Don't write anything between calls. You're playing this in the evenings over a week or so, about three hours of game time a night. How a chat ends depends on which comes first:
+
+**It's getting late.** The game tool tells you. Get to somewhere sensible, then `bed <what you'd still remember tomorrow>`, in under 150 words and without semicolons. That replaces your whole notebook, so write it like somebody who's had a night's sleep and a day at work: the gist of how the game works, roughly what you were up to, and the one or two things that stuck with you. You won't remember prices, numbers or every name, so leave those out. If you've forgotten something next time, work it out from the screen, and mark it if that's annoying.
+
+**You're running out of calls.** That's only a quick break, not bedtime. With three or four to spare, `remember` these, without semicolons:
 
 1. Where I am, and what I was in the middle of.
 2. What I'm doing next.
