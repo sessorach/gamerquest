@@ -22,7 +22,7 @@
   "stag": {"name": "Antlered Stag", "glyph": "d", "color": "#b08858", "hp": 12, "damage": [3.5, 6], "xp": 8},
   "sapsprite": {"name": "Sap Sprite", "glyph": "f", "color": "#c8e070", "hp": 5, "damage": [2, 4], "xp": 6, "dodge": 0.3, "erratic": 0.3, "range": 4, "shot": "magic"},
   "treant": {"name": "Rotwood Treant", "glyph": "T", "color": "#6a7a40", "hp": 20, "damage": [4, 7], "armor": 2, "xp": 11},
-  "heartrot": {"name": "Heartrot", "glyph": "H", "color": "#8aa050", "hp": 34, "damage": [2.5, 4.5], "armor": 2, "xp": 200, "range": 4, "shot": "magic", "boss": true, "escort": {"id": "crawler", "count": 3}, "summon": {"at": 0.5, "id": "crawler", "count": 3}, "unique": { "id": "heartseed", "chance": 0.3 }},
+  "heartrot": {"name": "Heartrot", "proper": true, "glyph": "H", "color": "#8aa050", "hp": 34, "damage": [2.5, 4.5], "armor": 2, "xp": 200, "range": 4, "shot": "magic", "boss": true, "escort": {"id": "crawler", "count": 3}, "summon": {"at": 0.5, "id": "crawler", "count": 3}, "unique": { "id": "heartseed", "chance": 0.3 }},
   "cutpurse": {"name": "Cutpurse", "glyph": "p", "color": "#a8a070", "hp": 7, "damage": [3, 5], "xp": 6, "dodge": 0.25},
   "sewerrat": {"name": "Sewer Rat", "glyph": "r", "color": "#8a7a60", "hp": 5, "damage": [2, 3.5], "xp": 3, "pack": 3},
   "crossbow": {"name": "Crossbowman", "glyph": "q", "color": "#c0a878", "hp": 7, "damage": [3, 6], "xp": 8, "range": 6},

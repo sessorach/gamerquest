@@ -28,7 +28,27 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | Jobs that ask for a class. "A reason to try Druid on a given dungeon... would get me to" | Second game, session 3 | In the backlog. |
 | Something dangerous at level 100. "I'd keep playing for Hard mode, if it can actually hurt me" | Second game, session 5 | **The Delve is in now** (2026-12-23). It doesn't stop getting harder, so it can. |
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
+| New dungeons go by in one Idle press. "I never saw a single floor of it" | First-time playthrough, 6.8 to 11.9 hours | **Idle stops at each boss the first time now** (2026-12-26). See what he says next time through. |
+| "A bigger shopping list the moment the last one was paid" | First-time playthrough, 9.6 hours. His only annoyed 3 | Paying Tobin in parts, for the same total. See if it's still needed once the bell comes sooner. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
+
+## Somebody who's never played
+
+An empty save and no notes (2026-12-25), 17.1 hours over five evenings, cut off before the last three dungeons. What it adds up to, with the fixes in order, is in
+[playthroughs/newcomer](playthroughs/newcomer). All but the road bills went in on 2026-12-26.
+
+| What he said | Verdict | What came of it |
+|---|---|---|
+| "The whole of Sallow Fen played itself in one Idle press, I never saw a single floor of it." Same for Cinderdeep, the Bastion and the Spire | Fix, done | Idle leaves each dungeon's boss to you the first time. |
+| "The bell is brilliant", at 12 hours, after about 100 runs he'd set out on by hand | Fix, done | He was 27 Heartwood short for eight hours. The Next: line says so now, once the Grove's cleared. |
+| "A bigger shopping list the moment the last one was paid, and about 15 runs I would not even watch" | For the designer | He'd have quit here, at 9.6 hours. |
+| His first raid "has sat on wave 1 of 4 for ages" | Bug, fixed | It froze if you left the Old Ridge during a raid. Now it carries on when you come back. |
+| "Stash is full at 500 of 500 pieces and nothing told me until I looked" | Fix, done | On the Next: line. |
+| The Smith "doesn't say what I get for eight times the price" | Fix, done | The first tab says so. |
+| "Job board lists Cinderdeep as underway but it's locked" | Fix, done | The job says what opens it. |
+| "The Showground is the best thing here, I would happily have done this an hour ago" | Liked | He never went back after 2.1 hours, though. |
+| "The bottom line told me what to do next, which was a nice welcome back" | Liked | What the Next: line is for. |
+| Handing in six jobs is "six separate presses" | Leave | That's what the Captain's stamp is for, and he bought it. |
 
 ## All 24 classes, round three
 
