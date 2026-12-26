@@ -3388,7 +3388,7 @@ at 0.9 hours and run 18, against 3.2 hours and run 46 the first time. Idle came 
 
 ## Late dungeons, and the last boss (2026-12-22)
 
-- **Idle stops at the last boss the first time.** Biscuit asked for it after both games, and the designer said
+- **Idle stops at the last boss the first time.** (Every dungeon's boss since 2026-12-26, see the end.) Biscuit asked for it after both games, and the designer said
   "have it stop at the final boss for the first time". Idle takes the stairs down to the Patron's floor and stops
   there, rested, before anything's awake. F won't start it again in Idle mode. Holding Auto (Mode on On) still
   works. Once the Hollow Gate's been cleared, Idle does the whole thing. (`bossIsYours` in js/auto.js)
@@ -3903,3 +3903,17 @@ Two this time, each in a new chat with their save and notebook.
 - **A blue ring shows where Disengage lands,** in a lesson, while it's ready.
 - **Fieldhand 1 stays.** Jammie ran out of tries but called it fair and fun.
 - **Ranger 3 is still tight on purpose.** See whether the ring's enough before touching it.
+
+## Fixes from somebody who's never played (2026-12-26)
+
+Biscuit's playthrough from an empty save said he'd have quit at 9.6 hours (`tools/petgamer/playthroughs/newcomer`). The designer said to
+apply the fixes and send him through again.
+
+- **Idle leaves every dungeon's boss to you the first time.** It used to be the last dungeon only. Idle had beaten four new dungeons in a row
+  on the first try, and he "never saw a single floor" of one. It plays down to the boss's floor and stops. Clear it once and Idle does the whole
+  thing. The Delve and the Showground aren't affected. (`bossIsYours` in js/auto.js)
+- **The Next: line covers three more things:** the Signal bell once Thornwick Grove's cleared (what it does and what it still takes, same price),
+  a full stash, and the newest act at the Showground until you've had a go at it. The act only gets a spare place, or the first one while you're saving for a road.
+- **A raid carries on** when you walk back to the Old Ridge. It used to freeze.
+- **The Smith's first tab** says an order's always a rare with a bonus you pick, and **a job for a shut dungeon** says what opens it.
+- **On hold: paying for roads in parts.** See if the replay still needs it.

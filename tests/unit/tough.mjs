@@ -1,9 +1,9 @@
-// The late dungeons' 'tough' (Health and damage, never XP), and Idle leaving the last boss to you the first time.
+// The late dungeons' 'tough' (Health and damage, never XP), and Idle leaving each boss to you the first time.
 import fs from 'fs';
 const R = new URL('../../', import.meta.url).pathname; globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 const { D } = await import(R + 'js/data.js'); for (const f of fs.readdirSync(R + 'data')) if (f.endsWith('.json')) D[f.slice(0, -5)] = JSON.parse(fs.readFileSync(R + 'data/' + f));
 (await import(R + 'js/scale.js')).stretchDungeons();
-const g = await import(R + 'js/game.js'), { newSave } = await import(R + 'js/save.js'), { autoChoice } = await import(R + 'js/auto.js'), { G } = g;
+const g = await import(R + 'js/game.js'), { newSave } = await import(R + 'js/save.js'), { autoChoice, bossIsYours } = await import(R + 'js/auto.js'), { G } = g;
 let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'ok' : 'FAIL', m); };
 const fresh = () => { const s = newSave(); s.totalXp = g.xpFor(100); G.save = s; G.stats = g.computeStats(s); return s; };
 const lastFloor = (id, clears = {}) => { const s = fresh(); s.clears = { ...s.clears, ...clears }; g.startRun(id); const r = G.run; while (r.floor < r.dungeon.floors.length - 1) { r.hp = G.stats.maxHp = 9999; r.p = { ...r.stairs }; g.interact(); } return r; };
@@ -21,5 +21,8 @@ ok(r.floor === D.dungeons.gate.floors.length - 1 && r.kills === kills && r.monst
 ok(!autoChoice({}, null, {}, false).stop, 'Auto still helps');
 r.monsters = r.monsters.filter(m => !m.def.boss); ok(autoChoice({}, null, {}, true).stop !== 'boss', "once they're dead, Idle finishes the floor");
 lastFloor('gate', { gate: 1 }); ok(autoChoice({}, null, {}, true).stop !== 'boss', "after the first clear, Idle doesn't stop");
-lastFloor('deepvault'); ok(autoChoice({}, null, {}, true).stop !== 'boss', 'nor for any other boss');
+for (const id of Object.keys(D.dungeons)) { const stops = c => { lastFloor(id, { [id]: c }); return autoChoice({}, null, {}, true).stop === 'boss'; }; ok(stops(0) && !stops(1), `${D.dungeons[id].name}: Idle stops at the boss the first time, and only then`); }
+fresh(); g.startRun('fen'); ok(autoChoice({}, null, {}, true).stop !== 'boss', 'and it plays the floors above by itself');
+r = lastFloor('deepvault'); r.dungeonId = 'delve'; r.delve = { from: 1, plan: [] }; ok(!bossIsYours(), "a boss down the Delve doesn't count");
+delete r.delve; r.dungeonId = 'fen'; r.arena = {}; ok(!bossIsYours(), "nor one at the Showground");
 console.log(bad ? `${bad} FAIL` : 'all ok'); process.exit(bad ? 1 : 0);

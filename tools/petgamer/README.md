@@ -113,7 +113,7 @@ so a change that breaks old saves shows up.
 - By hand, one `fight` plays one floor with Auto's rules, plus the
   abilities on the bar and Health Potions under 40% Health. So he can't say
   how combat feels turn by turn.
-- `idle` is the game's own Idle with Biscuit's own settings (so it stops at the last boss the first time), and refuses
+- `idle` is the game's own Idle with Biscuit's own settings (so it stops at each dungeon's boss the first time), and refuses
   until it's unlocked. Playing by hand really is more work for him, so he has
   a reason to want Idle.
 - `wear`, `build`, `move` and `takedown` are shortcuts past the drag-and-drop screens.
