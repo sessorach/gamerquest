@@ -32,7 +32,11 @@ const { chromium } = require('playwright');
   for (const [i, pad] of [0, 1, 2, 3, 4, 5].map(i => [i, pads[i]])) { await p.evaluate(i => document.querySelector(`[data-rgsel="${i}"]`).click(), i); await p.evaluate(k => document.querySelector(`[data-rgpad="${k}"]`).click(), pad); await p.waitForTimeout(60); }
   ok(await p.evaluate(() => document.querySelectorAll('.rc.pad img').length === 6), 'six towers on pads');
   await p.screenshot({ path: process.env.S + '/ridge_place.png' });
-  await p.evaluate(() => document.querySelector('[data-rggo]').click()); await p.evaluate(() => document.querySelector('[data-rgfast]').click()); ok(await p.evaluate(() => document.querySelector('[data-rgfast]').textContent.includes('on')), 'fast button turns on'); await p.waitForTimeout(2500);
+  await p.evaluate(() => document.querySelector('[data-rggo]').click()); await p.evaluate(() => document.querySelector('[data-rgfast]').click()); ok(await p.evaluate(() => document.querySelector('[data-rgfast]').textContent.includes('on')), 'fast button turns on'); await p.waitForTimeout(1500);
+  { const wave = () => p.evaluate(() => document.getElementById('rgboard')?.innerHTML); // walk off in the middle of it and come back
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300); ok(await p.evaluate(() => document.getElementById('modal').hidden), 'you can leave in the middle of a raid');
+    await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'ridge')); });
+    const was = await wave(); await p.waitForTimeout(1000); ok(was && was !== await wave(), 'and it carries on when you come back'); }
   await p.screenshot({ path: process.env.S + '/ridge_fight.png' });
   await p.waitForFunction(() => document.querySelector('[data-rgback]'), null, { timeout: 60000 });
   const st = await p.evaluate(() => document.getElementById('rgstatus').textContent.trim());

@@ -1597,7 +1597,7 @@
       "idle": {
         "group": "adventure",
         "name": "Waymarkers",
-        "desc": "Idle mode: tap Auto once and it plays the whole dungeon by itself, stairs and all, and walks you home at the end.",
+        "desc": "Idle mode: tap Auto once and it plays the whole dungeon by itself, stairs and all, and walks you home at the end. The first time in a new dungeon, it leaves the boss to you.",
         "cost": {
           "ore": 12,
           "gold": 900

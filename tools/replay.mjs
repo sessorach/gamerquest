@@ -33,7 +33,7 @@ for (let i = 0; i < N; i++) {
   if (E.ACTIVE) s.active = E.ACTIVE.split(',');
   if (E.CLASSLV) for (const c of s.active) s.xp[c] = Math.max(s.xp[c] || 0, g.xpFor(+E.CLASSLV));
   if (E.BAR) { s.bar = E.BAR.split(','); s.autoAbilities = [...s.bar]; }
-  s.clears = { ...s.clears, [dungeon]: Math.max(1, s.clears[dungeon] || 0) }; // so Idle doesn't stop for you at the last boss
+  s.clears = { ...s.clears, [dungeon]: Math.max(1, s.clears[dungeon] || 0) }; // so Idle doesn't stop for you at the boss
   const { r, lo } = idleRun(s, dungeon, settings);
   out.turns += r.turn || 0; out.kills += r.kills;
   if (!r.over) out.stuck.push(`floor ${r.floor + 1}: ${r.log.slice(-2).map(l => l.msg).join(' / ')}`); else if (r.hp > 0) { out.cleared++; out.lowest.push(lo); } else out.fell.push(r.floor + 1);

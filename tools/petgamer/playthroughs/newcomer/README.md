@@ -42,14 +42,14 @@ Some of that drop is Idle covering more hours with fewer things to remark on.
 
 ## What to fix, in order
 
-Ranked by how much each one had to do with him wanting to quit, then by how easy it is. Nothing here has been changed yet.
+Ranked by how much each one had to do with him wanting to quit, then by how easy it is. All but number 3 went in on 2026-12-26. That one's waiting to see if the next playthrough still needs it.
 
 ### 1. Let him see a new dungeon before Idle finishes it
 
 Four in a row went by in one press. "I never saw a single floor of it." His play tool makes this worse, because it only shows him the end of an Idle run, and a real player would at least watch it go past. They still wouldn't have done anything.
 
-- **Suggested:** the first time in each dungeon from the Bastion on, Idle stops at the boss's floor and hands over. It already does that for the last dungeon (`bossIsYours` in `js/auto.js`), so it's a small change. It's a matter of taste, so it's the designer's call.
-- **Goes well with it:** have the Next: line mention the Showground. The Marshal, the Mire Mother and the Warden each have an act there that opens when you clear their dungeon. He called the Showground the best thing in the game at 2 hours, then never went back.
+- **Done, in every dungeon:** the first time, Idle stops at the boss's floor and hands over. It already did that for the last dungeon (`bossIsYours` in `js/auto.js`).
+- **Done as well:** the Next: line mentions the Showground. The Marshal, the Mire Mother and the Warden each have an act there that opens when you clear their dungeon. He called the Showground the best thing in the game at 2 hours, then never went back.
 - **Harder late dungeons** are the other way to do it, but builds vary too much. At five levels under the top of the Fen, ten kinds of bot build cleared it on Idle anywhere from 0% to 100% of the time (`LV=-5 node tools/walls.mjs 6 fen`, only six runs each).
 
 ### 2. Tell people to get the Signal bell before the roads start
@@ -57,7 +57,7 @@ Four in a row went by in one press. "I never saw a single floor of it." His play
 It wants 30 Heartwood, 10 Planks and 1,800 gold. He had 53 Heartwood at 3.9 hours and spent 50 on the Card den. From then until 12 hours he had 3, and set out by hand for about 100 runs. Three trips to the Grove fixed it. The Biscuit who already knew the game had his bell at 2.1 hours (`playthroughs/2`).
 
 - **Why nobody told him:** the Next: line has no entry for the bell. It asks for a Sawmill because "Tobin's next few jobs all want its Planks", and never says what for.
-- **Suggested:** once there's a road to pay for and no bell, the Next: line says what the bell does and how much Heartwood it's short. Same price, so it's only words.
+- **Done:** once the Grove's cleared and there's no bell, the Next: line says what the bell does and how much Heartwood it's short. Same price, so it's only words.
 
 ### 3. Give the road bills something in the middle
 
@@ -71,15 +71,15 @@ The long bills are on purpose, and he didn't mind the Siege ladders much, becaus
 Leave the Old Ridge while goblins are coming up the hill, and when you come back the raid's stuck where it was for good. There's no button to restart it. Pressing the Maps tab gets you out, and nothing says so. It cost him his first ever raid (annoyed, 2).
 
 - **Checked in a browser** on the current game, and it does it. Leaving stops the raid's timer (`closePlace` in `js/ui.js`) and nothing starts it again.
-- **Suggested:** carry on when you walk back in. Small.
+- **Done:** it carries on when you walk back in.
 
 ### 5. Say when the stash is full
 
 It hit 500 on the second evening, and again on the third and fifth. "Nothing told me until I looked." The end-of-run card does say Peg bought the extras, but it's one line among a dozen.
 
-- **Suggested:** put it on the Next: line, with the Loot bucket. Small.
+- **Done:** it's on the Next: line, with the Loot bucket.
 
-### 6. Two bits of wording
+### 6. Two bits of wording (done)
 
 - **The Smith:** the tab says "Order one made" for eight times the price, and you have to open it to find out you'd get a rare with a bonus you pick. Say so on the first tab.
 - **The job board** had Cinderdeep as "Underway" while it was still locked behind the Underways. Say what opens it.

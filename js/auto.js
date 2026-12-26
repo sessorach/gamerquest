@@ -4,7 +4,6 @@ import { G, DIRS, walkable, monAt, autoAbilityPick, autoCondsOk, affordable, qui
 import { D } from './data.js';
 import { route } from './kits.js';
 import { straightPath } from './path.js';
-import { lastDungeon, allClear } from './town.js';
 import { bossFloor, depthOf, handOver } from './delve.js';
 
 const cheb = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
@@ -151,9 +150,10 @@ export function autoStep(idle) {
 // One turn of Auto: { potion }, { ability, dir }, { shot }, { step } or { stop }.
 // o: the settings; ids: the abilities on the Auto list (null when abilities are
 // off for Auto); conds: their conditions; idle: Idle mode.
-// The last boss is the player's own fight the first time: until the last dungeon's been
-// cleared once, Idle goes as far as its floor and stops. Auto (held down) still helps.
-export const bossIsYours = () => { const r = G.run; return r.dungeonId === lastDungeon() && !allClear(G.save) && r.monsters.some(m => m.def.boss); };
+// A boss is the player's own fight the first time: until a dungeon's been cleared once, Idle goes
+// as far as the boss's floor and stops. Auto (held down) still helps. This is the boss it stopped for.
+// The Delve and the Showground have bosses too, but aren't dungeons you clear.
+export const bossIsYours = () => { const r = G.run; return D.dungeons[r.dungeonId] && !r.arena && !(G.save.clears?.[r.dungeonId] > 0) && r.monsters.find(m => m.def.boss); };
 // Why something on your bar hasn't been used yet this run, a count for each reason while there's a fight on. The end of the run gives the
 // usual one (js/tally.js): it isn't on the list, there's never the mana, your conditions, or something ahead of it's always ready first.
 function noteMissed(ids, conds, pick) {

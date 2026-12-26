@@ -51,6 +51,18 @@ const { chromium } = require('playwright');
     s.supplies = { scrap: 50, timber: 50, ore: 50 }; s.buildings = []; const say = () => { GQ.showTown(); return document.getElementById('bar').innerText; }; const build = say();
     s.ridge = { towers: [], best: {}, clean: {}, bought: { lane: true } }; s.buildings = [{ id: 'garden', x: 1, y: 1 }]; const tower = say(); s.buildings = []; s.supplies = {}; const none = say(); return [build, tower, none]; });
   ok(/you can afford a Herb Garden for your fields.*Press Build/.test(t[0]), 'a first building, once you can afford one: ' + t[0].slice(0, 130)); ok(/Old Ridge is open and you can afford a tower/.test(t[1]), 'a first tower'); ok(!/afford/.test(t[2]), 'and neither when you can\'t');
+  // The Signal bell once the Grove's cleared, a full stash, and the newest act at the Showground.
+  t = await p.evaluate(async () => { const { D } = await import('./js/data.js'), { makeItem } = await import('./js/gear.js'), s = GQ.G.save, was = JSON.stringify(s), say = () => { GQ.showTown(); return document.getElementById('bar').innerText; }, out = [];
+    s.supplies = { heartwood: 3, planks: 10 }; s.gold = 5000; out.push(say()); s.clears.mine = s.clears.grove = 1; out.push(say()); s.supplies.heartwood = 30; out.push(say());
+    s.upgrades.push('repeat'); s.supplies = {}; s.gold = 0; out.push(say()); s.arena = { tries: { heartrot: 1 }, wins: {} }; out.push(say());
+    const it = makeItem(3, 'magic', 0, 'ring'); s.stash = Array.from({ length: D.tuning.stashMax }, (_, i) => ({ ...it, uid: 'x' + i })); out.push(say());
+    GQ.G.save = JSON.parse(was); GQ.showTown(); return out; });
+  ok(!/Signal bell/.test(t[0]), 'no bell before Heartwood is in reach'); ok(/save up for Tobin's Signal bell.*It takes 27 more Heartwood\./.test(t[1]), 'then what the bell takes: ' + t[1].slice(0, 170)); ok(/get a Signal bell from Tobin's workshop/.test(t[2]), 'and when you can pay for it');
+  ok(!/Signal bell/.test(t[3]) && /a new act at the Showground, off the west road: The Heart of the Grove\./.test(t[3]), 'a new act: ' + t[3].slice(0, 170)); ok(!/new act/.test(t[4]), 'gone once you\'ve tried it'); ok(/your stash is full \(500 pieces\)/.test(t[5]), 'a full stash: ' + t[5].slice(0, 170));
+  // A job for a dungeon that's still shut says what opens it.
+  t = await p.evaluate(async () => { const { D } = await import('./js/data.js'), s = GQ.G.save, was = JSON.stringify(s), say = () => { GQ.openPlace(D.town.places.find(x => x.id === 'board')); return document.getElementById('modal').innerText; }, out = [];
+    s.quests.cinder = 'active'; delete s.clears.underways; out.push(say()); s.clears.underways = 1; out.push(say()); document.getElementById('modal').hidden = true; GQ.G.save = JSON.parse(was); GQ.showTown(); return out; });
+  ok(/You can't get into Cinderdeep yet\. Clear the Underways first\./.test(t[0]) && !/You can't get into/.test(t[1]), 'a job says what opens its dungeon');
   // A two-hander and an offhand: the panel says what came off.
   await p.evaluate(async () => { const { makeItem } = await import('./js/gear.js'), { D } = await import('./js/data.js'), s = GQ.G.save, two = Object.keys(D.gear.bases).find(k => D.gear.bases[k].twoHanded); let off; do off = makeItem(5, 'magic', 0, 'offhand'); while (off.slot !== 'offhand');
     s.equip.weapon = { ...makeItem(5, 'magic', 0, 'weapon'), base: two, name: 'Big Axe' }; s.equip.offhand = null; s.stash = [{ ...off, name: 'Small Shield' }]; const t = D.town.places.find(x => x.id === 'home'); GQ.openPlace({ ...t, only: 'gear' }); }); await p.waitForTimeout(150);
