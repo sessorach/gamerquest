@@ -1,0 +1,561 @@
+
+>>> notes; look
+Call 1 of 90, run 0 of 90, about 13.5 hours played
+(What I remember from last time, about 13.5 hours in.)
+
+GamerQuest is a town with dungeons, workshop buildings and Tobin's big builds. Idle does the fighting, and the Signal bell repeats runs, which was brilliant. Stair irons took ages, then Idle cleared Galecrown Spire first try. Next is Sledge and furs for Frostfang Pass, needing lots of Stormglass, gold, Bricks and Lenses from a Glassblower I still have to build. Workshops run dry, so feed the Kiln and friends first. Ilse wants the Spire climbed without repeating an ability, done by hand, which would be fun on a fresh night. Spend talent points and check the cottage gear.
+Millbrook | 33862 gold | Character level 81 | 2 talent points to spend at the Training hall | Build B | Menu O | Save slots
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board, Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+Empty lots (listed once): Graveyard, Chapterhouse, Guild Hall, Kennel, Library, Chapel, Museum, Pet house
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill (?), Handcart, Storehouse, Fitter (!), Smelter (!), Chicken Coop (!), Vegetable Patch (!), Kiln (?)
+Bottom of the screen: Next: the town hall has 5 pieces of town business waiting for you. Then Sledge and furs from Tobin (under Around town) opens the way to Frostfang Pass. You need a Glassblower to make Lenses, and that takes 10 Bricks and 4 Fittings. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 128 Scrap, 2 Ore, 6 Heartwood, 4 Planks, 16 Contraband, 2 Cinderstone, 10 Steel, 1196 Fish, 2 Fittings, 50 Cave Crabs, 163 Briar Mushrooms, 17 Eggs, 16 Vegetables, 292 Peat, 160 Stormglass, 31 Thornberries
+BUTTONS: [1] Build B [2] Menu O
+
+>>> go Town Hall
+Call 2 of 90, run 0 of 90, about 13.6 hours played
+Town Hall | 33862 gold | Leave Esc | Millbrook's town hall: one room, one desk and a clerk who has been waiting years for someone to sign things. | Business (5) | Townsfolk | Settlers (3) | Deputy | Ledger | The desk is full: 5 things waiting. Nothing new comes in until you clear some. | The tavern roof · waiting 38 trips | Hilde's roof leaks right over the good table. She'd like it fixed before the autumn rains, and she'd like the town to pay. | Why now? Word is your purse is full. | Pay for new slates | Costs 552 gold, 10 Planks. | Hilde +15, Widow Fenwick +5 | Do it | Tell her to put buckets out | Costs nothing. | Hilde -10 | Do it | A cracked millstone · waiting 35 trips | Garrick's millstone has a crack right through it. No stone, no flour, no bread, and then things get unpleasant. | Why now? Word is your purse is full. | Pay for a new stone | Costs 690 gold, 20 Ore. | Garrick +20 | Do it | Ask Tobin to patch it | Costs 8 Planks. | Garrick +10, Tobin -5 | Do it | Buy up his flour while it's cheap | Costs nothing. You get 10 Flour. | Garrick -12 | Do it | Pip's business · follows on · waiting 34 trips | Widow Fenwick says Pip has been hiding Hilde's cat in the mill for the reward money. She has a diagram. | Make Pip the official cat-finder | Costs 92 gold. | Pip +15, Hilde -5 | Do it | Tell Hilde | Costs nothing. | Hilde +10, Pip -15 | Do it | Ask for a share | Costs nothin ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Business (5)* [3] Townsfolk [4] Settlers (3) [5] Deputy [6] Ledger (greyed: Do it) [7] Do it (Tell her to put buckets out) (greyed: Do it) (greyed: Do it) [8] Do it (Buy up his flour while it's cheap) [9] Do it (Make Pip the official cat-finder) [10] Do it (Tell Hilde) [11] Do it (Ask for a share) [12] Do it (Accept a share) [13] Do it (Tell her to sell it) [14] Do it (Buy it at a fair price) [15] Do it (The smith gets first call) [16] Do it (They share it) [17] Do it (Sell the rights to both of them)
+
+>>> more; press Deputy
+Call 3 of 90, run 0 of 90, about 13.6 hours played
+...g. You get 184 gold. | Pip +5, Widow Fenwick -10 | Do it | Marla's bumper crop · follows on · waiting 32 trips | Marla's fields came in better than anyone can remember. She hasn't forgotten who saw her through the thin year. | Accept a share | Costs nothing. You get 15 Vegetables. | Marla Tillwright +5 | Do it | Tell her to sell it | Costs nothing. | Marla Tillwright +10, Sabine +5 | Do it | Buy it at a fair price | Costs 276 gold. You get 20 Vegetables. | Marla Tillwright +8 | Do it | Who gets the ore · waiting 32 trips | The smith wants first call on every cart of ore that comes into town. Tobin says that's daylight robbery, and he needs nails too. | The smith gets first call | Costs nothing. | The smith +15, Tobin -10 | Do it | They share it | Costs nothing. | Tobin +10, The smith -5 | Do it | Sell the rights to both of them · this will come back | Costs nothing. You get 828 gold. | The smith -10, Tobin -10, Widow Fenwick -5 | Do it
+Town Hall | 33862 gold | Leave Esc | Millbrook's town hall: one room, one desk and a clerk who has been waiting years for someone to sign things. | Business (5) | Townsfolk | Settlers (3) | Deputy | Ledger | The clerk knows someone: a sharp young deputy who'll deal with town business while you're out, as generously or as tightly as you like. | Hire a deputy | Costs 4000 gold, 30 Planks, 10 Bread. You've decided 19 of the 8 pieces of business the clerk wants to see first. | Hire | You need 4000 gold, 30 Planks, 10 Bread.
+BUTTONS: [1] Leave Esc [2] Business (5) [3] Townsfolk [4] Settlers (3) [5] Deputy* [6] Ledger (greyed: Hire)
+
+>>> press Business; press Make Pip the official cat-finder; press Accept a share; press They share it; look
+Call 4 of 90, run 0 of 90, about 13.6 hours played
+Town Hall | 33770 gold | Leave Esc | Millbrook's town hall: one room, one desk and a clerk who has been waiting years for someone to sign things. | Business (2) | Townsfolk | Settlers (3) | Deputy | Ledger | More business turns up in 1 trip home. It waits here until you deal with it. | The tavern roof · waiting 38 trips | Hilde's roof leaks right over the good table. She'd like it fixed before the autumn rains, and she'd like the town to pay. | Why now? Word is your purse is full. | Pay for new slates | Costs 552 gold, 10 Planks. | Hilde +15, Widow Fenwick +5 | Do it | Tell her to put buckets out | Costs nothing. | Hilde -10 | Do it | A cracked millstone · waiting 35 trips | Garrick's millstone has a crack right through it. No stone, no flour, no bread, and then things get unpleasant. | Why now? Word is your purse is full. | Pay for a new stone | Costs 690 gold, 20 Ore. | Garrick +20 | Do it | Ask Tobin to patch it | Costs 8 Planks. | Garrick +10, Tobin -5 | Do it | Buy up his flour while it's cheap | Costs nothing. You get 10 Flour. | Garrick -12 | Do it | Tobin gets his nails. The smith hammers louder than strictly necessary.
+BUTTONS: [1] Leave Esc [2] Business (2)* [3] Townsfolk [4] Settlers (3) [5] Deputy [6] Ledger (greyed: Do it) [7] Do it (Tell her to put buckets out) (greyed: Do it) (greyed: Do it) [8] Do it (Buy up his flour while it's cheap)
+
+>>> press Buy up his flour; key Escape; go Your cottage
+Call 5 of 90, run 0 of 90, about 13.6 hours played
+Millbrook | 33770 gold | Character level 81 | 2 talent points to spend at the Training hall | Menu O | Save slots
+Message: Home. Your gear is on the stand by the back wall.
+You are inside. Things here: Bed, Mirror, Gear stand, Gear rack [not yours yet], Table, Loot bucket, Storage chest [not yours yet], Shelf, Certificate, Creel and trophies, Switchboard [not yours yet], Stairs, the door
+Bottom of the screen: Walk into something to use it. The door's at the bottom, or press Esc to go out.
+Supplies: 128 Scrap, 2 Ore, 6 Heartwood, 4 Planks, 16 Contraband, 2 Cinderstone, 10 Steel, 1196 Fish, 2 Fittings, 50 Cave Crabs, 163 Briar Mushrooms, 17 Eggs, 31 Vegetables, 292 Peat, 160 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Menu O
+
+>>> items
+Call 6 of 90, run 0 of 90, about 13.6 hours played
+ON YOU: [ring] Sullen Ring (rare, level 62, ring): +16 Health, +4% crit chance, +5 mana | [weapon] Gallows Oak (unique, level 52, weapon): 16–21 damage, two-handed, Your hits do 50% more damage while you're under half Health, +2 weapon damage, +18 Health, Cut from the hanging tree. It fights harder the closer you are to joining it. | [amulet] Shepherd's Bell (unique, level 74, amulet): Whatever you summon has 35% more Health and hits 35% harder, Heal 4 Health each time you kill something, +21 Health, It rings when something's lost, and when something's found. | [gloves] The Fence's Gloves (unique, level 60, gloves): Your hits do 20% more damage to enemies under 30% Health, +29% gold found, +8% crit chance, +4% dodge, They're fingerless for counting, and a little sticky for everything else. | [helmet] Ram's Brow (unique, level 57, helmet): Your weapon hits do extra damage, 30% of your armor, +5 armor, +18 Health, Curled horns on a leather cap. Headbutting is optional, but encouraged. | [chest] Ossuary Coat (unique, level 68, chest): Gain 14 Guard each time you kill something, +12 armor, +20 Health, Every plate is a shoulder blade. Every one of them belonged to someone stubborn. | [boots] Featherstep Boots (unique, level 40, boots): When you dodge, your next hit is a critical one, When you dodge an attack up close, hit back for 8, +9% dodge, +4 Health, Light as a dance step, and just as rude. | [ring2] Proud Ring (rare, level 72, ring): +4 spell power, +18 Health, +6 mana
+IN YOUR STASH, what the game marks as better (▲) first, then highest level first: ▲ Ring of Spite (unique, level 78, ring): Anything that hits you up close takes 13 damage, Your hits do 25% more damage while you're under half Health, +22 Health, +3 armor, It's always a little too tight, and it takes that out on everyone. {if equipped: +6 Health, +3 armor, -5 mana} | ▲ Gallows Oak (unique, level 74, weapon): 21–28 damage, two-handed, Your hits do 50% more damage while you're under half Health, +2 weapon damage, +23 Health, Cut from the hanging tree. It fights harder the closer you are to joining it. {if equipped: +6 damage, +5 Health} | Boots of Embers (magic, level 82, boots): +2% dodge, +4 spell power {if equipped: -4 Health, +4 spell power} | Hand Axe of the Fox (magic, level 82, weapon): 10–27 damage, +4% dodge {if equipped: -2 damage, -19 Health} | Stormglass Tome (unique, level 82, offhand): 15% chance a spell hits a second time, +15% spell damage, +8 spell power, +11 mana, The pages crackle when you turn them, and your hair stands up. {if equipped: -16.5 damage, -19 Health, +11 mana, +8 spell power} | Sturdy Buckler (magic, level 82, offhand): +10 armor {if equipped: -16.5 damage, -19 Health, +10 armor} | Greataxe of Precision (magic, level 82, weapon): 13–40 damage, two-handed, +4% crit chance {if equipped: +6 damage, -19 Health} | Hunter's Staff (rare, level 82, weapon): 3–5 damage, two-handed, +20% spell damage, +7 spell power, +2 mana each time you kill something, +6 mana, +4% crit chance {if equipped: -16.5 damage, -19 Health, +6 mana, +7 spell power} | Stubborn Amulet (rare, level 82, amulet): +4% dodge, +4% crit chance {if equipped: -22 Health} | Amulet of the Fox (magic, level 82, amulet): +4% dodge {if equipped: -22 Health} | Gilded Gloves (magic, level 82, gloves): +2% crit chance, +26% gold found | Sturdy Jerkin (magic, level 82, chest): +17 Health, +5 armor {if equipped: -3 Health, -7 armor, -2 % of a monster hit turned away} | Faithful Leather Cap (rare, level 82, helmet): +10 Health, +9% XP earned, +4 spell power {if equipped: -9 Health, -5 armor, +4 spell power} | Jerkin of the Fox (magic, level 82, chest): +17 Health, +4% dodge {if equipped: -3 Health, -12 armor, -10 % of a monster hit turned away} | Gloves of the Mind (magic, level 82, gloves): +2% crit chance, +6 mana {if equipped: +6 mana} | Midnight Boots (rare, level 82, boots): +2% dodge, +4% crit chance, +6 mana, +20 Health {if equipped: +16 Health, +6 mana} | Leather Cap of Vigor (magic, level 80, helmet): +30 Health {if equipped: +12 Health, -5 armor} | Ring of Vigor (magic, level 79, ring): +19 Health {if equipped: +3 Health, -5 mana} (and 482 more, lower level)
+Millbrook | 33770 gold | Character level 81 | 2 talent points to spend at the Training hall | Menu O | Save slots
+Message: Home. Your gear is on the stand by the back wall.
+You are inside. Things here: Bed, Mirror, Gear stand, Gear rack [not yours yet], Table, Loot bucket, Storage chest [not yours yet], Shelf, Certificate, Creel and trophies, Switchboard [not yours yet], Stairs, the door
+Bottom of the screen: (same as before)
+Supplies: 128 Scrap, 2 Ore, 6 Heartwood, 4 Planks, 16 Contraband, 2 Cinderstone, 10 Steel, 1196 Fish, 2 Fittings, 50 Cave Crabs, 163 Briar Mushrooms, 17 Eggs, 31 Vegetables, 292 Peat, 160 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Menu O
+
+>>> go Gear stand
+Call 7 of 90, run 0 of 90, about 13.6 hours played
+Your gear · 500 in your stash of 500 | 33770 gold | Leave Esc | Gallows Oak | WEAPON | Empty | OFFHAND | Ram's Brow | HELMET | Ossuary Coat | CHEST | The Fence's Gloves | GLOVES | Featherstep Boots | BOOTS | Sullen Ring | LEFT RING | Shepherd's Bell | AMULET | Proud Ring | RIGHT RING | You | You, at character level 81 | Health | 203 | Mana | 28 | Weapon damage | 21–26 | Armor | 25 (43% off hits from level 81 foes) | Crit | 22% | Dodge | 19.3% | Spell power | +10 | Spell damage | +5% | Against Burning enemies | +20% damage | Gold found | +40.1% | XP earned | +3.5% | Magic find | +5% | Adventurer 81 | 66,396 of 102,420 XP | Druid 77 | 8,387 of 34,978 XP | Warrior 77 | 13,499 of 34,978 XP | Pyromancer 76 | 22,195 of 31,797 XP | All | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | Uniques | Sell all 497 unequipped · 19,253g | Drop one here to sell it | ▲ is better than what you've got on. | That's a lot of gear. Your loot bucket can pick what to sell and what to keep. | 78 | ▲ | 74 | ▲ | 80 | 82 | 82 | 82 | 80 | 80 | 79 | 78 | 78 | 78 | 77 | 79 | 76 | 76 | 77 | 73 | 75 | 73 | 75 | 74 | 74 | 71 | 70 | 80 | 82 | 82 | 80 | 82 | 79 | 81 | 78 | 78 | 77 | 77 | 76 | 77 | 74 | 76 | 75 | 73 | 80 | 80 | 82 | 82 | 80 | 79 | 79 | 79 | 78 | 78 | 77 | 77 | 77 | 76 | 76 | 75 | 77 | 74 | 73 | 75 | 71 | 70 | 70 | 72 | 82 | 82 | 82 | 80 | 81 | 79 | 81 | 79 | 79 | 78 | 78 | 77 | ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Gallows Oak WEAPON [3] Empty OFFHAND [4] Ram's Brow HELMET [5] Ossuary Coat CHEST [6] The Fence's Gloves GLOVES [7] Featherstep Boots BOOTS [8] Sullen Ring LEFT RING [9] Shepherd's Bell AMULET [10] Proud Ring RIGHT RING [11] All* [12] Weapon [13] Offhand [14] Helmet [15] Chest [16] Gloves [17] Boots [18] Ring [19] Amulet [20] Uniques [21] Sell all 497 unequipped · 19,253g [22] 78 ▲ [23] 74 ▲ [24] 80 [25] 82 [26] 82 [27] 82 [28] 80 [29] 80 [30] 79 [31] 78 [32] 78 [33] 78 [34] 77 [35] 79 [36] 76 [37] 76 [38] 77 [39] 73 [40] 75 [41] 73 [42] 75 [43] 74 [44] 74 [45] 71 [46] 70 [47] 80 [48] 82 [49] 82 [50] 80 [51] 82 [52] 79 [53] 81 [54] 78 [55] 78 [56] 77 [57] 77 [58] 76 [59] 77 [60] 74
+
+>>> key Escape; wear Gallows Oak; wear Ring of Spite; go Gear stand; press Uniques
+Call 8 of 90, run 0 of 90, about 13.6 hours played
+You equip Gallows Oak (level 74) instead of Gallows Oak.
+You equip Ring of Spite (level 78) instead of Sullen Ring. You have another Ring of Spite at level 32: say the level to pick that one.
+Your gear · 500 in your stash of 500 | 33770 gold | Leave Esc | Gallows Oak | WEAPON | Empty | OFFHAND | Ram's Brow | HELMET | Ossuary Coat | CHEST | The Fence's Gloves | GLOVES | Featherstep Boots | BOOTS | Ring of Spite | LEFT RING | Shepherd's Bell | AMULET | Proud Ring | RIGHT RING | You | You, at character level 81 | Health | 214 | Mana | 23 | Weapon damage | 26–33 | Armor | 28 (46% off hits from level 81 foes) | Crit | 18.3% | Dodge | 19.3% | Spell power | +10 | Spell damage | +5% | Against Burning enemies | +20% damage | Gold found | +40.1% | XP earned | +3.5% | Magic find | +5% | Adventurer 81 | 66,396 of 102,420 XP | Druid 77 | 8,387 of 34,978 XP | Warrior 77 | 13,499 of 34,978 XP | Pyromancer 76 | 22,195 of 31,797 XP | All | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | Uniques | Sell all 496 unequipped · 19,183g | Drop one here to sell it | That's a lot of gear. Your loot bucket can pick what to sell and what to keep. | 52 | 82 | 82 | 82 | 79 | 82 | 62 | 66 | 71 | 39 | 29 | 39 | 36 | 64 | 74 | 74 | 74 | 74 | 64 | 9 | 18 | 74 | 74 | 74 | 67 | 66 | 18 | 74 | 74 | 74 | 72 | 60 | 60 | 64 | 28 | 28 | 18 | 64 | 62 | 64 | 64 | 18 | 13 | 52 | 64 | 64 | 54 | 64 | 18 | 6 | 9 | 16 | 28 | 25 | 28 | 64 | 59 | 18 | 18 | 18 | 18 | 28 | 32 | 67 | 15 | 56 | 34
+BUTTONS: [1] Leave Esc [2] Gallows Oak WEAPON [3] Empty OFFHAND [4] Ram's Brow HELMET [5] Ossuary Coat CHEST [6] The Fence's Gloves GLOVES [7] Featherstep Boots BOOTS [8] Ring of Spite LEFT RING [9] Shepherd's Bell AMULET [10] Proud Ring RIGHT RING [11] All [12] Weapon [13] Offhand [14] Helmet [15] Chest [16] Gloves [17] Boots [18] Ring [19] Amulet [20] Uniques* [21] Sell all 496 unequipped · 19,183g [22] 52 [23] 82 [24] 82 [25] 82 [26] 79 [27] 82 [28] 62 [29] 66 [30] 71 [31] 39 [32] 29 [33] 39 [34] 36 [35] 64 [36] 74 [37] 74 [38] 74 [39] 74 [40] 64 [41] 9 [42] 18 [43] 74 [44] 74 [45] 74 [46] 67 [47] 66 [48] 18 [49] 74 [50] 74 [51] 74 [52] 72 [53] 60 [54] 60 [55] 64 [56] 28 [57] 28 [58] 18 [59] 64 [60] 62
+
+>>> annoyed 1 my stash says 500 of 500, stuffed with hundreds of old gear I never sorted; press Sell all; look
+Call 9 of 90, run 0 of 90, about 13.6 hours played
+Noted.
+Your gear · 500 in your stash of 500 | 33770 gold | Leave Esc | Gallows Oak | WEAPON | Empty | OFFHAND | Ram's Brow | HELMET | Ossuary Coat | CHEST | The Fence's Gloves | GLOVES | Featherstep Boots | BOOTS | Ring of Spite | LEFT RING | Shepherd's Bell | AMULET | Proud Ring | RIGHT RING | You | You, at character level 81 | Health | 214 | Mana | 23 | Weapon damage | 26–33 | Armor | 28 (46% off hits from level 81 foes) | Crit | 18.3% | Dodge | 19.3% | Spell power | +10 | Spell damage | +5% | Against Burning enemies | +20% damage | Gold found | +40.1% | XP earned | +3.5% | Magic find | +5% | Adventurer 81 | 66,396 of 102,420 XP | Druid 77 | 8,387 of 34,978 XP | Warrior 77 | 13,499 of 34,978 XP | Pyromancer 76 | 22,195 of 31,797 XP | All | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | Uniques | Yes, sell all 496 | Cancel | Drop one here to sell it | Careful: 67 are unique. | That's a lot of gear. Your loot bucket can pick what to sell and what to keep. | 52 | 82 | 82 | 82 | 79 | 82 | 62 | 66 | 71 | 39 | 29 | 39 | 36 | 64 | 74 | 74 | 74 | 74 | 64 | 9 | 18 | 74 | 74 | 74 | 67 | 66 | 18 | 74 | 74 | 74 | 72 | 60 | 60 | 64 | 28 | 28 | 18 | 64 | 62 | 64 | 64 | 18 | 13 | 52 | 64 | 64 | 54 | 64 | 18 | 6 | 9 | 16 | 28 | 25 | 28 | 64 | 59 | 18 | 18 | 18 | 18 | 28 | 32 | 67 | 15 | 56 | 34
+BUTTONS: [1] Leave Esc [2] Gallows Oak WEAPON [3] Empty OFFHAND [4] Ram's Brow HELMET [5] Ossuary Coat CHEST [6] The Fence's Gloves GLOVES [7] Featherstep Boots BOOTS [8] Ring of Spite LEFT RING [9] Shepherd's Bell AMULET [10] Proud Ring RIGHT RING [11] All [12] Weapon [13] Offhand [14] Helmet [15] Chest [16] Gloves [17] Boots [18] Ring [19] Amulet [20] Uniques* [21] Yes, sell all 496 [22] Cancel [23] 52 [24] 82 [25] 82 [26] 82 [27] 79 [28] 82 [29] 62 [30] 66 [31] 71 [32] 39 [33] 29 [34] 39 [35] 36 [36] 64 [37] 74 [38] 74 [39] 74 [40] 74 [41] 64 [42] 9 [43] 18 [44] 74 [45] 74 [46] 74 [47] 67 [48] 66 [49] 18 [50] 74 [51] 74 [52] 74 [53] 72 [54] 60 [55] 60 [56] 64 [57] 28 [58] 28 [59] 18 [60] 64
+
+>>> press Yes, sell all; key Escape; go Training hall
+Call 10 of 90, run 0 of 90, about 13.6 hours played
+Nothing in town is called that.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Millbrook | 52953 gold | Character level 81 | 2 talent points to spend at the Training hall | Menu O | Save slots
+You are inside. Things here: Bed, Mirror, Gear stand, Gear rack [not yours yet], Table, Loot bucket, Storage chest [not yours yet], Shelf, Certificate, Creel and trophies, Switchboard [not yours yet], Stairs, the door
+Bottom of the screen: (same as before)
+Supplies: 128 Scrap, 2 Ore, 6 Heartwood, 4 Planks, 16 Contraband, 2 Cinderstone, 10 Steel, 1196 Fish, 2 Fittings, 50 Cave Crabs, 163 Briar Mushrooms, 17 Eggs, 31 Vegetables, 292 Peat, 160 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Menu O
+
+>>> key Escape; go Training hall
+Call 11 of 90, run 0 of 90, about 13.6 hours played
+Training hall | Character level 81 | 2 talent points to spend | 52953 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 81 | Slot 1 | Druid 77 | ✕ | Slot 2 | Warrior 77 | ✕ | Slot 3 | Pyromancer 76 | ✕ | Classes | Ability bar | Talents and builds 2 | The Practical 6 | Last run | Classes | Adventurer 81POINTS | always | Engine makes mana | Warrior 77POINTS | slot 2 | Rogue 1 | Damage kills things | Pyromancer 76POINTS | slot 3 | Mage 48 | Resilient heals you, or keeps you behind Guard | Priest 35 | Utility everything else you'd want along | Druid 77POINTS | slot 1 | The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level. There are more classes to earn, out in the dungeons and from teachers in town. | Take Druid out | Its talent points come back to you to spend again. | Druid 77 Utility ☆☆☆ | 8,387 of 34,978 XP | It brings company. A crow to make enemies hit softer, a wolf to pull them off you, and a treant for when it's all going wrong, with roots and thorns to go around them. You heal a little every turn too, whatever else you're doing, so it's worth something next to any other class. It's at its best with someone else up front, like a Warrior or a Paladin. Two casters and a wolf is asking a lot of the wolf. |  ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 81 [3] Slot 1 Druid 77 [4] ✕ [5] Slot 2 Warrior 77 [6] ✕ [7] Slot 3 Pyromancer 76 [8] ✕ [9] Classes* [10] Ability bar [11] Talents and builds 2 [12] The Practical 6 [13] Last run [14] Adventurer 81POINTS always [15] Warrior 77POINTS slot 2 [16] Rogue 1 [17] Pyromancer 76POINTS slot 3 [18] Mage 48 [19] Priest 35 [20] Druid 77POINTS slot 1* [21] Take Druid out
+
+>>> press Talents and builds
+Call 12 of 90, run 0 of 90, about 13.6 hours played
+Training hall | Character level 81 | 2 talent points to spend | 52953 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 81 | Slot 1 | Druid 77 | ✕ | Slot 2 | Warrior 77 | ✕ | Slot 3 | Pyromancer 76 | ✕ | Classes | Ability bar | Talents and builds 2 | The Practical 6 | Last run | Talents · 2 of 27 points left Reset all | Points come steadily from character level 9, up to 33 at level 100. Every tree shares them. Each 3 points you spend in a tree open its next tier, and a tier's Milestone is free once it opens. You can change your mind any time you're in town. | Adventurer POINTS | Druid POINTS | Warrior POINTS | Pyromancer POINTS | Druid tree · 12 points Reset | Tier 1 | Barkhide | 1 / 3 | +4 max Health per rank. (+4 max Health total) | + | − | Wild Heart | 3 / 3 | +1 spell power per rank. (+3 spell power total) | + | − | Tier 2 | Thick Fur | 2 / 3 | Your summons have 15% more Health per rank. (30% more total) | + | − | Wild Stride | 1 / 3 | +2% dodge chance per rank. (+2% dodge total) | + | − | Good Company | Yours | Regrowth heals you twice as much while you've got a summon out. | Free once tier 2 opens. | Tier 3 | Sharp Fangs | 3 / 3 | Your summons hit 15% harder per rank. (45% harder total) | + | − | Calloused | 2 / 3 | +1 armor per rank. (+2 armor total) | + | − | Pack Bond | Your ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 81 [3] Slot 1 Druid 77 [4] ✕ [5] Slot 2 Warrior 77 [6] ✕ [7] Slot 3 Pyromancer 76 [8] ✕ [9] Classes [10] Ability bar [11] Talents and builds 2* [12] The Practical 6 [13] Last run [14] Reset all [15] Adventurer POINTS [16] Druid POINTS* [17] Warrior POINTS [18] Pyromancer POINTS [19] Reset [20] + (Barkhide) [21] − (Barkhide) [22] − (Wild Heart) [23] + (Thick Fur) [24] − (Thick Fur) [25] + (Wild Stride) [26] − (Wild Stride) [27] − (Sharp Fangs) [28] + (Calloused) [29] − (Calloused) [30] + (Evergreen) [31] + (Creeping Roots) [32] + (Briars) [33] + (Quick Call)
+
+>>> press + (Thick Fur); press + (Calloused); key Escape; go Notice board
+Call 13 of 90, run 0 of 90, about 13.6 hours played
+Notice board | 52953 gold | Leave Esc | Where Millbrook pins up what it thinks. As mayor, it's yours to keep civil. | What Millbrook pins up between your trips home. Like town business, it waits for you, so nothing here costs you while you're away. Notices come down by themselves; junk, grumbles and rows stay until you deal with them. Hover a button to see whose opinion it changes. | A row: Fisher and Marla Tillwright | FISHER: Somebody's sheep are drinking my pond. Fish don't like it. | MARLA: Sheep were drinking that pond before you were fishing it. | FISHER: Sheep can't fish. | MARLA: Neither can you, from what I hear. | Back the Fisher: fence the sheep off the bank Back Marla: sheep have to drink somewhere Tell them to take turns | A row: Peg and The smith | PEG: Nails have gone up again. Ask the smith why. | SMITH: Ore's gone up. Ask the dungeon why. | PEG: The dungeon doesn't charge four pence a nail. | SMITH: Then buy your nails off the dungeon. | Back Peg: pin up a fair price for nails Back the smith: ore costs what it costs Tell them both to sort it out over a drink | Grumble | "Peg's scales are a liar's scales. Weighed my nails and got a different answer twice." · The smith | Take it down Pin up "Bring your nails to the town hall" | Junk | "PIP'S MIRACLE TONIC. Cures warts, gout and Tuesdays. Mostly pond." · Pip | Take it down Buy a bottle | A row: Hilde and Peg | HIL ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Back the Fisher: fence the sheep off the bank (A row: Fisher and Marla Tillwright) [3] Back Marla: sheep have to drink somewhere (A row: Fisher and Marla Tillwright) [4] Tell them to take turns (A row: Fisher and Marla Tillwright) [5] Back Peg: pin up a fair price for nails (A row: Peg and The smith) [6] Back the smith: ore costs what it costs (A row: Peg and The smith) [7] Tell them both to sort it out over a drink (A row: Peg and The smith) [8] Take it down (Grumble) [9] Pin up "Bring your nails to the town hall" (Grumble) [10] Take it down (Junk) [11] Buy a bottle (Junk) [12] Back Hilde: her pies, her price (A row: Hilde and Peg) [13] Back Peg: a slice is a slice (A row: Hilde and Peg) [14] Make them split the takings (A row: Hilde and Peg) [15] Take it down (Junk)
+
+>>> press Tell them to take turns; key Escape; go Tobin
+Call 14 of 90, run 0 of 90, about 13.6 hours played
+Millbrook | 52953 gold | Character level 81 | Build B | Menu O | Save slots
+Tobin says: "If it's made of wood, I can build it. If it's made of goblin, I'd rather not."
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board, Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill (?), Handcart, Storehouse, Fitter (!), Smelter (!), Chicken Coop (!), Vegetable Patch (!), Kiln (?)
+Bottom of the screen: Next: Sledge and furs from Tobin (under Around town) opens the way to Frostfang Pass. You need a Glassblower to make Lenses, and that takes 10 Bricks and 4 Fittings. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 128 Scrap, 2 Ore, 6 Heartwood, 4 Planks, 16 Contraband, 2 Cinderstone, 10 Steel, 1196 Fish, 2 Fittings, 50 Cave Crabs, 163 Briar Mushrooms, 17 Eggs, 31 Vegetables, 292 Peat, 160 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Build B [2] Menu O
+
+>>> press Build B; more
+Call 15 of 90, run 0 of 90, about 13.6 hours played
+...DE: Peg is selling my pies by the slice at twice the price. | PEG: I'm selling them by the slice at a fair price for a slice. | HILDE: A slice is a sixth. Yours are an eighth. | PEG: Mine are a generous eighth. | Back Hilde: her pies, her price Back Peg: a slice is a slice Make them split the takings | Junk | "Copy this notice out three times and pin it up, or a goose will find you. Not a threat. A goose." · Pip | Take it down | You've dealt with 1 post.
+Millbrook | 52953 gold | Character level 81 | Done building B | Menu O | Save slots
+Message: Build mode. Buildings go on the open grass south of town.
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board, Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill (?), Handcart, Storehouse, Fitter (!), Smelter (!), Chicken Coop (!), Vegetable Patch (!), Kiln (?)
+Bottom of the screen: 52953 gold Scrap 128 Ore 2 Heartwood 6 Contraband 16 Cinderstone 2 Steel 10 Peat 292 Stormglass 160 Fish 1196 Vegetables 31 Eggs 17 Flour 10 Fittings 2 Planks 4 Briar Mushrooms 163 Cave Crabs 50 Thornberries 31 Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. Click one you've built to move it or take it down. The town works for every dungeon floor you clear. Done B Farm and food 2 Workshops Moving and storage Run bonuses 1 Helpers 1 One of a kind Crop Plots and what helps them grow, plus gardens and coops that make potions and food for the tavern as you clear floors. Sprinkler 4 Ingots, 2 Planks Herb Garden 8 Timber · 1 up Well 15 Scrap Herbalist 30 Timber, 15 Ore Vegetable Patch 6 Timber · 1 up Chicken Coop 10 Timber, 4 Scrap · 1 up Beehive 8 Timber, 4 Ore Crop Plot 3 Timber Scarecrow 4 Timber, 2 Scrap Compost Heap 8 P
+Supplies: 128 Scrap, 2 Ore, 6 Heartwood, 4 Planks, 16 Contraband, 2 Cinderstone, 10 Steel, 1196 Fish, 2 Fittings, 50 Cave Crabs, 163 Briar Mushrooms, 17 Eggs, 31 Vegetables, 292 Peat, 160 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Done building B* [2] Menu O [3] Done B [4] Farm and food 2* [5] Workshops [6] Moving and storage [7] Run bonuses 1 [8] Helpers 1 [9] One of a kind (greyed: Sprinkler 4 Ingots, 2 Planks) (greyed: Herb Garden 8 Timber · 1 up) [10] Well 15 Scrap (greyed: Herbalist 30 Timber, 15 Ore) (greyed: Vegetable Patch 6 Timber · 1 u) (greyed: Chicken Coop 10 Timber, 4 Scra) (greyed: Beehive 8 Timber, 4 Ore) (greyed: Crop Plot 3 Timber) (greyed: Scarecrow 4 Timber, 2 Scrap) (greyed: Compost Heap 8 Peat, 4 Timber) [11] Greenhouse 10 Steel, 6 Stormglass (greyed: Crab Pot 6 Timber, 4 Scrap)
+
+>>> key Escape; go Kiln
+Call 16 of 90, run 0 of 90, about 13.6 hours played
+Kiln | 52953 gold | Leave Esc | Waiting. It needs 1 Timber more to start a batch. | Each batch turns 2 Peat, 2 Timber into 3 Bricks, and takes about 4 floors of dungeon. It only works while you're in a dungeon. | Goes in | Peat 4 of 6 · you have 292 | Put in 2 | Fill | Take back | Timber 1 of 6 · you have 0 | Put in 2 | Fill | Take back | Comes out | Bricks 0 ready | Take | Take what's ready and fill it up | Each floor it passes what it makes to the Storehouse it faces. If you take the building down, everything in it comes back to you. | To keep it going through a long Idle: put a Handcart next to it to load it from your supplies, and face it into a Storehouse.
+BUTTONS: [1] Leave Esc [2] Put in 2 (Peat) [3] Fill (Peat) [4] Take back (Peat) (greyed: Put in 2) (greyed: Fill) [5] Take back (Timber) (greyed: Take) [6] Take what's ready and fill it up
+
+>>> key Escape; go Sawmill
+Call 17 of 90, run 0 of 90, about 13.6 hours played
+Sawmill | 52953 gold | Leave Esc | Waiting. It needs 4 Timber to start a batch. | Each batch turns 4 Timber into 3 Planks, and takes about 3 floors of dungeon. It only works while you're in a dungeon. | Goes in | Timber 0 of 12 · you have 0, from The Briarwood | Put in 4 | Fill | Take back | Comes out | Planks 0 ready | Take | Take what's ready and fill it up | Each floor it passes what it makes to the Storehouse it faces. If you take the building down, everything in it comes back to you.
+BUTTONS: [1] Leave Esc (greyed: Put in 4) (greyed: Fill) (greyed: Take back) (greyed: Take) [2] Take what's ready and fill it up
+
+>>> key Escape; go Dungeons
+Call 18 of 90, run 0 of 90, about 13.6 hours played
+Dungeons | 52953 gold | Leave Esc | The road out of Millbrook. Pick where you're headed. | The Goblin Warren2 JOBS HERE | Set out | Levels 1-6, well under you, kills pay under 10% XP · 3 floors · cleared 2× · drops Scrap (you have 128), and Goblin Peppers for the tavern | Three floors of tunnels under the old mill. The Goblin Chief lives at the bottom and keeps sending goblins up for the flour. Start here. | The Briarwood | Set out | Levels 6-16, well under you, kills pay under 10% XP · 4 floors · cleared 47× · drops Timber, and Briar Mushrooms for the tavern (you have 163) | Four floors of forest road that the bandits have decided is theirs now, wolves included. The Bandit Captain is at the far end, collecting tolls. | Greyvein Mine | Set out | Levels 16-26, well under you, kills pay under 10% XP · 5 floors · cleared 22× · drops Ore (you have 2), and Cave Crabs for the tavern (you have 50) | Five floors down an old copper mine in the hills. Somebody's been paying kobolds to dig it out again, and two floors down they broke into the catacombs of a buried abbey. The dead have been up ever since. | Thornwick Grove | Set out | Levels 26-37, well under you, kills pay under 10% XP · 12 floors · cleared 9× · drops Heartwood (you have 6), and Thornberries for the tavern (you have 31) | An old grove north of the Briarwood that's grown wrong. The trees have started moving, and the deer d ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Set out (The Goblin Warren, 2 jobs here) [3] Set out (The Briarwood) [4] Set out (Greyvein Mine) [5] Set out (Thornwick Grove) [6] Set out (The Underways) [7] Set out (Cinderdeep) [8] Set out (The Ashen Bastion) [9] Set out (Sallow Fen) [10] Set out (Galecrown Spire, 1 job here)
+
+>>> key Escape; how idle
+Call 19 of 90, run 0 of 90, about 13.6 hours played
+Once the game's given you Idle, idle plays the whole run by itself with the settings in the Menu.
+Millbrook | 52953 gold | Character level 81 | Build B | Menu O | Save slots
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board, Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill (?), Handcart, Storehouse, Fitter (!), Smelter (!), Chicken Coop (!), Vegetable Patch (!), Kiln (?)
+Bottom of the screen: Next: Sledge and furs from Tobin (under Around town) opens the way to Frostfang Pass. You need a Glassblower to make Lenses, and that takes 10 Bricks and 4 Fittings. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 128 Scrap, 2 Ore, 6 Heartwood, 4 Planks, 16 Contraband, 2 Cinderstone, 10 Steel, 1196 Fish, 2 Fittings, 50 Cave Crabs, 163 Briar Mushrooms, 17 Eggs, 31 Vegetables, 292 Peat, 160 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Build B [2] Menu O
+
+>>> enter The Briarwood; idle
+Call 20 of 90, run 0 of 90, about 13.7 hours played
+Set out was pressed, but you are not in a dungeon yet. Look at the screen: it may be asking you something.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Millbrook | 52953 gold | Character level 81 | Build B | Menu O | Save slots
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board, Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill (?), Handcart, Storehouse, Fitter (!), Smelter (!), Chicken Coop (!), Vegetable Patch (!), Kiln (?)
+Bottom of the screen: (same as before)
+Supplies: 128 Scrap, 2 Ore, 6 Heartwood, 4 Planks, 16 Contraband, 2 Cinderstone, 10 Steel, 1196 Fish, 2 Fittings, 50 Cave Crabs, 163 Briar Mushrooms, 17 Eggs, 31 Vegetables, 292 Peat, 160 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Build B [2] Menu O
+
+>>> go Dungeons; press Set out (The Briarwood); look
+Call 21 of 90, run 1 of 90, about 13.7 hours played
+Health 214 / 214 | Mana 23 / 23 | The Briarwood · floor 1 / 4 | Menu O
+No enemies in sight.
+Log: You enter The Briarwood.
+Objectives: Objectives ▾ J | Undiscovered
+BUTTONS: [1] Menu O [2] F Idle [3] On [4] Careful [5] Idle* [6] Off [7] On* [8] Off [9] On* [10] Choose… [11] 1 Payback 3 mp [12] 2 Firebolt 3 mp [13] 3 Summon Crow 4 mp [14] 4 War Cry 4 mp [15] 5 Call Wolf 6 mp [16] H 3 [17] M 2 [18] T 1 [19] B Bag 0 [20] Spc Wait (greyed: Enter Use)
+
+>>> idle
+Call 22 of 90, run 10 of 90, about 13.8 hours played
+Dungeon cleared! The run is over: 49 kills in all.
+Repeat sends you straight back in (run 2). Dungeon cleared! The run is over: 47 kills in all.
+Repeat sends you straight back in (run 3). Dungeon cleared! The run is over: 54 kills in all.
+Repeat sends you straight back in (run 4). Dungeon cleared! The run is over: 48 kills in all.
+Repeat sends you straight back in (run 5). Dungeon cleared! The run is over: 57 kills in all.
+Repeat sends you straight back in (run 6). Dungeon cleared! The run is over: 69 kills in all.
+Repeat sends you straight back in (run 7). Dungeon cleared! The run is over: 52 kills in all.
+Repeat sends you straight back in (run 8). Dungeon cleared! The run is over: 52 kills in all.
+Repeat sends you straight back in (run 9). Dungeon cleared! The run is over: 65 kills in all.
+Repeat sends you straight back in (run 10). Dungeon cleared! The run is over: 58 kills in all.
+THE WHOLE STRETCH: 10 runs of The Briarwood. 10 cleared. 1,474 gold, 551 XP and 122 items. Gained 145 Timber, 106 Briar Mushrooms. Workshops that ran dry or filled up: Sawmill (leaving you your Timber), Fitter (leaving you your Steel), Smelter (out of Ore and Timber), Kiln (out of Timber).
+Dungeon cleared | Back to town | Reached floor 4 · 58 kills · 58 XP earned (kept) | Banked 131 gold, 15 Timber, 11 Briar Mushrooms and brought home 12 items (see your cottage). | Never got hit | Town business: Tolls on the forest road. The clerk has it at the town hall. | 6 things waiting on the notice board. | Helped the Shaken Peddler done. Hand it in at the job board. | Greataxe of the Mind | Gloves of the Mind | Boots of Fortune | Leather Cap of the Scholar | Bow of the Fox | Sturdy Buckler | Sullen Short Sword | Nameless Short Sword | Hand Axe of the Mind | Leather Cap | Boots of Precision | Faithful Ring | What did the work | Damage Crow 64%, Firebolt 34%, Payback 2% | Healing Regrowth 72%, Shepherd's Bell 28% | Mana Stairs 82%, Getting hit 18% | Hits taken by Guard 100% | Softer hits from War Cry 50% | Also used Summon Crow once, Call Wolf once
+BUTTONS: [1] Back to town
+
+>>> press Back to town; go Kiln; press Take what's ready; press Fill; key Escape; go Sawmill; press Fill; press Take what's ready; key Escape; go Fitter
+Call 23 of 90, run 10 of 90, about 13.8 hours played
+Fitter | 54427 gold | Leave Esc | Waiting. It needs 2 Steel more to start a batch. Your Handcart is leaving you your Steel. | Each batch turns 2 Steel, 1 Ingot into 2 Fittings, and takes about 4 floors of dungeon. It only works while you're in a dungeon. | Goes in | Steel 0 of 6 · you have 10 | Put in 2 | Fill | Take back | Ingots 3 of 3 · you have 0 | Put in 1 | Fill | Take back | Comes out | Fittings 6 ready | Take | Take what's ready and fill it up | It faces the Smelter, which has no use for Fittings, so what it makes waits here until you take it. If you take the building down, everything in it comes back to you.
+BUTTONS: [1] Leave Esc [2] Put in 2 (Steel) [3] Fill (Steel) (greyed: Take back) (greyed: Put in 1) (greyed: Fill) [4] Take back (Ingots) [5] Take (Fittings) [6] Take what's ready and fill it up
+
+>>> press Take (Fittings); press Fill (Steel); key Escape; go Sawmill; go Smelter
+Call 24 of 90, run 10 of 90, about 13.9 hours played
+A panel is open. Close it first (key Escape).
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Sawmill | 54427 gold | Leave Esc | Working. Makes 3 Planks in 1 floor of dungeon. It has enough for 3 batches. | Each batch turns 4 Timber into 3 Planks, and takes about 3 floors of dungeon. It only works while you're in a dungeon. | Goes in | Timber 12 of 12 · you have 128 | Put in 4 | Fill | Take back | Comes out | Planks 0 ready | Take | Take what's ready and fill it up | Each floor it passes what it makes to the Storehouse it faces. If you take the building down, everything in it comes back to you.
+BUTTONS: [1] Leave Esc (greyed: Put in 4) (greyed: Fill) [2] Take back (Timber) (greyed: Take) [3] Take what's ready and fill it up
+
+>>> key Escape; go Smelter
+Call 25 of 90, run 10 of 90, about 13.9 hours played
+Smelter | 54427 gold | Leave Esc | Waiting. It needs 3 Ore, 1 Timber to start a batch. | Each batch turns 3 Ore, 1 Timber into 2 Ingots, and takes about 5 floors of dungeon. It only works while you're in a dungeon. | Goes in | Ore 0 of 9 · you have 2 | Put in 3 | Fill | Take back | Timber 0 of 3 · you have 128 | Put in 1 | Fill | Take back | Comes out | Ingots 6 ready | Take | Take what's ready and fill it up | What it makes waits here until you take it. If you take the building down, everything in it comes back to you.
+BUTTONS: [1] Leave Esc [2] Put in 3 (Ore) [3] Fill (Ore) (greyed: Take back) [4] Put in 1 (Timber) [5] Fill (Timber) (greyed: Take back) [6] Take (Ingots) [7] Take what's ready and fill it up
+
+>>> press Take (Ingots); press Fill (Timber); key Escape; go Fitter; press Take (Fittings); press Fill (Steel); press Fill (Ingots); key Escape; go Tobin; press Build B
+Call 26 of 90, run 10 of 90, about 13.9 hours played
+No such button.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Fitter | 54427 gold | Leave Esc | Working. Makes 2 Fittings in 1 floor of dungeon. It has enough for 3 batches. | Each batch turns 2 Steel, 1 Ingot into 2 Fittings, and takes about 4 floors of dungeon. It only works while you're in a dungeon. | Goes in | Steel 6 of 6 · you have 4 | Put in 2 | Fill | Take back | Ingots 3 of 3 · you have 6 | Put in 1 | Fill | Take back | Comes out | Fittings 0 ready | Take | Take what's ready and fill it up | It faces the Smelter, which has no use for Fittings, so what it makes waits here until you take it. If you take the building down, everything in it comes back to you.
+BUTTONS: [1] Leave Esc (greyed: Put in 2) (greyed: Fill) [2] Take back (Steel) (greyed: Put in 1) (greyed: Fill) [3] Take back (Ingots) (greyed: Take) [4] Take what's ready and fill it up
+
+>>> key Escape; go Kiln
+Call 27 of 90, run 10 of 90, about 13.9 hours played
+Kiln | 54427 gold | Leave Esc | Working. Makes 3 Bricks in 1 floor of dungeon. It has enough for 3 batches. | Each batch turns 2 Peat, 2 Timber into 3 Bricks, and takes about 4 floors of dungeon. It only works while you're in a dungeon. | Goes in | Peat 6 of 6 · you have 290 | Put in 2 | Fill | Take back | Timber 6 of 6 · you have 125 | Put in 2 | Fill | Take back | Comes out | Bricks 0 ready | Take | Take what's ready and fill it up | Each floor it passes what it makes to the Storehouse it faces. If you take the building down, everything in it comes back to you. | To keep it going through a long Idle: put a Handcart next to it to load it from your supplies, and face it into a Storehouse.
+BUTTONS: [1] Leave Esc (greyed: Put in 2) (greyed: Fill) [2] Take back (Peat) (greyed: Put in 2) (greyed: Fill) [3] Take back (Timber) (greyed: Take) [4] Take what's ready and fill it up
+
+>>> key Escape; go Dungeons; press Set out (Greyvein Mine); idle
+Call 28 of 90, run 20 of 90, about 14.0 hours played
+Dungeon cleared! The run is over: 66 kills in all.
+Repeat sends you straight back in (run 2). Dungeon cleared! The run is over: 60 kills in all.
+Repeat sends you straight back in (run 3). Dungeon cleared! The run is over: 60 kills in all.
+Repeat sends you straight back in (run 4). Dungeon cleared! The run is over: 58 kills in all.
+Repeat sends you straight back in (run 5). Dungeon cleared! The run is over: 60 kills in all.
+Repeat sends you straight back in (run 6). Dungeon cleared! The run is over: 73 kills in all.
+Repeat sends you straight back in (run 7). Dungeon cleared! The run is over: 57 kills in all.
+Repeat sends you straight back in (run 8). Dungeon cleared! The run is over: 66 kills in all.
+Repeat sends you straight back in (run 9). Dungeon cleared! The run is over: 65 kills in all.
+Repeat sends you straight back in (run 10). Dungeon cleared! The run is over: 68 kills in all.
+THE WHOLE STRETCH: 10 runs of Greyvein Mine. 10 cleared. 2,417 gold, 633 XP and 159 items. Gained 129 Ore, 77 Cave Crabs, 9 Bricks, 9 Planks. Used 3 Ingots. Workshops that ran dry or filled up: Sawmill (leaving you your Timber), Fitter (leaving you your Steel), Smelter (out of Ore), Kiln (out of Peat and Timber).
+Dungeon cleared | Back to town | Reached floor 5 · 68 kills · 68 XP earned (kept) | Banked 236 gold, 14 Ore, 10 Cave Crabs and brought home 21 items (see your cottage). | Never got hit | 5 pieces of town business waiting at the town hall. | 6 things waiting on the notice board. | Brought home the Torn Journal Page done. Hand it in at the job board. | Abbot's Censer | Lucky Copper | Sullen Boots | Winter Short Sword | Solemn Staff | Chain Shirt of the Fox | Amulet of Precision | Buckler of the Mind | Sharp Greataxe | Sharp Maul | Amulet of Precision | and 10 more | What did the work | Damage Crow 63%, Firebolt 35%, Wolf 1%, Burning 1% | Healing Regrowth 72%, Shepherd's Bell 28% | Mana Stairs 100% | Hits taken by Wolf 100% | Softer hits from War Cry 14% | Also used Summon Crow once, Call Wolf once | Never used Payback (War Cry always goes first)
+BUTTONS: [1] Back to town
+
+>>> press Back to town; go Smelter; press Take (Ingots); press Fill (Ore); press Fill (Timber); key Escape; go Kiln; press Take what's ready; key Escape; go Sawmill; press Take what's ready; key Escape; go Fitter; press Take what's ready; key Escape
+Call 29 of 90, run 20 of 90, about 14.0 hours played
+No such button.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Smelter | 56844 gold | Leave Esc | Waiting. It needs 3 Ore more to start a batch. | Each batch turns 3 Ore, 1 Timber into 2 Ingots, and takes about 5 floors of dungeon. It only works while you're in a dungeon. | Goes in | Ore 0 of 9 · you have 131 | Put in 3 | Fill | Take back | Timber 3 of 3 · you have 125 | Put in 1 | Fill | Take back | Comes out | Ingots 0 ready | Take | Take what's ready and fill it up | What it makes waits here until you take it. If you take the building down, everything in it comes back to you.
+BUTTONS: [1] Leave Esc [2] Put in 3 (Ore) [3] Fill (Ore) (greyed: Take back) (greyed: Put in 1) (greyed: Fill) [4] Take back (Timber) (greyed: Take) [5] Take what's ready and fill it up
+
+>>> press Fill (Ore); key Escape; go Kiln; press Fill (Peat); press Fill (Timber); key Escape; go Handcart
+Call 30 of 90, run 20 of 90, about 14.1 hours played
+Handcart | 56844 gold | Leave Esc | Loads the Sawmill and the Fitter from your supplies, up to 6 things a floor. | How much to leave you | Timber you have 119, none to spare | Auto: keep 50 | Use it all | Keep 25 | Keep 50 | Keep 100 | Keep 200 | Keep 300 | Keep 500 | Keep 1000 | Don't use any | Steel you have 4, none to spare | Auto: keep 50 | Use it all | Keep 25 | Keep 50 | Keep 100 | Keep 200 | Keep 300 | Keep 500 | Keep 1000 | Don't use any | Ingots you have 3, 3 to spare | Auto: use it all | Use it all | Keep 25 | Keep 50 | Keep 100 | Keep 200 | Keep 300 | Keep 500 | Keep 1000 | Don't use any | Auto keeps what Tobin's next road costs, and at least 50 of anything that drops in a dungeon. Face these workshops into a Storehouse and what they make comes back to your supplies.
+BUTTONS: [1] Leave Esc [2] Auto: keep 50 Use it all Keep 25 Keep 50 Keep 100 Keep 200 Keep 300 Keep 500 Keep 1000 Don (Timber) = Don't use any of {Auto: keep 50 / Use it all / Keep 25 / Keep 50 / Keep 100 / Keep 200 / Keep 300 / Keep 500 / Keep 1000 / Don't use any} [3] Auto: keep 50 Use it all Keep 25 Keep 50 Keep 100 Keep 200 Keep 300 Keep 500 Keep 1000 Don (Steel) = Auto: keep 50 of {Auto: keep 50 / Use it all / Keep 25 / Keep 50 / Keep 100 / Keep 200 / Keep 300 / Keep 500 / Keep 1000 / Don't use any} [4] Auto: use it all Use it all Keep 25 Keep 50 Keep 100 Keep 200 Keep 300 Keep 500 Keep 1000  (Ingots) = Auto: use it all of {Auto: use it all / Use it all / Keep 25 / Keep 50 / Keep 100 / Keep 200 / Keep 300 / Keep 500 / Keep 1000 / Don't use an}
+
+>>> choose 2 Use it all; choose 3 Use it all; key Escape; go Tobin; look
+Call 31 of 90, run 20 of 90, about 14.1 hours played
+(Set to "Use it all".)
+(Set to "Use it all".)
+Millbrook | 56844 gold | Character level 81 | Build B | Menu O | Save slots
+Tobin says: "If it's made of wood, I can build it. If it's made of goblin, I'd rather not."
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board (?), Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill (?), Handcart, Storehouse, Fitter (!), Smelter, Chicken Coop (!), Vegetable Patch (!), Kiln
+Bottom of the screen: Next: hand in your 20 finished jobs at the job board. Then Sledge and furs from Tobin (under Around town) opens the way to Frostfang Pass. You need a Glassblower to make Lenses, and that takes 10 Bricks. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 128 Scrap, 119 Timber, 122 Ore, 6 Heartwood, 13 Planks, 16 Contraband, 2 Cinderstone, 3 Ingots, 4 Steel, 1196 Fish, 8 Fittings, 127 Cave Crabs, 269 Briar Mushrooms, 17 Eggs, 31 Vegetables, 284 Peat, 9 Bricks, 160 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Build B [2] Menu O
+
+>>> excited 2 one more brick and I can build the Glassblower I've been wanting; go Job board
+Call 32 of 90, run 20 of 90, about 14.1 hours played
+Noted.
+Job board | 56844 gold | Leave Esc | There's work here for adventurers, and most of it pays. | Ready to hand in | Hand in all (20) | ✓ Brought home the Old Locket | Reward: 90 XP, 20 gold | Hand in | ✓ Brought home the Scattered Coin Purse | Reward: 90 XP, 20 gold | Hand in | ✓ Helped the Twitchy Scout | Reward: 108 XP, 24 gold | Hand in | ✓ Helped the Fretful Herbalist | Reward: 90 XP, 20 gold | Hand in | ✓ Helped the Shaken Peddler | Reward: 90 XP, 20 gold | Hand in | ✓ Helped the Grieving Brother | Reward: 180 XP, 40 gold | Hand in | ✓ Opened the Forgotten Footlocker | Reward: 155 XP | Hand in | ✓ Opened the Smuggler's Strongbox | Reward: 155 XP | Hand in | ✓ Helped the Bored Naturalist | Reward: 186 XP, 48 gold | Hand in | ✓ Helped the Hired Porter | Reward: 155 XP, 40 gold | Hand in | ✓ Put down the Foreman | Reward: 279 XP, 72 gold | Hand in | ✓ Brought home the Torn Journal Page | Reward: 233 XP, 60 gold | Hand in | Special | UNDERWAY | The Unrepeated Climb | Clear Galecrown Spire without using the same ability twice in a row, and use at least 20 along the way. Then go and see Ilse in Millbrook. | Reward: the Esotericist class, 53250 XP | Done: The Warren, Tobin's Workshop, A Job Board, The Bandit Captain, The Stolen Notebook, The Greyvein Dig, The Lost Pilgrim, The Emberwood Staff, Cinderdeep, Thornwick Grove, Wren's Dare | Dungeon jobs | Goblin Warren | Briarwood! | Gr ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Hand in all (20) [3] Hand in (✓ Brought home the Old Locket) [4] Hand in (✓ Brought home the Scattered Coin Purse) [5] Hand in (✓ Helped the Twitchy Scout) [6] Hand in (✓ Helped the Fretful Herbalist) [7] Hand in (✓ Helped the Shaken Peddler) [8] Hand in (✓ Helped the Grieving Brother) [9] Hand in (✓ Opened the Forgotten Footlocker) [10] Hand in (✓ Opened the Smuggler's Strongbox) [11] Hand in (✓ Helped the Bored Naturalist) [12] Hand in (✓ Helped the Hired Porter) [13] Hand in (✓ Put down the Foreman) [14] Hand in (✓ Brought home the Torn Journal Page) [15] Goblin Warren* [16] Briarwood! [17] Greyvein Mine! [18] Thornwick Grove! [19] Underways! [20] Cinderdeep! [21] Ashen Bastion! [22] Sallow Fen! [23] Galecrown Spire!
+
+>>> press Hand in all (20); key Escape; go Town Hall
+Call 33 of 90, run 20 of 90, about 14.1 hours played
+Town Hall | 57496 gold | Leave Esc | Millbrook's town hall: one room, one desk and a clerk who has been waiting years for someone to sign things. | Business (5) | Townsfolk | Settlers (3) | Deputy | Ledger | The desk is full: 5 things waiting. Nothing new comes in until you clear some. | The tavern roof · waiting 58 trips | Hilde's roof leaks right over the good table. She'd like it fixed before the autumn rains, and she'd like the town to pay. | Why now? Word is your purse is full. | Pay for new slates | Costs 552 gold, 10 Planks. | Hilde +15, Widow Fenwick +5 | Do it | Tell her to put buckets out | Costs nothing. | Hilde -10 | Do it | Hilde's cat · waiting 19 trips | Hilde's cat has gone missing, and Pip swears it wasn't him this time. | Why now? Word is your purse is full. | Put up a reward · this will come back | Costs 138 gold. | Hilde +10, Pip +10 | Do it | Cats come back | Costs nothing. | Hilde -5 | Do it | The square's well · waiting 16 trips | The well in the square has gone green. Pip dared another boy to drink from it, and it's been a long week. | Why now? Word is your purse is full. | Have it dug out and lined | Costs 460 gold, 10 Scrap. | everyone +3, Pip +5 | Do it | Put a lid on it · this will come back | Costs 4 Planks. | Widow Fenwick -5 | Do it | The county wants its due · waiting 13 trips | A letter from the county says Millbrook hasn't paid its dues in elev ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Business (5)* [3] Townsfolk [4] Settlers (3) [5] Deputy [6] Ledger [7] Do it (Pay for new slates) [8] Do it (Tell her to put buckets out) [9] Do it (Put up a reward) [10] Do it (Cats come back) [11] Do it (Have it dug out and lined) [12] Do it (Put a lid on it) [13] Do it (Pay the dues) [14] Do it (Pay in fish) [15] Do it (Write back saying you never got it) [16] Do it (Drop the tolls) [17] Do it (Keep the tolls) [18] Do it (Raise them and keep the difference)
+
+>>> press Pay for new slates; press Put up a reward; press Have it dug out and lined; press Pay the dues; press Drop the tolls; press Deputy; look
+Call 34 of 90, run 20 of 90, about 14.1 hours played
+Town Hall | 55196 gold | Leave Esc | Millbrook's town hall: one room, one desk and a clerk who has been waiting years for someone to sign things. | Business | Townsfolk | Settlers (3) | Deputy | Ledger | The clerk knows someone: a sharp young deputy who'll deal with town business while you're out, as generously or as tightly as you like. | Hire a deputy | Costs 4000 gold, 30 Planks, 10 Bread. You've decided 28 of the 8 pieces of business the clerk wants to see first. | Hire | You need 4000 gold, 30 Planks, 10 Bread. | The carts roll in. The watch grumbles about its boots.
+BUTTONS: [1] Leave Esc [2] Business [3] Townsfolk [4] Settlers (3) [5] Deputy* [6] Ledger (greyed: Hire)
+
+>>> press Settlers (3); look
+Call 35 of 90, run 20 of 90, about 14.1 hours played
+Town Hall | 55196 gold | Leave Esc | Millbrook's town hall: one room, one desk and a clerk who has been waiting years for someone to sign things. | Business | Townsfolk | Settlers (3) | Deputy | Ledger | People ask to move to Millbrook every 4 trips home. Read the dossier: sometimes the second claim is made up, and a liar brings trouble instead of their trade. Widow Fenwick will tell you if it checks out. Applications wait for you, and anyone you turn away or send off can apply again later. | Applications · 3 of 3 | Wynn Gale · shepherd · applied trip 71 | Whistles at everything. The sheep come. So do the dogs. | Lost her flock to wolves up north. | Marla has met her. | Would bring: +0.5% dodge | Ask Widow Fenwick Let them in Turn them away | Jory Quill · tinker · applied trip 90 | Takes your quill apart while you're still writing with it. | Mends pots and locks. | Learned from Tobin's old master. | Would bring: +2% chance of magic or better gear | Ask Widow Fenwick Let them in Turn them away | Maud Fairweather · beekeeper · applied trip 94 | Wears the veil indoors. Just in case. | Kept bees at Thornwick for twenty years. | Her bees once fought off a bear. | Would bring: +1.5% supplies | Ask Widow Fenwick Let them in Turn them away | Residents · 4 of 4 homes | Brother Ansel | wandering friar, since trip 70 | +1.5% XP earned | Ask them to leave | Ysolde Marsh | herbalist, since  ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Business [3] Townsfolk [4] Settlers (3)* [5] Deputy [6] Ledger [7] Ask Widow Fenwick (Wynn Gale) (greyed: Let them in) [8] Turn them away (Wynn Gale) [9] Ask Widow Fenwick (Jory Quill) (greyed: Let them in) [10] Turn them away (Jory Quill) [11] Ask Widow Fenwick (Maud Fairweather) (greyed: Let them in) [12] Turn them away (Maud Fairweather) [13] Ask them to leave (Brother Ansel) [14] Ask them to leave (Ysolde Marsh) [15] Ask them to leave (Gideon Hale) [16] Ask them to leave (Corwin Ashby)
+
+>>> key Escape; go Dungeons; press Set out (The Briarwood); idle
+Call 36 of 90, run 30 of 90, about 14.3 hours played
+Dungeon cleared! The run is over: 61 kills in all.
+Repeat sends you straight back in (run 2). Dungeon cleared! The run is over: 69 kills in all.
+Repeat sends you straight back in (run 3). Dungeon cleared! The run is over: 68 kills in all.
+Repeat sends you straight back in (run 4). Dungeon cleared! The run is over: 54 kills in all.
+Repeat sends you straight back in (run 5). Dungeon cleared! The run is over: 50 kills in all.
+Repeat sends you straight back in (run 6). Dungeon cleared! The run is over: 60 kills in all.
+Repeat sends you straight back in (run 7). Dungeon cleared! The run is over: 63 kills in all.
+Repeat sends you straight back in (run 8). Dungeon cleared! The run is over: 52 kills in all.
+Repeat sends you straight back in (run 9). Dungeon cleared! The run is over: 60 kills in all.
+Repeat sends you straight back in (run 10). Dungeon cleared! The run is over: 55 kills in all.
+THE WHOLE STRETCH: 10 runs of The Briarwood. 10 cleared. 1,652 gold, 592 XP and 123 items. Gained 115 Briar Mushrooms, 88 Timber, 42 Planks, 9 Bricks. Used 4 Steel, 2 Ingots. Workshops that ran dry or filled up: Fitter (out of Steel), Smelter (out of Ore and Timber), Kiln (out of Peat and Timber).
+Dungeon cleared | Back to town | Reached floor 4 · 55 kills · 55 XP earned (kept) | Banked 138 gold, 17 Timber, 12 Briar Mushrooms and brought home 8 items (see your cottage). | Never got hit | 4 pieces of town business waiting at the town hall. | 6 things waiting on the notice board. | Your handcart loaded 4 Timber into the workshops. | Your farm made 6 Planks. | The storehouse sent 6 Planks to your supplies. | Helped the Hired Porter done. Hand it in at the job board. | Bow of Precision | Bow of Vigor | Sharp Hand Axe | Maul of Embers | Pale Boots | Boots of Precision | Leather Cap of Fortune | Sturdy Leather Cap | What did the work | Damage Crow 60%, Firebolt 39%, Ring of Spite 1% | Healing Regrowth 74%, Shepherd's Bell 26% | Mana Stairs 100% | Also used Summon Crow once, War Cry 3 times, Call Wolf once | Never used Payback (War Cry always goes first)
+BUTTONS: [1] Back to town
+
+>>> press Back to town; press Build B; press Workshops; look
+Call 37 of 90, run 30 of 90, about 14.3 hours played
+Millbrook | 56848 gold | Character level 81 | Done building B | Menu O | Save slots
+Message: Build mode. Buildings go on the open grass south of town.
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board (?), Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill, Handcart, Storehouse, Fitter (!), Smelter (!), Chicken Coop (!), Vegetable Patch (!), Kiln (?)
+Bottom of the screen: 56848 gold Scrap 118 Timber 207 Ore 122 Heartwood 6 Contraband 16 Cinderstone 2 Peat 284 Stormglass 160 Fish 1196 Vegetables 31 Eggs 17 Flour 10 Fittings 8 Bricks 18 Planks 45 Ingots 1 Briar Mushrooms 384 Cave Crabs 127 Thornberries 31 Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. Click one you've built to move it or take it down. The town works for every dungeon floor you clear. Done B Farm and food 10 Workshops 8 Moving and storage 5 Run bonuses 6 Helpers 1 One of a kind 3 Workshops turn one supply into another as you clear floors: Wheat into Flour, Timber into Planks, Herbs into potions. Each puts what it makes into the building it faces, so a chain runs itself. A Thresher picks the plots around it. Bakery 8 Planks, 4 Ore Toolworks 10 Planks, 6 Ingots Preserver 6 Planks, 8 Timber Pie Oven 10 Planks, 4 Ingots, 4 To
+Supplies: 118 Scrap, 207 Timber, 122 Ore, 6 Heartwood, 45 Planks, 16 Contraband, 2 Cinderstone, 1 Ingots, 1196 Fish, 8 Fittings, 127 Cave Crabs, 384 Briar Mushrooms, 17 Eggs, 31 Vegetables, 284 Peat, 18 Bricks, 160 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Done building B* [2] Menu O [3] Done B [4] Farm and food 10 [5] Workshops 8* [6] Moving and storage 5 [7] Run bonuses 6 [8] Helpers 1 [9] One of a kind 3 [10] Bakery 8 Planks, 4 Ore (greyed: Toolworks 10 Planks, 6 Ingots) [11] Preserver 6 Planks, 8 Timber (greyed: Pie Oven 10 Planks, 4 Ingots, ) (greyed: Fitter 26 Steel, 13 Planks, 6 ) [12] Kiln 26 Peat, 11 Planks, 6 Fittings · 1 up [13] Glassblower 20 Stormglass, 10 Bricks, 4 Fittings (greyed: Thresher 6 Planks, 3 Ingots) [14] Mill 12 Timber, 6 Scrap [15] Sawmill 19 Timber, 8 Ore · 1 up (greyed: Mint 30 Ingots, 20 Planks, 250) [16] Smelter 25 Ore, 13 Scrap · 1 up [17] Apothecary 6 Planks, 6 Ore (greyed: Still 4 Ingots, 4 Planks)
+
+>>> excited 3 bricks and fittings ready, the Glassblower is buildable; press Glassblower; how build
+Call 38 of 90, run 30 of 90, about 14.3 hours played
+Noted.
+build <building> puts one on the first free spot, and build <building> next to <building> goes beside another. move <building> next to <building> and takedown <building> do what they say. build <building> in front of <building> also turns that one to face it, and face <building> to <building or up/right/down/left> turns one.
+Millbrook | 56848 gold | Character level 81 | Done building B | Menu O | Save slots
+Message: Build mode. Buildings go on the open grass south of town.
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board (?), Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill, Handcart, Storehouse, Fitter (!), Smelter (!), Chicken Coop (!), Vegetable Patch (!), Kiln (?)
+Bottom of the screen: 56848 gold Scrap 118 Timber 207 Ore 122 Heartwood 6 Contraband 16 Cinderstone 2 Peat 284 Stormglass 160 Fish 1196 Vegetables 31 Eggs 17 Flour 10 Fittings 8 Bricks 18 Planks 45 Ingots 1 Briar Mushrooms 384 Cave Crabs 127 Thornberries 31 Placing Glassblower. Click a grass tile, then click it again to build it, or use the arrows and Enter. It faces right: it puts what it makes into the orange tile. Press R or Turn to aim it. Melts Stormglass, with Herbs for the colour, into 2 Lenses every 5 floors of dungeon. Tobin wants Lenses for his work after the Spire. It puts what it makes into the building it faces. Turn R Cancel Esc
+Supplies: 118 Scrap, 207 Timber, 122 Ore, 6 Heartwood, 45 Planks, 16 Contraband, 2 Cinderstone, 1 Ingots, 1196 Fish, 8 Fittings, 127 Cave Crabs, 384 Briar Mushrooms, 17 Eggs, 31 Vegetables, 284 Peat, 18 Bricks, 160 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Done building B* [2] Menu O [3] Turn R [4] Cancel Esc
+
+>>> key Escape; build Glassblower in front of Storehouse; go Glassblower
+Call 39 of 90, run 30 of 90, about 14.3 hours played
+You put up a Glassblower.
+Glassblower | 56848 gold | Leave Esc | Waiting. It needs 2 Stormglass, 1 Herb to start a batch. | Each batch turns 2 Stormglass, 1 Herb into 2 Lenses, and takes about 5 floors of dungeon. It only works while you're in a dungeon. | Goes in | Stormglass 0 of 6 · you have 140 | Put in 2 | Fill | Take back | Herbs 0 of 3 · you have 0, from Wild Herbs in Crop Plots | Put in 1 | Fill | Take back | Comes out | Lenses 0 ready | Take | Take what's ready and fill it up | What it makes waits here until you take it. If you take the building down, everything in it comes back to you.
+BUTTONS: [1] Leave Esc [2] Put in 2 (Stormglass) [3] Fill (Stormglass) (greyed: Take back) (greyed: Put in 1) (greyed: Fill) (greyed: Take back) (greyed: Take) [4] Take what's ready and fill it up
+
+>>> press Fill (Stormglass); key Escape; go Herb Garden
+Call 40 of 90, run 30 of 90, about 14.3 hours played
+Millbrook | 56848 gold | Character level 81 | Build B | Menu O | Save slots
+Herb Garden says: "You take out 12 Health Potions."
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board (?), Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden, Sawmill, Handcart, Storehouse, Fitter (!), Smelter (!), Chicken Coop (!), Vegetable Patch (!), Kiln (?), Glassblower (?)
+Bottom of the screen: Next: hand in your 10 finished jobs at the job board. Then Sledge and furs from Tobin (under Around town) opens the way to Frostfang Pass. It'll take about 306 more Stormglass, from Galecrown Spire. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 118 Scrap, 207 Timber, 122 Ore, 6 Heartwood, 45 Planks, 16 Contraband, 2 Cinderstone, 1 Ingots, 1196 Fish, 4 Fittings, 127 Cave Crabs, 384 Briar Mushrooms, 17 Eggs, 31 Vegetables, 284 Peat, 8 Bricks, 134 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Build B [2] Menu O
+
+>>> build Crop Plot; go Crop Plot
+Call 41 of 90, run 30 of 90, about 14.3 hours played
+You put up a Crop Plot.
+Crop Plot | 56848 gold | Leave Esc | Pick something to plant. It grows a little for every dungeon floor you clear. | A Thresher next to it does the picking and replanting for you. | Wheat | The easy one. Four sheaves of Wheat for the Mill. | Seed: 15 gold · grows in 6 floors · gives 4 Wheat | Plant | Wild Herbs | Sage, feverfew and something Hilde won't name. The Apothecary brews them into potions. | Seed: 20 gold · grows in 7 floors · gives 3 Herbs | Plant | Turnips | Quick and forgiving. Vegetables for the tavern. | Seed: 25 gold · grows in 6 floors · gives 3 Vegetables | Plant | Briar Mushrooms | A log of spores from the Briarwood. Mushrooms for the tavern, or bait. | Seed: 30 gold, 1 Timber · grows in 8 floors · gives 3 Briar Mushrooms | Plant | Healroot | A red root that brews itself into a Health Potion if you leave it long enough. | Seed: 60 gold, 2 Ore · grows in 10 floors · gives a Health Potion | Plant | Thornberry Bush | A cutting from Thornwick Grove. It bites, but the berries are worth it. | Seed: 50 gold, 2 Heartwood · grows in 12 floors · gives 3 Thornberries | Plant | Manabloom | A blue flower that hums at night. It ripens into a Mana Potion. | Seed: 90 gold, 3 Heartwood · grows in 14 floors · gives a Mana Potion | Plant | Fire Peppers | Planted in a pinch of Cinderstone. Peppers, and the salt that crusts on them. | Seed: 70 gold, 2 Cinderstone · grows in 10 flo ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Plant (Wheat) [3] Plant (Wild Herbs) [4] Plant (Turnips) [5] Plant (Briar Mushrooms) [6] Plant (Healroot) [7] Plant (Thornberry Bush) [8] Plant (Manabloom) [9] Plant (Fire Peppers) [10] Plant (Sewer Cress) [11] Plant (Golden Wheat) [12] Plant (Wayfern)
+
+>>> press Plant (Wild Herbs); key Escape; build Crop Plot; go Crop Plot; look
+Call 42 of 90, run 30 of 90, about 14.3 hours played
+You put up a Crop Plot.
+Millbrook | 56828 gold | Character level 81 | Build B | Menu O | Save slots
+Crop Plot says: "Working at 100%. Wild Herbs: ready in 7 more floors of dungeon."
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board (?), Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden, Sawmill, Handcart, Storehouse, Fitter (!), Smelter (!), Chicken Coop (!), Vegetable Patch (!), Kiln (?), Glassblower (?), Crop Plot, Crop Plot (+)
+Bottom of the screen: (same as before)
+Supplies: 118 Scrap, 200 Timber, 122 Ore, 6 Heartwood, 45 Planks, 16 Contraband, 2 Cinderstone, 1 Ingots, 1196 Fish, 4 Fittings, 127 Cave Crabs, 384 Briar Mushrooms, 17 Eggs, 31 Vegetables, 284 Peat, 8 Bricks, 134 Stormglass, 31 Thornberries, 10 Flour
+BUTTONS: [1] Build B [2] Menu O
+
+>>> go Job board; press Hand in all; key Escape; go Dungeons; press Set out (Galecrown Spire, 1 job here); idle
+Call 43 of 90, run 40 of 90, about 15.0 hours played
+(The dungeon list says: Most of the order fights from range, and half of them blink away when you get close. Bring some range of your own, or something to send in after them.)
+Dungeon cleared! The run is over: 222 kills in all.
+Repeat sends you straight back in (run 2). Dungeon cleared! The run is over: 252 kills in all.
+Repeat sends you straight back in (run 3). Dungeon cleared! The run is over: 233 kills in all.
+Repeat sends you straight back in (run 4). Dungeon cleared! The run is over: 230 kills in all.
+Repeat sends you straight back in (run 5). Dungeon cleared! The run is over: 229 kills in all.
+Repeat sends you straight back in (run 6). Dungeon cleared! The run is over: 234 kills in all.
+Repeat sends you straight back in (run 7). Dungeon cleared! The run is over: 227 kills in all.
+Repeat sends you straight back in (run 8). Dungeon cleared! The run is over: 240 kills in all.
+Repeat sends you straight back in (run 9). Dungeon cleared! The run is over: 241 kills in all.
+Repeat sends you straight back in (run 10). Dungeon cleared! The run is over: 231 kills in all.
+THE WHOLE STRETCH: 10 runs of Galecrown Spire. 10 cleared. 4,642 gold, 197,002 XP (level 81 to 83) and 170 items. Gained 162 Stormglass, 156 Planks. Used 200 Timber. Workshops that ran dry or filled up: Sawmill (out of Timber), Fitter (out of Steel), Smelter (out of Ore and Timber), Kiln (out of Peat and Timber), Glassblower (out of Herbs).
+Dungeon cleared | Back to town | Reached floor 28 · 231 kills · 17694 XP earned (kept) | Banked 356 gold, 16 Stormglass and brought home 14 items (see your cottage). | Lowest Health: 191 of 215 | The Unrepeated Climb doesn't count this time: you used the same ability twice in a row. | 5 pieces of town business waiting at the town hall. | 6 things waiting on the notice board. | There's room for 500 pieces in your stash, so Peg bought the 14 worth least for 109 gold. | Honest Greataxe | Hunter's Greataxe | Sturdy Chain Shirt | Jerkin of the Mind | Gloves of the Mind | Sharp Short Sword | Amulet of the Scholar | Sharp Mace | Hand Axe of Vigor | Maul of the Fox | Staff of Embers | and 3 more | What did the work | Damage Crow 40%, Firebolt 39%, Wolf 15%, Burning 4%, Payback 2% | Healing Regrowth 78%, Shepherd's Bell 22% | Mana Getting hit 59%, Stairs 41% | Hits taken by Wolf 57%, Guard 40%, you 4% | Softer hits from Crow 13%, War Cry 13% | Hurt most by Initiate 70%, Storm Warden 26%, Storm Elemental 4% | Also used Summon Crow once, Call Wolf once
+BUTTONS: [1] Back to town
+
+>>> excited 2 two levels in one trip and Stormglass is piling up, Sledge and furs getting close; press Back to town; go Crop Plot; go Crop Plot; look
+Call 44 of 90, run 40 of 90, about 15.0 hours played
+Noted.
+A panel is open. Close it first (key Escape).
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Crop Plot | 61680 gold | Leave Esc | You pick the wild herbs: 3 Herbs. What's going in next? | A Thresher next to it does the picking and replanting for you. | Wheat | The easy one. Four sheaves of Wheat for the Mill. | Seed: 15 gold · grows in 6 floors · gives 4 Wheat | Plant | Wild Herbs | Sage, feverfew and something Hilde won't name. The Apothecary brews them into potions. | Seed: 20 gold · grows in 7 floors · gives 3 Herbs | Plant | Turnips | Quick and forgiving. Vegetables for the tavern. | Seed: 25 gold · grows in 6 floors · gives 3 Vegetables | Plant | Briar Mushrooms | A log of spores from the Briarwood. Mushrooms for the tavern, or bait. | Seed: 30 gold, 1 Timber · grows in 8 floors · gives 3 Briar Mushrooms | Plant | Healroot | A red root that brews itself into a Health Potion if you leave it long enough. | Seed: 60 gold, 2 Ore · grows in 10 floors · gives a Health Potion | Plant | Thornberry Bush | A cutting from Thornwick Grove. It bites, but the berries are worth it. | Seed: 50 gold, 2 Heartwood · grows in 12 floors · gives 3 Thornberries | Plant | Manabloom | A blue flower that hums at night. It ripens into a Mana Potion. | Seed: 90 gold, 3 Heartwood · grows in 14 floors · gives a Mana Potion | Plant | Fire Peppers | Planted in a pinch of Cinderstone. Peppers, and the salt that crusts on them. | Seed: 70 gold, 2 Cinderstone · grows in 10 floors · gives 3 Goblin P ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Plant (Wheat) [3] Plant (Wild Herbs) [4] Plant (Turnips) (greyed: Plant) [5] Plant (Healroot) [6] Plant (Thornberry Bush) [7] Plant (Manabloom) [8] Plant (Fire Peppers) [9] Plant (Sewer Cress) [10] Plant (Golden Wheat) [11] Plant (Wayfern)
+
+>>> press Plant (Wild Herbs); key Escape; build Thresher next to Crop Plot; go Smelter; press Fill (Ore); press Fill (Timber); press Take what's ready; key Escape; go Glassblower
+Call 45 of 90, run 40 of 90, about 15.0 hours played
+You can't afford a Thresher. It costs 6 Planks, 3 Ingots.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Millbrook | 61660 gold | Character level 83 | Build B | Menu O | Save slots
+Message: You plant the wild herbs. Clear some dungeon floors and it'll be ready.
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board, Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill (?), Handcart, Storehouse, Fitter (!), Smelter (!), Chicken Coop (!), Vegetable Patch (!), Kiln (?), Glassblower (?), Crop Plot, Crop Plot (+)
+Bottom of the screen: Next: the town hall has 5 pieces of town business waiting for you. Then Sledge and furs from Tobin (under Around town) opens the way to Frostfang Pass. It'll take about 144 more Stormglass, from Galecrown Spire. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 118 Scrap, 122 Ore, 6 Heartwood, 201 Planks, 16 Contraband, 2 Cinderstone, 1 Ingots, 1196 Fish, 4 Fittings, 127 Cave Crabs, 384 Briar Mushrooms, 17 Eggs, 31 Vegetables, 284 Peat, 8 Bricks, 296 Stormglass, 31 Thornberries, 10 Flour, 3 Herbs
+BUTTONS: [1] Build B [2] Menu O
+
+>>> go Smelter; press Fill (Ore); press Take what's ready; key Escape; go Glassblower; press Fill (Herbs); press Fill (Stormglass); key Escape; go Kiln; press Fill (Peat); key Escape; go Dungeons; press Set out (The Briarwood); idle
+Call 46 of 90, run 40 of 90, about 15.1 hours played
+No such button.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Glassblower | 61660 gold | Leave Esc | Working. Makes 2 Lenses in 1 floor of dungeon. It has enough for 3 batches. | Each batch turns 2 Stormglass, 1 Herb into 2 Lenses, and takes about 5 floors of dungeon. It only works while you're in a dungeon. | Goes in | Stormglass 6 of 6 · you have 296 | Put in 2 | Fill | Take back | Herbs 3 of 3 · you have 0 | Put in 1 | Fill | Take back | Comes out | Lenses 0 ready | Take | Take what's ready and fill it up | What it makes waits here until you take it. If you take the building down, everything in it comes back to you.
+BUTTONS: [1] Leave Esc (greyed: Put in 2) (greyed: Fill) [2] Take back (Stormglass) (greyed: Put in 1) (greyed: Fill) [3] Take back (Herbs) (greyed: Take) [4] Take what's ready and fill it up
+
+>>> key Escape; go Kiln; press Fill (Peat); key Escape; go Dungeons; press Set out (The Briarwood); idle
+Call 47 of 90, run 50 of 90, about 15.2 hours played
+Dungeon cleared! The run is over: 54 kills in all.
+Repeat sends you straight back in (run 2). Dungeon cleared! The run is over: 56 kills in all.
+Repeat sends you straight back in (run 3). Dungeon cleared! The run is over: 48 kills in all.
+Repeat sends you straight back in (run 4). Dungeon cleared! The run is over: 54 kills in all.
+Repeat sends you straight back in (run 5). Dungeon cleared! The run is over: 60 kills in all.
+Repeat sends you straight back in (run 6). Dungeon cleared! The run is over: 51 kills in all.
+Repeat sends you straight back in (run 7). Dungeon cleared! The run is over: 48 kills in all.
+Repeat sends you straight back in (run 8). Dungeon cleared! The run is over: 52 kills in all.
+Repeat sends you straight back in (run 9). Dungeon cleared! The run is over: 44 kills in all.
+Repeat sends you straight back in (run 10). Dungeon cleared! The run is over: 58 kills in all.
+THE WHOLE STRETCH: 10 runs of The Briarwood. 10 cleared. 2,206 gold, 525 XP and 107 items. Gained 91 Briar Mushrooms, 51 Timber, 39 Planks. Used 6 Stormglass. Workshops that ran dry or filled up: Fitter (out of Steel), Smelter (out of Timber), Kiln (out of Timber), Glassblower (out of Herbs).
+Dungeon cleared | Back to town | Reached floor 4 · 58 kills · 58 XP earned (kept) | Banked 169 gold, 11 Timber, 8 Briar Mushrooms and brought home 13 items (see your cottage). | Never got hit | 5 pieces of town business waiting at the town hall. | 6 things waiting on the notice board. | Your handcart loaded 4 Timber into the workshops. | Your farm made 3 Planks. | The storehouse sent 3 Planks to your supplies. | There's room for 500 pieces in your stash, so Peg bought the 13 worth least for 105 gold. | Opened the Bandit Stash done. Hand it in at the job board. | Honest Bow | Stubborn Tome | Faithful Buckler | Borrowed Ring | Crooked Leather Cap | Sturdy Buckler | Boots of Vigor | Greataxe of Precision | Amulet of Vigor | Mace of the Mind | Gloves | and 2 more | What did the work | Damage Crow 63%, Firebolt 36%, Payback 2% | Healing Regrowth 72%, Shepherd's Bell 28% | Mana Stairs 82%, Getting hit 18% | Hits taken by Guard 50%, Wolf 50% | Also used Summon Crow once, War Cry 9 times, Call Wolf once
+BUTTONS: [1] Back to town
+
+>>> press Back to town; go Crop Plot; press Plant (Wild Herbs); key Escape; go Crop Plot 2; look
+Call 48 of 90, run 50 of 90, about 15.2 hours played
+Crop Plot | 63846 gold | Leave Esc | Pick something to plant. It grows a little for every dungeon floor you clear. | A Thresher next to it does the picking and replanting for you. | Wheat | The easy one. Four sheaves of Wheat for the Mill. | Seed: 15 gold · grows in 6 floors · gives 4 Wheat | Plant | Wild Herbs | Sage, feverfew and something Hilde won't name. The Apothecary brews them into potions. | Seed: 20 gold · grows in 7 floors · gives 3 Herbs | Plant | Turnips | Quick and forgiving. Vegetables for the tavern. | Seed: 25 gold · grows in 6 floors · gives 3 Vegetables | Plant | Briar Mushrooms | A log of spores from the Briarwood. Mushrooms for the tavern, or bait. | Seed: 30 gold, 1 Timber · grows in 8 floors · gives 3 Briar Mushrooms | Plant | Healroot | A red root that brews itself into a Health Potion if you leave it long enough. | Seed: 60 gold, 2 Ore · grows in 10 floors · gives a Health Potion | Plant | Thornberry Bush | A cutting from Thornwick Grove. It bites, but the berries are worth it. | Seed: 50 gold, 2 Heartwood · grows in 12 floors · gives 3 Thornberries | Plant | Manabloom | A blue flower that hums at night. It ripens into a Mana Potion. | Seed: 90 gold, 3 Heartwood · grows in 14 floors · gives a Mana Potion | Plant | Fire Peppers | Planted in a pinch of Cinderstone. Peppers, and the salt that crusts on them. | Seed: 70 gold, 2 Cinderstone · grows in 10 flo ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Plant (Wheat) [3] Plant (Wild Herbs) [4] Plant (Turnips) [5] Plant (Briar Mushrooms) [6] Plant (Healroot) [7] Plant (Thornberry Bush) [8] Plant (Manabloom) [9] Plant (Fire Peppers) [10] Plant (Sewer Cress) [11] Plant (Golden Wheat) [12] Plant (Wayfern)
+
+>>> press Plant (Wild Herbs); key Escape; go Glassblower; press Fill (Herbs); press Take what's ready; press Fill (Stormglass); key Escape; go Dungeons; press Set out (Galecrown Spire); idle
+Call 49 of 90, run 50 of 90, about 15.2 hours played
+No such button.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Glassblower | 63826 gold | Leave Esc | Working. Makes 2 Lenses in 1 floor of dungeon. It has enough for 3 batches. | Each batch turns 2 Stormglass, 1 Herb into 2 Lenses, and takes about 5 floors of dungeon. It only works while you're in a dungeon. | Goes in | Stormglass 6 of 6 · you have 290 | Put in 2 | Fill | Take back | Herbs 3 of 3 · you have 0 | Put in 1 | Fill | Take back | Comes out | Lenses 0 ready | Take | Take what's ready and fill it up | What it makes waits here until you take it. If you take the building down, everything in it comes back to you.
+BUTTONS: [1] Leave Esc (greyed: Put in 2) (greyed: Fill) [2] Take back (Stormglass) (greyed: Put in 1) (greyed: Fill) [3] Take back (Herbs) (greyed: Take) [4] Take what's ready and fill it up
+
+>>> key Escape; go Dungeons; press Set out (Galecrown Spire); idle
+Call 50 of 90, run 50 of 90, about 15.2 hours played
+No such button.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Dungeons | 63826 gold | Leave Esc | The road out of Millbrook. Pick where you're headed. | The Goblin Warren2 JOBS HERE | Set out | Levels 1-6, well under you, kills pay under 10% XP · 3 floors · cleared 2× · drops Scrap (you have 118), and Goblin Peppers for the tavern | Three floors of tunnels under the old mill. The Goblin Chief lives at the bottom and keeps sending goblins up for the flour. Start here. | The Briarwood | Set out | Levels 6-16, well under you, kills pay under 10% XP · 4 floors · cleared 77× · drops Timber (you have 51), and Briar Mushrooms for the tavern (you have 475) | Four floors of forest road that the bandits have decided is theirs now, wolves included. The Bandit Captain is at the far end, collecting tolls. | Greyvein Mine | Set out | Levels 16-26, well under you, kills pay under 10% XP · 5 floors · cleared 32× · drops Ore (you have 113), and Cave Crabs for the tavern (you have 127) | Five floors down an old copper mine in the hills. Somebody's been paying kobolds to dig it out again, and two floors down they broke into the catacombs of a buried abbey. The dead have been up ever since. | Thornwick Grove | Set out | Levels 26-37, well under you, kills pay under 10% XP · 12 floors · cleared 9× · drops Heartwood (you have 6), and Thornberries for the tavern (you have 31) | An old grove north of the Briarwood that's grown wrong. The trees have started movin ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Set out (The Goblin Warren, 2 jobs here) [3] Set out (The Briarwood) [4] Set out (Greyvein Mine) [5] Set out (Thornwick Grove) [6] Set out (The Underways) [7] Set out (Cinderdeep) [8] Set out (The Ashen Bastion) [9] Set out (Sallow Fen) [10] Set out (Galecrown Spire, 1 job here)
+
+>>> press Set out (Galecrown Spire, 1 job here); idle
+Call 51 of 90, run 60 of 90, about 16.0 hours played
+(The dungeon list says: Most of the order fights from range, and half of them blink away when you get close. Bring some range of your own, or something to send in after them.)
+Dungeon cleared! The run is over: 236 kills in all.
+Repeat sends you straight back in (run 2). Dungeon cleared! The run is over: 241 kills in all.
+Repeat sends you straight back in (run 3). Dungeon cleared! The run is over: 238 kills in all.
+Repeat sends you straight back in (run 4). Dungeon cleared! The run is over: 239 kills in all.
+Repeat sends you straight back in (run 5). Dungeon cleared! The run is over: 242 kills in all.
+Repeat sends you straight back in (run 6). Dungeon cleared! The run is over: 231 kills in all.
+Repeat sends you straight back in (run 7). Dungeon cleared! The run is over: 244 kills in all.
+Repeat sends you straight back in (run 8). Dungeon cleared! The run is over: 235 kills in all.
+Repeat sends you straight back in (run 9). Dungeon cleared! The run is over: 223 kills in all.
+Repeat sends you straight back in (run 10). Dungeon cleared! The run is over: 238 kills in all.
+THE WHOLE STRETCH: 10 runs of Galecrown Spire. 10 cleared. 6,774 gold, 181,717 XP (level 83 to 84) and 222 items. Gained 178 Stormglass, 45 Planks. Used 51 Timber. Workshops that ran dry or filled up: Sawmill (out of Timber), Fitter (out of Steel), Smelter (out of Timber), Kiln (out of Timber), Glassblower (out of Herbs).
+Dungeon cleared | Back to town | Reached floor 28 · 238 kills · 17195 XP earned (kept) | Banked 408 gold, 17 Stormglass and brought home 24 items (see your cottage). | Never got hit | The Unrepeated Climb doesn't count this time: you used the same ability twice in a row. | 5 pieces of town business waiting at the town hall. | 6 things waiting on the notice board. | There's room for 500 pieces in your stash, so Peg bought the 24 worth least for 363 gold. | Pilgrim's Crook | Border Short Sword | Border Mace | Wayward Greataxe | Weathered Amulet | Widow's Greataxe | Hand Axe of Vigor | Staff of the Fox | Greataxe of the Mind | Mace of the Mind | Gloves of Precision | and 13 more | What did the work | Damage Crow 37%, Firebolt 34%, Wolf 21%, Payback 4%, Burning 3% | Healing Regrowth 77%, Shepherd's Bell 23% | Mana Getting hit 59%, Stairs 41% | Hits taken by Wolf 52%, Guard 48% | Softer hits from War Cry 18%, Crow 13% | Also used Summon Crow once, Call Wolf once
+BUTTONS: [1] Back to town
+
+>>> press Back to town; go Tobin; look
+Call 52 of 90, run 60 of 90, about 16.0 hours played
+Millbrook | 70600 gold | Character level 84 | 1 talent point to spend at the Training hall | Build B | Menu O | Save slots
+Tobin says: "If it's made of wood, I can build it. If it's made of goblin, I'd rather not."
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board (?), Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill (?), Handcart, Storehouse, Fitter (!), Smelter (?), Chicken Coop (!), Vegetable Patch (!), Kiln (?), Glassblower (!), 2 Crop Plot (!)
+Bottom of the screen: Next: hand in your 10 finished jobs at the job board. Then Sledge and furs from Tobin (under Around town) opens the way to Frostfang Pass. It'll take about 23 more Timber, from the Briarwood. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 118 Scrap, 113 Ore, 6 Heartwood, 285 Planks, 16 Contraband, 2 Cinderstone, 7 Ingots, 1196 Fish, 4 Fittings, 127 Cave Crabs, 475 Briar Mushrooms, 17 Eggs, 31 Vegetables, 278 Peat, 8 Bricks, 468 Stormglass, 31 Thornberries, 10 Flour, 6 Lenses
+BUTTONS: [1] Build B [2] Menu O
+
+>>> excited 3 only a bit of Timber left before Frostfang Pass opens; go Handcart; choose 2 Keep 100; key Escape; go Dungeons; press Set out (The Briarwood); idle
+Call 53 of 90, run 70 of 90, about 16.2 hours played
+Noted.
+(Set to "Keep 100".)
+Dungeon cleared! The run is over: 55 kills in all.
+Repeat sends you straight back in (run 2). Dungeon cleared! The run is over: 52 kills in all.
+Repeat sends you straight back in (run 3). Dungeon cleared! The run is over: 54 kills in all.
+Repeat sends you straight back in (run 4). Dungeon cleared! The run is over: 50 kills in all.
+Repeat sends you straight back in (run 5). Dungeon cleared! The run is over: 62 kills in all.
+Repeat sends you straight back in (run 6). Dungeon cleared! The run is over: 66 kills in all.
+Repeat sends you straight back in (run 7). Dungeon cleared! The run is over: 57 kills in all.
+Repeat sends you straight back in (run 8). Dungeon cleared! The run is over: 62 kills in all.
+Repeat sends you straight back in (run 9). Dungeon cleared! The run is over: 63 kills in all.
+Repeat sends you straight back in (run 10). Dungeon cleared! The run is over: 60 kills in all.
+THE WHOLE STRETCH: 10 runs of The Briarwood. 10 cleared. 2,928 gold, 581 XP and 128 items. Gained 127 Timber, 109 Briar Mushrooms, 18 Planks. Workshops that ran dry or filled up: Fitter (out of Steel), Smelter (out of Timber), Kiln (out of Timber), Glassblower (out of Herbs).
+Dungeon cleared | Back to town | Reached floor 4 · 60 kills · 60 XP earned (kept) | Banked 162 gold, 14 Timber, 9 Briar Mushrooms and brought home 11 items (see your cottage). | Never got hit | 5 pieces of town business waiting at the town hall. | 6 things waiting on the notice board. | Your handcart loaded 4 Timber into the workshops. | Your farm made 6 Planks. | The storehouse sent 6 Planks to your supplies. | There's room for 500 pieces in your stash, so Peg bought the 11 worth least for 109 gold. | Helped the Fretful Herbalist done. Hand it in at the job board. | Bow of Vigor | Greataxe of the Fox | Sturdy Leather Cap | Sharp Short Sword | Mace of Precision | Sharp Maul | Boots of Embers | Jerkin | Amulet of Embers | Leather Cap of Vigor | Bow of the Fox | What did the work | Damage Crow 61%, Firebolt 38%, Payback 1% | Healing Regrowth 76%, Shepherd's Bell 24% | Mana Stairs 100% | Also used Summon Crow once, War Cry 6 times, Call Wolf once
+BUTTONS: [1] Back to town
+
+>>> press Back to town; go Job board; press Hand in all; key Escape; go Tobin; look
+Call 54 of 90, run 70 of 90, about 16.2 hours played
+Millbrook | 73926 gold | Character level 84 | 1 talent point to spend at the Training hall | Build B | Menu O | Save slots
+Tobin says: "If it's made of wood, I can build it. If it's made of goblin, I'd rather not."
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board, Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill, Handcart, Storehouse, Fitter (!), Smelter (?), Chicken Coop (!), Vegetable Patch (!), Kiln (?), Glassblower (!), 2 Crop Plot (!)
+Bottom of the screen: Next: the town hall has 5 pieces of town business waiting for you. Then Sledge and furs from Tobin (under Around town) opens the way to Frostfang Pass. It'll take about 17 more Herbs, from Wild Herbs in Crop Plots. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 118 Scrap, 127 Timber, 113 Ore, 6 Heartwood, 303 Planks, 16 Contraband, 2 Cinderstone, 7 Ingots, 1196 Fish, 4 Fittings, 127 Cave Crabs, 584 Briar Mushrooms, 17 Eggs, 31 Vegetables, 278 Peat, 8 Bricks, 468 Stormglass, 31 Thornberries, 10 Flour, 6 Lenses
+BUTTONS: [1] Build B [2] Menu O
+
+>>> build Thresher next to Crop Plot; build Crop Plot next to Thresher; build Crop Plot next to Thresher; build Crop Plot next to Thresher; build Crop Plot next to Thresher; build Crop Plot next to Thresher; go Crop Plot
+Call 55 of 90, run 70 of 90, about 16.2 hours played
+You put up a Thresher.
+You put up a Crop Plot.
+You put up a Crop Plot.
+You put up a Crop Plot.
+You put up a Crop Plot.
+There's no free spot for a Crop Plot there. The game says: Something already stands there.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Millbrook | 73926 gold | Character level 84 | 1 talent point to spend at the Training hall | Build B | Menu O | Save slots
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board, Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill, Handcart, Storehouse, Fitter (!), Smelter (?), Chicken Coop (!), Vegetable Patch (!), Kiln (?), Glassblower (!), 2 Crop Plot (!), Thresher, 4 Crop Plot (+)
+Bottom of the screen: (same as before)
+Supplies: 118 Scrap, 109 Timber, 113 Ore, 6 Heartwood, 297 Planks, 16 Contraband, 2 Cinderstone, 4 Ingots, 1196 Fish, 4 Fittings, 127 Cave Crabs, 584 Briar Mushrooms, 17 Eggs, 31 Vegetables, 278 Peat, 8 Bricks, 468 Stormglass, 31 Thornberries, 10 Flour, 6 Lenses
+BUTTONS: [1] Build B [2] Menu O
+
+>>> go Crop Plot 3; press Plant (Wild Herbs); key Escape; go Crop Plot 4; press Plant (Wild Herbs); key Escape; go Crop Plot 5; press Plant (Wild Herbs); key Escape; go Crop Plot 6; press Plant (Wild Herbs); key Escape; go Crop Plot 1; look
+Call 56 of 90, run 70 of 90, about 16.2 hours played
+Crop Plot | 73846 gold | Leave Esc | You pick the wild herbs: 3 Herbs. What's going in next? | A Thresher next to it does the picking and replanting for you. | Wheat | The easy one. Four sheaves of Wheat for the Mill. | Seed: 15 gold · grows in 6 floors · gives 4 Wheat | Plant | Wild Herbs | Sage, feverfew and something Hilde won't name. The Apothecary brews them into potions. | Seed: 20 gold · grows in 7 floors · gives 3 Herbs | Plant | Turnips | Quick and forgiving. Vegetables for the tavern. | Seed: 25 gold · grows in 6 floors · gives 3 Vegetables | Plant | Briar Mushrooms | A log of spores from the Briarwood. Mushrooms for the tavern, or bait. | Seed: 30 gold, 1 Timber · grows in 8 floors · gives 3 Briar Mushrooms | Plant | Healroot | A red root that brews itself into a Health Potion if you leave it long enough. | Seed: 60 gold, 2 Ore · grows in 10 floors · gives a Health Potion | Plant | Thornberry Bush | A cutting from Thornwick Grove. It bites, but the berries are worth it. | Seed: 50 gold, 2 Heartwood · grows in 12 floors · gives 3 Thornberries | Plant | Manabloom | A blue flower that hums at night. It ripens into a Mana Potion. | Seed: 90 gold, 3 Heartwood · grows in 14 floors · gives a Mana Potion | Plant | Fire Peppers | Planted in a pinch of Cinderstone. Peppers, and the salt that crusts on them. | Seed: 70 gold, 2 Cinderstone · grows in 10 floors · gives 3 Goblin P ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Plant (Wheat) [3] Plant (Wild Herbs) [4] Plant (Turnips) [5] Plant (Briar Mushrooms) [6] Plant (Healroot) [7] Plant (Thornberry Bush) [8] Plant (Manabloom) [9] Plant (Fire Peppers) [10] Plant (Sewer Cress) [11] Plant (Golden Wheat) [12] Plant (Wayfern)
+
+>>> press Plant (Wild Herbs); key Escape; go Glassblower; press Take what's ready; press Fill (Herbs); press Fill (Stormglass); key Escape; go Dungeons; press Set out (The Briarwood); idle
+Call 57 of 90, run 70 of 90, about 16.2 hours played
+No such button.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Glassblower | 73826 gold | Leave Esc | Working. Makes 2 Lenses in 1 floor of dungeon. It has enough for 3 batches. | Each batch turns 2 Stormglass, 1 Herb into 2 Lenses, and takes about 5 floors of dungeon. It only works while you're in a dungeon. | Goes in | Stormglass 6 of 6 · you have 468 | Put in 2 | Fill | Take back | Herbs 3 of 3 · you have 0 | Put in 1 | Fill | Take back | Comes out | Lenses 0 ready | Take | Take what's ready and fill it up | What it makes waits here until you take it. If you take the building down, everything in it comes back to you.
+BUTTONS: [1] Leave Esc (greyed: Put in 2) (greyed: Fill) [2] Take back (Stormglass) (greyed: Put in 1) (greyed: Fill) [3] Take back (Herbs) (greyed: Take) [4] Take what's ready and fill it up
+
+>>> key Escape; go Dungeons; press Set out (The Briarwood); idle
+Call 58 of 90, run 80 of 90, about 16.4 hours played
+Dungeon cleared! The run is over: 58 kills in all.
+Repeat sends you straight back in (run 2). Dungeon cleared! The run is over: 56 kills in all.
+Repeat sends you straight back in (run 3). Dungeon cleared! The run is over: 62 kills in all.
+Repeat sends you straight back in (run 4). Dungeon cleared! The run is over: 66 kills in all.
+Repeat sends you straight back in (run 5). Dungeon cleared! The run is over: 48 kills in all.
+Repeat sends you straight back in (run 6). Dungeon cleared! The run is over: 59 kills in all.
+Repeat sends you straight back in (run 7). Dungeon cleared! The run is over: 42 kills in all.
+Repeat sends you straight back in (run 8). Dungeon cleared! The run is over: 52 kills in all.
+Repeat sends you straight back in (run 9). Dungeon cleared! The run is over: 58 kills in all.
+Repeat sends you straight back in (run 10). Dungeon cleared! The run is over: 60 kills in all.
+THE WHOLE STRETCH: 10 runs of The Briarwood. 10 cleared. 2,506 gold, 561 XP and 121 items. Gained 94 Briar Mushrooms, 83 Timber, 39 Planks. Used 6 Stormglass. Workshops that ran dry or filled up: Fitter (out of Steel), Smelter (out of Timber), Kiln (out of Timber), Glassblower (out of Herbs).
+Dungeon cleared | Back to town | Reached floor 4 · 60 kills · 60 XP earned (kept) | Banked 165 gold, 25 Timber, 10 Briar Mushrooms and brought home 12 items (see your cottage). | Never got hit | 5 pieces of town business waiting at the town hall. | 6 things waiting on the notice board. | Your handcart loaded 8 Timber into the workshops. | Your farm made 3 Planks. | The storehouse sent 3 Planks to your supplies. | There's room for 500 pieces in your stash, so Peg bought the 12 worth least for 126 gold. | Helped the Bored Naturalist done. Hand it in at the job board. | Tome | Greataxe of the Mind | Sharp Bow | Amulet of the Mind | Hand Axe of the Fox | Raven Boots | Sturdy Chain Shirt | Mace of Vigor | Chain Shirt | Greataxe of Precision | The Captain's Tricorn | Boots of Embers | What did the work | Damage Crow 66%, Firebolt 27%, Payback 6%, Ring of Spite 1% | Healing Regrowth 73%, Shepherd's Bell 27% | Mana Stairs 82%, Getting hit 18% | Hits taken by Guard 100% | Also used Summon Crow once, War Cry 7 times, Call Wolf once
+BUTTONS: [1] Back to town
+
+>>> press Back to town; go Glassblower; press Take what's ready; key Escape; look
+Call 59 of 90, run 80 of 90, about 16.4 hours played
+Millbrook | 76332 gold | Character level 84 | 1 talent point to spend at the Training hall | Build B | Menu O | Save slots
+Places: Dungeons, Observatory, Barracks, Card den, Old oak, Market, Forge, Notice board, Job board (?), Training hall, The Showground, Workshop, Empty plinth, Your cottage (!), Town Hall (!), Tavern, The Old Ridge, Signpost, The old well
+People: Marla Tillwright, Agnes Wick, Pip, Widow Fenwick, Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren, Ilse, Brother Ansel, Ysolde Marsh, Gideon Hale, Corwin Ashby
+Your buildings: Herb Garden (!), Sawmill, Handcart, Storehouse, Fitter (!), Smelter (?), Chicken Coop (!), Vegetable Patch (!), Kiln (?), Glassblower (?), 6 Crop Plot (!), Thresher (!)
+Bottom of the screen: Next: hand in your 10 finished jobs at the job board. Then Sledge and furs from Tobin (under Around town) opens the way to Frostfang Pass. Your Glassblower and Kiln have what's needed. Clear some floors and it'll get made. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 118 Scrap, 192 Timber, 113 Ore, 6 Heartwood, 336 Planks, 16 Contraband, 2 Cinderstone, 4 Ingots, 1196 Fish, 4 Fittings, 127 Cave Crabs, 678 Briar Mushrooms, 17 Eggs, 31 Vegetables, 278 Peat, 8 Bricks, 462 Stormglass, 31 Thornberries, 10 Flour, 18 Lenses
+BUTTONS: [1] Build B [2] Menu O
+
+>>> go Thresher; key Escape; go Glassblower; press Fill (Herbs); press Fill (Stormglass); key Escape; go Kiln; press Take what's ready; key Escape; go Tobin; look
+Call 60 of 90, run 80 of 90, about 16.4 hours played
+No such button.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Glassblower | 76332 gold | Leave Esc | Working. Makes 2 Lenses in 1 floor of dungeon. It has enough for 3 batches. | Each batch turns 2 Stormglass, 1 Herb into 2 Lenses, and takes about 5 floors of dungeon. It only works while you're in a dungeon. | Goes in | Stormglass 6 of 6 · you have 462 | Put in 2 | Fill | Take back | Herbs 3 of 3 · you have 21 | Put in 1 | Fill | Take back | Comes out | Lenses 0 ready | Take | Take what's ready and fill it up | What it makes waits here until you take it. If you take the building down, everything in it comes back to you.
+BUTTONS: [1] Leave Esc (greyed: Put in 2) (greyed: Fill) [2] Take back (Stormglass) (greyed: Put in 1) (greyed: Fill) [3] Take back (Herbs) (greyed: Take) [4] Take what's ready and fill it up
+
+>>> key Escape; go Kiln; press Fill (Timber); press Take what's ready; key Escape; go Dungeons; press Set out (Galecrown Spire, 1 job here); idle
+Call 61 of 90, run 90 of 90, about 17.1 hours played
+(The dungeon list says: Most of the order fights from range, and half of them blink away when you get close. Bring some range of your own, or something to send in after them.)
+Dungeon cleared! The run is over: 231 kills in all.
+Repeat sends you straight back in (run 2). Dungeon cleared! The run is over: 230 kills in all.
+Repeat sends you straight back in (run 3). Dungeon cleared! The run is over: 235 kills in all.
+Repeat sends you straight back in (run 4). Dungeon cleared! The run is over: 240 kills in all.
+Repeat sends you straight back in (run 5). Dungeon cleared! The run is over: 242 kills in all.
+Repeat sends you straight back in (run 6). Dungeon cleared! The run is over: 260 kills in all.
+Repeat sends you straight back in (run 7). Dungeon cleared! The run is over: 247 kills in all.
+Repeat sends you straight back in (run 8). Dungeon cleared! The run is over: 255 kills in all.
+Repeat sends you straight back in (run 9). Dungeon cleared! The run is over: 231 kills in all.
+Repeat sends you straight back in (run 10). Dungeon cleared! The run is over: 259 kills in all.
+THE WHOLE STRETCH: 10 runs of Galecrown Spire. 10 cleared. 10,372 gold, 160,107 XP (level 84 to 85) and 210 items. Gained 181 Stormglass, 72 Planks, 9 Bricks. Used 86 Timber, 6 Herbs. Workshops that ran dry or filled up: Sawmill (leaving you your Timber), Fitter (out of Steel), Smelter (out of Timber), Kiln (out of Peat and Timber), Glassblower (full).
+Dungeon cleared | Back to town | Reached floor 28 · 259 kills · 16236 XP earned (kept) | Banked 542 gold, 20 Stormglass and brought home 25 items (see your cottage). | Lowest Health: 212 of 217 | The Unrepeated Climb doesn't count this time: you used the same ability twice in a row. | 5 pieces of town business waiting at the town hall. | 6 things waiting on the notice board. | There's room for 500 pieces in your stash, so Peg bought the 25 worth least for 834 gold. | Bitter Greataxe | Moonlit Chain Shirt | Restless Tome | Sullen Jerkin | Harvest Short Sword | Hunter's Amulet | Ring of Vigor | Short Sword of Embers | Sturdy Chain Shirt | Ring of Vigor | Sharp Maul | and 14 more | What did the work | Damage Firebolt 36%, Crow 34%, Wolf 20%, Payback 5%, Burning 4% | Healing Regrowth 78%, Shepherd's Bell 22% | Mana Getting hit 59%, Stairs 41% | Hits taken by Wolf 53%, Guard 46%, you 1% | Softer hits from War Cry 16%, Crow 13% | Hurt most by Initiate 57%, Animated Armor 29%, Storm Warden 14% | Also used Summon Crow once, Call Wolf once
+BUTTONS: [1] Back to town
+It's getting late: you've been at it about 3.6 hours tonight. Find somewhere sensible to stop, then go to bed.

@@ -1,0 +1,759 @@
+{"h":0.01,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"town","sup":{}}
+{"h":0.01,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"town","sup":{}}
+{"h":0.02,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"town","sup":{}}
+{"h":0.02,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"town","sup":{}}
+{"h":0.03,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"town","sup":{}}
+{"h":0.03,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"town","sup":{}}
+{"h":0.04,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"town","sup":{}}
+{"h":0.04,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"town","sup":{}}
+{"h":0.04,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"The Goblin Warren","sup":{}}
+{"h":0.07,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"The Goblin Warren","sup":{}}
+{"h":0.07,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"The Goblin Warren","sup":{}}
+{"h":0.08,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"The Goblin Warren","sup":{}}
+{"h":0.08,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"The Goblin Warren","sup":{}}
+{"h":0.1,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"The Goblin Warren","sup":{}}
+{"h":0.14,"runs":0,"falls":0,"lv":1,"gold":0,"stash":0,"at":"The Goblin Warren","sup":{}}
+{"h":0.16,"runs":1,"falls":0,"lv":1,"gold":73,"stash":4,"at":"town","sup":{"scrap":16}}
+{"h":0.17,"runs":1,"falls":0,"lv":5,"gold":73,"stash":2,"at":"town","sup":{"scrap":16}}
+{"h":0.17,"runs":1,"falls":0,"lv":5,"gold":73,"stash":2,"at":"town","sup":{"scrap":16}}
+{"h":0.18,"runs":1,"falls":0,"lv":5,"gold":73,"stash":2,"at":"town","sup":{"scrap":16}}
+{"h":0.18,"runs":1,"falls":0,"lv":6,"gold":73,"stash":2,"at":"town","sup":{"scrap":10}}
+{"h":0.19,"runs":1,"falls":0,"lv":6,"gold":73,"stash":2,"at":"town","sup":{"scrap":10}}
+{"h":0.19,"runs":1,"falls":0,"lv":6,"gold":73,"stash":2,"at":"town","sup":{"scrap":10}}
+{"h":0.2,"runs":1,"falls":0,"lv":9,"gold":73,"stash":2,"at":"town","sup":{"scrap":6}}
+{"h":0.2,"runs":1,"falls":0,"lv":9,"gold":73,"stash":2,"at":"town","sup":{"scrap":6}}
+{"h":0.21,"runs":1,"falls":0,"lv":10,"gold":87,"stash":2,"at":"town","sup":{"scrap":6}}
+{"h":0.22,"runs":1,"falls":0,"lv":10,"gold":87,"stash":2,"at":"town","sup":{"scrap":6}}
+{"h":0.22,"runs":1,"falls":0,"lv":10,"gold":87,"stash":2,"at":"town","sup":{"scrap":6}}
+{"h":0.25,"runs":1,"falls":0,"lv":10,"gold":87,"stash":2,"at":"The Briarwood","sup":{"scrap":6}}
+{"h":0.32,"runs":1,"falls":0,"lv":10,"gold":87,"stash":2,"at":"The Briarwood","sup":{"scrap":6}}
+{"h":0.32,"runs":1,"falls":0,"lv":10,"gold":87,"stash":2,"at":"The Briarwood","sup":{"scrap":6}}
+{"h":0.37,"runs":1,"falls":0,"lv":10,"gold":87,"stash":2,"at":"The Briarwood","sup":{"scrap":6}}
+{"h":0.39,"runs":2,"falls":0,"lv":10,"gold":211,"stash":16,"at":"town","sup":{"scrap":6,"timber":12}}
+{"h":0.39,"runs":2,"falls":0,"lv":12,"gold":211,"stash":14,"at":"town","sup":{"scrap":6,"timber":12}}
+{"h":0.4,"runs":2,"falls":0,"lv":12,"gold":211,"stash":14,"at":"town","sup":{"scrap":6,"timber":12}}
+{"h":0.4,"runs":2,"falls":0,"lv":13,"gold":311,"stash":14,"at":"town","sup":{"scrap":6,"timber":12}}
+{"h":0.41,"runs":2,"falls":0,"lv":14,"gold":341,"stash":14,"at":"town","sup":{"scrap":6,"timber":12}}
+{"h":0.41,"runs":2,"falls":0,"lv":14,"gold":341,"stash":14,"at":"town","sup":{"scrap":6,"timber":12}}
+{"h":0.42,"runs":2,"falls":0,"lv":14,"gold":41,"stash":14,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.43,"runs":2,"falls":0,"lv":14,"gold":41,"stash":14,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.43,"runs":2,"falls":0,"lv":14,"gold":41,"stash":14,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.44,"runs":2,"falls":0,"lv":14,"gold":41,"stash":14,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.44,"runs":2,"falls":0,"lv":14,"gold":41,"stash":14,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.47,"runs":2,"falls":0,"lv":14,"gold":41,"stash":14,"at":"Greyvein Mine","sup":{"scrap":6,"timber":8}}
+{"h":0.47,"runs":2,"falls":0,"lv":14,"gold":41,"stash":14,"at":"Greyvein Mine","sup":{"scrap":6,"timber":8}}
+{"h":0.5,"runs":3,"falls":1,"lv":14,"gold":54,"stash":15,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.5,"runs":3,"falls":1,"lv":15,"gold":54,"stash":16,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.51,"runs":3,"falls":1,"lv":15,"gold":54,"stash":16,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.51,"runs":3,"falls":1,"lv":15,"gold":54,"stash":16,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.52,"runs":3,"falls":1,"lv":15,"gold":54,"stash":16,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.53,"runs":3,"falls":1,"lv":15,"gold":54,"stash":16,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.53,"runs":3,"falls":1,"lv":15,"gold":54,"stash":16,"at":"town","sup":{"scrap":6,"timber":8}}
+{"h":0.55,"runs":3,"falls":1,"lv":15,"gold":54,"stash":16,"at":"The Briarwood","sup":{"scrap":6,"timber":8}}
+{"h":0.63,"runs":4,"falls":1,"lv":15,"gold":177,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.63,"runs":4,"falls":1,"lv":16,"gold":177,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.64,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.64,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.65,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.65,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.66,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.67,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.67,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.68,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.68,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.69,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.69,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.71,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.71,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.72,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.73,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.73,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.74,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.74,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.75,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.75,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.76,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.76,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.77,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.78,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.78,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.79,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.79,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.8,"runs":4,"falls":1,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.81,"runs":4,"falls":2,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.82,"runs":4,"falls":2,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.82,"runs":4,"falls":2,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.83,"runs":4,"falls":2,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.84,"runs":4,"falls":2,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.84,"runs":4,"falls":2,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.85,"runs":4,"falls":2,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.85,"runs":4,"falls":2,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.86,"runs":4,"falls":2,"lv":18,"gold":257,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.86,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"town","sup":{"scrap":6,"timber":19}}
+{"h":0.87,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"Greyvein Mine","sup":{"scrap":6,"timber":19}}
+{"h":0.88,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"Greyvein Mine","sup":{"scrap":6,"timber":19}}
+{"h":0.9,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"Greyvein Mine","sup":{"scrap":6,"timber":19}}
+{"h":0.9,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"Greyvein Mine","sup":{"scrap":6,"timber":19}}
+{"h":0.9,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"Greyvein Mine","sup":{"scrap":6,"timber":19}}
+{"h":0.9,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"Greyvein Mine","sup":{"scrap":6,"timber":19}}
+{"h":0.9,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"Greyvein Mine","sup":{"scrap":6,"timber":19}}
+{"h":0.9,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"Greyvein Mine","sup":{"scrap":6,"timber":19}}
+{"h":0.9,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"Greyvein Mine","sup":{"scrap":6,"timber":19}}
+{"h":0.9,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"Greyvein Mine","sup":{"scrap":6,"timber":19}}
+{"h":0.9,"runs":4,"falls":2,"lv":18,"gold":242,"stash":31,"at":"Greyvein Mine","sup":{"scrap":6,"timber":19}}
+{"h":0.93,"runs":5,"falls":2,"lv":18,"gold":364,"stash":37,"at":"town","sup":{"scrap":6,"timber":19,"ore":6}}
+{"h":0.93,"runs":5,"falls":2,"lv":19,"gold":364,"stash":37,"at":"town","sup":{"scrap":6,"timber":19,"ore":6}}
+{"h":0.94,"runs":5,"falls":2,"lv":20,"gold":444,"stash":37,"at":"town","sup":{"scrap":6,"timber":19,"ore":6}}
+{"h":0.95,"runs":5,"falls":2,"lv":20,"gold":444,"stash":37,"at":"town","sup":{"scrap":6,"timber":19,"ore":6}}
+{"h":0.95,"runs":5,"falls":2,"lv":20,"gold":444,"stash":37,"at":"town","sup":{"scrap":6,"timber":19,"ore":6}}
+{"h":0.96,"runs":5,"falls":2,"lv":20,"gold":444,"stash":37,"at":"town","sup":{"scrap":6,"timber":19,"ore":6}}
+{"h":0.96,"runs":5,"falls":2,"lv":20,"gold":444,"stash":37,"at":"town","sup":{"scrap":6,"timber":19,"ore":6}}
+{"h":0.97,"runs":5,"falls":2,"lv":20,"gold":444,"stash":37,"at":"town","sup":{"scrap":6,"timber":19,"ore":6}}
+{"h":0.97,"runs":5,"falls":2,"lv":20,"gold":444,"stash":37,"at":"town","sup":{"scrap":6,"timber":19,"ore":6}}
+{"h":1.01,"runs":5,"falls":2,"lv":20,"gold":444,"stash":37,"at":"The Goblin Warren","sup":{"scrap":6,"timber":19,"ore":6}}
+{"h":1.04,"runs":6,"falls":2,"lv":20,"gold":498,"stash":44,"at":"town","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.04,"runs":6,"falls":2,"lv":21,"gold":508,"stash":44,"at":"town","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.05,"runs":6,"falls":2,"lv":21,"gold":508,"stash":44,"at":"town","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.05,"runs":6,"falls":2,"lv":21,"gold":508,"stash":44,"at":"town","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.06,"runs":6,"falls":2,"lv":21,"gold":508,"stash":44,"at":"town","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.07,"runs":6,"falls":2,"lv":21,"gold":508,"stash":44,"at":"town","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.07,"runs":6,"falls":2,"lv":21,"gold":508,"stash":44,"at":"town","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.08,"runs":6,"falls":2,"lv":21,"gold":508,"stash":44,"at":"town","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.08,"runs":6,"falls":2,"lv":21,"gold":508,"stash":44,"at":"town","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.09,"runs":6,"falls":2,"lv":21,"gold":508,"stash":44,"at":"town","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.09,"runs":6,"falls":2,"lv":21,"gold":508,"stash":44,"at":"The Briarwood","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.16,"runs":6,"falls":2,"lv":21,"gold":508,"stash":44,"at":"The Briarwood","sup":{"scrap":14,"timber":19,"ore":6}}
+{"h":1.19,"runs":7,"falls":2,"lv":21,"gold":652,"stash":58,"at":"town","sup":{"scrap":14,"timber":39,"ore":6}}
+{"h":1.19,"runs":7,"falls":2,"lv":21,"gold":652,"stash":58,"at":"town","sup":{"scrap":14,"timber":39,"ore":6}}
+{"h":1.2,"runs":7,"falls":2,"lv":22,"gold":684,"stash":58,"at":"town","sup":{"scrap":14,"timber":39,"ore":6}}
+{"h":1.2,"runs":7,"falls":2,"lv":22,"gold":764,"stash":58,"at":"town","sup":{"scrap":14,"timber":39,"ore":6}}
+{"h":1.21,"runs":7,"falls":2,"lv":22,"gold":764,"stash":58,"at":"town","sup":{"scrap":14,"timber":39,"ore":6}}
+{"h":1.21,"runs":7,"falls":2,"lv":22,"gold":764,"stash":58,"at":"town","sup":{"scrap":14,"timber":39,"ore":6}}
+{"h":1.22,"runs":7,"falls":2,"lv":22,"gold":164,"stash":58,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.22,"runs":7,"falls":2,"lv":22,"gold":164,"stash":58,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.23,"runs":7,"falls":2,"lv":22,"gold":164,"stash":58,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.24,"runs":7,"falls":2,"lv":22,"gold":164,"stash":58,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.24,"runs":7,"falls":2,"lv":22,"gold":90,"stash":59,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.25,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.25,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.26,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.26,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.27,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.27,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.28,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.29,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.29,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.3,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.3,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.31,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.31,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":31,"ore":6}}
+{"h":1.32,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"town","sup":{"scrap":14,"timber":23,"ore":6}}
+{"h":1.32,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"Greyvein Mine","sup":{"scrap":14,"timber":23,"ore":6}}
+{"h":1.33,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"Greyvein Mine","sup":{"scrap":14,"timber":23,"ore":6}}
+{"h":1.34,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"Greyvein Mine","sup":{"scrap":14,"timber":23,"ore":6}}
+{"h":1.36,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"Greyvein Mine","sup":{"scrap":14,"timber":23,"ore":6}}
+{"h":1.36,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"Greyvein Mine","sup":{"scrap":14,"timber":23,"ore":6}}
+{"h":1.38,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"Greyvein Mine","sup":{"scrap":14,"timber":23,"ore":6}}
+{"h":1.38,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"Greyvein Mine","sup":{"scrap":14,"timber":23,"ore":6}}
+{"h":1.38,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"Greyvein Mine","sup":{"scrap":14,"timber":23,"ore":6}}
+{"h":1.4,"runs":7,"falls":2,"lv":22,"gold":16,"stash":60,"at":"Greyvein Mine","sup":{"scrap":14,"timber":23,"ore":6}}
+{"h":1.42,"runs":8,"falls":2,"lv":22,"gold":209,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.43,"runs":8,"falls":2,"lv":24,"gold":209,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.43,"runs":8,"falls":2,"lv":24,"gold":389,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.44,"runs":8,"falls":2,"lv":25,"gold":439,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.44,"runs":8,"falls":2,"lv":25,"gold":479,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.45,"runs":8,"falls":2,"lv":26,"gold":599,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.45,"runs":8,"falls":2,"lv":26,"gold":599,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.46,"runs":8,"falls":2,"lv":26,"gold":599,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.46,"runs":8,"falls":2,"lv":26,"gold":599,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.47,"runs":8,"falls":2,"lv":26,"gold":599,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.48,"runs":8,"falls":2,"lv":26,"gold":599,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.48,"runs":8,"falls":2,"lv":26,"gold":599,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.49,"runs":8,"falls":2,"lv":26,"gold":599,"stash":74,"at":"town","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.5,"runs":8,"falls":2,"lv":26,"gold":599,"stash":74,"at":"Greyvein Mine","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.55,"runs":8,"falls":2,"lv":26,"gold":599,"stash":74,"at":"Greyvein Mine","sup":{"scrap":14,"timber":23,"ore":19}}
+{"h":1.58,"runs":9,"falls":2,"lv":26,"gold":752,"stash":87,"at":"town","sup":{"scrap":14,"timber":23,"ore":28}}
+{"h":1.58,"runs":9,"falls":2,"lv":28,"gold":932,"stash":87,"at":"town","sup":{"scrap":14,"timber":23,"ore":28}}
+{"h":1.59,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":14,"timber":3,"ore":3}}
+{"h":1.59,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":14,"timber":3,"ore":3}}
+{"h":1.6,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":14,"timber":3,"ore":3}}
+{"h":1.6,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.61,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.61,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.62,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.63,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.63,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.64,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.64,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.65,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.65,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.66,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.66,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.67,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":4,"timber":3,"ore":3}}
+{"h":1.68,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":15,"timber":3,"ore":3}}
+{"h":1.68,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":0,"timber":3,"ore":3}}
+{"h":1.69,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":0,"timber":3,"ore":3}}
+{"h":1.69,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":0,"timber":3,"ore":3}}
+{"h":1.7,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":0,"timber":3,"ore":3}}
+{"h":1.7,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":0,"timber":3,"ore":3}}
+{"h":1.71,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":0,"timber":3,"ore":3}}
+{"h":1.71,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":11,"timber":3,"ore":3}}
+{"h":1.72,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":11,"timber":3,"ore":3}}
+{"h":1.73,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":11,"timber":3,"ore":3}}
+{"h":1.73,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.74,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.74,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.75,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.75,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.76,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.76,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.77,"runs":9,"falls":2,"lv":28,"gold":132,"stash":87,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.78,"runs":9,"falls":2,"lv":28,"gold":1175,"stash":0,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.78,"runs":9,"falls":2,"lv":28,"gold":1175,"stash":0,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.79,"runs":9,"falls":2,"lv":28,"gold":1175,"stash":0,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.79,"runs":9,"falls":2,"lv":28,"gold":1061,"stash":1,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.8,"runs":9,"falls":2,"lv":28,"gold":962,"stash":1,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.8,"runs":9,"falls":2,"lv":28,"gold":871,"stash":1,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.81,"runs":9,"falls":2,"lv":28,"gold":772,"stash":1,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.81,"runs":9,"falls":2,"lv":28,"gold":787,"stash":0,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.82,"runs":9,"falls":2,"lv":28,"gold":787,"stash":0,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.83,"runs":9,"falls":2,"lv":28,"gold":787,"stash":0,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.83,"runs":9,"falls":2,"lv":28,"gold":702,"stash":0,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.84,"runs":9,"falls":2,"lv":28,"gold":702,"stash":0,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.84,"runs":9,"falls":2,"lv":28,"gold":702,"stash":0,"at":"town","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.84,"runs":9,"falls":2,"lv":28,"gold":702,"stash":0,"at":"Thornwick Grove","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.85,"runs":9,"falls":2,"lv":28,"gold":702,"stash":0,"at":"Thornwick Grove","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.88,"runs":9,"falls":2,"lv":28,"gold":702,"stash":0,"at":"Thornwick Grove","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.93,"runs":9,"falls":2,"lv":28,"gold":702,"stash":0,"at":"Thornwick Grove","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.96,"runs":9,"falls":2,"lv":28,"gold":702,"stash":0,"at":"Thornwick Grove","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":1.98,"runs":9,"falls":2,"lv":28,"gold":702,"stash":0,"at":"Thornwick Grove","sup":{"scrap":22,"timber":3,"ore":3}}
+{"h":2,"runs":10,"falls":2,"lv":28,"gold":941,"stash":18,"at":"town","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2,"runs":10,"falls":2,"lv":29,"gold":941,"stash":18,"at":"town","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.01,"runs":10,"falls":2,"lv":29,"gold":941,"stash":18,"at":"town","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.02,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"town","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.02,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"town","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.03,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"town","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.03,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"town","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.03,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.03,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.03,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.03,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.03,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.03,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.04,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.05,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.05,"runs":10,"falls":2,"lv":29,"gold":1026,"stash":18,"at":"The Showground","sup":{"scrap":22,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.05,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"town","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"town","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.06,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.07,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.07,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.07,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.07,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.07,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.07,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.07,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.07,"runs":10,"falls":2,"lv":29,"gold":1101,"stash":18,"at":"The Showground","sup":{"scrap":60,"timber":3,"ore":3,"heartwood":8}}
+{"h":2.08,"runs":10,"falls":2,"lv":29,"gold":1226,"stash":18,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.08,"runs":10,"falls":2,"lv":29,"gold":1226,"stash":18,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.09,"runs":10,"falls":2,"lv":29,"gold":1226,"stash":18,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.14,"runs":10,"falls":2,"lv":29,"gold":1226,"stash":18,"at":"The Underways","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.19,"runs":10,"falls":2,"lv":29,"gold":1226,"stash":18,"at":"The Underways","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.24,"runs":10,"falls":2,"lv":29,"gold":1226,"stash":18,"at":"The Underways","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.24,"runs":10,"falls":2,"lv":29,"gold":1226,"stash":18,"at":"The Underways","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.24,"runs":10,"falls":2,"lv":29,"gold":1226,"stash":18,"at":"The Underways","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.26,"runs":11,"falls":3,"lv":29,"gold":1393,"stash":19,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.27,"runs":11,"falls":3,"lv":30,"gold":1393,"stash":19,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.27,"runs":11,"falls":3,"lv":30,"gold":1393,"stash":19,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.28,"runs":11,"falls":3,"lv":30,"gold":1393,"stash":19,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.29,"runs":11,"falls":3,"lv":30,"gold":1393,"stash":19,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.29,"runs":11,"falls":3,"lv":30,"gold":1393,"stash":19,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.3,"runs":11,"falls":3,"lv":30,"gold":1393,"stash":19,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.3,"runs":11,"falls":3,"lv":30,"gold":1393,"stash":19,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.31,"runs":11,"falls":3,"lv":30,"gold":1393,"stash":19,"at":"town","sup":{"scrap":60,"timber":48,"ore":3,"heartwood":8}}
+{"h":2.31,"runs":11,"falls":3,"lv":30,"gold":593,"stash":19,"at":"town","sup":{"scrap":60,"timber":34,"ore":3,"heartwood":8}}
+{"h":2.32,"runs":11,"falls":3,"lv":30,"gold":593,"stash":19,"at":"town","sup":{"scrap":60,"timber":34,"ore":3,"heartwood":8}}
+{"h":2.32,"runs":11,"falls":3,"lv":30,"gold":593,"stash":19,"at":"town","sup":{"scrap":30,"timber":19,"ore":3,"heartwood":8}}
+{"h":2.33,"runs":11,"falls":3,"lv":30,"gold":593,"stash":19,"at":"town","sup":{"scrap":30,"timber":19,"ore":3,"heartwood":8}}
+{"h":2.34,"runs":11,"falls":3,"lv":30,"gold":593,"stash":19,"at":"town","sup":{"scrap":30,"timber":19,"ore":3,"heartwood":8}}
+{"h":2.34,"runs":11,"falls":3,"lv":30,"gold":593,"stash":19,"at":"town","sup":{"scrap":30,"timber":19,"ore":3,"heartwood":8}}
+{"h":2.35,"runs":11,"falls":3,"lv":30,"gold":593,"stash":19,"at":"town","sup":{"scrap":30,"timber":19,"ore":3,"heartwood":8}}
+{"h":2.35,"runs":11,"falls":3,"lv":30,"gold":593,"stash":19,"at":"town","sup":{"scrap":30,"timber":19,"ore":3,"heartwood":8}}
+{"h":2.36,"runs":11,"falls":3,"lv":30,"gold":578,"stash":19,"at":"town","sup":{"scrap":30,"timber":19,"ore":3,"heartwood":8}}
+{"h":2.36,"runs":11,"falls":3,"lv":30,"gold":578,"stash":19,"at":"town","sup":{"scrap":30,"timber":19,"ore":3,"heartwood":8}}
+{"h":2.37,"runs":11,"falls":3,"lv":30,"gold":578,"stash":19,"at":"town","sup":{"scrap":30,"timber":19,"ore":3,"heartwood":8}}
+{"h":2.37,"runs":11,"falls":3,"lv":30,"gold":578,"stash":19,"at":"town","sup":{"scrap":30,"timber":19,"ore":3,"heartwood":8}}
+{"h":2.37,"runs":11,"falls":3,"lv":30,"gold":578,"stash":19,"at":"Greyvein Mine","sup":{"scrap":30,"timber":19,"ore":3,"heartwood":8}}
+{"h":2.47,"runs":12,"falls":3,"lv":30,"gold":769,"stash":34,"at":"town","sup":{"scrap":30,"timber":19,"ore":17,"heartwood":8}}
+{"h":2.48,"runs":12,"falls":3,"lv":30,"gold":769,"stash":34,"at":"town","sup":{"scrap":30,"timber":19,"ore":17,"heartwood":8}}
+{"h":2.49,"runs":12,"falls":3,"lv":30,"gold":819,"stash":34,"at":"town","sup":{"scrap":30,"timber":19,"ore":17,"heartwood":8}}
+{"h":2.49,"runs":12,"falls":3,"lv":31,"gold":981,"stash":34,"at":"town","sup":{"scrap":30,"timber":19,"ore":17,"heartwood":8}}
+{"h":2.5,"runs":12,"falls":3,"lv":31,"gold":81,"stash":34,"at":"town","sup":{"scrap":30,"timber":19,"ore":5,"heartwood":8}}
+{"h":2.5,"runs":12,"falls":3,"lv":31,"gold":81,"stash":34,"at":"Greyvein Mine","sup":{"scrap":30,"timber":19,"ore":5,"heartwood":8}}
+{"h":2.5,"runs":12,"falls":3,"lv":31,"gold":81,"stash":34,"at":"Greyvein Mine","sup":{"scrap":30,"timber":19,"ore":5,"heartwood":8}}
+{"h":2.5,"runs":12,"falls":3,"lv":31,"gold":81,"stash":34,"at":"Greyvein Mine","sup":{"scrap":30,"timber":19,"ore":5,"heartwood":8}}
+{"h":2.5,"runs":12,"falls":3,"lv":31,"gold":81,"stash":34,"at":"Greyvein Mine","sup":{"scrap":30,"timber":19,"ore":5,"heartwood":8}}
+{"h":2.5,"runs":12,"falls":3,"lv":31,"gold":81,"stash":34,"at":"Greyvein Mine","sup":{"scrap":30,"timber":19,"ore":5,"heartwood":8}}
+{"h":2.59,"runs":13,"falls":3,"lv":31,"gold":242,"stash":49,"at":"town","sup":{"scrap":30,"timber":19,"ore":13,"heartwood":8}}
+{"h":2.6,"runs":13,"falls":3,"lv":32,"gold":242,"stash":49,"at":"town","sup":{"scrap":30,"timber":19,"ore":13,"heartwood":8}}
+{"h":2.6,"runs":13,"falls":3,"lv":32,"gold":292,"stash":49,"at":"town","sup":{"scrap":30,"timber":19,"ore":13,"heartwood":8}}
+{"h":2.61,"runs":13,"falls":3,"lv":33,"gold":446,"stash":49,"at":"town","sup":{"scrap":30,"timber":19,"ore":13,"heartwood":8}}
+{"h":2.61,"runs":13,"falls":3,"lv":33,"gold":446,"stash":49,"at":"town","sup":{"scrap":30,"timber":19,"ore":13,"heartwood":8}}
+{"h":2.62,"runs":13,"falls":3,"lv":33,"gold":446,"stash":49,"at":"town","sup":{"scrap":30,"timber":19,"ore":13,"heartwood":8}}
+{"h":2.71,"runs":14,"falls":3,"lv":33,"gold":1474,"stash":14,"at":"town","sup":{"scrap":30,"timber":19,"ore":29,"heartwood":8}}
+{"h":2.71,"runs":14,"falls":3,"lv":33,"gold":1524,"stash":14,"at":"town","sup":{"scrap":30,"timber":19,"ore":29,"heartwood":8}}
+{"h":2.72,"runs":14,"falls":3,"lv":33,"gold":1564,"stash":14,"at":"town","sup":{"scrap":30,"timber":19,"ore":29,"heartwood":8}}
+{"h":2.72,"runs":14,"falls":3,"lv":34,"gold":1654,"stash":14,"at":"town","sup":{"scrap":30,"timber":19,"ore":29,"heartwood":8}}
+{"h":2.82,"runs":15,"falls":3,"lv":34,"gold":1748,"stash":27,"at":"town","sup":{"scrap":30,"timber":24,"ore":29,"heartwood":8}}
+{"h":2.82,"runs":15,"falls":3,"lv":34,"gold":1778,"stash":27,"at":"town","sup":{"scrap":30,"timber":24,"ore":29,"heartwood":8}}
+{"h":2.83,"runs":15,"falls":3,"lv":34,"gold":1798,"stash":27,"at":"town","sup":{"scrap":30,"timber":24,"ore":29,"heartwood":8}}
+{"h":2.93,"runs":16,"falls":3,"lv":34,"gold":1992,"stash":39,"at":"town","sup":{"scrap":30,"timber":24,"ore":41,"heartwood":8}}
+{"h":3.04,"runs":17,"falls":3,"lv":34,"gold":2163,"stash":54,"at":"town","sup":{"scrap":30,"timber":41,"ore":41,"heartwood":8}}
+{"h":3.04,"runs":17,"falls":3,"lv":34,"gold":2163,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.05,"runs":17,"falls":3,"lv":34,"gold":2163,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.05,"runs":17,"falls":3,"lv":34,"gold":2213,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.06,"runs":17,"falls":3,"lv":35,"gold":2253,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.06,"runs":17,"falls":3,"lv":35,"gold":2343,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.07,"runs":17,"falls":3,"lv":35,"gold":2373,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.07,"runs":17,"falls":3,"lv":35,"gold":2373,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.08,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.09,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.09,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.1,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.1,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.11,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.11,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.12,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.13,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.13,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.14,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.14,"runs":17,"falls":3,"lv":35,"gold":2423,"stash":54,"at":"Thornwick Grove","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":8}}
+{"h":3.17,"runs":18,"falls":3,"lv":35,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.18,"runs":18,"falls":3,"lv":37,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.18,"runs":18,"falls":3,"lv":37,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.19,"runs":18,"falls":3,"lv":37,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.19,"runs":18,"falls":3,"lv":37,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.2,"runs":18,"falls":3,"lv":37,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.2,"runs":18,"falls":3,"lv":37,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.21,"runs":18,"falls":3,"lv":37,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.22,"runs":18,"falls":3,"lv":37,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.22,"runs":18,"falls":3,"lv":37,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.23,"runs":18,"falls":3,"lv":37,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.23,"runs":18,"falls":3,"lv":37,"gold":2716,"stash":78,"at":"town","sup":{"scrap":30,"timber":16,"ore":1,"heartwood":16}}
+{"h":3.24,"runs":18,"falls":3,"lv":37,"gold":2416,"stash":78,"at":"town","sup":{"scrap":30,"timber":4,"ore":1,"heartwood":16}}
+{"h":3.24,"runs":18,"falls":3,"lv":37,"gold":2416,"stash":78,"at":"town","sup":{"scrap":30,"timber":4,"ore":1,"heartwood":16}}
+{"h":3.25,"runs":18,"falls":3,"lv":37,"gold":2416,"stash":78,"at":"town","sup":{"scrap":30,"timber":4,"ore":1,"heartwood":16}}
+{"h":3.25,"runs":18,"falls":3,"lv":37,"gold":2416,"stash":78,"at":"town","sup":{"scrap":30,"timber":4,"ore":1,"heartwood":16}}
+{"h":3.26,"runs":18,"falls":3,"lv":37,"gold":2356,"stash":78,"at":"town","sup":{"scrap":27,"timber":0,"ore":1,"heartwood":16}}
+{"h":3.28,"runs":19,"falls":3,"lv":37,"gold":2523,"stash":92,"at":"town","sup":{"scrap":27,"timber":0,"ore":11,"heartwood":16}}
+{"h":3.32,"runs":21,"falls":3,"lv":38,"gold":2793,"stash":114,"at":"town","sup":{"scrap":27,"timber":18,"ore":11,"heartwood":16}}
+{"h":3.33,"runs":21,"falls":3,"lv":38,"gold":2793,"stash":114,"at":"town","sup":{"scrap":27,"timber":18,"ore":11,"heartwood":16}}
+{"h":3.33,"runs":21,"falls":3,"lv":38,"gold":2793,"stash":114,"at":"town","sup":{"scrap":27,"timber":18,"ore":11,"heartwood":16}}
+{"h":3.34,"runs":21,"falls":3,"lv":38,"gold":2793,"stash":114,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.34,"runs":21,"falls":3,"lv":38,"gold":2793,"stash":114,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.37,"runs":22,"falls":3,"lv":38,"gold":2923,"stash":125,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.37,"runs":22,"falls":3,"lv":38,"gold":2923,"stash":125,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.38,"runs":22,"falls":3,"lv":38,"gold":2995,"stash":125,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.39,"runs":22,"falls":3,"lv":38,"gold":3019,"stash":125,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.39,"runs":22,"falls":3,"lv":38,"gold":3019,"stash":125,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.4,"runs":22,"falls":3,"lv":38,"gold":3019,"stash":125,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.4,"runs":22,"falls":3,"lv":38,"gold":3019,"stash":125,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.41,"runs":22,"falls":3,"lv":38,"gold":3019,"stash":125,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.41,"runs":22,"falls":3,"lv":38,"gold":2861,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.42,"runs":22,"falls":3,"lv":38,"gold":2723,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.46,"runs":23,"falls":4,"lv":38,"gold":2810,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.46,"runs":23,"falls":4,"lv":38,"gold":2810,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.47,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.47,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.48,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.49,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.49,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.5,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.51,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.52,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.52,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.53,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.54,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.55,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.55,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.56,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.57,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.57,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.58,"runs":23,"falls":4,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.59,"runs":23,"falls":5,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.59,"runs":23,"falls":5,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.6,"runs":23,"falls":5,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.61,"runs":23,"falls":5,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.61,"runs":23,"falls":5,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.62,"runs":23,"falls":5,"lv":39,"gold":2930,"stash":126,"at":"town","sup":{"scrap":27,"timber":3,"ore":5,"heartwood":16}}
+{"h":3.64,"runs":24,"falls":5,"lv":39,"gold":3049,"stash":136,"at":"town","sup":{"scrap":27,"timber":2,"ore":5,"heartwood":16,"planks":9}}
+{"h":3.77,"runs":29,"falls":8,"lv":40,"gold":3884,"stash":169,"at":"town","sup":{"scrap":27,"timber":2,"ore":5,"heartwood":34,"planks":9}}
+{"h":3.78,"runs":29,"falls":8,"lv":40,"gold":3884,"stash":169,"at":"town","sup":{"scrap":27,"timber":2,"ore":5,"heartwood":34,"planks":9}}
+{"h":3.78,"runs":29,"falls":8,"lv":40,"gold":3884,"stash":169,"at":"town","sup":{"scrap":27,"timber":2,"ore":5,"heartwood":34,"planks":9}}
+{"h":3.79,"runs":29,"falls":8,"lv":40,"gold":3884,"stash":169,"at":"town","sup":{"scrap":27,"timber":2,"ore":5,"heartwood":34,"planks":9}}
+{"h":3.8,"runs":29,"falls":8,"lv":40,"gold":3884,"stash":169,"at":"town","sup":{"scrap":27,"timber":2,"ore":5,"heartwood":34,"planks":9}}
+{"h":3.86,"runs":31,"falls":8,"lv":40,"gold":4318,"stash":199,"at":"town","sup":{"scrap":27,"timber":2,"ore":5,"heartwood":53,"planks":9}}
+{"h":3.86,"runs":31,"falls":8,"lv":40,"gold":4318,"stash":199,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":53,"planks":18}}
+{"h":3.87,"runs":31,"falls":8,"lv":40,"gold":4348,"stash":199,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":53,"planks":18}}
+{"h":3.88,"runs":31,"falls":8,"lv":41,"gold":4719,"stash":199,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":53,"planks":18}}
+{"h":3.88,"runs":31,"falls":8,"lv":41,"gold":4719,"stash":199,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8}}
+{"h":3.89,"runs":31,"falls":8,"lv":41,"gold":4699,"stash":199,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8}}
+{"h":3.95,"runs":32,"falls":9,"lv":41,"gold":5030,"stash":200,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8}}
+{"h":3.95,"runs":32,"falls":9,"lv":44,"gold":5210,"stash":200,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8}}
+{"h":3.96,"runs":32,"falls":9,"lv":44,"gold":5210,"stash":200,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8}}
+{"h":3.96,"runs":32,"falls":9,"lv":44,"gold":5210,"stash":200,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8}}
+{"h":4.03,"runs":33,"falls":9,"lv":44,"gold":5937,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.03,"runs":33,"falls":9,"lv":45,"gold":5937,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.04,"runs":33,"falls":9,"lv":45,"gold":5937,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.04,"runs":33,"falls":9,"lv":45,"gold":5937,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.05,"runs":33,"falls":9,"lv":45,"gold":5937,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.06,"runs":33,"falls":9,"lv":45,"gold":5937,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.06,"runs":33,"falls":9,"lv":45,"gold":5937,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.07,"runs":33,"falls":9,"lv":45,"gold":5937,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.07,"runs":33,"falls":9,"lv":45,"gold":5937,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.08,"runs":33,"falls":9,"lv":45,"gold":5937,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.08,"runs":33,"falls":9,"lv":45,"gold":5937,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.09,"runs":33,"falls":9,"lv":45,"gold":6032,"stash":221,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.12,"runs":33,"falls":9,"lv":45,"gold":6032,"stash":221,"at":"The Delve","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.63,"runs":34,"falls":10,"lv":45,"gold":14738,"stash":414,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.63,"runs":34,"falls":10,"lv":50,"gold":14738,"stash":414,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.64,"runs":34,"falls":10,"lv":50,"gold":14738,"stash":414,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.65,"runs":34,"falls":10,"lv":50,"gold":14738,"stash":414,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.65,"runs":34,"falls":10,"lv":50,"gold":14738,"stash":414,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.65,"runs":34,"falls":10,"lv":50,"gold":14738,"stash":414,"at":"Cinderdeep","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16}}
+{"h":4.72,"runs":35,"falls":10,"lv":50,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.72,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.73,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.73,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.74,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.75,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.75,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.76,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.76,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.77,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.77,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.78,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.78,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.79,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.8,"runs":35,"falls":10,"lv":52,"gold":15539,"stash":439,"at":"town","sup":{"scrap":27,"timber":0,"ore":5,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.82,"runs":36,"falls":10,"lv":52,"gold":15786,"stash":456,"at":"town","sup":{"scrap":27,"timber":0,"ore":14,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.84,"runs":37,"falls":10,"lv":52,"gold":16027,"stash":472,"at":"town","sup":{"scrap":27,"timber":0,"ore":23,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.85,"runs":37,"falls":10,"lv":52,"gold":16027,"stash":472,"at":"town","sup":{"scrap":27,"timber":0,"ore":23,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.85,"runs":37,"falls":10,"lv":53,"gold":16139,"stash":472,"at":"town","sup":{"scrap":27,"timber":0,"ore":23,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.86,"runs":37,"falls":10,"lv":53,"gold":16139,"stash":472,"at":"town","sup":{"scrap":27,"timber":0,"ore":23,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.86,"runs":37,"falls":10,"lv":53,"gold":16139,"stash":472,"at":"town","sup":{"scrap":27,"timber":0,"ore":23,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.87,"runs":37,"falls":10,"lv":53,"gold":16139,"stash":472,"at":"town","sup":{"scrap":17,"timber":0,"ore":3,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.88,"runs":37,"falls":10,"lv":53,"gold":16139,"stash":472,"at":"town","sup":{"scrap":17,"timber":0,"ore":3,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.88,"runs":37,"falls":10,"lv":53,"gold":15629,"stash":472,"at":"town","sup":{"scrap":17,"timber":0,"ore":3,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.89,"runs":37,"falls":10,"lv":53,"gold":15629,"stash":472,"at":"town","sup":{"scrap":17,"timber":0,"ore":3,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.89,"runs":37,"falls":10,"lv":53,"gold":15629,"stash":472,"at":"town","sup":{"scrap":17,"timber":0,"ore":3,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.9,"runs":37,"falls":10,"lv":53,"gold":15629,"stash":472,"at":"town","sup":{"scrap":17,"timber":0,"ore":3,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.9,"runs":37,"falls":10,"lv":53,"gold":15629,"stash":472,"at":"town","sup":{"scrap":17,"timber":0,"ore":3,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.91,"runs":37,"falls":10,"lv":53,"gold":23234,"stash":3,"at":"town","sup":{"scrap":17,"timber":0,"ore":3,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.91,"runs":37,"falls":10,"lv":53,"gold":23234,"stash":3,"at":"town","sup":{"scrap":17,"timber":0,"ore":3,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.92,"runs":37,"falls":10,"lv":53,"gold":23234,"stash":3,"at":"town","sup":{"scrap":17,"timber":0,"ore":3,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.96,"runs":39,"falls":10,"lv":53,"gold":23562,"stash":28,"at":"town","sup":{"scrap":17,"timber":24,"ore":3,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.97,"runs":39,"falls":10,"lv":53,"gold":23562,"stash":28,"at":"town","sup":{"scrap":17,"timber":20,"ore":0,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":4.99,"runs":40,"falls":10,"lv":53,"gold":23809,"stash":45,"at":"town","sup":{"scrap":17,"timber":17,"ore":9,"heartwood":3,"planks":8,"contraband":16,"cinderstone":32}}
+{"h":5.03,"runs":42,"falls":10,"lv":53,"gold":24216,"stash":71,"at":"town","sup":{"scrap":17,"timber":3,"ore":11,"heartwood":3,"planks":11,"contraband":16,"cinderstone":32,"ingots":8}}
+{"h":5.03,"runs":42,"falls":10,"lv":53,"gold":24216,"stash":71,"at":"town","sup":{"scrap":17,"timber":3,"ore":11,"heartwood":3,"planks":1,"contraband":16,"cinderstone":32,"ingots":2}}
+{"h":5.04,"runs":42,"falls":10,"lv":53,"gold":24216,"stash":71,"at":"town","sup":{"scrap":17,"timber":3,"ore":11,"heartwood":3,"planks":1,"contraband":16,"cinderstone":32,"ingots":2}}
+{"h":5.06,"runs":43,"falls":10,"lv":53,"gold":24476,"stash":94,"at":"town","sup":{"scrap":17,"timber":0,"ore":28,"heartwood":3,"planks":1,"contraband":16,"cinderstone":32,"ingots":1}}
+{"h":5.12,"runs":44,"falls":10,"lv":53,"gold":24779,"stash":114,"at":"town","sup":{"scrap":17,"timber":0,"ore":19,"heartwood":3,"planks":3,"contraband":16,"cinderstone":55,"ingots":2,"tools":6}}
+{"h":5.13,"runs":44,"falls":10,"lv":53,"gold":24779,"stash":114,"at":"town","sup":{"scrap":17,"timber":0,"ore":19,"heartwood":3,"planks":3,"contraband":16,"cinderstone":55,"ingots":2,"tools":6}}
+{"h":5.13,"runs":44,"falls":10,"lv":53,"gold":25001,"stash":114,"at":"town","sup":{"scrap":17,"timber":0,"ore":19,"heartwood":3,"planks":3,"contraband":16,"cinderstone":55,"ingots":2,"tools":6}}
+{"h":5.14,"runs":44,"falls":10,"lv":53,"gold":25131,"stash":114,"at":"town","sup":{"scrap":17,"timber":0,"ore":19,"heartwood":3,"planks":3,"contraband":16,"cinderstone":55,"ingots":2,"tools":6}}
+{"h":5.14,"runs":44,"falls":10,"lv":53,"gold":25131,"stash":114,"at":"town","sup":{"scrap":17,"timber":0,"ore":19,"heartwood":3,"planks":3,"contraband":16,"cinderstone":55,"ingots":2,"tools":6}}
+{"h":5.19,"runs":46,"falls":10,"lv":53,"gold":24986,"stash":134,"at":"town","sup":{"scrap":17,"timber":15,"ore":11,"heartwood":3,"planks":3,"contraband":16,"cinderstone":55,"ingots":2,"tools":6}}
+{"h":5.19,"runs":46,"falls":10,"lv":53,"gold":24986,"stash":134,"at":"town","sup":{"scrap":17,"timber":15,"ore":11,"heartwood":3,"planks":3,"contraband":16,"cinderstone":55,"ingots":2,"tools":6}}
+{"h":5.2,"runs":46,"falls":10,"lv":53,"gold":25006,"stash":134,"at":"town","sup":{"scrap":17,"timber":15,"ore":11,"heartwood":3,"planks":3,"contraband":16,"cinderstone":55,"ingots":2,"tools":6}}
+{"h":5.26,"runs":47,"falls":10,"lv":54,"gold":25329,"stash":150,"at":"town","sup":{"scrap":17,"timber":0,"ore":11,"heartwood":3,"planks":9,"contraband":16,"cinderstone":90,"ingots":2,"tools":6}}
+{"h":5.27,"runs":47,"falls":10,"lv":54,"gold":25329,"stash":150,"at":"town","sup":{"scrap":17,"timber":0,"ore":11,"heartwood":3,"planks":9,"contraband":16,"cinderstone":90,"ingots":2,"tools":6}}
+{"h":5.31,"runs":49,"falls":10,"lv":54,"gold":25601,"stash":170,"at":"town","sup":{"scrap":17,"timber":20,"ore":11,"heartwood":3,"planks":12,"contraband":16,"cinderstone":90,"ingots":2,"tools":10}}
+{"h":5.31,"runs":49,"falls":10,"lv":54,"gold":25601,"stash":170,"at":"town","sup":{"scrap":17,"timber":17,"ore":2,"heartwood":3,"planks":0,"contraband":16,"cinderstone":90,"ingots":4,"tools":10}}
+{"h":5.47,"runs":53,"falls":10,"lv":55,"gold":26611,"stash":232,"at":"town","sup":{"scrap":17,"timber":24,"ore":2,"heartwood":3,"planks":12,"contraband":16,"cinderstone":148,"ingots":4,"tools":10}}
+{"h":5.48,"runs":53,"falls":10,"lv":55,"gold":26611,"stash":232,"at":"town","sup":{"scrap":17,"timber":24,"ore":2,"heartwood":3,"planks":12,"contraband":16,"cinderstone":148,"ingots":4,"tools":10}}
+{"h":5.55,"runs":57,"falls":10,"lv":55,"gold":27776,"stash":281,"at":"town","sup":{"scrap":17,"timber":58,"ore":14,"heartwood":3,"planks":0,"contraband":16,"cinderstone":148,"ingots":4,"tools":10}}
+{"h":5.77,"runs":62,"falls":10,"lv":56,"gold":29034,"stash":362,"at":"town","sup":{"scrap":17,"timber":86,"ore":14,"heartwood":3,"planks":0,"contraband":16,"cinderstone":232,"ingots":4,"tools":10}}
+{"h":5.77,"runs":62,"falls":10,"lv":56,"gold":29034,"stash":362,"at":"town","sup":{"scrap":17,"timber":76,"ore":14,"heartwood":3,"planks":8,"contraband":16,"cinderstone":232,"ingots":4,"tools":10}}
+{"h":5.78,"runs":62,"falls":10,"lv":56,"gold":29034,"stash":362,"at":"town","sup":{"scrap":17,"timber":76,"ore":14,"heartwood":3,"planks":8,"contraband":16,"cinderstone":232,"ingots":4,"tools":10}}
+{"h":5.78,"runs":62,"falls":10,"lv":56,"gold":29034,"stash":362,"at":"town","sup":{"scrap":17,"timber":73,"ore":5,"heartwood":3,"planks":4,"contraband":16,"cinderstone":232,"ingots":4,"tools":22}}
+{"h":5.85,"runs":63,"falls":10,"lv":57,"gold":29663,"stash":379,"at":"town","sup":{"scrap":17,"timber":54,"ore":0,"heartwood":3,"planks":6,"contraband":16,"cinderstone":265,"ingots":5,"tools":32}}
+{"h":5.91,"runs":64,"falls":10,"lv":57,"gold":30406,"stash":403,"at":"town","sup":{"scrap":17,"timber":38,"ore":0,"heartwood":3,"planks":10,"contraband":16,"cinderstone":302,"ingots":3,"tools":40}}
+{"h":5.91,"runs":64,"falls":10,"lv":57,"gold":30406,"stash":403,"at":"town","sup":{"scrap":17,"timber":38,"ore":0,"heartwood":3,"planks":10,"contraband":16,"cinderstone":302,"ingots":3,"tools":40}}
+{"h":5.92,"runs":64,"falls":10,"lv":57,"gold":30406,"stash":403,"at":"town","sup":{"scrap":27,"timber":40,"ore":22,"heartwood":3,"planks":26,"contraband":16,"cinderstone":302,"ingots":12,"tools":40}}
+{"h":5.98,"runs":67,"falls":10,"lv":57,"gold":30843,"stash":435,"at":"town","sup":{"scrap":27,"timber":64,"ore":22,"heartwood":3,"planks":38,"contraband":16,"cinderstone":302,"ingots":12,"tools":40}}
+{"h":6.7,"runs":69,"falls":11,"lv":60,"gold":42081,"stash":500,"at":"town","sup":{"scrap":27,"timber":8,"ore":22,"heartwood":3,"planks":98,"contraband":16,"cinderstone":302,"ingots":12,"tools":40}}
+{"h":6.71,"runs":69,"falls":11,"lv":60,"gold":42081,"stash":500,"at":"town","sup":{"scrap":27,"timber":8,"ore":22,"heartwood":3,"planks":98,"contraband":16,"cinderstone":302,"ingots":12,"tools":40}}
+{"h":6.71,"runs":69,"falls":11,"lv":60,"gold":42081,"stash":500,"at":"town","sup":{"scrap":27,"timber":8,"ore":22,"heartwood":3,"planks":98,"contraband":16,"cinderstone":302,"ingots":12,"tools":40}}
+{"h":6.72,"runs":69,"falls":11,"lv":60,"gold":26081,"stash":500,"at":"town","sup":{"scrap":27,"timber":8,"ore":22,"heartwood":3,"planks":8,"contraband":16,"cinderstone":2,"ingots":12,"tools":4}}
+{"h":6.72,"runs":69,"falls":11,"lv":60,"gold":26081,"stash":500,"at":"The Ashen Bastion","sup":{"scrap":27,"timber":8,"ore":22,"heartwood":3,"planks":8,"contraband":16,"cinderstone":2,"ingots":12,"tools":4}}
+{"h":6.83,"runs":70,"falls":11,"lv":60,"gold":26467,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":22,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.84,"runs":70,"falls":11,"lv":61,"gold":26467,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":22,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.84,"runs":70,"falls":11,"lv":61,"gold":26467,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":22,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.85,"runs":70,"falls":11,"lv":61,"gold":26467,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":22,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.85,"runs":70,"falls":11,"lv":61,"gold":26657,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":22,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.86,"runs":70,"falls":11,"lv":61,"gold":26657,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":22,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.86,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.87,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.88,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.88,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.89,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.89,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.9,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.9,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.91,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.91,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.92,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.93,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.93,"runs":70,"falls":11,"lv":61,"gold":26087,"stash":500,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.94,"runs":70,"falls":11,"lv":61,"gold":36691,"stash":6,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.94,"runs":70,"falls":11,"lv":61,"gold":36691,"stash":6,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.95,"runs":70,"falls":11,"lv":61,"gold":36691,"stash":6,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.95,"runs":70,"falls":11,"lv":61,"gold":36691,"stash":6,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.96,"runs":70,"falls":11,"lv":61,"gold":36691,"stash":6,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.96,"runs":70,"falls":11,"lv":61,"gold":34627,"stash":7,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.97,"runs":70,"falls":11,"lv":61,"gold":30499,"stash":9,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.98,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.98,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.99,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":6.99,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.01,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.01,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":27,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.02,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":45,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.03,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":45,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.03,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":77,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.04,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":88,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.04,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":88,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.05,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":83,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.05,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":83,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.06,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":83,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.06,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":83,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.07,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":83,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.08,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":83,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.08,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":83,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.09,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":83,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.09,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":108,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.1,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":127,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.1,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":147,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.11,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":147,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.11,"runs":70,"falls":11,"lv":61,"gold":28435,"stash":10,"at":"town","sup":{"scrap":147,"timber":0,"ore":2,"heartwood":3,"planks":2,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.14,"runs":71,"falls":11,"lv":61,"gold":28597,"stash":21,"at":"town","sup":{"scrap":147,"timber":0,"ore":2,"heartwood":3,"planks":8,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.21,"runs":75,"falls":11,"lv":61,"gold":29176,"stash":66,"at":"town","sup":{"scrap":147,"timber":23,"ore":2,"heartwood":3,"planks":23,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.22,"runs":75,"falls":11,"lv":61,"gold":29176,"stash":66,"at":"town","sup":{"scrap":147,"timber":23,"ore":2,"heartwood":3,"planks":23,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.22,"runs":75,"falls":11,"lv":61,"gold":29076,"stash":66,"at":"town","sup":{"scrap":147,"timber":19,"ore":2,"heartwood":3,"planks":23,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.23,"runs":75,"falls":11,"lv":61,"gold":29076,"stash":66,"at":"town","sup":{"scrap":147,"timber":19,"ore":2,"heartwood":3,"planks":23,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17}}
+{"h":7.24,"runs":75,"falls":11,"lv":61,"gold":29076,"stash":66,"at":"town","sup":{"scrap":148,"timber":19,"ore":2,"heartwood":3,"planks":23,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17,"fish":1}}
+{"h":7.26,"runs":76,"falls":11,"lv":61,"gold":28924,"stash":76,"at":"town","sup":{"scrap":138,"timber":5,"ore":2,"heartwood":3,"planks":26,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17,"fish":1}}
+{"h":7.26,"runs":76,"falls":11,"lv":61,"gold":28924,"stash":76,"at":"town","sup":{"scrap":138,"timber":5,"ore":2,"heartwood":3,"planks":26,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17,"fish":1}}
+{"h":7.27,"runs":76,"falls":11,"lv":61,"gold":28924,"stash":76,"at":"town","sup":{"scrap":138,"timber":5,"ore":2,"heartwood":3,"planks":26,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17,"fish":1}}
+{"h":7.28,"runs":76,"falls":11,"lv":61,"gold":28924,"stash":76,"at":"town","sup":{"scrap":138,"timber":5,"ore":2,"heartwood":3,"planks":26,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17,"fish":1}}
+{"h":7.28,"runs":76,"falls":11,"lv":61,"gold":28924,"stash":76,"at":"town","sup":{"scrap":138,"timber":5,"ore":2,"heartwood":3,"planks":26,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":17,"fish":1}}
+{"h":7.38,"runs":77,"falls":11,"lv":61,"gold":29363,"stash":98,"at":"town","sup":{"scrap":138,"timber":0,"ore":2,"heartwood":3,"planks":38,"contraband":16,"cinderstone":2,"ingots":12,"tools":4,"steel":42,"fish":1}}
+{"h":7.39,"runs":77,"falls":11,"lv":62,"gold":29363,"stash":98,"at":"town","sup":{"scrap":138,"timber":0,"ore":2,"heartwood":3,"planks":28,"contraband":16,"cinderstone":2,"ingots":12,"tools":0,"steel":22,"fish":1}}
+{"h":7.4,"runs":77,"falls":11,"lv":62,"gold":29363,"stash":98,"at":"town","sup":{"scrap":138,"timber":0,"ore":2,"heartwood":3,"planks":28,"contraband":16,"cinderstone":2,"ingots":12,"tools":0,"steel":22,"fish":1}}
+{"h":7.61,"runs":79,"falls":11,"lv":62,"gold":30059,"stash":141,"at":"town","sup":{"scrap":138,"timber":0,"ore":2,"heartwood":3,"planks":28,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":19,"fish":1,"fittings":20}}
+{"h":7.62,"runs":79,"falls":11,"lv":62,"gold":30059,"stash":141,"at":"town","sup":{"scrap":138,"timber":0,"ore":2,"heartwood":3,"planks":28,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":19,"fish":1,"fittings":20}}
+{"h":7.62,"runs":79,"falls":11,"lv":62,"gold":30059,"stash":141,"at":"town","sup":{"scrap":138,"timber":0,"ore":2,"heartwood":3,"planks":28,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":19,"fish":1,"fittings":20}}
+{"h":7.94,"runs":82,"falls":11,"lv":64,"gold":31148,"stash":197,"at":"town","sup":{"scrap":138,"timber":0,"ore":2,"heartwood":3,"planks":28,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":81,"fish":1,"fittings":20}}
+{"h":8.01,"runs":86,"falls":11,"lv":64,"gold":32070,"stash":261,"at":"town","sup":{"scrap":138,"timber":0,"ore":49,"heartwood":3,"planks":28,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":81,"fish":1,"fittings":24,"crab":31}}
+{"h":8.02,"runs":86,"falls":11,"lv":64,"gold":32070,"stash":261,"at":"town","sup":{"scrap":128,"timber":0,"ore":20,"heartwood":3,"planks":28,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":81,"fish":1,"fittings":24,"crab":31}}
+{"h":8.08,"runs":89,"falls":11,"lv":64,"gold":32624,"stash":299,"at":"town","sup":{"scrap":128,"timber":20,"ore":20,"heartwood":3,"planks":40,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":81,"fish":1,"fittings":24,"crab":31,"mushroom":28}}
+{"h":8.08,"runs":89,"falls":11,"lv":64,"gold":32940,"stash":299,"at":"town","sup":{"scrap":124,"timber":4,"ore":20,"heartwood":3,"planks":40,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":81,"fish":1,"fittings":24,"crab":31,"mushroom":28}}
+{"h":8.09,"runs":89,"falls":11,"lv":64,"gold":31078,"stash":299,"at":"town","sup":{"scrap":124,"timber":4,"ore":20,"heartwood":3,"planks":40,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":81,"fish":1,"fittings":24,"crab":31,"mushroom":28}}
+{"h":8.09,"runs":89,"falls":11,"lv":64,"gold":31078,"stash":299,"at":"town","sup":{"scrap":124,"timber":4,"ore":20,"heartwood":3,"planks":40,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":81,"fish":1,"fittings":24,"crab":31,"mushroom":28}}
+{"h":8.41,"runs":92,"falls":11,"lv":65,"gold":32237,"stash":353,"at":"town","sup":{"scrap":124,"timber":0,"ore":20,"heartwood":3,"planks":52,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":144,"fish":1,"fittings":24,"crab":31,"mushroom":28}}
+{"h":8.42,"runs":92,"falls":11,"lv":65,"gold":32237,"stash":353,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":52,"contraband":16,"cinderstone":2,"ingots":3,"tools":0,"steel":144,"fish":1,"fittings":24,"crab":31,"mushroom":28,"eggs":5,"veg":7}}
+{"h":8.42,"runs":92,"falls":11,"lv":65,"gold":32237,"stash":353,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":52,"contraband":16,"cinderstone":2,"ingots":3,"tools":0,"steel":144,"fish":1,"fittings":24,"crab":26,"mushroom":28,"eggs":5,"veg":4}}
+{"h":8.74,"runs":95,"falls":11,"lv":66,"gold":33418,"stash":418,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":52,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":192,"fish":1,"fittings":36,"crab":26,"mushroom":28,"eggs":5,"veg":4}}
+{"h":8.81,"runs":99,"falls":11,"lv":66,"gold":34155,"stash":475,"at":"town","sup":{"scrap":124,"timber":33,"ore":11,"heartwood":3,"planks":70,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":192,"fish":1,"fittings":36,"crab":26,"mushroom":75,"eggs":5,"veg":4}}
+{"h":9.23,"runs":103,"falls":11,"lv":67,"gold":35863,"stash":500,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":100,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":271,"fish":1,"fittings":36,"crab":26,"mushroom":75,"eggs":5,"veg":4}}
+{"h":9.48,"runs":107,"falls":11,"lv":67,"gold":37705,"stash":500,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":127,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":308,"fish":1,"fittings":36,"crab":26,"mushroom":98,"eggs":5,"veg":4}}
+{"h":9.49,"runs":107,"falls":11,"lv":67,"gold":37705,"stash":500,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":127,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":308,"fish":1,"fittings":36,"crab":26,"mushroom":98,"eggs":5,"veg":4}}
+{"h":9.49,"runs":107,"falls":11,"lv":67,"gold":13705,"stash":500,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":1,"fittings":0,"crab":26,"mushroom":98,"eggs":5,"veg":4}}
+{"h":9.5,"runs":107,"falls":11,"lv":67,"gold":13705,"stash":500,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":1,"fittings":0,"crab":26,"mushroom":98,"eggs":5,"veg":4}}
+{"h":9.5,"runs":107,"falls":11,"lv":67,"gold":13705,"stash":500,"at":"Sallow Fen","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":1,"fittings":0,"crab":26,"mushroom":98,"eggs":5,"veg":4}}
+{"h":9.58,"runs":108,"falls":11,"lv":67,"gold":14413,"stash":500,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":98,"eggs":5,"veg":4,"peat":33}}
+{"h":9.59,"runs":108,"falls":11,"lv":68,"gold":14413,"stash":500,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":98,"eggs":5,"veg":4,"peat":33}}
+{"h":9.59,"runs":108,"falls":11,"lv":68,"gold":14413,"stash":500,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":98,"eggs":5,"veg":4,"peat":33}}
+{"h":9.6,"runs":108,"falls":11,"lv":68,"gold":14413,"stash":500,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":98,"eggs":5,"veg":4,"peat":33}}
+{"h":9.6,"runs":108,"falls":11,"lv":68,"gold":14755,"stash":500,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":98,"eggs":5,"veg":4,"peat":33}}
+{"h":9.61,"runs":108,"falls":11,"lv":68,"gold":14755,"stash":500,"at":"town","sup":{"scrap":124,"timber":0,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":98,"eggs":5,"veg":4,"peat":33}}
+{"h":9.63,"runs":109,"falls":11,"lv":68,"gold":15060,"stash":500,"at":"town","sup":{"scrap":124,"timber":17,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":33}}
+{"h":9.64,"runs":109,"falls":11,"lv":68,"gold":15060,"stash":500,"at":"town","sup":{"scrap":116,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":33}}
+{"h":9.64,"runs":109,"falls":11,"lv":68,"gold":15060,"stash":500,"at":"town","sup":{"scrap":116,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":33}}
+{"h":9.65,"runs":109,"falls":11,"lv":68,"gold":15060,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":33}}
+{"h":9.65,"runs":109,"falls":11,"lv":68,"gold":15060,"stash":500,"at":"Sallow Fen","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":33}}
+{"h":9.68,"runs":109,"falls":11,"lv":68,"gold":15060,"stash":500,"at":"Sallow Fen","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":47,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":33}}
+{"h":9.76,"runs":110,"falls":11,"lv":68,"gold":15617,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":79,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.76,"runs":110,"falls":11,"lv":68,"gold":15617,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":79,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.77,"runs":110,"falls":11,"lv":68,"gold":15617,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":79,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.78,"runs":110,"falls":11,"lv":68,"gold":15617,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":79,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.78,"runs":110,"falls":11,"lv":68,"gold":17641,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":79,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.79,"runs":110,"falls":11,"lv":68,"gold":17641,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":79,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.79,"runs":110,"falls":11,"lv":68,"gold":17641,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":79,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.8,"runs":110,"falls":11,"lv":68,"gold":17641,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":79,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.8,"runs":110,"falls":11,"lv":68,"gold":17641,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":79,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.81,"runs":110,"falls":11,"lv":68,"gold":17641,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":79,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.81,"runs":110,"falls":11,"lv":68,"gold":17641,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":11,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.82,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.83,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.83,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.84,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.84,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.85,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.85,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.86,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.86,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.87,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":5,"veg":4,"peat":60}}
+{"h":9.88,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.88,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.89,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.89,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.9,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.9,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.91,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.91,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.92,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.93,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.93,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.94,"runs":110,"falls":11,"lv":68,"gold":17137,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":3,"heartwood":3,"planks":7,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":26,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.96,"runs":111,"falls":11,"lv":68,"gold":17541,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":12,"heartwood":3,"planks":13,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":31,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":9.96,"runs":111,"falls":11,"lv":68,"gold":17541,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":6,"heartwood":3,"planks":13,"contraband":16,"cinderstone":2,"ingots":4,"tools":0,"steel":8,"fish":67,"fittings":0,"crab":31,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":10,"runs":113,"falls":11,"lv":68,"gold":18366,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":19,"heartwood":3,"planks":13,"contraband":16,"cinderstone":2,"ingots":2,"tools":0,"steel":2,"fish":67,"fittings":0,"crab":38,"mushroom":109,"eggs":17,"veg":16,"peat":60}}
+{"h":10.03,"runs":114,"falls":11,"lv":68,"gold":18655,"stash":500,"at":"town","sup":{"scrap":128,"timber":14,"ore":19,"heartwood":3,"planks":13,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":0,"fish":67,"fittings":0,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":60}}
+{"h":10.03,"runs":114,"falls":11,"lv":68,"gold":18655,"stash":500,"at":"town","sup":{"scrap":128,"timber":14,"ore":19,"heartwood":3,"planks":13,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":0,"fish":67,"fittings":0,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":60}}
+{"h":10.24,"runs":116,"falls":11,"lv":69,"gold":19907,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":10,"heartwood":3,"planks":13,"contraband":16,"cinderstone":2,"ingots":6,"tools":0,"steel":34,"fish":67,"fittings":12,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":60}}
+{"h":10.25,"runs":116,"falls":11,"lv":69,"gold":19907,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":10,"heartwood":3,"planks":13,"contraband":16,"cinderstone":2,"ingots":6,"tools":0,"steel":34,"fish":67,"fittings":12,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":60}}
+{"h":10.42,"runs":118,"falls":11,"lv":69,"gold":21744,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":10,"heartwood":3,"planks":13,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":22,"fish":187,"fittings":24,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":112}}
+{"h":10.43,"runs":118,"falls":11,"lv":69,"gold":21744,"stash":500,"at":"town","sup":{"scrap":128,"timber":8,"ore":1,"heartwood":3,"planks":13,"contraband":16,"cinderstone":2,"ingots":6,"tools":0,"steel":22,"fish":187,"fittings":24,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":112}}
+{"h":10.43,"runs":118,"falls":11,"lv":69,"gold":21744,"stash":500,"at":"town","sup":{"scrap":128,"timber":8,"ore":1,"heartwood":3,"planks":13,"contraband":16,"cinderstone":2,"ingots":6,"tools":0,"steel":22,"fish":187,"fittings":24,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":112}}
+{"h":10.44,"runs":118,"falls":11,"lv":69,"gold":21744,"stash":500,"at":"town","sup":{"scrap":128,"timber":8,"ore":1,"heartwood":3,"planks":13,"contraband":16,"cinderstone":2,"ingots":6,"tools":0,"steel":22,"fish":187,"fittings":24,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":112}}
+{"h":10.44,"runs":118,"falls":11,"lv":69,"gold":21744,"stash":500,"at":"town","sup":{"scrap":128,"timber":8,"ore":1,"heartwood":3,"planks":5,"contraband":16,"cinderstone":2,"ingots":6,"tools":0,"steel":22,"fish":187,"fittings":20,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":92}}
+{"h":10.7,"runs":121,"falls":11,"lv":70,"gold":24593,"stash":500,"at":"town","sup":{"scrap":128,"timber":2,"ore":1,"heartwood":3,"planks":5,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":14,"fish":316,"fittings":20,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":179,"bricks":9}}
+{"h":10.7,"runs":121,"falls":11,"lv":71,"gold":25661,"stash":500,"at":"town","sup":{"scrap":128,"timber":2,"ore":1,"heartwood":3,"planks":5,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":14,"fish":316,"fittings":20,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":179,"bricks":9}}
+{"h":10.71,"runs":121,"falls":11,"lv":71,"gold":25661,"stash":500,"at":"town","sup":{"scrap":128,"timber":2,"ore":1,"heartwood":3,"planks":5,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":14,"fish":316,"fittings":20,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":179,"bricks":9}}
+{"h":10.71,"runs":121,"falls":11,"lv":71,"gold":25661,"stash":500,"at":"town","sup":{"scrap":128,"timber":2,"ore":1,"heartwood":3,"planks":5,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":14,"fish":316,"fittings":20,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":179,"bricks":9}}
+{"h":10.72,"runs":121,"falls":11,"lv":71,"gold":24485,"stash":500,"at":"town","sup":{"scrap":128,"timber":2,"ore":1,"heartwood":3,"planks":5,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":14,"fish":316,"fittings":20,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":179,"bricks":9}}
+{"h":10.72,"runs":121,"falls":11,"lv":71,"gold":24485,"stash":500,"at":"town","sup":{"scrap":128,"timber":2,"ore":1,"heartwood":3,"planks":5,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":14,"fish":316,"fittings":20,"crab":38,"mushroom":121,"eggs":17,"veg":16,"peat":179,"bricks":9}}
+{"h":10.78,"runs":124,"falls":11,"lv":71,"gold":25526,"stash":500,"at":"town","sup":{"scrap":128,"timber":38,"ore":11,"heartwood":3,"planks":5,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":14,"fish":316,"fittings":20,"crab":50,"mushroom":145,"eggs":17,"veg":16,"peat":179,"bricks":9}}
+{"h":10.79,"runs":124,"falls":11,"lv":71,"gold":25526,"stash":500,"at":"town","sup":{"scrap":128,"timber":17,"ore":2,"heartwood":3,"planks":5,"contraband":16,"cinderstone":2,"ingots":3,"tools":0,"steel":10,"fish":316,"fittings":32,"crab":50,"mushroom":145,"eggs":17,"veg":16,"peat":173,"bricks":9}}
+{"h":11.2,"runs":129,"falls":11,"lv":72,"gold":30555,"stash":500,"at":"town","sup":{"scrap":128,"timber":17,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":541,"fittings":32,"crab":50,"mushroom":145,"eggs":17,"veg":16,"peat":325,"bricks":18}}
+{"h":11.21,"runs":129,"falls":11,"lv":73,"gold":31875,"stash":500,"at":"town","sup":{"scrap":128,"timber":11,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":541,"fittings":32,"crab":50,"mushroom":145,"eggs":17,"veg":16,"peat":319,"bricks":18}}
+{"h":11.41,"runs":133,"falls":11,"lv":73,"gold":34880,"stash":500,"at":"town","sup":{"scrap":128,"timber":27,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":668,"fittings":32,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":379,"bricks":27}}
+{"h":11.58,"runs":135,"falls":11,"lv":74,"gold":37470,"stash":500,"at":"town","sup":{"scrap":128,"timber":15,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":725,"fittings":32,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":422,"bricks":45}}
+{"h":11.58,"runs":135,"falls":11,"lv":74,"gold":38310,"stash":500,"at":"town","sup":{"scrap":128,"timber":15,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":725,"fittings":32,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":422,"bricks":45}}
+{"h":11.67,"runs":136,"falls":11,"lv":74,"gold":39022,"stash":500,"at":"town","sup":{"scrap":128,"timber":9,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":757,"fittings":32,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":447,"bricks":54}}
+{"h":11.67,"runs":136,"falls":11,"lv":74,"gold":39022,"stash":500,"at":"town","sup":{"scrap":128,"timber":9,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":757,"fittings":32,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":447,"bricks":54}}
+{"h":11.68,"runs":136,"falls":11,"lv":74,"gold":39022,"stash":500,"at":"town","sup":{"scrap":128,"timber":9,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":757,"fittings":32,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":447,"bricks":54}}
+{"h":11.76,"runs":137,"falls":11,"lv":74,"gold":4112,"stash":500,"at":"town","sup":{"scrap":128,"timber":3,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":816,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":68,"bricks":3}}
+{"h":11.77,"runs":137,"falls":11,"lv":74,"gold":4112,"stash":500,"at":"town","sup":{"scrap":128,"timber":3,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":816,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":68,"bricks":3}}
+{"h":11.77,"runs":137,"falls":11,"lv":74,"gold":4112,"stash":500,"at":"town","sup":{"scrap":128,"timber":3,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":816,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":68,"bricks":3}}
+{"h":11.78,"runs":137,"falls":11,"lv":74,"gold":4112,"stash":500,"at":"town","sup":{"scrap":128,"timber":3,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":816,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":68,"bricks":3}}
+{"h":11.78,"runs":137,"falls":11,"lv":74,"gold":4112,"stash":500,"at":"Galecrown Spire","sup":{"scrap":128,"timber":3,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":816,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":68,"bricks":3}}
+{"h":11.86,"runs":138,"falls":11,"lv":74,"gold":5183,"stash":500,"at":"town","sup":{"scrap":128,"timber":3,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":816,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":68,"bricks":12,"stormglass":16}}
+{"h":11.87,"runs":138,"falls":11,"lv":75,"gold":5183,"stash":500,"at":"town","sup":{"scrap":128,"timber":3,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":816,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":68,"bricks":12,"stormglass":16}}
+{"h":11.87,"runs":138,"falls":11,"lv":75,"gold":5183,"stash":500,"at":"town","sup":{"scrap":128,"timber":3,"ore":2,"heartwood":3,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":816,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":68,"bricks":12,"stormglass":16}}
+{"h":11.96,"runs":141,"falls":11,"lv":75,"gold":7024,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":36,"planks":14,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":838,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":62,"bricks":15,"stormglass":16,"thornberry":31}}
+{"h":11.97,"runs":141,"falls":11,"lv":75,"gold":5224,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":838,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":62,"bricks":15,"stormglass":16,"thornberry":31}}
+{"h":12.75,"runs":151,"falls":11,"lv":76,"gold":17048,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":357,"bricks":15,"stormglass":16,"thornberry":31}}
+{"h":12.76,"runs":151,"falls":11,"lv":76,"gold":17048,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":16,"thornberry":31}}
+{"h":12.76,"runs":151,"falls":11,"lv":76,"gold":17048,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":16,"thornberry":31}}
+{"h":12.77,"runs":151,"falls":11,"lv":76,"gold":17048,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":16,"thornberry":31}}
+{"h":12.78,"runs":151,"falls":11,"lv":76,"gold":17048,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":16,"thornberry":31}}
+{"h":12.78,"runs":151,"falls":11,"lv":77,"gold":19843,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":16,"thornberry":31}}
+{"h":12.78,"runs":151,"falls":11,"lv":77,"gold":19843,"stash":500,"at":"Galecrown Spire","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":16,"thornberry":31}}
+{"h":12.78,"runs":151,"falls":11,"lv":77,"gold":19843,"stash":500,"at":"Galecrown Spire","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":16,"thornberry":31}}
+{"h":12.78,"runs":151,"falls":11,"lv":77,"gold":19843,"stash":500,"at":"Galecrown Spire","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":16,"thornberry":31}}
+{"h":12.78,"runs":151,"falls":11,"lv":77,"gold":19843,"stash":500,"at":"Galecrown Spire","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":16,"thornberry":31}}
+{"h":12.78,"runs":151,"falls":11,"lv":77,"gold":19843,"stash":500,"at":"Galecrown Spire","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":16,"thornberry":31}}
+{"h":13.53,"runs":161,"falls":11,"lv":77,"gold":31338,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":160,"thornberry":31}}
+{"h":13.54,"runs":161,"falls":11,"lv":80,"gold":31338,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":160,"thornberry":31}}
+{"h":13.54,"runs":161,"falls":11,"lv":81,"gold":33862,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":160,"thornberry":31}}
+{"h":13.55,"runs":161,"falls":11,"lv":81,"gold":33862,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":160,"thornberry":31}}
+{"h":13.55,"runs":161,"falls":11,"lv":81,"gold":33862,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":160,"thornberry":31}}
+{"h":13.56,"runs":161,"falls":11,"lv":81,"gold":33862,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":16,"peat":292,"bricks":0,"stormglass":160,"thornberry":31}}
+{"h":13.57,"runs":161,"falls":11,"lv":81,"gold":33770,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31}}
+{"h":13.57,"runs":161,"falls":11,"lv":81,"gold":33770,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.58,"runs":161,"falls":11,"lv":81,"gold":33770,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.58,"runs":161,"falls":11,"lv":81,"gold":33770,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.59,"runs":161,"falls":11,"lv":81,"gold":33770,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.59,"runs":161,"falls":11,"lv":81,"gold":33770,"stash":500,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.6,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.6,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.61,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.62,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.62,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.63,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.63,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.64,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.64,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.65,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.65,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"town","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.65,"runs":161,"falls":11,"lv":81,"gold":52953,"stash":4,"at":"The Briarwood","sup":{"scrap":128,"timber":0,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":163,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.84,"runs":171,"falls":11,"lv":81,"gold":54427,"stash":126,"at":"town","sup":{"scrap":128,"timber":145,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":269,"eggs":17,"veg":31,"peat":292,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.85,"runs":171,"falls":11,"lv":81,"gold":54427,"stash":126,"at":"town","sup":{"scrap":128,"timber":128,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":10,"fish":1196,"fittings":2,"crab":50,"mushroom":269,"eggs":17,"veg":31,"peat":290,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.85,"runs":171,"falls":11,"lv":81,"gold":54427,"stash":126,"at":"town","sup":{"scrap":128,"timber":128,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":50,"mushroom":269,"eggs":17,"veg":31,"peat":290,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.86,"runs":171,"falls":11,"lv":81,"gold":54427,"stash":126,"at":"town","sup":{"scrap":128,"timber":128,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":0,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":50,"mushroom":269,"eggs":17,"veg":31,"peat":290,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.86,"runs":171,"falls":11,"lv":81,"gold":54427,"stash":126,"at":"town","sup":{"scrap":128,"timber":125,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":6,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":50,"mushroom":269,"eggs":17,"veg":31,"peat":290,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":13.87,"runs":171,"falls":11,"lv":81,"gold":54427,"stash":126,"at":"town","sup":{"scrap":128,"timber":125,"ore":2,"heartwood":6,"planks":4,"contraband":16,"cinderstone":2,"ingots":6,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":50,"mushroom":269,"eggs":17,"veg":31,"peat":290,"bricks":0,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.04,"runs":181,"falls":11,"lv":81,"gold":56844,"stash":285,"at":"town","sup":{"scrap":128,"timber":125,"ore":131,"heartwood":6,"planks":13,"contraband":16,"cinderstone":2,"ingots":3,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":127,"mushroom":269,"eggs":17,"veg":31,"peat":290,"bricks":9,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.05,"runs":181,"falls":11,"lv":81,"gold":56844,"stash":285,"at":"town","sup":{"scrap":128,"timber":125,"ore":131,"heartwood":6,"planks":13,"contraband":16,"cinderstone":2,"ingots":3,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":127,"mushroom":269,"eggs":17,"veg":31,"peat":290,"bricks":9,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.05,"runs":181,"falls":11,"lv":81,"gold":56844,"stash":285,"at":"town","sup":{"scrap":128,"timber":119,"ore":122,"heartwood":6,"planks":13,"contraband":16,"cinderstone":2,"ingots":3,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":127,"mushroom":269,"eggs":17,"veg":31,"peat":284,"bricks":9,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.06,"runs":181,"falls":11,"lv":81,"gold":56844,"stash":285,"at":"town","sup":{"scrap":128,"timber":119,"ore":122,"heartwood":6,"planks":13,"contraband":16,"cinderstone":2,"ingots":3,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":127,"mushroom":269,"eggs":17,"veg":31,"peat":284,"bricks":9,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.06,"runs":181,"falls":11,"lv":81,"gold":56844,"stash":285,"at":"town","sup":{"scrap":128,"timber":119,"ore":122,"heartwood":6,"planks":13,"contraband":16,"cinderstone":2,"ingots":3,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":127,"mushroom":269,"eggs":17,"veg":31,"peat":284,"bricks":9,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.07,"runs":181,"falls":11,"lv":81,"gold":57496,"stash":285,"at":"town","sup":{"scrap":128,"timber":119,"ore":122,"heartwood":6,"planks":13,"contraband":16,"cinderstone":2,"ingots":3,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":127,"mushroom":269,"eggs":17,"veg":31,"peat":284,"bricks":9,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.07,"runs":181,"falls":11,"lv":81,"gold":55196,"stash":285,"at":"town","sup":{"scrap":118,"timber":119,"ore":122,"heartwood":6,"planks":3,"contraband":16,"cinderstone":2,"ingots":3,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":127,"mushroom":269,"eggs":17,"veg":31,"peat":284,"bricks":9,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.08,"runs":181,"falls":11,"lv":81,"gold":55196,"stash":285,"at":"town","sup":{"scrap":118,"timber":119,"ore":122,"heartwood":6,"planks":3,"contraband":16,"cinderstone":2,"ingots":3,"tools":0,"steel":4,"fish":1196,"fittings":8,"crab":127,"mushroom":269,"eggs":17,"veg":31,"peat":284,"bricks":9,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.26,"runs":191,"falls":11,"lv":81,"gold":56848,"stash":408,"at":"town","sup":{"scrap":118,"timber":207,"ore":122,"heartwood":6,"planks":45,"contraband":16,"cinderstone":2,"ingots":1,"tools":0,"steel":0,"fish":1196,"fittings":8,"crab":127,"mushroom":384,"eggs":17,"veg":31,"peat":284,"bricks":18,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.27,"runs":191,"falls":11,"lv":81,"gold":56848,"stash":408,"at":"town","sup":{"scrap":118,"timber":207,"ore":122,"heartwood":6,"planks":45,"contraband":16,"cinderstone":2,"ingots":1,"tools":0,"steel":0,"fish":1196,"fittings":8,"crab":127,"mushroom":384,"eggs":17,"veg":31,"peat":284,"bricks":18,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.27,"runs":191,"falls":11,"lv":81,"gold":56848,"stash":408,"at":"town","sup":{"scrap":118,"timber":207,"ore":122,"heartwood":6,"planks":45,"contraband":16,"cinderstone":2,"ingots":1,"tools":0,"steel":0,"fish":1196,"fittings":8,"crab":127,"mushroom":384,"eggs":17,"veg":31,"peat":284,"bricks":18,"stormglass":160,"thornberry":31,"flour":10}}
+{"h":14.28,"runs":191,"falls":11,"lv":81,"gold":56848,"stash":408,"at":"town","sup":{"scrap":118,"timber":207,"ore":122,"heartwood":6,"planks":45,"contraband":16,"cinderstone":2,"ingots":1,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":384,"eggs":17,"veg":31,"peat":284,"bricks":8,"stormglass":140,"thornberry":31,"flour":10}}
+{"h":14.29,"runs":191,"falls":11,"lv":81,"gold":56848,"stash":408,"at":"town","sup":{"scrap":118,"timber":207,"ore":122,"heartwood":6,"planks":45,"contraband":16,"cinderstone":2,"ingots":1,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":384,"eggs":17,"veg":31,"peat":284,"bricks":8,"stormglass":134,"thornberry":31,"flour":10}}
+{"h":14.29,"runs":191,"falls":11,"lv":81,"gold":56848,"stash":408,"at":"town","sup":{"scrap":118,"timber":204,"ore":122,"heartwood":6,"planks":45,"contraband":16,"cinderstone":2,"ingots":1,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":384,"eggs":17,"veg":31,"peat":284,"bricks":8,"stormglass":134,"thornberry":31,"flour":10}}
+{"h":14.3,"runs":191,"falls":11,"lv":81,"gold":56828,"stash":408,"at":"town","sup":{"scrap":118,"timber":200,"ore":122,"heartwood":6,"planks":45,"contraband":16,"cinderstone":2,"ingots":1,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":384,"eggs":17,"veg":31,"peat":284,"bricks":8,"stormglass":134,"thornberry":31,"flour":10}}
+{"h":15.03,"runs":201,"falls":11,"lv":81,"gold":61680,"stash":500,"at":"town","sup":{"scrap":118,"timber":0,"ore":122,"heartwood":6,"planks":201,"contraband":16,"cinderstone":2,"ingots":1,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":384,"eggs":17,"veg":31,"peat":284,"bricks":8,"stormglass":296,"thornberry":31,"flour":10}}
+{"h":15.04,"runs":201,"falls":11,"lv":83,"gold":61680,"stash":500,"at":"town","sup":{"scrap":118,"timber":0,"ore":122,"heartwood":6,"planks":201,"contraband":16,"cinderstone":2,"ingots":1,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":384,"eggs":17,"veg":31,"peat":284,"bricks":8,"stormglass":296,"thornberry":31,"flour":10,"herbs":3}}
+{"h":15.05,"runs":201,"falls":11,"lv":83,"gold":61660,"stash":500,"at":"town","sup":{"scrap":118,"timber":0,"ore":122,"heartwood":6,"planks":201,"contraband":16,"cinderstone":2,"ingots":1,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":384,"eggs":17,"veg":31,"peat":284,"bricks":8,"stormglass":296,"thornberry":31,"flour":10,"herbs":3}}
+{"h":15.05,"runs":201,"falls":11,"lv":83,"gold":61660,"stash":500,"at":"town","sup":{"scrap":118,"timber":0,"ore":113,"heartwood":6,"planks":201,"contraband":16,"cinderstone":2,"ingots":7,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":384,"eggs":17,"veg":31,"peat":284,"bricks":8,"stormglass":296,"thornberry":31,"flour":10,"herbs":0}}
+{"h":15.23,"runs":211,"falls":11,"lv":83,"gold":63866,"stash":500,"at":"town","sup":{"scrap":118,"timber":51,"ore":113,"heartwood":6,"planks":240,"contraband":16,"cinderstone":2,"ingots":7,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":475,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":290,"thornberry":31,"flour":10,"herbs":0}}
+{"h":15.24,"runs":211,"falls":11,"lv":83,"gold":63846,"stash":500,"at":"town","sup":{"scrap":118,"timber":51,"ore":113,"heartwood":6,"planks":240,"contraband":16,"cinderstone":2,"ingots":7,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":475,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":290,"thornberry":31,"flour":10,"herbs":3}}
+{"h":15.24,"runs":211,"falls":11,"lv":83,"gold":63826,"stash":500,"at":"town","sup":{"scrap":118,"timber":51,"ore":113,"heartwood":6,"planks":240,"contraband":16,"cinderstone":2,"ingots":7,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":475,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":290,"thornberry":31,"flour":10,"herbs":0,"lenses":6}}
+{"h":15.25,"runs":211,"falls":11,"lv":83,"gold":63826,"stash":500,"at":"town","sup":{"scrap":118,"timber":51,"ore":113,"heartwood":6,"planks":240,"contraband":16,"cinderstone":2,"ingots":7,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":475,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":290,"thornberry":31,"flour":10,"herbs":0,"lenses":6}}
+{"h":16,"runs":221,"falls":11,"lv":83,"gold":70600,"stash":500,"at":"town","sup":{"scrap":118,"timber":0,"ore":113,"heartwood":6,"planks":285,"contraband":16,"cinderstone":2,"ingots":7,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":475,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":468,"thornberry":31,"flour":10,"herbs":0,"lenses":6}}
+{"h":16,"runs":221,"falls":11,"lv":84,"gold":70600,"stash":500,"at":"town","sup":{"scrap":118,"timber":0,"ore":113,"heartwood":6,"planks":285,"contraband":16,"cinderstone":2,"ingots":7,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":475,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":468,"thornberry":31,"flour":10,"herbs":0,"lenses":6}}
+{"h":16.18,"runs":231,"falls":11,"lv":84,"gold":73528,"stash":500,"at":"town","sup":{"scrap":118,"timber":127,"ore":113,"heartwood":6,"planks":303,"contraband":16,"cinderstone":2,"ingots":7,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":584,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":468,"thornberry":31,"flour":10,"herbs":0,"lenses":6}}
+{"h":16.19,"runs":231,"falls":11,"lv":84,"gold":73926,"stash":500,"at":"town","sup":{"scrap":118,"timber":127,"ore":113,"heartwood":6,"planks":303,"contraband":16,"cinderstone":2,"ingots":7,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":584,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":468,"thornberry":31,"flour":10,"herbs":0,"lenses":6}}
+{"h":16.19,"runs":231,"falls":11,"lv":84,"gold":73926,"stash":500,"at":"town","sup":{"scrap":118,"timber":109,"ore":113,"heartwood":6,"planks":297,"contraband":16,"cinderstone":2,"ingots":4,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":584,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":468,"thornberry":31,"flour":10,"herbs":0,"lenses":6}}
+{"h":16.2,"runs":231,"falls":11,"lv":84,"gold":73846,"stash":500,"at":"town","sup":{"scrap":118,"timber":109,"ore":113,"heartwood":6,"planks":297,"contraband":16,"cinderstone":2,"ingots":4,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":584,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":468,"thornberry":31,"flour":10,"herbs":3,"lenses":6}}
+{"h":16.2,"runs":231,"falls":11,"lv":84,"gold":73826,"stash":500,"at":"town","sup":{"scrap":118,"timber":109,"ore":113,"heartwood":6,"planks":297,"contraband":16,"cinderstone":2,"ingots":4,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":584,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":468,"thornberry":31,"flour":10,"herbs":0,"lenses":12}}
+{"h":16.39,"runs":241,"falls":11,"lv":84,"gold":76332,"stash":500,"at":"town","sup":{"scrap":118,"timber":192,"ore":113,"heartwood":6,"planks":336,"contraband":16,"cinderstone":2,"ingots":4,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":678,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":462,"thornberry":31,"flour":10,"herbs":0,"lenses":12}}
+{"h":16.39,"runs":241,"falls":11,"lv":84,"gold":76332,"stash":500,"at":"town","sup":{"scrap":118,"timber":192,"ore":113,"heartwood":6,"planks":336,"contraband":16,"cinderstone":2,"ingots":4,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":678,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":462,"thornberry":31,"flour":10,"herbs":0,"lenses":18}}
+{"h":16.4,"runs":241,"falls":11,"lv":84,"gold":76332,"stash":500,"at":"town","sup":{"scrap":118,"timber":192,"ore":113,"heartwood":6,"planks":336,"contraband":16,"cinderstone":2,"ingots":4,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":678,"eggs":17,"veg":31,"peat":278,"bricks":8,"stormglass":462,"thornberry":31,"flour":10,"herbs":21,"lenses":18}}
+{"h":17.15,"runs":251,"falls":11,"lv":84,"gold":86704,"stash":500,"at":"town","sup":{"scrap":118,"timber":100,"ore":113,"heartwood":6,"planks":408,"contraband":16,"cinderstone":2,"ingots":4,"tools":0,"steel":0,"fish":1196,"fittings":4,"crab":127,"mushroom":678,"eggs":17,"veg":31,"peat":278,"bricks":17,"stormglass":643,"thornberry":31,"flour":10,"herbs":15,"lenses":18}}

@@ -1,0 +1,3 @@
+(What I remember from last time, about 13.5 hours in.)
+
+GamerQuest is a town with dungeons, workshop buildings and Tobin's big builds. Idle does the fighting, and the Signal bell repeats runs, which was brilliant. Stair irons took ages, then Idle cleared Galecrown Spire first try. Next is Sledge and furs for Frostfang Pass, needing lots of Stormglass, gold, Bricks and Lenses from a Glassblower I still have to build. Workshops run dry, so feed the Kiln and friends first. Ilse wants the Spire climbed without repeating an ability, done by hand, which would be fun on a fresh night. Spend talent points and check the cottage gear.

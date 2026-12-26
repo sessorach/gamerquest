@@ -1,0 +1,135 @@
+{"mood": "excited", "n": 1, "h": 0.0, "lv": 1, "runs": 0, "at": "town", "call": 8, "why": "first quest, goblins under the mill and a promise of training"}
+{"mood": "excited", "n": 1, "h": 0.1, "lv": 1, "runs": 0, "at": "The Goblin Warren", "call": 11, "why": "found a magic ring on floor one"}
+{"mood": "excited", "n": 1, "h": 0.1, "lv": 1, "runs": 0, "at": "The Goblin Warren", "call": 14, "why": "a maul that triples my hit, and a health amulet"}
+{"mood": "excited", "n": 2, "h": 0.2, "lv": 1, "runs": 0, "at": "The Goblin Warren", "call": 16, "why": "cleared the Warren and got four new bits including a Chief's Cleaver"}
+{"mood": "excited", "n": 2, "h": 0.2, "lv": 5, "runs": 1, "at": "town", "call": 18, "why": "got a Warrior class and a new ability, and a carpenter has a job"}
+{"mood": "excited", "n": 2, "h": 0.2, "lv": 6, "runs": 1, "at": "town", "call": 21, "why": "a workshop and a trail map that does my walking for me, plus class lessons"}
+{"mood": "excited", "n": 2, "h": 0.2, "lv": 9, "runs": 1, "at": "town", "call": 24, "why": "jumped to level 9 just by talking, new ability War Cry and a lesson waiting and a job board"}
+{"mood": "excited", "n": 2, "h": 0.2, "lv": 10, "runs": 1, "at": "town", "call": 27, "why": "little puzzle lessons in the training hall that teach a new ability"}
+{"mood": "excited", "n": 2, "h": 0.3, "lv": 10, "runs": 1, "at": "The Briarwood", "call": 30, "why": "a stolen notebook and a bandit stash turned up mid dungeon, boss floor next"}
+{"mood": "excited", "n": 2, "h": 0.4, "lv": 10, "runs": 1, "at": "The Briarwood", "call": 32, "why": "Briarwood cleared first go, lots of loot and the captain is dead, several things to hand in"}
+{"mood": "excited", "n": 3, "h": 0.4, "lv": 12, "runs": 2, "at": "town", "call": 34, "why": "a Pilgrim who fled a shrine under a mine, and the Mage class waiting for the notebook"}
+{"mood": "excited", "n": 2, "h": 0.4, "lv": 14, "runs": 2, "at": "town", "call": 38, "why": "second class (Mage) and I can afford the trail map for auto play right now"}
+{"mood": "excited", "n": 2, "h": 0.5, "lv": 14, "runs": 2, "at": "town", "call": 43, "why": "the Priest class from a pilgrim's shrine in the catacombs"}
+{"mood": "annoyed", "n": 1, "h": 0.5, "lv": 14, "runs": 3, "at": "town", "call": 46, "why": "fight walked me into two skeletons and a slinger with no potions and I died, lost the loot, T was greyed so no way out"}
+{"mood": "excited", "n": 2, "h": 0.6, "lv": 15, "runs": 3, "at": "town", "call": 52, "why": "that lesson was a proper little puzzle, passed on the last turn with one star, want to do the rest"}
+{"mood": "excited", "n": 2, "h": 0.6, "lv": 15, "runs": 4, "at": "town", "call": 54, "why": "got the Captain's Tricorn and a torn journal page I want to know about"}
+{"mood": "annoyed", "n": 1, "h": 0.6, "lv": 18, "runs": 4, "at": "town", "call": 56, "why": "job board has three identical Hand in buttons and it is fiddly to say which one, and the next forge goal is 600 gold while runs give about 125 so it is a few repeat runs"}
+{"mood": "excited", "n": 1, "h": 0.7, "lv": 18, "runs": 4, "at": "town", "call": 6, "why": "a little puzzle room in the Practical, want to see if I can crack it"}
+{"mood": "excited", "n": 2, "h": 0.7, "lv": 18, "runs": 4, "at": "town", "call": 12, "why": "one more lesson to learn Bloodlust"}
+{"mood": "excited", "n": 1, "h": 0.9, "lv": 18, "runs": 4, "at": "Greyvein Mine", "call": 39, "why": "floor three done, the Pilgrim shrine might be on the next floor"}
+{"mood": "annoyed", "n": 2, "h": 0.9, "lv": 18, "runs": 4, "at": "Greyvein Mine", "call": 42, "why": "Payback asked me to pick a direction but the screen never shows where the skeletons are, so I am guessing with 7 Health"}
+{"mood": "excited", "n": 3, "h": 0.9, "lv": 18, "runs": 4, "at": "Greyvein Mine", "call": 47, "why": "survived on 6 Health and the Pilgrim quest is ready, a Priest class is waiting at the job board"}
+{"mood": "excited", "n": 2, "h": 0.9, "lv": 19, "runs": 5, "at": "town", "call": 49, "why": "new Priest class to try"}
+{"mood": "excited", "n": 2, "h": 1.0, "lv": 20, "runs": 5, "at": "The Goblin Warren", "call": 57, "why": "found a Sealed Letter and a Martyrs Shroud, want to know what they are"}
+{"mood":"excited","n":2,"h":1.2,"lv":22,"runs":7,"at":"town","call":14,"why":"I've got 764 gold so Tobin can finally light the forge and I want to see what a smith makes"}
+{"mood":"excited","n":2,"h":1.2,"lv":22,"runs":7,"at":"town","call":18,"why":"forge is lit, a Hooded Pyromancer might turn up and the smith is at the market"}
+{"mood":"annoyed","n":1,"h":1.3,"lv":22,"runs":7,"at":"town","call":28,"why":"placing a garden with arrow keys I can't see where the cursor is, five tries of town proper or not open yet"}
+{"mood":"annoyed","n":1,"h":1.3,"lv":22,"runs":7,"at":"town","call":35,"why":"the build cursor was invisible to me and about nine tries failed before I found a build command"}
+{"mood":"excited","n":2,"h":1.3,"lv":22,"runs":7,"at":"Greyvein Mine","call":37,"why":"Warrior 25 gave me Charge, want to try it"}
+{"mood":"excited","n":3,"h":1.4,"lv":22,"runs":7,"at":"Greyvein Mine","call":41,"why":"found an Emberwood Staff that says kill the Hollow Abbot with it in my hands, and the boss is one floor down"}
+{"mood":"excited","n":3,"h":1.4,"lv":24,"runs":8,"at":"town","call":46,"why":"The Old Ridge opened, goblins on a ridge you hold with towers even while away, a tower defence inside this game"}
+{"mood":"excited","n":2,"h":1.4,"lv":26,"runs":8,"at":"town","call":50,"why":"a third class slot opened and the Pyromancer has a job, more classes to mix"}
+{"mood":"excited","n":2,"h":1.5,"lv":26,"runs":8,"at":"town","call":55,"why":"new dungeon Cinderdeep with a fire cult and a Forgemaster for the Pyromancer"}
+{"mood":"excited","n":2,"h":1.5,"lv":26,"runs":8,"at":"town","call":56,"why":"Old Ridge wants 25 ore, 20 timber, 800 gold and I'm only 6 ore and 200 gold short"}
+{"mood":"excited","n":3,"h":1.6,"lv":28,"runs":9,"at":"town","call":61,"why":"932 gold now, that's enough to open Sheep Lane on the Old Ridge and build towers"}
+{"mood":"annoyed","n":1,"h":1.6,"lv":28,"runs":9,"at":"town","call":71,"why":"the stash is now 80-odd items of mostly junk to scroll past when I want to find an upgrade"}
+{"mood":"annoyed","n":2,"h":1.7,"lv":28,"runs":9,"at":"town","call":75,"why":"first tower defence raid has sat on wave 1 of 4 for ages with greyed buttons and wait does nothing, I can't tell if it's running"}
+{"mood":"excited","n":2,"h":1.7,"lv":28,"runs":9,"at":"town","call":78,"why":"held level 1 and got paid scrap, more slingers and nine more levels to go"}
+{"mood":"annoyed","n":1,"h":1.7,"lv":28,"runs":9,"at":"town","call":82,"why":"placing five identical slingers one by one while the button numbers shuffle under me"}
+{"mood":"excited","n":1,"h":1.7,"lv":28,"runs":9,"at":"town","call":2,"why":"cottage has a (!) on it, what's waiting for me"}
+{"mood":"excited","n":1,"h":1.8,"lv":28,"runs":9,"at":"town","call":4,"why":"87 items in my stash worth over a thousand gold and my offhand is empty"}
+{"mood":"excited","n":2,"h":1.8,"lv":28,"runs":9,"at":"town","call":8,"why":"I've got 1175 gold and the smith can make me something, off to the market"}
+{"mood":"annoyed","n":1,"h":1.8,"lv":28,"runs":9,"at":"town","call":10,"why":"the smith shows Take a chance 114g and Order one made 912g but doesn't say what I get for eight times the price"}
+{"mood":"annoyed","n":1,"h":1.8,"lv":28,"runs":9,"at":"town","call":13,"why":"three tries at the smith, 327 gold, and nothing better than what I had"}
+{"mood":"excited","n":2,"h":1.8,"lv":28,"runs":9,"at":"town","call":18,"why":"putting out the Forgemaster gets me a Pyromancer class"}
+{"mood":"excited","n":2,"h":2,"lv":28,"runs":9,"at":"Thornwick Grove","call":25,"why":"last floor of the Grove, someone called the Grove Tender wants me"}
+{"mood":"excited","n":2,"h":2,"lv":28,"runs":9,"at":"Thornwick Grove","call":26,"why":"a unique Heartrot Seed dropped off the boss, what does it do"}
+{"mood":"excited","n":2,"h":2,"lv":29,"runs":10,"at":"town","call":28,"why":"doubled my weapon damage from one run and a travelling show with boss fights just arrived off the west road"}
+{"mood":"annoyed","n":1,"h":2,"lv":29,"runs":10,"at":"town","call":31,"why":"job board lists Cinderdeep as underway but it's locked behind the 15 floor Underways, which is 5 levels above me, the board never said"}
+{"mood":"excited","n":2,"h":2,"lv":29,"runs":10,"at":"town","call":32,"why":"a circus that restages the bosses I've beaten, with a bonus for not getting hit by floor markings"}
+{"mood":"excited","n":2,"h":2,"lv":29,"runs":10,"at":"The Showground","call":36,"why":"a real boss fight with a wind-up countdown and a guard stance, I want to learn his tell"}
+{"mood":"excited","n":3,"h":2,"lv":29,"runs":10,"at":"The Showground","call":40,"why":"the floor lights up with a red cone I can walk out of, this is the best thing I've seen in the game"}
+{"mood":"excited","n":2,"h":2,"lv":29,"runs":10,"at":"The Showground","call":49,"why":"he changed mid fight, got a second grip on the club and called rats in"}
+{"mood":"excited","n":3,"h":2,"lv":29,"runs":10,"at":"The Showground","call":55,"why":"eleven health, he's stuck with 54 left and two rats chewing me, one Payback for it"}
+{"mood":"excited","n":3,"h":2.1,"lv":29,"runs":10,"at":"town","call":56,"why":"won with 4 health after he got his club stuck, that fight is the best thing in the game so far and I want the next act"}
+{"mood":"excited","n":2,"h":2.1,"lv":29,"runs":10,"at":"The Showground","call":58,"why":"second act, a sniper and wagons to hide behind"}
+{"mood":"excited","n":3,"h":2.1,"lv":29,"runs":10,"at":"The Showground","call":62,"why":"the last arrow stuck in the wagon and he has to walk over and fetch it, brilliant"}
+{"mood":"excited","n":2,"h":2.1,"lv":29,"runs":10,"at":"The Showground","call":70,"why":"he whistles up wolves halfway through, keeps the fight fresh"}
+{"mood":"excited","n":3,"h":2.1,"lv":29,"runs":10,"at":"The Showground","call":77,"why":"five health left on him, arrow one action from my face"}
+{"mood":"annoyed","n":1,"h":2.1,"lv":29,"runs":10,"at":"town","call":80,"why":"Trader wants 3500 gold for boots and I've got 1226"}
+{"mood":"excited","n":2,"h":2.1,"lv":29,"runs":10,"at":"The Underways","call":81,"why":"the Underways is 5 levels over me and my maul is chewing through it, three floors with no trouble"}
+{"mood":"annoyed","n":2,"h":2.3,"lv":29,"runs":11,"at":"town","call":86,"why":"died on Underways floor 9, scroll refused while crossbows could see me and I lost nearly everything found, should have carried more health potions and left earlier"}
+{"mood":"excited","n":2,"h":2.3,"lv":30,"runs":11,"at":"town","call":10,"why":"four or five new classes are on the workshop list with a teacher each, I want the Grove Warden and Wren"}
+{"mood":"annoyed","n":1,"h":2.8,"lv":34,"runs":15,"at":"town","call":42,"why":"24 timber and the Old oak wants 25, so another whole Briarwood run for one plank of wood"}
+{"mood":"excited","n":3,"h":3,"lv":34,"runs":17,"at":"town","call":46,"why":"finally have the ore and timber for the Old oak, a new class is right there"}
+{"mood":"excited","n":2,"h":3,"lv":34,"runs":17,"at":"town","call":48,"why":"the Grove Warden wants the Heartrot at the bottom of the grove killed and that makes me a Druid"}
+{"mood":"annoyed","n":1,"h":3.1,"lv":35,"runs":17,"at":"town","call":51,"why":"handing in jobs one at a time, the buttons renumber every time and I have six of them plus taking new ones"}
+{"mood":"excited","n":3,"h":3.2,"lv":35,"runs":18,"at":"town","call":12,"why":"the Heartrot is dead and the Warden is waiting, I want to see what a Druid is"}
+{"mood":"excited","n":2,"h":3.3,"lv":38,"runs":21,"at":"town","call":17,"why":"build mode with chains that feed each other, I want to watch a sawmill make planks"}
+{"mood":"annoyed","n":1,"h":3.5,"lv":38,"runs":23,"at":"town","call":30,"why":"fell on floor 9 of the Underways after swapping my Warrior out, ran dry of mana and never got to heal"}
+{"mood":"excited","n":2,"h":3.5,"lv":39,"runs":23,"at":"town","call":34,"why":"little puzzle rooms in the Practical with a spell at the end of them"}
+{"mood":"excited","n":2,"h":3.5,"lv":39,"runs":23,"at":"town","call":38,"why":"that sum puzzle clicked beautifully, want the next room"}
+{"mood":"excited","n":3,"h":3.6,"lv":39,"runs":23,"at":"town","call":47,"why":"passed the second puzzle on the very last turn with 3 health, this is the best thing in the game so far"}
+{"mood":"annoyed","n":1,"h":3.6,"lv":39,"runs":23,"at":"town","call":53,"why":"Paper armor has me stumped for now, about six tries, undo makes it pleasant enough so I will sleep on it"}
+{"mood":"annoyed","n":1,"h":3.8,"lv":40,"runs":29,"at":"town","call":56,"why":"since swapping in the Druid I fall 3 times in 5 in a grove I used to stroll through, the wolf it advertises is still levels away"}
+{"mood":"annoyed","n":1,"h":3.9,"lv":40,"runs":31,"at":"town","call":63,"why":"handing in six finished jobs is six separate presses and the numbers shuffle under me, the stamp costs ore"}
+{"mood":"excited","n":3,"h":3.9,"lv":41,"runs":31,"at":"town","call":64,"why":"enough heartwood and planks at last, building the Card den to meet a Rogue teacher"}
+{"mood":"excited","n":3,"h":3.9,"lv":41,"runs":31,"at":"town","call":66,"why":"Wren picked my pocket and dared me to take it back, brilliant"}
+{"mood":"excited","n":2,"h":3.9,"lv":41,"runs":32,"at":"town","call":67,"why":"got all the way to the Fence on the last floor and Wren's dare counts even though I fell"}
+{"mood":"excited","n":3,"h":4,"lv":44,"runs":32,"at":"town","call":69,"why":"the wolf is unlocked already, Druid flew from 1 to 32 in one evening"}
+{"mood":"excited","n":3,"h":4,"lv":44,"runs":33,"at":"town","call":71,"why":"cleared the Underways with 9 health left, the wolf pulled its weight, Cinderdeep and Pyromancer are open now"}
+{"mood":"excited","n":2,"h":4.1,"lv":45,"runs":33,"at":"town","call":9,"why":"a banner says the bottom fell out of the old well and it goes down as deep as my build can manage, I want to see how far I get"}
+{"mood":"excited","n":3,"h":4.6,"lv":45,"runs":34,"at":"town","call":12,"why":"one idle run down the well went 106 floors, 21 bosses, about eight thousand gold and 192 items banked, and uniques and a ladder to floor 60 waiting"}
+{"mood":"excited","n":3,"h":4.7,"lv":50,"runs":35,"at":"town","call":18,"why":"finished Cinderdeep in one idle and suddenly I am mayor, there is a town hall clerk, a beekeeper wants to move in, a neighbour feud on the notice board, and a new class waiting"}
+{"mood":"excited","n":2,"h":4.7,"lv":52,"runs":35,"at":"town","call":22,"why":"a beekeeper wants to move in and Widow Fenwick says her bear story never happened, a little lie detector for settlers, love it"}
+{"mood":"excited","n":3,"h":4.8,"lv":52,"runs":35,"at":"town","call":24,"why":"new class Pyromancer, I fought a whole dungeon to get it, swapping it straight in"}
+{"mood":"excited","n":1,"h":4.8,"lv":52,"runs":35,"at":"town","call":32,"why":"want the Smelter so the siege ladders can open the Ashen Bastion, going to the mine for ore with my new Pyromancer"}
+{"mood":"excited","n":1,"h":4.9,"lv":53,"runs":37,"at":"town","call":40,"why":"town business has little people with opinions and a choice that says this will come back"}
+{"mood":"excited","n":2,"h":5,"lv":53,"runs":42,"at":"town","call":53,"why":"building a production chain that actually feeds itself, ingots arrived while I mined, and Tobin telling me which dungeon gives what and how many clears is great"}
+{"mood":"annoyed","n":1,"h":5.1,"lv":53,"runs":44,"at":"town","call":57,"why":"handing in six finished jobs is six separate clicks, and the board itself tells me to go build a stamp for it"}
+{"mood":"annoyed","n":2,"h":5.1,"lv":53,"runs":44,"at":"town","call":60,"why":"siege ladders want 300 cinderstone, 90 planks, 36 tools and 16000 gold, and my sawmill holds only 12 timber a go, so this is a lot of clear and walk over and top up, though at least Tobin says how many clears"}
+{"mood":"annoyed","n":2,"h":5.8,"lv":56,"runs":62,"at":"town","call":73,"why":"my storehouse won't go next to the sawmill, the move just says there is nowhere, and I can't see the field layout from here so I'm guessing while both sawmill and toolworks sit full and stopped"}
+{"mood":"excited","n":2,"h":5.9,"lv":57,"runs":64,"at":"town","call":77,"why":"everything for the siege ladders is ticked except planks, and the deep well could run my sawmill for a hundred floors in one go"}
+{"mood":"excited","n":3,"h":6.7,"lv":60,"runs":69,"at":"town","call":80,"why":"one well dive to floor 137 filled the planks, everything for the siege ladders is ready, the Ashen Bastion is about to open"}
+{"mood":"excited","n":2,"h":6.9,"lv":61,"runs":70,"at":"town","call":6,"why":"People want to move into town and one might be a liar, I have to check their stories with the widow"}
+{"mood":"annoyed","n":2,"h":6.9,"lv":61,"runs":70,"at":"town","call":13,"why":"the causeway to the next dungeon wants 300 steel, 120 planks, 24000 gold and 36 Fittings from a Fitter I have never met - about 17 more Bastion runs for the steel alone after I only just beat it"}
+{"mood":"excited","n":2,"h":7,"lv":61,"runs":70,"at":"town","call":22,"why":"a smith who makes gear to my current depth, with a bonus I can choose, and I have 36000 gold from selling junk"}
+{"mood":"excited","n":2,"h":7,"lv":61,"runs":70,"at":"town","call":26,"why":"there is a tower defence on the hill I had forgotten about, and every dungeon I have beaten opens more maps"}
+{"mood":"annoyed","n":1,"h":7,"lv":61,"runs":70,"at":"town","call":31,"why":"placing five slingers one at a time was fiddly, the tower list renumbers each time"}
+{"mood":"annoyed","n":1,"h":7.1,"lv":61,"runs":70,"at":"town","call":42,"why":"the fight went off with only two towers down because I could not place them in one go"}
+{"mood":"excited","n":1,"h":7.1,"lv":61,"runs":70,"at":"town","call":47,"why":"six slingers held with nothing through after failing twice, three levels left to the boss raid and Stile map"}
+{"mood":"excited","n":2,"h":7.1,"lv":61,"runs":70,"at":"town","call":49,"why":"boss raid on Sheep Lane next"}
+{"mood":"annoyed","n":1,"h":7.1,"lv":61,"runs":70,"at":"town","call":50,"why":"the boss at the end of the lane needs a better tower than my slingers and those want timber which I have none of"}
+{"mood":"excited","n":3,"h":7.2,"lv":61,"runs":75,"at":"town","call":54,"why":"a fishing rod and a tavern that cooks meals for runs, both things to go poke at right now"}
+{"mood":"annoyed","n":1,"h":7.2,"lv":61,"runs":75,"at":"town","call":55,"why":"one timber short of the tavern after buying the rod first"}
+{"mood":"excited","n":2,"h":7.3,"lv":61,"runs":76,"at":"town","call":62,"why":"the Fitter is only 3 Steel away, that unlocks the Fittings the causeway and war drum want"}
+{"mood":"annoyed","n":2,"h":7.6,"lv":62,"runs":79,"at":"town","call":66,"why":"the causeway is now just running the same dungeon over and over for 300 Steel, nothing new happens in the run until the number is big enough"}
+{"mood":"annoyed","n":2,"h":7.6,"lv":62,"runs":79,"at":"town","call":2,"why":"the causeway is now just running the same dungeon over and over for 300 Steel, and nothing new happens until the number is big enough"}
+{"mood":"excited","n":2,"h":8.1,"lv":64,"runs":89,"at":"town","call":7,"why":"my haul of crabs and mushrooms could become tavern meals if I raise chickens and vegetables"}
+{"mood":"excited","n":2,"h":8.4,"lv":65,"runs":92,"at":"town","call":12,"why":"I cooked my own farm and dungeon food into a meal for the next runs"}
+{"mood":"excited","n":3,"h":9.2,"lv":67,"runs":103,"at":"town","call":16,"why":"Steel 271 of 300 and Planks 100 of 120, the causeway to the new dungeon is two or three runs away"}
+{"mood":"excited","n":3,"h":9.5,"lv":67,"runs":107,"at":"town","call":19,"why":"the causeway is laid and Sallow Fen is finally on the list, going straight in"}
+{"mood":"annoyed","n":2,"h":9.6,"lv":67,"runs":108,"at":"town","call":22,"why":"after all that Steel farming the whole of Sallow Fen played itself in one Idle press, I never saw a single floor of it"}
+{"mood":"annoyed","n":3,"h":9.6,"lv":68,"runs":108,"at":"town","call":24,"why":"stair irons want 400 Peat, 60 Bricks from a Kiln I do not have, 30 more Fittings and 36000 gold, a bigger shopping list the moment the last one was paid, and about 15 runs I would not even watch - what would keep me is a smaller first goal or something new to see on the way"}
+{"mood":"excited","n":2,"h":9.6,"lv":68,"runs":108,"at":"town","call":24,"why":"there is a Signal bell that repeats a dungeon by itself"}
+{"mood":"annoyed","n":1,"h":9.6,"lv":68,"runs":109,"at":"town","call":31,"why":"the Bellwether got through again and the bolt thrower is one Ore short, I will leave the boss for another night"}
+{"mood":"excited","n":2,"h":9.8,"lv":68,"runs":110,"at":"town","call":34,"why":"the Fisher gave me a trophy wall for rare fish that boosts runs, I want to see it"}
+{"mood":"annoyed","n":1,"h":9.8,"lv":68,"runs":110,"at":"town","call":9,"why":"I had barely sat down and sorted the town paperwork when it was already bedtime"}
+{"mood":"annoyed","n":2,"h":9.9,"lv":68,"runs":110,"at":"town","call":11,"why":"finally found the stair irons price: 400 peat, 60 bricks, 30 fittings, 36000 gold. I have 60 peat and half the gold, the kiln isn't even built, and it says 14 more Sallow Fen clears. That's a wall between me and the one new dungeon"}
+{"mood":"excited","n":2,"h":10.4,"lv":69,"runs":118,"at":"town","call":28,"why":"the game says I can afford the Kiln now, one of the walls between me and the Spire is coming down"}
+{"mood":"annoyed","n":1,"h":10.7,"lv":71,"runs":121,"at":"town","call":33,"why":"I cleared the whole town hall desk last time and there are 5 more waiting"}
+{"mood":"excited","n":3,"h":11.7,"lv":74,"runs":136,"at":"town","call":45,"why":"everything for the stair irons is nearly in: gold, peat, fittings done and only 6 bricks left"}
+{"mood":"excited","n":3,"h":11.8,"lv":74,"runs":137,"at":"town","call":47,"why":"STAIR IRONS BUILT. Galecrown Spire is open, everything else waits"}
+{"mood":"annoyed","n":1,"h":11.9,"lv":74,"runs":138,"at":"town","call":52,"why":"all that saving for stair irons and Idle cleared the whole 28 floor Spire on the first go while I watched, I never even saw what a Spire fight looks like. And the next road already wants 50000 gold"}
+{"mood":"annoyed","n":2,"h":11.9,"lv":75,"runs":138,"at":"town","call":54,"why":"Sledge and furs: 400 stormglass, that is 24 more Spire clears, plus 45 lenses from a building I do not have and 50000 gold. Same wall as the stair irons only taller, right after I climbed it"}
+{"mood":"excited","n":2,"h":11.9,"lv":75,"runs":138,"at":"town","call":54,"why":"the Signal bell makes Idle go back in by itself, only 27 heartwood and I have the rest"}
+{"mood":"excited","n":2,"h":12.8,"lv":76,"runs":151,"at":"town","call":57,"why":"one press of idle ran Sallow Fen ten times by itself and came back with 11800 gold and a level, the bell is brilliant"}
+{"mood":"excited","n":3,"h":12.8,"lv":76,"runs":151,"at":"town","call":58,"why":"Ilse has turned up, the new class teacher"}
+{"mood":"annoyed","n":1,"h":12.8,"lv":77,"runs":151,"at":"Galecrown Spire","call":66,"why":"tried Ilses quest by hand, every cast needs me to pick a target and idle just spams the same spell, so it is a sit-down-properly job for another night"}
+{"mood":"excited","n":2,"h":13.5,"lv":77,"runs":161,"at":"town","call":68,"why":"one press gave me ten Spire clears, level 77 to 80, stormglass for the sledge is piling up faster than I feared"}
+{"mood":"annoyed","n":1,"h":13.6,"lv":81,"runs":161,"at":"town","call":9,"why":"my stash says 500 of 500, stuffed with hundreds of old gear I never sorted"}
+{"mood":"excited","n":2,"h":14.1,"lv":81,"runs":181,"at":"town","call":32,"why":"one more brick and I can build the Glassblower I've been wanting"}
+{"mood":"excited","n":3,"h":14.3,"lv":81,"runs":191,"at":"town","call":38,"why":"bricks and fittings ready, the Glassblower is buildable"}
+{"mood":"excited","n":2,"h":15,"lv":81,"runs":201,"at":"town","call":44,"why":"two levels in one trip and Stormglass is piling up, Sledge and furs getting close"}
+{"mood":"excited","n":3,"h":16,"lv":84,"runs":221,"at":"town","call":53,"why":"only a bit of Timber left before Frostfang Pass opens"}

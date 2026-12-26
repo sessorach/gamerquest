@@ -1,0 +1,1285 @@
+
+>>> notes; look
+Call 1 of 90, run 0 of 90, about 1.7 hours played
+- I am in Millbrook at level 18 Warrior plus Mage with 257 gold, 6 scrap, 19 timber, one unspent talent point, and trail map Auto is built (F in dungeons)
+- Next: Greyvein Mine quests (find who is digging, and Pilgrim shrine on floor 3 or 4 plus Hollow Abbot gives Priest class), and save to 600 gold for Tobin's forge (8 timber ok)
+- How it works: fight clears a floor by hand, key Enter takes stairs, job board hands in quests (use button numbers, look again after each), classes and ability bar and talents at Training hall, Practical lessons teach a fourth ability (passed Thick skin, do The long way round)
+- Failed: died in Greyvein floor 3 with no potions against skeletons and slingers, so bring potions, watch health, use T to escape earlier
+- Where I am - Millbrook, level 21, Warrior 23 plus Priest, 508 gold, 1 talent point unspent, bar has Mend Power Strike Payback War Cry Catch Breath, Practical Warrior all three passed
+- Next - need 600 gold for Tobin forge, then Herb Garden, then Greyvein floor 5 Hollow Abbot and main quest, try Bloodlust
+- Learned - War Cry first then let them crowd then Cleave in lessons, Priest plus Warrior walks Goblin Warren easily, T scroll only with no enemies in sight, hand by hand gives more supplies
+- Did not work - went to Greyvein with 3 potions and drank all of them by floor 4, ended on 6 Health, Payback by hand asks a direction but I cannot see the map
+- Where I am - Millbrook, character level 28, Warrior Priest and new Mage slot, about 132 gold, holding Sheep Lane on the Old Ridge with 5 slingers (levels 1 and 2 held, level 3 next). Next - Ridge levels 3 to 10, then the Hooded Pyromancer quest in Cinderdeep for the Pyromancer class, put Magic Missile on the bar, try Charge, Thornwick Grove, save 592 for a made smith item. Learned - job board pays well, forge smith gambles gear, wait watches a tower raid to the end, build <name> places buildings, Greyvein is easy now. Did not work - placing buildings with arrow keys, ridge raid froze until I restarted it and used wait
+- Ridge level 3 also held, level 4 is next
+Millbrook | 132 gold | Character level 28 | Build B | Menu O | Save slots
+Places: Dungeons, Market, Forge, Job board, Training hall, Workshop, Your cottage (!), The Old Ridge, Signpost
+Empty lots (listed once): Observatory, Graveyard, Chapterhouse, Guild Hall, Kennel, Library, Chapel, Barracks, Card den, Old oak, Notice board, Museum, The Showground, Empty plinth, Town Hall, Tavern, Pet house, The old well
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Wandering Scholar
+Your buildings: Herb Garden
+Bottom of the screen: Next: nothing of the Mage's is on your ability bar, because it was full. You can swap Magic Missile in at the training hall. Then clear Thornwick Grove (level 26+). · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road.
+Supplies: 22 Scrap, 3 Timber, 3 Ore
+BUTTONS: [1] Build B [2] Menu O
+
+>>> excited 1 cottage has a (!) on it, what's waiting for me; go cottage
+Call 2 of 90, run 0 of 90, about 1.7 hours played
+Noted.
+Millbrook | 132 gold | Character level 28 | Menu O | Save slots
+Message: Home. Your gear is on the stand by the back wall.
+You are inside. Things here: Bed, Mirror, Gear stand, Gear rack [not yours yet], Table, Loot bucket [not yours yet], Storage chest [not yours yet], Shelf, Certificate, Switchboard [not yours yet], Stairs, the door
+Bottom of the screen: Walk into something to use it. The door's at the bottom, or press Esc to go out.
+Supplies: 22 Scrap, 3 Timber, 3 Ore
+BUTTONS: [1] Menu O
+
+>>> go gear stand
+Call 3 of 90, run 0 of 90, about 1.8 hours played
+Your gear · 87 in your stash | 132 gold | Leave Esc | Emberwood Staff | WEAPON | Empty | OFFHAND | Restless Leather Cap | HELMET | Hunter's Chain Shirt | CHEST | Gloves of Precision | GLOVES | Mudlark Waders | BOOTS | Ring of Precision | LEFT RING | Abbot's Censer | AMULET | Gilded Ring | RIGHT RING | You | You, at character level 28 | Health | 67 | Mana | 26 | Weapon damage | 7–11 | Armor | 5 (24% off hits from level 28 foes) | Crit | 16.5% | Dodge | 8% | Spell power | +8 | Spell damage | +40% | Against Burning enemies | +10% damage | Gold found | +26.1% | XP earned | +5.5% | Magic find | +32.2% | Adventurer 28 | 175 of 655 XP | Warrior 28 | 296 of 327 XP | Priest 21 | 71 of 168 XP | Mage 19 | 6 of 139 XP | All | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | Uniques | Sell all 87 unequipped · 1,053g | Drop one here to sell it | ▲ is better than what you've got on. | 21 | ▲ | 18 | ▲ | 8 | ▲ | 18 | 16 | 26 | 28 | 26 | 26 | 25 | 23 | 23 | 18 | 16 | 16 | 28 | 28 | 26 | 18 | 23 | 21 | 21 | 23 | 23 | 18 | 18 | 16 | 16 | 1 | 6 | 18 | 18 | 16 | 16 | 15 | 13 | 13 | 9 | 11 | 9 | 6 | 6 | 6 | 8 | 8 | 6 | 6 | 3 | 3 | 1 | 5 | 23 | 21 | 23 | 21 | 18 | 16 | 8 | 18 | 18 | 16 | 16 | 15 | 13 | 13 | 13 | 9 | 9 | 9 | 9 | 6 | 6 | 9 | 8 | 16 | 13 | 13 | 13 | 13 | 9 | 9 | 9 | 9 | 6 | 6 | 3 | 3 | Tobin can build you a loot bucket, for picking what sells by rarity, slot, level or ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Emberwood Staff WEAPON [3] Empty OFFHAND [4] Restless Leather Cap HELMET [5] Hunter's Chain Shirt CHEST [6] Gloves of Precision GLOVES [7] Mudlark Waders BOOTS [8] Ring of Precision LEFT RING [9] Abbot's Censer AMULET [10] Gilded Ring RIGHT RING [11] All* [12] Weapon [13] Offhand [14] Helmet [15] Chest [16] Gloves [17] Boots [18] Ring [19] Amulet [20] Uniques [21] Sell all 87 unequipped · 1,053g [22] 21 ▲ [23] 18 ▲ [24] 8 ▲ [25] 18 [26] 16 [27] 26 [28] 28 [29] 26 [30] 26 [31] 25 [32] 23 [33] 23 [34] 18 [35] 16 [36] 16 [37] 28 [38] 28 [39] 26 [40] 18 [41] 23 [42] 21 [43] 21 [44] 23 [45] 23 [46] 18 [47] 18 [48] 16 [49] 16 [50] 1 [51] 6 [52] 18 [53] 18 [54] 16 [55] 16 [56] 15 [57] 13 [58] 13 [59] 9 [60] 11
+
+>>> excited 1 87 items in my stash worth over a thousand gold and my offhand is empty; press 13; more
+Call 4 of 90, run 0 of 90, about 1.8 hours played
+Noted.
+... price.
+Your gear · 87 in your stash | 132 gold | Leave Esc | Emberwood Staff | WEAPON | Empty | OFFHAND | Restless Leather Cap | HELMET | Hunter's Chain Shirt | CHEST | Gloves of Precision | GLOVES | Mudlark Waders | BOOTS | Ring of Precision | LEFT RING | Abbot's Censer | AMULET | Gilded Ring | RIGHT RING | You | You, at character level 28 | Health | 67 | Mana | 26 | Weapon damage | 7–11 | Armor | 5 (24% off hits from level 28 foes) | Crit | 16.5% | Dodge | 8% | Spell power | +8 | Spell damage | +40% | Against Burning enemies | +10% damage | Gold found | +26.1% | XP earned | +5.5% | Magic find | +32.2% | Adventurer 28 | 175 of 655 XP | Warrior 28 | 296 of 327 XP | Priest 21 | 71 of 168 XP | Mage 19 | 6 of 139 XP | All | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | Uniques | Sell all 87 unequipped · 1,053g | Drop one here to sell it | ▲ is better than what you've got on. | 26 | 21 | 18 | 16 | 6 | 23 | 9 | 6 | 9 | Tobin can build you a loot bucket, for picking what sells by rarity, slot, level or price.
+BUTTONS: [1] Leave Esc [2] Emberwood Staff WEAPON [3] Empty OFFHAND [4] Restless Leather Cap HELMET [5] Hunter's Chain Shirt CHEST [6] Gloves of Precision GLOVES [7] Mudlark Waders BOOTS [8] Ring of Precision LEFT RING [9] Abbot's Censer AMULET [10] Gilded Ring RIGHT RING [11] All [12] Weapon [13] Offhand* [14] Helmet [15] Chest [16] Gloves [17] Boots [18] Ring [19] Amulet [20] Uniques [21] Sell all 87 unequipped · 1,053g [22] 26 [23] 21 [24] 18 [25] 16 [26] 6 [27] 23 [28] 9 [29] 6 [30] 9
+
+>>> how wear; items
+Call 5 of 90, run 0 of 90, about 1.8 hours played
+Say what you want to do, like: how build. If nothing comes up, it works with go and press.
+ON YOU: [ring] Ring of Precision (magic, level 16, ring): +3% crit chance | [weapon] Emberwood Staff (unique, level 23, weapon): 6–10 damage, two-handed, Your weapon hits set enemies Burning for 3 damage a turn, Your weapon hits count as spells, with your spell power and spell boosts, +3 Health, +20% spell damage, +3 spell power, +2 mana each time you kill something, It's charred black and still warm all the way through. Whoever carried it last didn't make it out of the catacombs. | [amulet] Abbot's Censer (unique, level 28, amulet): +4 spell power, Healing is 15% stronger, +5 mana, +3 Health, It's still smoking, faintly. Better not to ask what's burning in there. | [gloves] Gloves of Precision (magic, level 16, gloves): +5% crit chance | [helmet] Restless Leather Cap (rare, level 25, helmet): +4 Health, +3% dodge, +6% XP earned, +15% chance of magic or better gear | [chest] Hunter's Chain Shirt (rare, level 13, chest): +4 armor, +3 mana, +3% crit chance | [boots] Mudlark Waders (unique, level 28, boots): +13% gold found, +17% chance of magic or better gear, +9 Health, +2% dodge, They leak, but somehow only coins ever get in. | [ring2] Gilded Ring (magic, level 18, ring): +14% gold found
+IN YOUR STASH, what the game marks as better (▲) first, then highest level first: ▲ Crooked Ring (rare, level 21, ring): +3 mana, +2 spell power, +3% dodge {if equipped: +3 mana, +2 spell power} | ▲ The Captain's Tricorn (unique, level 18, helmet): When you dodge, your next hit is a critical one, +4% dodge, +10% gold found, +8 Health, It was somebody else's hat first, then his, and now it's yours. It's had a busy life. {if equipped: +4 Health} | ▲ Gloves of Vigor (magic, level 8, gloves): +2% crit chance, +5 Health {if equipped: +5 Health} | Bow of the Mind (magic, level 28, weapon): 6–12 damage, two-handed, Shoots anything in sight up to 5 tiles away, +4 mana {if equipped: +1 damage, -3 Health, +4 mana, -3 spell power} | Leather Cap of the Scholar (magic, level 28, helmet): +5 Health, +6% XP earned {if equipped: +1 Health} | Sharp Short Sword (magic, level 28, weapon): 6–9 damage, +1 weapon damage {if equipped: +0.5 damage, -3 Health, -3 spell power} | Ring of the Fox (magic, level 26, ring): +3% dodge | Jerkin of the Mind (magic, level 26, chest): +7 Health, +4 mana {if equipped: +7 Health, -4 armor, +1 mana, -21 % of a monster hit turned away} | Maul of Precision (magic, level 26, weapon): 10–13 damage, two-handed, +3% crit chance {if equipped: +3.5 damage, -3 Health, -3 spell power} | Buckler (normal, level 26, offhand): +2 armor {if equipped: -4 damage, -3 Health, +2 armor, -3 spell power, +7 % of a monster hit turned away} | Bow of the Mind (magic, level 25, weapon): 6–12 damage, two-handed, Shoots anything in sight up to 5 tiles away, +4 mana {if equipped: +1 damage, -3 Health, +4 mana, -3 spell power} | Tome of Embers (magic, level 23, offhand): +10% spell damage, +3 spell power {if equipped: -4 damage, -3 Health} | Shepherd's Bell (unique, level 23, amulet): Whatever you summon has 35% more Health and hits 35% harder, Heal 2 Health each time you kill something, +10 Health, It rings when something's lost, and when something's found. {if equipped: +7 Health, -5 mana, -4 spell power} | Boots of Embers (magic, level 23, boots): +2% dodge, +2 spell power {if equipped: -9 Health, +2 spell power} | Chain Shirt of Vigor (magic, level 23, chest): +3 armor, +8 Health {if equipped: +8 Health, -1 armor, -3 mana, -4 % of a monster hit turned away} | Mudlark Waders (unique, level 23, boots): +12% gold found, +16% chance of magic or better gear, +8 Health, +2% dodge, They leak, but somehow only coins ever get in. {if equipped: -1 Health} | Amulet of Embers (magic, level 18, amulet): +2 spell power {if equipped: -3 Health, -5 mana, -2 spell power} | Gloves (normal, level 16, gloves): +2% crit chance (and 69 more, lower level)
+(The panel looks the same as last turn.)
+BUTTONS: [1] Leave Esc [2] Emberwood Staff WEAPON [3] Empty OFFHAND [4] Restless Leather Cap HELMET [5] Hunter's Chain Shirt CHEST [6] Gloves of Precision GLOVES [7] Mudlark Waders BOOTS [8] Ring of Precision LEFT RING [9] Abbot's Censer AMULET [10] Gilded Ring RIGHT RING [11] All [12] Weapon [13] Offhand* [14] Helmet [15] Chest [16] Gloves [17] Boots [18] Ring [19] Amulet [20] Uniques [21] Sell all 87 unequipped · 1,053g [22] 26 [23] 21 [24] 18 [25] 16 [26] 6 [27] 23 [28] 9 [29] 6 [30] 9
+
+>>> wear Crooked Ring; press Sell all
+Call 6 of 90, run 0 of 90, about 1.8 hours played
+You equip Crooked Ring (level 21) instead of Ring of Precision.
+Your gear · 87 in your stash | 132 gold | Leave Esc | Emberwood Staff | WEAPON | Empty | OFFHAND | Restless Leather Cap | HELMET | Hunter's Chain Shirt | CHEST | Gloves of Precision | GLOVES | Mudlark Waders | BOOTS | Crooked Ring | LEFT RING | Abbot's Censer | AMULET | Gilded Ring | RIGHT RING | You | You, at character level 28 | Health | 67 | Mana | 29 | Weapon damage | 7–11 | Armor | 5 (24% off hits from level 28 foes) | Crit | 13.7% | Dodge | 10.9% | Spell power | +10 | Spell damage | +40% | Against Burning enemies | +10% damage | Gold found | +26.1% | XP earned | +5.5% | Magic find | +32.2% | Adventurer 28 | 175 of 655 XP | Warrior 28 | 296 of 327 XP | Priest 21 | 71 of 168 XP | Mage 19 | 6 of 139 XP | All | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | Uniques | Yes, sell all 87 | Cancel | Drop one here to sell it | Careful: 3 might beat what you've got on, and 6 are unique. | 26 | 21 | 18 | 16 | 6 | 23 | 9 | 6 | 9 | Tobin can build you a loot bucket, for picking what sells by rarity, slot, level or price.
+BUTTONS: [1] Leave Esc [2] Emberwood Staff WEAPON [3] Empty OFFHAND [4] Restless Leather Cap HELMET [5] Hunter's Chain Shirt CHEST [6] Gloves of Precision GLOVES [7] Mudlark Waders BOOTS [8] Crooked Ring LEFT RING [9] Abbot's Censer AMULET [10] Gilded Ring RIGHT RING [11] All [12] Weapon [13] Offhand* [14] Helmet [15] Chest [16] Gloves [17] Boots [18] Ring [19] Amulet [20] Uniques [21] Yes, sell all 87 [22] Cancel [23] 26 [24] 21 [25] 18 [26] 16 [27] 6 [28] 23 [29] 9 [30] 6 [31] 9
+
+>>> say Nice that selling everything warns me that 3 might beat what I've got and 6 are unique; press Yes, sell all; key Escape; key Escape; go Forge
+Call 7 of 90, run 0 of 90, about 1.8 hours played
+Noted.
+Millbrook | 1175 gold | Character level 28 | Build B | Menu O | Save slots
+Forge says: "The smith's forge is lit again. The smith takes orders at the market, and the Hooded Pyromancer likes the heat. (Your hits do 10% more damage to Burning enemies.)"
+Places: Dungeons, Market, Forge, Job board, Training hall, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Wandering Scholar
+Your buildings: Herb Garden
+Bottom of the screen: Next: nothing of the Mage's is on your ability bar, because it was full. You can swap Magic Missile in at the training hall. Then clear Thornwick Grove (level 26+). · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road.
+Supplies: 22 Scrap, 3 Timber, 3 Ore
+BUTTONS: [1] Build B [2] Menu O
+
+>>> excited 2 I've got 1175 gold and the smith can make me something, off to the market; go Market; more
+Call 8 of 90, run 0 of 90, about 1.8 hours played
+Noted.
+That was all of it.
+Millbrook | 1175 gold | Character level 28 | Menu O | Save slots
+Message: The market. Walk into a shelf to buy one.
+You are inside. Things here: Health Potions, Mana Potions, Escape Scrolls, Counter, Forge, Display stand, Peg, The smith, the door
+Bottom of the screen: Walk into something to use it. The door's at the bottom, or press Esc to go out.
+Supplies: 22 Scrap, 3 Timber, 3 Ore
+BUTTONS: [1] Menu O
+
+>>> go The smith
+Call 9 of 90, run 0 of 90, about 1.8 hours played
+Market | 1175 gold | Leave Esc | Where your gold goes. Peg sells potions and scrolls at the front. Out back, the smith will make you something for any slot you like, though what comes out is up to him. | Potions and scrolls | The smith | The smith · item level 26, going by the deepest dungeon you've cleared | Take a chance · 114g | Order one made · 912g | Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better. | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | What you have equipped | Weapon Emberwood Staff item level 23 | Offhand nothing | Helmet Restless Leather Cap item level 25 | Chest Hunter's Chain Shirt item level 13 | Gloves Gloves of Precision item level 16 | Boots Mudlark Waders item level 28 | Left ring Crooked Ring item level 21 | Right ring Gilded Ring item level 18 | Amulet Abbot's Censer item level 28
+BUTTONS: [1] Leave Esc [2] Potions and scrolls [3] The smith* [4] Take a chance · 114g* [5] Order one made · 912g [6] Weapon [7] Offhand [8] Helmet [9] Chest [10] Gloves [11] Boots [12] Ring [13] Amulet
+
+>>> annoyed 1 the smith shows Take a chance 114g and Order one made 912g but doesn't say what I get for eight times the price; press Chest
+Call 10 of 90, run 0 of 90, about 1.8 hours played
+Noted.
+Market | 1061 gold | Leave Esc | Where your gold goes. Peg sells potions and scrolls at the front. Out back, the smith will make you something for any slot you like, though what comes out is up to him. | Potions and scrolls | The smith | The smith · item level 26, going by the deepest dungeon you've cleared | Take a chance · 114g | Order one made · 912g | Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better. | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | He brings out | Sturdy Jerkin magic · item level 26 | +7 Health | +2 armor | vs. equipped: +7 Health -3 mana -2 armor -3% crit -8% less damage from level 26 foes | Equip | Sell · 15g | Equipped in your chest slot | Hunter's Chain Shirt rare · item level 13 | +4 armor | +3 mana | +3% crit chance | What you have equipped | Weapon Emberwood Staff item level 23 | Offhand nothing | Helmet Restless Leather Cap item level 25 | Chest Hunter's Chain Shirt item level 13 | Gloves Gloves of Precision item level 16 | Boots Mudlark Waders item level 28 | Left ring Crooked Ring item level 21 | Right ring Gilded Ring item level 18 | Amulet Abbot's Censer item level 28 | You pay 114g and the smith brings out Sturdy Jerkin. It's in your cottage.
+BUTTONS: [1] Leave Esc [2] Potions and scrolls [3] The smith* [4] Take a chance · 114g* [5] Order one made · 912g [6] Weapon [7] Offhand [8] Helmet [9] Chest [10] Gloves [11] Boots [12] Ring [13] Amulet [14] Equip [15] Sell · 15g
+
+>>> press Sell · 15g; press Chest
+Call 11 of 90, run 0 of 90, about 1.8 hours played
+Market | 962 gold | Leave Esc | Where your gold goes. Peg sells potions and scrolls at the front. Out back, the smith will make you something for any slot you like, though what comes out is up to him. | Potions and scrolls | The smith | The smith · item level 26, going by the deepest dungeon you've cleared | Take a chance · 114g | Order one made · 912g | Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better. | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | He brings out | Moonlit Jerkin rare · item level 26 | +16 Health | +4 mana | vs. equipped: +16 Health +1 mana -4 armor -3% crit -19% less damage from level 26 foes | Equip | Sell · 23g | Equipped in your chest slot | Hunter's Chain Shirt rare · item level 13 | +4 armor | +3 mana | +3% crit chance | What you have equipped | Weapon Emberwood Staff item level 23 | Offhand nothing | Helmet Restless Leather Cap item level 25 | Chest Hunter's Chain Shirt item level 13 | Gloves Gloves of Precision item level 16 | Boots Mudlark Waders item level 28 | Left ring Crooked Ring item level 21 | Right ring Gilded Ring item level 18 | Amulet Abbot's Censer item level 28 | You pay 114g and the smith brings out Moonlit Jerkin. It's in your cottage.
+BUTTONS: [1] Leave Esc [2] Potions and scrolls [3] The smith* [4] Take a chance · 114g* [5] Order one made · 912g [6] Weapon [7] Offhand [8] Helmet [9] Chest [10] Gloves [11] Boots [12] Ring [13] Amulet [14] Equip [15] Sell · 23g
+
+>>> say The compare line is handy, but +16 Health for -4 armor I had to work out myself, a single toughness number would help; press Sell · 23g; press Gloves
+Call 12 of 90, run 0 of 90, about 1.8 hours played
+Noted.
+Market | 871 gold | Leave Esc | Where your gold goes. Peg sells potions and scrolls at the front. Out back, the smith will make you something for any slot you like, though what comes out is up to him. | Potions and scrolls | The smith | The smith · item level 26, going by the deepest dungeon you've cleared | Take a chance · 114g | Order one made · 912g | Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better. | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | He brings out | Gloves of the Fox magic · item level 26 | +2% crit chance | +3% dodge | vs. equipped: -3% crit +3% dodge | Equip | Sell · 15g | Equipped in your gloves slot | Gloves of Precision magic · item level 16 | +5% crit chance | What you have equipped | Weapon Emberwood Staff item level 23 | Offhand nothing | Helmet Restless Leather Cap item level 25 | Chest Hunter's Chain Shirt item level 13 | Gloves Gloves of Precision item level 16 | Boots Mudlark Waders item level 28 | Left ring Crooked Ring item level 21 | Right ring Gilded Ring item level 18 | Amulet Abbot's Censer item level 28 | You pay 114g and the smith brings out Gloves of the Fox. It's in your cottage.
+BUTTONS: [1] Leave Esc [2] Potions and scrolls [3] The smith* [4] Take a chance · 114g* [5] Order one made · 912g [6] Weapon [7] Offhand [8] Helmet [9] Chest [10] Gloves [11] Boots [12] Ring [13] Amulet [14] Equip [15] Sell · 15g
+
+>>> annoyed 1 three tries at the smith, 327 gold, and nothing better than what I had; press Sell · 15g; press Ring
+Call 13 of 90, run 0 of 90, about 1.8 hours played
+Noted.
+Market | 772 gold | Leave Esc | Where your gold goes. Peg sells potions and scrolls at the front. Out back, the smith will make you something for any slot you like, though what comes out is up to him. | Potions and scrolls | The smith | The smith · item level 26, going by the deepest dungeon you've cleared | Take a chance · 114g | Order one made · 912g | Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better. | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | He brings out | Ring of the Mind magic · item level 26 | +4 mana | On left hand: +1 mana -3% dodge -2 spell power | On right hand: +4 mana -14% gold found | Equip on left hand | Equip on right hand | Sell · 15g | Equipped on your left hand | Crooked Ring rare · item level 21 | +3 mana | +2 spell power | +3% dodge | Equipped on your right hand | Gilded Ring magic · item level 18 | +14% gold found | What you have equipped | Weapon Emberwood Staff item level 23 | Offhand nothing | Helmet Restless Leather Cap item level 25 | Chest Hunter's Chain Shirt item level 13 | Gloves Gloves of Precision item level 16 | Boots Mudlark Waders item level 28 | Left ring Crooked Ring item level 21 | Right ring Gilded Ring item level 18 | Amulet Abbot's Censer item level 28 | You pay 114g and the smith brings out Ring of the Mind. It's in your cottage.
+BUTTONS: [1] Leave Esc [2] Potions and scrolls [3] The smith* [4] Take a chance · 114g* [5] Order one made · 912g [6] Weapon [7] Offhand [8] Helmet [9] Chest [10] Gloves [11] Boots [12] Ring [13] Amulet [14] Equip on left hand [15] Equip on right hand [16] Sell · 15g
+
+>>> press Sell · 15g; key Escape; key Escape; go Training hall; look; more
+Call 14 of 90, run 0 of 90, about 1.8 hours played
+That was all of it.
+Training hall | Character level 28 | 787 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 28 | Slot 1 | Warrior 28 | ✕ | Slot 2 | Priest 21 | ✕ | Slot 3 | Mage 19 | ✕ | Classes | Ability bar | Talents and builds | The Practical 5 | Last run | Classes | Adventurer 28 | always | Engine makes mana | Warrior 28 | slot 1 | Damage kills things | Mage 19 | slot 3 | Resilient heals you, or keeps you behind Guard | Priest 21 | slot 2 | The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level. There are more classes to earn, out in the dungeons and from teachers in town. | Take Warrior out | Its talent points come back to you to spend again. | Warrior 28 Engine ★★★ | 296 of 327 XP | A front-line fighter. Every hit it takes means more mana and a harder swing back, so it wants to be in the thick of it. It doesn't heal, and it doesn't make Guard, so bring something that does. | Passive: Gain 2 mana each time an attack hits you. | Stat growth | +2 Health · next point at level 37 | Armor · first point at level 37 | +1 weapon damage · next point at level 49 | Payback ON YOUR BAR 3 mana · 2 turn cooldown | Hit an adjacent enemy for 150% weapon damage, plus 25% for every hit you've taken since you last used it, up to 5 hits. | Da ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 28 [3] Slot 1 Warrior 28 [4] ✕ [5] Slot 2 Priest 21 [6] ✕ [7] Slot 3 Mage 19 [8] ✕ [9] Classes* [10] Ability bar [11] Talents and builds [12] The Practical 5 [13] Last run [14] Adventurer 28 always [15] Warrior 28 slot 1* [16] Mage 19 slot 3 [17] Priest 21 slot 2 [18] Take Warrior out
+
+>>> press Ability bar; more
+Call 15 of 90, run 0 of 90, about 1.8 hours played
+...mage 11–17 (150% of your weapon's 7–11), up to 19–30 after 5 hits | War Cry ON YOUR BAR 4 mana · 10 turn cooldown | Every enemy you can see within 3 tiles hits 30% softer for 7 turns. | Charge 4 mana · 5 turn cooldown | Run at the first enemy in a line, up to 5 tiles away, and hit it for 150% weapon damage. It's stunned for 1 turn. | Damage 11–17 (150% of your weapon's 7–11) | Bloodlust 6 mana · 12 turn cooldown | For 6 turns, every hit you land heals 2 Health and gives you 1 mana. | STILL TO COME | Cleave at level 40
+Training hall | Character level 28 | 787 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 28 | Slot 1 | Warrior 28 | ✕ | Slot 2 | Priest 21 | ✕ | Slot 3 | Mage 19 | ✕ | Classes | Ability bar | Talents and builds | The Practical 5 | Last run | Ability bar · 5 / 5 | 1 | Mend | 4 mp | ✕ | 2 | Power Strike | 3 mp | ✕ | 3 | Payback | 3 mp | ✕ | 4 | War Cry | 4 mp | ✕ | 5 | Catch Breath | 0 mp | ✕ | Adventurer | + Throw Rock 2 mp | + Bandage 3 mp | 5 Catch Breath 0 mp | 2 Power Strike 3 mp | Warrior | 3 Payback 3 mp | 4 War Cry 4 mp | + Charge 4 mp | + Bloodlust 6 mp | Priest | 1 Mend 4 mp | + Blessing 4 mp | Mage | + Magic Missile 3 mp | + Arcane Blast 6 mp | Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there.
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 28 [3] Slot 1 Warrior 28 [4] ✕ [5] Slot 2 Priest 21 [6] ✕ [7] Slot 3 Mage 19 [8] ✕ [9] Classes [10] Ability bar* [11] Talents and builds [12] The Practical 5 [13] Last run [14] ✕ [15] ✕ [16] ✕ [17] ✕ [18] ✕ [19] + Throw Rock 2 mp [20] + Bandage 3 mp [21] 5 Catch Breath 0 mp [22] 2 Power Strike 3 mp [23] 3 Payback 3 mp [24] 4 War Cry 4 mp [25] + Charge 4 mp [26] + Bloodlust 6 mp [27] 1 Mend 4 mp [28] + Blessing 4 mp [29] + Magic Missile 3 mp [30] + Arcane Blast 6 mp
+
+>>> press 2 Power Strike; press Magic Missile; press Talents and builds; more
+Call 16 of 90, run 0 of 90, about 1.8 hours played
+That was all of it.
+Training hall | Character level 28 | 787 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 28 | Slot 1 | Warrior 28 | ✕ | Slot 2 | Priest 21 | ✕ | Slot 3 | Mage 19 | ✕ | Classes | Ability bar | Talents and builds | The Practical 5 | Last run | Talents · 0 of 8 points left Reset all | Points come steadily from character level 9, up to 33 at level 100. Every tree shares them. Each 3 points you spend in a tree open its next tier, and a tier's Milestone is free once it opens. You can change your mind any time you're in town. | Adventurer | Warrior | Priest | Mage | Warrior tree · 7 points Reset | Tier 1 | Heavy Blows | 3 / 3 | Payback hits 10% harder per rank. (30% harder total) | + | − | Thick Skin | 2 / 3 | +4 max Health per rank. (+8 max Health total) | + | − | Tier 2 | Rallying Cry | 2 / 3 | War Cry's weakening lasts 1 turn longer per rank. (2 turns longer total) | + | − | Battle Rhythm | 0 / 3 | Every other attack that hits you gives 1 more mana per rank. Any class can spend it. | + | − | Sturdy | Yours | +1 armor. | Free once tier 2 opens. | Tier 3 | Wide Cleave | 0 / 3 | Cleave hits 10% harder per rank. | + | − | Iron Skin | 0 / 3 | +1 armor per rank. | + | − | Outnumbered | Yours | You take 8% less damage for each enemy next to you after the first, up to half. | Free once tier 3  ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 28 [3] Slot 1 Warrior 28 [4] ✕ [5] Slot 2 Priest 21 [6] ✕ [7] Slot 3 Mage 19 [8] ✕ [9] Classes [10] Ability bar [11] Talents and builds* [12] The Practical 5 [13] Last run [14] Reset all [15] Adventurer [16] Warrior* [17] Priest [18] Mage [19] Reset [20] − (Heavy Blows) [21] − (Thick Skin) [22] − (Rallying Cry)
+
+>>> key Escape; key Escape; go Market; go Health Potions; go Health Potions; go Health Potions; go Escape Scrolls; key Escape; go Job board; more
+Call 17 of 90, run 0 of 90, about 1.8 hours played
+...opens. | Tier 4 | Spend 2 more points above, and Warrior level 35 | Weapon Master | 0 / 3 | +1 weapon damage per rank. | + | − | Intimidate | 0 / 3 | War Cry makes enemies hit 5% softer per rank. | + | − | Blood Price | Milestone | If you don't have the mana for an ability, you may pay 2 Health for each mana you're short. It can't take you below 1 Health. | Free once tier 4 opens. | Tier 5 | Spend 5 more points above, and Warrior level 50 | Wide Arc | 0 / 3 | Payback also hits everything else next to you, for 15% of the damage per rank. | + | − | Momentum | 0 / 3 | Per rank, Charge reaches 1 tile farther and hits 10% harder. | + | − | Berserker | Milestone | The lower your Health, the harder you hit: +1% damage for every 2% of Health you're missing, from every class's attacks and spells. | Free once tier 5 opens. | Tier 6 | Spend 8 more points above, and Warrior level 75 | Retaliate | 0 / 3 | Anything that hits you in melee takes 2 damage per rank. | + | − | Second Wind | 0 / 3 | Heal 2 Health per kill, per rank. | + | − | Last Stand | Milestone | Once a floor, a hit that would kill you leaves you on 1 Health instead. | Free once tier 6 opens. | Tier 7 | Spend 11 more points above, and Warrior level 100, and the Warrior's capstone trial | Warlord | Milestone | Capstone. War Cry gives you 2 mana for every enemy it reaches and winds Payback all the way up, and you have 15 more max Health. | Free once tier 7 opens. | Builds | Tobin can make you a build ledger, to save your classes, talents and bar under a name and switch back in one click.
+Job board | 702 gold | Leave Esc | There's work here for adventurers, and most of it pays. | Special | UNDERWAY | Cinderdeep | Go down Cinderdeep and put out the Forgemaster, who runs the Ash Cult at the bottom of the mine. | Reward: the Pyromancer class, 7150 XP | Done: The Warren, Tobin's Workshop, A Job Board, The Bandit Captain, The Stolen Notebook, The Greyvein Dig, The Lost Pilgrim, The Emberwood Staff | Dungeon jobs | Goblin Warren | Briarwood! | Greyvein Mine! | Thornwick Grove! | Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly. | QUICK JOB | Goblin Bounty | The mill pays per goblin. Don't ask how they count. Kill 6 Goblins in the Goblin Warren. 0 / 6 | Reward: 50 XP, 12 gold | Taken | BIG JOB | Back to the Warren | Somehow the goblins are back under the mill. They're always back. Clear the Goblin Warren. | Reward: 100 XP, 20 gold | Taken | FOUND INSIDE | Nothing yet. Somebody down there usually needs a hand.
+BUTTONS: [1] Leave Esc [2] Goblin Warren* [3] Briarwood! [4] Greyvein Mine! [5] Thornwick Grove!
+
+>>> excited 2 putting out the Forgemaster gets me a Pyromancer class; press Thornwick Grove!; more
+Call 18 of 90, run 0 of 90, about 1.8 hours played
+Noted.
+That was all of it.
+Job board | 702 gold | Leave Esc | There's work here for adventurers, and most of it pays. | Special | UNDERWAY | Cinderdeep | Go down Cinderdeep and put out the Forgemaster, who runs the Ash Cult at the bottom of the mine. | Reward: the Pyromancer class, 7150 XP | Done: The Warren, Tobin's Workshop, A Job Board, The Bandit Captain, The Stolen Notebook, The Greyvein Dig, The Lost Pilgrim, The Emberwood Staff | Dungeon jobs | Goblin Warren | Briarwood! | Greyvein Mine! | Thornwick Grove! | Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly. | QUICK JOB | Antlers Down | Something with antlers flattened the trapper's fence, then came back to flatten the new one. Kill 6 Antlered Stags in Thornwick Grove. | Reward: 190 XP, 85 gold | Take it | BIG JOB | Clear Thornwick Grove once and there'll be work clearing it again. | FOUND INSIDE | Nothing yet. Somebody down there usually needs a hand.
+BUTTONS: [1] Leave Esc [2] Goblin Warren [3] Briarwood! [4] Greyvein Mine! [5] Thornwick Grove!* [6] Take it (Antlers Down)
+
+>>> press Take it (Antlers Down); press Briarwood!; more
+Call 19 of 90, run 0 of 90, about 1.8 hours played
+That was all of it.
+Job board | 702 gold | Leave Esc | There's work here for adventurers, and most of it pays. | Special | UNDERWAY | Cinderdeep | Go down Cinderdeep and put out the Forgemaster, who runs the Ash Cult at the bottom of the mine. | Reward: the Pyromancer class, 7150 XP | Done: The Warren, Tobin's Workshop, A Job Board, The Bandit Captain, The Stolen Notebook, The Greyvein Dig, The Lost Pilgrim, The Emberwood Staff | Dungeon jobs | Goblin Warren | Briarwood! | Greyvein Mine! | Thornwick Grove | Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly. | QUICK JOB | Wolf Cull | Lately the wolves have gotten bold enough to come right up to the fences at night. Kill 14 Wolves in the Briarwood. | Reward: 110 XP, 30 gold | Take it | BIG JOB | Clear the Road | The merchants want the road open by market day. Clear the Briarwood. | Reward: 210 XP, 50 gold | Take it | FOUND INSIDE | Nothing yet. Somebody down there usually needs a hand.
+BUTTONS: [1] Leave Esc [2] Goblin Warren [3] Briarwood!* [4] Greyvein Mine! [5] Thornwick Grove [6] Take it (Wolf Cull) [7] Take it (Clear the Road)
+
+>>> key Escape; key Escape; enter Thornwick Grove; look
+Call 20 of 90, run 1 of 90, about 1.8 hours played
+Health 67 / 67 | Mana 29 / 29 | Thornwick Grove · floor 1 / 12 | Menu O
+No enemies in sight.
+Log: You enter Thornwick Grove.
+Objectives: Objectives ▾ J | Bounty: kill 6 Antlered Stags 0 / 6 | Undiscovered
+BUTTONS: [1] Menu O [2] F Auto [3] On* [4] Careful [5] 1 Mend 4 mp [6] 2 Magic Missile 3 mp [7] 3 Payback 3 mp [8] 4 War Cry 4 mp [9] 5 Catch Breath 0 mp [10] H 3 [11] M 2 [12] T 1 [13] B Bag 0 [14] Spc Wait (greyed: Enter Use)
+
+>>> how fight; fight
+Call 21 of 90, run 1 of 90, about 1.8 hours played
+fight plays this floor for you by hand. To take the turns yourself: map shows the floor, walk on heads somewhere new, walk 12,30 goes to a spot, and step <direction>, use <ability> at 12,30, shoot and rest take one turn.
+Floor explored, 12 kills. You stand on the stairs (key Enter uses it). Gear found: Mace of the Fox.
+Health 67 / 67 | Mana 16 / 29 | Thornwick Grove · floor 1 / 12 | Menu O
+No enemies in sight.
+Log: The Antlered Stag dies. (+2 XP) / You hit the Antlered Stag for 22. / The Antlered Stag dies. (+2 XP) / You hit the Bramble Crawler for 21. / The Bramble Crawler dies. (+1 XP) / You hit the Bramble Crawler for 20. / The Bramble Crawler dies. (+1 XP) / You hit the Bramble Crawler for 20. / The Bramble Crawler dies. (+1 XP) / Catch Breath. / Critical! You hit the Bramble Crawler for 40. / The Bramble Crawler dies. (+1 XP) / You pick up 3 gold. / Stairs down. Press Enter to take them.
+Objectives: Objectives ▾ J | Bounty: kill 6 Antlered Stags 4 / 6 | Undiscovered
+BUTTONS: [1] Menu O [2] F Auto [3] On* [4] Careful [5] 1 Mend 4 mp [6] 2 Magic Missile 3 mp [7] 3 Payback 3 mp [8] 4 War Cry 4 mp [9] 5 Catch Breath 0 mp 2 kills [10] H 3 [11] M 2 [12] T 1 [13] B Bag 1 [14] Spc Wait [15] Enter Descend
+
+>>> key Enter; fight; key Enter; fight; key Enter; fight
+Call 22 of 90, run 1 of 90, about 1.9 hours played
+Floor explored, 13 kills. You stand on the stairs (key Enter uses it).
+Floor explored, 15 kills. You stand on the stairs (key Enter uses it). Gear found: Buckler, Leather Cap of Precision.
+Floor explored, 18 kills. You stand on the stairs (key Enter uses it). Gear found: Buckler of Embers, Chain Shirt.
+Health 41 / 67 | Mana 14 / 29 | Thornwick Grove · floor 4 / 12 | Menu O
+No enemies in sight.
+Log: The Bramble Crawler dies. (+1 XP) / Catch Breath. / You hit the Bramble Crawler for 22. / The Bramble Crawler dies. (+1 XP) / You hit the Bramble Crawler for 22. / The Bramble Crawler dies. (+1 XP) / You hit the Antlered Stag for 22. / The Antlered Stag dies. (+2 XP) / Catch Breath. / You pick up 1 gold. / You pick up 1 gold. / A wayside shrine. Press Enter to pray, and pick a blessing for the rest of this run. / A wayside shrine. Press Enter to pray, and pick a blessing for the rest of this run. / Stairs down. Press Enter to take them.
+Objectives: Objectives ▾ J | Antlers Down Ready for turn-in | Undiscovered
+BUTTONS: [1] Menu O [2] F Auto [3] On* [4] Careful [5] 1 Mend 4 mp [6] 2 Magic Missile 3 mp [7] 3 Payback 3 mp [8] 4 War Cry 4 mp [9] 5 Catch Breath 0 mp 3 kills [10] H 4 [11] M 2 [12] T 1 [13] B Bag 5 [14] Spc Wait [15] Enter Descend
+
+>>> key Enter; fight; key Enter; fight; key Enter; fight; key Enter; fight
+Call 23 of 90, run 1 of 90, about 1.9 hours played
+Floor explored, 13 kills. You stand on the stairs (key Enter uses it). Gear found: Bow of Vigor, Ring of the Fox.
+Floor explored, 13 kills, 1 Mana Potion drunk. You stand on the stairs (key Enter uses it). Gear found: Gloves.
+Floor explored, 11 kills. You stand on the stairs (key Enter uses it).
+Floor explored, 14 kills, 1 Mana Potion drunk. You stand on the stairs (key Enter uses it). Gear found: Honest Maul, Pilgrim's Crook, Maul of Vigor.
+Payback +50% | Health 50 / 67 | Mana 14 / 29 | Thornwick Grove · floor 8 / 12 | Menu O
+No enemies in sight.
+Log: The Bramble Crawler hits you for 9. / You hit the Bramble Crawler for 45. / The Bramble Crawler dies. (+2 XP) / You dodge Sludgeeye the Bramble Crawler's stone. / You hit Sludgeeye the Bramble Crawler for 20. / Sludgeeye the Bramble Crawler pelts you for 8. / Mend. / Sludgeeye the Bramble Crawler pelts you for 11. / You hit Sludgeeye the Bramble Crawler for 20. / Sludgeeye the Bramble Crawler dies. (+11 XP) / You pick up 34 gold. / You find Maul of Vigor (magic). / You pick up 5 gold. / Stairs down. Press Enter to take them.
+Objectives: Objectives ▾ J | Antlers Down Ready for turn-in | Back to the Grove Tender.
+BUTTONS: [1] Menu O [2] F Auto [3] On* [4] Careful [5] 1 Mend 4 mp [6] 2 Magic Missile 3 mp [7] 3 Payback 3 mp [8] 4 War Cry 4 mp [9] 5 Catch Breath 0 mp 1 kill [10] H 4 [11] M 2 [12] T 1 [13] B Bag 11 [14] Spc Wait [15] Enter Descend
+
+>>> key Enter; fight; key Enter; fight; key Enter; fight
+Call 24 of 90, run 1 of 90, about 2.0 hours played
+Floor explored, 14 kills. You stand on the stairs (key Enter uses it). Gear found: Raven Chain Shirt.
+Floor explored, 10 kills, 2 Mana Potions drunk. You stand on the stairs (key Enter uses it). Gear found: Buckler.
+Floor explored, 10 kills, 1 Mana Potion drunk. You stand on the stairs (key Enter uses it). Gear found: Amulet of Vigor.
+Payback +25% | Health 66 / 67 | Mana 20 / 29 | Thornwick Grove · floor 11 / 12 | Menu O
+No enemies in sight.
+Log: The Sap Sprite blasts you for 9. / Mend. / The Sap Sprite dodges. / You hit the Sap Sprite for 21. / The Sap Sprite dies. (+2 XP) / You drink a Mana Potion. It doesn't take a turn. / Critical! You hit the Rotwood Treant for 40. / The Rotwood Treant dies. (+4 XP) / You hit the Sap Sprite for 21. / The Sap Sprite dies. (+2 XP) / You pick up 6 gold. / You pick up 6 gold. / You find Amulet of Vigor (magic). / Stairs down. Press Enter to take them.
+Objectives: Objectives ▾ J | Antlers Down Ready for turn-in | Back to the Grove Tender.
+BUTTONS: [1] Menu O [2] F Auto [3] On* [4] Careful [5] 1 Mend 4 mp [6] 2 Magic Missile 3 mp [7] 3 Payback 3 mp [8] 4 War Cry 4 mp [9] 5 Catch Breath 0 mp [10] H 5 [11] M 1 [12] T 1 [13] B Bag 14 [14] Spc Wait [15] Enter Descend
+
+>>> excited 2 last floor of the Grove, someone called the Grove Tender wants me; key Enter; fight; map
+Call 25 of 90, run 1 of 90, about 2.0 hours played
+Noted.
+Floor explored, 17 kills, 1 Health Potion drunk. You stand on the way home (key Enter uses it). Gear found: Jerkin, Maul of Vigor, Greataxe of the Fox, Heartrot Seed.
+Thornwick Grove, floor 12
+    30   35   40   45
+12  ........##..##
+13  ........###..#
+14  ........# #..#
+15  ........####.#
+16  ........#....#
+17  .............##
+18  ..............#
+19  ...........@..#
+20  ..............#
+21  ..............#
+22  ###.###.......#
+23    ### ##.....##
+24         ##...##
+25          #####
+26
+@ you at 41,19. * something to pick up, > the stairs, blank is somewhere you haven't been.
+You: 58/67 Health, 13/29 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (2 kills off, 0 mana).
+Log: The Heartrot dies. (+174 XP) / Adventurer reaches level 29! / Mage reaches level 20! / There's a new Mage lesson in the Training hall. / A way home opens where the Heartrot fell. It's cleared once you're through it. / Catch Breath. / You pick up 5 gold. / You find Maul of Vigor (magic). / You find Greataxe of the Fox (magic). / You find Heartrot Seed (unique). / You hit the Rotwood Treant for 16. / You hit the Rotwood Treant for 49. / The Rotwood Treant dies. (+4 XP) / The way home. Press Enter to leave with your loot.
+Actions: walk <x,y> (stops when something comes into view) ; walk on (heads for somewhere new) ; step <direction> ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; fight (plays out the rest of the floor)
+
+>>> excited 2 a unique Heartrot Seed dropped off the boss, what does it do; key Enter; items
+Call 26 of 90, run 1 of 90, about 2.0 hours played
+Noted.
+ON YOU: [ring] Crooked Ring (rare, level 21, ring): +3 mana, +2 spell power, +3% dodge | [weapon] Emberwood Staff (unique, level 23, weapon): 6–10 damage, two-handed, Your weapon hits set enemies Burning for 3 damage a turn, Your weapon hits count as spells, with your spell power and spell boosts, +3 Health, +20% spell damage, +3 spell power, +2 mana each time you kill something, It's charred black and still warm all the way through. Whoever carried it last didn't make it out of the catacombs. | [amulet] Abbot's Censer (unique, level 28, amulet): +4 spell power, Healing is 15% stronger, +5 mana, +3 Health, It's still smoking, faintly. Better not to ask what's burning in there. | [gloves] Gloves of Precision (magic, level 16, gloves): +5% crit chance | [helmet] Restless Leather Cap (rare, level 25, helmet): +4 Health, +3% dodge, +6% XP earned, +15% chance of magic or better gear | [chest] Hunter's Chain Shirt (rare, level 13, chest): +4 armor, +3 mana, +3% crit chance | [boots] Mudlark Waders (unique, level 28, boots): +13% gold found, +17% chance of magic or better gear, +9 Health, +2% dodge, They leak, but somehow only coins ever get in. | [ring2] Gilded Ring (magic, level 18, ring): +14% gold found
+IN YOUR STASH, what the game marks as better (▲) first, then highest level first: ▲ Raven Chain Shirt (rare, level 34, chest): +6 armor, +10 Health {if equipped: +10 Health, +2 armor, -3 mana, +7 % of a monster hit turned away} | ▲ Ring of the Fox (magic, level 30, ring): +3% dodge | Maul of Vigor (magic, level 39, weapon): 13–17 damage, two-handed, +11 Health {if equipped: +7 damage, +8 Health, -3 spell power} | Greataxe of the Fox (magic, level 39, weapon): 8–23 damage, two-handed, +3% dodge {if equipped: +7.5 damage, -3 Health, -3 spell power} | Heartrot Seed (unique, level 39, amulet): Your hits do 25% more damage to Rooted enemies, 8% chance a weapon hit Roots the enemy for 2 turns, +17 Health, It beats, very slowly, if you hold it long enough. {if equipped: +14 Health, -5 mana, -4 spell power} | Jerkin (normal, level 37, chest): +9 Health {if equipped: +9 Health, -4 armor, -3 mana, -21 % of a monster hit turned away} | Amulet of Vigor (magic, level 36, amulet): +11 Health {if equipped: +8 Health, -5 mana, -4 spell power} | Maul of Vigor (magic, level 35, weapon): 12–16 damage, two-handed, +11 Health {if equipped: +6 damage, +8 Health, -3 spell power} | Buckler (normal, level 35, offhand): +3 armor {if equipped: -4 damage, -3 Health, +3 armor, -3 spell power, +10 % of a monster hit turned away} | Honest Maul (rare, level 33, weapon): 12–15 damage, two-handed, +4 mana, +10 Health {if equipped: +5.5 damage, +7 Health, +4 mana, -3 spell power} | Buckler of Embers (magic, level 31, offhand): +2 armor, +2 spell power {if equipped: -4 damage, -3 Health, +2 armor, -1 spell power, +7 % of a monster hit turned away} | Gloves (normal, level 31, gloves): +2% crit chance | Leather Cap of Precision (magic, level 30, helmet): +5 Health, +3% crit chance {if equipped: +1 Health} (and 5 more, lower level)
+Dungeon cleared | Back to town | Reached floor 12 · 160 kills · 503 XP earned (kept) | Banked 239 gold, 8 Heartwood and brought home 18 items (see your cottage). | Lowest Health: 26 of 67 · 1 Health Potion and 5 Mana Potions used | Your farm made 1 Health Potion. | Antlers Down done. Hand it in at the job board. | Played by hand: monsters dropped supplies 15% more often this run. | Heartrot Seed | Pilgrim's Crook | Raven Chain Shirt | Honest Maul | Maul of Vigor | Greataxe of the Fox | Amulet of Vigor | Maul of Vigor | Buckler of Embers | Leather Cap of Precision | Bow of Vigor | and 7 more | What did the work | Damage Magic Missile 82%, Payback 17% | Healing Mend 72%, Stairs 23%, Potions 6% | Mana Emberwood Staff 45%, Getting hit 20%, Catch Breath 19%, Potions 11%, Stairs 6% | Hits taken by you 100% | Softer hits from War Cry 13% | Hurt most by Heartrot 38%, Bramble Crawler 34%, Sap Sprite 16%
+BUTTONS: [1] Back to town
+
+>>> say A Grove run dropping level 39 weapons while the smith next door makes level 26 for hundreds of gold makes me feel a mug for paying him; press Back to town; wear Raven Chain Shirt; wear Maul of Vigor; go cottage; go Gear stand
+Call 27 of 90, run 1 of 90, about 2.0 hours played
+Noted.
+You equip Raven Chain Shirt (level 34) instead of Hunter's Chain Shirt.
+You equip Maul of Vigor (level 39) instead of Emberwood Staff. You have another Maul of Vigor at level 35: say the level to pick that one.
+BANNER: New: The Showground - A travelling show has set up off the west road. Short boss fights you play by hand, for supplies and gold.
+Your gear · 18 in your stash | 941 gold | Leave Esc | Maul of Vigor | WEAPON | Empty | OFFHAND | Restless Leather Cap | HELMET | Raven Chain Shirt | CHEST | Gloves of Precision | GLOVES | Mudlark Waders | BOOTS | Crooked Ring | LEFT RING | Abbot's Censer | AMULET | Gilded Ring | RIGHT RING | You | You, at character level 29 | Health | 85 | Mana | 26 | Weapon damage | 14–18 | Armor | 7 (31% off hits from level 29 foes) | Crit | 10.9% | Dodge | 10.9% | Spell power | +7 | Spell damage | +20% | Against Burning enemies | +10% damage | Gold found | +26.1% | XP earned | +5.5% | Magic find | +32.2% | Adventurer 29 | 23 of 722 XP | Warrior 29 | 137 of 361 XP | Priest 22 | 71 of 185 XP | Mage 20 | 34 of 153 XP | All | Weapon | Offhand | Helmet | Chest | Gloves | Ring | Amulet | Uniques | Sell all 18 unequipped · 388g | Drop one here to sell it | ▲ is better than what you've got on. | 30 | ▲ | 23 | 13 | 39 | 39 | 37 | 36 | 35 | 35 | 33 | 33 | 31 | 30 | 29 | 31 | 30 | 28 | 26 | Tobin can build you a loot bucket, for picking what sells by rarity, slot, level or price.
+BUTTONS: [1] Leave Esc [2] Maul of Vigor WEAPON [3] Empty OFFHAND [4] Restless Leather Cap HELMET [5] Raven Chain Shirt CHEST [6] Gloves of Precision GLOVES [7] Mudlark Waders BOOTS [8] Crooked Ring LEFT RING [9] Abbot's Censer AMULET [10] Gilded Ring RIGHT RING [11] All* [12] Weapon [13] Offhand [14] Helmet [15] Chest [16] Gloves [17] Ring [18] Amulet [19] Uniques [20] Sell all 18 unequipped · 388g [21] 30 ▲ [22] 23 [23] 13 [24] 39 [25] 39 [26] 37 [27] 36 [28] 35 [29] 35 [30] 33 [31] 33 [32] 31 [33] 30 [34] 29 [35] 31 [36] 30 [37] 28 [38] 26
+
+>>> excited 2 doubled my weapon damage from one run and a travelling show with boss fights just arrived off the west road; key Escape; key Escape; go Job board; press Thornwick Grove!; more
+Call 28 of 90, run 1 of 90, about 2.0 hours played
+Noted.
+That was all of it.
+BANNER: New: The Trader's cart - The Trader by the east road has a named item for sale, and crates of supplies. She changes the item every few trips.
+Job board | 941 gold | Leave Esc | There's work here for adventurers, and most of it pays. | Ready to hand in | ✓ Antlers Down | Reward: 190 XP, 85 gold | Hand in | Special | UNDERWAY | Cinderdeep | Go down Cinderdeep and put out the Forgemaster, who runs the Ash Cult at the bottom of the mine. | Reward: the Pyromancer class, 7150 XP | Done: The Warren, Tobin's Workshop, A Job Board, The Bandit Captain, The Stolen Notebook, The Greyvein Dig, The Lost Pilgrim, The Emberwood Staff | Dungeon jobs | Goblin Warren | Briarwood! | Greyvein Mine! | Thornwick Grove! | Underways! | Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly. | QUICK JOB | Bramble Season | The herbalist went up to the grove for mushrooms and came back wearing half a hedge. She'd like the rest of it dealt with. Kill 14 Bramble Crawlers in Thornwick Grove. | Reward: 190 XP, 85 gold | Take it | BIG JOB | Weed the Grove | The rot at the grove's heart grows back if you let it. Go cut it out again. Clear Thornwick Grove. | Reward: 370 XP, 155 gold | Take it | FOUND INSIDE | The Grove Tender | Kill 4 Sap Sprites for the Grove Tender on floor 6. | Reward: 150 XP, 70 gold
+BUTTONS: [1] Leave Esc [2] Hand in (✓ Antlers Down) [3] Goblin Warren [4] Briarwood! [5] Greyvein Mine! [6] Thornwick Grove!* [7] Underways! [8] Take it (Bramble Season) [9] Take it (Weed the Grove)
+
+>>> press Hand in (✓ Antlers Down); key Escape; key Escape; enter Cinderdeep; look
+Call 29 of 90, run 1 of 90, about 2.0 hours played
+You can't go there yet.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Dungeons | 1026 gold | Leave Esc | The road out of Millbrook. Pick where you're headed. | There's better gear in your cottage than what you've got on: Ring of the Fox (level 30). | The Goblin Warren2 JOBS HERE | Set out | Levels 1-6, well under you, kills pay under 10% XP · 3 floors · cleared 2× · drops Scrap (you have 22) | Three floors of tunnels under the old mill. The Goblin Chief lives at the bottom and keeps sending goblins up for the flour. Start here. | The Briarwood | Set out | Levels 6-16, well under you, kills pay 23% XP · 4 floors · cleared 3× · drops Timber (you have 3) | Four floors of forest road that the bandits have decided is theirs now, wolves included. The Bandit Captain is at the far end, collecting tolls. | Greyvein Mine | Set out | Levels 16-26, your level · 5 floors · cleared 2× · drops Ore (you have 3) | Five floors down an old copper mine in the hills. Somebody's been paying kobolds to dig it out again, and two floors down they broke into the catacombs of a buried abbey. The dead have been up ever since. | Thornwick Grove | Set out | Levels 26-37, your level · 12 floors · cleared 1× · drops Heartwood (you have 8) | An old grove north of the Briarwood that's grown wrong. The trees have started moving, and the deer don't run any more. Something sick sits at the heart of it. | The UnderwaysNEXT | Set out | Levels 34-44, above you: you're 5 levels under it ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Set out (The Goblin Warren, 2 jobs here) [3] Set out (The Briarwood) [4] Set out (Greyvein Mine) [5] Set out (Thornwick Grove) [6] Set out (The Underways, Next)
+
+>>> more
+Call 30 of 90, run 1 of 90, about 2.0 hours played
+... · 15 floors · not cleared yet · drops Contraband | Smugglers' tunnels and old drains under the river road, where the Patron's money changes hands. There's more coin lying about down here than anywhere else, so it's the place to go when you need gold. | LATER | Cinderdeep | Clear The Underways first | Levels 42-54 · 21 floors · drops Cinderstone | The Ashen Bastion | Clear Cinderdeep first | Levels 52-62 · 21 floors · drops Steel | Sallow Fen | Clear The Ashen Bastion first | Levels 59-72 · 28 floors · drops Peat | Galecrown Spire | Clear Sallow Fen first | Levels 70-80 · 28 floors · drops Stormglass | Frostfang Pass | Clear Galecrown Spire first | Levels 77-87 · 36 floors · drops Rime | The Deepvault | Clear Frostfang Pass first | Levels 85-95 · 40 floors · drops Relics | The Hollow Gate | Clear The Deepvault first | Levels 92-100 · 40 floors · drops Void Shards
+(The panel looks the same as last turn.)
+BUTTONS: [1] Leave Esc [2] Set out (The Goblin Warren, 2 jobs here) [3] Set out (The Briarwood) [4] Set out (Greyvein Mine) [5] Set out (Thornwick Grove) [6] Set out (The Underways, Next)
+
+>>> annoyed 1 job board lists Cinderdeep as underway but it's locked behind the 15 floor Underways, which is 5 levels above me, the board never said; key Escape; go The Showground; look
+Call 31 of 90, run 1 of 90, about 2.0 hours played
+Noted.
+The Showground | 1026 gold | Leave Esc | Ambrose Pike's travelling show. He puts on what you did in the dungeons, only bigger, with you in it. You get whatever the crowd throws in. | Acts | Short versions | 32 | Goblin Chief | New | 34 | Bandit Captain | New | 36 | Hollow Abbot | New | 38 | Heartrot | New | Clear The Underways | Clear Cinderdeep | Clear The Ashen Bastion | Clear Sallow Fen | Clear Galecrown Spire | Clear Frostfang Pass | Clear The Deepvault | Clear The Hollow Gate | The Heart of the Grove | Step into the ring | "Mind your feet at the back there. It's got into the floorboards." | From Thornwick Grove · level 38, 9 levels above you | It's fed by something. Four somethings. | Pays 32 Heartwood and 240 gold. That's double, for the first win. A quarter more if nothing marked on the floor catches you. | You fight every act by hand: no Auto, no potions, no scrolls. You start with full Health and mana, and losing costs nothing. A purse fills back up over the next 30 floors you clear in any dungeon.
+BUTTONS: [1] Leave Esc [2] Acts* [3] Short versions [4] 32 Goblin Chief New [5] 34 Bandit Captain New [6] 36 Hollow Abbot New [7] 38 Heartrot New* (greyed: Clear The Underways) (greyed: Clear Cinderdeep) (greyed: Clear The Ashen Bastion) (greyed: Clear Sallow Fen) (greyed: Clear Galecrown Spire) (greyed: Clear Frostfang Pass) (greyed: Clear The Deepvault) (greyed: Clear The Hollow Gate) [8] Step into the ring
+
+>>> excited 2 a circus that restages the bosses I've beaten, with a bonus for not getting hit by floor markings; press 32 Goblin Chief; look
+Call 32 of 90, run 1 of 90, about 2.0 hours played
+Noted.
+The Showground | 1026 gold | Leave Esc | Ambrose Pike's travelling show. He puts on what you did in the dungeons, only bigger, with you in it. You get whatever the crowd throws in. | Acts | Short versions | 32 | Goblin Chief | New | 34 | Bandit Captain | New | 36 | Hollow Abbot | New | 38 | Heartrot | New | Clear The Underways | Clear Cinderdeep | Clear The Ashen Bastion | Clear Sallow Fen | Clear Galecrown Spire | Clear Frostfang Pass | Clear The Deepvault | Clear The Hollow Gate | The Goblin Chief, Twelve Feet Tall | Step into the ring | "Twelve feet if he's an inch! And a club like a church door." | From The Goblin Warren · level 32, 3 levels above you | He's all club. Watch which way he's facing when it goes up. | Pays 30 Scrap and 60 gold. That's double, for the first win. A quarter more if nothing marked on the floor catches you. | You fight every act by hand: no Auto, no potions, no scrolls. You start with full Health and mana, and losing costs nothing. A purse fills back up over the next 30 floors you clear in any dungeon.
+BUTTONS: [1] Leave Esc [2] Acts* [3] Short versions [4] 32 Goblin Chief New* [5] 34 Bandit Captain New [6] 36 Hollow Abbot New [7] 38 Heartrot New (greyed: Clear The Underways) (greyed: Clear Cinderdeep) (greyed: Clear The Ashen Bastion) (greyed: Clear Sallow Fen) (greyed: Clear Galecrown Spire) (greyed: Clear Frostfang Pass) (greyed: Clear The Deepvault) (greyed: Clear The Hollow Gate) [8] Step into the ring
+
+>>> press Step into the ring; look; map
+Call 33 of 90, run 2 of 90, about 2.0 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Goblin Chief, Twelve Feet Tall | Level 32 | 414 / 414 | He's all club. Watch which way he's facing when it goes up.
+Over their head: "Walking up to you"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  B  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  .  .  .  .  .  .  .
+8  .  .  .  .  @  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,8. B Goblin Chief at 5,3.
+You: 85/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: The Goblin Chief, Twelve Feet Tall. / "Twelve feet if he's an inch! And a club like a church door."
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use War Cry; use Magic Missile at 5,3; map
+Call 34 of 90, run 2 of 90, about 2.0 hours played
+No enemies in earshot.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Goblin Chief, Twelve Feet Tall | Level 32 | 414 / 414 | He's all club. Watch which way he's facing when it goes up.
+Over their head: "Walking up to you"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  B  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  .  .  .  .  .  .  .
+8  .  .  .  .  @  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,8. B Goblin Chief at 5,3.
+You: 85/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: No enemies in earshot.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Magic Missile at 5,3; map
+Call 35 of 90, run 2 of 90, about 2.0 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Goblin Chief, Twelve Feet Tall | Level 32 | 408 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Big swing in 3"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  B  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  .  .  .  .  .  .  .
+8  .  .  .  .  @  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,8. B Goblin Chief at 6,4.
+You: 85/85 Health, 23/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Goblin Chief for 6.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> excited 2 a real boss fight with a wind-up countdown and a guard stance, I want to learn his tell; use rest; map
+Call 36 of 90, run 2 of 90, about 2.0 hours played
+Noted.
+No "rest" on your bar.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Goblin Chief, Twelve Feet Tall | Level 32 | 408 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Big swing in 3"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  B  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  .  .  .  .  .  .  .
+8  .  .  .  .  @  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,8. B Goblin Chief at 6,4.
+You: 85/85 Health, 23/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> rest; map
+Call 37 of 90, run 2 of 90, about 2.0 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Goblin Chief, Twelve Feet Tall | Level 32 | 408 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Big swing in 2"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  B  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  .  .  .  .  .  .  .
+8  .  .  .  .  @  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,8. B Goblin Chief at 7,5.
+You: 85/85 Health, 23/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> rest; map
+Call 38 of 90, run 2 of 90, about 2.0 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Goblin Chief, Twelve Feet Tall | Level 32 | 408 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Big swing next"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  B  .  .
+7  .  .  .  .  .  .  .  .  .
+8  .  .  .  .  @  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,8. B Goblin Chief at 7,6.
+You: 85/85 Health, 23/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> rest; map
+Call 39 of 90, run 2 of 90, about 2.0 hours played
+You see the floor light up under you, and stop to look.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 408 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Swinging the club"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  . 1.  .  B  .  .
+7  .  .  .  . 1. 1.  .  .  .
+8  .  .  .  . 1@ 1. 1.  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,8. B Goblin Chief at 7,6.
+Marked floor: 1 is red and goes off after your next action, 2 and up are amber and that many actions away. YOU'RE STANDING ON SOME.
+You: 85/85 Health, 23/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: The Goblin Chief heaves the club up over his head.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> excited 3 the floor lights up with a red cone I can walk out of, this is the best thing I've seen in the game; step left; map
+Call 40 of 90, run 2 of 90, about 2.0 hours played
+Noted.
+They're off balance.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 408 / 414 | Off balance: everything you do counts for 175%
+Over their head: "Off balance"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  B  .  .
+7  .  .  .  .  .  .  .  .  .
+8  .  .  .  @  .  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 4,8. B Goblin Chief at 7,6.
+You: 85/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: A cheer goes up. / The club goes past you and takes him with it.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Magic Missile at 7,6; map
+Call 41 of 90, run 2 of 90, about 2.0 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Goblin Chief, Twelve Feet Tall | Level 32 | 385 / 414 | Off balance: everything you do counts for 175%
+Over their head: "Off balance"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  B  .  .
+7  .  .  .  .  .  .  .  .  .
+8  .  .  .  @  .  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 4,8. B Goblin Chief at 7,6.
+You: 85/85 Health, 23/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Goblin Chief for 23.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Magic Missile at 7,6; map
+Call 42 of 90, run 2 of 90, about 2.0 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Goblin Chief, Twelve Feet Tall | Level 32 | 360 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Big swing in 3"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  .  .  .  B  .  .  .
+8  .  .  .  @  .  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 4,8. B Goblin Chief at 6,7.
+You: 85/85 Health, 20/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Goblin Chief for 25.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> rest; rest; rest; map
+Call 43 of 90, run 2 of 90, about 2.0 hours played
+You see the floor light up under you, and stop to look.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 360 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Swinging the club"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  . 1. 1.  .  .  .  .  .
+7  .  . 1. 1.  .  .  .  .  .
+8  .  . 1. 1@  B  .  .  .  .
+9  .  . 1. 1.  .  .  .  .  .
+@ you at 4,8. B Goblin Chief at 5,8.
+Marked floor: 1 is red and goes off after your next action, 2 and up are amber and that many actions away. YOU'RE STANDING ON SOME.
+You: 85/85 Health, 20/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: The Goblin Chief heaves the club up over his head.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step up-right; use Magic Missile at 5,8; use Payback; map
+Call 44 of 90, run 2 of 90, about 2.0 hours played
+They're off balance.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 360 / 414 | Off balance: everything you do counts for 175%
+Over their head: "Off balance"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  .  .  @  .  .  .  .
+8  .  .  .  .  B  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,7. B Goblin Chief at 5,8.
+You: 85/85 Health, 23/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: "Did you see that?" / The club goes past you and takes him with it.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Payback at 5,8; use Magic Missile at 5,8; step down; map
+Call 45 of 90, run 2 of 90, about 2.0 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Goblin Chief, Twelve Feet Tall | Level 32 | 284 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Big swing in 2"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  .  .  @  .  .  .  .
+8  .  .  .  .  B  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,7. B Goblin Chief at 5,8.
+You: 55/85 Health, 21/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Goblin Chief for 47. / You hit the Goblin Chief for 23. / The Goblin Chief hits you for 16. / You hit the Goblin Chief for 6. / The Goblin Chief hits you for 14.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use War Cry; use Mend; map
+Call 46 of 90, run 2 of 90, about 2.0 hours played
+You see the floor light up under you, and stop to look.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 284 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Swinging the club"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  . 1. 1. 1. 1. 1.  .  .
+7  .  . 1. 1. 1@ 1. 1.  .  .
+8  .  .  .  .  B  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,7. B Goblin Chief at 5,8.
+Marked floor: 1 is red and goes off after your next action, 2 and up are amber and that many actions away. YOU'RE STANDING ON SOME.
+You: 55/85 Health, 17/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready in 10, 4 mana), Catch Breath (ready, 0 mana).
+Log: War Cry! / The Goblin Chief heaves the club up over his head.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step down-left; use Payback at 5,8; use Magic Missile at 5,8; map
+Call 47 of 90, run 2 of 90, about 2.0 hours played
+They're off balance.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 284 / 414 | Off balance: everything you do counts for 175%
+Over their head: "Off balance"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  .  .  .  .  .  .  .
+8  .  .  .  @  B  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 4,8. B Goblin Chief at 5,8.
+You: 58/85 Health, 20/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready in 9, 4 mana), Catch Breath (ready, 0 mana).
+Log: "Did you see that?" / The club goes past you and takes him with it.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Payback at 5,8; use Magic Missile at 5,8; step right; map
+Call 48 of 90, run 2 of 90, about 2.0 hours played
+You see the floor light up under you, and stop to look.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 195 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Straight down"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  r  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  r  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  . 1. 1. 1.  .  .  .
+8  .  .  . 1@  B 1.  .  .  .
+9  .  .  . 1. 1. 1.  .  .  .
+@ you at 4,8. B Goblin Chief at 5,8. r Rat at 8,3, 100% Health. r Rat at 2,2, 100% Health.
+Marked floor: 1 is red and goes off after your next action, 2 and up are amber and that many actions away. YOU'RE STANDING ON SOME.
+You: 47/85 Health, 16/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready in 6, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Goblin Chief for 60. / You hit the Goblin Chief for 23. / "Boys!" Two rats come in under the fence. / He gets a second grip on the club. Now it can come down two ways. / The Goblin Chief hits you for 11. / You hit the Goblin Chief for 6. / The Goblin Chief takes the club in both hands and lifts it straight up.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> excited 2 he changed mid fight, got a second grip on the club and called rats in; step left; map
+Call 49 of 90, run 2 of 90, about 2.0 hours played
+Noted.
+They're off balance.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 195 / 414 | Off balance: everything you do counts for 175%
+Over their head: "Off balance"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  r  .  .  .  .  .  .
+4  .  .  .  .  .  .  r  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  .  .  .  .  .  .  .
+8  .  .  @  .  B  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 3,8. B Goblin Chief at 5,8. r Rat at 7,4, 100% Health. r Rat at 3,3, 100% Health.
+You: 50/85 Health, 19/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready in 5, 4 mana), Catch Breath (ready, 0 mana).
+Log: They stamp their feet. / The club goes into the ground up to the handle, and it won't come out.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step right; use Payback at 5,8; use Magic Missile at 5,8; step left; map
+Call 50 of 90, run 2 of 90, about 2.0 hours played
+You see the floor light up under you, and stop to look.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 140 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Swinging the club"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  . 1. 1r  .  .  .  .  .
+7  .  . 1. 1r  .  .  .  .  .
+8  .  . 1. 1@  B  .  .  .  .
+9  .  . 1. 1.  .  .  .  .  .
+@ you at 4,8. B Goblin Chief at 5,8. r Rat at 4,7, 100% Health. r Rat at 4,6, 100% Health.
+Marked floor: 1 is red and goes off after your next action, 2 and up are amber and that many actions away. YOU'RE STANDING ON SOME.
+You: 37/85 Health, 15/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready in 1, 3 mana), War Cry (ready in 2, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Goblin Chief for 49. / The Goblin Chief hits you for 13. / You hit the Goblin Chief for 6. / The Goblin Chief heaves the club up over his head.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step up-right; use Mend; map
+Call 51 of 90, run 2 of 90, about 2.0 hours played
+They're off balance.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 140 / 414 | Off balance: everything you do counts for 175%
+Over their head: "Off balance"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  r  .  .  .  .  .
+7  .  .  .  r  @  .  .  .  .
+8  .  .  .  .  B  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,7. B Goblin Chief at 5,8. r Rat at 4,7, 100% Health. r Rat at 4,6, 100% Health.
+You: 31/85 Health, 22/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready in 1, 4 mana), Catch Breath (ready, 0 mana).
+Log: A cheer goes up. / The club goes past you and takes him with it. / The Rat hits you for 5. / The Rat hits you for 4.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Payback at 5,8
+Call 52 of 90, run 2 of 90, about 2.0 hours played
+The Goblin Chief, Twelve Feet Tall | Level 32 | 77 / 414 | Off balance: everything you do counts for 175%
+Over their head: "Off balance"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  r  .  .  .  .  .
+7  .  .  .  r  @  .  .  .  .
+8  .  .  .  .  B  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,7. B Goblin Chief at 5,8. r Rat at 4,7, 100% Health. r Rat at 4,6, 100% Health.
+You: 24/85 Health, 23/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready in 2, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Goblin Chief for 63. / The Rat hits you for 3. / The Rat hits you for 4.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Magic Missile at 5,8; use Mend; map
+Call 53 of 90, run 2 of 90, about 2.0 hours played
+You see the floor light up under you, and stop to look.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 54 / 414 | On guard: only 40% of what you do gets through
+Over their head: "Straight down"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  r  .  .  .  .  .
+7  .  .  . 1r 1@ 1.  .  .  .
+8  .  .  . 1.  B 1.  .  .  .
+9  .  .  . 1. 1. 1.  .  .  .
+@ you at 5,7. B Goblin Chief at 5,8. r Rat at 4,7, 100% Health. r Rat at 4,6, 100% Health.
+Marked floor: 1 is red and goes off after your next action, 2 and up are amber and that many actions away. YOU'RE STANDING ON SOME.
+You: 18/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Goblin Chief for 23. / The Goblin Chief hits you for 11. / The Rat hits you for 3. / The Rat hits you for 5. / Mend. / The Goblin Chief takes the club in both hands and lifts it straight up. / The Rat hits you for 5. / The Rat hits you for 5.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step up; map
+Call 54 of 90, run 2 of 90, about 2.0 hours played
+They're off balance.
+The Goblin Chief, Twelve Feet Tall | Level 32 | 54 / 414 | Off balance: everything you do counts for 175%
+Over their head: "Off balance"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  .  .  .  .  .  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  .  .  .  .  .
+6  .  .  .  r  @  .  .  .  .
+7  .  .  .  r  .  .  .  .  .
+8  .  .  .  .  B  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,6. B Goblin Chief at 5,8. r Rat at 4,7, 100% Health. r Rat at 4,6, 100% Health.
+You: 11/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: A cheer goes up. / The club goes into the ground up to the handle, and it won't come out. / The Rat hits you for 5. / The Rat hits you for 5.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> excited 3 eleven health, he's stuck with 54 left and two rats chewing me, one Payback for it; step down; use Payback at 5,8; map
+Call 55 of 90, run 1 of 90, about 2.1 hours played
+Noted.
+You won | Leave the ring | Go again | The crowd threw in 38 Scrap and 75 gold. | Double for the first win, a quarter more because nothing marked caught you. | 28 turns, 6 cheers · Lowest Health: 4 of 85
+BUTTONS: [1] Leave the ring [2] Go again
+
+>>> excited 3 won with 4 health after he got his club stuck, that fight is the best thing in the game so far and I want the next act; press Leave the ring; go The Showground; press 34 Bandit Captain; press Step into the ring; map
+Call 56 of 90, run 1 of 90, about 2.1 hours played
+Noted.
+A panel is open. Close it first (key Escape).
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Showground | 1101 gold | Leave Esc | Ambrose Pike's travelling show. He puts on what you did in the dungeons, only bigger, with you in it. You get whatever the crowd throws in. | Acts | Short versions | 32 | Goblin Chief | Purse 0% | 34 | Bandit Captain | New | 36 | Hollow Abbot | New | 38 | Heartrot | New | Clear The Underways | Clear Cinderdeep | Clear The Ashen Bastion | Clear Sallow Fen | Clear Galecrown Spire | Clear Frostfang Pass | Clear The Deepvault | Clear The Hollow Gate | The Goblin Chief, Twelve Feet Tall | Step into the ring | Tall story | "Twelve feet if he's an inch! And a club like a church door." | From The Goblin Warren · level 32, 3 levels above you · won 1 time | He's all club. Watch which way he's facing when it goes up. | Pays 4 Scrap and 8 gold, with the purse 0% full. A quarter more if nothing marked on the floor catches you. | Once you're level 37, he'll tell it as a tall story: just the second half, the hard bit, above your level, for double. | You fight every act by hand: no Auto, no potions, no scrolls. You start with full Health and mana, and losing costs nothing. A purse fills back up over the next 30 floors you clear in any dungeon.
+BUTTONS: [1] Leave Esc [2] Acts* [3] Short versions [4] 32 Goblin Chief Purse 0%* [5] 34 Bandit Captain New [6] 36 Hollow Abbot New [7] 38 Heartrot New (greyed: Clear The Underways) (greyed: Clear Cinderdeep) (greyed: Clear The Ashen Bastion) (greyed: Clear Sallow Fen) (greyed: Clear Galecrown Spire) (greyed: Clear Frostfang Pass) (greyed: Clear The Deepvault) (greyed: Clear The Hollow Gate) [8] Step into the ring (greyed: Tall story)
+
+>>> press 34 Bandit Captain; press Step into the ring; map
+Call 57 of 90, run 2 of 90, about 2.1 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 264 / 264 | You won't dodge that arrow. Mind the wagons.
+Over their head: "Throwing things at you"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  B  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  .  .  #  .  .
+8  .  .  .  .  .  .  .  .  .
+9  .  .  .  .  @  .  .  .  .
+@ you at 5,9. B Bandit Captain at 5,1. # something solid.
+You: 85/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: The Bandit Captain's Last Arrow. / "One arrow left in the quiver, ladies and gentlemen, and he has never once missed with it."
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> excited 2 second act, a sniper and wagons to hide behind; rest; rest; map
+Call 58 of 90, run 2 of 90, about 2.1 hours played
+Noted.
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 264 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Last arrow in 2"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  B  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  .  .  #  .  .
+8  .  .  .  .  .  .  .  .  .
+9  .  .  .  .  @  .  .  .  .
+@ you at 5,9. B Bandit Captain at 6,2. # something solid.
+You: 85/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step up; step up; map
+Call 59 of 90, run 2 of 90, about 2.1 hours played
+You see the floor light up under you, and stop to look.
+The Bandit Captain's Last Arrow | Level 34 | 264 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Taking aim"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  B  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  .  .  #  .  .
+8  .  .  .  .  @  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,8. B Bandit Captain at 6,2. # something solid.
+A line of aim follows you and goes off in 2 actions. Nothing's in the way of it.
+You: 85/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: The Bandit Captain takes out his last arrow and draws it back.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step up; map
+Call 60 of 90, run 2 of 90, about 2.1 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 264 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Taking aim"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  B  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  @  .  #  .  .
+8  .  .  .  .  .  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,7. B Bandit Captain at 6,2. # something solid.
+A line of aim follows you, but something solid is in the way of it.
+You: 85/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> rest; map
+Call 61 of 90, run 2 of 90, about 2.1 hours played
+They're off balance.
+The Bandit Captain's Last Arrow | Level 34 | 264 / 264 | Off balance: everything you do counts for 175%
+Over their head: "Getting his arrow back"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  B  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  @  .  #  .  .
+8  .  .  .  .  .  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,7. B Bandit Captain at 6,3. # something solid.
+You: 85/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: Somebody whistles. / The arrow sticks in the wagon. He has to come and get it. / The roar nearly takes the tent down.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> excited 3 the last arrow stuck in the wagon and he has to walk over and fetch it, brilliant; use Magic Missile at 6,3
+Call 62 of 90, run 2 of 90, about 2.1 hours played
+Noted.
+You can't reach anything with Magic Missile from here: something solid's in the way.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 264 / 264 | Off balance: everything you do counts for 175%
+Over their head: "Getting his arrow back"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  B  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  @  .  #  .  .
+8  .  .  .  .  .  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,7. B Bandit Captain at 6,3. # something solid.
+You: 85/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Magic Missile at 6,3; map
+Call 63 of 90, run 2 of 90, about 2.1 hours played
+You can't reach anything with Magic Missile from here: something solid's in the way.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 264 / 264 | Off balance: everything you do counts for 175%
+Over their head: "Getting his arrow back"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  B  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  @  .  #  .  .
+8  .  .  .  .  .  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 5,7. B Bandit Captain at 6,3. # something solid.
+You: 85/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step up-right; use Magic Missile at 6,3; step up; map
+Call 64 of 90, run 2 of 90, about 2.1 hours played
+There's nothing to hit at 6,3.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 264 / 264 | Off balance: everything you do counts for 175%
+Over their head: "Getting his arrow back"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  B  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  @  .  .  .
+7  .  .  #  .  .  .  #  .  .
+8  .  .  .  .  .  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 6,6. B Bandit Captain at 6,4. # something solid.
+You: 85/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Magic Missile at 6,4; step up; map
+Call 65 of 90, run 2 of 90, about 2.1 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 236 / 264 | Off balance: everything you do counts for 175%
+Over their head: "Getting his arrow back"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  B  .  .  .
+5  .  .  .  .  #  @  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  .  .  #  .  .
+8  .  .  .  .  .  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 6,5. B Bandit Captain at 6,4. # something solid.
+You: 85/85 Health, 23/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Bandit Captain for 28. / He's got a boot up on the wagon, pulling at it.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Payback at 6,4; use Magic Missile at 6,4; map
+Call 66 of 90, run 2 of 90, about 2.1 hours played
+There's nothing to hit at 6,4.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 190 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Getting his arrow back"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  @  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  .  .  #  .  B
+8  .  .  .  .  .  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 6,5. B Bandit Captain at 9,7. # something solid.
+You: 85/85 Health, 20/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready in 2, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Bandit Captain for 46. / The Bandit Captain jumps clear.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> rest; rest; rest; map
+Call 67 of 90, run 2 of 90, about 2.1 hours played
+You see the floor light up under you, and stop to look.
+The Bandit Captain's Last Arrow | Level 34 | 190 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Taking aim"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  @  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  .  .  #  .  B
+8  .  .  .  .  .  .  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 6,5. B Bandit Captain at 9,7. # something solid.
+A line of aim follows you and goes off in 2 actions. Nothing's in the way of it.
+You: 72/85 Health, 22/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: The Bandit Captain pelts you for 13. / The Bandit Captain takes out his last arrow and draws it back.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step down; step down; map
+Call 68 of 90, run 2 of 90, about 2.1 hours played
+They're off balance.
+The Bandit Captain's Last Arrow | Level 34 | 190 / 264 | Off balance: everything you do counts for 175%
+Over their head: "Getting his arrow back"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  .  @  #  .  .
+8  .  .  .  .  .  .  .  B  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 6,7. B Bandit Captain at 8,8. # something solid.
+You: 82/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: Somebody whistles. / The arrow sticks in the wagon. He has to come and get it. / Somebody throws a hat.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step down-right; use Payback at 8,8; use Magic Missile at 8,8; map
+Call 69 of 90, run 2 of 90, about 2.1 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 113 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Last arrow in 3"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  w
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  .  .  #  .  .
+8  .  .  .  .  .  .  @  B  .
+9  .  .  w  .  .  .  .  .  .
+@ you at 7,8. B Bandit Captain at 8,8. w Wolf at 9,2, 100% Health. w Wolf at 3,9, 100% Health. # something solid.
+You: 69/85 Health, 22/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready in 1, 3 mana), War Cry (ready, 4 mana), Catch Breath (ready, 0 mana).
+Log: He's got a boot up on the wagon, pulling at it. / You hit the Bandit Captain for 49. / You hit the Bandit Captain for 28. / He whistles, and two wolves come over the fence. / The Bandit Captain hits you for 13.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> excited 2 he whistles up wolves halfway through, keeps the fight fresh; use War Cry; use Payback at 8,8; use Magic Missile at 8,8; map
+Call 70 of 90, run 2 of 90, about 2.1 hours played
+Noted.
+Nobody's next to you that way.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 113 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Last arrow in 3"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  w  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  B
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  .  .  #  .  .
+8  .  .  .  w  .  .  @  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 7,8. B Bandit Captain at 9,5. w Wolf at 8,3, 100% Health. w Wolf at 4,8, 100% Health. # something solid.
+You: 69/85 Health, 18/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready in 10, 4 mana), Catch Breath (ready, 0 mana).
+Log: War Cry! / The Bandit Captain jumps clear. / Nobody's next to you that way.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Magic Missile at 9,5; step left; map
+Call 71 of 90, run 2 of 90, about 2.1 hours played
+You see the floor light up under you, and stop to look.
+The Bandit Captain's Last Arrow | Level 34 | 102 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Taking aim"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  w  .  .
+5  .  .  .  .  #  .  .  .  B
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  .  .  #  .  .
+8  .  .  .  .  w  .  @  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 7,8. B Bandit Captain at 9,5. w Wolf at 7,4, 100% Health. w Wolf at 5,8, 100% Health. # something solid.
+A line of aim follows you and goes off in 2 actions. Nothing's in the way of it.
+You: 69/85 Health, 15/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready in 9, 4 mana), Catch Breath (ready, 0 mana).
+Log: Critical! You hit the Bandit Captain for 11. / The Bandit Captain takes out his last arrow and draws it back.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step left; map
+Call 72 of 90, run 2 of 90, about 2.1 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 102 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Taking aim"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  w  .  .  B
+6  .  .  .  .  .  .  .  .  .
+7  .  .  #  .  .  .  #  .  .
+8  .  .  .  .  w  @  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 6,8. B Bandit Captain at 9,5. w Wolf at 6,5, 100% Health. w Wolf at 5,8, 100% Health. # something solid.
+A line of aim follows you, but something solid is in the way of it.
+You: 65/85 Health, 17/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready in 8, 4 mana), Catch Breath (ready, 0 mana).
+Log: The Wolf hits you for 4.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> rest; map
+Call 73 of 90, run 2 of 90, about 2.1 hours played
+They're off balance.
+The Bandit Captain's Last Arrow | Level 34 | 102 / 264 | Off balance: everything you do counts for 175%
+Over their head: "Getting his arrow back"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  w  .  B  .
+7  .  .  #  .  .  .  #  .  .
+8  .  .  .  .  w  @  .  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 6,8. B Bandit Captain at 8,6. w Wolf at 6,6, 100% Health. w Wolf at 5,8, 100% Health. # something solid.
+You: 71/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready in 7, 4 mana), Catch Breath (ready, 0 mana).
+Log: Somebody whistles. / The arrow sticks in the wagon. He has to come and get it. / Somebody throws a hat. / The Wolf hits you for 4.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> step right; step up-right; use Payback at 8,6; map
+Call 74 of 90, run 2 of 90, about 2.1 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 35 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Last arrow in 3"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  w  B  .
+7  .  .  #  .  .  .  #  @  .
+8  .  .  .  .  .  .  w  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 8,7. B Bandit Captain at 8,6. w Wolf at 7,6, 100% Health. w Wolf at 7,8, 100% Health. # something solid.
+You: 57/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready in 2, 3 mana), War Cry (ready in 4, 4 mana), Catch Breath (ready, 0 mana).
+Log: He's got a boot up on the wagon, pulling at it. / You hit the Bandit Captain for 67. / The Bandit Captain hits you for 7. / The Wolf hits you for 4. / The Wolf hits you for 3.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Magic Missile at 8,6; step up; use Payback at 8,6; map
+Call 75 of 90, run 2 of 90, about 2.1 hours played
+You see the floor light up under you, and stop to look.
+The Bandit Captain's Last Arrow | Level 34 | 24 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Taking aim"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  w  B  .
+7  .  .  #  .  .  .  #  @  .
+8  .  .  .  .  .  .  w  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 8,7. B Bandit Captain at 8,6. w Wolf at 7,6, 100% Health. w Wolf at 7,8, 100% Health. # something solid.
+A line of aim follows you and goes off in 2 actions. Nothing's in the way of it.
+You: 36/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready in 2, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Bandit Captain for 5. / The Bandit Captain hits you for 9. / The Wolf hits you for 3. / The Wolf hits you for 3. / You hit the Bandit Captain for 6. / The Bandit Captain takes out his last arrow and draws it back. / The Wolf hits you for 3. / The Wolf hits you for 3.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> use Payback at 8,6; map
+Call 76 of 90, run 2 of 90, about 2.1 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Bandit Captain's Last Arrow | Level 34 | 5 / 264 | On guard: only 40% of what you do gets through
+Over their head: "Taking aim"
+    1  2  3  4  5  6  7  8  9
+1  .  .  .  .  .  .  .  .  .
+2  .  .  .  .  .  .  .  .  .
+3  .  .  #  .  .  .  #  .  .
+4  .  .  .  .  .  .  .  .  .
+5  .  .  .  .  #  .  .  .  .
+6  .  .  .  .  .  .  w  B  .
+7  .  .  #  .  .  .  #  @  .
+8  .  .  .  .  .  .  w  .  .
+9  .  .  .  .  .  .  .  .  .
+@ you at 8,7. B Bandit Captain at 8,6. w Wolf at 7,6, 100% Health. w Wolf at 7,8, 100% Health. # something solid.
+A line of aim follows you and goes off in 1 action. Nothing's in the way of it.
+You: 30/85 Health, 26/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready in 2, 3 mana), War Cry (ready in 1, 4 mana), Catch Breath (ready, 0 mana).
+Log: You hit the Bandit Captain for 19. / The Wolf hits you for 3. / The Wolf hits you for 3.
+Actions: step <up, down, left, right, up-left...> (into something hits it) ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; leave
+
+>>> excited 3 five health left on him, arrow one action from my face; use Magic Missile at 8,6; map
+Call 77 of 90, run 1 of 90, about 2.1 hours played
+Noted.
+You won | Leave the ring | Go again | The crowd threw in 45 Timber and 125 gold. | Double for the first win, a quarter more because nothing marked caught you. | 26 turns, 6 cheers · Lowest Health: 30 of 85
+BUTTONS: [1] Leave the ring [2] Go again
+
+>>> say The Showground is the best thing here, I would happily have done this an hour ago, the tells and the wagons are lovely; press Leave the ring; go Trader; more
+Call 78 of 90, run 1 of 90, about 2.1 hours played
+Noted.
+A panel is open. Close it first (key Escape).
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Showground | 1226 gold | Leave Esc | Ambrose Pike's travelling show. He puts on what you did in the dungeons, only bigger, with you in it. You get whatever the crowd throws in. | Acts | Short versions | 32 | Goblin Chief | Purse 0% | 34 | Bandit Captain | Purse 0% | 36 | Hollow Abbot | New | 38 | Heartrot | New | Clear The Underways | Clear Cinderdeep | Clear The Ashen Bastion | Clear Sallow Fen | Clear Galecrown Spire | Clear Frostfang Pass | Clear The Deepvault | Clear The Hollow Gate | The Bandit Captain's Last Arrow | Step into the ring | Tall story | "One arrow left in the quiver, ladies and gentlemen, and he has never once missed with it." | From The Briarwood · level 34, 5 levels above you · won 1 time | You won't dodge that arrow. Mind the wagons. | Pays 5 Timber and 13 gold, with the purse 0% full. A quarter more if nothing marked on the floor catches you. | Once you're level 39, he'll tell it as a tall story: just the second half, the hard bit, above your level, for double. | You fight every act by hand: no Auto, no potions, no scrolls. You start with full Health and mana, and losing costs nothing. A purse fills back up over the next 30 floors you clear in any dungeon.
+BUTTONS: [1] Leave Esc [2] Acts* [3] Short versions [4] 32 Goblin Chief Purse 0% [5] 34 Bandit Captain Purse 0%* [6] 36 Hollow Abbot New [7] 38 Heartrot New (greyed: Clear The Underways) (greyed: Clear Cinderdeep) (greyed: Clear The Ashen Bastion) (greyed: Clear Sallow Fen) (greyed: Clear Galecrown Spire) (greyed: Clear Frostfang Pass) (greyed: Clear The Deepvault) (greyed: Clear The Hollow Gate) [8] Step into the ring (greyed: Tall story)
+
+>>> key Escape; go Trader; more
+Call 79 of 90, run 1 of 90, about 2.1 hours played
+That was all of it.
+The Trader | 1226 gold | Leave Esc | Sabine, and everything that fits on one cart. | On the cart | Crates | 3,500 gold · here for 4 trips home | "This one fell off the back of a tomb." | Featherstep Boots unique · item level 37 | When you dodge, your next hit is a critical one | When you dodge an attack up close, hit back for 7 | +9% dodge | +4 Health | Light as a dance step, and just as rude. | vs. equipped: -5 Health +6% dodge -12% gold found -17% magic find | Buy · 3,500g | Hold it for me | Equipped in your boots slot | Mudlark Waders unique · item level 28 | +13% gold found | +17% chance of magic or better gear | +9 Health | +2% dodge | They leak, but somehow only coins ever get in. | Holding it is free, and she'll keep it until you decide.
+BUTTONS: [1] Leave Esc [2] On the cart* [3] Crates (greyed: Buy · 3,500g) [4] Hold it for me
+
+>>> annoyed 1 Trader wants 3500 gold for boots and I've got 1226; key Escape; enter Underways; fight; key Enter; fight; key Enter; fight
+Call 80 of 90, run 2 of 90, about 2.1 hours played
+Noted.
+Floor explored, 18 kills, 2 Mana Potions drunk. You stand on the stairs (key Enter uses it).
+Floor explored, 16 kills, 1 Health Potion drunk. You stand on the stairs (key Enter uses it). Gear found: Bow of Vigor, Harvest Mace.
+Floor explored, 12 kills. You stand on the stairs (key Enter uses it).
+Health 55 / 85 | Mana 4 / 26 | The Underways · floor 3 / 15 | Menu O
+No enemies in sight.
+Log: You hit the Cutpurse for 36. / The Cutpurse dies. (+6 XP) / Catch Breath. / You pick up 4 gold. / Stairs down. Press Enter to take them.
+Objectives: Objectives ▾ J | Undiscovered
+BUTTONS: [1] Menu O [2] F Auto [3] On* [4] Careful [5] 1 Mend 4 mp [6] 2 Magic Missile 3 mp [7] 3 Payback 3 mp [8] 4 War Cry 4 mp [9] 5 Catch Breath 0 mp 3 kills [10] H 3 [11] M 0 [12] T 1 [13] B Bag 2 [14] Spc Wait [15] Enter Descend
+
+>>> excited 2 the Underways is 5 levels over me and my maul is chewing through it, three floors with no trouble; key Enter; fight; key Enter; fight; key Enter; fight
+Call 81 of 90, run 2 of 90, about 2.2 hours played
+Noted.
+Floor explored, 12 kills. You stand on the stairs (key Enter uses it).
+Floor explored, 18 kills. You stand on the stairs (key Enter uses it). Gear found: Sturdy Leather Cap, Chain Shirt of the Mind.
+Floor explored, 14 kills. You stand on the stairs (key Enter uses it). Gear found: Sturdy Leather Cap, Amulet of Embers.
+Payback +25% | Health 43 / 85 | Mana 2 / 26 | The Underways · floor 6 / 15 | Menu O
+No enemies in sight.
+Log: War Cry! / You dodge the Bog Leech's attack. / You hit the Bog Leech for 15. / The Bog Leech dies. (+6 XP) / Catch Breath. / Critical! You hit the Cutpurse for 82. / The Cutpurse dies. (+6 XP) / You pick up 5 gold. / You hit the Cutpurse for 16. / The Cutpurse hits you for 9. / You hit the Cutpurse for 18. / The Cutpurse dies. (+6 XP) / A wayside shrine. Press Enter to pray, and pick a blessing for the rest of this run. / Stairs down. Press Enter to take them.
+Objectives: Objectives ▾ J | Undiscovered
+BUTTONS: [1] Menu O [2] F Auto [3] On* [4] Careful [5] 1 Mend 4 mp (dimmed: you can't use it right now) [6] 2 Magic Missile 3 mp (dimmed: you can't use it right now) [7] 3 Payback 3 mp (dimmed: you can't use it right now) [8] 4 War Cry 4 mp (dimmed: you can't use it right now) [9] 5 Catch Breath 0 mp 1 kill [10] H 3 [11] M 0 [12] T 1 [13] B Bag 6 [14] Spc Wait [15] Enter Descend
+
+>>> key Enter; fight; key Enter; fight; key Enter; fight
+Call 82 of 90, run 2 of 90, about 2.2 hours played
+Floor explored, 16 kills, 2 Health Potions drunk. You stand on the stairs (key Enter uses it). Gear found: Staff of Precision, Staff of Vigor, Ring of the Mind.
+Floor explored, 17 kills, 1 Mana Potion drunk. You stand on the stairs (key Enter uses it). Gear found: Staff of Vigor, Maul of Vigor.
+You stop: Health is low (30 of 85), no Health Potions left, enemies in sight. "fight" again carries on.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Payback +125% | Health 30 / 85 | Mana 5 / 26 | The Underways · floor 9 / 15 | Menu O
+Enemies in sight: crossbow, crossbow, crossbow
+Log: You hit the Crossbowman for 13. / The Crossbowman dies. (+10 XP) / Catch Breath. / You pick up 9 gold. / Critical! You hit the Cutpurse for 28. / The Cutpurse dies. (+7 XP) / You pick up 5 gold. / Bilebelly the Crossbowman is here. Stoneskin: shrugs off part of every hit. Giant: has 60% more Health. / Bilebelly the Crossbowman shoots you for 15. / The Crossbowman shoots you for 11. / Mend. / Bilebelly the Crossbowman shoots you for 18. / The Crossbowman shoots you for 13. / You dodge the Crossbowman's arrow.
+Objectives: Objectives ▾ J | Bring the Scattered Coin Purses back to town.
+BUTTONS: [1] Menu O [2] F Auto [3] On* [4] Careful [5] 1 Mend 4 mp [6] 2 Magic Missile 3 mp [7] 3 Payback 3 mp [8] 4 War Cry 4 mp [9] 5 Catch Breath 0 mp 2 kills [10] H 0 [11] M 0 [12] T 2 (dimmed: you can't use it right now) [13] B Bag 11 [14] Spc Wait (greyed: Enter Use)
+
+>>> use War Cry; fight
+Call 83 of 90, run 2 of 90, about 2.2 hours played
+War Cry didn't work.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+The Underways, floor 9
+     10   15   20   25   30
+ 3  ####    ######
+ 4  ....     ....
+ 5  ....     ..B.
+ 6  ....     ..AB
+ 7  #### #####..##   #..#
+ 8       #......######..#
+ 9       #......#....#..#
+10  ########...@#....#..###
+11  .......................
+12  .......................
+13  ##...#####...#####...##
+14  .......................
+15  .......................
+16  ##########..######..###
+17  ##########..######..###
+@ you at 20,10. a Bilebelly the Crossbowman, b Crossbowman. Small letters haven't noticed you, capitals are after you. * something to pick up, > the stairs, blank is somewhere you haven't been.
+In sight: Bilebelly the Crossbowman at 20,6 (100%, shoots), Crossbowman at 21,6 (100%, shoots), Crossbowman at 20,5 (100%, shoots)
+You: 30/85 Health, 5/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (2 kills off, 0 mana).
+Log: No enemies in earshot.
+Actions: walk <x,y> (stops when something comes into view) ; walk on (heads for somewhere new) ; step <direction> ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; fight (plays out the rest of the floor)
+
+>>> say Running out of health potions on floor 9 with three crossbows was a fair scare, using my scroll; key t; key Enter; look
+Call 84 of 90, run 2 of 90, about 2.2 hours played
+Noted.
+The Underways, floor 9
+     10   15   20   25   30
+ 3  ####    ######
+ 4  ....     ....
+ 5  ....     ..B.
+ 6  ....     ..AB
+ 7  #### #####..##   #..#
+ 8       #......######..#
+ 9       #......#....#..#
+10  ########...@#....#..###
+11  .......................
+12  .......................
+13  ##...#####...#####...##
+14  .......................
+15  .......................
+16  ##########..######..###
+17  ##########..######..###
+@ you at 20,10. a Bilebelly the Crossbowman, b Crossbowman. Small letters haven't noticed you, capitals are after you. * something to pick up, > the stairs, blank is somewhere you haven't been.
+In sight: Bilebelly the Crossbowman at 20,6 (100%, shoots), Crossbowman at 21,6 (100%, shoots), Crossbowman at 20,5 (100%, shoots)
+You: 30/85 Health, 5/26 mana. Your bar: Mend (ready, 4 mana), Magic Missile (ready, 3 mana), Payback (ready, 3 mana), War Cry (ready, 4 mana), Catch Breath (2 kills off, 0 mana).
+Log: You can't read the scroll with enemies in sight. Lose them first.
+Actions: walk <x,y> (stops when something comes into view) ; walk on (heads for somewhere new) ; step <direction> ; use <ability> [at x,y] ; shoot [at x,y] ; rest ; fight (plays out the rest of the floor)
+
+>>> step down; step down-left; step left; key t; look
+Call 85 of 90, run 2 of 90, about 2.3 hours played
+You fell | Back to town | A Crossbowman got you | On floor 9 of 15 | Kept 628 experience and 167 of 334 gold | Kept your best find: Harvest Mace | Lost everything else you found | What did the work | Damage Magic Missile 44%, Your weapon 34%, Payback 21% | Healing Mend 81%, Stairs 10%, Potions 9% | Mana Getting hit 71%, Catch Breath 18%, Potions 6%, Stairs 5% | Hits taken by you 100% | Softer hits from War Cry 13% | Hurt most by Sewer Rat 39%, Crossbowman 32%, Cutpurse 24%
+BUTTONS: [1] Back to town
+
+>>> annoyed 2 died on Underways floor 9, scroll refused while crossbows could see me and I lost nearly everything found, should have carried more health potions and left earlier; press Back to town; remember Where I am - Millbrook, level about 29 Warrior Priest Mage with a big maul, died in Underways floor 9 of 15. Next - buy lots of health potions, sell cottage stash, spend talent point, retry Underways which unlocks Cinderdeep and the Pyromancer class, try Hollow Abbot and Heartrot acts at the Showground, hand in job board quests. Learned - Showground boss fights are great, walk off marked floor, hide behind wagons, hit while off balance. Underways crossbows hurt. Tried that failed - scroll with enemies in sight, fleeing on 30 health; look
+Call 86 of 90, run 2 of 90, about 2.3 hours played
+Noted.
+Written in your notebook.
+Millbrook | 1393 gold | Character level 30 | Build B | Menu O | Save slots
+Places: Dungeons, Market, Forge, Job board, Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Wandering Scholar
+Your buildings: Herb Garden (!)
+Bottom of the screen: Next: equip the better gear in your cottage (1 piece, at the gear stand). Then get a Practice dummy from Tobin's workshop, so Auto uses your abilities (Adventuring tab). · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 60 Scrap, 48 Timber, 3 Ore, 8 Heartwood
+BUTTONS: [1] Build B [2] Menu O

@@ -1,0 +1,735 @@
+
+>>> look
+Call 1 of 75, run 0 of 90, about 3.2 hours played
+Millbrook | 2716 gold | Character level 37 | 8 talent points to spend at the Training hall | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board, Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+Empty lots (listed once): Observatory, Graveyard, Chapterhouse, Guild Hall, Kennel, Library, Chapel, Card den, Notice board, Museum, Empty plinth, Town Hall, Tavern, Pet house, The old well
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden (!)
+Bottom of the screen: Next: get a loot bucket from Tobin's workshop, and pick which spare gear to sell by rarity, slot, level or price (Your cottage tab). Then save up for a Sawmill (15 Timber and 6 Ore). Tobin's next few jobs all want its Planks. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 30 Scrap, 16 Timber, 1 Ore, 16 Heartwood
+BUTTONS: [1] Build B [2] Menu O
+
+>>> look; go Training hall; press Ability bar; look
+Call 2 of 75, run 0 of 90, about 3.2 hours played
+Training hall | Character level 37 | 8 talent points to spend | 2716 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 37 | Slot 1 | Druid 1 | ✕ | Slot 2 | Priest 32 | ✕ | Slot 3 | Mage 31 | ✕ | Classes | Ability bar 1 | Talents and builds 8 | The Practical 7 | Last run | Ability bar · 4 / 5 | 1 | Mend | 4 mp | ✕ | 2 | Magic Missile | 3 mp | ✕ | 3 | Summon Crow | 4 mp | ✕ | 4 | Empty | 5 | Catch Breath | 0 mp | ✕ | Adventurer | + Throw Rock 2 mp | + Bandage 3 mp | 5 Catch Breath 0 mp | + Power Strike 3 mp | Druid | 3 Summon Crow 4 mp | Priest | 1 Mend 4 mp | + Blessing 4 mp | + Guardian Spirit 7 mp | Mage | 2 Magic Missile 3 mp | + Arcane Blast 6 mp | + Blink 4 mp | Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there. | Auto's order Sorted already | Auto and Idle use the first one that's ready, so anything under an attack that's always ready won't get a turn. | Mend Priest | ↑ | ↓ | On | Summon Crow Druid | ↑ | ↓ | On | Catch Breath Adventurer | ↑ | ↓ | On | Magic Missile Mage | ↑ | ↓ | On
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 37 [3] Slot 1 Druid 1 [4] ✕ [5] Slot 2 Priest 32 [6] ✕ [7] Slot 3 Mage 31 [8] ✕ [9] Classes [10] Ability bar 1* [11] Talents and builds 8 [12] The Practical 7 [13] Last run [14] ✕ [15] ✕ [16] ✕ [17] ✕ [18] + Throw Rock 2 mp [19] + Bandage 3 mp [20] 5 Catch Breath 0 mp [21] + Power Strike 3 mp [22] 3 Summon Crow 4 mp [23] 1 Mend 4 mp [24] + Blessing 4 mp [25] + Guardian Spirit 7 mp [26] 2 Magic Missile 3 mp [27] + Arcane Blast 6 mp [28] + Blink 4 mp (greyed: Sorted already) [29] ↓ (Mend) [30] On (Mend)* [31] ↑ (Summon Crow) [32] ↓ (Summon Crow) [33] On (Summon Crow)* [34] ↑ (Catch Breath) [35] ↓ (Catch Breath) [36] On (Catch Breath)* [37] ↑ (Magic Missile) [38] On (Magic Missile)*
+
+>>> press 27; press Talents and builds 8; press Mage POINTS; look; more
+Call 3 of 75, run 0 of 90, about 3.2 hours played
+That was all of it.
+Training hall | Character level 37 | 8 talent points to spend | 2716 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 37 | Slot 1 | Druid 1 | ✕ | Slot 2 | Priest 32 | ✕ | Slot 3 | Mage 31 | ✕ | Classes | Ability bar | Talents and builds 8 | The Practical 7 | Last run | Talents · 8 of 11 points left Reset all | Points come steadily from character level 9, up to 33 at level 100. Every tree shares them. Each 3 points you spend in a tree open its next tier, and a tier's Milestone is free once it opens. You can change your mind any time you're in town. | Adventurer POINTS | Druid POINTS | Priest POINTS | Mage POINTS | Mage tree · 3 points Reset | Tier 1 | Focus | 2 / 3 | Magic Missile does 1 more damage per rank. (+2 damage total) | + | − | Deep Reserves | 1 / 3 | +4 max mana per rank. (+4 max mana total) | + | − | Tier 2 | Arcane Mind | 0 / 3 | Spells from any class do 5% more damage per rank. | + | − | Blastcraft | 0 / 3 | Arcane Blast does 1 more damage per rank. | + | − | Wider Blast | Yours | Arcane Blast's area grows to 5x5. | Free once tier 2 opens. | Tier 3 | Spend 3 more points above | Studious | 0 / 3 | +1 spell power per rank. Spell power powers every class's spells and heals. | + | − | Long Blink | 0 / 3 | Per rank, Blink goes 1 tile farther and comes back 1 turn sooner. | +  ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 37 [3] Slot 1 Druid 1 [4] ✕ [5] Slot 2 Priest 32 [6] ✕ [7] Slot 3 Mage 31 [8] ✕ [9] Classes [10] Ability bar [11] Talents and builds 8* [12] The Practical 7 [13] Last run [14] Reset all [15] Adventurer POINTS [16] Druid POINTS [17] Priest POINTS [18] Mage POINTS* [19] Reset [20] + (Focus) [21] − (Focus) [22] + (Deep Reserves) [23] − (Deep Reserves) [24] + (Arcane Mind) [25] + (Blastcraft)
+
+>>> press 20; press 24; press 24; press 24; press Studious; look; press Priest POINTS; look
+Call 4 of 75, run 0 of 90, about 3.2 hours played
+Training hall | Character level 37 | 3 talent points to spend | 2716 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 37 | Slot 1 | Druid 1 | ✕ | Slot 2 | Priest 32 | ✕ | Slot 3 | Mage 31 | ✕ | Classes | Ability bar | Talents and builds 3 | The Practical 7 | Last run | Talents · 3 of 11 points left Reset all | Points come steadily from character level 9, up to 33 at level 100. Every tree shares them. Each 3 points you spend in a tree open its next tier, and a tier's Milestone is free once it opens. You can change your mind any time you're in town. | Adventurer POINTS | Druid POINTS | Priest POINTS | Mage POINTS | Priest tree · 0 points | Tier 1 | Greater Mend | 0 / 3 | Mend heals 2 more per rank. | + | − | Devotion | 0 / 3 | Healing from any class's abilities is 5% stronger per rank. | + | − | Tier 2 | Spend 3 more points above | Shield of Faith | 0 / 3 | Blessing gives 3 more Guard per rank. | + | − | Renewal | 0 / 3 | Heal 1 Health per kill, per rank. | + | − | Lasting Blessing | Milestone | Blessing comes back 3 turns sooner. | Free once tier 2 opens. | Tier 3 | Spend 6 more points above | Deep Mend | 0 / 3 | Mend heals 2 more per rank. | + | − | Martyr | 0 / 3 | Once a turn, when you're hit with no Guard up, gain 2 Guard per rank. | + | − | Serenity | Milestone | Mend and Blessi ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 37 [3] Slot 1 Druid 1 [4] ✕ [5] Slot 2 Priest 32 [6] ✕ [7] Slot 3 Mage 31 [8] ✕ [9] Classes [10] Ability bar [11] Talents and builds 3* [12] The Practical 7 [13] Last run [14] Reset all [15] Adventurer POINTS [16] Druid POINTS [17] Priest POINTS* [18] Mage POINTS [19] + (Greater Mend) [20] + (Devotion)
+
+>>> press 19; press 19; press 19; key Escape; look
+Call 5 of 75, run 0 of 90, about 3.2 hours played
+Millbrook | 2716 gold | Character level 37 | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board, Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden (!)
+Bottom of the screen: (same as before)
+Supplies: 30 Scrap, 16 Timber, 1 Ore, 16 Heartwood
+BUTTONS: [1] Build B [2] Menu O
+
+>>> go Herb Garden; look; key Escape; go Workshop; look; more
+Call 6 of 75, run 0 of 90, about 3.2 hours played
+...ng cost 1 less mana. | Free once tier 3 opens. | Tier 4 | Spend 9 more points above, and Priest level 35 | Sanctity | 0 / 3 | +4 max Health and +3 max mana per rank. | + | − | Shining | 0 / 3 | Radiance heals 1 more for each enemy close by, per rank. | + | − | Lifebond | Milestone | Your spells heal you for 20% of the damage they deal, from any class. | Free once tier 4 opens. | Tier 5 | Spend 12 more points above, and Priest level 50 | Faithful | 0 / 3 | +1 spell power per rank, which makes every heal bigger. | + | − | Quick Prayers | 0 / 3 | Radiance comes back 1 turn sooner per rank. | + | − | Judgment | Milestone | Whenever an ability heals you, the nearest enemy in sight takes half that much damage, even if you were already at full Health. | Free once tier 5 opens. | Tier 6 | Spend 15 more points above, and Priest level 75 | Watchful Spirit | 0 / 3 | Guardian Spirit lasts 2 turns longer per rank. | + | − | Steadfast | 0 / 3 | +1 armor per rank. | + | − | Wide Radiance | Milestone | Radiance reaches 1 tile farther. | Free once tier 6 opens. | Tier 7 | Spend 18 more points above, and Priest level 100, and the Priest's capstone trial | Miracle | Milestone | Capstone. Once per floor, a hit that would kill you leaves you at half Health instead. | Free once tier 7 opens. | Builds | Tobin can make you a build ledger, to save your classes, talents and bar under a name and switch back in one click.
+Workshop | 2716 gold | Leave Esc | Tobin's workshop. Pay him in supplies and he'll build things for your cottage, and for the town. | "Bring me the makings and I'll build it. Your cottage could do with some help, I'd say. I've seen it." | In town | Adventuring | Around town 2 | Your cottage 1 | Built 7 | New classes come from these. Each one brings a teacher to town with a quest for the next dungeon, and the quest gives you the class. They're in the order you'll reach them, so once you have the supplies, this is the next thing to build. | New classes | Card den | Brings Wren, who teaches the Rogue. The quest is in the Underways. | A back room where nobody asks questions. Wren turns up, with a job in the Underways. | While it stands: +10% gold found. | 50 Heartwood, 10 Planks (you have 16 Heartwood, 0 Planks) | Planks come from the Sawmill. | 34 Heartwood to go: about 5 more clears of Thornwick Grove, going by your last few. | Build it | Guild Hall | Brings the town classes. You pay their teachers instead of doing a quest. | Teachers who never go underground set up here, for classes you won't find in any dungeon. | While it stands: +5% chance of magic or better gear. | 75 Heartwood, 50 Ore, 25 Scrap, 15 Planks (you have 16 Heartwood, 1 Ore, 30 Scrap, 0 Planks) | Planks come from the Sawmill. | 59 Heartwood to go: about 8 more clears of Thornwick Grove, going by your last few. 49 ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] In town* [3] Adventuring [4] Around town 2 [5] Your cottage 1 [6] Built 7 (greyed: Build it) (greyed: Build it) (greyed: Build it) (greyed: Build it) (greyed: Build it) (greyed: Build it)
+
+>>> press Your cottage 1; more
+Call 7 of 75, run 0 of 90, about 3.2 hours played
+... Ore to go: about 4 more clears of Greyvein Mine, going by your last few. | Build it | For the classes you have | Each gives a small bonus while it stands. Building them up gives more, and their third level leads to a class's capstone. | Barracks to level 2 | Builds the Barracks up. Its bonus doubles. | Adds: +5 Health. | 80 Scrap, 1500 gold (you have 30 Scrap, 2716 gold) | 50 Scrap to go: about 4 more clears of the Goblin Warren, going by your last few. | Build it | Library | A library for the Wandering Scholar, so his notebooks stop going missing. | While it stands: +5 mana. | 40 Timber (you have 16 Timber) | 24 Timber to go: about 2 more clears of the Briarwood, going by your last few. | Build it | Chapel | A small chapel for the Pilgrim. | While it stands: Healing is 5% stronger. | 40 Ore (you have 1 Ore) | 39 Ore to go: about 4 more clears of Greyvein Mine, going by your last few. | Build it | Old oak to level 2 | Builds the Old oak up. Its bonus doubles. | Adds: +2% dodge. | 80 Heartwood, 15 Planks, 1500 gold (you have 16 Heartwood, 0 Planks, 2716 gold) | Planks come from the Sawmill. | 64 Heartwood to go: about 8 more clears of Thornwick Grove, going by your last few. | Build it | Tobin has 5 more ideas here for later, starting with supplies from The Underways. | Tobin builds for the town too: press Build (B) outside to put up buildings on the grass.
+Workshop | 2716 gold | Leave Esc | Tobin's workshop. Pay him in supplies and he'll build things for your cottage, and for the town. | "Bring me the makings and I'll build it. Your cottage could do with some help, I'd say. I've seen it." | In town | Adventuring | Around town 2 | Your cottage 1 | Built 7 | Switchboard | A wall of brass levers in your cottage, one for everything that works for you while you're out: Tobin's gadgets, your gear rules, Auto and Idle, and your deputy once you're mayor. Every gadget he makes after this gets a lever here. | 20 Heartwood, 20 Ore, 10 Planks, 800 gold (you have 16 Heartwood, 1 Ore, 0 Planks, 2716 gold) | Planks come from the Sawmill. | 19 Ore to go: about 2 more clears of Greyvein Mine, going by your last few. | Build it | Storage chest | Adds Saved items to your cottage, for gear you mean to keep. Nothing in the chest is ever sold. | 15 Heartwood, 6 Planks, 900 gold (you have 16 Heartwood, 0 Planks, 2716 gold) | Planks come from the Sawmill. | Build it | Loot bucket | A big bucket to tip your stash into. Your gear stand sells everything or nothing. This sells only what you pick, by rarity, slot, level or price, and remembers what you picked. It keeps back anything better than what you've got on, and it sorts your stash and Saved items too. | 12 Timber, 300 gold (you have 16 Timber, 2716 gold) | Build it | ↓ After the switchboard | Order be ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] In town [3] Adventuring [4] Around town 2 [5] Your cottage 1* [6] Built 7 (greyed: Build it) (greyed: Build it) [7] Build it (Loot bucket)
+
+>>> press 7; press Around town 2; more
+Call 8 of 75, run 0 of 90, about 3.2 hours played
+...ll | A bell wired to Peg's counter. Ring it as you get home and she tops your potions and scrolls back up to what you carry, out of your gold. | Needs the switchboard first. | Ridge horn | A horn on a post at the Old Ridge, and a lookout's chair beside it. The lookout holds one map at your best level and sends its supplies down every 10 floors you clear. | Needs the switchboard first. | Pet sitter | A clockwork sitter for the pet house. Each trip home it brushes every pet and feeds any that are getting unhappy, from your supplies. | Needs the switchboard first. | Clockwork rod | A rod on a spring that casts a line in the pond while you're away, and hands in the Fisher's challenge when it's done. | Needs the switchboard first. | Order spike | A spike by Hilde's order board, wired to your switchboard. Each time you get home it sends out any order you have the ingredients for, if it pays enough, and never cooks the last of a supply your deputy keeps in reserve. | Needs the switchboard first. | Tobin has 21 more ideas here for later, starting with supplies from The Underways. | Tobin builds for the town too: press Build (B) outside to put up buildings on the grass.
+Workshop | 2416 gold | Leave Esc | Tobin's workshop. Pay him in supplies and he'll build things for your cottage, and for the town. | "Bring me the makings and I'll build it. Your cottage could do with some help, I'd say. I've seen it." | In town | Adventuring | Around town 2 | Your cottage | Built 8 | Fishing rod | A rod, a line and a jar of worms. Walk into the pond in town to cast, and the catch comes in by itself. The Fisher by the pond keeps count. | 4 Timber, 100 gold (you have 4 Timber, 2416 gold) | Build it | Rebuild the tavern | Fixes the roof on the Leaky Kettle and brings Hilde back to cook. Meals there give your next few runs a bonus, and you can build Vegetable Patches, Chicken Coops and Beehives to feed it. | 20 Timber, 10 Scrap, 400 gold (you have 4 Timber, 30 Scrap, 2416 gold) | 16 Timber to go: about 2 more clears of the Briarwood, going by your last few. | Build it | Farm tools | A hoe, a seed tray and a box of fittings. The hoe lets you build Crop Plots out in the fields: plant seeds and they grow a little for every dungeon floor you clear. The rest is for moving things about, like the crates, chutes and Handcart that keep your workshops fed. | 4 Timber, 3 Scrap, 60 gold (you have 4 Timber, 30 Scrap, 2416 gold) | Build it | Build a pet house | A little house by your cottage for strays. Once it's up, now and then a stray turns up in a dungeon: walk into it and ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] In town [3] Adventuring [4] Around town 2* [5] Your cottage [6] Built 8 [7] Build it (Fishing rod) (greyed: Build it) [8] Build it (Farm tools) (greyed: Build it) (greyed: Build it) (greyed: Build it) (greyed: Build it) (greyed: Build it)
+
+>>> key Escape; go Herb Garden; look
+Call 9 of 75, run 0 of 90, about 3.2 hours played
+Millbrook | 2416 gold | Character level 37 | Build B | Menu O | Save slots
+Herb Garden says: "Nothing in it yet."
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board, Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden
+Bottom of the screen: Next: get Farm tools from Tobin's workshop, so you can grow crops, and so your workshops can feed each other (Around town tab). Then save up for a Sawmill (15 Timber and 6 Ore). Tobin's next few jobs all want its Planks. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 30 Scrap, 4 Timber, 1 Ore, 16 Heartwood
+BUTTONS: [1] Build B [2] Menu O
+
+>>> key Escape; go Your cottage; look; more
+Call 10 of 75, run 0 of 90, about 3.2 hours played
+... it follows you home. Room for 1. | 20 Timber, 15 Scrap, 400 gold (you have 4 Timber, 30 Scrap, 2416 gold) | 16 Timber to go: about 2 more clears of the Briarwood, going by your last few. | Build it | Captain's stamp | A big wooden stamp that says DONE. It puts a Hand in all button on the job board, for when you come home to a pile of finished jobs. | 8 Ore, 500 gold (you have 1 Ore, 2416 gold) | Build it | Build ledger | Save and load builds (your classes, bar and talents) at the training hall. | 25 Ore, 1200 gold (you have 1 Ore, 2416 gold) | 24 Ore to go: about 2 more clears of Greyvein Mine, going by your last few. | Build it | Footbridge over the brook | Tobin bridges the brook east of your first field. The meadow on the far side is yours to build on. | 20 Heartwood, 12 Planks, 1500 gold (you have 16 Heartwood, 0 Planks, 2416 gold) | Planks come from the Sawmill. | Build it | Build the museum | Puts up a small museum on the road out, past the market and brings a curator to fill it. Donate fish, junk, monster trophies, relics and heaps of supplies, and each wing you fill gives every run a small bonus. | 25 Timber, 20 Ore, 10 Scrap, 600 gold (you have 4 Timber, 1 Ore, 30 Scrap, 2416 gold) | 21 Timber to go: about 2 more clears of the Briarwood, going by your last few. 19 Ore to go: about 2 more clears of Greyvein Mine, going by your last few. | Build it | ↓ After the fishing rod or the tavern or the farm tools or the pet house | Better reel | Bites come about a third faster. | Needs the fishing rod first. | Tavern kitchen | A proper kitchen, so Hilde can keep two meals going at once and cook Smoked Eel, Cinder Chili and the Adventurer's Feast. | Needs the tavern first. | Drafting table | Tobin draws up your field layouts. Save up to 3 as blueprints and he'll rebuild 
+Millbrook | 2416 gold | Character level 37 | Menu O | Save slots
+Message: Home. Your gear is on the stand by the back wall.
+You are inside. Things here: Bed, Mirror, Gear stand, Gear rack [not yours yet], Table, Loot bucket, Storage chest [not yours yet], Shelf, Certificate, Switchboard [not yours yet], Stairs, the door
+Bottom of the screen: Walk into something to use it. The door's at the bottom, or press Esc to go out.
+Supplies: 30 Scrap, 4 Timber, 1 Ore, 16 Heartwood
+BUTTONS: [1] Menu O
+
+>>> go Loot bucket; look; more
+Call 11 of 75, run 0 of 90, about 3.3 hours played
+...one for you: he takes down what doesn't fit (you get it all back) and puts up the rest, if you can pay. Also adds a Production tab to the build panel: what your fields make and use, and which buildings are stuck. | Needs the farm tools first. | Pet house, bigger | Another room on the pet house, and a proper door. Room for 2. | Needs the pet house first. | Tobin has 17 more ideas here for later, starting with supplies from The Underways. | Tobin builds for the town too: press Build (B) outside to put up buildings on the grass. | Tobin builds you the loot bucket.
+Loot bucket · 78 in your stash | 2416 gold | Leave Esc | Sell what's showing | 74 items for 1,102g · 4 left out | Not selling 4 pieces that might beat what you've got on. Click one to change that. | 14 plain, 47 magic, 10 rare, 3 unique | Sell all 74 | Click an item for a closer look, or to leave it out of the sale. | All | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | Any rarity | Plain | Magic | Rare | Unique | Only | Any level | Under level 5 | Under level 10 | Under level 15 | Under level 20 | Under level 25 | Under level 30 | Under level 35 | Under level 40 | Any price | Worth under 5g | Worth under 10g | Worth under 25g | Worth under 50g | Worth under 100g | Worth under 250g | Worth under 500g | Sort | Newest | Item level | Slot | Rarity | 39 | 39 | 36 | 38 | 35 | 36 | 33 | 33 | 35 | 33 | 32 | 32 | 33 | 31 | 31 | 30 | 28 | 28 | 28 | 28 | 29 | 27 | 26 | 26 | 16 | 18 | 18 | 18 | 16 | 15 | 13 | 13 | 13 | 13 | 13 | 9 | 9 | 6 | 6 | 28 | 28 | 28 | 26 | 23 | 23 | 21 | 18 | 18 | 20 | 18 | 16 | 16 | 18 | 18 | 18 | 13 | 13 | 13 | 13 | 9 | 9 | 9 | 6 | 6 | 28 | 28 | 26 | 26 | 23 | 25 | 21 | 21 | 21 | 20 | 18 | 18 | 16 | 16
+BUTTONS: [1] Leave Esc [2] Sell all 74 [3] All* [4] Weapon [5] Offhand [6] Helmet [7] Chest [8] Gloves [9] Boots [10] Ring [11] Amulet [12] Any rarity* [13] Plain [14] Magic [15] Rare [16] Unique [17] Any level Under level 5 Under level 10 Under level 15 Under level 20 Under level 25 Under  = Any level of {Any level / Under level 5 / Under level 10 / Under level 15 / Under level 20 / Under level 25 / Under level 30 / Under l} [18] Any price Worth under 5g Worth under 10g Worth under 25g Worth under 50g Worth under 100g  = Any price of {Any price / Worth under 5g / Worth under 10g / Worth under 25g / Worth under 50g / Worth under 100g / Worth under 250g /} [19] Newest* [20] Item level [21] Slot [22] Rarity [23] 39 [24] 39 [25] 36 [26] 38 [27] 35 [28] 36 [29] 33 [30] 33 [31] 35 [32] 33 [33] 32 [34] 32 [35] 33 [36] 31 [37] 31 [38] 30 [39] 28 [40] 28 [41] 28 [42] 28 [43] 29 [44] 27 [45] 26 [46] 26 [47] 16 [48] 18 [49] 18 [50] 18 [51] 16 [52] 15 [53] 13 [54] 13 [55] 13 [56] 13 [57] 13 [58] 9 [59] 9 [60] 6
+
+>>> press 2; look; key Escape; key Escape; go Workshop; press Around town 2; press 8; key Escape
+Call 12 of 75, run 0 of 90, about 3.3 hours played
+Millbrook | 2356 gold | Character level 37 | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board, Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden
+Bottom of the screen: Next: save up for a Sawmill (15 Timber and 6 Ore). Tobin's next few jobs all want its Planks. Then your Gloves of Precision is only item level 16. The smith makes level 37 gear for 158 gold a try, or 1,264 for a rare with a bonus you pick. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 27 Scrap, 1 Ore, 16 Heartwood
+BUTTONS: [1] Build B [2] Menu O
+
+>>> enter Greyvein Mine; idle; look
+Call 13 of 75, run 1 of 90, about 3.3 hours played
+Dungeon cleared! The run is over: 63 kills in all.
+Dungeon cleared | Back to town | Reached floor 5 · 63 kills · 147 XP earned (kept) | Banked 167 gold, 10 Ore and brought home 14 items (see your cottage). | Lowest Health: 69 of 82 | Put down the Foreman done. Hand it in at the job board. | Bitter Ring | Dusk Greataxe | Grim Leather Cap | Chain Shirt of Vigor | Amulet of Precision | Tome of Precision | Greataxe of Vigor | Staff of Vigor | Sturdy Jerkin | Gloves | Tome | and 3 more | What did the work | Damage Your weapon 50%, Magic Missile 32%, Crow 16%, Arcane Blast 2% | Healing Regrowth 100% | Mana Catch Breath 77%, Stairs 20%, Arcane Feedback 4% | Hits taken by you 100% | Softer hits from Crow 7% | Hurt most by Kobold Slinger 26%, Tunnel Spider 26%, Skeleton 15% | Also used Summon Crow 7 times | Never used Mend (you were never hurt enough to need it)
+BUTTONS: [1] Back to town
+
+>>> press Back to town; enter The Briarwood; idle; press Back to town; enter The Briarwood; idle; press Back to town; look
+Call 14 of 75, run 3 of 90, about 3.3 hours played
+Dungeon cleared! The run is over: 58 kills in all.
+Dungeon cleared! The run is over: 62 kills in all.
+Millbrook | 2793 gold | Character level 38 | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board (?), Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden (!)
+Bottom of the screen: Next: you can afford a Sawmill for your fields, and Tobin's next few jobs all want its Planks. Press Build. Then your Gloves of Precision is only item level 16. The smith makes level 37 gear for 158 gold a try, or 1,264 for a rare with a bonus you pick. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 27 Scrap, 18 Timber, 11 Ore, 16 Heartwood
+BUTTONS: [1] Build B [2] Menu O
+
+>>> press Build B; look; more; how build
+Call 15 of 75, run 3 of 90, about 3.3 hours played
+That was all of it.
+build <building> puts one on the first free spot, and build <building> next to <building> goes beside another. move <building> next to <building> and takedown <building> do what they say. build <building> in front of <building> also turns that one to face it, and face <building> to <building or up/right/down/left> turns one.
+Millbrook | 2793 gold | Character level 38 | Done building B | Menu O | Save slots
+Message: Build mode. Buildings go on the open grass south of town.
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board (?), Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden (!)
+Bottom of the screen: 2793 gold Scrap 27 Timber 18 Ore 11 Heartwood 16 Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. Click one you've built to move it or take it down. The town works for every dungeon floor you clear. Done B Farm and food 4 Workshops 2 Moving and storage 3 Run bonuses 3 Helpers 1 One of a kind Crop Plots and what helps them grow, plus gardens and coops that make potions and food for the tavern as you clear floors. Sprinkler 4 Ingots, 2 Planks Herb Garden 8 Timber · 1 up Well 15 Scrap Herbalist 30 Timber, 15 Ore Crop Plot 3 Timber Scarecrow 4 Timber, 2 Scrap Vegetable Patch, Chicken Coop, Beehive after Rebuild the tavern from Tobin's workshop (Around town tab): 20 Timber, 10 Scrap, 400 gold Crab Pot after Fishing rod from Tobin's workshop (Around town tab): 4 Timber, 100 gold +2 more later
+Supplies: 27 Scrap, 18 Timber, 11 Ore, 16 Heartwood
+BUTTONS: [1] Done building B* [2] Menu O [3] Done B [4] Farm and food 4* [5] Workshops 2 [6] Moving and storage 3 [7] Run bonuses 3 [8] Helpers 1 [9] One of a kind (greyed: Sprinkler 4 Ingots, 2 Planks) [10] Herb Garden 8 Timber · 1 up [11] Well 15 Scrap (greyed: Herbalist 30 Timber, 15 Ore) [12] Crop Plot 3 Timber [13] Scarecrow 4 Timber, 2 Scrap
+
+>>> press Workshops 2; look
+Call 16 of 75, run 3 of 90, about 3.3 hours played
+Millbrook | 2793 gold | Character level 38 | Done building B | Menu O | Save slots
+Message: Build mode. Buildings go on the open grass south of town.
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board (?), Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden (!)
+Bottom of the screen: 2793 gold Scrap 27 Timber 18 Ore 11 Heartwood 16 Pick something to build, then put it on the grass south of town. What's next to a building changes how well it works. Click one you've built to move it or take it down. The town works for every dungeon floor you clear. Done B Farm and food 4 Workshops 2 Moving and storage 3 Run bonuses 3 Helpers 1 One of a kind Workshops turn one supply into another as you clear floors: Wheat into Flour, Timber into Planks, Herbs into potions. Each puts what it makes into the building it faces, so a chain runs itself. A Thresher picks the plots around it. Bakery 8 Planks, 4 Ore Thresher 6 Planks, 3 Ingots Mill 12 Timber, 6 Scrap Sawmill 15 Timber, 6 Ore Smelter 20 Ore, 10 Scrap Apothecary 6 Planks, 6 Ore Still 4 Ingots, 4 Planks +10 more later
+Supplies: 27 Scrap, 18 Timber, 11 Ore, 16 Heartwood
+BUTTONS: [1] Done building B* [2] Menu O [3] Done B [4] Farm and food 4 [5] Workshops 2* [6] Moving and storage 3 [7] Run bonuses 3 [8] Helpers 1 [9] One of a kind (greyed: Bakery 8 Planks, 4 Ore) (greyed: Thresher 6 Planks, 3 Ingots) [10] Mill 12 Timber, 6 Scrap [11] Sawmill 15 Timber, 6 Ore (greyed: Smelter 20 Ore, 10 Scrap) (greyed: Apothecary 6 Planks, 6 Ore) (greyed: Still 4 Ingots, 4 Planks)
+
+>>> excited 2 build mode with chains that feed each other, I want to watch a sawmill make planks; build Sawmill; look
+Call 17 of 75, run 3 of 90, about 3.3 hours played
+Noted.
+You put up a Sawmill.
+Millbrook | 2793 gold | Character level 38 | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board (?), Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden (!), Sawmill (?)
+Bottom of the screen: Next: your Gloves of Precision is only item level 16. The smith makes level 37 gear for 158 gold a try, or 1,264 for a rare with a bonus you pick. Then clear The Underways (level 34+). · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 27 Scrap, 3 Timber, 5 Ore, 16 Heartwood
+BUTTONS: [1] Build B [2] Menu O
+
+>>> go Sawmill; look
+Call 18 of 75, run 3 of 90, about 3.3 hours played
+Sawmill | 2793 gold | Leave Esc | Waiting. It needs 4 Timber to start a batch. | Each batch turns 4 Timber into 3 Planks, and takes about 3 floors of dungeon. It only works while you're in a dungeon. | Goes in | Timber 0 of 12 · you have 3 | Put in 4 | Fill | Take back | Comes out | Planks 0 ready | Take | Take what's ready and fill it up | What it makes waits here until you take it. If you take the building down, everything in it comes back to you. | To keep it going through a long Idle: put a Hopper behind it with a Storage Crate of what it needs behind that, and an empty crate in front.
+BUTTONS: [1] Leave Esc [2] Put in 4 (Timber) [3] Fill (Timber) (greyed: Take back) (greyed: Take) [4] Take what's ready and fill it up
+
+>>> key Escape; enter The Briarwood; idle; press Back to town; go Sawmill; press Take what's ready; press Fill; key Escape; go Job board; more
+Call 19 of 75, run 4 of 90, about 3.4 hours played
+Dungeon cleared! The run is over: 54 kills in all.
+That was all of it.
+Job board | 2923 gold | Leave Esc | There's work here for adventurers, and most of it pays. | Ready to hand in | ✓ Put down the Foreman | Reward: 279 XP, 72 gold | Hand in | ✓ Opened the Smuggler's Strongbox | Reward: 90 XP | Hand in | ✓ Helped the Twitchy Scout | Reward: 108 XP, 24 gold | Hand in | Special | UNDERWAY | Cinderdeep | Go down Cinderdeep and put out the Forgemaster, who runs the Ash Cult at the bottom of the mine. | Reward: the Pyromancer class, 7150 XP | Done: The Warren, Tobin's Workshop, A Job Board, The Bandit Captain, The Stolen Notebook, The Greyvein Dig, The Lost Pilgrim, The Emberwood Staff, Thornwick Grove | Dungeon jobs | Goblin Warren | Briarwood! | Greyvein Mine! | Thornwick Grove! | Underways! | Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly. | QUICK JOB | Goblin Bounty | The mill pays per goblin. Don't ask how they count. Kill 6 Goblins in the Goblin Warren. 0 / 6 | Reward: 50 XP, 12 gold | Taken | BIG JOB | Back to the Warren | Somehow the goblins are back under the mill. They're always back. Clear the Goblin Warren. | Reward: 100 XP, 20 gold | Taken | FOUND INSIDE | Nothing yet. Somebody down there usually needs a hand.
+BUTTONS: [1] Leave Esc [2] Hand in (✓ Put down the Foreman) [3] Hand in (✓ Opened the Smuggler's Strongbox) [4] Hand in (✓ Helped the Twitchy Scout) [5] Goblin Warren* [6] Briarwood! [7] Greyvein Mine! [8] Thornwick Grove! [9] Underways!
+
+>>> press Hand in; press Hand in; press Hand in; press Thornwick Grove!; look
+Call 20 of 75, run 4 of 90, about 3.4 hours played
+3 buttons say that: hand in (✓ put down the foreman), hand in (✓ opened the smuggler's strongbox), hand in (✓ helped the twitchy scout). Say which, or use its number.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+(The panel looks the same as last turn.)
+BUTTONS: [1] Leave Esc [2] Hand in (✓ Put down the Foreman) [3] Hand in (✓ Opened the Smuggler's Strongbox) [4] Hand in (✓ Helped the Twitchy Scout) [5] Goblin Warren* [6] Briarwood! [7] Greyvein Mine! [8] Thornwick Grove! [9] Underways!
+
+>>> press 2; press 2; press 2; press Underways!; more
+Call 21 of 75, run 4 of 90, about 3.4 hours played
+Button 2 was "Hand in (✓ Put down the Foreman)" when you last looked, and it's "Hand in (✓ Opened the Smuggler's Strongbox)" now. Look again first.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Job board | 2995 gold | Leave Esc | There's work here for adventurers, and most of it pays. | Ready to hand in | Put down the Foreman | Handed in | ✓ Opened the Smuggler's Strongbox | Reward: 90 XP | Hand in | ✓ Helped the Twitchy Scout | Reward: 108 XP, 24 gold | Hand in | Special | UNDERWAY | Cinderdeep | Go down Cinderdeep and put out the Forgemaster, who runs the Ash Cult at the bottom of the mine. | Reward: the Pyromancer class, 7150 XP | Done: The Warren, Tobin's Workshop, A Job Board, The Bandit Captain, The Stolen Notebook, The Greyvein Dig, The Lost Pilgrim, The Emberwood Staff, Thornwick Grove | Dungeon jobs | Goblin Warren | Briarwood! | Greyvein Mine! | Thornwick Grove! | Underways! | Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly. | QUICK JOB | Goblin Bounty | The mill pays per goblin. Don't ask how they count. Kill 6 Goblins in the Goblin Warren. 0 / 6 | Reward: 50 XP, 12 gold | Taken | BIG JOB | Back to the Warren | Somehow the goblins are back under the mill. They're always back. Clear the Goblin Warren. | Reward: 100 XP, 20 gold | Taken | FOUND INSIDE | Nothing yet. Somebody down there usually needs a hand. | Put down the Foreman: 72 gold, 279 XP. Druid reaches level 7! Priest reaches level 33!
+BUTTONS: [1] Leave Esc [2] Hand in (✓ Opened the Smuggler's Strongbox) [3] Hand in (✓ Helped the Twitchy Scout) [4] Goblin Warren* [5] Briarwood! [6] Greyvein Mine! [7] Thornwick Grove! [8] Underways!
+
+>>> press 2; press Hand in; press Underways!; more
+Call 22 of 75, run 4 of 90, about 3.4 hours played
+That was all of it.
+Job board | 3019 gold | Leave Esc | There's work here for adventurers, and most of it pays. | Ready to hand in | Put down the Foreman | Handed in | Opened the Smuggler's Strongbox | Handed in | Helped the Twitchy Scout | Handed in | Special | UNDERWAY | Cinderdeep | Go down Cinderdeep and put out the Forgemaster, who runs the Ash Cult at the bottom of the mine. | Reward: the Pyromancer class, 7150 XP | Done: The Warren, Tobin's Workshop, A Job Board, The Bandit Captain, The Stolen Notebook, The Greyvein Dig, The Lost Pilgrim, The Emberwood Staff, Thornwick Grove | Dungeon jobs | Goblin Warren | Briarwood! | Greyvein Mine! | Thornwick Grove! | Underways! | Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly. | QUICK JOB | Rat Catcher | The rats under the river road have gotten big enough that the cats have stopped going down there. Kill 24 Sewer Rats in the Underways. | Reward: 1100 XP, 120 gold | Take it | BIG JOB | Clear the Underways once and there'll be work clearing it again. | FOUND INSIDE | The Scattered Coin Purse | Find all 3 Scattered Coin Purses on floor 8 and bring them back to town. | Reward: 830 XP, 95 gold | Helped the Twitchy Scout: 24 gold, 108 XP.
+BUTTONS: [1] Leave Esc [2] Goblin Warren [3] Briarwood! [4] Greyvein Mine! [5] Thornwick Grove! [6] Underways!* [7] Take it (Rat Catcher)
+
+>>> press 7; key Escape; go Forge; look; more
+Call 23 of 75, run 4 of 90, about 3.4 hours played
+That was all of it.
+Millbrook | 3019 gold | Character level 38 | Build B | Menu O | Save slots
+Forge says: "The smith's forge is lit again. The smith takes orders at the market, and the Hooded Pyromancer likes the heat. (Your hits do 10% more damage to Burning enemies.)"
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board, Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden (!), Sawmill
+Bottom of the screen: (same as before)
+Supplies: 27 Scrap, 3 Timber, 5 Ore, 16 Heartwood
+BUTTONS: [1] Build B [2] Menu O
+
+>>> go Trader; look; more
+Call 24 of 75, run 4 of 90, about 3.4 hours played
+That was all of it.
+The Trader | 3019 gold | Leave Esc | Sabine, and everything that fits on one cart. | On the cart | Crates | 3,500 gold · here for 4 trips home | "This one fell off the back of a tomb." | Ring of Spite unique · item level 37 | Anything that hits you up close takes 7 damage | Your hits do 25% more damage while you're under half Health | +13 Health | +2 armor | It's always a little too tight, and it takes that out on everyone. | On left hand: +13 Health -3 mana +2 armor -3% dodge -2 spell power +6% less damage from level 37 foes | On right hand: +13 Health +2 armor -3% dodge +6% less damage from level 37 foes | Buy · 3,500g | Hold it for me | Equipped on your left hand | Crooked Ring rare · item level 21 | +3 mana | +2 spell power | +3% dodge | Equipped on your right hand | Ring of the Fox magic · item level 30 | +3% dodge | Holding it is free, and she'll keep it until you decide.
+BUTTONS: [1] Leave Esc [2] On the cart* [3] Crates (greyed: Buy · 3,500g) [4] Hold it for me
+
+>>> key Escape; go Market; look; more
+Call 25 of 75, run 4 of 90, about 3.4 hours played
+That was all of it.
+Millbrook | 3019 gold | Character level 38 | Menu O | Save slots
+Message: The market. Walk into a shelf to buy one.
+You are inside. Things here: Health Potions, Mana Potions, Escape Scrolls, Counter, Forge, Display stand, Peg, The smith, the door
+Bottom of the screen: Walk into something to use it. The door's at the bottom, or press Esc to go out.
+Supplies: 27 Scrap, 3 Timber, 5 Ore, 16 Heartwood
+BUTTONS: [1] Menu O
+
+>>> go The smith; look; more
+Call 26 of 75, run 4 of 90, about 3.4 hours played
+That was all of it.
+Market | 3019 gold | Leave Esc | Where your gold goes. Peg sells potions and scrolls at the front. Out back, the smith will make you something for any slot you like, though what comes out is up to him. | Potions and scrolls | The smith | The smith · item level 37, going by the deepest dungeon you've cleared | Take a chance · 158g | Order one made · 1,264g | Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better. | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | What you have equipped | Weapon Maul of Vigor item level 39 | Offhand nothing | Helmet Restless Leather Cap item level 25 | Chest Raven Chain Shirt item level 34 | Gloves Gloves of Precision item level 16 | Boots Mudlark Waders item level 28 | Left ring Crooked Ring item level 21 | Right ring Ring of the Fox item level 30 | Amulet Abbot's Censer item level 28
+BUTTONS: [1] Leave Esc [2] Potions and scrolls [3] The smith* [4] Take a chance · 158g* [5] Order one made · 1,264g [6] Weapon [7] Offhand [8] Helmet [9] Chest [10] Gloves [11] Boots [12] Ring [13] Amulet
+
+>>> press 10; look
+Call 27 of 75, run 4 of 90, about 3.4 hours played
+Market | 2861 gold | Leave Esc | Where your gold goes. Peg sells potions and scrolls at the front. Out back, the smith will make you something for any slot you like, though what comes out is up to him. | Potions and scrolls | The smith | The smith · item level 37, going by the deepest dungeon you've cleared | Take a chance · 158g | Order one made · 1,264g | Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better. | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | He brings out | Gloves of the Mind magic · item level 37 | +2% crit chance | +4 mana | vs. equipped: +4 mana -3% crit | Equip | Sell · 20g | Equipped in your gloves slot | Gloves of Precision magic · item level 16 | +5% crit chance | What you have equipped | Weapon Maul of Vigor item level 39 | Offhand nothing | Helmet Restless Leather Cap item level 25 | Chest Raven Chain Shirt item level 34 | Gloves Gloves of Precision item level 16 | Boots Mudlark Waders item level 28 | Left ring Crooked Ring item level 21 | Right ring Ring of the Fox item level 30 | Amulet Abbot's Censer item level 28 | You pay 158g and the smith brings out Gloves of the Mind. It's in your cottage.
+BUTTONS: [1] Leave Esc [2] Potions and scrolls [3] The smith* [4] Take a chance · 158g* [5] Order one made · 1,264g [6] Weapon [7] Offhand [8] Helmet [9] Chest [10] Gloves [11] Boots [12] Ring [13] Amulet [14] Equip [15] Sell · 20g
+
+>>> press 15; press 12; look
+Call 28 of 75, run 4 of 90, about 3.4 hours played
+Market | 2723 gold | Leave Esc | Where your gold goes. Peg sells potions and scrolls at the front. Out back, the smith will make you something for any slot you like, though what comes out is up to him. | Potions and scrolls | The smith | The smith · item level 37, going by the deepest dungeon you've cleared | Take a chance · 158g | Order one made · 1,264g | Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better. | Weapon | Offhand | Helmet | Chest | Gloves | Boots | Ring | Amulet | He brings out | Gilded Ring magic · item level 37 | +17% gold found | On left hand: -3 mana -3% dodge -2 spell power +17% gold found | On right hand: -3% dodge +17% gold found | Equip on left hand | Equip on right hand | Sell · 20g | Equipped on your left hand | Crooked Ring rare · item level 21 | +3 mana | +2 spell power | +3% dodge | Equipped on your right hand | Ring of the Fox magic · item level 30 | +3% dodge | What you have equipped | Weapon Maul of Vigor item level 39 | Offhand nothing | Helmet Restless Leather Cap item level 25 | Chest Raven Chain Shirt item level 34 | Gloves Gloves of Precision item level 16 | Boots Mudlark Waders item level 28 | Left ring Crooked Ring item level 21 | Right ring Ring of the Fox item level 30 | Amulet Abbot's Censer item level 28 | You pay 158g and the smith brings out Gilded Ring. It's in your cottage.
+BUTTONS: [1] Leave Esc [2] Potions and scrolls [3] The smith* [4] Take a chance · 158g* [5] Order one made · 1,264g [6] Weapon [7] Offhand [8] Helmet [9] Chest [10] Gloves [11] Boots [12] Ring [13] Amulet [14] Equip on left hand [15] Equip on right hand [16] Sell · 20g
+
+>>> say Gambling at the smith is fun for one go, but two level 37 rolls both gave junk I couldn't care about; press 16; key Escape; key Escape; go Sawmill; press Take what's ready; press Fill; look; key Escape; enter The Underways; idle
+Call 29 of 75, run 5 of 90, about 3.5 hours played
+Noted.
+You fell on floor 9 of 15 (A Crossbowman got you), so the run is over: 131 kills in all.
+You fell | Back to town | A Crossbowman got you | On floor 9 of 15 | Kept 530 experience and 67 of 135 gold | Kept your best find: Staff of Vigor | Lost everything else you found | Your farm made 9 Planks. | Your workshops need you: Sawmill (out of Timber). | Rat Catcher done. Hand it in at the job board. | What did the work | Damage Your weapon 60%, Magic Missile 29%, Crow 8%, Arcane Blast 3% | Healing Regrowth 83%, Potions 17% | Mana Catch Breath 77%, Stairs 19%, Arcane Feedback 4% | Hits taken by you 100% | Softer hits from Crow 7% | Hurt most by Sewer Rat 46%, Crossbowman 32%, Cutpurse 14% | Also used Summon Crow 11 times | Never used Mend (not enough mana)
+BUTTONS: [1] Back to town
+
+>>> annoyed 1 fell on floor 9 of the Underways after swapping my Warrior out, ran dry of mana and never got to heal; press Back to town; go Job board; more
+Call 30 of 75, run 5 of 90, about 3.5 hours played
+Noted.
+That was all of it.
+Job board | 2810 gold | Leave Esc | There's work here for adventurers, and most of it pays. | Ready to hand in | ✓ Rat Catcher | Reward: 1100 XP, 120 gold | Hand in | Special | UNDERWAY | Cinderdeep | Go down Cinderdeep and put out the Forgemaster, who runs the Ash Cult at the bottom of the mine. | Reward: the Pyromancer class, 7150 XP | Done: The Warren, Tobin's Workshop, A Job Board, The Bandit Captain, The Stolen Notebook, The Greyvein Dig, The Lost Pilgrim, The Emberwood Staff, Thornwick Grove | Dungeon jobs | Goblin Warren | Briarwood! | Greyvein Mine! | Thornwick Grove! | Underways! | Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly. | QUICK JOB | Light Fingers | Half the market's been robbed this month, and the other half is accusing each other. Find the real culprits. Kill 9 Cutpurses in the Underways. | Reward: 1100 XP, 120 gold | Take it | BIG JOB | Clear the Underways once and there'll be work clearing it again. | FOUND INSIDE | The Scattered Coin Purse | Find all 3 Scattered Coin Purses on floor 8 and bring them back to town. | Reward: 830 XP, 95 gold
+BUTTONS: [1] Leave Esc [2] Hand in (✓ Rat Catcher) [3] Goblin Warren [4] Briarwood! [5] Greyvein Mine! [6] Thornwick Grove! [7] Underways!* [8] Take it (Light Fingers)
+
+>>> press 2; press Take it; key Escape; go Training hall; press Ability bar; look
+Call 31 of 75, run 5 of 90, about 3.5 hours played
+Training hall | Character level 39 | 1 talent point to spend | 2930 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 39 | Slot 1 | Druid 16 | ✕ | Slot 2 | Priest 34 | ✕ | Slot 3 | Mage 33 | ✕ | Classes | Ability bar | Talents and builds 1 | The Practical 8 | Last run | Ability bar · 5 / 5 | 1 | Mend | 4 mp | ✕ | 2 | Magic Missile | 3 mp | ✕ | 3 | Summon Crow | 4 mp | ✕ | 4 | Arcane Blast | 6 mp | ✕ | 5 | Catch Breath | 0 mp | ✕ | Adventurer | + Throw Rock 2 mp | + Bandage 3 mp | 5 Catch Breath 0 mp | + Power Strike 3 mp | Druid | 3 Summon Crow 4 mp | + Entangle 3 mp | Priest | 1 Mend 4 mp | + Blessing 4 mp | + Guardian Spirit 7 mp | Mage | 2 Magic Missile 3 mp | 4 Arcane Blast 6 mp | + Blink 4 mp | Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there. | Auto's order Sorted already | Auto and Idle use the first one that's ready, so anything under an attack that's always ready won't get a turn. | Mend Priest | ↑ | ↓ | On | Summon Crow Druid | ↑ | ↓ | On | Catch Breath Adventurer | ↑ | ↓ | On | Arcane Blast Mage | ↑ | ↓ | On | Magic Missile Mage | ↑ | ↓ | On
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 39 [3] Slot 1 Druid 16 [4] ✕ [5] Slot 2 Priest 34 [6] ✕ [7] Slot 3 Mage 33 [8] ✕ [9] Classes [10] Ability bar* [11] Talents and builds 1 [12] The Practical 8 [13] Last run [14] ✕ [15] ✕ [16] ✕ [17] ✕ [18] ✕ [19] + Throw Rock 2 mp [20] + Bandage 3 mp [21] 5 Catch Breath 0 mp [22] + Power Strike 3 mp [23] 3 Summon Crow 4 mp [24] + Entangle 3 mp [25] 1 Mend 4 mp [26] + Blessing 4 mp [27] + Guardian Spirit 7 mp [28] 2 Magic Missile 3 mp [29] 4 Arcane Blast 6 mp [30] + Blink 4 mp (greyed: Sorted already) [31] ↓ (Mend) [32] On (Mend)* [33] ↑ (Summon Crow) [34] ↓ (Summon Crow) [35] On (Summon Crow)* [36] ↑ (Catch Breath) [37] ↓ (Catch Breath) [38] On (Catch Breath)* [39] ↑ (Arcane Blast) [40] ↓ (Arcane Blast) [41] On (Arcane Blast)* [42] ↑ (Magic Missile) [43] On (Magic Missile)*
+
+>>> press Talents and builds; press Mage POINTS; press 22; press The Practical; look; more
+Call 32 of 75, run 5 of 90, about 3.5 hours played
+Button 22 was "+ Power Strike 3 mp" when you last looked, and it's "− (Deep Reserves)" now. Look again first.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Training hall | Character level 39 | 1 talent point to spend | 2930 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 39 | Slot 1 | Druid 16 | ✕ | Slot 2 | Priest 34 | ✕ | Slot 3 | Mage 33 | ✕ | Classes | Ability bar | Talents and builds 1 | The Practical 8 | Last run | Talents · 1 of 12 points left Reset all | Points come steadily from character level 9, up to 33 at level 100. Every tree shares them. Each 3 points you spend in a tree open its next tier, and a tier's Milestone is free once it opens. You can change your mind any time you're in town. | Adventurer POINTS | Druid POINTS | Priest POINTS | Mage POINTS | Mage tree · 8 points Reset | Tier 1 | Focus | 3 / 3 | Magic Missile does 1 more damage per rank. (+3 damage total) | + | − | Deep Reserves | 1 / 3 | +4 max mana per rank. (+4 max mana total) | + | − | Tier 2 | Arcane Mind | 3 / 3 | Spells from any class do 5% more damage per rank. (15% more total) | + | − | Blastcraft | 0 / 3 | Arcane Blast does 1 more damage per rank. | + | − | Wider Blast | Yours | Arcane Blast's area grows to 5x5. | Free once tier 2 opens. | Tier 3 | Studious | 1 / 3 | +1 spell power per rank. Spell power powers every class's spells and heals. (+1 spell power total) | + | − | Long Blink | 0 / 3 | Per rank, Blink goes 1 tile farther and comes back 1 turn  ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 39 [3] Slot 1 Druid 16 [4] ✕ [5] Slot 2 Priest 34 [6] ✕ [7] Slot 3 Mage 33 [8] ✕ [9] Classes [10] Ability bar [11] Talents and builds 1* [12] The Practical 8 [13] Last run [14] Reset all [15] Adventurer POINTS [16] Druid POINTS [17] Priest POINTS [18] Mage POINTS* [19] Reset [20] − (Focus) [21] + (Deep Reserves) [22] − (Deep Reserves) [23] − (Arcane Mind) [24] + (Blastcraft) [25] + (Studious) [26] − (Studious) [27] + (Long Blink)
+
+>>> press 21; press The Practical; look; more
+Call 33 of 75, run 5 of 90, about 3.5 hours played
+...sooner. | + | − | Arcane Feedback | Yours | When a spell kills 2 or more enemies at once, you get half its mana cost back. | Free once tier 3 opens. | Tier 4 | Spend 1 more point above, and Mage level 35 | Far Blink | 0 / 3 | Blink goes 1 tile farther per rank. | + | − | Wellspring | 0 / 3 | +5 max mana per rank. | + | − | Spell Echo | Milestone | Each enemy your spells hit has a 20% chance to be hit again for the same damage, from any class's spells. | Free once tier 4 opens. | Tier 5 | Spend 4 more points above, and Mage level 50 | Attunement | 0 / 3 | Mana Shield takes 0.5 more damage for each mana, per rank. | + | − | Thrift | 0 / 3 | Arcane Blast costs 1 less mana per rank. | + | − | Spellblade | Milestone | Your weapon hits count as spells. They get your spell power and spell boosts. | Free once tier 5 opens. | Tier 6 | Spend 7 more points above, and Mage level 75 | Volatile | 0 / 3 | +1.5% crit per rank. | + | − | Resonance | 0 / 3 | Spell Echo is 5% more likely per rank. | + | − | Concussive Blast | Milestone | Arcane Blast dazes everything it hits for 1 turn. | Free once tier 6 opens. | Tier 7 | Spend 10 more points above, and Mage level 100, and the Mage's capstone trial | Archmage | Milestone | Capstone. +3 spell power, and spells from any class do 20% more damage. | Free once tier 7 opens. | Builds | Tobin can make you a build ledger, to save your classes, talents and bar under a name and switch back in one click.
+Training hall | Character level 39 | 2930 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 39 | Slot 1 | Druid 16 | ✕ | Slot 2 | Priest 34 | ✕ | Slot 3 | Mage 33 | ✕ | Classes | Ability bar | Talents and builds | The Practical 8 | Last run | The Practical | Engine makes mana | Warrior 35 | ★★★ | Damage kills things | Mage 33LESSON | ☆☆☆ | Resilient heals you, or keeps you behind Guard | Priest 34LESSON | ☆☆☆ | Utility everything else you'd want along | Druid 16LESSON | ☆☆☆ | Mage ☆☆☆ | Pass all three to learn Starfall, and there's a certificate in it. | Passive: Your spells do 20% more damage. A spell is any ability that does its own damage instead of hitting with your weapon. | 1. Do the sums | Go in | Beat everyone. You get 8 turns. | 2. Room to breathe | Go in | Beat everyone. You get 7 turns. | 3. Paper armor | Go in | Beat everyone. You get 6 turns. | One small room each. You're lent the class, the level and the bar, so your own gear and talents don't matter in there, and there's no luck in it. Nothing to lose, and you can take a turn back. Not sure what a button does? Hold it, or hover over it with a mouse.
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 39 [3] Slot 1 Druid 16 [4] ✕ [5] Slot 2 Priest 34 [6] ✕ [7] Slot 3 Mage 33 [8] ✕ [9] Classes [10] Ability bar [11] Talents and builds [12] The Practical 8* [13] Last run [14] Warrior 35 ★★★ [15] Mage 33LESSON ☆☆☆* [16] Priest 34LESSON ☆☆☆ [17] Druid 16LESSON ☆☆☆ [18] Go in (1. Do the sums) [19] Go in (2. Room to breathe) [20] Go in (3. Paper armor)
+
+>>> excited 2 little puzzle rooms in the Practical with a spell at the end of them; press 18; look; map
+Call 34 of 75, run 5 of 90, about 3.5 hours played
+Noted.
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Beat everyone | 8 turns left | Your spells do a fifth more than you'd think. Three of those is all the mana you get. | You hit for 10. Red is Health, yellow is their hit.
+    12345678
+ 1  ........
+ 2  ..a.....
+ 3  ........
+ 4  ......@.
+ 5  ........
+ 6  ........
+ 7  a..#...b
+@ you at 7,4, + on your side, # wall.
+a Goblin at 3,2: 22 Health, hits for 6; goes to 4,3 if you wait
+a Goblin at 1,7: 22 Health, hits for 6; goes to 2,6 if you wait
+b Siege Archer at 8,7: 12 Health, hits for 5, shoots 5
+You: 20/40 Health, 9/20 mana. Your bar: Magic Missile (ready, 3 mana).
+Passive: Your spells do 20% more damage. A spell is any ability that does its own damage instead of hitting with your weapon.
+What they do: Magic Missile: Hit an enemy up to 7 tiles away. Damage 12–14 (4–6 base, +6 spell power, +20% spell damage)
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> use Magic Missile at 8,7; use Magic Missile at 4,3
+Call 35 of 75, run 5 of 90, about 3.5 hours played
+Beat everyone | 6 turns left | If you wait now, nobody reaches you. | You hit for 10. Red is Health, yellow is their hit.
+    12345678
+ 1  ........
+ 2  ........
+ 3  ........
+ 4  ....a.@.
+ 5  ..a.....
+ 6  ........
+ 7  ...#....
+@ you at 7,4, + on your side, # wall.
+a Goblin at 5,4: 9 Health, hits for 6; goes to 6,4 if you wait
+a Goblin at 3,5: 22 Health, hits for 6; goes to 4,4 if you wait
+You: 20/40 Health, 3/20 mana. Your bar: Magic Missile (ready, 3 mana).
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> rest; step left; map
+Call 36 of 75, run 5 of 90, about 3.5 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Beat everyone | 4 turns left | If you wait now, nobody reaches you. | You hit for 10. Red is Health, yellow is their hit.
+    12345678
+ 1  ........
+ 2  ........
+ 3  ........
+ 4  ....a.@.
+ 5  ........
+ 6  ........
+ 7  ...#....
+@ you at 7,4, + on your side, # wall.
+a Goblin at 5,4: 22 Health, hits for 6; goes to 6,4 if you wait
+You: 20/40 Health, 3/20 mana. Your bar: Magic Missile (ready, 3 mana).
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> use Magic Missile at 5,4; rest; step left; look
+Call 37 of 75, run 5 of 90, about 3.5 hours played
+Passed | Next lesson | Back to the hall | Do the sums, in 7 turns of 8. ★☆☆
+BUTTONS: [1] Next lesson [2] Back to the hall
+
+>>> excited 2 that sum puzzle clicked beautifully, want the next room; press 1; look
+Call 38 of 75, run 5 of 90, about 3.5 hours played
+Noted.
+Beat everyone | 7 turns left | They'd all like to stand next to you. That's fine for one turn. | You hit for 10. Red is Health, yellow is their hit.
+    12345678
+ 1  .......a
+ 2  ....a.#.
+ 3  ........
+ 4  ......@.
+ 5  #...b#..
+ 6  ......#a
+@ you at 7,4, + on your side, # wall.
+a Goblin at 8,1: 20 Health, hits for 6; goes to 8,2 if you wait
+a Goblin at 5,2: 20 Health, hits for 6; goes to 6,3 if you wait
+a Goblin at 8,6: 20 Health, hits for 6; goes to 7,5 if you wait
+b Siege Archer at 5,5: 14 Health, hits for 5, shoots 5
+You: 19/40 Health, 10/20 mana. Your bar: Arcane Blast (ready, 6 mana), Blink (ready, 4 mana).
+Passive: Your spells do 20% more damage. A spell is any ability that does its own damage instead of hitting with your weapon.
+What they do: Arcane Blast: Goes off on an enemy up to 6 tiles away and hits everything in a 3x3 area. Damage 13–17 (5–8 base, +6 spell power, +20% spell damage) Blink: Teleport up to 4 tiles in a straight line, past enemies, to the farthest open tile.
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> rest
+Call 39 of 75, run 5 of 90, about 3.5 hours played
+Beat everyone | 6 turns left | If you wait now, you fall. | You hit for 10. Red is Health, yellow is their hit.
+    12345678
+ 1  ........
+ 2  ......#a
+ 3  .....a..
+ 4  ......@.
+ 5  #...b#a.
+ 6  ......#.
+@ you at 7,4, + on your side, # wall.
+a Goblin at 8,2: 20 Health, hits for 6; goes to 7,3 if you wait
+a Goblin at 6,3: 20 Health, hits for 6
+a Goblin at 7,5: 20 Health, hits for 6
+b Siege Archer at 5,5: 14 Health, hits for 5, shoots 5
+You: 14/40 Health, 10/20 mana. Your bar: Arcane Blast (ready, 6 mana), Blink (ready, 4 mana).
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> use Blink at 3,4
+Call 40 of 75, run 5 of 90, about 3.5 hours played
+Beat everyone | 5 turns left | If you wait now, it costs you 5 Health. | You hit for 10. Red is Health, yellow is their hit.
+    12345678
+ 1  ........
+ 2  ......#.
+ 3  ......a.
+ 4  ..@.aa..
+ 5  #...b#..
+ 6  ......#.
+@ you at 3,4, + on your side, # wall.
+a Goblin at 7,3: 20 Health, hits for 6; goes to 6,3 if you wait
+a Goblin at 5,4: 20 Health, hits for 6; goes to 4,4 if you wait
+a Goblin at 6,4: 20 Health, hits for 6; goes to 5,4 if you wait
+b Siege Archer at 5,5: 14 Health, hits for 5, shoots 5
+You: 9/40 Health, 6/20 mana. Your bar: Arcane Blast (ready, 6 mana), Blink (ready in 8, 4 mana).
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> use Arcane Blast at 6,4
+Call 41 of 75, run 5 of 90, about 3.5 hours played
+Beat everyone | 4 turns left | If you wait now, it costs you 6 Health. | You hit for 10. Red is Health, yellow is their hit.
+    12345678
+ 1  ........
+ 2  ......#.
+ 3  .....a..
+ 4  ..@aa...
+ 5  #....#..
+ 6  ......#.
+@ you at 3,4, + on your side, # wall.
+a Goblin at 6,3: 4 Health, hits for 6; goes to 5,3 if you wait
+a Goblin at 4,4: 4 Health, hits for 6
+a Goblin at 5,4: 4 Health, hits for 6; goes to 4,5 if you wait
+You: 9/40 Health, 0/20 mana. Your bar: Arcane Blast (ready in 2, 6 mana), Blink (ready in 7, 4 mana).
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> step right
+Call 42 of 75, run 5 of 90, about 3.5 hours played
+Beat everyone | 3 turns left | If you wait now, it costs you 6 Health. | You hit for 10. Red is Health, yellow is their hit.
+    12345678
+ 1  ........
+ 2  ......#.
+ 3  ....a...
+ 4  ..@a....
+ 5  #....#..
+ 6  ......#.
+@ you at 3,4, + on your side, # wall.
+a Goblin at 5,3: 4 Health, hits for 6; goes to 4,3 if you wait
+a Goblin at 4,4: 4 Health, hits for 6
+You: 9/40 Health, 0/20 mana. Your bar: Arcane Blast (ready in 1, 6 mana), Blink (ready in 6, 4 mana).
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> step right; step up; look
+Call 43 of 75, run 5 of 90, about 3.6 hours played
+Beat everyone | 1 turn left | If you wait now, you fall. | You hit for 10. Red is Health, yellow is their hit.
+    12345678
+ 1  ........
+ 2  ......#.
+ 3  ..@.....
+ 4  ...a....
+ 5  #....#..
+ 6  ......#.
+@ you at 3,3, + on your side, # wall.
+a Goblin at 4,4: 4 Health, hits for 6
+You: 3/40 Health, 0/20 mana. Your bar: Arcane Blast (not enough mana, 6 mana), Blink (ready in 4, 4 mana).
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> step downright; look
+Call 44 of 75, run 5 of 90, about 3.6 hours played
+Step which way? up, down, left, right, up-left, up-right, down-left, down-right.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Beat everyone | 1 turn left | If you wait now, you fall. | You hit for 10. Red is Health, yellow is their hit.
+    12345678
+ 1  ........
+ 2  ......#.
+ 3  ..@.....
+ 4  ...a....
+ 5  #....#..
+ 6  ......#.
+@ you at 3,3, + on your side, # wall.
+a Goblin at 4,4: 4 Health, hits for 6
+You: 3/40 Health, 0/20 mana. Your bar: Arcane Blast (not enough mana, 6 mana), Blink (ready in 4, 4 mana).
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> step down-right; look
+Call 45 of 75, run 5 of 90, about 3.6 hours played
+Health 3 / 40 | Mana 0 / 20 | The Practical | Menu O
+Places: Dungeons, Market, Training hall, Your cottage (!), Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Bottom of the screen: 1 Arcane Blast 6 mp 2 Blink 4 mp 4 Z Undo R Restart Spc Wait Walk out
+BUTTONS: [1] Menu O [2] 1 Arcane Blast 6 mp (dimmed: you can't use it right now) [3] 2 Blink 4 mp 4 (dimmed: you can't use it right now) [4] Z Undo [5] R Restart [6] Spc Wait [7] Walk out
+
+>>> map
+Call 46 of 75, run 5 of 90, about 3.6 hours played
+You aren't in a dungeon.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Passed | Next lesson | Back to the hall | Room to breathe, in 7 turns of 7. ★★☆
+BUTTONS: [1] Next lesson [2] Back to the hall
+
+>>> excited 3 passed the second puzzle on the very last turn with 3 health, this is the best thing in the game so far; press 1; look
+Call 47 of 75, run 5 of 90, about 3.6 hours played
+Noted.
+Beat everyone | 6 turns left | You wouldn't live through this on Health alone. | You hit for 10. Red is Health, yellow is their hit.
+    123456
+ 1  ..a...
+ 2  b.....
+ 3  ...#..
+ 4  a.@...
+ 5  .....a
+@ you at 3,4, + on your side, # wall.
+a Goblin at 3,1: 16 Health, hits for 6; goes to 3,2 if you wait
+a Goblin at 1,4: 16 Health, hits for 6; goes to 2,4 if you wait
+a Goblin at 6,5: 16 Health, hits for 6; goes to 5,4 if you wait
+b Fallen Knight at 1,2: 30 Health, hits for 9; goes to 2,3 if you wait
+You: 6/40 Health, 18/20 mana. Your bar: Arcane Blast (ready, 6 mana), Blink (ready, 4 mana), Mana Shield (ready, 3 mana).
+Passive: Your spells do 20% more damage. A spell is any ability that does its own damage instead of hitting with your weapon.
+What they do: Arcane Blast: Goes off on an enemy up to 6 tiles away and hits everything in a 3x3 area. Damage 13–17 (5–8 base, +6 spell power, +20% spell damage) Blink: Teleport up to 4 tiles in a straight line, past enemies, to the farthest open tile. Mana Shield: Raise a shield that takes hits on your mana before your Health, 1 mana for every 2 damage, once any Guard is gone. It stays up until you use it again or your mana runs out.
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> use Blink at 6,4
+Call 48 of 75, run 5 of 90, about 3.6 hours played
+Health 0 / 40 | Mana 14 / 20 | The Practical | Menu O
+Places: Dungeons, Market, Training hall, Your cottage (!), Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Bottom of the screen: 1 Arcane Blast 6 mp 2 Blink 4 mp 8 3 Mana Shield 3 mp Z Undo R Restart Spc Wait Walk out
+BUTTONS: [1] Menu O [2] 1 Arcane Blast 6 mp [3] 2 Blink 4 mp 8 [4] 3 Mana Shield 3 mp (greyed: Z Undo) [5] R Restart [6] Spc Wait [7] Walk out
+
+>>> press R; use Blink at 3,5
+Call 49 of 75, run 5 of 90, about 3.6 hours played
+Beat everyone | 5 turns left | If you wait now, you fall. | You hit for 10. Red is Health, yellow is their hit.
+    123456
+ 1  ......
+ 2  ..a...
+ 3  .b.#..
+ 4  ......
+ 5  .a@.a.
+@ you at 3,5, + on your side, # wall.
+a Goblin at 3,2: 16 Health, hits for 6; goes to 3,3 if you wait
+a Goblin at 2,5: 16 Health, hits for 6
+a Goblin at 5,5: 16 Health, hits for 6
+b Fallen Knight at 2,3: 30 Health, hits for 9
+You: 6/40 Health, 14/20 mana. Your bar: Arcane Blast (ready, 6 mana), Blink (ready in 8, 4 mana), Mana Shield (ready, 3 mana).
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> restart; rest
+Call 50 of 75, run 5 of 90, about 3.6 hours played
+Beat everyone | 5 turns left | If you wait now, you fall. | You hit for 10. Red is Health, yellow is their hit.
+    123456
+ 1  ......
+ 2  ..a...
+ 3  .b.#..
+ 4  .a@.a.
+ 5  ......
+@ you at 3,4, + on your side, # wall.
+a Goblin at 3,2: 16 Health, hits for 6; goes to 3,3 if you wait
+a Goblin at 2,4: 16 Health, hits for 6
+a Goblin at 5,4: 16 Health, hits for 6
+b Fallen Knight at 2,3: 30 Health, hits for 9
+You: 6/40 Health, 18/20 mana. Your bar: Arcane Blast (ready, 6 mana), Blink (ready, 4 mana), Mana Shield (ready, 3 mana).
+Passive: Your spells do 20% more damage. A spell is any ability that does its own damage instead of hitting with your weapon.
+What they do: Arcane Blast: Goes off on an enemy up to 6 tiles away and hits everything in a 3x3 area. Damage 13–17 (5–8 base, +6 spell power, +20% spell damage) Blink: Teleport up to 4 tiles in a straight line, past enemies, to the farthest open tile. Mana Shield: Raise a shield that takes hits on your mana before your Health, 1 mana for every 2 damage, once any Guard is gone. It stays up until you use it again or your mana runs out.
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> restart; step down
+Call 51 of 75, run 5 of 90, about 3.6 hours played
+Beat everyone | 5 turns left | If you wait now, you fall. | You hit for 10. Red is Health, yellow is their hit.
+    123456
+ 1  ......
+ 2  ..a...
+ 3  .b.#..
+ 4  ......
+ 5  .a@.a.
+@ you at 3,5, + on your side, # wall.
+a Goblin at 3,2: 16 Health, hits for 6; goes to 3,3 if you wait
+a Goblin at 2,5: 16 Health, hits for 6
+a Goblin at 5,5: 16 Health, hits for 6
+b Fallen Knight at 2,3: 30 Health, hits for 9
+You: 6/40 Health, 18/20 mana. Your bar: Arcane Blast (ready, 6 mana), Blink (ready, 4 mana), Mana Shield (ready, 3 mana).
+Passive: Your spells do 20% more damage. A spell is any ability that does its own damage instead of hitting with your weapon.
+What they do: Arcane Blast: Goes off on an enemy up to 6 tiles away and hits everything in a 3x3 area. Damage 13–17 (5–8 base, +6 spell power, +20% spell damage) Blink: Teleport up to 4 tiles in a straight line, past enemies, to the farthest open tile. Mana Shield: Raise a shield that takes hits on your mana before your Health, 1 mana for every 2 damage, once any Guard is gone. It stays up until you use it again or your mana runs out.
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> restart; step down-right
+Call 52 of 75, run 5 of 90, about 3.6 hours played
+Beat everyone | 5 turns left | If you wait now, you fall. | You hit for 10. Red is Health, yellow is their hit.
+    123456
+ 1  ......
+ 2  ...a..
+ 3  .b.#..
+ 4  ......
+ 5  .a.@a.
+@ you at 4,5, + on your side, # wall.
+a Goblin at 4,2: 16 Health, hits for 6; goes to 5,3 if you wait
+a Goblin at 2,5: 16 Health, hits for 6; goes to 3,5 if you wait
+a Goblin at 5,5: 16 Health, hits for 6
+b Fallen Knight at 2,3: 30 Health, hits for 9
+You: 6/40 Health, 18/20 mana. Your bar: Arcane Blast (ready, 6 mana), Blink (ready, 4 mana), Mana Shield (ready, 3 mana).
+Passive: Your spells do 20% more damage. A spell is any ability that does its own damage instead of hitting with your weapon.
+What they do: Arcane Blast: Goes off on an enemy up to 6 tiles away and hits everything in a 3x3 area. Damage 13–17 (5–8 base, +6 spell power, +20% spell damage) Blink: Teleport up to 4 tiles in a straight line, past enemies, to the farthest open tile. Mana Shield: Raise a shield that takes hits on your mana before your Health, 1 mana for every 2 damage, once any Guard is gone. It stays up until you use it again or your mana runs out.
+Actions: step <direction> (into somebody to hit them) ; use <ability> [at x,y] ; shoot [at x,y] ; rest (wait a turn) ; undo (as often as you like) ; restart ; leave
+
+>>> annoyed 1 Paper armor has me stumped for now, about six tries, undo makes it pleasant enough so I will sleep on it; leave; look
+Call 53 of 75, run 5 of 90, about 3.6 hours played
+Noted.
+You walk out.
+Training hall | Character level 39 | 2930 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 39 | Slot 1 | Druid 16 | ✕ | Slot 2 | Priest 34 | ✕ | Slot 3 | Mage 33 | ✕ | Classes | Ability bar | Talents and builds | The Practical 6 | Last run | The Practical | Engine makes mana | Warrior 35 | ★★★ | Damage kills things | Mage 33LESSON | ★★☆ | Resilient heals you, or keeps you behind Guard | Priest 34LESSON | ☆☆☆ | Utility everything else you'd want along | Druid 16LESSON | ☆☆☆ | Mage ★★☆ | Pass all three to learn Starfall, and there's a certificate in it. | Passive: Your spells do 20% more damage. A spell is any ability that does its own damage instead of hitting with your weapon. | 1. Do the sums | Passed ★ | Do it again | Beat everyone. You get 8 turns. | 2. Room to breathe | Passed ★ | Do it again | Beat everyone. You get 7 turns. | 3. Paper armor | Go in | Beat everyone. You get 6 turns. | One small room each. You're lent the class, the level and the bar, so your own gear and talents don't matter in there, and there's no luck in it. Nothing to lose, and you can take a turn back. Not sure what a button does? Hold it, or hover over it with a mouse.
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 39 [3] Slot 1 Druid 16 [4] ✕ [5] Slot 2 Priest 34 [6] ✕ [7] Slot 3 Mage 33 [8] ✕ [9] Classes [10] Ability bar [11] Talents and builds [12] The Practical 6* [13] Last run [14] Warrior 35 ★★★ [15] Mage 33LESSON ★★☆* [16] Priest 34LESSON ☆☆☆ [17] Druid 16LESSON ☆☆☆ [18] Do it again (1. Do the sums) [19] Do it again (2. Room to breathe) [20] Go in (3. Paper armor)
+
+>>> key Escape; wear The Captain's Tricorn; enter The Briarwood; idle; press Back to town; go Sawmill; press Take what's ready; press Fill; look; key Escape
+Call 54 of 75, run 6 of 90, about 3.6 hours played
+You equip The Captain's Tricorn (level 18) instead of Restless Leather Cap.
+Dungeon cleared! The run is over: 46 kills in all.
+Millbrook | 3049 gold | Character level 39 | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board (?), Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden (!), Sawmill
+Bottom of the screen: Next: your Gloves of Precision is only item level 16. The smith makes level 37 gear for 158 gold a try, or 1,264 for a rare with a bonus you pick. Then clear The Underways (level 34+). · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 27 Scrap, 2 Timber, 5 Ore, 16 Heartwood, 9 Planks
+BUTTONS: [1] Build B [2] Menu O
+
+>>> enter Thornwick Grove; idle; press Back to town; enter Thornwick Grove; idle; press Back to town; enter Thornwick Grove; idle; press Back to town; enter Thornwick Grove; idle; press Back to town; enter Thornwick Grove; idle; press Back to town; look
+Call 55 of 75, run 11 of 90, about 3.8 hours played
+You fell on floor 11 of 12 (A Sap Sprite got you), so the run is over: 138 kills in all.
+Dungeon cleared! The run is over: 170 kills in all.
+You fell on floor 12 of 12 (A Bramble Crawler got you), so the run is over: 148 kills in all.
+You fell on floor 8 of 12 (A Sap Sprite got you), so the run is over: 99 kills in all.
+Dungeon cleared! The run is over: 160 kills in all.
+Millbrook | 3884 gold | Character level 40 | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board (?), Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden (!), Sawmill (!)
+Bottom of the screen: (same as before)
+Supplies: 27 Scrap, 2 Timber, 5 Ore, 34 Heartwood, 9 Planks
+BUTTONS: [1] Build B [2] Menu O
+
+>>> annoyed 1 since swapping in the Druid I fall 3 times in 5 in a grove I used to stroll through, the wolf it advertises is still levels away; go Training hall; press Classes; press Priest 34; more
+Call 56 of 75, run 11 of 90, about 3.8 hours played
+Noted.
+No such button.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Training hall | Character level 40 | 3884 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 40 | Slot 1 | Druid 20 | ✕ | Slot 2 | Priest 35 | ✕ | Slot 3 | Mage 34 | ✕ | Classes | Ability bar | Talents and builds | The Practical 7 | Last run | Classes | Adventurer 40 | always | Engine makes mana | Warrior 35 | Damage kills things | Mage 34 | slot 3 | Resilient heals you, or keeps you behind Guard | Priest 35 | slot 2 | Utility everything else you'd want along | Druid 20 | slot 1 | The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level. There are more classes to earn, out in the dungeons and from teachers in town. | Take Mage out | Its talent points come back to you to spend again. | Mage 34 Damage ★★☆ | 353 of 580 XP | It does big damage from far away, and not much else. It's fragile and goes through mana fast, so bring a class that makes some. | Passive: Your spells do 20% more damage. A spell is any ability that does its own damage instead of hitting with your weapon. | Stat growth | +1 spell power · next point at level 61 | +1 mana · next point at level 68 | Magic Missile Spell ON YOUR BAR 3 mana · no cooldown | Hit an enemy up to 7 tiles away. | Damage 22–24 (7–9 base, +9 spell power, +35% spell damage) | Ar ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 40 [3] Slot 1 Druid 20 [4] ✕ [5] Slot 2 Priest 35 [6] ✕ [7] Slot 3 Mage 34 [8] ✕ [9] Classes* [10] Ability bar [11] Talents and builds [12] The Practical 7 [13] Last run [14] Adventurer 40 always [15] Warrior 35 [16] Mage 34 slot 3* [17] Priest 35 slot 2 [18] Druid 20 slot 1 [19] Take Mage out
+
+>>> press 15; more
+Call 57 of 75, run 11 of 90, about 3.8 hours played
+...cane Blast Spell ON YOUR BAR 6 mana · 2 turn cooldown | Goes off on an enemy up to 6 tiles away and hits everything in a 5x5 area. | Damage 19–23 (5–8 base, +9 spell power, +35% spell damage) | Blink 4 mana · 8 turn cooldown | Teleport up to 4 tiles in a straight line, past enemies, to the farthest open tile. | STILL TO COME | Mana Shield at level 40 | Starfall Spell from the Practical
+Training hall | Character level 40 | 3884 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 40 | Slot 1 | Druid 20 | ✕ | Slot 2 | Priest 35 | ✕ | Slot 3 | Mage 34 | ✕ | Classes | Ability bar | Talents and builds | The Practical 7 | Last run | Classes | Adventurer 40 | always | Engine makes mana | Warrior 35 | Damage kills things | Mage 34 | slot 3 | Resilient heals you, or keeps you behind Guard | Priest 35 | slot 2 | Utility everything else you'd want along | Druid 20 | slot 1 | The arrow keys flip through the list. You can swap classes whenever you're in town, and one sitting on the bench keeps its level. There are more classes to earn, out in the dungeons and from teachers in town. | Your slots are full. Swap it in for | Druid | Priest (3 points) | Mage (9 points) | Whoever you take out, their talent points come back to you to spend again. | Warrior 35 Engine ★★★ | 568 of 639 XP | A front-line fighter. Every hit it takes means more mana and a harder swing back, so it wants to be in the thick of it. It doesn't heal, and it doesn't make Guard, so bring something that does. | Passive: Gain 2 mana each time an attack hits you. | Stat growth | +2 Health · next point at level 37 | Armor · first point at level 37 | +1 weapon damage · next point at level 49 | Payback 3 mana · 2 turn coold ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 40 [3] Slot 1 Druid 20 [4] ✕ [5] Slot 2 Priest 35 [6] ✕ [7] Slot 3 Mage 34 [8] ✕ [9] Classes* [10] Ability bar [11] Talents and builds [12] The Practical 7 [13] Last run [14] Adventurer 40 always [15] Warrior 35* [16] Mage 34 slot 3 [17] Priest 35 slot 2 [18] Druid 20 slot 1 [19] Druid [20] Priest (3 points) [21] Mage (9 points)
+
+>>> press 20; press Ability bar; look
+Call 58 of 75, run 11 of 90, about 3.8 hours played
+Training hall | Character level 40 | 3 talent points to spend | 3884 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 40 | Slot 1 | Druid 20 | ✕ | Slot 2 | Warrior 35 | ✕ | Slot 3 | Mage 34 | ✕ | Classes | Ability bar 1 | Talents and builds 3 | The Practical 4 | Last run | Ability bar · 4 / 5 | 1 | Empty | 2 | Magic Missile | 3 mp | ✕ | 3 | Summon Crow | 4 mp | ✕ | 4 | Arcane Blast | 6 mp | ✕ | 5 | Catch Breath | 0 mp | ✕ | Adventurer | + Throw Rock 2 mp | + Bandage 3 mp | 5 Catch Breath 0 mp | + Power Strike 3 mp | Druid | 3 Summon Crow 4 mp | + Entangle 3 mp | Warrior | + Payback 3 mp | + War Cry 4 mp | + Charge 4 mp | + Bloodlust 6 mp | Mage | 2 Magic Missile 3 mp | 4 Arcane Blast 6 mp | + Blink 4 mp | Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there. | Auto's order Sorted already | Auto and Idle use the first one that's ready, so anything under an attack that's always ready won't get a turn. | Summon Crow Druid | ↑ | ↓ | On | Catch Breath Adventurer | ↑ | ↓ | On | Arcane Blast Mage | ↑ | ↓ | On | Magic Missile Mage | ↑ | ↓ | On
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 40 [3] Slot 1 Druid 20 [4] ✕ [5] Slot 2 Warrior 35 [6] ✕ [7] Slot 3 Mage 34 [8] ✕ [9] Classes [10] Ability bar 1* [11] Talents and builds 3 [12] The Practical 4 [13] Last run [14] ✕ [15] ✕ [16] ✕ [17] ✕ [18] + Throw Rock 2 mp [19] + Bandage 3 mp [20] 5 Catch Breath 0 mp [21] + Power Strike 3 mp [22] 3 Summon Crow 4 mp [23] + Entangle 3 mp [24] + Payback 3 mp [25] + War Cry 4 mp [26] + Charge 4 mp [27] + Bloodlust 6 mp [28] 2 Magic Missile 3 mp [29] 4 Arcane Blast 6 mp [30] + Blink 4 mp (greyed: Sorted already) [31] ↓ (Summon Crow) [32] On (Summon Crow)* [33] ↑ (Catch Breath) [34] ↓ (Catch Breath) [35] On (Catch Breath)* [36] ↑ (Arcane Blast) [37] ↓ (Arcane Blast) [38] On (Arcane Blast)* [39] ↑ (Magic Missile) [40] On (Magic Missile)*
+
+>>> press 24; press Talents and builds; press Warrior POINTS; look
+Call 59 of 75, run 11 of 90, about 3.8 hours played
+Training hall | Character level 40 | 3 talent points to spend | 3884 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 40 | Slot 1 | Druid 20 | ✕ | Slot 2 | Warrior 35 | ✕ | Slot 3 | Mage 34 | ✕ | Classes | Ability bar | Talents and builds 3 | The Practical 4 | Last run | Talents · 3 of 12 points left Reset all | Points come steadily from character level 9, up to 33 at level 100. Every tree shares them. Each 3 points you spend in a tree open its next tier, and a tier's Milestone is free once it opens. You can change your mind any time you're in town. | Adventurer POINTS | Druid POINTS | Warrior POINTS | Mage POINTS | Warrior tree · 0 points | Tier 1 | Heavy Blows | 0 / 3 | Payback hits 10% harder per rank. | + | − | Thick Skin | 0 / 3 | +4 max Health per rank. | + | − | Tier 2 | Spend 3 more points above | Rallying Cry | 0 / 3 | War Cry's weakening lasts 1 turn longer per rank. | + | − | Battle Rhythm | 0 / 3 | Every other attack that hits you gives 1 more mana per rank. Any class can spend it. | + | − | Sturdy | Milestone | +1 armor. | Free once tier 2 opens. | Tier 3 | Spend 6 more points above | Wide Cleave | 0 / 3 | Cleave hits 10% harder per rank. | + | − | Iron Skin | 0 / 3 | +1 armor per rank. | + | − | Outnumbered | Milestone | You take 8% less damage for each enemy next to y ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 40 [3] Slot 1 Druid 20 [4] ✕ [5] Slot 2 Warrior 35 [6] ✕ [7] Slot 3 Mage 34 [8] ✕ [9] Classes [10] Ability bar [11] Talents and builds 3* [12] The Practical 4 [13] Last run [14] Reset all [15] Adventurer POINTS [16] Druid POINTS [17] Warrior POINTS* [18] Mage POINTS [19] + (Heavy Blows) [20] + (Thick Skin)
+
+>>> press 19; press 19; press 19; key Escape; enter Thornwick Grove; idle; press Back to town; enter Thornwick Grove; idle; press Back to town; look
+Call 60 of 75, run 13 of 90, about 3.9 hours played
+Dungeon cleared! The run is over: 162 kills in all.
+Dungeon cleared! The run is over: 148 kills in all.
+Millbrook | 4318 gold | Character level 40 | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board (?), Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden (!), Sawmill (!)
+Bottom of the screen: Next: hand in your 6 finished jobs at the job board. Then your Gloves of Precision is only item level 16. The smith makes level 37 gear for 158 gold a try, or 1,264 for a rare with a bonus you pick. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 27 Scrap, 2 Timber, 5 Ore, 53 Heartwood, 9 Planks
+BUTTONS: [1] Build B [2] Menu O
+
+>>> say Warrior back in and the falls stopped at once, so the class mix really matters, good; go Sawmill; press Take what's ready; press Fill; key Escape; go Job board; look
+Call 61 of 75, run 13 of 90, about 3.9 hours played
+Noted.
+Job board | 4318 gold | Leave Esc | There's work here for adventurers, and most of it pays. | Ready to hand in | Tobin can make you a stamp that does these all at once (Around town tab). | ✓ Brought home the Torn Journal Page | Reward: 135 XP, 30 gold. The XP goes to your Druid, Priest and Mage, who did the job | Hand in | ✓ Helped the Grove Tender | Reward: 195 XP, 91 gold. The XP goes to your Druid, Priest and Mage, who did the job | Hand in | ✓ Opened the Iron-Bound Chest | Reward: 150 XP. The XP goes to your Druid, Priest and Mage, who did the job | Hand in | ✓ Brought home the Scattered Coin Purse | Reward: 150 XP, 70 gold. The XP goes to your Druid, Priest and Mage, who did the job | Hand in | ✓ Helped the Grieving Brother | Reward: 300 XP, 140 gold | Hand in | ✓ Helped the Nervous Cartographer | Reward: 150 XP, 70 gold | Hand in | Special | UNDERWAY | Cinderdeep | Go down Cinderdeep and put out the Forgemaster, who runs the Ash Cult at the bottom of the mine. | Reward: the Pyromancer class, 7150 XP | Done: The Warren, Tobin's Workshop, A Job Board, The Bandit Captain, The Stolen Notebook, The Greyvein Dig, The Lost Pilgrim, The Emberwood Staff, Thornwick Grove | Dungeon jobs | Goblin Warren | Briarwood! | Greyvein Mine! | Thornwick Grove! | Underways | Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Hand in (✓ Brought home the Torn Journal Page) [3] Hand in (✓ Helped the Grove Tender) [4] Hand in (✓ Opened the Iron-Bound Chest) [5] Hand in (✓ Brought home the Scattered Coin Purse) [6] Hand in (✓ Helped the Grieving Brother) [7] Hand in (✓ Helped the Nervous Cartographer) [8] Goblin Warren [9] Briarwood! [10] Greyvein Mine! [11] Thornwick Grove! [12] Underways*
+
+>>> press 2; press 2; press 2; press 2; press 2; press 2; look
+Call 62 of 75, run 13 of 90, about 3.9 hours played
+Button 2 was "Hand in (✓ Brought home the Torn Journal Page)" when you last looked, and it's "Hand in (✓ Helped the Grove Tender)" now. Look again first.
+(Stopped there; any later actions in this call were skipped, but remarks are kept.)
+Job board | 4348 gold | Leave Esc | There's work here for adventurers, and most of it pays. | Ready to hand in | Tobin can make you a stamp that does these all at once (Around town tab). | Brought home the Torn Journal Page | Handed in | ✓ Helped the Grove Tender | Reward: 195 XP, 91 gold. The XP goes to your Druid, Priest and Mage, who did the job | Hand in | ✓ Opened the Iron-Bound Chest | Reward: 150 XP. The XP goes to your Druid, Priest and Mage, who did the job | Hand in | ✓ Brought home the Scattered Coin Purse | Reward: 150 XP, 70 gold. The XP goes to your Druid, Priest and Mage, who did the job | Hand in | ✓ Helped the Grieving Brother | Reward: 300 XP, 140 gold | Hand in | ✓ Helped the Nervous Cartographer | Reward: 150 XP, 70 gold | Hand in | Special | UNDERWAY | Cinderdeep | Go down Cinderdeep and put out the Forgemaster, who runs the Ash Cult at the bottom of the mine. | Reward: the Pyromancer class, 7150 XP | Done: The Warren, Tobin's Workshop, A Job Board, The Bandit Captain, The Stolen Notebook, The Greyvein Dig, The Lost Pilgrim, The Emberwood Staff, Thornwick Grove | Dungeon jobs | Goblin Warren | Briarwood! | Greyvein Mine! | Thornwick Grove! | Underways | Jobs you take show up in your objectives while you're in that dungeon. A hunt keeps its count even if the run goes badly. | QUICK JOB | Light Fingers | Half the market's been robbed this month, and the other ...("more" shows the rest)
+BUTTONS: [1] Leave Esc [2] Hand in (✓ Helped the Grove Tender) [3] Hand in (✓ Opened the Iron-Bound Chest) [4] Hand in (✓ Brought home the Scattered Coin Purse) [5] Hand in (✓ Helped the Grieving Brother) [6] Hand in (✓ Helped the Nervous Cartographer) [7] Goblin Warren [8] Briarwood! [9] Greyvein Mine! [10] Thornwick Grove! [11] Underways*
+
+>>> annoyed 1 handing in six finished jobs is six separate presses and the numbers shuffle under me, the stamp costs ore; press Hand in (✓ Helped the Grove Tender); press Hand in (✓ Opened the Iron-Bound Chest); press Hand in (✓ Brought home the Scattered Coin Purse); press Hand in (✓ Helped the Grieving Brother); press Hand in (✓ Helped the Nervous Cartographer); key Escape; look
+Call 63 of 75, run 13 of 90, about 3.9 hours played
+Noted.
+Millbrook | 4719 gold | Character level 41 | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Old oak, Market, Forge, Job board, Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar
+Your buildings: Herb Garden (!), Sawmill (?)
+Bottom of the screen: Next: your Gloves of Precision is only item level 16. The smith makes level 37 gear for 158 gold a try, or 1,264 for a rare with a bonus you pick. Then clear The Underways (level 34+). · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 27 Scrap, 5 Ore, 53 Heartwood, 18 Planks
+BUTTONS: [1] Build B [2] Menu O
+
+>>> excited 3 enough heartwood and planks at last, building the Card den to meet a Rogue teacher; go Workshop; press In town; press Build it; look; key Escape; look
+Call 64 of 75, run 13 of 90, about 3.9 hours played
+Noted.
+Millbrook | 4719 gold | Character level 41 | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Card den, Old oak, Market, Forge, Job board, Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren (!)
+Your buildings: Herb Garden (!), Sawmill (?)
+Bottom of the screen: Next: Wren has a job for you in town, by the card den. Then your Gloves of Precision is only item level 16. The smith makes level 37 gear for 158 gold a try, or 1,264 for a rare with a bonus you pick. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 27 Scrap, 5 Ore, 3 Heartwood, 8 Planks
+BUTTONS: [1] Build B [2] Menu O
+
+>>> go Wren; look; more
+Call 65 of 75, run 13 of 90, about 3.9 hours played
+... half is accusing each other. Find the real culprits. Kill 9 Cutpurses in the Underways. 0 / 9 | Reward: 1100 XP, 120 gold | Taken | BIG JOB | Clear the Underways once and there'll be work clearing it again. | FOUND INSIDE | The Scattered Coin Purse | Find all 3 Scattered Coin Purses on floor 8 and bring them back to town. | Reward: 830 XP, 95 gold | Brought home the Torn Journal Page: 30 gold, 135 XP.
+Millbrook | 4699 gold | Character level 41 | Build B | Menu O | Save slots
+Wren says: "Nice purse. Was, anyway.
+
+Don't look at me like that, you'll get it back. I run with a crew down in the Underways, and I'm curious what you're made of. We hold out on the third or fourth floor. Come and take it off me, if you can."
+Message: New quest: Wren's Dare. You're 20 gold lighter.
+Places: Dungeons, Barracks, Card den, Old oak, Market, Forge, Job board, Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren
+Your buildings: Herb Garden (!), Sawmill (?)
+Bottom of the screen: Next: your Gloves of Precision is only item level 16. The smith makes level 37 gear for 158 gold a try, or 1,264 for a rare with a bonus you pick. Then clear The Underways (level 34+). · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 27 Scrap, 5 Ore, 3 Heartwood, 8 Planks
+BUTTONS: [1] Build B [2] Menu O
+
+>>> excited 3 Wren picked my pocket and dared me to take it back, brilliant; enter The Underways; idle; look
+Call 66 of 75, run 14 of 90, about 3.9 hours played
+Noted.
+You fell on floor 15 of 15 (The Fence got you), so the run is over: 229 kills in all.
+You fell | Back to town | The Fence got you | On floor 15 of 15 | Kept 1,578 experience and 331 of 663 gold | Kept your best find: Hollow Staff | Lost everything else you found | Your farm made 1 Health Potion. | Light Fingers done. Hand it in at the job board. | Wren's Dare done. Report back to Wren in Millbrook. | What did the work | Damage Magic Missile 35%, Your weapon 20%, Arcane Blast 16%, Payback 15%, Crow 14% | Healing Regrowth 80%, Potions 19%, Stairs 1% | Mana Getting hit 56%, Catch Breath 30%, Stairs 10%, Arcane Feedback 5% | Hits taken by you 100% | Softer hits from Crow 17% | Hurt most by Crossbowman 37%, Cutpurse 28%, Sewer Rat 18% | Also used Summon Crow 59 times
+BUTTONS: [1] Back to town
+
+>>> excited 2 got all the way to the Fence on the last floor and Wren's dare counts even though I fell; press Back to town; go Wren; look; go Job board; press Hand in; key Escape; look
+Call 67 of 75, run 14 of 90, about 4.0 hours played
+Noted.
+BANNER: New class: Rogue - Set up your classes at the training hall.
+Millbrook | 5210 gold | Character level 44 | 1 talent point to spend at the Training hall | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Card den, Old oak, Market, Forge, Job board, Training hall, The Showground, Workshop, Your cottage (!), The Old Ridge, Signpost
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren
+Your buildings: Herb Garden (!), Sawmill (?)
+Bottom of the screen: (same as before)
+Supplies: 27 Scrap, 5 Ore, 3 Heartwood, 8 Planks
+BUTTONS: [1] Build B [2] Menu O
+
+>>> go Training hall; press Ability bar; look
+Call 68 of 75, run 14 of 90, about 4.0 hours played
+Training hall | Character level 44 | 1 talent point to spend | 5210 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 44 | Slot 1 | Druid 32 | ✕ | Slot 2 | Warrior 39 | ✕ | Slot 3 | Mage 39 | ✕ | Classes | Ability bar | Talents and builds 1 | The Practical 4 | Last run | Ability bar · 5 / 5 | 1 | Payback | 3 mp | ✕ | 2 | Magic Missile | 3 mp | ✕ | 3 | Summon Crow | 4 mp | ✕ | 4 | Arcane Blast | 6 mp | ✕ | 5 | Catch Breath | 0 mp | ✕ | Adventurer | + Throw Rock 2 mp | + Bandage 3 mp | 5 Catch Breath 0 mp | + Power Strike 3 mp | Druid | 3 Summon Crow 4 mp | + Entangle 3 mp | + Call Wolf 6 mp | Warrior | 1 Payback 3 mp | + War Cry 4 mp | + Charge 4 mp | + Bloodlust 6 mp | Mage | 2 Magic Missile 3 mp | 4 Arcane Blast 6 mp | + Blink 4 mp | Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there. | Auto's order Sorted already | Auto and Idle use the first one that's ready, so anything under an attack that's always ready won't get a turn. | Summon Crow Druid | ↑ | ↓ | On | Catch Breath Adventurer | ↑ | ↓ | On | Payback Warrior | ↑ | ↓ | On | Arcane Blast Mage | ↑ | ↓ | On | Magic Missile Mage | ↑ | ↓ | On
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 44 [3] Slot 1 Druid 32 [4] ✕ [5] Slot 2 Warrior 39 [6] ✕ [7] Slot 3 Mage 39 [8] ✕ [9] Classes [10] Ability bar* [11] Talents and builds 1 [12] The Practical 4 [13] Last run [14] ✕ [15] ✕ [16] ✕ [17] ✕ [18] ✕ [19] + Throw Rock 2 mp [20] + Bandage 3 mp [21] 5 Catch Breath 0 mp [22] + Power Strike 3 mp [23] 3 Summon Crow 4 mp [24] + Entangle 3 mp [25] + Call Wolf 6 mp [26] 1 Payback 3 mp [27] + War Cry 4 mp [28] + Charge 4 mp [29] + Bloodlust 6 mp [30] 2 Magic Missile 3 mp [31] 4 Arcane Blast 6 mp [32] + Blink 4 mp (greyed: Sorted already) [33] ↓ (Summon Crow) [34] On (Summon Crow)* [35] ↑ (Catch Breath) [36] ↓ (Catch Breath) [37] On (Catch Breath)* [38] ↑ (Payback) [39] ↓ (Payback) [40] On (Payback)* [41] ↑ (Arcane Blast) [42] ↓ (Arcane Blast) [43] On (Arcane Blast)* [44] ↑ (Magic Missile) [45] On (Magic Missile)*
+
+>>> excited 3 the wolf is unlocked already, Druid flew from 1 to 32 in one evening; press 18; press 25; look
+Call 69 of 75, run 14 of 90, about 4.0 hours played
+Noted.
+Training hall | Character level 44 | 1 talent point to spend | 5210 gold | Leave Esc | Where you choose your classes, spend talent points and sort out which abilities go on your bar. | Always with you | Adventurer 44 | Slot 1 | Druid 32 | ✕ | Slot 2 | Warrior 39 | ✕ | Slot 3 | Mage 39 | ✕ | Classes | Ability bar | Talents and builds 1 | The Practical 4 | Last run | Ability bar · 5 / 5 | 1 | Payback | 3 mp | ✕ | 2 | Magic Missile | 3 mp | ✕ | 3 | Summon Crow | 4 mp | ✕ | 4 | Arcane Blast | 6 mp | ✕ | 5 | Call Wolf | 6 mp | ✕ | Adventurer | + Throw Rock 2 mp | + Bandage 3 mp | + Catch Breath 0 mp | + Power Strike 3 mp | Druid | 3 Summon Crow 4 mp | + Entangle 3 mp | 5 Call Wolf 6 mp | Warrior | 1 Payback 3 mp | + War Cry 4 mp | + Charge 4 mp | + Bloodlust 6 mp | Mage | 2 Magic Missile 3 mp | 4 Arcane Blast 6 mp | + Blink 4 mp | Drag an ability onto a slot to put it there, or off the bar to take it off. Click one in the rows to add it to the bar, or to take it off if it's already there. | Auto's order Sorted already | Auto and Idle use the first one that's ready, so anything under an attack that's always ready won't get a turn. | Summon Crow Druid | ↑ | ↓ | On | Call Wolf Druid | ↑ | ↓ | On | Payback Warrior | ↑ | ↓ | On | Arcane Blast Mage | ↑ | ↓ | On | Magic Missile Mage | ↑ | ↓ | On
+BUTTONS: [1] Leave Esc [2] Always with you Adventurer 44 [3] Slot 1 Druid 32 [4] ✕ [5] Slot 2 Warrior 39 [6] ✕ [7] Slot 3 Mage 39 [8] ✕ [9] Classes [10] Ability bar* [11] Talents and builds 1 [12] The Practical 4 [13] Last run [14] ✕ [15] ✕ [16] ✕ [17] ✕ [18] ✕ [19] + Throw Rock 2 mp [20] + Bandage 3 mp [21] + Catch Breath 0 mp [22] + Power Strike 3 mp [23] 3 Summon Crow 4 mp [24] + Entangle 3 mp [25] 5 Call Wolf 6 mp [26] 1 Payback 3 mp [27] + War Cry 4 mp [28] + Charge 4 mp [29] + Bloodlust 6 mp [30] 2 Magic Missile 3 mp [31] 4 Arcane Blast 6 mp [32] + Blink 4 mp (greyed: Sorted already) [33] ↓ (Summon Crow) [34] On (Summon Crow)* [35] ↑ (Call Wolf) [36] ↓ (Call Wolf) [37] On (Call Wolf)* [38] ↑ (Payback) [39] ↓ (Payback) [40] On (Payback)* [41] ↑ (Arcane Blast) [42] ↓ (Arcane Blast) [43] On (Arcane Blast)* [44] ↑ (Magic Missile) [45] On (Magic Missile)*
+
+>>> key Escape; enter The Underways; idle; look
+Call 70 of 75, run 15 of 90, about 4.0 hours played
+Dungeon cleared! The run is over: 221 kills in all.
+Dungeon cleared | Back to town | Reached floor 15 · 221 kills · 2212 XP earned (kept) | Banked 727 gold, 16 Contraband and brought home 21 items (see your cottage). | Lowest Health: 9 of 92 · 5 Health Potions used | Your farm made 1 Health Potion. | Brought home the Scattered Coin Purse done. Hand it in at the job board. | The Fence's Gloves | Patient Tome | Storm Mace | Lucky Bow | Sullen Gloves | Honest Chain Shirt | Greataxe of Precision | Jerkin of Vigor | Gilded Amulet | Greataxe of Vigor | Short Sword of Vigor | and 10 more | What did the work | Damage Your weapon 42%, Crow 21%, Wolf 13%, Magic Missile 9%, Payback 9% | Healing Regrowth 83%, Potions 17% | Mana Getting hit 85%, Stairs 14%, Arcane Feedback 1% | Hits taken by you 80%, Wolf 20% | Softer hits from Crow 16% | Hurt most by Crossbowman 52%, Cutpurse 21%, Sewer Rat 14% | Also used Summon Crow 52 times, Call Wolf 28 times
+BUTTONS: [1] Back to town
+
+>>> excited 3 cleared the Underways with 9 health left, the wolf pulled its weight, Cinderdeep and Pyromancer are open now; press Back to town; look
+Call 71 of 75, run 15 of 90, about 4.0 hours played
+Noted.
+BANNER: New: Nowhere to teach - There are people in town who'd teach you a class, if there was anywhere to do it. Tobin could put up a Guild Hall.
+Millbrook | 5937 gold | Character level 45 | 2 talent points to spend at the Training hall | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Card den, Old oak, Market, Forge, Job board (?), Training hall, The Showground, Workshop, Empty plinth (!), Your cottage (!), The Old Ridge, Signpost, The old well
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren
+Your buildings: Herb Garden (!), Sawmill (?)
+Bottom of the screen: Next: equip the better gear in your cottage (1 piece, at the gear stand). Then clear Cinderdeep (level 42+). Save some gold too: the Siege ladders after it cost 16,000. · Walk into a building to go in, or into a person to talk. The dungeons are up the road out the top of town, and the Old Ridge is off the east road. The Showground is out west.
+Supplies: 27 Scrap, 5 Ore, 3 Heartwood, 8 Planks, 16 Contraband
+BUTTONS: [1] Build B [2] Menu O
+
+>>> remember 1. In town after clearing the Underways, wolf and crow with Druid, Warrior, Mage in slots. Rogue just unlocked from Wren, Priest benched. 2. Next: hand in jobs, spend talent points, try Rogue, check the Empty plinth, then Cinderdeep for Pyromancer. 3. Warrior up front stops the falls. Heartwood and planks build new class buildings. Sawmill needs timber. 4. Practical Mage puzzle three, Paper armor, beat me. Losing Warrior meant falling in the Grove.
+Call 72 of 75, run 15 of 90, about 4.0 hours played
+Written in your notebook.
+Millbrook | 5937 gold | Character level 45 | 2 talent points to spend at the Training hall | Build B | Menu O | Save slots
+Places: Dungeons, Barracks, Card den, Old oak, Market, Forge, Job board (?), Training hall, The Showground, Workshop, Empty plinth (!), Your cottage (!), The Old Ridge, Signpost, The old well
+People: Guard Captain, Tobin, Miller, Trader, Fisher, Pilgrim, Hooded Pyromancer, Grove Warden, Wandering Scholar, Wren
+Your buildings: Herb Garden (!), Sawmill (?)
+Bottom of the screen: (same as before)
+Supplies: 27 Scrap, 5 Ore, 3 Heartwood, 8 Planks, 16 Contraband
+BUTTONS: [1] Build B [2] Menu O
