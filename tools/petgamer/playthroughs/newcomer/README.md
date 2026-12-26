@@ -1,8 +1,8 @@
 # Somebody who's never played
 
-Biscuit's playthrough from an empty save with no notes (2026-12-25), three hours of game time an evening. It stopped partway through the fifth evening on a usage limit, so there's no closing report and he hasn't seen the last three dungeons. Everything he said is in [remarks.md](remarks.md).
+Biscuit's playthrough from an empty save with no notes (2026-12-25), three hours of game time an evening. A usage limit cut the fifth evening short, and he finished the next day (2026-12-26). The fixes below went in after that, so he played the whole game without them. Evenings one to five are what most of this page is about, and [the last three dungeons](#how-he-finished) are near the end. Everything he said is in [remarks.md](remarks.md).
 
-**Where he got to:** 17.1 hours, level 85, 251 runs, 11 falls. Nine of twelve dungeons cleared. He had the gold and Stormglass for the Sledge and furs, and was still making the Lenses and Bricks.
+**He finished it.** The Patron went down first try at 32 hours, on run 406, at level 99. He fell 11 times, all before 10 hours.
 
 ## The short version
 
@@ -22,7 +22,7 @@ Biscuit's playthrough from an empty save with no notes (2026-12-25), three hours
 | Second | 3.1 to 6.8 | 20 (10) | 5 / 2 / 0 | Being mayor, and his first trip down the Delve |
 | Third | 6.8 to 9.8 | 13 (3) | 6 / 3 / 1 | Mostly errands, and the Delve |
 | Fourth | 9.8 to 13.5 | 7 (3) | 3 / 2 / 0 | The bell, and that the Stair irons "took ages" |
-| Fifth, cut off | 13.5 to 17.1 | 4 (2) | 1 / 0 / 0 | |
+| Fifth, cut off | 13.5 to 17.1 | 4 (2) | 1 / 0 / 0 | The host wrote this one's note |
 
 Some of that drop is Idle covering more hours with fewer things to remark on.
 
@@ -38,7 +38,9 @@ Some of that drop is Idle covering more hours with fewer things to remark on.
 | Siege ladders | 2.0 hours |
 | Causeway | 2.7 hours |
 | Stair irons | 2.2 hours |
-| Sledge and furs | 5.2 hours, and not done |
+| Sledge and furs | 7.6 hours |
+| Vault lift | 4.3 hours |
+| Gate wards | 5.8 hours |
 
 ## What to fix, in order
 
@@ -107,6 +109,23 @@ It hit 500 on the second evening, and again on the third and fifth. "Nothing tol
 
 The build cursor he couldn't see, Hand in buttons that all looked alike, button numbers that changed while he placed towers, having to guess a direction for Payback, and a Storehouse that wouldn't go beside the Sawmill.
 
-## If he carries on
+## How he finished
 
-His save was only on the computer that ran that chat, and it isn't in this repo. Ask that chat for it, and put it here. Without it, Frostfang Pass onward needs a save from another game, and that wouldn't be somebody seeing it for the first time.
+| Dungeon | First clear | Level | How |
+|---|---|---|---|
+| Frostfang Pass (77 to 87) | 20.5 h | 88 | Idle, first try. "I never got hit" |
+| The Deepvault (85 to 95) | 25.6 h | 92 | By hand, first try, home with about 100 of 261 Health and no potions |
+| The Hollow Gate (92 to 100) | 32.0 h | 99 | By hand, first try, never under 114 of 299 |
+
+**He never wanted to quit again.** No annoyed 3 after 9.6 hours, and only one 2 once he had the bell. He said he'd open it again tomorrow every night.
+
+- **The bills were most of the game.** Of the 20 hours after the Spire, 17.7 were paying for three roads. The one 2 was the Vault lift: "it took me all evening of moving buildings about". Once the Handcart and a Storehouse were in the right places, he called it the best part of the night.
+- **Frostfang was a letdown after that wait:** "more of the same", and on the tenth clear, "like watching a screensaver".
+- **By hand was better again.** The bottom of the Deepvault with no potions was an excited 3. Nothing in the game asked him to play it that way.
+- **The Hollow Gate was too easy:** "a great payoff to build up to, but it fell without ever threatening my health, I wanted a scare". He was level 99 by then, because ten Deepvault runs at a time pay levels along with the Relics.
+- **What would keep him:** the War drum, and the Guild Hall, which he didn't build until after the last boss. "The Guild Hall suddenly filled with a dozen new class teachers." That's a lot of the game to meet once it's over.
+- **The Kennel and the Ranger** were his favourite thing in the late game, though the class went from level 1 to 76 in ten Idle runs and he "barely got to use it".
+- **Ilse's climb** was on his list every night from 12.8 hours, and he never did it.
+- **The full stash** got him again at 25.7 hours. That's fix number 5.
+
+His save from the end is [finished.save.json](finished.save.json), and [milestones.json](milestones.json) has every time.

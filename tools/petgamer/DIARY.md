@@ -5,7 +5,7 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
-| [Somebody who's never played](#somebody-whos-never-played) | 5 evenings, cut short | No notes, an empty save, and bed every three hours. Loved the first four hours, would have quit at 9.6, and got won back by the Signal bell. Nine dungeons in 17.1 hours |
+| [Somebody who's never played](#somebody-whos-never-played) | 10 evenings | No notes, an empty save, and bed every three hours. Loved the first four hours, would have quit at 9.6, and got won back by the Signal bell. Beat the Patron at 32 hours, first try, with 11 falls |
 | [All 24 classes, a third time](#all-24-classes-a-third-time) | 6 one-offs | Tried to break it with one button, told all the look-alikes apart, and hid from the Forgemaster in a brick fort |
 | [All 24 classes, again](#all-24-classes-again) | 8 one-offs, side by side | A second look at everything that changed, down the Delve, at the Showground, and in town earning three classes the proper way. Two new records |
 | [All 24 classes](#all-24-classes) | 8 one-offs, side by side | Every class there is, some of them for the first time. He'd have kept nearly all of them |
@@ -21,7 +21,7 @@ written are in [scrapbook/](scrapbook).
 
 ## Somebody who's never played
 
-A fresh Biscuit with no notes (2026-12-25), who sleeps every three hours of game time and only keeps what he'd remember. A usage limit stopped him on the fifth evening. His notes are in
+A fresh Biscuit with no notes (2026-12-25), who sleeps every three hours of game time and only keeps what he'd remember. A usage limit stopped him on the fifth evening, and he finished the next day. His notes are in
 [playthroughs/newcomer](playthroughs/newcomer).
 
 | Evening | What he did | How it went |

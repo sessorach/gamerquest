@@ -211,3 +211,51 @@ Copied out of the chat he was run from. The hours come from his play tool: the f
 - 14.3 h: **excited 3:** bricks and fittings ready, the Glassblower is buildable
 - 15.0 h: **excited 2:** two levels in one trip and Stormglass is piling up, Sledge and furs getting close
 - 16.2 h: **excited 3:** only a bit of Timber left before Frostfang Pass opens
+
+## Finishing it, sitting 12
+
+- EXCITED 2 (call 20, level 86, 18.0 h) one idle away from Sledge and furs and a whole new pass
+- ANNOYED 1 (call 23, level 87, 18.7 h) handcart silently held back my timber because I set keep 100 ages ago
+- EXCITED 3 (call 26, level 88, 19.5 h) Sledge built, Frostfang Pass is open and I am going right now
+- (call 35, run 40, level 89, Job board) Sledge was a great payoff but Frostfang fell on the first go and I never got hit, all 36 floors, so the new pass felt like more of the same
+- EXCITED 1 (call 35, level 89, 20.6 h) Vault lift and the Deepvault are next, needs an Icehouse
+
+## Finishing it, sitting 13
+
+- ANNOYED 1 (call 12, level 89, 20.6 h) the cottage stash has hundreds of leftover items (480 plus) and I can't face sorting them
+- EXCITED 2 (call 36, level 92, 23.9 h) Cold Stores are piling up at last, so the Vault lift and the Deepvault are only a batch of Fittings away
+- ANNOYED 2 (call 36, level 92, 23.9 h) the Vault lift took me all evening of moving buildings about - Icehouse stalls without the one Handcart beside it, and the Fitter needs Ingots from a Smelter that needs Timber, so I kept chasing which link was empty
+
+## Finishing it, sitting 14
+
+- EXCITED 2 (call 19, level 92, 24.4 h) Got enough Heartwood for Tobin's footbridge, new meadow across the brook
+- EXCITED 2 (call 22, level 92, 24.5 h) Pet house and museum going up, want to see what strays and wings are
+- EXCITED 2 (call 25, level 92, 24.5 h) Curator has a whole museum and I've got over a hundred things ready to donate
+- EXCITED 3 (call 36, level 92, 24.8 h) Built the Vault lift at last, going down to the Deepvault
+- EXCITED 2 (call 39, level 92, 24.9 h) Deepvault monsters give real XP again and it's a 40 floor shaft
+- EXCITED 3 (call 44, level 92, 25.5 h) Boss at the bottom of the Deepvault, the Patrons Keeper, me on low health with no potions
+
+## Finishing it, sitting 15
+
+- EXCITED 2 (call 19, level 92, 25.7 h) the Kennel brings a Ranger teacher and a new class quest, and I can afford it
+- ANNOYED 1 (call 22, level 92, 25.7 h) my stash was stuffed at 500 of 500 and I only noticed by walking into the gear stand
+- (call 29, run 10, level 93, in town) Ten clears of Frostfang never dropped below full health, the crow and wolf do the work and it felt like watching a screensaver
+- EXCITED 3 (call 30, level 93, 26.7 h) the Ranger is mine and I want to see its bow tricks right now
+- EXCITED 2 (call 36, level 95, 28.2 h) ten Deepvault clears gave 190 Relics and two levels, so Gate wards and the Hollow Gate feel close
+- (call 38, run 20, level 96, Training hall) Ranger went from level 1 to 76 in ten Deepvault runs, which was thrilling but I barely got to use it myself
+
+## Finishing it, sitting 16
+
+- (call 27, run 20, level 97, in town) A whole Deepvault stretch gives a level and a pile of Relics, it feels good watching the big goal actually move
+- EXCITED 3 (call 33, level 99, 31.4 h) the Gate wards are built at last and the Hollow Gate is open after a couple of evenings saving, first thing tomorrow I am going through it
+
+## Finishing it, sitting 17
+
+- EXCITED 3 (call 2, level 99, 31.4 h) the Gate wards are built and the Hollow Gate is finally open, going straight there
+- EXCITED 2 (call 9, level 99, 31.5 h) first Hollow Gate floor was a swarm of Voidlings and the wolves chewed through them, want to see what is deeper
+- EXCITED 3 (call 17, level 99, 31.9 h) I killed the Patron at the bottom of the Hollow Gate first try and he dropped a unique Crown
+- (call 17, run 1, level 99, The Hollow Gate, floor 40) The Hollow Gate was a great payoff to build up to but 40 floors and the final boss fell without ever threatening my health, I wanted a scare
+- EXCITED 2 (call 30, level 99, 32.0 h) Tobin has a War drum that turns on a Hard mode, finally something that might scare me, plus a Warrior last talent chain starting with a Barracks upgrade
+- EXCITED 2 (call 36, level 99, 32.4 h) ten idle runs gave me enough Heartwood for the Guild Hall which brings new classes
+- EXCITED 3 (call 39, level 99, 32.8 h) the Guild Hall suddenly filled with a dozen new class teachers
+- ANNOYED 1 (call 45, level 99, 32.8 h) the same workshops stall after every long idle stretch and the town hall was back to nagging me with the same statue of the mayor, which says it will come back
