@@ -3913,7 +3913,7 @@ apply the fixes and send him through again.
   on the first try, and he "never saw a single floor" of one. It plays down to the boss's floor and stops. Clear it once and Idle does the whole
   thing. The Delve and the Showground aren't affected. (`bossIsYours` in js/auto.js)
 - **The Next: line covers three more things:** the Signal bell once Thornwick Grove's cleared (what it does and what it still takes, same price),
-  a full stash, and the newest act at the Showground until you've had a go at it.
+  a full stash, and the newest act at the Showground until you've had a go at it. The act only gets a spare place, or the first one while you're saving for a road.
 - **A raid carries on** when you walk back to the Old Ridge. It used to freeze.
 - **The Smith's first tab** says an order's always a rare with a bonus you pick, and **a job for a shut dungeon** says what opens it.
 - **On hold: paying for roads in parts.** See if the replay still needs it.
