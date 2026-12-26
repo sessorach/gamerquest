@@ -25,11 +25,13 @@ told, and every remark word for word.
 | File | What it is |
 |---|---|
 | `../../.claude/agents/pet-gamer.md` | Who Biscuit is and how he plays. Change his habits here. |
+| `../../.claude/agents/biscuit-player.md` | A Biscuit with one tool and no instructions of his own. He reads a page from `prompts/` and nothing else, so it's the one for newcomers, trials and rounds. |
+| `notebook/` | The short page he knows when he sits down, at [three levels](notebook/README.md). |
 | `start.sh [runs] [calls]` | Starts a session. Defaults to 12 dungeon runs and 90 calls. |
 | `play "action; action"` | One call. Biscuit uses this, and so can you. |
 | `stop.sh` | Ends the session. |
 | `ring.cjs` | How he sees the Showground's ring, and the turns he can take in it. It does the same for an ordinary floor once he asks for the `map`. |
-| `archive.sh [no-memories]` | Files a finished game in `playthroughs/` and starts a new one. He starts it knowing what's in `BISCUIT.md`, unless you say `no-memories`. |
+| `archive.sh [no-memories]` | Files a finished game in `playthroughs/` and starts a new one. He starts it with the usual notebook, unless you say `no-memories`. |
 | `trial.sh <name> <save>` | A one-off from an older save, off to the side of the game he's playing. It keeps its own save, remarks and notebook in `trials/<name>`, and several can run at once. |
 | `whatif.mjs <save> <classes> <dungeon> <out>` | Makes a save where he'd trained other classes: same town, those classes at the level he'd have them, the rest back at 1, points unspent, ordinary gear. For seeing a dungeon through a build he'd never pick. |
 | `compare.py` | Puts two games' milestones side by side. |
@@ -53,9 +55,10 @@ The game he's in the middle of keeps these beside them, until it's filed:
 ## Running a session
 
 1. `tools/petgamer/start.sh 12 90`
-2. Start the `pet-gamer` agent. If a session doesn't list that type, use a
-   general-purpose agent and have it read `pet-gamer.md` first. That costs
-   more, because it carries every other tool's description too. A bigger model
+2. Start the `pet-gamer` agent, or a `biscuit-player` with a filled-in page from
+   `prompts/`. A chat only lists them if it started on a branch that has them. If
+   it doesn't, a general-purpose agent can read `pet-gamer.md` first, but that costs
+   several times more, because it carries every other tool's description and this repo's notes too. A bigger model
    costs more again, but plays a lot more like a person.
 3. `tools/petgamer/stop.sh`, then sort `remarks/` into `FEEDBACK.md` and add to
    `DIARY.md`, both at the top of the game he's playing. Bring `BISCUIT.md` up to date
@@ -86,7 +89,7 @@ in the first game's earlier diary entries are too high. `milestones.json` has th
 ## Which Biscuit to use
 
 Use the one who's finished the game before. The designer's call: he plays like someone who's played games like this, tries another
-build when he's stuck, and backs into a hallway when a fight's going badly. `notes` gives him everything in `BISCUIT.md`.
+build when he's stuck, and backs into a hallway when a fight's going badly. `notes` gives him the short [notebook](notebook/README.md), and `recall <word>` looks up the rest in `BISCUIT.md`.
 A Biscuit with no memories (`archive.sh no-memories`) is for one question only: does the game explain this well enough the first time?
 
 ## Going back to a point in a game
@@ -99,7 +102,7 @@ for the last dungeon he'd cleared. From the third game on there's one at every f
   plays Frostfang Pass 40 times on Idle with that character at level 87, and says how often he clears it. It can
   also try different numbers, abilities or classes. Run it with nothing after it for the options.
 - **Have him try something from there:** `tools/petgamer/trial.sh fen tools/petgamer/playthroughs/2/saves/03-bastion.json`, then point
-  him at `tools/petgamer/trials/fen/play`. The game he's in the middle of isn't touched.
+  him at `/tmp/biscuit/fen/play`. The game he's in the middle of isn't touched.
 - **Ordinary builds:** `DUMP=path/name` with `tools/bot.mjs` in CAREER and PACE mode saves its characters as they reach each dungeon.
 
 A save has everything in town, the bags and the settings. It doesn't have the dungeon's layout, which is random every run, so a
@@ -113,7 +116,7 @@ so a change that breaks old saves shows up.
 - By hand, one `fight` plays one floor with Auto's rules, plus the
   abilities on the bar and Health Potions under 40% Health. So he can't say
   how combat feels turn by turn.
-- `idle` is the game's own Idle with Biscuit's own settings (so it stops at the last boss the first time), and refuses
+- `idle` is the game's own Idle with Biscuit's own settings (so it stops at each dungeon's boss the first time), and refuses
   until it's unlocked. Playing by hand really is more work for him, so he has
   a reason to want Idle.
 - `wear`, `build`, `move` and `takedown` are shortcuts past the drag-and-drop screens.
@@ -127,4 +130,13 @@ He plays in evenings. Start him with `EVENING=3` and he's told it's late after t
 
 ## The usual way to run a round
 
-A new agent for each sitting, two at a time, each with their save, `.claude/agents/pet-gamer.md` and their own notebook. They end on four notes (where I am, what's next, what I've learned, what didn't work), and the notebooks get tidied between rounds, down to about a page each. The reasons and the numbers are in the Biscuit repo's RUNNING.md, under "Keeping the cost down".
+A new slim agent for each sitting of about 45 calls, two at a time, each with their save, their instructions and their own notebook. They end on four notes (where I am, what's next, what I've learned, what didn't work), and the notebooks get tidied between rounds, down to about a page each. The reasons and the numbers are in the Biscuit repo's RUNNING.md, under "Keeping the cost down".
+
+## What he rereads
+
+Every call sends his whole chat again, so what counts is how much he starts with, how long each screen is, and how many calls he makes.
+
+- **He starts with less.** The two agents above have one tool and skip this repo's `CLAUDE.md`, which also has facts a newcomer shouldn't know. It comes back if he uses a path inside the repo, about 9,000 tokens on every call after, so `trial.sh` gives him a folder in `/tmp/biscuit` to play from.
+- **His notebook's a page.** It was the 2,500 words of "What I know". Now it's about 550, and `recall` finds the rest.
+- **Screens only say what's new.** A panel he's seen before shows what changed when that's a lot shorter, and `more` shows all of it. Places and people are listed again when somebody new turns up, and otherwise it's only the ones with a mark. A stretch of Repeat counts its clears, and a fall is still told in full.
+- **Sittings are shorter.** Now that starting over is cheap, two sittings of 45 calls reread less than one of 90.

@@ -46,7 +46,7 @@ decision record; my habits go here.
     in `KIT` or `KIT3`: `use` does it (false if it can't), `auto` says whether Auto should. The rest of each file is what game.js calls when a turn, a hit, a kill or a floor needs it. Test a class with `tests/lib/kit.mjs`, which gives it a clear floor and enemies where you want them.
   - Every class has a `kind` in `data/classes.json`: engine, damage, resilient or utility. Six of each.
   - `js/tally.js` reads out what did the work on a run (`r.did`, counted by `did()` in game.js), for the end card and the Training hall.
-  - `js/rooms.js` walk-in rooms; `js/auto.js` Auto and Idle decisions (`bossIsYours`: Idle stops at the last boss until you've beaten it once); `js/smith.js` gambling; `js/gold.js` + `data/gold.json` big gold purchases (Trader's cart and crates, commissions, feast, statue, upstairs).
+  - `js/rooms.js` walk-in rooms; `js/auto.js` Auto and Idle decisions (`bossIsYours`: Idle stops at a dungeon's boss until you've cleared it once); `js/smith.js` gambling; `js/gold.js` + `data/gold.json` big gold purchases (Trader's cart and crates, commissions, feast, statue, upstairs).
 - `tools/uniques.mjs`: how much deeper a unique gets the ten builds than a good rare does.
 - `tools/classes.mjs`: every set of three classes down the Delve, for what each class is worth (`run <file> <level> <part/parts>`, then `report <file>`; `again <file> <level> <ability>` plays the best builds with that ability over, for trying one number with SET=). A quarter of an hour in four parts.
 - `tools/walls.mjs`: which of ten kinds of build get through each late dungeon on Idle, and what a clear pays. Run it after touching late monsters or classes, and again with `FIRST=priest`. `tools/idlerun.mjs` is the run itself, shared with replay.
@@ -64,7 +64,7 @@ decision record; my habits go here.
   dungeons, quests, items, talents, sprites, and `tuning.json` for game-wide numbers.
 - `tools/petgamer/`: Biscuit, our pet gamer: a cheap agent that plays the real page as text on its
   own save and files remarks. See its README.md. Run it only when the user asks; it uses their allowance.
-  `BISCUIT.md` (everything he knows; he reads its "What I know" when he starts), `DIARY.md`, `FEEDBACK.md` and `scrapbook/` cover every game and stay put (add the newest at the top); `playthroughs/N` has the rest of each finished game. `trial.sh` sets up a one-off from an older save.
+  `BISCUIT.md` (everything he knows; he looks things up in it with `recall`), `notebook/` (the short page he starts from), `DIARY.md`, `FEEDBACK.md` and `scrapbook/` cover every game and stay put (add the newest at the top); `playthroughs/N` has the rest of each finished game. `trial.sh` sets up a one-off from an older save.
 - `tools/bot.mjs`: plays the dungeon with a simple bot from a fresh save
   until the first clear, and reports deaths by floor, runs to clear, HP and
   mana on arrival at each floor, and how often an ability was wanted but

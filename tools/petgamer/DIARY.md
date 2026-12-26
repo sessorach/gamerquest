@@ -5,6 +5,8 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
+| [Somebody who's never played, with the fixes](playthroughs/newcomer-2) | 9 evenings | Another empty save. Signal bell at 3.7 hours, six Showground acts, and he never wanted to quit. The road bills still took most of it. Beat the Patron at 32 hours, first try |
+| [Somebody who's never played](#somebody-whos-never-played) | 10 evenings | No notes, an empty save, and bed every three hours. Loved the first four hours, would have quit at 9.6, and got won back by the Signal bell. Beat the Patron at 32 hours, first try, with 11 falls |
 | [All 24 classes, a third time](#all-24-classes-a-third-time) | 6 one-offs | Tried to break it with one button, told all the look-alikes apart, and hid from the Forgemaster in a brick fort |
 | [All 24 classes, again](#all-24-classes-again) | 8 one-offs, side by side | A second look at everything that changed, down the Delve, at the Showground, and in town earning three classes the proper way. Two new records |
 | [All 24 classes](#all-24-classes) | 8 one-offs, side by side | Every class there is, some of them for the first time. He'd have kept nearly all of them |
@@ -17,6 +19,19 @@ written are in [scrapbook/](scrapbook).
 | [Third](#third-game) | 4 | From level 53, right before the Ashen Bastion, to see what the reworked late dungeons are like. Finished at 27.6 hours, and he beat the last boss by hand |
 | [Second](#second-game) | 5 | From nothing, with his notes from the first. Finished in 24.6 hours with 12 falls |
 | [First](#first-game) | 15, and a trial | Finished in 28.2 hours with 29 falls, while the game was still changing around him |
+
+## Somebody who's never played
+
+A fresh Biscuit with no notes (2026-12-25), who sleeps every three hours of game time and only keeps what he'd remember. A usage limit stopped him on the fifth evening, and he finished the next day. His notes are in
+[playthroughs/newcomer](playthroughs/newcomer).
+
+| Evening | What he did | How it went |
+|---|---|---|
+| First, to level 35 | Up to the Old oak, with the Showground and the Old Ridge on the way | "Something new opened after nearly every run." Beat the Goblin Chief with 4 Health left |
+| Second, to level 61 | The Underways, Cinderdeep, the Bastion, and 106 floors down the Delve | Made mayor, and caught a beekeeper lying about a bear |
+| Third, to level 68 | The Causeway and Sallow Fen | The one where he'd have quit. Cheered up by a 34 pound fish |
+| Fourth, to level 81 | The Stair irons, the Signal bell and the Spire | "The bell is brilliant" |
+| Fifth, to level 85 | Lenses and Bricks for the Sledge and furs | Cut off at 17.1 hours, still saving |
 
 ## All 24 classes, a third time
 

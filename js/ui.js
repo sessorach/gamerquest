@@ -56,9 +56,9 @@ import { straightPath } from './path.js';
 import { tabOwed, mapShare, potHeal, nipDamage } from './kits.js';
 import { free as isFree } from './kits2.js';
 import { price, playing as onSong, SONGS, beastOf } from './kits3.js';
-import { autoKind, byHand, autoChoice, autoStep, autoList, autoPut, autoSort, autoSorted, enemyInSight } from './auto.js';
+import { autoKind, byHand, autoChoice, bossIsYours, autoStep, autoList, autoPut, autoSort, autoSorted, enemyInSight } from './auto.js';
 import { esc } from './html.js';
-import { startAct, leaveAct, actDef } from './arena.js';
+import { startAct, leaveAct, actDef, actIds, actOpen, triesOf } from './arena.js';
 import { tally, tallyLines, tallyTable } from './tally.js';
 import { startLesson, inLesson, handBack, ownSave, preview, keepTurn, undo, lessonsDue, lessonsOf, lessonLevel, passed } from './practical.js';
 import { landing, practicalHtml, lessonCard, lessonButtons, lessonOver, starRow } from './practicalui.js';
@@ -459,6 +459,20 @@ const folkJob = s => { const f = (G.town?.folk || []).find(f => f.gives && folkM
   return `${/^(Guard|Hooded|Grove|Wandering|Pilgrim)/.test(f.name) ? 'the ' : ''}${f.name} has a job for you in town${by ? `, by the ${by}` : ''}.`; };
 // Finished jobs pile up over a long Idle, and the board's '?' looks the same for one as for thirty.
 const jobPile = s => { if (!hasUpgrade(s, 'board')) return ''; const n = boardReady(s).length + (s.claims || []).length; return n >= PILE ? `hand in your ${n} finished jobs at the job board.` : ''; };
+// Past the most your stash holds, Peg buys the cheapest pieces. That's only said at the end of a run, so on a long Idle nobody sees it.
+const stashFull = s => s.stash.length >= D.tuning.stashMax ? `your stash is full (${D.tuning.stashMax} pieces), so Peg buys the cheapest ones whenever you bring more home. ${hasUpgrade(s, 'shelves') ? 'Tip some out with the loot bucket in your cottage.' : 'Sell some at your cottage.'}` : '';
+// Once the Grove's Heartwood is in reach, the bell is what saves you setting out by hand every time.
+function bellNext(s) {
+  const u = D.town.carpenter.upgrades.repeat; if (!hasUpgrade(s, 'idle') || hasUpgrade(s, 'repeat') || !(s.clears?.[D.buildings.supplies.heartwood.dungeon] > 0)) return '';
+  const what = 'so Idle goes straight back in after every clear'; if (canPayFor(s, u.cost)) return `get a Signal bell from Tobin's workshop, ${what} (Adventuring tab).`;
+  const short = Object.entries(u.cost).map(([k, n]) => [k, n - (k === 'gold' ? s.gold : s.supplies?.[k] || 0)]).filter(([, n]) => n > 0).map(([k, n]) => `${big(n)} more ${k === 'gold' ? 'gold' : supplyName(k)}`);
+  return `save up for Tobin's Signal bell, ${what}. It takes ${andList(short)}.`;
+}
+// The newest dungeon's act at the Showground, until you've had a go at it or cleared the next one.
+function newAct(s) {
+  const id = placeBuilt(placeOf('showground'), s) && actIds().filter(k => actOpen(s, k)).at(-1);
+  return id && !triesOf(s, id) ? `there's a new act at the Showground, off the west road: ${actDef(id).name}.` : '';
+}
 // Town business waits as long as you like, so on Idle it's easy never to look.
 const townPile = s => { const n = queueOf(s).length; return n >= PILE ? `the town hall has ${n} pieces of town business waiting for you.` : ''; };
 // Once you can Idle, the next few of Tobin's jobs all want Planks, and a Sawmill takes a while to get going. A workshop with nothing in it is easy to miss as well.
@@ -506,8 +520,9 @@ function roadStep(s, up) {
 }
 const roadGoal = s => { const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)), d = D.dungeons[id]; return d?.way && s.clears?.[d.requires] > 0 && !hasUpgrade(s, d.way) ? D.town.carpenter.upgrades[d.way] : null; };
 // Once it's a road you're waiting on, that's always one of the two: a long Idle leaves enough odd jobs to push it off the end.
-const nextUp = s => { const l = nextList(s); return (l.length > 2 && !gateShut(s) && roadGoal(s) ? [l[0], l.at(-1)] : l.slice(0, 2)).join(' Then '); };
-const nextList = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && !emptySlot(s) && offBar(s), !gateShut(s) && folkJob(s), !gateShut(s) && jobPile(s), !gateShut(s) && townPile(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), sawNext(s) || firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean);
+// The other's a new act if there is one, since a long bill is when you most want something else to do. Otherwise an act only gets a spare place.
+const nextUp = s => { const l = nextList(s), act = newAct(s); return (!gateShut(s) && roadGoal(s) ? [act || l.length > 1 && l[0], l.at(-1)] : [...l, act].slice(0, 2)).filter(Boolean).join(' Then '); };
+const nextList = s => [!gateShut(s) && emptySlot(s), !gateShut(s) && !emptySlot(s) && offBar(s), !gateShut(s) && folkJob(s), !gateShut(s) && stashFull(s), bellNext(s), !gateShut(s) && jobPile(s), !gateShut(s) && townPile(s), forgeNext(s), !gateShut(s) && gearAtHome(s), tobinCan(s), sawNext(s) || firstBuild(s), firstTower(s), !gateShut(s) && !gearAtHome(s) && oldGear(s), nextGoal(s)].filter(Boolean);
 function nextGoal(s) {
   if (gateShut(s)) return 'the Guard Captain by the market has your first job.';
   const id = Object.keys(D.dungeons).find(k => !(s.clears?.[k] > 0)); if (!id) return afterAll(s);
@@ -549,6 +564,7 @@ function openPlace(p) {
   if (Object.values(G.save.equip).some(it => it && it.uid === G.save.smithLast)) G.save.smithLast = null; // you've got it on, so there's nothing on his counter
   if (p.id === 'help' && !G.save.readHelp) { G.save.readHelp = true; writeSave(G.save); }
   renderPlace();
+  if (p.id === 'ridge' && rgFight?.f && !rgFight.f.done) ridgeRun(); // you walked off in the middle of a raid
 }
 
 function closePlace() { ridgeStop(); place = null; $('modal').hidden = true; $('modal').className = ''; drawTown(); $('cv').focus(); }
@@ -1299,7 +1315,7 @@ function smithHtml() {
   if (!can('forge')) return `<h3>The forge</h3><p class="muted small">Cold, and has been since the smith left. ${can('workshop') ? 'Tobin could get it going again, and the smith would come back.' : 'Someone handy could get it going again.'}</p>`;
   return `<h3>The smith <span class="muted">· item level ${smithIlvl(s)}, going by the deepest dungeon you've cleared</span></h3>
     <div class="chips tabs"><button class="chip ${smithTab === 'try' ? 'on' : ''}" data-smtab="try">Take a chance · ${big(price)}g</button><button class="chip ${smithTab === 'order' ? 'on' : ''}" data-smtab="order">Order one made · ${big(commissionPrice(s))}g</button></div>
-    ${smithTab === 'order' ? commissionHtml(s) : `<p class="muted small">Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better.</p>
+    ${smithTab === 'order' ? commissionHtml(s) : `<p class="muted small">Press a slot to pay, and he brings out something for it, sight unseen. It's always magic or better. To pick what you get, use Order one made: that's always a rare, with one bonus you choose.</p>
     <div class="chips gamble">${D.gear.slots.map(sl => `<button class="chip" data-gamble="${sl}" ${s.gold < price ? 'disabled' : ''}>${sl === "ring" ? "Ring" : SLOT_NAMES[sl]}</button>`).join('')}</div>`}
     ${smithLastHtml(s, last)}
     ${enchantHtml(s)}
@@ -1412,7 +1428,7 @@ function guideHtml() {
       `With the waymarkers built, switch Mode to Idle on the Auto row above your bar. Then one tap plays the whole dungeon, stairs and the way home included, until you fall or press a key. With the signal bell you can turn Repeat on too, and Idle goes straight back in after every clear.`,
       `Left alone, Auto only swings your weapon. The practice dummy has it use the abilities on your bar too, in the order under your bar in the Training hall, and the tactics board adds conditions to each one. Heals only under half Health is a good start, and area attacks at the top that wait until they'd hit two or more. With the potion belt, you choose when it drinks and when it reads an Escape Scroll. All of these are in the Menu as well, and the Auto row has the quick ones.`,
       `How safe Idle is depends on your level. Monsters above you hit harder and take longer to kill, so idling a dungeon you've only just cleared is a gamble. Once you're ${T.idleSafe ?? 5} levels past its top, you're usually safe there. Some of the late dungeons are tougher than their level suggests, so your gear and talents count for a lot there.`,
-      `Idle leaves one fight to you. The first time you get to the bottom of the ${D.dungeons.gate.name}, it stops when it reaches the boss's floor.`])
+      `Idle leaves each dungeon's boss to you the first time. It plays down to the boss's floor and stops there. Once you've cleared the dungeon, it does the whole thing.`])
     + sec('Health and mana', [
       `Health doesn't come back while you stand around. Each flight of stairs gives back ${pct(T.stairsHeal)} of your Health and ${pct(T.stairsMana)} of your mana, the Pilgrim's shrine fills both, and the rest comes from potions, heals and a few talents.`,
       `There are four kinds of class. Engines make mana, damage classes spend it, resilient ones heal you or build up Guard, and utility's everything else. You don't need one of each, but with no engine you'll run dry.`,
@@ -1615,6 +1631,12 @@ function questsHtml() {
 }
 const B_JOBS = id => (G.save.bounties || []).some(b => b.dungeon === id) || G.save.found?.[id];
 
+// A job you've got for a dungeon you can't get into yet says what opens it.
+function shutNote(id) {
+  const s = G.save, k = questDungeon(D.quests[id]), d = D.dungeons[k]; if (!d || s.quests[id] === 'ready' || dungeonOpen(s, k)) return '';
+  const the = n => n.replace(/^The /, 'the '), shut = !(s.clears?.[d.requires] > 0);
+  return `<p class="muted small">You can't get into ${esc(the(d.name))} yet. ${shut ? `Clear ${esc(the(D.dungeons[d.requires].name))} first.` : `Tobin's ${esc(D.town.carpenter.upgrades[d.way].name)} opens the way.`}</p>`;
+}
 // Story quests and unlocks: what you've taken, what you can take now, what's done.
 // A quest you can't take yet (class level too low) stays hidden until you can.
 function specialHtml() {
@@ -1625,7 +1647,7 @@ function specialHtml() {
   const board = boardQuests(s, levelFor).filter(b => b.ready);
   const tag = q => q.main ? '<span class="tag main">main</span>' : '';
   return `${active.length ? `<h4>Underway</h4>${active.map(id => `<div class="quest"><b>${esc(Q[id].name)}</b> ${tag(Q[id])}
-      <p>${esc(s.quests[id] === 'ready' ? `Done. ${(l => l[0].toUpperCase() + l.slice(1))(handInLine(handInTo(id)))}` : Q[id].text)}</p><p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('')}` : ''}
+      <p>${esc(s.quests[id] === 'ready' ? `Done. ${(l => l[0].toUpperCase() + l.slice(1))(handInLine(handInTo(id)))}` : Q[id].text)}</p>${shutNote(id)}<p class="muted small">Reward: ${esc(rewardText(Q[id]))}</p></div>`).join('')}` : ''}
     ${board.length ? `<h4>New</h4>${board.map(({ id, q }) => `<div class="quest"><b>${esc(q.name)}</b> ${tag(q)}
       <p>${esc(q.text)}</p><p class="muted small">Reward: ${esc(rewardText(q))}</p>
       <button data-accept="${esc(id)}">Take it</button></div>`).join('')}` : ''}
@@ -3158,7 +3180,7 @@ function autoLoop() {
       if (c.stop === 'explored') log(`This floor's explored. ${touchy ? `Tap ${portal}` : 'Press Enter'} to ${c.portal ? 'go home' : 'go down'}.`);
       else if (c.stop === 'nothing') log('Nothing left to explore on this floor.');
       else if (c.stop === 'boss') {
-        log("The Patron's on this floor, and Idle won't fight this one for you. The first time, it's yours. Set Mode to On if you want Auto's help.", 'big');
+        log(`${folkName(bossIsYours().def).replace(/^t/, 'T')} is on this floor, and Idle won't fight this one for you. The first time, it's yours. Set Mode to On if you want Auto's help.`, 'big');
         sfx('chime');
       } else if (c.stop === 'yours') {
         const r = G.run, n = depthOf(r); sfx('chime');
@@ -3729,7 +3751,7 @@ function startSlot(n, fresh) {
   useSlot(n); delArmed = null;
   G.save = fresh ? newSave() : loadSave(n);
   if (fresh) writeSave(G.save);
-  homeSpawn = null;
+  homeSpawn = null; rgFight = null;
   // Left in the middle of a dungeon (a reload, a crash, closing the tab): carry on from the same turn.
   const snap = G.save.run;
   delete G.save.run;

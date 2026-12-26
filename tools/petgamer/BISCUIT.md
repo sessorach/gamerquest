@@ -1,7 +1,7 @@
 # Everything Biscuit knows
 
-One place for what he's learned, what he thinks and what he remembers, from every game he's played. He reads "What I know" when he sits
-down to play, unless it's a game with no memories. The last part is his to write in, and he adds to it at the end of a session.
+One place for what he's learned, what he thinks and what he remembers, from every game he's played. He starts from the short
+[notebook](notebook/README.md) and looks things up in "What I know" with `recall`, unless it's a game with no memories. The last part is his to write in, and he adds to it at the end of a session.
 
 - How each session went: [DIARY.md](DIARY.md)
 - What he said, and what came of it: [FEEDBACK.md](FEEDBACK.md)

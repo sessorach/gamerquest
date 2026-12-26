@@ -24,6 +24,7 @@ const { chromium } = require('playwright');
   await p.keyboard.press('Escape'); ok(await mark(24, 8) === '', 'and it goes once you have');
   // the smith
   await rich(9000); await p.evaluate(async () => { const { D } = await import('./js/data.js'); GQ.openPlace(D.town.places.find(x => x.id === 'market')); }); await p.evaluate(() => [...document.querySelectorAll('#modal .tabs button')].find(x => /smith/i.test(x.innerText)).click()); await p.waitForTimeout(150);
+  ok(await p.evaluate(() => /To pick what you get, use Order one made: that's always a rare/.test(document.getElementById('modal').innerText)), 'the first tab says what an order gets you');
   ok(await p.evaluate(() => !document.querySelector('[data-comgo]')), 'orders are on their own tab, away from the one-press tries'); await click('[data-smtab=order]');
   ok(await p.evaluate(() => document.querySelector('[data-comgo]').disabled), 'pick a bonus first');
   // It starts on the kind of weapon you've got on, and you get the kind you ask for.

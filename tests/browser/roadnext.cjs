@@ -8,6 +8,7 @@ const ok = (n, c, x = '') => console.log(`${c ? 'ok' : 'FAIL'} ${n}${c ? '' : ' 
   await p.waitForSelector('#title [data-new]', { timeout: 15000 }); await p.evaluate(() => document.querySelector('#title [data-new]').click()); await p.waitForFunction(() => window.GQ?.G.save, null, { timeout: 15000 });
   const next = f => p.evaluate(f => { const s = GQ.G.save; new Function('s', f)(s); GQ.showTown(); return document.getElementById('bar').innerText; }, f);
   let t = await next("s.name = 'Tess'; s.quests = { warren: 'done' }; for (const d of ['warren', 'briarwood', 'mine', 'grove', 'underways', 'cinderdeep']) s.clears[d] = 3; s.upgrades = ['workshop', 'forge', 'idle', 'repeat', 'ridge']; s.supplies = {}; s.buildings = [];");
+  ok('a new act keeps you company while you save up', /Next: there's a new act at the Showground.*Then Siege ladders from Tobin/.test(t), t); t = await next("s.arena = { tries: Object.fromEntries(['forgemaster', 'marshal', 'miremother', 'warden', 'whitestag', 'keeper'].map(k => [k, 1])), wins: {} };");
   ok('no Sawmill: it asks for one, and what it takes', /You need a Sawmill to make Planks, and that takes 15 Timber and 6 Ore/.test(t), t);
   t = await next("s.buildings = [{ uid: 1, id: 'sawmill', x: 1, y: 18, dir: 1 }]; s.supplies = { ore: 20, scrap: 10 };"); ok('then a Smelter, once you can afford it', /You need a Smelter to make Ingots, and you can afford one/.test(t), t);
   t = await next("s.buildings.push({ uid: 2, id: 'smelter', x: 3, y: 18, dir: 1 });"); ok('then a Toolworks', /You need a Toolworks to make Tools/.test(t), t);

@@ -43,7 +43,7 @@ if (a0 !== 'serve') {
 
   // What's on screen. Buttons are numbered so they can be pressed.
   // How each run ends, for telling the pet and for counting falls.
-  await p.evaluate(() => { const was = GQ.G.onEnd; PT.ends = []; GQ.G.onEnd = k => { PT.ends.push(k); was(k); }; });
+  await p.evaluate(() => { const was = GQ.G.onEnd; PT.ends = []; GQ.G.onEnd = k => { if (!GQ.G.run?.arena?.lesson) PT.ends.push(k); /* a lesson's only chalk */ was(k); }; });
   // A finished run wipes the screen before its results show, so wait for those before looking.
   const settled = () => p.waitForFunction(() => !GQ.G.run?.over || /Back to town|Leave the ring|Showground|Back to the hall/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {});
   const inRing = () => p.evaluate(() => !!GQ.G.run?.arena && !GQ.G.run.over && document.getElementById('modal').hidden);
@@ -57,8 +57,11 @@ if (a0 !== 'serve') {
     for (const x of (window.PTban || []).splice(0)) out.push('BANNER: ' + clean(x).replace(/\n/g, ' - '));
     const number = (els, list) => { for (const e of els) { if (e.getClientRects().length === 0 || /^Save slots$/i.test((e.innerText || '').trim())) continue; if (e.disabled) { const x = clean(e.innerText).replace(/\n/g, ' ').slice(0, 30); if (x.length > 1 && list.length < 40) list.push(`(greyed: ${x})`); continue; } PT.btns.push(e); list.push(`[${PT.btns.length}] ${e.dataset.rgpad !== undefined ? `pad ${PT.pad(e)}${e.innerText.trim() || /take it back/.test(e.title) ? ' (tower on it)' : ''}` : clean(e.innerText || e.getAttribute('aria-label') || e.title || e.placeholder || e.type).replace(/\n/g, ' ').slice(0, 90)}${about(e)}${e.matches('.ab.short') ? ' (dimmed: you can\'t use it right now)' : ''}${/\b(on|sel)\b/.test(e.className) || e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true' || e.checked ? '*' : ''}${e.tagName === 'INPUT' && e.value && e.type === 'text' ? ` = "${e.value}"` : ''}${e.tagName === 'SELECT' ? ` = ${e.selectedOptions[0]?.label} of {${[...e.options].map(o => o.label).join(' / ').slice(0, 120)}}` : ''}`); PT.labels.push(list.at(-1)); } };
     if (root) {
-      let text = clean(root.innerText).replace(/\n/g, ' | '); PT.full = text; if (text.length > 1400) text = text.slice(0, 1400) + ' ...("more" shows the rest)'; PT.shown = 1400;
-      const same = PT.lastText === text; PT.lastText = text; if (same) text = '(The panel looks the same as last turn.)';
+      let text = clean(root.innerText).replace(/\n/g, ' | '); PT.full = text; PT.shown = 1400; const same = PT.lastText === text; PT.lastText = text;
+      // He rereads every screen on every later call, so a panel he's seen before only shows what's different, when that's a lot shorter.
+      const bits = text.split(' | '), name = bits[0].replace(/\d+/g, ''), was = PT.seen?.[name]; PT.seen = { ...PT.seen, [name]: bits };
+      const now = was && bits.filter(x => !was.includes(x)), like = x => x.replace(/[\d,]+/g, '').slice(0, 12), gone = was && was.filter(x => !bits.includes(x) && !now.some(y => like(y) === like(x))), diff = was && `${bits[0]}, as you last saw it, except: ${now.join(' | ') || 'nothing new'}${gone.length ? `. Not there now: ${gone.join(' | ')}` : ''} ("more" shows all of it)`;
+      if (same) text = '(The panel looks the same as last turn.)'; else if (was && diff.length < Math.min(text.length, 1400) * 0.6) { text = diff; PT.shown = 0; } else if (text.length > 1400) text = text.slice(0, 1400) + ' ...("more" shows the rest)';
       const bs = []; number(root.querySelectorAll('button:not([aria-hidden]), input, select, a[href], [role=button], [data-hsel]:not(button)'), bs);
       const map = root.querySelector('[data-rgpad]') && PT.D.ridge.maps.find(m => root.innerText.includes(m.name + ', level'));
       out.push(text); if (map && !same) out.push(`Map ${map.size[0]} wide, ${map.size[1]} high, as x,y. The track runs ${map.routes.map(q => q.map(([x, y]) => `${x},${y}`).join(' to ')).join(' and also ')}, ending at your hut.`);
@@ -80,9 +83,11 @@ if (a0 !== 'serve') {
       else {
         const q = m => m === '!' ? ' (!)' : m === '?' ? ' (?)' : '';
         const all = t.place.filter((x, i, a) => x && a.indexOf(x) === i), up = all.filter(x => PT.t.placeBuilt(x, s)), no = all.filter(x => !up.includes(x));
-        out.push('Places: ' + up.map(x => x.name + q(t.marks?.find(k => k.x === x.x + x.w / 2 && k.y === x.y)?.m)).join(', '));
+        // Everywhere and everybody once, and again when somebody's come or gone. In between, only who has a mark over them.
+        const places = up.map(x => x.name + q(t.marks?.find(k => k.x === x.x + x.w / 2 && k.y === x.y)?.m)), folk = t.folk.map(f => f.name + q(t.marks?.find(k => Math.floor(k.x) === f.x && k.y === f.y)?.m)), names = [...up, ...t.folk].map(x => x.name).join(), known = PT.names === names; PT.names = names;
+        const list = l => known ? l.filter(x => /\([!?]\)$/.test(x)).join(', ') || 'nobody and nothing' : l.join(', '); out.push(`Places${known ? ' (same as before), marks on' : ''}: ${list(places)}`);
         if (!PT.lots) { PT.lots = 1; out.push('Empty lots (listed once): ' + no.map(x => x.name).join(', ')); }
-        out.push('People: ' + t.folk.map(f => f.name + q(t.marks?.find(k => Math.floor(k.x) === f.x && k.y === f.y)?.m)).join(', '));
+        out.push(`People${known ? ' (same as before), marks on' : ''}: ${list(folk)}`);
         if (s.buildings?.length) out.push('Your buildings: ' + Object.entries(s.buildings.reduce((o, x) => { const m = t.marks?.find(k => Math.floor(k.x) === x.x && k.y === x.y)?.m, k = PT.b.defOf(x.id).name + (m ? ` (${m})` : ''); o[k] = (o[k] || 0) + 1; return o; }, {})).map(([k, c]) => c > 1 ? `${c} ${k}` : k).join(', '));
       }
     }
@@ -93,7 +98,7 @@ if (a0 !== 'serve') {
   });
 
   // Number the buttons again without counting it as the player having looked.
-  const quiet = async () => { await p.evaluate(() => { PT.kept = [PT.lastText, PT.lastBar, PT.lots, PT.full, PT.shown, PT.logRun, PT.logLast, [...window.PTban]]; }); await look(); await p.evaluate(() => { [PT.lastText, PT.lastBar, PT.lots, PT.full, PT.shown, PT.logRun, PT.logLast, window.PTban] = PT.kept; }); };
+  const quiet = async () => { await p.evaluate(() => { PT.kept = [PT.lastText, PT.lastBar, PT.lots, PT.full, PT.shown, PT.logRun, PT.logLast, [...window.PTban], PT.seen, PT.names]; }); await look(); await p.evaluate(() => { [PT.lastText, PT.lastBar, PT.lots, PT.full, PT.shown, PT.logRun, PT.logLast, window.PTban, PT.seen, PT.names] = PT.kept; }); };
   // Let the last turn finish playing out, so presses aren't lost on top of each other.
   // The game ignores keys during a screen wipe and queues them during a fight's playback, so wait for both.
   const settle = () => p.waitForFunction(() => performance.now() >= PT.r.anim.until && !PT.r.wiping(), null, { timeout: 4000 }).catch(() => {});
@@ -106,7 +111,7 @@ if (a0 !== 'serve') {
     if (verb === 'look' || !verb) return '';
     // The Showground's ring (ring.cjs): a turn at a time, and he stops to look when the floor lights up under him.
     // In a dungeon too, once he asks for the map: the same moves, till he fights or idles.
-    if (verb === 'map') return p.evaluate(() => { const r = GQ.G.run; if (!r || r.over || r.arena) return "!You aren't in a dungeon."; PT.hand = r; return ''; });
+    if (verb === 'map') return p.evaluate(() => { const r = GQ.G.run; if (!r || r.over) return "!You aren't in a dungeon."; if (!r.arena) PT.hand = r; /* the ring always shows its map */ return ''; });
     if (verb === 'undo' || verb === 'restart') { if (!await inRing() || !await p.evaluate(() => !!GQ.G.run.arena.lesson)) return "!That's for the Practical."; if (verb === 'undo' && await p.evaluate(() => !PT.pr.canUndo())) return '!There are no turns to take back.'; await settle(); await p.keyboard.press(verb === 'undo' ? 'KeyZ' : 'KeyR'); await p.waitForTimeout(250); return ''; }
     if (['walk', 'step', 'use', 'shoot', 'rest', 'leave'].includes(verb)) {
       await p.evaluate(() => { const r = GQ.G.run; if (r && !r.arena) PT.hand = r; });
@@ -170,7 +175,7 @@ if (a0 !== 'serve') {
         const no = await p.evaluate(async from => { const tab = document.querySelector('#modal [data-dvtab="down"]'); if (!tab) return '!The old well isn\'t open yet.'; tab.click(); if (from) { const b = document.querySelector(`#modal [data-dvfrom="${from}"]`); if (!b && from !== '1') return `!You can't start from floor ${from}. The ladder tab says how far it goes.`; b?.click(); } document.querySelector('#modal [data-enter="delve"]').click(); }, from); if (no) return no;
         const inside = await p.waitForFunction(() => GQ.G.run?.delve && !GQ.G.run.over, null, { timeout: 4000 }).catch(() => 0); await p.waitForTimeout(500); return inside ? '' : '!You are not down there yet. Look at the screen.';
       }
-      if (!await p.evaluate(() => !!document.querySelector('#modal .place.dungeons'))) { const e = await act('go dungeons'); if (e) return e; }
+      if (!await p.evaluate(() => !document.getElementById('modal').hidden && !!document.querySelector('#modal .place.dungeons'))) { const e = await act('go dungeons'); if (e) return e; }
       const e = await p.evaluate(async n => { const d = [...document.querySelectorAll('#modal .dungeon')].find(x => x.innerText.toLowerCase().includes(n.toLowerCase())), b = d && [...d.querySelectorAll('button')].find(x => /set out/i.test(x.innerText)); if (!d) return '!No dungeon is called that.'; if (!b || b.disabled) return '!You can\'t go there yet.'; const t = d.querySelector('.trouble')?.innerText; b.click(); return t ? `(The dungeon list says: ${t})` : ''; }, arg); if (e?.[0] === '!') return e;
       const inside = await p.waitForFunction(() => GQ.G.run && !GQ.G.run.over, null, { timeout: 4000 }).catch(() => 0); await p.waitForTimeout(500);
       return inside ? e : '!Set out was pressed, but you are not in a dungeon yet. Look at the screen: it may be asking you something.';
@@ -214,10 +219,16 @@ if (a0 !== 'serve') {
     if (verb === 'bed') { const words = arg.split(/\s+/).filter(Boolean).length; if (words < 30) return '!Say what you\'d still remember tomorrow, in one go: bed <up to 150 words>'; if (words > 170) return `!That's ${words} words. You wouldn't remember that much. Keep it under 150.`;
       const dir = path.join(HOME, 'nights'); fs.mkdirSync(dir, { recursive: true }); const night = fs.readdirSync(dir).length + 1; fs.writeFileSync(path.join(dir, `${night}.md`), fs.existsSync(notebook) ? fs.readFileSync(notebook, 'utf8') : '');
       fs.writeFileSync(notebook, `(What I remember from last time, about ${(clock.minutes / 60).toFixed(1)} hours in.)\n\n${arg}\n`); clock.slept = clock.minutes; fs.writeFileSync(clockFile, JSON.stringify(clock)); return 'Good night. Stop here and write your report.'; }
-    if (verb === 'remember') { fs.appendFileSync(notebook, `- ${arg}\n`); return 'Written in your notebook.'; }
-    if (verb === 'notes') { // what he knows from every game, unless this one was started without memories, then this game's notebook
-      const all = !fresh && fs.existsSync(book) && fs.readFileSync(book, 'utf8').split('<!-- he reads from here -->')[1]?.split('<!-- to here -->')[0].trim(), own = fs.existsSync(notebook) && fs.readFileSync(notebook, 'utf8').trim();
+    if (verb === 'remember') { fs.appendFileSync(notebook, `- ${arg}\n`); const words = fs.readFileSync(notebook, 'utf8').split(/\s+/).length; return `Written in your notebook.${words > 350 ? ` It's ${words} words now, so tidy it: tidy <the whole thing again, under 250 words, without what hasn't helped>` : ''}`; }
+    if (verb === 'tidy') { const words = arg.split(/\s+/).filter(Boolean).length; if (words < 30 || words > 270) return `!That's ${words} words. This replaces the whole notebook, so write all of it again, under 250.`; // the old one's kept where he can't see it
+      const dir = path.join(HOME, 'tidied'); fs.mkdirSync(dir, { recursive: true }); if (fs.existsSync(notebook)) fs.copyFileSync(notebook, path.join(dir, `${fs.readdirSync(dir).length + 1}.md`)); fs.writeFileSync(notebook, arg + '\n'); return 'Your notebook is tidy.'; }
+    if (verb === 'suggest') { if (!arg) return '!suggest <a tip that would help in any game>'; fs.appendFileSync(path.join(HOME, 'SUGGESTED.md'), `- (${(clock.minutes / 60).toFixed(1)} h) ${arg}\n`); return 'Passed on.'; }
+    if (verb === 'notes') { // the short notebook (notebook/README.md), unless this game was started without memories, then this game's own
+      const all = !fresh && (basics ? ['basics'] : ['basics', 'tricks']).map(f => fs.readFileSync(path.join(__dirname, 'notebook', f + '.md'), 'utf8').trim()).join('\n\n'), own = fs.existsSync(notebook) && fs.readFileSync(notebook, 'utf8').trim();
       return [all, own && `${all ? '## From this game\n\n' : ''}${own.replace(/^# .*\n+/, '')}`].filter(Boolean).join('\n\n') || 'Your notebook is empty.'; }
+    if (verb === 'recall') { // one thing out of everything he's learned, so he only rereads the part he needs
+      if (fresh || basics) return "!You don't remember anything more than your notes."; if (arg.length < 3) return '!recall <a word, like Deepvault or Rogue>';
+      const l = fs.readFileSync(book, 'utf8').split('<!-- he reads from here -->')[1].split('<!-- to here -->')[0].split('\n').filter(x => /^[-|]/.test(x) && x.toLowerCase().includes(arg.toLowerCase())); return l.slice(0, 6).join('\n') || `Nothing comes back about ${arg}.`; }
     if (verb === 'journal') { // an entry for the page that covers every game, newest first
       const f = await facts(), at = '<!-- his entries go here -->\n', s = fs.existsSync(book) ? fs.readFileSync(book, 'utf8') : ''; if (!arg) return '!Write something after "journal".'; if (!s.includes(at)) return '!Your journal is missing.';
       const head = `### ${label}`, entry = `${arg}\n`; wrote = wrote || new RegExp(`^${head.replace(/[()]/g, '\\$&')}`, 'm').test(s);
@@ -285,7 +296,7 @@ if (a0 !== 'serve') {
           if (!idle && low && foes && !PT.warned) { PT.warned = 1; return `!You stop: Health is low (${r.hp} of ${G.stats.maxHp}), no Health Potions left, enemies in sight. "fight" again carries on.${found()}`; }
           if (!low && !foes) PT.warned = 0;
           const c = PT.a.autoChoice(o, ids, conds, idle);
-          if (c.stop === 'boss') return `Idle stops here: the Patron is on this floor, and the first time you have to fight them yourself (by hand, or with "fight"). Floor ${r.floor + 1}, ${r.hp} of ${G.stats.maxHp} Health.`;
+          if (c.stop === 'boss') return `Idle stops here: ${PT.a.bossIsYours().def.name} is on this floor, and the first time in a dungeon you have to fight the boss yourself (by hand, or with "fight"). Floor ${r.floor + 1}, ${r.hp} of ${G.stats.maxHp} Health.`;
           if (c.stop === 'yours') return `Idle stops here and gives it back to you, as you asked it to ("Down the well" in the Menu): floor ${r.delve.from + r.floor}, ${r.hp} of ${G.stats.maxHp} Health. Play on with "fight" and "go", or "idle" carries on.`;
           if (c.stop) return c.stop === 'explored' ? `Floor explored, ${r.kills - k0} kills${drank ? `, ${drank} Health Potion${drank > 1 ? 's' : ''} drunk` : ''}${mana ? `, ${mana} Mana Potion${mana > 1 ? 's' : ''} drunk` : ''}. You stand on the ${c.portal ? 'way home' : 'stairs'} (key Enter uses it).${found()}` : `!You see nothing left to do on this floor. (${c.stop})`;
           PT.secs = (PT.secs || 0) + (idle ? 0.07 : 0.25 * (has('auto') ? 1.3 : 2.2)); /* the game's own Idle takes about 14 turns a second */ r.acts = (r.acts || 0) + 1; if (idle) r.autoActs = (r.autoActs || 0) + 1;
@@ -302,17 +313,17 @@ if (a0 !== 'serve') {
       await p.keyboard.press('Shift'); await p.evaluate(() => dispatchEvent(new Event('resize')));
       await p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {}); return why;
     }
-    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, journal, notes, excited, annoyed, how, fight, idle. In the Showground\'s ring or the Practical: step, use, shoot, rest, leave, and undo or restart in the Practical.';
+    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, tidy, suggest, journal, notes, recall, excited, annoyed, how, fight, idle. In the Showground\'s ring or the Practical: step, use, shoot, rest, leave, and undo or restart in the Practical.';
   }
 
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
   // Straight into the pet's own game: it never sees the save slots (or their Delete button).
   await p.evaluate(() => (document.querySelector('#title [data-play]') || document.querySelector('#title [data-new]'))?.click()); await p.waitForTimeout(500);
-  await look(); await p.evaluate(() => { PT.lastText = PT.lastBar = null; PT.lots = 0; });
+  await look(); await p.evaluate(() => { PT.lastText = PT.lastBar = PT.seen = PT.names = null; PT.lots = 0; });
   // Dungeon runs this session, counted from the save, and the diary line for each.
   const facts = () => p.evaluate(() => { const s = PT.pr.ownSave(), r = GQ.G.run; return s && { trips: s.trips || 0, in: !!r && !r.over && !r.arena?.lesson, dungeon: r?.dungeon?.name, gold: s.gold, lv: PT.t && document.getElementById('hud').innerText.match(/Character level (\d+)/)?.[1], clears: s.clears, ups: s.upgrades, blds: (s.buildings || []).length, kinds: [...new Set((s.buildings || []).map(b => b.type || b.id))], sup: s.supplies, stash: (s.stash || []).length, cls: s.unlocked }; });
   const remarks = path.join(path.dirname(saveFile), 'remarks', path.basename(file, '.log') + '.md'); fs.mkdirSync(path.dirname(remarks), { recursive: true });
-  const HOME = path.dirname(saveFile), notebook = path.join(HOME, 'NOTEBOOK.md'), book = path.join(__dirname, 'BISCUIT.md'), fresh = fs.existsSync(path.join(HOME, 'FRESH')),
+  const HOME = path.dirname(saveFile), notebook = path.join(HOME, 'NOTEBOOK.md'), book = path.join(__dirname, 'BISCUIT.md'), fresh = fs.existsSync(path.join(HOME, 'FRESH')), basics = process.env.KNOWS === 'basics',
     // Which game and session this is, for his journal: finished games are filed by number, and every session has its prompt.
     count = d => fs.existsSync(d) ? fs.readdirSync(d).length : 0, label = process.env.LABEL || `Game ${fs.readdirSync(path.join(__dirname, 'playthroughs')).filter(d => /^\d+$/.test(d)).length + 1}, session ${Math.max(1, count(path.join(HOME, 'prompts')))}`, clockFile = path.join(HOME, 'playtime.json'), clock = fs.existsSync(clockFile) ? JSON.parse(fs.readFileSync(clockFile, 'utf8')) : { minutes: 0 };
   const evening = +process.env.EVENING || 0; // hours of game before bed, for a playthrough spread over a week
@@ -337,9 +348,9 @@ if (a0 !== 'serve') {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
     n++; let halted = false, did = 0; const notes = []; let t;
     try {
-      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|fight|idle|map|walk|step|use|shoot|rest|leave|undo|restart|huddle|broken|fish|excited|annoyed|how|bed)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|tidy|suggest|journal|notes|recall|fight|idle|map|walk|step|use|shoot|rest|leave|undo|restart|huddle|broken|fish|excited|annoyed|how|bed)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
         if (++did > 16) { notes.push('(Only the first 16 actions in a call are played. The rest were skipped, so send them again.)'); break; }
-        if (halted && !/^(say|broken|excited|annoyed|remember|bed|huddle (?!wait$)\S)/.test(a)) continue; // a remark is kept even when the actions around it are skipped
+        if (halted && !/^(say|broken|excited|annoyed|remember|tidy|suggest|bed|huddle (?!wait$)\S)/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;
         if (f && !f.in) await p.evaluate(async () => { if (!GQ.G.save) return; PT.away ||= await import('./js/away.js'); PT.awayMark = PT.away.markAway(GQ.G.save); });
         const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out|Climb down/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons, #modal .place.delve')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));
@@ -349,12 +360,13 @@ if (a0 !== 'serve') {
         // Repeat: the game's own Idle goes straight back in after a clear, so do the same (up to ten runs a call).
         // The game's own summary of the whole stretch goes last, as it does on screen.
         const tally = async first => p.evaluate(first => { const r = GQ.G.run; if (first) { PT.sum = PT.awayMark; PT.awayMark = null; } if (PT.sum && r?.over) PT.away.tallyAway(PT.sum, r, PT.ends.at(-1)); }, first);
-        if (a === 'idle' && note?.[0] !== '!') await tally(true);
+        let cleared = 0; if (a === 'idle' && note?.[0] !== '!') await tally(true);
         for (let k = 1; a === 'idle' && note?.[0] !== '!' && k < (/^delve/i.test(await p.evaluate(() => GQ.G.run?.dungeonId || '')) ? 2 : 10); k++) { // two trips down the Delve, because they're long
           const again = await p.evaluate(() => PT.gear.hasUpgrade(GQ.G.save, 'repeat') && PT.sv.loadSettings().repeat === 'on' && (GQ.G.run?.delve ? /You fell|Back in town/ : /Dungeon cleared|Back in town/).test(document.getElementById('modal').innerText) && GQ.G.run?.dungeon?.name), f2 = await facts();
           if (!again || f2.trips - trips0 >= runCap) break;
           await act('press Back to town'); const e = await act('enter ' + again); if (e?.[0] === '!') break;
-          notes.push(`Repeat sends you straight back in (run ${k + 1}). ${await act('idle')}`); await tally(false);
+          // Clears only get counted, since the summary has the rest. Anything else is told in full.
+          const went = await act('idle'); if (/^Dungeon cleared/.test(went)) { if (cleared) notes.pop(); notes.push(`Repeat sends you straight back in: cleared ${++cleared} more time${cleared > 1 ? 's' : ''}.`); } else { cleared = 0; notes.push(`Repeat sends you straight back in (run ${k + 1}). ${went}`); } await tally(false);
         }
         if (a === 'idle') { const sum = await p.evaluate(() => { const x = PT.sum; PT.sum = null; if (!(x?.runs > 1)) return ''; const l = PT.away.awayLines(GQ.G.save, x); return `THE WHOLE STRETCH: ${l.title}. ${l.lines.join(' ')}`; }); if (sum) notes.push(sum); }
         if (note?.[0] === '!') { notes.push('(Stopped there; any later actions in this call were skipped, but remarks are kept.)'); halted = true; }
