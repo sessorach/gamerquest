@@ -28,8 +28,10 @@ The ones waiting on a decision, so they don't get lost in the tables.
 | Jobs that ask for a class. "A reason to try Druid on a given dungeon... would get me to" | Second game, session 3 | In the backlog. |
 | Something dangerous at level 100. "I'd keep playing for Hard mode, if it can actually hurt me" | Second game, session 5 | **The Delve is in now** (2026-12-23). It doesn't stop getting harder, so it can. |
 | An act you've out-levelled is over in one or two openings. "Never close to dying" | The Showground, both rounds | That's allowed, and it's what tall stories are for. |
-| New dungeons go by in one Idle press. "I never saw a single floor of it" | First-time playthrough, 6.8 to 11.9 hours | **Idle stops at each boss the first time now** (2026-12-26). See what he says next time through. |
-| "A bigger shopping list the moment the last one was paid" | First-time playthrough, 9.6 hours. His only annoyed 3 | Paying Tobin in parts, for the same total. See if it's still needed once the bell comes sooner. |
+| New dungeons go by in one Idle press. "I never saw a single floor of it" | First-time playthrough, 6.8 to 11.9 hours | **Idle stops at each boss the first time now** (2026-12-26). Next time through it helped early on, and from Sallow Fen it didn't: "No moment at all". Still open. |
+| "A bigger shopping list the moment the last one was paid" | First-time playthrough, 9.6 hours. His only annoyed 3 | Paying Tobin in parts, for the same total. The bell came eight hours sooner next time and the bills still took about 28 of his 32 hours, so it's still needed. |
+| "I cannot find where the Pyromancer or Ranger trial starts" | [Second first-time game](playthroughs/newcomer-2), 33 hours | It takes the third level of the class's building, and the talent tree doesn't say so. |
+| A workshop "sat empty through a ten run Idle" with plenty in supplies | Both first-time games | The Handcart only loads what's right beside it. Show which ones it's feeding. |
 | Going back at an empty purse "isn't worth it" | The Showground, both rounds | It pays a quarter on purpose, so you empty it and go back to the dungeons for a while. |
 
 ## Somebody who's never played

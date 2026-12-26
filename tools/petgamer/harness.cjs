@@ -43,7 +43,7 @@ if (a0 !== 'serve') {
 
   // What's on screen. Buttons are numbered so they can be pressed.
   // How each run ends, for telling the pet and for counting falls.
-  await p.evaluate(() => { const was = GQ.G.onEnd; PT.ends = []; GQ.G.onEnd = k => { PT.ends.push(k); was(k); }; });
+  await p.evaluate(() => { const was = GQ.G.onEnd; PT.ends = []; GQ.G.onEnd = k => { if (!GQ.G.run?.arena?.lesson) PT.ends.push(k); /* a lesson's only chalk */ was(k); }; });
   // A finished run wipes the screen before its results show, so wait for those before looking.
   const settled = () => p.waitForFunction(() => !GQ.G.run?.over || /Back to town|Leave the ring|Showground|Back to the hall/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {});
   const inRing = () => p.evaluate(() => !!GQ.G.run?.arena && !GQ.G.run.over && document.getElementById('modal').hidden);
@@ -111,7 +111,7 @@ if (a0 !== 'serve') {
     if (verb === 'look' || !verb) return '';
     // The Showground's ring (ring.cjs): a turn at a time, and he stops to look when the floor lights up under him.
     // In a dungeon too, once he asks for the map: the same moves, till he fights or idles.
-    if (verb === 'map') return p.evaluate(() => { const r = GQ.G.run; if (!r || r.over || r.arena) return "!You aren't in a dungeon."; PT.hand = r; return ''; });
+    if (verb === 'map') return p.evaluate(() => { const r = GQ.G.run; if (!r || r.over) return "!You aren't in a dungeon."; if (!r.arena) PT.hand = r; /* the ring always shows its map */ return ''; });
     if (verb === 'undo' || verb === 'restart') { if (!await inRing() || !await p.evaluate(() => !!GQ.G.run.arena.lesson)) return "!That's for the Practical."; if (verb === 'undo' && await p.evaluate(() => !PT.pr.canUndo())) return '!There are no turns to take back.'; await settle(); await p.keyboard.press(verb === 'undo' ? 'KeyZ' : 'KeyR'); await p.waitForTimeout(250); return ''; }
     if (['walk', 'step', 'use', 'shoot', 'rest', 'leave'].includes(verb)) {
       await p.evaluate(() => { const r = GQ.G.run; if (r && !r.arena) PT.hand = r; });

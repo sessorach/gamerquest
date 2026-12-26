@@ -8,6 +8,7 @@
 - **At the smith,** Order one made beats Take a chance. Ask for Health.
 - **Two better pieces of gear** can turn a wall into a farm. Check the slots before calling anything a grind.
 - **Start the next road's slow part early.** Every bill has something a workshop has to make.
-- **Workshops go right beside the Handcart,** not at a corner, with a Storehouse in front of each.
+- **A Handcart only loads what's right beside it,** not at a corner. Moving it is free, so put it by the workshop I'm waiting on, with a Storehouse in front so it never fills up.
 - **A cooked meal** helps in a hard dungeon.
+- **A class's last talents** want the third level of its building, then a trial.
 - **Save for the boss** in the Menu keeps my last potions for the bottom floor.

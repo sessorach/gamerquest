@@ -5,6 +5,7 @@ written are in [scrapbook/](scrapbook).
 
 | Game | Sessions | How it went |
 |---|---|---|
+| [Somebody who's never played, with the fixes](playthroughs/newcomer-2) | 9 evenings | Another empty save. Signal bell at 3.7 hours, six Showground acts, and he never wanted to quit. The road bills still took most of it. Beat the Patron at 32 hours, first try |
 | [Somebody who's never played](#somebody-whos-never-played) | 10 evenings | No notes, an empty save, and bed every three hours. Loved the first four hours, would have quit at 9.6, and got won back by the Signal bell. Beat the Patron at 32 hours, first try, with 11 falls |
 | [All 24 classes, a third time](#all-24-classes-a-third-time) | 6 one-offs | Tried to break it with one button, told all the look-alikes apart, and hid from the Forgemaster in a brick fort |
 | [All 24 classes, again](#all-24-classes-again) | 8 one-offs, side by side | A second look at everything that changed, down the Delve, at the Showground, and in town earning three classes the proper way. Two new records |
