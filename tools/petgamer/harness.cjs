@@ -219,7 +219,10 @@ if (a0 !== 'serve') {
     if (verb === 'bed') { const words = arg.split(/\s+/).filter(Boolean).length; if (words < 30) return '!Say what you\'d still remember tomorrow, in one go: bed <up to 150 words>'; if (words > 170) return `!That's ${words} words. You wouldn't remember that much. Keep it under 150.`;
       const dir = path.join(HOME, 'nights'); fs.mkdirSync(dir, { recursive: true }); const night = fs.readdirSync(dir).length + 1; fs.writeFileSync(path.join(dir, `${night}.md`), fs.existsSync(notebook) ? fs.readFileSync(notebook, 'utf8') : '');
       fs.writeFileSync(notebook, `(What I remember from last time, about ${(clock.minutes / 60).toFixed(1)} hours in.)\n\n${arg}\n`); clock.slept = clock.minutes; fs.writeFileSync(clockFile, JSON.stringify(clock)); return 'Good night. Stop here and write your report.'; }
-    if (verb === 'remember') { fs.appendFileSync(notebook, `- ${arg}\n`); return 'Written in your notebook.'; }
+    if (verb === 'remember') { fs.appendFileSync(notebook, `- ${arg}\n`); const words = fs.readFileSync(notebook, 'utf8').split(/\s+/).length; return `Written in your notebook.${words > 350 ? ` It's ${words} words now, so tidy it: tidy <the whole thing again, under 250 words, without what hasn't helped>` : ''}`; }
+    if (verb === 'tidy') { const words = arg.split(/\s+/).filter(Boolean).length; if (words < 30 || words > 270) return `!That's ${words} words. This replaces the whole notebook, so write all of it again, under 250.`; // the old one's kept where he can't see it
+      const dir = path.join(HOME, 'tidied'); fs.mkdirSync(dir, { recursive: true }); if (fs.existsSync(notebook)) fs.copyFileSync(notebook, path.join(dir, `${fs.readdirSync(dir).length + 1}.md`)); fs.writeFileSync(notebook, arg + '\n'); return 'Your notebook is tidy.'; }
+    if (verb === 'suggest') { if (!arg) return '!suggest <a tip that would help in any game>'; fs.appendFileSync(path.join(HOME, 'SUGGESTED.md'), `- (${(clock.minutes / 60).toFixed(1)} h) ${arg}\n`); return 'Passed on.'; }
     if (verb === 'notes') { // the short notebook (notebook/README.md), unless this game was started without memories, then this game's own
       const all = !fresh && (basics ? ['basics'] : ['basics', 'tricks']).map(f => fs.readFileSync(path.join(__dirname, 'notebook', f + '.md'), 'utf8').trim()).join('\n\n'), own = fs.existsSync(notebook) && fs.readFileSync(notebook, 'utf8').trim();
       return [all, own && `${all ? '## From this game\n\n' : ''}${own.replace(/^# .*\n+/, '')}`].filter(Boolean).join('\n\n') || 'Your notebook is empty.'; }
@@ -310,7 +313,7 @@ if (a0 !== 'serve') {
       await p.keyboard.press('Shift'); await p.evaluate(() => dispatchEvent(new Event('resize')));
       await p.waitForFunction(() => !GQ.G.run?.over || /Back to town/.test(document.getElementById('modal').innerText), null, { timeout: 6000 }).catch(() => {}); return why;
     }
-    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, journal, notes, recall, excited, annoyed, how, fight, idle. In the Showground\'s ring or the Practical: step, use, shoot, rest, leave, and undo or restart in the Practical.';
+    return '!Unknown action. Use: look, go, enter, press, type, choose, key, more, items, wear, build, move, face, takedown, wait, say, remember, tidy, suggest, journal, notes, recall, excited, annoyed, how, fight, idle. In the Showground\'s ring or the Practical: step, use, shoot, rest, leave, and undo or restart in the Practical.';
   }
 
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
@@ -345,9 +348,9 @@ if (a0 !== 'serve') {
     if (n >= cap) { res.end(`THE SESSION IS OVER (${cap} calls). Stop playing now and write your report. (You filed ${said} remarks.)\n`); return; }
     n++; let halted = false, did = 0; const notes = []; let t;
     try {
-      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|journal|notes|recall|fight|idle|map|walk|step|use|shoot|rest|leave|undo|restart|huddle|broken|fish|excited|annoyed|how|bed)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
+      for (const a of c.split(/;(?=\s*(?:look|go|enter|press|type|choose|key|more|items|wear|build|move|face|takedown|wait|say|remember|tidy|suggest|journal|notes|recall|fight|idle|map|walk|step|use|shoot|rest|leave|undo|restart|huddle|broken|fish|excited|annoyed|how|bed)\b)/).map(x => x.trim().replace(/;$/, '')).filter(Boolean)) {
         if (++did > 16) { notes.push('(Only the first 16 actions in a call are played. The rest were skipped, so send them again.)'); break; }
-        if (halted && !/^(say|broken|excited|annoyed|remember|bed|huddle (?!wait$)\S)/.test(a)) continue; // a remark is kept even when the actions around it are skipped
+        if (halted && !/^(say|broken|excited|annoyed|remember|tidy|suggest|bed|huddle (?!wait$)\S)/.test(a)) continue; // a remark is kept even when the actions around it are skipped
         const f = await facts(); acts++;
         if (f && !f.in) await p.evaluate(async () => { if (!GQ.G.save) return; PT.away ||= await import('./js/away.js'); PT.awayMark = PT.away.markAway(GQ.G.save); });
         const out = f && !f.in && f.trips - trips0 >= runCap && (/^enter/.test(a) || /^(press|key)/.test(a) && /Set out|Climb down/.test(await p.evaluate(() => document.querySelector('#modal .place.dungeons, #modal .place.delve')?.innerText || '')) && !/esc|leave|press 1$/i.test(a));

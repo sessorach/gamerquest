@@ -10,4 +10,4 @@ What Biscuit knows when he sits down. It's done the way his [FlagonQuest noteboo
 
 **Everything else he's learned** is in [BISCUIT.md](../BISCUIT.md). A seasoned one can look up a line with `recall Deepvault`, so he only pays for the part he needs.
 
-**Adding to it.** If a session turns up something that would help in any game, check it against the code and add it. Keep the two pages under 650 words together, and take something out when something goes in. Prices, dungeon answers and particular builds go in BISCUIT.md.
+**Adding to it.** He offers tips with `suggest`, and they land in `SUGGESTED.md` beside his save. Check each one against the code, and add it only if it would help in any game. Keep the two pages under 650 words together, and shorten or drop a line that hasn't helped when something goes in. Prices, dungeon answers and particular builds go in BISCUIT.md.

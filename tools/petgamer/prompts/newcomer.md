@@ -50,4 +50,6 @@ You've got CALLS calls and up to RUNS dungeon runs this sitting. Don't write any
 
 If you've beaten the whole game, or run out of things you want to do, stop and say so.
 
+If you've worked out something you wish you'd known at the start, `suggest <the tip>`, one or two a sitting at most. It goes to the designer, and might end up in the notebook other players get.
+
 Finish with a report in under 200 words: how many hours in, your level, and what you've got to. What you're most looking forward to. The most exciting and most annoying moments. And whether you'd really open it again tomorrow. If a moment deserves a picture, draw it in ASCII with a title and a line about it.
