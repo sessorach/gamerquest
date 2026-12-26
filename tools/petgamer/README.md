@@ -102,7 +102,7 @@ for the last dungeon he'd cleared. From the third game on there's one at every f
   plays Frostfang Pass 40 times on Idle with that character at level 87, and says how often he clears it. It can
   also try different numbers, abilities or classes. Run it with nothing after it for the options.
 - **Have him try something from there:** `tools/petgamer/trial.sh fen tools/petgamer/playthroughs/2/saves/03-bastion.json`, then point
-  him at `tools/petgamer/trials/fen/play`. The game he's in the middle of isn't touched.
+  him at `/tmp/biscuit/fen/play`. The game he's in the middle of isn't touched.
 - **Ordinary builds:** `DUMP=path/name` with `tools/bot.mjs` in CAREER and PACE mode saves its characters as they reach each dungeon.
 
 A save has everything in town, the bags and the settings. It doesn't have the dungeon's layout, which is random every run, so a
@@ -136,7 +136,7 @@ A new slim agent for each sitting of about 45 calls, two at a time, each with th
 
 Every call sends his whole chat again, so what counts is how much he starts with, how long each screen is, and how many calls he makes.
 
-- **He starts with less.** The two agents above have one tool and skip this repo's `CLAUDE.md`, which also has facts a newcomer shouldn't know.
+- **He starts with less.** The two agents above have one tool and skip this repo's `CLAUDE.md`, which also has facts a newcomer shouldn't know. It comes back if he uses a path inside the repo, about 9,000 tokens on every call after, so `trial.sh` gives him a folder in `/tmp/biscuit` to play from.
 - **His notebook's a page.** It was the 2,500 words of "What I know". Now it's about 550, and `recall` finds the rest.
 - **Screens only say what's new.** A panel he's seen before shows what changed when that's a lot shorter, and `more` shows all of it. Places and people are listed again when somebody new turns up, and otherwise it's only the ones with a mark. A stretch of Repeat counts its clears, and a fall is still told in full.
 - **Sittings are shorter.** Now that starting over is cheap, two sittings of 45 calls reread less than one of 90.
